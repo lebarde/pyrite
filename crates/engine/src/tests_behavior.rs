@@ -63,6 +63,34 @@ fn left_with_a_selection_collapses_to_its_start() {
 }
 
 #[test]
+fn bold_wraps_the_selection_with_markdown_markers() {
+    let mut s = session("hello world");
+    s.run("select.text", &json!({"text": "world"})).unwrap();
+    s.run("format.bold", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "hello **world**");
+    // Obsidian keeps the selection on the content, its markers included.
+    assert_eq!(s.selected_text(), "**world**");
+}
+
+#[test]
+fn bold_again_removes_the_markers_and_keeps_the_selection() {
+    let mut s = session("hello world");
+    s.run("select.text", &json!({"text": "world"})).unwrap();
+    s.run("format.bold", &json!({})).unwrap();
+    s.run("format.bold", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "hello world");
+    assert_eq!(s.selected_text(), "world");
+}
+
+#[test]
+fn heading_with_select_all_changes_every_paragraph() {
+    let mut s = session("one\ntwo\nthree");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.heading", &json!({"level": 1})).unwrap();
+    assert_eq!(kinds(&s), vec![BlockKind::Heading1; 3]);
+}
+
+#[test]
 fn vault_vertical_slice_create_link_save_and_reopen() {
     let dir = std::env::temp_dir().join(format!("pyrite-behavior-vault-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);

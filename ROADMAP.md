@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · next: alpha (the core workflows of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) end to end)
 
-> **Last reviewed:** 2026-10-17 · **Last updated:** 2026-10-17 · **Change:** major (first version, from the Forge templates) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-10-18 · **Change:** minor (M2.1: Inline formatting) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -10,15 +10,15 @@ agent control. This page is the summary; the assessment is
 [`docs/gaps.md`](docs/gaps.md), and milestones and the current focus are in
 [`docs/roadmap.md`](docs/roadmap.md).
 
-## Headline numbers (2026-10-17)
+## Headline numbers (2026-10-18)
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 27.9% (19 / 68) | measured (`cargo xtask parity`) |
-| Feature depth (weighted) | ~9.5% | estimated ([method](docs/target-app-parity.md#method)) |
-| Ready for real work | ~5% (essentials) | estimated |
+| Catalog coverage | 33.8% (23 / 68) | measured (`cargo xtask parity`) |
+| Feature depth (weighted) | ~12% | estimated ([method](docs/target-app-parity.md#method)) |
+| Ready for real work | ~7% (essentials) | estimated |
 | Commands / tests / code | `cargo xtask stats` | measured |
-| Remaining to alpha | ~110 h | estimated, calibrated on Phase 0/1 |
+| Remaining to alpha | ~100 h | estimated, calibrated on Phase 0/1 |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -39,6 +39,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-18 | M2.1: Inline Markdown formatting commands (bold, italic, strikethrough, highlight, code) wrapping/unwrapping selection with markers, parity raised to 33.8% |
 | 2026-10-17 | M1.6: End-to-end vertical slice (vault creation, note editing, wikilink insertion, atomic Markdown save, reload via CLI and behavioral tests) |
 | 2026-10-17 | M1.5: LinkGraph, backlink computation, wikilink and backlink commands (`link.insertWikilink`, `link.showBacklinks`, `link.followLink`), parity raised to 27.9% |
 | 2026-10-17 | M1.4: Wikilinks parsing, extraction, formatting and resolution engine in `crates/formats` |
@@ -51,4 +52,5 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-18 | minor | M2.1: Inline formatting commands (bold, italic, strikethrough, highlight, code) |
 | 2026-10-17 | major | First version |

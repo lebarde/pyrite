@@ -16,6 +16,9 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Type over a selection, then Undo | the selection comes back, still selected | `typing_over_a_selection_replaces_it_and_undo_brings_it_back_selected` |
 | Left with a selection | the caret goes to the selection's start | `left_with_a_selection_collapses_to_its_start` |
 | Create note with wikilink, save and reopen | links and markdown formatting round-trip cleanly | `vault_vertical_slice_create_link_save_and_reopen` |
+| Bold on a selection (`Mod+B`) | Markdown markers around it: `**word**`, the selection covers the word and its markers | `bold_wraps_the_selection_with_markdown_markers` |
+| Bold again on wrapped text | the markers are removed, the selection stays on the word | `bold_again_removes_the_markers_and_keeps_the_selection` |
+| Heading with Select All | every paragraph touched by the selection changes kind | `heading_with_select_all_changes_every_paragraph` |
 
 ## Known differences
 
@@ -25,4 +28,5 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-18 | minor | M2.1: inline formatting follows Obsidian (Markdown markers around the selection); heading applies to every touched paragraph |
 | 2026-10-17 | major | First version |

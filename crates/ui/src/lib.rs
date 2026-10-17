@@ -284,7 +284,8 @@ mod tests {
         h.run();
         h.get_by_label("Bold").click();
         h.run();
-        assert!(h.state().session.doc.block(1).is_some_and(|b| b.bold));
+        // Inline formatting is Markdown text: the markers are in the block's text.
+        assert!(h.state().session.doc.block(1).is_some_and(|b| b.text.contains("**command**")));
         assert!(h.state().session.can_undo());
     }
 }

@@ -62,18 +62,20 @@ ship a feature through a panic path, and fix a crash before building on top of i
 | Layer | Crate | Job |
 |---|---|---|
 | L0 | `geom` | units, measurements, pure helpers |
-| L1 | `model` | the document model and its edit primitives |
-| L2 | `formats` | file formats (and later: layout, algorithms) |
-| L3 | — | rendering and export back ends (raster, PDF) |
-| L4 | `engine` | Session, undo, **command registry**, feature catalog, I/O dispatch |
+| L1 | `model` | vault, note, selection, link graph, edit primitives |
+| L2 | `formats` | Markdown (CommonMark/GFM), wikilinks `[[...]]`, YAML frontmatter |
+| L3 | — | layout and export back ends (Markdown flow, PDF) |
+| L4 | `engine` | Session, vault indexer, undo, **command registry**, catalog, safe I/O |
 | L5 | `agent` | control channel and MCP server |
-| L6 | `ui` | the user interface (swappable) |
+| L6 | `ui` | user interface (egui: file tree, tabs, editor, command palette) |
 | apps | `apps/pyrite`, `apps/pyrite-cli` | binaries |
 
 - **Everything is a command.** User-visible behaviour = a `CommandSpec` in
   `crates/engine/src/cmd/*.rs` (id, label, location, shortcut, params doc, example, `enabled`,
   `run`) + tests. Menus, toolbar, shortcuts, command palette, CLI, control channel and MCP all
   dispatch by id through `Session::run`. Programmatic calls never open dialogs.
+- **Vault integrity:** notes are plain files in the vault. Pyrite never corrupts or alters notes
+  outside explicit user/command edits; saving is always atomic.
 - **Parity is measured:** `crates/engine/src/catalog.rs` lists Obsidian 1.8.10's features with
   command ids. `cargo xtask parity` writes `docs/parity-checklist.md`; `PARITY_FLOOR` only rises.
 - **Layering** is enforced by `cargo xtask layers`. Nothing below L6 depends on a UI toolkit.
@@ -96,12 +98,16 @@ Keyboard, mouse and editing behaviour follow Obsidian 1.8.10's observed behaviou
 `crates/engine/src/tests_behavior.rs` (keys go through the same commands as the keyboard).
 Change behaviour, doc and test together.
 
+Wikilinks `[[target]]`, frontmatter properties, tags, note splitting, and command palette
+behave predictably and match Obsidian conventions.
+
 ## Running and looking at the app
 
 - `cargo run -p pyrite-cli -- run --sample --cmd document.inspect`
 - `cargo run -p pyrite-cli -- serve --control 7981`, then JSON lines on `127.0.0.1:7981` with
   the key from `<profile>/control-key.local-7981` (see [`docs/control-protocol.md`](docs/control-protocol.md)).
 - MCP: `pyrite-cli mcp` (see [`docs/mcp.md`](docs/mcp.md)).
+- Desktop UI: `cargo run -p pyrite`
 - **For UI work, look at the result** (headless screenshot) and compare with Obsidian 1.8.10 side by side.
 - Parallel agents: one `CARGO_TARGET_DIR` per agent; edit only the crates you own.
 
@@ -117,7 +123,7 @@ Change behaviour, doc and test together.
 
 ## Decisions that belong to the owner
 
-Licensing, publishing and releases, pushing to new remotes, secrets and signing keys, spending
-money, adding a network service or telemetry, accepting a non-permissive dependency, removing a
-feature users have, and anything irreversible. Everything else: decide, write the reason in the
-commit or the PR, and go on.
+Licensing (validated: MIT), publishing and releases, pushing to new remotes (validated: local only for now),
+secrets and signing keys, spending money, adding a network service or telemetry (validated: zero telemetry),
+accepting a non-permissive dependency, removing a feature users have, and anything irreversible.
+Everything else: decide, write the reason in the commit or the PR, and go on.

@@ -16,6 +16,7 @@
 
 pub mod catalog;
 pub mod cmd;
+pub mod graph;
 pub mod io;
 pub mod sample;
 mod session;
@@ -24,6 +25,7 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+pub use graph::LinkGraph;
 pub use io::FileAccess;
 pub use pyrite_formats as formats;
 pub use pyrite_model as model;

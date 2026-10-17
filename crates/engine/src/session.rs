@@ -7,6 +7,7 @@ use pyrite_model::{Document, Pos};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::graph::LinkGraph;
 use crate::io::FileAccess;
 use crate::{CmdError, CmdResult, Registry};
 
@@ -60,6 +61,8 @@ pub struct Session {
     pub path: Option<PathBuf>,
     /// The root folder of the active vault.
     pub vault_root: Option<PathBuf>,
+    /// The vault link and backlink graph.
+    pub graph: LinkGraph,
     pub dirty: bool,
     /// The last message for the status bar (errors included).
     pub status: String,
@@ -93,6 +96,7 @@ impl Session {
             sel: Selection::default(),
             path: None,
             vault_root: None,
+            graph: LinkGraph::new(),
             dirty: false,
             status: String::new(),
             author: "Pyrite User".into(),

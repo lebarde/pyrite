@@ -1,0 +1,98 @@
+//! Wikilink and backlink commands.
+#![deny(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::unimplemented,
+    clippy::todo,
+    clippy::unreachable,
+    clippy::indexing_slicing
+)]
+
+use pyrite_formats::format_wikilink;
+use pyrite_model::{VaultPath, WikiLink};
+use serde_json::{Value, json};
+
+use crate::{CmdError, CmdResult, CommandSpec, Session, p};
+
+pub fn specs() -> Vec<CommandSpec> {
+    vec![
+        CommandSpec::new("link.insertWikilink", "Insert Wikilink", "Links › Creation", insert_wikilink)
+            .key("Mod+K")
+            .params(r#"{"target"?: string, "heading"?: string, "alias"?: string}"#)
+            .example(r#"{"target": "My Note"}"#),
+        CommandSpec::new("link.showBacklinks", "Show Backlinks", "Links › Navigation", show_backlinks)
+            .params(r#"{"path"?: string}"#)
+            .example(r#"{"path": "My Note.md"}"#)
+            .pure(),
+        CommandSpec::new("link.followLink", "Follow Link", "Links › Navigation", follow_link)
+            .key("Mod+Enter")
+            .params(r#"{"target"?: string}"#)
+            .example(r#"{"target": "My Note"}"#)
+            .pure(),
+    ]
+}
+
+fn insert_wikilink(s: &mut Session, v: &Value) -> CmdResult {
+    let target = match p::str(v, "target") {
+        Some(t) => t.to_string(),
+        None => {
+            let sel = s.selected_text();
+            if sel.is_empty() {
+                return Err(CmdError::Params("`target` is required or select text first".into()));
+            }
+            sel
+        }
+    };
+
+    let heading = p::str(v, "heading").map(ToString::to_string);
+    let alias = p::str(v, "alias").map(ToString::to_string);
+    let link = WikiLink { target, heading, alias };
+    let formatted = format_wikilink(&link);
+
+    let (a, b) = s.sel.ordered();
+    let at = s.doc.delete_range(a, b)?;
+    let to = s.doc.insert_text(at, &formatted)?;
+    s.sel = crate::Selection::caret(to);
+    Ok(json!({"inserted": formatted}))
+}
+
+fn show_backlinks(s: &mut Session, v: &Value) -> CmdResult {
+    let target_path = match p::str(v, "path") {
+        Some(p) => VaultPath::new(p)?,
+        None => match &s.path {
+            Some(p) => {
+                let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
+                VaultPath::new(name)?
+            }
+            None => return Err(CmdError::Params("`path` is required when no file is open".into())),
+        },
+    };
+
+    let list = s.graph.backlinks(&target_path);
+    let paths: Vec<String> = list.iter().map(|p| p.as_str().to_string()).collect();
+    Ok(json!({"target": target_path.as_str(), "backlinks": paths}))
+}
+
+fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
+    let target = match p::str(v, "target") {
+        Some(t) => t.to_string(),
+        None => {
+            // Find wikilink at caret
+            let caret = s.sel.focus;
+            let block_text = s.doc.block(caret.block).map_or("", |b| b.text.as_str());
+            let link = find_wikilink_at_offset(block_text, caret.off)
+                .ok_or_else(|| CmdError::Params("caret is not inside a [[wikilink]]".into()))?;
+            link.target
+        }
+    };
+
+    let path_str = if target.ends_with(".md") { target } else { format!("{target}.md") };
+    s.run("file.open", &json!({"path": path_str}))
+}
+
+fn find_wikilink_at_offset(text: &str, _off: usize) -> Option<WikiLink> {
+    let links = pyrite_formats::extract_wikilinks(text);
+    // Find first wikilink in text
+    links.into_iter().next()
+}

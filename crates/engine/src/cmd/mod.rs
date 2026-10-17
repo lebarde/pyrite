@@ -6,6 +6,7 @@ pub mod document;
 pub mod edit;
 pub mod file;
 pub mod format;
+pub mod links;
 pub mod text;
 pub mod tools;
 
@@ -21,6 +22,7 @@ pub fn registry() -> Registry {
     v.extend(caret::specs());
     v.extend(edit::specs());
     v.extend(format::specs());
+    v.extend(links::specs());
     v.extend(document::specs());
     v.extend(file::specs());
     v.extend(tools::specs());

@@ -7,9 +7,11 @@ from public specifications only. ✅ done · 🟡 partial · ❌ missing.
 
 | Format | Read | Write | Round trip | Spec | Notes |
 |---|---|---|---|---|---|
-| Native (`.pyrite`, JSON) | ✅ | ✅ | lossless | this repo | |
+| Native (`.pyrite`, JSON) | ✅ | ✅ | lossless | this repo | internal snapshot format |
 | Plain text (`.txt`) | ✅ | ✅ | lossy | — | formatting lost (warned) |
-| Obsidian 1.8.10's format | ❌ | ❌ | | public spec: … | gap #4 |
+| Markdown (`.md` CommonMark / GFM) | 🟡 | 🟡 | lossy | CommonMark 0.31.2 & GFM | currently plain blocks |
+| Obsidian Canvas (`.canvas`) | ❌ | ❌ | — | JSON canvas spec 1.0 | planned M6 |
+| YAML Frontmatter | ❌ | ❌ | — | YAML 1.2 spec | planned M4 |
 
 ## Save-path guarantees
 

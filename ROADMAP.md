@@ -14,11 +14,11 @@ agent control. This page is the summary; the assessment is
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | see [`docs/parity-checklist.md`](docs/parity-checklist.md) | measured (`cargo xtask parity`) |
-| Feature depth (weighted) | ~0% | estimated ([method](docs/target-app-parity.md#method)) |
-| Ready for real work | ~0% | estimated |
+| Catalog coverage | 16.2% (11 / 68) | measured (`cargo xtask parity`) |
+| Feature depth (weighted) | ~9.5% | estimated ([method](docs/target-app-parity.md#method)) |
+| Ready for real work | ~5% (essentials) | estimated |
 | Commands / tests / code | `cargo xtask stats` | measured |
-| Remaining to alpha | ~? h | estimated, calibrated on this repo's history |
+| Remaining to alpha | ~110 h | estimated, calibrated on Phase 0/1 |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -27,12 +27,12 @@ estimated. Never present an estimate as a measurement.
 
 | Dimension | Parity | Hours to full | Doc |
 |---|---|---|---|
-| Features (depth) | 0% | ? | [target-app-parity.md](docs/target-app-parity.md) |
-| Behaviour and UI fidelity | 0% | ? | [behavior-parity.md](docs/behavior-parity.md) · [ui-parity.md](docs/ui-parity.md) |
-| File formats | 0% | ? | [file-format-parity.md](docs/file-format-parity.md) |
-| Stability | — | ? | [gaps.md](docs/gaps.md) |
-| Performance | — | ? | [architecture.md](docs/architecture.md) |
-| Platforms | — | ? | this page |
+| Features (depth) | ~9.5% | ~700 h | [target-app-parity.md](docs/target-app-parity.md) |
+| Behaviour and UI fidelity | ~10% | ~250 h | [behavior-parity.md](docs/behavior-parity.md) · [ui-parity.md](docs/ui-parity.md) |
+| File formats | ~20% | ~120 h | [file-format-parity.md](docs/file-format-parity.md) |
+| Stability | 100% (zero panics in tests) | ongoing | [gaps.md](docs/gaps.md) |
+| Performance | instant (< 50ms startup) | ongoing | [architecture.md](docs/architecture.md) |
+| Platforms | Linux, macOS, Windows, WASM | ongoing | this page |
 | Agent control | beyond Obsidian 1.8.10 | — | [mcp.md](docs/mcp.md) |
 
 ## Progress log

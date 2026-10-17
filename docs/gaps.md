@@ -11,16 +11,23 @@ check open PRs first, and update this file and the parity doc when a gap closes.
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
-| 1 | **No graphical interface yet** | B | no `ui` crate | everyone | ? | [ui-parity.md](ui-parity.md) |
-| 2 | **Clipboard** (cut, copy, paste) | B | [parity-checklist.md](parity-checklist.md) | everyone | ? | [behavior-parity.md](behavior-parity.md) |
-| 3 | **Find and replace** | B | parity checklist | everyone | ? | [behavior-parity.md](behavior-parity.md) |
-| 4 | **Obsidian 1.8.10's own file format** | B | [file-format-parity.md](file-format-parity.md) | everyone exchanging files | ? | [file-format-parity.md](file-format-parity.md) |
+| 1 | **Local Vault storage & index** | B | [parity-checklist.md](parity-checklist.md) | essential workflows | ~20 | [roadmap.md](roadmap.md) |
+| 2 | **Wikilinks & Backlinks engine** | B | [parity-checklist.md](parity-checklist.md) | core knowledge graph | ~25 | [behavior-parity.md](behavior-parity.md) |
+| 3 | **Quick Switcher & Command Palette** | B | [parity-checklist.md](parity-checklist.md) | primary navigation | ~15 | [ui-parity.md](ui-parity.md) |
+| 4 | **Markdown AST & GFM rendering** | B | [file-format-parity.md](file-format-parity.md) | note editing & reading | ~30 | [file-format-parity.md](file-format-parity.md) |
+| 5 | **File Explorer sidebar** | B | [ui-parity.md](ui-parity.md) | file browsing | ~15 | [ui-parity.md](ui-parity.md) |
+| 6 | **YAML Frontmatter properties** | — | [file-format-parity.md](file-format-parity.md) | metadata | ~15 | [file-format-parity.md](file-format-parity.md) |
+| 7 | **Tags & Full-vault search** | — | [parity-checklist.md](parity-checklist.md) | search & organization | ~20 | [behavior-parity.md](behavior-parity.md) |
+| 8 | **Split panes & Tab workspaces** | — | [ui-parity.md](ui-parity.md) | multitasking | ~20 | [ui-parity.md](ui-parity.md) |
+| 9 | **Graph view (local & global)** | — | [parity-checklist.md](parity-checklist.md) | visual links | ~30 | [roadmap.md](roadmap.md) |
+| 10 | **Canvas view** | — | [parity-checklist.md](parity-checklist.md) | infinite board | ~40 | [roadmap.md](roadmap.md) |
 
 ## By kind
 
-- **Feature gaps:** #2, #3
-- **UI gaps:** #1
-- **File-format gaps:** #4
+- **Core Vault & Links gaps:** #1, #2
+- **Navigation & UI gaps:** #3, #5, #8
+- **Markdown & Formats gaps:** #4, #6
+- **Search & Graph gaps:** #7, #9, #10
 
 ## Revision history
 

@@ -23,20 +23,22 @@ a typical user's time in the area (the column sums to 100).
 
 | Area | Weight | Parity | Hours | Evidence and what's missing |
 |---|---|---|---|---|
-| Editing basics (typing, selection, undo) | 30 | 20% | ? | `tests_behavior.rs` |
-| Formatting | 20 | 5% | ? | bold, headings only |
-| Files | 20 | 5% | ? | native JSON and text only |
-| Everything else | 30 | 0% | ? | not started |
+| Editing basics (typing, caret, selection, undo) | 25 | 20% | ~15 | `tests_behavior.rs` · basic blocks working |
+| Markdown formatting (headings, lists, code) | 20 | 10% | ~25 | bold, italic, headings only |
+| Vault & File operations (notes, folders, atomic save) | 20 | 10% | ~20 | basic file save/new in engine |
+| Wikilinks & Link graph (resolution, backlinks) | 15 | 0% | ~25 | not started |
+| Navigation & Search (Quick Switcher, search, palette) | 10 | 5% | ~20 | registry exists, UI missing |
+| Visualizations & Properties (Graph, Canvas, YAML) | 10 | 0% | ~40 | not started |
 
-Weighted feature depth: **Σ weight × parity / 100 ≈ 8%**.
+Weighted feature depth: **Σ weight × parity / 100 ≈ 9.5%**.
 
 ## Readiness numbers
 
 | Audience | Ready | Hours to ~95% | Work that dominates |
 |---|---|---|---|
-| Full target | ~0% | ? | everything |
-| Mainstream user | ~0% | ? | core workflows, file exchange, stability |
-| Essentials user | ~0% | ? | the alpha gate |
+| Full target | ~0% | ~700 h | everything (canvas, graph, plugins, themes) |
+| Mainstream user | ~0% | ~250 h | core workflows, wikilinks, search, multi-pane |
+| Essentials user | ~5% | ~110 h | the alpha gate (vault, explorer, editor, backlinks) |
 
 Discounts applied to the mainstream and essentials numbers (each with its evidence):
 stability on real machines, exchanging files with Obsidian 1.8.10 users, interaction fidelity.

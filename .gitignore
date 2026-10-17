@@ -1,0 +1,17 @@
+/target
+/target-*/
+/dist
+*~
+.DS_Store
+
+# Local-only working notes of the owner and agents (plan, status, observations of the
+# reference application). Never committed: see AGENTS.md § Clean room.
+/plan/
+
+# Test corpora (real-world files that may not be redistributed). Tests skip when absent.
+/corpus/
+
+# Local environment
+/.bin/
+/.envrc
+/.direnv/

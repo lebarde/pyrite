@@ -1,0 +1,48 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.88"
+
+[workspace.dependencies]
+# internal crates, one per layer (see xtask/src/layers.rs)
+pyrite-geom = { path = "crates/geom" }
+pyrite-model = { path = "crates/model" }
+pyrite-formats = { path = "crates/formats" }
+pyrite-engine = { path = "crates/engine" }
+pyrite-agent = { path = "crates/agent" }
+
+# foundation (every new dependency: pure Rust, permissive licence, recorded in the PR)
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+thiserror = "2"
+log = "0.4"
+getrandom = "0.3"
+proptest = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+# Fast enough debug builds for interactive testing; dependencies optimised.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+# Never `panic = "abort"`: Session::run turns an escaped panic into an error and restores the
+# document; abort would turn it into lost work.

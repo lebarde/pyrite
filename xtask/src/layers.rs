@@ -1,0 +1,305 @@
+//! Dependency layering rules (docs/architecture.md § Layers).
+//!
+//! The rule engine works on a small model so it can be unit-tested; `from_metadata` builds that
+//! model from `cargo metadata`. A crate may depend only on crates of strictly lower layers
+//! (plus explicit intra-layer chains); nothing below L6 may use a UI toolkit; every workspace
+//! crate must be registered in `TABLE`.
+
+use serde_json::Value;
+
+/// Package-name prefix of the workspace's crates.
+pub const PREFIX: &str = "pyrite-";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Class {
+    /// A regular layered crate.
+    Layer(u8),
+    /// Binaries and tooling: exempt from the rules (they assemble the layers).
+    Exempt,
+}
+
+/// The layering table: package names without `PREFIX`. Register every new crate here.
+pub const TABLE: &[(&str, Class)] = &[
+    // L0: foundations (units, geometry, small pure helpers)
+    ("geom", Class::Layer(0)),
+    // L1: the document model and its edit primitives
+    ("model", Class::Layer(1)),
+    // L2: algorithms and file formats (layout, import/export)
+    ("formats", Class::Layer(2)),
+    // L3: rendering and export back ends (raster, PDF…) — add yours here
+    // L4: the engine: session, undo, command registry, catalog, I/O dispatch
+    ("engine", Class::Layer(4)),
+    // L5: integrations: control channel, MCP server
+    ("agent", Class::Layer(5)),
+    // L6: the user interface (swappable)
+    ("ui", Class::Layer(6)),
+    // apps and tooling
+    ("pyrite", Class::Exempt),
+    ("cli", Class::Exempt),
+    ("web", Class::Exempt),
+    ("xtask", Class::Exempt),
+];
+
+/// Allowed orderings *inside* one layer: in each chain, a later crate may use an earlier one.
+pub const INTRA_LAYER_ORDER: &[&[&str]] = &[];
+
+/// External crates that are a UI toolkit or windowing dependency (`*` = prefix).
+pub const UI_CRATES: &[&str] =
+    &["egui", "eframe", "egui_kittest", "egui_extras", "winit", "rfd", "wgpu", "bevy*", "iced*", "slint*"];
+
+/// First layer allowed to use UI crates.
+pub const UI_MIN_LAYER: u8 = 6;
+
+/// Last layer that must build for wasm32 (the UI crate is added too).
+pub const WASM_MAX_LAYER: u8 = 4;
+
+pub fn short_name(pkg: &str) -> &str {
+    pkg.strip_prefix(PREFIX).unwrap_or(pkg)
+}
+
+pub fn classify(pkg: &str) -> Option<Class> {
+    let s = short_name(pkg);
+    TABLE.iter().find(|(n, _)| *n == s).map(|(_, c)| *c)
+}
+
+fn intra_layer_allowed(from: &str, to: &str) -> bool {
+    let (from, to) = (short_name(from), short_name(to));
+    INTRA_LAYER_ORDER.iter().any(|chain| {
+        match (chain.iter().position(|n| *n == from), chain.iter().position(|n| *n == to)) {
+            (Some(f), Some(t)) => t < f,
+            _ => false,
+        }
+    })
+}
+
+fn is_ui_crate(name: &str) -> bool {
+    UI_CRATES.iter().any(|p| match p.strip_suffix('*') {
+        Some(prefix) => name.starts_with(prefix),
+        None => name == *p,
+    })
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DepKind {
+    Normal,
+    Dev,
+    Build,
+}
+
+#[derive(Debug, Clone)]
+pub struct Dep {
+    pub name: String,
+    pub kind: DepKind,
+    pub workspace: bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct Crate {
+    pub name: String,
+    pub deps: Vec<Dep>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Violation {
+    Unregistered { krate: String },
+    Upward { krate: String, dep: String, from: u8, to: u8 },
+    UiBelowMin { krate: String, dep: String, layer: u8 },
+}
+
+impl std::fmt::Display for Violation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Violation::Unregistered { krate } => {
+                write!(f, "{krate}: unknown workspace crate; register it in xtask/src/layers.rs TABLE")
+            }
+            Violation::Upward { krate, dep, from, to } => {
+                write!(f, "{krate} (L{from}) -> {dep} (L{to}): a crate may only depend on strictly lower layers")
+            }
+            Violation::UiBelowMin { krate, dep, layer } => {
+                write!(
+                    f,
+                    "{krate} (L{layer}) depends on UI crate `{dep}`: UI toolkits are only allowed in L{UI_MIN_LAYER}+"
+                )
+            }
+        }
+    }
+}
+
+/// Check every rule; violations sorted for stable output.
+pub fn check(crates: &[Crate]) -> Vec<Violation> {
+    let mut out = Vec::new();
+    for c in crates {
+        let Some(class) = classify(&c.name) else {
+            out.push(Violation::Unregistered { krate: c.name.clone() });
+            continue;
+        };
+        let Class::Layer(layer) = class else { continue };
+        for d in &c.deps {
+            if d.name == c.name {
+                continue; // a self dev-dependency (features in tests) is fine
+            }
+            if d.workspace {
+                match classify(&d.name) {
+                    None | Some(Class::Exempt) if d.kind == DepKind::Dev => {}
+                    None => {} // reported on its own entry
+                    Some(Class::Exempt) => {
+                        out.push(Violation::Upward { krate: c.name.clone(), dep: d.name.clone(), from: layer, to: 7 })
+                    }
+                    Some(Class::Layer(to))
+                        if to >= layer && !(to == layer && intra_layer_allowed(&c.name, &d.name)) =>
+                    {
+                        out.push(Violation::Upward { krate: c.name.clone(), dep: d.name.clone(), from: layer, to });
+                    }
+                    Some(Class::Layer(_)) => {}
+                }
+            } else if layer < UI_MIN_LAYER && is_ui_crate(&d.name) {
+                out.push(Violation::UiBelowMin { krate: c.name.clone(), dep: d.name.clone(), layer });
+            }
+        }
+    }
+    out.sort_by_key(|v| v.to_string());
+    out.dedup();
+    out
+}
+
+/// Build the model from `cargo metadata --format-version 1 --no-deps`.
+pub fn from_metadata(meta: &Value) -> Result<Vec<Crate>, String> {
+    let pkgs = meta.get("packages").and_then(Value::as_array).ok_or("metadata: no packages array")?;
+    let members: Vec<&str> = pkgs.iter().filter_map(|p| p.get("name").and_then(Value::as_str)).collect();
+    let mut out = Vec::new();
+    for p in pkgs {
+        let name = p.get("name").and_then(Value::as_str).ok_or("package without a name")?.to_owned();
+        let mut deps = Vec::new();
+        for d in p.get("dependencies").and_then(Value::as_array).into_iter().flatten() {
+            let dname = d.get("name").and_then(Value::as_str).unwrap_or_default().to_owned();
+            let kind = match d.get("kind").and_then(Value::as_str) {
+                Some("dev") => DepKind::Dev,
+                Some("build") => DepKind::Build,
+                _ => DepKind::Normal,
+            };
+            let workspace = members.contains(&dname.as_str()) || d.get("path").is_some_and(Value::is_string);
+            deps.push(Dep { name: dname, kind, workspace });
+        }
+        out.push(Crate { name, deps });
+    }
+    out.sort_by(|a, b| a.name.cmp(&b.name));
+    Ok(out)
+}
+
+/// Packages that must build for wasm32.
+pub fn wasm_set(crates: &[Crate]) -> Vec<String> {
+    crates
+        .iter()
+        .filter(|c| match classify(&c.name) {
+            Some(Class::Layer(l)) => l <= WASM_MAX_LAYER || short_name(&c.name) == "ui",
+            _ => false,
+        })
+        .map(|c| c.name.clone())
+        .collect()
+}
+
+pub fn run() -> Result<(), String> {
+    let crates = from_metadata(&crate::metadata()?)?;
+    println!("{:<28} {:<8} workspace deps", "crate", "layer");
+    for c in &crates {
+        let layer = match classify(&c.name) {
+            Some(Class::Layer(l)) => format!("L{l}"),
+            Some(Class::Exempt) => "exempt".into(),
+            None => "UNREGISTERED".into(),
+        };
+        let ws: Vec<&str> = c.deps.iter().filter(|d| d.workspace).map(|d| short_name(&d.name)).collect();
+        println!("{:<28} {:<8} {}", c.name, layer, ws.join(", "));
+    }
+    let violations = check(&crates);
+    if violations.is_empty() {
+        println!("\nlayers: OK, {} crates, no violation", crates.len());
+        Ok(())
+    } else {
+        for v in &violations {
+            println!("  - {v}");
+        }
+        Err(format!("{} layering violation(s)", violations.len()))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use DepKind::*;
+
+    fn c(name: &str, deps: &[(&str, DepKind, bool)]) -> Crate {
+        Crate {
+            name: name.into(),
+            deps: deps.iter().map(|(n, k, w)| Dep { name: (*n).into(), kind: *k, workspace: *w }).collect(),
+        }
+    }
+
+    #[test]
+    fn clean_downward_graph_passes() {
+        let g = [
+            c("pyrite-geom", &[]),
+            c("pyrite-model", &[("pyrite-geom", Normal, true), ("serde", Normal, false)]),
+            c("pyrite-engine", &[("pyrite-model", Normal, true)]),
+            c("pyrite-ui", &[("pyrite-engine", Normal, true), ("egui", Normal, false)]),
+            c("pyrite-cli", &[("pyrite-ui", Normal, true)]),
+        ];
+        assert!(check(&g).is_empty(), "{:?}", check(&g));
+    }
+
+    #[test]
+    fn upward_and_sideways_dependencies_are_flagged() {
+        let v = check(&[c("pyrite-model", &[("pyrite-engine", Normal, true)])]);
+        assert!(matches!(v[..], [Violation::Upward { from: 1, to: 4, .. }]));
+        let v = check(&[c("pyrite-model", &[("pyrite-model2", Normal, true)])]);
+        assert!(v.is_empty(), "an unregistered dependency is reported on its own entry");
+    }
+
+    #[test]
+    fn upward_dev_dependency_is_flagged_too() {
+        let v = check(&[c("pyrite-geom", &[("pyrite-model", Dev, true)])]);
+        assert!(matches!(v[..], [Violation::Upward { .. }]));
+    }
+
+    #[test]
+    fn ui_toolkits_below_l6_are_flagged() {
+        for dep in ["egui", "eframe", "winit", "rfd", "bevy_ecs", "iced_core"] {
+            let v = check(&[c("pyrite-engine", &[(dep, Normal, false)])]);
+            assert!(matches!(v[..], [Violation::UiBelowMin { layer: 4, .. }]), "{dep}");
+        }
+        assert!(check(&[c("pyrite-engine", &[("eguilike_not", Normal, false)])]).is_empty());
+    }
+
+    #[test]
+    fn unregistered_crate_is_an_error() {
+        let v = check(&[c("pyrite-mystery", &[])]);
+        assert!(matches!(&v[..], [Violation::Unregistered { .. }]));
+        assert!(v[0].to_string().contains("register"));
+    }
+
+    #[test]
+    fn apps_and_xtask_are_exempt() {
+        for app in ["pyrite", "pyrite-cli", "pyrite-web", "xtask"] {
+            assert!(check(&[c(app, &[("egui", Normal, false), ("pyrite-ui", Normal, true)])]).is_empty());
+        }
+    }
+
+    #[test]
+    fn metadata_parsing() {
+        let meta: Value = serde_json::from_str(
+            r#"{"packages":[
+                {"name":"pyrite-model","dependencies":[
+                    {"name":"pyrite-geom","kind":null,"path":"/x/crates/geom"},
+                    {"name":"serde","kind":null},
+                    {"name":"proptest","kind":"dev"}]},
+                {"name":"pyrite-geom","dependencies":[]}
+            ]}"#,
+        )
+        .unwrap();
+        let g = from_metadata(&meta).unwrap();
+        assert_eq!(g.len(), 2);
+        let model = g.iter().find(|c| c.name == "pyrite-model").unwrap();
+        assert!(model.deps[0].workspace && !model.deps[1].workspace);
+        assert_eq!(model.deps[2].kind, Dev);
+        assert!(check(&g).is_empty());
+    }
+}

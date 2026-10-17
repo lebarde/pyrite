@@ -1,0 +1,123 @@
+# Pyrite — instructions for agents
+
+Pyrite is a clean-room, open-source, Rust-native application targeting parity with
+Obsidian 1.8.10 — and going further on speed, openness and agent control. It runs natively on
+macOS, Windows and Linux, and on the web via WASM.
+
+## Start every session here
+
+1. Read `plan/STATUS.md` (current milestone, next task), then that task in
+   `plan/execution-plan.md`. `plan/` is local only (gitignored); if it's missing, start from
+   [`ROADMAP.md`](ROADMAP.md), [`docs/gaps.md`](docs/gaps.md) and
+   [`docs/roadmap.md`](docs/roadmap.md) (Current focus).
+2. Check open pull requests before starting overlapping work (`gh pr list`).
+3. Work autonomously (protocol below). Stop and ask only for decisions that belong to the owner.
+
+## Never crash
+
+People trust Pyrite with their work; a crash loses it. **This outranks feature work**: never
+ship a feature through a panic path, and fix a crash before building on top of it.
+
+- **No panics in non-test code:** no `unwrap()`, `expect()`, `panic!`, `unreachable!`, `todo!`,
+  `unimplemented!`, no indexing `v[i]` / slicing `s[a..b]`; no `unsafe` (`unsafe_code = "forbid"`).
+- **Errors are `Result<T, E>`** through the crate's error type and `?`. An unfinished feature
+  returns an error or is disabled (`enabled` gives the reason); it never panics.
+- **Input-derived numbers are hostile** (files, command params, control/MCP requests): `get()`
+  instead of `[i]`, slice strings only at char boundaries, checked/saturating arithmetic, clamp
+  sizes, cap allocations (`MAX_*` constants), bound recursion and loops.
+- **Last-resort guard:** `Session::run` turns an escaped panic into an error and restores the
+  document. It's a safety net, not a licence. Never set `panic = "abort"`.
+- **Prove it:** every crash fix lands with a regression test.
+  `crates/engine/src/tests.rs::hostile_params_never_panic` runs every command with junk
+  params — keep it green.
+- Production crate roots carry
+  `#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable, clippy::indexing_slicing)]`;
+  new crates start with it. Tests may unwrap (`clippy.toml`).
+
+## Assets: nothing from Obsidian 1.8.10 or any proprietary product
+
+**Non-negotiable.** Breaking it is the worst mistake you can make in this repo.
+
+- Never copy, trace, screenshot-crop or recreate icons, images, templates, themes, fonts,
+  cursors, sounds or any other asset from Obsidian 1.8.10 or any other proprietary product. Not even
+  "temporarily".
+- Every asset is **original** (prefer drawing it in code), **public domain / CC0**, **OSI open
+  source**, or **Creative Commons allowing redistribution**.
+- **Every asset file has a row in [`ATTRIBUTION.md`](ATTRIBUTION.md)** (author, source,
+  licence), added in the same commit as the file. `cargo xtask assets` fails otherwise.
+- Never bundle proprietary fonts; use metric-compatible open substitutes.
+- Sample documents, templates and themes are our own text and colours (`crates/engine/src/sample.rs`).
+
+## Clean room
+
+- Obsidian 1.8.10 may be **observed** black-box: run it, use its UI with synthetic documents, take
+  screenshots **of its window only**, stored only under `plan/observations/` (gitignored).
+- Never read, disassemble or copy anything inside its installation (file *names* only). Never
+  commit files it produced. Never copy its wording beyond feature names.
+- File formats come from public specifications. Never copy GPL/LGPL/AGPL code from other
+  projects; dependencies are permissively licensed (MIT, Apache-2.0, BSD, Zlib, MPL-2.0 at most).
+
+## Architecture
+
+| Layer | Crate | Job |
+|---|---|---|
+| L0 | `geom` | units, measurements, pure helpers |
+| L1 | `model` | the document model and its edit primitives |
+| L2 | `formats` | file formats (and later: layout, algorithms) |
+| L3 | — | rendering and export back ends (raster, PDF) |
+| L4 | `engine` | Session, undo, **command registry**, feature catalog, I/O dispatch |
+| L5 | `agent` | control channel and MCP server |
+| L6 | `ui` | the user interface (swappable) |
+| apps | `apps/pyrite`, `apps/pyrite-cli` | binaries |
+
+- **Everything is a command.** User-visible behaviour = a `CommandSpec` in
+  `crates/engine/src/cmd/*.rs` (id, label, location, shortcut, params doc, example, `enabled`,
+  `run`) + tests. Menus, toolbar, shortcuts, command palette, CLI, control channel and MCP all
+  dispatch by id through `Session::run`. Programmatic calls never open dialogs.
+- **Parity is measured:** `crates/engine/src/catalog.rs` lists Obsidian 1.8.10's features with
+  command ids. `cargo xtask parity` writes `docs/parity-checklist.md`; `PARITY_FLOOR` only rises.
+- **Layering** is enforced by `cargo xtask layers`. Nothing below L6 depends on a UI toolkit.
+  The UI is thin: it reads `Session` state and runs commands; colours come from theme tokens.
+- **Only `engine::io` touches the file system** (tested), under the session's `FileAccess`.
+- **Rust only** (no handwritten JS/TS). **Never break wasm** (`cargo xtask wasm`).
+- New dependency: pure Rust, permissive licence, actively maintained; say why in the PR.
+
+## Quality gates
+
+Before every commit: `cargo xtask ci` (fmt, clippy -D warnings, tests, assets, layers, docs,
+parity, wasm). Commit after every arc of work that builds, with a task id in the message
+(`M2.3: italic`, `G4: atomic save on Windows`). Never commit with a failing gate; never skip a
+gate in CI.
+
+## Behaviour follows Obsidian 1.8.10
+
+Keyboard, mouse and editing behaviour follow Obsidian 1.8.10's observed behaviour in
+[`docs/behavior-parity.md`](docs/behavior-parity.md), pinned by
+`crates/engine/src/tests_behavior.rs` (keys go through the same commands as the keyboard).
+Change behaviour, doc and test together.
+
+## Running and looking at the app
+
+- `cargo run -p pyrite-cli -- run --sample --cmd document.inspect`
+- `cargo run -p pyrite-cli -- serve --control 7981`, then JSON lines on `127.0.0.1:7981` with
+  the key from `<profile>/control-key.local-7981` (see [`docs/control-protocol.md`](docs/control-protocol.md)).
+- MCP: `pyrite-cli mcp` (see [`docs/mcp.md`](docs/mcp.md)).
+- **For UI work, look at the result** (headless screenshot) and compare with Obsidian 1.8.10 side by side.
+- Parallel agents: one `CARGO_TARGET_DIR` per agent; edit only the crates you own.
+
+## Autonomous protocol
+
+1. Pick the top task of `plan/STATUS.md` (or the top unblocked gap of `docs/gaps.md`).
+2. Observe the reference behaviour if needed; write what you observed (behaviour doc row).
+3. Write the test first when the behaviour is known; then the command; then the UI binding.
+4. `cargo xtask ci`; commit with the task id.
+5. Update the docs: the gap, the parity doc, the progress log in `ROADMAP.md`, each touched
+   doc's status line and revision history; regenerate `docs/parity-checklist.md`.
+6. Update `plan/STATUS.md` (done, next, blockers). Continue with the next task.
+
+## Decisions that belong to the owner
+
+Licensing, publishing and releases, pushing to new remotes, secrets and signing keys, spending
+money, adding a network service or telemetry, accepting a non-permissive dependency, removing a
+feature users have, and anything irreversible. Everything else: decide, write the reason in the
+commit or the PR, and go on.

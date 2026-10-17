@@ -1,0 +1,17 @@
+[package]
+name = "pyrite-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L6: the egui front end (thin: reads the Session, runs commands)"
+
+[dependencies]
+pyrite-engine = { workspace = true }
+egui = "0.36"
+serde_json = { workspace = true }
+
+[dev-dependencies]
+egui_kittest = "0.36"
+
+[lints]
+workspace = true

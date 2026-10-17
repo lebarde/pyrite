@@ -1,0 +1,5 @@
+# Read by rustup (ignored by toolchains installed otherwise, e.g. Nix: install the same yourself).
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]

@@ -1,0 +1,194 @@
+//! Structural tests: properties every command must have. A new command is covered by all of
+//! them without writing anything (keep its `example` meaningful).
+
+use std::sync::Arc;
+
+use serde_json::{Value, json};
+
+use crate::sample::sample_document;
+use crate::{CmdError, CommandSpec, FileAccess, Registry, Session, cmd};
+
+fn session() -> Session {
+    let mut s = Session::new(sample_document());
+    s.access = FileAccess::deny_all(); // tests never touch the user's files
+    s
+}
+
+#[test]
+fn ids_are_unique_and_namespaced() {
+    let reg = cmd::registry();
+    let mut ids: Vec<&str> = reg.all().iter().map(|s| s.id).collect();
+    for id in &ids {
+        let (area, name) = id.split_once('.').unwrap_or(("", ""));
+        assert!(!area.is_empty() && !name.is_empty(), "`{id}`: ids are `area.camelCase`");
+        assert!(id.chars().all(|c| c.is_ascii_alphanumeric() || c == '.'), "`{id}`");
+        assert!(name.chars().next().unwrap().is_ascii_lowercase(), "`{id}`");
+    }
+    let n = ids.len();
+    ids.sort();
+    ids.dedup();
+    assert_eq!(n, ids.len(), "duplicate command id");
+}
+
+#[test]
+fn every_command_is_documented() {
+    for s in cmd::registry().all() {
+        assert!(!s.label.is_empty() && !s.location.is_empty(), "{}", s.id);
+        assert!(s.params.starts_with('{'), "{}: params describe an object", s.id);
+        let ex: Value =
+            serde_json::from_str(s.example).unwrap_or_else(|e| panic!("{}: example is not JSON: {e}", s.id));
+        assert!(ex.is_object(), "{}: example is an object", s.id);
+    }
+}
+
+#[test]
+fn shortcuts_are_unique() {
+    let reg = cmd::registry();
+    let mut keys: Vec<String> =
+        reg.all().iter().filter(|s| !s.shortcut.is_empty()).map(|s| s.shortcut.to_ascii_lowercase()).collect();
+    let n = keys.len();
+    keys.sort();
+    keys.dedup();
+    assert_eq!(n, keys.len(), "two commands share a shortcut");
+    assert_eq!(reg.by_shortcut("mod+b").map(|s| s.id), Some("format.bold"));
+}
+
+/// The never-crash test: every command, junk parameters, never a panic.
+#[test]
+fn hostile_params_never_panic() {
+    let junk = [
+        json!(null),
+        json!({}),
+        json!([1, 2, 3]),
+        json!("text"),
+        json!({"text": 5, "value": "x", "path": [], "level": -1, "steps": "no"}),
+        json!({"anchor": {"block": 9_999_999, "off": 99_999}, "focus": {"block": -1, "off": 1e308}}),
+        json!({"text": "é\u{0}\u{202e}\r\n\r", "occurrence": 1e300, "title": "x".repeat(5000)}),
+        json!({"steps": [{"command": "tools.playMacro", "params": {"steps": []}}, {"command": "nope"}]}),
+        json!({"path": "../../../../etc/passwd"}),
+    ];
+    for spec in cmd::registry().all() {
+        for j in &junk {
+            let mut s = session();
+            let _ = s.run(spec.id, j);
+            assert!(s.doc.validate().is_ok(), "{} left an invalid document", spec.id);
+            assert!(s.doc.check(s.sel.anchor).is_ok() && s.doc.check(s.sel.focus).is_ok(), "{}", spec.id);
+        }
+    }
+}
+
+/// Every example works on the sample, and Undo after it restores the document exactly.
+#[test]
+fn every_example_runs_and_undo_restores() {
+    for spec in cmd::registry().all() {
+        if matches!(spec.id, "edit.undo" | "edit.redo") {
+            continue;
+        }
+        let mut s = session();
+        let _ = s.run("select.text", &json!({"text": "command"}));
+        let before = s.doc.clone();
+        let params: Value = serde_json::from_str(spec.example).unwrap();
+        match s.run(spec.id, &params) {
+            Ok(_) => {}
+            Err(CmdError::Disabled(_) | CmdError::Access(_)) => continue,
+            Err(e) => panic!("{}: its example fails: {e}", spec.id),
+        }
+        if spec.mutates && s.doc != before {
+            s.run("edit.undo", &json!({})).unwrap();
+            assert_eq!(s.doc, before, "{}: undo didn't restore the document", spec.id);
+            s.run("edit.redo", &json!({})).unwrap();
+            assert_ne!(s.doc, before, "{}: redo didn't reapply it", spec.id);
+        }
+    }
+}
+
+#[test]
+fn a_failed_command_changes_nothing() {
+    let mut s = session();
+    s.run("text.insert", &json!({"text": "a"})).unwrap();
+    let (doc, undo) = (s.doc.clone(), s.undo_labels());
+    let err = s.run(
+        "tools.playMacro",
+        &json!({"steps": [{"command": "text.insert", "params": {"text": "b"}}, {"command": "nope"}]}),
+    );
+    assert!(err.is_err());
+    assert_eq!(s.doc, doc, "the first step was rolled back");
+    assert_eq!(s.undo_labels(), undo);
+    assert!(s.status.contains("nope"), "the status bar says why: {}", s.status);
+}
+
+#[test]
+fn a_panicking_command_is_contained() {
+    fn boom(_: &mut Session, _: &Value) -> crate::CmdResult {
+        let v: Vec<u8> = Vec::new();
+        #[allow(clippy::indexing_slicing)]
+        let x = v[3]; // a bug
+        Ok(json!(x))
+    }
+    let mut specs = cmd::registry().all().to_vec();
+    specs.push(CommandSpec::new("test.boom", "Boom", "Tests", boom));
+    let mut s = Session::with_registry(sample_document(), Arc::new(Registry::new(specs)));
+    let before = s.doc.clone();
+    let err = s.run("test.boom", &json!({})).unwrap_err();
+    assert!(err.to_string().contains("internal error"), "{err}");
+    assert_eq!(s.doc, before);
+    assert!(!s.can_undo(), "no undo step for a failed command");
+    assert!(s.run("text.insert", &json!({"text": "still alive"})).is_ok());
+}
+
+#[test]
+fn typing_is_one_undo_step_and_caret_moves_split_it() {
+    let mut s = session();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    for c in ["a", "b", "c"] {
+        s.run("text.insert", &json!({"text": c})).unwrap();
+    }
+    assert_eq!(s.undo_labels(), vec!["Type Text"]);
+    s.run("caret.left", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "d"})).unwrap();
+    assert_eq!(s.undo_labels().len(), 2);
+}
+
+#[test]
+fn a_command_without_effect_leaves_no_undo_step() {
+    let mut s = session();
+    s.run("caret.docStart", &json!({})).unwrap();
+    s.run("text.backspace", &json!({})).unwrap();
+    assert!(!s.can_undo());
+    assert!(!s.dirty);
+}
+
+#[test]
+fn a_macro_is_one_undo_step_and_repeat_reruns_the_last_command() {
+    let mut s = session();
+    s.run("tools.recordMacro", &json!({"action": "start"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "!"})).unwrap();
+    let steps = s.run("tools.recordMacro", &json!({"action": "stop"})).unwrap();
+    let before = s.doc.clone();
+    s.run("tools.playMacro", &steps).unwrap();
+    assert!(s.doc.plain_text().ends_with("!!"));
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.doc, before);
+    s.run("edit.repeat", &json!({})).unwrap();
+    assert!(s.doc.plain_text().ends_with("!!"));
+}
+
+/// Architecture fitness: only `io.rs` touches the file system.
+#[test]
+fn command_modules_never_touch_the_file_system() {
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/src/cmd");
+    for e in std::fs::read_dir(dir).unwrap().flatten() {
+        let text = std::fs::read_to_string(e.path()).unwrap();
+        for bad in ["std::fs", "fs::", "File::open", "File::create"] {
+            assert!(!text.contains(bad), "{:?} uses `{bad}`: go through crate::io", e.path());
+        }
+    }
+}
+
+#[test]
+fn the_registry_describes_every_command() {
+    let reg = cmd::registry();
+    let d = reg.describe();
+    assert_eq!(d.as_array().map(Vec::len), Some(reg.all().len()));
+}

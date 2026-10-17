@@ -1,0 +1,47 @@
+# Pyrite
+
+**A fast, open-source, clean-room application in pure Rust, with the workflow of Obsidian 1.8.10.**
+
+> Stage: **pre-alpha** · [Roadmap](ROADMAP.md) · [Where we fall short](docs/gaps.md) ·
+> [Feature checklist](docs/parity-checklist.md)
+
+## Why Pyrite
+
+- **Familiar.** The menus, shortcuts and behaviour of Obsidian 1.8.10, observed and pinned by tests.
+- **Your files.** Open formats from public specifications.
+- **Fast.** Budgets measured in milliseconds, kept by benchmarks.
+- **Everywhere.** One Rust codebase for macOS, Windows, Linux and the web.
+- **Built for agents.** Every action is a command with an id: the same commands drive the UI,
+  the shortcuts, the command palette, a CLI, a JSON control channel and an MCP server.
+- **Never loses your work.** No panic paths, atomic saves, a guard that restores the document.
+- **Open.** MIT OR Apache-2.0; every asset original or openly licensed ([ATTRIBUTION.md](ATTRIBUTION.md)).
+
+## Quick start
+
+```sh
+cargo run -p pyrite-cli -- run --sample --cmd document.inspect
+cargo run -p pyrite-cli -- convert notes.txt notes.pyrite
+```
+
+## For agents
+
+```sh
+claude mcp add pyrite -- pyrite-cli mcp --read-root ~/work --write-root ~/work/out
+```
+
+Tools: `list_commands`, `execute`, `batch`, `get_text`, `inspect_document`, `open_document`,
+`save_document`. See [docs/mcp.md](docs/mcp.md) and [docs/control-protocol.md](docs/control-protocol.md).
+
+## Architecture
+
+See [docs/architecture.md](docs/architecture.md). `cargo xtask ci` runs formatting, clippy,
+tests, asset attribution, layering, docs, parity and wasm checks. Contributor and agent
+instructions: [AGENTS.md](AGENTS.md).
+
+## Licence
+
+Dual-licensed under MIT or Apache-2.0, at your option. Assets keep their own open licences,
+listed in [ATTRIBUTION.md](ATTRIBUTION.md).
+
+<sub>Obsidian 1.8.10 is a trademark of its owner. Pyrite is an independent project, not affiliated
+with or endorsed by it; the name is used only to describe the workflow Pyrite is compatible with.</sub>

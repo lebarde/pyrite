@@ -1,0 +1,18 @@
+[package]
+name = "pyrite-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L1: the document model and its edit primitives"
+
+[dependencies]
+pyrite-geom = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

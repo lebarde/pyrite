@@ -1,0 +1,155 @@
+//! Workspace tooling: `cargo xtask <command>`.
+//!
+//! Pure Rust (std + serde_json). External tools (`cargo`, `git`) run through
+//! `std::process::Command`. Tooling may fail loudly, but through `Result`, never a panic.
+#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+
+mod assets;
+mod docs;
+mod layers;
+mod parity;
+mod stats;
+
+use std::path::PathBuf;
+use std::process::{Command, ExitCode};
+
+const USAGE: &str = "\
+usage: cargo xtask <command>
+
+commands:
+  ci [--skip a,b]   fmt, clippy, test, assets, layers, docs, parity, wasm (stops at the first failure)
+  layers            enforce the crate layering (xtask/src/layers.rs)
+  assets            every asset file is attributed in ATTRIBUTION.md
+  docs              progress docs have a status line and a revision history; relative links resolve
+  parity [--check]  regenerate docs/parity-checklist.md (--check: fail if it is stale)
+  wasm              cargo check --target wasm32-unknown-unknown for the wasm-safe crates
+  stats             lines, tests and commands per crate
+";
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let rest: Vec<&str> = args.iter().skip(1).map(String::as_str).collect();
+    let result = match args.first().map(String::as_str) {
+        Some("ci") => cmd_ci(&rest),
+        Some("layers") => layers::run(),
+        Some("assets") => assets::run(&root()),
+        Some("docs") => docs::run(&root()),
+        Some("parity") => parity::run(&root(), rest.contains(&"--check")),
+        Some("wasm") => cmd_wasm(),
+        Some("stats") => stats::run(&root()),
+        Some("-h" | "--help" | "help") | None => {
+            print!("{USAGE}");
+            Ok(())
+        }
+        Some(other) => Err(format!("unknown command `{other}`\n\n{USAGE}")),
+    };
+    match result {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("error: {e}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// Workspace root: the parent of the xtask crate.
+pub fn root() -> PathBuf {
+    let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    manifest.parent().map(PathBuf::from).unwrap_or(manifest)
+}
+
+pub fn cargo() -> Command {
+    let mut c = Command::new(std::env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
+    c.current_dir(root());
+    c
+}
+
+pub fn run(mut cmd: Command, what: &str) -> Result<(), String> {
+    eprintln!("$ {what}");
+    let status = cmd.status().map_err(|e| format!("{what}: failed to spawn: {e}"))?;
+    if status.success() { Ok(()) } else { Err(format!("{what}: exited with {status}")) }
+}
+
+pub fn metadata() -> Result<serde_json::Value, String> {
+    let out = cargo()
+        .args(["metadata", "--format-version", "1", "--no-deps"])
+        .output()
+        .map_err(|e| format!("cargo metadata: {e}"))?;
+    if !out.status.success() {
+        return Err(format!("cargo metadata failed:\n{}", String::from_utf8_lossy(&out.stderr)));
+    }
+    serde_json::from_slice(&out.stdout).map_err(|e| format!("cargo metadata: bad JSON: {e}"))
+}
+
+fn cmd_wasm() -> Result<(), String> {
+    let set = layers::wasm_set(&layers::from_metadata(&metadata()?)?);
+    let mut failed = Vec::new();
+    for pkg in &set {
+        let mut c = cargo();
+        c.args(["check", "--target", "wasm32-unknown-unknown", "-p", pkg]);
+        if run(c, &format!("cargo check --target wasm32-unknown-unknown -p {pkg}")).is_err() {
+            failed.push(pkg.clone());
+        }
+    }
+    if failed.is_empty() {
+        println!("wasm: {} crate(s) build for wasm32-unknown-unknown", set.len());
+        Ok(())
+    } else {
+        Err(format!(
+            "{} crate(s) failed the wasm check: {} (is the target installed? `rustup target add wasm32-unknown-unknown`)",
+            failed.len(),
+            failed.join(", ")
+        ))
+    }
+}
+
+fn cmd_ci(rest: &[&str]) -> Result<(), String> {
+    let skip: Vec<String> = rest
+        .iter()
+        .position(|a| *a == "--skip")
+        .and_then(|i| rest.get(i + 1))
+        .map(|s| s.split(',').map(str::to_string).collect())
+        .unwrap_or_default();
+    type Step = (&'static str, fn() -> Result<(), String>);
+    let steps: [Step; 8] = [
+        ("fmt", || {
+            let mut c = cargo();
+            c.args(["fmt", "--all", "--", "--check"]);
+            run(c, "cargo fmt --all -- --check")
+        }),
+        ("clippy", || {
+            let mut c = cargo();
+            c.args(["clippy", "--workspace", "--all-targets", "--", "-D", "warnings"]);
+            run(c, "cargo clippy --workspace --all-targets -- -D warnings")
+        }),
+        ("test", || {
+            let mut c = cargo();
+            c.args(["test", "--workspace"]);
+            run(c, "cargo test --workspace")
+        }),
+        ("assets", || assets::run(&root())),
+        ("layers", layers::run),
+        ("docs", || docs::run(&root())),
+        ("parity", || parity::run(&root(), true)),
+        ("wasm", cmd_wasm),
+    ];
+    if let Some(unknown) = skip.iter().find(|s| !steps.iter().any(|(n, _)| n == s)) {
+        return Err(format!("--skip: unknown step `{unknown}`"));
+    }
+    let mut report = Vec::new();
+    for (name, f) in &steps {
+        if skip.iter().any(|s| s == name) {
+            report.push(format!("  SKIP  {name} (local only: CI never skips)"));
+            continue;
+        }
+        eprintln!("\n=== ci: {name} ===");
+        if let Err(e) = f() {
+            report.push(format!("  FAIL  {name}: {e}"));
+            println!("\nCI summary:\n{}", report.join("\n"));
+            return Err(format!("ci failed at `{name}`"));
+        }
+        report.push(format!("  ok    {name}"));
+    }
+    println!("\nCI summary:\n{}", report.join("\n"));
+    Ok(())
+}

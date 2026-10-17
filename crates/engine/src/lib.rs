@@ -1,0 +1,201 @@
+//! Pyrite engine: the editing session and its commands.
+//!
+//! **Everything is a command.** Each user-visible action is a [`CommandSpec`] with a stable id
+//! (`format.bold`, `file.save`), a label, its place in the UI, a default shortcut, a parameter
+//! description, an example and a `run` function. Menus, toolbars, shortcuts, the command
+//! palette, the CLI, the control channel and the MCP server all call [`Session::run`].
+#![deny(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::unimplemented,
+    clippy::todo,
+    clippy::unreachable,
+    clippy::indexing_slicing
+)]
+
+pub mod catalog;
+pub mod cmd;
+pub mod io;
+pub mod sample;
+mod session;
+
+use std::collections::HashMap;
+
+use serde_json::Value;
+
+pub use io::FileAccess;
+pub use pyrite_formats as formats;
+pub use pyrite_model as model;
+pub use session::{Selection, Session, UNDO_MAX};
+
+#[derive(Debug, thiserror::Error, Clone, PartialEq)]
+pub enum CmdError {
+    #[error("unknown command `{0}` (list them with `commands`)")]
+    Unknown(String),
+    #[error("bad parameters: {0}")]
+    Params(String),
+    #[error("not available: {0}")]
+    Disabled(String),
+    #[error("file access refused: {0}")]
+    Access(String),
+    #[error("{0}")]
+    Failed(String),
+}
+
+impl From<pyrite_model::ModelError> for CmdError {
+    fn from(e: pyrite_model::ModelError) -> Self {
+        CmdError::Failed(e.to_string())
+    }
+}
+
+impl From<pyrite_formats::FormatError> for CmdError {
+    fn from(e: pyrite_formats::FormatError) -> Self {
+        CmdError::Failed(e.to_string())
+    }
+}
+
+pub type CmdResult = Result<Value, CmdError>;
+
+/// `None` = enabled; `Some(reason)` = disabled, with a reason a user or an agent can act on.
+pub type EnabledFn = fn(&Session) -> Option<&'static str>;
+pub type RunFn = fn(&mut Session, &Value) -> CmdResult;
+
+/// A registered command.
+#[derive(Clone)]
+pub struct CommandSpec {
+    /// Stable id `area.camelCase`. Never renamed once released (agents and macros use it).
+    pub id: &'static str,
+    pub label: &'static str,
+    /// Where it lives in the UI: `Home › Font`, `File`… (also the catalog's grouping).
+    pub location: &'static str,
+    /// Default shortcut in portable form (`Mod+B`, `Mod+Shift+Z`, `F7`); `Mod` = Ctrl, ⌘ on macOS.
+    pub shortcut: &'static str,
+    /// Parameter description for people and agents (`{"text": string}`).
+    pub params: &'static str,
+    /// A JSON object of parameters that must work on the sample document (tested).
+    pub example: &'static str,
+    /// Changes the document (and so gets an undo step, dirty flag, rollback on failure).
+    pub mutates: bool,
+    /// Creates its own undo step (false for Undo and Redo themselves).
+    pub history: bool,
+    pub enabled: EnabledFn,
+    pub run: RunFn,
+}
+
+fn always(_: &Session) -> Option<&'static str> {
+    None
+}
+
+impl CommandSpec {
+    pub const fn new(id: &'static str, label: &'static str, location: &'static str, run: RunFn) -> Self {
+        CommandSpec {
+            id,
+            label,
+            location,
+            shortcut: "",
+            params: "{}",
+            example: "{}",
+            mutates: true,
+            history: true,
+            enabled: always,
+            run,
+        }
+    }
+    pub const fn key(mut self, s: &'static str) -> Self {
+        self.shortcut = s;
+        self
+    }
+    pub const fn params(mut self, p: &'static str) -> Self {
+        self.params = p;
+        self
+    }
+    pub const fn example(mut self, e: &'static str) -> Self {
+        self.example = e;
+        self
+    }
+    /// Doesn't change the document (navigation, view, queries, export).
+    pub const fn pure(mut self) -> Self {
+        self.mutates = false;
+        self.history = false;
+        self
+    }
+    /// Changes the document but manages the undo stacks itself (Undo, Redo).
+    pub const fn no_history(mut self) -> Self {
+        self.history = false;
+        self
+    }
+    pub const fn when(mut self, f: EnabledFn) -> Self {
+        self.enabled = f;
+        self
+    }
+}
+
+/// All commands by id.
+pub struct Registry {
+    specs: Vec<CommandSpec>,
+    by_id: HashMap<&'static str, usize>,
+}
+
+impl Registry {
+    pub fn new(specs: Vec<CommandSpec>) -> Self {
+        let by_id = specs.iter().enumerate().map(|(i, s)| (s.id, i)).collect();
+        Registry { specs, by_id }
+    }
+    pub fn get(&self, id: &str) -> Option<&CommandSpec> {
+        self.by_id.get(id).and_then(|i| self.specs.get(*i))
+    }
+    pub fn all(&self) -> &[CommandSpec] {
+        &self.specs
+    }
+    /// The command list as JSON (`commands`, MCP `list_commands`, the command palette).
+    pub fn describe(&self) -> Value {
+        Value::Array(
+            self.specs
+                .iter()
+                .map(|s| {
+                    serde_json::json!({
+                        "id": s.id, "label": s.label, "location": s.location, "shortcut": s.shortcut,
+                        "params": s.params, "example": s.example, "mutates": s.mutates,
+                    })
+                })
+                .collect(),
+        )
+    }
+    /// The command bound to a shortcut (`Mod+B`), if any.
+    pub fn by_shortcut(&self, key: &str) -> Option<&CommandSpec> {
+        self.specs.iter().find(|s| !s.shortcut.is_empty() && s.shortcut.eq_ignore_ascii_case(key))
+    }
+}
+
+/// Parameter helpers: every parameter is hostile (wrong type, NaN, huge, missing).
+pub mod p {
+    use serde_json::Value;
+
+    use crate::CmdError;
+
+    pub fn str<'a>(v: &'a Value, k: &str) -> Option<&'a str> {
+        v.get(k).and_then(Value::as_str)
+    }
+    pub fn req_str<'a>(v: &'a Value, k: &str) -> Result<&'a str, CmdError> {
+        str(v, k).ok_or_else(|| CmdError::Params(format!("`{k}` (string) is required")))
+    }
+    pub fn f64(v: &Value, k: &str) -> Option<f64> {
+        v.get(k).and_then(Value::as_f64).filter(|x| x.is_finite())
+    }
+    /// A non-negative integer, also from a finite float; `None` for anything else.
+    pub fn usize(v: &Value, k: &str) -> Option<usize> {
+        let x = v.get(k)?;
+        x.as_u64()
+            .or_else(|| x.as_f64().filter(|f| f.is_finite() && *f >= 0.0 && *f <= u64::MAX as f64).map(|f| f as u64))
+            .and_then(|n| usize::try_from(n).ok())
+    }
+    pub fn bool(v: &Value, k: &str) -> Option<bool> {
+        v.get(k).and_then(Value::as_bool)
+    }
+}
+
+#[cfg(test)]
+mod tests;
+#[cfg(test)]
+mod tests_behavior;

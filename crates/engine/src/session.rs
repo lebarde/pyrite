@@ -1,0 +1,236 @@
+//! The editing session: document, selection, undo/redo, file, status. One per window/document.
+
+use std::path::PathBuf;
+use std::sync::{Arc, OnceLock};
+
+use pyrite_model::{Document, Pos};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+use crate::io::FileAccess;
+use crate::{CmdError, CmdResult, Registry};
+
+/// Undo steps kept; older ones are dropped.
+pub const UNDO_MAX: usize = 500;
+/// Commands may run commands (Repeat, macros); this bounds the nesting.
+const MAX_DEPTH: u8 = 4;
+
+/// A selection: where it started (anchor) and where the caret is (focus).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Selection {
+    pub anchor: Pos,
+    pub focus: Pos,
+}
+
+impl Selection {
+    pub fn caret(p: Pos) -> Self {
+        Selection { anchor: p, focus: p }
+    }
+    pub fn is_collapsed(&self) -> bool {
+        self.anchor == self.focus
+    }
+    /// (start, end) in document order.
+    pub fn ordered(&self) -> (Pos, Pos) {
+        if self.anchor <= self.focus { (self.anchor, self.focus) } else { (self.focus, self.anchor) }
+    }
+}
+
+/// One undo step: the state *before* a command. Shared, so cloning the stacks is cheap.
+#[derive(Debug)]
+pub(crate) struct Snapshot {
+    pub label: &'static str,
+    pub doc: Document,
+    pub sel: Selection,
+}
+
+/// Everything a failed command must put back.
+struct Rollback {
+    doc: Document,
+    sel: Selection,
+    history: Vec<Arc<Snapshot>>,
+    redo: Vec<Arc<Snapshot>>,
+    typing_open: bool,
+    dirty: bool,
+}
+
+pub struct Session {
+    pub doc: Document,
+    pub sel: Selection,
+    /// The file the document was opened from or last saved to.
+    pub path: Option<PathBuf>,
+    pub dirty: bool,
+    /// The last message for the status bar (errors included).
+    pub status: String,
+    /// Who edits: recorded on changes; agents should set their own name.
+    pub author: String,
+    /// What files commands may read and write (agents are confined).
+    pub access: FileAccess,
+    pub(crate) history: Vec<Arc<Snapshot>>,
+    pub(crate) redo: Vec<Arc<Snapshot>>,
+    pub(crate) typing_open: bool,
+    pub(crate) last_command: Option<(String, Value)>,
+    pub(crate) recording: Option<Vec<(String, Value)>>,
+    depth: u8,
+    registry: Arc<Registry>,
+}
+
+fn default_registry() -> Arc<Registry> {
+    static REG: OnceLock<Arc<Registry>> = OnceLock::new();
+    Arc::clone(REG.get_or_init(|| Arc::new(crate::cmd::registry())))
+}
+
+impl Session {
+    pub fn new(doc: Document) -> Self {
+        Self::with_registry(doc, default_registry())
+    }
+
+    /// A session with its own registry (tests, plugins).
+    pub fn with_registry(doc: Document, registry: Arc<Registry>) -> Self {
+        Session {
+            doc,
+            sel: Selection::default(),
+            path: None,
+            dirty: false,
+            status: String::new(),
+            author: "Pyrite User".into(),
+            access: FileAccess::Unrestricted,
+            history: Vec::new(),
+            redo: Vec::new(),
+            typing_open: false,
+            last_command: None,
+            recording: None,
+            depth: 0,
+            registry,
+        }
+    }
+
+    pub fn registry(&self) -> &Registry {
+        &self.registry
+    }
+
+    pub fn can_undo(&self) -> bool {
+        !self.history.is_empty()
+    }
+    pub fn can_redo(&self) -> bool {
+        !self.redo.is_empty()
+    }
+    /// Labels of the undo steps, most recent first (the Undo list).
+    pub fn undo_labels(&self) -> Vec<&'static str> {
+        self.history.iter().rev().map(|s| s.label).collect()
+    }
+
+    /// Run a command by id with JSON params: the single entry point for the UI, the CLI, the
+    /// control channel and MCP. A failed command leaves everything as it was; a panic inside a
+    /// command becomes an error and the document is restored.
+    pub fn run(&mut self, id: &str, params: &Value) -> CmdResult {
+        let reg = Arc::clone(&self.registry);
+        let Some(spec) = reg.get(id) else { return Err(CmdError::Unknown(id.chars().take(80).collect())) };
+        if let Some(why) = (spec.enabled)(self) {
+            let e = CmdError::Disabled(format!("{id}: {why}"));
+            self.status = e.to_string();
+            return Err(e);
+        }
+        if self.depth >= MAX_DEPTH {
+            return Err(CmdError::Failed(format!("{id}: commands nested too deep")));
+        }
+        let rollback = spec.mutates.then(|| Rollback {
+            doc: self.doc.clone(),
+            sel: self.sel,
+            history: self.history.clone(),
+            redo: self.redo.clone(),
+            typing_open: self.typing_open,
+            dirty: self.dirty,
+        });
+        // One undo step per top-level command; consecutive typing joins one step.
+        let joins_typing = id == "text.insert" && self.typing_open;
+        let checkpoint = spec.mutates && spec.history && self.depth == 0 && !joins_typing;
+        if checkpoint {
+            self.history.push(Arc::new(Snapshot { label: spec.label, doc: self.doc.clone(), sel: self.sel }));
+        }
+        let run = spec.run;
+        self.depth += 1;
+        let caught = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(self, params)));
+        self.depth = self.depth.saturating_sub(1);
+        let result = caught.unwrap_or_else(|payload| {
+            let msg = payload
+                .downcast_ref::<&str>()
+                .map(|s| s.to_string())
+                .or_else(|| payload.downcast_ref::<String>().cloned())
+                .unwrap_or_default();
+            // Never echo document text in full: the message may quote it.
+            let msg: String = msg.chars().take(200).collect();
+            Err(CmdError::Failed(format!("{id}: internal error ({msg}); nothing was changed")))
+        });
+        match &result {
+            Ok(_) => {
+                if spec.mutates {
+                    self.doc.ensure_nonempty();
+                    let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.doc));
+                    if changed {
+                        self.dirty = true;
+                        if checkpoint {
+                            self.redo.clear();
+                        }
+                    } else if checkpoint {
+                        // Nothing changed: no empty undo step.
+                        self.history.pop();
+                    }
+                    if self.history.len() > UNDO_MAX {
+                        let extra = self.history.len() - UNDO_MAX;
+                        self.history.drain(..extra);
+                    }
+                    if self.depth == 0 && !matches!(id, "edit.undo" | "edit.redo" | "edit.repeat") {
+                        self.last_command = Some((id.to_string(), params.clone()));
+                    }
+                }
+                self.typing_open = if id == "text.insert" {
+                    true
+                } else if spec.mutates || id.starts_with("caret.") || id.starts_with("select.") {
+                    false
+                } else {
+                    self.typing_open
+                };
+                let recordable = spec.mutates || id.starts_with("caret.") || id.starts_with("select.");
+                if self.depth == 0
+                    && recordable
+                    && !id.starts_with("tools.")
+                    && let Some(steps) = self.recording.as_mut()
+                {
+                    steps.push((id.to_string(), params.clone()));
+                }
+                self.clamp_selection();
+            }
+            Err(e) => {
+                if let Some(r) = rollback {
+                    self.doc = r.doc;
+                    self.sel = r.sel;
+                    self.history = r.history;
+                    self.redo = r.redo;
+                    self.typing_open = r.typing_open;
+                    self.dirty = r.dirty;
+                } else if checkpoint {
+                    self.history.pop();
+                }
+                self.status = e.to_string();
+            }
+        }
+        result
+    }
+
+    /// Keep the selection on valid positions after any change.
+    pub fn clamp_selection(&mut self) {
+        self.sel = Selection { anchor: self.doc.clamp(self.sel.anchor), focus: self.doc.clamp(self.sel.focus) };
+    }
+
+    pub fn selected_text(&self) -> String {
+        let (a, b) = self.sel.ordered();
+        self.doc.text_range(a, b).unwrap_or_default()
+    }
+}
+
+/// Same content without comparing text: every block is the same shared allocation.
+fn same_document(a: &Document, b: &Document) -> bool {
+    a.title == b.title
+        && a.blocks.len() == b.blocks.len()
+        && a.blocks.iter().zip(&b.blocks).all(|(x, y)| Arc::ptr_eq(x, y))
+}

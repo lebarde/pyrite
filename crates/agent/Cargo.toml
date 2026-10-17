@@ -1,0 +1,14 @@
+[package]
+name = "pyrite-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L5: control channel and MCP server"
+
+[dependencies]
+pyrite-engine = { workspace = true }
+serde_json = { workspace = true }
+getrandom = { workspace = true }
+
+[lints]
+workspace = true

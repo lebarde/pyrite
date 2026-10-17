@@ -1,6 +1,6 @@
-//! File commands. They never touch the file system themselves: `crate::io` does, under the
-//! session's `FileAccess`. Programmatic calls never open a dialog: the UI asks for a path and
-//! then runs the same command with it.
+//! File and Vault commands. They never touch the file system themselves: `crate::io` does,
+//! under the session's `FileAccess`. Programmatic calls never open a dialog: the UI asks for
+//! a path and then runs the same command with it.
 
 use std::path::PathBuf;
 
@@ -15,18 +15,45 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("file.open", "Open", "File", open)
             .key("Mod+O")
             .params(r#"{"path": string}"#)
-            .example(r#"{"path": "example.pyrite"}"#),
+            .example(r#"{"path": "example.md"}"#),
         CommandSpec::new("file.save", "Save", "File", save)
             .key("Mod+S")
             .params(r#"{"path"?: string (default: the document's file)}"#)
-            .example(r#"{"path": "example.pyrite"}"#)
+            .example(r#"{"path": "example.md"}"#)
             .pure(),
         CommandSpec::new("file.saveAs", "Save As", "File", save)
             .key("Mod+Shift+S")
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "example.txt"}"#)
             .pure(),
+        CommandSpec::new("file.rename", "Rename File", "File › Operations", rename)
+            .key("F2")
+            .params(r#"{"to": string, "from"?: string}"#)
+            .example(r#"{"from": "old.md", "to": "renamed.md"}"#),
+        CommandSpec::new("file.delete", "Delete File", "File › Operations", delete)
+            .params(r#"{"path"?: string}"#)
+            .example(r#"{"path": "old.md"}"#),
+        CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open)
+            .params(r#"{"path": string}"#)
+            .example(r#"{"path": "my-vault"}"#),
+        CommandSpec::new("vault.newFolder", "New Folder", "File › Vault", vault_new_folder)
+            .params(r#"{"path": string}"#)
+            .example(r#"{"path": "subfolder"}"#),
+        CommandSpec::new("vault.moveFile", "Move File", "File › Vault", vault_move_file)
+            .params(r#"{"from": string, "to": string}"#)
+            .example(r#"{"from": "note.md", "to": "archive/note.md"}"#),
     ]
+}
+
+fn resolve_path(s: &Session, p: &str) -> PathBuf {
+    let pb = PathBuf::from(p);
+    if pb.is_absolute() {
+        pb
+    } else if let Some(root) = &s.vault_root {
+        root.join(pb)
+    } else {
+        pb
+    }
 }
 
 fn new(s: &mut Session, _: &Value) -> CmdResult {
@@ -37,17 +64,18 @@ fn new(s: &mut Session, _: &Value) -> CmdResult {
 }
 
 fn open(s: &mut Session, v: &Value) -> CmdResult {
-    let path = PathBuf::from(p::req_str(v, "path")?);
+    let raw = p::req_str(v, "path")?;
+    let path = resolve_path(s, raw);
     let (doc, resolved) = io::open_path(&s.access, &path)?;
     s.doc = doc;
     s.sel = Selection::default();
     s.path = Some(resolved);
-    Ok(json!({"blocks": s.doc.blocks.len()}))
+    Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title}))
 }
 
 fn save(s: &mut Session, v: &Value) -> CmdResult {
     let path = match p::str(v, "path") {
-        Some(p) => PathBuf::from(p),
+        Some(p) => resolve_path(s, p),
         None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required for a new document".into()))?,
     };
     let (format, resolved) = io::save_path(&s.access, &path, &s.doc)?;
@@ -57,4 +85,67 @@ fn save(s: &mut Session, v: &Value) -> CmdResult {
         s.dirty = false;
     }
     Ok(json!({"path": resolved, "lossy": format.is_lossy()}))
+}
+
+fn rename(s: &mut Session, v: &Value) -> CmdResult {
+    let to_raw = p::req_str(v, "to")?;
+    let to = resolve_path(s, to_raw);
+    let from = match p::str(v, "from") {
+        Some(f) => resolve_path(s, f),
+        None => s.path.clone().ok_or_else(|| CmdError::Params("`from` is required when no document is open".into()))?,
+    };
+
+    let new_path = io::rename_file(&s.access, &from, &to)?;
+    if s.path.as_ref() == Some(&from) {
+        s.path = Some(new_path.clone());
+        if let Some(file_name) = new_path.file_name().and_then(|n| n.to_str()) {
+            s.doc.title = file_name.strip_suffix(".md").unwrap_or(file_name).to_string();
+        }
+    }
+    Ok(json!({"from": from, "to": new_path}))
+}
+
+fn delete(s: &mut Session, v: &Value) -> CmdResult {
+    let target = match p::str(v, "path") {
+        Some(p) => resolve_path(s, p),
+        None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?,
+    };
+
+    io::delete_file(&s.access, &target)?;
+    if s.path.as_ref() == Some(&target) {
+        s.path = None;
+        s.doc = Document::new();
+        s.sel = Selection::default();
+        s.dirty = false;
+    }
+    Ok(json!({"deleted": target}))
+}
+
+fn vault_open(s: &mut Session, v: &Value) -> CmdResult {
+    let raw = p::req_str(v, "path")?;
+    let path = PathBuf::from(raw);
+    let tree = io::scan_vault(&s.access, &path)?;
+    let resolved = s.access.check_read(&path)?;
+    s.vault_root = Some(resolved.clone());
+    Ok(json!({"vault": resolved, "tree": tree}))
+}
+
+fn vault_new_folder(s: &mut Session, v: &Value) -> CmdResult {
+    let raw = p::req_str(v, "path")?;
+    let path = resolve_path(s, raw);
+    let created = io::create_folder(&s.access, &path)?;
+    Ok(json!({"folder": created}))
+}
+
+fn vault_move_file(s: &mut Session, v: &Value) -> CmdResult {
+    let from_raw = p::req_str(v, "from")?;
+    let to_raw = p::req_str(v, "to")?;
+    let from = resolve_path(s, from_raw);
+    let to = resolve_path(s, to_raw);
+
+    let moved = io::rename_file(&s.access, &from, &to)?;
+    if s.path.as_ref() == Some(&from) {
+        s.path = Some(moved.clone());
+    }
+    Ok(json!({"from": from, "to": moved}))
 }

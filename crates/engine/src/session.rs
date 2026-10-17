@@ -58,6 +58,8 @@ pub struct Session {
     pub sel: Selection,
     /// The file the document was opened from or last saved to.
     pub path: Option<PathBuf>,
+    /// The root folder of the active vault.
+    pub vault_root: Option<PathBuf>,
     pub dirty: bool,
     /// The last message for the status bar (errors included).
     pub status: String,
@@ -90,6 +92,7 @@ impl Session {
             doc,
             sel: Selection::default(),
             path: None,
+            vault_root: None,
             dirty: false,
             status: String::new(),
             author: "Pyrite User".into(),

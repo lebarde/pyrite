@@ -14,7 +14,7 @@ agent control. This page is the summary; the assessment is
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 16.2% (11 / 68) | measured (`cargo xtask parity`) |
+| Catalog coverage | 23.5% (16 / 68) | measured (`cargo xtask parity`) |
 | Feature depth (weighted) | ~9.5% | estimated ([method](docs/target-app-parity.md#method)) |
 | Ready for real work | ~5% (essentials) | estimated |
 | Commands / tests / code | `cargo xtask stats` | measured |
@@ -39,6 +39,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-17 | M1.3: Vault and note management commands (`file.rename`, `file.delete`, `vault.open`, `vault.newFolder`, `vault.moveFile`), parity raised to 23.5% |
 | 2026-10-17 | M1.2: Markdown formats support in `crates/formats`, safe vault scanning and atomic I/O in `crates/engine/src/io.rs` |
 | 2026-10-17 | M1.1: Obsidian domain model in `crates/model` (VaultPath, WikiLink, NoteMeta, VaultItem, BlockKind expanded, proptests) |
 | 2026-10-17 | Skeleton from the Forge templates: layered workspace, command registry with undo and rollback, catalog, CLI, control channel, MCP, xtask gates |

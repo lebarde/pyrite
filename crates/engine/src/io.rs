@@ -2,6 +2,15 @@
 //! command modules from doing it on their own). Paths are checked against the session's
 //! [`FileAccess`]; saves are atomic (temporary sibling, sync, rename): a failed save never
 //! damages the previous file.
+#![deny(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::unimplemented,
+    clippy::todo,
+    clippy::unreachable,
+    clippy::indexing_slicing
+)]
 
 use std::fs::{self, OpenOptions};
 use std::io::Write;
@@ -9,7 +18,7 @@ use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use pyrite_formats::{Format, MAX_INPUT_BYTES};
-use pyrite_model::Document;
+use pyrite_model::{Document, MAX_FOLDER_DEPTH, VaultItem, VaultPath};
 
 use crate::CmdError;
 
@@ -91,7 +100,12 @@ pub fn open_path(access: &FileAccess, p: &Path) -> Result<(Document, PathBuf), C
         return Err(CmdError::Failed(format!("{}: larger than {MAX_INPUT_BYTES} bytes", p.display())));
     }
     let bytes = fs::read(&path).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?;
-    Ok((pyrite_formats::read(format, &bytes)?, path))
+    let mut doc = pyrite_formats::read(format, &bytes)?;
+    let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+    if format == Format::Markdown && doc.title.is_empty() {
+        doc.title = file_name.strip_suffix(".md").unwrap_or(file_name).to_string();
+    }
+    Ok((doc, path))
 }
 
 pub fn save_path(access: &FileAccess, p: &Path, doc: &Document) -> Result<(Format, PathBuf), CmdError> {
@@ -100,6 +114,83 @@ pub fn save_path(access: &FileAccess, p: &Path, doc: &Document) -> Result<(Forma
     let bytes = pyrite_formats::write(format, doc)?;
     atomic_write(&path, &bytes).map_err(|e| CmdError::Failed(format!("couldn't save {}: {e}", p.display())))?;
     Ok((format, path))
+}
+
+/// Delete a file safely, checking permissions first.
+pub fn delete_file(access: &FileAccess, p: &Path) -> Result<(), CmdError> {
+    let path = access.check_write(p)?;
+    fs::remove_file(&path).map_err(|e| CmdError::Failed(format!("couldn't delete {}: {e}", p.display())))
+}
+
+/// Create a directory inside the vault.
+pub fn create_folder(access: &FileAccess, p: &Path) -> Result<PathBuf, CmdError> {
+    let path = access.check_write(p)?;
+    fs::create_dir_all(&path).map_err(|e| CmdError::Failed(format!("couldn't create folder {}: {e}", p.display())))?;
+    Ok(path)
+}
+
+/// Rename / move a file within the permitted areas.
+pub fn rename_file(access: &FileAccess, from: &Path, to: &Path) -> Result<PathBuf, CmdError> {
+    let from_canon = access.check_write(from)?;
+    let to_path = access.check_write(to)?;
+    fs::rename(&from_canon, &to_path)
+        .map_err(|e| CmdError::Failed(format!("couldn't rename {} to {}: {e}", from.display(), to.display())))?;
+    Ok(to_path)
+}
+
+/// Scan a directory and return a hierarchical [`VaultItem`] tree.
+pub fn scan_vault(access: &FileAccess, root: &Path) -> Result<VaultItem, CmdError> {
+    let canon_root = access.check_read(root)?;
+    scan_dir_rec(&canon_root, &canon_root, 0)
+}
+
+fn scan_dir_rec(base: &Path, current: &Path, depth: usize) -> Result<VaultItem, CmdError> {
+    if depth > MAX_FOLDER_DEPTH {
+        return Err(CmdError::Failed(format!("vault folder nesting exceeds max depth of {MAX_FOLDER_DEPTH}")));
+    }
+
+    let rel_str = current.strip_prefix(base).unwrap_or(current).to_string_lossy().replace('\\', "/");
+    let name = current.file_name().and_then(|n| n.to_str()).unwrap_or("vault").to_string();
+    let folder_path = if rel_str.is_empty() {
+        VaultPath::new("vault").unwrap_or_default()
+    } else {
+        VaultPath::new(&rel_str).unwrap_or_default()
+    };
+
+    let entries = fs::read_dir(current).map_err(|e| CmdError::Failed(format!("{}: {e}", current.display())))?;
+    let mut children = Vec::new();
+
+    for entry in entries {
+        let entry = entry.map_err(|e| CmdError::Failed(format!("{}: {e}", current.display())))?;
+        let path = entry.path();
+        let file_name = entry.file_name().to_string_lossy().to_string();
+
+        // Skip hidden files/directories (e.g. .git, .obsidian, .pyrite)
+        if file_name.starts_with('.') {
+            continue;
+        }
+
+        let file_type = entry.file_type().map_err(|e| CmdError::Failed(format!("{}: {e}", path.display())))?;
+        let entry_rel = path.strip_prefix(base).unwrap_or(&path).to_string_lossy().replace('\\', "/");
+
+        if file_type.is_dir() {
+            children.push(scan_dir_rec(base, &path, depth + 1)?);
+        } else if file_type.is_file() {
+            let size = entry.metadata().map(|m| m.len() as usize).unwrap_or(0);
+            if let Ok(vp) = VaultPath::new(&entry_rel) {
+                children.push(VaultItem::Note { path: vp, name: file_name, size_bytes: size });
+            }
+        }
+    }
+
+    // Sort folders first, then alphabetical
+    children.sort_by(|a, b| match (a, b) {
+        (VaultItem::Folder { .. }, VaultItem::Note { .. }) => std::cmp::Ordering::Less,
+        (VaultItem::Note { .. }, VaultItem::Folder { .. }) => std::cmp::Ordering::Greater,
+        _ => a.name().cmp(b.name()),
+    });
+
+    Ok(VaultItem::Folder { path: folder_path, name, children })
 }
 
 /// Write to an exclusively created sibling, sync it, then rename over the destination.
@@ -155,6 +246,51 @@ mod tests {
         assert_eq!(back, doc);
         let names: Vec<_> = fs::read_dir(&root).unwrap().flatten().map(|e| e.file_name()).collect();
         assert_eq!(names.len(), 1, "{names:?}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn markdown_save_and_open() {
+        let root = temp_dir("md-save");
+        let doc = Document::from_text("# My Note\nParagraph text").unwrap();
+        let file = root.join("note.md");
+        save_path(&FileAccess::Unrestricted, &file, &doc).unwrap();
+        let (back, _) = open_path(&FileAccess::Unrestricted, &file).unwrap();
+        assert_eq!(back.title, "note");
+        assert_eq!(back.blocks.len(), 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn vault_scanning_and_file_ops() {
+        let root = temp_dir("scan");
+        let sub = root.join("subfolder");
+        fs::create_dir_all(&sub).unwrap();
+        fs::write(root.join("root-note.md"), "# Root").unwrap();
+        fs::write(sub.join("nested-note.md"), "# Nested").unwrap();
+        fs::write(root.join(".hidden.md"), "secret").unwrap();
+
+        let access = FileAccess::Unrestricted;
+        let tree = scan_vault(&access, &root).unwrap();
+        if let VaultItem::Folder { children, .. } = tree {
+            assert_eq!(children.len(), 2); // subfolder and root-note.md, .hidden.md ignored
+            assert_eq!(children[0].name(), "subfolder");
+            assert_eq!(children[1].name(), "root-note.md");
+        } else {
+            panic!("expected folder");
+        }
+
+        // Rename test
+        let from = root.join("root-note.md");
+        let to = root.join("renamed-note.md");
+        rename_file(&access, &from, &to).unwrap();
+        assert!(!from.exists());
+        assert!(to.exists());
+
+        // Delete test
+        delete_file(&access, &to).unwrap();
+        assert!(!to.exists());
+
         let _ = fs::remove_dir_all(&root);
     }
 }

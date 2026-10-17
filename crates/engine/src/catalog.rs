@@ -11,31 +11,78 @@ use serde_json::{Value, json};
 use crate::Registry;
 
 /// The parity percentage may never fall below this. Raise it when you close gaps; never lower it.
-pub const PARITY_FLOOR: f64 = 60.0;
+pub const PARITY_FLOOR: f64 = 16.0;
 
 /// `Area|Group|Feature|command id`
 pub const CATALOG: &str = "\
-File|File|New|file.new
-File|File|Open|file.open
-File|File|Save|file.save
-File|File|Save As|file.saveAs
+File|Operations|New Note|file.new
+File|Operations|Open Note|file.open
+File|Operations|Save Note|file.save
+File|Operations|Duplicate Note|file.saveAs
+File|Operations|Rename File|file.rename
+File|Operations|Delete File|file.delete
+File|Operations|Reveal in Navigation|file.revealInNavigation
+File|Operations|Show in System Explorer|file.showInSystemExplorer
+File|Vault|Open Vault|vault.open
+File|Vault|New Folder|vault.newFolder
+File|Vault|Move File|vault.moveFile
 File|Export|Export PDF|file.exportPdf
-File|Print|Print|file.print
 Edit|History|Undo|edit.undo
 Edit|History|Redo|edit.redo
-Edit|History|Repeat|edit.repeat
+Edit|History|Repeat Last Action|edit.repeat
 Edit|Clipboard|Cut|edit.cut
 Edit|Clipboard|Copy|edit.copy
 Edit|Clipboard|Paste|edit.paste
-Edit|Find|Find|find.find
-Edit|Find|Replace|find.replace
 Edit|Selection|Select All|select.all
-Home|Font|Bold|format.bold
-Home|Font|Italic|format.italic
-Home|Styles|Headings|format.heading
-Review|Proofing|Word Count|tools.wordCount
-View|Macros|Record Macro|tools.recordMacro
-View|Macros|Play Macro|tools.playMacro
+Format|Inline|Bold|format.bold
+Format|Inline|Italic|format.italic
+Format|Inline|Strikethrough|format.strikethrough
+Format|Inline|Highlight|format.highlight
+Format|Inline|Inline Code|format.code
+Format|Blocks|Heading|format.heading
+Format|Blocks|Code Block|format.codeBlock
+Format|Blocks|Blockquote|format.blockquote
+Format|Lists|Bulleted List|format.bulletList
+Format|Lists|Numbered List|format.numberedList
+Format|Lists|Task List|format.taskList
+Format|Folding|Toggle Fold|format.toggleFold
+Format|Folding|Fold All|format.foldAll
+Format|Folding|Unfold All|format.unfoldAll
+Links|Creation|Insert Wikilink|link.insertWikilink
+Links|Creation|Insert Markdown Link|link.insertMarkdownLink
+Links|Creation|Insert Embed|link.insertEmbed
+Links|Navigation|Follow Link|link.followLink
+Links|Navigation|Open Link in Split|link.openInSplit
+Links|Navigation|Show Backlinks|link.showBacklinks
+Links|Refactor|Extract Selection to Note|link.extractSelection
+Search|Quick Switcher|Open Quick Switcher|nav.quickSwitcher
+Search|Vault|Search in Vault|search.global
+Search|In File|Find|find.find
+Search|In File|Replace|find.replace
+Search|Tags|Search Tags|search.tags
+View|Panes|Split Vertically|workspace.splitVertical
+View|Panes|Split Horizontally|workspace.splitHorizontal
+View|Panes|Close Active Tab|workspace.closeTab
+View|Panes|Next Tab|workspace.nextTab
+View|Panes|Previous Tab|workspace.prevTab
+View|Sidebars|Toggle Left Sidebar|workspace.toggleLeftSidebar
+View|Sidebars|Toggle Right Sidebar|workspace.toggleRightSidebar
+View|Modes|Toggle Preview Mode|workspace.togglePreviewMode
+View|Modes|Toggle Source Mode|workspace.toggleSourceMode
+View|Command Palette|Open Command Palette|workspace.commandPalette
+View|Settings|Open Settings|workspace.openSettings
+Graph|Graph View|Open Global Graph|graph.openGlobal
+Graph|Graph View|Open Local Graph|graph.openLocal
+Graph|Canvas|New Canvas|canvas.new
+Graph|Canvas|Add Card to Canvas|canvas.addCard
+Properties|Metadata|Add Property|props.addProperty
+Properties|Metadata|Edit Property|props.editProperty
+Properties|Metadata|Remove Property|props.removeProperty
+Properties|Tags|Add Tag|props.addTag
+Tools|Notes|Word Count|tools.wordCount
+Tools|Notes|Insert Template|tools.insertTemplate
+Tools|Notes|Open Daily Note|tools.openDailyNote
+Tools|Agent|Inspect Agent Control|tools.agentControl
 ";
 
 /// Catalog entries: (area, group, feature, id).

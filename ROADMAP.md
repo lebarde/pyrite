@@ -39,6 +39,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-17 | M1.1: Obsidian domain model in `crates/model` (VaultPath, WikiLink, NoteMeta, VaultItem, BlockKind expanded, proptests) |
 | 2026-10-17 | Skeleton from the Forge templates: layered workspace, command registry with undo and rollback, catalog, CLI, control channel, MCP, xtask gates |
 
 ## Revision history

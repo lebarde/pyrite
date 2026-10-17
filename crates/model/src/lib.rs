@@ -1,9 +1,15 @@
-//! L1: the document model and its edit primitives.
+//! L1: the document and vault model and its edit primitives.
 //!
 //! A [`Document`] is a list of blocks; each block is shared through an [`Arc`], so cloning the
 //! whole document (one undo snapshot) copies pointers, and an edit copies only the block it
 //! changes (`Arc::make_mut`). Every primitive checks its positions and returns a [`ModelError`]
 //! instead of panicking: positions come from users, files and agents, and are hostile.
+//!
+//! Domain types for Obsidian parity:
+//! - [`VaultPath`]: a normalized, safe relative path within the vault.
+//! - [`WikiLink`]: a bidirection link `[[target#heading|alias]]`.
+//! - [`NoteMeta`]: metadata (path, title, tags, frontmatter, links).
+//! - [`VaultItem`]: hierarchical folder/note tree representation.
 #![deny(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -14,6 +20,7 @@
     clippy::indexing_slicing
 )]
 
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
@@ -22,6 +29,10 @@ use serde::{Deserialize, Serialize};
 pub const MAX_DOC_BYTES: usize = 64 * 1024 * 1024;
 /// Hard cap on the number of blocks.
 pub const MAX_BLOCKS: usize = 1_000_000;
+/// Max length of a vault relative path.
+pub const MAX_PATH_BYTES: usize = 1024;
+/// Max nesting depth of folders in a vault.
+pub const MAX_FOLDER_DEPTH: usize = 32;
 
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]
 pub enum ModelError {
@@ -35,6 +46,8 @@ pub enum ModelError {
     TooLarge(usize),
     #[error("invalid document: {0}")]
     Invalid(String),
+    #[error("invalid vault path `{0}`: {1}")]
+    InvalidPath(String, String),
 }
 
 pub type Result<T> = std::result::Result<T, ModelError>;
@@ -52,6 +65,7 @@ impl Pos {
     }
 }
 
+/// The semantic kind of a block in Markdown.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum BlockKind {
@@ -59,7 +73,18 @@ pub enum BlockKind {
     Normal,
     Heading1,
     Heading2,
+    Heading3,
+    Heading4,
+    Heading5,
+    Heading6,
     Quote,
+    CodeBlock,
+    ListBullet,
+    ListNumbered,
+    ListTask {
+        #[serde(default)]
+        checked: bool,
+    },
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -69,18 +94,197 @@ pub struct Block {
     pub kind: BlockKind,
     #[serde(default)]
     pub bold: bool,
+    #[serde(default)]
+    pub italic: bool,
 }
 
 impl Block {
     pub fn new(text: impl Into<String>) -> Self {
         Block { text: text.into(), ..Block::default() }
     }
+
+    pub fn with_kind(text: impl Into<String>, kind: BlockKind) -> Self {
+        Block { text: text.into(), kind, ..Block::default() }
+    }
 }
 
+/// A bidirection wikilink reference: `[[Target#Heading|Alias]]`.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct WikiLink {
+    /// Note title or relative path target (without `.md` extension).
+    pub target: String,
+    /// Optional heading anchor inside the target note.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub heading: Option<String>,
+    /// Optional custom display alias.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub alias: Option<String>,
+}
+
+impl WikiLink {
+    pub fn new(target: impl Into<String>) -> Self {
+        WikiLink { target: target.into(), heading: None, alias: None }
+    }
+
+    pub fn with_alias(target: impl Into<String>, alias: impl Into<String>) -> Self {
+        WikiLink { target: target.into(), heading: None, alias: Some(alias.into()) }
+    }
+
+    pub fn with_heading(target: impl Into<String>, heading: impl Into<String>) -> Self {
+        WikiLink { target: target.into(), heading: Some(heading.into()), alias: None }
+    }
+
+    /// The text to display for this link (alias if present, target otherwise).
+    pub fn display_text(&self) -> &str {
+        if let Some(alias) = &self.alias { alias.as_str() } else { self.target.as_str() }
+    }
+}
+
+/// A normalized, safe relative path inside a Vault.
+///
+/// Guaranteed invariants:
+/// - UTF-8, `/` separated, never empty, never starts or ends with `/`.
+/// - Never contains `..` or `.` components.
+/// - Never contains backslashes or null bytes.
+/// - Length capped by `MAX_PATH_BYTES` and nesting capped by `MAX_FOLDER_DEPTH`.
+#[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub struct VaultPath(String);
+
+impl VaultPath {
+    pub fn new(raw: &str) -> Result<Self> {
+        let clean = normalize_vault_path(raw)?;
+        Ok(VaultPath(clean))
+    }
+
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
+    /// Note title / base name without folder and without `.md` extension.
+    pub fn note_name(&self) -> &str {
+        let file = self.0.rsplit('/').next().unwrap_or(&self.0);
+        file.strip_suffix(".md").unwrap_or(file)
+    }
+
+    /// Whether this file ends with `.md`.
+    pub fn is_markdown(&self) -> bool {
+        self.0.ends_with(".md")
+    }
+
+    /// Parent folder path, or `None` if this path is at the vault root.
+    pub fn parent(&self) -> Option<VaultPath> {
+        let idx = self.0.rfind('/')?;
+        let p = self.0.get(..idx)?;
+        Some(VaultPath(p.to_string()))
+    }
+}
+
+impl std::fmt::Display for VaultPath {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+fn normalize_vault_path(raw: &str) -> Result<String> {
+    if raw.is_empty() {
+        return Err(ModelError::InvalidPath(raw.into(), "path cannot be empty".into()));
+    }
+    if raw.len() > MAX_PATH_BYTES {
+        return Err(ModelError::InvalidPath(raw.into(), format!("exceeds {MAX_PATH_BYTES} bytes")));
+    }
+    if raw.contains('\0') {
+        return Err(ModelError::InvalidPath(raw.into(), "contains null bytes".into()));
+    }
+    if raw.contains('\\') {
+        return Err(ModelError::InvalidPath(raw.into(), "use '/' as path separator".into()));
+    }
+
+    let trimmed = raw.trim_matches('/');
+    if trimmed.is_empty() {
+        return Err(ModelError::InvalidPath(raw.into(), "path cannot be root only".into()));
+    }
+
+    let mut parts = Vec::new();
+    for seg in trimmed.split('/') {
+        if seg.is_empty() || seg == "." {
+            continue;
+        }
+        if seg == ".." {
+            return Err(ModelError::InvalidPath(raw.into(), "parent dir '..' is forbidden".into()));
+        }
+        if seg.contains(':') {
+            return Err(ModelError::InvalidPath(raw.into(), "drive prefix or ':' is forbidden".into()));
+        }
+        parts.push(seg);
+        if parts.len() > MAX_FOLDER_DEPTH {
+            return Err(ModelError::InvalidPath(raw.into(), format!("exceeds max depth of {MAX_FOLDER_DEPTH}")));
+        }
+    }
+
+    if parts.is_empty() {
+        return Err(ModelError::InvalidPath(raw.into(), "path is empty".into()));
+    }
+
+    Ok(parts.join("/"))
+}
+
+/// Metadata attached to a note in the vault.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NoteMeta {
+    pub path: VaultPath,
+    pub title: String,
+    #[serde(default)]
+    pub tags: Vec<String>,
+    #[serde(default)]
+    pub links: Vec<WikiLink>,
+    #[serde(default)]
+    pub frontmatter: BTreeMap<String, String>,
+}
+
+/// An entry in the vault's hierarchical file tree.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "camelCase")]
+pub enum VaultItem {
+    Folder {
+        path: VaultPath,
+        name: String,
+        children: Vec<VaultItem>,
+    },
+    Note {
+        path: VaultPath,
+        name: String,
+        #[serde(default)]
+        size_bytes: usize,
+    },
+}
+
+impl VaultItem {
+    pub fn path(&self) -> &VaultPath {
+        match self {
+            VaultItem::Folder { path, .. } | VaultItem::Note { path, .. } => path,
+        }
+    }
+
+    pub fn name(&self) -> &str {
+        match self {
+            VaultItem::Folder { name, .. } | VaultItem::Note { name, .. } => name.as_str(),
+        }
+    }
+}
+
+/// The document represents the active note in the workspace.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Document {
     #[serde(default)]
     pub title: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub path: Option<VaultPath>,
+    #[serde(default)]
+    pub frontmatter: BTreeMap<String, String>,
     pub blocks: Vec<Arc<Block>>,
 }
 
@@ -93,7 +297,12 @@ impl Default for Document {
 impl Document {
     /// One empty block: a document is never empty.
     pub fn new() -> Self {
-        Document { title: String::new(), blocks: vec![Arc::new(Block::default())] }
+        Document {
+            title: String::new(),
+            path: None,
+            frontmatter: BTreeMap::new(),
+            blocks: vec![Arc::new(Block::default())],
+        }
     }
 
     pub fn from_text(text: &str) -> Result<Self> {
@@ -142,7 +351,7 @@ impl Document {
         let Some(b) = self.block(block) else { return Pos::default() };
         let mut off = p.off.min(b.text.len());
         while off > 0 && !b.text.is_char_boundary(off) {
-            off -= 1;
+            off = off.saturating_sub(1);
         }
         Pos::new(block, off)
     }
@@ -191,7 +400,7 @@ impl Document {
         }
         let tail = b.text.split_off(p.off);
         b.text.push_str(first);
-        let template = Block { text: String::new(), kind: b.kind, bold: b.bold };
+        let template = Block { text: String::new(), kind: b.kind, bold: b.bold, italic: b.italic };
         let mut at = p.block;
         let mut end = Pos::new(p.block, 0);
         let count = rest.len();
@@ -257,7 +466,12 @@ impl Document {
         if text.len() > MAX_DOC_BYTES {
             return Err(ModelError::TooLarge(MAX_DOC_BYTES));
         }
-        let mut d = Document { title: std::mem::take(&mut self.title), blocks: vec![Arc::new(Block::default())] };
+        let mut d = Document {
+            title: std::mem::take(&mut self.title),
+            path: self.path.clone(),
+            frontmatter: std::mem::take(&mut self.frontmatter),
+            blocks: vec![Arc::new(Block::default())],
+        };
         d.insert_text(Pos::default(), text)?;
         *self = d;
         Ok(())
@@ -335,9 +549,55 @@ mod tests {
 
     #[test]
     fn json_round_trip() {
-        let d = Document::from_text("Title\nBody").unwrap();
-        let back: Document = serde_json::from_str(&serde_json::to_string(&d).unwrap()).unwrap();
+        let mut d = Document::from_text("Title\nBody").unwrap();
+        d.path = Some(VaultPath::new("notes/daily.md").unwrap());
+        d.frontmatter.insert("tag".into(), "project".into());
+        let json_str = serde_json::to_string(&d).unwrap();
+        let back: Document = serde_json::from_str(&json_str).unwrap();
         assert_eq!(d, back);
+    }
+
+    #[test]
+    fn vault_path_validations() {
+        assert!(VaultPath::new("").is_err());
+        assert!(VaultPath::new("/").is_err());
+        assert!(VaultPath::new("../secret").is_err());
+        assert!(VaultPath::new("foo/../bar").is_err());
+        assert!(VaultPath::new("foo\\bar").is_err());
+        assert!(VaultPath::new("C:foo").is_err());
+
+        let vp = VaultPath::new("folder/sub/note.md").unwrap();
+        assert_eq!(vp.as_str(), "folder/sub/note.md");
+        assert_eq!(vp.note_name(), "note");
+        assert!(vp.is_markdown());
+        assert_eq!(vp.parent().unwrap().as_str(), "folder/sub");
+
+        let root_note = VaultPath::new("Readme.md").unwrap();
+        assert_eq!(root_note.note_name(), "Readme");
+        assert_eq!(root_note.parent(), None);
+    }
+
+    #[test]
+    fn wikilink_helpers() {
+        let l1 = WikiLink::new("Daily Note");
+        assert_eq!(l1.display_text(), "Daily Note");
+
+        let l2 = WikiLink::with_alias("Daily Note", "Today");
+        assert_eq!(l2.display_text(), "Today");
+
+        let l3 = WikiLink::with_heading("Daily Note", "Tasks");
+        assert_eq!(l3.heading.as_deref(), Some("Tasks"));
+    }
+
+    #[test]
+    fn vault_item_tree() {
+        let note = VaultItem::Note {
+            path: VaultPath::new("work/meeting.md").unwrap(),
+            name: "meeting.md".into(),
+            size_bytes: 42,
+        };
+        assert_eq!(note.name(), "meeting.md");
+        assert_eq!(note.path().as_str(), "work/meeting.md");
     }
 
     #[derive(Debug, Clone)]
@@ -365,6 +625,11 @@ mod tests {
                 };
                 prop_assert!(d.validate().is_ok());
             }
+        }
+
+        #[test]
+        fn random_vault_paths_never_panic(s in "\\PC{0,100}") {
+            let _ = VaultPath::new(&s);
         }
     }
 }

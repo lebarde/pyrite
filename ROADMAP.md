@@ -39,6 +39,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-17 | M1.4: Wikilinks parsing, extraction, formatting and resolution engine in `crates/formats` |
 | 2026-10-17 | M1.3: Vault and note management commands (`file.rename`, `file.delete`, `vault.open`, `vault.newFolder`, `vault.moveFile`), parity raised to 23.5% |
 | 2026-10-17 | M1.2: Markdown formats support in `crates/formats`, safe vault scanning and atomic I/O in `crates/engine/src/io.rs` |
 | 2026-10-17 | M1.1: Obsidian domain model in `crates/model` (VaultPath, WikiLink, NoteMeta, VaultItem, BlockKind expanded, proptests) |

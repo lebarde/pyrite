@@ -12,7 +12,7 @@
 
 use std::sync::Arc;
 
-use pyrite_model::{Block, BlockKind, Document, MAX_BLOCKS, MAX_DOC_BYTES, ModelError};
+use pyrite_model::{Block, BlockKind, Document, MAX_BLOCKS, MAX_DOC_BYTES, ModelError, VaultPath, WikiLink};
 
 /// Inputs above this size are refused before parsing (JSON overhead included).
 pub const MAX_INPUT_BYTES: usize = MAX_DOC_BYTES.saturating_mul(2);
@@ -270,6 +270,107 @@ fn write_markdown(doc: &Document) -> String {
     out
 }
 
+/// Extract all `[[WikiLink]]` occurrences from a text.
+pub fn extract_wikilinks(text: &str) -> Vec<WikiLink> {
+    let mut links = Vec::new();
+    let mut rest = text;
+    while let Some(start) = rest.find("[[") {
+        let after = match rest.get(start + 2..) {
+            Some(a) => a,
+            None => break,
+        };
+        let Some(end) = after.find("]]") else {
+            break;
+        };
+        let inner = match after.get(..end) {
+            Some(i) => i.trim(),
+            None => break,
+        };
+        if !inner.is_empty()
+            && let Some(link) = parse_wikilink_inner(inner)
+        {
+            links.push(link);
+        }
+        rest = match after.get(end + 2..) {
+            Some(r) => r,
+            None => break,
+        };
+    }
+    links
+}
+
+fn parse_wikilink_inner(inner: &str) -> Option<WikiLink> {
+    let (target_and_heading, alias) = match inner.split_once('|') {
+        Some((th, a)) => (th.trim(), Some(a.trim().to_string())),
+        None => (inner.trim(), None),
+    };
+    let (target, heading) = match target_and_heading.split_once('#') {
+        Some((t, h)) => (t.trim(), Some(h.trim().to_string())),
+        None => (target_and_heading.trim(), None),
+    };
+    if target.is_empty() && heading.is_none() {
+        return None;
+    }
+    Some(WikiLink { target: target.to_string(), heading, alias })
+}
+
+/// Format a [`WikiLink`] into a Markdown link string `[[Target#Heading|Alias]]`.
+pub fn format_wikilink(link: &WikiLink) -> String {
+    let mut s = String::from("[[");
+    s.push_str(&link.target);
+    if let Some(h) = &link.heading {
+        s.push('#');
+        s.push_str(h);
+    }
+    if let Some(a) = &link.alias {
+        s.push('|');
+        s.push_str(a);
+    }
+    s.push_str("]]");
+    s
+}
+
+/// Resolve a wikilink target against a collection of known vault note paths.
+///
+/// Follows Obsidian's resolution logic:
+/// 1. Exact path match (`folder/note` -> `folder/note.md`)
+/// 2. Basename match (`note` -> `sub/note.md`)
+/// 3. If multiple match, picks the shortest path.
+pub fn resolve_wikilink<'a>(target: &str, all_notes: &'a [VaultPath]) -> Option<&'a VaultPath> {
+    let target = target.strip_suffix(".md").unwrap_or(target);
+
+    // 1. Exact match on path without .md
+    for p in all_notes {
+        let p_str = p.as_str().strip_suffix(".md").unwrap_or(p.as_str());
+        if p_str == target {
+            return Some(p);
+        }
+    }
+
+    // 2. Basename match (shortest path if multiple)
+    let mut matches: Vec<&'a VaultPath> = all_notes.iter().filter(|p| p.note_name() == target).collect();
+    matches.sort_by_key(|p| p.as_str().len());
+    matches.first().copied()
+}
+
+/// Extract all `#tags` from a text.
+pub fn extract_tags(text: &str) -> Vec<String> {
+    let mut tags = Vec::new();
+    for word in text.split_whitespace() {
+        let trimmed = word.trim_matches(|c: char| c.is_ascii_punctuation() && c != '#' && c != '/');
+        if let Some(tag_body) = trimmed.strip_prefix('#')
+            && !tag_body.is_empty()
+            && !tag_body.starts_with('#')
+            && tag_body.chars().all(|c| c.is_alphanumeric() || c == '_' || c == '-' || c == '/')
+        {
+            tags.push(tag_body.to_string());
+        }
+    }
+    tags.sort();
+    tags.dedup();
+    tags
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -310,5 +411,38 @@ mod tests {
     fn text_strips_a_bom() {
         assert_eq!(read(Format::Text, "\u{feff}hi".as_bytes()).unwrap().plain_text(), "hi");
         assert_eq!(read(Format::Markdown, "\u{feff}# Heading".as_bytes()).unwrap().blocks[0].kind, BlockKind::Heading1);
+    }
+
+    #[test]
+    fn wikilink_extraction_formatting_and_resolution() {
+        let text = "Here is a [[Simple Note]] and another [[Folder/Project#Goals|My Goals]] and #important tag.";
+        let links = extract_wikilinks(text);
+        assert_eq!(links.len(), 2);
+        assert_eq!(links[0].target, "Simple Note");
+        assert_eq!(links[0].heading, None);
+        assert_eq!(links[0].alias, None);
+
+        assert_eq!(links[1].target, "Folder/Project");
+        assert_eq!(links[1].heading.as_deref(), Some("Goals"));
+        assert_eq!(links[1].alias.as_deref(), Some("My Goals"));
+        assert_eq!(format_wikilink(&links[1]), "[[Folder/Project#Goals|My Goals]]");
+
+        let tags = extract_tags(text);
+        assert_eq!(tags, vec!["important"]);
+
+        let all_notes = vec![
+            VaultPath::new("Simple Note.md").unwrap(),
+            VaultPath::new("Folder/Project.md").unwrap(),
+            VaultPath::new("Archive/Old.md").unwrap(),
+        ];
+
+        let res1 = resolve_wikilink("Simple Note", &all_notes);
+        assert_eq!(res1.map(|p| p.as_str()), Some("Simple Note.md"));
+
+        let res2 = resolve_wikilink("Project", &all_notes);
+        assert_eq!(res2.map(|p| p.as_str()), Some("Folder/Project.md"));
+
+        let res3 = resolve_wikilink("Unknown", &all_notes);
+        assert_eq!(res3, None);
     }
 }

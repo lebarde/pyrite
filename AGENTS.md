@@ -76,6 +76,11 @@ ship a feature through a panic path, and fix a crash before building on top of i
   dispatch by id through `Session::run`. Programmatic calls never open dialogs.
 - **Vault integrity:** notes are plain files in the vault. Pyrite never corrupts or alters notes
   outside explicit user/command edits; saving is always atomic.
+- **Model invariants (`pyrite-model`):**
+  - A document is a list of independent blocks (`Vec<Block>`).
+  - `Pos { block, off }` is strictly local: `off` is a byte offset within `block` only.
+  - Modifying or re-prefixing block $A$ never shifts or changes offsets in block $B \neq A$.
+    Cumulative inter-block offset sums (`(lo..hi).sum()`) are a design error and strictly forbidden.
 - **Parity is measured:** `crates/engine/src/catalog.rs` lists Obsidian 1.8.10's features with
   command ids. `cargo xtask parity` writes `docs/parity-checklist.md`; `PARITY_FLOOR` only rises.
 - **Layering** is enforced by `cargo xtask layers`. Nothing below L6 depends on a UI toolkit.
@@ -116,10 +121,17 @@ behave predictably and match Obsidian conventions.
 1. Pick the top task of `plan/STATUS.md` (or the top unblocked gap of `docs/gaps.md`).
 2. Observe the reference behaviour if needed; write what you observed (behaviour doc row).
 3. Write the test first when the behaviour is known; then the command; then the UI binding.
-4. `cargo xtask ci`; commit with the task id.
-5. Update the docs: the gap, the parity doc, the progress log in `ROADMAP.md`, each touched
+4. **Clean diagnostics before coding:** On test failure, state exact `(expected, actual)` and the
+   invariant broken. Never patch blindly.
+5. **Two-failure rule (Stop & Reset):** If a fix or test fails twice consecutively, stop stacking
+   patches. Revert the function to its clean state (`git checkout`), re-verify the data invariants
+   in 2 lines of thought, and write the minimal correct implementation from scratch.
+6. **Workspace hygiene:** Work strictly in-tree. Never create `.bak` copies, scratch dumps in `/tmp`
+   or external workarounds. Remove temporary debug statements before CI.
+7. `cargo xtask ci`; commit with the task id.
+8. Update the docs: the gap, the parity doc, the progress log in `ROADMAP.md`, each touched
    doc's status line and revision history; regenerate `docs/parity-checklist.md`.
-6. Update `plan/STATUS.md` (done, next, blockers). Continue with the next task.
+9. Update `plan/STATUS.md` (done, next, blockers). Continue with the next task.
 
 ## Decisions that belong to the owner
 

@@ -15,6 +15,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Backspace at a paragraph start | joins it to the previous paragraph | `backspace_at_the_start_of_a_paragraph_joins_it_to_the_previous_one` |
 | Type over a selection, then Undo | the selection comes back, still selected | `typing_over_a_selection_replaces_it_and_undo_brings_it_back_selected` |
 | Left with a selection | the caret goes to the selection's start | `left_with_a_selection_collapses_to_its_start` |
+| Create note with wikilink, save and reopen | links and markdown formatting round-trip cleanly | `vault_vertical_slice_create_link_save_and_reopen` |
 
 ## Known differences
 

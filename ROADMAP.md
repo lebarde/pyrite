@@ -39,6 +39,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-17 | M1.6: End-to-end vertical slice (vault creation, note editing, wikilink insertion, atomic Markdown save, reload via CLI and behavioral tests) |
 | 2026-10-17 | M1.5: LinkGraph, backlink computation, wikilink and backlink commands (`link.insertWikilink`, `link.showBacklinks`, `link.followLink`), parity raised to 27.9% |
 | 2026-10-17 | M1.4: Wikilinks parsing, extraction, formatting and resolution engine in `crates/formats` |
 | 2026-10-17 | M1.3: Vault and note management commands (`file.rename`, `file.delete`, `vault.open`, `vault.newFolder`, `vault.moveFile`), parity raised to 23.5% |

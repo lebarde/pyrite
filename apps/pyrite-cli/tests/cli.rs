@@ -41,3 +41,26 @@ fn convert_round_trip() {
     assert!(String::from_utf8_lossy(&out.stdout).contains("\"two\""));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn cli_vault_workflow_end_to_end() {
+    let dir = std::env::temp_dir().join(format!("pyrite-cli-vault-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("daily")).unwrap();
+
+    let note_path = dir.join("daily/today.md");
+    let cmd_insert = r##"text.insert={"text":"# Today\nCheck [[tasks]] note"}"##;
+    let cmd_save = format!(r#"file.save={{"path":"{}"}}"#, note_path.display());
+
+    let run_out = cli().args(["run", "--cmd", "file.new", "--cmd", cmd_insert, "--cmd", &cmd_save]).output().unwrap();
+    assert!(run_out.status.success(), "{}", String::from_utf8_lossy(&run_out.stderr));
+    assert!(note_path.exists());
+
+    let inspect_out = cli().args(["inspect", note_path.to_str().unwrap()]).output().unwrap();
+    assert!(inspect_out.status.success());
+    let inspect_str = String::from_utf8_lossy(&inspect_out.stdout);
+    assert!(inspect_str.contains("\"today\""));
+    assert!(inspect_str.contains("heading1"));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

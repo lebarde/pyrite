@@ -61,3 +61,44 @@ fn left_with_a_selection_collapses_to_its_start() {
     s.run("caret.left", &json!({})).unwrap();
     assert_eq!(s.sel.focus, s.doc.start());
 }
+
+#[test]
+fn vault_vertical_slice_create_link_save_and_reopen() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-vault-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+
+    // 1. Open vault
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+
+    // 2. Create folder
+    s.run("vault.newFolder", &json!({"path": "notes"})).unwrap();
+
+    // 3. Create target note and save as markdown
+    s.run("file.new", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "# Target Note\nTarget content"})).unwrap();
+    s.run("file.save", &json!({"path": "notes/target.md"})).unwrap();
+
+    // 4. Create index note with wikilink
+    s.run("file.new", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "# Index Note\nSee "})).unwrap();
+    s.run("link.insertWikilink", &json!({"target": "target", "alias": "My Target"})).unwrap();
+    s.run("file.save", &json!({"path": "notes/index.md"})).unwrap();
+
+    // 5. Verify on disk content
+    let index_file = dir.join("notes/index.md");
+    let content = std::fs::read_to_string(&index_file).unwrap();
+    assert!(content.contains("# Index Note"));
+    assert!(content.contains("[[target|My Target]]"));
+
+    // 6. Re-open index note
+    s.run("file.new", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "notes/index.md"})).unwrap();
+    assert_eq!(s.doc.title, "index");
+    assert!(s.doc.plain_text().contains("[[target|My Target]]"));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

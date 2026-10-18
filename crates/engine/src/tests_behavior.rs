@@ -271,3 +271,34 @@ fn frontmatter_property_and_tag_manipulation() {
     s.run("props.removeProperty", &json!({"key": "status"})).unwrap();
     assert!(!s.doc.frontmatter.contains_key("status"));
 }
+
+#[test]
+fn search_and_replace_in_file_and_quick_switcher() {
+    let mut s = session("Alpha Beta Gamma\nAlpha Delta Epsilon");
+
+    // 1. Find in file
+    let res = s.run("find.find", &json!({"query": "Delta"})).unwrap();
+    assert_eq!(res.get("count").and_then(serde_json::Value::as_u64), Some(1));
+    assert_eq!(s.selected_text(), "Delta");
+
+    // 2. Replace single occurrence
+    let rep = s.run("find.replace", &json!({"find": "Alpha", "replace": "Omega", "all": false})).unwrap();
+    assert_eq!(rep.get("replaced").and_then(serde_json::Value::as_u64), Some(1));
+    assert_eq!(s.doc.plain_text(), "Omega Beta Gamma\nAlpha Delta Epsilon");
+
+    // 3. Replace all occurrences
+    let rep_all = s.run("find.replace", &json!({"find": "Alpha", "replace": "Zeta", "all": true})).unwrap();
+    assert_eq!(rep_all.get("replaced").and_then(serde_json::Value::as_u64), Some(1));
+    assert_eq!(s.doc.plain_text(), "Omega Beta Gamma\nZeta Delta Epsilon");
+
+    // 4. Search tags and Quick Switcher
+    s.graph.tags.entry("rust".into()).or_default().insert(pyrite_model::VaultPath::new("Rust Note.md").unwrap());
+    s.graph.outgoing.insert(pyrite_model::VaultPath::new("Rust Note.md").unwrap(), Vec::new());
+    s.graph.outgoing.insert(pyrite_model::VaultPath::new("Guide.md").unwrap(), Vec::new());
+
+    let tags = s.run("search.tags", &json!({"tag": "rust"})).unwrap();
+    assert_eq!(tags.get("count").and_then(serde_json::Value::as_u64), Some(1));
+
+    let qs = s.run("nav.quickSwitcher", &json!({"query": "rust"})).unwrap();
+    assert_eq!(qs.get("count").and_then(serde_json::Value::as_u64), Some(1));
+}

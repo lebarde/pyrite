@@ -13,7 +13,7 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("file.new", "New", "File", new).key("Mod+N"),
         CommandSpec::new("file.open", "Open", "File", open)
-            .key("Mod+O")
+            .key("Mod+Shift+O")
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "example.md"}"#),
         CommandSpec::new("file.save", "Save", "File", save)

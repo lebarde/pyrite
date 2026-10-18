@@ -28,6 +28,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
 | Insert Embed | formats as `![[target#heading]]` transclusion wikilink | `insert_embed_formats_as_transclusion_wikilink` |
 | Add, edit and remove frontmatter properties and tags | updates note metadata and YAML frontmatter properties | `frontmatter_property_and_tag_manipulation` |
+| Search & replace in file, tag search, and quick switcher | finds/replaces occurrences in document, queries vault notes and tags | `search_and_replace_in_file_and_quick_switcher` |
 
 ## Known differences
 
@@ -37,6 +38,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-18 | minor | M3.1: search and quick switcher commands (find, replace, search tags, quick switcher) |
 | 2026-10-18 | minor | M4.1: frontmatter properties commands (addProperty, editProperty, removeProperty, addTag) |
 | 2026-10-18 | minor | M2.5: link creation commands (insert Markdown link, insert embed transclusion) |
 | 2026-10-18 | minor | M2.4: section folding commands (toggle fold, fold all, unfold all) |

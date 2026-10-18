@@ -8,6 +8,7 @@ pub mod file;
 pub mod format;
 pub mod links;
 pub mod props;
+pub mod search;
 pub mod text;
 pub mod tools;
 
@@ -25,6 +26,7 @@ pub fn registry() -> Registry {
     v.extend(format::specs());
     v.extend(links::specs());
     v.extend(props::specs());
+    v.extend(search::specs());
     v.extend(document::specs());
     v.extend(file::specs());
     v.extend(tools::specs());

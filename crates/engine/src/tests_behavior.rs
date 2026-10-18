@@ -247,3 +247,27 @@ fn insert_embed_formats_as_transclusion_wikilink() {
     s.run("link.insertEmbed", &json!({"target": "Note A", "heading": "Section 1"})).unwrap();
     assert_eq!(s.doc.plain_text(), "Embed here: ![[Diagram.png]]![[Note A#Section 1]]");
 }
+
+#[test]
+fn frontmatter_property_and_tag_manipulation() {
+    let mut s = session("Note content");
+    assert!(s.doc.frontmatter.is_empty());
+
+    // 1. Add property
+    s.run("props.addProperty", &json!({"key": "status", "value": "draft"})).unwrap();
+    assert_eq!(s.doc.frontmatter.get("status").map(String::as_str), Some("draft"));
+
+    // 2. Edit property
+    s.run("props.editProperty", &json!({"key": "status", "value": "published"})).unwrap();
+    assert_eq!(s.doc.frontmatter.get("status").map(String::as_str), Some("published"));
+
+    // 3. Add tag
+    s.run("props.addTag", &json!({"tag": "#research"})).unwrap();
+    assert_eq!(s.doc.frontmatter.get("tags").map(String::as_str), Some("research"));
+    s.run("props.addTag", &json!({"tag": "project"})).unwrap();
+    assert_eq!(s.doc.frontmatter.get("tags").map(String::as_str), Some("research, project"));
+
+    // 4. Remove property
+    s.run("props.removeProperty", &json!({"key": "status"})).unwrap();
+    assert!(!s.doc.frontmatter.contains_key("status"));
+}

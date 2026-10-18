@@ -27,6 +27,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Toggle Fold (`Mod+Up`), Fold All, Unfold All | folds/unfolds heading section under caret, or all headings | `toggle_fold_and_fold_all_unfold_all` |
 | Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
 | Insert Embed | formats as `![[target#heading]]` transclusion wikilink | `insert_embed_formats_as_transclusion_wikilink` |
+| Add, edit and remove frontmatter properties and tags | updates note metadata and YAML frontmatter properties | `frontmatter_property_and_tag_manipulation` |
 
 ## Known differences
 
@@ -36,6 +37,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-18 | minor | M4.1: frontmatter properties commands (addProperty, editProperty, removeProperty, addTag) |
 | 2026-10-18 | minor | M2.5: link creation commands (insert Markdown link, insert embed transclusion) |
 | 2026-10-18 | minor | M2.4: section folding commands (toggle fold, fold all, unfold all) |
 | 2026-10-18 | minor | M2.2: block and list formatting (blockquote, code block, bullet list, numbered list, task list, toggle task) |

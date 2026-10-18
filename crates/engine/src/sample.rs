@@ -15,5 +15,6 @@ pub fn sample_document() -> Document {
         d.update_blocks(pyrite_model::Pos::new(0, 0), pyrite_model::Pos::new(0, 0), |b| b.kind = BlockKind::Heading1);
     let _ =
         d.update_blocks(pyrite_model::Pos::new(3, 0), pyrite_model::Pos::new(3, 0), |b| b.kind = BlockKind::Heading2);
+    d.frontmatter.insert("status".into(), "draft".into());
     d
 }

@@ -238,6 +238,7 @@ impl Session {
 /// Same content without comparing text: every block is the same shared allocation.
 fn same_document(a: &Document, b: &Document) -> bool {
     a.title == b.title
+        && a.frontmatter == b.frontmatter
         && a.blocks.len() == b.blocks.len()
         && a.blocks.iter().zip(&b.blocks).all(|(x, y)| Arc::ptr_eq(x, y))
 }

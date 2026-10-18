@@ -61,6 +61,14 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(|s| if caret_is_a_task(s) { None } else { Some("the caret is not on a to-do list item") })
             .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{}"#),
+        CommandSpec::new("format.toggleFold", "Toggle Fold", "View › Folding", toggle_fold)
+            .key("Mod+Up")
+            .params(r#"{"value"?: bool (default: toggle), "block"?: usize}"#)
+            .example(r#"{}"#),
+        CommandSpec::new("format.foldAll", "Fold All", "View › Folding", fold_all).params(r#"{}"#).example(r#"{}"#),
+        CommandSpec::new("format.unfoldAll", "Unfold All", "View › Folding", unfold_all)
+            .params(r#"{}"#)
+            .example(r#"{}"#),
         CommandSpec::new("format.state", "Formatting State", "Agents", state).pure(),
     ]
 }
@@ -528,6 +536,73 @@ fn code_block(s: &mut Session, v: &Value) -> CmdResult {
     let last_len = s.doc.block(last).map_or(0, |blk| blk.text.len());
     s.sel = Selection { anchor: Pos::new(content_first, 0), focus: Pos::new(last, last_len) };
     Ok(json!({"kind": BlockKind::CodeBlock, "value": true}))
+}
+
+fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
+    let target_block = match p::usize(v, "block") {
+        Some(i) => i,
+        None => {
+            // Find current heading block or nearest preceding heading
+            let current = s.sel.focus.block;
+            let mut found = None;
+            for i in (0..=current).rev() {
+                if let Some(blk) = s.doc.block(i)
+                    && effective_kind(blk).heading_level().is_some()
+                {
+                    found = Some(i);
+                    break;
+                }
+            }
+            match found {
+                Some(i) => i,
+                None => return Err(CmdError::Disabled("no heading found at or before caret".into())),
+            }
+        }
+    };
+
+    let blk = s.doc.block(target_block).ok_or_else(|| CmdError::Params("block index out of bounds".into()))?;
+    if effective_kind(blk).heading_level().is_none() {
+        return Err(CmdError::Disabled("block is not a heading".into()));
+    }
+
+    let current_folded = blk.folded;
+    let new_val = p::bool(v, "value").unwrap_or(!current_folded);
+
+    s.doc.update_blocks(Pos::new(target_block, 0), Pos::new(target_block, 0), |b| {
+        b.folded = new_val;
+    })?;
+
+    Ok(json!({"block": target_block, "folded": new_val}))
+}
+
+fn fold_all(s: &mut Session, _: &Value) -> CmdResult {
+    let mut folded_count = 0usize;
+    for i in 0..s.doc.blocks.len() {
+        if let Some(blk) = s.doc.block(i)
+            && effective_kind(blk).heading_level().is_some()
+        {
+            s.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
+                b.folded = true;
+            })?;
+            folded_count = folded_count.saturating_add(1);
+        }
+    }
+    Ok(json!({"folded": folded_count}))
+}
+
+fn unfold_all(s: &mut Session, _: &Value) -> CmdResult {
+    let mut unfolded_count = 0usize;
+    for i in 0..s.doc.blocks.len() {
+        if let Some(blk) = s.doc.block(i)
+            && effective_kind(blk).heading_level().is_some()
+        {
+            s.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
+                b.folded = false;
+            })?;
+            unfolded_count = unfolded_count.saturating_add(1);
+        }
+    }
+    Ok(json!({"unfolded": unfolded_count}))
 }
 
 fn state(s: &mut Session, _: &Value) -> CmdResult {

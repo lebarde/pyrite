@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-10-18 · **Change:** minor (M2.2: Block and list formatting) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-10-18 · **Change:** minor (M2.4: Section folding) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -24,6 +24,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Numbered list and blockquote | prefixes with `1. ` or `> `, replacing previous prefix | `numbered_list_and_blockquote_apply_to_every_paragraph_touched` |
 | Task list and toggle task (`Mod+Shift+Enter`) | prefixes with `- [ ] `, toggle flips checkbox to `- [x] ` | `task_list_creates_uncheked_items_and_toggle_flips_the_checkbox` |
 | Code block on selection (`Mod+Shift+C`) | wraps selection in ```` ``` ```` fences; toggle off removes fences | `code_block_wraps_the_selection_in_a_markdown_fence` |
+| Toggle Fold (`Mod+Up`), Fold All, Unfold All | folds/unfolds heading section under caret, or all headings | `toggle_fold_and_fold_all_unfold_all` |
 
 ## Known differences
 
@@ -33,6 +34,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-18 | minor | M2.4: section folding commands (toggle fold, fold all, unfold all) |
 | 2026-10-18 | minor | M2.2: block and list formatting (blockquote, code block, bullet list, numbered list, task list, toggle task) |
 | 2026-10-18 | minor | M2.1: inline formatting follows Obsidian (Markdown markers around the selection); heading applies to every touched paragraph |
 | 2026-10-17 | major | First version |

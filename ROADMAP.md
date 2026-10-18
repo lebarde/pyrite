@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · next: alpha (the core workflows of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) end to end)
 
-> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-10-18 · **Change:** minor (M2.2: Block and list formatting) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-10-18 · **Change:** minor (M2.4: Section folding) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -14,11 +14,11 @@ agent control. This page is the summary; the assessment is
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 41.2% (28 / 68) | measured (`cargo xtask parity`) |
-| Feature depth (weighted) | ~15% | estimated ([method](docs/target-app-parity.md#method)) |
-| Ready for real work | ~10% (essentials) | estimated |
+| Catalog coverage | 45.6% (31 / 68) | measured (`cargo xtask parity`) |
+| Feature depth (weighted) | ~17% | estimated ([method](docs/target-app-parity.md#method)) |
+| Ready for real work | ~12% (essentials) | estimated |
 | Commands / tests / code | `cargo xtask stats` | measured |
-| Remaining to alpha | ~90 h | estimated, calibrated on Phase 0/1 |
+| Remaining to alpha | ~85 h | estimated, calibrated on Phase 0/1 |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -39,6 +39,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-18 | M2.4: Section folding commands (toggle fold, fold all, unfold all), parity raised to 45.6% |
 | 2026-10-18 | M2.2: Block and list formatting commands (blockquote, code block, bullet list, numbered list, task list, toggle task), parity raised to 41.2% |
 | 2026-10-18 | M2.1: Inline Markdown formatting commands (bold, italic, strikethrough, highlight, code) wrapping/unwrapping selection with markers, parity raised to 33.8% |
 | 2026-10-17 | M1.6: End-to-end vertical slice (vault creation, note editing, wikilink insertion, atomic Markdown save, reload via CLI and behavioral tests) |
@@ -53,6 +54,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-18 | minor | M2.4: Section folding commands (toggle fold, fold all, unfold all) |
 | 2026-10-18 | minor | M2.2: Block and list formatting commands (blockquote, code block, bullet list, numbered list, task list, toggle task) |
 | 2026-10-18 | minor | M2.1: Inline formatting commands (bold, italic, strikethrough, highlight, code) |
 | 2026-10-17 | major | First version |

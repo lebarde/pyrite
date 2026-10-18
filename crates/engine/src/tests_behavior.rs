@@ -196,3 +196,28 @@ fn code_block_wraps_the_selection_in_a_markdown_fence() {
     s.run("format.codeBlock", &json!({"value": false})).unwrap();
     assert_eq!(s.doc.plain_text(), "intro\nfn main() {}");
 }
+
+#[test]
+fn toggle_fold_and_fold_all_unfold_all() {
+    let mut s = session("# Heading 1\ncontent 1\n## Subheading\ncontent 2");
+
+    // Caret inside content 1 folds preceding heading (Heading 1)
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 2}})).unwrap();
+    s.run("format.toggleFold", &json!({})).unwrap();
+    assert!(s.doc.block(0).unwrap().folded);
+    assert!(!s.doc.block(2).unwrap().folded);
+
+    // Toggle again unfolds
+    s.run("format.toggleFold", &json!({})).unwrap();
+    assert!(!s.doc.block(0).unwrap().folded);
+
+    // Fold all folds all headings
+    s.run("format.foldAll", &json!({})).unwrap();
+    assert!(s.doc.block(0).unwrap().folded);
+    assert!(s.doc.block(2).unwrap().folded);
+
+    // Unfold all unfolds all headings
+    s.run("format.unfoldAll", &json!({})).unwrap();
+    assert!(!s.doc.block(0).unwrap().folded);
+    assert!(!s.doc.block(2).unwrap().folded);
+}

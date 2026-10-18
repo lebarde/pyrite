@@ -87,6 +87,21 @@ pub enum BlockKind {
     },
 }
 
+impl BlockKind {
+    /// Heading level if this block is a heading (1..=6), or `None`.
+    pub const fn heading_level(self) -> Option<u8> {
+        match self {
+            BlockKind::Heading1 => Some(1),
+            BlockKind::Heading2 => Some(2),
+            BlockKind::Heading3 => Some(3),
+            BlockKind::Heading4 => Some(4),
+            BlockKind::Heading5 => Some(5),
+            BlockKind::Heading6 => Some(6),
+            _ => None,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Block {
     pub text: String,
@@ -96,6 +111,8 @@ pub struct Block {
     pub bold: bool,
     #[serde(default)]
     pub italic: bool,
+    #[serde(default)]
+    pub folded: bool,
 }
 
 impl Block {
@@ -400,7 +417,7 @@ impl Document {
         }
         let tail = b.text.split_off(p.off);
         b.text.push_str(first);
-        let template = Block { text: String::new(), kind: b.kind, bold: b.bold, italic: b.italic };
+        let template = Block { text: String::new(), kind: b.kind, bold: b.bold, italic: b.italic, folded: b.folded };
         let mut at = p.block;
         let mut end = Pos::new(p.block, 0);
         let count = rest.len();

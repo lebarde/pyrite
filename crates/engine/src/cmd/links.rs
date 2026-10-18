@@ -21,6 +21,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .key("Mod+K")
             .params(r#"{"target"?: string, "heading"?: string, "alias"?: string}"#)
             .example(r#"{"target": "My Note"}"#),
+        CommandSpec::new("link.insertMarkdownLink", "Insert Markdown Link", "Links › Creation", insert_markdown_link)
+            .params(r#"{"url"?: string, "text"?: string}"#)
+            .example(r#"{"url": "https://example.com", "text": "Example"}"#),
+        CommandSpec::new("link.insertEmbed", "Insert Embed", "Links › Creation", insert_embed)
+            .params(r#"{"target"?: string, "heading"?: string}"#)
+            .example(r#"{"target": "My Note"}"#),
         CommandSpec::new("link.showBacklinks", "Show Backlinks", "Links › Navigation", show_backlinks)
             .params(r#"{"path"?: string}"#)
             .example(r#"{"path": "My Note.md"}"#)
@@ -31,6 +37,49 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"target": "My Note"}"#)
             .pure(),
     ]
+}
+
+fn insert_markdown_link(s: &mut Session, v: &Value) -> CmdResult {
+    let url = p::str(v, "url").unwrap_or("");
+    let label = match p::str(v, "text") {
+        Some(t) => t.to_string(),
+        None => {
+            let sel = s.selected_text();
+            if sel.is_empty() { "link".to_string() } else { sel }
+        }
+    };
+    let formatted = format!("[{label}]({url})");
+
+    let (a, b) = s.sel.ordered();
+    let at = s.doc.delete_range(a, b)?;
+    let to = s.doc.insert_text(at, &formatted)?;
+    s.sel = crate::Selection::caret(to);
+    Ok(json!({"inserted": formatted}))
+}
+
+fn insert_embed(s: &mut Session, v: &Value) -> CmdResult {
+    let target = match p::str(v, "target") {
+        Some(t) => t.to_string(),
+        None => {
+            let sel = s.selected_text();
+            if sel.is_empty() {
+                return Err(CmdError::Params("`target` is required or select text first".into()));
+            }
+            sel
+        }
+    };
+
+    let heading = p::str(v, "heading");
+    let formatted = match heading {
+        Some(h) if !h.is_empty() => format!("![[{target}#{h}]]"),
+        _ => format!("![[{target}]]"),
+    };
+
+    let (a, b) = s.sel.ordered();
+    let at = s.doc.delete_range(a, b)?;
+    let to = s.doc.insert_text(at, &formatted)?;
+    s.sel = crate::Selection::caret(to);
+    Ok(json!({"inserted": formatted}))
 }
 
 fn insert_wikilink(s: &mut Session, v: &Value) -> CmdResult {

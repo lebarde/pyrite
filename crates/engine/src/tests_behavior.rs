@@ -221,3 +221,29 @@ fn toggle_fold_and_fold_all_unfold_all() {
     assert!(!s.doc.block(0).unwrap().folded);
     assert!(!s.doc.block(2).unwrap().folded);
 }
+
+#[test]
+fn insert_markdown_link_wraps_or_inserts_markdown_link() {
+    let mut s = session("Check this reference today");
+    // Select "reference"
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 11}, "focus": {"block": 0, "off": 20}})).unwrap();
+    s.run("link.insertMarkdownLink", &json!({"url": "https://example.com"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "Check this [reference](https://example.com) today");
+
+    // With explicit text and no selection
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
+    s.run("link.insertMarkdownLink", &json!({"url": "https://rust-lang.org", "text": "Rust"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "[Rust](https://rust-lang.org)Check this [reference](https://example.com) today");
+}
+
+#[test]
+fn insert_embed_formats_as_transclusion_wikilink() {
+    let mut s = session("Embed here: ");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 12}})).unwrap();
+    s.run("link.insertEmbed", &json!({"target": "Diagram.png"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "Embed here: ![[Diagram.png]]");
+
+    // Embed heading
+    s.run("link.insertEmbed", &json!({"target": "Note A", "heading": "Section 1"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "Embed here: ![[Diagram.png]]![[Note A#Section 1]]");
+}

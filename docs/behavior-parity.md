@@ -25,6 +25,8 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Task list and toggle task (`Mod+Shift+Enter`) | prefixes with `- [ ] `, toggle flips checkbox to `- [x] ` | `task_list_creates_uncheked_items_and_toggle_flips_the_checkbox` |
 | Code block on selection (`Mod+Shift+C`) | wraps selection in ```` ``` ```` fences; toggle off removes fences | `code_block_wraps_the_selection_in_a_markdown_fence` |
 | Toggle Fold (`Mod+Up`), Fold All, Unfold All | folds/unfolds heading section under caret, or all headings | `toggle_fold_and_fold_all_unfold_all` |
+| Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
+| Insert Embed | formats as `![[target#heading]]` transclusion wikilink | `insert_embed_formats_as_transclusion_wikilink` |
 
 ## Known differences
 
@@ -34,6 +36,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-18 | minor | M2.5: link creation commands (insert Markdown link, insert embed transclusion) |
 | 2026-10-18 | minor | M2.4: section folding commands (toggle fold, fold all, unfold all) |
 | 2026-10-18 | minor | M2.2: block and list formatting (blockquote, code block, bullet list, numbered list, task list, toggle task) |
 | 2026-10-18 | minor | M2.1: inline formatting follows Obsidian (Markdown markers around the selection); heading applies to every touched paragraph |

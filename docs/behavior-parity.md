@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-17 · **Last updated:** 2026-10-17 · **Change:** major (first version) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-10-18 · **Change:** minor (M2.2: Block and list formatting) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -19,6 +19,11 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Bold on a selection (`Mod+B`) | Markdown markers around it: `**word**`, the selection covers the word and its markers | `bold_wraps_the_selection_with_markdown_markers` |
 | Bold again on wrapped text | the markers are removed, the selection stays on the word | `bold_again_removes_the_markers_and_keeps_the_selection` |
 | Heading with Select All | every paragraph touched by the selection changes kind | `heading_with_select_all_changes_every_paragraph` |
+| Bullet list on selection (`Mod+Shift+8`) | prefixes touched paragraphs with `- `, toggles off on uniform list | `bullet_list_adds_the_markdown_prefix_and_keeps_the_selection` |
+| Partial selection in list item | prefixes paragraph with `- `, selection stays on selected text | `a_partial_selection_inside_a_list_item_prefixes_the_whole_paragraph` |
+| Numbered list and blockquote | prefixes with `1. ` or `> `, replacing previous prefix | `numbered_list_and_blockquote_apply_to_every_paragraph_touched` |
+| Task list and toggle task (`Mod+Shift+Enter`) | prefixes with `- [ ] `, toggle flips checkbox to `- [x] ` | `task_list_creates_uncheked_items_and_toggle_flips_the_checkbox` |
+| Code block on selection (`Mod+Shift+C`) | wraps selection in ```` ``` ```` fences; toggle off removes fences | `code_block_wraps_the_selection_in_a_markdown_fence` |
 
 ## Known differences
 
@@ -28,5 +33,6 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-18 | minor | M2.2: block and list formatting (blockquote, code block, bullet list, numbered list, task list, toggle task) |
 | 2026-10-18 | minor | M2.1: inline formatting follows Obsidian (Markdown markers around the selection); heading applies to every touched paragraph |
 | 2026-10-17 | major | First version |

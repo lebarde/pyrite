@@ -130,3 +130,69 @@ fn vault_vertical_slice_create_link_save_and_reopen() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn bullet_list_adds_the_markdown_prefix_and_keeps_the_selection() {
+    let mut s = session("one\ntwo\nthree");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.bulletList", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "- one\n- two\n- three");
+    // Obsidian: Select All + Bulleted List keeps the entire list selected, prefixes included.
+    assert_eq!(s.selected_text(), "- one\n- two\n- three");
+}
+
+#[test]
+fn bullet_list_toggles_off_on_a_uniform_bulleted_list() {
+    let mut s = session("- one\n- two");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.bulletList", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "one\ntwo");
+    assert_eq!(s.selected_text(), "one\ntwo");
+}
+
+#[test]
+fn a_partial_selection_inside_a_list_item_prefixes_the_whole_paragraph() {
+    let mut s = session("hello world\nsecond line");
+    s.run("select.text", &json!({"text": "world"})).unwrap();
+    s.run("format.bulletList", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "- hello world\nsecond line");
+    assert_eq!(s.selected_text(), "world");
+}
+
+#[test]
+fn numbered_list_and_blockquote_apply_to_every_paragraph_touched() {
+    let mut s = session("one\ntwo\nthree");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.numberedList", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "1. one\n1. two\n1. three");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.blockquote", &json!({})).unwrap();
+    // The Markdown prefix of the previous kind is replaced, not stacked.
+    assert_eq!(s.doc.plain_text(), "> one\n> two\n> three");
+}
+
+#[test]
+fn task_list_creates_uncheked_items_and_toggle_flips_the_checkbox() {
+    let mut s = session("wash the dishes\nwater the plants");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.taskList", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "- [ ] wash the dishes\n- [ ] water the plants");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.toggleTask", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "- [x] wash the dishes\n- [x] water the plants");
+    s.run("format.toggleTask", &json!({"value": false})).unwrap();
+    assert_eq!(s.doc.plain_text(), "- [ ] wash the dishes\n- [ ] water the plants");
+}
+
+#[test]
+fn code_block_wraps_the_selection_in_a_markdown_fence() {
+    let mut s = session("intro\nfn main() {}");
+    s.run("select.text", &json!({"text": "fn main() {}"})).unwrap();
+    s.run("format.codeBlock", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "intro\n```\nfn main() {}\n```");
+    // The selection covers the code content; the fences are outside it.
+    assert_eq!(s.selected_text(), "fn main() {}");
+    // Toggle off removes the fences that delimit the range and returns to a plain paragraph.
+    s.run("format.codeBlock", &json!({"value": false})).unwrap();
+    assert_eq!(s.doc.plain_text(), "intro\nfn main() {}");
+}

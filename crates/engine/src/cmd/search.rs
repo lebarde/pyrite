@@ -36,7 +36,101 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"query"?: string}"#)
             .example(r#"{"query": "Note"}"#)
             .pure(),
+        CommandSpec::new("search.global", "Search in Vault", "Search › Vault", search_global)
+            .key("Mod+Shift+F")
+            .params(r#"{"query": string, "caseSensitive"?: bool}"#)
+            .example(r#"{"query": "Pyrite"}"#)
+            .pure(),
     ]
+}
+
+fn search_global(s: &mut Session, v: &Value) -> CmdResult {
+    let query = p::req_str(v, "query")?;
+    if query.is_empty() {
+        return Err(CmdError::Params("`query` cannot be empty".into()));
+    }
+    let case_sensitive = p::bool(v, "caseSensitive").unwrap_or(false);
+    let query_cmp = if case_sensitive { query.to_string() } else { query.to_lowercase() };
+
+    let mut notes = Vec::new();
+    if let Some(root) = &s.vault_root
+        && let Ok(tree) = io::scan_vault(&s.access, root)
+    {
+        collect_notes(&tree, &mut notes);
+    }
+    if notes.is_empty() {
+        for n in s.graph.outgoing.keys() {
+            notes.push(n.clone());
+        }
+    }
+
+    let mut results = Vec::new();
+
+    // Check active document if not already in notes
+    let active_matches = {
+        let content = s.doc.plain_text();
+        let mut m = Vec::new();
+        for (line_idx, line) in content.lines().enumerate() {
+            let matches_line =
+                if case_sensitive { line.contains(query) } else { line.to_lowercase().contains(&query_cmp) };
+            if matches_line {
+                m.push(json!({
+                    "line": line_idx + 1,
+                    "text": line.trim(),
+                }));
+            }
+        }
+        m
+    };
+    if !active_matches.is_empty() {
+        let active_path = s.path.clone().unwrap_or_else(|| std::path::PathBuf::from(format!("{}.md", s.doc.title)));
+        results.push(json!({
+            "path": active_path,
+            "matches": active_matches,
+        }));
+    }
+
+    for note_path in &notes {
+        if results.len() >= MAX_SEARCH_RESULTS {
+            break;
+        }
+        if s.path.as_ref().is_some_and(|p| p.ends_with(note_path.as_str())) {
+            continue;
+        }
+        let p = match &s.vault_root {
+            Some(root) => root.join(note_path.as_str()),
+            None => std::path::PathBuf::from(note_path.as_str()),
+        };
+        let (content, resolved_path) = match io::open_path(&s.access, &p) {
+            Ok((doc, rp)) => (doc.plain_text(), rp),
+            Err(_) => continue,
+        };
+
+        let mut matches = Vec::new();
+        for (line_idx, line) in content.lines().enumerate() {
+            let matches_line =
+                if case_sensitive { line.contains(query) } else { line.to_lowercase().contains(&query_cmp) };
+            if matches_line {
+                matches.push(json!({
+                    "line": line_idx + 1,
+                    "text": line.trim(),
+                }));
+            }
+        }
+
+        if !matches.is_empty() {
+            results.push(json!({
+                "path": resolved_path,
+                "matches": matches,
+            }));
+        }
+    }
+
+    Ok(json!({
+        "query": query,
+        "count": results.len(),
+        "results": results,
+    }))
 }
 
 fn find_in_file(s: &mut Session, v: &Value) -> CmdResult {
@@ -95,10 +189,16 @@ fn find_in_file(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 fn replace_in_file(s: &mut Session, v: &Value) -> CmdResult {
-    let find_str = p::req_str(v, "find")?;
-    if find_str.is_empty() {
-        return Err(CmdError::Params("`find` cannot be empty".into()));
-    }
+    let find_str = match p::str(v, "find") {
+        Some(f) if !f.is_empty() => f.to_string(),
+        _ => {
+            let sel = s.selected_text();
+            if sel.is_empty() {
+                return Err(CmdError::Params("`find` is required or select text first".into()));
+            }
+            sel
+        }
+    };
     let replace_str = p::str(v, "replace").unwrap_or("");
     let replace_all = p::bool(v, "all").unwrap_or(false);
     let case_sensitive = p::bool(v, "caseSensitive").unwrap_or(true);
@@ -111,14 +211,14 @@ fn replace_in_file(s: &mut Session, v: &Value) -> CmdResult {
     let n_blocks = s.doc.blocks.len();
     for blk_idx in 0..n_blocks {
         let current_text = s.doc.block(blk_idx).map_or("", |b| b.text.as_str()).to_string();
-        if current_text.contains(find_str) {
+        if current_text.contains(&find_str) {
             let new_text = if replace_all {
-                let occurrences = current_text.matches(find_str).count();
+                let occurrences = current_text.matches(&find_str).count();
                 count = count.saturating_add(occurrences);
-                current_text.replace(find_str, replace_str)
+                current_text.replace(&find_str, replace_str)
             } else if count == 0 {
                 count = 1;
-                current_text.replacen(find_str, replace_str, 1)
+                current_text.replacen(&find_str, replace_str, 1)
             } else {
                 current_text
             };

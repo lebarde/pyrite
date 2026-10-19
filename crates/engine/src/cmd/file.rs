@@ -33,6 +33,19 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("file.delete", "Delete File", "File › Operations", delete)
             .params(r#"{"path"?: string}"#)
             .example(r#"{"path": "old.md"}"#),
+        CommandSpec::new("file.revealInNavigation", "Reveal in Navigation", "File › Operations", reveal_in_navigation)
+            .params(r#"{"path"?: string}"#)
+            .example(r#"{"path": "example.md"}"#)
+            .pure(),
+        CommandSpec::new(
+            "file.showInSystemExplorer",
+            "Show in System Explorer",
+            "File › Operations",
+            show_in_system_explorer,
+        )
+        .params(r#"{"path"?: string}"#)
+        .example(r#"{"path": "example.md"}"#)
+        .pure(),
         CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open)
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "my-vault"}"#),
@@ -119,6 +132,25 @@ fn delete(s: &mut Session, v: &Value) -> CmdResult {
         s.dirty = false;
     }
     Ok(json!({"deleted": target}))
+}
+
+fn reveal_in_navigation(s: &mut Session, v: &Value) -> CmdResult {
+    let target = match p::str(v, "path") {
+        Some(p) => resolve_path(s, p),
+        None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?,
+    };
+    let canon = s.access.check_read(&target)?;
+    Ok(json!({"revealed": canon}))
+}
+
+fn show_in_system_explorer(s: &mut Session, v: &Value) -> CmdResult {
+    let target = match p::str(v, "path") {
+        Some(p) => resolve_path(s, p),
+        None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?,
+    };
+    let canon = s.access.check_read(&target)?;
+    let parent = canon.parent().unwrap_or(&canon);
+    Ok(json!({"path": canon, "folder": parent}))
 }
 
 fn vault_open(s: &mut Session, v: &Value) -> CmdResult {

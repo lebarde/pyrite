@@ -302,3 +302,41 @@ fn search_and_replace_in_file_and_quick_switcher() {
     let qs = s.run("nav.quickSwitcher", &json!({"query": "rust"})).unwrap();
     assert_eq!(qs.get("count").and_then(serde_json::Value::as_u64), Some(1));
 }
+
+#[test]
+fn link_refactor_and_split_and_global_search_and_workspace_commands() {
+    let dir = std::env::temp_dir().join(format!("pyrite-refactor-vault-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+
+    let mut s = session("Important insight to extract\nAnother line here");
+    s.access = crate::FileAccess::Unrestricted;
+    s.vault_root = Some(dir.clone());
+    s.path = Some(dir.join("Main.md"));
+
+    // 1. Extract selection to note
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 17}})).unwrap();
+    assert_eq!(s.selected_text(), "Important insight");
+    s.run("link.extractSelection", &json!({"title": "Insight Note"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "[[Insight Note]] to extract\nAnother line here");
+
+    // 2. Open link in split
+    let split_res = s.run("link.openInSplit", &json!({"target": "Insight Note"})).unwrap();
+    assert_eq!(split_res.get("split").and_then(serde_json::Value::as_bool), Some(true));
+
+    // 3. Global vault search
+    let global_res = s.run("search.global", &json!({"query": "Insight"})).unwrap();
+    assert!(global_res.get("count").and_then(serde_json::Value::as_u64).unwrap_or(0) >= 1);
+
+    // 4. Reveal in navigation & show in system explorer
+    let rev = s.run("file.revealInNavigation", &json!({})).unwrap();
+    assert!(rev.get("revealed").is_some());
+    let exp = s.run("file.showInSystemExplorer", &json!({})).unwrap();
+    assert!(exp.get("folder").is_some());
+
+    // 5. Command palette programmatic query
+    let pal = s.run("workspace.commandPalette", &json!({"query": "extract"})).unwrap();
+    assert_eq!(pal.get("count").and_then(serde_json::Value::as_u64), Some(1));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

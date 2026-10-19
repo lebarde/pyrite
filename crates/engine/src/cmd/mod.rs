@@ -11,6 +11,7 @@ pub mod props;
 pub mod search;
 pub mod text;
 pub mod tools;
+pub mod workspace;
 
 use pyrite_model::Pos;
 use serde_json::Value;
@@ -30,6 +31,7 @@ pub fn registry() -> Registry {
     v.extend(document::specs());
     v.extend(file::specs());
     v.extend(tools::specs());
+    v.extend(workspace::specs());
     Registry::new(v)
 }
 

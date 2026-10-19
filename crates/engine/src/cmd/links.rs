@@ -36,7 +36,64 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"target"?: string}"#)
             .example(r#"{"target": "My Note"}"#)
             .pure(),
+        CommandSpec::new("link.openInSplit", "Open Link in Split", "Links › Navigation", open_in_split)
+            .key("Mod+Alt+Enter")
+            .params(r#"{"target"?: string}"#)
+            .example(r#"{"target": "My Note"}"#)
+            .pure(),
+        CommandSpec::new("link.extractSelection", "Extract Selection to Note", "Links › Refactor", extract_selection)
+            .params(r#"{"title": string}"#)
+            .example(r#"{"title": "Extracted Note"}"#),
     ]
+}
+
+fn open_in_split(s: &mut Session, v: &Value) -> CmdResult {
+    let mut res = follow_link(s, v)?;
+    if let Some(obj) = res.as_object_mut() {
+        obj.insert("split".to_string(), json!(true));
+    }
+    Ok(res)
+}
+
+fn extract_selection(s: &mut Session, v: &Value) -> CmdResult {
+    let title = p::req_str(v, "title")?.trim();
+    if title.is_empty() {
+        return Err(CmdError::Params("`title` cannot be empty".into()));
+    }
+    let sel_text = s.selected_text();
+    if sel_text.is_empty() {
+        return Err(CmdError::Params("select text to extract first".into()));
+    }
+
+    let note_path_str = if title.ends_with(".md") { title.to_string() } else { format!("{title}.md") };
+
+    // Create and save new note
+    let mut new_doc = pyrite_model::Document::new();
+    new_doc.title = title.strip_suffix(".md").unwrap_or(title).to_string();
+    new_doc.set_text(&sel_text)?;
+
+    let target_path = resolve_note_path(s, &note_path_str);
+    let _ = crate::io::save_path(&s.access, &target_path, &new_doc)?;
+
+    // In current document, replace selected text by wikilink [[title]]
+    let link_text = format!("[[{title}]]");
+    let (a, b) = s.sel.ordered();
+    let at = s.doc.delete_range(a, b)?;
+    let to = s.doc.insert_text(at, &link_text)?;
+    s.sel = crate::Selection::caret(to);
+
+    Ok(json!({"extractedTo": target_path, "link": link_text}))
+}
+
+fn resolve_note_path(s: &Session, rel: &str) -> std::path::PathBuf {
+    let pb = std::path::PathBuf::from(rel);
+    if pb.is_absolute() {
+        pb
+    } else if let Some(root) = &s.vault_root {
+        root.join(pb)
+    } else {
+        pb
+    }
 }
 
 fn insert_markdown_link(s: &mut Session, v: &Value) -> CmdResult {

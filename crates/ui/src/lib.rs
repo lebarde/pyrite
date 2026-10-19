@@ -40,12 +40,13 @@ pub struct App {
     pub session: Session,
     pub dark: bool,
     palette: Option<String>,
+    palette_selected: usize,
     control: Option<(Receiver<ControlRequest>, Handler)>,
 }
 
 impl App {
     pub fn new(session: Session) -> Self {
-        App { session, dark: false, palette: None, control: None }
+        App { session, dark: false, palette: None, palette_selected: 0, control: None }
     }
 
     pub fn with_control(mut self, rx: Receiver<ControlRequest>, handler: Handler) -> Self {
@@ -119,6 +120,7 @@ impl App {
             ui.separator();
             if ui.button("Commands…").on_hover_text("Search every command (Mod+Shift+P)").clicked() {
                 self.palette = Some(String::new());
+                self.palette_selected = 0;
             }
             if ui.button(if self.dark { "Light" } else { "Dark" }).clicked() {
                 self.dark = !self.dark;
@@ -171,6 +173,7 @@ impl App {
                     let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
                     if name == "Mod+Shift+P" {
                         self.palette = Some(String::new());
+                        self.palette_selected = 0;
                         continue;
                     }
                     let reg = self.session.registry();
@@ -195,20 +198,62 @@ impl App {
         let Some(mut query) = self.palette.take() else { return };
         let mut open = true;
         let mut chosen = None;
+
+        let q = query.to_lowercase();
+        struct PaletteItem {
+            id: &'static str,
+            label: &'static str,
+            location: &'static str,
+            shortcut: &'static str,
+            enabled: bool,
+        }
+
+        let mut matching: Vec<PaletteItem> = Vec::new();
+        for spec in self.session.registry().all() {
+            if !q.is_empty() && !spec.label.to_lowercase().contains(&q) && !spec.id.contains(&q) {
+                continue;
+            }
+            let enabled = (spec.enabled)(&self.session).is_none();
+            matching.push(PaletteItem {
+                id: spec.id,
+                label: spec.label,
+                location: spec.location,
+                shortcut: spec.shortcut,
+                enabled,
+            });
+        }
+
+        if ctx.input(|i| i.key_pressed(egui::Key::ArrowDown)) && !matching.is_empty() {
+            self.palette_selected = (self.palette_selected + 1).min(matching.len().saturating_sub(1));
+        }
+        if ctx.input(|i| i.key_pressed(egui::Key::ArrowUp)) {
+            self.palette_selected = self.palette_selected.saturating_sub(1);
+        }
+        if ctx.input(|i| i.key_pressed(egui::Key::Enter))
+            && let Some(item) = matching.get(self.palette_selected)
+            && item.enabled
+        {
+            chosen = Some(item.id);
+            open = false;
+        }
+
         egui::Window::new("Commands").collapsible(false).anchor(Align2::CENTER_TOP, [0.0, 60.0]).show(ctx, |ui| {
             let edit = ui.text_edit_singleline(&mut query);
             edit.request_focus();
-            let q = query.to_lowercase();
+            if edit.changed() {
+                self.palette_selected = 0;
+            }
             egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
-                for spec in self.session.registry().all() {
-                    if !q.is_empty() && !spec.label.to_lowercase().contains(&q) && !spec.id.contains(&q) {
-                        continue;
+                for (idx, item) in matching.iter().enumerate() {
+                    let is_sel = idx == self.palette_selected;
+                    let text = format!("{}   {}   {}", item.label, item.location, item.shortcut);
+                    let mut btn = egui::Button::new(text).frame(is_sel);
+                    if is_sel {
+                        btn = btn.fill(ui.visuals().selection.bg_fill);
                     }
-                    let why = (spec.enabled)(&self.session);
-                    let text = format!("{}   {}   {}", spec.label, spec.location, spec.shortcut);
-                    let resp = ui.add_enabled(why.is_none(), egui::Button::new(text).frame(false));
+                    let resp = ui.add_enabled(item.enabled, btn);
                     if resp.clicked() {
-                        chosen = Some(spec.id);
+                        chosen = Some(item.id);
                     }
                 }
             });

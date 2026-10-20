@@ -1,13 +1,13 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (theme settings) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (tabs) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
 
 | Element | Obsidian 1.8.10 | Pyrite | State |
 |---|---|---|---|
-| Main window layout | ribbon, sidebars, tabs, editor, status bar | toolbar, file explorer (left), editor, backlinks (right), status bar; no tabs yet | 🟡 |
+| Main window layout | ribbon, sidebars, tabs, editor, status bar | toolbar, file explorer (left), tab bar and editor, backlinks (right), status bar; no ribbon | 🟡 |
 | File explorer | folders, notes, context menus | folders (collapsible, chevrons drawn in code) and notes, the open note highlighted, click opens; New note / New folder buttons; context menu (new note, new folder, rename, delete with confirmation); no drag and drop yet | 🟡 |
 | Open vault | vault switcher | in-app folder picker (vaults marked), `--vault` | 🟡 |
 | Quick Switcher (`Mod+O`) | fuzzy note search | substring search over names and paths, arrows, Enter opens | 🟡 |
@@ -19,12 +19,13 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Editor: caret, selection, mouse | | caret and multi-line selection painted from the layout; click, Shift+click, drag; click a checkbox toggles it; click a rendered link (or Mod+click) follows it; Up/Down/Page Up/Page Down by visual rows; copy, cut, paste; IME commit | 🟡 |
 | Theming | CSS on a DOM | coherent CSS subset on a style tree ([theming.md](theming.md)); light and dark; accent colour, text size and fonts as settings (commands; no settings pane yet); bundled Liberation fonts with real bold and italic | 🟡 |
 | Tables | rendered grid, source while editing | aligned cells on a column grid (left, center, right), header rule; source while the selection touches the table; no table editor yet | 🟡 |
+| Tabs | tab bar, close buttons, new tab, empty tab, context menu, open in new tab, pinned and stacked tabs | tab bar themed by `tabbar` and `tab`: the active tab joins the note, long names cut with `…`, × on the active and the hovered tab, `+` for a new tab, middle click closes, context menu (Close, Close others); an empty tab offers New Note, Go to File, Close; Mod+click or middle click in the explorer, backlinks and on links opens a new tab; each tab keeps its scroll position; no pinning, stacking, dragging or reopening tabs on restart yet | 🟡 |
+| Split panes | side-by-side and stacked panes | none | ❌ |
 | Folding | arrows in the gutter | folded headings hide their section, ` …` marks them; no gutter yet | 🟡 |
 | Status bar | word count, view mode, plugin items | word count, view mode, last message | 🟡 |
 | Images and embeds | pictures and transcluded notes inline | shown as styled links | ❌ |
 | `[[` suggestions | a note list while typing a link | none | ❌ |
 | Search pane | results by note with context | `search.global` as a command only | ❌ |
-| Tabs and splits | tabs, split panes, pinned tabs | one note at a time | ❌ |
 | Properties view | a typed editor over the frontmatter | `props.*` commands only | ❌ |
 | Settings | a settings window | commands and `.pyrite/` files | ❌ |
 | Graph view, canvas | | none | ❌ |
@@ -36,6 +37,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Tabs: tab bar, empty tab, open in new tab |
 | 2026-10-20 | minor | T1–T4: theming row |
 | 2026-10-20 | minor | Missing elements listed (images, suggestions, search, tabs, properties, settings, graph) |
 | 2026-10-20 | minor | G5.2: explorer menus, vault picker |

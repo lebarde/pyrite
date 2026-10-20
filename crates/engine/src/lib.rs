@@ -21,6 +21,7 @@ pub mod graph;
 pub mod io;
 pub mod sample;
 mod session;
+pub mod tabs;
 pub mod vault;
 
 use std::collections::HashMap;
@@ -34,6 +35,7 @@ pub use pyrite_model as model;
 pub use pyrite_render as render;
 pub use pyrite_style as style;
 pub use session::{Selection, Session, UNDO_MAX, Workspace};
+pub use tabs::TabInfo;
 
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]
 pub enum CmdError {

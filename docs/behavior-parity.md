@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (BUGS.md: word and paragraph keys, unresolved links create notes) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (tabs) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -41,6 +41,11 @@ changes, change it here and in the tests together. A row without a test is a wis
 | `Mod+Up` / `Mod+Down` | the caret goes to the start of the paragraph (source line), else the previous one / the next one's start, over blank lines; `Shift` extends (owner's request, confirmed) | `paragraph_moves_go_to_paragraph_starts_over_blank_lines` |
 | `Mod+Backspace` / `Mod+Delete` (macOS: `Alt`) | delete back to the word's start / up to its end; at a paragraph's edge, join the paragraphs; a selection is deleted instead | `delete_word_backward_and_forward` |
 | Click an unresolved link | the note is created empty and opened: at the link's path when it names folders, else in the folder for new notes (the vault root until a setting chooses it) | `following_an_unresolved_link_creates_the_note` |
+| New Tab (`Mod+T`), Next / Previous Tab (`Ctrl+Tab`, `Mod+PageDown` / `Ctrl+Shift+Tab`, `Mod+PageUp`, wrapping), `Mod+1`…`Mod+8`, `Mod+9` (last) | each tab keeps its note, caret and undo history; the note left is saved; a new tab is empty and offers New Note, Go to File, Close | `tabs_keep_their_note_selection_and_history` |
+| Mod+click a note in the explorer or the backlinks, or middle-click it; Mod+click a rendered link (`newTab`) | the note opens in a new tab after the active one (an unresolved link creates its note) | `a_link_opens_in_a_new_tab` |
+| Close Tab (`Mod+W`, the tab's ×, middle click), Close Other Tabs, Reopen Closed Tab (`Mod+Shift+T`) | the note is saved; the tab on the right becomes active, else the one on the left (to confirm by observation); closing the last tab leaves an empty one; reopen brings back the most recently closed note | `closing_tabs_saves_and_can_be_undone` |
+| Close a tab holding a new note with no file | refused unless `discard`: the unsaved note waits in its tab | `an_unsaved_new_note_survives_tab_changes` |
+| Rename, move or delete a note open in a tab | the tab follows the new name or folder; deleting closes the tab | `tabs_follow_renamed_and_deleted_notes` |
 | Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
 | Insert Embed | formats as `![[target#heading]]` transclusion wikilink | `insert_embed_formats_as_transclusion_wikilink` |
 | Add, edit and remove frontmatter properties and tags | updates note metadata and YAML frontmatter properties | `frontmatter_property_and_tag_manipulation` |
@@ -51,10 +56,16 @@ changes, change it here and in the tests together. A row without a test is a wis
 
 Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
+- **A note is open in one tab at most.** Opening a note that another tab shows makes that tab
+  active instead of showing the note twice. Each tab holds its own copy of the note, so two
+  tabs on one file would overwrite each other's changes; Obsidian shares one buffer between
+  them. Revisit when tabs share documents (splits).
+
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Tabs: new, switch, close, reopen, open in a new tab; one tab per note |
 | 2026-10-20 | minor | BUGS.md: word moves and deletes, paragraph moves (`Mod+Up` no longer folds), unresolved links create the note |
 | 2026-10-20 | minor | G5.2: new note, delete to trash, clipboard, daily note |
 | 2026-10-20 | minor | G4.6: appearance saved in the vault |

@@ -101,7 +101,8 @@ pub struct Line {
 pub enum Action {
     Select(Selection),
     ToggleTask(usize),
-    FollowLink(Pos),
+    /// Follow the link at a position; `true`: in a new tab (Mod+click on a rendered link).
+    FollowLink(Pos, bool),
 }
 
 /// The galley character index of a source offset.
@@ -209,7 +210,7 @@ fn folded_blocks(doc: &Document) -> Vec<bool> {
     hidden
 }
 
-const EDITOR: Node<'static> = Node::new("editor");
+pub const EDITOR: Node<'static> = Node::new("editor");
 
 fn line_node<'a>(elem: &Elem, classes: &'a [&'a str]) -> Node<'a> {
     Node::with(elem.tag, classes)
@@ -524,7 +525,8 @@ impl Editor {
             m.used = false;
         }
 
-        let scroll = egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        // Each tab keeps its own scroll position.
+        let scroll = egui::ScrollArea::vertical().id_salt(s.tab_id()).auto_shrink([false, false]).show(ui, |ui| {
             let full = ui.available_width();
             let width = editor_style.max_width.map_or(full, |m| m.min(full));
             let pad = editor_style.padding;
@@ -642,7 +644,7 @@ impl Editor {
             if let Some(p) = resp.hover_pos() {
                 let target = target_at(&lines, &s.doc, p, mods.command);
                 ui.ctx().set_cursor_icon(match target {
-                    Some(Target::Box(_) | Target::Link(_)) => egui::CursorIcon::PointingHand,
+                    Some(Target::Box(_) | Target::Link(..)) => egui::CursorIcon::PointingHand,
                     _ => egui::CursorIcon::Text,
                 });
             }
@@ -654,7 +656,7 @@ impl Editor {
                 let target = if resp.clicked() { target_at(&lines, &s.doc, p, mods.command) } else { None };
                 asked = match target {
                     Some(Target::Box(block)) => Some(Action::ToggleTask(block)),
-                    Some(Target::Link(pos)) => Some(Action::FollowLink(pos)),
+                    Some(Target::Link(pos, rendered)) => Some(Action::FollowLink(pos, rendered && mods.command)),
                     None if resp.drag_started() || (resp.clicked() && !resp.dragged()) => {
                         Some(Action::Select(if mods.shift {
                             Selection { anchor: s.sel.anchor, focus: at }
@@ -730,7 +732,9 @@ impl Editor {
 /// A clickable thing under the pointer.
 enum Target {
     Box(usize),
-    Link(Pos),
+    /// A link, and whether its line is rendered (a plain click follows it there; Mod+click
+    /// opens it in a new tab).
+    Link(Pos, bool),
 }
 
 fn target_at(lines: &[Line], doc: &Document, p: Pos2, command: bool) -> Option<Target> {
@@ -749,7 +753,7 @@ fn target_at(lines: &[Line], doc: &Document, p: Pos2, command: bool) -> Option<T
         .links
         .iter()
         .find(|l| l.range.start < off && off < l.range.end || (l.range.start == off && c > 0))
-        .map(|l| Target::Link(Pos::new(line.block, l.range.start.max(off).min(l.range.end))))
+        .map(|l| Target::Link(Pos::new(line.block, l.range.start.max(off).min(l.range.end)), line.rendered))
 }
 
 /// The source position under a screen point: the line whose box is nearest vertically.

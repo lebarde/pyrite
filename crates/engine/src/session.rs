@@ -95,6 +95,8 @@ pub struct Session {
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
+    /// The other open notes (`workspace.*Tab` commands); the active one is this session's.
+    pub(crate) tabs: crate::tabs::Tabs,
     pub(crate) history: Vec<Arc<Snapshot>>,
     pub(crate) redo: Vec<Arc<Snapshot>>,
     pub(crate) typing_open: bool,
@@ -133,6 +135,7 @@ impl Session {
             files_version: 0,
             clipboard: String::new(),
             workspace: Workspace::default(),
+            tabs: crate::tabs::Tabs::default(),
             history: Vec::new(),
             redo: Vec::new(),
             typing_open: false,
@@ -183,7 +186,11 @@ impl Session {
         });
         // One undo step per top-level command; consecutive typing joins one step.
         let joins_typing = id == "text.insert" && self.typing_open;
-        let checkpoint = spec.mutates && spec.history && self.depth == 0 && !joins_typing;
+        // A command that loads a document starts a fresh history: no step to undo it.
+        let checkpoint = spec.mutates && spec.history && !spec.loads && self.depth == 0 && !joins_typing;
+        // A command may make another tab active (open in a new tab, close a tab): that tab's
+        // note, undo history and dirty flag are its own, not this command's result.
+        let tab = self.tabs.active_id();
         if checkpoint {
             self.history.push(Arc::new(Snapshot { label: spec.label, doc: self.doc.clone(), sel: self.sel }));
         }
@@ -211,7 +218,9 @@ impl Session {
                     // Kinds follow the text: a command that typed `# ` made a heading.
                     self.doc.reclassify();
                     let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.doc));
-                    if std::mem::take(&mut self.loaded) {
+                    if self.tabs.active_id() != tab {
+                        self.loaded = false;
+                    } else if std::mem::take(&mut self.loaded) {
                         // A new document: not an edit of the old one.
                         self.history.clear();
                         self.redo.clear();
@@ -251,7 +260,11 @@ impl Session {
                 self.clamp_selection();
             }
             Err(e) => {
-                if let Some(r) = rollback {
+                self.loaded = false;
+                if self.tabs.active_id() != tab {
+                    // Never put this note back into another tab (commands switch tabs last,
+                    // after everything that can fail; this is the safety net).
+                } else if let Some(r) = rollback {
                     self.doc = r.doc;
                     self.sel = r.sel;
                     self.history = r.history;

@@ -1,6 +1,6 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (T1–T4 landed) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (tabs landed) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
@@ -12,7 +12,7 @@ Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked w
 2. **T: CSS theming and visual polish:** the subset, the vocabulary and the settings are done
    (T1–T4); left: a settings UI for them (with gap #7), more bundled fonts, a side-by-side look.
 3. **Towards beta:** `[[` suggestions, images and embeds, renaming updates links, search pane,
-   settings UI, tabs and splits ([gaps.md](gaps.md) has the ranked list).
+   settings UI (gap #7), split panes ([gaps.md](gaps.md) has the ranked list). Tabs are done.
 4. **X: extensions** (prototype X0 first) when scheduled ([extensions.md](extensions.md)).
 
 ## Alpha gate (core workflows)
@@ -40,7 +40,7 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 | M2 | Markdown editing, formatting and preview | in progress: formatting commands (M2.1–M2.5), rendered editor with Live Preview / Source / Reading (G4.2–G4.5) done; left: images and embeds, callouts, code highlighting, math rendering | ~30 h |
 | M3 | UI shell, file explorer, command palette and quick switcher | nearly complete (M3.1–M3.2, G5.1–G5.2); left: fuzzy ranking, drag and drop in the explorer | ~8 h |
 | M4 | Frontmatter properties and tag management | in progress: commands (M4.1), frontmatter kept verbatim (G4.1); left: properties view, tags pane | ~15 h |
-| M5 | Multi-pane workspace (splits, tabs) and backlinks view | in progress: backlinks panel, sidebar toggles (G5.1–G5.2); left: tabs, splits | ~20 h |
+| M5 | Multi-pane workspace (splits, tabs) and backlinks view | in progress: backlinks panel, sidebar toggles (G5.1–G5.2), tabs (commands, tab bar, open in new tab); left: splits, pinned tabs, tabs restored on restart | ~12 h |
 | M6 | Visualizations (local/global graph view, canvas) | not started | ~50 h |
 | M7 | Search pane, export (PDF), settings UI, platforms (macOS, Windows, web), 1.0 release | not started (`search.global` exists as a command) | ~70 h |
 | T | CSS theming and visual polish: theme vocabulary review, built-in light/dark refinement, theme settings | in progress: coherent CSS subset, vocabulary as data, variable tiers, accent/size/font settings (T1–T4, [theming.md](theming.md)); left: settings UI, fonts, side-by-side comparison | ~10 h |
@@ -50,6 +50,7 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Tabs landed (M5: splits left) |
 | 2026-10-20 | minor | T1–T4: theming milestone mostly done |
 | 2026-10-20 | minor | Milestones M1–M7 brought up to date, milestone T (theming) added, focus rewritten |
 | 2026-10-20 | minor | Extensions milestone X added ([extensions.md](extensions.md)) |

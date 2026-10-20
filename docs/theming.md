@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (T5: built-in dark themes Nocturne and Ember) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (tab bar and empty-tab nodes) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -21,9 +21,11 @@ summary:
 ```
 app (:root, .theme-light | .theme-dark)
   toolbar > button (:hover :active :disabled)
+  tabbar > tab (.is-active :hover) > button, tabbar > button       the tabs, a tab's ×, New Tab
   sidebar (.explorer | .backlinks) > h2, item (.folder .note .action .is-active :hover) > span.hint
   statusbar
   palette > input, item (.is-selected :hover :disabled) > kbd, span.location
+  editor > item (.action :hover), span.hint                       an empty tab: what to do
   editor
     p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
     tr (.head .delimiter) > th | td                                 one per line
@@ -206,6 +208,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | `tabbar`, `tab` and the empty tab's nodes |
 | 2026-10-20 | minor | T5: built-in dark themes Nocturne and Ember, `appearance.listThemes` |
 | 2026-10-20 | major | T1–T4: property table and CSS-wide keywords, value validation, `calc()`, `color-mix()`, `:is()`/`:where()`/`:not()`, `::selection`, per-side borders; vocabulary as data with warnings; Pyrite variable tiers; accent, size and font settings |
 | 2026-10-20 | minor | G4.6: appearance saved in `.pyrite/`; tables in the style tree |

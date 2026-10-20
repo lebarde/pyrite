@@ -5,9 +5,11 @@
  *
  *   app (:root, .theme-light | .theme-dark)
  *     toolbar > button (:hover :active :disabled)
+ *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, item (.folder .note .action .is-active :hover) > span.hint
  *     statusbar
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
+ *     editor > item (.action :hover), span.hint      an empty tab: what to do
  *     editor
  *       p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
  *       tr (.head .delimiter) > th | td               one per line; .is-active on the caret's
@@ -103,6 +105,19 @@ sidebar item.is-active { background: var(--active); }
 sidebar item.folder { color: var(--text-muted); }
 sidebar item.action { color: var(--accent); }
 span.hint { color: var(--text-faint); font-size: 0.85em; }
+
+tabbar { background: var(--background-secondary); padding: 4px 6px 0 6px; border-bottom: 1px solid var(--border); }
+tab { color: var(--text-muted); padding: 5px 6px 5px 10px; border-radius: var(--radius); max-width: 200px; }
+tab:hover { background: var(--background-hover); }
+tab.is-active { color: var(--text); background: var(--background); }
+tab button { padding: 3px; }
+tabbar button { color: var(--text-muted); }
+
+editor item, editor span.hint { font-family: var(--font-interface); font-size: var(--font-size-interface); }
+editor span.hint { color: var(--text-muted); font-size: 1.1em; margin: 0 0 12px 0; }
+editor item { padding: 4px 10px; border-radius: var(--radius); }
+editor item:hover { background: var(--background-hover); }
+editor item.action { color: var(--accent); }
 
 palette { background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
 palette input { background: var(--background-secondary); border-radius: var(--radius); padding: 6px; }

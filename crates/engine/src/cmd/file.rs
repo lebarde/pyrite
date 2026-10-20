@@ -17,7 +17,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .loads(),
         CommandSpec::new("file.open", "Open", "File", open)
             .key("Mod+Shift+O")
-            .params(r#"{"path": string, "discard"?: bool (drop an unsaved new note)}"#)
+            .params(r#"{"path": string, "newTab"?: bool, "discard"?: bool (drop an unsaved new note)} (a note open in another tab: that tab becomes active)"#)
             .example(r#"{"path": "example.md"}"#)
             .loads(),
         CommandSpec::new("file.save", "Save", "File", save)
@@ -121,10 +121,29 @@ fn new(s: &mut Session, v: &Value) -> CmdResult {
 
 /// Opening another note never loses work: a note with a file is saved first (like Obsidian,
 /// which saves as you type); an unsaved new note is kept unless `discard` is given.
+///
+/// A note is open in one tab at most (two copies of a file would overwrite each other's
+/// changes): opening a note that another tab shows makes that tab active. `newTab` opens it in
+/// a new tab after the active one.
 fn open(s: &mut Session, v: &Value) -> CmdResult {
     let raw = p::req_str(v, "path")?;
     let path = resolve_path(s, raw);
+    let new_tab = p::bool(v, "newTab") == Some(true);
     let (doc, resolved) = io::open_path(&s.access, &path)?;
+    match s.tab_with(&resolved) {
+        Some(i) if i != s.active_tab() => {
+            let saved = crate::cmd::workspace::leave(s)?;
+            s.switch_tab(i);
+            return Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title, "savedPrevious": saved, "tab": i}));
+        }
+        Some(i) if new_tab => {
+            return Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title, "savedPrevious": false, "tab": i}));
+        }
+        _ => {}
+    }
+    if new_tab && s.tab_count() >= crate::tabs::MAX_TABS {
+        return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
+    }
     let mut saved = false;
     if s.dirty && s.path.as_ref() != Some(&resolved) {
         match s.path.clone() {
@@ -132,7 +151,8 @@ fn open(s: &mut Session, v: &Value) -> CmdResult {
                 save(s, &json!({"path": current}))?;
                 saved = true;
             }
-            None if p::bool(v, "discard") == Some(true) => {}
+            // The unsaved note stays in its tab.
+            None if new_tab || p::bool(v, "discard") == Some(true) => {}
             None => {
                 return Err(CmdError::Params(
                     "the current note has unsaved changes and no file: save it first, or pass \"discard\": true".into(),
@@ -140,12 +160,15 @@ fn open(s: &mut Session, v: &Value) -> CmdResult {
             }
         }
     }
+    if new_tab {
+        s.push_tab();
+    }
     s.doc = doc;
     s.sel = Selection::default();
     s.path = Some(resolved);
     s.dirty = false;
     s.loaded = true;
-    Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title, "savedPrevious": saved}))
+    Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title, "savedPrevious": saved, "tab": s.active_tab()}))
 }
 
 fn save(s: &mut Session, v: &Value) -> CmdResult {
@@ -175,12 +198,12 @@ fn rename(s: &mut Session, v: &Value) -> CmdResult {
 
     let new_path = io::rename_file(&s.access, &from, &to)?;
     crate::vault::moved(s, &from, &new_path);
-    if s.path.as_ref() == Some(&from) {
-        s.path = Some(new_path.clone());
-        if let Some(file_name) = new_path.file_name().and_then(|n| n.to_str()) {
-            s.doc.title = file_name.strip_suffix(".md").unwrap_or(file_name).to_string();
-        }
+    if s.path.as_ref() == Some(&from)
+        && let Some(file_name) = new_path.file_name().and_then(|n| n.to_str())
+    {
+        s.doc.title = file_name.strip_suffix(".md").unwrap_or(file_name).to_string();
     }
+    follow_move(s, &from, &new_path);
     Ok(json!({"from": from, "to": new_path}))
 }
 
@@ -214,11 +237,11 @@ fn delete(s: &mut Session, v: &Value) -> CmdResult {
             ));
         }
     };
-    if s.path.as_ref() == Some(&target) {
-        s.path = None;
-        s.doc = Document::new();
-        s.sel = Selection::default();
-        s.dirty = false;
+    // The tabs showing the deleted note (or a note in the deleted folder) close.
+    s.tabs_removed(&target);
+    if s.path.as_ref().is_some_and(|p| p.starts_with(&target)) {
+        s.drop_active_tab();
+        s.tabs_removed(&target);
     }
     Ok(json!({"deleted": target, "trash": trashed}))
 }
@@ -293,8 +316,14 @@ fn vault_move_file(s: &mut Session, v: &Value) -> CmdResult {
 
     let moved = io::rename_file(&s.access, &from, &to)?;
     crate::vault::moved(s, &from, &moved);
-    if s.path.as_ref() == Some(&from) {
-        s.path = Some(moved.clone());
-    }
+    follow_move(s, &from, &moved);
     Ok(json!({"from": from, "to": moved}))
+}
+
+/// The open notes follow a file or folder that moved: the active one and the other tabs'.
+fn follow_move(s: &mut Session, from: &std::path::Path, to: &std::path::Path) {
+    if let Some(p) = s.path.as_deref().and_then(|p| crate::tabs::moved_path(p, from, to)) {
+        s.path = Some(p);
+    }
+    s.tabs_moved(from, to);
 }

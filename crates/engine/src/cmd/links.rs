@@ -33,7 +33,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .pure(),
         CommandSpec::new("link.followLink", "Follow Link", "Links › Navigation", follow_link)
             .key("Mod+Enter")
-            .params(r#"{"target"?: string, "at"?: {"block": n, "off": n} (default: the caret)}"#)
+            .params(r#"{"target"?: string, "at"?: {"block": n, "off": n} (default: the caret), "newTab"?: bool}"#)
             .example(r#"{"target": "My Note"}"#)
             .pure(),
         CommandSpec::new("link.openInSplit", "Open Link in Split", "Links › Navigation", open_in_split)
@@ -230,12 +230,13 @@ fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
         None if note.ends_with(".md") => note.to_string(),
         None => format!("{note}.md"),
     };
+    let new_tab = p::bool(v, "newTab") == Some(true);
     let created = match s.vault_root.clone() {
-        Some(root) if !notes.iter().any(|n| n.as_str() == path) => create_linked_note(s, &root, &path)?,
+        Some(root) if !notes.iter().any(|n| n.as_str() == path) => create_linked_note(s, &root, &path, new_tab)?,
         _ => None,
     };
     let opened = created.as_ref().map_or_else(|| json!(path), |p| json!(p));
-    s.run("file.open", &json!({"path": opened}))?;
+    s.run("file.open", &json!({"path": opened, "newTab": new_tab}))?;
     let created = created.map(|p| {
         crate::vault::saved(s, &p);
         crate::vault::note_path(s, &p).map_or_else(|| p.display().to_string(), |n| n.as_str().to_string())
@@ -251,9 +252,15 @@ pub fn new_note_folder(_: &Session) -> String {
 
 /// A link to a note that doesn't exist creates it, like Obsidian: an empty note at the link's
 /// path when it names folders (`[[Projects/Plan]]`), else in the folder for new notes.
-/// The current note must be leavable first (it is checked before anything is created).
-/// `None` when the file is there already (not listed as a note: it is opened as it is).
-fn create_linked_note(s: &Session, root: &std::path::Path, path: &str) -> Result<Option<std::path::PathBuf>, CmdError> {
+/// The current note must be leavable first, unless it stays in its tab (it is checked before
+/// anything is created). `None` when the file is there already (not listed as a note: it is
+/// opened as it is).
+fn create_linked_note(
+    s: &Session,
+    root: &std::path::Path,
+    path: &str,
+    new_tab: bool,
+) -> Result<Option<std::path::PathBuf>, CmdError> {
     let rel = VaultPath::new(path)?;
     let folder = new_note_folder(s);
     let full = if rel.as_str().contains('/') || folder.is_empty() {
@@ -264,7 +271,7 @@ fn create_linked_note(s: &Session, root: &std::path::Path, path: &str) -> Result
     if full.exists() {
         return Ok(None);
     }
-    if s.dirty && s.path.is_none() {
+    if s.dirty && s.path.is_none() && !new_tab {
         return Err(CmdError::Params(
             "the current note has unsaved changes and no file: save it first, then follow the link".into(),
         ));

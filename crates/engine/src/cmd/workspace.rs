@@ -11,7 +11,7 @@
 
 use serde_json::{Value, json};
 
-use crate::{CmdResult, CommandSpec, Session, p};
+use crate::{CmdError, CmdResult, CommandSpec, Session, p};
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
@@ -26,8 +26,33 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.toggleRightSidebar", "Toggle Right Sidebar", "View › Sidebars", toggle_right)
             .params(r#"{"value"?: bool}"#)
             .pure(),
+        CommandSpec::new("workspace.newTab", "New Tab", "View › Tabs", new_tab).key("Mod+T").pure(),
+        CommandSpec::new("workspace.closeTab", "Close Active Tab", "View › Tabs", close_tab)
+            .key("Mod+W")
+            .params(DISCARD_INDEX)
+            .pure(),
+        CommandSpec::new("workspace.closeOtherTabs", "Close Other Tabs", "View › Tabs", close_other_tabs)
+            .params(r#"{"discard"?: bool (drop unsaved new notes in them)}"#)
+            .pure(),
+        CommandSpec::new("workspace.nextTab", "Next Tab", "View › Tabs", next_tab).key("Mod+PageDown").pure(),
+        CommandSpec::new("workspace.prevTab", "Previous Tab", "View › Tabs", prev_tab).key("Mod+PageUp").pure(),
+        CommandSpec::new("workspace.goToTab", "Go to Tab", "View › Tabs", go_to_tab)
+            .params(r#"{"index"?: n (from 0), "last"?: bool}"#)
+            .example(r#"{"index": 0}"#)
+            .pure(),
+        CommandSpec::new("workspace.reopenClosedTab", "Reopen Closed Tab", "View › Tabs", reopen_closed_tab)
+            .key("Mod+Shift+T")
+            .when(|s| if s.has_closed_tab() { None } else { Some("no tab was closed") })
+            .pure(),
+        CommandSpec::new("workspace.tabs", "List Tabs", "View › Tabs", list_tabs).pure(),
     ]
 }
+
+const DISCARD_INDEX: &str =
+    r#"{"index"?: n (from 0; default: the active tab), "discard"?: bool (drop an unsaved new note)}"#;
+
+const UNSAVED: &str =
+    "the tab has a new note with unsaved changes and no file: save it first, or pass \"discard\": true";
 
 fn command_palette(s: &mut Session, v: &Value) -> CmdResult {
     let q = p::str(v, "query").unwrap_or("").trim().to_lowercase();
@@ -68,4 +93,106 @@ fn toggle_left(s: &mut Session, v: &Value) -> CmdResult {
 fn toggle_right(s: &mut Session, v: &Value) -> CmdResult {
     s.workspace.right_sidebar = p::bool(v, "value").unwrap_or(!s.workspace.right_sidebar);
     Ok(json!({"workspace": s.workspace}))
+}
+
+/// Save the active note before another tab becomes active (a parked tab with a file is never
+/// dirty). Whether it was saved.
+pub(crate) fn leave(s: &mut Session) -> Result<bool, CmdError> {
+    if s.dirty && s.path.is_some() {
+        s.run("file.save", &json!({}))?;
+        return Ok(true);
+    }
+    Ok(false)
+}
+
+fn tabs_json(s: &Session) -> Value {
+    json!({"tabs": s.tabs(), "active": s.active_tab()})
+}
+
+fn new_tab(s: &mut Session, _: &Value) -> CmdResult {
+    if s.tab_count() >= crate::tabs::MAX_TABS {
+        return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
+    }
+    leave(s)?;
+    s.push_tab();
+    Ok(tabs_json(s))
+}
+
+/// Close a tab: its note is saved first; an unsaved new note needs `discard`.
+fn close_tab(s: &mut Session, v: &Value) -> CmdResult {
+    let discard = p::bool(v, "discard") == Some(true);
+    let active = s.active_tab();
+    let index = match v.get("index") {
+        None => active,
+        Some(_) => p::usize(v, "index")
+            .filter(|i| *i < s.tab_count())
+            .ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", s.tab_count() - 1)))?,
+    };
+    if index == active {
+        if s.dirty && s.path.is_none() && !discard {
+            return Err(CmdError::Params(UNSAVED.into()));
+        }
+        leave(s)?;
+        s.drop_active_tab();
+    } else {
+        let unsaved = s.tabs().get(index).is_some_and(|t| t.dirty && t.path.is_none());
+        if unsaved && !discard {
+            return Err(CmdError::Params(UNSAVED.into()));
+        }
+        s.drop_parked_tab(index);
+    }
+    Ok(tabs_json(s))
+}
+
+fn close_other_tabs(s: &mut Session, v: &Value) -> CmdResult {
+    let unsaved = s.unsaved_parked();
+    if unsaved > 0 && p::bool(v, "discard") != Some(true) {
+        return Err(CmdError::Params(format!(
+            "{unsaved} other tab(s) have new notes with unsaved changes and no file: save them first, or pass \"discard\": true"
+        )));
+    }
+    s.drop_parked_tabs();
+    Ok(tabs_json(s))
+}
+
+fn switch(s: &mut Session, to: usize) -> CmdResult {
+    if to != s.active_tab() {
+        leave(s)?;
+        s.switch_tab(to);
+    }
+    Ok(tabs_json(s))
+}
+
+fn next_tab(s: &mut Session, _: &Value) -> CmdResult {
+    let to = s.active_tab().saturating_add(1) % s.tab_count();
+    switch(s, to)
+}
+
+fn prev_tab(s: &mut Session, _: &Value) -> CmdResult {
+    let n = s.tab_count();
+    let to = s.active_tab().checked_sub(1).unwrap_or(n - 1);
+    switch(s, to)
+}
+
+fn go_to_tab(s: &mut Session, v: &Value) -> CmdResult {
+    let n = s.tab_count();
+    let to = if p::bool(v, "last") == Some(true) {
+        n - 1
+    } else {
+        p::usize(v, "index")
+            .filter(|i| *i < n)
+            .ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", n - 1)))?
+    };
+    switch(s, to)
+}
+
+/// Open the last closed tab's note again, in a new tab.
+fn reopen_closed_tab(s: &mut Session, _: &Value) -> CmdResult {
+    let path = s.pop_closed().ok_or_else(|| CmdError::Disabled("no tab was closed".into()))?;
+    s.run("file.open", &json!({"path": path, "newTab": true}))?;
+    Ok(tabs_json(s))
+}
+
+fn list_tabs(s: &mut Session, _: &Value) -> CmdResult {
+    Ok(tabs_json(s))
 }

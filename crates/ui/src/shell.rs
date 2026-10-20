@@ -16,6 +16,8 @@ use crate::look::{Look, color, paint_box};
 #[derive(Clone, Debug, PartialEq)]
 pub enum Ask {
     Open(String),
+    /// Open in a new tab (Mod+click, middle click, the context menu).
+    OpenInNewTab(String),
     /// Open a vault (the app asks for its folder).
     OpenVault,
     /// A new note in this folder of the vault (`""`: the root).
@@ -45,7 +47,7 @@ pub const BACKLINKS: Node<'static> = Node::with("sidebar", &["backlinks"]);
 
 /// One row of a panel: background by state, an indent, a label, an optional faint hint, and
 /// for a folder a chevron drawn in code (`Some(open)`).
-fn row(
+pub(crate) fn row(
     ui: &mut egui::Ui,
     look: &mut Look,
     panel: Node<'static>,
@@ -101,6 +103,17 @@ fn row(
     }
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
     resp
+}
+
+/// A click on a note opens it; Mod+click or a middle click opens it in a new tab.
+fn open_ask(ui: &egui::Ui, resp: &egui::Response, path: String) -> Option<Ask> {
+    if resp.middle_clicked() || resp.clicked() && ui.input(|i| i.modifiers.command) {
+        Some(Ask::OpenInNewTab(path))
+    } else if resp.clicked() {
+        Some(Ask::Open(path))
+    } else {
+        None
+    }
 }
 
 fn heading(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
@@ -225,6 +238,10 @@ impl Explorer {
                 let resp = row(ui, look, EXPLORER, classes, indent + 14.0, label, "", None);
                 let p = path.as_str().to_string();
                 resp.context_menu(|ui| {
+                    if ui.button("Open in new tab").clicked() {
+                        *ask = Some(Ask::OpenInNewTab(p.clone()));
+                        ui.close();
+                    }
                     if ui.button("Rename…").clicked() {
                         *ask = Some(Ask::Rename(p.clone()));
                         ui.close();
@@ -234,8 +251,8 @@ impl Explorer {
                         ui.close();
                     }
                 });
-                if resp.clicked() {
-                    *ask = Some(Ask::Open(p));
+                if let Some(a) = open_ask(ui, &resp, p) {
+                    *ask = Some(a);
                 }
             }
         }
@@ -281,10 +298,10 @@ impl Backlinks {
                 Some((f, n)) => (f.to_string(), n.to_string()),
                 None => (String::new(), path.clone()),
             };
-            if row(ui, look, BACKLINKS, &["note"], 0.0, name.strip_suffix(".md").unwrap_or(&name), &folder, None)
-                .clicked()
-            {
-                ask = Some(Ask::Open(path));
+            let resp =
+                row(ui, look, BACKLINKS, &["note"], 0.0, name.strip_suffix(".md").unwrap_or(&name), &folder, None);
+            if let Some(a) = open_ask(ui, &resp, path) {
+                ask = Some(a);
             }
         }
         ask

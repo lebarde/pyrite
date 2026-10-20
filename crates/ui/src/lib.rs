@@ -15,6 +15,7 @@ pub mod editor;
 pub mod icons;
 pub mod look;
 pub mod shell;
+pub mod tabs;
 
 use std::sync::mpsc::{Receiver, Sender};
 
@@ -28,6 +29,7 @@ use crate::editor::{Action, Editor};
 use crate::icons::Icon;
 use crate::look::{Look, color};
 use crate::shell::{Ask, Backlinks, Explorer};
+use crate::tabs::TabAsk;
 
 /// Seconds without typing before a note with a file is saved (Obsidian saves as you type).
 pub const AUTOSAVE_AFTER: f64 = 2.0;
@@ -165,6 +167,7 @@ impl App {
     fn panel_ask(&mut self, ask: Ask) {
         match ask {
             Ask::Open(path) => self.run("file.open", json!({"path": path})),
+            Ask::OpenInNewTab(path) => self.run("file.open", json!({"path": path, "newTab": true})),
             Ask::OpenVault => self.browse(None),
             Ask::NewNote(folder) => self.run("file.new", json!({"folder": folder})),
             Ask::NewFolder(parent) => {
@@ -365,14 +368,74 @@ impl App {
         if let Some(ask) = ask {
             self.panel_ask(ask);
         }
+        let mut tab_ask = None;
+        let mut empty_ask = None;
         egui::CentralPanel::default().frame(egui::Frame::NONE.fill(color(app.background))).show(ui, |ui| {
-            if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
+            tab_ask = tabs::bar(ui, &mut self.look, &self.session);
+            if self.shows_empty_tab() {
+                empty_ask = self.empty_tab(ui);
+            } else if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
                 self.act(&ctx, action);
             }
         });
+        if let Some(ask) = tab_ask {
+            self.tab_ask(ask);
+        }
+        match empty_ask {
+            Some("nav.quickSwitcher") => self.open_switcher(),
+            Some(id) => self.run(id, json!({})),
+            None => {}
+        }
         self.palette(&ctx);
         self.confirm_delete(&ctx);
         self.picker(&ctx);
+    }
+
+    /// An empty tab (a new tab, nothing opened in it yet) in a vault: it shows what to do
+    /// instead of an editor.
+    fn shows_empty_tab(&self) -> bool {
+        self.session.vault_root.is_some() && self.session.tab_is_empty()
+    }
+
+    /// What an empty tab offers; the command asked for, if any.
+    fn empty_tab(&mut self, ui: &mut egui::Ui) -> Option<&'static str> {
+        let hint = self.look.style(&[editor::EDITOR, Node::with("span", &["hint"])]);
+        let r = ui.available_rect_before_wrap();
+        let w = 300.0f32.min(r.width());
+        let col = egui::Rect::from_min_size(
+            egui::pos2(r.center().x - w / 2.0, r.top() + r.height() * 0.25),
+            vec2(w, r.height() * 0.6),
+        );
+        let mut asked = None;
+        ui.scope_builder(egui::UiBuilder::new().max_rect(col), |ui| {
+            ui.add_space(hint.margin.top);
+            ui.label(egui::RichText::new("No file is open").font(self.look.font(&hint)).color(color(hint.color)));
+            ui.add_space(hint.margin.bottom);
+            for (label, key, id) in [
+                ("Create new note", "Mod+N", "file.new"),
+                ("Go to file", "Mod+O", "nav.quickSwitcher"),
+                ("Close", "Mod+W", "workspace.closeTab"),
+            ] {
+                if shell::row(ui, &mut self.look, editor::EDITOR, &["action"], 0.0, label, key, None).clicked() {
+                    asked = Some(id);
+                }
+            }
+        });
+        asked
+    }
+
+    /// Run what the tab bar asked for.
+    fn tab_ask(&mut self, ask: TabAsk) {
+        match ask {
+            TabAsk::Activate(i) => self.run("workspace.goToTab", json!({"index": i})),
+            TabAsk::Close(i) => self.run("workspace.closeTab", json!({"index": i})),
+            TabAsk::CloseOthers(i) => {
+                self.run("workspace.goToTab", json!({"index": i}));
+                self.run("workspace.closeOtherTabs", json!({}));
+            }
+            TabAsk::New => self.run("workspace.newTab", json!({})),
+        }
+        self.editor.reset_goal();
     }
 
     /// Run what the mouse asked for in the editor.
@@ -380,8 +443,8 @@ impl App {
         match action {
             Action::Select(sel) => self.run("select.set", json!({"anchor": sel.anchor, "focus": sel.focus})),
             Action::ToggleTask(block) => self.run("format.toggleTask", json!({"block": block})),
-            Action::FollowLink(at) => {
-                if let Ok(r) = self.session.run("link.followLink", &json!({"at": at}))
+            Action::FollowLink(at, new_tab) => {
+                if let Ok(r) = self.session.run("link.followLink", &json!({"at": at, "newTab": new_tab}))
                     && let Some(url) = r.get("external").and_then(Value::as_str)
                 {
                     // Opening a browser is the window's job; the engine only names the URL.
@@ -476,8 +539,9 @@ impl App {
     }
 
     fn typed(&mut self, id: &str, params: Value) {
-        // Reading view shows the note; it doesn't take typing (switch back with Mod+E).
-        if self.session.appearance.mode == Mode::Reading {
+        // Reading view shows the note; it doesn't take typing (switch back with Mod+E). An
+        // empty tab has no note to type in.
+        if self.session.appearance.mode == Mode::Reading || self.shows_empty_tab() {
             return;
         }
         self.editor.reset_goal();
@@ -501,6 +565,23 @@ impl App {
             }
             self.editor.reveal = true;
             return;
+        }
+        // Ctrl+Tab and Ctrl+Shift+Tab (Control on macOS too) cycle tabs, besides their
+        // registry shortcuts; Mod+1…8 go to a tab, Mod+9 to the last.
+        if modifiers.ctrl && !modifiers.alt && key == Key::Tab {
+            self.run(if modifiers.shift { "workspace.prevTab" } else { "workspace.nextTab" }, json!({}));
+            return;
+        }
+        if modifiers.command && !modifiers.alt && !modifiers.shift {
+            let digit =
+                [Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5, Key::Num6, Key::Num7, Key::Num8, Key::Num9]
+                    .iter()
+                    .position(|k| *k == key);
+            match digit {
+                Some(8) => return self.run("workspace.goToTab", json!({"last": true})),
+                Some(i) => return self.run("workspace.goToTab", json!({"index": i})),
+                None => {}
+            }
         }
         let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
         // The clipboard keys arrive as Copy, Cut and Paste events too: handled there, once.
@@ -913,6 +994,9 @@ mod tests {
             h.run();
         }
         h.state_mut().session.run("select.all", &json!({})).unwrap();
+        h.state_mut().session.run("workspace.newTab", &json!({})).unwrap();
+        h.run();
+        h.state_mut().session.run("workspace.prevTab", &json!({})).unwrap();
         h.state_mut().palette = Some(Palette::default());
         h.run();
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
@@ -1025,6 +1109,56 @@ mod tests {
         assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha");
         // The backlinks panel names B (in the explorer too: two "B" rows).
         assert_eq!(h.get_all_by_label("B").count(), 2);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    fn tab_titles(h: &Harness<'static, App>) -> Vec<String> {
+        h.state().session.tabs().into_iter().map(|t| t.title).collect()
+    }
+
+    /// Tabs from the window: a middle click in the explorer opens a new tab, `+` an empty one
+    /// (which shows what to do and takes no typing), Mod+1 and Ctrl+Tab switch, Mod+W closes,
+    /// a tab's close button too.
+    #[test]
+    fn tabs_open_switch_and_close_from_the_window() {
+        let (dir, mut s) = vault("tabs");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        // The explorer's row comes first (the backlinks panel names B too).
+        let p = h.get_all_by_label("B").next().unwrap().rect().center();
+        h.hover_at(p);
+        h.run();
+        for pressed in [true, false] {
+            h.event(egui::Event::PointerButton {
+                pos: p,
+                button: egui::PointerButton::Middle,
+                pressed,
+                modifiers: Modifiers::NONE,
+            });
+        }
+        h.run();
+        assert_eq!(tab_titles(&h), ["A", "B"]);
+        h.get_by_label("New tab").click();
+        h.run();
+        assert_eq!(tab_titles(&h), ["A", "B", "New tab"]);
+        h.get_by_label("No file is open");
+        h.event(egui::Event::Text("typed".into()));
+        h.run();
+        assert!(h.state().session.tab_is_empty());
+        h.key_press_modifiers(Modifiers::COMMAND, Key::Num1);
+        h.run();
+        assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha");
+        h.key_press_modifiers(Modifiers::CTRL, Key::Tab);
+        h.run();
+        assert_eq!(h.state().session.active_tab(), 1);
+        h.key_press_modifiers(Modifiers::COMMAND, Key::W);
+        h.run();
+        assert_eq!(tab_titles(&h), ["A", "New tab"]);
+        // The active tab's close button.
+        h.get_by_label("Close New tab").click();
+        h.run();
+        assert_eq!(tab_titles(&h), ["A"]);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

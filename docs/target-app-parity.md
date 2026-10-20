@@ -1,6 +1,6 @@
 # Pyrite parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (re-estimated after G4–G5) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (tabs landed) · **Target:** Obsidian 1.8.10
 
 The authoritative assessment of how close Pyrite is to Obsidian 1.8.10. [`ROADMAP.md`](../ROADMAP.md)
 summarizes it; [`gaps.md`](gaps.md) itemizes every shortfall; the generated catalog coverage is
@@ -40,7 +40,7 @@ Weighted feature depth: **Σ weight × parity / 100 ≈ 39%** (was ≈ 9.5% on 2
 | Audience | Ready | Hours to ~95% | Work that dominates |
 |---|---|---|---|
 | Full target | ~25% | ~550 h (plus ~465 h for extensions and the plugin bridge, [extensions.md](extensions.md)) | canvas, graph, settings, panes, plugins, themes |
-| Mainstream user | ~40% | ~150 h | `[[` suggestions, images and embeds, search pane, tabs and splits, settings, properties view |
+| Mainstream user | ~40% | ~142 h | `[[` suggestions, images and embeds, search pane, split panes, settings, properties view |
 | Essentials user | ~70% | ~30 h | a hand check of the alpha gate on the desktop app, `[[` suggestions, images, renaming updates links |
 
 Discounts applied to the mainstream and essentials numbers (each with its evidence): no person
@@ -52,5 +52,6 @@ safe for Markdown (byte-exact saves) but the `.obsidian/` settings are not read.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Tabs landed: mainstream gap now names split panes |
 | 2026-10-20 | minor | Re-estimated after G4.1–G5.2 (rendered editor, vault shell, note management): ≈ 39% weighted depth |
 | 2026-10-17 | major | First version |

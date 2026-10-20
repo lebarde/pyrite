@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** major (T1–T4: a coherent CSS subset, the vocabulary as data, theme settings) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (T5: built-in dark themes Nocturne and Ember) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -69,6 +69,23 @@ and the links with it.
 .theme-dark { --background: #15161a; }
 ```
 
+## Themes shipped with Pyrite
+
+Two dark themes are compiled into the binary, next to the default theme (original work, like
+it): `appearance.listThemes` lists them, `appearance.setTheme {"builtin": "nocturne"}` picks
+one.
+
+| Theme | Look |
+|---|---|
+| `nocturne` | a clear night: deep indigo, moonlit headings, amber accent, periwinkle links |
+| `ember` | embers in a hearth: warm charcoal, peach headings, coral accent, honey code, airier lines |
+
+Each layers over the default theme like a user's theme, sets only documented variables plus a
+few rules, and keeps everything under `.theme-dark`: choosing one switches to Dark Mode, and
+Light Mode stays the default light theme (a test checks all three). The accent, size and font
+settings apply over them too. In the vault they are saved by name (`"builtinTheme": true`),
+never copied into `.pyrite/themes/`. Sources: `crates/style/src/themes/`.
+
 ## What CSS is supported
 
 | Area | Supported | Not supported (reported, skipped) |
@@ -136,7 +153,8 @@ The built-in theme, then the user's theme, then snippets in the order they were 
 | Command | What it does |
 |---|---|
 | `appearance.setScheme` / `appearance.toggleScheme` | light or dark |
-| `appearance.setTheme` | a theme from `css` or a `.css` file `path`; no parameter: built-in only |
+| `appearance.setTheme` | a shipped theme by name (`builtin`), or a theme from `css` or a `.css` file `path`; no parameter: the default theme only |
+| `appearance.listThemes` | the shipped themes and the one in use |
 | `appearance.addSnippet` / `appearance.removeSnippet` | named snippets layered on top |
 | `appearance.setAccentColor` | the accent colour over any theme (`{}`: the theme's own) |
 | `appearance.setFontSize` | the note's text size, 8–48 px (`{}`: the theme's own) |
@@ -188,6 +206,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | T5: built-in dark themes Nocturne and Ember, `appearance.listThemes` |
 | 2026-10-20 | major | T1–T4: property table and CSS-wide keywords, value validation, `calc()`, `color-mix()`, `:is()`/`:where()`/`:not()`, `::selection`, per-side borders; vocabulary as data with warnings; Pyrite variable tiers; accent, size and font settings |
 | 2026-10-20 | minor | G4.6: appearance saved in `.pyrite/`; tables in the style tree |
 | 2026-10-20 | major | First version: CSS subset, style tree, appearance commands |

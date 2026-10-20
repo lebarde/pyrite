@@ -1,0 +1,45 @@
+/* Nocturne: a built-in dark theme of Pyrite. Original work, part of Pyrite (MIT OR Apache-2.0).
+ *
+ * A clear night: deep indigo, moonlit headings, amber for what you act on (caret, tags,
+ * bullets, the current row) and periwinkle links. Everything is under `.theme-dark`: choosing
+ * the theme switches to Dark Mode, and Light Mode stays the built-in light theme.
+ */
+
+.theme-dark {
+  --accent: #e8b04b;
+  --background: #151a2b;
+  --background-secondary: #1b2134;
+  --text: #dde2f0;
+  --text-muted: #98a2c0;
+  --text-faint: #626b89;
+  --text-on-accent: #1a1406;
+
+  --background-hover: color-mix(in srgb, #8fb4ff 10%, transparent);
+  --background-code: color-mix(in srgb, #8fb4ff 9%, transparent);
+  --border: color-mix(in srgb, #8fb4ff 18%, transparent);
+  --selection: color-mix(in srgb, #8fb4ff 28%, transparent);
+  --active: color-mix(in srgb, var(--accent) 16%, transparent);
+  --highlight: color-mix(in srgb, var(--accent) 34%, transparent);
+  --link: #8fb4ff;
+
+  --heading-color: #f0e2c2;
+  --h1-size: 1.9em;
+  --radius: 5px;
+}
+
+.theme-dark h1 { border-bottom: 1px solid var(--border); padding-bottom: 0.1em; margin-bottom: 0.3em; }
+.theme-dark h2 { color: #e9d3a5; }
+.theme-dark h6 { color: var(--text-muted); }
+.theme-dark blockquote { color: #b3bcd8; border-left: 3px solid var(--link); }
+.theme-dark code, .theme-dark pre { color: #c4d4ff; }
+.theme-dark pre.fence { color: var(--text-faint); }
+.theme-dark span.tag {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+.theme-dark a.external { color: #a9c4ff; }
+.theme-dark strong { color: #f3f5fc; }
+.theme-dark em { color: #e6e1f4; }
+
+.theme-dark sidebar item.is-active { color: #f6e7c8; }
+.theme-dark sidebar h2, .theme-dark statusbar { color: #8790b0; }

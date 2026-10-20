@@ -41,6 +41,49 @@ use value::substitute;
 /// reference of the node vocabulary.
 pub const DEFAULT_CSS: &str = include_str!("default.css");
 
+/// A theme compiled into Pyrite, chosen by name (`appearance.setTheme {"builtin": …}`).
+#[derive(Clone, Copy, Debug, Serialize)]
+pub struct BuiltinTheme {
+    pub name: &'static str,
+    pub label: &'static str,
+    /// The scheme it is made for: choosing it switches to it.
+    #[serde(serialize_with = "scheme_name")]
+    pub scheme: Scheme,
+    pub doc: &'static str,
+    #[serde(skip)]
+    pub css: &'static str,
+}
+
+fn scheme_name<S: serde::Serializer>(s: &Scheme, ser: S) -> Result<S::Ok, S::Error> {
+    ser.serialize_str(match s {
+        Scheme::Light => "light",
+        Scheme::Dark => "dark",
+    })
+}
+
+/// The themes shipped inside the binary (original work, like [`DEFAULT_CSS`]). Each layers over
+/// the built-in theme, as a user's theme does.
+pub const BUILTIN_THEMES: &[BuiltinTheme] = &[
+    BuiltinTheme {
+        name: "nocturne",
+        label: "Nocturne",
+        scheme: Scheme::Dark,
+        doc: "a clear night: deep indigo, moonlit headings, amber accent, periwinkle links",
+        css: include_str!("themes/nocturne.css"),
+    },
+    BuiltinTheme {
+        name: "ember",
+        label: "Ember",
+        scheme: Scheme::Dark,
+        doc: "embers in a hearth: warm charcoal, peach headings, coral accent, honey code",
+        css: include_str!("themes/ember.css"),
+    },
+];
+
+pub fn builtin_theme(name: &str) -> Option<&'static BuiltinTheme> {
+    BUILTIN_THEMES.iter().find(|t| t.name.eq_ignore_ascii_case(name))
+}
+
 /// Parse a stylesheet and add the vocabulary's warnings (selectors that never match).
 pub fn parse_linted(css: &str) -> Stylesheet {
     let mut sheet = parse(css);
@@ -663,6 +706,50 @@ mod tests {
         let b = cache.get(&t, &path);
         assert!(Arc::ptr_eq(&a, &b));
         assert_eq!(*a, t.compute(&path));
+    }
+
+    /// The shipped themes read without a single diagnostic, only set documented variables,
+    /// and keep to their scheme (Light Mode stays the built-in light theme).
+    #[test]
+    fn the_builtin_themes_are_clean_and_scoped_to_their_scheme() {
+        let known: Vec<&str> = vocab::VARIABLES.iter().map(|v| v.name).collect();
+        for t in BUILTIN_THEMES {
+            let sheet = parse_linted(t.css);
+            assert_eq!(sheet.diagnostics, vec![], "{}", t.name);
+            for r in &sheet.rules {
+                for d in r.declarations.iter().filter(|d| d.name.starts_with("--")) {
+                    assert!(known.contains(&d.name.as_str()), "{}: {} is not a documented variable", t.name, d.name);
+                }
+                for sel in &r.selectors {
+                    let root = sel.parts.last().map(|(c, _)| c);
+                    assert!(
+                        root.is_some_and(|c| c.classes == ["theme-dark"]),
+                        "{}: line {} is not under .theme-dark",
+                        t.name,
+                        r.line
+                    );
+                }
+            }
+            let sheets =
+                vec![("default".to_string(), Arc::new(parse(DEFAULT_CSS))), (t.name.to_string(), Arc::new(sheet))];
+            let dark = Theme::new(sheets.clone(), Scheme::Dark);
+            let light = Theme::new(sheets, Scheme::Light);
+            let p = |th: &Theme, cls: &'static [&'static str]| {
+                th.compute(&[Node::with("app", cls), Node::new("editor"), Node::new("p")])
+            };
+            assert_ne!(
+                p(&dark, &["theme-dark"]),
+                Theme::default().compute(&[Node::with("app", &["theme-dark"]), Node::new("editor"), Node::new("p")])
+            );
+            assert_eq!(
+                p(&light, &["theme-light"]).color,
+                Theme::default()
+                    .compute(&[Node::with("app", &["theme-light"]), Node::new("editor"), Node::new("p")])
+                    .color
+            );
+        }
+        assert!(builtin_theme("Nocturne").is_some());
+        assert!(builtin_theme("default").is_none());
     }
 
     #[test]

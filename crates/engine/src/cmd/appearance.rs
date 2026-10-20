@@ -32,9 +32,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"mode": "source"}"#)
             .pure(),
         CommandSpec::new("appearance.setTheme", "Set Theme", "Settings › Appearance", set_theme)
-            .params(r#"{"css"?: string, "path"?: string (a .css file), "name"?: string} (neither: back to the built-in theme)"#)
+            .params(r#"{"builtin"?: string (see appearance.listThemes), "css"?: string, "path"?: string (a .css file), "name"?: string} (none: back to the default theme)"#)
             .example(r#"{"css": ":root { --accent: #8a4fff; }", "name": "violet"}"#)
             .pure(),
+        CommandSpec::new("appearance.listThemes", "List Themes", "Settings › Appearance", list_themes).pure(),
         CommandSpec::new("appearance.addSnippet", "Add CSS Snippet", "Settings › Appearance", add_snippet)
             .params(r#"{"name": string, "css"?: string, "path"?: string} (same name: replaced)"#)
             .example(r#"{"name": "big-headings", "css": "h1 { font-size: 2.4em; }"}"#)
@@ -164,6 +165,24 @@ fn errors(d: &[pyrite_style::Diagnostic]) -> usize {
 }
 
 fn set_theme(s: &mut Session, v: &Value) -> CmdResult {
+    if let Some(name) = p::str(v, "builtin") {
+        if v.get("css").is_some() || v.get("path").is_some() {
+            return Err(CmdError::Params("give `builtin`, `css` or `path`, not several".into()));
+        }
+        let t = pyrite_style::builtin_theme(name).ok_or_else(|| {
+            let names: Vec<&str> = pyrite_style::BUILTIN_THEMES.iter().map(|t| t.name).collect();
+            CmdError::Params(format!(
+                "no built-in theme `{}` (there are: {})",
+                name.chars().take(40).collect::<String>(),
+                names.join(", ")
+            ))
+        })?;
+        // A theme made for one scheme switches to it: that is where its colours are.
+        s.appearance.scheme = t.scheme;
+        s.appearance.theme = Sheet::builtin(t.name);
+        s.appearance.rebuild();
+        return done(s, json!({"theme": t.name, "builtin": true, "scheme": scheme_name(t.scheme)}));
+    }
     let Some((default_name, css)) = css_param(s, v)? else {
         s.appearance.theme = None;
         s.appearance.rebuild();
@@ -175,6 +194,12 @@ fn set_theme(s: &mut Session, v: &Value) -> CmdResult {
     s.appearance.theme = Some(sheet);
     s.appearance.rebuild();
     done(s, report)
+}
+
+/// The themes Pyrite ships and the one in use.
+fn list_themes(s: &mut Session, _: &Value) -> CmdResult {
+    let current = s.appearance.theme.as_ref().map(|t| json!({"name": t.name, "builtin": t.builtin}));
+    Ok(json!({"default": "default", "builtin": pyrite_style::BUILTIN_THEMES, "current": current}))
 }
 
 fn add_snippet(s: &mut Session, v: &Value) -> CmdResult {
@@ -273,6 +298,7 @@ fn state(s: &mut Session, _: &Value) -> CmdResult {
         "scheme": scheme_name(a.scheme),
         "mode": mode_name(a.mode),
         "theme": a.theme.as_ref().map_or("default", |t| t.name.as_str()),
+        "builtinTheme": a.theme.as_ref().is_none_or(|t| t.builtin),
         "snippets": a.snippets.iter().map(|x| x.name.as_str()).collect::<Vec<_>>(),
         "settings": a.settings.to_json(),
         "diagnostics": a.diagnostics().len(),

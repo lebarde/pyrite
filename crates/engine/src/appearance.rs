@@ -29,13 +29,22 @@ pub struct Sheet {
     pub name: String,
     pub css: String,
     pub parsed: Arc<Stylesheet>,
+    /// One of the themes compiled into Pyrite (`pyrite_style::BUILTIN_THEMES`): saved by name,
+    /// never copied into the vault.
+    pub builtin: bool,
 }
 
 impl Sheet {
     pub fn new(name: impl Into<String>, css: impl Into<String>) -> Sheet {
         let css = css.into();
         let parsed = Arc::new(parse_linted(&css));
-        Sheet { name: name.into(), css, parsed }
+        Sheet { name: name.into(), css, parsed, builtin: false }
+    }
+
+    /// A theme compiled into Pyrite, by name.
+    pub fn builtin(name: &str) -> Option<Sheet> {
+        let t = pyrite_style::builtin_theme(name)?;
+        Some(Sheet { builtin: true, ..Sheet::new(t.name, t.css) })
     }
 }
 
@@ -281,6 +290,8 @@ pub struct Settings {
     pub scheme: Option<String>,
     pub mode: Option<Mode>,
     pub theme: Option<String>,
+    /// `theme` names a theme compiled into Pyrite, not a file of `.pyrite/themes/`.
+    pub builtin_theme: bool,
     pub snippets: Vec<String>,
     /// `#rrggbb(aa)`.
     pub accent: Option<String>,
@@ -315,6 +326,7 @@ impl Appearance {
             scheme: Some(scheme_name(self.scheme).to_string()),
             mode: Some(self.mode),
             theme: self.theme.as_ref().map(|t| file_name(&t.name)),
+            builtin_theme: self.theme.as_ref().is_some_and(|t| t.builtin),
             snippets: self.snippets.iter().map(|s| file_name(&s.name)).collect(),
             accent: self.settings.accent.map(|c| c.hex()),
             font_size: self.settings.font_size,
@@ -329,7 +341,7 @@ impl Appearance {
     pub fn save(&self, access: &FileAccess, root: Option<&Path>) -> Value {
         let Some(root) = root else { return json!({"saved": false, "reason": "no vault is open"}) };
         let mut files: Vec<(PathBuf, String)> = Vec::new();
-        if let Some(t) = &self.theme {
+        if let Some(t) = self.theme.as_ref().filter(|t| !t.builtin) {
             files.push((sheet_path(root, "themes", &t.name), t.css.clone()));
         }
         for sn in &self.snippets {
@@ -373,8 +385,21 @@ impl Appearance {
                 }
             }
         };
-        self.theme = settings.theme.as_deref().and_then(|n| read("themes", n));
+        let mut unknown_builtin = None;
+        self.theme = match settings.theme.as_deref() {
+            Some(n) if settings.builtin_theme => {
+                let t = Sheet::builtin(n);
+                if t.is_none() {
+                    unknown_builtin =
+                        Some(format!("no built-in theme named `{}`", n.chars().take(40).collect::<String>()));
+                }
+                t
+            }
+            Some(n) => read("themes", n),
+            None => None,
+        };
         self.snippets = settings.snippets.iter().take(MAX_SNIPPETS).filter_map(|n| read("snippets", n)).collect();
+        problems.extend(unknown_builtin);
         // Values from the file are checked like a command's parameters; bad ones are dropped.
         let accent = settings.accent.as_deref().map(|c| (c, pyrite_style::value::parse_color(c)));
         if let Some((c, None)) = accent {

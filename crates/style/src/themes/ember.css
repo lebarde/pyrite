@@ -1,0 +1,51 @@
+/* Ember: a built-in dark theme of Pyrite. Original work, part of Pyrite (MIT OR Apache-2.0).
+ *
+ * Embers in a hearth: warm charcoal, peach headings, coral for what you act on, honey for
+ * code, a little more air between lines. Everything is under `.theme-dark`: choosing the theme
+ * switches to Dark Mode, and Light Mode stays the built-in light theme.
+ */
+
+.theme-dark {
+  --accent: #f07a5a;
+  --background: #1d1715;
+  --background-secondary: #251e1b;
+  --text: #ede1d8;
+  --text-muted: #b39e92;
+  --text-faint: #7c6a60;
+  --text-on-accent: #24100a;
+
+  --background-hover: color-mix(in srgb, #ffb38a 9%, transparent);
+  --background-code: color-mix(in srgb, #ffb38a 8%, transparent);
+  --border: color-mix(in srgb, #ffb38a 16%, transparent);
+  --selection: color-mix(in srgb, var(--accent) 27%, transparent);
+  --active: color-mix(in srgb, var(--accent) 17%, transparent);
+  --highlight: color-mix(in srgb, #e0a43c 40%, transparent);
+  --link: #ff9b7a;
+
+  --heading-color: #ffb88f;
+  --heading-weight: bold;
+  --h1-size: 2em;
+  --h2-size: 1.55em;
+  --line-height: 1.7;
+  --radius: 7px;
+}
+
+.theme-dark h1, .theme-dark h2 { letter-spacing: 0.01em; }
+.theme-dark h3, .theme-dark h4 { color: #f2c6a4; }
+.theme-dark h5, .theme-dark h6 { color: var(--text-muted); }
+.theme-dark blockquote {
+  color: #d3bfb2;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border-left: 4px solid var(--accent);
+  border-radius: 2px;
+}
+.theme-dark code, .theme-dark pre { color: #e8c07a; }
+.theme-dark pre.fence { color: var(--text-faint); }
+.theme-dark mark { color: #fff4e6; }
+.theme-dark span.tag { color: #ffb88f; }
+.theme-dark li.done { opacity: 0.75; }
+.theme-dark a.wikilink { color: var(--link); }
+
+.theme-dark toolbar, .theme-dark statusbar { background: #19140f; }
+.theme-dark sidebar { background: #211a17; }
+.theme-dark sidebar item.is-active { color: #ffd2b8; }

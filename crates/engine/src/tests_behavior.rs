@@ -629,3 +629,49 @@ fn browse_lists_folders_and_sidebars_toggle() {
     assert!(!s.workspace.left_sidebar && s.workspace.right_sidebar);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The themes compiled into Pyrite are chosen by name, switch to their scheme, and are saved
+/// in the vault by name only (no copy of their CSS).
+#[test]
+fn builtin_themes_are_chosen_by_name_and_saved_by_name() {
+    let (dir, mut s) = temp_vault("builtin-theme");
+    let list = s.run("appearance.listThemes", &json!({})).unwrap();
+    let names: Vec<&str> = list["builtin"].as_array().unwrap().iter().filter_map(|t| t["name"].as_str()).collect();
+    assert_eq!(names, vec!["nocturne", "ember"]);
+    let background =
+        |s: &mut Session| s.run("appearance.inspect", &json!({"path": "app"})).unwrap()["background"].clone();
+    let default_dark = {
+        s.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
+        let b = background(&mut s);
+        s.run("appearance.setScheme", &json!({"scheme": "light"})).unwrap();
+        b
+    };
+    let r = s.run("appearance.setTheme", &json!({"builtin": "Ember"})).unwrap();
+    assert_eq!(
+        (r["theme"].clone(), r["scheme"].clone(), r["settings"]["saved"].clone()),
+        (json!("ember"), json!("dark"), json!(true))
+    );
+    let ember = background(&mut s);
+    assert_ne!(ember, default_dark);
+    s.run("appearance.setTheme", &json!({"builtin": "nocturne"})).unwrap();
+    assert_ne!(background(&mut s), ember);
+    assert!(
+        !dir.join(".pyrite/themes").exists() || std::fs::read_dir(dir.join(".pyrite/themes")).unwrap().next().is_none()
+    );
+    assert!(s.run("appearance.setTheme", &json!({"builtin": "solarized"})).is_err());
+    assert!(s.run("appearance.setTheme", &json!({"builtin": "ember", "css": "p {}"})).is_err());
+
+    let mut t = Session::new(Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let st = t.run("appearance.state", &json!({})).unwrap();
+    assert_eq!(
+        (st["theme"].clone(), st["builtinTheme"].clone(), st["scheme"].clone()),
+        (json!("nocturne"), json!(true), json!("dark"))
+    );
+    assert_eq!(
+        t.run("appearance.listThemes", &json!({})).unwrap()["current"],
+        json!({"name": "nocturne", "builtin": true})
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}

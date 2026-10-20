@@ -199,7 +199,9 @@ fn parse_into(text: &str, range: Range<usize>, depth: usize, out: &mut Inline) {
                         };
                         push(out, Kind::Marker, inner_start, shown_from);
                         push(out, Kind::Marker, k, close);
-                        out.links.push(LinkSpan { range: i..close, target: target.trim().to_string(), kind });
+                        // In a table the alias bar is escaped: `[[Note\\|alias]]`.
+                        let target = target.strip_suffix('\\').unwrap_or(target).trim();
+                        out.links.push(LinkSpan { range: i..close, target: target.to_string(), kind });
                         i = close;
                         continue;
                     }
@@ -465,6 +467,8 @@ mod tests {
         // An alias hides the target: `[[`, `Note#Part|` and `]]` are markers.
         assert_eq!(spans("[[a|b]]", Kind::Marker), vec!["[[", "a|", "]]"]);
         assert_eq!(spans("[**bold** link](u)", Kind::Strong), vec!["**bold**"]);
+        let t = "| [[Kiwi\\|fuzzy]] |";
+        assert_eq!(parse(t, 0..t.len()).links.first().map(|l| l.target.as_str()), Some("Kiwi"));
     }
 
     proptest! {

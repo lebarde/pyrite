@@ -15,7 +15,8 @@ is the reference for this page.
 app (:root, .theme-light | .theme-dark)
   toolbar > button (:hover :active :disabled)
   editor
-    p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence)    one per line
+    p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
+    tr (.head .delimiter) > th | td                                 one per line
       strong, em, del, mark, code, a (.wikilink .external .embed)
       span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
     selection, caret
@@ -24,7 +25,10 @@ app (:root, .theme-light | .theme-dark)
 ```
 
 - A line is one element: `h2` for `## Plan`, `li.task.done` for `- [x] …`, `pre` inside a code
-  fence (`pre.fence` for the fence lines). The caret's line also has `.is-active`.
+  fence (`pre.fence` for the fence lines), `tr.head` / `tr` for a table's rows (their cells
+  are `th` / `td`; the delimiter row is hidden while the table is rendered). The caret's lines
+  also have `.is-active`; lines whose Markdown shows (the caret's, every line in Source mode)
+  have `.is-source`.
 - Inline syntax nests, outermost first: `a > strong > em > del > mark`, then one leaf (`code`,
   `span.tag`…). `**[[Note]]**` is `a.wikilink > strong`.
 - `span.marker` is Markdown syntax (`**`, `[[`, `## `). Live Preview hides it except on the

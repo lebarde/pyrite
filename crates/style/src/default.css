@@ -5,8 +5,9 @@
  *   app (:root, .theme-light | .theme-dark)
  *     toolbar > button (:hover :active :disabled)
  *     editor
- *       p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence)   one per line;
- *                                   .is-active on the caret's line
+ *       p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
+ *       tr (.head .delimiter) > th | td                one per line; .is-active on the
+ *                                   caret's lines, .is-source where syntax shows
  *         strong, em, del, mark, code, a (.wikilink .external .embed)
  *         span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
  *       selection, caret
@@ -93,6 +94,12 @@ blockquote { color: var(--text-muted); border-left: 3px solid var(--accent); pad
 li.done { color: var(--text-muted); text-decoration: line-through; }
 pre { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-code); padding: 0 8px; }
 pre.fence { color: var(--text-faint); }
+
+tr { border-bottom: 1px solid var(--border); }
+tr.head { border-bottom: 2px solid var(--border); }
+tr.is-source { border-width: 0; }
+th, td { padding: 0 10px; }
+th { font-weight: bold; }
 
 strong { font-weight: bold; }
 em { font-style: italic; }

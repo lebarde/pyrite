@@ -15,7 +15,7 @@ use egui::epaint::text::{LayoutJob, TextWrapping};
 use egui::{Galley, Pos2, Rect, Sense, Stroke, Vec2, pos2, vec2};
 use pyrite_engine::model::{Block, Document, Pos};
 use pyrite_engine::render::inline::LinkSpan;
-use pyrite_engine::render::{Display, Elem, Mode, render_line};
+use pyrite_engine::render::{Display, Elem, Mode, RenderLine, render_line, render_table_row, table};
 use pyrite_engine::style::{ComputedStyle, Node};
 use pyrite_engine::{Selection, Session};
 
@@ -54,8 +54,29 @@ struct Layout {
 /// view, width, theme and fonts give the same layout.
 struct Cached {
     block: Arc<Block>,
-    key: (bool, Mode, u32, u64, bool),
+    key: LayoutKey,
     layout: Arc<Layout>,
+    used: bool,
+}
+
+/// Everything a block's layout depends on besides its text.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct LayoutKey {
+    active: bool,
+    mode: Mode,
+    wrap: u32,
+    theme: u64,
+    fonts: bool,
+    kind: Kind,
+    /// The table's column grid ([`Columns::key`]), `0` outside rendered tables.
+    cols: u64,
+}
+
+/// Measured cell widths of a table row, by block (same rules as [`Cached`]).
+struct Measured {
+    block: Arc<Block>,
+    key: (Mode, u64, bool, Kind),
+    widths: Arc<Vec<f32>>,
     used: bool,
 }
 
@@ -156,6 +177,8 @@ pub struct Editor {
     viewport_h: f32,
     /// Layouts by block address (see [`Cached`]).
     cache: HashMap<usize, Cached>,
+    /// Table cell widths by block address.
+    measured: HashMap<usize, Measured>,
     /// Blocks laid out in the last frame (the rest came from the cache), for tests.
     pub laid_out: usize,
 }
@@ -191,56 +214,184 @@ fn line_node<'a>(elem: &Elem, classes: &'a [&'a str]) -> Node<'a> {
 }
 
 /// Lay out one block: its galley, the source map, the checkboxes to draw, and the line style.
-fn layout_block(ui: &egui::Ui, look: &mut Look, block: &Block, mode: Mode, active: bool, wrap: f32) -> Layout {
-    let rl = render_line(block, mode, active);
+/// How a block renders: a plain line, or a row of table `t` with its role.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Kind {
+    Line,
+    Row(table::Role),
+}
+
+/// The column grid of a rendered table, from the start of a row's text: each column's x and
+/// width (cell padding included), and its alignment.
+#[derive(Clone, Debug, Default, PartialEq)]
+struct Columns {
+    x: Vec<f32>,
+    w: Vec<f32>,
+    pad: f32,
+    aligns: Vec<table::Align>,
+}
+
+impl Columns {
+    /// A cache key: the same grid gives the same row layout.
+    fn key(&self) -> u64 {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        for v in self.x.iter().chain(&self.w) {
+            v.to_bits().hash(&mut h);
+        }
+        self.aligns.hash(&mut h);
+        h.finish()
+    }
+}
+
+/// One styled piece of a line, before it is assembled into a galley.
+struct Piece {
+    text: String,
+    format: egui::TextFormat,
+    source: Range<usize>,
+    display: Display,
+    is_box: bool,
+    style: Arc<ComputedStyle>,
+    cell: Option<usize>,
+}
+
+/// The line's render runs, styled: its pieces, the line's style and its element classes.
+fn pieces(
+    look: &mut Look,
+    block: &Block,
+    kind: Kind,
+    mode: Mode,
+    active: bool,
+) -> (Vec<Piece>, Arc<ComputedStyle>, RenderLine) {
+    let rl = match kind {
+        Kind::Line => render_line(block, mode, active),
+        Kind::Row(role) => render_table_row(block, role, mode, active),
+    };
     let mut classes: Vec<&str> = rl.elem.classes.to_vec();
     if active {
         classes.push("is-active");
+    }
+    if active || mode == Mode::Source {
+        classes.push("is-source");
     }
     if block.folded {
         classes.push("is-folded");
     }
     let lnode = line_node(&rl.elem, &classes);
     let line_style = look.style(&[EDITOR, lnode]);
-    let inner = (wrap - line_style.padding.left - line_style.padding.right - line_style.border_width.left).max(40.0);
-
-    let mut job = LayoutJob { wrap: TextWrapping::wrap_at_width(inner), ..LayoutJob::default() };
-    let mut segs = Vec::with_capacity(rl.runs.len());
-    let mut boxes = Vec::new();
-    let mut chars = 0usize;
+    let mut out = Vec::with_capacity(rl.runs.len().saturating_add(1));
     for run in &rl.runs {
         let class_lists: Vec<Vec<&str>> = run.nodes.iter().map(|e| e.classes.to_vec()).collect();
         let mut path = vec![EDITOR, lnode];
         path.extend(run.nodes.iter().zip(&class_lists).map(|(e, c)| Node::with(e.tag, c)));
         let style = look.style(&path);
         let display = if style.hidden { Display::Hidden } else { run.display };
-        let is_box = run.nodes.iter().any(|e| e.classes.contains(&"checkbox"));
-        let piece: &str = match display {
-            Display::Hidden => {
-                segs.push(Seg { shown: chars..chars, source: run.range.clone(), verbatim: false });
-                continue;
-            }
-            Display::Text => block.text.get(run.range.clone()).unwrap_or(""),
+        let is_box =
+            run.nodes.iter().any(|e| e.classes.contains(&"checkbox")) && matches!(display, Display::Replace(_));
+        let text = match display {
+            Display::Hidden => String::new(),
+            Display::Text => block.text.get(run.range.clone()).unwrap_or("").to_string(),
             // A placeholder the width of a box; the box is drawn in code.
-            Display::Replace(_) if is_box => "\u{2003} ",
-            Display::Replace(s) => s,
+            Display::Replace(_) if is_box => "\u{2003} ".to_string(),
+            Display::Replace(r) => r.to_string(),
         };
-        let n = piece.chars().count();
-        job.append(piece, 0.0, look.text_format(&style));
-        if is_box && matches!(display, Display::Replace(_)) {
-            let checked = rl.elem.classes.contains(&"done");
-            boxes.push(Checkbox { shown: chars..chars.saturating_add(1), checked, style: Arc::clone(&style) });
+        let mut format = look.text_format(&style);
+        if style.background == line_style.background {
+            // The line's box paints its background; text over it would paint it twice.
+            format.background = egui::Color32::TRANSPARENT;
         }
-        segs.push(Seg {
-            shown: chars..chars.saturating_add(n),
-            source: run.range.clone(),
-            verbatim: display == Display::Text,
-        });
-        chars = chars.saturating_add(n);
+        out.push(Piece { text, format, source: run.range.clone(), display, is_box, style, cell: run.cell });
     }
     if block.folded {
         let marker = look.style(&[EDITOR, lnode, Node::with("span", &["marker"])]);
-        job.append(" …", 0.0, look.text_format(&marker));
+        out.push(Piece {
+            text: " …".into(),
+            format: look.text_format(&marker),
+            source: block.text.len()..block.text.len(),
+            display: Display::Replace("…"),
+            is_box: false,
+            style: marker,
+            cell: None,
+        });
+    }
+    (out, line_style, rl)
+}
+
+/// The width of each cell's visible text (a table row's), for the column grid.
+fn cell_widths(ui: &egui::Ui, pieces: &[Piece]) -> Vec<f32> {
+    let n = pieces.iter().filter_map(|p| p.cell).max().map_or(0, |m| m.saturating_add(1));
+    (0..n)
+        .map(|k| {
+            let mut job = LayoutJob { wrap: TextWrapping::no_max_width(), ..LayoutJob::default() };
+            for p in pieces.iter().filter(|p| p.cell == Some(k) && p.display != Display::Hidden) {
+                job.append(&p.text, 0.0, p.format.clone());
+            }
+            if job.text.is_empty() {
+                return 0.0;
+            }
+            ui.ctx().fonts_mut(|f| f.layout_job(job)).size().x
+        })
+        .collect()
+}
+
+/// Lay out one block: its galley, the source map, the checkboxes to draw, and the line style.
+/// A table row is placed on `cols` (its cells start at their column, aligned) and not wrapped.
+fn layout_block(
+    ui: &egui::Ui,
+    look: &mut Look,
+    block: &Block,
+    kind: Kind,
+    mode: Mode,
+    active: bool,
+    wrap: f32,
+    cols: Option<&Columns>,
+) -> Layout {
+    let (pieces, line_style, rl) = pieces(look, block, kind, mode, active);
+    let inner = (wrap - line_style.padding.left - line_style.padding.right - line_style.border_width.left).max(40.0);
+    let wrapping = if cols.is_some() { TextWrapping::no_max_width() } else { TextWrapping::wrap_at_width(inner) };
+    let own = if cols.is_some() { cell_widths(ui, &pieces) } else { Vec::new() };
+
+    let mut job = LayoutJob { wrap: wrapping, ..LayoutJob::default() };
+    let mut segs = Vec::with_capacity(pieces.len());
+    let mut boxes = Vec::new();
+    let mut chars = 0usize;
+    let mut x = 0.0f32;
+    let mut started: Option<usize> = None;
+    for p in &pieces {
+        if p.display == Display::Hidden {
+            segs.push(Seg { shown: chars..chars, source: p.source.clone(), verbatim: false });
+            continue;
+        }
+        // The first piece of a cell starts at its column.
+        let mut lead = 0.0;
+        if let (Some(c), Some(k)) = (cols, p.cell)
+            && started != Some(k)
+        {
+            started = Some(k);
+            let width = own.get(k).copied().unwrap_or(0.0);
+            let col_w = c.w.get(k).copied().unwrap_or(width);
+            let free = (col_w - 2.0 * c.pad - width).max(0.0);
+            let shift = match c.aligns.get(k) {
+                Some(table::Align::Center) => free / 2.0,
+                Some(table::Align::Right) => free,
+                _ => 0.0,
+            };
+            let target = c.x.get(k).copied().unwrap_or(x) + c.pad + shift;
+            lead = (target - x).max(0.0);
+            x = target + width;
+        }
+        let n = p.text.chars().count();
+        job.append(&p.text, lead, p.format.clone());
+        if p.is_box {
+            let checked = rl.elem.classes.contains(&"done");
+            boxes.push(Checkbox { shown: chars..chars.saturating_add(1), checked, style: Arc::clone(&p.style) });
+        }
+        segs.push(Seg {
+            shown: chars..chars.saturating_add(n),
+            source: p.source.clone(),
+            verbatim: p.display == Display::Text,
+        });
+        chars = chars.saturating_add(n);
     }
     if job.text.is_empty() {
         // An empty line still has the height of its font.
@@ -276,11 +427,21 @@ impl Editor {
         ui: &egui::Ui,
         look: &mut Look,
         block: &Arc<Block>,
+        kind: Kind,
         mode: Mode,
         active: bool,
         wrap: f32,
+        cols: Option<&Columns>,
     ) -> Arc<Layout> {
-        let key = (active, mode, wrap.to_bits(), look.theme.version(), look.fonts_ready);
+        let key = LayoutKey {
+            active,
+            mode,
+            wrap: wrap.to_bits(),
+            theme: look.theme.version(),
+            fonts: look.fonts_ready,
+            kind,
+            cols: cols.map_or(0, Columns::key),
+        };
         let addr = Arc::as_ptr(block) as usize;
         if let Some(c) = self.cache.get_mut(&addr)
             && Arc::ptr_eq(&c.block, block)
@@ -290,9 +451,57 @@ impl Editor {
             return Arc::clone(&c.layout);
         }
         self.laid_out = self.laid_out.saturating_add(1);
-        let layout = Arc::new(layout_block(ui, look, block, mode, active, wrap));
+        let layout = Arc::new(layout_block(ui, look, block, kind, mode, active, wrap, cols));
         self.cache.insert(addr, Cached { block: Arc::clone(block), key, layout: Arc::clone(&layout), used: true });
         layout
+    }
+
+    /// The cell widths of a rendered table row, cached like layouts.
+    fn widths(
+        &mut self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        block: &Arc<Block>,
+        role: table::Role,
+        mode: Mode,
+    ) -> Arc<Vec<f32>> {
+        let key = (mode, look.theme.version(), look.fonts_ready, Kind::Row(role));
+        let addr = Arc::as_ptr(block) as usize;
+        if let Some(m) = self.measured.get_mut(&addr)
+            && Arc::ptr_eq(&m.block, block)
+            && m.key == key
+        {
+            m.used = true;
+            return Arc::clone(&m.widths);
+        }
+        let (p, _, _) = pieces(look, block, Kind::Row(role), mode, false);
+        let widths = Arc::new(cell_widths(ui, &p));
+        self.measured.insert(addr, Measured { block: Arc::clone(block), key, widths: Arc::clone(&widths), used: true });
+        widths
+    }
+
+    /// The column grid of a rendered table: each column as wide as its widest cell.
+    fn columns(&mut self, ui: &egui::Ui, look: &mut Look, doc: &Document, t: &table::Table, mode: Mode) -> Columns {
+        let cell = look.style(&[EDITOR, Node::with("tr", &[]), Node::new("td")]);
+        let pad = cell.padding.left.max(cell.padding.right);
+        let mut w: Vec<f32> = vec![0.0; t.aligns.len()];
+        for i in t.blocks.clone() {
+            let Some(role) = t.role(i).filter(|r| *r != table::Role::Delimiter) else { continue };
+            let Some(block) = doc.blocks.get(i) else { continue };
+            for (k, cw) in self.widths(ui, look, block, role, mode).iter().enumerate() {
+                if let Some(col) = w.get_mut(k) {
+                    *col = col.max(*cw + 2.0 * pad);
+                }
+            }
+        }
+        let mut x = Vec::with_capacity(w.len());
+        let mut at = 0.0f32;
+        for cw in &w {
+            x.push(at);
+            at += cw.max(2.0 * pad + 8.0);
+        }
+        let w = w.into_iter().map(|cw| cw.max(2.0 * pad + 8.0)).collect();
+        Columns { x, w, pad, aligns: t.aligns.clone() }
     }
 
     /// Paint the document (only the visible lines); returns what the mouse asks for, if any.
@@ -307,6 +516,9 @@ impl Editor {
         for c in self.cache.values_mut() {
             c.used = false;
         }
+        for m in self.measured.values_mut() {
+            m.used = false;
+        }
 
         let scroll = egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             let full = ui.available_width();
@@ -318,13 +530,39 @@ impl Editor {
             let mut y = top + pad.top;
             let hidden = folded_blocks(&s.doc);
             let mut lines = Vec::with_capacity(s.doc.blocks.len());
+            // Tables: a table is active (shown as source in Live Preview) when the selection
+            // touches it; a rendered one gets its column grid.
+            let tables = table::tables(&s.doc);
+            let mut row_of: Vec<Option<(usize, table::Role)>> = vec![None; s.doc.blocks.len()];
+            let mut grids: Vec<(bool, Option<Columns>)> = Vec::with_capacity(tables.len());
+            for (ti, t) in tables.iter().enumerate() {
+                for b in t.blocks.clone() {
+                    if let (Some(slot), Some(role)) = (row_of.get_mut(b), t.role(b)) {
+                        *slot = Some((ti, role));
+                    }
+                }
+                let active = mode != Mode::Reading && t.blocks.start <= sel_b.block && sel_a.block < t.blocks.end;
+                let rendered = mode != Mode::Source && !active;
+                grids.push((active, rendered.then(|| self.columns(ui, look, &s.doc, t, mode))));
+            }
 
             for (i, block) in s.doc.blocks.iter().enumerate() {
                 if hidden.get(i).copied().unwrap_or(false) {
                     continue;
                 }
-                let active = mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block;
-                let l = self.layout(ui, look, block, mode, active, wrap);
+                let row = row_of.get(i).copied().flatten();
+                let (kind, active, cols) = match row {
+                    Some((ti, role)) => {
+                        let (active, cols) = grids.get(ti).map_or((false, None), |(a, c)| (*a, c.as_ref()));
+                        // A rendered table shows no delimiter row.
+                        if cols.is_some() && role == table::Role::Delimiter {
+                            continue;
+                        }
+                        (Kind::Row(role), active, cols)
+                    }
+                    None => (Kind::Line, mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block, None),
+                };
+                let l = self.layout(ui, look, block, kind, mode, active, wrap, cols);
                 let st = &l.style;
                 y += st.margin.top;
                 let inset = st.padding.left + st.border_width.left;
@@ -337,6 +575,7 @@ impl Editor {
                 lines.push(Line { block: i, layout: l, origin, frame, rendered: mode != Mode::Source && !active });
             }
             self.cache.retain(|_, c| c.used);
+            self.measured.retain(|_, m| m.used);
             let content =
                 Rect::from_min_max(pos2(ui.max_rect().left(), top), pos2(ui.max_rect().right(), y + pad.bottom));
             let resp = ui.allocate_rect(content, Sense::click_and_drag());
@@ -348,13 +587,7 @@ impl Editor {
                 if ls.background.a > 0 {
                     painter.rect_filled(line.frame, ls.border_radius, color(ls.background));
                 }
-                if ls.border_width.left > 0.0 {
-                    let x = line.frame.left() + ls.border_width.left / 2.0;
-                    painter.line_segment(
-                        [pos2(x, line.frame.top()), pos2(x, line.frame.bottom())],
-                        Stroke::new(ls.border_width.left, color(ls.border_color)),
-                    );
-                }
+                paint_borders(painter, line.frame, ls);
                 let text = s.doc.block(line.block).map_or("", |b| b.text.as_str());
                 // The selection, under the text.
                 if !s.sel.is_collapsed() && line.block >= sel_a.block && line.block <= sel_b.block {
@@ -486,6 +719,21 @@ impl Editor {
         }
         hit_lines(&self.lines, doc, pos2(x, y))
     }
+}
+
+/// The borders of a line's box (a quote's bar, a table row's rule).
+fn paint_borders(painter: &egui::Painter, r: Rect, ls: &ComputedStyle) {
+    let c = color(ls.border_color);
+    let b = ls.border_width;
+    let side = |w: f32, a: Pos2, z: Pos2| {
+        if w > 0.0 {
+            painter.line_segment([a, z], Stroke::new(w, c));
+        }
+    };
+    side(b.left, pos2(r.left() + b.left / 2.0, r.top()), pos2(r.left() + b.left / 2.0, r.bottom()));
+    side(b.right, pos2(r.right() - b.right / 2.0, r.top()), pos2(r.right() - b.right / 2.0, r.bottom()));
+    side(b.top, pos2(r.left(), r.top() + b.top / 2.0), pos2(r.right(), r.top() + b.top / 2.0));
+    side(b.bottom, pos2(r.left(), r.bottom() - b.bottom / 2.0), pos2(r.right(), r.bottom() - b.bottom / 2.0));
 }
 
 /// A clickable thing under the pointer.

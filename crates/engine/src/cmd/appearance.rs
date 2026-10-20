@@ -4,7 +4,7 @@
 
 use std::path::Path;
 
-use pyrite_render::{Mode, render_line};
+use pyrite_render::{Mode, render_line, render_table_row, table};
 use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
@@ -235,13 +235,25 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
         Some(b) => b..b.saturating_add(1),
         None => 0..s.doc.blocks.len().min(200),
     };
+    let tables = table::tables(&s.doc);
+    let sel = s.sel.ordered();
     let lines: Vec<Value> = range
         .filter_map(|i| s.doc.block(i).map(|b| (i, b)))
         .map(|(i, b)| {
-            let r = render_line(b, mode, i == caret);
+            let in_table = tables.iter().find(|t| t.blocks.contains(&i));
+            let r = match in_table.and_then(|t| t.role(i).map(|role| (t, role))) {
+                Some((t, role)) => {
+                    // A table shows as source while the selection touches it.
+                    let active = mode != Mode::Reading && t.blocks.start <= sel.1.block && sel.0.block < t.blocks.end;
+                    render_table_row(b, role, mode, active)
+                }
+                None => render_line(b, mode, i == caret),
+            };
             let (shown, _) = r.shown(&b.text);
             json!({"block": i, "elem": r.elem, "shown": shown, "runs": r.runs})
         })
         .collect();
-    Ok(json!({"mode": mode_name(mode), "lines": lines}))
+    let tables: Vec<Value> =
+        tables.iter().map(|t| json!({"blocks": [t.blocks.start, t.blocks.end], "aligns": t.aligns})).collect();
+    Ok(json!({"mode": mode_name(mode), "lines": lines, "tables": tables}))
 }

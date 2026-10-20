@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.4: checkbox and link clicks) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.5: tables) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -14,12 +14,14 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Editor: Source mode, Reading view | `Mod+E` toggles Reading view | `workspace.toggleSourceMode`, `workspace.togglePreviewMode` (`Mod+E`); Reading view takes no typing | 🟡 |
 | Editor: caret, selection, mouse | | caret and multi-line selection painted from the layout; click, Shift+click, drag; click a checkbox toggles it; click a rendered link (or Mod+click) follows it; Up/Down/Page Up/Page Down by visual rows; copy, cut, paste; IME commit | 🟡 |
 | Theming | CSS on a DOM | CSS subset on a style tree ([theming.md](theming.md)); light and dark; bundled Liberation fonts with real bold and italic | 🟡 |
+| Tables | rendered grid, source while editing | aligned cells on a column grid (left, center, right), header rule; source while the selection touches the table; no table editor yet | 🟡 |
 | Folding | arrows in the gutter | folded headings hide their section, ` …` marks them; no gutter yet | 🟡 |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G4.5: tables |
 | 2026-10-20 | minor | G4.4: checkbox and link clicks, layout cache |
 | 2026-10-20 | minor | G4.3: rendered editor (Live Preview, Source, Reading), themed chrome and palette |
 | 2026-10-17 | major | First version |

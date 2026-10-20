@@ -18,6 +18,7 @@
 )]
 
 pub mod inline;
+pub mod table;
 
 use std::ops::Range;
 
@@ -68,6 +69,9 @@ pub struct Run {
     /// Style nodes from the line element down (the line element itself excluded).
     pub nodes: Vec<Elem>,
     pub display: Display,
+    /// In a table row: the cell it belongs to (`None` for the pipes between cells).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cell: Option<usize>,
 }
 
 /// A rendered line.
@@ -153,7 +157,7 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
     let mut runs = Vec::new();
     let mut push = |range: Range<usize>, nodes: Vec<Elem>, display: Display| {
         if range.end > range.start {
-            runs.push(Run { range, nodes, display });
+            runs.push(Run { range, nodes, display, cell: None });
         }
     };
 
@@ -201,26 +205,82 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
     }
 
     let parsed = inline::parse(text, prefix..text.len());
-    inline_runs(text, prefix, &parsed.marks, mode, hide, &mut push);
+    inline_runs(text, prefix..text.len(), &parsed.marks, mode, hide, &mut push);
     RenderLine { elem, runs, links: parsed.links }
+}
+
+/// A row of a GFM table (see [`table::tables`]): the pipes and the spaces around cells are
+/// syntax (hidden when the table is rendered: the painter aligns the cells), each cell's
+/// content is parsed like a line's and sits in a `th` (header) or `td` node. A delimiter row
+/// is all syntax.
+pub fn render_table_row(block: &Block, role: table::Role, mode: Mode, active: bool) -> RenderLine {
+    let text = block.text.as_str();
+    let hide = mode == Mode::Reading || (mode == Mode::LivePreview && !active);
+    let elem = match role {
+        table::Role::Header => Elem::new("tr", &["head"]),
+        table::Role::Delimiter => Elem::new("tr", &["delimiter"]),
+        table::Role::Body => Elem::new("tr", &[]),
+    };
+    let syntax = if hide { Display::Hidden } else { Display::Text };
+    let mut runs: Vec<Run> = Vec::new();
+    if role == table::Role::Delimiter {
+        if !text.is_empty() {
+            runs.push(Run { range: 0..text.len(), nodes: vec![MARKER], display: syntax, cell: None });
+        }
+        return RenderLine { elem, runs, links: Vec::new() };
+    }
+    let cell_elem = if role == table::Role::Header { Elem::new("th", &[]) } else { Elem::new("td", &[]) };
+    let mut links = Vec::new();
+    let mut at = 0usize;
+    for (k, cell) in table::cells(text).into_iter().enumerate() {
+        if cell.start > at {
+            runs.push(Run { range: at..cell.start, nodes: vec![MARKER], display: syntax, cell: None });
+        }
+        let parsed = inline::parse(text, cell.clone());
+        let before = runs.len();
+        let mut push = |range: Range<usize>, nodes: Vec<Elem>, display: Display| {
+            if range.end > range.start {
+                let mut path = vec![cell_elem];
+                path.extend(nodes);
+                runs.push(Run { range, nodes: path, display, cell: Some(k) });
+            }
+        };
+        inline_runs(text, cell.clone(), &parsed.marks, mode, hide, &mut push);
+        if runs.len() == before {
+            // An empty cell still has a place in its row.
+            runs.push(Run {
+                range: cell.start..cell.start,
+                nodes: vec![cell_elem],
+                display: Display::Text,
+                cell: Some(k),
+            });
+        }
+        links.extend(parsed.links);
+        at = cell.end;
+    }
+    if at < text.len() {
+        runs.push(Run { range: at..text.len(), nodes: vec![MARKER], display: syntax, cell: None });
+    }
+    RenderLine { elem, runs, links }
 }
 
 /// Split `text[from..]` at every mark boundary; each piece gets the nodes of the marks that
 /// cover it, wrappers outermost.
 fn inline_runs(
     text: &str,
-    from: usize,
+    span: Range<usize>,
     marks: &[inline::Mark],
     mode: Mode,
     hide: bool,
     push: &mut impl FnMut(Range<usize>, Vec<Elem>, Display),
 ) {
-    let mut cuts: Vec<usize> = vec![from, text.len()];
+    let (from, to) = (span.start, span.end.min(text.len()));
+    let mut cuts: Vec<usize> = vec![from, to];
     for m in marks {
         cuts.push(m.range.start);
         cuts.push(m.range.end);
     }
-    cuts.retain(|c| *c >= from && *c <= text.len());
+    cuts.retain(|c| *c >= from && *c <= to);
     cuts.sort_unstable();
     cuts.dedup();
     for w in cuts.windows(2) {
@@ -283,6 +343,27 @@ mod tests {
         assert_eq!(shown("1. first", Mode::LivePreview, false), "1. first");
         assert_eq!(shown("a %%secret%% b", Mode::LivePreview, false), "a secret b");
         assert_eq!(shown("a %%secret%% b", Mode::Reading, false), "a  b");
+    }
+
+    #[test]
+    fn table_rows_hide_their_pipes_when_rendered() {
+        let d = Document::from_text("| A | **B** |\n| - | - |\n| 1 |  |").unwrap_or_default();
+        let b = |i: usize| d.block(i).cloned().unwrap_or_default();
+        let head = render_table_row(&b(0), table::Role::Header, Mode::LivePreview, false);
+        assert_eq!(head.elem, Elem::new("tr", &["head"]));
+        assert_eq!(head.shown(&b(0).text).0, "AB");
+        let cells: Vec<Option<usize>> = head.runs.iter().map(|r| r.cell).collect();
+        assert_eq!(cells, vec![None, Some(0), None, Some(1), Some(1), Some(1), None]);
+        assert_eq!(head.runs.get(1).map(|r| r.nodes.clone()), Some(vec![Elem::new("th", &[])]));
+        assert_eq!(
+            render_table_row(&b(0), table::Role::Header, Mode::LivePreview, true).shown(&b(0).text).0,
+            b(0).text
+        );
+        let delim = render_table_row(&b(1), table::Role::Delimiter, Mode::Reading, false);
+        assert_eq!(delim.shown(&b(1).text).0, "");
+        // The empty second cell still exists.
+        let body = render_table_row(&b(2), table::Role::Body, Mode::LivePreview, false);
+        assert!(body.runs.iter().any(|r| r.cell == Some(1)));
     }
 
     #[test]

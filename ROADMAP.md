@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · next: alpha (the core workflows of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) end to end)
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.1: lossless Markdown source) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.2: CSS themes and Markdown render runs) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -19,7 +19,7 @@ See **[BUGS.md](BUGS.md)**.
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 69.1% (47 / 68) | measured (`cargo xtask parity`) |
+| Catalog coverage | 72.1% (49 / 68) | measured (`cargo xtask parity`) |
 | Feature depth (weighted) | ~25% | estimated ([method](docs/target-app-parity.md#method)) |
 | Ready for real work | ~20% (essentials) | estimated |
 | Commands / tests / code | `cargo xtask stats` | measured |
@@ -44,6 +44,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-20 | G4.2: CSS-subset themes on a style tree (`crates/style`), Markdown inline rendering into styled runs for Source / Live Preview / Reading (`crates/render`), `appearance.*` commands usable from the CLI and MCP, reading/source view toggles, parity raised to 72.1% |
 | 2026-10-20 | G4.1: Lossless Markdown: blocks are verbatim source lines with derived kinds, notes saved byte for byte (CRLF, BOM, frontmatter comments and lists), Enter continues lists |
 | 2026-10-18 | M3.2: Navigation, search and refactor commands (`link.extractSelection`, `link.openInSplit`, `search.global`, `file.revealInNavigation`, `file.showInSystemExplorer`, `workspace.commandPalette`), parity raised to 69.1% |
 | 2026-10-18 | M3.1: Search and quick switcher commands (`find.find`, `find.replace`, `search.tags`, `nav.quickSwitcher`), parity raised to 60.3% |
@@ -64,6 +65,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G4.2: CSS themes, render runs, appearance commands |
 | 2026-10-20 | minor | G4.1: lossless Markdown source |
 | 2026-10-18 | minor | M3.2: Navigation, search and refactor commands (extractSelection, openInSplit, search.global, revealInNavigation, showInSystemExplorer, workspace.commandPalette) |
 | 2026-10-18 | minor | M3.1: Search and quick switcher commands (find, replace, search tags, quick switcher) |

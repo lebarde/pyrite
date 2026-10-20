@@ -1,6 +1,7 @@
 //! Command implementations, one module per area. Each module exposes `specs()`.
 //! Command modules never touch the file system: they go through `crate::io` (tested).
 
+pub mod appearance;
 pub mod caret;
 pub mod document;
 pub mod edit;
@@ -32,6 +33,7 @@ pub fn registry() -> Registry {
     v.extend(file::specs());
     v.extend(tools::specs());
     v.extend(workspace::specs());
+    v.extend(appearance::specs());
     Registry::new(v)
 }
 

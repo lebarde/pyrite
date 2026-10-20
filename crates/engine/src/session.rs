@@ -7,6 +7,7 @@ use pyrite_model::{Document, Pos};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::appearance::Appearance;
 use crate::graph::LinkGraph;
 use crate::io::FileAccess;
 use crate::{CmdError, CmdResult, Registry};
@@ -70,6 +71,8 @@ pub struct Session {
     pub author: String,
     /// What files commands may read and write (agents are confined).
     pub access: FileAccess,
+    /// Light or dark, editing view, theme and snippets (`appearance.*` commands).
+    pub appearance: Appearance,
     pub(crate) history: Vec<Arc<Snapshot>>,
     pub(crate) redo: Vec<Arc<Snapshot>>,
     pub(crate) typing_open: bool,
@@ -101,6 +104,7 @@ impl Session {
             status: String::new(),
             author: "Pyrite User".into(),
             access: FileAccess::Unrestricted,
+            appearance: Appearance::default(),
             history: Vec::new(),
             redo: Vec::new(),
             typing_open: false,

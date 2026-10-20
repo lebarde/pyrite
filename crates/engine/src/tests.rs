@@ -192,3 +192,46 @@ fn the_registry_describes_every_command() {
     let d = reg.describe();
     assert_eq!(d.as_array().map(Vec::len), Some(reg.all().len()));
 }
+
+/// Themes are session state an agent drives without a window: CSS in, computed styles out.
+#[test]
+fn appearance_themes_snippets_and_inspection() {
+    let mut s = session();
+    let accent = |s: &mut Session| s.run("appearance.inspect", &json!({"path": "editor a"})).unwrap()["color"].clone();
+    assert_eq!(accent(&mut s), json!("#2f6f5e"));
+    s.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
+    assert_eq!(accent(&mut s), json!("#6fc2a8"));
+
+    // A theme overrides the variables; a snippet comes after the theme.
+    let r = s
+        .run("appearance.setTheme", &json!({"css": ":root, .theme-dark { --accent: #ff0000 }", "name": "red"}))
+        .unwrap();
+    assert_eq!(r["diagnostics"], json!([]));
+    assert_eq!(accent(&mut s), json!("#ff0000"));
+    s.run("appearance.addSnippet", &json!({"name": "blue-links", "css": "a { color: blue }"})).unwrap();
+    assert_eq!(accent(&mut s), json!("#0000ff"));
+    s.run("appearance.removeSnippet", &json!({"name": "blue-links"})).unwrap();
+    s.run("appearance.setTheme", &json!({})).unwrap();
+    assert_eq!(accent(&mut s), json!("#6fc2a8"));
+
+    let check = s.run("appearance.checkTheme", &json!({"css": "h1 { colour: red }\np[x] {}"})).unwrap();
+    assert_eq!(check["ok"], json!(false));
+    assert_eq!(check["diagnostics"].as_array().map(Vec::len), Some(2));
+    // Nothing here is an edit: no undo step, the document is untouched.
+    assert!(!s.can_undo());
+    assert!(!s.dirty);
+}
+
+#[test]
+fn view_modes_and_rendered_lines() {
+    let mut s = session();
+    assert_eq!(s.run("appearance.state", &json!({})).unwrap()["mode"], json!("livePreview"));
+    s.run("workspace.togglePreviewMode", &json!({})).unwrap();
+    assert_eq!(s.run("appearance.state", &json!({})).unwrap()["mode"], json!("reading"));
+    s.run("workspace.toggleSourceMode", &json!({})).unwrap();
+    assert_eq!(s.run("appearance.state", &json!({})).unwrap()["mode"], json!("source"));
+    let r = s.run("document.render", &json!({"block": 0, "mode": "reading"})).unwrap();
+    assert_eq!(r["lines"][0]["elem"]["tag"], json!("h1"));
+    assert_eq!(r["lines"][0]["shown"], json!("The Pyrite Handbook"));
+    assert!(s.run("document.render", &json!({"block": 99})).is_err());
+}

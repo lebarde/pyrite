@@ -64,3 +64,22 @@ fn cli_vault_workflow_end_to_end() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Themes work without a window: an agent sets one and reads computed styles from the CLI.
+#[test]
+fn themes_apply_without_a_window() {
+    let out = cli()
+        .args([
+            "run",
+            "--sample",
+            "--cmd",
+            r#"appearance.setTheme={"css":"h1 { color: #123456; font-size: 40px }"}"#,
+            "--cmd",
+            r#"appearance.inspect={"path":"editor > h1"}"#,
+        ])
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("#123456") && stdout.contains("40"), "{stdout}");
+}

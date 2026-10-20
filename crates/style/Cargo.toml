@@ -1,0 +1,16 @@
+[package]
+name = "pyrite-style"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L2: themes in a CSS subset, applied to a style tree (no DOM, no UI toolkit)"
+
+[dependencies]
+serde = { workspace = true }
+
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

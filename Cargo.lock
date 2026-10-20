@@ -2348,6 +2348,8 @@ version = "0.1.0"
 dependencies = [
  "pyrite-formats",
  "pyrite-model",
+ "pyrite-render",
+ "pyrite-style",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -2380,6 +2382,23 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pyrite-render"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "pyrite-model",
+ "serde",
+]
+
+[[package]]
+name = "pyrite-style"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde",
 ]
 
 [[package]]

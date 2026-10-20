@@ -116,6 +116,17 @@ pub fn save_path(access: &FileAccess, p: &Path, doc: &Document) -> Result<(Forma
     Ok((format, path))
 }
 
+/// Read a UTF-8 text file of at most `max` bytes (themes, snippets).
+pub fn read_text(access: &FileAccess, p: &Path, max: usize) -> Result<String, CmdError> {
+    let path = access.check_read(p)?;
+    let len = fs::metadata(&path).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?.len();
+    if len > max as u64 {
+        return Err(CmdError::Failed(format!("{}: larger than {max} bytes", p.display())));
+    }
+    let bytes = fs::read(&path).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?;
+    String::from_utf8(bytes).map_err(|_| CmdError::Failed(format!("{}: not UTF-8 text", p.display())))
+}
+
 /// Delete a file safely, checking permissions first.
 pub fn delete_file(access: &FileAccess, p: &Path) -> Result<(), CmdError> {
     let path = access.check_write(p)?;

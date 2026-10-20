@@ -26,7 +26,9 @@ pub const TABLE: &[(&str, Class)] = &[
     ("model", Class::Layer(1)),
     // L2: algorithms and file formats (layout, import/export)
     ("formats", Class::Layer(2)),
-    // L3: rendering and export back ends (raster, PDF…) — add yours here
+    ("style", Class::Layer(2)),
+    // L3: rendering and export back ends (styled runs; later HTML, PDF)
+    ("render", Class::Layer(3)),
     // L4: the engine: session, undo, command registry, catalog, I/O dispatch
     ("engine", Class::Layer(4)),
     // L5: integrations: control channel, MCP server

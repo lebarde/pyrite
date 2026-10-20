@@ -1,0 +1,16 @@
+[package]
+name = "pyrite-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L3: Markdown lines to styled runs (inline syntax, Live Preview), no UI toolkit"
+
+[dependencies]
+pyrite-model = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

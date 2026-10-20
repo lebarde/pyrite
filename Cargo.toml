@@ -13,6 +13,8 @@ rust-version = "1.88"
 pyrite-geom = { path = "crates/geom" }
 pyrite-model = { path = "crates/model" }
 pyrite-formats = { path = "crates/formats" }
+pyrite-style = { path = "crates/style" }
+pyrite-render = { path = "crates/render" }
 pyrite-engine = { path = "crates/engine" }
 pyrite-agent = { path = "crates/agent" }
 

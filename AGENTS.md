@@ -63,8 +63,8 @@ ship a feature through a panic path, and fix a crash before building on top of i
 |---|---|---|
 | L0 | `geom` | units, measurements, pure helpers |
 | L1 | `model` | vault, note, selection, link graph, edit primitives |
-| L2 | `formats` | Markdown (CommonMark/GFM), wikilinks `[[...]]`, YAML frontmatter |
-| L3 | — | layout and export back ends (Markdown flow, PDF) |
+| L2 | `formats`, `style` | Markdown (CommonMark/GFM), wikilinks `[[...]]`, YAML frontmatter; CSS themes on a style tree |
+| L3 | `render` | Markdown lines to styled runs (inline syntax, Live Preview); later export back ends |
 | L4 | `engine` | Session, vault indexer, undo, **command registry**, catalog, safe I/O |
 | L5 | `agent` | control channel and MCP server |
 | L6 | `ui` | user interface (egui: file tree, tabs, editor, command palette) |
@@ -87,7 +87,8 @@ ship a feature through a panic path, and fix a crash before building on top of i
 - **Parity is measured:** `crates/engine/src/catalog.rs` lists Obsidian 1.8.10's features with
   command ids. `cargo xtask parity` writes `docs/parity-checklist.md`; `PARITY_FLOOR` only rises.
 - **Layering** is enforced by `cargo xtask layers`. Nothing below L6 depends on a UI toolkit.
-  The UI is thin: it reads `Session` state and runs commands; colours come from theme tokens.
+  The UI is thin: it reads `Session` state and runs commands; every colour, font and spacing
+  comes from the CSS theme (`Session::appearance`, [`docs/theming.md`](docs/theming.md)), never a literal.
 - **Only `engine::io` touches the file system** (tested), under the session's `FileAccess`.
 - **Rust only** (no handwritten JS/TS). **Never break wasm** (`cargo xtask wasm`).
 - New dependency: pure Rust, permissive licence, actively maintained; say why in the PR.

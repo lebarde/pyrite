@@ -14,6 +14,7 @@
     clippy::indexing_slicing
 )]
 
+pub mod appearance;
 pub mod catalog;
 pub mod cmd;
 pub mod graph;
@@ -29,6 +30,8 @@ pub use graph::LinkGraph;
 pub use io::FileAccess;
 pub use pyrite_formats as formats;
 pub use pyrite_model as model;
+pub use pyrite_render as render;
+pub use pyrite_style as style;
 pub use session::{Selection, Session, UNDO_MAX};
 
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]

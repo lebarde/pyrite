@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · next: alpha (the core workflows of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) end to end)
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.5: GFM tables) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.6: appearance settings in the vault) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -44,6 +44,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-20 | G4.6: Appearance (scheme, default view, theme, snippets) saved in `<vault>/.pyrite/` and restored by `vault.open`, best effort under confined access |
 | 2026-10-20 | G4.5: GFM tables: detection with alignments (`crates/render/table.rs`), rows rendered as aligned cells in Live Preview and Reading (source while the selection touches the table), `th`/`td`/`tr.head` themable, `document.render` lists tables |
 | 2026-10-20 | G4.4: Click a checkbox to toggle it (only its mark changes), click a rendered link to follow it (resolved in the vault; web links open in the browser), per-block layout cache and painting of visible lines only (idle frame, release: 0.27 ms at 2,000 lines, 6.8 ms at 20,000) |
 | 2026-10-20 | G4.3: Rendered editor in the desktop app: Live Preview / Source / Reading from render runs, CSS-themed chrome and palette, bundled Liberation fonts, caret and selection from the layout, mouse selection, Up/Down/Page keys by visual rows, palette fixes (scrolling, parameters), clipboard; BUGS.md items fixed |
@@ -68,6 +69,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G4.6: appearance settings |
 | 2026-10-20 | minor | G4.5: GFM tables |
 | 2026-10-20 | minor | G4.4: editor interactions, layout cache |
 | 2026-10-20 | minor | G4.3: rendered editor |

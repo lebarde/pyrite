@@ -2,9 +2,14 @@
 //! the theme and CSS snippets. State of the session, not of the document (no undo step), so
 //! the CLI, the control channel and MCP see and change it like the desktop does.
 
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
 
 use pyrite_render::Mode;
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+
+use crate::{FileAccess, io};
 use pyrite_style::{ComputedStyle, DEFAULT_CSS, Diagnostic, Node, Scheme, State, Stylesheet, Theme, parse};
 
 /// Most CSS snippets a session keeps.
@@ -122,5 +127,106 @@ pub fn scheme_name(s: Scheme) -> &'static str {
     match s {
         Scheme::Light => "light",
         Scheme::Dark => "dark",
+    }
+}
+
+/// The vault's settings folder (hidden: the vault scan skips it).
+pub const SETTINGS_DIR: &str = ".pyrite";
+const SETTINGS_FILE: &str = "appearance.json";
+const MAX_SETTINGS_BYTES: usize = 64 * 1024;
+
+/// What `appearance.json` holds: the names of the theme and snippets, whose CSS lives in
+/// `.pyrite/themes/<name>.css` and `.pyrite/snippets/<name>.css`.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Settings {
+    pub scheme: Option<String>,
+    pub mode: Option<Mode>,
+    pub theme: Option<String>,
+    pub snippets: Vec<String>,
+}
+
+/// A name usable as a file name: letters, digits, space, `-`, `_`, `.`, not starting with a
+/// dot, at most 64 characters. Anything else is replaced by `-`.
+pub fn file_name(name: &str) -> String {
+    let mut out: String = name
+        .chars()
+        .take(64)
+        .map(|c| if c.is_alphanumeric() || matches!(c, ' ' | '-' | '_' | '.') { c } else { '-' })
+        .collect();
+    while out.starts_with('.') {
+        out.remove(0);
+    }
+    let out = out.trim().to_string();
+    if out.is_empty() { "untitled".into() } else { out }
+}
+
+fn sheet_path(root: &Path, folder: &str, name: &str) -> PathBuf {
+    root.join(SETTINGS_DIR).join(folder).join(format!("{}.css", file_name(name)))
+}
+
+impl Appearance {
+    fn settings(&self) -> Settings {
+        Settings {
+            scheme: Some(scheme_name(self.scheme).to_string()),
+            mode: Some(self.mode),
+            theme: self.theme.as_ref().map(|t| file_name(&t.name)),
+            snippets: self.snippets.iter().map(|s| file_name(&s.name)).collect(),
+        }
+    }
+
+    /// Save the settings and the CSS of the theme and snippets into the vault. Best effort:
+    /// the change is made either way; the report says whether it was saved.
+    pub fn save(&self, access: &FileAccess, root: Option<&Path>) -> Value {
+        let Some(root) = root else { return json!({"saved": false, "reason": "no vault is open"}) };
+        let mut files: Vec<(PathBuf, String)> = Vec::new();
+        if let Some(t) = &self.theme {
+            files.push((sheet_path(root, "themes", &t.name), t.css.clone()));
+        }
+        for sn in &self.snippets {
+            files.push((sheet_path(root, "snippets", &sn.name), sn.css.clone()));
+        }
+        let json = serde_json::to_string_pretty(&self.settings()).unwrap_or_default();
+        files.push((root.join(SETTINGS_DIR).join(SETTINGS_FILE), json));
+        for (path, text) in &files {
+            if let Err(e) = io::write_text(access, path, text) {
+                return json!({"saved": false, "reason": e.to_string()});
+            }
+        }
+        json!({"saved": true})
+    }
+
+    /// Load the vault's settings, if it has any. Missing or unreadable pieces are skipped and
+    /// reported; what loads applies.
+    pub fn load(&mut self, access: &FileAccess, root: &Path) -> Value {
+        let file = root.join(SETTINGS_DIR).join(SETTINGS_FILE);
+        if !file.exists() {
+            return json!({"loaded": false});
+        }
+        let settings: Settings = match io::read_text(access, &file, MAX_SETTINGS_BYTES).and_then(|t| {
+            serde_json::from_str(&t).map_err(|e| crate::CmdError::Failed(format!("{}: {e}", file.display())))
+        }) {
+            Ok(s) => s,
+            Err(e) => return json!({"loaded": false, "problems": [e.to_string()]}),
+        };
+        let mut problems: Vec<String> = Vec::new();
+        self.scheme = if settings.scheme.as_deref() == Some("dark") { Scheme::Dark } else { Scheme::Light };
+        if let Some(m) = settings.mode {
+            self.mode = m;
+        }
+        let mut read = |folder: &str, name: &str| -> Option<Sheet> {
+            let path = sheet_path(root, folder, name);
+            match io::read_text(access, &path, pyrite_style::parse::MAX_CSS_BYTES) {
+                Ok(css) => Some(Sheet::new(name, css)),
+                Err(e) => {
+                    problems.push(e.to_string());
+                    None
+                }
+            }
+        };
+        self.theme = settings.theme.as_deref().and_then(|n| read("themes", n));
+        self.snippets = settings.snippets.iter().take(MAX_SNIPPETS).filter_map(|n| read("snippets", n)).collect();
+        self.rebuild();
+        json!({"loaded": true, "problems": problems})
     }
 }

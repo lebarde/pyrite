@@ -59,6 +59,16 @@ pub fn specs() -> Vec<CommandSpec> {
     ]
 }
 
+/// The command's result, with whether the vault's settings were saved (see
+/// [`crate::appearance::Appearance::save`]).
+fn done(s: &Session, mut v: Value) -> CmdResult {
+    let report = s.appearance.save(&s.access, s.vault_root.as_deref());
+    if let Some(o) = v.as_object_mut() {
+        o.insert("settings".into(), report);
+    }
+    Ok(v)
+}
+
 fn parse_mode(v: &str) -> Result<Mode, CmdError> {
     match v {
         "source" => Ok(Mode::Source),
@@ -84,7 +94,7 @@ fn set_scheme(s: &mut Session, v: &Value) -> CmdResult {
     };
     s.appearance.scheme = scheme;
     s.appearance.rebuild();
-    Ok(json!({"scheme": scheme_name(scheme)}))
+    done(s, json!({"scheme": scheme_name(scheme)}))
 }
 
 fn toggle_scheme(s: &mut Session, _: &Value) -> CmdResult {
@@ -94,7 +104,7 @@ fn toggle_scheme(s: &mut Session, _: &Value) -> CmdResult {
 
 fn set_mode(s: &mut Session, v: &Value) -> CmdResult {
     s.appearance.mode = parse_mode(p::req_str(v, "mode")?)?;
-    Ok(json!({"mode": mode_name(s.appearance.mode)}))
+    done(s, json!({"mode": mode_name(s.appearance.mode)}))
 }
 
 /// Reading view and back to the editing view (Live Preview).
@@ -137,14 +147,14 @@ fn set_theme(s: &mut Session, v: &Value) -> CmdResult {
     let Some((default_name, css)) = css_param(s, v)? else {
         s.appearance.theme = None;
         s.appearance.rebuild();
-        return Ok(json!({"theme": "default"}));
+        return done(s, json!({"theme": "default"}));
     };
     let name: String = p::str(v, "name").unwrap_or(&default_name).chars().take(80).collect();
     let sheet = Sheet::new(name.clone(), css);
     let report = json!({"theme": name, "rules": sheet.parsed.rules.len(), "diagnostics": diagnostics_json(&sheet.parsed.diagnostics)});
     s.appearance.theme = Some(sheet);
     s.appearance.rebuild();
-    Ok(report)
+    done(s, report)
 }
 
 fn add_snippet(s: &mut Session, v: &Value) -> CmdResult {
@@ -163,7 +173,7 @@ fn add_snippet(s: &mut Session, v: &Value) -> CmdResult {
         None => s.appearance.snippets.push(sheet),
     }
     s.appearance.rebuild();
-    Ok(report)
+    done(s, report)
 }
 
 fn remove_snippet(s: &mut Session, v: &Value) -> CmdResult {
@@ -174,7 +184,7 @@ fn remove_snippet(s: &mut Session, v: &Value) -> CmdResult {
         return Err(CmdError::Disabled(format!("no snippet named `{}`", name.chars().take(80).collect::<String>())));
     }
     s.appearance.rebuild();
-    Ok(json!({"removed": name}))
+    done(s, json!({"removed": name}))
 }
 
 fn check_theme(s: &mut Session, v: &Value) -> CmdResult {

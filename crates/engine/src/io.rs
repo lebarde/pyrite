@@ -127,6 +127,21 @@ pub fn read_text(access: &FileAccess, p: &Path, max: usize) -> Result<String, Cm
     String::from_utf8(bytes).map_err(|_| CmdError::Failed(format!("{}: not UTF-8 text", p.display())))
 }
 
+/// Write a small text file atomically (settings, themes), creating its folders.
+pub fn write_text(access: &FileAccess, p: &Path, text: &str) -> Result<PathBuf, CmdError> {
+    if let Some(parent) = p.parent() {
+        let mut chain: Vec<&Path> = parent.ancestors().take_while(|a| !a.exists()).collect();
+        chain.reverse();
+        for dir in chain {
+            create_folder(access, dir)?;
+        }
+    }
+    let path = access.check_write(p)?;
+    atomic_write(&path, text.as_bytes())
+        .map_err(|e| CmdError::Failed(format!("couldn't save {}: {e}", p.display())))?;
+    Ok(path)
+}
+
 /// Delete a file safely, checking permissions first.
 pub fn delete_file(access: &FileAccess, p: &Path) -> Result<(), CmdError> {
     let path = access.check_write(p)?;

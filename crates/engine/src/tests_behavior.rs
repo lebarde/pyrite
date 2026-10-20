@@ -460,3 +460,50 @@ fn follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault() {
     assert_eq!(s.doc.plain_text(), "# Target");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The appearance is saved in the vault (`.pyrite/`) and comes back when the vault opens.
+#[test]
+fn appearance_settings_are_saved_in_the_vault() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-appearance-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let open = |s: &mut Session| s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    open(&mut s);
+    let r = s.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
+    assert_eq!(r["settings"]["saved"], json!(true));
+    s.run("appearance.setTheme", &json!({"css": "h1 { color: #123456 }", "name": "my/theme"})).unwrap();
+    s.run("appearance.addSnippet", &json!({"name": "wide", "css": "editor { max-width: none }"})).unwrap();
+    s.run("workspace.setViewMode", &json!({"mode": "source"})).unwrap();
+    assert!(dir.join(".pyrite/themes/my-theme.css").exists());
+    assert!(dir.join(".pyrite/snippets/wide.css").exists());
+
+    let mut t = Session::new(Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    let r = t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(r["appearance"]["loaded"], json!(true), "{r}");
+    let st = t.run("appearance.state", &json!({})).unwrap();
+    assert_eq!(
+        (st["scheme"].clone(), st["mode"].clone(), st["theme"].clone()),
+        (json!("dark"), json!("source"), json!("my-theme"))
+    );
+    assert_eq!(st["snippets"], json!(["wide"]));
+    let h1 = t.run("appearance.inspect", &json!({"path": "editor > h1"})).unwrap();
+    assert_eq!(h1["color"], json!("#123456"));
+    // The settings folder is not part of the vault's notes.
+    assert!(!r["tree"].to_string().contains(".pyrite"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// An agent confined without write access still changes the appearance; it just isn't saved.
+#[test]
+fn appearance_changes_apply_even_when_they_cannot_be_saved() {
+    let mut s = session("x");
+    s.access = crate::FileAccess::deny_all();
+    s.vault_root = Some(std::env::temp_dir());
+    let r = s.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
+    assert_eq!(r["settings"]["saved"], json!(false));
+    assert_eq!(s.run("appearance.state", &json!({})).unwrap()["scheme"], json!("dark"));
+}

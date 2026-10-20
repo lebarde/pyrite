@@ -159,7 +159,9 @@ fn vault_open(s: &mut Session, v: &Value) -> CmdResult {
     let tree = io::scan_vault(&s.access, &path)?;
     let resolved = s.access.check_read(&path)?;
     s.vault_root = Some(resolved.clone());
-    Ok(json!({"vault": resolved, "tree": tree}))
+    // The vault's appearance (`.pyrite/appearance.json`, themes, snippets) applies.
+    let appearance = s.appearance.load(&s.access, &resolved);
+    Ok(json!({"vault": resolved, "tree": tree, "appearance": appearance}))
 }
 
 fn vault_new_folder(s: &mut Session, v: &Value) -> CmdResult {

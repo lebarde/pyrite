@@ -10,6 +10,8 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("caret.left", "Move Left", "Keyboard", left).key("Left").params(ext).pure(),
         CommandSpec::new("caret.right", "Move Right", "Keyboard", right).key("Right").params(ext).pure(),
+        CommandSpec::new("caret.up", "Move Up", "Keyboard", up).key("Up").params(ext).pure(),
+        CommandSpec::new("caret.down", "Move Down", "Keyboard", down).key("Down").params(ext).pure(),
         CommandSpec::new("caret.lineStart", "Start of Paragraph", "Keyboard", home).key("Home").params(ext).pure(),
         CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end).key("End").params(ext).pure(),
         CommandSpec::new("caret.docStart", "Start of Document", "Keyboard", doc_start)
@@ -51,6 +53,32 @@ fn right(s: &mut Session, v: &Value) -> CmdResult {
         s.doc.next(s.sel.focus).unwrap_or(s.sel.focus)
     };
     place(s, v, to)
+}
+
+/// The same character column one paragraph up or down (clamped to its length). The desktop
+/// editor moves by *visual* rows instead, from its layout, through `select.set`.
+fn vertical(s: &mut Session, v: &Value, down: bool) -> CmdResult {
+    let f = s.sel.focus;
+    let target = if down { f.block.checked_add(1).filter(|b| *b < s.doc.blocks.len()) } else { f.block.checked_sub(1) };
+    let to = match target {
+        None if down => s.doc.end(),
+        None => s.doc.start(),
+        Some(b) => {
+            let column = s.doc.block(f.block).and_then(|x| x.text.get(..f.off)).map_or(0, |t| t.chars().count());
+            let text = s.doc.block(b).map_or("", |x| x.text.as_str());
+            let off = text.char_indices().nth(column).map_or(text.len(), |(i, _)| i);
+            pyrite_model::Pos::new(b, off)
+        }
+    };
+    place(s, v, to)
+}
+
+fn up(s: &mut Session, v: &Value) -> CmdResult {
+    vertical(s, v, false)
+}
+
+fn down(s: &mut Session, v: &Value) -> CmdResult {
+    vertical(s, v, true)
 }
 
 fn home(s: &mut Session, v: &Value) -> CmdResult {

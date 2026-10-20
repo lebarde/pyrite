@@ -199,7 +199,8 @@ fn replace_in_file(s: &mut Session, v: &Value) -> CmdResult {
             sel
         }
     };
-    let replace_str = p::str(v, "replace").unwrap_or("");
+    // Required: a missing `replace` must not silently delete the text found.
+    let replace_str = p::req_str(v, "replace")?;
     let replace_all = p::bool(v, "all").unwrap_or(false);
     let case_sensitive = p::bool(v, "caseSensitive").unwrap_or(true);
 

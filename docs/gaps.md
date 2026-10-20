@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.2: render runs and CSS themes) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.3: rendered editor) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage). Each says what's missing, the evidence, who it hurts,
@@ -14,7 +14,7 @@ check open PRs first, and update this file and the parity doc when a gap closes.
 | 1 | **Local Vault storage & index** | B | [parity-checklist.md](parity-checklist.md) | essential workflows | ~20 | [roadmap.md](roadmap.md) |
 | 2 | **Wikilinks & Backlinks engine** | B | [parity-checklist.md](parity-checklist.md) | core knowledge graph | ~25 | [behavior-parity.md](behavior-parity.md) |
 | 3 | **Quick Switcher & Command Palette** | B | [parity-checklist.md](parity-checklist.md) | primary navigation | ~15 | [ui-parity.md](ui-parity.md) |
-| 4 | **Markdown AST & GFM rendering** | B | [file-format-parity.md](file-format-parity.md) | note editing & reading (G4.1 lossless source and G4.2 render runs + CSS themes done; next: the rendered editor widget) | ~18 | [file-format-parity.md](file-format-parity.md) |
+| 4 | **Markdown AST & GFM rendering** | B | [file-format-parity.md](file-format-parity.md) | note editing & reading (G4.1 lossless source, G4.2 render runs + CSS themes, G4.3 rendered editor done; next: tables, images and embeds, large-note virtualization) | ~10 | [file-format-parity.md](file-format-parity.md) |
 | 5 | **File Explorer sidebar** | B | [ui-parity.md](ui-parity.md) | file browsing | ~15 | [ui-parity.md](ui-parity.md) |
 | 6 | **YAML Frontmatter properties** | — | [file-format-parity.md](file-format-parity.md) | metadata | ~15 | [file-format-parity.md](file-format-parity.md) |
 | 7 | **Tags & Full-vault search** | — | [parity-checklist.md](parity-checklist.md) | search & organization | ~20 | [behavior-parity.md](behavior-parity.md) |
@@ -33,6 +33,7 @@ check open PRs first, and update this file and the parity doc when a gap closes.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G4.3: rendered editor |
 | 2026-10-20 | minor | G4.2: render runs and CSS themes |
 | 2026-10-20 | minor | G4.1: lossless Markdown source |
 | 2026-10-17 | major | First version |

@@ -398,3 +398,31 @@ fn editing_one_line_keeps_every_other_byte_of_the_file() {
     assert_eq!(std::fs::read_to_string(&path).unwrap(), format!("{original} line"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn up_and_down_keep_the_column_and_stop_at_the_ends() {
+    let mut s = session("abcdef\nxy\n123456");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 4}})).unwrap();
+    s.run("caret.down", &json!({})).unwrap();
+    assert_eq!(s.sel.focus, pyrite_model::Pos::new(1, 2));
+    s.run("caret.down", &json!({"extend": true})).unwrap();
+    assert_eq!(s.sel.focus, pyrite_model::Pos::new(2, 2));
+    assert_eq!(s.selected_text(), "\n12");
+    s.run("caret.down", &json!({})).unwrap();
+    assert_eq!(s.sel.focus, s.doc.end());
+    s.run("caret.docStart", &json!({})).unwrap();
+    s.run("caret.up", &json!({})).unwrap();
+    assert_eq!(s.sel.focus, s.doc.start());
+}
+
+/// BUGS.md: Replace run without parameters (from the command palette) must not delete the
+/// selected text; it asks for `replace`.
+#[test]
+fn replace_without_a_replacement_changes_nothing() {
+    let mut s = session("keep this word");
+    s.run("select.text", &json!({"text": "word"})).unwrap();
+    assert!(matches!(s.run("find.replace", &json!({})), Err(crate::CmdError::Params(_))));
+    assert_eq!(s.doc.plain_text(), "keep this word");
+    s.run("find.replace", &json!({"replace": "term"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "keep this term");
+}

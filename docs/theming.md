@@ -64,7 +64,8 @@ pyrite-cli run --sample --cmd 'appearance.setTheme={"path":"my-theme.css"}' \
 
 ## Not yet
 
-Themes and snippets are not saved between sessions yet (they will live in the vault's settings
+`text-decoration: underline` is drawn at the bottom of the line box, so with a tall
+`line-height` it sits low under the text; the built-in theme colours links instead. Themes and snippets are not saved between sessions yet (they will live in the vault's settings
 folder); fonts are limited to the bundled families (generic `sans-serif`, `serif`, `monospace`
 and the families the desktop registers). Compatibility with themes written for the reference
 application's DOM is a non-goal: their selectors target its HTML structure.

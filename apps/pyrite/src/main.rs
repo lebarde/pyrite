@@ -58,7 +58,8 @@ fn main() -> ExitCode {
         "Pyrite",
         options,
         Box::new(move |cc| {
-            let mut app = App::new(session);
+            pyrite_ui::look::install_fonts(&cc.egui_ctx);
+            let mut app = App::new(session).fonts_installed();
             if let Some(port) = control {
                 let (tx, rx) = mpsc::channel::<ControlRequest>();
                 app = app.with_control(rx, pyrite_agent::protocol::handle);

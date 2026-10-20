@@ -1,18 +1,24 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-17 · **Last updated:** 2026-10-17 · **Change:** major (first version) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.3: rendered editor, CSS-themed UI) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
 
 | Element | Obsidian 1.8.10 | Pyrite | State |
 |---|---|---|---|
-| Main window layout | | | ❌ |
+| Main window layout | ribbon, sidebars, tabs, editor, status bar | toolbar, editor, status bar | 🟡 |
 | Shortcuts | | `CommandSpec::shortcut` | 🟡 |
-| Command palette | | | ❌ |
+| Command palette | fuzzy search, arrows, Enter | substring search; arrows, Page Up/Down scroll to the selection; Enter runs; required parameters asked for (JSON, prefilled with the example) | 🟡 |
+| Editor: Live Preview | syntax hidden except on the caret's line | same, from `crates/render` runs (headings, emphasis, links and aliases, embeds, lists, to-dos drawn in code, quotes, code fences, comments, math as code) | 🟡 |
+| Editor: Source mode, Reading view | `Mod+E` toggles Reading view | `workspace.toggleSourceMode`, `workspace.togglePreviewMode` (`Mod+E`); Reading view takes no typing | 🟡 |
+| Editor: caret, selection, mouse | | caret and multi-line selection painted from the layout; click, Shift+click, drag; Up/Down/Page Up/Page Down by visual rows; copy, cut, paste; IME commit | 🟡 |
+| Theming | CSS on a DOM | CSS subset on a style tree ([theming.md](theming.md)); light and dark; bundled Liberation fonts with real bold and italic | 🟡 |
+| Folding | arrows in the gutter | folded headings hide their section, ` …` marks them; no gutter yet | 🟡 |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G4.3: rendered editor (Live Preview, Source, Reading), themed chrome and palette |
 | 2026-10-17 | major | First version |

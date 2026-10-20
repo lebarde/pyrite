@@ -1,0 +1,498 @@
+//! The note editor: each block laid out from its render runs and the CSS theme, the caret and
+//! the selection painted over it, and the geometry the keyboard and the mouse need (visual
+//! rows, click to position). It holds no document logic: every change it asks for is a
+//! command (`select.set`, `text.insert`…), run by the app.
+//!
+//! What is shown is not always the source (Live Preview hides `**`, `[[…|`, `## `…): each line
+//! keeps a map from shown characters to source bytes, so positions go both ways.
+
+use std::ops::Range;
+use std::sync::Arc;
+
+use egui::epaint::text::cursor::CCursor;
+use egui::epaint::text::{LayoutJob, TextWrapping};
+use egui::{Galley, Pos2, Rect, Sense, Stroke, Vec2, pos2, vec2};
+use pyrite_engine::model::{Block, Document, Pos};
+use pyrite_engine::render::{Display, Elem, Mode, render_line};
+use pyrite_engine::style::{ComputedStyle, Node};
+use pyrite_engine::{Selection, Session};
+
+use crate::look::{Look, color};
+
+/// A piece of the shown text and the source it comes from.
+#[derive(Clone, Debug)]
+struct Seg {
+    /// Shown characters (galley char indices).
+    shown: Range<usize>,
+    /// Source bytes in the block.
+    source: Range<usize>,
+    /// Shown characters are the source characters, one for one (not a replacement).
+    verbatim: bool,
+}
+
+/// A checkbox to draw in code over its placeholder.
+#[derive(Clone, Debug)]
+struct Checkbox {
+    shown: Range<usize>,
+    checked: bool,
+    style: Arc<ComputedStyle>,
+}
+
+/// One laid-out block, from the last frame.
+#[derive(Clone)]
+pub struct Line {
+    pub block: usize,
+    galley: Arc<Galley>,
+    /// Where the galley's top-left is on screen.
+    origin: Pos2,
+    segs: Vec<Seg>,
+}
+
+/// The galley character index of a source offset.
+fn cursor_of(segs: &[Seg], text: &str, off: usize) -> usize {
+    for s in segs {
+        if s.source.start <= off && off <= s.source.end {
+            return if s.verbatim {
+                s.shown.start.saturating_add(text.get(s.source.start..off).map_or(0, |t| t.chars().count()))
+            } else if off == s.source.start {
+                s.shown.start
+            } else {
+                s.shown.end
+            };
+        }
+    }
+    segs.last().map_or(0, |s| s.shown.end)
+}
+
+/// The source offset of a galley character index.
+fn offset_of(segs: &[Seg], text: &str, c: usize) -> usize {
+    for s in segs.iter().filter(|s| !s.shown.is_empty()) {
+        if s.shown.start <= c && c <= s.shown.end {
+            if !s.verbatim {
+                return if c == s.shown.start { s.source.start } else { s.source.end };
+            }
+            let k = c.saturating_sub(s.shown.start);
+            let src = text.get(s.source.clone()).unwrap_or("");
+            let bytes = src.char_indices().nth(k).map_or(src.len(), |(i, _)| i);
+            return s.source.start.saturating_add(bytes);
+        }
+    }
+    if c == 0 { segs.first().map_or(0, |s| s.source.start) } else { text.len() }
+}
+
+impl Line {
+    fn cursor_of(&self, text: &str, off: usize) -> usize {
+        cursor_of(&self.segs, text, off)
+    }
+
+    fn offset_of(&self, text: &str, c: usize) -> usize {
+        offset_of(&self.segs, text, c)
+    }
+
+    /// The caret rectangle (zero width) of a source offset, on screen.
+    fn caret_rect(&self, text: &str, off: usize) -> Rect {
+        let r = self.galley.pos_from_cursor(CCursor::new(self.cursor_of(text, off)));
+        r.translate(self.origin.to_vec2())
+    }
+
+    fn rect(&self) -> Rect {
+        Rect::from_min_size(self.origin, self.galley.size())
+    }
+
+    /// The source offset nearest to a screen point.
+    fn hit(&self, text: &str, p: Pos2) -> usize {
+        let c = self.galley.cursor_from_pos(p - self.origin);
+        self.offset_of(text, c.index.0)
+    }
+}
+
+/// Editor state kept between frames.
+#[derive(Default)]
+pub struct Editor {
+    /// Lines laid out in the last frame, in document order (folded ones skipped).
+    pub lines: Vec<Line>,
+    /// The x the caret keeps while moving up and down (screen coordinates).
+    goal_x: Option<f32>,
+    /// Bring the caret into view at the next frame.
+    pub reveal: bool,
+    /// The visible height (for Page Up / Page Down).
+    viewport_h: f32,
+}
+
+/// The blocks hidden by folded headings.
+fn folded_blocks(doc: &Document) -> Vec<bool> {
+    let mut hidden = vec![false; doc.blocks.len()];
+    let mut fold_level: Option<u8> = None;
+    for (i, b) in doc.blocks.iter().enumerate() {
+        let level = b.kind.heading_level();
+        if let (Some(f), Some(l)) = (fold_level, level)
+            && l <= f
+        {
+            fold_level = None;
+        }
+        if fold_level.is_some() {
+            if let Some(h) = hidden.get_mut(i) {
+                *h = true;
+            }
+            continue;
+        }
+        if b.folded && level.is_some() {
+            fold_level = level;
+        }
+    }
+    hidden
+}
+
+const EDITOR: Node<'static> = Node::new("editor");
+
+fn line_node<'a>(elem: &Elem, classes: &'a [&'a str]) -> Node<'a> {
+    Node::with(elem.tag, classes)
+}
+
+/// Lay out one block: its galley, the source map, the checkboxes to draw, and the line style.
+fn layout_block(
+    ui: &egui::Ui,
+    look: &mut Look,
+    block: &Block,
+    mode: Mode,
+    active: bool,
+    wrap: f32,
+) -> (Arc<Galley>, Vec<Seg>, Vec<Checkbox>, Arc<ComputedStyle>) {
+    let rl = render_line(block, mode, active);
+    let mut classes: Vec<&str> = rl.elem.classes.to_vec();
+    if active {
+        classes.push("is-active");
+    }
+    if block.folded {
+        classes.push("is-folded");
+    }
+    let lnode = line_node(&rl.elem, &classes);
+    let line_style = look.style(&[EDITOR, lnode]);
+    let inner = (wrap - line_style.padding.left - line_style.padding.right - line_style.border_width.left).max(40.0);
+
+    let mut job = LayoutJob { wrap: TextWrapping::wrap_at_width(inner), ..LayoutJob::default() };
+    let mut segs = Vec::with_capacity(rl.runs.len());
+    let mut boxes = Vec::new();
+    let mut chars = 0usize;
+    for run in &rl.runs {
+        let class_lists: Vec<Vec<&str>> = run.nodes.iter().map(|e| e.classes.to_vec()).collect();
+        let mut path = vec![EDITOR, lnode];
+        path.extend(run.nodes.iter().zip(&class_lists).map(|(e, c)| Node::with(e.tag, c)));
+        let style = look.style(&path);
+        let display = if style.hidden { Display::Hidden } else { run.display };
+        let is_box = run.nodes.iter().any(|e| e.classes.contains(&"checkbox"));
+        let piece: &str = match display {
+            Display::Hidden => {
+                segs.push(Seg { shown: chars..chars, source: run.range.clone(), verbatim: false });
+                continue;
+            }
+            Display::Text => block.text.get(run.range.clone()).unwrap_or(""),
+            // A placeholder the width of a box; the box is drawn in code.
+            Display::Replace(_) if is_box => "\u{2003} ",
+            Display::Replace(s) => s,
+        };
+        let n = piece.chars().count();
+        job.append(piece, 0.0, look.text_format(&style));
+        if is_box && matches!(display, Display::Replace(_)) {
+            let checked = rl.elem.classes.contains(&"done");
+            boxes.push(Checkbox { shown: chars..chars.saturating_add(1), checked, style: Arc::clone(&style) });
+        }
+        segs.push(Seg {
+            shown: chars..chars.saturating_add(n),
+            source: run.range.clone(),
+            verbatim: display == Display::Text,
+        });
+        chars = chars.saturating_add(n);
+    }
+    if block.folded {
+        let marker = look.style(&[EDITOR, lnode, Node::with("span", &["marker"])]);
+        job.append(" …", 0.0, look.text_format(&marker));
+    }
+    if job.text.is_empty() {
+        // An empty line still has the height of its font.
+        job.append("", 0.0, look.text_format(&line_style));
+    }
+    let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
+    (galley, segs, boxes, line_style)
+}
+
+impl Editor {
+    pub fn reset_goal(&mut self) {
+        self.goal_x = None;
+    }
+
+    /// Paint the document; returns the selection the mouse asks for, if any.
+    pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Selection> {
+        let editor_style = look.style(&[EDITOR]);
+        let mode = s.appearance.mode;
+        let (sel_a, sel_b) = s.sel.ordered();
+        let selection_style = look.style(&[EDITOR, Node::new("selection")]);
+        let caret_style = look.style(&[EDITOR, Node::new("caret")]);
+        let mut asked = None;
+
+        let scroll = egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            let full = ui.available_width();
+            let width = editor_style.max_width.map_or(full, |m| m.min(full));
+            let pad = editor_style.padding;
+            let left = ui.max_rect().left() + ((full - width) / 2.0).max(0.0) + pad.left;
+            let wrap = (width - pad.left - pad.right).max(80.0);
+            let top = ui.max_rect().top();
+            let mut y = top + pad.top;
+            let hidden = folded_blocks(&s.doc);
+            let mut lines = Vec::with_capacity(s.doc.blocks.len());
+            let mut painted: Vec<(Line, Vec<Checkbox>, Arc<ComputedStyle>, Rect)> = Vec::new();
+
+            for (i, block) in s.doc.blocks.iter().enumerate() {
+                if hidden.get(i).copied().unwrap_or(false) {
+                    continue;
+                }
+                let active = mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block;
+                let (galley, segs, boxes, ls) = layout_block(ui, look, block, mode, active, wrap);
+                y += ls.margin.top;
+                let inset = ls.padding.left + ls.border_width.left;
+                let origin = pos2(left + inset, y + ls.padding.top);
+                let box_rect = Rect::from_min_size(
+                    pos2(left, y),
+                    vec2(wrap, galley.size().y + ls.padding.top + ls.padding.bottom),
+                );
+                y = box_rect.bottom() + ls.margin.bottom;
+                let line = Line { block: i, galley, origin, segs };
+                painted.push((line.clone(), boxes, ls, box_rect));
+                lines.push(line);
+            }
+            let content =
+                Rect::from_min_max(pos2(ui.max_rect().left(), top), pos2(ui.max_rect().right(), y + pad.bottom));
+            let resp = ui.allocate_rect(content, Sense::click_and_drag());
+            let painter = ui.painter();
+
+            for (line, boxes, ls, box_rect) in &painted {
+                if ls.background.a > 0 {
+                    painter.rect_filled(*box_rect, ls.border_radius, color(ls.background));
+                }
+                if ls.border_width.left > 0.0 {
+                    let x = box_rect.left() + ls.border_width.left / 2.0;
+                    painter.line_segment(
+                        [pos2(x, box_rect.top()), pos2(x, box_rect.bottom())],
+                        Stroke::new(ls.border_width.left, color(ls.border_color)),
+                    );
+                }
+                let text = s.doc.block(line.block).map_or("", |b| b.text.as_str());
+                // The selection, under the text.
+                if !s.sel.is_collapsed() && line.block >= sel_a.block && line.block <= sel_b.block {
+                    let from = if line.block == sel_a.block { sel_a.off } else { 0 };
+                    let to = if line.block == sel_b.block { sel_b.off } else { text.len() };
+                    paint_selection(
+                        painter,
+                        line,
+                        text,
+                        from,
+                        to,
+                        line.block < sel_b.block,
+                        color(selection_style.background),
+                    );
+                }
+                painter.galley(line.origin, Arc::clone(&line.galley), color(ls.color));
+                for b in boxes {
+                    paint_checkbox(painter, line, b);
+                }
+            }
+
+            // The caret (Reading view has none: it doesn't edit).
+            let caret_line =
+                if mode == Mode::Reading { None } else { lines.iter().find(|l| l.block == s.sel.focus.block) };
+            if let Some(line) = caret_line {
+                let text = s.doc.block(line.block).map_or("", |b| b.text.as_str());
+                let r = line.caret_rect(text, s.sel.focus.off);
+                let w = caret_style.border_width.left.max(1.0);
+                painter.line_segment([r.left_top(), r.left_bottom()], Stroke::new(w, color(caret_style.color)));
+                if self.reveal {
+                    ui.scroll_to_rect(r.expand(24.0), None);
+                    self.reveal = false;
+                }
+                ui.ctx().output_mut(|o| {
+                    o.ime = Some(egui::output::IMEOutput {
+                        purpose: egui::IMEPurpose::Normal,
+                        rect: content,
+                        cursor_rect: r,
+                        should_interrupt_composition: false,
+                    });
+                });
+            }
+
+            // Mouse: press places the caret (Shift extends), drag extends.
+            if let Some(p) = resp.interact_pointer_pos() {
+                let at = hit_lines(&lines, &s.doc, p);
+                if let Some(at) = at {
+                    let shift = ui.input(|i| i.modifiers.shift);
+                    if resp.drag_started() || (resp.clicked() && !resp.dragged()) {
+                        asked = Some(if shift {
+                            Selection { anchor: s.sel.anchor, focus: at }
+                        } else {
+                            Selection::caret(at)
+                        });
+                    } else if resp.dragged() {
+                        asked = Some(Selection { anchor: s.sel.anchor, focus: at });
+                    }
+                }
+            }
+            self.lines = lines;
+        });
+        self.viewport_h = scroll.inner_rect.height();
+        if asked.is_some() {
+            self.goal_x = None;
+        }
+        asked
+    }
+
+    /// The position one visual row up or down from `from` (or a page, `page: true`), keeping
+    /// the caret's x. `None` when the layout doesn't know the position yet.
+    pub fn vertical(&mut self, doc: &Document, from: Pos, down: bool, page: bool) -> Option<Pos> {
+        let li = self.lines.iter().position(|l| l.block == from.block)?;
+        let line = self.lines.get(li)?;
+        let text = doc.block(from.block).map_or("", |b| b.text.as_str());
+        let caret = line.caret_rect(text, from.off);
+        let x = *self.goal_x.get_or_insert(caret.left());
+        let step = if page { (self.viewport_h - 40.0).max(40.0) } else { caret.height().max(1.0) * 0.5 + 2.0 };
+        // A point just past the caret's row, then the row there.
+        let mut y = if down {
+            caret.bottom() + if page { step } else { 2.0 }
+        } else {
+            caret.top() - if page { step } else { 2.0 }
+        };
+        if !page {
+            // Within this galley, find the next row's middle.
+            let row_y = |l: &Line, r: &egui::epaint::text::PlacedRow| l.origin.y + r.pos.y + r.row.size.y / 2.0;
+            let rows: Vec<f32> = line.galley.rows.iter().map(|r| row_y(line, r)).collect();
+            let next = if down {
+                rows.iter().copied().find(|ry| *ry > caret.bottom())
+            } else {
+                rows.iter().rev().copied().find(|ry| *ry < caret.top())
+            };
+            y = match next {
+                Some(ry) => ry,
+                None => {
+                    let other = if down {
+                        self.lines.get(li.saturating_add(1))
+                    } else {
+                        li.checked_sub(1).and_then(|j| self.lines.get(j))
+                    };
+                    let Some(o) = other else {
+                        return Some(if down { doc.end() } else { doc.start() });
+                    };
+                    let r = if down { o.galley.rows.first() } else { o.galley.rows.last() };
+                    r.map_or(o.rect().center().y, |r| row_y(o, r))
+                }
+            };
+        }
+        let first = self.lines.first()?;
+        let last = self.lines.last()?;
+        if y < first.rect().top() {
+            return Some(doc.start());
+        }
+        if y > last.rect().bottom() {
+            return Some(doc.end());
+        }
+        hit_lines(&self.lines, doc, pos2(x, y))
+    }
+}
+
+/// The source position under a screen point: the line whose box is nearest vertically.
+fn hit_lines(lines: &[Line], doc: &Document, p: Pos2) -> Option<Pos> {
+    let line = lines.iter().min_by(|a, b| {
+        let d = |l: &Line| {
+            let r = l.rect();
+            if p.y < r.top() {
+                r.top() - p.y
+            } else if p.y > r.bottom() {
+                p.y - r.bottom()
+            } else {
+                0.0
+            }
+        };
+        d(a).total_cmp(&d(b))
+    })?;
+    let text = doc.block(line.block).map_or("", |b| b.text.as_str());
+    let off = line.hit(text, p);
+    Some(doc.clamp(Pos::new(line.block, off)))
+}
+
+/// Selection rectangles of `from..to` in one line, row by row; `to_eol` extends the last row
+/// to show that the line break is selected.
+fn paint_selection(
+    painter: &egui::Painter,
+    line: &Line,
+    text: &str,
+    from: usize,
+    to: usize,
+    to_eol: bool,
+    fill: egui::Color32,
+) {
+    let (a, b) = (line.cursor_of(text, from), line.cursor_of(text, to));
+    let mut idx = 0usize;
+    for row in &line.galley.rows {
+        let n = row.char_count_including_newline().0;
+        let (r0, r1) = (idx, idx.saturating_add(row.char_count_excluding_newline().0));
+        idx = idx.saturating_add(n);
+        let (s0, s1) = (a.max(r0), b.min(r1));
+        let last_row = idx >= b && b <= r1;
+        if s0 > s1 || (s0 == s1 && !(to_eol && last_row)) {
+            continue;
+        }
+        let x0 = row.pos.x + row.x_offset(s0.saturating_sub(r0).into());
+        let mut x1 = row.pos.x + row.x_offset(s1.saturating_sub(r0).into());
+        if to_eol && b >= r1 && idx >= line.galley.end().index.0 {
+            x1 += 6.0;
+        }
+        let rect = Rect::from_min_max(pos2(x0, row.pos.y), pos2(x1, row.pos.y + row.row.size.y));
+        painter.rect_filled(rect.translate(line.origin.to_vec2()), 2.0, fill);
+    }
+}
+
+/// A to-do checkbox, drawn over its placeholder: a rounded square, a check when done.
+fn paint_checkbox(painter: &egui::Painter, line: &Line, b: &Checkbox) {
+    let r0 = line.galley.pos_from_cursor(CCursor::new(b.shown.start));
+    let size = (b.style.font_size * 0.85).max(8.0);
+    let min = pos2(r0.left() + 1.0, r0.center().y - size / 2.0) + line.origin.to_vec2();
+    let rect = Rect::from_min_size(min, Vec2::splat(size));
+    let c = color(b.style.color);
+    let stroke = Stroke::new((size / 9.0).max(1.2), c);
+    if b.checked {
+        painter.rect_filled(rect, size / 5.0, c);
+        let ink = Stroke::new((size / 7.0).max(1.4), color(pyrite_engine::style::Rgba::rgb(255, 255, 255)));
+        let p = |x: f32, y: f32| pos2(rect.left() + x * size, rect.top() + y * size);
+        painter.line_segment([p(0.22, 0.52), p(0.42, 0.72)], ink);
+        painter.line_segment([p(0.42, 0.72), p(0.78, 0.30)], ink);
+    } else {
+        painter.rect_stroke(rect, size / 5.0, stroke, egui::StrokeKind::Inside);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn folded_headings_hide_their_section() {
+        let mut d = Document::from_text("# A\na\n## B\nb\n# C\nc").unwrap_or_default();
+        let _ = d.update_blocks(Pos::new(0, 0), Pos::new(0, 0), |b| b.folded = true);
+        assert_eq!(folded_blocks(&d), vec![false, true, true, true, false, false]);
+    }
+
+    #[test]
+    fn shown_and_source_offsets_map_both_ways() {
+        // "**b** x" in Live Preview, inactive: shown "b x".
+        let segs = vec![
+            Seg { shown: 0..0, source: 0..2, verbatim: false },
+            Seg { shown: 0..1, source: 2..3, verbatim: true },
+            Seg { shown: 1..1, source: 3..5, verbatim: false },
+            Seg { shown: 1..3, source: 5..7, verbatim: true },
+        ];
+        let text = "**b** x";
+        assert_eq!(cursor_of(&segs, text, 0), 0);
+        assert_eq!(cursor_of(&segs, text, 3), 1);
+        assert_eq!(cursor_of(&segs, text, 7), 3);
+        assert_eq!(offset_of(&segs, text, 0), 2);
+        assert_eq!(offset_of(&segs, text, 2), 6);
+        assert_eq!(offset_of(&segs, text, 3), 7);
+    }
+}

@@ -16,7 +16,8 @@ fn at(r: Rect, x: f32, y: f32) -> Pos2 {
     pos2(r.left() + x * r.width(), r.top() + y * r.height())
 }
 
-pub fn paint(icon: Icon, p: &Painter, r: Rect, c: Color32) {
+/// `named_fonts`: the bundled faces are loaded (else egui's default font is used).
+pub fn paint(icon: Icon, p: &Painter, r: Rect, c: Color32, named_fonts: bool) {
     let s = Stroke::new(1.6, c);
     match icon {
         Icon::New => {
@@ -50,10 +51,11 @@ pub fn paint(icon: Icon, p: &Painter, r: Rect, c: Color32) {
             p.line_segment([at(r, m(0.15), 0.4), at(r, m(0.32), 0.55)], s);
         }
         Icon::Bold => {
-            // A heavy letter: the glyph drawn twice, one pixel apart.
-            let font = crate::icon_font(r.height() * 1.1);
-            p.text(r.center(), Align2::CENTER_CENTER, "B", font.clone(), c);
-            p.text(r.center() + vec2(0.8, 0.0), Align2::CENTER_CENTER, "B", font, c);
+            // The letter in the bundled bold face.
+            let family =
+                if named_fonts { egui::FontFamily::Name("sans-bold".into()) } else { egui::FontFamily::Proportional };
+            let font = egui::FontId::new(r.height() * 1.1, family);
+            p.text(r.center(), Align2::CENTER_CENTER, "B", font, c);
         }
     }
 }

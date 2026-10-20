@@ -1,5 +1,6 @@
 //! L6: the user interface. Thin by rule: it reads [`Session`] state and runs commands by id; it
-//! holds no document logic. Colours come from [`theme::Tokens`], icons are drawn in code.
+//! holds no document logic. Every colour, font and spacing comes from the session's CSS theme
+//! through [`look::Look`]; icons are drawn in code.
 #![deny(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -10,18 +11,21 @@
     clippy::indexing_slicing
 )]
 
+pub mod editor;
 pub mod icons;
-pub mod theme;
+pub mod look;
 
 use std::sync::mpsc::{Receiver, Sender};
 
-use egui::{Align2, Color32, FontId, RichText, Sense, Stroke, Vec2};
+use egui::{Align2, Color32, FontId, Key, Modifiers, Sense, Stroke, Vec2, vec2};
 use pyrite_engine::Session;
-use pyrite_engine::model::BlockKind;
+use pyrite_engine::render::Mode;
+use pyrite_engine::style::{Node, State};
 use serde_json::{Value, json};
 
+use crate::editor::Editor;
 use crate::icons::Icon;
-use crate::theme::Tokens;
+use crate::look::{Look, color};
 
 /// A control-channel request the window must answer on its own thread.
 pub struct ControlRequest {
@@ -36,17 +40,50 @@ pub type Handler = fn(&mut Session, &Value) -> Value;
 pub const TOOLBAR: &[(&str, Icon)] =
     &[("file.new", Icon::New), ("edit.undo", Icon::Undo), ("edit.redo", Icon::Redo), ("format.bold", Icon::Bold)];
 
+/// Rows Page Up / Page Down move in the command palette.
+const PALETTE_PAGE: usize = 8;
+
+/// The command palette's state while it is open.
+#[derive(Default)]
+struct Palette {
+    query: String,
+    selected: usize,
+    /// Scroll the selected row into view at the next frame.
+    reveal: bool,
+    /// A command that needs parameters: its id and the JSON being edited.
+    params: Option<(&'static str, String)>,
+    error: Option<String>,
+}
+
 pub struct App {
     pub session: Session,
-    pub dark: bool,
-    palette: Option<String>,
-    palette_selected: usize,
+    look: Look,
+    editor: Editor,
+    palette: Option<Palette>,
+    fonts_installed: bool,
     control: Option<(Receiver<ControlRequest>, Handler)>,
+}
+
+/// Whether a command's parameter description has a required field (`"x": …`, not `"x"?: …`).
+fn needs_params(params: &str) -> bool {
+    params.match_indices('"').collect::<Vec<_>>().chunks(2).any(|pair| match pair {
+        [(_, _), (end, _)] => params.get(end.saturating_add(1)..).is_some_and(|rest| rest.starts_with(':')),
+        _ => false,
+    })
 }
 
 impl App {
     pub fn new(session: Session) -> Self {
-        App { session, dark: false, palette: None, palette_selected: 0, control: None }
+        let look = Look::new(std::sync::Arc::clone(session.appearance.theme()));
+        App { session, look, editor: Editor::default(), palette: None, fonts_installed: false, control: None }
+    }
+
+    /// The bundled fonts were installed before the first frame (the desktop app does this
+    /// from eframe's creation context).
+    pub fn fonts_installed(mut self) -> Self {
+        self.fonts_installed = true;
+        self.look.fonts_ready = true;
+        self
     }
 
     pub fn with_control(mut self, rx: Receiver<ControlRequest>, handler: Handler) -> Self {
@@ -71,29 +108,59 @@ impl App {
     }
 
     pub fn ui(&mut self, ui: &mut egui::Ui) {
-        let t = Tokens::get(self.dark);
-        ui.ctx().set_visuals(if self.dark { egui::Visuals::dark() } else { egui::Visuals::light() });
-        if self.palette.is_none() {
-            self.keyboard(ui.ctx());
+        let ctx = ui.ctx().clone();
+        // Fonts installed now are usable from the next frame on.
+        if self.fonts_installed {
+            self.look.fonts_ready = true;
+        } else {
+            look::install_fonts(&ctx);
+            self.fonts_installed = true;
+            ctx.request_repaint();
         }
-        egui::Panel::top("toolbar")
-            .frame(egui::Frame::NONE.fill(t.chrome).inner_margin(egui::Margin::symmetric(8, 4)))
-            .show(ui, |ui| self.toolbar(ui, &t));
-        egui::Panel::bottom("status")
-            .frame(egui::Frame::NONE.fill(t.chrome).inner_margin(egui::Margin::symmetric(8, 3)))
-            .show(ui, |ui| {
-                ui.horizontal(|ui| {
-                    let words = self.session.doc.word_count();
-                    ui.label(RichText::new(format!("{words} words")).color(t.muted));
-                    ui.separator();
-                    ui.label(RichText::new(&self.session.status).color(t.muted));
-                });
+        self.look.sync(self.session.appearance.theme());
+        self.look.apply_visuals(&ctx);
+        if self.palette.is_none() {
+            self.keyboard(&ctx);
+        }
+
+        let toolbar = self.look.style(&[Node::new("toolbar")]);
+        let status = self.look.style(&[Node::new("statusbar")]);
+        let app = self.look.style(&[]);
+        let frame = |s: &pyrite_engine::style::ComputedStyle| {
+            egui::Frame::NONE.fill(color(s.background)).inner_margin(egui::Margin {
+                left: s.padding.left.round() as i8,
+                right: s.padding.right.round() as i8,
+                top: s.padding.top.round() as i8,
+                bottom: s.padding.bottom.round() as i8,
+            })
+        };
+        egui::Panel::top("toolbar").frame(frame(&toolbar)).show(ui, |ui| self.toolbar(ui));
+        egui::Panel::bottom("status").frame(frame(&status)).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                let words = self.session.doc.word_count();
+                let mode = match self.session.appearance.mode {
+                    Mode::Source => "Source",
+                    Mode::LivePreview => "Live Preview",
+                    Mode::Reading => "Reading",
+                };
+                let c = color(status.color);
+                let f = self.look.font(&status);
+                ui.label(egui::RichText::new(format!("{words} words")).color(c).font(f.clone()));
+                ui.separator();
+                ui.label(egui::RichText::new(mode).color(c).font(f.clone()));
+                ui.separator();
+                ui.label(egui::RichText::new(&self.session.status).color(c).font(f));
             });
-        egui::CentralPanel::default().frame(egui::Frame::NONE.fill(t.canvas)).show(ui, |ui| self.document(ui, &t));
-        self.palette(ui.ctx());
+        });
+        egui::CentralPanel::default().frame(egui::Frame::NONE.fill(color(app.background))).show(ui, |ui| {
+            if let Some(sel) = self.editor.show(ui, &mut self.look, &self.session) {
+                let _ = self.session.run("select.set", &json!({"anchor": sel.anchor, "focus": sel.focus}));
+            }
+        });
+        self.palette(&ctx);
     }
 
-    fn toolbar(&mut self, ui: &mut egui::Ui, t: &Tokens) {
+    fn toolbar(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             for (id, icon) in TOOLBAR {
                 let Some(spec) = self.session.registry().get(id) else { continue };
@@ -101,11 +168,16 @@ impl App {
                 let (label, shortcut) = (spec.label, spec.shortcut);
                 let (rect, resp) = ui.allocate_exact_size(Vec2::splat(28.0), Sense::click());
                 resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, why.is_none(), label));
-                if resp.hovered() && why.is_none() {
-                    ui.painter().rect_filled(rect, 4.0, t.hover);
+                let state = match (why.is_some(), resp.hovered()) {
+                    (true, _) => State::DISABLED,
+                    (false, true) => State::HOVER,
+                    _ => 0,
+                };
+                let style = self.look.style(&[Node::new("toolbar"), Node::new("button").state(state)]);
+                if style.background.a > 0 {
+                    ui.painter().rect_filled(rect, style.border_radius, color(style.background));
                 }
-                let color = if why.is_none() { t.text } else { t.muted };
-                icons::paint(*icon, ui.painter(), rect.shrink(6.0), color);
+                icons::paint(*icon, ui.painter(), rect.shrink(6.0), color(style.color), self.look.fonts_ready);
                 let tip = match why {
                     Some(reason) => format!("{label} — {reason}"),
                     None if shortcut.is_empty() => label.to_string(),
@@ -119,152 +191,316 @@ impl App {
             }
             ui.separator();
             if ui.button("Commands…").on_hover_text("Search every command (Mod+Shift+P)").clicked() {
-                self.palette = Some(String::new());
-                self.palette_selected = 0;
+                self.palette = Some(Palette::default());
             }
-            if ui.button(if self.dark { "Light" } else { "Dark" }).clicked() {
-                self.dark = !self.dark;
+            let dark = self.session.appearance.scheme == pyrite_engine::style::Scheme::Dark;
+            if ui.button(if dark { "Light" } else { "Dark" }).on_hover_text("Toggle Light/Dark Mode").clicked() {
+                self.run("appearance.toggleScheme", json!({}));
             }
-        });
-    }
-
-    fn document(&mut self, ui: &mut egui::Ui, t: &Tokens) {
-        egui::ScrollArea::vertical().show(ui, |ui| {
-            ui.add_space(24.0);
-            let focus = self.session.sel.focus;
-            let mut clicked_block = None;
-            for (i, b) in self.session.doc.blocks.iter().enumerate() {
-                let size = match b.kind {
-                    BlockKind::Heading1 => 26.0,
-                    BlockKind::Heading2 => 20.0,
-                    _ => 15.0,
-                };
-                // The caret is drawn as a thin bar inside the text of its block.
-                let mut text = b.text.clone();
-                if i == focus.block && text.is_char_boundary(focus.off) {
-                    text.insert(focus.off, '│');
-                }
-                let mut rich = RichText::new(if text.is_empty() { " ".into() } else { text }).size(size).color(t.text);
-                if matches!(b.kind, BlockKind::Heading1 | BlockKind::Heading2) {
-                    rich = rich.strong();
-                }
-                if b.kind == BlockKind::Quote {
-                    rich = rich.italics().color(t.muted);
-                }
-                let resp = ui.add(egui::Label::new(rich).sense(Sense::click()));
-                if resp.clicked() {
-                    clicked_block = Some(i);
-                }
-            }
-            if let Some(i) = clicked_block {
-                let off = self.session.doc.block(i).map_or(0, |b| b.text.len());
-                self.run("select.set", json!({"anchor": {"block": i, "off": off}}));
+            let reading = self.session.appearance.mode == Mode::Reading;
+            if ui.button(if reading { "Edit" } else { "Read" }).on_hover_text("Toggle Reading View (Mod+E)").clicked() {
+                self.run("workspace.togglePreviewMode", json!({}));
             }
         });
     }
 
-    /// Keys become commands through the registry; typed text becomes `text.insert`.
+    /// Keys become commands through the registry; typed text becomes `text.insert`. Up, Down,
+    /// Page Up and Page Down move by the editor's visual rows (`select.set`).
     fn keyboard(&mut self, ctx: &egui::Context) {
         let events = ctx.input(|i| i.events.clone());
         for e in events {
             match e {
-                egui::Event::Text(text) => self.run("text.insert", json!({"text": text})),
-                egui::Event::Key { key, pressed: true, modifiers, .. } => {
-                    let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
-                    if name == "Mod+Shift+P" {
-                        self.palette = Some(String::new());
-                        self.palette_selected = 0;
-                        continue;
-                    }
-                    let reg = self.session.registry();
-                    if let Some(spec) = reg.by_shortcut(&name) {
-                        let id = spec.id;
-                        self.run(id, json!({}));
-                    } else if modifiers.shift {
-                        // Shift + a caret key extends the selection.
-                        let plain = shortcut_name(key, modifiers.command, false, modifiers.alt);
-                        if let Some(spec) = reg.by_shortcut(&plain).filter(|s| s.id.starts_with("caret.")) {
-                            let id = spec.id;
-                            self.run(id, json!({"extend": true}));
+                egui::Event::Text(text) | egui::Event::Ime(egui::ImeEvent::Commit(text)) if !text.is_empty() => {
+                    self.typed("text.insert", json!({"text": text}));
+                }
+                egui::Event::Paste(text) => self.typed("text.insert", json!({"text": text})),
+                egui::Event::Copy | egui::Event::Cut => {
+                    let text = self.session.selected_text();
+                    if !text.is_empty() {
+                        ctx.copy_text(text);
+                        if matches!(e, egui::Event::Cut) {
+                            self.typed("text.delete", json!({}));
                         }
                     }
                 }
+                egui::Event::Key { key, pressed: true, modifiers, .. } => self.key(ctx, key, modifiers),
                 _ => {}
             }
         }
     }
 
-    fn palette(&mut self, ctx: &egui::Context) {
-        let Some(mut query) = self.palette.take() else { return };
-        let mut open = true;
-        let mut chosen = None;
+    fn typed(&mut self, id: &str, params: Value) {
+        // Reading view shows the note; it doesn't take typing (switch back with Mod+E).
+        if self.session.appearance.mode == Mode::Reading {
+            return;
+        }
+        self.editor.reset_goal();
+        self.editor.reveal = true;
+        self.run(id, params);
+    }
 
-        let q = query.to_lowercase();
-        struct PaletteItem {
+    fn key(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers) {
+        let vertical = matches!(key, Key::ArrowUp | Key::ArrowDown | Key::PageUp | Key::PageDown);
+        if vertical && !modifiers.command && !modifiers.alt {
+            let down = matches!(key, Key::ArrowDown | Key::PageDown);
+            let page = matches!(key, Key::PageUp | Key::PageDown);
+            let to = self.editor.vertical(&self.session.doc, self.session.sel.focus, down, page);
+            if let Some(to) = to {
+                let anchor = if modifiers.shift { self.session.sel.anchor } else { to };
+                self.run("select.set", json!({"anchor": anchor, "focus": to}));
+            } else {
+                // No layout yet: the engine's paragraph-wise move.
+                self.run(if down { "caret.down" } else { "caret.up" }, json!({"extend": modifiers.shift}));
+            }
+            self.editor.reveal = true;
+            return;
+        }
+        let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
+        if name == "Mod+Shift+P" {
+            self.palette = Some(Palette::default());
+            return;
+        }
+        self.editor.reset_goal();
+        let reg = self.session.registry();
+        if let Some(spec) = reg.by_shortcut(&name) {
+            let id = spec.id;
+            self.run(id, json!({}));
+            self.editor.reveal = true;
+        } else if modifiers.shift {
+            // Shift + a caret key extends the selection.
+            let plain = shortcut_name(key, modifiers.command, false, modifiers.alt);
+            if let Some(spec) = reg.by_shortcut(&plain).filter(|s| s.id.starts_with("caret.")) {
+                let id = spec.id;
+                self.run(id, json!({"extend": true}));
+                self.editor.reveal = true;
+            }
+        }
+        ctx.request_repaint();
+    }
+
+    fn palette(&mut self, ctx: &egui::Context) {
+        let Some(mut pal) = self.palette.take() else { return };
+        let mut open = true;
+        if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
+            if pal.params.take().is_none() {
+                open = false;
+            }
+            pal.error = None;
+        }
+        let enter = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
+
+        if let Some((id, mut text)) = pal.params.take() {
+            open = self.palette_params(ctx, &mut pal, id, &mut text, enter);
+            if open && pal.params.is_none() {
+                pal.params = Some((id, text));
+            }
+        } else {
+            open &= self.palette_list(ctx, &mut pal, enter);
+        }
+        if open {
+            self.palette = Some(pal);
+        }
+    }
+
+    /// The command list. Returns `false` when a command ran (the palette closes).
+    fn palette_list(&mut self, ctx: &egui::Context, pal: &mut Palette, enter: bool) -> bool {
+        struct Item {
             id: &'static str,
             label: &'static str,
             location: &'static str,
             shortcut: &'static str,
+            example: &'static str,
+            params: bool,
             enabled: bool,
         }
-
-        let mut matching: Vec<PaletteItem> = Vec::new();
-        for spec in self.session.registry().all() {
-            if !q.is_empty() && !spec.label.to_lowercase().contains(&q) && !spec.id.contains(&q) {
-                continue;
-            }
-            let enabled = (spec.enabled)(&self.session).is_none();
-            matching.push(PaletteItem {
+        let q = pal.query.to_lowercase();
+        let items: Vec<Item> = self
+            .session
+            .registry()
+            .all()
+            .iter()
+            .filter(|spec| q.is_empty() || spec.label.to_lowercase().contains(&q) || spec.id.contains(&q))
+            .map(|spec| Item {
                 id: spec.id,
                 label: spec.label,
                 location: spec.location,
                 shortcut: spec.shortcut,
-                enabled,
-            });
-        }
-
-        if ctx.input(|i| i.key_pressed(egui::Key::ArrowDown)) && !matching.is_empty() {
-            self.palette_selected = (self.palette_selected + 1).min(matching.len().saturating_sub(1));
-        }
-        if ctx.input(|i| i.key_pressed(egui::Key::ArrowUp)) {
-            self.palette_selected = self.palette_selected.saturating_sub(1);
-        }
-        if ctx.input(|i| i.key_pressed(egui::Key::Enter))
-            && let Some(item) = matching.get(self.palette_selected)
-            && item.enabled
-        {
-            chosen = Some(item.id);
-            open = false;
-        }
-
-        egui::Window::new("Commands").collapsible(false).anchor(Align2::CENTER_TOP, [0.0, 60.0]).show(ctx, |ui| {
-            let edit = ui.text_edit_singleline(&mut query);
-            edit.request_focus();
-            if edit.changed() {
-                self.palette_selected = 0;
-            }
-            egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
-                for (idx, item) in matching.iter().enumerate() {
-                    let is_sel = idx == self.palette_selected;
-                    let text = format!("{}   {}   {}", item.label, item.location, item.shortcut);
-                    let mut btn = egui::Button::new(text).frame(is_sel);
-                    if is_sel {
-                        btn = btn.fill(ui.visuals().selection.bg_fill);
-                    }
-                    let resp = ui.add_enabled(item.enabled, btn);
-                    if resp.clicked() {
-                        chosen = Some(item.id);
-                    }
-                }
-            });
-            if ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                open = false;
-            }
+                example: spec.example,
+                params: needs_params(spec.params),
+                enabled: (spec.enabled)(&self.session).is_none(),
+            })
+            .collect();
+        let last = items.len().saturating_sub(1);
+        let moves = ctx.input_mut(|i| {
+            [
+                (i.consume_key(Modifiers::NONE, Key::ArrowDown), 1isize),
+                (i.consume_key(Modifiers::NONE, Key::ArrowUp), -1),
+                (i.consume_key(Modifiers::NONE, Key::PageDown), PALETTE_PAGE as isize),
+                (i.consume_key(Modifiers::NONE, Key::PageUp), -(PALETTE_PAGE as isize)),
+            ]
         });
-        match chosen {
-            Some(id) => self.run(id, json!({})),
-            None if open => self.palette = Some(query),
-            None => {}
+        for (pressed, by) in moves {
+            if pressed {
+                pal.selected = pal.selected.saturating_add_signed(by).min(last);
+                pal.reveal = true;
+            }
+        }
+        pal.selected = pal.selected.min(last);
+
+        let mut chosen: Option<usize> = if enter { Some(pal.selected) } else { None };
+        let item_style = |look: &mut Look, selected: bool, hovered: bool, enabled: bool| {
+            let classes: &[&str] = if selected { &["is-selected"] } else { &[] };
+            let state = if !enabled {
+                State::DISABLED
+            } else if hovered {
+                State::HOVER
+            } else {
+                0
+            };
+            look.style(&[Node::new("palette"), Node::with("item", classes).state(state)])
+        };
+        let kbd = self.look.style(&[Node::new("palette"), Node::new("item"), Node::new("kbd")]);
+        let loc = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
+
+        egui::Window::new("Commands")
+            .title_bar(false)
+            .collapsible(false)
+            .resizable(false)
+            .default_width(560.0)
+            .min_width(560.0)
+            .anchor(Align2::CENTER_TOP, [0.0, 60.0])
+            .show(ctx, |ui| {
+                let edit = ui.add(
+                    egui::TextEdit::singleline(&mut pal.query)
+                        .hint_text("Type a command…")
+                        .desired_width(f32::INFINITY),
+                );
+                edit.request_focus();
+                if edit.changed() {
+                    pal.selected = 0;
+                    pal.reveal = true;
+                }
+                egui::ScrollArea::vertical().max_height(360.0).show(ui, |ui| {
+                    for (idx, item) in items.iter().enumerate() {
+                        let w = ui.available_width();
+                        let base = item_style(&mut self.look, idx == pal.selected, false, item.enabled);
+                        let h = base.font_size * 1.5 + base.padding.top + base.padding.bottom;
+                        let (rect, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
+                        let style = item_style(&mut self.look, idx == pal.selected, resp.hovered(), item.enabled);
+                        if style.background.a > 0 {
+                            ui.painter().rect_filled(rect, style.border_radius, color(style.background));
+                        }
+                        let inner = rect.shrink2(vec2(style.padding.left, 0.0));
+                        let galley = ui.painter().layout_no_wrap(
+                            item.label.to_string(),
+                            self.look.font(&style),
+                            color(style.color),
+                        );
+                        let label_w = galley.size().x;
+                        ui.painter().galley(
+                            inner.left_center() - vec2(0.0, galley.size().y / 2.0),
+                            galley,
+                            Color32::PLACEHOLDER,
+                        );
+                        ui.painter().text(
+                            inner.left_center() + vec2(label_w + 12.0, 0.0),
+                            Align2::LEFT_CENTER,
+                            item.location,
+                            self.look.font(&loc),
+                            color(loc.color),
+                        );
+                        if !item.shortcut.is_empty() {
+                            ui.painter().text(
+                                inner.right_center(),
+                                Align2::RIGHT_CENTER,
+                                item.shortcut,
+                                self.look.font(&kbd),
+                                color(kbd.color),
+                            );
+                        }
+                        if idx == pal.selected && pal.reveal {
+                            resp.scroll_to_me(None);
+                        }
+                        if resp.clicked() {
+                            chosen = Some(idx);
+                        }
+                    }
+                });
+            });
+        pal.reveal = false;
+
+        let Some(item) = chosen.and_then(|i| items.get(i)) else { return true };
+        if !item.enabled {
+            return true;
+        }
+        if item.params {
+            // Ask for the parameters, starting from the command's example.
+            pal.params = Some((item.id, item.example.to_string()));
+            pal.error = None;
+            return true;
+        }
+        let id = item.id;
+        self.run(id, json!({}));
+        self.editor.reveal = true;
+        false
+    }
+
+    /// The parameters of a command, as JSON. Returns `false` once it ran.
+    fn palette_params(
+        &mut self,
+        ctx: &egui::Context,
+        pal: &mut Palette,
+        id: &'static str,
+        text: &mut String,
+        enter: bool,
+    ) -> bool {
+        let (label, doc) = self.session.registry().get(id).map_or(("", ""), |s| (s.label, s.params));
+        let faint = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
+        egui::Window::new("Command parameters")
+            .title_bar(false)
+            .collapsible(false)
+            .resizable(false)
+            .default_width(560.0)
+            .min_width(560.0)
+            .anchor(Align2::CENTER_TOP, [0.0, 60.0])
+            .show(ctx, |ui| {
+                ui.label(egui::RichText::new(label).strong());
+                ui.label(egui::RichText::new(doc).font(self.look.font(&faint)).color(color(faint.color)));
+                let edit =
+                    ui.add(egui::TextEdit::singleline(text).font(FontId::monospace(13.0)).desired_width(f32::INFINITY));
+                edit.request_focus();
+                if let Some(err) = &pal.error {
+                    ui.colored_label(ui.visuals().error_fg_color, err);
+                }
+                ui.label(
+                    egui::RichText::new("Enter runs it · Escape goes back")
+                        .font(self.look.font(&faint))
+                        .color(color(faint.color)),
+                );
+            });
+        if !enter {
+            return true;
+        }
+        let params: Value = match serde_json::from_str(text) {
+            Ok(v @ Value::Object(_)) => v,
+            Ok(_) => {
+                pal.error = Some("parameters are a JSON object: {…}".into());
+                return true;
+            }
+            Err(e) => {
+                pal.error = Some(format!("not JSON: {e}"));
+                return true;
+            }
+        };
+        match self.session.run(id, &params) {
+            Ok(_) => {
+                self.editor.reveal = true;
+                false
+            }
+            Err(e) => {
+                pal.error = Some(e.to_string());
+                true
+            }
         }
     }
 }
@@ -290,11 +526,6 @@ pub fn stroke(c: Color32) -> Stroke {
     Stroke::new(1.6, c)
 }
 
-/// The font of icon glyphs.
-pub fn icon_font(size: f32) -> FontId {
-    FontId::proportional(size)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -302,10 +533,22 @@ mod tests {
     use egui_kittest::kittest::Queryable;
     use pyrite_engine::sample::sample_document;
 
+    fn harness(s: Session) -> Harness<'static, App> {
+        Harness::builder().with_size(egui::vec2(900.0, 600.0)).build_ui_state(
+            |ui, app: &mut App| {
+                let ctx = ui.ctx().clone();
+                app.logic(&ctx);
+                app.ui(ui);
+            },
+            App::new(s),
+        )
+    }
+
     #[test]
     fn shortcut_names_match_the_registry() {
         assert_eq!(shortcut_name(egui::Key::B, true, false, false), "Mod+B");
         assert_eq!(shortcut_name(egui::Key::S, true, true, false), "Mod+Shift+S");
+        assert_eq!(shortcut_name(egui::Key::ArrowUp, false, false, false), "Up");
         let s = Session::new(sample_document());
         assert_eq!(
             s.registry().by_shortcut(&shortcut_name(egui::Key::Z, true, false, false)).map(|c| c.id),
@@ -313,24 +556,78 @@ mod tests {
         );
     }
 
+    #[test]
+    fn required_parameters_are_detected() {
+        assert!(needs_params(r#"{"text": string}"#));
+        assert!(needs_params(r#"{"find": string, "replace": string, "all"?: bool}"#));
+        assert!(!needs_params(r#"{"value"?: bool (default: toggle)}"#));
+        assert!(!needs_params("{}"));
+    }
+
     /// The toolbar runs commands: click Bold through the accessibility tree, check the session.
     #[test]
     fn clicking_bold_runs_format_bold() {
         let mut s = Session::new(sample_document());
         s.run("select.text", &json!({"text": "command"})).unwrap();
-        let mut h = Harness::builder().with_size(egui::vec2(900.0, 600.0)).build_ui_state(
-            |ui, app: &mut App| {
-                let ctx = ui.ctx().clone();
-                app.logic(&ctx);
-                app.ui(ui);
-            },
-            App::new(s),
-        );
+        let mut h = harness(s);
         h.run();
         h.get_by_label("Bold").click();
         h.run();
         // Inline formatting is Markdown text: the markers are in the block's text.
         assert!(h.state().session.doc.block(1).is_some_and(|b| b.text.contains("**command**")));
         assert!(h.state().session.can_undo());
+    }
+
+    /// BUGS.md: Down moves to the next visual row, and Up comes back.
+    #[test]
+    fn up_and_down_move_the_caret_between_lines() {
+        let mut s = Session::new(sample_document());
+        s.run("select.set", &json!({"anchor": {"block": 1, "off": 3}})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        h.key_press(Key::ArrowDown);
+        h.run();
+        assert_eq!(h.state().session.sel.focus.block, 2);
+        h.key_press(Key::ArrowUp);
+        h.run();
+        assert_eq!(h.state().session.sel.focus.block, 1);
+        assert_eq!(h.state().session.sel.focus.off, 3);
+    }
+
+    /// BUGS.md: the palette's arrows move the selection, Enter runs the command.
+    #[test]
+    fn the_palette_moves_with_arrows_and_runs_with_enter() {
+        let mut h = harness(Session::new(sample_document()));
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::P);
+        h.run();
+        assert!(h.state().palette.is_some());
+        h.get_by_role(egui::accesskit::Role::TextInput).type_text("light/dark");
+        h.run();
+        h.key_press(Key::ArrowDown);
+        h.key_press(Key::ArrowUp);
+        h.run();
+        h.key_press(Key::Enter);
+        h.run();
+        assert!(h.state().palette.is_none());
+        assert_eq!(h.state().session.appearance.scheme, pyrite_engine::style::Scheme::Dark);
+    }
+
+    /// A command with required parameters asks for them instead of running with none.
+    #[test]
+    fn the_palette_asks_for_required_parameters() {
+        let mut s = Session::new(sample_document());
+        s.run("select.text", &json!({"text": "command"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::P);
+        h.run();
+        h.get_by_role(egui::accesskit::Role::TextInput).type_text("Replace in File");
+        h.run();
+        h.key_press(Key::Enter);
+        h.run();
+        assert!(h.state().palette.as_ref().is_some_and(|p| p.params.is_some()));
+        let before = h.state().session.doc.plain_text();
+        assert!(before.contains("command"));
     }
 }

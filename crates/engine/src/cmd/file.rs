@@ -11,11 +11,15 @@ use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, p};
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("file.new", "New", "File", new).key("Mod+N"),
+        CommandSpec::new("file.new", "New", "File", new)
+            .key("Mod+N")
+            .params(r#"{"discard"?: bool (drop an unsaved new note)}"#)
+            .loads(),
         CommandSpec::new("file.open", "Open", "File", open)
             .key("Mod+Shift+O")
-            .params(r#"{"path": string}"#)
-            .example(r#"{"path": "example.md"}"#),
+            .params(r#"{"path": string, "discard"?: bool (drop an unsaved new note)}"#)
+            .example(r#"{"path": "example.md"}"#)
+            .loads(),
         CommandSpec::new("file.save", "Save", "File", save)
             .key("Mod+S")
             .params(r#"{"path"?: string (default: the document's file)}"#)
@@ -46,6 +50,7 @@ pub fn specs() -> Vec<CommandSpec> {
         .params(r#"{"path"?: string}"#)
         .example(r#"{"path": "example.md"}"#)
         .pure(),
+        CommandSpec::new("vault.tree", "Vault Files", "File › Vault", vault_tree).pure(),
         CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open)
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "my-vault"}"#),
@@ -69,21 +74,52 @@ fn resolve_path(s: &Session, p: &str) -> PathBuf {
     }
 }
 
-fn new(s: &mut Session, _: &Value) -> CmdResult {
+fn new(s: &mut Session, v: &Value) -> CmdResult {
+    if s.dirty && s.path.is_none() && p::bool(v, "discard") != Some(true) {
+        return Err(CmdError::Params(
+            "the current note has unsaved changes and no file: save it first, or pass \"discard\": true".into(),
+        ));
+    }
+    if s.dirty
+        && let Some(current) = s.path.clone()
+    {
+        save(s, &json!({"path": current}))?;
+    }
+    s.dirty = false;
+    s.loaded = true;
     s.doc = Document::new();
     s.sel = Selection::default();
     s.path = None;
     Ok(json!({}))
 }
 
+/// Opening another note never loses work: a note with a file is saved first (like Obsidian,
+/// which saves as you type); an unsaved new note is kept unless `discard` is given.
 fn open(s: &mut Session, v: &Value) -> CmdResult {
     let raw = p::req_str(v, "path")?;
     let path = resolve_path(s, raw);
     let (doc, resolved) = io::open_path(&s.access, &path)?;
+    let mut saved = false;
+    if s.dirty && s.path.as_ref() != Some(&resolved) {
+        match s.path.clone() {
+            Some(current) => {
+                save(s, &json!({"path": current}))?;
+                saved = true;
+            }
+            None if p::bool(v, "discard") == Some(true) => {}
+            None => {
+                return Err(CmdError::Params(
+                    "the current note has unsaved changes and no file: save it first, or pass \"discard\": true".into(),
+                ));
+            }
+        }
+    }
     s.doc = doc;
     s.sel = Selection::default();
     s.path = Some(resolved);
-    Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title}))
+    s.dirty = false;
+    s.loaded = true;
+    Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title, "savedPrevious": saved}))
 }
 
 fn save(s: &mut Session, v: &Value) -> CmdResult {
@@ -97,6 +133,9 @@ fn save(s: &mut Session, v: &Value) -> CmdResult {
         s.path = Some(resolved.clone());
         s.dirty = false;
     }
+    if format == pyrite_formats::Format::Markdown {
+        crate::vault::saved(s, &resolved);
+    }
     Ok(json!({"path": resolved, "lossy": format.is_lossy()}))
 }
 
@@ -109,6 +148,7 @@ fn rename(s: &mut Session, v: &Value) -> CmdResult {
     };
 
     let new_path = io::rename_file(&s.access, &from, &to)?;
+    crate::vault::moved(s, &from, &new_path);
     if s.path.as_ref() == Some(&from) {
         s.path = Some(new_path.clone());
         if let Some(file_name) = new_path.file_name().and_then(|n| n.to_str()) {
@@ -124,6 +164,7 @@ fn delete(s: &mut Session, v: &Value) -> CmdResult {
         None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?,
     };
 
+    crate::vault::removed(s, &target);
     io::delete_file(&s.access, &target)?;
     if s.path.as_ref() == Some(&target) {
         s.path = None;
@@ -159,9 +200,17 @@ fn vault_open(s: &mut Session, v: &Value) -> CmdResult {
     let tree = io::scan_vault(&s.access, &path)?;
     let resolved = s.access.check_read(&path)?;
     s.vault_root = Some(resolved.clone());
+    let index = crate::vault::reindex(s);
     // The vault's appearance (`.pyrite/appearance.json`, themes, snippets) applies.
     let appearance = s.appearance.load(&s.access, &resolved);
-    Ok(json!({"vault": resolved, "tree": tree, "appearance": appearance}))
+    Ok(json!({"vault": resolved, "tree": tree, "index": index, "appearance": appearance}))
+}
+
+/// The vault's folders and notes, for a file explorer.
+fn vault_tree(s: &mut Session, _: &Value) -> CmdResult {
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+    let tree = io::scan_vault(&s.access, &root)?;
+    Ok(json!({"vault": root, "tree": tree}))
 }
 
 fn vault_new_folder(s: &mut Session, v: &Value) -> CmdResult {
@@ -178,6 +227,7 @@ fn vault_move_file(s: &mut Session, v: &Value) -> CmdResult {
     let to = resolve_path(s, to_raw);
 
     let moved = io::rename_file(&s.access, &from, &to)?;
+    crate::vault::moved(s, &from, &moved);
     if s.path.as_ref() == Some(&from) {
         s.path = Some(moved.clone());
     }

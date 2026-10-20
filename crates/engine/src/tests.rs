@@ -93,6 +93,11 @@ fn every_example_runs_and_undo_restores() {
             Err(CmdError::Disabled(_) | CmdError::Access(_)) => continue,
             Err(e) => panic!("{}: its example fails: {e}", spec.id),
         }
+        if spec.loads {
+            // Another document: its undo history starts empty.
+            assert!(!s.can_undo(), "{}: a loaded document has no undo step", spec.id);
+            continue;
+        }
         if spec.mutates && s.doc != before {
             s.run("edit.undo", &json!({})).unwrap();
             assert_eq!(s.doc, before, "{}: undo didn't restore the document", spec.id);

@@ -166,12 +166,10 @@ fn insert_wikilink(s: &mut Session, v: &Value) -> CmdResult {
 fn show_backlinks(s: &mut Session, v: &Value) -> CmdResult {
     let target_path = match p::str(v, "path") {
         Some(p) => VaultPath::new(p)?,
-        None => match &s.path {
-            Some(p) => {
-                let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
-                VaultPath::new(name)?
-            }
-            None => return Err(CmdError::Params("`path` is required when no file is open".into())),
+        // The open note, by its path in the vault.
+        None => match s.path.clone().and_then(|p| crate::vault::note_path(s, &p)) {
+            Some(p) => p,
+            None => return Err(CmdError::Params("`path` is required when no vault note is open".into())),
         },
     };
 

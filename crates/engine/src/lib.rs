@@ -21,6 +21,7 @@ pub mod graph;
 pub mod io;
 pub mod sample;
 mod session;
+pub mod vault;
 
 use std::collections::HashMap;
 
@@ -84,6 +85,8 @@ pub struct CommandSpec {
     pub mutates: bool,
     /// Creates its own undo step (false for Undo and Redo themselves).
     pub history: bool,
+    /// Replaces the document with another one (open, new): a fresh undo history, not an edit.
+    pub loads: bool,
     pub enabled: EnabledFn,
     pub run: RunFn,
 }
@@ -103,6 +106,7 @@ impl CommandSpec {
             example: "{}",
             mutates: true,
             history: true,
+            loads: false,
             enabled: always,
             run,
         }
@@ -128,6 +132,11 @@ impl CommandSpec {
     /// Changes the document but manages the undo stacks itself (Undo, Redo).
     pub const fn no_history(mut self) -> Self {
         self.history = false;
+        self
+    }
+    /// Loads another document (see [`CommandSpec::loads`]).
+    pub const fn loads(mut self) -> Self {
+        self.loads = true;
         self
     }
     pub const fn when(mut self, f: EnabledFn) -> Self {

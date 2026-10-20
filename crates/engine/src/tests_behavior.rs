@@ -452,12 +452,22 @@ fn follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault() {
     s.access = crate::FileAccess::Unrestricted;
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     s.run("text.insert", &json!({"text": "[[Other]] and [[Target#Part|t]] and https://x.org"})).unwrap();
+    // An unsaved new note is never dropped by following a link.
+    assert!(s.run("link.followLink", &json!({"at": {"block": 0, "off": 20}})).is_err());
+    s.run("file.save", &json!({"path": "Index.md"})).unwrap();
+    s.run("text.insert", &json!({"text": " edited"})).unwrap();
     let ext = s.run("link.followLink", &json!({"at": {"block": 0, "off": 45}})).unwrap();
     assert_eq!(ext["external"], json!("https://x.org"));
     let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 20}})).unwrap();
     assert_eq!(r["opened"], json!("deep/er/Target.md"));
     assert_eq!(r["anchor"], json!("#Part"));
     assert_eq!(s.doc.plain_text(), "# Target");
+    // The note it left was saved first, and opening is no edit.
+    assert!(std::fs::read_to_string(dir.join("Index.md")).unwrap().ends_with(" edited\n"));
+    assert!(!s.dirty && !s.can_undo());
+    // Its links are indexed: Target has a backlink from Index.
+    let b = s.run("link.showBacklinks", &json!({})).unwrap();
+    assert_eq!(b["backlinks"], json!(["Index.md"]));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

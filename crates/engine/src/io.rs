@@ -116,6 +116,19 @@ pub fn save_path(access: &FileAccess, p: &Path, doc: &Document) -> Result<(Forma
     Ok((format, path))
 }
 
+/// `p` relative to the vault `root`, with `/` separators (`None` outside the vault). Both are
+/// made canonical first, so links and `..` can't confuse it.
+pub fn vault_relative(root: &Path, p: &Path) -> Option<String> {
+    let root = fs::canonicalize(root).ok()?;
+    let full = match fs::canonicalize(p) {
+        Ok(c) => c,
+        Err(_) => fs::canonicalize(p.parent()?).ok()?.join(p.file_name()?),
+    };
+    let rel = full.strip_prefix(&root).ok()?;
+    let parts: Vec<String> = rel.components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect();
+    if parts.is_empty() { None } else { Some(parts.join("/")) }
+}
+
 /// Read a UTF-8 text file of at most `max` bytes (themes, snippets).
 pub fn read_text(access: &FileAccess, p: &Path, max: usize) -> Result<String, CmdError> {
     let path = access.check_read(p)?;

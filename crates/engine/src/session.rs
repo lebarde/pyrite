@@ -76,6 +76,9 @@ pub struct Session {
     pub(crate) history: Vec<Arc<Snapshot>>,
     pub(crate) redo: Vec<Arc<Snapshot>>,
     pub(crate) typing_open: bool,
+    /// Set by a command that loaded a document (open, new): it is no edit, and starts a fresh
+    /// undo history.
+    pub(crate) loaded: bool,
     pub(crate) last_command: Option<(String, Value)>,
     pub(crate) recording: Option<Vec<(String, Value)>>,
     depth: u8,
@@ -108,6 +111,7 @@ impl Session {
             history: Vec::new(),
             redo: Vec::new(),
             typing_open: false,
+            loaded: false,
             last_command: None,
             recording: None,
             depth: 0,
@@ -179,7 +183,12 @@ impl Session {
                     // Kinds follow the text: a command that typed `# ` made a heading.
                     self.doc.reclassify();
                     let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.doc));
-                    if changed {
+                    if std::mem::take(&mut self.loaded) {
+                        // A new document: not an edit of the old one.
+                        self.history.clear();
+                        self.redo.clear();
+                        self.typing_open = false;
+                    } else if changed {
                         self.dirty = true;
                         if checkpoint {
                             self.redo.clear();

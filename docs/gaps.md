@@ -1,38 +1,54 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G5.2: note management) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (re-ranked after G4–G5) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
-switching (**B** = blocks the next stage). Each says what's missing, the evidence, who it hurts,
-an agent wall-clock estimate, and which parity document tracks it. Agents: pick from the top,
-check open PRs first, and update this file and the parity doc when a gap closes.
+switching (**B** = blocks the next stage: alpha now, then beta). Each says what's missing, the
+evidence, who it hurts, an agent wall-clock estimate, and which parity document tracks it.
+Agents: pick from the top, check open PRs first, and update this file and the parity doc when a
+gap closes.
 
 ## Ranked
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
-| 1 | **Local Vault storage & index** | B | [parity-checklist.md](parity-checklist.md) | essential workflows (G5.1 index, G5.2 picker done) | ~1 | [roadmap.md](roadmap.md) |
-| 2 | **Wikilinks & Backlinks engine** | B | [parity-checklist.md](parity-checklist.md) | core knowledge graph (G5.1: hashed resolution, backlinks panel; left: unlinked mentions, rename updates links) | ~10 | [behavior-parity.md](behavior-parity.md) |
-| 3 | **Quick Switcher & Command Palette** | B | [parity-checklist.md](parity-checklist.md) | primary navigation (G5.1: both in the desktop app; left: fuzzy ranking) | ~4 | [ui-parity.md](ui-parity.md) |
-| 4 | **Markdown AST & GFM rendering** | B | [file-format-parity.md](file-format-parity.md) | note editing & reading (G4.1 lossless source, G4.2 render runs + CSS themes, G4.3 rendered editor done; G4.4 clicks + layout cache, G4.5 tables done; next: images and embeds) | ~6 | [file-format-parity.md](file-format-parity.md) |
-| 5 | **File Explorer sidebar** | B | [ui-parity.md](ui-parity.md) | file browsing (G5.1 tree, G5.2 create/rename/delete menus done; left: drag and drop, rename updates links) | ~5 | [ui-parity.md](ui-parity.md) |
-| 6 | **YAML Frontmatter properties** | — | [file-format-parity.md](file-format-parity.md) | metadata | ~15 | [file-format-parity.md](file-format-parity.md) |
-| 7 | **Tags & Full-vault search** | — | [parity-checklist.md](parity-checklist.md) | search & organization | ~20 | [behavior-parity.md](behavior-parity.md) |
-| 8 | **Split panes & Tab workspaces** | — | [ui-parity.md](ui-parity.md) | multitasking | ~20 | [ui-parity.md](ui-parity.md) |
-| 9 | **Graph view (local & global)** | — | [parity-checklist.md](parity-checklist.md) | visual links | ~30 | [roadmap.md](roadmap.md) |
-| 10 | **Canvas view** | — | [parity-checklist.md](parity-checklist.md) | infinite board | ~40 | [roadmap.md](roadmap.md) |
+| 1 | **Hand check of the alpha gate** | B | every row passes in automated tests and headless screenshots only | no person has used the desktop app on a real vault | ~2 | [roadmap.md](roadmap.md#alpha-gate-core-workflows) |
+| 2 | **`[[` suggestions while typing** | B | links are typed in full or inserted by command | linking is the core habit of the target's users | ~8 | [behavior-parity.md](behavior-parity.md) |
+| 3 | **Images and embeds in the editor** | B | embeds (`![[note]]`) and Markdown images render as styled links | notes with pictures, transclusion | ~12 | [ui-parity.md](ui-parity.md) |
+| 4 | **Renaming a note updates its links** | B | `file.rename` moves the file only | renames silently break links in other notes | ~6 | [behavior-parity.md](behavior-parity.md) |
+| 5 | **CSS theming and visual polish** | — | built-in theme, style tree, appearance commands ([theming.md](theming.md)); first look only | first impression, comfort | ~30 | [theming.md](theming.md) |
+| 6 | **Search pane and fuzzy ranking** | — | `search.global`, `search.tags` are commands without a pane; palette and switcher match substrings | finding notes in large vaults | ~15 | [ui-parity.md](ui-parity.md) |
+| 7 | **Settings UI** | — | `workspace.openSettings` missing; settings are commands and `.pyrite/` files | discoverability for non-agents | ~15 | [parity-checklist.md](parity-checklist.md) |
+| 8 | **Properties view and tags pane** | — | `props.*` commands, frontmatter kept verbatim; no panel | metadata users | ~12 | [file-format-parity.md](file-format-parity.md) |
+| 9 | **Tabs and split panes** | — | one note at a time | multitasking | ~20 | [ui-parity.md](ui-parity.md) |
+| 10 | **macOS, Windows and web builds** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
+| 11 | **Graph view (local and global)** | — | not started | visual links | ~30 | [parity-checklist.md](parity-checklist.md) |
+| 12 | **Canvas** | — | not started | infinite board | ~40 | [parity-checklist.md](parity-checklist.md) |
+| 13 | **PDF export** | — | `file.exportPdf` missing | sharing | ~20 | [parity-checklist.md](parity-checklist.md) |
+| 14 | **Extensions and the Obsidian plugin bridge** | — | designed only ([extensions.md](extensions.md)) | the plugin ecosystem | ~465 | [extensions.md](extensions.md) |
 
 ## By kind
 
-- **Core Vault & Links gaps:** #1, #2
-- **Navigation & UI gaps:** #3, #5, #8
-- **Markdown & Formats gaps:** #4, #6
-- **Search & Graph gaps:** #7, #9, #10
+- **Editor and Markdown:** #2, #3, #5
+- **Vault, links and navigation:** #1, #4, #6, #9
+- **Metadata and visualizations:** #8, #11, #12
+- **Platform and ecosystem:** #7, #10, #13, #14
+
+## Closed
+
+| Gap | Closed by |
+|---|---|
+| Local vault storage and index | M1, G5.1 (index kept current), G5.2 (vault picker) |
+| Wikilinks and backlinks engine | M1.4–M1.5, G4.4 (follow at the position), G5.1 (hashed resolution, backlinks panel) |
+| Quick Switcher and command palette | M3.1, G4.3 (palette fixes), G5.1 (switcher in the desktop app) |
+| Markdown source and rendering | G4.1 (lossless), G4.2 (render runs), G4.3 (rendered editor), G4.5 (tables) |
+| File explorer sidebar | G5.1 (tree), G5.2 (create, rename, delete) |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Re-ranked after G4–G5: five gaps closed, new ones listed (`[[` suggestions, images, rename links, theming, settings, platforms, extensions) |
 | 2026-10-20 | minor | G5.2: note management, picker |
 | 2026-10-20 | minor | G5.1: explorer, switcher, backlinks done in the desktop app |
 | 2026-10-20 | minor | G4.5: tables |

@@ -1,8 +1,8 @@
 # Pyrite roadmap
 
-**Stage: pre-alpha** · next: alpha (the core workflows of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) end to end)
+**Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; alpha after a hand check on the desktop app (owner's call)
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (extensions design note) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (all summaries brought up to date) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -10,20 +10,23 @@ agent control. This page is the summary; the assessment is
 [`docs/gaps.md`](docs/gaps.md), and milestones and the current focus are in
 [`docs/roadmap.md`](docs/roadmap.md).
 
-## Bugs (TODO)
+## Bugs
 
-See **[BUGS.md](BUGS.md)**.
+Reported in **[BUGS.md](BUGS.md)**. The four reported so far are fixed (G4.3, each with its
+cause and a regression test); none is open.
 
 
-## Headline numbers (2026-10-18)
+## Headline numbers (2026-10-20)
 
 | Number | Value | Kind |
 |---|---|---|
 | Catalog coverage | 80.9% (55 / 68) | measured (`cargo xtask parity`) |
-| Feature depth (weighted) | ~25% | estimated ([method](docs/target-app-parity.md#method)) |
-| Ready for real work | ~20% (essentials) | estimated |
-| Commands / tests / code | `cargo xtask stats` | measured |
-| Remaining to alpha | ~0 h by the gate's rows (to confirm by hand) | estimated, calibrated on Phase 0/1 |
+| Feature depth (weighted) | ~39% | estimated ([method](docs/target-app-parity.md#method)), ±10 points |
+| Ready for real work | ~70% (essentials), ~40% (mainstream) | estimated ([readiness](docs/target-app-parity.md#readiness-numbers)) |
+| Commands / tests / code | 91 commands, 151 tests, 13.3k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
+| Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
+| Remaining to alpha | ~2 h: a hand check of the gate | estimated |
+| Remaining to beta | ~26 h for the blocking gaps ([gaps.md](docs/gaps.md) #2–#4); ~120 h with #5–#9 | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -32,13 +35,14 @@ estimated. Never present an estimate as a measurement.
 
 | Dimension | Parity | Hours to full | Doc |
 |---|---|---|---|
-| Features (depth) | ~9.5% | ~700 h | [target-app-parity.md](docs/target-app-parity.md) |
-| Behaviour and UI fidelity | ~10% | ~250 h | [behavior-parity.md](docs/behavior-parity.md) · [ui-parity.md](docs/ui-parity.md) |
-| File formats | ~20% | ~120 h | [file-format-parity.md](docs/file-format-parity.md) |
-| Stability | 100% (zero panics in tests) | ongoing | [gaps.md](docs/gaps.md) |
-| Performance | instant (< 50ms startup) | ongoing | [architecture.md](docs/architecture.md) |
-| Platforms | Linux, macOS, Windows, WASM | ongoing | this page |
-| Agent control | beyond Obsidian 1.8.10 | — | [mcp.md](docs/mcp.md) |
+| Features (depth) | ~39% | ~550 h | [target-app-parity.md](docs/target-app-parity.md) |
+| Behaviour and UI fidelity | ~20% (not yet compared side by side) | ~200 h | [behavior-parity.md](docs/behavior-parity.md) · [ui-parity.md](docs/ui-parity.md) |
+| File formats | ~40% (Markdown byte-exact, frontmatter partial; no canvas, attachments) | ~80 h | [file-format-parity.md](docs/file-format-parity.md) |
+| Theming | CSS subset on a style tree, light/dark, saved per vault | ~30 h (milestone T) | [theming.md](docs/theming.md) |
+| Stability | zero panics in tests; panic-free lint gates | ongoing | [gaps.md](docs/gaps.md) |
+| Performance | editor frame measured (above); startup not measured yet | ongoing | [architecture.md](docs/architecture.md) |
+| Platforms | Linux built and run; engine and UI crates compile for wasm32 (no web app yet); macOS and Windows not built yet | ~20 h | [gaps.md](docs/gaps.md) |
+| Agent control | beyond Obsidian 1.8.10: every command from the CLI, the control channel and MCP, themes and rendering included | — | [mcp.md](docs/mcp.md) |
 | Extensions (WASM) and Obsidian plugin bridge | 0% (designed) | ~465 h (X0–X5) | [extensions.md](docs/extensions.md) |
 
 ## Progress log
@@ -73,6 +77,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | All summaries brought up to date: headline numbers (measured and estimated), dimensions, bugs, stage |
 | 2026-10-20 | minor | Extensions and Obsidian plugin bridge designed |
 | 2026-10-20 | minor | G5.2: note management |
 | 2026-10-20 | minor | G5.1: vault shell |

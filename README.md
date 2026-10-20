@@ -2,23 +2,29 @@
 
 **A fast, open-source, clean-room application in pure Rust, with the workflow of Obsidian 1.8.10.**
 
-> Stage: **pre-alpha** · [Roadmap](ROADMAP.md) · [Where we fall short](docs/gaps.md) ·
-> [Feature checklist](docs/parity-checklist.md)
+> Stage: **pre-alpha**, the alpha gate's workflows pass in tests · [Roadmap](ROADMAP.md) ·
+> [Where we fall short](docs/gaps.md) · [Feature checklist](docs/parity-checklist.md)
 
 ## Why Pyrite
 
 - **Familiar.** The menus, shortcuts and behaviour of Obsidian 1.8.10, observed and pinned by tests.
-- **Your files.** Open formats from public specifications.
-- **Fast.** Budgets measured in milliseconds, kept by benchmarks.
-- **Everywhere.** One Rust codebase for macOS, Windows, Linux and the web.
+- **Your files.** Plain Markdown in a folder, saved byte for byte: Pyrite never rewrites what you
+  didn't edit. Deleted notes go to the vault's `.trash/`.
+- **Fast.** Native Rust, no browser engine; the editor paints a frame in well under a millisecond
+  for typical notes (first measurements in the [roadmap](ROADMAP.md); benchmarks to come).
+- **Everywhere (goal).** One Rust codebase for Linux, macOS, Windows and the web; today it is
+  built and run on Linux, and the core compiles for WebAssembly.
 - **Built for agents.** Every action is a command with an id: the same commands drive the UI,
   the shortcuts, the command palette, a CLI, a JSON control channel and an MCP server.
 - **Never loses your work.** No panic paths, atomic saves, a guard that restores the document.
+- **Yours to style.** Themes and snippets in CSS ([docs/theming.md](docs/theming.md)).
 - **Open.** MIT OR Apache-2.0; every asset original or openly licensed ([ATTRIBUTION.md](ATTRIBUTION.md)).
 
 ## Quick start
 
 ```sh
+cargo run -p pyrite -- --vault ~/Notes        # the desktop app on a folder of notes
+cargo run -p pyrite -- --sample               # or on the sample note
 cargo run -p pyrite-cli -- run --sample --cmd document.inspect
 cargo run -p pyrite-cli -- convert notes.txt notes.pyrite
 ```

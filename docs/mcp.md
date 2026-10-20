@@ -1,6 +1,6 @@
 # MCP server
 
-> **Last reviewed:** 2026-10-17 · **Last updated:** 2026-10-17 · **Change:** major (first version) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (what agents can drive) · **Target:** Obsidian 1.8.10
 
 Pyrite speaks the Model Context Protocol over stdio, so agents can create and edit documents.
 
@@ -20,6 +20,18 @@ claude mcp add pyrite -- pyrite-cli mcp
 | `get_text`, `inspect_document` | read the document to check the work |
 | `open_document`, `save_document` | files, inside the roots when confined |
 
+## What an agent can drive
+
+Every command of the registry (`list_commands` lists them with their parameters and an
+example), so everything the desktop app does. Some useful families:
+
+| Family | Examples |
+|---|---|
+| Vault | `vault.open`, `vault.tree`, `vault.browse`, `file.new` (creates `Untitled.md`), `file.open`, `file.rename`, `file.delete` (to `.trash/`) |
+| Editing | `text.insert`, `select.text`, `format.*`, `find.replace`, `edit.copy` / `edit.paste` (the session's clipboard) |
+| Links | `link.insertWikilink`, `link.followLink`, `link.showBacklinks`, `nav.quickSwitcher` |
+| Looks | `appearance.setTheme` (CSS in), `appearance.inspect` (computed style out), `appearance.checkTheme`, `document.render` (how lines render) |
+
 ## Confining file access
 
 With `--read-root` / `--write-root`, every file a command reads must lie inside the read root
@@ -36,4 +48,5 @@ them from people's.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | What an agent can drive: vault, editing, links, looks |
 | 2026-10-17 | major | First version |

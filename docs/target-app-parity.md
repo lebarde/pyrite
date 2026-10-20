@@ -1,6 +1,6 @@
 # Pyrite parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-17 · **Last updated:** 2026-10-17 · **Change:** major (first version) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (re-estimated after G4–G5) · **Target:** Obsidian 1.8.10
 
 The authoritative assessment of how close Pyrite is to Obsidian 1.8.10. [`ROADMAP.md`](../ROADMAP.md)
 summarizes it; [`gaps.md`](gaps.md) itemizes every shortfall; the generated catalog coverage is
@@ -14,6 +14,9 @@ summarizes it; [`gaps.md`](gaps.md) itemizes every shortfall; the generated cata
   `plan/observations/` (local, never committed).
 - **Measured numbers** come from tools (`cargo xtask parity`, `cargo xtask stats`, benchmarks).
 - **Estimated numbers** are depth × weight sums over the tables below; each row says its evidence.
+  The 2026-10-20 depths are a judgement from the features and tests that landed, not yet a
+  side-by-side comparison with the reference application (none has been made since the first
+  version); treat them as ±10 points.
 - **Hours** are agent wall-clock, calibrated on this repo's merged work (lines and hours per PR).
 
 ## Feature areas
@@ -23,28 +26,31 @@ a typical user's time in the area (the column sums to 100).
 
 | Area | Weight | Parity | Hours | Evidence and what's missing |
 |---|---|---|---|---|
-| Editing basics (typing, caret, selection, undo) | 25 | 20% | ~15 | `tests_behavior.rs` · basic blocks working |
-| Markdown formatting (headings, lists, code) | 20 | 10% | ~25 | bold, italic, headings only |
-| Vault & File operations (notes, folders, atomic save) | 20 | 10% | ~20 | basic file save/new in engine |
-| Wikilinks & Link graph (resolution, backlinks) | 15 | 0% | ~25 | not started |
-| Navigation & Search (Quick Switcher, search, palette) | 10 | 5% | ~20 | registry exists, UI missing |
-| Visualizations & Properties (Graph, Canvas, YAML) | 10 | 0% | ~40 | not started |
+| Editing basics (typing, caret, selection, undo) | 25 | 45% | ~25 | rendered editor: caret and selection from the layout, mouse select/drag, visual Up/Down/Page, clipboard, IME commit, undo per note, autosave (`tests_behavior.rs`, `crates/ui` tests) · missing: word moves (`Mod+Left`), double-click selects a word, multiple cursors, drag-and-drop of text, spell check |
+| Markdown formatting (headings, lists, code) | 20 | 40% | ~35 | lossless source, Live Preview / Source / Reading, inline syntax, lists and to-dos, quotes, code fences, GFM tables, folding · missing: images and embeds, callouts, code syntax highlighting, math and Mermaid rendering, footnote definitions, list indentation commands |
+| Vault & File operations (notes, folders, atomic save) | 20 | 50% | ~25 | open (picker, `--vault`), create (`Untitled.md`), rename, delete to `.trash/`, move by command, atomic byte-exact save, autosave, appearance in `.pyrite/` · missing: drag and drop in the explorer, renaming updates links, attachments, file recovery, vault switcher |
+| Wikilinks & Link graph (resolution, backlinks) | 15 | 40% | ~20 | vault index kept current, Obsidian resolution (path, then shortest name match), follow by click or `Mod+Enter`, backlinks panel · missing: `[[` suggestions while typing, unlinked mentions, outgoing-links panel, heading/block links resolved to a place |
+| Navigation & Search (Quick Switcher, search, palette) | 10 | 30% | ~20 | command palette, Quick Switcher, find/replace in the note, `search.global` and `search.tags` commands · missing: fuzzy ranking, a search pane, bookmarks, recent files, outline pane |
+| Visualizations & Properties (Graph, Canvas, YAML) | 10 | 10% | ~50 | properties and tags commands, frontmatter kept verbatim · missing: properties view, tags pane, graph view, canvas |
 
-Weighted feature depth: **Σ weight × parity / 100 ≈ 9.5%**.
+Weighted feature depth: **Σ weight × parity / 100 ≈ 39%** (was ≈ 9.5% on 2026-10-17).
 
 ## Readiness numbers
 
 | Audience | Ready | Hours to ~95% | Work that dominates |
 |---|---|---|---|
-| Full target | ~0% | ~700 h | everything (canvas, graph, plugins, themes) |
-| Mainstream user | ~0% | ~250 h | core workflows, wikilinks, search, multi-pane |
-| Essentials user | ~5% | ~110 h | the alpha gate (vault, explorer, editor, backlinks) |
+| Full target | ~25% | ~550 h (plus ~465 h for extensions and the plugin bridge, [extensions.md](extensions.md)) | canvas, graph, settings, panes, plugins, themes |
+| Mainstream user | ~40% | ~150 h | `[[` suggestions, images and embeds, search pane, tabs and splits, settings, properties view |
+| Essentials user | ~70% | ~30 h | a hand check of the alpha gate on the desktop app, `[[` suggestions, images, renaming updates links |
 
-Discounts applied to the mainstream and essentials numbers (each with its evidence):
-stability on real machines, exchanging files with Obsidian 1.8.10 users, interaction fidelity.
+Discounts applied to the mainstream and essentials numbers (each with its evidence): no person
+has used the desktop app on a real vault yet (all evidence is automated tests and headless
+screenshots); only Linux has been built and run; exchanging files with Obsidian 1.8.10 users is
+safe for Markdown (byte-exact saves) but the `.obsidian/` settings are not read.
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Re-estimated after G4.1–G5.2 (rendered editor, vault shell, note management): ≈ 39% weighted depth |
 | 2026-10-17 | major | First version |

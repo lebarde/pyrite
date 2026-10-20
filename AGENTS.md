@@ -62,12 +62,12 @@ ship a feature through a panic path, and fix a crash before building on top of i
 | Layer | Crate | Job |
 |---|---|---|
 | L0 | `geom` | units, measurements, pure helpers |
-| L1 | `model` | vault, note, selection, link graph, edit primitives |
+| L1 | `model` | document (blocks = Markdown source lines), positions, vault paths, edit primitives, line classification |
 | L2 | `formats`, `style` | Markdown (CommonMark/GFM), wikilinks `[[...]]`, YAML frontmatter; CSS themes on a style tree |
 | L3 | `render` | Markdown lines to styled runs (inline syntax, Live Preview); later export back ends |
-| L4 | `engine` | Session, vault indexer, undo, **command registry**, catalog, safe I/O |
+| L4 | `engine` | Session, vault index (link graph), undo, **command registry**, appearance, catalog, safe I/O |
 | L5 | `agent` | control channel and MCP server |
-| L6 | `ui` | user interface (egui: file tree, tabs, editor, command palette) |
+| L6 | `ui` | user interface (egui: rendered editor, file explorer, backlinks, palette, Quick Switcher) |
 | apps | `apps/pyrite`, `apps/pyrite-cli` | binaries |
 
 - **Everything is a command.** User-visible behaviour = a `CommandSpec` in
@@ -90,6 +90,9 @@ ship a feature through a panic path, and fix a crash before building on top of i
   The UI is thin: it reads `Session` state and runs commands; every colour, font and spacing
   comes from the CSS theme (`Session::appearance`, [`docs/theming.md`](docs/theming.md)), never a literal.
 - **Only `engine::io` touches the file system** (tested), under the session's `FileAccess`.
+- **Extensions** (WASM, and the Obsidian plugin bridge) are designed in
+  [`docs/extensions.md`](docs/extensions.md), not started: don't begin them unscheduled; their
+  open decisions belong to the owner.
 - **Rust only** (no handwritten JS/TS). **Never break wasm** (`cargo xtask wasm`).
 - New dependency: pure Rust, permissive licence, actively maintained; say why in the PR.
 

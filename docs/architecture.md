@@ -1,6 +1,6 @@
 # Pyrite architecture
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.2: style and render layers) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.3–G5.2: UI layer, vault index, editor pipeline) · **Target:** Obsidian 1.8.10
 
 How Pyrite is built today. Rules for working in the code are in [`AGENTS.md`](../AGENTS.md).
 
@@ -16,9 +16,12 @@ nothing below L6 depends on a UI toolkit; every crate is registered in `xtask/sr
 | L2 | `formats` | Markdown (lossless), native JSON and plain-text readers/writers (bytes in, bytes out) |
 | L2 | `style` | themes in a CSS subset: parser with diagnostics, cascade over a style tree, cache ([theming.md](theming.md)) |
 | L3 | `render` | Markdown lines to styled runs: inline syntax, style nodes, Source / Live Preview / Reading |
-| L4 | `engine` | `Session` (document, selection, undo, file, access, appearance), command registry, catalog, I/O |
+| L4 | `engine` | `Session` (document, selection, undo, file, access, appearance, workspace, clipboard), command registry, vault index, catalog, I/O |
 | L5 | `agent` | control protocol, keyed TCP control channel, MCP server |
+| L6 | `ui` | egui front end: the rendered editor, file explorer, backlinks panel, palette and Quick Switcher, all styled by the CSS theme |
+| apps | `pyrite` | the desktop app (eframe): `--vault`, `--sample`, `--control PORT`, a file to open; saves on exit |
 | apps | `pyrite-cli` | `commands`, `run`, `convert`, `inspect`, `parity`, `mcp`, `serve` |
+| tooling | `xtask` | `ci` (fmt, clippy, tests, assets, layers, docs, parity, wasm), and each gate alone: `layers`, `assets`, `docs`, `parity`, `wasm`; `stats` |
 
 ## The document is its Markdown source
 
@@ -31,26 +34,50 @@ is the text after the prefix. Formats read and write lines unchanged; `Document:
 written), so an unedited note is saved byte for byte. Rendering (bold, links, hidden markers)
 is derived from the text too, never stored.
 
+## The vault index
+
+`vault.open` reads every note (capped, through `engine::io`) into `LinkGraph`: outgoing links
+and tags per note, notes resolved like Obsidian (exact path without `.md`, else the shortest
+path with that note name, both hash lookups), backlinks recomputed when the set of notes
+changes. `crate::vault` keeps it current on save, rename, move and delete. The vault's own
+state lives in its hidden `.pyrite/` folder (appearance, themes, snippets); deleted notes go to
+`.trash/`.
+
+## From a line to pixels
+
+`crates/render` turns a block into runs (source range, style nodes, shown / hidden /
+replaced), and table rows into cells; `crates/style` computes each run's style from its node
+path; `crates/ui` assembles runs into an egui galley per line, keeps a shown↔source map for the
+caret, selection and clicks, caches layouts per block (`Arc<Block>` identity, view, width,
+theme) and paints only visible lines. See [theming.md](theming.md) for the node vocabulary.
+
 ## Data flow
 
 1. **Open:** `engine::io` checks the path against `FileAccess`, picks a reader by extension,
-   caps the size and validates the document.
+   caps the size and validates the document. Opening another note first saves the current one
+   when it has a file, and refuses to drop an unsaved new note (`discard` to override); a
+   loaded document starts a fresh undo history and is not dirty.
 2. **Edit:** every action is a command id run through `Session::run`, which snapshots for undo
-   (blocks are `Arc`-shared, so snapshots are cheap), rolls back on error and catches panics.
-3. **Save:** `engine::io` writes to a temporary sibling, syncs it and renames it over the file.
+   (blocks are `Arc`-shared, so snapshots are cheap), rolls back on error, catches panics and
+   re-derives block kinds.
+3. **Save:** `engine::io` writes to a temporary sibling, syncs it and renames it over the file;
+   the desktop app saves 2 s after typing pauses and on exit.
 
 ## Testing and gates
 
 - Structural tests over the whole registry: unique ids, documented params, valid examples,
   undo restores after every example, junk params never panic, failed commands change nothing.
 - Behaviour tests pinned to [`behavior-parity.md`](behavior-parity.md).
-- Property tests (`proptest`) on the model and the parsers.
+- Property tests (`proptest`) on the model and the parsers (Markdown round trip, CSS, inline syntax, table rows).
+- UI tests with `egui_kittest` (clicks, keys, the palette, the explorer, autosave); headless
+  screenshots from a throwaway harness for looking at the result (not in CI).
 - `cargo xtask ci` before every commit.
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G4.3–G5.2: L6 and apps, vault index, editor pipeline, open/save rules |
 | 2026-10-20 | minor | G4.2: `style` (CSS themes on a style tree) and `render` (styled runs) crates |
 | 2026-10-20 | minor | G4.1: blocks are verbatim source lines, kinds derived, lossless Markdown |
 | 2026-10-17 | major | First version |

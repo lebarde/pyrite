@@ -1,6 +1,6 @@
 # Control protocol
 
-> **Last reviewed:** 2026-10-17 · **Last updated:** 2026-10-17 · **Change:** major (first version) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (reviewed) · **Target:** Obsidian 1.8.10
 
 Start a control channel: `pyrite-cli serve --control 7981` (headless) or the desktop app with
 `--control 7981`. It listens on `127.0.0.1` only. Send one JSON object per line with the key;
@@ -33,10 +33,12 @@ connection; a connection must authenticate within 30 s.
 | `engine.parity` | — | catalog coverage |
 | `document.inspect` | — | blocks, selection, undo list |
 
-Any other method name is a command id: `{"method": "format.bold"}` works.
+Any other method name is a command id: `{"method": "format.bold"}` works. With the desktop
+app, requests are answered on the window's thread, so the window shows what the agent does.
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Reviewed against the code: still accurate; desktop threading noted |
 | 2026-10-17 | major | First version |

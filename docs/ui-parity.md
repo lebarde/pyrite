@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G5.2: note management) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (missing elements listed) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -20,11 +20,23 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Theming | CSS on a DOM | CSS subset on a style tree ([theming.md](theming.md)); light and dark; bundled Liberation fonts with real bold and italic | 🟡 |
 | Tables | rendered grid, source while editing | aligned cells on a column grid (left, center, right), header rule; source while the selection touches the table; no table editor yet | 🟡 |
 | Folding | arrows in the gutter | folded headings hide their section, ` …` marks them; no gutter yet | 🟡 |
+| Status bar | word count, view mode, plugin items | word count, view mode, last message | 🟡 |
+| Images and embeds | pictures and transcluded notes inline | shown as styled links | ❌ |
+| `[[` suggestions | a note list while typing a link | none | ❌ |
+| Search pane | results by note with context | `search.global` as a command only | ❌ |
+| Tabs and splits | tabs, split panes, pinned tabs | one note at a time | ❌ |
+| Properties view | a typed editor over the frontmatter | `props.*` commands only | ❌ |
+| Settings | a settings window | commands and `.pyrite/` files | ❌ |
+| Graph view, canvas | | none | ❌ |
+
+None of these rows has been compared side by side with the reference application yet; the
+evidence is Pyrite's own tests and headless screenshots.
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Missing elements listed (images, suggestions, search, tabs, properties, settings, graph) |
 | 2026-10-20 | minor | G5.2: explorer menus, vault picker |
 | 2026-10-20 | minor | G5.1: file explorer, Quick Switcher, backlinks panel, autosave |
 | 2026-10-20 | minor | G4.5: tables |

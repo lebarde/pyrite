@@ -23,13 +23,8 @@ fn get_text(s: &mut Session, _: &Value) -> CmdResult {
 }
 
 fn inspect(s: &mut Session, _: &Value) -> CmdResult {
-    let blocks: Vec<Value> = s
-        .doc
-        .blocks
-        .iter()
-        .enumerate()
-        .map(|(i, b)| json!({"index": i, "text": b.text, "kind": b.kind, "bold": b.bold}))
-        .collect();
+    let blocks: Vec<Value> =
+        s.doc.blocks.iter().enumerate().map(|(i, b)| json!({"index": i, "text": b.text, "kind": b.kind})).collect();
     Ok(json!({
         "title": s.doc.title,
         "blocks": blocks,

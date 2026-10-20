@@ -1,6 +1,6 @@
 //! Typing: insert, Enter, Backspace, Delete. Behaviour follows docs/behavior-parity.md.
 
-use pyrite_model::BlockKind;
+use pyrite_model::{BlockKind, Pos, line};
 use serde_json::{Value, json};
 
 use crate::{CmdResult, CommandSpec, Selection, Session, p};
@@ -32,15 +32,35 @@ fn insert(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"caret": end}))
 }
 
+/// Enter splits the line. The new line continues the old one's Markdown: a list item starts
+/// the next item (`- `, `2. `, `- [ ] `), a quote stays a quote, a heading split in the middle
+/// stays a heading. Enter on an empty list item or quote ends it (the marker goes).
 fn enter(s: &mut Session, _: &Value) -> CmdResult {
     delete_selection(s)?;
     let at = s.sel.focus;
     let block = s.doc.block(at.block).cloned().unwrap_or_default();
-    let at_end = at.off == block.text.len();
-    let end = s.doc.insert_text(at, "\n")?;
-    // As in the reference application: Enter at the end of a heading starts a Normal paragraph.
-    if at_end && block.kind != BlockKind::Normal {
-        s.doc.update_blocks(end, end, |b| b.kind = BlockKind::Normal)?;
+    let info = line::classify(&block.text);
+    let markup = block.kind != BlockKind::CodeBlock && at.off >= info.prefix_len && info.prefix_len > 0;
+    let listy = matches!(
+        info.kind,
+        BlockKind::ListBullet | BlockKind::ListNumbered | BlockKind::ListTask { .. } | BlockKind::Quote
+    );
+    if markup && listy && block.content().trim().is_empty() {
+        s.doc.delete_range(Pos::new(at.block, 0), Pos::new(at.block, block.text.len()))?;
+        s.sel = Selection::caret(Pos::new(at.block, 0));
+        return Ok(json!({"caret": s.sel.focus, "ended": info.kind}));
+    }
+    let mut end = s.doc.insert_text(at, "\n")?;
+    let carry = match info.kind {
+        _ if !markup => None,
+        k if k.heading_level().is_some() && at.off < block.text.len() => {
+            block.text.get(..info.prefix_len).map(str::to_string)
+        }
+        _ if listy => line::continuation(&block.text),
+        _ => None,
+    };
+    if let Some(prefix) = carry {
+        end = s.doc.insert_text(end, &prefix)?;
     }
     s.sel = Selection::caret(end);
     Ok(json!({"caret": end}))

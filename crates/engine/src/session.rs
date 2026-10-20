@@ -172,6 +172,8 @@ impl Session {
             Ok(_) => {
                 if spec.mutates {
                     self.doc.ensure_nonempty();
+                    // Kinds follow the text: a command that typed `# ` made a heading.
+                    self.doc.reclassify();
                     let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.doc));
                     if changed {
                         self.dirty = true;

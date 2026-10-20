@@ -77,7 +77,10 @@ ship a feature through a panic path, and fix a crash before building on top of i
 - **Vault integrity:** notes are plain files in the vault. Pyrite never corrupts or alters notes
   outside explicit user/command edits; saving is always atomic.
 - **Model invariants (`pyrite-model`):**
-  - A document is a list of independent blocks (`Vec<Block>`).
+  - A document is a list of independent blocks (`Vec<Block>`), **one per Markdown source line**.
+  - A block's `text` is its source line, verbatim (prefix included); `kind` is derived from it
+    (`model::line::classify`, `Document::reclassify`), never set as the truth. Saving an unedited
+    note writes back the same bytes.
   - `Pos { block, off }` is strictly local: `off` is a byte offset within `block` only.
   - Modifying or re-prefixing block $A$ never shifts or changes offsets in block $B \neq A$.
     Cumulative inter-block offset sums (`(lo..hi).sum()`) are a design error and strictly forbidden.

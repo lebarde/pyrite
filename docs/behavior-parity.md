@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-10-18 · **Change:** minor (M2.4: Section folding) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.1: lossless Markdown source) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -12,6 +12,10 @@ changes, change it here and in the tests together. A row without a test is a wis
 |---|---|---|
 | Enter at the end of a heading | the new paragraph is Normal | `enter_at_the_end_of_a_heading_starts_a_normal_paragraph` |
 | Enter inside a heading | both halves stay headings | `enter_inside_a_heading_splits_it_into_two_headings` |
+| Enter in a list item or quote | the next line continues it: same indent and marker, next number, unchecked box (to confirm by observation) | `enter_in_a_list_item_continues_the_list` |
+| Enter on an empty list item | the marker goes, the list ends (to confirm by observation) | `enter_on_an_empty_list_item_ends_the_list` |
+| Type `## ` at a line start | the line is a heading: kinds follow the Markdown text | `typing_markdown_at_a_line_start_changes_its_kind` |
+| Save a note after editing one line | every other byte is kept: line endings, list markers, indentation, frontmatter | `editing_one_line_keeps_every_other_byte_of_the_file` |
 | Backspace at a paragraph start | joins it to the previous paragraph | `backspace_at_the_start_of_a_paragraph_joins_it_to_the_previous_one` |
 | Type over a selection, then Undo | the selection comes back, still selected | `typing_over_a_selection_replaces_it_and_undo_brings_it_back_selected` |
 | Left with a selection | the caret goes to the selection's start | `left_with_a_selection_collapses_to_its_start` |
@@ -39,6 +43,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G4.1: kinds follow the Markdown text; Enter continues lists and quotes; saving keeps every untouched byte |
 | 2026-10-18 | minor | M3.2: navigation, search and refactor commands (extractSelection, openInSplit, search.global, revealInNavigation, showInSystemExplorer, workspace.commandPalette) |
 | 2026-10-18 | minor | M3.1: search and quick switcher commands (find, replace, search tags, quick switcher) |
 | 2026-10-18 | minor | M4.1: frontmatter properties commands (addProperty, editProperty, removeProperty, addTag) |

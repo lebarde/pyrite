@@ -145,7 +145,7 @@ impl App {
                     text.insert(focus.off, '│');
                 }
                 let mut rich = RichText::new(if text.is_empty() { " ".into() } else { text }).size(size).color(t.text);
-                if b.bold || matches!(b.kind, BlockKind::Heading1 | BlockKind::Heading2) {
+                if matches!(b.kind, BlockKind::Heading1 | BlockKind::Heading2) {
                     rich = rich.strong();
                 }
                 if b.kind == BlockKind::Quote {

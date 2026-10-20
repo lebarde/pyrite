@@ -10,9 +10,10 @@
     clippy::indexing_slicing
 )]
 
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use pyrite_model::{Block, BlockKind, Document, MAX_BLOCKS, MAX_DOC_BYTES, ModelError, VaultPath, WikiLink};
+use pyrite_model::{Block, Document, MAX_BLOCKS, MAX_DOC_BYTES, ModelError, SourceStyle, VaultPath, WikiLink};
 
 /// Inputs above this size are refused before parsing (JSON overhead included).
 pub const MAX_INPUT_BYTES: usize = MAX_DOC_BYTES.saturating_mul(2);
@@ -64,11 +65,18 @@ pub fn read(format: Format, bytes: &[u8]) -> Result<Document, FormatError> {
         return Err(FormatError::TooLarge(MAX_INPUT_BYTES));
     }
     let doc = match format {
-        Format::Native => serde_json::from_slice::<Document>(bytes)
-            .map_err(|e| FormatError::Corrupt { format: "pyrite", message: e.to_string() })?,
+        Format::Native => {
+            let mut doc = serde_json::from_slice::<Document>(bytes)
+                .map_err(|e| FormatError::Corrupt { format: "pyrite", message: e.to_string() })?;
+            doc.reclassify();
+            doc
+        }
         Format::Markdown => {
             let text = std::str::from_utf8(bytes).map_err(|_| FormatError::NotUtf8)?;
-            read_markdown(text.strip_prefix('\u{feff}').unwrap_or(text))?
+            match text.strip_prefix('\u{feff}') {
+                Some(rest) => read_markdown(rest, true)?,
+                None => read_markdown(text, false)?,
+            }
         }
         Format::Text => {
             let text = std::str::from_utf8(bytes).map_err(|_| FormatError::NotUtf8)?;
@@ -92,181 +100,194 @@ pub fn write(format: Format, doc: &Document) -> Result<Vec<u8>, FormatError> {
     }
 }
 
-fn read_markdown(text: &str) -> Result<Document, FormatError> {
+/// Markdown is read line by line, verbatim: each line becomes a block whose text is the line
+/// itself, and [`SourceStyle`] records what the lines don't (line endings, BOM, final newline,
+/// the frontmatter as written). Writing an unedited note gives back the same bytes.
+fn read_markdown(text: &str, bom: bool) -> Result<Document, FormatError> {
     if text.len() > MAX_DOC_BYTES {
         return Err(FormatError::TooLarge(MAX_DOC_BYTES));
     }
     let mut doc = Document::new();
-    let text = text.replace("\r\n", "\n").replace('\r', "\n");
-    let mut lines = text.lines().peekable();
-
-    // Parse YAML frontmatter if present: starts with `---` as first line
-    if lines.peek() == Some(&"---") {
-        let _ = lines.next();
-        for line in lines.by_ref() {
-            if line.trim() == "---" {
-                break;
-            }
-            if let Some((k, v)) = line.split_once(':') {
-                let key = k.trim().to_string();
-                let val = v.trim().trim_matches('"').trim_matches('\'').to_string();
-                if !key.is_empty() {
-                    doc.frontmatter.insert(key, val);
-                }
-            }
-        }
+    let crlf = text.find('\n').is_some_and(|i| i > 0 && text.as_bytes().get(i - 1) == Some(&b'\r'));
+    let final_newline = text.ends_with('\n');
+    let body = if final_newline { text.get(..text.len().saturating_sub(1)).unwrap_or("") } else { text };
+    let mut lines: Vec<&str> =
+        body.split('\n').map(|l| if crlf { l.strip_suffix('\r').unwrap_or(l) } else { l }).collect();
+    if lines.len() > MAX_BLOCKS {
+        return Err(FormatError::TooLarge(MAX_DOC_BYTES));
     }
 
-    let mut blocks = Vec::new();
-    let mut in_code_fence = false;
-
-    for line in lines {
-        if blocks.len() >= MAX_BLOCKS {
-            return Err(FormatError::TooLarge(MAX_DOC_BYTES));
+    // Frontmatter: `---` on the first line, up to the next `---` line. Without a closing line
+    // there is no frontmatter (the note's text is never swallowed).
+    let mut source = SourceStyle { crlf, bom, final_newline, frontmatter: None };
+    if lines.first().is_some_and(|l| is_delimiter(l))
+        && let Some(close) = lines.iter().skip(1).position(|l| is_delimiter(l))
+    {
+        let close = close.saturating_add(1);
+        let fm: Vec<String> = lines.drain(..=close).map(str::to_string).collect();
+        doc.frontmatter = parse_frontmatter(&fm);
+        source.frontmatter = Some(fm);
+        if lines.is_empty() {
+            // Nothing after the frontmatter: one empty line stands for the line break after it.
+            lines.push("");
+            source.final_newline = false;
         }
-
-        if line.trim_start().starts_with("```") {
-            in_code_fence = !in_code_fence;
-            blocks.push(Arc::new(Block::with_kind(line, BlockKind::CodeBlock)));
-            continue;
-        }
-
-        if in_code_fence {
-            blocks.push(Arc::new(Block::with_kind(line, BlockKind::CodeBlock)));
-            continue;
-        }
-
-        let trimmed = line.trim_start();
-        let (kind, content) = if let Some(rest) = trimmed.strip_prefix("###### ") {
-            (BlockKind::Heading6, rest)
-        } else if let Some(rest) = trimmed.strip_prefix("##### ") {
-            (BlockKind::Heading5, rest)
-        } else if let Some(rest) = trimmed.strip_prefix("#### ") {
-            (BlockKind::Heading4, rest)
-        } else if let Some(rest) = trimmed.strip_prefix("### ") {
-            (BlockKind::Heading3, rest)
-        } else if let Some(rest) = trimmed.strip_prefix("## ") {
-            (BlockKind::Heading2, rest)
-        } else if let Some(rest) = trimmed.strip_prefix("# ") {
-            (BlockKind::Heading1, rest)
-        } else if let Some(rest) = trimmed.strip_prefix("> ") {
-            (BlockKind::Quote, rest)
-        } else if let Some(rest) = trimmed.strip_prefix("- [ ] ") {
-            (BlockKind::ListTask { checked: false }, rest)
-        } else if let Some(rest) = trimmed.strip_prefix("- [x] ").or_else(|| trimmed.strip_prefix("- [X] ")) {
-            (BlockKind::ListTask { checked: true }, rest)
-        } else if let Some(rest) = trimmed.strip_prefix("- ").or_else(|| trimmed.strip_prefix("* ")) {
-            (BlockKind::ListBullet, rest)
-        } else if let Some(rest) = strip_numbered_prefix(trimmed) {
-            (BlockKind::ListNumbered, rest)
-        } else {
-            (BlockKind::Normal, line)
-        };
-
-        blocks.push(Arc::new(Block::with_kind(content, kind)));
     }
-
-    if blocks.is_empty() {
-        blocks.push(Arc::new(Block::default()));
-    }
-    doc.blocks = blocks;
+    doc.source = source;
+    doc.blocks = lines.into_iter().map(|l| Arc::new(Block::new(l))).collect();
+    doc.ensure_nonempty();
+    doc.reclassify();
     Ok(doc)
 }
 
-fn strip_numbered_prefix(s: &str) -> Option<&str> {
-    let mut digits = 0;
-    for c in s.chars() {
-        if c.is_ascii_digit() {
-            digits += 1;
-        } else {
-            break;
+fn is_delimiter(line: &str) -> bool {
+    line.trim_end() == "---"
+}
+
+/// A frontmatter entry: a top-level `key: value` line and the lines that continue it (indented
+/// lines, `- item` lines). Other lines (comments, blanks) belong to no entry.
+struct Entry<'a> {
+    key: &'a str,
+    lines: &'a [String],
+}
+
+/// Split the lines between the delimiters into entries (`Ok`) and other lines (`Err`).
+fn entries(inner: &[String]) -> Vec<Result<Entry<'_>, &String>> {
+    let mut out = Vec::new();
+    let mut i = 0usize;
+    while let Some(line) = inner.get(i) {
+        let top = !line.starts_with([' ', '\t', '-', '#']) && line.contains(':');
+        let key = line.split_once(':').map(|(k, _)| k.trim()).filter(|k| top && !k.is_empty());
+        let Some(key) = key else {
+            out.push(Err(line));
+            i = i.saturating_add(1);
+            continue;
+        };
+        let mut end = i.saturating_add(1);
+        while inner.get(end).is_some_and(|l| l.starts_with([' ', '\t']) || l.starts_with("- ") || l.as_str() == "-") {
+            end = end.saturating_add(1);
+        }
+        if let Some(lines) = inner.get(i..end) {
+            out.push(Ok(Entry { key, lines }));
+        }
+        i = end;
+    }
+    out
+}
+
+fn unquote(v: &str) -> &str {
+    v.trim().trim_matches('"').trim_matches('\'')
+}
+
+/// The value of an entry as the properties commands see it: a scalar unquoted, a list (inline
+/// `[a, b]` or `- item` lines) joined with `, `.
+fn entry_value(e: &Entry<'_>) -> String {
+    let first = e.lines.first().and_then(|l| l.split_once(':')).map_or("", |(_, v)| v.trim());
+    if let Some(inner) = first.strip_prefix('[').and_then(|r| r.strip_suffix(']')) {
+        return inner.split(',').map(unquote).filter(|x| !x.is_empty()).collect::<Vec<_>>().join(", ");
+    }
+    if first.is_empty() {
+        let items: Vec<&str> = e
+            .lines
+            .iter()
+            .skip(1)
+            .filter_map(|l| l.trim_start().strip_prefix('-'))
+            .map(unquote)
+            .filter(|x| !x.is_empty())
+            .collect();
+        return items.join(", ");
+    }
+    unquote(first).to_string()
+}
+
+fn parse_frontmatter(fm: &[String]) -> BTreeMap<String, String> {
+    let inner = fm.get(1..fm.len().saturating_sub(1)).unwrap_or(&[]);
+    entries(inner).into_iter().filter_map(Result::ok).map(|e| (e.key.to_string(), entry_value(&e))).collect()
+}
+
+/// Write `key: value` in the style the entry had: a `- item` list stays a list, `[a, b]` stays
+/// inline.
+fn write_entry(key: &str, value: &str, old: Option<&Entry<'_>>, out: &mut Vec<String>) {
+    let first = old.and_then(|e| e.lines.first()).and_then(|l| l.split_once(':')).map_or("", |(_, v)| v.trim());
+    let items: Vec<&str> = value.split(',').map(str::trim).filter(|x| !x.is_empty()).collect();
+    if first.starts_with('[') {
+        out.push(format!("{key}: [{}]", items.join(", ")));
+    } else if let Some(e) = old.filter(|e| first.is_empty() && e.lines.len() > 1) {
+        let item_prefix = e
+            .lines
+            .get(1)
+            .and_then(|l| l.find('-').and_then(|d| l.get(..d.saturating_add(1))))
+            .unwrap_or("  -")
+            .to_string();
+        out.push(format!("{key}:"));
+        out.extend(items.iter().map(|it| format!("{item_prefix} {it}")));
+    } else {
+        out.push(format!("{key}: {value}"));
+    }
+}
+
+/// The frontmatter lines to write: the original lines where the properties didn't change, new
+/// lines only for what a command changed.
+fn frontmatter_lines(doc: &Document) -> Option<Vec<String>> {
+    let Some(fm) = &doc.source.frontmatter else {
+        if doc.frontmatter.is_empty() {
+            return None;
+        }
+        let mut out = vec!["---".to_string()];
+        for (k, v) in &doc.frontmatter {
+            write_entry(k, v, None, &mut out);
+        }
+        out.push("---".to_string());
+        return Some(out);
+    };
+    if parse_frontmatter(fm) == doc.frontmatter {
+        return Some(fm.clone());
+    }
+    let (open, close) = (fm.first().cloned().unwrap_or_else(|| "---".into()), fm.last().cloned().unwrap_or_default());
+    let inner = fm.get(1..fm.len().saturating_sub(1)).unwrap_or(&[]);
+    let mut out = vec![open];
+    let mut seen: Vec<&str> = Vec::new();
+    for item in entries(inner) {
+        match item {
+            Err(other) => out.push(other.clone()),
+            Ok(e) => {
+                seen.push(e.key);
+                match doc.frontmatter.get(e.key) {
+                    None => {}
+                    Some(v) if *v == entry_value(&e) => out.extend(e.lines.iter().cloned()),
+                    Some(v) => write_entry(e.key, v, Some(&e), &mut out),
+                }
+            }
         }
     }
-    if digits > 0 && s.get(digits..digits + 2) == Some(". ") { s.get(digits + 2..) } else { None }
+    for (k, v) in doc.frontmatter.iter().filter(|(k, _)| !seen.contains(&k.as_str())) {
+        write_entry(k, v, None, &mut out);
+    }
+    if doc.frontmatter.is_empty() && out.iter().skip(1).all(|l| l.trim().is_empty() || l.trim_start().starts_with('#'))
+    {
+        // Every property was removed: the frontmatter goes with them.
+        return None;
+    }
+    out.push(close);
+    Some(out)
 }
 
 fn write_markdown(doc: &Document) -> String {
+    let eol = if doc.source.crlf { "\r\n" } else { "\n" };
+    let mut lines: Vec<&str> = Vec::with_capacity(doc.blocks.len().saturating_add(8));
+    let fm = frontmatter_lines(doc);
+    if let Some(fm) = &fm {
+        lines.extend(fm.iter().map(String::as_str));
+    }
+    lines.extend(doc.blocks.iter().map(|b| b.text.as_str()));
     let mut out = String::new();
-
-    // Write YAML frontmatter if present
-    if !doc.frontmatter.is_empty() {
-        out.push_str("---\n");
-        for (k, v) in &doc.frontmatter {
-            out.push_str(k);
-            out.push_str(": ");
-            out.push_str(v);
-            out.push('\n');
-        }
-        out.push_str("---\n");
+    if doc.source.bom {
+        out.push('\u{feff}');
     }
-
-    let mut in_code_fence = false;
-    for (i, b) in doc.blocks.iter().enumerate() {
-        if i > 0 || !doc.frontmatter.is_empty() {
-            // Newline before block
-        }
-        match b.kind {
-            BlockKind::Heading1 => {
-                out.push_str("# ");
-                out.push_str(&b.text);
-            }
-            BlockKind::Heading2 => {
-                out.push_str("## ");
-                out.push_str(&b.text);
-            }
-            BlockKind::Heading3 => {
-                out.push_str("### ");
-                out.push_str(&b.text);
-            }
-            BlockKind::Heading4 => {
-                out.push_str("#### ");
-                out.push_str(&b.text);
-            }
-            BlockKind::Heading5 => {
-                out.push_str("##### ");
-                out.push_str(&b.text);
-            }
-            BlockKind::Heading6 => {
-                out.push_str("###### ");
-                out.push_str(&b.text);
-            }
-            BlockKind::Quote => {
-                out.push_str("> ");
-                out.push_str(&b.text);
-            }
-            BlockKind::ListBullet => {
-                out.push_str("- ");
-                out.push_str(&b.text);
-            }
-            BlockKind::ListNumbered => {
-                out.push_str("1. ");
-                out.push_str(&b.text);
-            }
-            BlockKind::ListTask { checked: false } => {
-                out.push_str("- [ ] ");
-                out.push_str(&b.text);
-            }
-            BlockKind::ListTask { checked: true } => {
-                out.push_str("- [x] ");
-                out.push_str(&b.text);
-            }
-            BlockKind::CodeBlock => {
-                if !in_code_fence && !b.text.starts_with("```") {
-                    out.push_str("```\n");
-                    in_code_fence = true;
-                }
-                out.push_str(&b.text);
-                if in_code_fence && b.text.starts_with("```") {
-                    in_code_fence = false;
-                }
-            }
-            BlockKind::Normal => {
-                out.push_str(&b.text);
-            }
-        }
-        out.push('\n');
+    out.push_str(&lines.join(eol));
+    if doc.source.final_newline {
+        out.push_str(eol);
     }
-
     out
 }
 
@@ -374,6 +395,76 @@ pub fn extract_tags(text: &str) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use proptest::prelude::*;
+    use pyrite_model::{BlockKind, Pos};
+
+    fn round_trip(input: &str) -> String {
+        String::from_utf8(write(Format::Markdown, &read(Format::Markdown, input.as_bytes()).unwrap()).unwrap()).unwrap()
+    }
+
+    /// An unedited note is written back byte for byte: Pyrite never alters a note it only read.
+    #[test]
+    fn unedited_notes_are_written_back_unchanged() {
+        for input in [
+            "",
+            "\n",
+            "no final newline",
+            "a\n\n\nb\n\n",
+            "* star\n+ plus\n  - nested\n    1) deep\n3. three\n",
+            "- [ ] todo\n- [X] done\n- [?] custom\n",
+            ">quote\n> > nested\n",
+            "```rust\n# not a heading\n- not a list\n```\n~~~\ncode\n~~~\n",
+            "line one\r\nline two\r\n",
+            "\u{feff}# BOM\n",
+            "---\ntitle: \"Quoted\" # comment\ntags:\n  - a\n  - b\naliases: [x, y]\n\n---\n# Body\n",
+            "---\nunclosed: frontmatter\nis just text\n",
+            "---\nonly: frontmatter\n---\n",
+            "| a | b |\n|---|---|\n| 1 | 2 |\n$$\nx^2\n$$\n<div>html</div>\n",
+        ] {
+            assert_eq!(round_trip(input), input, "{input:?}");
+        }
+    }
+
+    #[test]
+    fn frontmatter_lists_parse_and_untouched_entries_stay_verbatim() {
+        let input = "---\ntitle: \"Quoted\"\n# keep me\ntags:\n  - a\n  - b\naliases: [x, y]\n---\nbody\n";
+        let mut doc = read(Format::Markdown, input.as_bytes()).unwrap();
+        assert_eq!(doc.frontmatter.get("tags").map(String::as_str), Some("a, b"));
+        assert_eq!(doc.frontmatter.get("aliases").map(String::as_str), Some("x, y"));
+        doc.frontmatter.insert("tags".into(), "a, b, c".into());
+        doc.frontmatter.insert("aliases".into(), "z".into());
+        doc.frontmatter.insert("status".into(), "draft".into());
+        let out = String::from_utf8(write(Format::Markdown, &doc).unwrap()).unwrap();
+        assert_eq!(
+            out,
+            "---\ntitle: \"Quoted\"\n# keep me\ntags:\n  - a\n  - b\n  - c\naliases: [z]\nstatus: draft\n---\nbody\n"
+        );
+        doc.frontmatter.clear();
+        let out = String::from_utf8(write(Format::Markdown, &doc).unwrap()).unwrap();
+        assert_eq!(out, "body\n");
+    }
+
+    #[test]
+    fn edits_keep_the_line_endings_of_the_file() {
+        let mut doc = read(Format::Markdown, b"a\r\nb\r\n").unwrap();
+        doc.insert_text(Pos::new(1, 1), "\nc").unwrap();
+        assert_eq!(write(Format::Markdown, &doc).unwrap(), b"a\r\nb\r\nc\r\n");
+    }
+
+    proptest! {
+        /// Any text made of Markdown-ish lines comes back unchanged.
+        #[test]
+        fn markdown_round_trip_is_byte_exact(lines in proptest::collection::vec("[ \t#>*+\\-0-9.)\\[\\]xX`~é:a|]{0,12}", 0..12), crlf in any::<bool>(), last in any::<bool>()) {
+            let eol = if crlf { "\r\n" } else { "\n" };
+            let mut input = lines.join(eol);
+            if last && !lines.is_empty() {
+                input.push_str(eol);
+            }
+            // A lone `\r` inside a CRLF file can't be told apart from a line ending.
+            prop_assume!(!input.replace("\r\n", "").contains('\r'));
+            prop_assert_eq!(round_trip(&input), input);
+        }
+    }
 
     #[test]
     fn native_round_trip_is_lossless() {
@@ -390,7 +481,8 @@ mod tests {
         assert_eq!(doc.frontmatter.get("title").map(String::as_str), Some("My Note"));
         assert_eq!(doc.frontmatter.get("status").map(String::as_str), Some("active"));
         assert_eq!(doc.blocks.first().unwrap().kind, BlockKind::Heading1);
-        assert_eq!(doc.blocks.first().unwrap().text, "Main Title");
+        assert_eq!(doc.blocks.first().unwrap().text, "# Main Title");
+        assert_eq!(doc.blocks.first().unwrap().content(), "Main Title");
 
         let written = write(Format::Markdown, &doc).unwrap();
         let re_read = read(Format::Markdown, &written).unwrap();

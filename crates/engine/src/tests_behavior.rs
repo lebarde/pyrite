@@ -340,3 +340,61 @@ fn link_refactor_and_split_and_global_search_and_workspace_commands() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn typing_markdown_at_a_line_start_changes_its_kind() {
+    let mut s = session("");
+    s.run("text.insert", &json!({"text": "## Plan"})).unwrap();
+    assert_eq!(kinds(&s), vec![BlockKind::Heading2]);
+    s.run("caret.lineStart", &json!({})).unwrap();
+    s.run("text.delete", &json!({})).unwrap();
+    assert_eq!(kinds(&s), vec![BlockKind::Heading1]);
+}
+
+#[test]
+fn enter_in_a_list_item_continues_the_list() {
+    let mut s = session("  - one");
+    s.run("text.enter", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "two"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "  - one\n  - two");
+    let mut s = session("9. nine");
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "9. nine\n10. ");
+    let mut s = session("- [x] done");
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "- [x] done\n- [ ] ");
+    assert_eq!(kinds(&s), vec![BlockKind::ListTask { checked: true }, BlockKind::ListTask { checked: false }]);
+}
+
+#[test]
+fn enter_on_an_empty_list_item_ends_the_list() {
+    let mut s = session("- one");
+    s.run("text.enter", &json!({})).unwrap();
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "- one\n");
+    assert_eq!(kinds(&s), vec![BlockKind::ListBullet, BlockKind::Normal]);
+}
+
+/// Pyrite never alters what it was not asked to: edit one line, every other byte is kept.
+#[test]
+fn editing_one_line_keeps_every_other_byte_of_the_file() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-lossless-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("note.md");
+    let original =
+        "---\r\ntags:\r\n  - a # why\r\ntitle: 'Q'\r\n---\r\n* star\r\n    1) deep\r\n```\r\n# code\r\n```\r\nlast";
+    std::fs::write(&path, original).unwrap();
+
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    s.run("file.open", &json!({"path": path.to_str().unwrap()})).unwrap();
+    s.run("file.save", &json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), original);
+
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": " line"})).unwrap();
+    s.run("file.save", &json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), format!("{original} line"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

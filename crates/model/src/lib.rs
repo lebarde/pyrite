@@ -25,6 +25,8 @@ use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
 
+pub mod line;
+
 /// Hard cap on the document's text, in bytes: bigger input is refused, not allocated.
 pub const MAX_DOC_BYTES: usize = 64 * 1024 * 1024;
 /// Hard cap on the number of blocks.
@@ -102,15 +104,14 @@ impl BlockKind {
     }
 }
 
+/// One line of the note. `text` is the Markdown source line, verbatim (`- [ ] buy milk`,
+/// `## Plan`): offsets point into it, and saving writes it back unchanged. `kind` is derived
+/// from the text (see [`line::classify`]) and kept in sync by [`Document::reclassify`].
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Block {
     pub text: String,
     #[serde(default)]
     pub kind: BlockKind,
-    #[serde(default)]
-    pub bold: bool,
-    #[serde(default)]
-    pub italic: bool,
     #[serde(default)]
     pub folded: bool,
 }
@@ -120,8 +121,46 @@ impl Block {
         Block { text: text.into(), ..Block::default() }
     }
 
+    /// A block whose kind is already known (code-fence lines, built by a command). The kind is
+    /// recomputed by the next [`Document::reclassify`] anyway.
     pub fn with_kind(text: impl Into<String>, kind: BlockKind) -> Self {
         Block { text: text.into(), kind, ..Block::default() }
+    }
+
+    /// Byte offset where the content starts, after the line's Markdown prefix (`0` in a code
+    /// block, whose lines have no prefix).
+    pub fn content_start(&self) -> usize {
+        match self.kind {
+            BlockKind::CodeBlock => 0,
+            _ => line::classify(&self.text).prefix_len,
+        }
+    }
+
+    /// The text after the line's Markdown prefix.
+    pub fn content(&self) -> &str {
+        self.text.get(self.content_start()..).unwrap_or(&self.text)
+    }
+}
+
+/// How the note's file was written, so saving reproduces it byte for byte: line endings, byte
+/// order mark, final newline, and the frontmatter as it was (comments, lists, quoting).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SourceStyle {
+    /// `\r\n` line endings instead of `\n`.
+    pub crlf: bool,
+    /// The file started with a UTF-8 byte order mark.
+    pub bom: bool,
+    /// The last line ended with a line break.
+    pub final_newline: bool,
+    /// The frontmatter lines as read, delimiters included (`None`: the note had none).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frontmatter: Option<Vec<String>>,
+}
+
+impl Default for SourceStyle {
+    fn default() -> Self {
+        SourceStyle { crlf: false, bom: false, final_newline: true, frontmatter: None }
     }
 }
 
@@ -303,6 +342,9 @@ pub struct Document {
     #[serde(default)]
     pub frontmatter: BTreeMap<String, String>,
     pub blocks: Vec<Arc<Block>>,
+    /// How the file was written (formats read it and write it back).
+    #[serde(default)]
+    pub source: SourceStyle,
 }
 
 impl Default for Document {
@@ -319,13 +361,45 @@ impl Document {
             path: None,
             frontmatter: BTreeMap::new(),
             blocks: vec![Arc::new(Block::default())],
+            source: SourceStyle::default(),
         }
     }
 
+    /// One block per line, kinds derived from the Markdown of each line.
     pub fn from_text(text: &str) -> Result<Self> {
         let mut d = Document::new();
         d.set_text(text)?;
         Ok(d)
+    }
+
+    /// Recompute every block's kind from its text and the code fences before it. Blocks whose
+    /// kind is unchanged are not touched (undo snapshots keep sharing them). `Session::run` calls
+    /// this after every command; formats call it after reading.
+    pub fn reclassify(&mut self) {
+        let mut fence: Option<(u8, usize)> = None;
+        for b in &mut self.blocks {
+            let kind = match fence {
+                Some(open) => {
+                    if line::fence_closes(&b.text, open) {
+                        fence = None;
+                    }
+                    BlockKind::CodeBlock
+                }
+                None => match line::fence_open(&b.text) {
+                    Some(open) => {
+                        fence = Some(open);
+                        BlockKind::CodeBlock
+                    }
+                    None => line::classify(&b.text).kind,
+                },
+            };
+            if b.kind != kind || (b.folded && kind.heading_level().is_none()) {
+                let m = Arc::make_mut(b);
+                m.kind = kind;
+                // Only a heading folds: a line that stopped being one unfolds.
+                m.folded &= kind.heading_level().is_some();
+            }
+        }
     }
 
     pub fn block(&self, i: usize) -> Option<&Block> {
@@ -417,7 +491,8 @@ impl Document {
         }
         let tail = b.text.split_off(p.off);
         b.text.push_str(first);
-        let template = Block { text: String::new(), kind: b.kind, bold: b.bold, italic: b.italic, folded: b.folded };
+        // The kind of new lines comes from their text at the next `reclassify`.
+        let template = Block { text: String::new(), kind: b.kind, folded: false };
         let mut at = p.block;
         let mut end = Pos::new(p.block, 0);
         let count = rest.len();
@@ -488,8 +563,10 @@ impl Document {
             path: self.path.clone(),
             frontmatter: std::mem::take(&mut self.frontmatter),
             blocks: vec![Arc::new(Block::default())],
+            source: std::mem::take(&mut self.source),
         };
         d.insert_text(Pos::default(), text)?;
+        d.reclassify();
         *self = d;
         Ok(())
     }
@@ -505,8 +582,9 @@ impl Document {
         Ok(())
     }
 
+    /// Words of content: list markers, heading hashes and quote marks don't count.
     pub fn word_count(&self) -> usize {
-        self.blocks.iter().map(|b| b.text.split_whitespace().count()).sum()
+        self.blocks.iter().map(|b| b.content().split_whitespace().count()).fold(0usize, usize::saturating_add)
     }
 
     /// Re-establish the invariants after an operation that may have broken them.
@@ -562,6 +640,24 @@ mod tests {
         d.insert_text(Pos::new(0, 1), "!").unwrap();
         assert!(Arc::ptr_eq(&d.blocks[1], &snapshot.blocks[1]), "block 1 was not copied");
         assert!(!Arc::ptr_eq(&d.blocks[0], &snapshot.blocks[0]));
+    }
+
+    #[test]
+    fn kinds_follow_the_text_and_code_fences() {
+        let mut d = Document::from_text("# T\n- a\n```\n# not a heading\n```\n> q").unwrap();
+        let kinds: Vec<BlockKind> = d.blocks.iter().map(|b| b.kind).collect();
+        use BlockKind::*;
+        assert_eq!(kinds, vec![Heading1, ListBullet, CodeBlock, CodeBlock, CodeBlock, Quote]);
+        assert_eq!(d.block(1).unwrap().content(), "a");
+        assert_eq!(d.block(3).unwrap().content(), "# not a heading");
+        // Editing a line re-derives its kind; untouched blocks stay shared.
+        let before = d.clone();
+        d.insert_text(Pos::new(1, 0), "#").unwrap();
+        d.delete_range(Pos::new(1, 1), Pos::new(1, 2)).unwrap();
+        d.reclassify();
+        assert_eq!(d.block(1).unwrap().kind, Heading1);
+        assert!(Arc::ptr_eq(&d.blocks[0], &before.blocks[0]));
+        assert_eq!(d.word_count(), 9);
     }
 
     #[test]

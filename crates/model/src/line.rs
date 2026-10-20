@@ -1,0 +1,256 @@
+//! What a Markdown source line is: its block kind and the length of its prefix (indent, list
+//! marker, checkbox, heading hashes, quote mark).
+//!
+//! A block's text is its source line, verbatim (prefix included): the kind is *derived* from it
+//! by [`classify`], and code fences by [`Document::reclassify`](crate::Document::reclassify),
+//! which needs the lines before. Nothing here allocates or panics: lines come from files.
+
+use crate::BlockKind;
+
+/// The block kind of one line and where its content starts.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct LineInfo {
+    pub kind: BlockKind,
+    /// Bytes of leading spaces and tabs.
+    pub indent: usize,
+    /// Bytes before the content: indent, marker and the single space after it.
+    pub prefix_len: usize,
+}
+
+impl LineInfo {
+    const fn normal() -> Self {
+        LineInfo { kind: BlockKind::Normal, indent: 0, prefix_len: 0 }
+    }
+}
+
+/// Spaces and tabs at the start of `line`, in bytes.
+pub fn indent_len(line: &str) -> usize {
+    line.bytes().take_while(|b| *b == b' ' || *b == b'\t').count()
+}
+
+/// `true` if the byte at `i` is a space, a tab, or the end of the line.
+fn space_or_end(b: &[u8], i: usize) -> bool {
+    matches!(b.get(i), None | Some(b' ' | b'\t'))
+}
+
+/// The kind of a line outside a code fence (see [`fence_open`] for fences).
+///
+/// - Headings: up to three spaces, 1–6 `#`, then a space (`#tag` is not a heading).
+/// - Quotes: `>` and an optional space.
+/// - Lists, at any indent: `-`, `*` or `+`, or 1–9 digits and `.` or `)`, then a space; a
+///   to-do item adds `[ ]`, `[x]` or `[X]` and a space (or the end of the line).
+pub fn classify(line: &str) -> LineInfo {
+    let b = line.as_bytes();
+    let indent = indent_len(line);
+    let at = |i: usize| b.get(indent.saturating_add(i)).copied();
+
+    match at(0) {
+        Some(b'#') if indent <= 3 => {
+            let hashes = b.iter().skip(indent).take_while(|c| **c == b'#').count();
+            let after = indent.saturating_add(hashes);
+            if (1..=6).contains(&hashes) && matches!(b.get(after), Some(b' ' | b'\t')) {
+                let kind = match hashes {
+                    1 => BlockKind::Heading1,
+                    2 => BlockKind::Heading2,
+                    3 => BlockKind::Heading3,
+                    4 => BlockKind::Heading4,
+                    5 => BlockKind::Heading5,
+                    _ => BlockKind::Heading6,
+                };
+                return LineInfo { kind, indent, prefix_len: after.saturating_add(1) };
+            }
+            LineInfo::normal()
+        }
+        Some(b'>') => {
+            let mut len = indent.saturating_add(1);
+            if matches!(b.get(len), Some(b' ')) {
+                len = len.saturating_add(1);
+            }
+            LineInfo { kind: BlockKind::Quote, indent, prefix_len: len }
+        }
+        Some(b'-' | b'*' | b'+') if matches!(at(1), Some(b' ' | b'\t')) => {
+            list_item(b, indent, indent.saturating_add(2), BlockKind::ListBullet)
+        }
+        Some(c) if c.is_ascii_digit() => {
+            let digits = b.iter().skip(indent).take_while(|c| c.is_ascii_digit()).count();
+            let after = indent.saturating_add(digits);
+            if digits <= 9
+                && matches!(b.get(after), Some(b'.' | b')'))
+                && matches!(b.get(after.saturating_add(1)), Some(b' ' | b'\t'))
+            {
+                return list_item(b, indent, after.saturating_add(2), BlockKind::ListNumbered);
+            }
+            LineInfo::normal()
+        }
+        _ => LineInfo::normal(),
+    }
+}
+
+/// A list item whose marker ends at `content`: a to-do item if a checkbox follows.
+fn list_item(b: &[u8], indent: usize, content: usize, plain: BlockKind) -> LineInfo {
+    let checkbox = (b.get(content), b.get(content.saturating_add(1)), b.get(content.saturating_add(2)));
+    if let (Some(b'['), Some(mark), Some(b']')) = checkbox
+        && space_or_end(b, content.saturating_add(3))
+    {
+        let checked = match mark {
+            b' ' => Some(false),
+            b'x' | b'X' => Some(true),
+            _ => None,
+        };
+        if let Some(checked) = checked {
+            let len = content.saturating_add(3).saturating_add(usize::from(b.len() > content.saturating_add(3)));
+            return LineInfo { kind: BlockKind::ListTask { checked }, indent, prefix_len: len };
+        }
+    }
+    LineInfo { kind: plain, indent, prefix_len: content }
+}
+
+/// An opening code fence: up to three spaces, then 3+ backticks or tildes. Returns the fence
+/// character and its length (a closing fence needs the same character, at least as many).
+pub fn fence_open(line: &str) -> Option<(u8, usize)> {
+    let indent = indent_len(line);
+    if indent > 3 {
+        return None;
+    }
+    let b = line.as_bytes();
+    let c = *b.get(indent)?;
+    if c != b'`' && c != b'~' {
+        return None;
+    }
+    let n = b.iter().skip(indent).take_while(|x| **x == c).count();
+    if n < 3 {
+        return None;
+    }
+    // A backtick fence's info string may not contain a backtick (CommonMark).
+    let info = line.get(indent.saturating_add(n)..).unwrap_or("");
+    if c == b'`' && info.contains('`') {
+        return None;
+    }
+    Some((c, n))
+}
+
+/// Whether `line` closes a fence opened with `open`.
+pub fn fence_closes(line: &str, open: (u8, usize)) -> bool {
+    let indent = indent_len(line);
+    if indent > 3 {
+        return false;
+    }
+    let b = line.as_bytes();
+    let n = b.iter().skip(indent).take_while(|x| **x == open.0).count();
+    n >= open.1 && line.get(indent.saturating_add(n)..).is_some_and(|rest| rest.trim().is_empty())
+}
+
+/// The canonical prefix of `kind` (what a command writes when it changes a line's kind).
+/// `None` for a code block, which is delimited by fences instead.
+pub const fn canonical_prefix(kind: BlockKind) -> Option<&'static str> {
+    Some(match kind {
+        BlockKind::Normal => "",
+        BlockKind::Heading1 => "# ",
+        BlockKind::Heading2 => "## ",
+        BlockKind::Heading3 => "### ",
+        BlockKind::Heading4 => "#### ",
+        BlockKind::Heading5 => "##### ",
+        BlockKind::Heading6 => "###### ",
+        BlockKind::Quote => "> ",
+        BlockKind::ListBullet => "- ",
+        BlockKind::ListNumbered => "1. ",
+        BlockKind::ListTask { checked: false } => "- [ ] ",
+        BlockKind::ListTask { checked: true } => "- [x] ",
+        BlockKind::CodeBlock => return None,
+    })
+}
+
+/// The prefix Enter starts the next line with, to continue a list or a quote: same indent and
+/// marker, the next number, an unchecked box. `None` for other kinds.
+pub fn continuation(line: &str) -> Option<String> {
+    let info = classify(line);
+    let prefix = line.get(..info.prefix_len)?;
+    let indent = line.get(..info.indent)?;
+    match info.kind {
+        BlockKind::ListBullet | BlockKind::Quote => Some(prefix.to_string()),
+        BlockKind::ListTask { .. } => {
+            let marker = line.get(info.indent..info.indent.saturating_add(1))?;
+            Some(format!("{indent}{marker} [ ] "))
+        }
+        BlockKind::ListNumbered => {
+            let rest = line.get(info.indent..)?;
+            let digits: String = rest.chars().take_while(char::is_ascii_digit).collect();
+            let delim = rest.get(digits.len()..digits.len().saturating_add(1))?;
+            let n: u64 = digits.parse().ok()?;
+            Some(format!("{indent}{}{delim} ", n.saturating_add(1)))
+        }
+        _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use proptest::prelude::*;
+
+    fn kind(line: &str) -> BlockKind {
+        classify(line).kind
+    }
+
+    #[test]
+    fn kinds_and_prefixes() {
+        assert_eq!(classify("# Title"), LineInfo { kind: BlockKind::Heading1, indent: 0, prefix_len: 2 });
+        assert_eq!(kind("###### six"), BlockKind::Heading6);
+        assert_eq!(kind("####### seven"), BlockKind::Normal);
+        assert_eq!(kind("#tag"), BlockKind::Normal);
+        assert_eq!(kind("    # indented code"), BlockKind::Normal);
+        assert_eq!(classify(">quote").prefix_len, 1);
+        assert_eq!(classify("> quote").prefix_len, 2);
+        assert_eq!(classify("  - nested"), LineInfo { kind: BlockKind::ListBullet, indent: 2, prefix_len: 4 });
+        assert_eq!(kind("+ plus"), BlockKind::ListBullet);
+        assert_eq!(kind("-no space"), BlockKind::Normal);
+        assert_eq!(kind("---"), BlockKind::Normal);
+        assert_eq!(classify("12) twelve").prefix_len, 4);
+        assert_eq!(kind("1.5 litres"), BlockKind::Normal);
+        assert_eq!(
+            classify("- [ ] todo"),
+            LineInfo { kind: BlockKind::ListTask { checked: false }, indent: 0, prefix_len: 6 }
+        );
+        assert_eq!(kind("* [X] done"), BlockKind::ListTask { checked: true });
+        assert_eq!(classify("- [ ]").prefix_len, 5);
+        assert_eq!(kind("- [?] other"), BlockKind::ListBullet);
+        assert_eq!(kind("- [link](url)"), BlockKind::ListBullet);
+    }
+
+    #[test]
+    fn fences() {
+        assert_eq!(fence_open("```rust"), Some((b'`', 3)));
+        assert_eq!(fence_open("~~~~"), Some((b'~', 4)));
+        assert_eq!(fence_open("``inline``"), None);
+        assert_eq!(fence_open("``` a`b"), None);
+        assert!(fence_closes("````", (b'`', 3)));
+        assert!(!fence_closes("``", (b'`', 3)));
+        assert!(!fence_closes("~~~", (b'`', 3)));
+        assert!(!fence_closes("``` rust", (b'`', 3)));
+    }
+
+    #[test]
+    fn continuations() {
+        assert_eq!(continuation("- a").as_deref(), Some("- "));
+        assert_eq!(continuation("  * a").as_deref(), Some("  * "));
+        assert_eq!(continuation("9. a").as_deref(), Some("10. "));
+        assert_eq!(continuation("3) a").as_deref(), Some("4) "));
+        assert_eq!(continuation("- [x] done").as_deref(), Some("- [ ] "));
+        assert_eq!(continuation("> q").as_deref(), Some("> "));
+        assert_eq!(continuation("# h"), None);
+        assert_eq!(continuation("text"), None);
+    }
+
+    proptest! {
+        /// Any line: no panic, and the prefix ends at a character boundary inside the line.
+        #[test]
+        fn hostile_lines_never_panic(line in "[ \\t#>*+\\-0-9.)\\[\\]xX`~é a]{0,24}") {
+            let info = classify(&line);
+            prop_assert!(info.prefix_len <= line.len());
+            prop_assert!(line.is_char_boundary(info.prefix_len));
+            prop_assert!(info.indent <= info.prefix_len);
+            let _ = fence_open(&line);
+            let _ = continuation(&line);
+        }
+    }
+}

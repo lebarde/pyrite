@@ -2357,6 +2357,7 @@ dependencies = [
 name = "pyrite-formats"
 version = "0.1.0"
 dependencies = [
+ "proptest",
  "pyrite-model",
  "serde_json",
  "thiserror 2.0.21",

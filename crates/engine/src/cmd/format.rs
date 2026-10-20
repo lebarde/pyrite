@@ -7,7 +7,7 @@
 
 use std::sync::Arc;
 
-use pyrite_model::{Block, BlockKind, Pos};
+use pyrite_model::{Block, BlockKind, Pos, line};
 use serde_json::{Value, json};
 
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};
@@ -228,87 +228,29 @@ fn heading(s: &mut Session, v: &Value) -> CmdResult {
     };
     let (a, b) = s.sel.ordered();
     // Only the paragraphs the selection touches change kind (Obsidian: Select All + Heading).
-    s.doc.update_blocks(a, b, |blk| blk.kind = kind)?;
-    Ok(json!({"kind": kind}))
+    set_block_kind(s, a.block, b.block, kind)
 }
 
-/// The exact Markdown prefix of each block kind (`None`: no line prefix, a code fence).
-fn block_prefix(kind: BlockKind) -> Option<&'static str> {
-    Some(match kind {
-        BlockKind::Normal => "",
-        BlockKind::Heading1 => "# ",
-        BlockKind::Heading2 => "## ",
-        BlockKind::Heading3 => "### ",
-        BlockKind::Heading4 => "#### ",
-        BlockKind::Heading5 => "##### ",
-        BlockKind::Heading6 => "###### ",
-        BlockKind::Quote => "> ",
-        BlockKind::ListBullet => "- ",
-        BlockKind::ListNumbered => "1. ",
-        BlockKind::ListTask { checked: false } => "- [ ] ",
-        BlockKind::ListTask { checked: true } => "- [x] ",
-        BlockKind::CodeBlock => return None,
-    })
+/// A line's prefix length and content, from the model's Markdown classification (indent,
+/// `-`/`*`/`+` and `1.`/`1)` markers, checkboxes, heading hashes, quote marks).
+fn prefix_len(blk: &Block) -> usize {
+    blk.content_start()
 }
 
-fn detect_prefix(text: &str) -> Option<(&'static str, BlockKind)> {
-    if text.starts_with("- [ ] ") {
-        Some(("- [ ] ", BlockKind::ListTask { checked: false }))
-    } else if text.starts_with("- [x] ") || text.starts_with("- [X] ") {
-        Some(("- [x] ", BlockKind::ListTask { checked: true }))
-    } else if text.starts_with("- ") {
-        Some(("- ", BlockKind::ListBullet))
-    } else if text.starts_with("* ") {
-        Some(("* ", BlockKind::ListBullet))
-    } else if text.starts_with("> ") {
-        Some(("> ", BlockKind::Quote))
-    } else if text.starts_with("1. ") {
-        Some(("1. ", BlockKind::ListNumbered))
-    } else if text.starts_with("###### ") {
-        Some(("###### ", BlockKind::Heading6))
-    } else if text.starts_with("##### ") {
-        Some(("##### ", BlockKind::Heading5))
-    } else if text.starts_with("#### ") {
-        Some(("#### ", BlockKind::Heading4))
-    } else if text.starts_with("### ") {
-        Some(("### ", BlockKind::Heading3))
-    } else if text.starts_with("## ") {
-        Some(("## ", BlockKind::Heading2))
-    } else if text.starts_with("# ") {
-        Some(("# ", BlockKind::Heading1))
-    } else {
-        None
-    }
-}
-
-fn effective_kind(blk: &Block) -> BlockKind {
-    if let Some((_, k)) = detect_prefix(&blk.text) { k } else { blk.kind }
-}
-
-/// The paragraph's content: the text minus its kind's prefix.
-fn content_of(blk: &Block) -> &str {
-    if let Some((p, _)) = detect_prefix(&blk.text) {
-        blk.text.get(p.len()..).unwrap_or(&blk.text)
-    } else if let Some(p) = block_prefix(blk.kind) {
-        if blk.text.starts_with(p) { blk.text.get(p.len()..).unwrap_or(&blk.text) } else { &blk.text }
-    } else {
-        &blk.text
-    }
-}
-
-/// The whole Markdown line of `kind` with its content.
-fn prefixed(kind: BlockKind, content: &str) -> String {
-    match block_prefix(kind) {
-        Some(p) => format!("{p}{content}"),
-        None => content.to_string(),
-    }
+/// The line of `kind` for `blk`'s content: a list keeps the line's indent (nesting); the
+/// prefix is the canonical one (`- `, `1. `, `- [ ] `, `# `, `> `).
+fn prefixed(kind: BlockKind, blk: &Block) -> String {
+    let indent = blk.text.get(..line::classify(&blk.text).indent).unwrap_or("");
+    let keep_indent = matches!(kind, BlockKind::ListBullet | BlockKind::ListNumbered | BlockKind::ListTask { .. });
+    let prefix = line::canonical_prefix(kind).unwrap_or("");
+    format!("{}{prefix}{}", if keep_indent { indent } else { "" }, blk.content())
 }
 
 /// `true` when every touched block is already exactly one of `candidates` (toggle off).
 fn all_of(s: &Session, lo: usize, hi: usize, candidates: &[BlockKind]) -> bool {
     let first = match s.doc.block(lo) {
         Some(b) => {
-            let k = effective_kind(b);
+            let k = b.kind;
             if candidates.contains(&k) {
                 k
             } else {
@@ -317,7 +259,7 @@ fn all_of(s: &Session, lo: usize, hi: usize, candidates: &[BlockKind]) -> bool {
         }
         _ => return false,
     };
-    (lo.saturating_add(1)..=hi).all(|i| s.doc.block(i).is_some_and(|b| effective_kind(b) == first))
+    (lo.saturating_add(1)..=hi).all(|i| s.doc.block(i).is_some_and(|b| b.kind == first))
 }
 
 /// Turn every touched paragraph into `kind`: strip the prefix of its current kind, add the new
@@ -328,47 +270,41 @@ fn set_block_kind(s: &mut Session, lo: usize, hi: usize, kind: BlockKind) -> Cmd
     let is_backward = s.sel.anchor > s.sel.focus;
 
     // Validate the whole range before touching the document: a failed command changes nothing.
-    let mut new_texts: Vec<String> = Vec::with_capacity(hi.saturating_sub(lo).saturating_add(1));
-    let mut old_prefixes: Vec<&'static str> = Vec::with_capacity(new_texts.capacity());
-
+    // Per line: (old prefix length, new prefix length, new text).
+    let mut lines: Vec<(usize, usize, String)> = Vec::with_capacity(hi.saturating_sub(lo).saturating_add(1));
     for i in lo..=hi {
         let blk = s.doc.block(i).ok_or_else(|| CmdError::Params("the selection is outside the document".into()))?;
-        if blk.kind == BlockKind::CodeBlock && blk.text.starts_with("```") {
+        if blk.kind == BlockKind::CodeBlock {
             return Err(CmdError::Params("the selection touches a code block".into()));
         }
-        let old_p = detect_prefix(&blk.text).map(|(p, _)| p).unwrap_or("");
-        old_prefixes.push(old_p);
-        let content = content_of(blk);
-        let new_text = prefixed(kind, content);
-        new_texts.push(new_text);
+        let new_text = prefixed(kind, blk);
+        let content_len = blk.text.len().saturating_sub(prefix_len(blk));
+        lines.push((prefix_len(blk), new_text.len().saturating_sub(content_len), new_text));
     }
+    let (old_lo_p, new_lo_p) = lines.first().map_or((0, 0), |l| (l.0, l.1));
+    let (old_hi_p, new_hi_p) = lines.last().map_or((0, 0), |l| (l.0, l.1));
 
-    let new_p = block_prefix(kind).unwrap_or("");
-
-    for (i, new_text) in (lo..=hi).zip(new_texts) {
+    for (i, (_, _, new_text)) in (lo..=hi).zip(lines) {
         s.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |blk| {
             blk.text = new_text.clone();
             blk.kind = kind;
         })?;
     }
 
-    let old_lo_p = old_prefixes.first().copied().unwrap_or("");
-    let old_hi_p = old_prefixes.last().copied().unwrap_or("");
-
     let whole_start = a.off == 0;
     let new_a_off = if whole_start {
         0
-    } else if a.off >= old_lo_p.len() {
-        a.off.saturating_sub(old_lo_p.len()).saturating_add(new_p.len())
+    } else if a.off >= old_lo_p {
+        a.off.saturating_sub(old_lo_p).saturating_add(new_lo_p)
     } else {
-        new_p.len()
+        new_lo_p
     };
 
     let hi_len = s.doc.block(hi).map_or(0, |blk| blk.text.len());
-    let new_b_off = if b.off >= old_hi_p.len() {
-        b.off.saturating_sub(old_hi_p.len()).saturating_add(new_p.len()).min(hi_len)
+    let new_b_off = if b.off >= old_hi_p {
+        b.off.saturating_sub(old_hi_p).saturating_add(new_hi_p).min(hi_len)
     } else {
-        new_p.len().min(hi_len)
+        new_hi_p.min(hi_len)
     };
 
     let new_a = Pos::new(a.block, new_a_off);
@@ -393,7 +329,7 @@ fn block_toggle(s: &mut Session, v: &Value, on: BlockKind) -> CmdResult {
 }
 
 fn caret_is_a_task(s: &Session) -> bool {
-    matches!(s.doc.block(s.sel.focus.block).map(effective_kind), Some(BlockKind::ListTask { .. }))
+    matches!(s.doc.block(s.sel.focus.block).map(|b| b.kind), Some(BlockKind::ListTask { .. }))
 }
 
 fn blockquote(s: &mut Session, v: &Value) -> CmdResult {
@@ -412,7 +348,7 @@ fn task_list(s: &mut Session, v: &Value) -> CmdResult {
     let (a, b) = s.sel.ordered();
     let (lo, hi) = (a.block, b.block);
     let is_task = |k: BlockKind| matches!(k, BlockKind::ListTask { .. });
-    let all_tasks = (lo..=hi).all(|i| s.doc.block(i).is_some_and(|blk| is_task(effective_kind(blk))));
+    let all_tasks = (lo..=hi).all(|i| s.doc.block(i).is_some_and(|blk| is_task(blk.kind)));
     let target = match p::bool(v, "value") {
         Some(true) => BlockKind::ListTask { checked: false },
         Some(false) => BlockKind::Normal,
@@ -427,7 +363,7 @@ fn task_list(s: &mut Session, v: &Value) -> CmdResult {
 fn flip_tasks(s: &mut Session, lo: usize, hi: usize) -> CmdResult {
     let flags: Vec<Option<bool>> = (0..=hi)
         .map(|i| match s.doc.block(i) {
-            Some(b) => match effective_kind(b) {
+            Some(b) => match b.kind {
                 BlockKind::ListTask { checked } => Some(checked),
                 _ => None,
             },
@@ -455,7 +391,7 @@ fn toggle_task(s: &mut Session, v: &Value) -> CmdResult {
             let kind = BlockKind::ListTask { checked };
             // Only the to-do items are touched; other paragraphs keep their kind.
             let kinds: Vec<BlockKind> =
-                (lo..=hi).map(|i| s.doc.block(i).map_or(BlockKind::Normal, effective_kind)).collect();
+                (lo..=hi).map(|i| s.doc.block(i).map_or(BlockKind::Normal, |b| b.kind)).collect();
             let mut touched = 0usize;
             for (idx, i) in (lo..=hi).enumerate() {
                 if matches!(kinds.get(idx), Some(BlockKind::ListTask { .. })) {
@@ -479,8 +415,9 @@ fn code_block(s: &mut Session, v: &Value) -> CmdResult {
     let (a, b) = s.sel.ordered();
     let (lo, hi) = (a.block, b.block);
     let n = s.doc.blocks.len();
-    let is_fence =
-        |i: usize| s.doc.block(i).is_some_and(|blk| blk.kind == BlockKind::CodeBlock && blk.text.starts_with("```"));
+    let is_fence = |i: usize| {
+        s.doc.block(i).is_some_and(|blk| blk.kind == BlockKind::CodeBlock && line::fence_open(&blk.text).is_some())
+    };
     let starts_open = lo > 0 && is_fence(lo.saturating_sub(1));
     let ends_closed = hi.saturating_add(1) < n && is_fence(hi.saturating_add(1));
 
@@ -500,7 +437,7 @@ fn code_block(s: &mut Session, v: &Value) -> CmdResult {
             if let Some(blk) = s.doc.block(i)
                 && !is_fence(i)
             {
-                new.push(Arc::new(Block::with_kind(content_of(blk), BlockKind::Normal)));
+                new.push(Arc::new(Block::new(blk.content())));
             }
         }
         let new_count = new.len();
@@ -519,7 +456,7 @@ fn code_block(s: &mut Session, v: &Value) -> CmdResult {
     }
     for i in lo..=hi {
         match s.doc.block(i) {
-            Some(blk) => new.push(Arc::new(Block::with_kind(content_of(blk), BlockKind::CodeBlock))),
+            Some(blk) => new.push(Arc::new(Block::with_kind(blk.content(), BlockKind::CodeBlock))),
             None => return Err(CmdError::Params("the selection is outside the document".into())),
         }
     }
@@ -547,7 +484,7 @@ fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
             let mut found = None;
             for i in (0..=current).rev() {
                 if let Some(blk) = s.doc.block(i)
-                    && effective_kind(blk).heading_level().is_some()
+                    && blk.kind.heading_level().is_some()
                 {
                     found = Some(i);
                     break;
@@ -561,7 +498,7 @@ fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
     };
 
     let blk = s.doc.block(target_block).ok_or_else(|| CmdError::Params("block index out of bounds".into()))?;
-    if effective_kind(blk).heading_level().is_none() {
+    if blk.kind.heading_level().is_none() {
         return Err(CmdError::Disabled("block is not a heading".into()));
     }
 
@@ -579,7 +516,7 @@ fn fold_all(s: &mut Session, _: &Value) -> CmdResult {
     let mut folded_count = 0usize;
     for i in 0..s.doc.blocks.len() {
         if let Some(blk) = s.doc.block(i)
-            && effective_kind(blk).heading_level().is_some()
+            && blk.kind.heading_level().is_some()
         {
             s.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
                 b.folded = true;
@@ -594,7 +531,7 @@ fn unfold_all(s: &mut Session, _: &Value) -> CmdResult {
     let mut unfolded_count = 0usize;
     for i in 0..s.doc.blocks.len() {
         if let Some(blk) = s.doc.block(i)
-            && effective_kind(blk).heading_level().is_some()
+            && blk.kind.heading_level().is_some()
         {
             s.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
                 b.folded = false;

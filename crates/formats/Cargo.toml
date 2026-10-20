@@ -3,12 +3,15 @@ name = "pyrite-formats"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Pyrite L2: file formats (native JSON, plain text)"
+description = "Pyrite L2: file formats (Markdown, native JSON, plain text)"
 
 [dependencies]
 pyrite-model = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
 
 [lints]
 workspace = true

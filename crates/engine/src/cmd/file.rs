@@ -209,7 +209,9 @@ fn delete(s: &mut Session, v: &Value) -> CmdResult {
             None
         }
         None => {
-            return Err(CmdError::Params("outside a vault a file is deleted for good: pass \"permanent\": true".into()));
+            return Err(CmdError::Params(
+                "outside a vault a file is deleted for good: pass \"permanent\": true".into(),
+            ));
         }
     };
     if s.path.as_ref() == Some(&target) {

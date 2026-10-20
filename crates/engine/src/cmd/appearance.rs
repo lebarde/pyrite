@@ -56,6 +56,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"role": "interface" | "text" | "monospace", "family"?: string} (no family: the theme's own)"#)
             .example(r#"{"role": "text", "family": "Liberation Serif"}"#)
             .pure(),
+        CommandSpec::new("appearance.toggleFormatBar", "Toggle Formatting Bar", "Settings › Editor", toggle_format_bar)
+            .params(r#"{"value"?: bool (default: toggle)}"#)
+            .example(r#"{"value": false}"#)
+            .pure(),
         CommandSpec::new("appearance.vocabulary", "Theme Vocabulary", "Agents", vocabulary)
             .params(r#"{"part"?: "nodes" | "variables" | "properties"} (default: all)"#)
             .example(r#"{"part": "variables"}"#)
@@ -117,6 +121,13 @@ fn set_scheme(s: &mut Session, v: &Value) -> CmdResult {
 fn toggle_scheme(s: &mut Session, _: &Value) -> CmdResult {
     let next = if s.appearance.scheme == Scheme::Dark { "light" } else { "dark" };
     set_scheme(s, &json!({"scheme": next}))
+}
+
+/// The bar of Markdown formatting buttons under the note (the window shows it; saved in the
+/// vault like the appearance).
+fn toggle_format_bar(s: &mut Session, v: &Value) -> CmdResult {
+    s.appearance.format_bar = p::bool(v, "value").unwrap_or(!s.appearance.format_bar);
+    done(s, json!({"formatBar": s.appearance.format_bar}))
 }
 
 fn set_mode(s: &mut Session, v: &Value) -> CmdResult {

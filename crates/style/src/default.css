@@ -5,6 +5,7 @@
  *
  *   app (:root, .theme-light | .theme-dark)
  *     toolbar > button (:hover :active :disabled)
+ *     formatbar > button (:hover :active :disabled)
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, item (.folder .note .action .is-active :hover) > span.hint
  *     statusbar
@@ -87,8 +88,9 @@
 }
 
 /* Chrome */
-toolbar, statusbar, sidebar { background: var(--background-secondary); }
+toolbar, formatbar, statusbar, sidebar { background: var(--background-secondary); }
 toolbar { padding: 4px 8px; border-bottom: 1px solid var(--border); }
+formatbar { padding: 2px 8px; border-top: 1px solid var(--border); }
 statusbar { color: var(--text-muted); padding: 3px 8px; border-top: 1px solid var(--border); }
 button { border-radius: var(--radius); padding: 4px; }
 button:hover { background: var(--background-hover); }

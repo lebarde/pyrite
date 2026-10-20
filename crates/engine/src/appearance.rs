@@ -171,6 +171,8 @@ pub struct Appearance {
     pub snippets: Vec<Sheet>,
     /// Accent colour, fonts, text size: layered last.
     pub settings: ThemeSettings,
+    /// The formatting bar shows under the note (Settings › Editor).
+    pub format_bar: bool,
     built: Arc<Theme>,
 }
 
@@ -182,6 +184,7 @@ impl Default for Appearance {
             theme: None,
             snippets: Vec::new(),
             settings: ThemeSettings::default(),
+            format_bar: true,
             built: Arc::new(Theme::default()),
         };
         a.rebuild();
@@ -299,6 +302,8 @@ pub struct Settings {
     pub font_interface: Option<String>,
     pub font_text: Option<String>,
     pub font_monospace: Option<String>,
+    /// Whether the formatting bar shows (`None`: it does).
+    pub format_bar: Option<bool>,
 }
 
 /// A name usable as a file name: letters, digits, space, `-`, `_`, `.`, not starting with a
@@ -333,6 +338,7 @@ impl Appearance {
             font_interface: self.settings.font_interface.clone(),
             font_text: self.settings.font_text.clone(),
             font_monospace: self.settings.font_monospace.clone(),
+            format_bar: Some(self.format_bar),
         }
     }
 
@@ -375,6 +381,7 @@ impl Appearance {
         if let Some(m) = settings.mode {
             self.mode = m;
         }
+        self.format_bar = settings.format_bar.unwrap_or(true);
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {
             let path = sheet_path(root, folder, name);
             match io::read_text(access, &path, pyrite_style::parse::MAX_CSS_BYTES) {

@@ -915,3 +915,58 @@ fn a_link_opens_in_a_new_tab() {
     assert_eq!(tab_titles(&s), ["Start", "Next"]);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Close Other Tabs from a tab's menu keeps that tab, whichever is active.
+#[test]
+fn close_other_tabs_keeps_the_tab_asked_for() {
+    let (dir, mut s) = temp_vault("closeothers");
+    for n in ["A", "B", "C"] {
+        std::fs::write(dir.join(format!("{n}.md")), n).unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "B.md", "newTab": true})).unwrap();
+    s.run("file.open", &json!({"path": "C.md", "newTab": true})).unwrap();
+    s.run("workspace.closeOtherTabs", &json!({"index": 1})).unwrap();
+    assert_eq!(tab_titles(&s), ["B"]);
+    assert_eq!(s.doc.plain_text(), "B");
+    assert!(s.run("workspace.closeOtherTabs", &json!({"index": 3})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The settings are data: every setting names a command, and every value it offers is
+/// accepted by that command; the formatting bar's setting is saved in the vault.
+#[test]
+fn every_setting_is_a_command_that_accepts_its_values() {
+    let (dir, mut s) = temp_vault("settings");
+    let desc = s.run("workspace.openSettings", &json!({})).unwrap();
+    let mut count = 0;
+    for sec in desc["sections"].as_array().unwrap() {
+        for set in sec["settings"].as_array().unwrap() {
+            let cmd = set["command"].as_str().unwrap();
+            assert!(s.registry().get(cmd).is_some(), "{cmd}");
+            let param = set["param"].as_str().unwrap_or("");
+            let tries: Vec<serde_json::Value> = match set["kind"].as_str().unwrap() {
+                "toggle" => vec![json!({ param: false }), json!({ param: true })],
+                "choice" => set["options"].as_array().unwrap().iter().map(|o| o["params"].clone()).collect(),
+                "color" => vec![json!({ param: "#aa3355" }), json!({})],
+                "number" => vec![json!({ param: set["max"] }), json!({ param: set["min"] }), json!({})],
+                k => panic!("unknown kind {k}"),
+            };
+            for t in tries {
+                s.run(cmd, &t).unwrap_or_else(|e| panic!("{cmd} {t}: {e}"));
+                count += 1;
+            }
+        }
+    }
+    assert!(count >= 10);
+    // The formatting bar: off, saved, restored when the vault opens again.
+    s.run("appearance.toggleFormatBar", &json!({})).unwrap();
+    assert!(!s.appearance.format_bar);
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(!t.appearance.format_bar);
+    let desc = t.run("workspace.openSettings", &json!({})).unwrap();
+    assert_eq!(desc["sections"][0]["settings"][1]["value"], json!(false));
+    let _ = std::fs::remove_dir_all(&dir);
+}

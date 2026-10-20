@@ -10,6 +10,7 @@ pub mod format;
 pub mod links;
 pub mod props;
 pub mod search;
+pub mod settings;
 pub mod text;
 pub mod tools;
 pub mod workspace;
@@ -34,6 +35,7 @@ pub fn registry() -> Registry {
     v.extend(tools::specs());
     v.extend(workspace::specs());
     v.extend(appearance::specs());
+    v.extend(settings::specs());
     Registry::new(v)
 }
 

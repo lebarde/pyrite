@@ -32,7 +32,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(DISCARD_INDEX)
             .pure(),
         CommandSpec::new("workspace.closeOtherTabs", "Close Other Tabs", "View › Tabs", close_other_tabs)
-            .params(r#"{"discard"?: bool (drop unsaved new notes in them)}"#)
+            .params(r#"{"index"?: n (the tab to keep, from 0; default: the active tab), "discard"?: bool (drop unsaved new notes in the others)}"#)
             .pure(),
         CommandSpec::new("workspace.nextTab", "Next Tab", "View › Tabs", next_tab).key("Mod+PageDown").pure(),
         CommandSpec::new("workspace.prevTab", "Previous Tab", "View › Tabs", prev_tab).key("Mod+PageUp").pure(),
@@ -145,6 +145,20 @@ fn close_tab(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 fn close_other_tabs(s: &mut Session, v: &Value) -> CmdResult {
+    if v.get("index").is_some() {
+        let n = s.tab_count();
+        let keep = p::usize(v, "index")
+            .filter(|i| *i < n)
+            .ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", n - 1)))?;
+        // The kept tab becomes active first: the others are then the parked ones.
+        let unsaved = s.tabs().iter().enumerate().filter(|(i, t)| *i != keep && t.dirty && t.path.is_none()).count();
+        if unsaved > 0 && p::bool(v, "discard") != Some(true) {
+            return Err(CmdError::Params(format!(
+                "{unsaved} other tab(s) have new notes with unsaved changes and no file: save them first, or pass \"discard\": true"
+            )));
+        }
+        switch(s, keep)?;
+    }
     let unsaved = s.unsaved_parked();
     if unsaved > 0 && p::bool(v, "discard") != Some(true) {
         return Err(CmdError::Params(format!(

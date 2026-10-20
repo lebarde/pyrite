@@ -1,13 +1,13 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (tabs) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (toolbars, settings window) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
 
 | Element | Obsidian 1.8.10 | Pyrite | State |
 |---|---|---|---|
-| Main window layout | ribbon, sidebars, tabs, editor, status bar | toolbar, file explorer (left), tab bar and editor, backlinks (right), status bar; no ribbon | 🟡 |
+| Main window layout | ribbon, sidebars, tabs, editor, status bar | toolbar (icons: new note, undo, redo, command palette, settings, reading view), file explorer (left), tab bar and editor, backlinks (right), formatting bar (Markdown buttons, can be hidden), status bar; no ribbon | 🟡 |
 | File explorer | folders, notes, context menus | folders (collapsible, chevrons drawn in code) and notes, the open note highlighted, click opens; New note / New folder buttons; context menu (new note, new folder, rename, delete with confirmation); no drag and drop yet | 🟡 |
 | Open vault | vault switcher | in-app folder picker (vaults marked), `--vault` | 🟡 |
 | Quick Switcher (`Mod+O`) | fuzzy note search | substring search over names and paths, arrows, Enter opens | 🟡 |
@@ -27,7 +27,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | `[[` suggestions | a note list while typing a link | none | ❌ |
 | Search pane | results by note with context | `search.global` as a command only | ❌ |
 | Properties view | a typed editor over the frontmatter | `props.*` commands only | ❌ |
-| Settings | a settings window | commands and `.pyrite/` files | ❌ |
+| Settings | a settings window | a settings window (`Mod+,`, gear button) drawn from `workspace.openSettings`: Editor (default view, formatting bar), Appearance (scheme, theme, accent colour, font size); each control runs the setting's command; saved in `.pyrite/`; no fonts, snippets, files or hotkeys sections yet | 🟡 |
 | Graph view, canvas | | none | ❌ |
 
 None of these rows has been compared side by side with the reference application yet; the
@@ -37,6 +37,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Toolbar of icons (SVG paths in code), formatting bar, settings window |
 | 2026-10-20 | minor | Tabs: tab bar, empty tab, open in new tab |
 | 2026-10-20 | minor | T1–T4: theming row |
 | 2026-10-20 | minor | Missing elements listed (images, suggestions, search, tabs, properties, settings, graph) |

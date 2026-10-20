@@ -11,22 +11,23 @@
     clippy::indexing_slicing
 )]
 
+pub mod bars;
 pub mod editor;
 pub mod icons;
 pub mod look;
+pub mod settings;
 pub mod shell;
 pub mod tabs;
 
 use std::sync::mpsc::{Receiver, Sender};
 
-use egui::{Align2, Color32, FontId, Key, Modifiers, Sense, Stroke, Vec2, vec2};
+use egui::{Align2, Color32, FontId, Key, Modifiers, Sense, Stroke, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::render::Mode;
 use pyrite_engine::style::{Node, State};
 use serde_json::{Value, json};
 
 use crate::editor::{Action, Editor};
-use crate::icons::Icon;
 use crate::look::{Look, color};
 use crate::shell::{Ask, Backlinks, Explorer};
 use crate::tabs::TabAsk;
@@ -42,10 +43,6 @@ pub struct ControlRequest {
 
 /// How a request is answered (the desktop app passes the agent crate's `protocol::handle`).
 pub type Handler = fn(&mut Session, &Value) -> Value;
-
-/// The toolbar: command ids, never closures. Everything it does, an agent can do.
-pub const TOOLBAR: &[(&str, Icon)] =
-    &[("file.new", Icon::New), ("edit.undo", Icon::Undo), ("edit.redo", Icon::Redo), ("format.bold", Icon::Bold)];
 
 /// Rows Page Up / Page Down move in the command palette.
 const PALETTE_PAGE: usize = 8;
@@ -73,6 +70,8 @@ pub struct App {
     palette: Option<Palette>,
     explorer: Explorer,
     backlinks: Backlinks,
+    /// The settings window, while it is open.
+    settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
     confirm_delete: Option<String>,
     /// The vault picker: the last `vault.browse` answer, or its error.
@@ -102,6 +101,7 @@ impl App {
             palette: None,
             explorer: Explorer::default(),
             backlinks: Backlinks::default(),
+            settings: None,
             confirm_delete: None,
             picker: None,
             last_edit: None,
@@ -125,11 +125,21 @@ impl App {
     }
 
     /// Run a command; errors land in the status bar (`Session::run` already put them there).
+    /// The commands that answer with a list to choose from open the window's view of it: the
+    /// command palette, the Quick Switcher, the settings.
     pub fn run(&mut self, id: &str, params: Value) {
         let before = self.session.dirty;
-        let _ = self.session.run(id, &params);
+        let ok = self.session.run(id, &params).is_ok();
         if self.session.dirty && !before || self.session.dirty && id.starts_with("text.") {
             self.last_edit = Some(self.now);
+        }
+        if ok {
+            match id {
+                "workspace.commandPalette" => self.palette = Some(Palette::default()),
+                "nav.quickSwitcher" => self.open_switcher(),
+                "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
+                _ => {}
+            }
         }
     }
 
@@ -298,12 +308,13 @@ impl App {
         self.autosave(&ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(&ctx);
-        if self.palette.is_none() && self.confirm_delete.is_none() && self.picker.is_none() {
+        if self.palette.is_none() && self.settings.is_none() && self.confirm_delete.is_none() && self.picker.is_none() {
             self.keyboard(&ctx);
         }
 
         let toolbar = self.look.style(&[Node::new("toolbar")]);
         let status = self.look.style(&[Node::new("statusbar")]);
+        let formatbar = self.look.style(&[Node::new("formatbar")]);
         let app = self.look.style(&[]);
         // Panels: background, padding and radius from their node; their borders are painted
         // over the panel once it is placed. `display: none` removes the panel.
@@ -337,6 +348,14 @@ impl App {
                     });
                 });
             borders(&ctx, &r.response, &status);
+        }
+        // Above the status bar, under the note and its side panels.
+        if self.session.appearance.format_bar && !formatbar.hidden {
+            let r = egui::Panel::bottom("formatbar")
+                .show_separator_line(false)
+                .frame(look::frame(&formatbar))
+                .show(ui, |ui| self.formatbar(ui));
+            borders(&ctx, &r.response, &formatbar);
         }
         let explorer = self.look.style(&[shell::EXPLORER]);
         let backlinks = self.look.style(&[shell::BACKLINKS]);
@@ -381,12 +400,11 @@ impl App {
         if let Some(ask) = tab_ask {
             self.tab_ask(ask);
         }
-        match empty_ask {
-            Some("nav.quickSwitcher") => self.open_switcher(),
-            Some(id) => self.run(id, json!({})),
-            None => {}
+        if let Some(id) = empty_ask {
+            self.run(id, json!({}));
         }
         self.palette(&ctx);
+        self.settings_window(&ctx);
         self.confirm_delete(&ctx);
         self.picker(&ctx);
     }
@@ -429,10 +447,7 @@ impl App {
         match ask {
             TabAsk::Activate(i) => self.run("workspace.goToTab", json!({"index": i})),
             TabAsk::Close(i) => self.run("workspace.closeTab", json!({"index": i})),
-            TabAsk::CloseOthers(i) => {
-                self.run("workspace.goToTab", json!({"index": i}));
-                self.run("workspace.closeOtherTabs", json!({}));
-            }
+            TabAsk::CloseOthers(i) => self.run("workspace.closeOtherTabs", json!({"index": i})),
             TabAsk::New => self.run("workspace.newTab", json!({})),
         }
         self.editor.reset_goal();
@@ -453,57 +468,6 @@ impl App {
                 }
             }
         }
-    }
-
-    fn toolbar(&mut self, ui: &mut egui::Ui) {
-        ui.horizontal(|ui| {
-            for (id, icon) in TOOLBAR {
-                let Some(spec) = self.session.registry().get(id) else { continue };
-                let why = (spec.enabled)(&self.session);
-                let (label, shortcut) = (spec.label, spec.shortcut);
-                let (rect, resp) = ui.allocate_exact_size(Vec2::splat(28.0), Sense::click());
-                resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, why.is_none(), label));
-                let state = match (why.is_some(), resp.hovered()) {
-                    (true, _) => State::DISABLED,
-                    (false, true) => State::HOVER,
-                    _ => 0,
-                };
-                let style = self.look.style(&[Node::new("toolbar"), Node::new("button").state(state)]);
-                if style.hidden {
-                    continue;
-                }
-                look::paint_box(ui.painter(), rect, &style);
-                icons::paint(
-                    *icon,
-                    ui.painter(),
-                    rect.shrink(6.0),
-                    look::tint(style.color, &style),
-                    self.look.fonts_ready,
-                );
-                let tip = match why {
-                    Some(reason) => format!("{label} — {reason}"),
-                    None if shortcut.is_empty() => label.to_string(),
-                    None => format!("{label} ({shortcut})"),
-                };
-                let clicked = resp.clicked();
-                resp.on_hover_text(tip);
-                if clicked && why.is_none() {
-                    self.run(id, json!({}));
-                }
-            }
-            ui.separator();
-            if ui.button("Commands…").on_hover_text("Search every command (Mod+Shift+P)").clicked() {
-                self.palette = Some(Palette::default());
-            }
-            let dark = self.session.appearance.scheme == pyrite_engine::style::Scheme::Dark;
-            if ui.button(if dark { "Light" } else { "Dark" }).on_hover_text("Toggle Light/Dark Mode").clicked() {
-                self.run("appearance.toggleScheme", json!({}));
-            }
-            let reading = self.session.appearance.mode == Mode::Reading;
-            if ui.button(if reading { "Edit" } else { "Read" }).on_hover_text("Toggle Reading View (Mod+E)").clicked() {
-                self.run("workspace.togglePreviewMode", json!({}));
-            }
-        });
     }
 
     /// Keys become commands through the registry; typed text becomes `text.insert`. Up, Down,
@@ -586,14 +550,6 @@ impl App {
         let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
         // The clipboard keys arrive as Copy, Cut and Paste events too: handled there, once.
         if matches!(name.as_str(), "Mod+C" | "Mod+X" | "Mod+V") {
-            return;
-        }
-        if name == "Mod+Shift+P" {
-            self.palette = Some(Palette::default());
-            return;
-        }
-        if name == "Mod+O" {
-            self.open_switcher();
             return;
         }
         self.editor.reset_goal();
@@ -926,7 +882,10 @@ pub fn shortcut_name(key: egui::Key, command: bool, shift: bool, alt: bool) -> S
     if shift {
         s.push_str("Shift+");
     }
-    s.push_str(key.name());
+    // Punctuation by its character, as the registry writes it (`Mod+,`, `Mod+Shift+'`).
+    let symbol = if key == egui::Key::Quote { "'" } else { key.symbol_or_name() };
+    let punct = symbol.len() == 1 && symbol.bytes().all(|b| b.is_ascii_punctuation());
+    s.push_str(if punct { symbol } else { key.name() });
     s
 }
 
@@ -958,6 +917,9 @@ mod tests {
         assert_eq!(shortcut_name(egui::Key::B, true, false, false), "Mod+B");
         assert_eq!(shortcut_name(egui::Key::S, true, true, false), "Mod+Shift+S");
         assert_eq!(shortcut_name(egui::Key::ArrowUp, false, false, false), "Up");
+        assert_eq!(shortcut_name(egui::Key::Comma, true, false, false), "Mod+,");
+        assert_eq!(shortcut_name(egui::Key::Backtick, true, true, false), "Mod+Shift+`");
+        assert_eq!(shortcut_name(egui::Key::Quote, true, true, false), "Mod+Shift+'");
         let s = Session::new(sample_document());
         assert_eq!(
             s.registry().by_shortcut(&shortcut_name(egui::Key::Z, true, false, false)).map(|c| c.id),
@@ -1160,6 +1122,37 @@ mod tests {
         h.run();
         assert_eq!(tab_titles(&h), ["A"]);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The toolbar: notes, history, the palette, the settings, the view; no theme button. The
+    /// formatting bar holds the Markdown buttons; Settings › Editor hides it.
+    #[test]
+    fn the_formatting_bar_is_hidden_from_the_settings() {
+        let mut s = Session::new(sample_document());
+        s.run("select.text", &json!({"text": "command"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        for label in ["New Note", "Undo", "Redo", "Open Command Palette", "Open Settings", "Toggle Reading View"] {
+            h.get_by_label(label);
+        }
+        assert!(h.query_by_label("Toggle Light/Dark Mode").is_none());
+        for label in ["Italic", "Heading", "Quote", "Bulleted List", "To-do List", "Code Block", "Insert Wikilink"] {
+            h.get_by_label(label);
+        }
+        h.get_by_label("Italic").click();
+        h.run();
+        assert!(h.state().session.doc.block(1).is_some_and(|b| b.text.contains("*command*")));
+        // Mod+, opens the settings (a command); the Editor section's checkbox hides the bar.
+        h.key_press_modifiers(Modifiers::COMMAND, Key::Comma);
+        h.run();
+        assert!(h.state().settings.is_some());
+        h.get_by_label("Show formatting bar").click();
+        h.run();
+        assert!(!h.state().session.appearance.format_bar);
+        assert!(h.query_by_label("Italic").is_none());
+        h.key_press(Key::Escape);
+        h.run();
+        assert!(h.state().settings.is_none());
     }
 
     /// Mod+O: the Quick Switcher finds a note by name, Enter opens it.

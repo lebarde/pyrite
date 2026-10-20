@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; alpha after a hand check on the desktop app (owner's call)
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (tabs; settings panel and tabs named in the plan) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (settings window, formatting bar, toolbar icons) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -20,10 +20,9 @@ their commit). None is open.
 
 Beyond the alpha hand check, in the order of [gaps.md](docs/gaps.md):
 
-- **Settings panel** ([gap #7](docs/gaps.md), `workspace.openSettings`, milestones T and M7): a
-  settings window over the settings that are commands today (appearance: theme, light/dark,
-  accent colour, fonts, text size, snippets; editor: default view; files: folder for new notes),
-  saved in the vault's `.pyrite/` folder like the rest. ~15 h.
+- **Settings panel** ([gap #7](docs/gaps.md), milestones T and M7): the window is done
+  (2026-10-20: Editor, Appearance). Left: folder for new notes, fonts, CSS snippets, Files &
+  links, hotkeys. ~8 h.
 - **Tabs** (milestone M5): done (2026-10-20). Left with [gap #9](docs/gaps.md): split panes,
   pinned tabs, open tabs restored when the vault opens again. ~12 h.
 
@@ -31,13 +30,13 @@ Beyond the alpha hand check, in the order of [gaps.md](docs/gaps.md):
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 85.3% (58 / 68) | measured (`cargo xtask parity`) |
+| Catalog coverage | 86.8% (59 / 68) | measured (`cargo xtask parity`) |
 | Feature depth (weighted) | ~39% | estimated ([method](docs/target-app-parity.md#method)), ±10 points |
 | Ready for real work | ~70% (essentials), ~40% (mainstream) | estimated ([readiness](docs/target-app-parity.md#readiness-numbers)) |
-| Commands / tests / code | 109 commands, 185 tests, 16.9k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
+| Commands / tests / code | 112 commands, 191 tests, 17.6k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Remaining to alpha | ~2 h: a hand check of the gate | estimated |
-| Remaining to beta | ~26 h for the blocking gaps ([gaps.md](docs/gaps.md) #2–#4); ~112 h with #5–#9 | estimated (sum of the gaps' hours) |
+| Remaining to beta | ~26 h for the blocking gaps ([gaps.md](docs/gaps.md) #2–#4); ~105 h with #5–#9 | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -60,6 +59,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-20 | BUGS.md: toolbar of icons (SVG paths in the code: new note, undo, redo, command palette, settings, reading view), formatting bar under the note (`formatbar`: inline styles, headings, quote, lists, code block, wikilink), settings window (`workspace.openSettings`, `Mod+,`) drawn from a description where each setting names its command, `appearance.toggleFormatBar` saved in the vault; palette, Quick Switcher and settings open through their commands; parity raised to 86.8% |
 | 2026-10-20 | Tabs: `workspace.newTab` (`Mod+T`), `closeTab` (`Mod+W`), `closeOtherTabs`, `nextTab` / `prevTab` (`Ctrl+Tab`, `Mod+PageDown/PageUp`), `goToTab` (`Mod+1`…`Mod+9`), `reopenClosedTab` (`Mod+Shift+T`), `workspace.tabs`; `file.open` and `link.followLink` take `newTab` (Mod+click, middle click); each tab keeps its note, caret, undo history and scroll; a note is open in one tab at most; tab bar and empty tab themed by CSS; parity raised to 85.3% |
 | 2026-10-20 | BUGS.md: `Mod+Left/Right` move by word, `Mod+Up/Down` by paragraph (`Shift` extends), `Mod+Backspace/Delete` delete a word (macOS: Option); following a link to a missing note creates it (at its path, else the vault root) |
 | 2026-10-20 | T5: Two dark themes compiled into Pyrite, Nocturne (indigo, amber) and Ember (warm charcoal, coral), chosen with `appearance.setTheme {"builtin": …}`, listed by `appearance.listThemes`, saved in the vault by name |
@@ -92,6 +92,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Settings window, formatting bar, toolbar icons |
 | 2026-10-20 | minor | Tabs; settings panel and tabs listed under Planned next |
 | 2026-10-20 | minor | BUGS.md: editing keys, unresolved links create notes |
 | 2026-10-20 | minor | T5: built-in dark themes |

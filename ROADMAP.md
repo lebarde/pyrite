@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · next: alpha (the core workflows of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) end to end)
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G5.1: vault shell) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G5.2: note management, vault picker) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -19,11 +19,11 @@ See **[BUGS.md](BUGS.md)**.
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 72.1% (49 / 68) | measured (`cargo xtask parity`) |
+| Catalog coverage | 80.9% (55 / 68) | measured (`cargo xtask parity`) |
 | Feature depth (weighted) | ~25% | estimated ([method](docs/target-app-parity.md#method)) |
 | Ready for real work | ~20% (essentials) | estimated |
 | Commands / tests / code | `cargo xtask stats` | measured |
-| Remaining to alpha | ~15 h | estimated, calibrated on Phase 0/1 |
+| Remaining to alpha | ~0 h by the gate's rows (to confirm by hand) | estimated, calibrated on Phase 0/1 |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -44,6 +44,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-20 | G5.2: Note management: New Note creates `Untitled.md` in the vault, delete moves to `.trash/`, explorer context menus (new note/folder, rename, delete with confirmation), in-app vault picker (`vault.browse`), clipboard commands, sidebar toggles, daily note; parity raised to 80.9% |
 | 2026-10-20 | G5.1: Vault shell in the desktop app: file explorer, backlinks panel (real vault index; it was never filled), Quick Switcher (`Mod+O`), autosave after 2 s and on exit, `--vault`; opening a note saves the previous one and never drops an unsaved new note |
 | 2026-10-20 | G4.6: Appearance (scheme, default view, theme, snippets) saved in `<vault>/.pyrite/` and restored by `vault.open`, best effort under confined access |
 | 2026-10-20 | G4.5: GFM tables: detection with alignments (`crates/render/table.rs`), rows rendered as aligned cells in Live Preview and Reading (source while the selection touches the table), `th`/`td`/`tr.head` themable, `document.render` lists tables |
@@ -70,6 +71,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G5.2: note management |
 | 2026-10-20 | minor | G5.1: vault shell |
 | 2026-10-20 | minor | G4.6: appearance settings |
 | 2026-10-20 | minor | G4.5: GFM tables |

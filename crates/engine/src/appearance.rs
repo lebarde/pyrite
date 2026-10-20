@@ -200,7 +200,7 @@ impl Appearance {
     /// reported; what loads applies.
     pub fn load(&mut self, access: &FileAccess, root: &Path) -> Value {
         let file = root.join(SETTINGS_DIR).join(SETTINGS_FILE);
-        if !file.exists() {
+        if !io::exists(access, &file) {
             return json!({"loaded": false});
         }
         let settings: Settings = match io::read_text(access, &file, MAX_SETTINGS_BYTES).and_then(|t| {

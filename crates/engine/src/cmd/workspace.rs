@@ -20,6 +20,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"query"?: string}"#)
             .example(r#"{"query": ""}"#)
             .pure(),
+        CommandSpec::new("workspace.toggleLeftSidebar", "Toggle Left Sidebar", "View › Sidebars", toggle_left)
+            .params(r#"{"value"?: bool}"#)
+            .pure(),
+        CommandSpec::new("workspace.toggleRightSidebar", "Toggle Right Sidebar", "View › Sidebars", toggle_right)
+            .params(r#"{"value"?: bool}"#)
+            .pure(),
     ]
 }
 
@@ -52,4 +58,14 @@ fn command_palette(s: &mut Session, v: &Value) -> CmdResult {
         "count": commands.len(),
         "commands": commands,
     }))
+}
+
+fn toggle_left(s: &mut Session, v: &Value) -> CmdResult {
+    s.workspace.left_sidebar = p::bool(v, "value").unwrap_or(!s.workspace.left_sidebar);
+    Ok(json!({"workspace": s.workspace}))
+}
+
+fn toggle_right(s: &mut Session, v: &Value) -> CmdResult {
+    s.workspace.right_sidebar = p::bool(v, "value").unwrap_or(!s.workspace.right_sidebar);
+    Ok(json!({"workspace": s.workspace}))
 }

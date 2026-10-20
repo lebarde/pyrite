@@ -18,6 +18,13 @@ pub enum Ask {
     Open(String),
     /// Open a vault (the app asks for its folder).
     OpenVault,
+    /// A new note in this folder of the vault (`""`: the root).
+    NewNote(String),
+    /// A new folder inside this one.
+    NewFolder(String),
+    Rename(String),
+    /// Delete (after the app asks to confirm).
+    Delete(String),
 }
 
 /// The file explorer's state: the vault tree (reloaded when files change) and the folders
@@ -139,6 +146,14 @@ impl Explorer {
             .and_then(|r| r.file_name())
             .map_or("Vault".into(), |n| n.to_string_lossy().into_owned());
         heading(ui, look, &name);
+        ui.horizontal(|ui| {
+            if ui.small_button("New note").on_hover_text("New Note (Mod+N)").clicked() {
+                ask = Some(Ask::NewNote(String::new()));
+            }
+            if ui.small_button("New folder").clicked() {
+                ask = Some(Ask::NewFolder(String::new()));
+            }
+        });
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             if let VaultItem::Folder { children, .. } = &tree {
                 for child in children {
@@ -163,7 +178,22 @@ impl Explorer {
             VaultItem::Folder { path, name, children } => {
                 let key = path.as_str().to_string();
                 let open = !self.collapsed.contains(&key);
-                if row(ui, look, &["folder"], indent, name, "", Some(open)).clicked() {
+                let resp = row(ui, look, &["folder"], indent, name, "", Some(open));
+                resp.context_menu(|ui| {
+                    if ui.button("New note").clicked() {
+                        *ask = Some(Ask::NewNote(key.clone()));
+                        ui.close();
+                    }
+                    if ui.button("New folder").clicked() {
+                        *ask = Some(Ask::NewFolder(key.clone()));
+                        ui.close();
+                    }
+                    if ui.button("Rename…").clicked() {
+                        *ask = Some(Ask::Rename(key.clone()));
+                        ui.close();
+                    }
+                });
+                if resp.clicked() {
                     if open {
                         self.collapsed.insert(key);
                     } else {
@@ -180,8 +210,20 @@ impl Explorer {
                 let active = current == Some(path.as_str());
                 let classes: &[&str] = if active { &["note", "is-active"] } else { &["note"] };
                 let label = name.strip_suffix(".md").unwrap_or(name);
-                if row(ui, look, classes, indent + 14.0, label, "", None).clicked() {
-                    *ask = Some(Ask::Open(path.as_str().to_string()));
+                let resp = row(ui, look, classes, indent + 14.0, label, "", None);
+                let p = path.as_str().to_string();
+                resp.context_menu(|ui| {
+                    if ui.button("Rename…").clicked() {
+                        *ask = Some(Ask::Rename(p.clone()));
+                        ui.close();
+                    }
+                    if ui.button("Delete").clicked() {
+                        *ask = Some(Ask::Delete(p.clone()));
+                        ui.close();
+                    }
+                });
+                if resp.clicked() {
+                    *ask = Some(Ask::Open(p));
                 }
             }
         }

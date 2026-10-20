@@ -7,8 +7,8 @@ Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked w
 
 ## Current focus
 
-1. Alpha gate: a folder picker for opening a vault; create, rename, move and delete notes from the file explorer.
-2. Then: images and embeds in the editor, tabs and splits, extension API (dynamic commands).
+1. Alpha gate: every row passes; check it by hand on the desktop app, then call it alpha (the owner's decision).
+2. Then: images and embeds in the editor, renaming updates links, tabs and splits, extension API (dynamic commands).
 
 ## Alpha gate (core workflows)
 
@@ -17,9 +17,9 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 
 | Core workflow | Works end to end? | Evidence | Hours to pass |
 |---|---|---|---|
-| Open/create a local vault directory | partial | `pyrite --vault DIR`, `vault.open` (palette asks for the folder); no folder picker yet | ~4 |
+| Open/create a local vault directory | yes | folder picker (`vault.browse`), `pyrite --vault DIR`; `the_vault_picker_opens_a_folder` | — |
 | Browse files and folders in file explorer | yes | `the_explorer_opens_notes_and_the_backlinks_follow` | — |
-| Create, rename, move and delete notes | partial | `file.new`, `file.save` | ~10 |
+| Create, rename, move and delete notes | yes (move: by command) | explorer menu, New Note creates `Untitled.md`, delete to `.trash/`; `notes_are_created_and_deleted_from_the_explorer` | — |
 | Edit note with undo/redo and atomic save | yes | rendered editor, autosave (`notes_are_saved_after_a_pause_in_typing`), byte-exact save | — |
 | Insert, resolve and follow `[[wikilinks]]` | yes | `follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault`, `clicking_a_rendered_link_follows_it` | — |
 | Quick Switcher (`Ctrl+O`) to jump between notes | yes | `the_quick_switcher_opens_a_note` | — |
@@ -43,5 +43,6 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G5.2: vault picker and note management pass the alpha gate rows |
 | 2026-10-20 | minor | G5.1: alpha gate re-measured (explorer, wikilinks, switcher, palette, backlinks, editing pass) |
 | 2026-10-17 | major | First version |

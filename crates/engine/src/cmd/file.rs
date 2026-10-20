@@ -11,9 +11,9 @@ use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, p};
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("file.new", "New", "File", new)
+        CommandSpec::new("file.new", "New Note", "File", new)
             .key("Mod+N")
-            .params(r#"{"discard"?: bool (drop an unsaved new note)}"#)
+            .params(r#"{"folder"?: string (in the vault), "name"?: string (default "Untitled"), "discard"?: bool (drop an unsaved new note)} (with a vault: a new file, opened)"#)
             .loads(),
         CommandSpec::new("file.open", "Open", "File", open)
             .key("Mod+Shift+O")
@@ -35,7 +35,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"to": string, "from"?: string}"#)
             .example(r#"{"from": "old.md", "to": "renamed.md"}"#),
         CommandSpec::new("file.delete", "Delete File", "File › Operations", delete)
-            .params(r#"{"path"?: string}"#)
+            .params(r#"{"path"?: string, "permanent"?: bool (outside a vault: required)} (a vault's file goes to its .trash folder)"#)
             .example(r#"{"path": "old.md"}"#),
         CommandSpec::new("file.revealInNavigation", "Reveal in Navigation", "File › Operations", reveal_in_navigation)
             .params(r#"{"path"?: string}"#)
@@ -51,6 +51,10 @@ pub fn specs() -> Vec<CommandSpec> {
         .example(r#"{"path": "example.md"}"#)
         .pure(),
         CommandSpec::new("vault.tree", "Vault Files", "File › Vault", vault_tree).pure(),
+        CommandSpec::new("vault.browse", "Browse Folders", "File › Vault", vault_browse)
+            .params(r#"{"path"?: string (default: the vault, else the home folder)}"#)
+            .example(r#"{}"#)
+            .pure(),
         CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open)
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "my-vault"}"#),
@@ -74,7 +78,29 @@ fn resolve_path(s: &Session, p: &str) -> PathBuf {
     }
 }
 
+/// A new note. With a vault open, like Obsidian: a file `Untitled.md` (or `Untitled 1.md`…)
+/// in the vault or `folder`, created and opened. Without one: an empty document in memory.
 fn new(s: &mut Session, v: &Value) -> CmdResult {
+    if let Some(root) = s.vault_root.clone() {
+        let folder = p::str(v, "folder").unwrap_or("").trim_matches('/');
+        let dir =
+            if folder.is_empty() { root.clone() } else { root.join(pyrite_model::VaultPath::new(folder)?.as_str()) };
+        let name = crate::appearance::file_name(p::str(v, "name").unwrap_or("Untitled"));
+        let name = name.strip_suffix(".md").unwrap_or(&name).to_string();
+        let path = io::free_name(&dir, &name, "md");
+        // Check first that the current note can be left, then create.
+        if s.dirty && s.path.is_none() && p::bool(v, "discard") != Some(true) {
+            return Err(CmdError::Params(
+                "the current note has unsaved changes and no file: save it first, or pass \"discard\": true".into(),
+            ));
+        }
+        io::create_file(&s.access, &path)?;
+        let opened = open(s, &json!({"path": path, "discard": p::bool(v, "discard")}))?;
+        crate::vault::saved(s, &path);
+        return Ok(
+            json!({"created": crate::vault::note_path(s, &path).map(|n| n.as_str().to_string()), "opened": opened}),
+        );
+    }
     if s.dirty && s.path.is_none() && p::bool(v, "discard") != Some(true) {
         return Err(CmdError::Params(
             "the current note has unsaved changes and no file: save it first, or pass \"discard\": true".into(),
@@ -164,15 +190,35 @@ fn delete(s: &mut Session, v: &Value) -> CmdResult {
         None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?,
     };
 
-    crate::vault::removed(s, &target);
-    io::delete_file(&s.access, &target)?;
+    s.access.check_write(&target)?;
+    // In a vault, a deleted file goes to `<vault>/.trash/` (recoverable, like Obsidian's
+    // option); elsewhere it is removed only when asked for explicitly.
+    let in_vault = s.vault_root.as_ref().and_then(|root| io::vault_relative(root, &target).map(|_| root.clone()));
+    let trashed = match in_vault {
+        Some(root) => {
+            let name = target.file_name().and_then(|n| n.to_str()).unwrap_or("deleted");
+            let (stem, ext) = name.rsplit_once('.').unwrap_or((name, ""));
+            let trash = root.join(".trash");
+            io::ensure_folder(&s.access, &trash)?;
+            let to = io::free_name(&trash, stem, ext);
+            crate::vault::removed(s, &target);
+            Some(io::rename_file(&s.access, &target, &to)?)
+        }
+        None if p::bool(v, "permanent") == Some(true) => {
+            io::delete_file(&s.access, &target)?;
+            None
+        }
+        None => {
+            return Err(CmdError::Params("outside a vault a file is deleted for good: pass \"permanent\": true".into()));
+        }
+    };
     if s.path.as_ref() == Some(&target) {
         s.path = None;
         s.doc = Document::new();
         s.sel = Selection::default();
         s.dirty = false;
     }
-    Ok(json!({"deleted": target}))
+    Ok(json!({"deleted": target, "trash": trashed}))
 }
 
 fn reveal_in_navigation(s: &mut Session, v: &Value) -> CmdResult {
@@ -204,6 +250,23 @@ fn vault_open(s: &mut Session, v: &Value) -> CmdResult {
     // The vault's appearance (`.pyrite/appearance.json`, themes, snippets) applies.
     let appearance = s.appearance.load(&s.access, &resolved);
     Ok(json!({"vault": resolved, "tree": tree, "index": index, "appearance": appearance}))
+}
+
+/// The folders in a folder, for a vault picker (programmatic calls never open a dialog: the
+/// window shows these and runs `vault.open` with the choice).
+fn vault_browse(s: &mut Session, v: &Value) -> CmdResult {
+    let dir = match p::str(v, "path") {
+        Some(p) => PathBuf::from(p),
+        None => s.vault_root.clone().or_else(io::home).ok_or_else(|| CmdError::Params("give `path`".into()))?,
+    };
+    let folders = io::list_folders(&s.access, &dir)?;
+    let canon = s.access.check_read(&dir)?;
+    Ok(json!({
+        "path": canon,
+        "parent": canon.parent(),
+        "isVault": io::is_vault(&canon),
+        "folders": folders.iter().map(|(n, p)| json!({"name": n, "path": p, "isVault": io::is_vault(p)})).collect::<Vec<_>>(),
+    }))
 }
 
 /// The vault's folders and notes, for a file explorer.

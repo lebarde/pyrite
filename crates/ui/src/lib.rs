@@ -71,6 +71,10 @@ pub struct App {
     palette: Option<Palette>,
     explorer: Explorer,
     backlinks: Backlinks,
+    /// A note waiting for the user to confirm its deletion.
+    confirm_delete: Option<String>,
+    /// The vault picker: the last `vault.browse` answer, or its error.
+    picker: Option<Result<Value, String>>,
     /// When the document was last changed from the window (for autosave), in egui time.
     last_edit: Option<f64>,
     now: f64,
@@ -96,6 +100,8 @@ impl App {
             palette: None,
             explorer: Explorer::default(),
             backlinks: Backlinks::default(),
+            confirm_delete: None,
+            picker: None,
             last_edit: None,
             now: 0.0,
             fonts_installed: false,
@@ -159,9 +165,109 @@ impl App {
     fn panel_ask(&mut self, ask: Ask) {
         match ask {
             Ask::Open(path) => self.run("file.open", json!({"path": path})),
-            Ask::OpenVault => self.ask_params("vault.open", r#"{"path": ""}"#),
+            Ask::OpenVault => self.browse(None),
+            Ask::NewNote(folder) => self.run("file.new", json!({"folder": folder})),
+            Ask::NewFolder(parent) => {
+                let path = if parent.is_empty() { "New folder".to_string() } else { format!("{parent}/New folder") };
+                self.ask_params("vault.newFolder", &json!({"path": path}).to_string());
+            }
+            Ask::Rename(path) => self.ask_params("file.rename", &json!({"from": path, "to": path}).to_string()),
+            Ask::Delete(path) => self.confirm_delete = Some(path),
         }
         self.editor.reveal = true;
+    }
+
+    /// Show the vault picker at `path` (default: the vault, else the home folder).
+    fn browse(&mut self, path: Option<String>) {
+        let params = path.map_or_else(|| json!({}), |p| json!({"path": p}));
+        self.picker = Some(self.session.run("vault.browse", &params).map_err(|e| e.to_string()));
+    }
+
+    /// Confirm before a note goes to the vault's trash.
+    fn confirm_delete(&mut self, ctx: &egui::Context) {
+        let Some(path) = self.confirm_delete.clone() else { return };
+        let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        egui::Window::new("Delete note")
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::CENTER_TOP, [0.0, 80.0])
+            .show(ctx, |ui| {
+                ui.label(format!("Delete “{path}”?"));
+                ui.label("It goes to the vault's .trash folder, where it can be recovered.");
+                ui.horizontal(|ui| {
+                    if ui.button("Delete").clicked() {
+                        let _ = self.session.run("file.delete", &json!({"path": path}));
+                        done = true;
+                    }
+                    if ui.button("Cancel").clicked() {
+                        done = true;
+                    }
+                });
+            });
+        if done {
+            self.confirm_delete = None;
+        }
+    }
+
+    /// Choose a folder and open it as the vault.
+    fn picker(&mut self, ctx: &egui::Context) {
+        let Some(state) = self.picker.clone() else { return };
+        let mut close = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        let mut go: Option<String> = None;
+        let mut open: Option<String> = None;
+        egui::Window::new("Open a vault")
+            .collapsible(false)
+            .resizable(false)
+            .default_width(520.0)
+            .anchor(Align2::CENTER_TOP, [0.0, 60.0])
+            .show(ctx, |ui| match &state {
+                Err(e) => {
+                    ui.colored_label(ui.visuals().error_fg_color, e);
+                    if ui.button("Home folder").clicked() {
+                        go = Some(String::new());
+                    }
+                }
+                Ok(v) => {
+                    let here = v["path"].as_str().unwrap_or("").to_string();
+                    ui.label(egui::RichText::new(&here).monospace());
+                    ui.horizontal(|ui| {
+                        if let Some(parent) = v["parent"].as_str()
+                            && ui.button("Up").clicked()
+                        {
+                            go = Some(parent.to_string());
+                        }
+                        if ui.button("Open this folder").clicked() {
+                            open = Some(here.clone());
+                        }
+                    });
+                    egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+                        for f in v["folders"].as_array().into_iter().flatten() {
+                            let name = f["name"].as_str().unwrap_or("");
+                            let label = if f["isVault"].as_bool() == Some(true) {
+                                format!("{name}   (vault)")
+                            } else {
+                                name.to_string()
+                            };
+                            if ui.button(label).clicked()
+                                && let Some(p) = f["path"].as_str()
+                            {
+                                go = Some(p.to_string());
+                            }
+                        }
+                    });
+                }
+            });
+        if let Some(p) = go {
+            self.browse(if p.is_empty() { None } else { Some(p) });
+            return;
+        }
+        if let Some(p) = open {
+            let _ = self.session.run("vault.open", &json!({"path": p}));
+            close = true;
+        }
+        if close {
+            self.picker = None;
+        }
     }
 
     /// Once per frame before `ui`: answer control requests on the UI thread.
@@ -189,7 +295,7 @@ impl App {
         self.autosave(&ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(&ctx);
-        if self.palette.is_none() {
+        if self.palette.is_none() && self.confirm_delete.is_none() && self.picker.is_none() {
             self.keyboard(&ctx);
         }
 
@@ -224,21 +330,28 @@ impl App {
         });
         let sidebar = self.look.style(&[Node::new("sidebar")]);
         let side_frame = frame(&sidebar);
-        let ask = egui::Panel::left("files")
-            .resizable(true)
-            .default_size(230.0)
-            .min_size(140.0)
-            .frame(side_frame)
-            .show(ui, |ui| self.explorer.show(ui, &mut self.look, &mut self.session))
-            .inner;
+        let layout = self.session.workspace;
+        let mut ask = None;
+        if layout.left_sidebar {
+            ask = egui::Panel::left("files")
+                .resizable(true)
+                .default_size(230.0)
+                .min_size(140.0)
+                .frame(side_frame)
+                .show(ui, |ui| self.explorer.show(ui, &mut self.look, &mut self.session))
+                .inner;
+        }
         let current = self.explorer.current().map(str::to_string);
-        let ask = ask.or(egui::Panel::right("backlinks")
-            .resizable(true)
-            .default_size(220.0)
-            .min_size(140.0)
-            .frame(side_frame)
-            .show(ui, |ui| self.backlinks.show(ui, &mut self.look, &mut self.session, current.as_deref()))
-            .inner);
+        if layout.right_sidebar {
+            let right = egui::Panel::right("backlinks")
+                .resizable(true)
+                .default_size(220.0)
+                .min_size(140.0)
+                .frame(side_frame)
+                .show(ui, |ui| self.backlinks.show(ui, &mut self.look, &mut self.session, current.as_deref()))
+                .inner;
+            ask = ask.or(right);
+        }
         if let Some(ask) = ask {
             self.panel_ask(ask);
         }
@@ -248,6 +361,8 @@ impl App {
             }
         });
         self.palette(&ctx);
+        self.confirm_delete(&ctx);
+        self.picker(&ctx);
     }
 
     /// Run what the mouse asked for in the editor.
@@ -320,15 +435,22 @@ impl App {
                 egui::Event::Text(text) | egui::Event::Ime(egui::ImeEvent::Commit(text)) if !text.is_empty() => {
                     self.typed("text.insert", json!({"text": text}));
                 }
-                egui::Event::Paste(text) => self.typed("text.insert", json!({"text": text})),
+                // The clipboard commands, with the system clipboard on both ends.
+                egui::Event::Paste(text) => self.typed("edit.paste", json!({"text": text})),
                 egui::Event::Copy | egui::Event::Cut => {
-                    let text = self.session.selected_text();
-                    if !text.is_empty() {
-                        ctx.copy_text(text);
-                        if matches!(e, egui::Event::Cut) {
-                            self.typed("text.delete", json!({}));
-                        }
+                    let id = if matches!(e, egui::Event::Cut) { "edit.cut" } else { "edit.copy" };
+                    if self.session.selected_text().is_empty() {
+                        continue;
                     }
+                    if id == "edit.cut" && self.session.appearance.mode == Mode::Reading {
+                        continue;
+                    }
+                    if let Ok(r) = self.session.run(id, &json!({}))
+                        && let Some(text) = r.get("text").and_then(Value::as_str)
+                    {
+                        ctx.copy_text(text.to_string());
+                    }
+                    self.last_edit = Some(self.now);
                 }
                 egui::Event::Key { key, pressed: true, modifiers, .. } => self.key(ctx, key, modifiers),
                 _ => {}
@@ -363,6 +485,10 @@ impl App {
             return;
         }
         let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
+        // The clipboard keys arrive as Copy, Cut and Paste events too: handled there, once.
+        if matches!(name.as_str(), "Mod+C" | "Mod+X" | "Mod+V") {
+            return;
+        }
         if name == "Mod+Shift+P" {
             self.palette = Some(Palette::default());
             return;
@@ -871,6 +997,48 @@ mod tests {
         h.step();
         assert!(!h.state().session.dirty);
         assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "# A\nalpha!\n");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The explorer's New note button creates `Untitled.md` and opens it; Delete asks first and
+    /// sends the note to the vault's trash.
+    #[test]
+    fn notes_are_created_and_deleted_from_the_explorer() {
+        let (dir, s) = vault("manage");
+        let mut h = harness(s);
+        h.run();
+        h.get_by_label("New note").click();
+        h.run();
+        assert!(dir.join("Untitled.md").exists());
+        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("Untitled.md")));
+        h.state_mut().panel_ask(Ask::Delete("A.md".into()));
+        h.run();
+        assert!(dir.join("A.md").exists(), "deleted before confirming");
+        h.get_by_label("Delete").click();
+        h.run();
+        assert!(!dir.join("A.md").exists() && dir.join(".trash/A.md").exists());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Without a vault, "Open a vault…" shows the folder picker; a folder opens as the vault.
+    #[test]
+    fn the_vault_picker_opens_a_folder() {
+        let (dir, _) = vault("picker");
+        let mut h = harness(Session::new(sample_document()));
+        h.run();
+        h.get_by_label("Open a vault…").click();
+        h.run();
+        assert!(h.state().picker.is_some());
+        let parent = dir.parent().unwrap().to_str().unwrap().to_string();
+        h.state_mut().browse(Some(parent));
+        h.run();
+        let name = dir.file_name().unwrap().to_str().unwrap().to_string();
+        h.get_by_label(&name).click();
+        h.run();
+        h.get_by_label("Open this folder").click();
+        h.run();
+        assert!(h.state().picker.is_none());
+        assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.canonicalize().unwrap().as_path()));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

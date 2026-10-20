@@ -33,7 +33,7 @@ pub use pyrite_formats as formats;
 pub use pyrite_model as model;
 pub use pyrite_render as render;
 pub use pyrite_style as style;
-pub use session::{Selection, Session, UNDO_MAX};
+pub use session::{Selection, Session, UNDO_MAX, Workspace};
 
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]
 pub enum CmdError {

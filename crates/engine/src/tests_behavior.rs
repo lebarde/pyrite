@@ -517,3 +517,94 @@ fn appearance_changes_apply_even_when_they_cannot_be_saved() {
     assert_eq!(r["settings"]["saved"], json!(false));
     assert_eq!(s.run("appearance.state", &json!({})).unwrap()["scheme"], json!("dark"));
 }
+
+fn temp_vault(name: &str) -> (std::path::PathBuf, Session) {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("notes")).unwrap();
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    (dir, s)
+}
+
+/// With a vault, New Note creates `Untitled.md` (then `Untitled 1.md`) and opens it.
+#[test]
+fn new_note_creates_an_untitled_file_in_the_vault() {
+    let (dir, mut s) = temp_vault("newnote");
+    let r = s.run("file.new", &json!({})).unwrap();
+    assert_eq!(r["created"], json!("Untitled.md"));
+    s.run("text.insert", &json!({"text": "first"})).unwrap();
+    let r = s.run("file.new", &json!({"folder": "notes"})).unwrap();
+    assert_eq!(r["created"], json!("notes/Untitled.md"));
+    // The first note was saved when the second was created (as typed: no final newline added).
+    assert_eq!(std::fs::read_to_string(dir.join("Untitled.md")).unwrap(), "first");
+    s.run("file.new", &json!({"folder": "notes"})).unwrap();
+    assert!(dir.join("notes/Untitled 1.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Deleting a vault note moves it to `.trash/` (recoverable), outside the index.
+#[test]
+fn deleting_a_note_moves_it_to_the_vault_trash() {
+    let (dir, mut s) = temp_vault("trash");
+    std::fs::write(dir.join("Gone.md"), "bye").unwrap();
+    std::fs::write(dir.join("Keeper.md"), "[[Gone]]").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(s.run("link.showBacklinks", &json!({"path": "Gone.md"})).unwrap()["backlinks"], json!(["Keeper.md"]));
+    s.run("file.delete", &json!({"path": "Gone.md"})).unwrap();
+    assert!(!dir.join("Gone.md").exists());
+    assert_eq!(std::fs::read_to_string(dir.join(".trash/Gone.md")).unwrap(), "bye");
+    std::fs::write(dir.join("Gone.md"), "again").unwrap();
+    s.run("file.delete", &json!({"path": "Gone.md"})).unwrap();
+    assert!(dir.join(".trash/Gone 1.md").exists());
+    // Outside a vault, deleting for good must be asked for.
+    let mut t = session("x");
+    t.access = crate::FileAccess::Unrestricted;
+    let f = dir.join("outside.txt");
+    std::fs::write(&f, "x").unwrap();
+    assert!(t.run("file.delete", &json!({"path": f.to_str().unwrap()})).is_err());
+    assert!(f.exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn copy_cut_and_paste_use_the_session_clipboard() {
+    let mut s = session("one two");
+    s.run("select.text", &json!({"text": "two"})).unwrap();
+    assert_eq!(s.run("edit.copy", &json!({})).unwrap()["text"], json!("two"));
+    s.run("caret.lineStart", &json!({})).unwrap();
+    s.run("edit.paste", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "twoone two");
+    s.run("select.text", &json!({"text": "one "})).unwrap();
+    s.run("edit.cut", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "twotwo");
+    assert_eq!(s.clipboard, "one ");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "twoone two");
+}
+
+#[test]
+fn the_daily_note_is_created_once_then_opened() {
+    let (dir, mut s) = temp_vault("daily");
+    let r = s.run("tools.openDailyNote", &json!({"date": "2026-10-20"})).unwrap();
+    assert_eq!(r["created"], json!(true));
+    assert!(s.path.as_ref().is_some_and(|p| p.ends_with("2026-10-20.md")));
+    let r = s.run("tools.openDailyNote", &json!({"date": "2026-10-20"})).unwrap();
+    assert_eq!(r["created"], json!(false));
+    assert!(s.run("tools.openDailyNote", &json!({"date": "20-10-2026"})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn browse_lists_folders_and_sidebars_toggle() {
+    let (dir, mut s) = temp_vault("browse");
+    std::fs::create_dir_all(dir.join(".hidden")).unwrap();
+    let r = s.run("vault.browse", &json!({})).unwrap();
+    let names: Vec<String> =
+        r["folders"].as_array().unwrap().iter().map(|f| f["name"].as_str().unwrap().to_string()).collect();
+    assert_eq!(names, vec!["notes"]);
+    s.run("workspace.toggleLeftSidebar", &json!({})).unwrap();
+    assert!(!s.workspace.left_sidebar && s.workspace.right_sidebar);
+    let _ = std::fs::remove_dir_all(&dir);
+}

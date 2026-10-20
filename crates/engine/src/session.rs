@@ -37,6 +37,20 @@ impl Selection {
     }
 }
 
+/// The window's layout, as commands see it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Workspace {
+    pub left_sidebar: bool,
+    pub right_sidebar: bool,
+}
+
+impl Default for Workspace {
+    fn default() -> Self {
+        Workspace { left_sidebar: true, right_sidebar: true }
+    }
+}
+
 /// One undo step: the state *before* a command. Shared, so cloning the stacks is cheap.
 #[derive(Debug)]
 pub(crate) struct Snapshot {
@@ -73,6 +87,11 @@ pub struct Session {
     pub access: FileAccess,
     /// Light or dark, editing view, theme and snippets (`appearance.*` commands).
     pub appearance: Appearance,
+    /// What `edit.copy` and `edit.cut` keep for `edit.paste` (the window also uses the system
+    /// clipboard; agents and the CLI have this one).
+    pub clipboard: String,
+    /// Which side panels show (`workspace.toggleLeftSidebar`, `workspace.toggleRightSidebar`).
+    pub workspace: Workspace,
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
@@ -112,6 +131,8 @@ impl Session {
             access: FileAccess::Unrestricted,
             appearance: Appearance::default(),
             files_version: 0,
+            clipboard: String::new(),
+            workspace: Workspace::default(),
             history: Vec::new(),
             redo: Vec::new(),
             typing_open: false,

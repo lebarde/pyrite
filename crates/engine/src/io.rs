@@ -155,6 +155,67 @@ pub fn write_text(access: &FileAccess, p: &Path, text: &str) -> Result<PathBuf, 
     Ok(path)
 }
 
+/// Whether `p` exists and may be read.
+pub fn exists(access: &FileAccess, p: &Path) -> bool {
+    access.check_read(p).is_ok_and(|c| c.exists())
+}
+
+/// `dir/stem.ext`, or `dir/stem 1.ext`, `dir/stem 2.ext`… the first that doesn't exist.
+pub fn free_name(dir: &Path, stem: &str, ext: &str) -> PathBuf {
+    let dotted = if ext.is_empty() { String::new() } else { format!(".{ext}") };
+    let first = dir.join(format!("{stem}{dotted}"));
+    if !first.exists() {
+        return first;
+    }
+    (1..10_000u32).map(|n| dir.join(format!("{stem} {n}{dotted}"))).find(|p| !p.exists()).unwrap_or(first)
+}
+
+/// Create an empty file; never overwrites one.
+pub fn create_file(access: &FileAccess, p: &Path) -> Result<PathBuf, CmdError> {
+    if p.exists() {
+        return Err(CmdError::Failed(format!("{} already exists", p.display())));
+    }
+    write_text(access, p, "")
+}
+
+/// The folders in `dir` (hidden ones skipped), sorted by name: `(name, path)`.
+pub fn list_folders(access: &FileAccess, dir: &Path) -> Result<Vec<(String, PathBuf)>, CmdError> {
+    let dir = access.check_read(dir)?;
+    let entries = fs::read_dir(&dir).map_err(|e| CmdError::Failed(format!("{}: {e}", dir.display())))?;
+    let mut out: Vec<(String, PathBuf)> = entries
+        .filter_map(Result::ok)
+        .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
+        .map(|e| (e.file_name().to_string_lossy().into_owned(), e.path()))
+        .filter(|(n, _)| !n.starts_with('.'))
+        .take(10_000)
+        .collect();
+    out.sort_by_key(|(n, _)| n.to_lowercase());
+    Ok(out)
+}
+
+/// Whether a folder looks like a vault (it has Pyrite's or Obsidian's settings folder).
+pub fn is_vault(dir: &Path) -> bool {
+    dir.join(".pyrite").is_dir() || dir.join(".obsidian").is_dir()
+}
+
+/// Create a folder (and its parents) if it doesn't exist yet.
+pub fn ensure_folder(access: &FileAccess, dir: &Path) -> Result<(), CmdError> {
+    if dir.is_dir() {
+        return Ok(());
+    }
+    let mut chain: Vec<&Path> = dir.ancestors().take_while(|a| !a.exists()).collect();
+    chain.reverse();
+    for d in chain {
+        create_folder(access, d)?;
+    }
+    Ok(())
+}
+
+/// The user's home folder (where a folder picker starts).
+pub fn home() -> Option<PathBuf> {
+    std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(PathBuf::from)
+}
+
 /// Delete a file safely, checking permissions first.
 pub fn delete_file(access: &FileAccess, p: &Path) -> Result<(), CmdError> {
     let path = access.check_write(p)?;

@@ -1,14 +1,14 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-17 · **Last updated:** 2026-10-17 · **Change:** major (first version) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G5.1: alpha gate re-measured) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
 
 ## Current focus
 
-1. Phase 1 closure: skeleton validation, complete Obsidian catalog, initial progression docs.
-2. Phase 2 (Noyau / Core): Vault model, local Markdown file store, Wikilink index, atomic note save & reopen.
+1. Alpha gate: a folder picker for opening a vault; create, rename, move and delete notes from the file explorer.
+2. Then: images and embeds in the editor, tabs and splits, extension API (dynamic commands).
 
 ## Alpha gate (core workflows)
 
@@ -17,14 +17,14 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 
 | Core workflow | Works end to end? | Evidence | Hours to pass |
 |---|---|---|---|
-| Open/create a local vault directory | no | CLI only | ~10 |
-| Browse files and folders in file explorer | no | not started | ~15 |
+| Open/create a local vault directory | partial | `pyrite --vault DIR`, `vault.open` (palette asks for the folder); no folder picker yet | ~4 |
+| Browse files and folders in file explorer | yes | `the_explorer_opens_notes_and_the_backlinks_follow` | — |
 | Create, rename, move and delete notes | partial | `file.new`, `file.save` | ~10 |
-| Edit note with undo/redo and atomic save | partial | `crates/engine/src/tests.rs` | ~10 |
-| Insert, resolve and follow `[[wikilinks]]` | no | not started | ~20 |
-| Quick Switcher (`Ctrl+O`) to jump between notes | no | not started | ~15 |
-| Command Palette (`Ctrl+P`) to run commands | partial | CLI/engine only | ~10 |
-| Backlinks panel showing incoming links | no | not started | ~15 |
+| Edit note with undo/redo and atomic save | yes | rendered editor, autosave (`notes_are_saved_after_a_pause_in_typing`), byte-exact save | — |
+| Insert, resolve and follow `[[wikilinks]]` | yes | `follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault`, `clicking_a_rendered_link_follows_it` | — |
+| Quick Switcher (`Ctrl+O`) to jump between notes | yes | `the_quick_switcher_opens_a_note` | — |
+| Command Palette (`Ctrl+P`) to run commands | yes (`Mod+Shift+P`) | `the_palette_moves_with_arrows_and_runs_with_enter` | — |
+| Backlinks panel showing incoming links | yes | vault index, `the_explorer_opens_notes_and_the_backlinks_follow` | — |
 
 ## Milestones
 
@@ -43,4 +43,5 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G5.1: alpha gate re-measured (explorer, wikilinks, switcher, palette, backlinks, editing pass) |
 | 2026-10-17 | major | First version |

@@ -20,6 +20,7 @@ app (:root, .theme-light | .theme-dark)
       strong, em, del, mark, code, a (.wikilink .external .embed)
       span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
     selection, caret
+  sidebar > h2, item (.folder .note .action .is-active :hover) > span.hint
   statusbar
   palette > input, item (.is-selected :hover :disabled) > kbd, span.location
 ```

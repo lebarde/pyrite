@@ -73,6 +73,9 @@ pub struct Session {
     pub access: FileAccess,
     /// Light or dark, editing view, theme and snippets (`appearance.*` commands).
     pub appearance: Appearance,
+    /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
+    /// vault's tree when it changes.
+    pub files_version: u64,
     pub(crate) history: Vec<Arc<Snapshot>>,
     pub(crate) redo: Vec<Arc<Snapshot>>,
     pub(crate) typing_open: bool,
@@ -108,6 +111,7 @@ impl Session {
             author: "Pyrite User".into(),
             access: FileAccess::Unrestricted,
             appearance: Appearance::default(),
+            files_version: 0,
             history: Vec::new(),
             redo: Vec::new(),
             typing_open: false,
@@ -176,6 +180,9 @@ impl Session {
             let msg: String = msg.chars().take(200).collect();
             Err(CmdError::Failed(format!("{id}: internal error ({msg}); nothing was changed")))
         });
+        if result.is_ok() && (id.starts_with("file.") || id.starts_with("vault.")) {
+            self.files_version = self.files_version.wrapping_add(1);
+        }
         match &result {
             Ok(_) => {
                 if spec.mutates {

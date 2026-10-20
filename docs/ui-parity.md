@@ -1,13 +1,16 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.5: tables) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G5.1: vault shell) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
 
 | Element | Obsidian 1.8.10 | Pyrite | State |
 |---|---|---|---|
-| Main window layout | ribbon, sidebars, tabs, editor, status bar | toolbar, editor, status bar | 🟡 |
+| Main window layout | ribbon, sidebars, tabs, editor, status bar | toolbar, file explorer (left), editor, backlinks (right), status bar; no tabs yet | 🟡 |
+| File explorer | folders, notes, context menus | folders (collapsible, chevrons drawn in code) and notes, the open note highlighted, click opens; no context menu, drag or create yet | 🟡 |
+| Quick Switcher (`Mod+O`) | fuzzy note search | substring search over names and paths, arrows, Enter opens | 🟡 |
+| Backlinks | linked and unlinked mentions | linked mentions from the vault index, click opens | 🟡 |
 | Shortcuts | | `CommandSpec::shortcut` | 🟡 |
 | Command palette | fuzzy search, arrows, Enter | substring search; arrows, Page Up/Down scroll to the selection; Enter runs; required parameters asked for (JSON, prefilled with the example) | 🟡 |
 | Editor: Live Preview | syntax hidden except on the caret's line | same, from `crates/render` runs (headings, emphasis, links and aliases, embeds, lists, to-dos drawn in code, quotes, code fences, comments, math as code) | 🟡 |
@@ -21,6 +24,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G5.1: file explorer, Quick Switcher, backlinks panel, autosave |
 | 2026-10-20 | minor | G4.5: tables |
 | 2026-10-20 | minor | G4.4: checkbox and link clicks, layout cache |
 | 2026-10-20 | minor | G4.3: rendered editor (Live Preview, Source, Reading), themed chrome and palette |

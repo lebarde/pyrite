@@ -1,0 +1,236 @@
+//! The panels around the editor: the file explorer (left) and the backlinks (right). Thin:
+//! they read the session (`vault.tree`, `link.showBacklinks`) and ask for commands
+//! (`file.open`); every colour and spacing comes from the theme's `sidebar` nodes.
+
+use std::collections::BTreeSet;
+
+use egui::{Align2, Sense, vec2};
+use pyrite_engine::Session;
+use pyrite_engine::model::VaultItem;
+use pyrite_engine::style::{Node, State};
+use serde_json::json;
+
+use crate::look::{Look, color};
+
+/// What a panel asks the app to do.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Ask {
+    Open(String),
+    /// Open a vault (the app asks for its folder).
+    OpenVault,
+}
+
+/// The file explorer's state: the vault tree (reloaded when files change) and the folders
+/// the user collapsed.
+#[derive(Default)]
+pub struct Explorer {
+    tree: Option<VaultItem>,
+    /// `Session::files_version` the tree was read at.
+    version: Option<u64>,
+    collapsed: BTreeSet<String>,
+    /// The open note's vault path, for the file it was computed from.
+    current: Option<(Option<std::path::PathBuf>, Option<String>)>,
+}
+
+const SIDEBAR: Node<'static> = Node::new("sidebar");
+
+/// One row of a panel: background by state, an indent, a label, an optional faint hint, and
+/// for a folder a chevron drawn in code (`Some(open)`).
+fn row(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    classes: &[&str],
+    indent: f32,
+    label: &str,
+    hint: &str,
+    chevron: Option<bool>,
+) -> egui::Response {
+    let w = ui.available_width();
+    let base = look.style(&[SIDEBAR, Node::with("item", classes)]);
+    let h = base.font_size * base.line_height + base.padding.top + base.padding.bottom;
+    let (rect, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
+    let state = if resp.hovered() { State::HOVER } else { 0 };
+    let style = look.style(&[SIDEBAR, Node::with("item", classes).state(state)]);
+    if style.background.a > 0 {
+        ui.painter().rect_filled(rect, style.border_radius, color(style.background));
+    }
+    let mut x = rect.left() + style.padding.left + indent;
+    if let Some(open) = chevron {
+        let c = egui::pos2(x + 4.0, rect.center().y);
+        let r = (style.font_size * 0.22).max(2.5);
+        let pts = if open {
+            vec![c + vec2(-r, -r * 0.5), c + vec2(r, -r * 0.5), c + vec2(0.0, r * 0.7)]
+        } else {
+            vec![c + vec2(-r * 0.5, -r), c + vec2(-r * 0.5, r), c + vec2(r * 0.7, 0.0)]
+        };
+        ui.painter().add(egui::Shape::convex_polygon(pts, color(style.color), egui::Stroke::NONE));
+        x += 14.0;
+    }
+    ui.painter().text(
+        egui::pos2(x, rect.center().y),
+        Align2::LEFT_CENTER,
+        label,
+        look.font(&style),
+        color(style.color),
+    );
+    if !hint.is_empty() {
+        let faint = look.style(&[SIDEBAR, Node::with("item", classes), Node::with("span", &["hint"])]);
+        ui.painter().text(
+            egui::pos2(rect.right() - style.padding.right, rect.center().y),
+            Align2::RIGHT_CENTER,
+            hint,
+            look.font(&faint),
+            color(faint.color),
+        );
+    }
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
+    resp
+}
+
+fn heading(ui: &mut egui::Ui, look: &mut Look, text: &str) {
+    let style = look.style(&[SIDEBAR, Node::new("h2")]);
+    ui.add_space(style.margin.top);
+    ui.label(egui::RichText::new(text).font(look.font(&style)).color(color(style.color)));
+    ui.add_space(style.margin.bottom);
+}
+
+impl Explorer {
+    /// Reload the tree when the vault's files changed.
+    fn sync(&mut self, s: &mut Session) {
+        if self.current.as_ref().is_none_or(|(p, _)| *p != s.path) {
+            let rel =
+                s.path.clone().and_then(|p| pyrite_engine::vault::note_path(s, &p)).map(|p| p.as_str().to_string());
+            self.current = Some((s.path.clone(), rel));
+        }
+        if self.version == Some(s.files_version) {
+            return;
+        }
+        self.version = Some(s.files_version);
+        // Without a vault there is no tree (and no error to report).
+        self.tree = if s.vault_root.is_none() {
+            None
+        } else {
+            s.run("vault.tree", &json!({}))
+                .ok()
+                .and_then(|v| v.get("tree").cloned())
+                .and_then(|t| serde_json::from_value(t).ok())
+        };
+    }
+
+    /// The open note's path in the vault (cached).
+    pub fn current(&self) -> Option<&str> {
+        self.current.as_ref().and_then(|(_, rel)| rel.as_deref())
+    }
+
+    pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
+        self.sync(s);
+        let mut ask = None;
+        let Some(tree) = self.tree.clone() else {
+            heading(ui, look, "Files");
+            if row(ui, look, &["action"], 0.0, "Open a vault…", "", None).clicked() {
+                ask = Some(Ask::OpenVault);
+            }
+            return ask;
+        };
+        let current = self.current().map(str::to_string);
+        let name = s
+            .vault_root
+            .as_ref()
+            .and_then(|r| r.file_name())
+            .map_or("Vault".into(), |n| n.to_string_lossy().into_owned());
+        heading(ui, look, &name);
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            if let VaultItem::Folder { children, .. } = &tree {
+                for child in children {
+                    self.item(ui, look, child, 0, current.as_deref(), &mut ask);
+                }
+            }
+        });
+        ask
+    }
+
+    fn item(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        item: &VaultItem,
+        depth: usize,
+        current: Option<&str>,
+        ask: &mut Option<Ask>,
+    ) {
+        let indent = 14.0 * depth.min(16) as f32;
+        match item {
+            VaultItem::Folder { path, name, children } => {
+                let key = path.as_str().to_string();
+                let open = !self.collapsed.contains(&key);
+                if row(ui, look, &["folder"], indent, name, "", Some(open)).clicked() {
+                    if open {
+                        self.collapsed.insert(key);
+                    } else {
+                        self.collapsed.remove(&key);
+                    }
+                }
+                if open {
+                    for c in children {
+                        self.item(ui, look, c, depth.saturating_add(1), current, ask);
+                    }
+                }
+            }
+            VaultItem::Note { path, name, .. } => {
+                let active = current == Some(path.as_str());
+                let classes: &[&str] = if active { &["note", "is-active"] } else { &["note"] };
+                let label = name.strip_suffix(".md").unwrap_or(name);
+                if row(ui, look, classes, indent + 14.0, label, "", None).clicked() {
+                    *ask = Some(Ask::Open(path.as_str().to_string()));
+                }
+            }
+        }
+    }
+}
+
+/// The open note's backlinks, read again when the note or the vault's files change.
+#[derive(Default)]
+pub struct Backlinks {
+    key: Option<(Option<String>, u64)>,
+    list: Vec<String>,
+}
+
+impl Backlinks {
+    pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session, current: Option<&str>) -> Option<Ask> {
+        heading(ui, look, "Backlinks");
+        let key = (current.map(str::to_string), s.files_version);
+        if self.key.as_ref() != Some(&key) {
+            self.list = match current {
+                Some(path) => s
+                    .run("link.showBacklinks", &json!({"path": path}))
+                    .ok()
+                    .and_then(|v| v.get("backlinks").and_then(|b| b.as_array()).cloned())
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|v| v.as_str().map(str::to_string))
+                    .collect(),
+                None => Vec::new(),
+            };
+            self.key = Some(key);
+        }
+        let faint = look.style(&[SIDEBAR, Node::with("span", &["hint"])]);
+        if current.is_none() {
+            ui.label(egui::RichText::new("Open a note of a vault").color(color(faint.color)).font(look.font(&faint)));
+            return None;
+        }
+        if self.list.is_empty() {
+            ui.label(egui::RichText::new("No backlinks").color(color(faint.color)).font(look.font(&faint)));
+        }
+        let mut ask = None;
+        for path in self.list.clone() {
+            let (folder, name) = match path.rsplit_once('/') {
+                Some((f, n)) => (f.to_string(), n.to_string()),
+                None => (String::new(), path.clone()),
+            };
+            if row(ui, look, &["note"], 0.0, name.strip_suffix(".md").unwrap_or(&name), &folder, None).clicked() {
+                ask = Some(Ask::Open(path));
+            }
+        }
+        ask
+    }
+}

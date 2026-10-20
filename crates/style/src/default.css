@@ -11,6 +11,7 @@
  *         strong, em, del, mark, code, a (.wikilink .external .embed)
  *         span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
  *       selection, caret
+ *     sidebar > h2, item (.folder .note .action .is-active :hover) > span.hint
  *     statusbar
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
  *
@@ -62,6 +63,15 @@ statusbar { color: var(--text-muted); padding: 3px 8px; }
 button { color: var(--text); border-radius: 4px; padding: 4px; }
 button:hover { background: var(--bg-hover); }
 button:disabled { color: var(--text-faint); }
+
+sidebar { background: var(--bg-chrome); padding: 8px; }
+sidebar h2 { font-size: 0.85em; font-weight: bold; color: var(--text-muted); margin: 4px 0 6px 0; }
+sidebar item { padding: 2px 6px; border-radius: 4px; }
+sidebar item:hover { background: var(--bg-hover); }
+sidebar item.is-active { background: var(--selection); }
+sidebar item.folder { color: var(--text-muted); }
+sidebar item.action { color: var(--accent); }
+sidebar span.hint { color: var(--text-faint); font-size: 0.85em; }
 
 palette { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
 palette input { background: var(--bg-chrome); border-radius: 4px; padding: 6px; }

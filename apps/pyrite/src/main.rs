@@ -21,6 +21,10 @@ impl eframe::App for Desktop {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.0.ui(ui);
     }
+    /// Closing the window never loses work: the open note is saved.
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        self.0.save_now();
+    }
 }
 
 fn main() -> ExitCode {
@@ -31,6 +35,16 @@ fn main() -> ExitCode {
     while let Some(a) = args.get(i) {
         match a.as_str() {
             "--sample" => session = Session::new(pyrite_engine::sample::sample_document()),
+            "--vault" => {
+                i += 1;
+                let Some(dir) = args.get(i) else {
+                    eprintln!("error: --vault needs a folder");
+                    return ExitCode::from(2);
+                };
+                if let Err(e) = session.run("vault.open", &json!({"path": dir})) {
+                    eprintln!("error: {e}");
+                }
+            }
             "--control" => {
                 i += 1;
                 match args.get(i).and_then(|p| p.parse::<u16>().ok()).filter(|p| *p > 0) {

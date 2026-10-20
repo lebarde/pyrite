@@ -14,6 +14,7 @@
 pub mod editor;
 pub mod icons;
 pub mod look;
+pub mod shell;
 
 use std::sync::mpsc::{Receiver, Sender};
 
@@ -26,6 +27,10 @@ use serde_json::{Value, json};
 use crate::editor::{Action, Editor};
 use crate::icons::Icon;
 use crate::look::{Look, color};
+use crate::shell::{Ask, Backlinks, Explorer};
+
+/// Seconds without typing before a note with a file is saved (Obsidian saves as you type).
+pub const AUTOSAVE_AFTER: f64 = 2.0;
 
 /// A control-channel request the window must answer on its own thread.
 pub struct ControlRequest {
@@ -46,6 +51,10 @@ const PALETTE_PAGE: usize = 8;
 /// The command palette's state while it is open.
 #[derive(Default)]
 struct Palette {
+    /// The Quick Switcher (notes) instead of the commands.
+    notes: bool,
+    /// The notes matching `query`, read once per query.
+    found: Option<(String, Vec<String>)>,
     query: String,
     selected: usize,
     /// Scroll the selected row into view at the next frame.
@@ -60,6 +69,11 @@ pub struct App {
     look: Look,
     editor: Editor,
     palette: Option<Palette>,
+    explorer: Explorer,
+    backlinks: Backlinks,
+    /// When the document was last changed from the window (for autosave), in egui time.
+    last_edit: Option<f64>,
+    now: f64,
     fonts_installed: bool,
     control: Option<(Receiver<ControlRequest>, Handler)>,
 }
@@ -75,7 +89,18 @@ fn needs_params(params: &str) -> bool {
 impl App {
     pub fn new(session: Session) -> Self {
         let look = Look::new(std::sync::Arc::clone(session.appearance.theme()));
-        App { session, look, editor: Editor::default(), palette: None, fonts_installed: false, control: None }
+        App {
+            session,
+            look,
+            editor: Editor::default(),
+            palette: None,
+            explorer: Explorer::default(),
+            backlinks: Backlinks::default(),
+            last_edit: None,
+            now: 0.0,
+            fonts_installed: false,
+            control: None,
+        }
     }
 
     /// The bundled fonts were installed before the first frame (the desktop app does this
@@ -93,7 +118,50 @@ impl App {
 
     /// Run a command; errors land in the status bar (`Session::run` already put them there).
     pub fn run(&mut self, id: &str, params: Value) {
+        let before = self.session.dirty;
         let _ = self.session.run(id, &params);
+        if self.session.dirty && !before || self.session.dirty && id.starts_with("text.") {
+            self.last_edit = Some(self.now);
+        }
+    }
+
+    /// Save the open note if it has unsaved changes and a file (autosave, and on exit).
+    pub fn save_now(&mut self) {
+        if self.session.dirty && self.session.path.is_some() {
+            self.run("file.save", json!({}));
+        }
+        self.last_edit = None;
+    }
+
+    /// Autosave once typing has paused for [`AUTOSAVE_AFTER`] seconds.
+    fn autosave(&mut self, ctx: &egui::Context) {
+        let Some(t) = self.last_edit else { return };
+        if !self.session.dirty || self.session.path.is_none() {
+            return;
+        }
+        let waited = self.now - t;
+        if waited >= AUTOSAVE_AFTER {
+            self.save_now();
+        } else {
+            ctx.request_repaint_after(std::time::Duration::from_secs_f64(AUTOSAVE_AFTER - waited));
+        }
+    }
+
+    /// Open the palette as the Quick Switcher, or asking for a command's parameters.
+    fn open_switcher(&mut self) {
+        self.palette = Some(Palette { notes: true, ..Palette::default() });
+    }
+
+    fn ask_params(&mut self, id: &'static str, json: &str) {
+        self.palette = Some(Palette { params: Some((id, json.to_string())), ..Palette::default() });
+    }
+
+    fn panel_ask(&mut self, ask: Ask) {
+        match ask {
+            Ask::Open(path) => self.run("file.open", json!({"path": path})),
+            Ask::OpenVault => self.ask_params("vault.open", r#"{"path": ""}"#),
+        }
+        self.editor.reveal = true;
     }
 
     /// Once per frame before `ui`: answer control requests on the UI thread.
@@ -117,6 +185,8 @@ impl App {
             self.fonts_installed = true;
             ctx.request_repaint();
         }
+        self.now = ctx.input(|i| i.time);
+        self.autosave(&ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(&ctx);
         if self.palette.is_none() {
@@ -152,6 +222,26 @@ impl App {
                 ui.label(egui::RichText::new(&self.session.status).color(c).font(f));
             });
         });
+        let sidebar = self.look.style(&[Node::new("sidebar")]);
+        let side_frame = frame(&sidebar);
+        let ask = egui::Panel::left("files")
+            .resizable(true)
+            .default_size(230.0)
+            .min_size(140.0)
+            .frame(side_frame)
+            .show(ui, |ui| self.explorer.show(ui, &mut self.look, &mut self.session))
+            .inner;
+        let current = self.explorer.current().map(str::to_string);
+        let ask = ask.or(egui::Panel::right("backlinks")
+            .resizable(true)
+            .default_size(220.0)
+            .min_size(140.0)
+            .frame(side_frame)
+            .show(ui, |ui| self.backlinks.show(ui, &mut self.look, &mut self.session, current.as_deref()))
+            .inner);
+        if let Some(ask) = ask {
+            self.panel_ask(ask);
+        }
         egui::CentralPanel::default().frame(egui::Frame::NONE.fill(color(app.background))).show(ui, |ui| {
             if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
                 self.act(&ctx, action);
@@ -277,6 +367,10 @@ impl App {
             self.palette = Some(Palette::default());
             return;
         }
+        if name == "Mod+O" {
+            self.open_switcher();
+            return;
+        }
         self.editor.reset_goal();
         let reg = self.session.registry();
         if let Some(spec) = reg.by_shortcut(&name) {
@@ -321,32 +415,75 @@ impl App {
 
     /// The command list. Returns `false` when a command ran (the palette closes).
     fn palette_list(&mut self, ctx: &egui::Context, pal: &mut Palette, enter: bool) -> bool {
+        enum Pick {
+            Command(&'static str),
+            Note(String),
+        }
         struct Item {
-            id: &'static str,
-            label: &'static str,
-            location: &'static str,
+            pick: Pick,
+            label: String,
+            location: String,
             shortcut: &'static str,
             example: &'static str,
             params: bool,
             enabled: bool,
         }
         let q = pal.query.to_lowercase();
-        let items: Vec<Item> = self
-            .session
-            .registry()
-            .all()
-            .iter()
-            .filter(|spec| q.is_empty() || spec.label.to_lowercase().contains(&q) || spec.id.contains(&q))
-            .map(|spec| Item {
-                id: spec.id,
-                label: spec.label,
-                location: spec.location,
-                shortcut: spec.shortcut,
-                example: spec.example,
-                params: needs_params(spec.params),
-                enabled: (spec.enabled)(&self.session).is_none(),
-            })
-            .collect();
+        let items: Vec<Item> = if pal.notes {
+            // The Quick Switcher: the vault's notes, asked once per query.
+            if pal.found.as_ref().is_none_or(|(fq, _)| *fq != q) {
+                let found = if self.session.vault_root.is_some() {
+                    self.session
+                        .run("nav.quickSwitcher", &json!({"query": q}))
+                        .ok()
+                        .and_then(|v| v.get("notes").and_then(|n| n.as_array()).cloned())
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|v| v.as_str().map(str::to_string))
+                        .collect()
+                } else {
+                    Vec::new()
+                };
+                pal.found = Some((q.clone(), found));
+            }
+            pal.found
+                .as_ref()
+                .map(|(_, f)| f.clone())
+                .unwrap_or_default()
+                .into_iter()
+                .map(|path| {
+                    let (folder, name) = match path.rsplit_once('/') {
+                        Some((f, n)) => (f.to_string(), n.to_string()),
+                        None => (String::new(), path.clone()),
+                    };
+                    Item {
+                        label: name.strip_suffix(".md").unwrap_or(&name).to_string(),
+                        location: folder,
+                        pick: Pick::Note(path),
+                        shortcut: "",
+                        example: "",
+                        params: false,
+                        enabled: true,
+                    }
+                })
+                .collect()
+        } else {
+            self.session
+                .registry()
+                .all()
+                .iter()
+                .filter(|spec| q.is_empty() || spec.label.to_lowercase().contains(&q) || spec.id.contains(&q))
+                .map(|spec| Item {
+                    pick: Pick::Command(spec.id),
+                    label: spec.label.to_string(),
+                    location: spec.location.to_string(),
+                    shortcut: spec.shortcut,
+                    example: spec.example,
+                    params: needs_params(spec.params),
+                    enabled: (spec.enabled)(&self.session).is_none(),
+                })
+                .collect()
+        };
         let last = items.len().saturating_sub(1);
         let moves = ctx.input_mut(|i| {
             [
@@ -389,7 +526,7 @@ impl App {
             .show(ctx, |ui| {
                 let edit = ui.add(
                     egui::TextEdit::singleline(&mut pal.query)
-                        .hint_text("Type a command…")
+                        .hint_text(if pal.notes { "Type a note name…" } else { "Type a command…" })
                         .desired_width(f32::INFINITY),
                 );
                 edit.request_focus();
@@ -422,7 +559,7 @@ impl App {
                         ui.painter().text(
                             inner.left_center() + vec2(label_w + 12.0, 0.0),
                             Align2::LEFT_CENTER,
-                            item.location,
+                            &item.location,
                             self.look.font(&loc),
                             color(loc.color),
                         );
@@ -450,13 +587,21 @@ impl App {
         if !item.enabled {
             return true;
         }
+        let id = match &item.pick {
+            Pick::Note(path) => {
+                let path = path.clone();
+                self.run("file.open", json!({"path": path}));
+                self.editor.reveal = true;
+                return false;
+            }
+            Pick::Command(id) => *id,
+        };
         if item.params {
             // Ask for the parameters, starting from the command's example.
-            pal.params = Some((item.id, item.example.to_string()));
+            pal.params = Some((id, item.example.to_string()));
             pal.error = None;
             return true;
         }
-        let id = item.id;
         self.run(id, json!({}));
         self.editor.reveal = true;
         false
@@ -661,6 +806,72 @@ mod tests {
         h.state_mut().session.run("text.insert", &json!({"text": "!"})).unwrap();
         h.step();
         assert_eq!(h.state().editor.laid_out, 1);
+    }
+
+    /// A vault on disk for the shell tests: `A.md`, and `sub/B.md` linking to it.
+    fn vault(name: &str) -> (std::path::PathBuf, Session) {
+        let dir = std::env::temp_dir().join(format!("pyrite-ui-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("sub")).unwrap();
+        std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
+        std::fs::write(dir.join("sub/B.md"), "see [[A]]\n").unwrap();
+        let mut s = Session::new(pyrite_engine::model::Document::new());
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        (dir, s)
+    }
+
+    /// The file explorer lists the vault; a click opens the note; its backlinks show.
+    #[test]
+    fn the_explorer_opens_notes_and_the_backlinks_follow() {
+        let (dir, s) = vault("explorer");
+        let mut h = harness(s);
+        h.run();
+        h.get_by_label("A").click();
+        h.run();
+        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
+        assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha");
+        // The backlinks panel names B (in the explorer too: two "B" rows).
+        assert_eq!(h.get_all_by_label("B").count(), 2);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Mod+O: the Quick Switcher finds a note by name, Enter opens it.
+    #[test]
+    fn the_quick_switcher_opens_a_note() {
+        let (dir, s) = vault("switcher");
+        let mut h = harness(s);
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND, Key::O);
+        h.run();
+        assert!(h.state().palette.as_ref().is_some_and(|p| p.notes));
+        h.get_by_role(egui::accesskit::Role::TextInput).type_text("b");
+        h.run();
+        h.key_press(Key::Enter);
+        h.run();
+        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("sub/B.md")));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Typing in a note with a file saves it once typing pauses.
+    #[test]
+    fn notes_are_saved_after_a_pause_in_typing() {
+        let (dir, mut s) = vault("autosave");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        s.run("caret.docEnd", &json!({})).unwrap();
+        let mut h = harness(s);
+        h.input_mut().time = Some(10.0);
+        h.run();
+        h.event(egui::Event::Text("!".into()));
+        h.step();
+        assert!(h.state().session.dirty);
+        h.input_mut().time = Some(11.0);
+        h.step();
+        assert!(h.state().session.dirty, "saved too early");
+        h.input_mut().time = Some(12.5);
+        h.step();
+        assert!(!h.state().session.dirty);
+        assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "# A\nalpha!\n");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// BUGS.md: Down moves to the next visual row, and Up comes back.

@@ -426,3 +426,37 @@ fn replace_without_a_replacement_changes_nothing() {
     s.run("find.replace", &json!({"replace": "term"})).unwrap();
     assert_eq!(s.doc.plain_text(), "keep this term");
 }
+
+/// Clicking a checkbox: only the mark changes (`*` and the indent stay), the caret stays.
+#[test]
+fn toggling_a_task_by_block_changes_only_its_mark() {
+    let mut s = session("intro\n  * [ ] star item\n3. [x] numbered");
+    s.run("caret.docStart", &json!({})).unwrap();
+    s.run("format.toggleTask", &json!({"block": 1})).unwrap();
+    s.run("format.toggleTask", &json!({"block": 2})).unwrap();
+    assert_eq!(s.doc.plain_text(), "intro\n  * [x] star item\n3. [ ] numbered");
+    assert_eq!(s.sel.focus, s.doc.start());
+    assert!(s.run("format.toggleTask", &json!({"block": 0})).is_err());
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "intro\n  * [x] star item\n3. [x] numbered");
+}
+
+#[test]
+fn follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-follow-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("deep/er")).unwrap();
+    std::fs::write(dir.join("deep/er/Target.md"), "# Target\n").unwrap();
+    std::fs::write(dir.join("Other.md"), "other\n").unwrap();
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("text.insert", &json!({"text": "[[Other]] and [[Target#Part|t]] and https://x.org"})).unwrap();
+    let ext = s.run("link.followLink", &json!({"at": {"block": 0, "off": 45}})).unwrap();
+    assert_eq!(ext["external"], json!("https://x.org"));
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 20}})).unwrap();
+    assert_eq!(r["opened"], json!("deep/er/Target.md"));
+    assert_eq!(r["anchor"], json!("#Part"));
+    assert_eq!(s.doc.plain_text(), "# Target");
+    let _ = std::fs::remove_dir_all(&dir);
+}

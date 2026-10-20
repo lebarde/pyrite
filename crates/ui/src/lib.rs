@@ -23,7 +23,7 @@ use pyrite_engine::render::Mode;
 use pyrite_engine::style::{Node, State};
 use serde_json::{Value, json};
 
-use crate::editor::Editor;
+use crate::editor::{Action, Editor};
 use crate::icons::Icon;
 use crate::look::{Look, color};
 
@@ -153,11 +153,28 @@ impl App {
             });
         });
         egui::CentralPanel::default().frame(egui::Frame::NONE.fill(color(app.background))).show(ui, |ui| {
-            if let Some(sel) = self.editor.show(ui, &mut self.look, &self.session) {
-                let _ = self.session.run("select.set", &json!({"anchor": sel.anchor, "focus": sel.focus}));
+            if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
+                self.act(&ctx, action);
             }
         });
         self.palette(&ctx);
+    }
+
+    /// Run what the mouse asked for in the editor.
+    fn act(&mut self, ctx: &egui::Context, action: Action) {
+        match action {
+            Action::Select(sel) => self.run("select.set", json!({"anchor": sel.anchor, "focus": sel.focus})),
+            Action::ToggleTask(block) => self.run("format.toggleTask", json!({"block": block})),
+            Action::FollowLink(at) => {
+                if let Ok(r) = self.session.run("link.followLink", &json!({"at": at}))
+                    && let Some(url) = r.get("external").and_then(Value::as_str)
+                {
+                    // Opening a browser is the window's job; the engine only names the URL.
+                    let url = if url.starts_with("www.") { format!("https://{url}") } else { url.to_string() };
+                    ctx.open_url(egui::OpenUrl::new_tab(url));
+                }
+            }
+        }
     }
 
     fn toolbar(&mut self, ui: &mut egui::Ui) {
@@ -576,6 +593,74 @@ mod tests {
         // Inline formatting is Markdown text: the markers are in the block's text.
         assert!(h.state().session.doc.block(1).is_some_and(|b| b.text.contains("**command**")));
         assert!(h.state().session.can_undo());
+    }
+
+    fn click(h: &mut Harness<'static, App>, p: egui::Pos2) {
+        h.hover_at(p);
+        h.run();
+        for pressed in [true, false] {
+            h.event(egui::Event::PointerButton {
+                pos: p,
+                button: egui::PointerButton::Primary,
+                pressed,
+                modifiers: Modifiers::NONE,
+            });
+        }
+        // One frame: its output holds what the click asked the window to do.
+        h.step();
+    }
+
+    /// Live Preview: a click on a checkbox toggles that item, the caret stays where it was.
+    #[test]
+    fn clicking_a_checkbox_toggles_the_task() {
+        let mut s = Session::new(pyrite_engine::model::Document::from_text("intro\n- [ ] buy milk").unwrap());
+        s.run("caret.docStart", &json!({})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let p = h.state().editor.checkbox_center(1).expect("the box is drawn");
+        click(&mut h, p);
+        assert_eq!(h.state().session.doc.plain_text(), "intro\n- [x] buy milk");
+        assert_eq!(h.state().session.sel.focus, pyrite_engine::model::Pos::new(0, 0));
+    }
+
+    /// A click on a rendered link follows it (here a web link: the window is asked to open it).
+    #[test]
+    fn clicking_a_rendered_link_follows_it() {
+        let mut s = Session::new(
+            pyrite_engine::model::Document::from_text("intro\nsee [site](https://example.org) now").unwrap(),
+        );
+        s.run("caret.docStart", &json!({})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let at = pyrite_engine::model::Pos::new(1, 7);
+        let p = h.state().editor.point_of(&h.state().session.doc, at).expect("the link is shown");
+        click(&mut h, p + egui::vec2(4.0, 0.0));
+        let opened = h
+            .output()
+            .platform_output
+            .commands
+            .iter()
+            .any(|c| matches!(c, egui::OutputCommand::OpenUrl(u) if u.url == "https://example.org"));
+        assert!(opened, "{:?}", h.output().platform_output.commands);
+        // Following a link doesn't move the caret.
+        assert_eq!(h.state().session.sel.focus, pyrite_engine::model::Pos::new(0, 0));
+    }
+
+    /// Unchanged blocks are not laid out again: a frame with nothing new lays out nothing.
+    #[test]
+    fn unchanged_lines_come_from_the_layout_cache() {
+        let mut h = harness(Session::new(sample_document()));
+        h.run();
+        h.step();
+        assert_eq!(h.state().editor.laid_out, 0);
+        // The caret moves: the line it leaves and the line it reaches change view.
+        h.state_mut().session.run("caret.docEnd", &json!({})).unwrap();
+        h.step();
+        assert_eq!(h.state().editor.laid_out, 2);
+        // Typing: the edited line only.
+        h.state_mut().session.run("text.insert", &json!({"text": "!"})).unwrap();
+        h.step();
+        assert_eq!(h.state().editor.laid_out, 1);
     }
 
     /// BUGS.md: Down moves to the next visual row, and Up comes back.

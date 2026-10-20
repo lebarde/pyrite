@@ -58,8 +58,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"value": true}"#),
         CommandSpec::new("format.toggleTask", "Toggle Checkable Item", "Home › Editing", toggle_task)
             .key("Mod+Shift+Enter")
-            .when(|s| if caret_is_a_task(s) { None } else { Some("the caret is not on a to-do list item") })
-            .params(r#"{"value"?: bool (default: toggle)}"#)
+            .params(r#"{"value"?: bool (default: toggle), "block"?: usize (that item only; the selection stays)}"#)
             .example(r#"{}"#),
         CommandSpec::new("format.toggleFold", "Toggle Fold", "View › Folding", toggle_fold)
             .key("Mod+Up")
@@ -358,6 +357,33 @@ fn task_list(s: &mut Session, v: &Value) -> CmdResult {
     set_block_kind(s, lo, hi, target)
 }
 
+/// Check or uncheck one to-do item by replacing only the mark inside its `[ ]`: the list
+/// marker (`-`, `*`, `1.`), the indent and every offset stay as they are.
+fn set_checkbox(s: &mut Session, i: usize, checked: bool) -> CmdResult {
+    let blk = s.doc.block(i).ok_or_else(|| CmdError::Params(format!("no block {i}")))?;
+    let info = line::classify(&blk.text);
+    if !matches!(info.kind, BlockKind::ListTask { .. }) {
+        return Err(CmdError::Disabled(format!("block {i} is not a to-do list item")));
+    }
+    let open = blk
+        .text
+        .get(..info.prefix_len)
+        .and_then(|p| p.rfind('['))
+        .ok_or_else(|| CmdError::Failed("a to-do item without its box".into()))?;
+    let mark = open.saturating_add(1);
+    let new_mark = if checked { "x" } else { " " };
+    let mut text = blk.text.clone();
+    if text.get(mark..mark.saturating_add(1)).is_none() {
+        return Err(CmdError::Failed("a to-do item without its box".into()));
+    }
+    text.replace_range(mark..mark.saturating_add(1), new_mark);
+    s.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
+        b.text = text.clone();
+        b.kind = BlockKind::ListTask { checked };
+    })?;
+    Ok(json!({"block": i, "value": checked}))
+}
+
 /// Flip the checkbox of every to-do item the selection touches (`- [ ]` and `- [x]` are the
 /// same length, so offsets never move).
 fn flip_tasks(s: &mut Session, lo: usize, hi: usize) -> CmdResult {
@@ -373,8 +399,7 @@ fn flip_tasks(s: &mut Session, lo: usize, hi: usize) -> CmdResult {
     let mut touched = 0usize;
     for i in lo..=hi {
         let Some(checked) = flags.get(i).copied().flatten() else { continue };
-        let kind = BlockKind::ListTask { checked: !checked };
-        set_block_kind(s, i, i, kind)?;
+        set_checkbox(s, i, !checked)?;
         touched = touched.saturating_add(1);
     }
     if touched == 0 {
@@ -384,18 +409,29 @@ fn flip_tasks(s: &mut Session, lo: usize, hi: usize) -> CmdResult {
 }
 
 fn toggle_task(s: &mut Session, v: &Value) -> CmdResult {
+    if let Some(i) = p::usize(v, "block") {
+        // A click on a checkbox: that item, the caret doesn't move.
+        let Some(BlockKind::ListTask { checked }) = s.doc.block(i).map(|b| b.kind) else {
+            return Err(CmdError::Disabled(format!("block {i} is not a to-do list item")));
+        };
+        let value = p::bool(v, "value").unwrap_or(!checked);
+        set_checkbox(s, i, value)?;
+        return Ok(json!({"toggled": 1, "value": value}));
+    }
+    if !caret_is_a_task(s) {
+        return Err(CmdError::Disabled("the caret is not on a to-do list item".into()));
+    }
     let (a, b) = s.sel.ordered();
     let (lo, hi) = (a.block, b.block);
     match p::bool(v, "value") {
         Some(checked) => {
-            let kind = BlockKind::ListTask { checked };
             // Only the to-do items are touched; other paragraphs keep their kind.
             let kinds: Vec<BlockKind> =
                 (lo..=hi).map(|i| s.doc.block(i).map_or(BlockKind::Normal, |b| b.kind)).collect();
             let mut touched = 0usize;
             for (idx, i) in (lo..=hi).enumerate() {
                 if matches!(kinds.get(idx), Some(BlockKind::ListTask { .. })) {
-                    set_block_kind(s, i, i, kind)?;
+                    set_checkbox(s, i, checked)?;
                     touched = touched.saturating_add(1);
                 }
             }

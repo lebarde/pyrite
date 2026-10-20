@@ -10,7 +10,7 @@
 )]
 
 use pyrite_formats::format_wikilink;
-use pyrite_model::{VaultPath, WikiLink};
+use pyrite_model::{Pos, VaultPath, WikiLink};
 use serde_json::{Value, json};
 
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};
@@ -33,7 +33,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .pure(),
         CommandSpec::new("link.followLink", "Follow Link", "Links › Navigation", follow_link)
             .key("Mod+Enter")
-            .params(r#"{"target"?: string}"#)
+            .params(r#"{"target"?: string, "at"?: {"block": n, "off": n} (default: the caret)}"#)
             .example(r#"{"target": "My Note"}"#)
             .pure(),
         CommandSpec::new("link.openInSplit", "Open Link in Split", "Links › Navigation", open_in_split)
@@ -180,25 +180,58 @@ fn show_backlinks(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"target": target_path.as_str(), "backlinks": paths}))
 }
 
-fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
-    let target = match p::str(v, "target") {
-        Some(t) => t.to_string(),
-        None => {
-            // Find wikilink at caret
-            let caret = s.sel.focus;
-            let block_text = s.doc.block(caret.block).map_or("", |b| b.text.as_str());
-            let link = find_wikilink_at_offset(block_text, caret.off)
-                .ok_or_else(|| CmdError::Params("caret is not inside a [[wikilink]]".into()))?;
-            link.target
-        }
-    };
-
-    let path_str = if target.ends_with(".md") { target } else { format!("{target}.md") };
-    s.run("file.open", &json!({"path": path_str}))
+/// The link at a position of the document (any kind: wikilink, embed, Markdown link, URL),
+/// as the renderer finds it: its target and whether it points outside the vault.
+fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
+    let b = s.doc.block(at.block)?;
+    if b.kind == pyrite_model::BlockKind::CodeBlock {
+        return None;
+    }
+    let found = pyrite_render::inline::parse(&b.text, b.content_start()..b.text.len());
+    let link = found.links.into_iter().find(|l| l.range.start <= at.off && at.off <= l.range.end)?;
+    let lower = link.target.to_ascii_lowercase();
+    let external = lower.starts_with("http://")
+        || lower.starts_with("https://")
+        || lower.starts_with("www.")
+        || lower.starts_with("mailto:");
+    Some((link.target, external))
 }
 
-fn find_wikilink_at_offset(text: &str, _off: usize) -> Option<WikiLink> {
-    let links = pyrite_formats::extract_wikilinks(text);
-    // Find first wikilink in text
-    links.into_iter().next()
+/// Follow a link: the `target` given, else the link at `at`, else the link under the caret.
+/// An internal target is resolved in the vault like Obsidian (exact path, then the shortest
+/// path with that note name), without `#heading` or `^block`; an external one is returned
+/// as `{"external": url}` for the caller to open (the engine never launches programs).
+fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
+    let (target, external) = match p::str(v, "target") {
+        Some(t) => (t.to_string(), false),
+        None => {
+            let at = crate::cmd::parse_pos(s, v.get("at"))?.unwrap_or(s.sel.focus);
+            link_at(s, at).ok_or_else(|| CmdError::Params("no link there (give `target` or `at`)".into()))?
+        }
+    };
+    if external {
+        return Ok(json!({"external": target}));
+    }
+    let (note, rest) = match target.find(['#', '^']) {
+        Some(i) => (target.get(..i).unwrap_or(""), target.get(i..).unwrap_or("")),
+        None => (target.as_str(), ""),
+    };
+    let note = note.trim();
+    if note.is_empty() {
+        // `[[#Heading]]`: a place in this note.
+        return Ok(json!({"inNote": rest}));
+    }
+    let mut notes = Vec::new();
+    if let Some(root) = s.vault_root.clone()
+        && let Ok(tree) = crate::io::scan_vault(&s.access, &root)
+    {
+        crate::cmd::search::collect_notes(&tree, &mut notes);
+    }
+    let path = match pyrite_formats::resolve_wikilink(note, &notes) {
+        Some(p) => p.as_str().to_string(),
+        None if note.ends_with(".md") => note.to_string(),
+        None => format!("{note}.md"),
+    };
+    s.run("file.open", &json!({"path": path}))?;
+    Ok(json!({"opened": path, "anchor": rest}))
 }

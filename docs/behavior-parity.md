@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.1: lossless Markdown source) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.4: checkbox and link clicks) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -28,6 +28,8 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Partial selection in list item | prefixes paragraph with `- `, selection stays on selected text | `a_partial_selection_inside_a_list_item_prefixes_the_whole_paragraph` |
 | Numbered list and blockquote | prefixes with `1. ` or `> `, replacing previous prefix | `numbered_list_and_blockquote_apply_to_every_paragraph_touched` |
 | Task list and toggle task (`Mod+Shift+Enter`) | prefixes with `- [ ] `, toggle flips checkbox to `- [x] ` | `task_list_creates_uncheked_items_and_toggle_flips_the_checkbox` |
+| Click a to-do checkbox (`format.toggleTask` with `block`) | only the box's mark changes, list marker and caret stay | `toggling_a_task_by_block_changes_only_its_mark` |
+| Click a rendered link / `Mod+Enter` (`link.followLink`) | the link under the pointer (or caret) opens, resolved in the vault by path then note name; `#heading` kept as the anchor; web links open in the browser | `follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault` |
 | Code block on selection (`Mod+Shift+C`) | wraps selection in ```` ``` ```` fences; toggle off removes fences | `code_block_wraps_the_selection_in_a_markdown_fence` |
 | Toggle Fold (`Mod+Up`), Fold All, Unfold All | folds/unfolds heading section under caret, or all headings | `toggle_fold_and_fold_all_unfold_all` |
 | Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
@@ -44,6 +46,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | G4.4: clicking a checkbox or a link; followLink uses the link at the position |
 | 2026-10-20 | minor | G4.1: kinds follow the Markdown text; Enter continues lists and quotes; saving keeps every untouched byte |
 | 2026-10-18 | minor | M3.2: navigation, search and refactor commands (extractSelection, openInSplit, search.global, revealInNavigation, showInSystemExplorer, workspace.commandPalette) |
 | 2026-10-18 | minor | M3.1: search and quick switcher commands (find, replace, search tags, quick switcher) |

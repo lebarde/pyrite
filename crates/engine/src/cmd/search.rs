@@ -291,7 +291,7 @@ fn quick_switcher(s: &mut Session, v: &Value) -> CmdResult {
     }))
 }
 
-fn collect_notes(item: &VaultItem, out: &mut Vec<VaultPath>) {
+pub(crate) fn collect_notes(item: &VaultItem, out: &mut Vec<VaultPath>) {
     match item {
         VaultItem::Folder { children, .. } => {
             for child in children {

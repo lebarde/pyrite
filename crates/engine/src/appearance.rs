@@ -1,5 +1,5 @@
 //! How the session looks: light or dark, the editing view (Source, Live Preview, Reading),
-//! the theme and CSS snippets. State of the session, not of the document (no undo step), so
+//! the theme, CSS snippets and the theme settings (accent colour, fonts, text size). State of the session, not of the document (no undo step), so
 //! the CLI, the control channel and MCP see and change it like the desktop does.
 
 use std::path::{Path, PathBuf};
@@ -10,7 +10,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use crate::{FileAccess, io};
-use pyrite_style::{ComputedStyle, DEFAULT_CSS, Diagnostic, Node, Scheme, State, Stylesheet, Theme, parse};
+use pyrite_style::{
+    ComputedStyle, DEFAULT_CSS, Diagnostic, Node, Rgba, Scheme, State, Stylesheet, Theme, parse, parse_linted,
+};
 
 /// Most CSS snippets a session keeps.
 pub const MAX_SNIPPETS: usize = 64;
@@ -32,8 +34,121 @@ pub struct Sheet {
 impl Sheet {
     pub fn new(name: impl Into<String>, css: impl Into<String>) -> Sheet {
         let css = css.into();
-        let parsed = Arc::new(parse(&css));
+        let parsed = Arc::new(parse_linted(&css));
         Sheet { name: name.into(), css, parsed }
+    }
+}
+
+/// Smallest and largest note text size (`appearance.setFontSize`), in pixels.
+pub const FONT_SIZES: std::ops::RangeInclusive<f32> = 8.0..=48.0;
+
+/// A font role a setting may change, and the variable it sets.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FontRole {
+    Interface,
+    Text,
+    Monospace,
+}
+
+impl FontRole {
+    pub const ALL: [FontRole; 3] = [FontRole::Interface, FontRole::Text, FontRole::Monospace];
+
+    pub fn parse(s: &str) -> Option<FontRole> {
+        FontRole::ALL.into_iter().find(|r| r.name() == s)
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            FontRole::Interface => "interface",
+            FontRole::Text => "text",
+            FontRole::Monospace => "monospace",
+        }
+    }
+
+    fn var(self) -> &'static str {
+        match self {
+            FontRole::Interface => "--font-interface",
+            FontRole::Text => "--font-text",
+            FontRole::Monospace => "--font-monospace",
+        }
+    }
+
+    fn generic(self) -> &'static str {
+        if self == FontRole::Monospace { "monospace" } else { "sans-serif" }
+    }
+}
+
+/// A font family name a setting may hold: letters, digits, spaces, `-` and `_`, at most 64
+/// characters (it is written into CSS, so nothing that could end a string or a rule).
+pub fn font_name(name: &str) -> Option<String> {
+    let name = name.trim();
+    let ok = !name.is_empty()
+        && name.chars().count() <= 64
+        && name.chars().all(|c| c.is_alphanumeric() || matches!(c, ' ' | '-' | '_'));
+    ok.then(|| name.to_string())
+}
+
+/// The settings that change the theme's variables, whatever the theme: they are layered last,
+/// as `!important` custom properties on the root.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ThemeSettings {
+    pub accent: Option<Rgba>,
+    /// The note's text size in pixels.
+    pub font_size: Option<f32>,
+    pub font_interface: Option<String>,
+    pub font_text: Option<String>,
+    pub font_monospace: Option<String>,
+}
+
+impl ThemeSettings {
+    pub fn font(&self, role: FontRole) -> Option<&str> {
+        match role {
+            FontRole::Interface => self.font_interface.as_deref(),
+            FontRole::Text => self.font_text.as_deref(),
+            FontRole::Monospace => self.font_monospace.as_deref(),
+        }
+    }
+
+    pub fn set_font(&mut self, role: FontRole, family: Option<String>) {
+        let slot = match role {
+            FontRole::Interface => &mut self.font_interface,
+            FontRole::Text => &mut self.font_text,
+            FontRole::Monospace => &mut self.font_monospace,
+        };
+        *slot = family;
+    }
+
+    /// The stylesheet the settings make (empty when none is set).
+    pub fn css(&self) -> String {
+        let mut decls: Vec<String> = Vec::new();
+        if let Some(c) = self.accent {
+            decls.push(format!("--accent: {}", c.hex()));
+        }
+        if let Some(px) = self.font_size {
+            decls.push(format!("--font-size: {px}px"));
+        }
+        for role in FontRole::ALL {
+            if let Some(f) = self.font(role).and_then(font_name) {
+                decls.push(format!("{}: \"{f}\", {}", role.var(), role.generic()));
+            }
+        }
+        if decls.is_empty() {
+            return String::new();
+        }
+        let body: Vec<String> = decls.into_iter().map(|d| format!("  {d} !important;")).collect();
+        format!(":root {{\n{}\n}}\n", body.join("\n"))
+    }
+
+    pub fn to_json(&self) -> Value {
+        json!({
+            "accent": self.accent.map(|c| c.hex()),
+            "fontSize": self.font_size,
+            "fonts": {
+                "interface": self.font_interface,
+                "text": self.font_text,
+                "monospace": self.font_monospace,
+            },
+        })
     }
 }
 
@@ -43,8 +158,10 @@ pub struct Appearance {
     pub mode: Mode,
     /// The user's theme, layered over the built-in one (`None`: built-in only).
     pub theme: Option<Sheet>,
-    /// Snippets, layered last, in order.
+    /// Snippets, layered over the theme, in order.
     pub snippets: Vec<Sheet>,
+    /// Accent colour, fonts, text size: layered last.
+    pub settings: ThemeSettings,
     built: Arc<Theme>,
 }
 
@@ -55,6 +172,7 @@ impl Default for Appearance {
             mode: Mode::LivePreview,
             theme: None,
             snippets: Vec::new(),
+            settings: ThemeSettings::default(),
             built: Arc::new(Theme::default()),
         };
         a.rebuild();
@@ -63,7 +181,7 @@ impl Default for Appearance {
 }
 
 impl Appearance {
-    /// The theme to paint with (built-in, then the user's theme, then the snippets).
+    /// The theme to paint with (built-in, then the user's theme, the snippets, the settings).
     pub fn theme(&self) -> &Arc<Theme> {
         &self.built
     }
@@ -76,6 +194,10 @@ impl Appearance {
         }
         for s in &self.snippets {
             sheets.push((format!("snippet:{}", s.name), Arc::clone(&s.parsed)));
+        }
+        let css = self.settings.css();
+        if !css.is_empty() {
+            sheets.push(("settings".to_string(), Arc::new(parse(&css))));
         }
         self.built = Arc::new(Theme::new(sheets, self.scheme));
     }
@@ -90,11 +212,26 @@ impl Appearance {
     }
 
     /// The computed style of a path written like a selector: `editor > h1 > strong`,
-    /// `palette item.is-selected:hover`. The root (`app` with the scheme's class) is added
+    /// `palette item.is-selected:hover`, `editor p::selection`. The root (`app` with the scheme's class) is added
     /// when the path doesn't start with `app`.
     pub fn inspect(&self, path: &str) -> Result<ComputedStyle, String> {
         let mut owned: Vec<(String, Vec<String>, u8)> = Vec::new();
         for part in path.split(|c: char| c.is_whitespace() || c == '>').filter(|p| !p.is_empty()).take(32) {
+            // `h1::selection`: the pseudo-element is a node under its element.
+            let (part, pseudo) = match part.split_once("::") {
+                Some((host, pe)) => (host, Some(pe.to_ascii_lowercase())),
+                None => (part, None),
+            };
+            if let Some(pe) = &pseudo
+                && !pyrite_style::parse::PSEUDO_ELEMENTS.contains(&pe.as_str())
+            {
+                return Err(format!("unknown pseudo-element `::{pe}`"));
+            }
+            let pseudo_node = pseudo.map(|pe| (format!("::{pe}"), Vec::new(), 0u8));
+            if part.is_empty() {
+                owned.extend(pseudo_node);
+                continue;
+            }
             let (head, states) = match part.split_once(':') {
                 Some((h, st)) => (h, Some(st)),
                 None => (part, None),
@@ -109,6 +246,7 @@ impl Appearance {
                 return Err(format!("`{part}` has no tag"));
             }
             owned.push((tag, pieces.filter(|c| !c.is_empty()).map(str::to_string).collect(), bits));
+            owned.extend(pseudo_node);
         }
         if owned.first().is_none_or(|(t, _, _)| t != "app") {
             owned.insert(0, ("app".into(), Vec::new(), 0));
@@ -144,6 +282,12 @@ pub struct Settings {
     pub mode: Option<Mode>,
     pub theme: Option<String>,
     pub snippets: Vec<String>,
+    /// `#rrggbb(aa)`.
+    pub accent: Option<String>,
+    pub font_size: Option<f32>,
+    pub font_interface: Option<String>,
+    pub font_text: Option<String>,
+    pub font_monospace: Option<String>,
 }
 
 /// A name usable as a file name: letters, digits, space, `-`, `_`, `.`, not starting with a
@@ -172,6 +316,11 @@ impl Appearance {
             mode: Some(self.mode),
             theme: self.theme.as_ref().map(|t| file_name(&t.name)),
             snippets: self.snippets.iter().map(|s| file_name(&s.name)).collect(),
+            accent: self.settings.accent.map(|c| c.hex()),
+            font_size: self.settings.font_size,
+            font_interface: self.settings.font_interface.clone(),
+            font_text: self.settings.font_text.clone(),
+            font_monospace: self.settings.font_monospace.clone(),
         }
     }
 
@@ -226,6 +375,23 @@ impl Appearance {
         };
         self.theme = settings.theme.as_deref().and_then(|n| read("themes", n));
         self.snippets = settings.snippets.iter().take(MAX_SNIPPETS).filter_map(|n| read("snippets", n)).collect();
+        // Values from the file are checked like a command's parameters; bad ones are dropped.
+        let accent = settings.accent.as_deref().map(|c| (c, pyrite_style::value::parse_color(c)));
+        if let Some((c, None)) = accent {
+            problems.push(format!("accent `{}` is not a colour", c.chars().take(40).collect::<String>()));
+        }
+        let size = settings.font_size.filter(|s| FONT_SIZES.contains(s));
+        if settings.font_size.is_some() && size.is_none() {
+            problems.push("fontSize is out of range".into());
+        }
+        let font = |f: &Option<String>| f.as_deref().and_then(font_name);
+        self.settings = ThemeSettings {
+            accent: accent.and_then(|(_, c)| c),
+            font_size: size,
+            font_interface: font(&settings.font_interface),
+            font_text: font(&settings.font_text),
+            font_monospace: font(&settings.font_monospace),
+        };
         self.rebuild();
         json!({"loaded": true, "problems": problems})
     }

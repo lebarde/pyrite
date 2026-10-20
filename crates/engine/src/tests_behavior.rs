@@ -487,6 +487,9 @@ fn appearance_settings_are_saved_in_the_vault() {
     s.run("appearance.setTheme", &json!({"css": "h1 { color: #123456 }", "name": "my/theme"})).unwrap();
     s.run("appearance.addSnippet", &json!({"name": "wide", "css": "editor { max-width: none }"})).unwrap();
     s.run("workspace.setViewMode", &json!({"mode": "source"})).unwrap();
+    s.run("appearance.setAccentColor", &json!({"color": "#8a4fff"})).unwrap();
+    s.run("appearance.setFontSize", &json!({"size": 18})).unwrap();
+    s.run("appearance.setFont", &json!({"role": "monospace", "family": "Liberation Mono"})).unwrap();
     assert!(dir.join(".pyrite/themes/my-theme.css").exists());
     assert!(dir.join(".pyrite/snippets/wide.css").exists());
 
@@ -502,6 +505,24 @@ fn appearance_settings_are_saved_in_the_vault() {
     assert_eq!(st["snippets"], json!(["wide"]));
     let h1 = t.run("appearance.inspect", &json!({"path": "editor > h1"})).unwrap();
     assert_eq!(h1["color"], json!("#123456"));
+    assert_eq!(
+        st["settings"],
+        json!({"accent": "#8a4fff", "fontSize": 18.0, "fonts": {"interface": null, "text": null, "monospace": "Liberation Mono"}})
+    );
+    // A hand-edited settings file is checked like a command's parameters.
+    let file = dir.join(".pyrite/appearance.json");
+    std::fs::write(
+        &file,
+        r#"{"accent": "nope", "fontSize": 900, "fontText": "a\"b", "fontInterface": "Liberation Sans"}"#,
+    )
+    .unwrap();
+    let r = t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(r["appearance"]["problems"].as_array().map(Vec::len), Some(2), "{r}");
+    let st = t.run("appearance.state", &json!({})).unwrap();
+    assert_eq!(
+        st["settings"],
+        json!({"accent": null, "fontSize": null, "fonts": {"interface": "Liberation Sans", "text": null, "monospace": null}})
+    );
     // The settings folder is not part of the vault's notes.
     assert!(!r["tree"].to_string().contains(".pyrite"));
     let _ = std::fs::remove_dir_all(&dir);

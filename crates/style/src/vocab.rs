@@ -1,0 +1,287 @@
+//! The style tree's vocabulary: every node Pyrite paints (tag, classes, states, where it
+//! sits) and the custom properties of the built-in theme. Painters only use these nodes
+//! (tests check the renderer and the UI against this list), so a selector naming anything else
+//! can never match: [`lint`] reports it as a warning, the way a type checker would.
+
+use serde::Serialize;
+
+use crate::State;
+use crate::parse::{Compound, Diagnostic, Level, Stylesheet};
+
+/// One kind of node.
+#[derive(Clone, Copy, Debug, Serialize)]
+pub struct NodeDef {
+    pub tag: &'static str,
+    /// The classes it may carry.
+    pub classes: &'static [&'static str],
+    /// The states (pseudo-classes) it may be in.
+    pub states: &'static [&'static str],
+    /// The tags it appears under.
+    pub parents: &'static [&'static str],
+    pub doc: &'static str,
+}
+
+const fn node(
+    tag: &'static str,
+    classes: &'static [&'static str],
+    states: &'static [&'static str],
+    parents: &'static [&'static str],
+    doc: &'static str,
+) -> NodeDef {
+    NodeDef { tag, classes, states, parents, doc }
+}
+
+/// Classes every line of the editor may carry.
+pub const LINE_CLASSES: &[&str] = &["is-active", "is-source", "is-folded"];
+/// The tags of the editor's lines (one element per Markdown source line).
+pub const LINE_TAGS: &[&str] = &["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li", "pre", "tr"];
+const INLINE_PARENTS: &[&str] =
+    &["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li", "th", "td", "a", "strong", "em", "del", "mark"];
+const LINE: &[&str] = LINE_CLASSES;
+const LI: &[&str] = &["ul", "ol", "task", "done", "is-active", "is-source", "is-folded"];
+const PRE: &[&str] = &["fence", "is-active", "is-source", "is-folded"];
+const TR: &[&str] = &["head", "delimiter", "is-active", "is-source", "is-folded"];
+
+/// Every node of the style tree.
+pub const NODES: &[NodeDef] = &[
+    node("app", &["theme-light", "theme-dark"], &[], &[], "the root (`:root`); its class is the colour scheme"),
+    node("toolbar", &[], &[], &["app"], "the bar of buttons at the top"),
+    node("button", &[], &["hover", "active", "disabled"], &["toolbar"], "a toolbar button"),
+    node(
+        "sidebar",
+        &["explorer", "backlinks"],
+        &[],
+        &["app"],
+        "a side panel: the file explorer (left), the backlinks (right)",
+    ),
+    node("h2", &[], &[], &["sidebar"], "a panel's heading"),
+    node(
+        "item",
+        &["folder", "note", "action", "is-active", "is-selected"],
+        &["hover", "disabled"],
+        &["sidebar", "palette"],
+        "a row: a file or folder, a backlink, a command or a note in the palette",
+    ),
+    node("statusbar", &[], &[], &["app"], "the bar at the bottom: word count, view, last message"),
+    node("palette", &[], &[], &["app"], "the command palette and the Quick Switcher (also dialogs)"),
+    node("input", &[], &[], &["palette"], "the palette's search field"),
+    node("kbd", &[], &[], &["item"], "a command's shortcut"),
+    node("editor", &[], &[], &["app"], "the note"),
+    node("p", LINE, &[], &["editor"], "a paragraph line"),
+    node("h1", LINE, &[], &["editor"], "a heading line, `#`"),
+    node("h2", LINE, &[], &["editor"], "a heading line, `##`"),
+    node("h3", LINE, &[], &["editor"], "a heading line, `###`"),
+    node("h4", LINE, &[], &["editor"], "a heading line, `####`"),
+    node("h5", LINE, &[], &["editor"], "a heading line, `#####`"),
+    node("h6", LINE, &[], &["editor"], "a heading line, `######`"),
+    node("blockquote", LINE, &[], &["editor"], "a quote line, `>`"),
+    node(
+        "li",
+        LI,
+        &[],
+        &["editor"],
+        "a list item line: bullet (`.ul`), numbered (`.ol`), task (`.task`, done: `.done`)",
+    ),
+    node("pre", PRE, &[], &["editor"], "a line of a code block (`.fence`: its fences)"),
+    node("tr", TR, &[], &["editor"], "a table row (`.head`, `.delimiter`)"),
+    node("th", &[], &[], &["tr"], "a header cell"),
+    node("td", &[], &[], &["tr"], "a cell"),
+    node("strong", &[], &[], INLINE_PARENTS, "`**bold**`"),
+    node("em", &[], &[], INLINE_PARENTS, "`*italic*`"),
+    node("del", &[], &[], INLINE_PARENTS, "`~~struck~~`"),
+    node("mark", &[], &[], INLINE_PARENTS, "`==highlight==`"),
+    node("code", &[], &[], INLINE_PARENTS, "`` `code` ``"),
+    node(
+        "a",
+        &["wikilink", "external", "embed"],
+        &[],
+        INLINE_PARENTS,
+        "a link: `[[note]]`, `[text](url)`, `![[embed]]`",
+    ),
+    node(
+        "span",
+        &["marker", "tag", "math", "comment", "footnote", "url", "escape", "bullet", "checkbox", "hint", "location"],
+        &[],
+        &["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li", "pre", "th", "td", "a", "item", "sidebar"],
+        "Markdown syntax (`.marker`), `#tag`, `$math$`, `%%comment%%`, `[^1]`, a bare URL, `\\*`, a list bullet or task box; in panels a faint hint",
+    ),
+    node(
+        "::selection",
+        &[],
+        &[],
+        &["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li", "pre", "tr"],
+        "selected text, under its line (`h1::selection`, or `::selection` for all)",
+    ),
+];
+
+/// A custom property of the built-in theme: what overriding it changes.
+#[derive(Clone, Copy, Debug, Serialize)]
+pub struct VarDef {
+    pub name: &'static str,
+    pub doc: &'static str,
+}
+
+const fn var(name: &'static str, doc: &'static str) -> VarDef {
+    VarDef { name, doc }
+}
+
+/// The variables of the built-in theme, by tier: the palette, then what is built from it.
+/// Themes usually change only these.
+pub const VARIABLES: &[VarDef] = &[
+    var("--accent", "the accent colour: links, tags, bullets, the caret, selections (a setting)"),
+    var("--background", "the note's background"),
+    var("--background-secondary", "panels and bars"),
+    var("--background-hover", "a row or button under the pointer"),
+    var("--background-code", "code spans and blocks"),
+    var("--text", "body text"),
+    var("--text-muted", "secondary text: quotes, done tasks, folders, panel headings"),
+    var("--text-faint", "Markdown syntax, hints, disabled commands"),
+    var("--text-on-accent", "text drawn on the accent colour"),
+    var("--border", "lines between things: table rows, the palette's frame"),
+    var("--selection", "selected text (from the accent)"),
+    var("--active", "the current row in a panel or the palette (from the accent)"),
+    var("--highlight", "`==highlight==`"),
+    var("--font-interface", "the font of panels and bars (a setting)"),
+    var("--font-text", "the font of notes (a setting)"),
+    var("--font-monospace", "the font of code (a setting)"),
+    var("--font-size", "the note's text size (a setting)"),
+    var("--font-size-interface", "the size of panels and bars"),
+    var("--line-height", "the note's line height"),
+    var("--line-width", "the note's maximum line length"),
+    var("--radius", "the corner radius of rows, buttons and code"),
+    var("--h1-size", "heading sizes, `h1` to `h6`"),
+    var("--h2-size", ""),
+    var("--h3-size", ""),
+    var("--h4-size", ""),
+    var("--h5-size", ""),
+    var("--h6-size", ""),
+    var("--heading-weight", "the weight of headings"),
+    var("--heading-color", "the colour of headings"),
+    var("--link", "the colour of links"),
+    var("--caret-width", "the caret's thickness"),
+];
+
+/// Whether `tag` is a node of the tree.
+pub fn knows_tag(tag: &str) -> bool {
+    NODES.iter().any(|n| n.tag == tag)
+}
+
+/// Whether some node `tag` (any tag: `None`) may carry `class`.
+pub fn knows_class(tag: Option<&str>, class: &str) -> bool {
+    NODES.iter().filter(|n| tag.is_none_or(|t| t == n.tag)).any(|n| n.classes.contains(&class))
+}
+
+fn knows_states(tag: Option<&str>, states: u8) -> Result<(), &'static str> {
+    for (bit, name) in State::NAMES.iter().enumerate() {
+        let b = 1u8 << bit;
+        if states & b != 0 && !NODES.iter().filter(|n| tag.is_none_or(|t| t == n.tag)).any(|n| n.states.contains(name))
+        {
+            return Err(name);
+        }
+    }
+    Ok(())
+}
+
+/// Why `c` can never match a node of the tree, if it can't.
+fn never(c: &Compound) -> Option<String> {
+    let tag = c.tag.as_deref();
+    if let Some(t) = tag
+        && !knows_tag(t)
+    {
+        return Some(format!("`{t}` is not a node of Pyrite's style tree"));
+    }
+    for class in &c.classes {
+        if !knows_class(tag, class) {
+            return Some(match tag {
+                Some(t) => format!("no `{t}` node has the class `.{class}`"),
+                None => format!("no node has the class `.{class}`"),
+            });
+        }
+    }
+    if let Err(state) = knows_states(tag, c.states) {
+        return Some(format!("`:{state}` never applies to {}", tag.unwrap_or("any node")));
+    }
+    if c.root && tag.is_some_and(|t| t != "app") {
+        return Some("`:root` is the `app` node".into());
+    }
+    for f in &c.filters {
+        // `:is(x, y)` can't match when no alternative can; `:not()` always can.
+        if f.kind != crate::parse::FilterKind::Not && f.list.iter().all(|x| never(x).is_some()) {
+            return f.list.first().and_then(never);
+        }
+    }
+    None
+}
+
+/// Warnings for the selectors of `sheet` that can never match: unknown tags, classes or
+/// states. The rules still apply (a later Pyrite may add the node).
+pub fn lint(sheet: &Stylesheet) -> Vec<Diagnostic> {
+    let mut out = Vec::new();
+    for rule in &sheet.rules {
+        for sel in &rule.selectors {
+            if let Some(why) = sel.parts.iter().find_map(|(c, _)| never(c)) {
+                out.push(Diagnostic {
+                    line: rule.line,
+                    message: format!("{why}: this selector never matches"),
+                    level: Level::Warning,
+                });
+                if out.len() >= crate::parse::MAX_DIAGNOSTICS {
+                    return out;
+                }
+            }
+        }
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{DEFAULT_CSS, parse};
+
+    #[test]
+    fn the_built_in_theme_only_names_nodes_of_the_tree() {
+        assert_eq!(lint(&parse(DEFAULT_CSS)), vec![]);
+    }
+
+    #[test]
+    fn the_built_in_theme_defines_exactly_the_documented_variables() {
+        let sheet = parse(DEFAULT_CSS);
+        let mut defined: Vec<&str> = sheet
+            .rules
+            .iter()
+            .filter(|r| {
+                r.selectors
+                    .iter()
+                    .any(|s| s.parts.iter().any(|(c, _)| c.root || c.classes.iter().any(|k| k == "theme-dark")))
+            })
+            .flat_map(|r| r.declarations.iter().map(|d| d.name.as_str()))
+            .filter(|n| n.starts_with("--"))
+            .collect();
+        defined.sort_unstable();
+        defined.dedup();
+        let mut documented: Vec<&str> = VARIABLES.iter().map(|v| v.name).collect();
+        documented.sort_unstable();
+        assert_eq!(defined, documented);
+    }
+
+    /// Themes override the built-in variables with `:root` or `.theme-dark` and win by source
+    /// order: the built-in theme never uses a more specific selector for them.
+    #[test]
+    fn the_built_in_variables_are_easy_to_override() {
+        for r in parse(DEFAULT_CSS).rules.iter().filter(|r| r.declarations.iter().any(|d| d.name.starts_with("--"))) {
+            assert!(r.selectors.iter().all(|s| s.specificity <= (1, 0)), "line {}", r.line);
+        }
+    }
+
+    #[test]
+    fn selectors_that_never_match_are_warned_about() {
+        let s = parse(
+            "h7 { color: red }\nli.urgent { color: red }\nsidebar:checked { color: red }\n\
+             :is(h7, h8) { color: red }\nli:not(.x) { color: red }\n.done, h1 { color: red }\nh1:root { color: red }",
+        );
+        let lines: Vec<usize> = lint(&s).iter().map(|d| d.line).collect();
+        assert_eq!(lines, vec![1, 2, 3, 4, 7]);
+        assert!(lint(&s).iter().all(|d| d.level == Level::Warning));
+    }
+}

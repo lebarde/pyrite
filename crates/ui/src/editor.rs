@@ -19,7 +19,7 @@ use pyrite_engine::render::{Display, Elem, Mode, RenderLine, render_line, render
 use pyrite_engine::style::{ComputedStyle, Node};
 use pyrite_engine::{Selection, Session};
 
-use crate::look::{Look, color};
+use crate::look::{Look, color, paint_box, tint};
 
 /// A piece of the shown text and the source it comes from.
 #[derive(Clone, Debug)]
@@ -48,6 +48,8 @@ struct Layout {
     boxes: Vec<Checkbox>,
     links: Vec<LinkSpan>,
     style: Arc<ComputedStyle>,
+    /// The line's `::selection`.
+    selection: Arc<ComputedStyle>,
 }
 
 /// What a layout was made from: the same block (kept alive, so its address can't be reused),
@@ -255,14 +257,15 @@ struct Piece {
     cell: Option<usize>,
 }
 
-/// The line's render runs, styled: its pieces, the line's style and its element classes.
+/// The line's render runs, styled: its pieces, the line's style, its `::selection` style and
+/// its render line.
 fn pieces(
     look: &mut Look,
     block: &Block,
     kind: Kind,
     mode: Mode,
     active: bool,
-) -> (Vec<Piece>, Arc<ComputedStyle>, RenderLine) {
+) -> (Vec<Piece>, Arc<ComputedStyle>, Arc<ComputedStyle>, RenderLine) {
     let rl = match kind {
         Kind::Line => render_line(block, mode, active),
         Kind::Row(role) => render_table_row(block, role, mode, active),
@@ -279,6 +282,7 @@ fn pieces(
     }
     let lnode = line_node(&rl.elem, &classes);
     let line_style = look.style(&[EDITOR, lnode]);
+    let selection = look.style(&[EDITOR, lnode, Node::new("::selection")]);
     let mut out = Vec::with_capacity(rl.runs.len().saturating_add(1));
     for run in &rl.runs {
         let class_lists: Vec<Vec<&str>> = run.nodes.iter().map(|e| e.classes.to_vec()).collect();
@@ -314,7 +318,7 @@ fn pieces(
             cell: None,
         });
     }
-    (out, line_style, rl)
+    (out, line_style, selection, rl)
 }
 
 /// The width of each cell's visible text (a table row's), for the column grid.
@@ -346,8 +350,9 @@ fn layout_block(
     wrap: f32,
     cols: Option<&Columns>,
 ) -> Layout {
-    let (pieces, line_style, rl) = pieces(look, block, kind, mode, active);
-    let inner = (wrap - line_style.padding.left - line_style.padding.right - line_style.border_width.left).max(40.0);
+    let (pieces, line_style, selection, rl) = pieces(look, block, kind, mode, active);
+    let (pad, border) = (line_style.padding, line_style.border_width);
+    let inner = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
     let wrapping = if cols.is_some() { TextWrapping::no_max_width() } else { TextWrapping::wrap_at_width(inner) };
     let own = if cols.is_some() { cell_widths(ui, &pieces) } else { Vec::new() };
 
@@ -398,7 +403,7 @@ fn layout_block(
         job.append("", 0.0, look.text_format(&line_style));
     }
     let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
-    Layout { galley, segs, boxes, links: rl.links, style: line_style }
+    Layout { galley, segs, boxes, links: rl.links, style: line_style, selection }
 }
 
 impl Editor {
@@ -474,7 +479,7 @@ impl Editor {
             m.used = true;
             return Arc::clone(&m.widths);
         }
-        let (p, _, _) = pieces(look, block, Kind::Row(role), mode, false);
+        let (p, _, _, _) = pieces(look, block, Kind::Row(role), mode, false);
         let widths = Arc::new(cell_widths(ui, &p));
         self.measured.insert(addr, Measured { block: Arc::clone(block), key, widths: Arc::clone(&widths), used: true });
         widths
@@ -509,8 +514,7 @@ impl Editor {
         let editor_style = look.style(&[EDITOR]);
         let mode = s.appearance.mode;
         let (sel_a, sel_b) = s.sel.ordered();
-        let selection_style = look.style(&[EDITOR, Node::new("selection")]);
-        let caret_style = look.style(&[EDITOR, Node::new("caret")]);
+        let caret_width = editor_style.var_length("--caret-width").unwrap_or(2.0).clamp(1.0, 8.0);
         let mut asked = None;
         self.laid_out = 0;
         for c in self.cache.values_mut() {
@@ -564,12 +568,17 @@ impl Editor {
                 };
                 let l = self.layout(ui, look, block, kind, mode, active, wrap, cols);
                 let st = &l.style;
+                // A line the theme hides (`display: none`) still shows while it holds the
+                // caret or the selection: what is being edited never disappears.
+                if st.hidden && !(active || (i >= sel_a.block && i <= sel_b.block)) {
+                    continue;
+                }
+                let (pad, border) = (st.padding, st.border_width);
                 y += st.margin.top;
-                let inset = st.padding.left + st.border_width.left;
-                let origin = pos2(left + inset, y + st.padding.top);
+                let origin = pos2(left + pad.left + border.left, y + border.top + pad.top);
                 let frame = Rect::from_min_size(
                     pos2(left, y),
-                    vec2(wrap, l.galley.size().y + st.padding.top + st.padding.bottom),
+                    vec2(wrap, l.galley.size().y + border.top + pad.top + pad.bottom + border.bottom),
                 );
                 y = frame.bottom() + st.margin.bottom;
                 lines.push(Line { block: i, layout: l, origin, frame, rendered: mode != Mode::Source && !active });
@@ -584,10 +593,7 @@ impl Editor {
 
             for line in lines.iter().filter(|l| l.frame.intersects(clip)) {
                 let ls = &line.layout.style;
-                if ls.background.a > 0 {
-                    painter.rect_filled(line.frame, ls.border_radius, color(ls.background));
-                }
-                paint_borders(painter, line.frame, ls);
+                paint_box(painter, line.frame, ls);
                 let text = s.doc.block(line.block).map_or("", |b| b.text.as_str());
                 // The selection, under the text.
                 if !s.sel.is_collapsed() && line.block >= sel_a.block && line.block <= sel_b.block {
@@ -600,7 +606,7 @@ impl Editor {
                         from,
                         to,
                         line.block < sel_b.block,
-                        color(selection_style.background),
+                        tint(line.layout.selection.background, &line.layout.selection),
                     );
                 }
                 painter.galley(line.origin, Arc::clone(line.galley()), color(ls.color));
@@ -615,8 +621,8 @@ impl Editor {
             if let Some(line) = caret_line {
                 let text = s.doc.block(line.block).map_or("", |b| b.text.as_str());
                 let r = line.caret_rect(text, s.sel.focus.off);
-                let w = caret_style.border_width.left.max(1.0);
-                painter.line_segment([r.left_top(), r.left_bottom()], Stroke::new(w, color(caret_style.color)));
+                let ls = &line.layout.style;
+                painter.line_segment([r.left_top(), r.left_bottom()], Stroke::new(caret_width, tint(ls.caret(), ls)));
                 if self.reveal {
                     ui.scroll_to_rect(r.expand(24.0), None);
                     self.reveal = false;
@@ -719,21 +725,6 @@ impl Editor {
         }
         hit_lines(&self.lines, doc, pos2(x, y))
     }
-}
-
-/// The borders of a line's box (a quote's bar, a table row's rule).
-fn paint_borders(painter: &egui::Painter, r: Rect, ls: &ComputedStyle) {
-    let c = color(ls.border_color);
-    let b = ls.border_width;
-    let side = |w: f32, a: Pos2, z: Pos2| {
-        if w > 0.0 {
-            painter.line_segment([a, z], Stroke::new(w, c));
-        }
-    };
-    side(b.left, pos2(r.left() + b.left / 2.0, r.top()), pos2(r.left() + b.left / 2.0, r.bottom()));
-    side(b.right, pos2(r.right() - b.right / 2.0, r.top()), pos2(r.right() - b.right / 2.0, r.bottom()));
-    side(b.top, pos2(r.left(), r.top() + b.top / 2.0), pos2(r.right(), r.top() + b.top / 2.0));
-    side(b.bottom, pos2(r.left(), r.bottom() - b.bottom / 2.0), pos2(r.right(), r.bottom() - b.bottom / 2.0));
 }
 
 /// A clickable thing under the pointer.

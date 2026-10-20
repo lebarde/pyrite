@@ -1,108 +1,144 @@
 /* Pyrite's built-in theme. Original work, part of Pyrite (MIT OR Apache-2.0).
  *
- * It is also the reference of the style tree: every node Pyrite paints is styled here.
+ * It styles every node of the style tree (listed by `appearance.vocabulary` and in
+ * docs/theming.md):
  *
  *   app (:root, .theme-light | .theme-dark)
  *     toolbar > button (:hover :active :disabled)
- *     editor
- *       p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
- *       tr (.head .delimiter) > th | td                one per line; .is-active on the
- *                                   caret's lines, .is-source where syntax shows
- *         strong, em, del, mark, code, a (.wikilink .external .embed)
- *         span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
- *       selection, caret
- *     sidebar > h2, item (.folder .note .action .is-active :hover) > span.hint
+ *     sidebar (.explorer | .backlinks) > h2, item (.folder .note .action .is-active :hover) > span.hint
  *     statusbar
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
+ *     editor
+ *       p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
+ *       tr (.head .delimiter) > th | td               one per line; .is-active on the caret's
+ *                                                     lines, .is-source where syntax shows
+ *         strong, em, del, mark, code, a (.wikilink .external .embed)
+ *         span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
+ *         ::selection
  *
- * Themes override the variables first; then any rule. Unsupported CSS is reported by
- * `appearance.checkTheme` and skipped. See docs/theming.md.
+ * A theme usually overrides the variables below, then any rule. The variables come in
+ * tiers: the palette (--accent, --background…, --text…), what is derived from it
+ * (--selection, --active, --link…), then per element (--h1-size…). Settings (accent colour,
+ * fonts, text size) set the variables marked "setting" over every theme.
  */
 
 :root {
-  --bg: #f4f3ef;
-  --bg-chrome: #e6e4de;
-  --bg-hover: #d6d3cb;
-  --bg-code: #e9e7e1;
-  --text: #1f1e1c;
-  --text-muted: #6b6862;
-  --text-faint: #9c988f;
+  /* Palette */
   --accent: #2f6f5e;
-  --selection: #2f6f5e40;
-  --mark: #f2d77a80;
-  --border: #d0cdc5;
+  --background: #f4f3ef;
+  --background-secondary: #e8e6e0;
+  --text: #1f1e1c;
+  --text-muted: #67645e;
+  --text-faint: #9a968d;
+  --text-on-accent: #ffffff;
 
+  /* Derived */
+  --background-hover: color-mix(in srgb, var(--text) 8%, transparent);
+  --background-code: color-mix(in srgb, var(--text) 6%, transparent);
+  --border: color-mix(in srgb, var(--text) 14%, transparent);
+  --selection: color-mix(in srgb, var(--accent) 24%, transparent);
+  --active: color-mix(in srgb, var(--accent) 15%, transparent);
+  --highlight: color-mix(in srgb, #f0c94a 55%, transparent);
+  --link: var(--accent);
+
+  /* Type and metrics */
+  --font-interface: "Liberation Sans", sans-serif;
   --font-text: "Liberation Sans", sans-serif;
-  --font-mono: "Liberation Mono", monospace;
-  --text-size: 16px;
+  --font-monospace: "Liberation Mono", monospace;
+  --font-size: 16px;
+  --font-size-interface: 14px;
+  --line-height: 1.6;
   --line-width: 44em;
+  --radius: 4px;
+  --caret-width: 2px;
 
-  font-family: var(--font-text);
-  font-size: 14px;
+  /* Headings */
+  --h1-size: 1.8em;
+  --h2-size: 1.5em;
+  --h3-size: 1.3em;
+  --h4-size: 1.15em;
+  --h5-size: 1.05em;
+  --h6-size: 1em;
+  --heading-weight: bold;
+  --heading-color: var(--text);
+
+  font-family: var(--font-interface);
+  font-size: var(--font-size-interface);
+  line-height: 1.4;
   color: var(--text);
-  background: var(--bg);
+  background: var(--background);
+  caret-color: var(--accent);
 }
 
 .theme-dark {
-  --bg: #1d1e20;
-  --bg-chrome: #2a2b2e;
-  --bg-hover: #3a3b3f;
-  --bg-code: #26272a;
-  --text: #e8e6e1;
-  --text-muted: #9a9790;
-  --text-faint: #6e6b65;
   --accent: #6fc2a8;
-  --selection: #6fc2a840;
-  --mark: #8a6d1a90;
-  --border: #3a3b3f;
+  --background: #1e1f21;
+  --background-secondary: #26272a;
+  --text: #e6e4df;
+  --text-muted: #a09d96;
+  --text-faint: #6f6c66;
+  --text-on-accent: #10201b;
+  --background-hover: color-mix(in srgb, var(--text) 9%, transparent);
+  --selection: color-mix(in srgb, var(--accent) 30%, transparent);
+  --active: color-mix(in srgb, var(--accent) 18%, transparent);
+  --highlight: color-mix(in srgb, #b8901f 60%, transparent);
 }
 
 /* Chrome */
-toolbar, statusbar { background: var(--bg-chrome); color: var(--text); padding: 4px 8px; }
-statusbar { color: var(--text-muted); padding: 3px 8px; }
-button { color: var(--text); border-radius: 4px; padding: 4px; }
-button:hover { background: var(--bg-hover); }
+toolbar, statusbar, sidebar { background: var(--background-secondary); }
+toolbar { padding: 4px 8px; border-bottom: 1px solid var(--border); }
+statusbar { color: var(--text-muted); padding: 3px 8px; border-top: 1px solid var(--border); }
+button { border-radius: var(--radius); padding: 4px; }
+button:hover { background: var(--background-hover); }
+button:active { background: var(--active); }
 button:disabled { color: var(--text-faint); }
 
-sidebar { background: var(--bg-chrome); padding: 8px; }
+sidebar { padding: 8px; }
+sidebar.explorer { border-right: 1px solid var(--border); }
+sidebar.backlinks { border-left: 1px solid var(--border); }
 sidebar h2 { font-size: 0.85em; font-weight: bold; color: var(--text-muted); margin: 4px 0 6px 0; }
-sidebar item { padding: 2px 6px; border-radius: 4px; }
-sidebar item:hover { background: var(--bg-hover); }
-sidebar item.is-active { background: var(--selection); }
+sidebar item { padding: 2px 6px; border-radius: var(--radius); }
+sidebar item:hover { background: var(--background-hover); }
+sidebar item.is-active { background: var(--active); }
 sidebar item.folder { color: var(--text-muted); }
 sidebar item.action { color: var(--accent); }
-sidebar span.hint { color: var(--text-faint); font-size: 0.85em; }
+span.hint { color: var(--text-faint); font-size: 0.85em; }
 
-palette { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
-palette input { background: var(--bg-chrome); border-radius: 4px; padding: 6px; }
-palette item { padding: 4px 8px; border-radius: 4px; }
-palette item:hover { background: var(--bg-hover); }
-palette item.is-selected { background: var(--selection); }
+palette { background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+palette input { background: var(--background-secondary); border-radius: var(--radius); padding: 6px; }
+palette item { padding: 4px 8px; border-radius: var(--radius); }
+palette item:hover { background: var(--background-hover); }
+palette item.is-selected { background: var(--active); }
 palette item:disabled { color: var(--text-faint); }
-palette kbd { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.85em; }
+palette kbd { color: var(--text-muted); font-family: var(--font-monospace); font-size: 0.85em; }
 palette span.location { color: var(--text-faint); font-size: 0.85em; }
 
 /* The note */
 editor {
-  font-size: var(--text-size);
-  line-height: 1.6;
+  font-family: var(--font-text);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
   max-width: var(--line-width);
   padding: 24px 32px;
 }
-selection { background: var(--selection); }
-caret { color: var(--accent); border-width: 2px; }
+::selection { background: var(--selection); }
 
-h1, h2, h3, h4, h5, h6 { font-weight: bold; line-height: 1.3; margin-top: 0.4em; }
-h1 { font-size: 1.8em; }
-h2 { font-size: 1.5em; }
-h3 { font-size: 1.3em; }
-h4 { font-size: 1.15em; }
-h5 { font-size: 1.05em; }
-h6 { font-size: 1em; color: var(--text-muted); }
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--heading-weight);
+  color: var(--heading-color);
+  line-height: 1.3;
+  margin-top: 0.4em;
+}
+h1 { font-size: var(--h1-size); }
+h2 { font-size: var(--h2-size); }
+h3 { font-size: var(--h3-size); }
+h4 { font-size: var(--h4-size); }
+h5 { font-size: var(--h5-size); }
+h6 { font-size: var(--h6-size); color: var(--text-muted); }
 
 blockquote { color: var(--text-muted); border-left: 3px solid var(--accent); padding-left: 12px; }
 li.done { color: var(--text-muted); text-decoration: line-through; }
-pre { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-code); padding: 0 8px; }
+pre { font-family: var(--font-monospace); font-size: 0.9em; background: var(--background-code); padding: 0 8px; }
 pre.fence { color: var(--text-faint); }
 
 tr { border-bottom: 1px solid var(--border); }
@@ -114,15 +150,15 @@ th { font-weight: bold; }
 strong { font-weight: bold; }
 em { font-style: italic; }
 del { text-decoration: line-through; }
-mark { background: var(--mark); }
-code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-code); border-radius: 3px; }
-a { color: var(--accent); }
+mark { background: var(--highlight); }
+code { font-family: var(--font-monospace); font-size: 0.9em; background: var(--background-code); border-radius: 3px; }
+a { color: var(--link); }
 a.embed { font-style: italic; }
 
 span.marker { color: var(--text-faint); font-weight: normal; font-style: normal; text-decoration: none; }
 span.bullet, span.checkbox { color: var(--accent); text-decoration: none; }
 span.tag { color: var(--accent); }
-span.math { font-family: var(--font-mono); color: var(--accent); }
+span.math { font-family: var(--font-monospace); color: var(--accent); }
 span.comment { color: var(--text-faint); }
 span.footnote { color: var(--accent); font-size: 0.8em; }
 span.url { color: var(--text-faint); }

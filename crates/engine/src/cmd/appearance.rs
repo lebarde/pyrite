@@ -8,7 +8,7 @@ use pyrite_render::{Mode, render_line, render_table_row, table};
 use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
-use crate::appearance::{MAX_SNIPPETS, Sheet, scheme_name};
+use crate::appearance::{FONT_SIZES, FontRole, MAX_SNIPPETS, Sheet, font_name, scheme_name};
 use crate::{CmdError, CmdResult, CommandSpec, Session, io, p};
 
 /// Largest theme or snippet accepted.
@@ -43,12 +43,28 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"name": string}"#)
             .example(r#"{"name": "big-headings"}"#)
             .pure(),
+        CommandSpec::new("appearance.setAccentColor", "Set Accent Color", "Settings › Appearance", set_accent)
+            .params(r#"{"color"?: CSS colour} (none: the theme's own)"#)
+            .example(r##"{"color": "#8a4fff"}"##)
+            .pure(),
+        CommandSpec::new("appearance.setFontSize", "Set Font Size", "Settings › Appearance", set_font_size)
+            .params(r#"{"size"?: number (pixels, 8 to 48)} (none: the theme's own)"#)
+            .example(r#"{"size": 18}"#)
+            .pure(),
+        CommandSpec::new("appearance.setFont", "Set Font", "Settings › Appearance", set_font)
+            .params(r#"{"role": "interface" | "text" | "monospace", "family"?: string} (no family: the theme's own)"#)
+            .example(r#"{"role": "text", "family": "Liberation Serif"}"#)
+            .pure(),
+        CommandSpec::new("appearance.vocabulary", "Theme Vocabulary", "Agents", vocabulary)
+            .params(r#"{"part"?: "nodes" | "variables" | "properties"} (default: all)"#)
+            .example(r#"{"part": "variables"}"#)
+            .pure(),
         CommandSpec::new("appearance.checkTheme", "Check Theme", "Agents", check_theme)
             .params(r#"{"css"?: string, "path"?: string} (neither: the current theme and snippets)"#)
             .example(r#"{"css": "h1 { colour: red }"}"#)
             .pure(),
         CommandSpec::new("appearance.inspect", "Inspect Style", "Agents", inspect)
-            .params(r#"{"path": string (style nodes, e.g. "editor > h1 > strong" or "palette item.is-selected:hover")}"#)
+            .params(r#"{"path": string (style nodes, e.g. "editor > h1 > strong" or "palette item.is-selected:hover"), "vars"?: true | [string] (the custom properties in scope)}"#)
             .example(r#"{"path": "editor > h1"}"#)
             .pure(),
         CommandSpec::new("appearance.state", "Appearance State", "Agents", state).pure(),
@@ -140,7 +156,11 @@ fn css_param(s: &Session, v: &Value) -> Result<Option<(String, String)>, CmdErro
 }
 
 fn diagnostics_json(d: &[pyrite_style::Diagnostic]) -> Vec<Value> {
-    d.iter().map(|d| json!({"line": d.line, "message": d.message})).collect()
+    d.iter().map(|d| json!({"line": d.line, "level": d.level, "message": d.message})).collect()
+}
+
+fn errors(d: &[pyrite_style::Diagnostic]) -> usize {
+    d.iter().filter(|d| d.level == pyrite_style::Level::Error).count()
 }
 
 fn set_theme(s: &mut Session, v: &Value) -> CmdResult {
@@ -190,19 +210,30 @@ fn remove_snippet(s: &mut Session, v: &Value) -> CmdResult {
 fn check_theme(s: &mut Session, v: &Value) -> CmdResult {
     match css_param(s, v)? {
         Some((name, css)) => {
-            let sheet = pyrite_style::parse(&css);
-            Ok(
-                json!({"name": name, "rules": sheet.rules.len(), "ok": sheet.diagnostics.is_empty(), "diagnostics": diagnostics_json(&sheet.diagnostics)}),
-            )
+            let sheet = pyrite_style::parse_linted(&css);
+            let d = &sheet.diagnostics;
+            Ok(json!({
+                "name": name,
+                "rules": sheet.rules.len(),
+                "ok": d.is_empty(),
+                "errors": errors(d),
+                "warnings": d.len().saturating_sub(errors(d)),
+                "diagnostics": diagnostics_json(d),
+            }))
         }
         None => {
-            let all: Vec<Value> = s
-                .appearance
-                .diagnostics()
-                .into_iter()
-                .map(|(sheet, d)| json!({"sheet": sheet, "line": d.line, "message": d.message}))
+            let all = s.appearance.diagnostics();
+            let only: Vec<pyrite_style::Diagnostic> = all.iter().map(|(_, d)| d.clone()).collect();
+            let list: Vec<Value> = all
+                .iter()
+                .map(|(sheet, d)| json!({"sheet": sheet, "line": d.line, "level": d.level, "message": d.message}))
                 .collect();
-            Ok(json!({"ok": all.is_empty(), "diagnostics": all}))
+            Ok(json!({
+                "ok": list.is_empty(),
+                "errors": errors(&only),
+                "warnings": only.len().saturating_sub(errors(&only)),
+                "diagnostics": list,
+            }))
         }
     }
 }
@@ -211,11 +242,18 @@ fn inspect(s: &mut Session, v: &Value) -> CmdResult {
     let path = p::req_str(v, "path")?;
     let style = s.appearance.inspect(path).map_err(CmdError::Params)?;
     let mut out = serde_json::to_value(&style).map_err(|e| CmdError::Failed(e.to_string()))?;
-    // Colours as `#rrggbb(aa)`: what a theme author writes.
-    if let Some(obj) = out.as_object_mut() {
-        obj.insert("color".into(), json!(style.color.hex()));
-        obj.insert("background".into(), json!(style.background.hex()));
-        obj.insert("border_color".into(), json!(style.border_color.hex()));
+    // The variables in scope, resolved: what `var()` would give here.
+    let wanted: Vec<String> = match v.get("vars") {
+        Some(Value::Array(names)) => names.iter().filter_map(Value::as_str).take(64).map(str::to_string).collect(),
+        Some(Value::Bool(true)) => style.vars.keys().take(256).cloned().collect(),
+        _ => Vec::new(),
+    };
+    if !wanted.is_empty()
+        && let Some(obj) = out.as_object_mut()
+    {
+        let vars: serde_json::Map<String, Value> =
+            wanted.into_iter().map(|n| (n.clone(), style.var(&n).map_or(Value::Null, Value::String))).collect();
+        obj.insert("vars".into(), Value::Object(vars));
     }
     Ok(out)
 }
@@ -227,8 +265,72 @@ fn state(s: &mut Session, _: &Value) -> CmdResult {
         "mode": mode_name(a.mode),
         "theme": a.theme.as_ref().map_or("default", |t| t.name.as_str()),
         "snippets": a.snippets.iter().map(|x| x.name.as_str()).collect::<Vec<_>>(),
+        "settings": a.settings.to_json(),
         "diagnostics": a.diagnostics().len(),
     }))
+}
+
+fn set_accent(s: &mut Session, v: &Value) -> CmdResult {
+    let accent = match p::str(v, "color") {
+        None => None,
+        Some(c) => Some(pyrite_style::value::parse_color(c).ok_or_else(|| {
+            CmdError::Params(format!("`{}` is not a CSS colour", c.chars().take(40).collect::<String>()))
+        })?),
+    };
+    s.appearance.settings.accent = accent;
+    s.appearance.rebuild();
+    done(s, json!({"accent": accent.map(|c| c.hex())}))
+}
+
+fn set_font_size(s: &mut Session, v: &Value) -> CmdResult {
+    let size = match v.get("size") {
+        None | Some(Value::Null) => None,
+        Some(n) => {
+            let px = n.as_f64().map(|x| x as f32).filter(|x| FONT_SIZES.contains(x)).ok_or_else(|| {
+                CmdError::Params(format!(
+                    "`size` is a number of pixels from {} to {}",
+                    FONT_SIZES.start(),
+                    FONT_SIZES.end()
+                ))
+            })?;
+            Some(px)
+        }
+    };
+    s.appearance.settings.font_size = size;
+    s.appearance.rebuild();
+    done(s, json!({"fontSize": size}))
+}
+
+fn set_font(s: &mut Session, v: &Value) -> CmdResult {
+    let role = FontRole::parse(p::req_str(v, "role")?)
+        .ok_or_else(|| CmdError::Params("`role` is \"interface\", \"text\" or \"monospace\"".into()))?;
+    let family = match p::str(v, "family") {
+        None => None,
+        Some(f) => Some(font_name(f).ok_or_else(|| {
+            CmdError::Params("`family` is a font name: letters, digits, spaces, `-`, `_`, at most 64".into())
+        })?),
+    };
+    s.appearance.settings.set_font(role, family.clone());
+    s.appearance.rebuild();
+    done(s, json!({"role": role.name(), "family": family}))
+}
+
+/// What a theme can select and change: the style tree's nodes, the built-in theme's variables,
+/// the properties of the subset.
+fn vocabulary(_: &mut Session, v: &Value) -> CmdResult {
+    use pyrite_style::{State, parse::PSEUDO_ELEMENTS, props::PROPERTIES, vocab};
+    let all = json!({
+        "nodes": vocab::NODES,
+        "variables": vocab::VARIABLES,
+        "properties": PROPERTIES,
+        "pseudoClasses": State::NAMES.iter().copied().chain(["root", "is()", "where()", "not()"]).collect::<Vec<_>>(),
+        "pseudoElements": PSEUDO_ELEMENTS.iter().map(|p| format!("::{p}")).collect::<Vec<_>>(),
+    });
+    match p::str(v, "part") {
+        None => Ok(all),
+        Some(part @ ("nodes" | "variables" | "properties")) => Ok(json!({ part: all.get(part) })),
+        Some(_) => Err(CmdError::Params("`part` is \"nodes\", \"variables\" or \"properties\"".into())),
+    }
 }
 
 /// How lines render: their element and runs (source range, style nodes, display).

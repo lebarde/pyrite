@@ -11,16 +11,31 @@ pub const MAX_RULES: usize = 10_000;
 pub const MAX_DIAGNOSTICS: usize = 200;
 const MAX_COMPOUNDS: usize = 32;
 
-/// Something in the stylesheet that was skipped, and why. `line` is 1-based.
+/// Something in the stylesheet that was skipped (an error) or that can't have an effect (a
+/// warning), and why. `line` is 1-based.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct Diagnostic {
     pub line: usize,
     pub message: String,
+    pub level: Level,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Level {
+    /// Outside the subset or invalid: skipped.
+    Error,
+    /// Kept, but it can never apply (see `vocab::lint`).
+    Warning,
 }
 
 impl fmt::Display for Diagnostic {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "line {}: {}", self.line, self.message)
+        let level = match self.level {
+            Level::Error => "error",
+            Level::Warning => "warning",
+        };
+        write!(f, "line {}: {level}: {}", self.line, self.message)
     }
 }
 
@@ -40,7 +55,9 @@ pub enum Combinator {
     Child,
 }
 
-/// The node states a selector can ask for (`:hover`…), as bits of [`crate::State`].
+/// A compound selector: a tag (or a pseudo-element such as `::selection`, stored as its tag),
+/// classes, the node states it asks for (`:hover`…, as bits of [`crate::State`]), `:root`, and
+/// `:is()` / `:where()` / `:not()` filters.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Compound {
     /// `None` for `*` or no tag.
@@ -48,6 +65,48 @@ pub struct Compound {
     pub classes: Vec<String>,
     pub states: u8,
     pub root: bool,
+    pub filters: Vec<Filter>,
+}
+
+/// `:is(a, b)`, `:where(a, b)`, `:not(a, b)`: a list of compound selectors.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Filter {
+    pub kind: FilterKind,
+    pub list: Vec<Compound>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FilterKind {
+    /// Matches when one of the list matches; specificity of the most specific.
+    Is,
+    /// Like `Is`, without specificity.
+    Where,
+    /// Matches when none of the list matches; specificity of the most specific.
+    Not,
+}
+
+/// The pseudo-elements of the subset: each is a node of its own in the style tree, under the
+/// element it belongs to (`h1::selection` is the selected text of an `h1`).
+pub const PSEUDO_ELEMENTS: &[&str] = &["selection"];
+
+/// How deeply `:is()` / `:where()` / `:not()` may nest.
+const MAX_FILTER_DEPTH: usize = 4;
+
+impl Compound {
+    /// (classes + pseudo-classes, tags + pseudo-elements).
+    pub fn specificity(&self) -> (u16, u16) {
+        let n =
+            self.classes.len().saturating_add(self.states.count_ones() as usize).saturating_add(usize::from(self.root));
+        let mut spec = (u16::try_from(n).unwrap_or(u16::MAX), u16::from(self.tag.is_some()));
+        for f in &self.filters {
+            if f.kind == FilterKind::Where {
+                continue;
+            }
+            let best = f.list.iter().map(Compound::specificity).max().unwrap_or((0, 0));
+            spec = (spec.0.saturating_add(best.0), spec.1.saturating_add(best.1));
+        }
+        spec
+    }
 }
 
 /// A complex selector, stored right to left: `parts[0]` is the subject.
@@ -67,6 +126,8 @@ pub struct Declaration {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Rule {
+    /// Where the rule starts (1-based), for diagnostics about it.
+    pub line: usize,
     pub selectors: Vec<Selector>,
     pub declarations: Vec<Declaration>,
     pub scheme: Option<Scheme>,
@@ -133,7 +194,7 @@ impl<'a> Parser<'a> {
     fn diag(&mut self, pos: usize, message: impl Into<String>) {
         if self.sheet.diagnostics.len() < MAX_DIAGNOSTICS {
             let line = self.line_at(pos);
-            self.sheet.diagnostics.push(Diagnostic { line, message: message.into() });
+            self.sheet.diagnostics.push(Diagnostic { line, message: message.into(), level: Level::Error });
         }
     }
 
@@ -243,7 +304,8 @@ impl<'a> Parser<'a> {
             let selectors = self.selectors(at, &prelude);
             let declarations = self.declarations(body_at, body);
             if !selectors.is_empty() && !declarations.is_empty() {
-                self.sheet.rules.push(Rule { selectors, declarations, scheme });
+                let line = self.line_at(at);
+                self.sheet.rules.push(Rule { line, selectors, declarations, scheme });
             }
         }
     }
@@ -284,7 +346,10 @@ impl<'a> Parser<'a> {
                     }
                 }
                 let room = MAX_RULES.saturating_sub(self.sheet.rules.len());
-                self.sheet.rules.extend(inner.sheet.rules.into_iter().take(room));
+                self.sheet.rules.extend(inner.sheet.rules.into_iter().take(room).map(|mut r| {
+                    r.line = r.line.saturating_add(offset);
+                    r
+                }));
             }
             _ => self
                 .diag(at, format!("`{prelude}` is not supported (only `@media (prefers-color-scheme: …)`): ignored")),
@@ -293,8 +358,8 @@ impl<'a> Parser<'a> {
 
     fn selectors(&mut self, at: usize, prelude: &str) -> Vec<Selector> {
         let mut out = Vec::new();
-        for part in prelude.split(',') {
-            match parse_selector(part.trim()) {
+        for part in crate::value::split_top(prelude, ',') {
+            match parse_selector(part) {
                 Ok(s) => out.push(s),
                 Err(why) => self.diag(at, format!("selector `{}`: {why}; ignored", part.trim())),
             }
@@ -334,8 +399,16 @@ impl<'a> Parser<'a> {
                 self.diag(decl_at, format!("`{decl}` has no name or no value: ignored"));
                 continue;
             }
-            if !custom && !crate::value::is_known_property(&name) {
+            if !custom && !crate::props::is_known(&name) {
                 self.diag(decl_at, format!("property `{name}` is not supported: ignored"));
+                continue;
+            }
+            // Values with `var()` can only be checked once substituted, by the cascade.
+            if !custom
+                && !value.contains("var(")
+                && let Err(why) = crate::props::validate(&name, value)
+            {
+                self.diag(decl_at, format!("{why}: ignored"));
                 continue;
             }
             out.push(Declaration { name, value: value.to_string(), important });
@@ -357,13 +430,59 @@ fn is_ident_char(c: char) -> bool {
 
 /// One complex selector: compounds joined by spaces or `>`.
 pub fn parse_selector(text: &str) -> Result<Selector, String> {
+    selector_at_depth(text, 0)
+}
+
+/// The text inside the parentheses that start at `chars` (just past `(`), up to the matching
+/// `)`, which is consumed.
+fn parenthesized(chars: &mut std::iter::Peekable<std::str::Chars<'_>>) -> Result<String, String> {
+    let mut depth = 1usize;
+    let mut inner = String::new();
+    for c in chars.by_ref() {
+        match c {
+            '(' => depth = depth.saturating_add(1),
+            ')' => {
+                depth = depth.saturating_sub(1);
+                if depth == 0 {
+                    return Ok(inner);
+                }
+            }
+            _ => {}
+        }
+        inner.push(c);
+    }
+    Err("a `(` is not closed".into())
+}
+
+/// The argument of `:is()` / `:where()` / `:not()`: compound selectors, comma separated.
+fn compound_list(inner: &str, depth: usize) -> Result<Vec<Compound>, String> {
+    let mut out = Vec::new();
+    for part in crate::value::split_top(inner, ',') {
+        let sel = selector_at_depth(part, depth)?;
+        match sel.parts.as_slice() {
+            [(c, _)] if c.tag.as_deref().is_none_or(|t| !t.starts_with("::")) => out.push(c.clone()),
+            _ => return Err(
+                "only compound selectors (no combinators, no pseudo-elements) go in `:is()`, `:where()` and `:not()`"
+                    .into(),
+            ),
+        }
+    }
+    Ok(out)
+}
+
+fn selector_at_depth(text: &str, depth: usize) -> Result<Selector, String> {
     if text.is_empty() {
         return Err("empty".into());
+    }
+    if depth > MAX_FILTER_DEPTH {
+        return Err("`:is()`, `:where()` and `:not()` nest too deeply".into());
     }
     let mut compounds: Vec<(Compound, Combinator)> = Vec::new();
     let mut pending = Combinator::Descendant;
     let mut chars = text.chars().peekable();
     let mut current: Option<Compound> = None;
+    // A pseudo-element ends the selector.
+    let mut ended = false;
     let finish =
         |cur: &mut Option<Compound>, list: &mut Vec<(Compound, Combinator)>, comb: Combinator| -> Result<(), String> {
             if let Some(c) = cur.take() {
@@ -376,6 +495,9 @@ pub fn parse_selector(text: &str) -> Result<Selector, String> {
         };
     let mut comb_for_current = Combinator::Descendant;
     while let Some(&c) = chars.peek() {
+        if ended {
+            return Err("nothing may follow a pseudo-element".into());
+        }
         if c.is_whitespace() || c == '>' {
             let mut saw_child = false;
             while let Some(&w) = chars.peek() {
@@ -407,8 +529,9 @@ pub fn parse_selector(text: &str) -> Result<Selector, String> {
             }
             '.' | ':' | '#' => {
                 let _ = chars.next();
-                if c == ':' && chars.peek() == Some(&':') {
-                    return Err("pseudo-elements (`::`) are not supported".into());
+                let pseudo_element = c == ':' && chars.peek() == Some(&':');
+                if pseudo_element {
+                    let _ = chars.next();
                 }
                 let mut name = String::new();
                 while let Some(&n) = chars.peek().filter(|n| is_ident_char(**n)) {
@@ -418,11 +541,43 @@ pub fn parse_selector(text: &str) -> Result<Selector, String> {
                 if name.is_empty() {
                     return Err(format!("`{c}` without a name"));
                 }
+                let lower = name.to_ascii_lowercase();
+                if pseudo_element {
+                    if !PSEUDO_ELEMENTS.contains(&lower.as_str()) {
+                        return Err(format!("the pseudo-element `::{name}` is not supported (only `::selection`)"));
+                    }
+                    // `h1::selection` is a `::selection` node whose parent is the `h1`.
+                    let element = Compound { tag: Some(format!("::{lower}")), ..Compound::default() };
+                    let has_host = cur.tag.is_some()
+                        || !cur.classes.is_empty()
+                        || cur.states != 0
+                        || cur.root
+                        || !cur.filters.is_empty();
+                    if has_host {
+                        finish(&mut current, &mut compounds, comb_for_current)?;
+                        comb_for_current = Combinator::Child;
+                    }
+                    current = Some(element);
+                    ended = true;
+                    continue;
+                }
                 match c {
                     '.' => cur.classes.push(name),
                     '#' => return Err("ids (`#`) are not supported; use a class".into()),
-                    _ => match name.to_ascii_lowercase().as_str() {
+                    _ => match lower.as_str() {
                         "root" => cur.root = true,
+                        "is" | "where" | "not" => {
+                            if chars.next() != Some('(') {
+                                return Err(format!("`:{lower}` needs its selectors in parentheses"));
+                            }
+                            let inner = parenthesized(&mut chars)?;
+                            let kind = match lower.as_str() {
+                                "is" => FilterKind::Is,
+                                "where" => FilterKind::Where,
+                                _ => FilterKind::Not,
+                            };
+                            cur.filters.push(Filter { kind, list: compound_list(&inner, depth.saturating_add(1))? });
+                        }
                         other => match crate::State::from_pseudo(other) {
                             Some(bit) => cur.states |= bit,
                             None => return Err(format!("`:{other}` is not supported")),
@@ -436,7 +591,12 @@ pub fn parse_selector(text: &str) -> Result<Selector, String> {
                     name.push(n.to_ascii_lowercase());
                     let _ = chars.next();
                 }
-                if cur.tag.is_some() || !cur.classes.is_empty() || cur.states != 0 || cur.root {
+                if cur.tag.is_some()
+                    || !cur.classes.is_empty()
+                    || cur.states != 0
+                    || cur.root
+                    || !cur.filters.is_empty()
+                {
                     return Err(format!("the tag `{name}` must come first in its part"));
                 }
                 cur.tag = Some(name);
@@ -453,17 +613,15 @@ pub fn parse_selector(text: &str) -> Result<Selector, String> {
     if compounds.is_empty() {
         return Err("empty".into());
     }
-    let mut classes = 0u16;
-    let mut tags = 0u16;
+    let mut specificity = (0u16, 0u16);
     for (c, _) in &compounds {
-        let n = c.classes.len().saturating_add(c.states.count_ones() as usize).saturating_add(usize::from(c.root));
-        classes = classes.saturating_add(u16::try_from(n).unwrap_or(u16::MAX));
-        tags = tags.saturating_add(u16::from(c.tag.is_some()));
+        let (a, b) = c.specificity();
+        specificity = (specificity.0.saturating_add(a), specificity.1.saturating_add(b));
     }
     // Stored right to left; each part keeps the combinator that links it to the part on its
     // left (the next one in `parts`).
     let parts: Vec<(Compound, Combinator)> = compounds.into_iter().rev().collect();
-    Ok(Selector { parts, specificity: (classes, tags) })
+    Ok(Selector { parts, specificity })
 }
 
 /// Parse a stylesheet. Never fails: what can't be used is skipped and reported.
@@ -471,7 +629,11 @@ pub fn parse(css: &str) -> Stylesheet {
     if css.len() > MAX_CSS_BYTES {
         return Stylesheet {
             rules: Vec::new(),
-            diagnostics: vec![Diagnostic { line: 1, message: format!("larger than {MAX_CSS_BYTES} bytes: ignored") }],
+            diagnostics: vec![Diagnostic {
+                line: 1,
+                message: format!("larger than {MAX_CSS_BYTES} bytes: ignored"),
+                level: Level::Error,
+            }],
         };
     }
     let clean = strip_comments(css);
@@ -519,6 +681,33 @@ mod tests {
     }
 
     #[test]
+    fn functional_pseudo_classes_and_pseudo_elements() {
+        let s = parse(
+            "li:not(.done, .task) { color: red }\n:where(h1, h2) em { color: red }\n:is(h1, h2.x) { color: red }\n\
+             h1::selection { color: red }\n::selection { color: red }",
+        );
+        assert!(s.diagnostics.is_empty(), "{:?}", s.diagnostics);
+        let spec: Vec<(u16, u16)> = s.rules.iter().map(|r| r.selectors[0].specificity).collect();
+        assert_eq!(spec, vec![(1, 1), (0, 1), (1, 1), (0, 2), (0, 1)]);
+        // `h1::selection` is a `::selection` node whose parent is an `h1`.
+        let parts = &s.rules[3].selectors[0].parts;
+        assert_eq!(parts[0].0.tag.as_deref(), Some("::selection"));
+        assert_eq!(parts[0].1, Combinator::Child);
+        assert_eq!(parts[1].0.tag.as_deref(), Some("h1"));
+        let bad = parse("li:not(a > b) { color: red }\n::before { color: red }\np::selection:hover { color: red }");
+        assert_eq!(bad.rules.len(), 0);
+        assert_eq!(bad.diagnostics.len(), 3);
+    }
+
+    #[test]
+    fn invalid_values_are_reported_with_their_line() {
+        let s = parse("h1 {\n  color: nope;\n  padding: 1px;\n  margin: var(--x);\n}");
+        assert_eq!(s.diagnostics.iter().map(|d| d.line).collect::<Vec<_>>(), vec![2]);
+        assert_eq!(s.rules[0].declarations.len(), 2);
+        assert_eq!(s.rules[0].line, 1);
+    }
+
+    #[test]
     fn hostile_css_never_panics() {
         for junk in [
             "{",
@@ -533,6 +722,10 @@ mod tests {
             "> a{}",
             "a >{}",
             "::x{}",
+            ":is({}",
+            ":not(a b){}",
+            ":is(:is(:is(:is(:is(:is(a)))))){}",
+            "a::selection b{}",
             "a{b:c}}}",
             "é{é:é}",
         ] {

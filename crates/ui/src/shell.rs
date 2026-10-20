@@ -10,7 +10,7 @@ use pyrite_engine::model::VaultItem;
 use pyrite_engine::style::{Node, State};
 use serde_json::json;
 
-use crate::look::{Look, color};
+use crate::look::{Look, color, paint_box};
 
 /// What a panel asks the app to do.
 #[derive(Clone, Debug, PartialEq)]
@@ -39,13 +39,16 @@ pub struct Explorer {
     current: Option<(Option<std::path::PathBuf>, Option<String>)>,
 }
 
-const SIDEBAR: Node<'static> = Node::new("sidebar");
+/// The panels' root nodes: `sidebar.explorer`, `sidebar.backlinks`.
+pub const EXPLORER: Node<'static> = Node::with("sidebar", &["explorer"]);
+pub const BACKLINKS: Node<'static> = Node::with("sidebar", &["backlinks"]);
 
 /// One row of a panel: background by state, an indent, a label, an optional faint hint, and
 /// for a folder a chevron drawn in code (`Some(open)`).
 fn row(
     ui: &mut egui::Ui,
     look: &mut Look,
+    panel: Node<'static>,
     classes: &[&str],
     indent: f32,
     label: &str,
@@ -53,15 +56,21 @@ fn row(
     chevron: Option<bool>,
 ) -> egui::Response {
     let w = ui.available_width();
-    let base = look.style(&[SIDEBAR, Node::with("item", classes)]);
-    let h = base.font_size * base.line_height + base.padding.top + base.padding.bottom;
-    let (rect, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
-    let state = if resp.hovered() { State::HOVER } else { 0 };
-    let style = look.style(&[SIDEBAR, Node::with("item", classes).state(state)]);
-    if style.background.a > 0 {
-        ui.painter().rect_filled(rect, style.border_radius, color(style.background));
+    let base = look.style(&[panel, Node::with("item", classes)]);
+    if base.hidden {
+        return ui.allocate_response(vec2(0.0, 0.0), Sense::hover());
     }
-    let mut x = rect.left() + style.padding.left + indent;
+    let (pad, border) = (base.padding, base.border_width);
+    let h = base.font_size * base.line_height + pad.top + pad.bottom + border.top + border.bottom;
+    ui.add_space(base.margin.top);
+    let (full, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
+    let rect =
+        egui::Rect::from_min_max(full.min + vec2(base.margin.left, 0.0), full.max - vec2(base.margin.right, 0.0));
+    ui.add_space(base.margin.bottom);
+    let state = if resp.hovered() { State::HOVER } else { 0 };
+    let style = look.style(&[panel, Node::with("item", classes).state(state)]);
+    paint_box(ui.painter(), rect, &style);
+    let mut x = rect.left() + style.padding.left + style.border_width.left + indent;
     if let Some(open) = chevron {
         let c = egui::pos2(x + 4.0, rect.center().y);
         let r = (style.font_size * 0.22).max(2.5);
@@ -81,9 +90,9 @@ fn row(
         color(style.color),
     );
     if !hint.is_empty() {
-        let faint = look.style(&[SIDEBAR, Node::with("item", classes), Node::with("span", &["hint"])]);
+        let faint = look.style(&[panel, Node::with("item", classes), Node::with("span", &["hint"])]);
         ui.painter().text(
-            egui::pos2(rect.right() - style.padding.right, rect.center().y),
+            egui::pos2(rect.right() - style.padding.right - style.border_width.right, rect.center().y),
             Align2::RIGHT_CENTER,
             hint,
             look.font(&faint),
@@ -94,8 +103,11 @@ fn row(
     resp
 }
 
-fn heading(ui: &mut egui::Ui, look: &mut Look, text: &str) {
-    let style = look.style(&[SIDEBAR, Node::new("h2")]);
+fn heading(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
+    let style = look.style(&[panel, Node::new("h2")]);
+    if style.hidden {
+        return;
+    }
     ui.add_space(style.margin.top);
     ui.label(egui::RichText::new(text).font(look.font(&style)).color(color(style.color)));
     ui.add_space(style.margin.bottom);
@@ -133,8 +145,8 @@ impl Explorer {
         self.sync(s);
         let mut ask = None;
         let Some(tree) = self.tree.clone() else {
-            heading(ui, look, "Files");
-            if row(ui, look, &["action"], 0.0, "Open a vault…", "", None).clicked() {
+            heading(ui, look, EXPLORER, "Files");
+            if row(ui, look, EXPLORER, &["action"], 0.0, "Open a vault…", "", None).clicked() {
                 ask = Some(Ask::OpenVault);
             }
             return ask;
@@ -145,7 +157,7 @@ impl Explorer {
             .as_ref()
             .and_then(|r| r.file_name())
             .map_or("Vault".into(), |n| n.to_string_lossy().into_owned());
-        heading(ui, look, &name);
+        heading(ui, look, EXPLORER, &name);
         ui.horizontal(|ui| {
             if ui.small_button("New note").on_hover_text("New Note (Mod+N)").clicked() {
                 ask = Some(Ask::NewNote(String::new()));
@@ -178,7 +190,7 @@ impl Explorer {
             VaultItem::Folder { path, name, children } => {
                 let key = path.as_str().to_string();
                 let open = !self.collapsed.contains(&key);
-                let resp = row(ui, look, &["folder"], indent, name, "", Some(open));
+                let resp = row(ui, look, EXPLORER, &["folder"], indent, name, "", Some(open));
                 resp.context_menu(|ui| {
                     if ui.button("New note").clicked() {
                         *ask = Some(Ask::NewNote(key.clone()));
@@ -210,7 +222,7 @@ impl Explorer {
                 let active = current == Some(path.as_str());
                 let classes: &[&str] = if active { &["note", "is-active"] } else { &["note"] };
                 let label = name.strip_suffix(".md").unwrap_or(name);
-                let resp = row(ui, look, classes, indent + 14.0, label, "", None);
+                let resp = row(ui, look, EXPLORER, classes, indent + 14.0, label, "", None);
                 let p = path.as_str().to_string();
                 resp.context_menu(|ui| {
                     if ui.button("Rename…").clicked() {
@@ -239,7 +251,7 @@ pub struct Backlinks {
 
 impl Backlinks {
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session, current: Option<&str>) -> Option<Ask> {
-        heading(ui, look, "Backlinks");
+        heading(ui, look, BACKLINKS, "Backlinks");
         let key = (current.map(str::to_string), s.files_version);
         if self.key.as_ref() != Some(&key) {
             self.list = match current {
@@ -255,7 +267,7 @@ impl Backlinks {
             };
             self.key = Some(key);
         }
-        let faint = look.style(&[SIDEBAR, Node::with("span", &["hint"])]);
+        let faint = look.style(&[BACKLINKS, Node::with("span", &["hint"])]);
         if current.is_none() {
             ui.label(egui::RichText::new("Open a note of a vault").color(color(faint.color)).font(look.font(&faint)));
             return None;
@@ -269,7 +281,9 @@ impl Backlinks {
                 Some((f, n)) => (f.to_string(), n.to_string()),
                 None => (String::new(), path.clone()),
             };
-            if row(ui, look, &["note"], 0.0, name.strip_suffix(".md").unwrap_or(&name), &folder, None).clicked() {
+            if row(ui, look, BACKLINKS, &["note"], 0.0, name.strip_suffix(".md").unwrap_or(&name), &folder, None)
+                .clicked()
+            {
                 ask = Some(Ask::Open(path));
             }
         }

@@ -302,55 +302,65 @@ impl App {
         let toolbar = self.look.style(&[Node::new("toolbar")]);
         let status = self.look.style(&[Node::new("statusbar")]);
         let app = self.look.style(&[]);
-        let frame = |s: &pyrite_engine::style::ComputedStyle| {
-            egui::Frame::NONE.fill(color(s.background)).inner_margin(egui::Margin {
-                left: s.padding.left.round() as i8,
-                right: s.padding.right.round() as i8,
-                top: s.padding.top.round() as i8,
-                bottom: s.padding.bottom.round() as i8,
-            })
+        // Panels: background, padding and radius from their node; their borders are painted
+        // over the panel once it is placed. `display: none` removes the panel.
+        let borders = |ctx: &egui::Context, r: &egui::Response, s: &pyrite_engine::style::ComputedStyle| {
+            look::paint_borders(&ctx.layer_painter(r.layer_id), r.rect, s);
         };
-        egui::Panel::top("toolbar").frame(frame(&toolbar)).show(ui, |ui| self.toolbar(ui));
-        egui::Panel::bottom("status").frame(frame(&status)).show(ui, |ui| {
-            ui.horizontal(|ui| {
-                let words = self.session.doc.word_count();
-                let mode = match self.session.appearance.mode {
-                    Mode::Source => "Source",
-                    Mode::LivePreview => "Live Preview",
-                    Mode::Reading => "Reading",
-                };
-                let c = color(status.color);
-                let f = self.look.font(&status);
-                ui.label(egui::RichText::new(format!("{words} words")).color(c).font(f.clone()));
-                ui.separator();
-                ui.label(egui::RichText::new(mode).color(c).font(f.clone()));
-                ui.separator();
-                ui.label(egui::RichText::new(&self.session.status).color(c).font(f));
-            });
-        });
-        let sidebar = self.look.style(&[Node::new("sidebar")]);
-        let side_frame = frame(&sidebar);
+        if !toolbar.hidden {
+            let r = egui::Panel::top("toolbar")
+                .show_separator_line(false)
+                .frame(look::frame(&toolbar))
+                .show(ui, |ui| self.toolbar(ui));
+            borders(&ctx, &r.response, &toolbar);
+        }
+        if !status.hidden {
+            let r =
+                egui::Panel::bottom("status").show_separator_line(false).frame(look::frame(&status)).show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        let words = self.session.doc.word_count();
+                        let mode = match self.session.appearance.mode {
+                            Mode::Source => "Source",
+                            Mode::LivePreview => "Live Preview",
+                            Mode::Reading => "Reading",
+                        };
+                        let c = color(status.color);
+                        let f = self.look.font(&status);
+                        ui.label(egui::RichText::new(format!("{words} words")).color(c).font(f.clone()));
+                        ui.separator();
+                        ui.label(egui::RichText::new(mode).color(c).font(f.clone()));
+                        ui.separator();
+                        ui.label(egui::RichText::new(&self.session.status).color(c).font(f));
+                    });
+                });
+            borders(&ctx, &r.response, &status);
+        }
+        let explorer = self.look.style(&[shell::EXPLORER]);
+        let backlinks = self.look.style(&[shell::BACKLINKS]);
         let layout = self.session.workspace;
         let mut ask = None;
-        if layout.left_sidebar {
-            ask = egui::Panel::left("files")
+        if layout.left_sidebar && !explorer.hidden {
+            let r = egui::Panel::left("files")
+                .show_separator_line(false)
                 .resizable(true)
                 .default_size(230.0)
                 .min_size(140.0)
-                .frame(side_frame)
-                .show(ui, |ui| self.explorer.show(ui, &mut self.look, &mut self.session))
-                .inner;
+                .frame(look::frame(&explorer))
+                .show(ui, |ui| self.explorer.show(ui, &mut self.look, &mut self.session));
+            borders(&ctx, &r.response, &explorer);
+            ask = r.inner;
         }
         let current = self.explorer.current().map(str::to_string);
-        if layout.right_sidebar {
-            let right = egui::Panel::right("backlinks")
+        if layout.right_sidebar && !backlinks.hidden {
+            let r = egui::Panel::right("backlinks")
+                .show_separator_line(false)
                 .resizable(true)
                 .default_size(220.0)
                 .min_size(140.0)
-                .frame(side_frame)
-                .show(ui, |ui| self.backlinks.show(ui, &mut self.look, &mut self.session, current.as_deref()))
-                .inner;
-            ask = ask.or(right);
+                .frame(look::frame(&backlinks))
+                .show(ui, |ui| self.backlinks.show(ui, &mut self.look, &mut self.session, current.as_deref()));
+            borders(&ctx, &r.response, &backlinks);
+            ask = ask.or(r.inner);
         }
         if let Some(ask) = ask {
             self.panel_ask(ask);
@@ -396,10 +406,17 @@ impl App {
                     _ => 0,
                 };
                 let style = self.look.style(&[Node::new("toolbar"), Node::new("button").state(state)]);
-                if style.background.a > 0 {
-                    ui.painter().rect_filled(rect, style.border_radius, color(style.background));
+                if style.hidden {
+                    continue;
                 }
-                icons::paint(*icon, ui.painter(), rect.shrink(6.0), color(style.color), self.look.fonts_ready);
+                look::paint_box(ui.painter(), rect, &style);
+                icons::paint(
+                    *icon,
+                    ui.painter(),
+                    rect.shrink(6.0),
+                    look::tint(style.color, &style),
+                    self.look.fonts_ready,
+                );
                 let tip = match why {
                     Some(reason) => format!("{label} — {reason}"),
                     None if shortcut.is_empty() => label.to_string(),
@@ -664,13 +681,18 @@ impl App {
                     for (idx, item) in items.iter().enumerate() {
                         let w = ui.available_width();
                         let base = item_style(&mut self.look, idx == pal.selected, false, item.enabled);
-                        let h = base.font_size * 1.5 + base.padding.top + base.padding.bottom;
+                        if base.hidden {
+                            continue;
+                        }
+                        let (pad, border) = (base.padding, base.border_width);
+                        let h = base.font_size * base.line_height + pad.top + pad.bottom + border.top + border.bottom;
                         let (rect, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
                         let style = item_style(&mut self.look, idx == pal.selected, resp.hovered(), item.enabled);
-                        if style.background.a > 0 {
-                            ui.painter().rect_filled(rect, style.border_radius, color(style.background));
-                        }
-                        let inner = rect.shrink2(vec2(style.padding.left, 0.0));
+                        look::paint_box(ui.painter(), rect, &style);
+                        let inner = egui::Rect::from_min_max(
+                            rect.min + vec2(style.padding.left + style.border_width.left, 0.0),
+                            rect.max - vec2(style.padding.right + style.border_width.right, 0.0),
+                        );
                         let galley = ui.painter().layout_no_wrap(
                             item.label.to_string(),
                             self.look.font(&style),
@@ -850,6 +872,33 @@ mod tests {
         assert!(needs_params(r#"{"find": string, "replace": string, "all"?: bool}"#));
         assert!(!needs_params(r#"{"value"?: bool (default: toggle)}"#));
         assert!(!needs_params("{}"));
+    }
+
+    /// Every node the UI asks the theme for is in the style tree's vocabulary: the editor in
+    /// each view, the panels, the palette.
+    #[test]
+    fn the_ui_only_paints_nodes_of_the_vocabulary() {
+        let dir = std::env::temp_dir().join(format!("pyrite-ui-vocab-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("folder")).unwrap();
+        std::fs::write(dir.join("Note.md"), "# Title\n[[Other]] #tag\n- [x] done\n| a | b |\n|---|---|\n| 1 | 2 |")
+            .unwrap();
+        std::fs::write(dir.join("Other.md"), "back to [[Note]]").unwrap();
+        let mut s = Session::new(sample_document());
+        s.access = pyrite_engine::FileAccess::Unrestricted;
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        s.run("file.open", &json!({"path": dir.join("Note.md").to_str().unwrap()})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        for mode in ["source", "reading", "livePreview"] {
+            h.state_mut().session.run("workspace.setViewMode", &json!({"mode": mode})).unwrap();
+            h.run();
+        }
+        h.state_mut().session.run("select.all", &json!({})).unwrap();
+        h.state_mut().palette = Some(Palette::default());
+        h.run();
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// The toolbar runs commands: click Bold through the accessibility tree, check the session.

@@ -22,7 +22,9 @@
 )]
 
 pub mod parse;
+pub mod props;
 pub mod value;
+pub mod vocab;
 
 use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
@@ -30,14 +32,23 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use serde::Serialize;
 
-use parse::{Combinator, Compound, Declaration, Selector};
-pub use parse::{Diagnostic, Scheme, Stylesheet, parse};
+use parse::{Combinator, Compound, Declaration, FilterKind, Selector};
+pub use parse::{Diagnostic, Level, Scheme, Stylesheet, parse};
 pub use value::Rgba;
-use value::{Length, parse_color, parse_length, parse_sides, substitute};
+use value::substitute;
 
 /// The built-in theme: original colours and metrics written for Pyrite. It is also the
 /// reference of the node vocabulary.
 pub const DEFAULT_CSS: &str = include_str!("default.css");
+
+/// Parse a stylesheet and add the vocabulary's warnings (selectors that never match).
+pub fn parse_linted(css: &str) -> Stylesheet {
+    let mut sheet = parse(css);
+    let room = parse::MAX_DIAGNOSTICS.saturating_sub(sheet.diagnostics.len());
+    let warnings = vocab::lint(&sheet);
+    sheet.diagnostics.extend(warnings.into_iter().take(room));
+    sheet
+}
 
 /// Deepest style path accepted (deeper nodes inherit from the 64th).
 pub const MAX_DEPTH: usize = 64;
@@ -53,6 +64,9 @@ impl State {
     pub const DISABLED: u8 = 8;
     pub const CHECKED: u8 = 16;
 
+    /// The pseudo-classes of the states, in bit order.
+    pub const NAMES: [&'static str; 5] = ["hover", "focus", "active", "disabled", "checked"];
+
     pub fn from_pseudo(name: &str) -> Option<u8> {
         Some(match name {
             "hover" => Self::HOVER,
@@ -66,7 +80,7 @@ impl State {
 }
 
 /// One element of a style path: a tag, classes, states. Borrowed, so building a path costs
-/// nothing.
+/// nothing. A pseudo-element is a node of its own whose tag starts with `::`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Node<'a> {
     pub tag: &'a str,
@@ -101,19 +115,62 @@ impl<'a> Node<'a> {
     }
 }
 
-/// Four lengths in pixels.
+/// Four values, one per side of a box.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize)]
-pub struct Sides {
-    pub top: f32,
-    pub right: f32,
-    pub bottom: f32,
-    pub left: f32,
+pub struct Sides<T = f32> {
+    pub top: T,
+    pub right: T,
+    pub bottom: T,
+    pub left: T,
 }
 
-impl Sides {
-    fn from(l: [Length; 4], base: f32, root: f32) -> Sides {
-        let [t, r, b, lft] = l;
-        Sides { top: t.px(base, root), right: r.px(base, root), bottom: b.px(base, root), left: lft.px(base, root) }
+impl<T: Copy> Sides<T> {
+    pub const fn all(v: T) -> Self {
+        Sides { top: v, right: v, bottom: v, left: v }
+    }
+
+    /// From `[top, right, bottom, left]`.
+    pub const fn from(v: [T; 4]) -> Self {
+        let [top, right, bottom, left] = v;
+        Sides { top, right, bottom, left }
+    }
+
+    /// Side `i`: 0 top, 1 right, 2 bottom, 3 left (anything else: left).
+    pub fn at(&self, i: usize) -> T {
+        match i {
+            0 => self.top,
+            1 => self.right,
+            2 => self.bottom,
+            _ => self.left,
+        }
+    }
+
+    pub fn set(&mut self, i: usize, v: T) {
+        match i {
+            0 => self.top = v,
+            1 => self.right = v,
+            2 => self.bottom = v,
+            _ => self.left = v,
+        }
+    }
+}
+
+/// A border's line style. Every visible style is drawn as a solid line for now.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum LineStyle {
+    #[default]
+    None,
+    Hidden,
+    Solid,
+    Dashed,
+    Dotted,
+    Double,
+}
+
+impl LineStyle {
+    pub fn visible(self) -> bool {
+        !matches!(self, LineStyle::None | LineStyle::Hidden)
     }
 }
 
@@ -129,16 +186,25 @@ pub struct ComputedStyle {
     pub italic: bool,
     pub underline: bool,
     pub line_through: bool,
+    /// The colour of underlines and strike-throughs (`None`: the text's).
+    pub decoration_color: Option<Rgba>,
     /// A multiple of the font size.
     pub line_height: f32,
+    /// Extra space between letters, in pixels.
+    pub letter_spacing: f32,
+    /// The caret's colour (`None`: `auto`, the text's).
+    pub caret_color: Option<Rgba>,
     pub padding: Sides,
     pub margin: Sides,
+    /// Border widths; 0 where the side has no visible style.
     pub border_width: Sides,
-    pub border_color: Rgba,
+    pub border_style: Sides<LineStyle>,
+    pub border_color: Sides<Rgba>,
     pub border_radius: f32,
     pub max_width: Option<f32>,
-    /// `display: none`.
+    /// `display: none` on this node or an ancestor.
     pub hidden: bool,
+    /// The node's opacity times its ancestors' (what a painter multiplies alpha by).
     pub opacity: f32,
     /// Custom properties in scope (inherited), for painters that read theme variables.
     #[serde(skip)]
@@ -156,11 +222,15 @@ impl Default for ComputedStyle {
             italic: false,
             underline: false,
             line_through: false,
-            line_height: 1.4,
+            decoration_color: None,
+            line_height: 1.2,
+            letter_spacing: 0.0,
+            caret_color: None,
             padding: Sides::default(),
             margin: Sides::default(),
             border_width: Sides::default(),
-            border_color: Rgba::BLACK,
+            border_style: Sides::default(),
+            border_color: Sides::all(Rgba::BLACK),
             border_radius: 0.0,
             max_width: None,
             hidden: false,
@@ -171,6 +241,13 @@ impl Default for ComputedStyle {
 }
 
 impl ComputedStyle {
+    /// Every property at its CSS initial value (what `initial` sets). It differs from
+    /// [`Default`] only where a value is resolved at the end of the cascade: border widths
+    /// start at `medium` and become 0 on sides without a style.
+    pub fn initial() -> ComputedStyle {
+        ComputedStyle { border_width: Sides::all(props::MEDIUM), ..ComputedStyle::default() }
+    }
+
     /// The inherited properties of `parent`, the others at their initial values.
     fn inherit(parent: &ComputedStyle) -> ComputedStyle {
         ComputedStyle {
@@ -179,14 +256,29 @@ impl ComputedStyle {
             font_size: parent.font_size,
             font_weight: parent.font_weight,
             italic: parent.italic,
-            // Not inherited in CSS, but painted through descendants; inline text has no box.
+            // Not inherited in CSS but drawn through the descendants' text: inline text has
+            // no box of its own here.
             underline: parent.underline,
             line_through: parent.line_through,
+            decoration_color: parent.decoration_color,
             line_height: parent.line_height,
-            border_color: parent.color,
+            letter_spacing: parent.letter_spacing,
+            caret_color: parent.caret_color,
             vars: Arc::clone(&parent.vars),
-            ..ComputedStyle::default()
+            ..ComputedStyle::initial()
         }
+    }
+
+    /// What CSS resolves at computed-value time: borders without a style have no width;
+    /// `display: none` and `opacity` apply to the whole subtree.
+    fn finish(&mut self, parent: &ComputedStyle) {
+        for i in 0..4 {
+            if !self.border_style.at(i).visible() {
+                self.border_width.set(i, 0.0);
+            }
+        }
+        self.hidden |= parent.hidden;
+        self.opacity *= parent.opacity;
     }
 
     /// A custom property's value in scope (`--accent`), with `var()` resolved.
@@ -194,9 +286,25 @@ impl ComputedStyle {
         substitute(self.vars.get(name)?, &self.vars)
     }
 
+    /// A custom property read as a length in pixels (`--caret-width: 2px`).
+    pub fn var_length(&self, name: &str) -> Option<f32> {
+        let ctx = value::Ctx { em: self.font_size, rem: self.font_size, pct: None };
+        value::length(&self.var(name)?, ctx)
+    }
+
     /// Whether the first font family that names a generic family is `monospace`.
     pub fn is_monospace(&self) -> bool {
         self.font_family.iter().any(|f| f.eq_ignore_ascii_case("monospace"))
+    }
+
+    /// The caret's colour.
+    pub fn caret(&self) -> Rgba {
+        self.caret_color.unwrap_or(self.color)
+    }
+
+    /// Whether any side has a border to draw.
+    pub fn has_border(&self) -> bool {
+        (0..4).any(|i| self.border_width.at(i) > 0.0)
     }
 }
 
@@ -289,22 +397,26 @@ impl Theme {
         let is_root = path.len() == 1;
         let root = if is_root { parent.font_size } else { root_size };
         // font-size first (em lengths depend on it), then color (currentColor), then the rest.
-        for pass in 0..3 {
+        for pass in 0..3u8 {
+            if pass == 2 {
+                // `currentColor`, the initial border colour, is the final colour.
+                s.border_color = Sides::all(s.color);
+            }
             for (_, _, _, d) in &decls {
-                let group = match d.name.as_str() {
-                    "font-size" => 0,
-                    "color" => 1,
-                    n if n.starts_with("--") => continue,
-                    _ => 2,
-                };
-                if group != pass {
+                if d.name.starts_with("--") || !props::in_pass(&d.name, pass) {
                     continue;
                 }
-                if let Some(v) = substitute(&d.value, &s.vars) {
-                    apply(&mut s, parent, &d.name, v.trim(), root);
+                let ok = match substitute(&d.value, &s.vars) {
+                    Some(v) => props::apply(&mut s, parent, &d.name, &v, root, pass),
+                    None => false,
+                };
+                if !ok {
+                    // Valid when read, so `var()` made it invalid: the property is `unset`.
+                    props::reset(&mut s, parent, &d.name, props::Keyword::Unset, pass);
                 }
             }
         }
+        s.finish(parent);
         s
     }
 }
@@ -312,8 +424,14 @@ impl Theme {
 fn matches_compound(c: &Compound, node: &Node<'_>, index: usize) -> bool {
     (!c.root || index == 0)
         && c.tag.as_deref().is_none_or(|t| t.eq_ignore_ascii_case(node.tag))
+        // `*` and class-only compounds don't match pseudo-elements: `::selection` must be named.
+        && (c.tag.is_some() || !node.tag.starts_with("::"))
         && c.classes.iter().all(|k| node.classes.contains(&k.as_str()))
         && node.state & c.states == c.states
+        && c.filters.iter().all(|f| {
+            let any = f.list.iter().any(|x| matches_compound(x, node, index));
+            if f.kind == FilterKind::Not { !any } else { any }
+        })
 }
 
 fn matches(sel: &Selector, path: &[Node<'_>]) -> bool {
@@ -332,219 +450,6 @@ fn match_from(parts: &[(Compound, Combinator)], pi: usize, path: &[Node<'_>], ni
     match comb {
         Combinator::Child => ni.checked_sub(1).is_some_and(|p| match_from(parts, next, path, p)),
         Combinator::Descendant => (0..ni).rev().any(|j| match_from(parts, next, path, j)),
-    }
-}
-
-fn font_size(v: &str, parent: f32, root: f32) -> Option<f32> {
-    let px = match v.to_ascii_lowercase().as_str() {
-        "xx-small" => 9.0,
-        "x-small" => 10.0,
-        "small" => 13.0,
-        "medium" => 16.0,
-        "large" => 18.0,
-        "x-large" => 24.0,
-        "xx-large" => 32.0,
-        "smaller" => parent / 1.2,
-        "larger" => parent * 1.2,
-        other => parse_length(other)?.px(parent, root),
-    };
-    Some(px.clamp(1.0, 400.0))
-}
-
-fn font_weight(v: &str, parent: u16) -> Option<u16> {
-    Some(match v.to_ascii_lowercase().as_str() {
-        "normal" => 400,
-        "bold" => 700,
-        "bolder" => parent.saturating_add(300).min(900),
-        "lighter" => parent.saturating_sub(300).max(100),
-        n => n.parse::<u16>().ok().filter(|w| (1..=1000).contains(w))?,
-    })
-}
-
-fn color_or_current(v: &str, current: Rgba) -> Option<Rgba> {
-    if v.eq_ignore_ascii_case("currentcolor") { Some(current) } else { parse_color(v) }
-}
-
-/// `1px solid red`: the width and colour (the line style is ignored, `none` means no border).
-fn border_parts(v: &str, current: Rgba, base: f32, root: f32) -> Option<(f32, Option<Rgba>)> {
-    let mut width = None;
-    let mut color = None;
-    for part in v.split_whitespace() {
-        let lower = part.to_ascii_lowercase();
-        match lower.as_str() {
-            "none" | "hidden" => width = Some(0.0),
-            "solid" | "dashed" | "dotted" | "double" => {}
-            "thin" => width = Some(1.0),
-            "medium" => width = Some(3.0),
-            "thick" => width = Some(5.0),
-            _ => {
-                if let Some(l) = parse_length(part) {
-                    width = Some(l.px(base, root).max(0.0));
-                } else {
-                    color = Some(color_or_current(part, current)?);
-                }
-            }
-        }
-    }
-    Some((width.unwrap_or(3.0), color))
-}
-
-/// Apply one declaration (`v` has `var()` already resolved). Values that don't parse are
-/// ignored, like a browser does.
-fn apply(s: &mut ComputedStyle, parent: &ComputedStyle, name: &str, v: &str, root: f32) {
-    let keyword = v.to_ascii_lowercase();
-    if keyword == "inherit" || keyword == "initial" || keyword == "unset" {
-        let initial = ComputedStyle::default();
-        let from = if keyword == "inherit" { parent } else { &initial };
-        match name {
-            "color" => s.color = from.color,
-            "background" | "background-color" => s.background = from.background,
-            "font-family" => s.font_family = from.font_family.clone(),
-            "font-size" => s.font_size = from.font_size,
-            "font-weight" => s.font_weight = from.font_weight,
-            "font-style" => s.italic = from.italic,
-            "line-height" => s.line_height = from.line_height,
-            _ => {}
-        }
-        return;
-    }
-    let base = s.font_size;
-    match name {
-        "color" => {
-            if let Some(c) = color_or_current(v, parent.color) {
-                s.color = c;
-                s.border_color = c;
-            }
-        }
-        "background" | "background-color" => {
-            if let Some(c) = parse_color(v).or_else(|| v.split_whitespace().find_map(parse_color)) {
-                s.background = c;
-            }
-        }
-        "font-family" => {
-            let fams: Vec<String> = v
-                .split(',')
-                .map(|f| f.trim().trim_matches('"').trim_matches('\'').to_string())
-                .filter(|f| !f.is_empty())
-                .take(16)
-                .collect();
-            if !fams.is_empty() {
-                s.font_family = fams;
-            }
-        }
-        "font-size" => {
-            if let Some(px) = font_size(v, parent.font_size, root) {
-                s.font_size = px;
-            }
-        }
-        "font-weight" => {
-            if let Some(w) = font_weight(v, parent.font_weight) {
-                s.font_weight = w;
-            }
-        }
-        "font-style" => match keyword.as_str() {
-            "italic" | "oblique" => s.italic = true,
-            "normal" => s.italic = false,
-            _ => {}
-        },
-        "text-decoration" | "text-decoration-line" => {
-            if keyword.contains("none") {
-                s.underline = false;
-                s.line_through = false;
-            }
-            if keyword.contains("underline") {
-                s.underline = true;
-            }
-            if keyword.contains("line-through") {
-                s.line_through = true;
-            }
-        }
-        "line-height" => {
-            if keyword == "normal" {
-                s.line_height = 1.2;
-            } else if let Ok(n) = v.parse::<f32>() {
-                if n.is_finite() && n > 0.0 {
-                    s.line_height = n.min(10.0);
-                }
-            } else if let Some(l) = parse_length(v) {
-                let px = l.px(base, root);
-                if px > 0.0 && base > 0.0 {
-                    s.line_height = (px / base).min(10.0);
-                }
-            }
-        }
-        "padding" => {
-            if let Some(l) = parse_sides(v) {
-                s.padding = Sides::from(l, base, root);
-            }
-        }
-        "margin" => {
-            if let Some(l) = parse_sides(v) {
-                s.margin = Sides::from(l, base, root);
-            }
-        }
-        "border" | "border-top" | "border-right" | "border-bottom" | "border-left" => {
-            let Some((w, c)) = border_parts(v, s.color, base, root) else { return };
-            match name {
-                "border-top" => s.border_width.top = w,
-                "border-right" => s.border_width.right = w,
-                "border-bottom" => s.border_width.bottom = w,
-                "border-left" => s.border_width.left = w,
-                _ => s.border_width = Sides { top: w, right: w, bottom: w, left: w },
-            }
-            if let Some(c) = c {
-                s.border_color = c;
-            }
-        }
-        "border-width" => {
-            if let Some(l) = parse_sides(v) {
-                s.border_width = Sides::from(l, base, root);
-            }
-        }
-        "border-color" => {
-            if let Some(c) = color_or_current(v, s.color) {
-                s.border_color = c;
-            }
-        }
-        "border-radius" => {
-            if let Some(l) = v.split_whitespace().next().and_then(parse_length) {
-                s.border_radius = l.px(base, root).max(0.0);
-            }
-        }
-        "max-width" => {
-            if keyword == "none" {
-                s.max_width = None;
-            } else if let Some(l) = parse_length(v) {
-                s.max_width = Some(l.px(base, root).max(0.0));
-            }
-        }
-        "display" => s.hidden = keyword == "none",
-        "opacity" => {
-            let n = match v.strip_suffix('%') {
-                Some(p) => p.trim().parse::<f32>().ok().map(|x| x / 100.0),
-                None => v.parse::<f32>().ok(),
-            };
-            if let Some(n) = n.filter(|x| x.is_finite()) {
-                s.opacity = n.clamp(0.0, 1.0);
-            }
-        }
-        name if name.starts_with("padding-") || name.starts_with("margin-") => {
-            let Some(px) = parse_length(v).map(|l| l.px(base, root)) else { return };
-            let (is_pad, side) = match name.split_once('-') {
-                Some(("padding", side)) => (true, side),
-                Some((_, side)) => (false, side),
-                None => return,
-            };
-            let sides = if is_pad { &mut s.padding } else { &mut s.margin };
-            match side {
-                "top" => sides.top = px,
-                "right" => sides.right = px,
-                "bottom" => sides.bottom = px,
-                "left" => sides.left = px,
-                _ => {}
-            }
-        }
-        _ => {}
     }
 }
 
@@ -656,6 +561,96 @@ mod tests {
         assert_eq!(t.compute(&b).background, Rgba::rgb(0xee, 0xee, 0xee));
         assert_eq!(t.compute(&[Node::new("app"), Node::new("button")]).background, Rgba::TRANSPARENT);
         assert_eq!(t.compute(&[Node::new("app"), Node::new("a")]).color, Rgba::rgb(255, 0, 0));
+    }
+
+    #[test]
+    fn borders_need_a_style_and_default_to_the_current_colour() {
+        let t = theme(
+            "p { color: #010203; border: 2px } li { border-left: 3px solid; border-bottom: 1px dashed red } \
+             pre { border-style: solid; border-width: 1px 2px }",
+        );
+        let p = t.compute(&[Node::new("p")]);
+        assert!(!p.has_border());
+        let li = t.compute(&[Node::new("li")]);
+        assert_eq!((li.border_width.left, li.border_width.bottom, li.border_width.top), (3.0, 1.0, 0.0));
+        assert_eq!(li.border_color.bottom, Rgba::rgb(255, 0, 0));
+        assert_eq!(li.border_color.left, Rgba::BLACK);
+        let pre = t.compute(&[Node::new("pre")]);
+        assert_eq!(pre.border_width, Sides::from([1.0, 2.0, 1.0, 2.0]));
+    }
+
+    #[test]
+    fn shorthands_and_longhands_follow_source_order() {
+        let t = theme(
+            "p { font-weight: bold; font: italic 20px/2 serif } \
+             h1 { font: 20px serif; font-weight: 900; padding: 1em; padding-left: 0 } \
+             h2 { font-size: 10px; padding: 1em; font-size: 20px }",
+        );
+        let p = t.compute(&[Node::new("p")]);
+        assert_eq!((p.font_weight, p.italic, p.font_size, p.line_height), (400, true, 20.0, 2.0));
+        assert_eq!(p.font_family, vec!["serif".to_string()]);
+        let h1 = t.compute(&[Node::new("h1")]);
+        assert_eq!((h1.font_weight, h1.padding.top, h1.padding.left), (900, 20.0, 0.0));
+        // `em` lengths use the element's final font size, wherever it is declared.
+        assert_eq!(t.compute(&[Node::new("h2")]).padding.top, 20.0);
+    }
+
+    #[test]
+    fn css_wide_keywords_work_on_every_property() {
+        let t = theme(
+            "app { padding: 5px; border: 1px solid red; color: blue; opacity: 0.5 } \
+             p { padding: inherit; border: inherit; color: initial } em { color: unset; padding: unset }",
+        );
+        let p = t.compute(&[Node::new("app"), Node::new("p")]);
+        assert_eq!((p.padding.left, p.border_width.top, p.color), (5.0, 1.0, Rgba::BLACK));
+        let em = t.compute(&[Node::new("app"), Node::new("p"), Node::new("em")]);
+        assert_eq!((em.color, em.padding.left), (Rgba::BLACK, 0.0));
+    }
+
+    #[test]
+    fn a_var_that_fails_makes_the_property_unset() {
+        let t = theme(":root { --w: red; color: green } p { color: blue; color: var(--w2); padding: var(--w) }");
+        let p = t.compute(&[Node::new("app"), Node::new("p")]);
+        // Not blue: the winning declaration is invalid at computed-value time, so `color` is
+        // unset (inherited from the root).
+        assert_eq!(p.color, Rgba::rgb(0, 128, 0));
+        assert_eq!(p.padding.left, 0.0);
+    }
+
+    #[test]
+    fn display_none_and_opacity_apply_to_the_subtree() {
+        let t = theme("a { display: none; opacity: 0.5 } strong { opacity: 50% }");
+        let s = t.compute(&[Node::new("p"), Node::new("a"), Node::new("strong")]);
+        assert!(s.hidden);
+        assert_eq!(s.opacity, 0.25);
+    }
+
+    #[test]
+    fn selection_pseudo_element_and_functional_pseudo_classes() {
+        let t = theme(
+            "::selection { background: red } h1::selection { background: blue } \
+             li:not(.done) { color: red } :is(h1, h2) > em { color: blue } :where(.task) { color: green }",
+        );
+        let sel = |line: &'static str| t.compute(&[Node::new("editor"), Node::new(line), Node::new("::selection")]);
+        assert_eq!(sel("p").background, Rgba::rgb(255, 0, 0));
+        assert_eq!(sel("h1").background, Rgba::rgb(0, 0, 255));
+        // `*` and classes alone never select a pseudo-element.
+        let t2 = theme("* { background: red } .x { color: red }");
+        assert_eq!(t2.compute(&[Node::new("p"), Node::new("::selection")]).background, Rgba::TRANSPARENT);
+        assert_eq!(t.compute(&[Node::with("li", &["task"])]).color, Rgba::rgb(255, 0, 0));
+        assert_eq!(t.compute(&[Node::with("li", &["task", "done"])]).color, Rgba::rgb(0, 128, 0));
+        assert_eq!(t.compute(&[Node::new("h2"), Node::new("em")]).color, Rgba::rgb(0, 0, 255));
+    }
+
+    #[test]
+    fn color_mix_and_calc_resolve_with_variables() {
+        let t = theme(
+            ":root { --accent: #2f6f5e; --sel: color-mix(in srgb, var(--accent) 25%, transparent); --gap: 4px } \
+             p { background: var(--sel); padding: calc(var(--gap) * 2 + 1em) }",
+        );
+        let p = t.compute(&[Node::new("app"), Node::new("p")]);
+        assert_eq!(p.background.hex(), "#2f6f5e40");
+        assert_eq!(p.padding.top, 24.0);
     }
 
     #[test]

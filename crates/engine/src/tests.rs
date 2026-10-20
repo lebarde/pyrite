@@ -227,6 +227,93 @@ fn appearance_themes_snippets_and_inspection() {
     assert!(!s.dirty);
 }
 
+/// Settings (accent colour, text size, fonts) set the theme's variables over any theme, and
+/// what is derived from the accent follows it.
+#[test]
+fn theme_settings_override_every_theme() {
+    let mut s = session();
+    let inspect = |s: &mut Session, path: &str| s.run("appearance.inspect", &json!({"path": path})).unwrap();
+    s.run(
+        "appearance.setTheme",
+        &json!({"css": ":root, .theme-dark { --accent: #ff0000 } editor { --font-size: 12px }"}),
+    )
+    .unwrap();
+    s.run("appearance.setAccentColor", &json!({"color": "rebeccapurple"})).unwrap();
+    assert_eq!(inspect(&mut s, "editor a")["color"], json!("#663399"));
+    // The selection is mixed from the accent: it changes too.
+    assert_eq!(inspect(&mut s, "editor p ::selection")["background"], json!("#6633993d"));
+    s.run("appearance.setFontSize", &json!({"size": 20})).unwrap();
+    s.run("appearance.setFont", &json!({"role": "text", "family": "Liberation Serif"})).unwrap();
+    let p = inspect(&mut s, "editor > p");
+    // A theme that sets the variable deeper than the root still wins there (its choice).
+    assert_eq!(p["font_size"], json!(12.0));
+    assert_eq!(p["font_family"], json!(["Liberation Serif", "sans-serif"]));
+    s.run("appearance.setTheme", &json!({})).unwrap();
+    assert_eq!(inspect(&mut s, "editor > p")["font_size"], json!(20.0));
+    let st = s.run("appearance.state", &json!({})).unwrap();
+    assert_eq!(st["settings"]["accent"], json!("#663399"));
+    assert_eq!(st["settings"]["fonts"]["text"], json!("Liberation Serif"));
+    // Back to the theme's own values.
+    s.run("appearance.setAccentColor", &json!({})).unwrap();
+    s.run("appearance.setFont", &json!({"role": "text"})).unwrap();
+    s.run("appearance.setFontSize", &json!({})).unwrap();
+    assert_eq!(inspect(&mut s, "editor a")["color"], json!("#2f6f5e"));
+    assert_eq!(inspect(&mut s, "editor > p")["font_size"], json!(16.0));
+    // Bad values are refused, not half applied; nothing reaches the CSS unchecked.
+    for (cmd, params) in [
+        ("appearance.setAccentColor", json!({"color": "nope"})),
+        ("appearance.setFontSize", json!({"size": 4})),
+        ("appearance.setFontSize", json!({"size": "big"})),
+        ("appearance.setFont", json!({"role": "text", "family": "x\"; } h1 { color: red"})),
+        ("appearance.setFont", json!({"role": "headings", "family": "x"})),
+    ] {
+        assert!(s.run(cmd, &params).is_err(), "{cmd} {params}");
+    }
+    assert_eq!(s.run("appearance.state", &json!({})).unwrap()["settings"]["fontSize"], json!(null));
+}
+
+/// Every node the renderer produces, in every view, is in the style tree's vocabulary (so a
+/// theme that only names documented nodes reaches everything).
+#[test]
+fn every_rendered_node_is_in_the_vocabulary() {
+    use pyrite_style::vocab::{LINE_TAGS, knows_class, knows_tag};
+    let mut s = session();
+    for mode in ["source", "livePreview", "reading"] {
+        let r = s.run("document.render", &json!({"mode": mode})).unwrap();
+        for line in r["lines"].as_array().unwrap() {
+            let tag = line["elem"]["tag"].as_str().unwrap();
+            assert!(LINE_TAGS.contains(&tag), "{tag}");
+            for c in line["elem"]["classes"].as_array().unwrap() {
+                assert!(knows_class(Some(tag), c.as_str().unwrap()), "{tag}.{c}");
+            }
+            for run in line["runs"].as_array().unwrap() {
+                for node in run["nodes"].as_array().unwrap() {
+                    let t = node["tag"].as_str().unwrap();
+                    assert!(knows_tag(t), "{t}");
+                    for c in node["classes"].as_array().unwrap() {
+                        assert!(knows_class(Some(t), c.as_str().unwrap()), "{t}.{c}");
+                    }
+                }
+            }
+        }
+    }
+    let v = s.run("appearance.vocabulary", &json!({"part": "variables"})).unwrap();
+    assert!(v["variables"].as_array().unwrap().iter().any(|x| x["name"] == json!("--accent")));
+    assert!(s.run("appearance.vocabulary", &json!({"part": "colours"})).is_err());
+}
+
+/// The theme check separates errors (skipped) from warnings (kept, but they never match).
+#[test]
+fn check_theme_reports_errors_and_warnings() {
+    let mut s = session();
+    let r = s
+        .run("appearance.checkTheme", &json!({"css": "h1 { padding: 10% }\nheading { color: red }\nh2 { color: red }"}))
+        .unwrap();
+    assert_eq!((r["errors"].clone(), r["warnings"].clone(), r["ok"].clone()), (json!(1), json!(1), json!(false)));
+    assert_eq!(r["diagnostics"][1]["level"], json!("warning"));
+    assert_eq!(r["diagnostics"][1]["line"], json!(2));
+}
+
 #[test]
 fn view_modes_and_rendered_lines() {
     let mut s = session();

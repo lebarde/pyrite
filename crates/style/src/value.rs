@@ -1,56 +1,25 @@
-//! CSS values: colours, lengths, `var()` substitution. Every parser returns `None` for what it
-//! doesn't understand; the cascade then ignores the declaration.
+//! CSS values: colours, lengths and numbers (with `calc()`, `min()`, `max()`, `clamp()`),
+//! `var()` substitution. Every parser returns `None` for what it doesn't understand; the
+//! cascade then treats the declaration as invalid (see `props`).
 
 use std::collections::BTreeMap;
 
-use serde::Serialize;
+use serde::{Serialize, Serializer};
 
-/// The properties of the subset (custom `--*` properties are always accepted).
-pub const PROPERTIES: &[&str] = &[
-    "color",
-    "background",
-    "background-color",
-    "font-family",
-    "font-size",
-    "font-weight",
-    "font-style",
-    "text-decoration",
-    "text-decoration-line",
-    "line-height",
-    "padding",
-    "padding-top",
-    "padding-right",
-    "padding-bottom",
-    "padding-left",
-    "margin",
-    "margin-top",
-    "margin-right",
-    "margin-bottom",
-    "margin-left",
-    "border",
-    "border-top",
-    "border-right",
-    "border-bottom",
-    "border-left",
-    "border-width",
-    "border-color",
-    "border-radius",
-    "max-width",
-    "display",
-    "opacity",
-];
-
-pub fn is_known_property(name: &str) -> bool {
-    PROPERTIES.contains(&name)
-}
-
-/// A colour, 8 bits per channel, alpha not premultiplied.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize)]
+/// A colour, 8 bits per channel, alpha not premultiplied. Serialized as `#rrggbb(aa)`, what a
+/// theme author writes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct Rgba {
     pub r: u8,
     pub g: u8,
     pub b: u8,
     pub a: u8,
+}
+
+impl Serialize for Rgba {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(&self.hex())
+    }
 }
 
 impl Rgba {
@@ -69,52 +38,174 @@ impl Rgba {
             format!("#{:02x}{:02x}{:02x}{:02x}", self.r, self.g, self.b, self.a)
         }
     }
+
+    /// This colour with its alpha multiplied by `f` (0 to 1).
+    pub fn fade(self, f: f32) -> Rgba {
+        Rgba { a: clamp_u8(f32::from(self.a) * f.clamp(0.0, 1.0)), ..self }
+    }
 }
 
-const NAMED: &[(&str, Rgba)] = &[
-    ("black", Rgba::rgb(0, 0, 0)),
-    ("white", Rgba::rgb(255, 255, 255)),
-    ("red", Rgba::rgb(255, 0, 0)),
-    ("green", Rgba::rgb(0, 128, 0)),
-    ("blue", Rgba::rgb(0, 0, 255)),
-    ("yellow", Rgba::rgb(255, 255, 0)),
-    ("orange", Rgba::rgb(255, 165, 0)),
-    ("purple", Rgba::rgb(128, 0, 128)),
-    ("gray", Rgba::rgb(128, 128, 128)),
-    ("grey", Rgba::rgb(128, 128, 128)),
-    ("silver", Rgba::rgb(192, 192, 192)),
-    ("maroon", Rgba::rgb(128, 0, 0)),
-    ("olive", Rgba::rgb(128, 128, 0)),
-    ("lime", Rgba::rgb(0, 255, 0)),
-    ("aqua", Rgba::rgb(0, 255, 255)),
-    ("cyan", Rgba::rgb(0, 255, 255)),
-    ("teal", Rgba::rgb(0, 128, 128)),
-    ("navy", Rgba::rgb(0, 0, 128)),
-    ("fuchsia", Rgba::rgb(255, 0, 255)),
-    ("magenta", Rgba::rgb(255, 0, 255)),
-    ("pink", Rgba::rgb(255, 192, 203)),
-    ("brown", Rgba::rgb(165, 42, 42)),
-    ("gold", Rgba::rgb(255, 215, 0)),
-    ("indigo", Rgba::rgb(75, 0, 130)),
-    ("violet", Rgba::rgb(238, 130, 238)),
-    ("crimson", Rgba::rgb(220, 20, 60)),
-    ("coral", Rgba::rgb(255, 127, 80)),
-    ("salmon", Rgba::rgb(250, 128, 114)),
-    ("tomato", Rgba::rgb(255, 99, 71)),
-    ("khaki", Rgba::rgb(240, 230, 140)),
-    ("beige", Rgba::rgb(245, 245, 220)),
-    ("ivory", Rgba::rgb(255, 255, 240)),
-    ("lavender", Rgba::rgb(230, 230, 250)),
-    ("tan", Rgba::rgb(210, 180, 140)),
-    ("chocolate", Rgba::rgb(210, 105, 30)),
-    ("darkgray", Rgba::rgb(169, 169, 169)),
-    ("darkgrey", Rgba::rgb(169, 169, 169)),
-    ("lightgray", Rgba::rgb(211, 211, 211)),
-    ("lightgrey", Rgba::rgb(211, 211, 211)),
-    ("dimgray", Rgba::rgb(105, 105, 105)),
-    ("whitesmoke", Rgba::rgb(245, 245, 245)),
-    ("transparent", Rgba::TRANSPARENT),
+/// The named colours of CSS Color 4 (a public specification), plus `transparent`.
+const NAMED: &[(&str, u32)] = &[
+    ("aliceblue", 0xf0f8ff),
+    ("antiquewhite", 0xfaebd7),
+    ("aqua", 0x00ffff),
+    ("aquamarine", 0x7fffd4),
+    ("azure", 0xf0ffff),
+    ("beige", 0xf5f5dc),
+    ("bisque", 0xffe4c4),
+    ("black", 0x000000),
+    ("blanchedalmond", 0xffebcd),
+    ("blue", 0x0000ff),
+    ("blueviolet", 0x8a2be2),
+    ("brown", 0xa52a2a),
+    ("burlywood", 0xdeb887),
+    ("cadetblue", 0x5f9ea0),
+    ("chartreuse", 0x7fff00),
+    ("chocolate", 0xd2691e),
+    ("coral", 0xff7f50),
+    ("cornflowerblue", 0x6495ed),
+    ("cornsilk", 0xfff8dc),
+    ("crimson", 0xdc143c),
+    ("cyan", 0x00ffff),
+    ("darkblue", 0x00008b),
+    ("darkcyan", 0x008b8b),
+    ("darkgoldenrod", 0xb8860b),
+    ("darkgray", 0xa9a9a9),
+    ("darkgreen", 0x006400),
+    ("darkgrey", 0xa9a9a9),
+    ("darkkhaki", 0xbdb76b),
+    ("darkmagenta", 0x8b008b),
+    ("darkolivegreen", 0x556b2f),
+    ("darkorange", 0xff8c00),
+    ("darkorchid", 0x9932cc),
+    ("darkred", 0x8b0000),
+    ("darksalmon", 0xe9967a),
+    ("darkseagreen", 0x8fbc8f),
+    ("darkslateblue", 0x483d8b),
+    ("darkslategray", 0x2f4f4f),
+    ("darkslategrey", 0x2f4f4f),
+    ("darkturquoise", 0x00ced1),
+    ("darkviolet", 0x9400d3),
+    ("deeppink", 0xff1493),
+    ("deepskyblue", 0x00bfff),
+    ("dimgray", 0x696969),
+    ("dimgrey", 0x696969),
+    ("dodgerblue", 0x1e90ff),
+    ("firebrick", 0xb22222),
+    ("floralwhite", 0xfffaf0),
+    ("forestgreen", 0x228b22),
+    ("fuchsia", 0xff00ff),
+    ("gainsboro", 0xdcdcdc),
+    ("ghostwhite", 0xf8f8ff),
+    ("gold", 0xffd700),
+    ("goldenrod", 0xdaa520),
+    ("gray", 0x808080),
+    ("green", 0x008000),
+    ("greenyellow", 0xadff2f),
+    ("grey", 0x808080),
+    ("honeydew", 0xf0fff0),
+    ("hotpink", 0xff69b4),
+    ("indianred", 0xcd5c5c),
+    ("indigo", 0x4b0082),
+    ("ivory", 0xfffff0),
+    ("khaki", 0xf0e68c),
+    ("lavender", 0xe6e6fa),
+    ("lavenderblush", 0xfff0f5),
+    ("lawngreen", 0x7cfc00),
+    ("lemonchiffon", 0xfffacd),
+    ("lightblue", 0xadd8e6),
+    ("lightcoral", 0xf08080),
+    ("lightcyan", 0xe0ffff),
+    ("lightgoldenrodyellow", 0xfafad2),
+    ("lightgray", 0xd3d3d3),
+    ("lightgreen", 0x90ee90),
+    ("lightgrey", 0xd3d3d3),
+    ("lightpink", 0xffb6c1),
+    ("lightsalmon", 0xffa07a),
+    ("lightseagreen", 0x20b2aa),
+    ("lightskyblue", 0x87cefa),
+    ("lightslategray", 0x778899),
+    ("lightslategrey", 0x778899),
+    ("lightsteelblue", 0xb0c4de),
+    ("lightyellow", 0xffffe0),
+    ("lime", 0x00ff00),
+    ("limegreen", 0x32cd32),
+    ("linen", 0xfaf0e6),
+    ("magenta", 0xff00ff),
+    ("maroon", 0x800000),
+    ("mediumaquamarine", 0x66cdaa),
+    ("mediumblue", 0x0000cd),
+    ("mediumorchid", 0xba55d3),
+    ("mediumpurple", 0x9370db),
+    ("mediumseagreen", 0x3cb371),
+    ("mediumslateblue", 0x7b68ee),
+    ("mediumspringgreen", 0x00fa9a),
+    ("mediumturquoise", 0x48d1cc),
+    ("mediumvioletred", 0xc71585),
+    ("midnightblue", 0x191970),
+    ("mintcream", 0xf5fffa),
+    ("mistyrose", 0xffe4e1),
+    ("moccasin", 0xffe4b5),
+    ("navajowhite", 0xffdead),
+    ("navy", 0x000080),
+    ("oldlace", 0xfdf5e6),
+    ("olive", 0x808000),
+    ("olivedrab", 0x6b8e23),
+    ("orange", 0xffa500),
+    ("orangered", 0xff4500),
+    ("orchid", 0xda70d6),
+    ("palegoldenrod", 0xeee8aa),
+    ("palegreen", 0x98fb98),
+    ("paleturquoise", 0xafeeee),
+    ("palevioletred", 0xdb7093),
+    ("papayawhip", 0xffefd5),
+    ("peachpuff", 0xffdab9),
+    ("peru", 0xcd853f),
+    ("pink", 0xffc0cb),
+    ("plum", 0xdda0dd),
+    ("powderblue", 0xb0e0e6),
+    ("purple", 0x800080),
+    ("rebeccapurple", 0x663399),
+    ("red", 0xff0000),
+    ("rosybrown", 0xbc8f8f),
+    ("royalblue", 0x4169e1),
+    ("saddlebrown", 0x8b4513),
+    ("salmon", 0xfa8072),
+    ("sandybrown", 0xf4a460),
+    ("seagreen", 0x2e8b57),
+    ("seashell", 0xfff5ee),
+    ("sienna", 0xa0522d),
+    ("silver", 0xc0c0c0),
+    ("skyblue", 0x87ceeb),
+    ("slateblue", 0x6a5acd),
+    ("slategray", 0x708090),
+    ("slategrey", 0x708090),
+    ("snow", 0xfffafa),
+    ("springgreen", 0x00ff7f),
+    ("steelblue", 0x4682b4),
+    ("tan", 0xd2b48c),
+    ("teal", 0x008080),
+    ("thistle", 0xd8bfd8),
+    ("tomato", 0xff6347),
+    ("turquoise", 0x40e0d0),
+    ("violet", 0xee82ee),
+    ("wheat", 0xf5deb3),
+    ("white", 0xffffff),
+    ("whitesmoke", 0xf5f5f5),
+    ("yellow", 0xffff00),
+    ("yellowgreen", 0x9acd32),
 ];
+
+fn named(name: &str) -> Option<Rgba> {
+    if name == "transparent" {
+        return Some(Rgba::TRANSPARENT);
+    }
+    let i = NAMED.binary_search_by(|(n, _)| (*n).cmp(name)).ok()?;
+    let (_, v) = NAMED.get(i)?;
+    let [_, r, g, b] = v.to_be_bytes();
+    Some(Rgba::rgb(r, g, b))
+}
 
 fn hex_digit(c: char) -> Option<u8> {
     c.to_digit(16).and_then(|d| u8::try_from(d).ok())
@@ -137,20 +228,41 @@ fn clamp_u8(v: f32) -> u8 {
     if v.is_nan() { 0 } else { v.round().clamp(0.0, 255.0) as u8 }
 }
 
+fn finite(s: &str) -> Option<f32> {
+    s.trim().parse::<f32>().ok().filter(|x| x.is_finite())
+}
+
 /// A channel: `128` or `50%` (of 255).
 fn channel(s: &str) -> Option<u8> {
     match s.strip_suffix('%') {
-        Some(p) => Some(clamp_u8(p.trim().parse::<f32>().ok()? * 2.55)),
-        None => Some(clamp_u8(s.parse::<f32>().ok()?)),
+        Some(p) => Some(clamp_u8(finite(p)? * 2.55)),
+        None => Some(clamp_u8(finite(s)?)),
     }
 }
 
 /// Alpha: `0.5` or `50%`.
 fn alpha(s: &str) -> Option<u8> {
     match s.strip_suffix('%') {
-        Some(p) => Some(clamp_u8(p.trim().parse::<f32>().ok()? * 2.55)),
-        None => Some(clamp_u8(s.parse::<f32>().ok()? * 255.0)),
+        Some(p) => Some(clamp_u8(finite(p)? * 2.55)),
+        None => Some(clamp_u8(finite(s)? * 255.0)),
     }
+}
+
+/// A hue: `120`, `120deg`, `0.5turn`, `3rad`.
+fn hue(s: &str) -> Option<f32> {
+    if let Some(n) = s.strip_suffix("deg") {
+        return finite(n);
+    }
+    if let Some(n) = s.strip_suffix("turn") {
+        return finite(n).map(|t| t * 360.0);
+    }
+    if let Some(n) = s.strip_suffix("grad") {
+        return finite(n).map(|g| g * 0.9);
+    }
+    if let Some(n) = s.strip_suffix("rad") {
+        return finite(n).map(f32::to_degrees);
+    }
+    finite(s)
 }
 
 /// The arguments of `name(a, b, c / d)` or `name(a b c / d)`.
@@ -181,8 +293,86 @@ fn hsl_to_rgb(h: f32, s: f32, l: f32) -> (f32, f32, f32) {
     (hue(h + 1.0 / 3.0), hue(h), hue(h - 1.0 / 3.0))
 }
 
-/// `#abc`, `#aabbcc(dd)`, `rgb()`/`rgba()`, `hsl()`/`hsla()`, a named colour, `transparent`.
-/// `currentColor` is handled by the cascade (it needs the element's colour).
+/// Split `v` at top-level occurrences of `sep` (outside parentheses and quotes). Whitespace
+/// as a separator also splits runs of whitespace; empty pieces are dropped.
+pub fn split_top(v: &str, sep: char) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut depth = 0usize;
+    let mut quote: Option<char> = None;
+    let mut start = 0usize;
+    for (i, c) in v.char_indices() {
+        if let Some(q) = quote {
+            if c == q {
+                quote = None;
+            }
+            continue;
+        }
+        let at_sep = if sep == ' ' { c.is_whitespace() } else { c == sep };
+        match c {
+            '"' | '\'' => quote = Some(c),
+            '(' => depth = depth.saturating_add(1),
+            ')' => depth = depth.saturating_sub(1),
+            _ if depth == 0 && at_sep => {
+                if let Some(piece) = v.get(start..i) {
+                    out.push(piece.trim());
+                }
+                start = i.saturating_add(c.len_utf8());
+            }
+            _ => {}
+        }
+    }
+    if let Some(piece) = v.get(start..) {
+        out.push(piece.trim());
+    }
+    out.retain(|p| !p.is_empty());
+    out
+}
+
+/// `color-mix(in srgb, A [p%], B [q%])`, interpolated with premultiplied alpha as CSS does.
+fn color_mix(inner: &str) -> Option<Rgba> {
+    let parts = split_top(inner, ',');
+    let [space, a, b] = parts.as_slice() else { return None };
+    if !space.split_whitespace().eq(["in", "srgb"]) {
+        return None;
+    }
+    let side = |s: &str| -> Option<(Rgba, Option<f32>)> {
+        let words = split_top(s, ' ');
+        match words.as_slice() {
+            [c] => Some((parse_color(c)?, None)),
+            [c, p] | [p, c] if p.ends_with('%') => {
+                let pct = finite(p.strip_suffix('%')?)?;
+                (0.0..=100.0).contains(&pct).then_some(())?;
+                Some((parse_color(c)?, Some(pct / 100.0)))
+            }
+            _ => None,
+        }
+    };
+    let (ca, pa) = side(a)?;
+    let (cb, pb) = side(b)?;
+    let (pa, pb) = match (pa, pb) {
+        (None, None) => (0.5, 0.5),
+        (Some(p), None) => (p, 1.0 - p),
+        (None, Some(q)) => (1.0 - q, q),
+        (Some(p), Some(q)) => (p, q),
+    };
+    let sum = pa + pb;
+    if sum <= 0.0 {
+        return None;
+    }
+    // Percentages summing under 100% make the result transparent by as much.
+    let scale = sum.min(1.0);
+    let (wa, wb) = (pa / sum, pb / sum);
+    let (aa, ab) = (f32::from(ca.a) / 255.0, f32::from(cb.a) / 255.0);
+    let alpha = aa * wa + ab * wb;
+    let ch = |x: u8, y: u8| {
+        if alpha <= 0.0 { 0 } else { clamp_u8((f32::from(x) * aa * wa + f32::from(y) * ab * wb) / alpha) }
+    };
+    Some(Rgba { r: ch(ca.r, cb.r), g: ch(ca.g, cb.g), b: ch(ca.b, cb.b), a: clamp_u8(alpha * scale * 255.0) })
+}
+
+/// `#abc`, `#aabbcc(dd)`, `rgb()`/`rgba()`, `hsl()`/`hsla()`, `color-mix(in srgb, …)`, a
+/// named colour, `transparent`. `currentColor` is handled by the cascade (it needs the
+/// element's colour).
 pub fn parse_color(v: &str) -> Option<Rgba> {
     let v = v.trim();
     if let Some(h) = v.strip_prefix('#') {
@@ -191,74 +381,263 @@ pub fn parse_color(v: &str) -> Option<Rgba> {
     let lower = v.to_ascii_lowercase();
     if let Some((name, rest)) = lower.split_once('(') {
         let inner = rest.strip_suffix(')')?;
+        let name = name.trim();
+        if name == "color-mix" {
+            return color_mix(inner);
+        }
         let a = args(inner);
+        if a.len() > 4 {
+            return None;
+        }
         let get_alpha = || a.get(3).map_or(Some(255), |x| alpha(x));
-        return match name.trim() {
+        return match name {
             "rgb" | "rgba" => {
                 Some(Rgba { r: channel(a.first()?)?, g: channel(a.get(1)?)?, b: channel(a.get(2)?)?, a: get_alpha()? })
             }
             "hsl" | "hsla" => {
-                let h: f32 = a.first()?.trim_end_matches("deg").parse().ok()?;
-                let s: f32 = a.get(1)?.strip_suffix('%')?.parse().ok()?;
-                let l: f32 = a.get(2)?.strip_suffix('%')?.parse().ok()?;
+                let h = hue(a.first()?)?;
+                let s = finite(a.get(1)?.strip_suffix('%')?)?;
+                let l = finite(a.get(2)?.strip_suffix('%')?)?;
                 let (r, g, b) = hsl_to_rgb(h, s / 100.0, l / 100.0);
                 Some(Rgba { r: clamp_u8(r * 255.0), g: clamp_u8(g * 255.0), b: clamp_u8(b * 255.0), a: get_alpha()? })
             }
             _ => None,
         };
     }
-    NAMED.iter().find(|(n, _)| *n == lower).map(|(_, c)| *c)
+    named(&lower)
 }
 
-/// A length before it is resolved against font sizes.
+/// What relative lengths resolve against, for one property.
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Length {
+pub struct Ctx {
+    /// `1em` in pixels.
+    pub em: f32,
+    /// `1rem` in pixels.
+    pub rem: f32,
+    /// What `100%` is, in pixels; `None` where percentages are not accepted.
+    pub pct: Option<f32>,
+}
+
+/// A value of `calc()`: a plain number or a length in pixels.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Num {
+    Number(f32),
     Px(f32),
-    Em(f32),
-    Rem(f32),
-    Percent(f32),
 }
 
-impl Length {
-    /// In pixels: `em` and `%` against `base`, `rem` against `root`.
-    pub fn px(self, base: f32, root: f32) -> f32 {
-        let v = match self {
-            Length::Px(v) => v,
-            Length::Em(v) => v * base,
-            Length::Rem(v) => v * root,
-            Length::Percent(v) => v / 100.0 * base,
+/// Most nested parentheses or functions in one value.
+const MAX_CALC_DEPTH: usize = 16;
+/// Most terms in one value.
+const MAX_CALC_TERMS: usize = 64;
+
+struct Calc<'a> {
+    s: &'a [u8],
+    i: usize,
+    ctx: Ctx,
+    terms: usize,
+}
+
+impl Calc<'_> {
+    fn ws(&mut self) {
+        while self.s.get(self.i).is_some_and(u8::is_ascii_whitespace) {
+            self.i = self.i.saturating_add(1);
+        }
+    }
+
+    fn peek(&self) -> Option<u8> {
+        self.s.get(self.i).copied()
+    }
+
+    fn eat(&mut self, c: u8) -> bool {
+        self.ws();
+        if self.peek() == Some(c) {
+            self.i = self.i.saturating_add(1);
+            true
+        } else {
+            false
+        }
+    }
+
+    fn sum(&mut self, depth: usize) -> Option<Num> {
+        let mut acc = self.product(depth)?;
+        loop {
+            self.ws();
+            let op = match self.peek() {
+                Some(b'+') => 1.0,
+                Some(b'-') => -1.0,
+                _ => return Some(acc),
+            };
+            self.i = self.i.saturating_add(1);
+            let rhs = self.product(depth)?;
+            acc = match (acc, rhs) {
+                (Num::Number(a), Num::Number(b)) => Num::Number(a + op * b),
+                (Num::Px(a), Num::Px(b)) => Num::Px(a + op * b),
+                // `0` is also a length.
+                (Num::Px(a), Num::Number(b)) | (Num::Number(b), Num::Px(a)) if b == 0.0 => Num::Px(a),
+                _ => return None,
+            };
+        }
+    }
+
+    fn product(&mut self, depth: usize) -> Option<Num> {
+        let mut acc = self.atom(depth)?;
+        loop {
+            self.ws();
+            let mul = match self.peek() {
+                Some(b'*') => true,
+                Some(b'/') => false,
+                _ => return Some(acc),
+            };
+            self.i = self.i.saturating_add(1);
+            let rhs = self.atom(depth)?;
+            acc = match (acc, rhs, mul) {
+                (Num::Number(a), Num::Number(b), true) => Num::Number(a * b),
+                (Num::Px(a), Num::Number(b), true) | (Num::Number(b), Num::Px(a), true) => Num::Px(a * b),
+                (Num::Number(a), Num::Number(b), false) if b != 0.0 => Num::Number(a / b),
+                (Num::Px(a), Num::Number(b), false) if b != 0.0 => Num::Px(a / b),
+                _ => return None,
+            };
+        }
+    }
+
+    fn atom(&mut self, depth: usize) -> Option<Num> {
+        self.terms = self.terms.saturating_add(1);
+        if depth >= MAX_CALC_DEPTH || self.terms > MAX_CALC_TERMS {
+            return None;
+        }
+        self.ws();
+        if self.eat(b'(') {
+            let v = self.sum(depth.saturating_add(1))?;
+            return self.eat(b')').then_some(v);
+        }
+        let start = self.i;
+        while self.peek().is_some_and(|c| c.is_ascii_alphabetic() || c == b'-') {
+            self.i = self.i.saturating_add(1);
+        }
+        let word = std::str::from_utf8(self.s.get(start..self.i)?).ok()?.to_ascii_lowercase();
+        if !word.is_empty() && word != "-" && self.eat(b'(') {
+            return self.function(&word, depth.saturating_add(1));
+        }
+        self.i = start;
+        self.number()
+    }
+
+    fn function(&mut self, name: &str, depth: usize) -> Option<Num> {
+        let mut list = vec![self.sum(depth)?];
+        while self.eat(b',') {
+            list.push(self.sum(depth)?);
+        }
+        if !self.eat(b')') {
+            return None;
+        }
+        let same =
+            |l: &[Num]| l.iter().all(|n| matches!(n, Num::Number(_))) || l.iter().all(|n| matches!(n, Num::Px(_)));
+        let val = |n: &Num| match n {
+            Num::Number(x) | Num::Px(x) => *x,
         };
-        if v.is_finite() { v.clamp(-10_000.0, 10_000.0) } else { 0.0 }
+        let wrap = |kind: &Num, x: f32| match kind {
+            Num::Number(_) => Num::Number(x),
+            Num::Px(_) => Num::Px(x),
+        };
+        let first = *list.first()?;
+        if !same(&list) {
+            return None;
+        }
+        match (name, list.as_slice()) {
+            ("calc", [one]) => Some(*one),
+            ("min", l) => Some(wrap(&first, l.iter().map(val).fold(f32::INFINITY, f32::min))),
+            ("max", l) => Some(wrap(&first, l.iter().map(val).fold(f32::NEG_INFINITY, f32::max))),
+            ("clamp", [lo, mid, hi]) => Some(wrap(&first, val(mid).min(val(hi)).max(val(lo)))),
+            _ => None,
+        }
+    }
+
+    /// A number with an optional unit.
+    fn number(&mut self) -> Option<Num> {
+        self.ws();
+        let start = self.i;
+        if matches!(self.peek(), Some(b'+' | b'-')) {
+            self.i = self.i.saturating_add(1);
+        }
+        while self.peek().is_some_and(|c| c.is_ascii_digit() || c == b'.') {
+            self.i = self.i.saturating_add(1);
+        }
+        // An exponent (`1e3`), but not the start of `em`.
+        if matches!(self.peek(), Some(b'e' | b'E'))
+            && self.s.get(self.i.saturating_add(1)).is_some_and(|c| c.is_ascii_digit() || *c == b'-' || *c == b'+')
+            && !self.s.get(self.i.saturating_add(1)..).is_some_and(|r| r.starts_with(b"m"))
+        {
+            self.i = self.i.saturating_add(2);
+            while self.peek().is_some_and(|c| c.is_ascii_digit()) {
+                self.i = self.i.saturating_add(1);
+            }
+        }
+        let n = finite(std::str::from_utf8(self.s.get(start..self.i)?).ok()?)?;
+        let ustart = self.i;
+        while self.peek().is_some_and(|c| c.is_ascii_alphabetic() || c == b'%') {
+            self.i = self.i.saturating_add(1);
+        }
+        let unit = std::str::from_utf8(self.s.get(ustart..self.i)?).ok()?.to_ascii_lowercase();
+        let px = |f: f32| Some(Num::Px(n * f));
+        match unit.as_str() {
+            "" => Some(Num::Number(n)),
+            "px" => px(1.0),
+            "em" => px(self.ctx.em),
+            "rem" => px(self.ctx.rem),
+            "%" => px(self.ctx.pct? / 100.0),
+            "pt" => px(4.0 / 3.0),
+            "pc" => px(16.0),
+            "in" => px(96.0),
+            "cm" => px(96.0 / 2.54),
+            "mm" => px(96.0 / 25.4),
+            "q" => px(96.0 / 101.6),
+            _ => None,
+        }
     }
 }
 
-pub fn parse_length(v: &str) -> Option<Length> {
-    let v = v.trim().to_ascii_lowercase();
-    let num = |s: &str| s.trim().parse::<f32>().ok().filter(|x| x.is_finite());
-    if v == "0" {
-        return Some(Length::Px(0.0));
+fn eval(v: &str, ctx: Ctx) -> Option<Num> {
+    let mut c = Calc { s: v.trim().as_bytes(), i: 0, ctx, terms: 0 };
+    // One term at the top level: operators only inside `calc()` and friends.
+    let n = c.atom(0)?;
+    c.ws();
+    (c.i == c.s.len()).then_some(n)
+}
+
+/// Keep results in a range painters can use.
+fn sane(v: f32) -> f32 {
+    if v.is_finite() { v.clamp(-10_000.0, 10_000.0) } else { 0.0 }
+}
+
+/// A length in pixels: `12px`, `1.5em`, `2rem`, `50%` (where `ctx` accepts it), `0`,
+/// `calc(1em + 2px)`, `min()`, `max()`, `clamp()`.
+pub fn length(v: &str, ctx: Ctx) -> Option<f32> {
+    match eval(v, ctx)? {
+        Num::Px(px) => Some(sane(px)),
+        Num::Number(0.0) => Some(0.0),
+        Num::Number(_) => None,
     }
-    if let Some(n) = v.strip_suffix("rem") {
-        return num(n).map(Length::Rem);
+}
+
+/// A plain number: `1.5`, `calc(3 / 2)`.
+pub fn number(v: &str) -> Option<f32> {
+    match eval(v, Ctx { em: 0.0, rem: 0.0, pct: None })? {
+        Num::Number(n) => Some(sane(n)),
+        Num::Px(_) => None,
     }
-    if let Some(n) = v.strip_suffix("em") {
-        return num(n).map(Length::Em);
+}
+
+/// A number or a length (`line-height`).
+pub fn number_or_length(v: &str, ctx: Ctx) -> Option<Result<f32, f32>> {
+    match eval(v, ctx)? {
+        Num::Number(n) => Some(Ok(sane(n))),
+        Num::Px(px) => Some(Err(sane(px))),
     }
-    if let Some(n) = v.strip_suffix("px") {
-        return num(n).map(Length::Px);
-    }
-    if let Some(n) = v.strip_suffix("pt") {
-        return num(n).map(|x| Length::Px(x * 4.0 / 3.0));
-    }
-    if let Some(n) = v.strip_suffix('%') {
-        return num(n).map(Length::Percent);
-    }
-    None
 }
 
 /// 1 to 4 lengths, as CSS: top, right, bottom, left.
-pub fn parse_sides(v: &str) -> Option<[Length; 4]> {
-    let parts: Vec<Length> = v.split_whitespace().map(parse_length).collect::<Option<Vec<_>>>()?;
+pub fn sides(v: &str, ctx: Ctx) -> Option<[f32; 4]> {
+    let parts: Vec<f32> = split_top(v, ' ').into_iter().map(|p| length(p, ctx)).collect::<Option<Vec<_>>>()?;
     match parts.as_slice() {
         [a] => Some([*a, *a, *a, *a]),
         [a, b] => Some([*a, *b, *a, *b]),
@@ -329,6 +708,8 @@ fn substitute_depth(value: &str, vars: &BTreeMap<String, String>, depth: usize) 
 mod tests {
     use super::*;
 
+    const CTX: Ctx = Ctx { em: 10.0, rem: 16.0, pct: None };
+
     #[test]
     fn colors() {
         assert_eq!(parse_color("#fff"), Some(Rgba::rgb(255, 255, 255)));
@@ -336,21 +717,61 @@ mod tests {
         assert_eq!(parse_color("rgb(10, 20, 30)"), Some(Rgba::rgb(10, 20, 30)));
         assert_eq!(parse_color("rgba(10 20 30 / 50%)"), Some(Rgba { r: 10, g: 20, b: 30, a: 128 }));
         assert_eq!(parse_color("hsl(120, 100%, 25%)"), Some(Rgba::rgb(0, 128, 0)));
+        assert_eq!(parse_color("hsl(0.5turn 100% 50%)"), Some(Rgba::rgb(0, 255, 255)));
         assert_eq!(parse_color("Teal"), Some(Rgba::rgb(0, 128, 128)));
-        for junk in ["#ggg", "#12345", "rgb(", "rgb(1,2)", "hsl(a,b,c)", "nope", "", "rgb(1e40,2,3)"] {
-            let _ = parse_color(junk);
+        assert_eq!(parse_color("rebeccapurple"), Some(Rgba::rgb(0x66, 0x33, 0x99)));
+        for junk in ["#ggg", "#12345", "rgb(", "rgb(1,2)", "hsl(a,b,c)", "nope", "", "rgb(1,2,3,4,5)", "rgb(1e40,2,3)"]
+        {
+            assert_eq!(parse_color(junk), None, "{junk}");
         }
-        assert_eq!(parse_color("#ggg"), None);
     }
 
     #[test]
-    fn lengths_and_sides() {
-        assert_eq!(parse_length("1.5em"), Some(Length::Em(1.5)));
-        assert_eq!(parse_length("2rem").map(|l| l.px(10.0, 16.0)), Some(32.0));
-        assert_eq!(parse_length("12pt").map(|l| l.px(0.0, 0.0)), Some(16.0));
-        assert_eq!(parse_length("abc"), None);
-        assert_eq!(parse_sides("1px 2px").map(|s| s[3]), Some(Length::Px(2.0)));
-        assert_eq!(parse_sides("1px 2px 3px 4px 5px"), None);
+    fn the_named_colours_are_sorted_for_the_binary_search() {
+        assert!(NAMED.windows(2).all(|w| matches!(w, [a, b] if a.0 < b.0)));
+        assert_eq!(NAMED.len(), 148);
+    }
+
+    #[test]
+    fn color_mix_follows_css() {
+        let mix = |s: &str| parse_color(s).map(|c| c.hex());
+        assert_eq!(mix("color-mix(in srgb, #000, #fff)").as_deref(), Some("#808080"));
+        assert_eq!(mix("color-mix(in srgb, red 25%, blue)").as_deref(), Some("#4000bf"));
+        // Mixing with transparent keeps the hue and lowers the alpha.
+        assert_eq!(mix("color-mix(in srgb, #2f6f5e 25%, transparent)").as_deref(), Some("#2f6f5e40"));
+        // Percentages under 100% in all: the rest is transparent.
+        assert_eq!(mix("color-mix(in srgb, red 20%, red 30%)").as_deref(), Some("#ff000080"));
+        assert_eq!(mix("color-mix(in oklab, red, blue)"), None);
+        assert_eq!(mix("color-mix(in srgb, red 120%, blue)"), None);
+        assert_eq!(mix("color-mix(in srgb, rgb(255 0 0), hsl(240 100% 50%) 50%)").as_deref(), Some("#800080"));
+    }
+
+    #[test]
+    fn lengths_and_calc() {
+        assert_eq!(length("1.5em", CTX), Some(15.0));
+        assert_eq!(length("2rem", CTX), Some(32.0));
+        assert_eq!(length("12pt", CTX), Some(16.0));
+        assert_eq!(length("0", CTX), Some(0.0));
+        assert_eq!(length("abc", CTX), None);
+        assert_eq!(length("12", CTX), None);
+        assert_eq!(length("50%", CTX), None);
+        assert_eq!(length("50%", Ctx { pct: Some(20.0), ..CTX }), Some(10.0));
+        assert_eq!(length("calc(1em + 2px)", CTX), Some(12.0));
+        assert_eq!(length("calc((1em + 2px) * 2 - 4px / 2)", CTX), Some(22.0));
+        assert_eq!(length("calc(2 * -1rem)", CTX), Some(-32.0));
+        assert_eq!(length("min(1em, 4px, calc(1rem))", CTX), Some(4.0));
+        assert_eq!(length("clamp(10px, 3em, 20px)", CTX), Some(20.0));
+        assert_eq!(length("1px + 2px", CTX), None);
+        assert_eq!(length("calc(1px * 2px)", CTX), None);
+        assert_eq!(length("calc(1px + 2)", CTX), None);
+        assert_eq!(length("calc(1px / 0)", CTX), None);
+        assert_eq!(length("calc(1px", CTX), None);
+        assert_eq!(number("calc(3 / 2)"), Some(1.5));
+        assert_eq!(number("1e1"), Some(10.0));
+        assert_eq!(sides("1px calc(1em + 1px)", CTX), Some([1.0, 11.0, 1.0, 11.0]));
+        assert_eq!(sides("1px 2px 3px 4px 5px", CTX), None);
+        let deep = format!("{}1px{}", "calc(".repeat(40), ")".repeat(40));
+        assert_eq!(length(&deep, CTX), None);
     }
 
     #[test]

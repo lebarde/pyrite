@@ -10,6 +10,11 @@ agent control. This page is the summary; the assessment is
 [`docs/gaps.md`](docs/gaps.md), and milestones and the current focus are in
 [`docs/roadmap.md`](docs/roadmap.md).
 
+## Bugs (TODO)
+
+See **[BUGS.md](BUGS.md)**.
+
+
 ## Headline numbers (2026-10-18)
 
 | Number | Value | Kind |

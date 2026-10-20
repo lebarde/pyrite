@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; alpha after a hand check on the desktop app (owner's call)
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (all summaries brought up to date) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (T1–T4: CSS subset, theme settings) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -23,7 +23,7 @@ cause and a regression test); none is open.
 | Catalog coverage | 80.9% (55 / 68) | measured (`cargo xtask parity`) |
 | Feature depth (weighted) | ~39% | estimated ([method](docs/target-app-parity.md#method)), ±10 points |
 | Ready for real work | ~70% (essentials), ~40% (mainstream) | estimated ([readiness](docs/target-app-parity.md#readiness-numbers)) |
-| Commands / tests / code | 91 commands, 151 tests, 13.3k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
+| Commands / tests / code | 95 commands, 172 tests, 15.4k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Remaining to alpha | ~2 h: a hand check of the gate | estimated |
 | Remaining to beta | ~26 h for the blocking gaps ([gaps.md](docs/gaps.md) #2–#4); ~120 h with #5–#9 | estimated (sum of the gaps' hours) |
@@ -38,7 +38,7 @@ estimated. Never present an estimate as a measurement.
 | Features (depth) | ~39% | ~550 h | [target-app-parity.md](docs/target-app-parity.md) |
 | Behaviour and UI fidelity | ~20% (not yet compared side by side) | ~200 h | [behavior-parity.md](docs/behavior-parity.md) · [ui-parity.md](docs/ui-parity.md) |
 | File formats | ~40% (Markdown byte-exact, frontmatter partial; no canvas, attachments) | ~80 h | [file-format-parity.md](docs/file-format-parity.md) |
-| Theming | CSS subset on a style tree, light/dark, saved per vault | ~30 h (milestone T) | [theming.md](docs/theming.md) |
+| Theming | coherent CSS subset (property table, `calc()`, `color-mix()`, `:is()`/`:not()`, `::selection`), vocabulary checked, accent/font/size settings, light/dark, saved per vault | ~10 h (milestone T: settings UI, more fonts, side-by-side look) | [theming.md](docs/theming.md) |
 | Stability | zero panics in tests; panic-free lint gates | ongoing | [gaps.md](docs/gaps.md) |
 | Performance | editor frame measured (above); startup not measured yet | ongoing | [architecture.md](docs/architecture.md) |
 | Platforms | Linux built and run; engine and UI crates compile for wasm32 (no web app yet); macOS and Windows not built yet | ~20 h | [gaps.md](docs/gaps.md) |
@@ -49,6 +49,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-20 | T1–T4: Theming: a coherent CSS subset (every property inherits and resets as in CSS, values checked when read, `calc()`/`min()`/`max()`/`clamp()`, `color-mix()`, 148 colour names, `:is()`/`:where()`/`:not()`, `::selection`, per-side borders), the style tree as data (selectors that never match are warnings, the renderer and the UI tested against it), Pyrite's own variable tiers with colours derived from the accent, accent / text size / font settings over any theme (saved in the vault), `appearance.vocabulary`; one box painter in the UI |
 | 2026-10-20 | Design note: WASM extension system and an Obsidian plugin bridge built on it, compatibility levels 1–4, open owner decisions, milestones X0–X5 ([extensions.md](docs/extensions.md)); prototype deferred until the extension system is scheduled |
 | 2026-10-20 | G5.2: Note management: New Note creates `Untitled.md` in the vault, delete moves to `.trash/`, explorer context menus (new note/folder, rename, delete with confirmation), in-app vault picker (`vault.browse`), clipboard commands, sidebar toggles, daily note; parity raised to 80.9% |
 | 2026-10-20 | G5.1: Vault shell in the desktop app: file explorer, backlinks panel (real vault index; it was never filled), Quick Switcher (`Mod+O`), autosave after 2 s and on exit, `--vault`; opening a note saves the previous one and never drops an unsaved new note |
@@ -77,6 +78,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | T1–T4: CSS subset, vocabulary, theme settings |
 | 2026-10-20 | minor | All summaries brought up to date: headline numbers (measured and estimated), dimensions, bugs, stage |
 | 2026-10-20 | minor | Extensions and Obsidian plugin bridge designed |
 | 2026-10-20 | minor | G5.2: note management |

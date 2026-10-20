@@ -252,10 +252,19 @@ fn inspect(s: &mut Session, v: &Value) -> CmdResult {
         && let Some(obj) = out.as_object_mut()
     {
         let vars: serde_json::Map<String, Value> =
-            wanted.into_iter().map(|n| (n.clone(), style.var(&n).map_or(Value::Null, Value::String))).collect();
+            wanted.into_iter().map(|n| (n.clone(), style.var(&n).map_or(Value::Null, resolved))).collect();
         obj.insert("vars".into(), Value::Object(vars));
     }
     Ok(out)
+}
+
+/// A variable's value as a theme author reads it: a colour as `#rrggbb(aa)` (so
+/// `color-mix(…)` shows what it mixes to), anything else as written.
+fn resolved(v: String) -> Value {
+    match pyrite_style::value::parse_color(&v) {
+        Some(c) => Value::String(c.hex()),
+        None => Value::String(v.trim().to_string()),
+    }
 }
 
 fn state(s: &mut Session, _: &Value) -> CmdResult {

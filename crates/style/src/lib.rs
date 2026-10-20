@@ -47,6 +47,7 @@ pub fn parse_linted(css: &str) -> Stylesheet {
     let room = parse::MAX_DIAGNOSTICS.saturating_sub(sheet.diagnostics.len());
     let warnings = vocab::lint(&sheet);
     sheet.diagnostics.extend(warnings.into_iter().take(room));
+    sheet.diagnostics.sort_by_key(|d| d.line);
     sheet
 }
 

@@ -16,7 +16,7 @@ gap closes.
 | 2 | **`[[` suggestions while typing** | B | links are typed in full or inserted by command | linking is the core habit of the target's users | ~8 | [behavior-parity.md](behavior-parity.md) |
 | 3 | **Images and embeds in the editor** | B | embeds (`![[note]]`) and Markdown images render as styled links | notes with pictures, transclusion | ~12 | [ui-parity.md](ui-parity.md) |
 | 4 | **Renaming a note updates its links** | B | `file.rename` moves the file only | renames silently break links in other notes | ~6 | [behavior-parity.md](behavior-parity.md) |
-| 5 | **CSS theming and visual polish** | — | built-in theme, style tree, appearance commands ([theming.md](theming.md)); first look only | first impression, comfort | ~30 | [theming.md](theming.md) |
+| 5 | **CSS theming and visual polish** | — | coherent CSS subset, vocabulary, variable tiers and accent/size/font settings done (T1–T4); no settings UI for them yet, two bundled font families, not yet compared side by side | first impression, comfort | ~10 | [theming.md](theming.md) |
 | 6 | **Search pane and fuzzy ranking** | — | `search.global`, `search.tags` are commands without a pane; palette and switcher match substrings | finding notes in large vaults | ~15 | [ui-parity.md](ui-parity.md) |
 | 7 | **Settings UI** | — | `workspace.openSettings` missing; settings are commands and `.pyrite/` files | discoverability for non-agents | ~15 | [parity-checklist.md](parity-checklist.md) |
 | 8 | **Properties view and tags pane** | — | `props.*` commands, frontmatter kept verbatim; no panel | metadata users | ~12 | [file-format-parity.md](file-format-parity.md) |
@@ -48,6 +48,7 @@ gap closes.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | #5 theming: T1–T4 landed, estimate lowered |
 | 2026-10-20 | minor | Re-ranked after G4–G5: five gaps closed, new ones listed (`[[` suggestions, images, rename links, theming, settings, platforms, extensions) |
 | 2026-10-20 | minor | G5.2: note management, picker |
 | 2026-10-20 | minor | G5.1: explorer, switcher, backlinks done in the desktop app |

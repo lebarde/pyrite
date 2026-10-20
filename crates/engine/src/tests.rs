@@ -253,6 +253,9 @@ fn theme_settings_override_every_theme() {
     let st = s.run("appearance.state", &json!({})).unwrap();
     assert_eq!(st["settings"]["accent"], json!("#663399"));
     assert_eq!(st["settings"]["fonts"]["text"], json!("Liberation Serif"));
+    let vars =
+        s.run("appearance.inspect", &json!({"path": "editor", "vars": ["--selection", "--radius", "--nope"]})).unwrap();
+    assert_eq!(vars["vars"], json!({"--selection": "#6633993d", "--radius": "4px", "--nope": null}));
     // Back to the theme's own values.
     s.run("appearance.setAccentColor", &json!({})).unwrap();
     s.run("appearance.setFont", &json!({"role": "text"})).unwrap();

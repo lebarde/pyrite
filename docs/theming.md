@@ -1,52 +1,134 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.6: settings saved in the vault) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** major (T1–T4: a coherent CSS subset, the vocabulary as data, theme settings) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
 computed style of the last one. Selectors match those paths the way they match HTML elements.
-The code is `crates/style` (parser, cascade, cache) and `crates/render` (which nodes a line of
-Markdown is made of). The built-in theme, `crates/style/src/default.css`, styles every node and
-is the reference for this page.
+The code is `crates/style` (parser, properties, cascade, vocabulary) and `crates/render`
+(which nodes a line of Markdown is made of). The built-in theme,
+`crates/style/src/default.css`, styles every node.
+
+The subset is meant to be **coherent**: what it accepts behaves as in a browser, on every node,
+and what it doesn't accept is reported, never silently half-applied. The few deliberate
+differences are listed [below](#differences-from-a-browser).
 
 ## The style tree
+
+`appearance.vocabulary` lists it (with each node's classes, states and parents); this is the
+summary:
 
 ```
 app (:root, .theme-light | .theme-dark)
   toolbar > button (:hover :active :disabled)
+  sidebar (.explorer | .backlinks) > h2, item (.folder .note .action .is-active :hover) > span.hint
+  statusbar
+  palette > input, item (.is-selected :hover :disabled) > kbd, span.location
   editor
     p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
     tr (.head .delimiter) > th | td                                 one per line
       strong, em, del, mark, code, a (.wikilink .external .embed)
       span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
-    selection, caret
-  sidebar > h2, item (.folder .note .action .is-active :hover) > span.hint
-  statusbar
-  palette > input, item (.is-selected :hover :disabled) > kbd, span.location
+      ::selection
 ```
 
 - A line is one element: `h2` for `## Plan`, `li.task.done` for `- [x] …`, `pre` inside a code
   fence (`pre.fence` for the fence lines), `tr.head` / `tr` for a table's rows (their cells
   are `th` / `td`; the delimiter row is hidden while the table is rendered). The caret's lines
   also have `.is-active`; lines whose Markdown shows (the caret's, every line in Source mode)
-  have `.is-source`.
+  have `.is-source`; a folded heading has `.is-folded`.
 - Inline syntax nests, outermost first: `a > strong > em > del > mark`, then one leaf (`code`,
   `span.tag`…). `**[[Note]]**` is `a.wikilink > strong`.
 - `span.marker` is Markdown syntax (`**`, `[[`, `## `). Live Preview hides it except on the
   caret's line; Source mode shows it; Reading view hides it everywhere.
+- `::selection` is the selected text of a line: `::selection` for all, `h1::selection` for
+  headings.
+- A selector naming anything else (`h7`, `li.urgent`, `sidebar:checked`) can never match: it is
+  kept but reported as a **warning**. Tests check that the renderer and the UI only paint
+  nodes of this vocabulary.
+
+## Variables
+
+Themes usually change only these. They come in tiers: the palette, what is derived from it,
+then per element. `appearance.vocabulary {"part": "variables"}` lists them.
+
+| Tier | Variables |
+|---|---|
+| Palette | `--accent`, `--background`, `--background-secondary`, `--text`, `--text-muted`, `--text-faint`, `--text-on-accent` |
+| Derived (from the palette, with `color-mix()`) | `--background-hover`, `--background-code`, `--border`, `--selection`, `--active`, `--highlight`, `--link` |
+| Type and metrics | `--font-interface`, `--font-text`, `--font-monospace`, `--font-size`, `--font-size-interface`, `--line-height`, `--line-width`, `--radius`, `--caret-width` |
+| Headings | `--h1-size` … `--h6-size`, `--heading-weight`, `--heading-color` |
+
+The built-in theme sets them on `:root` and `.theme-dark` only (the lowest specificity), so a
+theme overrides any of them with `:root { … }` or `.theme-dark { … }`. Because the derived
+colours are mixed from `--accent`, changing the accent changes the selection, the active row
+and the links with it.
+
+```css
+:root { --accent: #8a4fff; --font-size: 17px; }
+.theme-dark { --background: #15161a; }
+```
 
 ## What CSS is supported
 
 | Area | Supported | Not supported (reported, skipped) |
 |---|---|---|
-| Selectors | tags, `*`, `.class`, `:root`, `:hover` `:focus` `:active` `:disabled` `:checked`, descendant (` `), child (`>`), lists (`,`) | ids, attributes, `+` `~`, `::pseudo-elements`, other pseudo-classes |
-| Cascade | `!important`, specificity, source order, inheritance, `inherit` `initial` `unset` | layers, `@scope` |
+| Selectors | tags, `*`, `.class`, `:root`, `:hover` `:focus` `:active` `:disabled` `:checked`, `:is()` `:where()` `:not()` (of compound selectors), `::selection`, descendant (` `), child (`>`), lists (`,`) | ids, attributes, `+` `~`, other pseudo-classes and pseudo-elements, combinators inside `:is()` |
+| Cascade | `!important`, specificity (`:where()` counts 0, `:is()` / `:not()` their most specific argument), source order, inheritance; `inherit` `initial` `unset` on **every** property and shorthand | layers, `@scope`, `revert` |
 | At-rules | `@media (prefers-color-scheme: dark \| light)` | everything else (`@import`, `@font-face`…) |
-| Values | custom properties (`--x`) and `var(--x, fallback)`, `#rgb(a)` `#rrggbb(aa)` `rgb()` `hsl()`, 40 colour names, `currentColor`; `px` `em` `rem` `%` `pt` | `calc()`, gradients, images |
-| Properties | `color`, `background(-color)`, `font-family` `-size` `-weight` `-style`, `text-decoration(-line)`, `line-height`, `padding*`, `margin*`, `border`, `border-top/right/bottom/left`, `border-width` `-color` `-radius`, `max-width`, `display: none`, `opacity` | the rest |
+| Colours | `#rgb(a)` `#rrggbb(aa)`, `rgb()` `rgba()` `hsl()` `hsla()` (commas or spaces, `/ alpha`, hue in `deg` `turn` `rad` `grad`), `color-mix(in srgb, a p%, b q%)`, the 148 CSS named colours, `transparent`, `currentColor` | other colour spaces (`oklch()`, `color()`), `color-mix()` in other spaces |
+| Lengths | `px` `em` `rem` `pt` `pc` `in` `cm` `mm` `q`, `0`; `calc()` (`+ - * /`, nested), `min()` `max()` `clamp()`; `%` where CSS takes it of the font size (`font-size`, `line-height`) | `vw` `vh` `ex` `ch`, `%` of a container |
+| Variables | custom properties (`--x`) and `var(--x, fallback)`, anywhere in a value | `@property` |
 
-Order of the cascade: the built-in theme, then the user's theme, then snippets in the order they
-were added. `.theme-dark` on the root and `@media (prefers-color-scheme: dark)` both follow
+### Properties
+
+Each property inherits as in CSS; a shorthand sets all its longhands (those it doesn't
+mention go back to their initial value).
+
+| Property | Inherited | Values |
+|---|---|---|
+| `color` | yes | a colour |
+| `background`, `background-color` | no | a colour (`background`: or `none`); images and gradients are refused |
+| `font` | yes | `[style ∥ weight]? size[/line-height]? family, …` |
+| `font-family` | yes | names, quoted or not; generic `sans-serif`, `serif`, `monospace` |
+| `font-size` | yes | a length, `%` of the parent, `xx-small`…`xx-large`, `smaller`, `larger` |
+| `font-weight` | yes | `normal`, `bold`, `bolder`, `lighter`, 1–1000 |
+| `font-style` | yes | `normal`, `italic`, `oblique` |
+| `line-height` | yes | `normal`, a number, a length, `%` of the font size |
+| `letter-spacing` | yes | `normal`, a length |
+| `caret-color` | yes | `auto`, a colour |
+| `text-decoration` (`-line`, `-color`) | no* | `none` or `underline ∥ line-through`, a colour, a style (drawn solid) |
+| `padding` (`-top` …) | no | 1–4 lengths, not negative |
+| `margin` (`-top` …) | no | 1–4 lengths |
+| `border` (`-top` …, `-width`, `-style`, `-color`, `-top-width` …) | no | width ∥ style ∥ colour; a side without a style has no border, as in CSS |
+| `border-radius` | no | 1–4 lengths `[/ 1–4]` (one radius is drawn: the first) |
+| `max-width` | no | `none`, a length |
+| `display` | no | `none` hides the node and everything in it; other values are accepted and change nothing |
+| `opacity` | no | a number or `%`; it fades the node and everything in it |
+
+A declaration whose value doesn't parse is reported with its line and skipped (an earlier
+declaration still applies). A value that only fails once `var()` is substituted makes the
+property `unset`, as CSS does.
+
+### Differences from a browser
+
+- **Decorations**: a descendant can turn an underline or a strike-through off
+  (`span.marker { text-decoration: none }` inside `del`); in a browser it can't.
+- **Layout is Pyrite's**: lines stack, inline runs flow; `display` only hides, `width`,
+  `position`, `flex`… are not properties of the subset.
+- **Border styles** other than `none` / `hidden` are drawn as solid lines; only the first
+  radius of `border-radius` is used.
+- **`::selection`** paints the selection's background; the selected text keeps its colour.
+- A line hidden with `display: none` still shows while it holds the caret or the selection:
+  what is being edited never disappears.
+- Fonts are the bundled families and the generic ones; an unknown family falls back to
+  `sans-serif` (or `monospace` for a monospaced one).
+
+## Order of the cascade
+
+The built-in theme, then the user's theme, then snippets in the order they were added, then the
+**settings** (accent colour, text size, fonts) as `!important` variables on the root.
+`.theme-dark` on the root and `@media (prefers-color-scheme: dark)` both follow
 `appearance.setScheme`.
 
 ## Commands (desktop, CLI, control channel, MCP)
@@ -56,44 +138,56 @@ were added. `.theme-dark` on the root and `@media (prefers-color-scheme: dark)` 
 | `appearance.setScheme` / `appearance.toggleScheme` | light or dark |
 | `appearance.setTheme` | a theme from `css` or a `.css` file `path`; no parameter: built-in only |
 | `appearance.addSnippet` / `appearance.removeSnippet` | named snippets layered on top |
-| `appearance.checkTheme` | the diagnostics of a stylesheet (line and reason), without applying it |
-| `appearance.inspect` | the computed style of a path, e.g. `editor > h1 > strong` |
-| `appearance.state` | scheme, view mode, theme, snippets |
+| `appearance.setAccentColor` | the accent colour over any theme (`{}`: the theme's own) |
+| `appearance.setFontSize` | the note's text size, 8–48 px (`{}`: the theme's own) |
+| `appearance.setFont` | the `interface`, `text` or `monospace` font (no `family`: the theme's own) |
+| `appearance.checkTheme` | errors (skipped) and warnings (never match) of a stylesheet, with lines, without applying it |
+| `appearance.inspect` | the computed style of a path, e.g. `editor > h1 > strong` or `editor p::selection`; `"vars": true` adds the variables in scope |
+| `appearance.vocabulary` | the style tree's nodes, the variables, the properties and selectors of the subset |
+| `appearance.state` | scheme, view mode, theme, snippets, settings |
 | `workspace.togglePreviewMode` (`Mod+E`), `workspace.toggleSourceMode`, `workspace.setViewMode` | Reading view, Source mode, Live Preview |
 | `document.render` | how lines render: element, runs, style nodes, what shows |
 
 ```sh
 pyrite-cli run --sample --cmd 'appearance.setTheme={"path":"my-theme.css"}' \
-  --cmd 'appearance.inspect={"path":"editor > h1"}'
+  --cmd 'appearance.checkTheme' --cmd 'appearance.inspect={"path":"editor > h1"}'
+pyrite-cli run --sample --cmd 'appearance.setAccentColor={"color":"#8a4fff"}' \
+  --cmd 'appearance.inspect={"path":"editor a","vars":["--accent","--selection"]}'
 ```
 
 ## Saved in the vault
 
-With a vault open, `appearance.setScheme`, `setTheme`, `addSnippet`, `removeSnippet` and
-`workspace.setViewMode` save into the vault's hidden settings folder, and `vault.open` loads it:
+With a vault open, `appearance.setScheme`, `setTheme`, `addSnippet`, `removeSnippet`,
+`setAccentColor`, `setFontSize`, `setFont` and `workspace.setViewMode` save into the vault's
+hidden settings folder, and `vault.open` loads it:
 
 ```
-<vault>/.pyrite/appearance.json      {"scheme": "dark", "mode": "livePreview", "theme": "violet", "snippets": ["wide"]}
+<vault>/.pyrite/appearance.json      {"scheme": "dark", "mode": "livePreview", "theme": "violet",
+                                      "snippets": ["wide"], "accent": "#8a4fff", "fontSize": 18.0,
+                                      "fontText": "Liberation Serif", …}
 <vault>/.pyrite/themes/violet.css
 <vault>/.pyrite/snippets/wide.css
 ```
 
 Saving is best effort: a session that may not write there (a confined agent) still changes
 the appearance, and the command's result says `"settings": {"saved": false, "reason": …}`.
-The one-off toggles (`Mod+E`, Source mode) are not saved. Names become file names (other
-characters turn into `-`).
+A hand-edited file is checked like a command's parameters: a bad accent, size or font name is
+dropped and reported in `vault.open`'s `appearance.problems`. The one-off toggles (`Mod+E`,
+Source mode) are not saved. Names become file names (other characters turn into `-`).
 
 ## Not yet
 
 `text-decoration: underline` is drawn at the bottom of the line box, so with a tall
-`line-height` it sits low under the text; the built-in theme colours links instead. Fonts are
-limited to the bundled families (generic `sans-serif`, `serif`, `monospace` and the families
-the desktop registers). Compatibility with themes written for the reference application's DOM
-is a non-goal: their selectors target its HTML structure.
+`line-height` it sits low under the text; the built-in theme colours links instead. The fonts
+are the bundled Liberation Sans and Mono; a font picker and more bundled families come with
+the settings UI. Compatibility with themes written for the reference application's DOM is a
+non-goal: their selectors target its HTML structure, and Pyrite's variables have their own
+names (an alias layer may come with the plugin bridge, [extensions.md](extensions.md)).
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | major | T1–T4: property table and CSS-wide keywords, value validation, `calc()`, `color-mix()`, `:is()`/`:where()`/`:not()`, `::selection`, per-side borders; vocabulary as data with warnings; Pyrite variable tiers; accent, size and font settings |
 | 2026-10-20 | minor | G4.6: appearance saved in `.pyrite/`; tables in the style tree |
 | 2026-10-20 | major | First version: CSS subset, style tree, appearance commands |

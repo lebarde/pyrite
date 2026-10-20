@@ -1,6 +1,6 @@
 # MCP server
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (what agents can drive) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (theme settings and vocabulary) · **Target:** Obsidian 1.8.10
 
 Pyrite speaks the Model Context Protocol over stdio, so agents can create and edit documents.
 
@@ -30,7 +30,7 @@ example), so everything the desktop app does. Some useful families:
 | Vault | `vault.open`, `vault.tree`, `vault.browse`, `file.new` (creates `Untitled.md`), `file.open`, `file.rename`, `file.delete` (to `.trash/`) |
 | Editing | `text.insert`, `select.text`, `format.*`, `find.replace`, `edit.copy` / `edit.paste` (the session's clipboard) |
 | Links | `link.insertWikilink`, `link.followLink`, `link.showBacklinks`, `nav.quickSwitcher` |
-| Looks | `appearance.setTheme` (CSS in), `appearance.inspect` (computed style out), `appearance.checkTheme`, `document.render` (how lines render) |
+| Looks | `appearance.setTheme` (CSS in), `appearance.setAccentColor` / `setFontSize` / `setFont`, `appearance.inspect` (computed style and variables out), `appearance.checkTheme` (errors and warnings), `appearance.vocabulary` (what a theme can select), `document.render` (how lines render) |
 
 ## Confining file access
 
@@ -48,5 +48,6 @@ them from people's.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | T1–T4: theme settings, vocabulary, checkTheme warnings |
 | 2026-10-20 | minor | What an agent can drive: vault, editing, links, looks |
 | 2026-10-17 | major | First version |

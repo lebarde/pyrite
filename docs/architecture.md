@@ -1,6 +1,6 @@
 # Pyrite architecture
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G4.3–G5.2: UI layer, vault index, editor pipeline) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (T1–T4: style crate) · **Target:** Obsidian 1.8.10
 
 How Pyrite is built today. Rules for working in the code are in [`AGENTS.md`](../AGENTS.md).
 
@@ -14,7 +14,7 @@ nothing below L6 depends on a UI toolkit; every crate is registered in `xtask/sr
 | L0 | `geom` | units, measurement parsing, clamping helpers |
 | L1 | `model` | document model (`Arc`-shared blocks), edit primitives with checked positions |
 | L2 | `formats` | Markdown (lossless), native JSON and plain-text readers/writers (bytes in, bytes out) |
-| L2 | `style` | themes in a CSS subset: parser with diagnostics, cascade over a style tree, cache ([theming.md](theming.md)) |
+| L2 | `style` | themes in a CSS subset: parser with diagnostics, property table, cascade over a style tree, the tree's vocabulary, cache ([theming.md](theming.md)) |
 | L3 | `render` | Markdown lines to styled runs: inline syntax, style nodes, Source / Live Preview / Reading |
 | L4 | `engine` | `Session` (document, selection, undo, file, access, appearance, workspace, clipboard), command registry, vault index, catalog, I/O |
 | L5 | `agent` | control protocol, keyed TCP control channel, MCP server |
@@ -77,6 +77,7 @@ theme) and paints only visible lines. See [theming.md](theming.md) for the node 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | T1–T4: property table and vocabulary in `style` |
 | 2026-10-20 | minor | G4.3–G5.2: L6 and apps, vault index, editor pipeline, open/save rules |
 | 2026-10-20 | minor | G4.2: `style` (CSS themes on a style tree) and `render` (styled runs) crates |
 | 2026-10-20 | minor | G4.1: blocks are verbatim source lines, kinds derived, lossless Markdown |

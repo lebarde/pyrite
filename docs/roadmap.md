@@ -1,6 +1,6 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (milestones brought up to date) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (T1–T4 landed) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
@@ -9,7 +9,8 @@ Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked w
 
 1. **Alpha:** every row of the gate below passes in automated tests; check it by hand on the
    desktop app (`cargo run -p pyrite -- --vault DIR`), then call it alpha (the owner's decision).
-2. **T: CSS theming and visual polish** (next working session).
+2. **T: CSS theming and visual polish:** the subset, the vocabulary and the settings are done
+   (T1–T4); left: a settings UI for them (with gap #7), more bundled fonts, a side-by-side look.
 3. **Towards beta:** `[[` suggestions, images and embeds, renaming updates links, search pane,
    settings UI, tabs and splits ([gaps.md](gaps.md) has the ranked list).
 4. **X: extensions** (prototype X0 first) when scheduled ([extensions.md](extensions.md)).
@@ -42,13 +43,14 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 | M5 | Multi-pane workspace (splits, tabs) and backlinks view | in progress: backlinks panel, sidebar toggles (G5.1–G5.2); left: tabs, splits | ~20 h |
 | M6 | Visualizations (local/global graph view, canvas) | not started | ~50 h |
 | M7 | Search pane, export (PDF), settings UI, platforms (macOS, Windows, web), 1.0 release | not started (`search.global` exists as a command) | ~70 h |
-| T | CSS theming and visual polish: theme vocabulary review, built-in light/dark refinement, theme settings | base done (G4.2, G4.6, [theming.md](theming.md)); polish next | ~30 h |
+| T | CSS theming and visual polish: theme vocabulary review, built-in light/dark refinement, theme settings | in progress: coherent CSS subset, vocabulary as data, variable tiers, accent/size/font settings (T1–T4, [theming.md](theming.md)); left: settings UI, fonts, side-by-side comparison | ~10 h |
 | X | Extensions (WASM) and the Obsidian plugin bridge: X0 prototype, X1–X2 core, X3–X4 bridge levels 1–2, X5 compatibility campaign ([extensions.md](extensions.md)) | designed | ~465 h |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | T1–T4: theming milestone mostly done |
 | 2026-10-20 | minor | Milestones M1–M7 brought up to date, milestone T (theming) added, focus rewritten |
 | 2026-10-20 | minor | Extensions milestone X added ([extensions.md](extensions.md)) |
 | 2026-10-20 | minor | G5.2: vault picker and note management pass the alpha gate rows |

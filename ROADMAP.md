@@ -12,8 +12,8 @@ agent control. This page is the summary; the assessment is
 
 ## Bugs
 
-Reported in **[BUGS.md](BUGS.md)**. Every reported bug is fixed, each with its cause and a
-regression test (G4.3; then word/paragraph keys and notes created from unresolved links); none is open.
+Reported in **[BUGS.md](BUGS.md)**; fixed bugs leave the file (cause and regression test in
+their commit). None is open.
 
 
 ## Headline numbers (2026-10-20)

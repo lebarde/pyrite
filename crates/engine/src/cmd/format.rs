@@ -61,7 +61,6 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"value"?: bool (default: toggle), "block"?: usize (that item only; the selection stays)}"#)
             .example(r#"{}"#),
         CommandSpec::new("format.toggleFold", "Toggle Fold", "View › Folding", toggle_fold)
-            .key("Mod+Up")
             .params(r#"{"value"?: bool (default: toggle), "block"?: usize}"#)
             .example(r#"{}"#),
         CommandSpec::new("format.foldAll", "Fold All", "View › Folding", fold_all).params(r#"{}"#).example(r#"{}"#),

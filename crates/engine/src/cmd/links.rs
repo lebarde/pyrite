@@ -230,6 +230,47 @@ fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
         None if note.ends_with(".md") => note.to_string(),
         None => format!("{note}.md"),
     };
-    s.run("file.open", &json!({"path": path}))?;
-    Ok(json!({"opened": path, "anchor": rest}))
+    let created = match s.vault_root.clone() {
+        Some(root) if !notes.iter().any(|n| n.as_str() == path) => create_linked_note(s, &root, &path)?,
+        _ => None,
+    };
+    let opened = created.as_ref().map_or_else(|| json!(path), |p| json!(p));
+    s.run("file.open", &json!({"path": opened}))?;
+    let created = created.map(|p| {
+        crate::vault::saved(s, &p);
+        crate::vault::note_path(s, &p).map_or_else(|| p.display().to_string(), |n| n.as_str().to_string())
+    });
+    Ok(json!({"opened": created.clone().unwrap_or(path), "anchor": rest, "created": created}))
+}
+
+/// The folder new notes go to, relative to the vault (`""`: its root). A setting will choose
+/// it (Obsidian's "Default location for new notes"); until then, the vault root.
+pub fn new_note_folder(_: &Session) -> String {
+    String::new()
+}
+
+/// A link to a note that doesn't exist creates it, like Obsidian: an empty note at the link's
+/// path when it names folders (`[[Projects/Plan]]`), else in the folder for new notes.
+/// The current note must be leavable first (it is checked before anything is created).
+/// `None` when the file is there already (not listed as a note: it is opened as it is).
+fn create_linked_note(s: &Session, root: &std::path::Path, path: &str) -> Result<Option<std::path::PathBuf>, CmdError> {
+    let rel = VaultPath::new(path)?;
+    let folder = new_note_folder(s);
+    let full = if rel.as_str().contains('/') || folder.is_empty() {
+        root.join(rel.as_str())
+    } else {
+        root.join(VaultPath::new(&folder)?.as_str()).join(rel.as_str())
+    };
+    if full.exists() {
+        return Ok(None);
+    }
+    if s.dirty && s.path.is_none() {
+        return Err(CmdError::Params(
+            "the current note has unsaved changes and no file: save it first, then follow the link".into(),
+        ));
+    }
+    if let Some(dir) = full.parent() {
+        crate::io::ensure_folder(&s.access, dir)?;
+    }
+    crate::io::create_file(&s.access, &full).map(Some)
 }

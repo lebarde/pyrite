@@ -2,6 +2,8 @@
 
 use serde_json::{Value, json};
 
+use pyrite_model::{Document, Pos};
+
 use crate::cmd::parse_pos;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};
 
@@ -12,6 +14,16 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("caret.right", "Move Right", "Keyboard", right).key("Right").params(ext).pure(),
         CommandSpec::new("caret.up", "Move Up", "Keyboard", up).key("Up").params(ext).pure(),
         CommandSpec::new("caret.down", "Move Down", "Keyboard", down).key("Down").params(ext).pure(),
+        CommandSpec::new("caret.wordLeft", "Previous Word", "Keyboard", word_left).key("Mod+Left").params(ext).pure(),
+        CommandSpec::new("caret.wordRight", "Next Word", "Keyboard", word_right).key("Mod+Right").params(ext).pure(),
+        CommandSpec::new("caret.paragraphUp", "Previous Paragraph", "Keyboard", paragraph_up)
+            .key("Mod+Up")
+            .params(ext)
+            .pure(),
+        CommandSpec::new("caret.paragraphDown", "Next Paragraph", "Keyboard", paragraph_down)
+            .key("Mod+Down")
+            .params(ext)
+            .pure(),
         CommandSpec::new("caret.lineStart", "Start of Paragraph", "Keyboard", home).key("Home").params(ext).pure(),
         CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end).key("End").params(ext).pure(),
         CommandSpec::new("caret.docStart", "Start of Document", "Keyboard", doc_start)
@@ -79,6 +91,103 @@ fn up(s: &mut Session, v: &Value) -> CmdResult {
 
 fn down(s: &mut Session, v: &Value) -> CmdResult {
     vertical(s, v, true)
+}
+
+/// What a word move skips over as one group: spaces, word characters, or punctuation.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Group {
+    Space,
+    Word,
+    Other,
+}
+
+fn group(c: char) -> Group {
+    if c.is_whitespace() {
+        Group::Space
+    } else if c.is_alphanumeric() || c == '_' {
+        Group::Word
+    } else {
+        Group::Other
+    }
+}
+
+/// The end of the next word after `from`: spaces are skipped, then one group (a word, or a
+/// run of punctuation). At the end of a paragraph, the start of the next one.
+pub fn word_end(doc: &Document, from: Pos) -> Pos {
+    let Some(text) = doc.block(from.block).map(|b| b.text.as_str()) else { return from };
+    let Some(rest) = text.get(from.off..) else { return from };
+    if rest.is_empty() {
+        return doc.next(from).unwrap_or(from);
+    }
+    let mut off = from.off;
+    let mut current = None;
+    for c in rest.chars() {
+        let g = group(c);
+        match current {
+            None if g == Group::Space => {}
+            None => current = Some(g),
+            Some(cur) if cur != g => break,
+            Some(_) => {}
+        }
+        off = off.saturating_add(c.len_utf8());
+    }
+    Pos::new(from.block, off)
+}
+
+/// The start of the word before `from` (the mirror of [`word_end`]).
+pub fn word_start(doc: &Document, from: Pos) -> Pos {
+    let Some(text) = doc.block(from.block).map(|b| b.text.as_str()) else { return from };
+    let Some(before) = text.get(..from.off) else { return from };
+    if before.is_empty() {
+        return doc.prev(from).unwrap_or(from);
+    }
+    let mut off = from.off;
+    let mut current = None;
+    for c in before.chars().rev() {
+        let g = group(c);
+        match current {
+            None if g == Group::Space => {}
+            None => current = Some(g),
+            Some(cur) if cur != g => break,
+            Some(_) => {}
+        }
+        off = off.saturating_sub(c.len_utf8());
+    }
+    Pos::new(from.block, off)
+}
+
+fn word_left(s: &mut Session, v: &Value) -> CmdResult {
+    let to = word_start(&s.doc, s.sel.focus);
+    place(s, v, to)
+}
+
+fn word_right(s: &mut Session, v: &Value) -> CmdResult {
+    let to = word_end(&s.doc, s.sel.focus);
+    place(s, v, to)
+}
+
+fn blank(doc: &Document, b: usize) -> bool {
+    doc.block(b).is_none_or(|x| x.text.trim().is_empty())
+}
+
+/// The start of the paragraph, or of the previous one when already there (blank lines are
+/// skipped); the document start at the top.
+fn paragraph_up(s: &mut Session, v: &Value) -> CmdResult {
+    let f = s.sel.focus;
+    let to = if f.off > 0 {
+        Pos::new(f.block, 0)
+    } else {
+        (0..f.block).rev().find(|b| !blank(&s.doc, *b)).map_or_else(|| s.doc.start(), |b| Pos::new(b, 0))
+    };
+    place(s, v, to)
+}
+
+/// The start of the next paragraph (blank lines are skipped); the document end at the bottom.
+fn paragraph_down(s: &mut Session, v: &Value) -> CmdResult {
+    let f = s.sel.focus;
+    let next = f.block.saturating_add(1);
+    let to = (next..s.doc.blocks.len()).find(|b| !blank(&s.doc, *b)).map_or_else(|| s.doc.end(), |b| Pos::new(b, 0));
+    place(s, v, to)
 }
 
 fn home(s: &mut Session, v: &Value) -> CmdResult {

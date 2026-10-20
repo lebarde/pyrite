@@ -13,6 +13,10 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("text.enter", "New Paragraph", "Keyboard", enter).key("Enter"),
         CommandSpec::new("text.backspace", "Delete Backward", "Keyboard", backspace).key("Backspace"),
         CommandSpec::new("text.delete", "Delete Forward", "Keyboard", delete).key("Delete"),
+        CommandSpec::new("text.deleteWordBackward", "Delete Previous Word", "Keyboard", delete_word_backward)
+            .key("Mod+Backspace"),
+        CommandSpec::new("text.deleteWordForward", "Delete Next Word", "Keyboard", delete_word_forward)
+            .key("Mod+Delete"),
     ]
 }
 
@@ -82,6 +86,34 @@ fn delete(s: &mut Session, _: &Value) -> CmdResult {
     }
     let Some(next) = s.doc.next(s.sel.focus) else { return Ok(json!({"changed": false})) };
     let at = s.doc.delete_range(s.sel.focus, next)?;
+    s.sel = Selection::caret(at);
+    Ok(json!({"caret": at}))
+}
+
+/// Delete back to the start of the word (a selection is deleted instead).
+fn delete_word_backward(s: &mut Session, _: &Value) -> CmdResult {
+    if !s.sel.is_collapsed() {
+        return delete_selection(s);
+    }
+    let from = crate::cmd::caret::word_start(&s.doc, s.sel.focus);
+    if from == s.sel.focus {
+        return Ok(json!({"changed": false}));
+    }
+    let at = s.doc.delete_range(from, s.sel.focus)?;
+    s.sel = Selection::caret(at);
+    Ok(json!({"caret": at}))
+}
+
+/// Delete up to the end of the word (a selection is deleted instead).
+fn delete_word_forward(s: &mut Session, _: &Value) -> CmdResult {
+    if !s.sel.is_collapsed() {
+        return delete_selection(s);
+    }
+    let to = crate::cmd::caret::word_end(&s.doc, s.sel.focus);
+    if to == s.sel.focus {
+        return Ok(json!({"changed": false}));
+    }
+    let at = s.doc.delete_range(s.sel.focus, to)?;
     s.sel = Selection::caret(at);
     Ok(json!({"caret": at}))
 }

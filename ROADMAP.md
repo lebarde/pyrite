@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; alpha after a hand check on the desktop app (owner's call)
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (T5: built-in dark themes) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (BUGS.md: editing keys, unresolved links) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -12,8 +12,8 @@ agent control. This page is the summary; the assessment is
 
 ## Bugs
 
-Reported in **[BUGS.md](BUGS.md)**. The four reported so far are fixed (G4.3, each with its
-cause and a regression test); none is open.
+Reported in **[BUGS.md](BUGS.md)**. Every reported bug is fixed, each with its cause and a
+regression test (G4.3; then word/paragraph keys and notes created from unresolved links); none is open.
 
 
 ## Headline numbers (2026-10-20)
@@ -49,6 +49,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-20 | BUGS.md: `Mod+Left/Right` move by word, `Mod+Up/Down` by paragraph (`Shift` extends), `Mod+Backspace/Delete` delete a word (macOS: Option); following a link to a missing note creates it (at its path, else the vault root) |
 | 2026-10-20 | T5: Two dark themes compiled into Pyrite, Nocturne (indigo, amber) and Ember (warm charcoal, coral), chosen with `appearance.setTheme {"builtin": …}`, listed by `appearance.listThemes`, saved in the vault by name |
 | 2026-10-20 | T1–T4: Theming: a coherent CSS subset (every property inherits and resets as in CSS, values checked when read, `calc()`/`min()`/`max()`/`clamp()`, `color-mix()`, 148 colour names, `:is()`/`:where()`/`:not()`, `::selection`, per-side borders), the style tree as data (selectors that never match are warnings, the renderer and the UI tested against it), Pyrite's own variable tiers with colours derived from the accent, accent / text size / font settings over any theme (saved in the vault), `appearance.vocabulary`; one box painter in the UI |
 | 2026-10-20 | Design note: WASM extension system and an Obsidian plugin bridge built on it, compatibility levels 1–4, open owner decisions, milestones X0–X5 ([extensions.md](docs/extensions.md)); prototype deferred until the extension system is scheduled |
@@ -79,6 +80,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | BUGS.md: editing keys, unresolved links create notes |
 | 2026-10-20 | minor | T5: built-in dark themes |
 | 2026-10-20 | minor | T1–T4: CSS subset, vocabulary, theme settings |
 | 2026-10-20 | minor | All summaries brought up to date: headline numbers (measured and estimated), dimensions, bugs, stage |

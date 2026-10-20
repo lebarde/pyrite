@@ -486,6 +486,7 @@ impl App {
     }
 
     fn key(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers) {
+        let (key, modifiers) = mac_keys(key, modifiers);
         let vertical = matches!(key, Key::ArrowUp | Key::ArrowDown | Key::PageUp | Key::PageDown);
         if vertical && !modifiers.command && !modifiers.alt {
             let down = matches!(key, Key::ArrowDown | Key::PageDown);
@@ -815,6 +816,23 @@ impl App {
     }
 }
 
+/// On macOS, words are moved over and deleted with Option (`Alt`) and Cmd+Left/Right go to
+/// the paragraph's ends: map them to the portable shortcuts (`Mod+Left`, `Home`).
+fn mac_keys(key: Key, modifiers: Modifiers) -> (Key, Modifiers) {
+    if !cfg!(target_os = "macos") {
+        return (key, modifiers);
+    }
+    let wordy = matches!(key, Key::ArrowLeft | Key::ArrowRight | Key::Backspace | Key::Delete);
+    if wordy && modifiers.alt && !modifiers.command {
+        return (key, Modifiers { alt: false, command: true, mac_cmd: true, ..modifiers });
+    }
+    if modifiers.command && !modifiers.alt && matches!(key, Key::ArrowLeft | Key::ArrowRight) {
+        let to = if key == Key::ArrowLeft { Key::Home } else { Key::End };
+        return (to, Modifiers { command: false, mac_cmd: false, ..modifiers });
+    }
+    (key, modifiers)
+}
+
 /// The portable shortcut name of a key press: `Mod+Shift+B`, `Enter`, `F4`.
 pub fn shortcut_name(key: egui::Key, command: bool, shift: bool, alt: bool) -> String {
     let mut s = String::new();
@@ -1105,6 +1123,43 @@ mod tests {
         h.run();
         assert_eq!(h.state().session.sel.focus.block, 1);
         assert_eq!(h.state().session.sel.focus.off, 3);
+    }
+
+    /// BUGS.md: Ctrl+arrows move by word and paragraph, Ctrl+Shift extends, Ctrl+Backspace
+    /// and Ctrl+Delete delete a word.
+    #[test]
+    fn ctrl_keys_move_and_delete_by_word_and_paragraph() {
+        let mut s = Session::new(pyrite_engine::model::Document::from_text("one two three\n\nnext para").unwrap());
+        s.run("caret.docStart", &json!({})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let focus = |h: &egui_kittest::Harness<'_, App>| h.state().session.sel.focus;
+        h.key_press_modifiers(Modifiers::COMMAND, Key::ArrowRight);
+        h.run();
+        assert_eq!((focus(&h).block, focus(&h).off), (0, 3));
+        h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::ArrowRight);
+        h.run();
+        assert_eq!(h.state().session.selected_text(), " two");
+        h.key_press_modifiers(Modifiers::COMMAND, Key::ArrowLeft);
+        h.run();
+        assert_eq!((focus(&h).block, focus(&h).off), (0, 4));
+        h.key_press_modifiers(Modifiers::COMMAND, Key::ArrowDown);
+        h.run();
+        assert_eq!((focus(&h).block, focus(&h).off), (2, 0));
+        h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::ArrowUp);
+        h.run();
+        assert_eq!((focus(&h).block, focus(&h).off), (0, 0));
+        assert_eq!(h.state().session.sel.anchor.block, 2);
+        h.key_press(Key::ArrowLeft);
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND, Key::Delete);
+        h.run();
+        assert_eq!(h.state().session.doc.plain_text(), " two three\n\nnext para");
+        h.key_press_modifiers(Modifiers::COMMAND, Key::End);
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND, Key::Backspace);
+        h.run();
+        assert_eq!(h.state().session.doc.plain_text(), " two three\n\nnext ");
     }
 
     /// BUGS.md: the palette's arrows move the selection, Enter runs the command.

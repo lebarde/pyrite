@@ -1,36 +1,33 @@
-## Arrow up/down and PgUp/PgDown not working
+## Cliquer sur un lien orphelin doit créer le fichier markdown correspondant
 
-In the main text field, these keys are not working correctly.
+Le fichier correspondant doit être créé à l'emplacement par défaut (si défini dans Pyrite).
+Sinon, il est créé à la racine du Vault.
 
-> **Fixed (G4.3).** Cause: no command was bound to Up/Down/Page Up/Page Down. The editor now moves
-> by visual rows from its layout (`select.set`); `caret.up` / `caret.down` exist for agents.
-> Tests: `up_and_down_move_the_caret_between_lines` (ui), `up_and_down_keep_the_column_and_stop_at_the_ends`.
+> **Corrigé.** Cause : `link.followLink` ouvrait le chemin du lien sans vérifier qu'il existe, et
+> l'ouverture échouait. Désormais, dans un coffre, une cible introuvable crée la note vide puis
+> l'ouvre : au chemin du lien s'il nomme des dossiers (`[[Projets/Plan]]`, dossiers créés), sinon
+> dans le dossier des nouvelles notes. Pyrite n'a pas encore ce réglage (« emplacement par défaut »,
+> à venir avec le panneau de réglages, gap #7) : c'est la racine du coffre, via une seule fonction
+> (`cmd::links::new_note_folder`) que le réglage remplacera. Une note non enregistrée n'est jamais
+> perdue (refus avant toute création), un chemin hors du coffre est refusé.
+> Test : `following_an_unresolved_link_creates_the_note`.
 
-## Command Palette : les flèches haut/bas et PgUp/Down ne font pas défiler
+## Actions d'édition à fixer
 
-> **Corrigé (G4.3).** La sélection bougeait mais la liste ne défilait pas jusqu'à elle, et PgUp/PgDn
-> n'étaient pas gérés ; la fenêtre avait aussi une hauteur figée. Test : `the_palette_moves_with_arrows_and_runs_with_enter`.
+Dans l'éditeur de Pyrite, les actions suivantes ne fonctionnent pas :
 
-## Valider une commande 
+- Ctrl + flèche droite/gauche (next word, previous word)
+- Ctrl + flèche haut/bas (next paragraph, previous paragraph)
+- Ctrl + Suppr/Delete-Backward (delete next/back word)
+- Ctrl + Shift + flèches (étendre la sélection)
 
-> **Corrigé (G4.3), à confirmer.** Entrée exécute la commande sélectionnée (touche consommée avant le
-> champ de saisie) ; une commande à paramètres obligatoires ouvre une saisie des paramètres (JSON
-> pré-rempli avec l'exemple) au lieu d'échouer. Tests : `the_palette_moves_with_arrows_and_runs_with_enter`,
-> `the_palette_asks_for_required_parameters`.
-
-## Replace : erreur
-
-1. Je tape du texte
-2. Je sélectionne du texte
-3. J'ouvre la Command Palette, Find Replace, Entrée
-
-En bas de la fenêtre, il y a le message suivant : "bad parameters: `find` is required or select text first"
-
-Qu'est-ce qui cause ce problème ?
-
-> **Corrigé (G4.3).** Cause : le texte était affiché par des étiquettes egui sélectionnables ; la
-> sélection à la souris était celle d'egui, pas celle de la session (`session.sel` restait vide).
-> Le nouvel éditeur fait de la sélection souris une vraie sélection (`select.set`). Second défaut
-> trouvé au passage : avec une sélection, la palette lançait `find.replace` avec `{}`, et l'absence
-> de `replace` remplaçait le texte par du vide (effacement silencieux). `replace` est désormais
-> obligatoire et la palette le demande. Test : `replace_without_a_replacement_changes_nothing`.
+> **Corrigé.** Cause : aucune commande n'était liée à ces touches (seuls Gauche/Droite, Début/Fin
+> et Ctrl+Début/Fin existaient), et Ctrl+Haut était pris par « Toggle Fold ». Nouvelles commandes :
+> `caret.wordLeft` / `caret.wordRight` (Ctrl+←/→), `caret.paragraphUp` / `caret.paragraphDown`
+> (Ctrl+↑/↓, début de paragraphe en sautant les lignes vides), `text.deleteWordBackward` /
+> `text.deleteWordForward` (Ctrl+Retour arrière / Ctrl+Suppr). Ctrl+Maj+flèches étend la sélection
+> par le mécanisme existant (Maj + une touche de déplacement). « Toggle Fold » n'a plus de
+> raccourci (toujours dans la palette). Sur macOS, Option remplace Ctrl pour les mots, et
+> Cmd+←/→ va en début/fin de ligne. Tests : `word_moves_skip_spaces_then_one_word_or_punctuation_run`,
+> `paragraph_moves_go_to_paragraph_starts_over_blank_lines`, `delete_word_backward_and_forward`,
+> `ctrl_keys_move_and_delete_by_word_and_paragraph` (UI).

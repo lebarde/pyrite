@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G5.2: note management) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (BUGS.md: word and paragraph keys, unresolved links create notes) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -36,7 +36,11 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Copy, Cut, Paste | the selection goes to the clipboard; paste replaces the selection | `copy_cut_and_paste_use_the_session_clipboard` |
 | Open today's daily note | `YYYY-MM-DD.md` at the vault root, created if missing (date in UTC) | `the_daily_note_is_created_once_then_opened` |
 | Code block on selection (`Mod+Shift+C`) | wraps selection in ```` ``` ```` fences; toggle off removes fences | `code_block_wraps_the_selection_in_a_markdown_fence` |
-| Toggle Fold (`Mod+Up`), Fold All, Unfold All | folds/unfolds heading section under caret, or all headings | `toggle_fold_and_fold_all_unfold_all` |
+| Toggle Fold (no shortcut: `Mod+Up` moves by paragraph), Fold All, Unfold All | folds/unfolds heading section under caret, or all headings | `toggle_fold_and_fold_all_unfold_all` |
+| `Mod+Left` / `Mod+Right` (macOS: `Alt`) | the caret skips spaces, then one word (letters, digits, `_`) or one run of punctuation; at a paragraph's end it goes to the next paragraph; `Shift` extends (to confirm by observation) | `word_moves_skip_spaces_then_one_word_or_punctuation_run` |
+| `Mod+Up` / `Mod+Down` | the caret goes to the start of the paragraph (source line), else the previous one / the next one's start, over blank lines; `Shift` extends (owner's request; Obsidian binds no move there) | `paragraph_moves_go_to_paragraph_starts_over_blank_lines` |
+| `Mod+Backspace` / `Mod+Delete` (macOS: `Alt`) | delete back to the word's start / up to its end; at a paragraph's edge, join the paragraphs; a selection is deleted instead | `delete_word_backward_and_forward` |
+| Click an unresolved link | the note is created empty and opened: at the link's path when it names folders, else in the folder for new notes (the vault root until a setting chooses it) | `following_an_unresolved_link_creates_the_note` |
 | Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
 | Insert Embed | formats as `![[target#heading]]` transclusion wikilink | `insert_embed_formats_as_transclusion_wikilink` |
 | Add, edit and remove frontmatter properties and tags | updates note metadata and YAML frontmatter properties | `frontmatter_property_and_tag_manipulation` |
@@ -51,6 +55,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | BUGS.md: word moves and deletes, paragraph moves (`Mod+Up` no longer folds), unresolved links create the note |
 | 2026-10-20 | minor | G5.2: new note, delete to trash, clipboard, daily note |
 | 2026-10-20 | minor | G4.6: appearance saved in the vault |
 | 2026-10-20 | minor | G4.4: clicking a checkbox or a link; followLink uses the link at the position |

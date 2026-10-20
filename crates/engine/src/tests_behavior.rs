@@ -675,3 +675,105 @@ fn builtin_themes_are_chosen_by_name_and_saved_by_name() {
     );
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Mod+Left / Mod+Right move by word: spaces, then a word or a run of punctuation; at a
+/// paragraph's end, to the next paragraph. Mod+Shift extends.
+#[test]
+fn word_moves_skip_spaces_then_one_word_or_punctuation_run() {
+    let mut s = session("say hello, world_1\nnext");
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut stops = Vec::new();
+    for _ in 0..6 {
+        s.run("caret.wordRight", &json!({})).unwrap();
+        stops.push((s.sel.focus.block, s.sel.focus.off));
+    }
+    assert_eq!(stops, [(0, 3), (0, 9), (0, 10), (0, 18), (1, 0), (1, 4)]);
+    let mut back = Vec::new();
+    for _ in 0..3 {
+        s.run("caret.wordLeft", &json!({})).unwrap();
+        back.push((s.sel.focus.block, s.sel.focus.off));
+    }
+    assert_eq!(back, [(1, 0), (0, 18), (0, 11)]);
+    s.run("caret.wordLeft", &json!({"extend": true})).unwrap();
+    assert_eq!(s.selected_text(), ", ");
+    // Accents are word characters, and offsets stay on character boundaries.
+    let mut t = session("été déjà");
+    t.run("caret.docStart", &json!({})).unwrap();
+    t.run("caret.wordRight", &json!({})).unwrap();
+    assert_eq!(t.sel.focus.off, "été".len());
+}
+
+/// Mod+Up / Mod+Down move to the previous / next paragraph's start, over blank lines.
+#[test]
+fn paragraph_moves_go_to_paragraph_starts_over_blank_lines() {
+    let mut s = session("# Title\n\nfirst para\nsecond\n\n\nlast");
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut down = Vec::new();
+    for _ in 0..4 {
+        s.run("caret.paragraphDown", &json!({})).unwrap();
+        down.push((s.sel.focus.block, s.sel.focus.off));
+    }
+    assert_eq!(down, [(2, 0), (3, 0), (6, 0), (6, 4)]);
+    let mut up = Vec::new();
+    for _ in 0..3 {
+        s.run("caret.paragraphUp", &json!({"extend": true})).unwrap();
+        up.push((s.sel.focus.block, s.sel.focus.off));
+    }
+    assert_eq!(up, [(6, 0), (3, 0), (2, 0)]);
+    assert_eq!(s.sel.anchor, pyrite_model::Pos::new(6, 4));
+}
+
+/// Mod+Backspace / Mod+Delete delete a word; with a selection, the selection; undo restores.
+#[test]
+fn delete_word_backward_and_forward() {
+    let mut s = session("alpha beta  gamma");
+    s.run("text.deleteWordBackward", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "alpha beta  ");
+    s.run("text.deleteWordBackward", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "alpha ");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "alpha beta  ");
+    s.run("caret.docStart", &json!({})).unwrap();
+    s.run("text.deleteWordForward", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), " beta  ");
+    // At a paragraph's edge, the paragraphs join (like Backspace / Delete).
+    let mut t = session("a\nb");
+    t.run("select.set", &json!({"anchor": {"block": 1, "off": 0}})).unwrap();
+    t.run("text.deleteWordBackward", &json!({})).unwrap();
+    assert_eq!(t.doc.plain_text(), "ab");
+    // Nothing to delete at the very start: no change, no error.
+    t.run("caret.docStart", &json!({})).unwrap();
+    assert_eq!(t.run("text.deleteWordBackward", &json!({})).unwrap()["changed"], json!(false));
+}
+
+/// Following a link to a note that doesn't exist creates it (empty) and opens it: in the
+/// folder for new notes (the vault root), or at the link's own path when it names folders.
+#[test]
+fn following_an_unresolved_link_creates_the_note() {
+    let (dir, mut s) = temp_vault("unresolved");
+    s.run("text.insert", &json!({"text": "[[Fresh idea]] and [[plans/Q4#Goals]]"})).unwrap();
+    s.run("file.save", &json!({"path": "notes/Index.md"})).unwrap();
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 3}})).unwrap();
+    assert_eq!(r["created"], json!("Fresh idea.md"));
+    assert_eq!(r["opened"], json!("Fresh idea.md"));
+    assert_eq!(std::fs::read_to_string(dir.join("Fresh idea.md")).unwrap(), "");
+    assert!(s.path.as_deref().is_some_and(|p| p.ends_with("Fresh idea.md")) && !s.dirty);
+    // The link that pointed nowhere now resolves: Index is a backlink of the new note.
+    let b = s.run("link.showBacklinks", &json!({})).unwrap();
+    assert_eq!(b["backlinks"], json!(["notes/Index.md"]));
+    // A path link creates its folders; the anchor is kept.
+    s.run("file.open", &json!({"path": "notes/Index.md"})).unwrap();
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 25}})).unwrap();
+    assert_eq!(r["created"], json!("plans/Q4.md"));
+    assert_eq!(r["anchor"], json!("#Goals"));
+    assert!(dir.join("plans/Q4.md").exists());
+    // Following again opens it; nothing new is created.
+    s.run("file.open", &json!({"path": "notes/Index.md"})).unwrap();
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 3}})).unwrap();
+    assert_eq!(r["created"], json!(null));
+    assert_eq!(r["opened"], json!("Fresh idea.md"));
+    // A link outside the vault is refused, nothing is written.
+    assert!(s.run("link.followLink", &json!({"target": "../escape"})).is_err());
+    assert!(!dir.parent().unwrap().join("escape.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}

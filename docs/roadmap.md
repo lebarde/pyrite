@@ -8,7 +8,7 @@ Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked w
 ## Current focus
 
 1. Alpha gate: every row passes; check it by hand on the desktop app, then call it alpha (the owner's decision).
-2. Then: images and embeds in the editor, renaming updates links, tabs and splits, extension API (dynamic commands).
+2. Then: CSS theming polish, images and embeds in the editor, renaming updates links, tabs and splits; extensions (X0 prototype first) when scheduled.
 
 ## Alpha gate (core workflows)
 
@@ -37,12 +37,14 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 | M4 | Frontmatter properties & tag management | not started | ~20 h |
 | M5 | Multi-pane workspace (splits, tabs) & backlinks view | not started | ~25 h |
 | M6 | Visualizations (local/global Graph view, Canvas) | not started | ~50 h |
-| M7 | Search engine, export (PDF), extensions (MCP/WASM), 1.0 release | not started | ~60 h |
+| M7 | Search engine, export (PDF), 1.0 release | not started | ~40 h |
+| X | Extensions (WASM) and the Obsidian plugin bridge: X0 prototype, X1–X2 core, X3–X4 bridge levels 1–2, X5 compatibility campaign ([extensions.md](extensions.md)) | designed | ~465 h |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Extensions milestone X added ([extensions.md](extensions.md)) |
 | 2026-10-20 | minor | G5.2: vault picker and note management pass the alpha gate rows |
 | 2026-10-20 | minor | G5.1: alpha gate re-measured (explorer, wikilinks, switcher, palette, backlinks, editing pass) |
 | 2026-10-17 | major | First version |

@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · next: alpha (the core workflows of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) end to end)
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (G5.2: note management, vault picker) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (extensions design note) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -39,11 +39,13 @@ estimated. Never present an estimate as a measurement.
 | Performance | instant (< 50ms startup) | ongoing | [architecture.md](docs/architecture.md) |
 | Platforms | Linux, macOS, Windows, WASM | ongoing | this page |
 | Agent control | beyond Obsidian 1.8.10 | — | [mcp.md](docs/mcp.md) |
+| Extensions (WASM) and Obsidian plugin bridge | 0% (designed) | ~465 h (X0–X5) | [extensions.md](docs/extensions.md) |
 
 ## Progress log
 
 | Date | What landed |
 |---|---|
+| 2026-10-20 | Design note: WASM extension system and an Obsidian plugin bridge built on it, compatibility levels 1–4, open owner decisions, milestones X0–X5 ([extensions.md](docs/extensions.md)); prototype deferred until the extension system is scheduled |
 | 2026-10-20 | G5.2: Note management: New Note creates `Untitled.md` in the vault, delete moves to `.trash/`, explorer context menus (new note/folder, rename, delete with confirmation), in-app vault picker (`vault.browse`), clipboard commands, sidebar toggles, daily note; parity raised to 80.9% |
 | 2026-10-20 | G5.1: Vault shell in the desktop app: file explorer, backlinks panel (real vault index; it was never filled), Quick Switcher (`Mod+O`), autosave after 2 s and on exit, `--vault`; opening a note saves the previous one and never drops an unsaved new note |
 | 2026-10-20 | G4.6: Appearance (scheme, default view, theme, snippets) saved in `<vault>/.pyrite/` and restored by `vault.open`, best effort under confined access |
@@ -71,6 +73,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-20 | minor | Extensions and Obsidian plugin bridge designed |
 | 2026-10-20 | minor | G5.2: note management |
 | 2026-10-20 | minor | G5.1: vault shell |
 | 2026-10-20 | minor | G4.6: appearance settings |

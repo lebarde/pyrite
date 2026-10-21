@@ -20,7 +20,7 @@ gap closes.
 | 8 | **Properties view and tags pane** | — | `props.*` commands, frontmatter kept verbatim; no panel | metadata users | ~12 | [file-format-parity.md](file-format-parity.md) |
 | 9 | **Split panes, pinned tabs** | — | tabs done (commands, tab bar, open in new tab, graph tabs, reopened with the vault); no split panes, no pinned tabs | multitasking | ~12 | [ui-parity.md](ui-parity.md) |
 | 10 | **macOS, Windows and web builds** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
-| 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs); no force sliders, search-query colour groups, local graph in the sidebar, timelapse | visual links | ~8 | [ui-parity.md](ui-parity.md) |
+| 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs, time-lapse); no force sliders, search-query colour groups, local graph in the sidebar | visual links | ~8 | [ui-parity.md](ui-parity.md) |
 | 12 | **Canvas** | — | not started | infinite board | ~40 | [parity-checklist.md](parity-checklist.md) |
 | 13 | **PDF export** | — | `file.exportPdf` missing | sharing | ~20 | [parity-checklist.md](parity-checklist.md) |
 | 14 | **Extensions and the Obsidian plugin bridge** | — | designed only ([extensions.md](extensions.md)) | the plugin ecosystem | ~465 | [extensions.md](extensions.md) |
@@ -49,6 +49,7 @@ gap closes.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | #11: time-lapse |
 | 2026-10-21 | minor | #9: tabs reopened with the vault; #11: zoom commands, note menus, graph tabs |
 | 2026-10-21 | minor | #11 graph view landed (the rest: force settings, groups, sidebar local graph) |
 | 2026-10-21 | minor | #2 (`[[` suggestions) and #4 (links follow renames) closed; #7: Files and links, Templates settings |

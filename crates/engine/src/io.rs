@@ -155,6 +155,38 @@ pub fn write_text(access: &FileAccess, p: &Path, text: &str) -> Result<PathBuf, 
     Ok(path)
 }
 
+/// The first `max` bytes of a file, as text (a cut UTF-8 character at the end is dropped).
+pub fn read_head(access: &FileAccess, p: &Path, max: usize) -> Result<String, CmdError> {
+    use std::io::Read;
+    let path = access.check_read(p)?;
+    let f = fs::File::open(&path).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?;
+    let mut bytes = Vec::with_capacity(max.min(64 * 1024));
+    f.take(max as u64).read_to_end(&mut bytes).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?;
+    Ok(match String::from_utf8(bytes) {
+        Ok(s) => s,
+        Err(e) => {
+            let valid = e.utf8_error().valid_up_to();
+            let mut bytes = e.into_bytes();
+            bytes.truncate(valid);
+            String::from_utf8(bytes).unwrap_or_default()
+        }
+    })
+}
+
+/// When a file was made, in seconds since 1970 (UTC): its creation time where the file system
+/// keeps one, else its last change, whichever is earlier.
+pub fn file_birth(access: &FileAccess, p: &Path) -> Option<i64> {
+    let path = access.check_read(p).ok()?;
+    let meta = fs::metadata(path).ok()?;
+    let secs = |t: std::io::Result<std::time::SystemTime>| {
+        t.ok()?.duration_since(std::time::UNIX_EPOCH).ok().and_then(|d| i64::try_from(d.as_secs()).ok())
+    };
+    match (secs(meta.created()), secs(meta.modified())) {
+        (Some(c), Some(m)) => Some(c.min(m)),
+        (c, m) => c.or(m),
+    }
+}
+
 /// Whether `p` exists and may be read.
 pub fn exists(access: &FileAccess, p: &Path) -> bool {
     access.check_read(p).is_ok_and(|c| c.exists())

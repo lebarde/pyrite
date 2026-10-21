@@ -60,6 +60,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Right-click a note (graph dot or explorer) | a menu headed by its name: Open in new tab, Rename…, Move file to… (a folder from the palette), Copy path › As Pyrite URL (`pyrite://open?vault=…&file=…`) / From vault folder / From system root, then Delete file (danger colour, confirmed, to `.trash`); every row shows its command's icon | `notes_paths_are_copied_and_notes_moved_into_folders`, `the_graph_button_menu_and_zoom` |
 | Reopen the vault | the tabs left open (notes, graphs) come back, the active one active, notes that are gone skipped (Settings › General › Reopen tabs at startup; the desktop app only: scripts and agents start empty, or run `workspace.restoreTabs`) | `the_tabs_come_back_when_the_vault_opens_again` |
 | F11 (`workspace.toggleFullscreen`) | full screen; Settings › Full screen: Normal (the whole window) or Focus Mode (only the note; Escape leaves it). Focus Mode options: dim the other paragraphs (off by default), allow deleting (on; off: Backspace, Delete, Cut and Undo do nothing and typing over a selection adds after it), keep the line centred (off: the caret's line stays where scrolling leaves it, toward the bottom) | `full_screen_and_focus_mode_without_deleting`, `focus_mode_shows_only_the_note` |
+| Graph time-lapse (`graph.timelapse`, the graph's background menu or button) | the dots appear in the order the notes were made (`created`, else `date` in the frontmatter, else the file's date; equal dates grow out from the most linked note), each from the linked note born before it; its lines grow toward it; the bar shows the month and the notes so far; click or drag the bar to go there (pauses), Space plays or pauses, Escape or × stops, it ends by itself 3 s after the last note; pacing is half by rank, half by date | `the_time_lapse_replays_the_vault_growing`, `a_vault_without_dates_grows_from_its_hub`, `the_time_lapse_plays_pauses_and_ends` |
 | Launch | the window opens as it was closed: maximized, or at its place and size (`window.json` in the user's cache folder) | `the_window_comes_back_where_it_was_and_hostile_files_are_ignored` |
 
 ## Known differences
@@ -75,6 +76,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Graph time-lapse |
 | 2026-10-21 | minor | Full screen and Focus Mode; the window reopens as it was |
 | 2026-10-21 | minor | Graph button (local graph of the open note), graph tabs, graph zoom, note context menus with icons, tabs reopened with the vault |
 | 2026-10-21 | minor | Links follow renames and moves; location for new notes; templates; daily note on the local date; `[[` suggestions |

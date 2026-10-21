@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 use crate::Registry;
 
 /// The parity percentage may never fall below this. Raise it when you close gaps; never lower it.
-pub const PARITY_FLOOR: f64 = 91.0;
+pub const PARITY_FLOOR: f64 = 91.5;
 
 /// `Area|Group|Feature|command id`
 pub const CATALOG: &str = "\
@@ -27,6 +27,8 @@ File|Vault|Open Vault|vault.open
 File|Vault|Open Another Vault|vault.recent
 File|Vault|New Folder|vault.newFolder
 File|Vault|Move File|vault.moveFile
+File|Operations|Copy Obsidian URL|file.copyUrl
+File|Operations|Copy File Path|file.copyPath
 File|Export|Export PDF|file.exportPdf
 Edit|History|Undo|edit.undo
 Edit|History|Redo|edit.redo
@@ -74,6 +76,9 @@ View|Command Palette|Open Command Palette|workspace.commandPalette
 View|Settings|Open Settings|workspace.openSettings
 Graph|Graph View|Open Global Graph|graph.openGlobal
 Graph|Graph View|Open Local Graph|graph.openLocal
+Graph|Graph View|Animate (time-lapse)|graph.timelapse
+Graph|Graph View|Zoom In|graph.zoomIn
+Graph|Graph View|Zoom Out|graph.zoomOut
 Graph|Canvas|New Canvas|canvas.new
 Graph|Canvas|Add Card to Canvas|canvas.addCard
 Properties|Metadata|Add Property|props.addProperty

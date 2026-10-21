@@ -24,3 +24,8 @@ sont proches de la notion donnée en prompt. Tout ceci serait calculé en local.
 Important : cette fonctionnalité serait disponible uniquement sur les systèmes suffisamment puissants pour pouvoir le supporter.
 
 Que penses-tu de cette idée ?
+
+## Icône de Pyrite dans le gestionnaire graphique
+
+Alt-Tab donne l'icône par défaut (je suis sous XFCE). Pyrite nécessite une icône digne de ce nom, à inventer. Pourrais-tu me proposer plusieurs alternatives
+très différentes pour Pyrite ?

@@ -1317,3 +1317,80 @@ fn full_screen_and_focus_mode_without_deleting() {
     assert!(!t.workspace.fullscreen, "full screen itself is not saved");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The time-lapse: notes appear in the order they were made (their `created` or `date`
+/// property, else their file's date), each growing out of a linked note born before it; tags
+/// appear with their first note; the SVG export can play it.
+#[test]
+fn the_time_lapse_replays_the_vault_growing() {
+    let (dir, mut s) = temp_vault("timelapse");
+    std::fs::write(dir.join("Seed.md"), "---\ncreated: 2024-01-05\n---\nthe first #idea").unwrap();
+    std::fs::write(dir.join("Branch.md"), "---\ndate: 2024-03-01 10:30\n---\n[[Seed]]").unwrap();
+    std::fs::write(dir.join("Leaf.md"), "---\ncreated: \"2025-02-01\"\ndate: 2020-01-01\n---\n[[Branch]] #idea")
+        .unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let r = s.run("graph.timelapse", &json!({"tags": true})).unwrap();
+    let ids: Vec<&str> = r["steps"].as_array().unwrap().iter().map(|s| s["id"].as_str().unwrap()).collect();
+    assert_eq!(ids, ["Seed.md", "#idea", "Branch.md", "Leaf.md"]);
+    assert_eq!(r["from"], json!("2024-01-05"));
+    assert_eq!(r["to"], json!("2025-02-01"), "`created` wins over `date`");
+    let leaf = &r["steps"][3];
+    assert_eq!(
+        (leaf["born"].clone(), leaf["from"].clone(), leaf["at"].clone()),
+        (json!("2025-02-01"), json!("Branch.md"), json!(1.0))
+    );
+    assert_eq!(r["steps"][0]["at"], json!(0.0));
+    assert_eq!(r["playing"], json!(false));
+    // The graph view plays it (once per command).
+    s.run("graph.openGlobal", &json!({})).unwrap();
+    s.run("graph.timelapse", &json!({})).unwrap();
+    assert_eq!(s.graph_view.as_ref().map(|g| g.timelapse), Some(1));
+    // An animated SVG: everything hidden first, then fading in.
+    let svg = s.run("graph.exportSvg", &json!({"animate": true, "seconds": 10})).unwrap()["svg"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    assert!(svg.contains(r#"attributeName="opacity""#) && svg.contains(r#"begin="10.00s""#), "{svg}");
+    assert!(!s.run("graph.exportSvg", &json!({})).unwrap()["svg"].as_str().unwrap().contains("<animate"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Dates come from the frontmatter only; anything else is no date.
+#[test]
+fn dates_are_read_from_the_frontmatter() {
+    use crate::graph_view::date_from_frontmatter as d;
+    assert_eq!(d("---\ncreated: 1970-01-02\n---\n"), Some(86_400));
+    assert_eq!(d("---\ndate: '1970-01-01T01:00'\n---"), Some(3600));
+    assert_eq!(d("---\ncreated: 1970-01-01 00:00:05+02:00\n---"), Some(5));
+    for none in [
+        "",
+        "created: 2024-01-01",
+        "---\ntitle: x\n---\ncreated: 2024-01-01",
+        "---\ncreated: soon\n---",
+        "---\ncreated: 2024-02-30\n---",
+    ] {
+        assert_eq!(d(none), None, "{none}");
+    }
+}
+
+/// Copied vaults (every note with the same date) still unfold: out from the most linked note.
+#[test]
+fn a_vault_without_dates_grows_from_its_hub() {
+    use crate::graph_view::{GraphQuery, build, timeline};
+    let mut g = crate::graph::LinkGraph::new();
+    for (p, t) in [("A.md", "[[Hub]]"), ("B.md", "[[Hub]]"), ("Hub.md", "[[C]]"), ("C.md", ""), ("Lone.md", "")] {
+        g.index_note(&pyrite_model::VaultPath::new(p).unwrap(), t);
+    }
+    let d = build(&g, &GraphQuery::default());
+    let t = timeline(&d, &vec![Some(1_000); d.nodes.len()]);
+    let first = t.order.first().map(|&i| d.nodes[i as usize].id.as_str());
+    assert_eq!(first, Some("Hub.md"));
+    let lone = d.index_of("Lone.md").unwrap();
+    assert_eq!(t.order.last().copied(), Some(lone as u32), "an island comes last");
+    assert!(t.parent[lone].is_none());
+    let a = d.index_of("A.md").unwrap();
+    assert_eq!(t.parent[a], Some(d.index_of("Hub.md").unwrap() as u32));
+    // Hostile input: no dates, empty graph, a short `born` list.
+    let _ = timeline(&d, &[]);
+    let _ = timeline(&crate::graph_view::GraphData::default(), &[]);
+}

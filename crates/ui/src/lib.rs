@@ -13,6 +13,7 @@
 
 pub mod bars;
 pub mod editor;
+pub mod film;
 pub mod graph;
 pub mod icons;
 pub mod look;
@@ -685,8 +686,15 @@ impl App {
             self.run("workspace.toggleFullscreen", json!({"value": false}));
             return;
         }
-        // Over the graph, Escape closes it, + - 0 zoom, and the note's editing keys do nothing.
+        // Over the graph, Escape closes it (or stops its time-lapse), Space plays or pauses the
+        // time-lapse, + - 0 zoom, and the note's editing keys do nothing.
         if self.session.graph_view.is_some() && !modifiers.command && !modifiers.alt {
+            if key == Key::Space && self.graph.toggle_film() {
+                return;
+            }
+            if key == Key::Escape && self.graph.film.take().is_some() {
+                return;
+            }
             let id = match key {
                 Key::F11 => Some("workspace.toggleFullscreen"),
                 Key::Escape => Some("graph.close"),
@@ -1360,6 +1368,33 @@ mod tests {
             .iter()
             .any(|c| matches!(c, egui::OutputCommand::CopyText(t) if t == "A.md"));
         assert!(copied, "{:?}", h.output().platform_output.commands);
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The time-lapse: the button starts it, Space pauses and resumes it, it ends by itself.
+    #[test]
+    fn the_time_lapse_plays_pauses_and_ends() {
+        let (dir, s) = vault("film");
+        let mut h = harness(s);
+        h.run();
+        h.get_by_label("Open Graph").click();
+        h.run_steps(3);
+        h.get_by_label("Play Time-lapse").click();
+        h.run_steps(10);
+        let progress = |h: &Harness<'static, App>| h.state().graph.film.as_ref().map(|f| f.progress());
+        let p = progress(&h).expect("the film plays");
+        assert!(p > 0.0 && p < 1.0, "{p}");
+        h.key_press(Key::Space);
+        h.run_steps(10);
+        let paused = progress(&h);
+        h.run_steps(10);
+        assert_eq!(progress(&h), paused, "paused");
+        h.get_by_label("Time-lapse position");
+        h.key_press(Key::Space);
+        h.run_steps(1200);
+        assert!(h.state().graph.film.is_none(), "the film ends by itself");
+        assert!(h.state().session.graph_view.is_some(), "the graph stays");
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
         let _ = std::fs::remove_dir_all(&dir);
     }

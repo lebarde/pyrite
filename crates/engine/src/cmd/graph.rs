@@ -28,6 +28,8 @@ pub struct GraphView {
     /// The last zoom a command asked for (`graph.zoomIn`, `graph.zoomOut`, `graph.zoomToFit`):
     /// a window applies each one once, by its serial number.
     pub zoom: ZoomAsk,
+    /// Bumped by `graph.timelapse`: a window plays the time-lapse once per number.
+    pub timelapse: u64,
 }
 
 /// A zoom asked by a command: `step` is +1 (closer), -1 (farther) or 0 (everything in view).
@@ -65,6 +67,10 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("graph.zoomIn", "Zoom In", "View › Graph", zoom_in).key("Mod+=").when(shown).pure(),
         CommandSpec::new("graph.zoomOut", "Zoom Out", "View › Graph", zoom_out).key("Mod+-").when(shown).pure(),
         CommandSpec::new("graph.zoomToFit", "Zoom to Fit", "View › Graph", zoom_fit).key("Mod+0").when(shown).pure(),
+        CommandSpec::new("graph.timelapse", "Play Time-lapse", "View › Graph", timelapse)
+            .params(r#"{"note"?: string, "depth"?: n, "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string} (the vault growing note after note, by each note's `created` or `date` property, else its file's date: the graph view plays it; the answer lists the dots in the order they appear)"#)
+            .example(r#"{}"#)
+            .pure(),
         CommandSpec::new("graph.setLocalDepth", "Local Graph Depth", "Settings › Graph", set_local_depth)
             .params(r#"{"depth": n (1 to 5)} (how far a local graph reaches when it opens)"#)
             .example(r#"{"depth": 2}"#)
@@ -74,7 +80,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"tags": true}"#)
             .pure(),
         CommandSpec::new("graph.exportSvg", "Export Graph as SVG", "View › Graph", export_svg)
-            .params(r#"{"path"?: string (a file to write, in the vault when relative; default: the SVG is answered), "width"?: n (pixels, default 1200), "note"?: string, "depth"?: n, "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string}"#)
+            .params(r#"{"path"?: string (a file to write, in the vault when relative; default: the SVG is answered), "width"?: n (pixels, default 1200), "animate"?: bool (a time-lapse: dots and lines fade in as the vault grew them), "seconds"?: n (its length, default 12), "note"?: string, "depth"?: n, "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string}"#)
             .example(r#"{"width": 800}"#)
             .pure(),
     ]
@@ -243,13 +249,73 @@ fn data(s: &mut Session, v: &Value) -> CmdResult {
     }))
 }
 
+/// Each dot's date: a note's `created` or `date` property, else its file's (seconds since
+/// 1970); `None` for tags and missing notes.
+pub fn births(s: &Session, data: &GraphData) -> Vec<Option<i64>> {
+    let Some(root) = s.vault_root.as_ref() else { return vec![None; data.nodes.len()] };
+    data.nodes
+        .iter()
+        .map(|n| {
+            if n.kind != graph_view::NodeKind::Note {
+                return None;
+            }
+            let path = root.join(&n.id);
+            io::read_head(&s.access, &path, FRONTMATTER_HEAD)
+                .ok()
+                .and_then(|t| graph_view::date_from_frontmatter(&t))
+                .or_else(|| io::file_birth(&s.access, &path))
+        })
+        .collect()
+}
+
+/// Bytes read from the start of a note to find its date.
+const FRONTMATTER_HEAD: usize = 4096;
+
+/// `YYYY-MM-DD` of a date in seconds since 1970.
+fn day(secs: i64) -> String {
+    crate::clock::format("YYYY-MM-DD", &crate::clock::DateTime::from_unix(secs))
+}
+
+fn timelapse(s: &mut Session, v: &Value) -> CmdResult {
+    let (_, d, _) = asked(s, v, false)?;
+    let t = graph_view::timeline(&d, &births(s, &d));
+    if let Some(view) = s.graph_view.as_mut() {
+        view.timelapse = view.timelapse.wrapping_add(1);
+    }
+    let steps: Vec<Value> = t
+        .order
+        .iter()
+        .filter_map(|&i| {
+            let i = i as usize;
+            let n = d.nodes.get(i)?;
+            let from = t.parent.get(i).copied().flatten().and_then(|p| d.nodes.get(p as usize)).map(|p| p.id.clone());
+            Some(json!({
+                "id": n.id,
+                "kind": n.kind,
+                "born": t.born.get(i).copied().flatten().map(day),
+                "at": (f64::from(t.appear.get(i).copied().unwrap_or(0.0)) * 1000.0).round() / 1000.0,
+                "from": from,
+            }))
+        })
+        .collect();
+    let first = t.born.iter().flatten().min().copied().map(day);
+    let last = t.born.iter().flatten().max().copied().map(day);
+    Ok(json!({"steps": steps, "from": first, "to": last, "playing": s.graph_view.is_some()}))
+}
+
 fn export_svg(s: &mut Session, v: &Value) -> CmdResult {
     let width = p::f64(v, "width").unwrap_or(1200.0).clamp(64.0, 16_384.0) as f32;
     let (q, d, l) = asked(s, v, true)?;
     let l = l.unwrap_or_default();
     let look = graph_view::graph_look(s.appearance.theme());
     let current = q.center.clone().or_else(|| active_note(s));
-    let svg = graph_view::svg(&d, &l, &look, current.as_deref(), width);
+    let film = if p::bool(v, "animate") == Some(true) {
+        let seconds = p::f64(v, "seconds").unwrap_or(12.0).clamp(1.0, 600.0) as f32;
+        Some((graph_view::timeline(&d, &births(s, &d)), seconds))
+    } else {
+        None
+    };
+    let svg = graph_view::svg_animated(&d, &l, &look, current.as_deref(), width, film.as_ref().map(|(t, s)| (t, *s)));
     let Some(path) = p::str(v, "path") else {
         return Ok(json!({"svg": svg, "nodes": d.nodes.len(), "links": d.links.len()}));
     };

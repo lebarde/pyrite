@@ -141,6 +141,7 @@ pub const ICONS: &[(&str, &str)] = &[
     ("template", "M4 3h16v18H4z M7 6h10v4H7z M7 13h4v5H7z M14 13h3 M14 16h3"),
     ("record", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"),
     ("play", "M7 4l13 8-13 8z"),
+    ("pause", "M8 5v14 M16 5v14"),
     ("folder", "M3 6h6l2 2h10v12H3z"),
     ("folder-open", "M3 19V5h6l2 2h8v3 M3 19l3-9h16l-3 9z"),
     ("folder-plus", "M3 6h6l2 2h10v12H3z M12 11v6 M9 14h6"),

@@ -85,6 +85,10 @@ pub struct GraphPane {
     zoom_seen: Option<(u64, u64)>,
     /// The zoom the view eases toward (after a zoom command).
     zoom_goal: Option<f32>,
+    /// The time-lapse being played, if any.
+    pub film: Option<crate::film::Film>,
+    /// The tab and serial number of the last time-lapse started.
+    film_seen: Option<(u64, u64)>,
 }
 
 impl Default for GraphPane {
@@ -105,6 +109,8 @@ impl Default for GraphPane {
             menu: None,
             zoom_seen: None,
             zoom_goal: None,
+            film: None,
+            film_seen: None,
         }
     }
 }
@@ -215,14 +221,15 @@ impl GraphPane {
         (p - r.center()) / self.zoom + self.center
     }
 
-    /// Ease the view toward the whole layout (while it unfolds, until the user takes over).
-    fn fit(&mut self, r: Rect, snap: bool) {
+    /// Ease the view toward the whole layout (while it unfolds, until the user takes over),
+    /// leaving `bottom` pixels free under it (the time-lapse's bar).
+    fn fit(&mut self, r: Rect, snap: bool, bottom: f32) {
         let Some((x0, y0, x1, y1)) = self.layout.bounds() else { return };
         let margin = 60.0;
         let w = (x1 - x0).max(1.0) + 2.0 * margin;
         let h = (y1 - y0).max(1.0) + 2.0 * margin;
-        let zoom = (r.width() / w).min(r.height() / h).clamp(ZOOM.0, 2.0);
-        let center = vec2((x0 + x1) / 2.0, (y0 + y1) / 2.0);
+        let zoom = (r.width() / w).min((r.height() - bottom).max(40.0) / h).clamp(ZOOM.0, 2.0);
+        let center = vec2((x0 + x1) / 2.0, (y0 + y1) / 2.0 + bottom / 2.0 / zoom);
         let t = if snap { 1.0 } else { 0.12 };
         self.zoom += (zoom - self.zoom) * t;
         self.center += (center - self.center) * t;
@@ -275,13 +282,41 @@ impl GraphPane {
         }
     }
 
+    /// Start the time-lapse a command asked for (once per serial number, per tab): the layout
+    /// settles first, the view fits it, and the film plays.
+    fn film_asked(&mut self, s: &Session) {
+        let Some(view) = &s.graph_view else { return };
+        let key = (s.tab_id(), view.timelapse);
+        let new = matches!(self.film_seen, Some((tab, serial)) if tab == key.0 && serial != key.1);
+        self.film_seen = Some(key);
+        if new {
+            if !self.layout.settled() {
+                self.layout.settle(&self.data, graph_view::SETTLE_TICKS);
+            }
+            self.follow = true;
+            self.hover = None;
+            self.drag = None;
+            self.film = Some(crate::film::Film::new(s, &self.data));
+        }
+    }
+
+    /// Play or pause the time-lapse (Space).
+    pub fn toggle_film(&mut self) -> bool {
+        let Some(f) = self.film.as_mut() else { return false };
+        f.playing = !f.playing;
+        true
+    }
+
     /// Draw the graph in `ui`'s remaining space; what the user asked for, if anything.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<GraphAsk> {
         if s.vault_root.is_none() {
             return no_vault(ui, look);
         }
+        let dt = ui.input(|i| i.stable_dt).clamp(0.0, 0.1);
         self.sync(s);
         self.zoom_asked(s);
+        self.film_asked(s);
+        let filming = self.film.is_some();
         let st = Styles::read(look);
         let r = ui.available_rect_before_wrap();
         self.rect = r;
@@ -302,11 +337,11 @@ impl GraphPane {
 
         // The mouse.
         let mut ask = None;
-        let pointer = resp.hover_pos();
+        let pointer = if filming { None } else { resp.hover_pos() };
         if self.drag.is_none() {
             self.hover = pointer.and_then(|p| self.hit(r, &base, p));
         }
-        if resp.drag_started() {
+        if resp.drag_started() && !filming {
             self.drag = Some(match self.hover {
                 Some(i) => Drag::Node(i),
                 None => Drag::Pan,
@@ -365,8 +400,9 @@ impl GraphPane {
             };
         }
 
-        // The simulation: a tick per frame (two for small graphs, which settle quicker).
-        if !self.layout.settled() {
+        // The simulation: a tick per frame (two for small graphs, which settle quicker); the
+        // time-lapse plays on the settled picture.
+        if !self.layout.settled() && !filming {
             let ticks = if self.data.nodes.len() < 2000 { 2 } else { 1 };
             for _ in 0..ticks {
                 self.layout.tick(&self.data);
@@ -375,7 +411,7 @@ impl GraphPane {
         }
         if self.follow {
             let first = self.key.is_some() && self.zoom == 1.0 && self.center == Vec2::ZERO;
-            self.fit(r, first);
+            self.fit(r, first, if filming { crate::film::BAR_ROOM } else { 0.0 });
         } else if let Some(goal) = self.zoom_goal {
             let dt = ui.input(|i| i.stable_dt).clamp(0.0, 0.1);
             self.zoom += (goal - self.zoom) * (dt * 14.0).min(1.0);
@@ -389,7 +425,6 @@ impl GraphPane {
         if self.hover.is_some() {
             self.focused = self.hover;
         }
-        let dt = ui.input(|i| i.stable_dt).clamp(0.0, 0.1);
         let goal = if self.hover.is_some() { 1.0 } else { 0.0 };
         if (self.focus - goal).abs() > 1e-3 {
             self.focus += (goal - self.focus) * (dt * 12.0).min(1.0);
@@ -402,7 +437,37 @@ impl GraphPane {
         }
         let mut font = look.font(&st.graph);
         font.size = (font.size * self.zoom.sqrt().clamp(0.8, 1.6)).clamp(6.0, 40.0);
-        self.paint(&painter, r, &st, &base, current_i, font);
+        let frame = match self.film.as_mut() {
+            Some(f) => {
+                let over = f.advance(dt);
+                ui.ctx().request_repaint();
+                if over {
+                    self.film = None;
+                    None
+                } else {
+                    self.film.as_ref().map(|f| f.frame(&self.data, &self.layout))
+                }
+            }
+            None => None,
+        };
+        self.paint(&painter, r, &st, &base, current_i, font, frame.as_ref());
+        let mut film_ask = None;
+        if let Some(f) = &self.film {
+            film_ask = crate::film::overlay(ui, look, r, f);
+        }
+        match film_ask {
+            Some(crate::film::FilmAsk::Toggle) => {
+                self.toggle_film();
+            }
+            Some(crate::film::FilmAsk::Seek(at)) => {
+                if let Some(f) = self.film.as_mut() {
+                    f.seek(at);
+                    f.playing = false;
+                }
+            }
+            Some(crate::film::FilmAsk::Close) => self.film = None,
+            None => {}
+        }
         if self.hover.is_some() {
             ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
         } else if self.drag == Some(Drag::Pan) {
@@ -435,7 +500,7 @@ impl GraphPane {
             }
             None => {
                 let mut ask = None;
-                for id in ["graph.zoomIn", "graph.zoomOut", "graph.zoomToFit"] {
+                for id in ["graph.timelapse", "graph.zoomIn", "graph.zoomOut", "graph.zoomToFit"] {
                     if crate::menu::command(ui, look, s, id, None) {
                         ask = Some(GraphAsk::Run(id, json!({})));
                     }
@@ -456,6 +521,7 @@ impl GraphPane {
         base: &[f32],
         current: Option<usize>,
         font: egui::FontId,
+        film: Option<&crate::film::Frame>,
     ) {
         let focused = self.focused;
         let near: Vec<bool> = match focused {
@@ -475,15 +541,31 @@ impl GraphPane {
         };
         let lit = |i: usize| near.get(i).copied().unwrap_or(false);
         let dim = 1.0 - (1.0 - DIM) * self.focus;
-        let pos =
-            |i: usize| -> Option<Pos2> { Some(self.to_screen(r, *self.layout.x.get(i)?, *self.layout.y.get(i)?)) };
+        // In a time-lapse, dots not born yet are nowhere.
+        let pos = |i: usize| -> Option<Pos2> {
+            match film {
+                Some(f) => f.pos.get(i).copied().flatten().map(|g| self.to_screen(r, g.x, g.y)),
+                None => Some(self.to_screen(r, *self.layout.x.get(i)?, *self.layout.y.get(i)?)),
+            }
+        };
         let view = r.expand(40.0);
 
         // Lines, under the dots.
         let width = |s: &ComputedStyle| (s.border_width.top * self.zoom.sqrt().clamp(0.5, 2.0)).max(0.5);
-        for &(a, b) in &self.data.links {
+        for (k, &(a, b)) in self.data.links.iter().enumerate() {
             let (a, b) = (a as usize, b as usize);
-            let (Some(pa), Some(pb)) = (pos(a), pos(b)) else { continue };
+            let (Some(mut pa), Some(mut pb)) = (pos(a), pos(b)) else { continue };
+            if let Some((grown, from_a)) = film.and_then(|f| f.links.get(k).copied()) {
+                // A line grows from the older dot toward the newborn one.
+                if grown <= 0.0 {
+                    continue;
+                }
+                if from_a {
+                    pb = pa + (pb - pa) * grown;
+                } else {
+                    pa = pb + (pa - pb) * grown;
+                }
+            }
             if !view.intersects(Rect::from_two_pos(pa, pb)) {
                 continue;
             }
@@ -509,7 +591,10 @@ impl GraphPane {
             }
             let is_current = Some(i) == current;
             let Some(s) = st.node(n, is_current) else { continue };
-            let radius = self.dot_radius(base.get(i).copied().unwrap_or(4.0), n.degree);
+            let (scale, glow) = film.map_or((1.0, 0.0), |f| {
+                (f.scale.get(i).copied().unwrap_or(1.0), f.glow.get(i).copied().unwrap_or(0.0))
+            });
+            let radius = self.dot_radius(base.get(i).copied().unwrap_or(4.0), n.degree) * scale.max(0.0);
             let hovered = self.hover == Some(i);
             let fill_style = if hovered && !is_current { &st.hover } else { s };
             let mut fill = tint(fill_style.background, fill_style);
@@ -520,11 +605,14 @@ impl GraphPane {
                 let ring = tint(s.border_color.top, s);
                 painter.circle_filled(p, radius + s.border_width.top, ring);
             }
+            crate::film::paint_glow(painter, p, radius, glow, tint(st.link_active.border_color.top, &st.link_active));
             painter.circle_filled(p, radius, fill);
             let grown = GraphLook::radius(1.0, n.degree);
             let label_alpha = ((self.zoom * grown - LABEL_ZOOM) / LABEL_FADE).clamp(0.0, 1.0);
             let a = if hovered || is_current {
                 1.0
+            } else if glow > 0.0 {
+                label_alpha.max(glow)
             } else if lit(i) {
                 label_alpha.max(self.focus)
             } else if focused.is_some() {
@@ -592,7 +680,7 @@ impl GraphPane {
                     if ui.button("Replay").on_hover_text("Unfold the graph again").clicked() {
                         self.replay();
                     }
-                    for id in ["graph.zoomOut", "graph.zoomIn", "graph.zoomToFit"] {
+                    for id in ["graph.timelapse", "graph.zoomOut", "graph.zoomIn", "graph.zoomToFit"] {
                         if icon_button(ui, look, s, id).clicked() {
                             ask = Some(GraphAsk::Run(id, json!({})));
                         }

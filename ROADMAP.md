@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; alpha after a hand check on the desktop app (owner's call)
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph button, menus with icons, tabs reopened) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph time-lapse, Focus Mode, menus with icons, tabs reopened) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -26,14 +26,14 @@ Beyond the alpha hand check, in the order of [gaps.md](docs/gaps.md):
 - **Tabs** (milestone M5): done (2026-10-20; reopened with the vault 2026-10-21). Left with
   [gap #9](docs/gaps.md): split panes, pinned tabs. ~10 h.
 
-## Headline numbers (2026-10-20)
+## Headline numbers (2026-10-21)
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 86.8% (59 / 68) | measured (`cargo xtask parity`) |
+| Catalog coverage | 91.9% (68 / 74) | measured (`cargo xtask parity`) |
 | Feature depth (weighted) | ~39% | estimated ([method](docs/target-app-parity.md#method)), ±10 points |
 | Ready for real work | ~70% (essentials), ~40% (mainstream) | estimated ([readiness](docs/target-app-parity.md#readiness-numbers)) |
-| Commands / tests / code | 112 commands, 191 tests, 17.6k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
+| Commands / tests / code | 145 commands, 234 tests, 23.9k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Remaining to alpha | ~2 h: a hand check of the gate | estimated |
 | Remaining to beta | ~26 h for the blocking gaps ([gaps.md](docs/gaps.md) #2–#4); ~105 h with #5–#9 | estimated (sum of the gaps' hours) |
@@ -59,6 +59,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-21 | Graph time-lapse (`graph.timelapse`, Obsidian's "Animate", made into a film): the vault grows again note after note in the order the notes were made (their `created` or `date` property, else the file's date; a copied vault with no dates grows out from its most linked note), each dot born out of the note it links to with a pop and a ring of light, its lines growing toward it, the month and the number of notes running on a bar you can scrub (Space pauses, Escape stops); agents get the order and dates as JSON, and `graph.exportSvg {"animate": true}` writes an animated SVG any browser plays; parity raised to 91.9% |
 | 2026-10-21 | BUGS.md: F11 full screen, Normal or Focus Mode (Settings › Full screen: only the note; dim the other paragraphs, writing without deleting, typewriter scrolling; `workspace.toggleFullscreen`, `workspace.setFullscreenMode`, `focus.*`); the desktop window reopens maximized or at its place and size (`engine::window`, `window.json` in the user's cache folder) |
 | 2026-10-21 | BUGS.md: the graph button opens the open note's local graph (depth setting, 2), else the vault's; Mod+click opens the vault's graph in a new tab (a tab can show a graph); without a vault the graph view shows what it will be; `graph.zoomIn/zoomOut/zoomToFit`; right-click a note (graph or explorer) for Open in new tab, Rename, Move file to…, Copy path (Pyrite URL, vault path, system path: `file.copyUrl`, `file.copyPath`, `file.copySystemPath`), Delete; every command has an icon (`engine::icons`, listed by `commands`) shown in the context menus; the open tabs come back with the vault (`.pyrite/workspace.json`, Settings › General) |
 | 2026-10-21 | Graph view: the vault's notes as dots and their links as lines, laid out by a force simulation (`engine::graph_view`: Barnes–Hut repulsion, springs, gravity, cooling; deterministic) that unfolds live in the app; drag dots, pan, zoom around the pointer, hover lights a note's neighbourhood, click opens; global or local (follows the active note, depth 1–5), filters (path, tags, missing notes, orphans), one colour per top-level folder, all themed (`graph`, `node`, `link`); `graph.data` gives agents the laid-out graph as JSON and `graph.exportSvg` draws it with the theme's colours; parity raised to 91.3% |
@@ -99,6 +100,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Graph time-lapse; full screen and Focus Mode; headline numbers |
 | 2026-10-21 | minor | BUGS.md: graph button, menus with icons, tabs reopened |
 | 2026-10-20 | minor | Settings window, formatting bar, toolbar icons |
 | 2026-10-20 | minor | Tabs; settings panel and tabs listed under Planned next |

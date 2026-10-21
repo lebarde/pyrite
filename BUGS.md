@@ -3,58 +3,57 @@
 Les bugs corrigés sont retirés de ce fichier : leur cause et leur test de
 régression sont dans le message du commit qui les corrige.
 
-## Barre d'outils incohérente
+## Ouverture : onglets par défaut
 
-La barre d'outils est incohérente : il y a une icône "Bold" uniquement, ainsi que "Commands", "Dark", "Read".
+À l'ouverture de Pyrite, on doit trouver les onglets récemments ouverts. Cela doit faire l'objet d'une option dans les Settings.
 
-Il faut créer une barre secondaire (avec son sélecteur CSS, probablement), en bas de l'écran. Cette barre aura les raccourcis de structure Markdown.
+## Vue Graphe : option "this note" et "everything"
 
-Cette barre secondaire doit pouvoir être cachée, avec son option dans Settings -> Éditeur.
+Lorsqu'on clique sur l'icône de la vue graphe :
+- Si une note est déjà ouverte dans l'onglet actuel, ouvrir la vue graphe sélectionnée sur la note actuelle. La profondeur par défaut est 2, et cette option doit
+pouvoir être ajustée dans les Settings.
+- Si aucune note n'est ouverte dans l'onglet actuel, ouvrir la vue graphe générale.
+- Vérifier que s'il n'y a pas de Vault, on doit afficher une *jolie* page qui montre un joli graphique (image SVG non cliquable) et qui explique que plus tard,
+votre Coffre permettra l'affichage d'un joli graphe permettant de naviguer dans vos connaissances (reformuler, aussi).
 
-Dans la barre d'outils du haut, il faut supprimer "Dark". "Read" doit être conservé. Créer des icônes SVG dans le code Rust.
+Important : Si on clique sur `Ctrl + Icône Vue Graphe`, alors ouvrir la vue graphe générale dans un nouvel onglet.
 
-> **Corrigé.** Cause : la barre du haut mélangeait des icônes (Nouveau, Annuler, Rétablir, Gras) et
-> des boutons texte (Commands…, Dark, Read). Désormais :
-> - **Barre du haut** : Nouvelle note, Annuler, Rétablir | Palette de commandes, Réglages, et à
->   droite le livre de la vue Lecture (un crayon pour revenir à l'édition). « Dark » est supprimé
->   (Réglages › Appearance, ou la commande `appearance.toggleScheme`).
-> - **Barre de mise en forme** (nœud CSS `formatbar > button`), en bas, au-dessus de la barre
->   d'état : gras, italique, barré, surligné, code | titre (menu H1–H6, texte normal), citation,
->   listes à puces, numérotée, à cocher, bloc de code | wikilien (sur le texte sélectionné).
->   Grisée en vue Lecture et dans un onglet vide.
-> - **Réglages › Editor › Show formatting bar** la cache : commande `appearance.toggleFormatBar`,
->   enregistrée dans `.pyrite/appearance.json`. Les réglages sont une nouvelle fenêtre
->   (`workspace.openSettings`, `Mod+,`, bouton engrenage) dessinée à partir de la description que
->   renvoie la commande : chaque réglage y nomme la commande qui le change.
-> - **Icônes** : des chemins SVG écrits dans le code Rust (`crates/ui/src/icons.rs`, grille
->   24 × 24, `M L H V C Q Z`), lus par un petit interpréteur et tracés dans la couleur du thème ;
->   aucun fichier image, aucune dépendance ajoutée.
->
-> Tests : `the_formatting_bar_is_hidden_from_the_settings` (UI),
-> `every_setting_is_a_command_that_accepts_its_values`, `paths_are_read_like_svg`,
-> `every_icon_is_a_drawable_path_on_the_grid`, `broken_paths_never_panic`.
+## Vue Graphe : zoom
 
-## Vault par défaut
+On devrait pouvoir zoomer dans la vue graphe (commande ?).
 
-Lorsque l'on lance `pyrite` (cli ou non), il faut que le vault par défaut soit le dernier vault ouvert. Il faut donc enregistrer cette donnée dans `.cache/pyrite/` ou
-dans le fichier correspondant selon le système d'exploitation.
+## Vue Graphe : options sur les nœuds du graphe
 
-Créer une commande du type --vault-this-directory (choisis un nom cohérent).
+Lorsqu'on clique bouton droit sur un nœud du graphe, il faut faire apparaître diverses options :
+- Tout en haut du menu déroulant, afficher le titre de l'article / nœud
+- Ouvrir dans un nouvel onglet
+- Déplacer le fichier vers...
+- Supprimer le fichier (en couleur d'exergue, en bas du menu déroulant)
+- Copier le chemin > (En tant qu'URL Obsidian/Pyrite / depuis le dossier du coffre / depuis la racine du système) (cela fait donc trois commandes)
 
-> **Corrigé.** Cause : rien ne retenait les coffres ouverts ; sans `--vault`, l'app et la CLI
-> démarraient sans coffre. Désormais :
-> - chaque coffre ouvert (`vault.open`, par l'app, la CLI ou le sélecteur) est retenu dans le
->   dossier cache de l'utilisateur : `~/.cache/pyrite/vaults.json` (ou `$XDG_CACHE_HOME/pyrite/`),
->   `~/Library/Caches/Pyrite/` sur macOS, `%LOCALAPPDATA%\Pyrite\` sur Windows ;
->   `PYRITE_CACHE_DIR` le déplace. Les 20 derniers, le plus récent en tête ;
-> - au lancement, `pyrite` et `pyrite-cli` (`run`, `serve`, `mcp` sans racines) rouvrent le
->   dernier coffre qui existe encore (commande `vault.openLast`) ; pas si l'on nomme un coffre,
->   une note (`--file`) ou l'exemple (`--sample`) ;
-> - `--vault-here` ouvre le dossier courant comme coffre (`--vault DIR` reste), `--no-vault`
->   n'en ouvre aucun ;
-> - le sélecteur de coffre (bouton « Switch vault » de l'explorateur, ou les commandes
->   `vault.recent` / `vault.browse` depuis la palette) liste d'abord les coffres récents :
->   un clic rouvre, « Remove from list » oublie (`vault.forget`, le dossier reste).
->
-> Tests : `the_last_opened_vault_is_reopened` (moteur), `the_last_vault_opened_is_the_default`
-> (CLI), `the_vault_picker_offers_the_recent_vaults` (UI), `a_hostile_list_never_panics`.
+## Commandes : chaque commande doit avoir son icône SVG
+
+Les commandes appelées à divers endroits de Pyrite doivent chacune avoir son icône. Ainsi, lorsqu'on fait un bouton droit quelque part, le menu doit afficher l'icône et le libellé de
+la commande.
+
+## Vue Graphe : par grandes zones sémantiques
+
+Cette fonctionnalité est réservée pour plus tard.
+Selon moi, la vue Graphe ressemble à un ciel étoilé, avec des constellations. Or, je pense que nous pourrions instaurer une nouvelle vue graphe, avec des "Continents" ou quelque chose
+du genre.
+
+Chaque note ferait l'objet d'une "ingestion" par un système d'embeddings. Ainsi, on pourrait aussi définir la distance entre deux notes.
+
+Il serait possible ensuite de départager différentes régions de l'espace vectoriel en fonction de l'ensemble des vecteurs d'embeddings. À partir de cela, on pourrait placer les nœuds
+sur le disque de la vue Graphe, et colorier avec des Splines les différentes régions générales de cette vue Graphe.
+
+Les liens faits entre les nœuds (faits avec `[[Mon lien]]`) seraient reliés comme maintenant, mais potentiellement cela ferait de grandes constellations. Imaginons que je fasse un lien
+entre [[Jeûne]], [[Super Mario Kart]] et [[Affaire Khadafi]] : cela ferait potentiellement un grand trait dans la vue Graphe, vu que les articles seraient très loin sémantiquement.
+
+Dans un deuxième temps, on pourrait même imaginer implémenter un système de recherche dans cette vue graphe. Le prompt fourni dans le champ de recherche est vectorisé, puis il
+est placé sur la vue Graphe. On crée alors un disque autour de ce point, colorié avec un gradient (couleur pastel vers transparent), qui montre *grosso modo* les nœuds qui
+sont proches de la notion donnée en prompt. Tout ceci serait calculé en local.
+
+Important : cette fonctionnalité serait disponible uniquement sur les systèmes suffisamment puissants pour pouvoir le supporter.
+
+Que penses-tu de cette idée ?

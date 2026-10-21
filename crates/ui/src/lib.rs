@@ -18,6 +18,7 @@ pub mod graph;
 pub mod icons;
 pub mod look;
 pub mod menu;
+pub mod panels;
 pub mod settings;
 pub mod shell;
 pub mod suggest;
@@ -88,6 +89,10 @@ pub struct App {
     palette: Option<Palette>,
     explorer: Explorer,
     backlinks: Backlinks,
+    /// The search pane (left panel).
+    pub search: panels::SearchPane,
+    tags_pane: panels::TagsPane,
+    properties: panels::PropertiesPane,
     /// The graph view's picture and simulation (shown while `Session::graph_view` is set).
     pub graph: graph::GraphPane,
     /// The settings window, while it is open.
@@ -129,6 +134,9 @@ impl App {
             palette: None,
             explorer: Explorer::default(),
             backlinks: Backlinks::default(),
+            search: panels::SearchPane::default(),
+            tags_pane: panels::TagsPane::default(),
+            properties: panels::PropertiesPane::default(),
             graph: graph::GraphPane::default(),
             settings: None,
             confirm_delete: None,
@@ -179,6 +187,7 @@ impl App {
                     self.copied = result.as_ref().ok().and_then(|r| r.get("text")?.as_str().map(String::from));
                 }
                 "workspace.commandPalette" => self.palette = Some(Palette::default()),
+                "workspace.showSearch" => self.search.focus(),
                 "nav.quickSwitcher" => self.open_switcher(),
                 "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
                 "vault.browse" | "vault.recent" => {
@@ -252,8 +261,33 @@ impl App {
             Ask::Delete(path) => self.confirm_delete = Some(path),
             Ask::Move(path) => self.ask_move(path),
             Ask::Run(id, params) => self.run(id, params),
+            Ask::Caret(block) => {
+                self.run(
+                    "select.set",
+                    json!({"anchor": {"block": block, "off": 0}, "focus": {"block": block, "off": 0}}),
+                );
+            }
+            Ask::Find(path, block) => self.find(&path, block),
         }
         self.editor.reveal = true;
+    }
+
+    /// Open `path` (unless it is the open note) and select the search's first hit on line
+    /// `block`, or put the caret at the line's start.
+    fn find(&mut self, path: &str, block: usize) {
+        let active = self
+            .session
+            .path
+            .as_ref()
+            .and_then(|p| pyrite_engine::vault::note_path(&self.session, p))
+            .is_some_and(|n| n.as_str() == path);
+        if !active {
+            self.run("file.open", json!({"path": path}));
+        }
+        let q = pyrite_engine::query::Query::parse(&self.session.search_query, false);
+        let line = self.session.doc.block(block).map(|b| b.text.clone()).unwrap_or_default();
+        let (a, b) = q.hits(&line).first().copied().unwrap_or((0, 0));
+        self.run("select.set", json!({"anchor": {"block": block, "off": a}, "focus": {"block": block, "off": b}}));
     }
 
     /// Choose a folder of the vault to move a note into (`vault.moveFile`).
@@ -446,7 +480,14 @@ impl App {
         let focus = self.session.focus_mode();
         self.editor.dim = focus && self.session.options.focus_dim;
         self.editor.typewriter = focus && self.session.options.focus_typewriter;
-        if self.palette.is_none() && self.settings.is_none() && self.confirm_delete.is_none() && self.picker.is_none() {
+        // A text field of a panel (search, properties) takes the keys it has focus for.
+        let field = ctx.egui_wants_keyboard_input();
+        if self.palette.is_none()
+            && self.settings.is_none()
+            && self.confirm_delete.is_none()
+            && self.picker.is_none()
+            && !field
+        {
             self.keyboard(&ctx);
         }
 
@@ -506,7 +547,15 @@ impl App {
                 .default_size(230.0)
                 .min_size(140.0)
                 .frame(look::frame(&explorer))
-                .show(ui, |ui| self.explorer.show(ui, &mut self.look, &mut self.session));
+                .show(ui, |ui| {
+                    let switch = panels::left_switcher(ui, &mut self.look, &self.session);
+                    let view = match self.session.workspace.left_view {
+                        pyrite_engine::LeftView::Files => self.explorer.show(ui, &mut self.look, &mut self.session),
+                        pyrite_engine::LeftView::Search => self.search.show(ui, &mut self.look, &mut self.session),
+                        pyrite_engine::LeftView::Tags => self.tags_pane.show(ui, &mut self.look, &mut self.session),
+                    };
+                    switch.or(view)
+                });
             borders(&ctx, &r.response, &explorer);
             ask = r.inner;
         }
@@ -518,7 +567,17 @@ impl App {
                 .default_size(220.0)
                 .min_size(140.0)
                 .frame(look::frame(&backlinks))
-                .show(ui, |ui| self.backlinks.show(ui, &mut self.look, &mut self.session, current.as_deref()));
+                .show(ui, |ui| {
+                    let switch = panels::right_switcher(ui, &mut self.look, &self.session);
+                    let view = match self.session.workspace.right_view {
+                        pyrite_engine::RightView::Backlinks => {
+                            self.backlinks.show(ui, &mut self.look, &mut self.session, current.as_deref())
+                        }
+                        pyrite_engine::RightView::Outline => panels::outline(ui, &mut self.look, &self.session),
+                        pyrite_engine::RightView::Properties => self.properties.show(ui, &mut self.look, &self.session),
+                    };
+                    switch.or(view)
+                });
             borders(&ctx, &r.response, &backlinks);
             ask = ask.or(r.inner);
         }
@@ -796,6 +855,7 @@ impl App {
         }
         struct Item {
             pick: Pick,
+            icon: &'static str,
             label: String,
             location: String,
             shortcut: &'static str,
@@ -805,16 +865,22 @@ impl App {
         }
         let q = pal.query.to_lowercase();
         let items: Vec<Item> = if let Some(c) = &pal.choices {
-            c.items
-                .iter()
-                .filter(|t| q.is_empty() || t.to_lowercase().contains(&q))
-                .map(|t| {
+            let icon = if c.folders { "folder" } else { "template" };
+            let mut ranked: Vec<(i32, &String)> =
+                c.items.iter().filter_map(|t| pyrite_engine::fuzzy::score(&q, t).map(|m| (m.score, t))).collect();
+            if !q.is_empty() {
+                ranked.sort_by_key(|a| std::cmp::Reverse(a.0));
+            }
+            ranked
+                .into_iter()
+                .map(|(_, t)| {
                     let (folder, name) = if c.folders {
                         ("", if t.is_empty() { "/" } else { t.as_str() })
                     } else {
                         t.rsplit_once('/').unwrap_or(("", t))
                     };
                     Item {
+                        icon,
                         label: name.to_string(),
                         location: folder.to_string(),
                         pick: Pick::Choice(t.clone()),
@@ -853,6 +919,7 @@ impl App {
                         None => (String::new(), path.clone()),
                     };
                     Item {
+                        icon: "file-text",
                         label: name.strip_suffix(".md").unwrap_or(&name).to_string(),
                         location: folder,
                         pick: Pick::Note(path),
@@ -864,12 +931,24 @@ impl App {
                 })
                 .collect()
         } else {
-            self.session
+            // Best fuzzy match of the label (or the id) first.
+            let mut ranked: Vec<(i32, &pyrite_engine::CommandSpec)> = self
+                .session
                 .registry()
                 .all()
                 .iter()
-                .filter(|spec| q.is_empty() || spec.label.to_lowercase().contains(&q) || spec.id.contains(&q))
-                .map(|spec| Item {
+                .filter_map(|spec| {
+                    let label = pyrite_engine::fuzzy::score(&q, spec.label).map(|m| m.score.saturating_add(10));
+                    label.max(pyrite_engine::fuzzy::score(&q, spec.id).map(|m| m.score)).map(|sc| (sc, spec))
+                })
+                .collect();
+            if !q.is_empty() {
+                ranked.sort_by_key(|a| std::cmp::Reverse(a.0));
+            }
+            ranked
+                .into_iter()
+                .map(|(_, spec)| Item {
+                    icon: spec.icon,
                     pick: Pick::Command(spec.id),
                     label: spec.label.to_string(),
                     location: spec.location.to_string(),
@@ -946,10 +1025,17 @@ impl App {
                         let (rect, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
                         let style = item_style(&mut self.look, idx == pal.selected, resp.hovered(), item.enabled);
                         look::paint_box(ui.painter(), rect, &style);
-                        let inner = egui::Rect::from_min_max(
+                        let mut inner = egui::Rect::from_min_max(
                             rect.min + vec2(style.padding.left + style.border_width.left, 0.0),
                             rect.max - vec2(style.padding.right + style.border_width.right, 0.0),
                         );
+                        let side = style.font_size * 1.1;
+                        let icon_rect = egui::Rect::from_center_size(
+                            egui::pos2(inner.left() + side / 2.0, inner.center().y),
+                            vec2(side, side),
+                        );
+                        icons::paint(item.icon, ui.painter(), icon_rect, look::tint(style.color, &style));
+                        inner.min.x += side + 8.0;
                         let galley = ui.painter().layout_no_wrap(
                             item.label.to_string(),
                             self.look.font(&style),
@@ -1441,6 +1527,64 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+    /// The side panels' views: search (a click on a line opens the note on the hit), tags (a
+    /// click searches for the tag), outline (a click goes to the heading), properties (edit,
+    /// add).
+    #[test]
+    fn search_tags_outline_and_properties_panels() {
+        let (dir, mut s) = vault("panels");
+        std::fs::write(dir.join("Plan.md"), "---\nstatus: draft\n---\n# Goals\nship the #release soon\n## Risks\nnone")
+            .unwrap();
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::F);
+        h.run();
+        assert_eq!(h.state().session.workspace.left_view, pyrite_engine::LeftView::Search);
+        h.get_by_role(egui::accesskit::Role::TextInput).click();
+        h.run();
+        h.get_by_role(egui::accesskit::Role::TextInput).type_text("ship");
+        h.run();
+        assert_eq!(h.state().search.results().len(), 1);
+        h.get_by_label("ship the #release soon").click();
+        h.run();
+        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("Plan.md")));
+        assert_eq!(h.state().session.selected_text(), "ship");
+        // Tags: a click searches for the tag.
+        h.get_by_label("Show Tags").click();
+        h.run();
+        h.get_by_label("#release").click();
+        h.run();
+        assert_eq!(h.state().session.search_query, "tag:#release");
+        assert_eq!(h.state().session.workspace.left_view, pyrite_engine::LeftView::Search);
+        // Outline: a click goes to the heading.
+        h.get_by_label("Show Outline").click();
+        h.run();
+        h.get_by_label("Risks").click();
+        h.run();
+        assert_eq!(h.state().session.sel.focus, pyrite_engine::model::Pos::new(2, 0));
+        // Properties: edit a value.
+        h.get_by_label("Show File Properties").click();
+        h.run();
+        let field = h
+            .get_all_by_role(egui::accesskit::Role::TextInput)
+            .find(|n| n.value().as_deref() == Some("draft"))
+            .unwrap();
+        field.click();
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND, Key::A);
+        h.get_all_by_role(egui::accesskit::Role::TextInput)
+            .find(|n| n.value().as_deref() == Some("draft"))
+            .unwrap()
+            .type_text("done");
+        h.run();
+        h.key_press(Key::Enter);
+        h.run();
+        assert_eq!(h.state().session.doc.frontmatter.get("status").map(String::as_str), Some("done"));
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     /// The file explorer lists the vault; a click opens the note; its backlinks show.
     #[test]
     fn the_explorer_opens_notes_and_the_backlinks_follow() {
@@ -1610,9 +1754,10 @@ mod tests {
         h.run();
         h.get_by_label("Files and links").click();
         h.run();
-        h.get_by_role(egui::accesskit::Role::TextInput).click();
+        // The first text field of the section: the folder for new notes.
+        h.get_all_by_role(egui::accesskit::Role::TextInput).next().unwrap().click();
         h.run();
-        h.get_by_role(egui::accesskit::Role::TextInput).type_text("Inbox");
+        h.get_all_by_role(egui::accesskit::Role::TextInput).next().unwrap().type_text("Inbox");
         h.run();
         assert_eq!(h.state().session.options.new_note_folder, "");
         h.key_press(Key::Enter);

@@ -1,0 +1,382 @@
+//! The side panels' other views: search (left), tags (left), outline (right) and properties
+//! (right), and the row of buttons that switches a panel's view (`workspace.show*`). Thin:
+//! each view reads a command's answer or the session's note and asks for commands; colours
+//! and spacing come from the theme's `sidebar` nodes (and `mark` for search hits).
+
+use egui::epaint::text::{LayoutJob, TextWrapping};
+use egui::{Sense, vec2};
+use pyrite_engine::style::{Node, State};
+use pyrite_engine::{LeftView, RightView, Session};
+use serde_json::{Value, json};
+
+use crate::look::{Look, color, paint_box, tint};
+use crate::shell::{Ask, BACKLINKS, EXPLORER, row};
+
+/// The view buttons of a panel: (command, icon, active).
+pub fn switcher(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    s: &Session,
+    panel: Node<'static>,
+    views: &[(&'static str, bool)],
+) -> Option<Ask> {
+    let mut ask = None;
+    ui.horizontal(|ui| {
+        for &(id, on) in views {
+            let Some(spec) = s.registry().get(id) else { continue };
+            let side = 26.0;
+            let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
+            let state = if resp.hovered() { State::HOVER } else { 0 };
+            let classes: &[&str] = if on { &["is-active"] } else { &[] };
+            let style = look.style(&[panel, Node::with("button", classes).state(state)]);
+            paint_box(ui.painter(), rect, &style);
+            crate::icons::paint(spec.icon, ui.painter(), rect.shrink(5.0), tint(style.color, &style));
+            let (label, key) = (spec.label, spec.shortcut);
+            resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, on, label));
+            let tip = if key.is_empty() { label.to_string() } else { format!("{label} ({key})") };
+            if resp.on_hover_text(tip).clicked() && !on {
+                ask = Some(Ask::Run(id, json!({})));
+            }
+        }
+    });
+    ui.add_space(4.0);
+    ask
+}
+
+/// The left panel's buttons.
+pub fn left_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
+    let v = s.workspace.left_view;
+    switcher(
+        ui,
+        look,
+        s,
+        EXPLORER,
+        &[
+            ("workspace.showFiles", v == LeftView::Files),
+            ("workspace.showSearch", v == LeftView::Search),
+            ("workspace.showTags", v == LeftView::Tags),
+        ],
+    )
+}
+
+/// The right panel's buttons.
+pub fn right_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
+    let v = s.workspace.right_view;
+    switcher(
+        ui,
+        look,
+        s,
+        BACKLINKS,
+        &[
+            ("workspace.showBacklinks", v == RightView::Backlinks),
+            ("workspace.showOutline", v == RightView::Outline),
+            ("workspace.showProperties", v == RightView::Properties),
+        ],
+    )
+}
+
+/// A field of a command's answer (null when missing).
+fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
+    v.get(k).unwrap_or(&Value::Null)
+}
+
+fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
+    let faint = look.style(&[panel, Node::with("span", &["hint"])]);
+    ui.label(egui::RichText::new(text).color(color(faint.color)).font(look.font(&faint)));
+}
+
+/// The search pane: a query field (`search.global`'s language), then each matching note and
+/// its lines, the hits highlighted. Searched again when the query, the vault or the open note
+/// changes.
+#[derive(Default)]
+pub struct SearchPane {
+    query: String,
+    /// What the results were computed for.
+    key: Option<(String, u64, u64, usize, bool)>,
+    results: Vec<Value>,
+    error: Option<String>,
+    /// The session's query last seen (`workspace.showSearch {"query"}` sets it).
+    seen: String,
+    focus: bool,
+}
+
+impl SearchPane {
+    /// Put the caret in the query field at the next frame.
+    pub fn focus(&mut self) {
+        self.focus = true;
+    }
+
+    /// The notes found (tests).
+    pub fn results(&self) -> &[Value] {
+        &self.results
+    }
+
+    pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
+        if s.search_query != self.seen {
+            self.seen.clone_from(&s.search_query);
+            self.query.clone_from(&s.search_query);
+            self.focus = true;
+        }
+        let edit = ui.add(
+            egui::TextEdit::singleline(&mut self.query)
+                .hint_text("Search: words, \"phrase\", -word, path:, tag:")
+                .desired_width(f32::INFINITY),
+        );
+        if std::mem::take(&mut self.focus) {
+            edit.request_focus();
+        }
+        if edit.changed() {
+            s.search_query.clone_from(&self.query);
+            self.seen.clone_from(&self.query);
+        }
+        let key = (self.query.clone(), s.files_version, s.graph.version(), s.doc.blocks.len(), s.dirty);
+        if self.key.as_ref() != Some(&key) {
+            self.key = Some(key);
+            self.error = None;
+            self.results = if self.query.trim().is_empty() {
+                Vec::new()
+            } else {
+                match s.run("search.global", &json!({"query": self.query})) {
+                    Ok(r) => at(&r, "results").as_array().cloned().unwrap_or_default(),
+                    Err(e) => {
+                        self.error = Some(e.to_string());
+                        Vec::new()
+                    }
+                }
+            };
+            // A failed search is no news for the status bar.
+            if self.error.is_some() {
+                s.status.clear();
+            }
+        }
+        if self.query.trim().is_empty() {
+            return None;
+        }
+        if self.results.is_empty() {
+            hint(ui, look, EXPLORER, if self.error.is_some() { "Type a word to look for" } else { "No matches" });
+            return None;
+        }
+        let lines: usize = self.results.iter().map(|r| at(r, "matches").as_array().map_or(0, Vec::len)).sum();
+        hint(ui, look, EXPLORER, &format!("{} notes · {lines} lines", self.results.len()));
+        let mark = look.style(&[crate::editor::EDITOR, Node::new("p"), Node::new("mark")]);
+        let item = look.style(&[EXPLORER, Node::new("item")]);
+        let mut ask = None;
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            for r in &self.results {
+                let path = at(r, "path").as_str().unwrap_or("").to_string();
+                let name = at(r, "name").as_str().unwrap_or("");
+                let matches = at(r, "matches").as_array().cloned().unwrap_or_default();
+                let count = if matches.is_empty() { String::new() } else { matches.len().to_string() };
+                let resp = row(ui, look, EXPLORER, &["note"], 0.0, name, &count, None);
+                if resp.middle_clicked() || resp.clicked() && ui.input(|i| i.modifiers.command) {
+                    ask = Some(Ask::OpenInNewTab(path.clone()));
+                } else if resp.clicked() {
+                    ask = Some(Ask::Open(path.clone()));
+                }
+                for m in matches.iter().take(8) {
+                    let text = at(m, "text").as_str().unwrap_or("");
+                    let block = at(m, "block").as_u64().unwrap_or(0) as usize;
+                    let ranges: Vec<(usize, usize)> = at(m, "ranges")
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|r| Some((r.get(0)?.as_u64()? as usize, r.get(1)?.as_u64()? as usize)))
+                        .collect();
+                    if snippet_row(ui, look, &item, &mark, text, &ranges).clicked() {
+                        ask = Some(Ask::Find(path.clone(), block));
+                    }
+                }
+                ui.add_space(4.0);
+            }
+        });
+        ask
+    }
+}
+
+/// One matching line, its hits on the `mark` background, wrapped to two rows at most.
+fn snippet_row(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    item: &pyrite_engine::style::ComputedStyle,
+    mark: &pyrite_engine::style::ComputedStyle,
+    text: &str,
+    ranges: &[(usize, usize)],
+) -> egui::Response {
+    let font = {
+        let mut f = look.font(item);
+        f.size *= 0.9;
+        f
+    };
+    let fg = tint(item.color, item).gamma_multiply(0.85);
+    let hit_bg = tint(mark.background, mark);
+    let mut job = LayoutJob::default();
+    let mut at = 0usize;
+    let fmt =
+        |bg: egui::Color32| egui::TextFormat { font_id: font.clone(), color: fg, background: bg, ..Default::default() };
+    for &(a, b) in ranges {
+        if a < at || b > text.len() || !text.is_char_boundary(a) || !text.is_char_boundary(b) {
+            continue;
+        }
+        job.append(text.get(at..a).unwrap_or(""), 0.0, fmt(egui::Color32::TRANSPARENT));
+        job.append(text.get(a..b).unwrap_or(""), 0.0, fmt(hit_bg));
+        at = b;
+    }
+    job.append(text.get(at..).unwrap_or(""), 0.0, fmt(egui::Color32::TRANSPARENT));
+    let w = ui.available_width();
+    job.wrap = TextWrapping {
+        max_width: (w - 22.0).max(40.0),
+        max_rows: 2,
+        break_anywhere: false,
+        overflow_character: Some('…'),
+    };
+    let galley = ui.fonts_mut(|f| f.layout_job(job));
+    let h = galley.size().y + 6.0;
+    let (rect, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
+    let state = if resp.hovered() { State::HOVER } else { 0 };
+    let style = look.style(&[EXPLORER, Node::new("item").state(state)]);
+    paint_box(ui.painter(), rect, &style);
+    ui.painter().galley(rect.min + vec2(18.0, 3.0), galley, fg);
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, text));
+    if resp.hovered() {
+        ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+    }
+    resp
+}
+
+/// The tags pane: every tag with its number of notes, nested tags under their parent; a click
+/// searches for the tag.
+#[derive(Default)]
+pub struct TagsPane {
+    key: Option<u64>,
+    tags: Vec<(String, u64)>,
+}
+
+impl TagsPane {
+    pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
+        if self.key != Some(s.graph.version()) {
+            self.key = Some(s.graph.version());
+            self.tags = s
+                .run("search.tags", &json!({}))
+                .ok()
+                .and_then(|r| at(&r, "counts").as_array().cloned())
+                .unwrap_or_default()
+                .iter()
+                .filter_map(|t| Some((at(t, "tag").as_str()?.to_string(), at(t, "count").as_u64()?)))
+                .collect();
+        }
+        if self.tags.is_empty() {
+            hint(
+                ui,
+                look,
+                EXPLORER,
+                if s.vault_root.is_some() { "No tags yet: write #tag in a note" } else { "Open a vault" },
+            );
+            return None;
+        }
+        let mut ask = None;
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            for (tag, count) in &self.tags {
+                let depth = tag.matches('/').count();
+                let label = format!("#{}", tag.rsplit('/').next().unwrap_or(tag));
+                let resp =
+                    row(ui, look, EXPLORER, &["note"], 14.0 * depth.min(8) as f32, &label, &count.to_string(), None);
+                if resp.on_hover_text(format!("#{tag}")).clicked() {
+                    ask = Some(Ask::Run("workspace.showSearch", json!({"query": format!("tag:#{tag}")})));
+                }
+            }
+        });
+        ask
+    }
+}
+
+/// The outline: the open note's headings, indented by level; the one the caret is under is
+/// highlighted; a click goes there.
+pub fn outline(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
+    let hs = pyrite_engine::cmd::document::headings(&s.doc);
+    if hs.is_empty() {
+        hint(ui, look, BACKLINKS, "No headings");
+        return None;
+    }
+    let caret = s.sel.focus.block;
+    let current = hs.iter().rposition(|(_, _, b)| *b <= caret);
+    let top = hs.iter().map(|(l, _, _)| *l).min().unwrap_or(1);
+    let mut ask = None;
+    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        for (i, (level, text, block)) in hs.iter().enumerate() {
+            let classes: &[&str] = if Some(i) == current { &["note", "is-active"] } else { &["note"] };
+            let indent = 12.0 * f32::from(level.saturating_sub(top));
+            if row(ui, look, BACKLINKS, classes, indent, text, "", None).clicked() {
+                ask = Some(Ask::Caret(*block));
+            }
+        }
+    });
+    ask
+}
+
+/// The properties pane: the open note's frontmatter, each value editable (Enter saves it with
+/// `props.editProperty`), × removes one, and a row to add one.
+#[derive(Default)]
+pub struct PropertiesPane {
+    /// The property being edited and its text.
+    editing: Option<(String, String)>,
+    /// A new property being typed: name and value.
+    adding: Option<(String, String)>,
+}
+
+impl PropertiesPane {
+    pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
+        let mut ask = None;
+        if s.tab_is_empty() || s.graph_view.is_some() {
+            hint(ui, look, BACKLINKS, "Open a note");
+            return None;
+        }
+        let key_style = look.style(&[BACKLINKS, Node::with("item", &["folder"])]);
+        if s.doc.frontmatter.is_empty() && self.adding.is_none() {
+            hint(ui, look, BACKLINKS, "No properties");
+        }
+        let width = ui.available_width();
+        egui::Grid::new("properties").num_columns(3).spacing([6.0, 4.0]).show(ui, |ui| {
+            for (k, v) in &s.doc.frontmatter {
+                ui.label(egui::RichText::new(k).font(look.font(&key_style)).color(color(key_style.color)));
+                let mut text = match &self.editing {
+                    Some((ek, t)) if ek == k => t.clone(),
+                    _ => v.clone(),
+                };
+                let resp = ui.add(egui::TextEdit::singleline(&mut text).desired_width((width * 0.55).max(60.0)));
+                if resp.changed() || resp.has_focus() {
+                    self.editing = Some((k.clone(), text.clone()));
+                }
+                let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
+                if (resp.lost_focus() || enter && resp.has_focus())
+                    && self.editing.as_ref().is_some_and(|(ek, _)| ek == k)
+                {
+                    if text != *v {
+                        ask = Some(Ask::Run("props.editProperty", json!({"key": k, "value": text})));
+                    }
+                    self.editing = None;
+                }
+                if ui.small_button("×").on_hover_text("Remove Property").clicked() {
+                    ask = Some(Ask::Run("props.removeProperty", json!({"key": k})));
+                }
+                ui.end_row();
+            }
+            if let Some((name, value)) = &mut self.adding {
+                let a = ui.add(egui::TextEdit::singleline(name).hint_text("name").desired_width(70.0));
+                let b = ui
+                    .add(egui::TextEdit::singleline(value).hint_text("value").desired_width((width * 0.55).max(60.0)));
+                let enter = ui.input(|i| i.key_pressed(egui::Key::Enter)) && (a.lost_focus() || b.lost_focus());
+                if ui.small_button("✓").clicked() || enter {
+                    if !name.trim().is_empty() {
+                        ask = Some(Ask::Run("props.addProperty", json!({"key": name.trim(), "value": value})));
+                    }
+                    self.adding = None;
+                }
+                ui.end_row();
+            }
+        });
+        if self.adding.is_none() && row(ui, look, BACKLINKS, &["action"], 0.0, "Add property", "", None).clicked() {
+            self.adding = Some((String::new(), String::new()));
+        }
+        ask
+    }
+}

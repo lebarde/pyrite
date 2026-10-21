@@ -48,10 +48,10 @@ pub const NODES: &[NodeDef] = &[
     node("toolbar", &[], &[], &["app"], "the bar of buttons at the top"),
     node(
         "button",
-        &[],
+        &["is-active"],
         &["hover", "active", "disabled"],
-        &["toolbar", "formatbar", "tabbar", "tab"],
-        "a button: in the toolbar or the formatting bar, New Tab in the tab bar, a tab's close button",
+        &["toolbar", "formatbar", "tabbar", "tab", "sidebar"],
+        "a button: in the toolbar or the formatting bar, New Tab in the tab bar, a tab's close button, a side panel's view (`.is-active`: the view shown)",
     ),
     node("formatbar", &[], &[], &["app"], "the bar of Markdown formatting buttons under the note"),
     node("tabbar", &[], &[], &["app"], "the tabs above the note"),

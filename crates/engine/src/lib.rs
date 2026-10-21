@@ -15,14 +15,17 @@
 )]
 
 pub mod appearance;
+pub mod attachments;
 pub mod catalog;
 pub mod clock;
 pub mod cmd;
+pub mod fuzzy;
 pub mod graph;
 pub mod graph_view;
 pub mod icons;
 pub mod io;
 pub mod options;
+pub mod query;
 pub mod recent;
 pub mod relink;
 pub mod sample;
@@ -41,7 +44,7 @@ pub use pyrite_formats as formats;
 pub use pyrite_model as model;
 pub use pyrite_render as render;
 pub use pyrite_style as style;
-pub use session::{Selection, Session, UNDO_MAX, Workspace};
+pub use session::{LeftView, RightView, Selection, Session, UNDO_MAX, Workspace};
 pub use tabs::TabInfo;
 
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]

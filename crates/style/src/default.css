@@ -7,7 +7,7 @@
  *     toolbar > button (:hover :active :disabled)
  *     formatbar > button (:hover :active :disabled)
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
- *     sidebar (.explorer | .backlinks) > h2, item (.folder .note .action .is-active :hover) > span.hint
+ *     sidebar (.explorer | .backlinks) > h2, button (.is-active :hover), item (.folder .note .action .is-active :hover) > span.hint
  *     statusbar
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
@@ -128,6 +128,8 @@ sidebar item:hover { background: var(--background-hover); }
 sidebar item.is-active { background: var(--active); }
 sidebar item.folder { color: var(--text-muted); }
 sidebar item.action { color: var(--accent); }
+sidebar button { padding: 3px; color: var(--text-muted); }
+sidebar button.is-active { color: var(--accent); background: var(--active); }
 span.hint { color: var(--text-faint); font-size: 0.85em; }
 
 graph { background: var(--background); color: var(--text-muted); font-size: 12px; }

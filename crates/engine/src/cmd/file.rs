@@ -62,6 +62,13 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(COPY_PARAMS)
             .example(r#"{"path": "example.md"}"#)
             .pure(),
+        CommandSpec::new("file.addAttachment", "Add Attachment", "File › Attachments", add_attachment)
+            .params(r#"{"source": string (a file to copy into the vault's attachments folder), "insert"?: bool (default true: embed it at the caret, `![[name]]`)}"#)
+            .when(|s| if s.vault_root.is_some() { None } else { Some("open a vault first") }),
+        CommandSpec::new("link.resolveEmbed", "Resolve Embed", "Links › Embeds", resolve_embed)
+            .params(r#"{"target": string (what follows `![[`, or a Markdown image's address)} (the file it shows: an image, a note, another file, or nothing)"#)
+            .example(r#"{"target": "picture.png|300"}"#)
+            .pure(),
         CommandSpec::new("vault.tree", "Vault Files", "File › Vault", vault_tree).pure(),
         CommandSpec::new("vault.folders", "Vault Folders", "File › Vault", vault_folders)
             .params(r#"{} (every folder of the vault, "" for its root first: where Move File can move a note)"#)
@@ -504,4 +511,54 @@ fn follow_move(s: &mut Session, from: &std::path::Path, to: &std::path::Path) {
         s.path = Some(p);
     }
     s.tabs_moved(from, to);
+}
+
+/// Copy a file into the attachments folder (a free name: `name 1.png`…) and embed it.
+fn add_attachment(s: &mut Session, v: &Value) -> CmdResult {
+    let source = PathBuf::from(p::req_str(v, "source")?);
+    let dir = crate::attachments::folder(s).ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
+    let name = source
+        .file_name()
+        .and_then(|n| n.to_str())
+        .ok_or_else(|| CmdError::Params("`source` has no file name".into()))?;
+    let (stem, ext) = name.rsplit_once('.').unwrap_or((name, ""));
+    io::ensure_folder(&s.access, &dir)?;
+    let dest = io::free_name(&dir, &crate::appearance::file_name(stem), ext);
+    if io::vault_relative(&root, &dest).is_none() {
+        return Err(CmdError::Params("the attachments folder must be inside the vault".into()));
+    }
+    let copied = io::copy_file(&s.access, &source, &dest)?;
+    s.files_version = s.files_version.wrapping_add(1);
+    let file_name = copied.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    // The shortest link that finds it: its name, else its path in the vault.
+    let rel = io::vault_relative(&root, &copied).unwrap_or_else(|| file_name.clone());
+    let link = match crate::attachments::resolve(s, &file_name) {
+        Some(
+            crate::attachments::Embedded::Image(p)
+            | crate::attachments::Embedded::File(p)
+            | crate::attachments::Embedded::Note(p, _),
+        ) if p == copied => file_name,
+        _ => rel.clone(),
+    };
+    let embed = format!("![[{link}]]");
+    if p::bool(v, "insert") != Some(false) {
+        crate::cmd::text::delete_selection(s)?;
+        let end = s.doc.insert_text(s.sel.focus, &embed)?;
+        s.sel = Selection::caret(end);
+    }
+    Ok(json!({"path": rel, "embed": embed}))
+}
+
+fn resolve_embed(s: &mut Session, v: &Value) -> CmdResult {
+    use crate::attachments::Embedded;
+    let target = p::req_str(v, "target")?;
+    let (_, heading, width) = crate::attachments::split_target(target);
+    let rel = |p: &std::path::Path| s.vault_root.as_ref().and_then(|r| io::vault_relative(r, p));
+    Ok(match crate::attachments::resolve(s, target) {
+        Some(Embedded::Image(p)) => json!({"kind": "image", "path": rel(&p), "width": width}),
+        Some(Embedded::Note(p, _)) => json!({"kind": "note", "path": rel(&p), "heading": heading}),
+        Some(Embedded::File(p)) => json!({"kind": "file", "path": rel(&p)}),
+        None => json!({"kind": "missing"}),
+    })
 }

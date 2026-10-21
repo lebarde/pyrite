@@ -1,0 +1,109 @@
+//! Fuzzy matching for the command palette, the Quick Switcher and the link suggestions: the
+//! query's characters must appear in order (case and accents of ASCII letters ignored); runs of
+//! consecutive characters, word starts and an early first match score higher. Original scoring,
+//! linear in the candidate's length.
+#![deny(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::unimplemented,
+    clippy::todo,
+    clippy::unreachable,
+    clippy::indexing_slicing
+)]
+
+/// Longest query scored (the rest is ignored).
+pub const MAX_QUERY: usize = 128;
+
+/// A match: higher `score` is better; `chars` are the matched characters' indices (in
+/// `char`s) of the candidate, for highlighting.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Match {
+    pub score: i32,
+    pub chars: Vec<usize>,
+}
+
+fn fold(c: char) -> char {
+    c.to_lowercase().next().unwrap_or(c)
+}
+
+fn is_word_start(prev: Option<char>, c: char) -> bool {
+    match prev {
+        None => true,
+        Some(p) => !p.is_alphanumeric() || (p.is_lowercase() && c.is_uppercase()),
+    }
+}
+
+/// How well `text` matches `query`, or `None` when it doesn't. An empty query matches
+/// everything with score 0.
+pub fn score(query: &str, text: &str) -> Option<Match> {
+    let q: Vec<char> = query.chars().filter(|c| !c.is_whitespace()).take(MAX_QUERY).map(fold).collect();
+    if q.is_empty() {
+        return Some(Match { score: 0, chars: Vec::new() });
+    }
+    let mut chars = Vec::with_capacity(q.len());
+    let mut score = 0i32;
+    let mut qi = 0usize;
+    let mut prev: Option<char> = None;
+    let mut last_hit: Option<usize> = None;
+    for (i, c) in text.chars().enumerate() {
+        let Some(&want) = q.get(qi) else { break };
+        if fold(c) == want {
+            let mut s = 1;
+            if last_hit.is_some_and(|l| l.saturating_add(1) == i) {
+                s += 5;
+            }
+            if is_word_start(prev, c) {
+                s += 4;
+            }
+            if i == 0 {
+                s += 3;
+            }
+            score = score.saturating_add(s);
+            chars.push(i);
+            last_hit = Some(i);
+            qi += 1;
+        }
+        prev = Some(c);
+    }
+    if qi < q.len() {
+        return None;
+    }
+    // Shorter candidates and earlier first matches win ties.
+    let first = chars.first().copied().unwrap_or(0);
+    let len = text.chars().count();
+    score = score.saturating_sub(i32::try_from(first.min(50)).unwrap_or(50));
+    score = score.saturating_sub(i32::try_from(len.min(400) / 8).unwrap_or(50));
+    Some(Match { score, chars })
+}
+
+/// The best of `score` against a name and against a longer text (a path): the name counts more.
+pub fn score_named(query: &str, name: &str, full: &str) -> Option<i32> {
+    let a = score(query, name).map(|m| m.score.saturating_add(20));
+    let b = score(query, full).map(|m| m.score);
+    a.max(b)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn letters_in_order_match_and_better_matches_score_higher() {
+        assert!(score("qs", "Quick Switcher").is_some());
+        assert!(score("sq", "Quick Switcher").is_none());
+        assert_eq!(score("", "x").map(|m| m.score), Some(0));
+        let word = score("ow", "Open Workspace").unwrap().score;
+        let inside = score("ow", "Slowly").unwrap().score;
+        assert!(word > inside, "{word} {inside}");
+        let run = score("open", "Open Note").unwrap().score;
+        let spread = score("open", "Other Page Entries Now").unwrap().score;
+        assert!(run > spread);
+        assert_eq!(score("ON", "open note").unwrap().chars, vec![0, 3]);
+        // Hostile input never panics.
+        let long = "a".repeat(10_000);
+        let _ = score(&long, &long);
+        let _ = score("é", "Été");
+        assert!(score_named("mtg", "Meeting", "work/Meeting.md").is_some());
+    }
+}

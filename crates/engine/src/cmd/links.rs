@@ -42,7 +42,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"target": "My Note"}"#)
             .pure(),
         CommandSpec::new("link.suggest", "Suggest Links", "Links › Creation", suggest)
-            .params(r#"{"query"?: string (default: what follows an open `[[` before the caret), "limit"?: n (default 20, at most 200)} (notes ranked: name starts with the query, then a word of it, then contains it, then the path does)"#)
+            .params(r#"{"query"?: string (default: what follows an open `[[` before the caret), "limit"?: n (default 20, at most 200)} (notes ranked: name starts with the query, then a word of it, then contains it, then the path does; `note#…`: its headings; `note|…`: its aliases)"#)
             .example(r#"{"query": "note"}"#)
             .pure(),
         CommandSpec::new("link.completeWikilink", "Complete Link", "Links › Creation", complete_wikilink)
@@ -58,8 +58,9 @@ pub fn specs() -> Vec<CommandSpec> {
 /// Most suggestions answered at once.
 pub const MAX_SUGGESTIONS: usize = 200;
 
-/// The link being typed: an open `[[` before the caret in its line, with no `]]`, `|` or `#`
-/// since. Its query starts at `start` (just after the `[[`) and ends at the caret.
+/// The link being typed: an open `[[` before the caret in its line, with no `]]` or `[`
+/// since. Its query starts at `start` (just after the `[[`) and ends at the caret; it may hold
+/// a `#heading` and an `|alias` part.
 pub fn typing_link(s: &Session) -> Option<(Pos, String)> {
     if !s.sel.is_collapsed() {
         return None;
@@ -68,7 +69,7 @@ pub fn typing_link(s: &Session) -> Option<(Pos, String)> {
     let text = s.doc.block(at.block)?.text.get(..at.off)?;
     let open = text.rfind("[[")?.saturating_add(2);
     let query = text.get(open..)?;
-    if query.contains("]]") || query.contains(['|', '#', '[']) {
+    if query.contains("]]") || query.contains('[') || query.matches('|').count() > 1 {
         return None;
     }
     Some((Pos::new(at.block, open), query.to_string()))
@@ -111,6 +112,21 @@ fn suggest(s: &mut Session, v: &Value) -> CmdResult {
         (None, None) => return Ok(json!({"typing": false, "notes": []})),
     };
     let limit = p::usize(v, "limit").unwrap_or(20).min(MAX_SUGGESTIONS);
+    let start = typing.as_ref().map(|(p, _)| *p);
+    // `target|alias`: the target's aliases; `target#heading`: its headings.
+    if let Some((target, alias)) = query.split_once('|') {
+        let target = target.split('#').next().unwrap_or("");
+        let items = suggest_aliases(s, target, alias, limit);
+        return Ok(
+            json!({"typing": typing.is_some(), "query": query, "start": start, "mode": "alias", "notes": items}),
+        );
+    }
+    if let Some((target, heading)) = query.split_once('#') {
+        let items = suggest_headings(s, target, heading, limit);
+        return Ok(
+            json!({"typing": typing.is_some(), "query": query, "start": start, "mode": "heading", "notes": items}),
+        );
+    }
     let q = query.trim().to_lowercase();
     let mut found: Vec<(u8, &VaultPath)> = s.graph.notes().filter_map(|n| rank(n, &q).map(|r| (r, n))).collect();
     found.sort_by(|a, b| {
@@ -130,7 +146,64 @@ fn suggest(s: &mut Session, v: &Value) -> CmdResult {
             })
         })
         .collect();
-    Ok(json!({"typing": typing.is_some(), "query": query, "start": typing.map(|(p, _)| p), "notes": notes}))
+    Ok(json!({"typing": typing.is_some(), "query": query, "start": start, "mode": "note", "notes": notes}))
+}
+
+/// The document a link target names: the open note for `""` or its own name, else the note
+/// read from the vault.
+fn linked_doc(s: &Session, target: &str) -> Option<(pyrite_model::Document, String)> {
+    let active = s.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    if target.trim().is_empty() {
+        return Some((s.doc.clone(), String::new()));
+    }
+    let note = s.graph.resolve(target)?.clone();
+    if active.as_ref() == Some(&note) {
+        return Some((s.doc.clone(), link_text(s, &note)));
+    }
+    let root = s.vault_root.as_ref()?;
+    let (doc, _) = crate::io::open_path(&s.access, &root.join(note.as_str())).ok()?;
+    Some((doc, link_text(s, &note)))
+}
+
+/// The headings of the note `target` matching `q` (fuzzy), in the note's order.
+fn suggest_headings(s: &Session, target: &str, q: &str, limit: usize) -> Vec<Value> {
+    let Some((doc, link)) = linked_doc(s, target) else { return Vec::new() };
+    crate::cmd::document::headings(&doc)
+        .into_iter()
+        .filter(|(_, text, _)| crate::fuzzy::score(q, text).is_some())
+        .take(limit)
+        .map(|(level, text, _)| {
+            json!({"name": text, "folder": "#".repeat(usize::from(level)), "link": format!("{link}#{text}"), "level": level})
+        })
+        .collect()
+}
+
+/// A note's aliases: its `aliases` (or `alias`) property, a list.
+pub fn aliases(doc: &pyrite_model::Document) -> Vec<String> {
+    let raw = doc.frontmatter.get("aliases").or_else(|| doc.frontmatter.get("alias"));
+    raw.map(|v| {
+        v.trim()
+            .trim_start_matches('[')
+            .trim_end_matches(']')
+            .split(',')
+            .map(|a| a.trim().trim_matches(['"', '\'']).to_string())
+            .filter(|a| !a.is_empty())
+            .collect()
+    })
+    .unwrap_or_default()
+}
+
+/// The aliases of the note `target` matching `q`, then the note's name itself.
+fn suggest_aliases(s: &Session, target: &str, q: &str, limit: usize) -> Vec<Value> {
+    let Some((doc, link)) = linked_doc(s, target) else { return Vec::new() };
+    let base = target.trim();
+    let head = if base.is_empty() { link } else { base.to_string() };
+    aliases(&doc)
+        .into_iter()
+        .filter(|a| crate::fuzzy::score(q, a).is_some())
+        .take(limit)
+        .map(|a| json!({"name": a, "folder": "alias", "link": format!("{head}|{a}")}))
+        .collect()
 }
 
 /// Accept a suggestion: the query becomes `target]]` (a `]]` already after the caret is

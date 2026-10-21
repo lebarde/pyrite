@@ -67,6 +67,9 @@ pub struct Options {
     pub new_note_location: NewNoteLocation,
     /// The folder for new notes when the location is [`NewNoteLocation::Folder`] (vault path).
     pub new_note_folder: String,
+    /// Where new attachments go: a vault folder (`""`: the root), or `./…` under the open
+    /// note's folder.
+    pub attachment_folder: String,
     /// The folder of templates (vault path; `""`: none chosen).
     pub templates_folder: String,
     /// `{{date}}` in a template (Moment-style tokens: `YYYY-MM-DD`).
@@ -93,6 +96,7 @@ impl Default for Options {
             update_links: true,
             new_note_location: NewNoteLocation::Root,
             new_note_folder: String::new(),
+            attachment_folder: String::new(),
             templates_folder: String::new(),
             date_format: "YYYY-MM-DD".into(),
             time_format: "HH:mm".into(),
@@ -138,6 +142,7 @@ impl Options {
         let d = Options::default();
         for (field, default) in [
             (&mut self.new_note_folder, d.new_note_folder),
+            (&mut self.attachment_folder, d.attachment_folder),
             (&mut self.templates_folder, d.templates_folder),
             (&mut self.date_format, d.date_format),
             (&mut self.time_format, d.time_format),

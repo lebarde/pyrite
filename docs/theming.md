@@ -23,7 +23,8 @@ app (:root, .theme-light | .theme-dark)
   toolbar > button (:hover :active :disabled)
   formatbar > button (:hover :active :disabled)                   Markdown buttons under the note
   tabbar > tab (.is-active :hover) > button, tabbar > button       the tabs, a tab's ×, New Tab
-  sidebar (.explorer | .backlinks) > h2, item (.folder .note .action .is-active :hover) > span.hint
+  sidebar (.explorer | .backlinks) > h2, button (.is-active :hover),
+                                    item (.folder .note .action .is-active :hover) > span.hint
   statusbar
   graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
                                                                   the graph view
@@ -220,6 +221,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | `sidebar > button` (the panels' views) |
 | 2026-10-21 | minor | `--focus-dim` |
 | 2026-10-21 | minor | `menu > item` (`.title`, `.danger`), `--text-error` |
 | 2026-10-21 | minor | `graph`, `node`, `link`; variables `--graph-node`, `--graph-line`, `--graph-1` to `--graph-6` |

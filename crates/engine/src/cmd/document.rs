@@ -9,6 +9,11 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("document.getText", "Get Text", "Agents", get_text).pure(),
         CommandSpec::new("document.inspect", "Inspect Document", "Agents", inspect).pure(),
+        CommandSpec::new("document.outline", "Outline", "View › Outline", outline)
+            .params(
+                r#"{} (the note's headings in order: level, text, block; `current`: the heading the caret is under)"#,
+            )
+            .pure(),
         CommandSpec::new("document.setText", "Set Text", "Agents", set_text)
             .params(r#"{"text": string}"#)
             .example(r#"{"text": "One\nTwo"}"#),
@@ -50,4 +55,25 @@ fn set_title(s: &mut Session, v: &Value) -> CmdResult {
     }
     s.doc.title = t.to_string();
     Ok(json!({"title": t}))
+}
+
+/// A heading's text without its `#`s, closing `#`s and spaces.
+pub fn heading_text(block: &pyrite_model::Block) -> String {
+    let c = block.content().trim();
+    let c = c.trim_end_matches('#').trim_end();
+    c.to_string()
+}
+
+/// The headings of a document: (level, text, block).
+pub fn headings(doc: &pyrite_model::Document) -> Vec<(u8, String, usize)> {
+    doc.blocks.iter().enumerate().filter_map(|(i, b)| b.kind.heading_level().map(|l| (l, heading_text(b), i))).collect()
+}
+
+fn outline(s: &mut Session, _: &Value) -> CmdResult {
+    let hs = headings(&s.doc);
+    let caret = s.sel.focus.block;
+    let current = hs.iter().rposition(|(_, _, b)| *b <= caret);
+    let items: Vec<Value> =
+        hs.iter().map(|(level, text, block)| json!({"level": level, "text": text, "block": block})).collect();
+    Ok(json!({"headings": items, "current": current}))
 }

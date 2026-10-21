@@ -173,6 +173,31 @@ pub fn read_head(access: &FileAccess, p: &Path, max: usize) -> Result<String, Cm
     })
 }
 
+/// Read a whole file of at most `max` bytes (images, attachments).
+pub fn read_bytes(access: &FileAccess, p: &Path, max: usize) -> Result<Vec<u8>, CmdError> {
+    let path = access.check_read(p)?;
+    let len = fs::metadata(&path).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?.len();
+    if len > max as u64 {
+        return Err(CmdError::Failed(format!("{}: larger than {max} bytes", p.display())));
+    }
+    fs::read(&path).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))
+}
+
+/// Copy a file to `to` (which must not exist yet): a temporary sibling, then a rename.
+pub fn copy_file(access: &FileAccess, from: &Path, to: &Path) -> Result<PathBuf, CmdError> {
+    let src = access.check_read(from)?;
+    let dest = access.check_write(to)?;
+    if dest.exists() {
+        return Err(CmdError::Failed(format!("{} already exists", to.display())));
+    }
+    if !src.is_file() {
+        return Err(CmdError::Params(format!("{} is not a file", from.display())));
+    }
+    let bytes = fs::read(&src).map_err(|e| CmdError::Failed(format!("{}: {e}", from.display())))?;
+    atomic_write(&dest, &bytes).map_err(|e| CmdError::Failed(format!("{}: {e}", to.display())))?;
+    Ok(dest)
+}
+
 /// When a file was made, in seconds since 1970 (UTC): its creation time where the file system
 /// keeps one, else its last change, whichever is earlier.
 pub fn file_birth(access: &FileAccess, p: &Path) -> Option<i64> {

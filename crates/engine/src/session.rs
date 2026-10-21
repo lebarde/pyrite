@@ -37,12 +37,36 @@ impl Selection {
     }
 }
 
+/// What the left side panel shows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum LeftView {
+    #[default]
+    Files,
+    Search,
+    Tags,
+}
+
+/// What the right side panel shows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum RightView {
+    #[default]
+    Backlinks,
+    Outline,
+    Properties,
+}
+
 /// The window's layout, as commands see it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Workspace {
     pub left_sidebar: bool,
     pub right_sidebar: bool,
+    /// The left panel's view (`workspace.showFiles`, `showSearch`, `showTags`).
+    pub left_view: LeftView,
+    /// The right panel's view (`workspace.showBacklinks`, `showOutline`, `showProperties`).
+    pub right_view: RightView,
     /// Full screen (`workspace.toggleFullscreen`, F11): the window fills the screen; in Focus
     /// Mode only the note shows.
     pub fullscreen: bool,
@@ -50,7 +74,13 @@ pub struct Workspace {
 
 impl Default for Workspace {
     fn default() -> Self {
-        Workspace { left_sidebar: true, right_sidebar: true, fullscreen: false }
+        Workspace {
+            left_sidebar: true,
+            right_sidebar: true,
+            left_view: LeftView::Files,
+            right_view: RightView::Backlinks,
+            fullscreen: false,
+        }
     }
 }
 
@@ -99,6 +129,9 @@ pub struct Session {
     pub graph_view: Option<crate::cmd::graph::GraphView>,
     /// The graph filters used last: a graph opened in another tab starts with them.
     pub graph_filters: crate::graph_view::GraphQuery,
+    /// What the search pane looks for (`workspace.showSearch {"query"}`; the pane runs
+    /// `search.global` with it).
+    pub search_query: String,
     /// The vault's options: files and links, templates (`files.*`, `templates.*`).
     pub options: crate::options::Options,
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
@@ -156,6 +189,7 @@ impl Session {
             workspace: Workspace::default(),
             graph_view: None,
             graph_filters: crate::graph_view::GraphQuery::default(),
+            search_query: String::new(),
             tabs: crate::tabs::Tabs::default(),
             keep_tabs: false,
             saved_tabs: None,

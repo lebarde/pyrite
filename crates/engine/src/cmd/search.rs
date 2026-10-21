@@ -28,7 +28,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"find": string, "replace": string, "all"?: bool, "caseSensitive"?: bool}"#)
             .example(r#"{"find": "Pyrite", "replace": "Pyrite App", "all": false}"#),
         CommandSpec::new("search.tags", "Search Tags", "Search › Tags", search_tags)
-            .params(r#"{"tag"?: string}"#)
+            .params(r#"{"tag"?: string} (with a tag: its notes; without: every tag, and `counts`: each tag and nested-tag parent with its number of notes)"#)
             .example(r#"{"tag": "project"}"#)
             .pure(),
         CommandSpec::new("nav.quickSwitcher", "Open Quick Switcher", "Search › Quick Switcher", quick_switcher)
@@ -37,99 +37,142 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"query": "Note"}"#)
             .pure(),
         CommandSpec::new("search.global", "Search in Vault", "Search › Vault", search_global)
-            .key("Mod+Shift+F")
-            .params(r#"{"query": string, "caseSensitive"?: bool}"#)
+            .params(r#"{"query": string (words that must all appear, "exact phrases", -excluded, path:…, file:…, tag:…), "caseSensitive"?: bool, "limit"?: n (notes, default 200)} (each note with its matching lines: block, text, highlighted byte ranges)"#)
             .example(r#"{"query": "Pyrite"}"#)
             .pure(),
     ]
 }
 
-fn search_global(s: &mut Session, v: &Value) -> CmdResult {
-    let query = p::req_str(v, "query")?;
-    if query.is_empty() {
-        return Err(CmdError::Params("`query` cannot be empty".into()));
-    }
-    let case_sensitive = p::bool(v, "caseSensitive").unwrap_or(false);
-    let query_cmp = if case_sensitive { query.to_string() } else { query.to_lowercase() };
+/// Most matching lines listed per note.
+const MAX_LINES_PER_NOTE: usize = 50;
+/// Longest line text answered (a longer line is cut around its first hit).
+const MAX_SNIPPET: usize = 240;
 
+/// Every note of the vault (by its files), or the indexed ones without a vault.
+fn vault_notes(s: &Session) -> Vec<VaultPath> {
     let mut notes = Vec::new();
     if let Some(root) = &s.vault_root
         && let Ok(tree) = io::scan_vault(&s.access, root)
     {
         collect_notes(&tree, &mut notes);
     }
+    notes.retain(VaultPath::is_markdown);
     if notes.is_empty() {
-        for n in s.graph.outgoing.keys() {
-            notes.push(n.clone());
+        let mut known: std::collections::BTreeSet<VaultPath> = s.graph.notes().cloned().collect();
+        known.extend(s.graph.outgoing.keys().cloned());
+        notes.extend(known);
+    }
+    notes
+}
+
+/// A line's text for a result: at most [`MAX_SNIPPET`] bytes around its first hit, and its hits
+/// shifted to match.
+fn snippet(line: &str, hits: &[(usize, usize)]) -> (String, Vec<(usize, usize)>) {
+    if line.len() <= MAX_SNIPPET {
+        return (line.to_string(), hits.to_vec());
+    }
+    let first = hits.first().map_or(0, |h| h.0);
+    let mut from = first.saturating_sub(MAX_SNIPPET / 3);
+    while from > 0 && !line.is_char_boundary(from) {
+        from -= 1;
+    }
+    let mut to = from.saturating_add(MAX_SNIPPET).min(line.len());
+    while to < line.len() && !line.is_char_boundary(to) {
+        to += 1;
+    }
+    let text = line.get(from..to).unwrap_or("").to_string();
+    let shifted: Vec<(usize, usize)> =
+        hits.iter().filter(|(a, b)| *a >= from && *b <= to).map(|(a, b)| (a - from, b - from)).collect();
+    let prefix = if from > 0 { "…" } else { "" };
+    let suffix = if to < line.len() { "…" } else { "" };
+    let shift = prefix.len();
+    (
+        format!("{prefix}{text}{suffix}"),
+        shifted.into_iter().map(|(a, b): (usize, usize)| (a + shift, b + shift)).collect(),
+    )
+}
+
+/// The search pane's search: every note matching the query (see [`crate::query`]), with its
+/// matching lines (block index, text, highlighted ranges). The open note is searched as it is
+/// in the editor, unsaved changes included.
+fn search_global(s: &mut Session, v: &Value) -> CmdResult {
+    let raw = p::req_str(v, "query")?;
+    let q = crate::query::Query::parse(raw, p::bool(v, "caseSensitive").unwrap_or(false));
+    if q.is_empty() {
+        return Err(CmdError::Params("`query` has nothing to look for".into()));
+    }
+    let limit = p::usize(v, "limit").unwrap_or(200).clamp(1, MAX_SEARCH_RESULTS);
+    let mut tags_of: std::collections::HashMap<&VaultPath, Vec<String>> = std::collections::HashMap::new();
+    for (tag, notes) in &s.graph.tags {
+        for n in notes {
+            tags_of.entry(n).or_default().push(tag.clone());
         }
     }
-
-    let mut results = Vec::new();
-
-    // Check active document if not already in notes
-    let active_matches = {
-        let content = s.doc.plain_text();
-        let mut m = Vec::new();
-        for (line_idx, line) in content.lines().enumerate() {
-            let matches_line =
-                if case_sensitive { line.contains(query) } else { line.to_lowercase().contains(&query_cmp) };
-            if matches_line {
-                m.push(json!({
-                    "line": line_idx + 1,
-                    "text": line.trim(),
-                }));
+    let active = s.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    let mut notes = vault_notes(s);
+    if notes.is_empty() && s.vault_root.is_none() {
+        // No vault: the open document alone.
+        notes.push(
+            VaultPath::new(&format!("{}.md", if s.doc.title.is_empty() { "Untitled" } else { &s.doc.title }))
+                .unwrap_or_default(),
+        );
+    }
+    let mut results: Vec<(i64, Value)> = Vec::new();
+    let mut truncated = false;
+    let empty = Vec::new();
+    for note in &notes {
+        let is_active = active.as_ref() == Some(note) || s.vault_root.is_none();
+        let loaded;
+        let doc = if is_active {
+            &s.doc
+        } else {
+            let Some(root) = &s.vault_root else { continue };
+            match io::open_path(&s.access, &root.join(note.as_str())) {
+                Ok((d, _)) => {
+                    loaded = d;
+                    &loaded
+                }
+                Err(_) => continue,
             }
-        }
-        m
-    };
-    if !active_matches.is_empty() {
-        let active_path = s.path.clone().unwrap_or_else(|| std::path::PathBuf::from(format!("{}.md", s.doc.title)));
-        results.push(json!({
-            "path": active_path,
-            "matches": active_matches,
-        }));
-    }
-
-    for note_path in &notes {
-        if results.len() >= MAX_SEARCH_RESULTS {
-            break;
-        }
-        if s.path.as_ref().is_some_and(|p| p.ends_with(note_path.as_str())) {
+        };
+        let text = doc.plain_text();
+        let tags = tags_of.get(note).unwrap_or(&empty);
+        let name = note.note_name();
+        let cand = crate::query::Candidate { path: note.as_str(), name, text: &text, tags };
+        if !q.matches(&cand) {
             continue;
         }
-        let p = match &s.vault_root {
-            Some(root) => root.join(note_path.as_str()),
-            None => std::path::PathBuf::from(note_path.as_str()),
-        };
-        let (content, resolved_path) = match io::open_path(&s.access, &p) {
-            Ok((doc, rp)) => (doc.plain_text(), rp),
-            Err(_) => continue,
-        };
-
-        let mut matches = Vec::new();
-        for (line_idx, line) in content.lines().enumerate() {
-            let matches_line =
-                if case_sensitive { line.contains(query) } else { line.to_lowercase().contains(&query_cmp) };
-            if matches_line {
-                matches.push(json!({
-                    "line": line_idx + 1,
-                    "text": line.trim(),
-                }));
+        if results.len() >= limit {
+            truncated = true;
+            break;
+        }
+        let mut lines = Vec::new();
+        if q.has_content_terms() {
+            for (i, b) in doc.blocks.iter().enumerate() {
+                let hits = q.hits(&b.text);
+                if hits.is_empty() {
+                    continue;
+                }
+                if lines.len() >= MAX_LINES_PER_NOTE {
+                    break;
+                }
+                let (text, ranges) = snippet(&b.text, &hits);
+                lines.push(json!({"block": i, "text": text, "ranges": ranges}));
             }
         }
-
-        if !matches.is_empty() {
-            results.push(json!({
-                "path": resolved_path,
-                "matches": matches,
-            }));
-        }
+        // Notes whose name holds a searched word come first, then those with more hits.
+        let named = q.terms.iter().any(|t| !t.negated && name.to_lowercase().contains(&t.text));
+        let rank = i64::from(named) * 1_000_000 + i64::try_from(lines.len()).unwrap_or(0);
+        results.push((rank, json!({"path": note.as_str(), "name": name, "active": is_active, "matches": lines})));
     }
-
+    results.sort_by_key(|a| std::cmp::Reverse(a.0));
+    let matches: usize = results.iter().map(|(_, r)| r["matches"].as_array().map_or(0, Vec::len)).sum();
     Ok(json!({
-        "query": query,
+        "query": raw,
         "count": results.len(),
-        "results": results,
+        "lines": matches,
+        "truncated": truncated,
+        "results": results.into_iter().map(|(_, r)| r).collect::<Vec<_>>(),
     }))
 }
 
@@ -250,40 +293,40 @@ fn search_tags(s: &mut Session, v: &Value) -> CmdResult {
             Ok(json!({"tag": t, "count": paths.len(), "notes": paths}))
         }
         _ => {
+            // Every tag with its number of notes; nested tags (`a/b`) count toward their parents.
+            let mut counts: std::collections::BTreeMap<String, std::collections::BTreeSet<&VaultPath>> =
+                std::collections::BTreeMap::new();
+            for (tag, notes) in &s.graph.tags {
+                let mut prefix = String::new();
+                for part in tag.split('/') {
+                    if !prefix.is_empty() {
+                        prefix.push('/');
+                    }
+                    prefix.push_str(part);
+                    counts.entry(prefix.clone()).or_default().extend(notes.iter());
+                }
+            }
+            let list: Vec<Value> =
+                counts.iter().map(|(t, n)| json!({"tag": t, "count": n.len(), "nested": t.contains('/')})).collect();
             let tags: Vec<String> = s.graph.tags.keys().cloned().collect();
-            Ok(json!({"tags": tags}))
+            Ok(json!({"tags": tags, "counts": list}))
         }
     }
 }
 
+/// The notes for the Quick Switcher, best fuzzy match first (the name counts more than the path).
 fn quick_switcher(s: &mut Session, v: &Value) -> CmdResult {
-    let query = p::str(v, "query").unwrap_or("").trim().to_lowercase();
-    let mut notes = Vec::new();
-
-    if let Some(root) = &s.vault_root
-        && let Ok(tree) = io::scan_vault(&s.access, root)
-    {
-        collect_notes(&tree, &mut notes);
-    }
-
-    if notes.is_empty() {
-        for n in s.graph.outgoing.keys() {
-            notes.push(n.clone());
-        }
-    }
-
-    let filtered: Vec<String> = notes
+    let query = p::str(v, "query").unwrap_or("").trim().to_string();
+    let notes = vault_notes(s);
+    let mut found: Vec<(i32, &VaultPath)> = notes
         .iter()
-        .filter(|p| {
-            if query.is_empty() {
-                true
-            } else {
-                p.as_str().to_lowercase().contains(&query) || p.note_name().to_lowercase().contains(&query)
-            }
+        .filter_map(|n| {
+            let full = n.as_str().strip_suffix(".md").unwrap_or(n.as_str());
+            crate::fuzzy::score_named(&query, n.note_name(), full).map(|sc| (sc, n))
         })
-        .map(|p| p.as_str().to_string())
         .collect();
-
+    found.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.as_str().cmp(b.1.as_str())));
+    let filtered: Vec<String> = found.iter().map(|(_, p)| p.as_str().to_string()).collect();
     Ok(json!({
         "query": query,
         "count": filtered.len(),

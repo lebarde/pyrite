@@ -21,6 +21,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"folder": string (in the vault; "" for its root)} (the location becomes "folder")"#)
             .example(r#"{"folder": "Inbox"}"#)
             .pure(),
+        CommandSpec::new("files.setAttachmentFolder", "Default Location for New Attachments", "Settings › Files and links", set_attachment_folder)
+            .params(r#"{"folder": string (a vault folder, "" for its root, "./" or "./sub" under the open note's folder)}"#)
+            .example(r#"{"folder": "attachments"}"#)
+            .pure(),
         CommandSpec::new("templates.setFolder", "Template Folder Location", "Settings › Templates", set_templates_folder)
             .params(r#"{"folder": string (in the vault; "" for none)}"#)
             .example(r#"{"folder": "Templates"}"#)
@@ -88,6 +92,18 @@ fn set_new_note_folder(s: &mut Session, v: &Value) -> CmdResult {
     s.options.new_note_folder = folder(v)?;
     s.options.new_note_location = NewNoteLocation::Folder;
     done(s, json!({"location": "folder", "folder": s.options.new_note_folder}))
+}
+
+fn set_attachment_folder(s: &mut Session, v: &Value) -> CmdResult {
+    let raw = p::req_str(v, "folder")?.trim();
+    let folder = if raw == "." || raw.starts_with("./") {
+        let rest = raw.get(1..).unwrap_or("").trim_matches('/');
+        if rest.is_empty() { "./".to_string() } else { format!("./{}", VaultPath::new(rest)?.as_str()) }
+    } else {
+        folder(v)?
+    };
+    s.options.attachment_folder = folder;
+    done(s, json!({"folder": s.options.attachment_folder}))
 }
 
 fn set_templates_folder(s: &mut Session, v: &Value) -> CmdResult {

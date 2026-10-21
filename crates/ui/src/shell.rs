@@ -29,8 +29,12 @@ pub enum Ask {
     Move(String),
     /// Delete (after the app asks to confirm).
     Delete(String),
-    /// Run a command (copy a path).
+    /// Run a command (copy a path, change a property, switch a panel's view).
     Run(&'static str, serde_json::Value),
+    /// Open a note and select what the search found on this line (the search query's words).
+    Find(String, usize),
+    /// Put the caret at the start of this line of the open note (the outline).
+    Caret(usize),
 }
 
 impl Ask {
@@ -65,7 +69,7 @@ pub const BACKLINKS: Node<'static> = Node::with("sidebar", &["backlinks"]);
 
 /// One row of a panel: background by state, an indent, a label, an optional faint hint, and
 /// for a folder a chevron drawn in code (`Some(open)`).
-pub(crate) fn row(
+pub fn row(
     ui: &mut egui::Ui,
     look: &mut Look,
     panel: Node<'static>,

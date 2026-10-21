@@ -1138,9 +1138,22 @@ fn typing_a_link_suggests_notes_and_completes_it() {
     s.run("caret.left", &json!({})).unwrap();
     s.run("link.completeWikilink", &json!({"target": "Notes"})).unwrap();
     assert_eq!(s.doc.plain_text(), "see [[work/Plan]] [[Notes]]");
-    // After `#` or `|`, no notes are suggested.
-    s.run("text.insert", &json!({"text": " [[Plan#"})).unwrap();
-    assert_eq!(s.run("link.suggest", &json!({})).unwrap()["typing"], json!(false));
+    // After `#`: the note's headings; after `|`: its aliases.
+    std::fs::write(dir.join("Plan.md"), "---\naliases: [The plan, Roadmap]\n---\n# Goals\ntext\n## Next steps ##\n")
+        .unwrap();
+    s.run("text.insert", &json!({"text": " [[Plan#next"})).unwrap();
+    let r = s.run("link.suggest", &json!({})).unwrap();
+    assert_eq!((r["mode"].clone(), r["notes"][0]["link"].clone()), (json!("heading"), json!("Plan#Next steps")));
+    assert_eq!(r["notes"].as_array().unwrap().len(), 1);
+    s.run("link.completeWikilink", &json!({"target": "Plan#Next steps"})).unwrap();
+    assert!(s.doc.plain_text().ends_with("[[Plan#Next steps]]"));
+    s.run("text.insert", &json!({"text": " [[Plan|road"})).unwrap();
+    let r = s.run("link.suggest", &json!({})).unwrap();
+    assert_eq!(r["notes"], json!([{"name": "Roadmap", "folder": "alias", "link": "Plan|Roadmap"}]));
+    // `[[#`: the open note's own headings.
+    s.run("text.insert", &json!({"text": "]] [[#"})).unwrap();
+    assert_eq!(s.run("link.suggest", &json!({})).unwrap()["notes"], json!([]));
+    s.run("text.insert", &json!({"text": "]]"})).unwrap();
     assert!(matches!(s.run("link.completeWikilink", &json!({"target": "x"})), Err(crate::CmdError::Disabled(_))));
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -1393,4 +1406,93 @@ fn a_vault_without_dates_grows_from_its_hub() {
     // Hostile input: no dates, empty graph, a short `born` list.
     let _ = timeline(&d, &[]);
     let _ = timeline(&crate::graph_view::GraphData::default(), &[]);
+}
+
+/// Attachments: a file added goes to the attachments folder (Settings › Files and links) under
+/// a free name and is embedded at the caret; embeds resolve by path, from the note's folder, or
+/// by name anywhere in the vault.
+#[test]
+fn attachments_are_added_and_embeds_resolve() {
+    let (dir, mut s) = temp_vault("attach");
+    let outside = std::env::temp_dir().join(format!("pyrite-attach-src-{}", std::process::id()));
+    std::fs::create_dir_all(&outside).unwrap();
+    std::fs::write(outside.join("Photo one.png"), b"\x89PNG fake").unwrap();
+    std::fs::write(dir.join("notes/A.md"), "x").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "notes/A.md"})).unwrap();
+    s.run("files.setAttachmentFolder", &json!({"folder": "assets"})).unwrap();
+    let src = outside.join("Photo one.png");
+    let r = s.run("file.addAttachment", &json!({"source": src})).unwrap();
+    assert_eq!(r["embed"], json!("![[Photo one.png]]"));
+    assert!(dir.join("assets/Photo one.png").exists());
+    assert_eq!(s.doc.plain_text(), "![[Photo one.png]]x");
+    // Again: a free name.
+    let r = s.run("file.addAttachment", &json!({"source": src, "insert": false})).unwrap();
+    assert_eq!(r["path"], json!("assets/Photo one 1.png"));
+    // Under the note's folder.
+    s.run("files.setAttachmentFolder", &json!({"folder": "./img"})).unwrap();
+    s.run("file.addAttachment", &json!({"source": src, "insert": false})).unwrap();
+    assert!(dir.join("notes/img/Photo one.png").exists());
+    let r = s.run("link.resolveEmbed", &json!({"target": "Photo one.png|300"})).unwrap();
+    assert_eq!(r, json!({"kind": "image", "path": "assets/Photo one.png", "width": 300.0}));
+    let r = s.run("link.resolveEmbed", &json!({"target": "img/Photo%20one.png"})).unwrap();
+    assert_eq!(r["path"], json!("notes/img/Photo one.png"), "from the note's folder");
+    assert_eq!(
+        s.run("link.resolveEmbed", &json!({"target": "A#Intro"})).unwrap(),
+        json!({"kind": "note", "path": "notes/A.md", "heading": "Intro"})
+    );
+    assert_eq!(
+        s.run("link.resolveEmbed", &json!({"target": "../../etc/passwd.png"})).unwrap()["kind"],
+        json!("missing")
+    );
+    assert!(s.run("files.setAttachmentFolder", &json!({"folder": "../out"})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&outside);
+}
+
+/// The outline lists the headings; search finds notes by words, phrases, exclusions, path and
+/// tags, with highlighted lines; the switcher ranks fuzzy matches; the tags pane counts nested tags.
+#[test]
+fn outline_search_switcher_and_tags() {
+    let (dir, mut s) = temp_vault("searchpane");
+    std::fs::write(
+        dir.join("notes/Weekly plan.md"),
+        "# Plan\nShip the search pane #work/pyrite\n## Later ##\nfix the draft",
+    )
+    .unwrap();
+    std::fs::write(dir.join("Groceries.md"), "plan: buy bread #home").unwrap();
+    std::fs::write(dir.join("Draft.md"), "a plan with a draft #work").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "notes/Weekly plan.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let o = s.run("document.outline", &json!({})).unwrap();
+    assert_eq!(
+        o["headings"],
+        json!([{"level": 1, "text": "Plan", "block": 0}, {"level": 2, "text": "Later", "block": 2}])
+    );
+    assert_eq!(o["current"], json!(1));
+    let r = s.run("search.global", &json!({"query": "plan -draft"})).unwrap();
+    assert_eq!(r["count"], json!(1));
+    assert_eq!(r["results"][0]["path"], json!("Groceries.md"));
+    assert_eq!(r["results"][0]["matches"][0]["ranges"], json!([[0, 4]]));
+    let r = s.run("search.global", &json!({"query": "tag:work"})).unwrap();
+    assert_eq!(r["count"], json!(2), "nested tags count");
+    let r = s.run("search.global", &json!({"query": "\"search pane\" path:notes"})).unwrap();
+    assert_eq!((r["count"].clone(), r["results"][0]["active"].clone()), (json!(1), json!(true)));
+    // Unsaved text of the open note is searched.
+    s.run("text.insert", &json!({"text": " zebra"})).unwrap();
+    assert_eq!(s.run("search.global", &json!({"query": "zebra"})).unwrap()["count"], json!(1));
+    assert!(s.run("search.global", &json!({"query": "-only"})).is_err());
+    let q = s.run("nav.quickSwitcher", &json!({"query": "wp"})).unwrap();
+    assert_eq!(q["notes"][0], json!("notes/Weekly plan.md"));
+    let t = s.run("search.tags", &json!({})).unwrap();
+    assert!(t["counts"].as_array().unwrap().contains(&json!({"tag": "work", "count": 2, "nested": false})));
+    // Panels: the views and the search query.
+    s.run("select.text", &json!({"text": "zebra"})).unwrap();
+    let r = s.run("workspace.showSearch", &json!({})).unwrap();
+    assert_eq!(r["query"], json!("zebra"));
+    assert_eq!(s.workspace.left_view, crate::LeftView::Search);
+    s.run("workspace.showOutline", &json!({})).unwrap();
+    assert_eq!(s.workspace.right_view, crate::RightView::Outline);
+    let _ = std::fs::remove_dir_all(&dir);
 }

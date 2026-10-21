@@ -47,6 +47,16 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": true}"#)
             .pure(),
+        CommandSpec::new("workspace.showFiles", "Show File Explorer", "View › Sidebars", show_files).pure(),
+        CommandSpec::new("workspace.showSearch", "Search in All Files", "View › Sidebars", show_search)
+            .key("Mod+Shift+F")
+            .params(r#"{"query"?: string (what the search pane looks for; default: the selected text, else what it had)}"#)
+            .example(r#"{"query": "tag:#project"}"#)
+            .pure(),
+        CommandSpec::new("workspace.showTags", "Show Tags", "View › Sidebars", show_tags).pure(),
+        CommandSpec::new("workspace.showBacklinks", "Show Backlinks", "View › Sidebars", show_backlinks).pure(),
+        CommandSpec::new("workspace.showOutline", "Show Outline", "View › Sidebars", show_outline).pure(),
+        CommandSpec::new("workspace.showProperties", "Show File Properties", "View › Sidebars", show_properties).pure(),
         CommandSpec::new("workspace.newTab", "New Tab", "View › Tabs", new_tab).key("Mod+T").pure(),
         CommandSpec::new("workspace.closeTab", "Close Active Tab", "View › Tabs", close_tab)
             .key("Mod+W")
@@ -83,25 +93,31 @@ const DISCARD_INDEX: &str =
 const UNSAVED: &str =
     "the tab has a new note with unsaved changes and no file: save it first, or pass \"discard\": true";
 
+/// The commands for the palette, best fuzzy match of the label (or id) first.
 fn command_palette(s: &mut Session, v: &Value) -> CmdResult {
-    let q = p::str(v, "query").unwrap_or("").trim().to_lowercase();
-    let commands: Vec<Value> = s
+    let q = p::str(v, "query").unwrap_or("").trim().to_string();
+    let mut found: Vec<(i32, &crate::CommandSpec)> = s
         .registry()
         .all()
         .iter()
-        .filter(|spec| {
-            if q.is_empty() {
-                true
-            } else {
-                spec.label.to_lowercase().contains(&q) || spec.id.to_lowercase().contains(&q)
-            }
+        .filter_map(|spec| {
+            let by_label = crate::fuzzy::score(&q, spec.label).map(|m| m.score.saturating_add(10));
+            let by_id = crate::fuzzy::score(&q, spec.id).map(|m| m.score);
+            by_label.max(by_id).map(|sc| (sc, spec))
         })
-        .map(|spec| {
+        .collect();
+    if !q.is_empty() {
+        found.sort_by_key(|a| std::cmp::Reverse(a.0));
+    }
+    let commands: Vec<Value> = found
+        .into_iter()
+        .map(|(_, spec)| {
             json!({
                 "id": spec.id,
                 "label": spec.label,
                 "location": spec.location,
                 "shortcut": spec.shortcut,
+                "icon": spec.icon,
                 "enabled": (spec.enabled)(s).is_none(),
             })
         })
@@ -288,4 +304,50 @@ fn set_focus_allow_delete(s: &mut Session, v: &Value) -> CmdResult {
 fn set_focus_typewriter(s: &mut Session, v: &Value) -> CmdResult {
     s.options.focus_typewriter = p::bool(v, "value").unwrap_or(!s.options.focus_typewriter);
     option_set(s, json!({"typewriter": s.options.focus_typewriter}))
+}
+
+fn left(s: &mut Session, view: crate::LeftView) -> CmdResult {
+    s.workspace.left_view = view;
+    s.workspace.left_sidebar = true;
+    Ok(json!({"workspace": s.workspace}))
+}
+
+fn right(s: &mut Session, view: crate::RightView) -> CmdResult {
+    s.workspace.right_view = view;
+    s.workspace.right_sidebar = true;
+    Ok(json!({"workspace": s.workspace}))
+}
+
+fn show_files(s: &mut Session, _: &Value) -> CmdResult {
+    left(s, crate::LeftView::Files)
+}
+
+fn show_search(s: &mut Session, v: &Value) -> CmdResult {
+    let selected = s.selected_text();
+    if let Some(q) = p::str(v, "query") {
+        s.search_query = q.chars().take(1000).collect();
+    } else if !selected.is_empty() && !selected.contains('\n') {
+        s.search_query = selected.chars().take(1000).collect();
+    }
+    let mut r = left(s, crate::LeftView::Search)?;
+    if let Some(o) = r.as_object_mut() {
+        o.insert("query".into(), json!(s.search_query));
+    }
+    Ok(r)
+}
+
+fn show_tags(s: &mut Session, _: &Value) -> CmdResult {
+    left(s, crate::LeftView::Tags)
+}
+
+fn show_backlinks(s: &mut Session, _: &Value) -> CmdResult {
+    right(s, crate::RightView::Backlinks)
+}
+
+fn show_outline(s: &mut Session, _: &Value) -> CmdResult {
+    right(s, crate::RightView::Outline)
+}
+
+fn show_properties(s: &mut Session, _: &Value) -> CmdResult {
+    right(s, crate::RightView::Properties)
 }

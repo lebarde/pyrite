@@ -100,9 +100,22 @@ pub struct Line {
     hide_text: bool,
 }
 
+/// A document to paint: the active tab's, or another pane's.
+#[derive(Clone, Copy)]
+pub struct View<'a> {
+    pub doc: &'a Document,
+    pub sel: Selection,
+    /// The tab's id (its scroll position is kept by it).
+    pub tab: u64,
+    /// The active tab: it has the caret and takes the mouse.
+    pub active: bool,
+}
+
 /// What the mouse asks the app to do (each is a command).
 #[derive(Clone, Debug, PartialEq)]
 pub enum Action {
+    /// A click in another pane: make its tab active.
+    Focus,
     Select(Selection),
     ToggleTask(usize),
     /// Follow the link at a position; `true`: in a new tab (Mod+click on a rendered link).
@@ -541,9 +554,17 @@ impl Editor {
 
     /// Paint the document (only the visible lines); returns what the mouse asks for, if any.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Action> {
+        let view = View { doc: &s.doc, sel: s.sel, tab: s.tab_id(), active: true };
+        self.show_view(ui, look, s, view)
+    }
+
+    /// Paint a document: the active tab's (`view.active`: caret, editing) or another pane's
+    /// (no caret; a click asks to focus it).
+    pub fn show_view(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, view: View<'_>) -> Option<Action> {
         let editor_style = look.style(&[EDITOR]);
         let mode = s.appearance.mode;
-        let (sel_a, sel_b) = s.sel.ordered();
+        let (doc, sel, live) = (view.doc, view.sel, view.active);
+        let (sel_a, sel_b) = sel.ordered();
         let caret_width = editor_style.var_length("--caret-width").unwrap_or(2.0).clamp(1.0, 8.0);
         let mut asked = None;
         self.laid_out = 0;
@@ -555,7 +576,7 @@ impl Editor {
         }
 
         // Each tab keeps its own scroll position.
-        let scroll = egui::ScrollArea::vertical().id_salt(s.tab_id()).auto_shrink([false, false]).show(ui, |ui| {
+        let scroll = egui::ScrollArea::vertical().id_salt(view.tab).auto_shrink([false, false]).show(ui, |ui| {
             let full = ui.available_width();
             let width = editor_style.max_width.map_or(full, |m| m.min(full));
             let pad = editor_style.padding;
@@ -566,12 +587,12 @@ impl Editor {
             // lines can sit in the middle too.
             let room = if self.typewriter { self.viewport_h * 0.5 } else { 0.0 };
             let mut y = top + pad.top + room;
-            let hidden = folded_blocks(&s.doc);
-            let mut lines = Vec::with_capacity(s.doc.blocks.len());
+            let hidden = folded_blocks(doc);
+            let mut lines = Vec::with_capacity(doc.blocks.len());
             // Tables: a table is active (shown as source in Live Preview) when the selection
             // touches it; a rendered one gets its column grid.
-            let tables = table::tables(&s.doc);
-            let mut row_of: Vec<Option<(usize, table::Role)>> = vec![None; s.doc.blocks.len()];
+            let tables = table::tables(doc);
+            let mut row_of: Vec<Option<(usize, table::Role)>> = vec![None; doc.blocks.len()];
             let mut grids: Vec<(bool, Option<Columns>)> = Vec::with_capacity(tables.len());
             for (ti, t) in tables.iter().enumerate() {
                 for b in t.blocks.clone() {
@@ -579,12 +600,13 @@ impl Editor {
                         *slot = Some((ti, role));
                     }
                 }
-                let active = mode != Mode::Reading && t.blocks.start <= sel_b.block && sel_a.block < t.blocks.end;
+                let active =
+                    live && mode != Mode::Reading && t.blocks.start <= sel_b.block && sel_a.block < t.blocks.end;
                 let rendered = mode != Mode::Source && !active;
-                grids.push((active, rendered.then(|| self.columns(ui, look, &s.doc, t, mode))));
+                grids.push((active, rendered.then(|| self.columns(ui, look, doc, t, mode))));
             }
 
-            for (i, block) in s.doc.blocks.iter().enumerate() {
+            for (i, block) in doc.blocks.iter().enumerate() {
                 if hidden.get(i).copied().unwrap_or(false) {
                     continue;
                 }
@@ -598,7 +620,7 @@ impl Editor {
                         }
                         (Kind::Row(role), active, cols)
                     }
-                    None => (Kind::Line, mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block, None),
+                    None => (Kind::Line, live && mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block, None),
                 };
                 let l = self.layout(ui, look, block, kind, mode, active, wrap, cols);
                 let st = &l.style;
@@ -661,9 +683,9 @@ impl Editor {
                 let painter =
                     if self.dim && (line.block < sel_a.block || line.block > sel_b.block) { &faded } else { painter };
                 paint_box(painter, line.frame, ls);
-                let text = s.doc.block(line.block).map_or("", |b| b.text.as_str());
+                let text = doc.block(line.block).map_or("", |b| b.text.as_str());
                 // The selection, under the text.
-                if !s.sel.is_collapsed() && line.block >= sel_a.block && line.block <= sel_b.block {
+                if !sel.is_collapsed() && line.block >= sel_a.block && line.block <= sel_b.block {
                     let from = if line.block == sel_a.block { sel_a.off } else { 0 };
                     let to = if line.block == sel_b.block { sel_b.off } else { text.len() };
                     paint_selection(
@@ -689,10 +711,10 @@ impl Editor {
 
             // The caret (Reading view has none: it doesn't edit).
             let caret_line =
-                if mode == Mode::Reading { None } else { lines.iter().find(|l| l.block == s.sel.focus.block) };
+                if mode == Mode::Reading || !live { None } else { lines.iter().find(|l| l.block == sel.focus.block) };
             if let Some(line) = caret_line {
-                let text = s.doc.block(line.block).map_or("", |b| b.text.as_str());
-                let r = line.caret_rect(text, s.sel.focus.off);
+                let text = doc.block(line.block).map_or("", |b| b.text.as_str());
+                let r = line.caret_rect(text, sel.focus.off);
                 let ls = &line.layout.style;
                 painter.line_segment([r.left_top(), r.left_bottom()], Stroke::new(caret_width, tint(ls.caret(), ls)));
                 if self.reveal {
@@ -713,29 +735,37 @@ impl Editor {
             // What is under the pointer: a box, a link (on a rendered line, or with Mod), text.
             let mods = ui.input(|i| i.modifiers);
             if let Some(p) = resp.hover_pos() {
-                let target = target_at(&lines, &s.doc, p, mods.command);
+                let target = target_at(&lines, doc, p, mods.command);
                 ui.ctx().set_cursor_icon(match target {
                     Some(Target::Box(_) | Target::Link(..)) => egui::CursorIcon::PointingHand,
                     _ => egui::CursorIcon::Text,
                 });
             }
+            // Another pane: a click makes it the active one.
+            if !live {
+                if resp.clicked() || resp.drag_started() {
+                    asked = Some(Action::Focus);
+                }
+                self.lines = lines;
+                return;
+            }
             // Mouse: a click on a box toggles it, on a link follows it; otherwise press places
             // the caret (Shift extends) and drag extends.
             if let Some(p) = resp.interact_pointer_pos()
-                && let Some(at) = hit_lines(&lines, &s.doc, p)
+                && let Some(at) = hit_lines(&lines, doc, p)
             {
-                let target = if resp.clicked() { target_at(&lines, &s.doc, p, mods.command) } else { None };
+                let target = if resp.clicked() { target_at(&lines, doc, p, mods.command) } else { None };
                 asked = match target {
                     Some(Target::Box(block)) => Some(Action::ToggleTask(block)),
                     Some(Target::Link(pos, rendered)) => Some(Action::FollowLink(pos, rendered && mods.command)),
                     None if resp.drag_started() || (resp.clicked() && !resp.dragged()) => {
                         Some(Action::Select(if mods.shift {
-                            Selection { anchor: s.sel.anchor, focus: at }
+                            Selection { anchor: sel.anchor, focus: at }
                         } else {
                             Selection::caret(at)
                         }))
                     }
-                    None if resp.dragged() => Some(Action::Select(Selection { anchor: s.sel.anchor, focus: at })),
+                    None if resp.dragged() => Some(Action::Select(Selection { anchor: sel.anchor, focus: at })),
                     None => None,
                 };
             }

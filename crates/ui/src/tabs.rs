@@ -19,6 +19,8 @@ pub enum TabAsk {
     Close(usize),
     CloseOthers(usize),
     New,
+    /// Activate this tab, then run a command (split).
+    Then(usize, &'static str),
 }
 
 /// The narrowest a tab gets when many are open (the bar clips the rest).
@@ -123,6 +125,14 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<TabAsk> {
             if crate::menu::command(ui, look, s, "workspace.closeOtherTabs", Some("Close others")) {
                 ask = Some(TabAsk::CloseOthers(i));
                 ui.close();
+            }
+            ui.separator();
+            for (id, label) in [("workspace.splitVertical", "Split right"), ("workspace.splitHorizontal", "Split down")]
+            {
+                if crate::menu::command(ui, look, s, id, Some(label)) {
+                    ask = Some(TabAsk::Then(i, id));
+                    ui.close();
+                }
             }
         });
     }

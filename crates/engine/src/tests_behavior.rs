@@ -1516,3 +1516,41 @@ fn notes_are_exported_to_pdf() {
     assert!(!s.dirty);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Split panes: a new pane with a new tab beside (or under) the active one; the active tab is
+/// always one of the panes; opening a tab from the bar shows it in the focused pane; closing a
+/// pane's tab or Close Split goes back to one pane.
+#[test]
+fn panes_split_and_follow_the_active_tab() {
+    let (dir, mut s) = temp_vault("split");
+    for n in ["A", "B", "C"] {
+        std::fs::write(dir.join(format!("{n}.md")), n).unwrap();
+    }
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let a = s.tab_id();
+    s.run("workspace.splitVertical", &json!({})).unwrap();
+    let sp = s.workspace.split.unwrap();
+    assert_eq!((sp.first, sp.second, sp.focus, sp.vertical), (a, s.tab_id(), 1, true));
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    let b = s.tab_id();
+    // The other pane shows A, parked.
+    assert_eq!(s.parked_view(a).map(|v| v.0.plain_text()), Some("A".into()));
+    s.run("workspace.focusOtherPane", &json!({})).unwrap();
+    assert_eq!((s.tab_id(), s.workspace.split.unwrap().focus), (a, 0));
+    // A new tab opens in the focused pane.
+    s.run("file.open", &json!({"path": "C.md", "newTab": true})).unwrap();
+    let sp = s.workspace.split.unwrap();
+    assert_eq!((sp.first, sp.second), (s.tab_id(), b));
+    s.run("workspace.splitHorizontal", &json!({})).unwrap();
+    assert!(!s.workspace.split.unwrap().vertical);
+    s.run("workspace.unsplit", &json!({})).unwrap();
+    assert!(s.workspace.split.is_none() && s.run("workspace.focusOtherPane", &json!({})).is_err());
+    // Closing a pane's tab: another tab takes its place, else one pane again.
+    s.run("workspace.splitVertical", &json!({})).unwrap();
+    s.run("workspace.closeTab", &json!({})).unwrap();
+    let sp = s.workspace.split.unwrap();
+    assert!(sp.first != sp.second && [sp.first, sp.second].contains(&s.tab_id()));
+    s.run("workspace.closeOtherTabs", &json!({})).unwrap();
+    assert!(s.workspace.split.is_none(), "one tab left: one pane");
+    let _ = std::fs::remove_dir_all(&dir);
+}

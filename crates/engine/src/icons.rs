@@ -183,6 +183,7 @@ pub const ICONS: &[(&str, &str)] = &[
     // An arrow into a sheet: the notes that link here.
     ("backlinks", "M6 3h8l4 4v14H6z M14 3v4h4 M2 14h9 M8 11l3 3-3 3"),
     ("split", "M3 4h18v16H3z M12 4v16"),
+    ("split-h", "M3 4h18v16H3z M3 12h18"),
     // An arrow out of a sheet: a new note from the selection.
     ("file-export", "M6 3h8l4 4v4 M18 17v4H6V3 M14 3v4h4 M10 14h11 M18 11l3 3-3 3"),
     ("clock", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M12 7v5l3 3"),
@@ -254,6 +255,9 @@ pub fn for_command(id: &str) -> &'static str {
         "document.getText" => "file-text",
         "document.outline" | "workspace.showOutline" => "outline",
         "workspace.showFiles" => "folder-tree",
+        "workspace.splitVertical" | "workspace.focusOtherPane" => "split",
+        "workspace.splitHorizontal" => "split-h",
+        "workspace.unsplit" => "x",
         "workspace.showSearch" => "search",
         "workspace.showTags" => "hash",
         "workspace.showBacklinks" => "backlinks",

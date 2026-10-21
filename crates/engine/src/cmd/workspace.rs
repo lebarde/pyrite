@@ -57,6 +57,20 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.showBacklinks", "Show Backlinks", "View › Sidebars", show_backlinks).pure(),
         CommandSpec::new("workspace.showOutline", "Show Outline", "View › Sidebars", show_outline).pure(),
         CommandSpec::new("workspace.showProperties", "Show File Properties", "View › Sidebars", show_properties).pure(),
+        CommandSpec::new("workspace.splitVertical", "Split Vertically", "View › Panes", split_vertical)
+            .params(r#"{} (a new pane beside the active one, with a new tab; split already: side by side)"#)
+            .pure(),
+        CommandSpec::new("workspace.splitHorizontal", "Split Horizontally", "View › Panes", split_horizontal)
+            .params(r#"{} (a new pane under the active one, with a new tab; split already: one over the other)"#)
+            .pure(),
+        CommandSpec::new("workspace.focusOtherPane", "Focus Other Pane", "View › Panes", focus_other_pane)
+            .key("Mod+Alt+Right")
+            .when(split_open)
+            .pure(),
+        CommandSpec::new("workspace.unsplit", "Close Split", "View › Panes", unsplit)
+            .params(r#"{} (one pane again: the active tab shows; the other stays a tab)"#)
+            .when(split_open)
+            .pure(),
         CommandSpec::new("workspace.newTab", "New Tab", "View › Tabs", new_tab).key("Mod+T").pure(),
         CommandSpec::new("workspace.closeTab", "Close Active Tab", "View › Tabs", close_tab)
             .key("Mod+W")
@@ -350,4 +364,45 @@ fn show_outline(s: &mut Session, _: &Value) -> CmdResult {
 
 fn show_properties(s: &mut Session, _: &Value) -> CmdResult {
     right(s, crate::RightView::Properties)
+}
+
+fn split_open(s: &Session) -> Option<&'static str> {
+    if s.workspace.split.is_some() { None } else { Some("the window isn't split") }
+}
+
+/// Split the window: the active tab stays in the first pane, a new tab opens in the second.
+fn split(s: &mut Session, vertical: bool) -> CmdResult {
+    if let Some(sp) = s.workspace.split.as_mut() {
+        sp.vertical = vertical;
+        return Ok(json!({"split": s.workspace.split}));
+    }
+    if s.tab_count() >= crate::tabs::MAX_TABS {
+        return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
+    }
+    let first = s.tab_id();
+    leave(s)?;
+    s.push_tab();
+    s.workspace.split = Some(crate::Split { vertical, first, second: s.tab_id(), focus: 1 });
+    Ok(json!({"split": s.workspace.split, "tabs": s.tabs(), "active": s.active_tab()}))
+}
+
+fn split_vertical(s: &mut Session, _: &Value) -> CmdResult {
+    split(s, true)
+}
+
+fn split_horizontal(s: &mut Session, _: &Value) -> CmdResult {
+    split(s, false)
+}
+
+fn focus_other_pane(s: &mut Session, _: &Value) -> CmdResult {
+    let sp = s.workspace.split.ok_or_else(|| CmdError::Disabled("the window isn't split".into()))?;
+    let other = if sp.focus == 0 { sp.second } else { sp.first };
+    let i = s.tab_index(other).ok_or_else(|| CmdError::Failed("the other pane's tab is gone".into()))?;
+    switch(s, i)?;
+    Ok(json!({"split": s.workspace.split}))
+}
+
+fn unsplit(s: &mut Session, _: &Value) -> CmdResult {
+    s.workspace.split = None;
+    Ok(json!({"split": null}))
 }

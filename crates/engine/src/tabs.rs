@@ -323,6 +323,19 @@ impl Session {
         }
     }
 
+    /// What a tab other than the active one shows: its note, selection and graph (the second
+    /// pane of a split paints it).
+    pub fn parked_view(&self, id: u64) -> Option<(&Document, Selection, Option<&GraphView>, bool)> {
+        let p = self.tabs.others.iter().find(|p| p.id == id)?;
+        let blank = is_blank(&p.doc, p.path.as_ref(), p.dirty) && p.graph_view.is_none();
+        Some((&p.doc, p.sel, p.graph_view.as_ref(), blank))
+    }
+
+    /// A tab's place in [`Session::tabs`], by id.
+    pub fn tab_index(&self, id: u64) -> Option<usize> {
+        self.tabs().iter().position(|t| t.id == id)
+    }
+
     /// A parked tab's note was rewritten on disk (its links updated): it shows the new text.
     /// Parked notes with a file are never dirty, so nothing is lost.
     pub(crate) fn reload_parked(&mut self, path: &Path, doc: Document) {

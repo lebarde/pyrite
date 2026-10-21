@@ -87,6 +87,8 @@ pub struct App {
     pub session: Session,
     look: Look,
     editor: Editor,
+    /// The editor of the other pane, when the window is split.
+    editor2: Editor,
     palette: Option<Palette>,
     explorer: Explorer,
     backlinks: Backlinks,
@@ -134,6 +136,7 @@ impl App {
             session,
             look,
             editor: Editor::default(),
+            editor2: Editor::default(),
             palette: None,
             explorer: Explorer::default(),
             backlinks: Backlinks::default(),
@@ -691,12 +694,40 @@ impl App {
             if !focus {
                 tab_ask = tabs::bar(ui, &mut self.look, &self.session);
             }
-            if self.session.graph_view.is_some() {
-                graph_ask = self.graph.show(ui, &mut self.look, &self.session);
-            } else if self.shows_empty_tab() {
-                empty_ask = self.empty_tab(ui);
-            } else if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
-                self.act(&ctx, action);
+            match self.session.workspace.split.filter(|_| !focus) {
+                None => {
+                    let (g, e) = self.active_pane(ui, &ctx);
+                    (graph_ask, empty_ask) = (g, e);
+                }
+                Some(sp) => {
+                    // Two panes: the active tab in its pane, the other pane's tab painted
+                    // from its parked note (a click there makes it active).
+                    let r = ui.available_rect_before_wrap();
+                    let (a, b) = if sp.vertical {
+                        let mid = r.center().x;
+                        (r.with_max_x(mid - 1.0), r.with_min_x(mid + 1.0))
+                    } else {
+                        let mid = r.center().y;
+                        (r.with_max_y(mid - 1.0), r.with_min_y(mid + 1.0))
+                    };
+                    let line = self.look.style(&[tabs::TABBAR]);
+                    let edge = if sp.vertical {
+                        [egui::pos2(r.center().x, r.top()), egui::pos2(r.center().x, r.bottom())]
+                    } else {
+                        [egui::pos2(r.left(), r.center().y), egui::pos2(r.right(), r.center().y)]
+                    };
+                    ui.painter().line_segment(edge, Stroke::new(1.0, look::tint(line.border_color.bottom, &line)));
+                    let (mine, other_rect, other) = if sp.focus == 0 { (a, b, sp.second) } else { (b, a, sp.first) };
+                    ui.scope_builder(egui::UiBuilder::new().max_rect(mine), |ui| {
+                        let (g, e) = self.active_pane(ui, &ctx);
+                        (graph_ask, empty_ask) = (g, e);
+                    });
+                    ui.scope_builder(egui::UiBuilder::new().max_rect(other_rect), |ui| {
+                        if self.other_pane(ui, other) {
+                            self.run("workspace.focusOtherPane", json!({}));
+                        }
+                    });
+                }
             }
         });
         self.refresh_suggestions();
@@ -753,6 +784,41 @@ impl App {
         asked
     }
 
+    /// The active tab's content: its graph, its empty page, or its note in the editor.
+    fn active_pane(
+        &mut self,
+        ui: &mut egui::Ui,
+        ctx: &egui::Context,
+    ) -> (Option<graph::GraphAsk>, Option<&'static str>) {
+        if self.session.graph_view.is_some() {
+            return (self.graph.show(ui, &mut self.look, &self.session), None);
+        }
+        if self.shows_empty_tab() {
+            return (None, self.empty_tab(ui));
+        }
+        if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
+            self.act(ctx, action);
+        }
+        (None, None)
+    }
+
+    /// The other pane: tab `id`'s note, read only (a graph or an empty tab is named). Whether it
+    /// was clicked.
+    fn other_pane(&mut self, ui: &mut egui::Ui, id: u64) -> bool {
+        let Some((doc, sel, graph, blank)) = self.session.parked_view(id) else { return false };
+        if graph.is_some() || blank {
+            let r = ui.available_rect_before_wrap();
+            let resp = ui.allocate_rect(r, Sense::click());
+            let hint = self.look.style(&[editor::EDITOR, Node::with("span", &["hint"])]);
+            let text =
+                if graph.is_some() { "Graph view — click to show it here" } else { "New tab — click to use it" };
+            ui.painter().text(r.center(), Align2::CENTER_CENTER, text, self.look.font(&hint), color(hint.color));
+            return resp.clicked();
+        }
+        let view = editor::View { doc, sel, tab: id, active: false };
+        matches!(self.editor2.show_view(ui, &mut self.look, &self.session, view), Some(Action::Focus))
+    }
+
     /// Run what the graph view asked for.
     fn graph_ask(&mut self, ask: graph::GraphAsk) {
         match ask {
@@ -771,6 +837,10 @@ impl App {
             TabAsk::Close(i) => self.run("workspace.closeTab", json!({"index": i})),
             TabAsk::CloseOthers(i) => self.run("workspace.closeOtherTabs", json!({"index": i})),
             TabAsk::New => self.run("workspace.newTab", json!({})),
+            TabAsk::Then(i, id) => {
+                self.run("workspace.goToTab", json!({"index": i}));
+                self.run(id, json!({}));
+            }
         }
         self.editor.reset_goal();
     }
@@ -778,6 +848,7 @@ impl App {
     /// Run what the mouse asked for in the editor.
     fn act(&mut self, ctx: &egui::Context, action: Action) {
         match action {
+            Action::Focus => self.run("workspace.focusOtherPane", json!({})),
             Action::Select(sel) => self.run("select.set", json!({"anchor": sel.anchor, "focus": sel.focus})),
             Action::ToggleTask(block) => self.run("format.toggleTask", json!({"block": block})),
             Action::FollowLink(at, new_tab) => {
@@ -1719,6 +1790,27 @@ mod tests {
         h.run();
         assert!(e(&h, 2).0.is_empty());
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Split panes: both notes are painted; a click in the other pane makes its tab active.
+    #[test]
+    fn split_panes_show_two_notes() {
+        let (dir, mut s) = vault("split");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        s.run("workspace.splitVertical", &json!({})).unwrap();
+        s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        // A (other pane, left) and B (active, right) both have lines on screen.
+        let left = h.state().editor2.lines.first().map(|l| l.block);
+        assert_eq!(left, Some(0), "the other pane is painted");
+        assert!(!h.state().editor.lines.is_empty());
+        let x = 300.0;
+        click(&mut h, egui::pos2(x, 200.0));
+        h.run();
+        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("A.md")), "A's pane is active");
+        assert_eq!(h.state().session.workspace.split.map(|s| s.focus), Some(0));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

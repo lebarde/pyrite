@@ -29,3 +29,5 @@ Que penses-tu de cette idée ?
 
 Alt-Tab donne l'icône par défaut (je suis sous XFCE). Pyrite nécessite une icône digne de ce nom, à inventer. Pourrais-tu me proposer plusieurs alternatives
 très différentes pour Pyrite ?
+
+## Menu déroulant bouton droit sur texte sélectionné

@@ -46,7 +46,7 @@ pub use pyrite_formats as formats;
 pub use pyrite_model as model;
 pub use pyrite_render as render;
 pub use pyrite_style as style;
-pub use session::{LeftView, RightView, Selection, Session, UNDO_MAX, Workspace};
+pub use session::{LeftView, RightView, Selection, Session, Split, UNDO_MAX, Workspace};
 pub use tabs::TabInfo;
 
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]

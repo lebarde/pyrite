@@ -57,6 +57,17 @@ pub enum RightView {
     Properties,
 }
 
+/// Two panes side by side (`vertical`) or one over the other, each showing a tab: the active
+/// tab is always one of them (`focus`: 0 the first, 1 the second).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Split {
+    pub vertical: bool,
+    pub first: u64,
+    pub second: u64,
+    pub focus: u8,
+}
+
 /// The window's layout, as commands see it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -67,6 +78,8 @@ pub struct Workspace {
     pub left_view: LeftView,
     /// The right panel's view (`workspace.showBacklinks`, `showOutline`, `showProperties`).
     pub right_view: RightView,
+    /// Two panes (`workspace.splitVertical`, `workspace.splitHorizontal`), by tab id.
+    pub split: Option<Split>,
     /// Full screen (`workspace.toggleFullscreen`, F11): the window fills the screen; in Focus
     /// Mode only the note shows.
     pub fullscreen: bool,
@@ -79,6 +92,7 @@ impl Default for Workspace {
             right_sidebar: true,
             left_view: LeftView::Files,
             right_view: RightView::Backlinks,
+            split: None,
             fullscreen: false,
         }
     }
@@ -330,6 +344,9 @@ impl Session {
                     steps.push((id.to_string(), params.clone()));
                 }
                 self.clamp_selection();
+                if self.depth == 0 {
+                    self.follow_split();
+                }
                 if self.depth == 0 && self.keep_tabs {
                     crate::tabs::saved::persist(self);
                 }
@@ -353,6 +370,25 @@ impl Session {
             }
         }
         result
+    }
+
+    /// Keep the panes right after a command: the active tab takes the place of the focused
+    /// pane's (opening a tab from the tab bar shows it there); a pane whose tab closed goes.
+    pub(crate) fn follow_split(&mut self) {
+        let Some(mut sp) = self.workspace.split else { return };
+        let active = self.tab_id();
+        if active == sp.first {
+            sp.focus = 0;
+        } else if active == sp.second {
+            sp.focus = 1;
+        } else if sp.focus == 0 {
+            sp.first = active;
+        } else {
+            sp.second = active;
+        }
+        let ids: Vec<u64> = self.tabs().iter().map(|t| t.id).collect();
+        let ok = sp.first != sp.second && ids.contains(&sp.first) && ids.contains(&sp.second);
+        self.workspace.split = ok.then_some(sp);
     }
 
     /// Full screen in Focus Mode: only the note shows.

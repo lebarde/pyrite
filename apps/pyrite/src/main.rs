@@ -71,6 +71,9 @@ usage: pyrite [options] [NOTE]...
   --no-vault       open no vault (by default: the last vault opened)
   --sample         the sample document
   --control PORT   control channel on 127.0.0.1:PORT
+  --install-desktop
+                   Linux: add Pyrite to the applications menu with its icon (the icon
+                   Wayland desktops show, e.g. GNOME's Alt-Tab), then quit
   --verbose        print diagnostics on standard error: each command (time, result), the
                    window's state (or set PYRITE_VERBOSE=1)
   --version
@@ -131,6 +134,7 @@ fn main() -> ExitCode {
                 println!("pyrite {}", env!("CARGO_PKG_VERSION"));
                 return ExitCode::SUCCESS;
             }
+            "--install-desktop" => return install_desktop(),
             flag if flag.starts_with("--") => {
                 eprintln!("error: unknown option `{flag}`\n\n{USAGE}");
                 return ExitCode::from(2);
@@ -219,6 +223,31 @@ fn window_handler(tx: Sender<ControlRequest>, ctx: egui::Context) -> pyrite_agen
             .recv_timeout(Duration::from_secs(30))
             .unwrap_or_else(|_| json!({"ok": false, "error": "the window didn't answer"}))
     })
+}
+
+/// `--install-desktop`: the desktop entry and the icon in the user's data folder.
+fn install_desktop() -> ExitCode {
+    if cfg!(any(target_os = "windows", target_os = "macos")) {
+        eprintln!("error: --install-desktop is for Linux desktops (the window carries its icon here)");
+        return ExitCode::from(2);
+    }
+    let (Some(data), Ok(exe)) = (pyrite_engine::desktop::data_dir(), std::env::current_exe()) else {
+        eprintln!("error: no data folder (set HOME or XDG_DATA_HOME) or no program path");
+        return ExitCode::FAILURE;
+    };
+    match pyrite_engine::desktop::install(&data, &exe) {
+        Ok(files) => {
+            for f in files {
+                println!("wrote {}", f.display());
+            }
+            println!("Pyrite is in the applications menu; restart it to see its icon.");
+            ExitCode::SUCCESS
+        }
+        Err(e) => {
+            eprintln!("error: {e}");
+            ExitCode::FAILURE
+        }
+    }
 }
 
 /// The system's folder dialog (the XDG desktop portal on Linux, the native one on macOS and

@@ -21,6 +21,7 @@ pub mod canvas;
 pub mod catalog;
 pub mod clock;
 pub mod cmd;
+pub mod desktop;
 pub mod disk;
 pub mod fuzzy;
 pub mod graph;

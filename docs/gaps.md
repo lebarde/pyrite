@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (rename updates links closed; Files and links settings) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (`[[` suggestions and rename links closed; Files and links settings) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: alpha now, then beta). Each says what's missing, the
@@ -13,7 +13,6 @@ gap closes.
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
 | 1 | **Hand check of the alpha gate** | B | every row passes in automated tests and headless screenshots only | no person has used the desktop app on a real vault | ~2 | [roadmap.md](roadmap.md#alpha-gate-core-workflows) |
-| 2 | **`[[` suggestions while typing** | B | links are typed in full or inserted by command | linking is the core habit of the target's users | ~8 | [behavior-parity.md](behavior-parity.md) |
 | 3 | **Images and embeds in the editor** | B | embeds (`![[note]]`) and Markdown images render as styled links | notes with pictures, transclusion | ~12 | [ui-parity.md](ui-parity.md) |
 | 5 | **CSS theming and visual polish** | — | coherent CSS subset, vocabulary, variable tiers and accent/size/font settings done (T1–T4); no settings UI for them yet, two bundled font families, not yet compared side by side | first impression, comfort | ~10 | [theming.md](theming.md) |
 | 6 | **Search pane and fuzzy ranking** | — | `search.global`, `search.tags` are commands without a pane; palette and switcher match substrings | finding notes in large vaults | ~15 | [ui-parity.md](ui-parity.md) |
@@ -42,13 +41,14 @@ gap closes.
 | Quick Switcher and command palette | M3.1, G4.3 (palette fixes), G5.1 (switcher in the desktop app) |
 | Markdown source and rendering | G4.1 (lossless), G4.2 (render runs), G4.3 (rendered editor), G4.5 (tables) |
 | File explorer sidebar | G5.1 (tree), G5.2 (create, rename, delete) |
+| `[[` suggestions while typing | 2026-10-21: `link.suggest`, `link.completeWikilink`, the list under the caret; headings and aliases after `#` / `\|` left |
 | Renaming a note updates its links | 2026-10-21: `file.rename` and `vault.moveFile` (notes and folders) rewrite the wikilinks and embeds to what moved (`engine::relink`); Markdown links left |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
-| 2026-10-21 | minor | #4 closed (links follow renames); #7: Files and links, Templates settings |
+| 2026-10-21 | minor | #2 (`[[` suggestions) and #4 (links follow renames) closed; #7: Files and links, Templates settings |
 | 2026-10-20 | minor | #5 theming: T1–T4 landed, estimate lowered |
 | 2026-10-20 | minor | Settings window landed (#7 now: more settings) |
 | 2026-10-20 | minor | Tabs landed (#9 now: split panes, tabs restored on restart) |

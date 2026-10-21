@@ -1101,3 +1101,42 @@ fn a_template_is_inserted_with_its_placeholders_filled() {
     assert!(s.run("tools.insertTemplate", &json!({"name": "../Plan"})).is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Typing `[[`: the notes are suggested for what follows it, best match first; accepting one
+/// writes its shortest link and closes it, reusing a `]]` already there.
+#[test]
+fn typing_a_link_suggests_notes_and_completes_it() {
+    let (dir, mut s) = temp_vault("suggest");
+    std::fs::create_dir_all(dir.join("work")).unwrap();
+    for (f, t) in
+        [("Project plan.md", ""), ("work/Plan.md", ""), ("Old plans.md", ""), ("work/Notes.md", ""), ("Plan.md", "")]
+    {
+        std::fs::write(dir.join(f), t).unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.new", &json!({"name": "Draft"})).unwrap();
+    s.run("text.insert", &json!({"text": "see [[pla"})).unwrap();
+    let r = s.run("link.suggest", &json!({})).unwrap();
+    assert_eq!(r["typing"], json!(true));
+    assert_eq!(r["query"], json!("pla"));
+    let paths: Vec<&str> = r["notes"].as_array().unwrap().iter().map(|n| n["path"].as_str().unwrap()).collect();
+    assert_eq!(paths, ["Plan.md", "work/Plan.md", "Old plans.md", "Project plan.md"]);
+    assert_eq!(r["notes"][1]["link"], json!("work/Plan"), "a name shared by two notes: the path");
+
+    s.run("link.completeWikilink", &json!({"target": "work/Plan"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "see [[work/Plan]]");
+    assert_eq!(s.sel.focus.off, "see [[work/Plan]]".len());
+    assert_eq!(s.run("link.suggest", &json!({})).unwrap()["typing"], json!(false));
+
+    // Inside brackets typed in pairs: the `]]` after the caret is reused.
+    s.run("text.insert", &json!({"text": " [[No]]"})).unwrap();
+    s.run("caret.left", &json!({})).unwrap();
+    s.run("caret.left", &json!({})).unwrap();
+    s.run("link.completeWikilink", &json!({"target": "Notes"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "see [[work/Plan]] [[Notes]]");
+    // After `#` or `|`, no notes are suggested.
+    s.run("text.insert", &json!({"text": " [[Plan#"})).unwrap();
+    assert_eq!(s.run("link.suggest", &json!({})).unwrap()["typing"], json!(false));
+    assert!(matches!(s.run("link.completeWikilink", &json!({"target": "x"})), Err(crate::CmdError::Disabled(_))));
+    let _ = std::fs::remove_dir_all(&dir);
+}

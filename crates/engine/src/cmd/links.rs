@@ -41,10 +41,113 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"target"?: string}"#)
             .example(r#"{"target": "My Note"}"#)
             .pure(),
+        CommandSpec::new("link.suggest", "Suggest Links", "Links › Creation", suggest)
+            .params(r#"{"query"?: string (default: what follows an open `[[` before the caret), "limit"?: n (default 20, at most 200)} (notes ranked: name starts with the query, then a word of it, then contains it, then the path does)"#)
+            .example(r#"{"query": "note"}"#)
+            .pure(),
+        CommandSpec::new("link.completeWikilink", "Complete Link", "Links › Creation", complete_wikilink)
+            .params(r#"{"target": string} (replaces what follows the open `[[` before the caret; closes it with `]]`)"#)
+            .example(r#"{"target": "My Note"}"#)
+            .when(|s| if typing_link(s).is_some() { None } else { Some("no link is being typed at the caret") }),
         CommandSpec::new("link.extractSelection", "Extract Selection to Note", "Links › Refactor", extract_selection)
             .params(r#"{"title": string}"#)
             .example(r#"{"title": "Extracted Note"}"#),
     ]
+}
+
+/// Most suggestions answered at once.
+pub const MAX_SUGGESTIONS: usize = 200;
+
+/// The link being typed: an open `[[` before the caret in its line, with no `]]`, `|` or `#`
+/// since. Its query starts at `start` (just after the `[[`) and ends at the caret.
+pub fn typing_link(s: &Session) -> Option<(Pos, String)> {
+    if !s.sel.is_collapsed() {
+        return None;
+    }
+    let at = s.sel.focus;
+    let text = s.doc.block(at.block)?.text.get(..at.off)?;
+    let open = text.rfind("[[")?.saturating_add(2);
+    let query = text.get(open..)?;
+    if query.contains("]]") || query.contains(['|', '#', '[']) {
+        return None;
+    }
+    Some((Pos::new(at.block, open), query.to_string()))
+}
+
+/// How well a note matches (lower is better), or `None`.
+fn rank(note: &VaultPath, q: &str) -> Option<u8> {
+    if q.is_empty() {
+        return Some(3);
+    }
+    let name = note.note_name().to_lowercase();
+    if name.starts_with(q) {
+        Some(0)
+    } else if name.split(|c: char| !c.is_alphanumeric()).any(|w| w.starts_with(q)) {
+        Some(1)
+    } else if name.contains(q) {
+        Some(2)
+    } else if note.as_str().to_lowercase().contains(q) {
+        Some(3)
+    } else {
+        None
+    }
+}
+
+/// The text a link to `note` is written with: its name when that resolves to it, else its
+/// path without `.md`.
+pub fn link_text(s: &Session, note: &VaultPath) -> String {
+    if s.graph.resolve(note.note_name()) == Some(note) {
+        note.note_name().to_string()
+    } else {
+        note.as_str().strip_suffix(".md").unwrap_or(note.as_str()).to_string()
+    }
+}
+
+fn suggest(s: &mut Session, v: &Value) -> CmdResult {
+    let typing = typing_link(s);
+    let query = match (p::str(v, "query"), &typing) {
+        (Some(q), _) => q.to_string(),
+        (None, Some((_, q))) => q.clone(),
+        (None, None) => return Ok(json!({"typing": false, "notes": []})),
+    };
+    let limit = p::usize(v, "limit").unwrap_or(20).min(MAX_SUGGESTIONS);
+    let q = query.trim().to_lowercase();
+    let mut found: Vec<(u8, &VaultPath)> = s.graph.notes().filter_map(|n| rank(n, &q).map(|r| (r, n))).collect();
+    found.sort_by(|a, b| {
+        a.0.cmp(&b.0)
+            .then_with(|| a.1.note_name().len().cmp(&b.1.note_name().len()))
+            .then_with(|| a.1.as_str().to_lowercase().cmp(&b.1.as_str().to_lowercase()))
+    });
+    let notes: Vec<Value> = found
+        .into_iter()
+        .take(limit)
+        .map(|(_, n)| {
+            json!({
+                "path": n.as_str(),
+                "name": n.note_name(),
+                "folder": n.parent().map(|f| f.as_str().to_string()).unwrap_or_default(),
+                "link": link_text(s, n),
+            })
+        })
+        .collect();
+    Ok(json!({"typing": typing.is_some(), "query": query, "start": typing.map(|(p, _)| p), "notes": notes}))
+}
+
+/// Accept a suggestion: the query becomes `target]]` (a `]]` already after the caret is
+/// reused), and the caret goes after it.
+fn complete_wikilink(s: &mut Session, v: &Value) -> CmdResult {
+    let target = p::req_str(v, "target")?;
+    if target.contains(['\n', '\r']) || target.contains("]]") {
+        return Err(CmdError::Params("`target` is one line without `]]`".into()));
+    }
+    let (start, _) = typing_link(s).ok_or_else(|| CmdError::Params("no link is being typed at the caret".into()))?;
+    let at = s.sel.focus;
+    let after = s.doc.block(at.block).and_then(|b| b.text.get(at.off..)).unwrap_or("");
+    let end = if after.starts_with("]]") { Pos::new(at.block, at.off.saturating_add(2)) } else { at };
+    s.doc.delete_range(start, end)?;
+    let caret = s.doc.insert_text(start, &format!("{target}]]"))?;
+    s.sel = crate::Selection::caret(caret);
+    Ok(json!({"caret": caret}))
 }
 
 fn open_in_split(s: &mut Session, v: &Value) -> CmdResult {

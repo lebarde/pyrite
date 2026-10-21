@@ -17,6 +17,7 @@ pub mod icons;
 pub mod look;
 pub mod settings;
 pub mod shell;
+pub mod suggest;
 pub mod tabs;
 
 use std::sync::mpsc::{Receiver, Sender};
@@ -86,6 +87,8 @@ pub struct App {
     confirm_delete: Option<String>,
     /// The vault picker: the last `vault.browse` answer, or its error.
     picker: Option<Result<Value, String>>,
+    /// The link suggestions while a `[[` is being typed.
+    suggest: suggest::Suggest,
     /// The vaults the picker offers first (`vault.recent`), read when it opens.
     recent: Vec<Value>,
     /// When the document was last changed from the window (for autosave), in egui time.
@@ -117,6 +120,7 @@ impl App {
             confirm_delete: None,
             picker: None,
             recent: Vec::new(),
+            suggest: suggest::Suggest::default(),
             last_edit: None,
             now: 0.0,
             fonts_installed: false,
@@ -471,6 +475,8 @@ impl App {
                 self.act(&ctx, action);
             }
         });
+        self.refresh_suggestions();
+        self.suggestions(&ctx);
         if let Some(ask) = tab_ask {
             self.tab_ask(ask);
         }
@@ -570,7 +576,10 @@ impl App {
                     }
                     self.last_edit = Some(self.now);
                 }
-                egui::Event::Key { key, pressed: true, modifiers, .. } => self.key(ctx, key, modifiers),
+                // The link suggestions take their keys first while they show.
+                egui::Event::Key { key, pressed: true, modifiers, .. } if !self.suggestion_key(key, modifiers) => {
+                    self.key(ctx, key, modifiers)
+                }
                 _ => {}
             }
         }
@@ -1257,6 +1266,42 @@ mod tests {
         h.key_press(Key::Escape);
         h.run();
         assert!(h.state().settings.is_none());
+    }
+
+    /// Typing `[[` lists the notes; typing narrows them, Down and Enter write the link;
+    /// Escape closes the list and Enter is a line break again.
+    #[test]
+    fn typing_a_link_offers_the_notes() {
+        let (dir, mut s) = vault("suggest");
+        std::fs::write(dir.join("Bravo.md"), "").unwrap();
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        s.run("caret.docEnd", &json!({})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        h.event(egui::Event::Text(" [[".into()));
+        h.run();
+        assert!(h.state().suggest.is_open());
+        h.event(egui::Event::Text("b".into()));
+        h.run();
+        let names: Vec<String> = h.state().suggest.items.iter().map(|i| i.name.clone()).collect();
+        assert_eq!(names, ["B", "Bravo"]);
+        h.key_press(Key::ArrowDown);
+        h.run();
+        h.key_press(Key::Enter);
+        h.run();
+        assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha [[Bravo]]");
+        assert!(!h.state().suggest.is_open());
+
+        h.event(egui::Event::Text(" [[".into()));
+        h.run();
+        h.key_press(Key::Escape);
+        h.run();
+        assert!(!h.state().suggest.is_open());
+        h.key_press(Key::Enter);
+        h.run();
+        assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha [[Bravo]] [[\n");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// Insert Template from the palette lists the templates; Enter on one inserts it.

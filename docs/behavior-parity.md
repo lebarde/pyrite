@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (links follow renames, location for new notes, templates) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (links follow renames, location for new notes, templates, link suggestions) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -47,6 +47,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Close a tab holding a new note with no file | refused unless `discard`: the unsaved note waits in its tab | `an_unsaved_new_note_survives_tab_changes` |
 | Rename, move or delete a note open in a tab | the tab follows the new name or folder; deleting closes the tab | `tabs_follow_renamed_and_deleted_notes` |
 | Rename or move a note or a folder ("Automatically update internal links", on by default; `updateLinks` per call) | every wikilink and embed to a moved note is rewritten: only its target as written changes (heading, alias, spacing and the rest of the file stay byte for byte, frontmatter included); the new target is the note's name when it is unique, else its path, and a path when the old link spelled one; notes open in tabs show the new text. standard Markdown links are not rewritten yet | `renaming_a_note_updates_the_links_to_it`, `moving_a_folder_updates_the_links_into_it` |
+| Type `[[` | the vault's notes are listed under the caret for what follows (name starting with it first, then a word of it, then containing it, then the path; up to 10); typing narrows; Up / Down choose (wrapping), Enter or Tab writes the shortest link (the name, or the path when two notes share it) and `]]` (an existing `]]` after the caret is reused); Escape closes the list until another link is started; no list after `#` or `\|` (headings and aliases not suggested yet) | `typing_a_link_suggests_notes_and_completes_it`, `typing_a_link_offers_the_notes` |
 | Insert Template (palette: the template folder's notes to choose from) | the template's body replaces the selection, one undo step; `{{title}}` (the note's name), `{{date}}` / `{{time}}` (the Templates formats, `YYYY-MM-DD` and `HH:mm` by default, local time), `{{date:FORMAT}}` / `{{time:FORMAT}}` with Moment tokens (`YYYY MM DD dddd MMMM Do HH mm ss A`, `[text]`); other `{{…}}` stay; the template's properties join the note's, the note's own values win | `a_template_is_inserted_with_its_placeholders_filled`, `insert_template_offers_the_templates` |
 | New Note, or a link to a missing note, with "Default location for new notes" | vault folder (default), the open note's folder, or a chosen folder (created if needed); an explicit `folder` wins; a link naming folders creates its note there | `new_notes_go_where_the_setting_says` |
 | Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
@@ -68,7 +69,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
-| 2026-10-21 | minor | Links follow renames and moves; location for new notes; templates; daily note on the local date |
+| 2026-10-21 | minor | Links follow renames and moves; location for new notes; templates; daily note on the local date; `[[` suggestions |
 | 2026-10-20 | minor | Tabs: new, switch, close, reopen, open in a new tab; one tab per note |
 | 2026-10-20 | minor | BUGS.md: word moves and deletes, paragraph moves (`Mod+Up` no longer folds), unresolved links create the note |
 | 2026-10-20 | minor | G5.2: new note, delete to trash, clipboard, daily note |

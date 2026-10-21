@@ -92,8 +92,8 @@ pub struct App {
     pub session: Session,
     look: Look,
     editor: Editor,
-    /// The editor of the other pane, when the window is split.
-    editor2: Editor,
+    /// The editors of the panes without the focus, by pane id (they paint the tab each shows).
+    pane_editors: std::collections::HashMap<u64, Editor>,
     palette: Option<Palette>,
     explorer: Explorer,
     backlinks: Backlinks,
@@ -133,6 +133,16 @@ pub struct App {
     /// for changes made by other programs).
     focused: bool,
     control: Option<(Receiver<ControlRequest>, Handler)>,
+}
+
+/// What the panes asked for while they were drawn.
+#[derive(Default)]
+struct PaneAsks {
+    tab: Option<TabAsk>,
+    graph: Option<graph::GraphAsk>,
+    empty: Option<&'static str>,
+    /// A pane without the focus was clicked: the tab it shows.
+    focus: Option<u64>,
 }
 
 /// The Rename dialog: what is renamed (vault path), its folder (`dir/`), its name without
@@ -213,7 +223,7 @@ impl App {
             session,
             look,
             editor: Editor::default(),
-            editor2: Editor::default(),
+            pane_editors: std::collections::HashMap::new(),
             palette: None,
             explorer: Explorer::default(),
             backlinks: Backlinks::default(),
@@ -988,42 +998,17 @@ impl App {
         let mut empty_ask = None;
         let mut graph_ask = None;
         egui::CentralPanel::default().frame(egui::Frame::NONE.fill(color(app.background))).show(ui, |ui| {
-            if !focus {
-                tab_ask = tabs::bar(ui, &mut self.look, &self.session);
-            }
-            match self.session.workspace.split.filter(|_| !focus) {
-                None => {
-                    let (g, e) = self.active_pane(ui, &ctx);
-                    (graph_ask, empty_ask) = (g, e);
-                }
-                Some(sp) => {
-                    // Two panes: the active tab in its pane, the other pane's tab painted
-                    // from its parked note (a click there makes it active).
-                    let r = ui.available_rect_before_wrap();
-                    let (a, b) = if sp.vertical {
-                        let mid = r.center().x;
-                        (r.with_max_x(mid - 1.0), r.with_min_x(mid + 1.0))
-                    } else {
-                        let mid = r.center().y;
-                        (r.with_max_y(mid - 1.0), r.with_min_y(mid + 1.0))
-                    };
-                    let line = self.look.style(&[tabs::TABBAR]);
-                    let edge = if sp.vertical {
-                        [egui::pos2(r.center().x, r.top()), egui::pos2(r.center().x, r.bottom())]
-                    } else {
-                        [egui::pos2(r.left(), r.center().y), egui::pos2(r.right(), r.center().y)]
-                    };
-                    ui.painter().line_segment(edge, Stroke::new(1.0, look::tint(line.border_color.bottom, &line)));
-                    let (mine, other_rect, other) = if sp.focus == 0 { (a, b, sp.second) } else { (b, a, sp.first) };
-                    ui.scope_builder(egui::UiBuilder::new().max_rect(mine), |ui| {
-                        let (g, e) = self.active_pane(ui, &ctx);
-                        (graph_ask, empty_ask) = (g, e);
-                    });
-                    ui.scope_builder(egui::UiBuilder::new().max_rect(other_rect), |ui| {
-                        if self.other_pane(ui, other) {
-                            self.run("workspace.focusOtherPane", json!({}));
-                        }
-                    });
+            if focus {
+                // Focus Mode: only the note, no tab bar.
+                (graph_ask, empty_ask) = self.active_pane(ui, &ctx);
+            } else {
+                let layout = self.session.panes().clone();
+                let mut asks = PaneAsks::default();
+                self.pane_node(ui, &ctx, &layout, &layout.root, &mut asks);
+                self.pane_editors.retain(|id, _| layout.panes().iter().any(|p| p.id == *id && p.id != layout.focus));
+                (tab_ask, graph_ask, empty_ask) = (asks.tab, asks.graph, asks.empty);
+                if let Some(i) = asks.focus.and_then(|tab| self.session.tab_index(tab)) {
+                    self.run("workspace.goToTab", json!({"index": i}));
                 }
             }
         });
@@ -1108,9 +1093,81 @@ impl App {
         (None, None)
     }
 
-    /// The other pane: tab `id`'s note, read only (a graph or an empty tab is named). Whether it
-    /// was clicked.
-    fn other_pane(&mut self, ui: &mut egui::Ui, id: u64) -> bool {
+    /// A part of the pane tree in `ui`'s room: a pane, or panes side by side (or one over the
+    /// other) with a line between them.
+    fn pane_node(
+        &mut self,
+        ui: &mut egui::Ui,
+        ctx: &egui::Context,
+        layout: &pyrite_engine::panes::Layout,
+        node: &pyrite_engine::panes::PaneNode,
+        asks: &mut PaneAsks,
+    ) {
+        use pyrite_engine::panes::PaneNode;
+        match node {
+            PaneNode::Pane(pane) => {
+                let rect = ui.available_rect_before_wrap();
+                ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt(("pane", pane.id)), |ui| {
+                    self.pane(ui, ctx, layout, pane, asks);
+                });
+            }
+            PaneNode::Split { vertical, children } => {
+                let r = ui.available_rect_before_wrap();
+                let n = children.len().max(1) as f32;
+                let line = self.look.style(&[tabs::TABBAR]);
+                let stroke = Stroke::new(1.0, look::tint(line.border_color.bottom, &line));
+                for (i, child) in children.iter().enumerate() {
+                    let (a, b) = (i as f32 / n, (i as f32 + 1.0) / n);
+                    let part = if *vertical {
+                        let (x0, x1) = (r.left() + r.width() * a, r.left() + r.width() * b);
+                        egui::Rect::from_x_y_ranges((x0 + 1.0)..=(x1 - 1.0), r.y_range())
+                    } else {
+                        let (y0, y1) = (r.top() + r.height() * a, r.top() + r.height() * b);
+                        egui::Rect::from_x_y_ranges(r.x_range(), (y0 + 1.0)..=(y1 - 1.0))
+                    };
+                    if i > 0 {
+                        let edge = if *vertical {
+                            [egui::pos2(part.left() - 1.0, part.top()), egui::pos2(part.left() - 1.0, part.bottom())]
+                        } else {
+                            [egui::pos2(part.left(), part.top() - 1.0), egui::pos2(part.right(), part.top() - 1.0)]
+                        };
+                        ui.painter().line_segment(edge, stroke);
+                    }
+                    ui.scope_builder(egui::UiBuilder::new().max_rect(part).id_salt(("part", i)), |ui| {
+                        self.pane_node(ui, ctx, layout, child, asks);
+                    });
+                }
+            }
+        }
+    }
+
+    /// One pane: its tab bar, then the tab it shows (the focused pane's in the editor, the
+    /// others painted from their parked tab; a click there gives the pane the focus).
+    fn pane(
+        &mut self,
+        ui: &mut egui::Ui,
+        ctx: &egui::Context,
+        layout: &pyrite_engine::panes::Layout,
+        pane: &pyrite_engine::panes::Pane,
+        asks: &mut PaneAsks,
+    ) {
+        if let Some(a) = tabs::bar(ui, &mut self.look, &self.session, pane) {
+            asks.tab = Some(a);
+        }
+        if pane.id == layout.focus {
+            let (g, e) = self.active_pane(ui, ctx);
+            if g.is_some() {
+                asks.graph = g;
+            }
+            asks.empty = asks.empty.or(e);
+        } else if self.other_pane(ui, pane.id, pane.shown) {
+            asks.focus = Some(pane.shown);
+        }
+    }
+
+    /// A pane without the focus: tab `id`'s note, read only (a graph, a canvas or an empty
+    /// tab is named). Whether it was clicked.
+    fn other_pane(&mut self, ui: &mut egui::Ui, pane: u64, id: u64) -> bool {
         let Some((doc, sel, other)) = self.session.parked_view(id) else { return false };
         if let Some(kind) = other {
             let r = ui.available_rect_before_wrap();
@@ -1125,7 +1182,8 @@ impl App {
             return resp.clicked();
         }
         let view = editor::View { doc, sel, tab: id, active: false, title: None };
-        matches!(self.editor2.show_view(ui, &mut self.look, &self.session, view), Some(Action::Focus))
+        let ed = self.pane_editors.entry(pane).or_default();
+        matches!(ed.show_view(ui, &mut self.look, &self.session, view), Some(Action::Focus))
     }
 
     /// Run what the canvas board asked for.
@@ -1216,7 +1274,8 @@ impl App {
                     self.run("file.rename", json!({"to": to}));
                 }
             }
-            Action::Focus => self.run("workspace.focusOtherPane", json!({})),
+            // Only a pane without the focus asks for it (see `pane`).
+            Action::Focus => {}
             Action::Select(sel) => self.run("select.set", json!({"anchor": sel.anchor, "focus": sel.focus})),
             Action::ToggleTask(block) => self.run("format.toggleTask", json!({"block": block})),
             Action::FollowLink(at, new_tab) => {
@@ -2235,24 +2294,35 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    /// Split panes: both notes are painted; a click in the other pane makes its tab active.
+    /// Panes: every pane is painted with its own tab bar; a click in a pane without the focus
+    /// gives it the focus (three panes here: A | B over C).
     #[test]
-    fn split_panes_show_two_notes() {
+    fn split_panes_show_their_notes() {
         let (dir, mut s) = vault("split");
+        std::fs::write(dir.join("C.md"), "# C\ngamma").unwrap();
+        s.run("vault.refresh", &json!({})).unwrap();
         s.run("file.open", &json!({"path": "A.md"})).unwrap();
         s.run("workspace.splitVertical", &json!({})).unwrap();
         s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
+        s.run("workspace.splitHorizontal", &json!({})).unwrap();
+        s.run("file.open", &json!({"path": "C.md"})).unwrap();
         let mut h = harness(s);
         h.run();
-        // A (other pane, left) and B (active, right) both have lines on screen.
-        let left = h.state().editor2.lines.first().map(|l| l.block);
-        assert_eq!(left, Some(0), "the other pane is painted");
+        // A (left) and B (top right) are painted from their parked tabs, C in the editor.
+        assert_eq!(h.state().pane_editors.len(), 2, "two panes without the focus");
+        assert!(h.state().pane_editors.values().all(|e| !e.lines.is_empty()), "both painted");
         assert!(!h.state().editor.lines.is_empty());
-        let x = 300.0;
-        click(&mut h, egui::pos2(x, 200.0));
+        // One tab bar per pane: each pane's tab is a button.
+        for name in ["A", "B", "C"] {
+            let by = egui_kittest::kittest::by().label(name).role(egui::accesskit::Role::Button);
+            assert!(h.query_all(by).next().is_some(), "{name}'s tab");
+        }
+        let first = h.state().session.panes().panes().first().map(|p| p.id).unwrap();
+        let at = h.state().pane_editors.get(&first).and_then(|e| e.lines.first()).map(|l| l.rect().center()).unwrap();
+        click(&mut h, at);
         h.run();
         assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")), "A's pane is active");
-        assert_eq!(h.state().session.workspace.split.map(|s| s.focus), Some(0));
+        assert_eq!(h.state().pane_editors.len(), 2);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

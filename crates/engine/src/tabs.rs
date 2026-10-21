@@ -65,12 +65,12 @@ impl Tab {
     }
 }
 
-/// The tabs around the active one: `others[..active]`, then the session's `tab`, then
-/// `others[active..]`.
+/// The tabs other than the active one, and the panes that order them ([`crate::panes`]): the
+/// tab bar of each pane lists its tabs; [`Session::tabs`] lists them pane after pane.
 #[derive(Default)]
 pub struct Tabs {
     others: Vec<Tab>,
-    active: usize,
+    layout: crate::panes::Layout,
     next_id: u64,
     /// The files of closed tabs, most recent last.
     closed: Vec<PathBuf>,
@@ -126,16 +126,35 @@ pub(crate) fn moved_path(p: &Path, from: &Path, to: &Path) -> Option<PathBuf> {
 }
 
 impl Session {
-    /// Every tab, in order.
+    /// Every tab, pane after pane, each pane's in its tab bar's order.
     pub fn tabs(&self) -> Vec<TabInfo> {
-        let at = self.tabs.active.min(self.tabs.others.len());
-        let (before, after) = self.tabs.others.split_at(at);
-        before
-            .iter()
-            .map(|t| t.info(false))
-            .chain(std::iter::once(self.tab.info(true)))
-            .chain(after.iter().map(|t| t.info(false)))
+        self.tab_order()
+            .into_iter()
+            .filter_map(|id| {
+                if id == self.tab.id {
+                    Some(self.tab.info(true))
+                } else {
+                    self.tabs.others.iter().find(|t| t.id == id).map(|t| t.info(false))
+                }
+            })
             .collect()
+    }
+
+    /// The tab ids in [`Session::tabs`]' order (a tab the panes lost, which never happens, at
+    /// the end rather than nowhere).
+    fn tab_order(&self) -> Vec<u64> {
+        let mut order = self.tabs.layout.order();
+        for id in std::iter::once(self.tab.id).chain(self.tabs.others.iter().map(|t| t.id)) {
+            if !order.contains(&id) {
+                order.push(id);
+            }
+        }
+        order
+    }
+
+    /// The panes: their tree, each pane's tabs (ids), the focused pane.
+    pub fn panes(&self) -> &crate::panes::Layout {
+        &self.tabs.layout
     }
 
     /// How many tabs are open (at least one).
@@ -145,7 +164,7 @@ impl Session {
 
     /// The active tab's place in [`Session::tabs`].
     pub fn active_tab(&self) -> usize {
-        self.tabs.active.min(self.tabs.others.len())
+        self.tab_order().iter().position(|id| *id == self.tab.id).unwrap_or(0)
     }
 
     /// The active tab's id.
@@ -187,55 +206,74 @@ impl Session {
         self.clamp_selection();
     }
 
-    /// Make tab `to` the active one. The caller saved the active note first.
+    /// Take the parked tab `id` out of the others.
+    fn take_parked(&mut self, id: u64) -> Option<Tab> {
+        let i = self.tabs.others.iter().position(|t| t.id == id)?;
+        Some(self.tabs.others.remove(i))
+    }
+
+    /// Make tab `to` (its place in [`Session::tabs`]) the active one, and its pane the focused
+    /// one. The caller saved the active note first.
     pub(crate) fn switch_tab(&mut self, to: usize) -> bool {
-        let at = self.active_tab();
-        if to == at || to > self.tabs.others.len() {
-            return to == at;
+        let Some(id) = self.tab_order().get(to).copied() else { return false };
+        if id == self.tab.id {
+            return true;
         }
+        let Some(next) = self.take_parked(id) else { return false };
         let live = self.park();
-        self.tabs.others.insert(at, live);
-        // `others` is now every tab: `to` is in it.
-        let next = self.tabs.others.remove(to);
-        self.tabs.active = to;
+        self.tabs.others.push(live);
+        self.tabs.layout.show(id);
         self.unpark(next);
         true
     }
 
-    /// Open a new, empty tab after the active one and make it active. The caller saved the
-    /// active note first.
+    /// Open a new, empty tab after the active one, in its pane, and make it active. The caller
+    /// saved the active note first.
     pub(crate) fn push_tab(&mut self) -> bool {
         if self.tab_count() >= MAX_TABS {
             return false;
         }
-        let at = self.active_tab();
         let live = self.park();
-        self.tabs.others.insert(at, live);
-        self.tabs.active = at.saturating_add(1);
+        self.tabs.others.push(live);
         let id = self.fresh_id();
+        self.tabs.layout.open(id);
         self.unpark(Tab::with_id(id));
         true
     }
 
-    /// Close the active tab: the one on its right becomes active, else the one on its left;
-    /// the last tab becomes a new, empty one. The caller saved or gave up the note first.
+    /// Split the focused pane: a new pane beside it (`vertical`) or under it, with a new, empty
+    /// tab, active. The caller saved the active note first; `false` at the most tabs or panes.
+    pub(crate) fn split_pane(&mut self, vertical: bool) -> bool {
+        if self.tab_count() >= MAX_TABS || self.tabs.layout.pane_count() >= crate::panes::MAX_PANES {
+            return false;
+        }
+        let id = self.fresh_id();
+        if !self.tabs.layout.split(vertical, id) {
+            return false;
+        }
+        let live = self.park();
+        self.tabs.others.push(live);
+        self.unpark(Tab::with_id(id));
+        true
+    }
+
+    /// One pane again, with every tab; the active tab stays.
+    pub(crate) fn merge_panes(&mut self) {
+        self.tabs.layout.merge();
+    }
+
+    /// Close the active tab: the one on its right in its pane becomes active, else the one on
+    /// its left; a pane left with no tab closes and the pane before it gets the focus; the last
+    /// tab becomes a new, empty one. The caller saved or gave up the note first.
     pub(crate) fn drop_active_tab(&mut self) {
         let closed = self.park();
+        let next = self.tabs.layout.remove(closed.id);
         self.remember_closed(closed.path);
-        let at = self.active_tab();
-        let next = if at < self.tabs.others.len() {
-            Some(self.tabs.others.remove(at))
-        } else if at > 0 {
-            self.tabs.active = at - 1;
-            self.tabs.others.pop()
-        } else {
-            None
-        };
-        match next {
-            Some(p) => self.unpark(p),
+        match next.and_then(|id| self.take_parked(id)) {
+            Some(t) => self.unpark(t),
             None => {
-                self.tabs.active = 0;
                 let id = self.fresh_id();
+                self.tabs.layout.open(id);
                 self.unpark(Tab::with_id(id));
             }
         }
@@ -244,20 +282,10 @@ impl Session {
     /// Close the parked tab at `index` (in [`Session::tabs`]); `false` if it is the active one
     /// or there is none.
     pub(crate) fn drop_parked_tab(&mut self, index: usize) -> bool {
-        let at = self.active_tab();
-        let slot = match index.cmp(&at) {
-            std::cmp::Ordering::Less => index,
-            std::cmp::Ordering::Equal => return false,
-            std::cmp::Ordering::Greater => index - 1,
-        };
-        if slot >= self.tabs.others.len() {
-            return false;
-        }
-        let p = self.tabs.others.remove(slot);
+        let Some(id) = self.tab_order().get(index).copied().filter(|id| *id != self.tab.id) else { return false };
+        let Some(p) = self.take_parked(id) else { return false };
+        self.tabs.layout.remove(id);
         self.remember_closed(p.path);
-        if index < at {
-            self.tabs.active = at - 1;
-        }
         true
     }
 
@@ -266,12 +294,13 @@ impl Session {
         self.tabs.others.iter().filter(|p| p.dirty && p.path.is_none()).count()
     }
 
-    /// Close every parked tab.
+    /// Close every parked tab: one pane again, with the active tab.
     pub(crate) fn drop_parked_tabs(&mut self) {
         for p in std::mem::take(&mut self.tabs.others) {
             self.remember_closed(p.path);
         }
-        self.tabs.active = 0;
+        let id = self.tab.id;
+        self.tabs.layout.retain(|t| t == id);
     }
 
     fn remember_closed(&mut self, path: Option<PathBuf>) {
@@ -349,23 +378,16 @@ impl Session {
 
     /// A file or folder was deleted: the parked tabs showing it (or a note inside it) close.
     pub(crate) fn tabs_removed(&mut self, gone: &Path) {
-        let mut i = 0;
-        while i < self.tabs.others.len() {
-            let hit = self
-                .tabs
-                .others
-                .get(i)
-                .and_then(|p| p.canvas.as_ref().map(|c| c.path.as_path()).or(p.path.as_deref()))
-                .is_some_and(|p| p.starts_with(gone));
-            if hit {
-                self.tabs.others.remove(i);
-                if i < self.tabs.active {
-                    self.tabs.active -= 1;
-                }
-            } else {
-                i += 1;
-            }
+        let hit = |p: &Tab| {
+            p.canvas.as_ref().map(|c| c.path.as_path()).or(p.path.as_deref()).is_some_and(|p| p.starts_with(gone))
+        };
+        let ids: Vec<u64> = self.tabs.others.iter().filter(|p| hit(p)).map(|p| p.id).collect();
+        for id in ids {
+            self.take_parked(id);
+            self.tabs.layout.remove(id);
         }
+        // The active tab's pane keeps the focus (it may only have lost other tabs).
+        self.tabs.layout.show(self.tab.id);
         self.tabs.closed.retain(|c| !c.starts_with(gone));
     }
 }

@@ -184,7 +184,7 @@ impl Line {
         r.translate(self.origin.to_vec2())
     }
 
-    fn rect(&self) -> Rect {
+    pub(crate) fn rect(&self) -> Rect {
         Rect::from_min_size(self.origin, self.layout.galley.size())
     }
 

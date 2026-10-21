@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (R1 first half, R2 done) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (R1 done: the pane tree) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -21,13 +21,19 @@ The debts are local. One of them (R1) grows with every new kind of tab, so it co
 
 ## R1 — Tabs as values, not swapped fields
 
-**First half done (2026-10-21):** a tab is one value, `tabs::Tab` (note, selection, file,
+**Done (2026-10-21).** First half: a tab is one value, `tabs::Tab` (note, selection, file,
 undo, redo, graph view, canvas); the active one is `Session::tab` (`s.tab.doc`…), the others
 wait whole in `Tabs` and change places with it. `TabInfo` comes from one function, and
 `Rollback` puts back the whole tab and the layout, so a failed graph or canvas command leaves
-nothing half changed (`every_example_runs_on_graph_and_canvas_tabs`). **Left (R1b, ~4 h):**
-the pane tree (`PaneLayout`, a tab bar per pane, more than two panes) in place of `Split` and
-the UI's second editor. What follows is the plan as written.
+nothing half changed (`every_example_runs_on_graph_and_canvas_tabs`). Second half (R1b): the
+panes are a tree, `panes::Layout` (`PaneNode::Pane` with its tab ids and the one it shows,
+`PaneNode::Split` with its direction and children; same-direction splits kept flat, at most
+16 panes); it orders the tabs, so `Split`, `follow_split` and the UI's second editor are gone.
+Each pane has its tab bar; the window draws the tree recursively, one editor per pane without
+the focus (`panes_split_flat_and_collapse`, `panes_split_and_follow_the_active_tab`,
+`split_panes_show_their_notes`). The tabs stay one list with the active one in `Session::tab`
+rather than a `TabContent` enum: commands keep `s.tab` and nothing else had to change. What
+follows is the plan as written.
 
 **Priority: before more panes (gap #9) and before extensions (gap #14). ~8 h.**
 
@@ -154,6 +160,7 @@ Two other engine functions are long too. They are measured, not urgent: `engine:
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | R1 done: panes as a tree, a tab bar per pane |
 | 2026-10-21 | minor | R1 first half: tabs as values, whole-tab rollback |
 | 2026-10-21 | minor | R2 done; the quadratic index fixed |
 | 2026-10-21 | major | First version: review after catalog parity 100 %; R1–R4 |

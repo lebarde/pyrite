@@ -38,7 +38,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .pure(),
         CommandSpec::new("link.openInSplit", "Open Link in Split", "Links › Navigation", open_in_split)
             .key("Mod+Alt+Enter")
-            .params(r#"{"target"?: string}"#)
+            .params(r#"{"target"?: string, "at"?: {"block": n, "off": n} (default: the caret)} (the note opens in a new pane on the right; a note open already shows where it is)"#)
             .example(r#"{"target": "My Note"}"#)
             .pure(),
         CommandSpec::new("link.suggest", "Suggest Links", "Links › Creation", suggest)
@@ -223,10 +223,28 @@ fn complete_wikilink(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"caret": caret}))
 }
 
+/// Follow a link into a new pane on the right (Obsidian's "Open link in new pane").
 fn open_in_split(s: &mut Session, v: &Value) -> CmdResult {
-    let mut res = follow_link(s, v)?;
+    let (target, external) = link_target(s, v)?;
+    let in_note = target.split(['#', '^']).next().is_none_or(|n| n.trim().is_empty());
+    if external {
+        return Ok(json!({"external": target}));
+    }
+    if in_note {
+        return follow_link(s, &json!({"target": target}));
+    }
+    s.run("workspace.splitVertical", &json!({}))?;
+    let pane_tab = s.tab_id();
+    let followed = s.run("link.followLink", &json!({"target": target}));
+    // The note was open already (it showed where it is), or it failed: the new pane goes.
+    if (s.tab_id() != pane_tab || followed.is_err())
+        && let Some(i) = s.tab_index(pane_tab)
+    {
+        let _ = s.run("workspace.closeTab", &json!({"index": i}));
+    }
+    let mut res = followed?;
     if let Some(obj) = res.as_object_mut() {
-        obj.insert("split".to_string(), json!(true));
+        obj.insert("split".to_string(), json!(s.panes().pane_count() > 1));
     }
     Ok(res)
 }
@@ -381,14 +399,20 @@ fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
 /// An internal target is resolved in the vault like Obsidian (exact path, then the shortest
 /// path with that note name), without `#heading` or `^block`; an external one is returned
 /// as `{"external": url}` for the caller to open (the engine never launches programs).
-fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
-    let (target, external) = match p::str(v, "target") {
-        Some(t) => (t.to_string(), false),
+/// The link a command follows: `target`, else the link at `at` or the caret; whether it is a
+/// web address.
+fn link_target(s: &Session, v: &Value) -> Result<(String, bool), CmdError> {
+    match p::str(v, "target") {
+        Some(t) => Ok((t.to_string(), false)),
         None => {
             let at = crate::cmd::parse_pos(s, v.get("at"))?.unwrap_or(s.tab.sel.focus);
-            link_at(s, at).ok_or_else(|| CmdError::Params("no link there (give `target` or `at`)".into()))?
+            link_at(s, at).ok_or_else(|| CmdError::Params("no link there (give `target` or `at`)".into()))
         }
-    };
+    }
+}
+
+fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
+    let (target, external) = link_target(s, v)?;
     if external {
         return Ok(json!({"external": target}));
     }

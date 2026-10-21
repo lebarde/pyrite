@@ -1,6 +1,6 @@
 # Pyrite architecture
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (vault index linear, outside changes, recovery) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (pane tree) · **Target:** Obsidian 1.8.10
 
 How Pyrite is built today. Rules for working in the code are in [`AGENTS.md`](../AGENTS.md); the
 structural debts and the plan to pay them are in [`refactoring.md`](refactoring.md).
@@ -83,8 +83,9 @@ theme) and paints only visible lines. See [theming.md](theming.md) for the node 
 active tab, `Session::tab`: one `tabs::Tab` value (note, selection, file, dirty flag, undo and
 redo, graph view, canvas). The other tabs wait whole in `tabs::Tabs` and change places with it
 when they become active, so every command works on `s.tab` unchanged. A failed command puts the
-whole tab and the layout back. Two panes (`Workspace::split`) name two tab ids; a pane tree is
-what is left of R1 ([refactoring.md](refactoring.md)).
+whole tab and the layout back. The panes are a tree (`panes::Layout`): each pane holds its tab
+ids in its tab bar's order and shows one; the focused pane shows the active tab, and
+`Session::tabs` lists the tabs pane after pane ([refactoring.md](refactoring.md), R1).
 
 ## Testing and gates
 
@@ -100,6 +101,7 @@ what is left of R1 ([refactoring.md](refactoring.md)).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Session and tabs: the pane tree |
 | 2026-10-21 | minor | Vault index linear; outside changes (`disk`); snapshots (`recovery`) |
 | 2026-10-21 | minor | Review: vault index limits (quadratic open, outside changes), save without a date check, session and tabs, link to the refactoring plan |
 | 2026-10-21 | minor | Recent vaults: the apps start in the last vault opened |

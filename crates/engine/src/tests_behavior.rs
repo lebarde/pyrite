@@ -326,6 +326,13 @@ fn link_refactor_and_split_and_global_search_and_workspace_commands() {
     // 2. Open link in split
     let split_res = s.run("link.openInSplit", &json!({"target": "Insight Note"})).unwrap();
     assert_eq!(split_res.get("split").and_then(serde_json::Value::as_bool), Some(true));
+    assert_eq!(s.panes().pane_count(), 2);
+    assert!(s.tab.path.as_ref().is_some_and(|p| p.ends_with("Insight Note.md")), "in the new pane");
+    // Open already: it shows where it is, no empty pane is left.
+    s.run("workspace.focusOtherPane", &json!({})).unwrap();
+    s.run("link.openInSplit", &json!({"target": "Insight Note"})).unwrap();
+    assert_eq!(s.panes().pane_count(), 2);
+    s.run("workspace.unsplit", &json!({})).unwrap();
 
     // 3. Global vault search
     let global_res = s.run("search.global", &json!({"query": "Insight"})).unwrap();
@@ -1571,41 +1578,69 @@ fn notes_are_exported_to_pdf() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// Split panes: a new pane with a new tab beside (or under) the active one; the active tab is
-/// always one of the panes; opening a tab from the bar shows it in the focused pane; closing a
-/// pane's tab or Close Split goes back to one pane.
+/// Panes (R1b): each pane has its own tabs; splitting adds a pane with a new tab beside (or
+/// under) the focused one, as many as wanted (16 at most); the active tab is the focused
+/// pane's; a new tab opens in the focused pane; Next Tab cycles in the pane; a pane whose last
+/// tab closes goes; Close Split puts every tab in one pane.
 #[test]
 fn panes_split_and_follow_the_active_tab() {
+    use crate::panes::PaneNode;
     let (dir, mut s) = temp_vault("split");
-    for n in ["A", "B", "C"] {
+    for n in ["A", "B", "C", "D"] {
         std::fs::write(dir.join(format!("{n}.md")), n).unwrap();
     }
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
     let a = s.tab_id();
+    assert!(s.run("workspace.focusOtherPane", &json!({})).is_err(), "one pane");
     s.run("workspace.splitVertical", &json!({})).unwrap();
-    let sp = s.workspace.split.unwrap();
-    assert_eq!((sp.first, sp.second, sp.focus, sp.vertical), (a, s.tab_id(), 1, true));
+    assert!(matches!(&s.panes().root, PaneNode::Split { vertical: true, children } if children.len() == 2));
+    assert!(s.tab_is_empty() && s.tab_id() != a);
     s.run("file.open", &json!({"path": "B.md"})).unwrap();
     let b = s.tab_id();
     // The other pane shows A, parked.
     assert_eq!(s.parked_view(a).map(|v| (v.0.plain_text(), v.2)), Some(("A".into(), None)));
     s.run("workspace.focusOtherPane", &json!({})).unwrap();
-    assert_eq!((s.tab_id(), s.workspace.split.unwrap().focus), (a, 0));
-    // A new tab opens in the focused pane.
+    assert_eq!(s.tab_id(), a);
+    // A new tab opens in the focused pane, after its tab.
     s.run("file.open", &json!({"path": "C.md", "newTab": true})).unwrap();
-    let sp = s.workspace.split.unwrap();
-    assert_eq!((sp.first, sp.second), (s.tab_id(), b));
+    let c = s.tab_id();
+    let panes = s.panes().panes();
+    assert_eq!(panes.iter().map(|p| p.tabs.clone()).collect::<Vec<_>>(), vec![vec![a, c], vec![b]]);
+    let titles: Vec<String> = s.tabs().into_iter().map(|t| t.title).collect();
+    assert_eq!(titles, ["A", "C", "B"], "pane after pane");
+    // Next Tab stays in the pane.
+    s.run("workspace.nextTab", &json!({})).unwrap();
+    assert_eq!(s.tab_id(), a);
+    s.run("workspace.nextTab", &json!({})).unwrap();
+    assert_eq!(s.tab_id(), c);
+    // A third pane, under the first: a tree.
     s.run("workspace.splitHorizontal", &json!({})).unwrap();
-    assert!(!s.workspace.split.unwrap().vertical);
-    s.run("workspace.unsplit", &json!({})).unwrap();
-    assert!(s.workspace.split.is_none() && s.run("workspace.focusOtherPane", &json!({})).is_err());
-    // Closing a pane's tab: another tab takes its place, else one pane again.
-    s.run("workspace.splitVertical", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "D.md"})).unwrap();
+    let d = s.tab_id();
+    assert_eq!(s.panes().pane_count(), 3);
+    let r = s.run("workspace.tabs", &json!({})).unwrap();
+    assert_eq!(r["panes"]["root"]["kind"], json!("split"));
+    assert_eq!(r["panes"]["root"]["children"][0]["kind"], json!("split"), "{r}");
+    // Going to a tab of another pane focuses that pane.
+    let at_b = s.tab_index(b).unwrap();
+    s.run("workspace.goToTab", &json!({"index": at_b})).unwrap();
+    assert_eq!(s.panes().focused().map(|p| p.shown), Some(b));
+    // Closing a pane's last tab closes the pane; the pane before it gets the focus.
     s.run("workspace.closeTab", &json!({})).unwrap();
-    let sp = s.workspace.split.unwrap();
-    assert!(sp.first != sp.second && [sp.first, sp.second].contains(&s.tab_id()));
+    assert_eq!(s.panes().pane_count(), 2);
+    assert_eq!(s.tab_id(), d);
+    s.run("workspace.unsplit", &json!({})).unwrap();
+    assert_eq!(s.panes().pane_count(), 1);
+    assert_eq!(s.panes().order(), vec![a, c, d]);
+    assert_eq!(s.tab_id(), d, "the active tab stays");
+    // Close other tabs: one tab, one pane.
+    s.run("workspace.splitVertical", &json!({})).unwrap();
     s.run("workspace.closeOtherTabs", &json!({})).unwrap();
-    assert!(s.workspace.split.is_none(), "one tab left: one pane");
+    assert_eq!((s.panes().pane_count(), s.tab_count()), (1, 1));
+    for _ in 0..20 {
+        let _ = s.run("workspace.splitVertical", &json!({}));
+    }
+    assert_eq!(s.panes().pane_count(), crate::panes::MAX_PANES);
     let _ = std::fs::remove_dir_all(&dir);
 }
 

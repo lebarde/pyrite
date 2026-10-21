@@ -58,17 +58,18 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.showOutline", "Show Outline", "View › Sidebars", show_outline).pure(),
         CommandSpec::new("workspace.showProperties", "Show File Properties", "View › Sidebars", show_properties).pure(),
         CommandSpec::new("workspace.splitVertical", "Split Vertically", "View › Panes", split_vertical)
-            .params(r#"{} (a new pane beside the active one, with a new tab; split already: side by side)"#)
+            .params(r#"{} (a new pane beside the focused one, with a new tab; at most 16 panes)"#)
             .pure(),
         CommandSpec::new("workspace.splitHorizontal", "Split Horizontally", "View › Panes", split_horizontal)
-            .params(r#"{} (a new pane under the active one, with a new tab; split already: one over the other)"#)
+            .params(r#"{} (a new pane under the focused one, with a new tab; at most 16 panes)"#)
             .pure(),
-        CommandSpec::new("workspace.focusOtherPane", "Focus Other Pane", "View › Panes", focus_other_pane)
+        CommandSpec::new("workspace.focusOtherPane", "Focus Next Pane", "View › Panes", focus_other_pane)
             .key("Mod+Alt+Right")
+            .params(r#"{} (the pane after the focused one; after the last: the first)"#)
             .when(split_open)
             .pure(),
         CommandSpec::new("workspace.unsplit", "Close Split", "View › Panes", unsplit)
-            .params(r#"{} (one pane again: the active tab shows; the other stays a tab)"#)
+            .params(r#"{} (one pane again: every tab in it, the active tab shown)"#)
             .when(split_open)
             .pure(),
         CommandSpec::new("workspace.newTab", "New Tab", "View › Tabs", new_tab).key("Mod+T").pure(),
@@ -89,7 +90,9 @@ pub fn specs() -> Vec<CommandSpec> {
             .key("Mod+Shift+T")
             .when(|s| if s.has_closed_tab() { None } else { Some("no tab was closed") })
             .pure(),
-        CommandSpec::new("workspace.tabs", "List Tabs", "View › Tabs", list_tabs).pure(),
+        CommandSpec::new("workspace.tabs", "List Tabs", "View › Tabs", list_tabs)
+            .params(r#"{} (every tab, pane after pane; `panes`: the panes' tree, each pane's tab ids and the one it shows)"#)
+            .pure(),
         CommandSpec::new("workspace.restoreTabs", "Reopen Saved Tabs", "View › Tabs", restore_tabs)
             .when(|s| if s.vault_root.is_some() { None } else { Some("open a vault first") })
             .params(r#"{} (the tabs open when the vault was last left, after the active one)"#)
@@ -165,7 +168,7 @@ pub(crate) fn leave(s: &mut Session) -> Result<bool, CmdError> {
 }
 
 fn tabs_json(s: &Session) -> Value {
-    json!({"tabs": s.tabs(), "active": s.active_tab()})
+    json!({"tabs": s.tabs(), "active": s.active_tab(), "panes": s.panes()})
 }
 
 fn new_tab(s: &mut Session, _: &Value) -> CmdResult {
@@ -236,14 +239,24 @@ fn switch(s: &mut Session, to: usize) -> CmdResult {
     Ok(tabs_json(s))
 }
 
+/// The tab after (`forward`) or before the active one in its pane, around the ends, as its
+/// place in [`Session::tabs`].
+fn pane_neighbour(s: &Session, forward: bool) -> usize {
+    let ids = s.panes().pane_of(s.tab_id()).map(|p| p.tabs.clone()).unwrap_or_default();
+    let n = ids.len().max(1);
+    let at = ids.iter().position(|id| *id == s.tab_id()).unwrap_or(0);
+    let to = if forward { at.saturating_add(1) % n } else { at.checked_sub(1).unwrap_or(n - 1) };
+    ids.get(to).and_then(|id| s.tab_index(*id)).unwrap_or_else(|| s.active_tab())
+}
+
+/// The next tab of the focused pane (Obsidian cycles in the pane).
 fn next_tab(s: &mut Session, _: &Value) -> CmdResult {
-    let to = s.active_tab().saturating_add(1) % s.tab_count();
+    let to = pane_neighbour(s, true);
     switch(s, to)
 }
 
 fn prev_tab(s: &mut Session, _: &Value) -> CmdResult {
-    let n = s.tab_count();
-    let to = s.active_tab().checked_sub(1).unwrap_or(n - 1);
+    let to = pane_neighbour(s, false);
     switch(s, to)
 }
 
@@ -367,23 +380,24 @@ fn show_properties(s: &mut Session, _: &Value) -> CmdResult {
 }
 
 fn split_open(s: &Session) -> Option<&'static str> {
-    if s.workspace.split.is_some() { None } else { Some("the window isn't split") }
+    if s.panes().pane_count() > 1 { None } else { Some("the window has one pane") }
 }
 
-/// Split the window: the active tab stays in the first pane, a new tab opens in the second.
+fn panes_json(s: &Session) -> Value {
+    json!({"panes": s.panes(), "tabs": s.tabs(), "active": s.active_tab()})
+}
+
+/// Split the focused pane: a new pane beside it (or under it) with a new tab, focused.
 fn split(s: &mut Session, vertical: bool) -> CmdResult {
-    if let Some(sp) = s.workspace.split.as_mut() {
-        sp.vertical = vertical;
-        return Ok(json!({"split": s.workspace.split}));
-    }
     if s.tab_count() >= crate::tabs::MAX_TABS {
         return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
     }
-    let first = s.tab_id();
+    if s.panes().pane_count() >= crate::panes::MAX_PANES {
+        return Err(CmdError::Failed(format!("at most {} panes are open at once", crate::panes::MAX_PANES)));
+    }
     leave(s)?;
-    s.push_tab();
-    s.workspace.split = Some(crate::Split { vertical, first, second: s.tab_id(), focus: 1 });
-    Ok(json!({"split": s.workspace.split, "tabs": s.tabs(), "active": s.active_tab()}))
+    s.split_pane(vertical);
+    Ok(panes_json(s))
 }
 
 fn split_vertical(s: &mut Session, _: &Value) -> CmdResult {
@@ -395,14 +409,13 @@ fn split_horizontal(s: &mut Session, _: &Value) -> CmdResult {
 }
 
 fn focus_other_pane(s: &mut Session, _: &Value) -> CmdResult {
-    let sp = s.workspace.split.ok_or_else(|| CmdError::Disabled("the window isn't split".into()))?;
-    let other = if sp.focus == 0 { sp.second } else { sp.first };
-    let i = s.tab_index(other).ok_or_else(|| CmdError::Failed("the other pane's tab is gone".into()))?;
+    let next = s.panes().next_pane().ok_or_else(|| CmdError::Disabled("the window has one pane".into()))?;
+    let i = s.tab_index(next).ok_or_else(|| CmdError::Failed("the other pane's tab is gone".into()))?;
     switch(s, i)?;
-    Ok(json!({"split": s.workspace.split}))
+    Ok(panes_json(s))
 }
 
 fn unsplit(s: &mut Session, _: &Value) -> CmdResult {
-    s.workspace.split = None;
-    Ok(json!({"split": null}))
+    s.merge_panes();
+    Ok(panes_json(s))
 }

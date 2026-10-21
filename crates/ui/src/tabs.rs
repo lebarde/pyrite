@@ -1,11 +1,12 @@
-//! The tab bar above the note: one tab per open note ([`Session::tabs`]), the active one
-//! highlighted, a close button on the active and the hovered tab, New Tab at the end. Thin: a
+//! The tab bar above each pane: one tab per note open in the pane, the one it shows
+//! highlighted, a close button on it and on the hovered tab, New Tab at the end. Thin: a
 //! click asks for a command (`workspace.goToTab`, `workspace.closeTab`, `workspace.newTab`);
 //! every colour and spacing comes from the theme's `tabbar` nodes.
 
 use egui::epaint::text::{LayoutJob, TextWrapping};
 use egui::{Rect, Sense, pos2, vec2};
 use pyrite_engine::Session;
+use pyrite_engine::panes::Pane;
 use pyrite_engine::style::{Node, State};
 
 use crate::look::{Look, paint_box, tint};
@@ -42,8 +43,9 @@ fn plus(painter: &egui::Painter, r: Rect, c: egui::Color32) {
     painter.line_segment([pos2(r.center().x, r.top()), pos2(r.center().x, r.bottom())], s);
 }
 
-/// Paint the tab bar across `ui`'s width; what the user asked for, if anything.
-pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<TabAsk> {
+/// Paint `pane`'s tab bar across `ui`'s width; what the user asked for, if anything (tabs by
+/// their place in [`Session::tabs`]).
+pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> Option<TabAsk> {
     let bar = look.style(&[TABBAR]);
     if bar.hidden {
         return None;
@@ -59,13 +61,17 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<TabAsk> {
     let right = full.right() - bar.padding.right - bar.border_width.right;
     let top = full.top() + bar.padding.top + bar.border_width.top;
 
-    let tabs = s.tabs();
+    let tabs: Vec<(usize, pyrite_engine::TabInfo)> =
+        s.tabs().into_iter().enumerate().filter(|(_, t)| pane.tabs.contains(&t.id)).collect();
     let n = tabs.len().max(1) as f32;
     let room = (right - left - tab_h - GAP * n).max(0.0);
     let w = (room / n).min(base.max_width.unwrap_or(200.0)).max(MIN_TAB);
     let mut ask = None;
     let mut x = left;
-    for (i, t) in tabs.iter().enumerate() {
+    for (i, t) in &tabs {
+        let i = *i;
+        // The tab the pane shows is highlighted in every pane (the focused one has the caret).
+        let shown = t.id == pane.shown;
         let rect = Rect::from_min_size(pos2(x, top), vec2(w, tab_h));
         x += w + GAP;
         let id = ui.id().with(("tab", t.id));
@@ -75,13 +81,13 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<TabAsk> {
             Rect::from_center_size(pos2(rect.right() - pad.right - side / 2.0, rect.center().y), vec2(side, side));
         let close = ui.interact(close_rect, id.with("close"), Sense::click());
         let hovered = resp.hovered() || close.hovered();
-        let classes: &[&str] = if t.active { &["is-active"] } else { &[] };
+        let classes: &[&str] = if shown { &["is-active"] } else { &[] };
         let state = if hovered { State::HOVER } else { 0 };
         let tab = Node::with("tab", classes).state(state);
         let style = look.style(&[TABBAR, tab]);
         paint_box(&painter, rect, &style);
 
-        let show_close = t.active || hovered;
+        let show_close = shown || hovered;
         let text_left = rect.left() + style.padding.left + style.border_width.left;
         let text_right = if show_close { close_rect.left() - 4.0 } else { rect.right() - style.padding.right };
         let fg = tint(style.color, &style);
@@ -104,7 +110,7 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<TabAsk> {
             let inset = (b.padding.top + 2.0).min(side / 3.0);
             cross(&painter, close_rect.shrink(inset), tint(b.color, &b));
         }
-        resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, t.active, &t.title));
+        resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, shown, &t.title));
         close.widget_info(|| {
             egui::WidgetInfo::labeled(egui::WidgetType::Button, show_close, format!("Close {}", t.title))
         });
@@ -138,13 +144,15 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<TabAsk> {
     }
 
     let rect = Rect::from_min_size(pos2(x, top), vec2(tab_h, tab_h));
-    let resp = ui.interact(rect, ui.id().with("new-tab"), Sense::click());
+    let resp = ui.interact(rect, ui.id().with(("new-tab", pane.id)), Sense::click());
     let b = look.style(&[TABBAR, Node::new("button").state(if resp.hovered() { State::HOVER } else { 0 })]);
     paint_box(&painter, rect, &b);
     plus(&painter, rect.shrink((b.padding.top + 4.0).min(tab_h / 3.0)), tint(b.color, &b));
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, "New tab"));
     if resp.on_hover_text("New Tab (Mod+T)").clicked() {
-        ask = Some(TabAsk::New);
+        // In this pane: it gets the focus first.
+        let shown = s.tab_index(pane.shown).filter(|_| pane.shown != s.tab_id());
+        ask = Some(shown.map_or(TabAsk::New, |i| TabAsk::Then(i, "workspace.newTab")));
     }
     ask
 }

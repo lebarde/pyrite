@@ -1286,6 +1286,17 @@ fn the_tabs_come_back_when_the_vault_opens_again() {
     assert_eq!(t.active_tab(), 1);
     assert!(!t.dirty && !t.can_undo(), "reopened notes are not edits");
     assert_eq!(t.doc.plain_text(), "beta");
+    // Each note's caret comes back when the window saved them on closing.
+    s.run("workspace.goToTab", &json!({"index": 0})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("workspace.goToTab", &json!({"index": 1})).unwrap();
+    s.run("select.text", &json!({"text": "et"})).unwrap();
+    s.save_workspace();
+    let mut t = reopen();
+    assert_eq!(t.active_tab(), 1);
+    assert_eq!(t.selected_text(), "et");
+    t.run("workspace.goToTab", &json!({"index": 0})).unwrap();
+    assert_eq!(t.sel, crate::Selection::caret(t.doc.end()));
     // A note that is gone is skipped.
     std::fs::remove_file(dir.join("A.md")).unwrap();
     assert_eq!(tab_titles(&reopen()), ["B", "Graph view"]);

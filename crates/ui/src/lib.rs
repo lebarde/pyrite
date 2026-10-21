@@ -138,7 +138,7 @@ fn needs_params(params: &str) -> bool {
 impl App {
     pub fn new(session: Session) -> Self {
         let look = Look::new(std::sync::Arc::clone(session.appearance.theme()));
-        App {
+        let mut app = App {
             session,
             look,
             editor: Editor::default(),
@@ -164,7 +164,10 @@ impl App {
             fullscreen: false,
             focused: true,
             control: None,
-        }
+        };
+        // The caret of a reopened note is brought into view.
+        app.editor.reveal = true;
+        app
     }
 
     /// The bundled fonts were installed before the first frame (the desktop app does this
@@ -250,6 +253,8 @@ impl App {
         if self.session.disk.conflict.is_some() {
             self.run("file.resolveConflict", json!({"keep": "both"}));
         }
+        // The tabs come back with their carets.
+        self.session.save_workspace();
     }
 
     /// Back in the window: catch up with what other programs did to the open notes and the
@@ -2003,6 +2008,36 @@ mod tests {
         assert!(h.state().session.sel.is_collapsed());
         assert!(h.query_by_label("Add link").is_none());
         h.get_by_label("Format");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Closing and reopening the window: the active tab and each note's caret come back
+    /// (owner's request, 2026-10-21).
+    #[test]
+    fn the_active_tab_and_carets_come_back_after_closing() {
+        let (dir, mut s) = vault("reopen");
+        s.remember_workspace();
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        s.run("file.open", &json!({"path": "sub/B.md", "newTab": true})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        // Back to A from the tab bar, caret on "alpha"'s end.
+        h.state_mut().tab_ask(tabs::TabAsk::Activate(0));
+        h.run();
+        h.state_mut().run("caret.docEnd", json!({}));
+        h.run();
+        h.state_mut().save_on_exit();
+        drop(h);
+        let mut t = Session::new(pyrite_engine::model::Document::new());
+        t.remember_workspace();
+        t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        let mut h = harness(t);
+        h.run();
+        let s = &h.state().session;
+        assert_eq!(s.tabs().len(), 2);
+        assert_eq!(s.active_tab(), 0, "{:?}", s.tabs());
+        assert_eq!(s.doc.plain_text(), "# A\nalpha");
+        assert_eq!(s.sel, pyrite_engine::Selection::caret(s.doc.end()));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

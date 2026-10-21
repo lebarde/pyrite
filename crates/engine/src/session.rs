@@ -240,6 +240,14 @@ impl Session {
         self.keep_tabs = true;
     }
 
+    /// Save the open tabs now, with each note's caret (the window closes). Only in the
+    /// sessions that keep their tabs.
+    pub fn save_workspace(&mut self) {
+        if self.keep_tabs {
+            crate::tabs::saved::save(self);
+        }
+    }
+
     pub fn registry(&self) -> &Registry {
         &self.registry
     }

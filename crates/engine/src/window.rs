@@ -21,6 +21,8 @@ pub const MAX_COORD: f32 = 100_000.0;
 #[serde(default)]
 pub struct WindowState {
     pub maximized: bool,
+    /// Full screen (F11) when it closed; the place and size are the window's before it.
+    pub fullscreen: bool,
     /// The window's outer top-left corner, in points (when known).
     pub x: Option<f32>,
     pub y: Option<f32>,
@@ -78,12 +80,23 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let f = dir.join(FILE);
         assert_eq!(read(&f), None);
-        let w = WindowState { maximized: false, x: Some(40.0), y: Some(-20.0), width: 1100.0, height: 700.0 };
+        let w = WindowState {
+            maximized: false,
+            fullscreen: false,
+            x: Some(40.0),
+            y: Some(-20.0),
+            width: 1100.0,
+            height: 700.0,
+        };
         write(&f, &w).unwrap();
         assert_eq!(read(&f), Some(w));
         let m = WindowState { maximized: true, ..w };
         write(&f, &m).unwrap();
         assert!(read(&f).unwrap().maximized);
+        // Full screen comes back too (owner's request, 2026-10-21).
+        let full = WindowState { fullscreen: true, ..w };
+        write(&f, &full).unwrap();
+        assert!(read(&f).unwrap().fullscreen);
         for bad in [r#"{"width": 1e30, "height": 500}"#, r#"{"width": "wide"}"#, "not json", r#"{"width": NaN}"#] {
             std::fs::write(&f, bad).unwrap();
             assert_eq!(read(&f), None, "{bad}");
@@ -91,7 +104,7 @@ mod tests {
         std::fs::write(&f, r#"{"x": 1e9, "y": 3, "width": 10, "height": 20}"#).unwrap();
         assert_eq!(
             read(&f),
-            Some(WindowState { maximized: false, x: None, y: None, width: MIN_SIZE, height: MIN_SIZE })
+            Some(WindowState { x: None, y: None, width: MIN_SIZE, height: MIN_SIZE, ..WindowState::default() })
         );
         let _ = std::fs::remove_dir_all(&dir);
     }

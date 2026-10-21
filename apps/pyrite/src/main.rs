@@ -24,10 +24,16 @@ impl Desktop {
     /// screen, so it comes back to them).
     fn track(&mut self, ctx: &egui::Context) {
         let info = ctx.input(|i| i.viewport().clone());
-        if info.fullscreen == Some(true) || info.minimized == Some(true) {
+        if info.minimized == Some(true) {
             return;
         }
         let mut w = self.window.unwrap_or_default();
+        w.fullscreen = info.fullscreen == Some(true);
+        if w.fullscreen {
+            // Its place and size are kept for when it leaves full screen.
+            self.window = Some(w).filter(|w| w.width > 0.0).or(self.window);
+            return;
+        }
         w.maximized = info.maximized == Some(true);
         if !w.maximized {
             if let Some(r) = info.inner_rect {
@@ -157,6 +163,11 @@ fn main() -> ExitCode {
     let saved = window::file().and_then(|f| window::read(&f));
     if let Some(w) = saved {
         viewport = viewport.with_inner_size([w.width, w.height]).with_maximized(w.maximized);
+        // Full screen, as it was left (F11 leaves it).
+        if w.fullscreen {
+            viewport = viewport.with_fullscreen(true);
+            session.workspace.fullscreen = true;
+        }
         if let (Some(x), Some(y)) = (w.x, w.y) {
             viewport = viewport.with_position([x, y]);
         }

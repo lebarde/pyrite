@@ -64,6 +64,8 @@ pub struct TabInfo {
     pub graph: Option<&'static str>,
     /// The tab shows a canvas (its file is `path`).
     pub canvas: bool,
+    /// Where its caret and selection are.
+    pub sel: Selection,
 }
 
 /// A note that is no note: a new tab (no file, never edited, nothing in it, no graph).
@@ -119,6 +121,7 @@ impl Session {
                 empty: blank && graph.is_none(),
                 graph: graph_kind(graph),
                 canvas: canvas.is_some(),
+                sel: self.sel,
             }
         };
         let info = |p: &Parked| {
@@ -135,6 +138,7 @@ impl Session {
                 empty: blank && graph.is_none(),
                 graph: graph_kind(graph),
                 canvas: canvas.is_some(),
+                sel: p.sel,
             }
         };
         let at = self.tabs.active.min(self.tabs.others.len());
@@ -414,7 +418,7 @@ pub mod saved {
 
     use super::MAX_TABS;
     use crate::appearance::SETTINGS_DIR;
-    use crate::{CmdError, Session, io};
+    use crate::{CmdError, Selection, Session, io};
 
     const FILE: &str = "workspace.json";
     const MAX_BYTES: usize = 256 * 1024;
@@ -427,6 +431,9 @@ pub mod saved {
         pub path: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub graph: Option<String>,
+        /// The note's caret and selection when the window closed.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub caret: Option<Selection>,
     }
 
     #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -437,8 +444,8 @@ pub mod saved {
     }
 
     /// The session's tabs as they would be saved: notes of the vault and graphs (new tabs and
-    /// notes outside the vault are left out).
-    pub fn current(s: &Session) -> SavedTabs {
+    /// notes outside the vault are left out), with their carets when `carets`.
+    pub fn current(s: &Session, carets: bool) -> SavedTabs {
         let mut out = SavedTabs::default();
         let active = s.active_tab();
         for (i, t) in s.tabs().iter().enumerate() {
@@ -450,7 +457,8 @@ pub mod saved {
             if i == active {
                 out.active = out.tabs.len();
             }
-            out.tabs.push(SavedTab { path, graph });
+            let caret = (carets && path.is_some() && t.sel != Selection::default()).then_some(t.sel);
+            out.tabs.push(SavedTab { path, graph, caret });
         }
         out
     }
@@ -460,16 +468,27 @@ pub mod saved {
     }
 
     /// Save the tabs if they changed since the last save (after every command, in the sessions
-    /// that keep them). Best effort: a vault that can't be written still works.
+    /// that keep them; a caret that moved alone waits for [`save`]). Best effort: a vault that
+    /// can't be written still works.
     pub fn persist(s: &mut Session) {
         let Some(root) = s.vault_root.clone() else { return };
-        let now = current(s);
-        let key = (root.clone(), now.clone());
+        let key = (root.clone(), current(s, false));
         if s.saved_tabs.as_ref() == Some(&key) {
             return;
         }
-        let text = serde_json::to_string_pretty(&now).unwrap_or_default();
-        if io::write_text(&s.access, &file(&root), &text).is_ok() {
+        write(s, &root, key);
+    }
+
+    /// Save the tabs with their carets now (the window closes).
+    pub fn save(s: &mut Session) {
+        let Some(root) = s.vault_root.clone() else { return };
+        let key = (root.clone(), current(s, false));
+        write(s, &root, key);
+    }
+
+    fn write(s: &mut Session, root: &Path, key: (std::path::PathBuf, SavedTabs)) {
+        let text = serde_json::to_string_pretty(&current(s, true)).unwrap_or_default();
+        if io::write_text(&s.access, &file(root), &text).is_ok() {
             s.saved_tabs = Some(key);
         }
     }
@@ -500,6 +519,10 @@ pub mod saved {
             let ok = match (&t.path, t.graph.as_deref()) {
                 (Some(path), graph) => {
                     let ok = s.run("file.open", &json!({"path": path, "newTab": new_tab})).is_ok();
+                    if ok && let Some(c) = t.caret {
+                        // The note may have changed since: the caret stays inside it.
+                        s.sel = Selection { anchor: s.doc.clamp(c.anchor), focus: s.doc.clamp(c.focus) };
+                    }
                     ok && (graph != Some("local") || s.run("graph.openLocal", &json!({})).is_ok())
                 }
                 (None, Some("global")) => s.run("graph.openGlobal", &json!({"newTab": new_tab})).is_ok(),

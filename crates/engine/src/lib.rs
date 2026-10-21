@@ -20,6 +20,7 @@ pub mod clock;
 pub mod cmd;
 pub mod graph;
 pub mod graph_view;
+pub mod icons;
 pub mod io;
 pub mod options;
 pub mod recent;
@@ -88,6 +89,9 @@ pub struct CommandSpec {
     pub params: &'static str,
     /// A JSON object of parameters that must work on the sample document (tested).
     pub example: &'static str,
+    /// Its icon's name in [`icons::ICONS`] (menus, the palette, toolbars). Built-in commands
+    /// get theirs from [`icons::for_command`].
+    pub icon: &'static str,
     /// Changes the document (and so gets an undo step, dirty flag, rollback on failure).
     pub mutates: bool,
     /// Creates its own undo step (false for Undo and Redo themselves).
@@ -111,6 +115,7 @@ impl CommandSpec {
             shortcut: "",
             params: "{}",
             example: "{}",
+            icon: "",
             mutates: true,
             history: true,
             loads: false,
@@ -128,6 +133,10 @@ impl CommandSpec {
     }
     pub const fn example(mut self, e: &'static str) -> Self {
         self.example = e;
+        self
+    }
+    pub const fn icon(mut self, name: &'static str) -> Self {
+        self.icon = name;
         self
     }
     /// Doesn't change the document (navigation, view, queries, export).
@@ -159,7 +168,12 @@ pub struct Registry {
 }
 
 impl Registry {
-    pub fn new(specs: Vec<CommandSpec>) -> Self {
+    pub fn new(mut specs: Vec<CommandSpec>) -> Self {
+        for s in &mut specs {
+            if s.icon.is_empty() {
+                s.icon = icons::for_command(s.id);
+            }
+        }
         let by_id = specs.iter().enumerate().map(|(i, s)| (s.id, i)).collect();
         Registry { specs, by_id }
     }
@@ -177,7 +191,7 @@ impl Registry {
                 .map(|s| {
                     serde_json::json!({
                         "id": s.id, "label": s.label, "location": s.location, "shortcut": s.shortcut,
-                        "params": s.params, "example": s.example, "mutates": s.mutates,
+                        "params": s.params, "example": s.example, "mutates": s.mutates, "icon": s.icon,
                     })
                 })
                 .collect(),

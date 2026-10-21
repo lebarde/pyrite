@@ -113,12 +113,14 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<TabAsk> {
             ask = Some(TabAsk::Activate(i));
         }
         let title = t.title.clone();
-        resp.on_hover_text(t.path.as_ref().map_or(title, |p| p.display().to_string())).context_menu(|ui| {
-            if ui.button("Close").clicked() {
+        resp.on_hover_text(t.path.as_ref().map_or(title.clone(), |p| p.display().to_string())).context_menu(|ui| {
+            crate::menu::title(ui, look, if t.graph.is_some() { "graph" } else { "file-text" }, &title);
+            ui.separator();
+            if crate::menu::command(ui, look, s, "workspace.closeTab", Some("Close")) {
                 ask = Some(TabAsk::Close(i));
                 ui.close();
             }
-            if ui.button("Close others").clicked() {
+            if crate::menu::command(ui, look, s, "workspace.closeOtherTabs", Some("Close others")) {
                 ask = Some(TabAsk::CloseOthers(i));
                 ui.close();
             }

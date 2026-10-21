@@ -1,0 +1,162 @@
+//! Context menus: every row shows its command's icon beside its label (`menu > item`, styled
+//! by the theme: `.title` for the heading row, `.danger` for what deletes, `:disabled` with
+//! the reason on hover). Thin: a row is a command id; the caller runs it.
+
+use egui::{Align2, Sense, vec2};
+use pyrite_engine::Session;
+use pyrite_engine::style::{Node, State};
+
+use crate::look::{Look, color, paint_box, tint};
+
+pub const MENU: Node<'static> = Node::new("menu");
+
+/// Gap between the icon and the label, in pixels.
+const GAP: f32 = 8.0;
+/// The narrowest menu.
+const MIN_WIDTH: f32 = 160.0;
+
+/// One row: `icon`, `label`, an optional hint at its right end (a shortcut, `›` for a
+/// submenu). Clicks only when `enabled`.
+pub fn item(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    icon: &str,
+    label: &str,
+    hint: &str,
+    classes: &[&str],
+    enabled: bool,
+) -> egui::Response {
+    let base = look.style(&[MENU, Node::with("item", classes)]);
+    let font = look.font(&base);
+    let (pad, border) = (base.padding, base.border_width);
+    let side = (base.font_size * 1.15).max(8.0);
+    let text_w = ui.fonts_mut(|f| f.layout_no_wrap(label.to_string(), font.clone(), color(base.color)).size().x);
+    let hint_w = if hint.is_empty() {
+        0.0
+    } else {
+        ui.fonts_mut(|f| f.layout_no_wrap(hint.to_string(), font.clone(), color(base.color)).size().x) + 2.0 * GAP
+    };
+    let needed = pad.left + border.left + side + GAP + text_w + hint_w + pad.right + border.right;
+    let h = (base.font_size * base.line_height).max(side) + pad.top + pad.bottom + border.top + border.bottom;
+    // Every row of a menu is as wide as its widest (remembered from the frame before).
+    let key = ui.id().with("menu-width");
+    let w = ui.ctx().data(|d| d.get_temp::<f32>(key)).unwrap_or(0.0).max(needed).max(MIN_WIDTH);
+    ui.ctx().data_mut(|d| d.insert_temp(key, w));
+    ui.set_min_width(w);
+    let sense = if enabled { Sense::click() } else { Sense::hover() };
+    let (rect, resp) = ui.allocate_exact_size(vec2(w, h), sense);
+    let state = match (enabled, resp.hovered()) {
+        (false, _) => State::DISABLED,
+        (true, true) => State::HOVER,
+        _ => 0,
+    };
+    let style = look.style(&[MENU, Node::with("item", classes).state(state)]);
+    paint_box(ui.painter(), rect, &style);
+    let fg = tint(style.color, &style);
+    let x = rect.left() + style.padding.left + style.border_width.left;
+    let icon_rect = egui::Rect::from_center_size(egui::pos2(x + side / 2.0, rect.center().y), vec2(side, side));
+    crate::icons::paint(icon, ui.painter(), icon_rect, fg);
+    ui.painter().text(egui::pos2(x + side + GAP, rect.center().y), Align2::LEFT_CENTER, label, look.font(&style), fg);
+    if !hint.is_empty() {
+        let right = rect.right() - style.padding.right - style.border_width.right;
+        ui.painter().text(egui::pos2(right, rect.center().y), Align2::RIGHT_CENTER, hint, font, fg.gamma_multiply(0.7));
+    }
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, label));
+    resp
+}
+
+/// The menu's heading: what it acts on (not clickable).
+pub fn title(ui: &mut egui::Ui, look: &mut Look, icon: &str, text: &str) {
+    item(ui, look, icon, text, "", &["title"], false);
+}
+
+/// A command's row: its icon, and `label` (or its own label); greyed out with the reason on
+/// hover when the command can't run now. Whether it was clicked (and can run).
+pub fn command(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str, label: Option<&str>) -> bool {
+    command_with(ui, look, s, id, label, &[])
+}
+
+/// [`command`] with classes on the row (`danger`).
+pub fn command_with(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    s: &Session,
+    id: &str,
+    label: Option<&str>,
+    classes: &[&str],
+) -> bool {
+    let Some(spec) = s.registry().get(id) else { return false };
+    let why = (spec.enabled)(s);
+    let resp = item(ui, look, spec.icon, label.unwrap_or(spec.label), spec.shortcut, classes, why.is_none());
+    let clicked = resp.clicked();
+    if let Some(why) = why {
+        resp.on_hover_text(why);
+    }
+    clicked
+}
+
+/// A row that opens a submenu on hover (`›`), filled by `content`.
+pub fn submenu<R>(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    icon: &str,
+    label: &str,
+    content: impl FnOnce(&mut egui::Ui, &mut Look) -> R,
+) -> Option<R> {
+    let resp = item(ui, look, icon, label, "›", &[], true);
+    egui::containers::menu::SubMenu::new().show(ui, &resp, |ui| content(ui, look)).map(|r| r.inner)
+}
+
+/// What a note's menu asks for.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum NoteAsk {
+    OpenInNewTab,
+    Rename,
+    /// Choose a folder, then `vault.moveFile`.
+    Move,
+    /// Confirm, then `file.delete`.
+    Delete,
+    /// One of the copy-path commands, on this note.
+    Copy(&'static str),
+}
+
+/// A note's context menu (the file explorer, the graph view): its name on top, then open,
+/// rename, move, copy its path, and Delete last, in the danger colour.
+pub fn note(ui: &mut egui::Ui, look: &mut Look, s: &Session, title_text: &str) -> Option<NoteAsk> {
+    let mut ask = None;
+    title(ui, look, "file-text", title_text);
+    ui.separator();
+    if item(ui, look, "tab-plus", "Open in new tab", "", &[], true).clicked() {
+        ask = Some(NoteAsk::OpenInNewTab);
+    }
+    if command(ui, look, s, "file.rename", Some("Rename…")) {
+        ask = Some(NoteAsk::Rename);
+    }
+    if command(ui, look, s, "vault.moveFile", Some("Move file to…")) {
+        ask = Some(NoteAsk::Move);
+    }
+    let copy = submenu(ui, look, "copy", "Copy path", |ui, look| {
+        let mut asked = None;
+        for (id, label) in [
+            ("file.copyUrl", "As Pyrite URL"),
+            ("file.copyPath", "From vault folder"),
+            ("file.copySystemPath", "From system root"),
+        ] {
+            if command(ui, look, s, id, Some(label)) {
+                asked = Some(NoteAsk::Copy(id));
+            }
+        }
+        asked
+    });
+    if let Some(Some(a)) = copy {
+        ask = Some(a);
+    }
+    ui.separator();
+    if command_with(ui, look, s, "file.delete", Some("Delete file"), &["danger"]) {
+        ask = Some(NoteAsk::Delete);
+    }
+    if ask.is_some() {
+        ui.close();
+    }
+    ask
+}

@@ -9,37 +9,26 @@ use pyrite_engine::style::{Node, State};
 use serde_json::json;
 
 use crate::App;
-use crate::icons::{self, Icon};
+use crate::icons;
 use crate::look;
 
-/// The toolbar's buttons, left to right; the view toggle sits at its right end.
-pub const TOOLBAR: &[(&str, Icon)] = &[
-    ("file.new", Icon::New),
-    ("edit.undo", Icon::Undo),
-    ("edit.redo", Icon::Redo),
-    ("graph.openGlobal", Icon::Graph),
-    ("workspace.commandPalette", Icon::Commands),
-    ("workspace.openSettings", Icon::Settings),
-];
+/// The toolbar's buttons, left to right (each shows its command's icon); the view toggle sits
+/// at its right end.
+pub const TOOLBAR: &[&str] =
+    &["file.new", "edit.undo", "edit.redo", "graph.open", "workspace.commandPalette", "workspace.openSettings"];
 
 /// The formatting bar's buttons, in groups: inline, lines, links.
-pub const FORMATBAR: &[&[(&str, Icon)]] = &[
+pub const FORMATBAR: &[&[&str]] = &[
+    &["format.bold", "format.italic", "format.strikethrough", "format.highlight", "format.code"],
     &[
-        ("format.bold", Icon::Bold),
-        ("format.italic", Icon::Italic),
-        ("format.strikethrough", Icon::Strikethrough),
-        ("format.highlight", Icon::Highlight),
-        ("format.code", Icon::Code),
+        "format.heading",
+        "format.blockquote",
+        "format.bulletList",
+        "format.numberedList",
+        "format.taskList",
+        "format.codeBlock",
     ],
-    &[
-        ("format.heading", Icon::Heading),
-        ("format.blockquote", Icon::Quote),
-        ("format.bulletList", Icon::BulletList),
-        ("format.numberedList", Icon::NumberedList),
-        ("format.taskList", Icon::TaskList),
-        ("format.codeBlock", Icon::CodeBlock),
-    ],
-    &[("link.insertWikilink", Icon::Wikilink)],
+    &["link.insertWikilink"],
 ];
 
 /// The heading button's menu: `format.heading` levels.
@@ -57,17 +46,19 @@ const HEADINGS: &[(&str, u64)] = &[
 const BUTTON: f32 = 28.0;
 
 impl App {
-    /// One command's button in `bar`: its icon in a box styled by `bar > button`. `off` is a
-    /// reason it can't run now besides the command's own. The response, and whether it runs.
+    /// One command's button in `bar`: its icon (or `icon`) in a box styled by `bar > button`.
+    /// `off` is a reason it can't run now besides the command's own. The response, and whether
+    /// it runs.
     fn button(
         &mut self,
         ui: &mut egui::Ui,
         bar: &'static str,
         id: &'static str,
-        icon: Icon,
+        icon: Option<&'static str>,
         off: Option<&'static str>,
     ) -> Option<(egui::Response, bool)> {
         let spec = self.session.registry().get(id)?;
+        let icon = icon.unwrap_or(spec.icon);
         let why = (spec.enabled)(&self.session).or(off);
         let (label, shortcut) = (spec.label, spec.shortcut);
         let (rect, resp) = ui.allocate_exact_size(Vec2::splat(BUTTON), Sense::click());
@@ -94,14 +85,13 @@ impl App {
 
     pub(crate) fn toolbar(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
-            for (id, icon) in TOOLBAR {
-                if *id == "graph.openGlobal" {
+            for id in TOOLBAR {
+                if *id == "graph.open" {
                     ui.separator();
+                    self.graph_button(ui);
+                    continue;
                 }
-                // The graph button closes the graph view it opened.
-                let id: &'static str =
-                    if *id == "graph.openGlobal" && self.session.graph_view.is_some() { "graph.close" } else { id };
-                if let Some((resp, on)) = self.button(ui, "toolbar", id, *icon, None)
+                if let Some((resp, on)) = self.button(ui, "toolbar", id, None, None)
                     && resp.clicked()
                     && on
                 {
@@ -111,9 +101,9 @@ impl App {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 // The note's view: the book reads it, the pencil edits it again.
                 let reading = self.session.appearance.mode == Mode::Reading;
-                let icon = if reading { Icon::Edit } else { Icon::Read };
+                let icon = if reading { "edit" } else { "read" };
                 let id = "workspace.togglePreviewMode";
-                if let Some((resp, on)) = self.button(ui, "toolbar", id, icon, None)
+                if let Some((resp, on)) = self.button(ui, "toolbar", id, Some(icon), None)
                     && resp.clicked()
                     && on
                 {
@@ -121,6 +111,22 @@ impl App {
                 }
             });
         });
+    }
+
+    /// The graph button: the open note's local graph, else the whole vault's (`graph.open`);
+    /// Mod+click opens the whole vault's in a new tab. Over a graph, it closes it.
+    fn graph_button(&mut self, ui: &mut egui::Ui) {
+        let showing = self.session.graph_view.is_some();
+        let id = if showing { "graph.close" } else { "graph.open" };
+        let Some((resp, on)) = self.button(ui, "toolbar", id, Some("graph"), None) else { return };
+        let resp = resp.on_hover_text("Mod+click: the whole vault in a new tab");
+        if resp.clicked() && on {
+            if ui.input(|i| i.modifiers.command) {
+                self.run("graph.open", json!({"global": true, "newTab": true}));
+            } else {
+                self.run(id, json!({}));
+            }
+        }
     }
 
     /// The formatting bar: off in Reading view and in an empty tab, where there is nothing to
@@ -138,13 +144,13 @@ impl App {
                 if g > 0 {
                     ui.separator();
                 }
-                for (id, icon) in *group {
+                for id in *group {
                     // A link needs its target: the selected text.
                     let off = off.or_else(|| {
                         (*id == "link.insertWikilink" && self.session.sel.is_collapsed())
                             .then_some("select the note's name first")
                     });
-                    let Some((resp, on)) = self.button(ui, "formatbar", id, *icon, off) else { continue };
+                    let Some((resp, on)) = self.button(ui, "formatbar", id, None, off) else { continue };
                     if *id == "format.heading" {
                         if on {
                             egui::Popup::menu(&resp).show(|ui| {

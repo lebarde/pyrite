@@ -146,16 +146,18 @@ fn setting(ui: &mut egui::Ui, set: &Value, accent: [u8; 3], dialog: &mut Dialog,
                 }
             }
             Some("number") => {
-                if !value.is_null() && ui.small_button("Reset").on_hover_text("The theme's own").clicked() {
+                let resets = at(set, "reset").as_bool() == Some(true);
+                if resets && !value.is_null() && ui.small_button("Reset").on_hover_text("The theme's own").clicked() {
                     runs.push((command.clone(), json!({})));
                     dialog.dragging = None;
                 }
+                let unit = at(set, "unit").as_str().map(|u| format!(" {u}")).unwrap_or_default();
                 let (min, max) = (at(set, "min").as_f64().unwrap_or(0.0), at(set, "max").as_f64().unwrap_or(100.0));
                 let mut v = match &dialog.dragging {
                     Some((d, v)) if *d == id => *v,
                     _ => value.as_f64().unwrap_or(16.0),
                 };
-                let resp = ui.add(egui::Slider::new(&mut v, min..=max).step_by(1.0).suffix(" px"));
+                let resp = ui.add(egui::Slider::new(&mut v, min..=max).step_by(1.0).suffix(unit));
                 if resp.dragged() {
                     dialog.dragging = Some((id, v));
                 } else if resp.changed() || resp.drag_stopped() {

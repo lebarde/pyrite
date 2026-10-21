@@ -13,6 +13,7 @@
   --text-muted: #b39e92;
   --text-faint: #7c6a60;
   --text-on-accent: #24100a;
+  --text-error: #f29a7a;
 
   --background-hover: color-mix(in srgb, #ffb38a 9%, transparent);
   --background-code: color-mix(in srgb, #ffb38a 8%, transparent);

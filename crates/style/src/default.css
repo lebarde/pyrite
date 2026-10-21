@@ -11,6 +11,7 @@
  *     statusbar
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
+ *     menu > item (.title .danger :hover :disabled)   a context menu
  *     editor > item (.action :hover), span.hint      an empty tab: what to do
  *     editor
  *       p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
@@ -35,6 +36,7 @@
   --text-muted: #67645e;
   --text-faint: #9a968d;
   --text-on-accent: #ffffff;
+  --text-error: #b3392f;
 
   /* Derived */
   --background-hover: color-mix(in srgb, var(--text) 8%, transparent);
@@ -92,6 +94,7 @@
   --text-muted: #a09d96;
   --text-faint: #6f6c66;
   --text-on-accent: #10201b;
+  --text-error: #e3796d;
   --background-hover: color-mix(in srgb, var(--text) 9%, transparent);
   --selection: color-mix(in srgb, var(--accent) 30%, transparent);
   --active: color-mix(in srgb, var(--accent) 18%, transparent);
@@ -153,6 +156,13 @@ editor span.hint { color: var(--text-muted); font-size: 1.1em; margin: 0 0 12px 
 editor item { padding: 4px 10px; border-radius: var(--radius); }
 editor item:hover { background: var(--background-hover); }
 editor item.action { color: var(--accent); }
+
+menu item { padding: 4px 8px; border-radius: var(--radius); }
+menu item:hover { background: var(--background-hover); }
+menu item:disabled { color: var(--text-faint); }
+menu item.title { color: var(--text-muted); font-weight: bold; }
+menu item.danger { color: var(--text-error); }
+menu item.danger:hover { background: color-mix(in srgb, var(--text-error) 14%, transparent); }
 
 palette { background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
 palette input { background: var(--background-secondary); border-radius: var(--radius); padding: 6px; }

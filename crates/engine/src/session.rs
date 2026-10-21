@@ -92,8 +92,10 @@ pub struct Session {
     pub clipboard: String,
     /// Which side panels show (`workspace.toggleLeftSidebar`, `workspace.toggleRightSidebar`).
     pub workspace: Workspace,
-    /// The graph view, while it is open (`graph.openGlobal`, `graph.openLocal`).
+    /// The active tab's graph view, while it shows one (`graph.openGlobal`, `graph.openLocal`).
     pub graph_view: Option<crate::cmd::graph::GraphView>,
+    /// The graph filters used last: a graph opened in another tab starts with them.
+    pub graph_filters: crate::graph_view::GraphQuery,
     /// The vault's options: files and links, templates (`files.*`, `templates.*`).
     pub options: crate::options::Options,
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
@@ -104,6 +106,11 @@ pub struct Session {
     pub files_version: u64,
     /// The other open notes (`workspace.*Tab` commands); the active one is this session's.
     pub(crate) tabs: crate::tabs::Tabs,
+    /// Whether this session saves the vault's open tabs and reopens them with the vault
+    /// ([`Session::remember_workspace`]).
+    pub keep_tabs: bool,
+    /// The tabs last saved, and in which vault (saved again only when they change).
+    pub(crate) saved_tabs: Option<(PathBuf, crate::tabs::saved::SavedTabs)>,
     pub(crate) history: Vec<Arc<Snapshot>>,
     pub(crate) redo: Vec<Arc<Snapshot>>,
     pub(crate) typing_open: bool,
@@ -145,7 +152,10 @@ impl Session {
             clipboard: String::new(),
             workspace: Workspace::default(),
             graph_view: None,
+            graph_filters: crate::graph_view::GraphQuery::default(),
             tabs: crate::tabs::Tabs::default(),
+            keep_tabs: false,
+            saved_tabs: None,
             history: Vec::new(),
             redo: Vec::new(),
             typing_open: false,
@@ -160,6 +170,12 @@ impl Session {
     /// Keep the user's list of recent vaults (the app and the CLI do; see [`crate::recent`]).
     pub fn remember_vaults(&mut self) {
         self.recent_vaults = crate::io::cache_dir().map(|d| d.join(crate::recent::FILE));
+    }
+
+    /// Save the vault's open tabs as they change, and reopen them when the vault opens (the
+    /// desktop app does; scripts and agents start from an empty tab).
+    pub fn remember_workspace(&mut self) {
+        self.keep_tabs = true;
     }
 
     pub fn registry(&self) -> &Registry {
@@ -273,6 +289,9 @@ impl Session {
                     steps.push((id.to_string(), params.clone()));
                 }
                 self.clamp_selection();
+                if self.depth == 0 && self.keep_tabs {
+                    crate::tabs::saved::persist(self);
+                }
             }
             Err(e) => {
                 self.loaded = false;

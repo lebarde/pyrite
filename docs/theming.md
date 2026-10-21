@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph view nodes) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (context menus) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -28,6 +28,7 @@ app (:root, .theme-light | .theme-dark)
   graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
                                                                   the graph view
   palette > input, item (.is-selected :hover :disabled) > kbd, span.location
+  menu > item (.title .danger :hover :disabled)                   a context menu: icon and label
   editor > item (.action :hover), span.hint                       an empty tab: what to do
   editor
     p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
@@ -42,6 +43,9 @@ app (:root, .theme-light | .theme-dark)
   grows with its links) and `link` (a line: its border's width and colour). Notes in a
   top-level folder get `.group-1` to `.group-6` (one per folder, in order), coloured by
   `--graph-1` to `--graph-6`; the same nodes colour `graph.exportSvg`.
+- A context menu is `menu`; each row is an `item` with its command's icon (drawn in the row's
+  colour), `.title` for the heading (what the menu acts on), `.danger` for what deletes
+  (`--text-error`), `:disabled` for a command that can't run now.
 - A line is one element: `h2` for `## Plan`, `li.task.done` for `- [x] …`, `pre` inside a code
   fence (`pre.fence` for the fence lines), `tr.head` / `tr` for a table's rows (their cells
   are `th` / `td`; the delimiter row is hidden while the table is rendered). The caret's lines
@@ -64,7 +68,7 @@ then per element. `appearance.vocabulary {"part": "variables"}` lists them.
 
 | Tier | Variables |
 |---|---|
-| Palette | `--accent`, `--background`, `--background-secondary`, `--text`, `--text-muted`, `--text-faint`, `--text-on-accent` |
+| Palette | `--accent`, `--background`, `--background-secondary`, `--text`, `--text-muted`, `--text-faint`, `--text-on-accent`, `--text-error` (Delete in a menu) |
 | Derived (from the palette, with `color-mix()`) | `--background-hover`, `--background-code`, `--border`, `--selection`, `--active`, `--highlight`, `--link` |
 | Type and metrics | `--font-interface`, `--font-text`, `--font-monospace`, `--font-size`, `--font-size-interface`, `--line-height`, `--line-width`, `--radius`, `--caret-width` |
 | Headings | `--h1-size` … `--h6-size`, `--heading-weight`, `--heading-color` |
@@ -216,6 +220,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | `menu > item` (`.title`, `.danger`), `--text-error` |
 | 2026-10-21 | minor | `graph`, `node`, `link`; variables `--graph-node`, `--graph-line`, `--graph-1` to `--graph-6` |
 | 2026-10-20 | minor | `formatbar` |
 | 2026-10-20 | minor | `tabbar`, `tab` and the empty tab's nodes |

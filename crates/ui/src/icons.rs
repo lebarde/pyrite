@@ -1,90 +1,13 @@
-//! Icons as SVG path data in the code: original shapes on a 24 × 24 grid, no image files,
-//! nothing from another product. [`paint`] reads the path (`M L H V C Q Z`, absolute and
-//! relative) and strokes it in the theme's colour, scaled to the button.
+//! Icons: the engine's SVG path data ([`pyrite_engine::icons`], original shapes on a 24 × 24
+//! grid, no image files, nothing from another product). [`paint`] reads the path
+//! (`M L H V C Q A Z`, absolute and relative) and strokes it in the theme's colour, scaled to
+//! the button.
 
 use egui::{Color32, Painter, Pos2, Rect, Shape, Stroke, pos2};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Icon {
-    New,
-    Undo,
-    Redo,
-    Commands,
-    Settings,
-    Read,
-    Edit,
-    Bold,
-    Italic,
-    Strikethrough,
-    Highlight,
-    Code,
-    Heading,
-    Quote,
-    BulletList,
-    NumberedList,
-    TaskList,
-    CodeBlock,
-    Wikilink,
-    Graph,
-}
-
-impl Icon {
-    /// The icon's SVG path, on a 24 × 24 grid.
-    pub fn path(self) -> &'static str {
-        match self {
-            // A sheet with a folded corner.
-            Icon::New => "M6 3h8l4 4v14H6z M14 3v4h4",
-            // A hooked arrow; Redo is its mirror image.
-            Icon::Undo => "M9 7L5 11l4 4 M5 11h9C17 11 19 13 19 15.5C19 18 17 20 14 20h-3",
-            Icon::Redo => "M15 7l4 4-4 4 M19 11h-9C7 11 5 13 5 15.5C5 18 7 20 10 20h3",
-            // A prompt in a window.
-            Icon::Commands => "M3 4h18v16H3z M7 9l3 3-3 3 M12 15h5",
-            // A toothed wheel: a ring, a hub, eight teeth.
-            Icon::Settings => {
-                "M18 12C18 15.3 15.3 18 12 18C8.7 18 6 15.3 6 12C6 8.7 8.7 6 12 6C15.3 6 18 8.7 18 12z \
-                 M14.5 12C14.5 13.4 13.4 14.5 12 14.5C10.6 14.5 9.5 13.4 9.5 12C9.5 10.6 10.6 9.5 12 9.5C13.4 9.5 14.5 10.6 14.5 12z \
-                 M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.2 2.2 M16.2 16.2l2.2 2.2 M5.6 18.4l2.2-2.2 M16.2 7.8l2.2-2.2"
-            }
-            // An open book.
-            Icon::Read => "M3 5C6 4 9 4 12 6v14C9 18 6 18 3 19z M21 5C18 4 15 4 12 6v14C15 18 18 18 21 19z",
-            // A pencil.
-            Icon::Edit => "M4 20l1-5L15 5l4 4L9 19z M13 7l4 4 M5 15l4 4",
-            Icon::Bold => {
-                "M7 4h6C15.2 4 17 5.6 17 7.75C17 9.9 15.2 11.5 13 11.5H7z M7 11.5h7C16.2 11.5 18 13.3 18 15.75C18 18.2 16.2 20 14 20H7z"
-            }
-            Icon::Italic => "M10 4h8 M6 20h8 M15 4L9 20",
-            Icon::Strikethrough => {
-                "M4 12h16 M16.5 7C16 5 14.2 4 12 4C9.2 4 7.5 5.5 7.5 7.5C7.5 9.3 8.8 10.4 11 11 \
-                 M7.5 17C8 19 10 20 12 20C14.8 20 16.5 18.5 16.5 16.5C16.5 15.4 16 14.6 15 14"
-            }
-            // A marker over a line.
-            Icon::Highlight => "M9 15l8-8 3 3-8 8z M9 15l-3 3h5l1-1 M4 21h16",
-            Icon::Code => "M9 7l-5 5 5 5 M15 7l5 5-5 5",
-            Icon::Heading => "M6 4v16 M18 4v16 M6 12h12",
-            Icon::Quote => "M5 5v14 M10 8h9 M10 12h9 M10 16h6",
-            Icon::BulletList => "M4 5h2v2H4z M4 11h2v2H4z M4 17h2v2H4z M10 6h10 M10 12h10 M10 18h10",
-            Icon::NumberedList => {
-                "M4 5l1.5-1v5 M3.5 15C3.5 14 4.3 13.5 5 13.5C5.8 13.5 6.5 14 6.5 14.8C6.5 15.8 3.5 17 3.5 18.5h3 \
-                 M10 6h10 M10 12h10 M10 18h10"
-            }
-            Icon::TaskList => "M3 4h5v5H3z M4.3 6.6l1.2 1.2 2-2.6 M3 15h5v5H3z M11 6.5h10 M11 17.5h10",
-            Icon::CodeBlock => "M3 4h18v16H3z M9 10l-2 2 2 2 M15 10l2 2-2 2 M13 9l-2 6",
-            // Double brackets: `[[ ]]`.
-            Icon::Wikilink => "M5 5H3v14h2 M8 5H6v14h2 M16 5h2v14h-2 M19 5h2v14h-2",
-            // Three dots, linked.
-            Icon::Graph => {
-                "M14.5 5.5C14.5 6.9 13.4 8 12 8C10.6 8 9.5 6.9 9.5 5.5C9.5 4.1 10.6 3 12 3C13.4 3 14.5 4.1 14.5 5.5z \
-                 M8.5 18C8.5 19.4 7.4 20.5 6 20.5C4.6 20.5 3.5 19.4 3.5 18C3.5 16.6 4.6 15.5 6 15.5C7.4 15.5 8.5 16.6 8.5 18z \
-                 M20.5 16C20.5 17.4 19.4 18.5 18 18.5C16.6 18.5 15.5 17.4 15.5 16C15.5 14.6 16.6 13.5 18 13.5C19.4 13.5 20.5 14.6 20.5 16z \
-                 M10.8 7.7L7.2 15.8 M13.3 7.7l3.4 6 M8.5 17.6l7-1.2"
-            }
-        }
-    }
-
-    /// Bold is drawn with a heavier line.
-    fn weight(self) -> f32 {
-        if self == Icon::Bold { 1.5 } else { 1.0 }
-    }
+/// Bold is drawn with a heavier line.
+fn weight(name: &str) -> f32 {
+    if name == "bold" { 1.5 } else { 1.0 }
 }
 
 /// Curves are drawn as this many straight pieces.
@@ -227,6 +150,15 @@ pub fn outline(d: &str) -> Vec<(Vec<Pos2>, bool)> {
                 }
                 pos = end;
             }
+            'A' => {
+                let Some(n) = take(&mut i, 7) else { break };
+                let at = |k: usize| n.get(k).copied().unwrap_or(0.0);
+                let end = base(pos, at(5), at(6));
+                for p in arc(pos, at(0), at(1), at(3) != 0.0, at(4) != 0.0, end) {
+                    push(&mut cur, p);
+                }
+                pos = end;
+            }
             // An unknown command: skip its numbers.
             _ => i += 1,
         }
@@ -237,12 +169,61 @@ pub fn outline(d: &str) -> Vec<(Vec<Pos2>, bool)> {
     subpaths
 }
 
-/// Paint `icon` into `r` in colour `c`.
-pub fn paint(icon: Icon, p: &Painter, r: Rect, c: Color32) {
+/// The points of an elliptical arc from `p0` to `p1` (SVG's endpoint form, without rotation),
+/// `p1` included. Degenerate arcs are a straight line.
+fn arc(p0: Pos2, rx: f32, ry: f32, large: bool, sweep: bool, p1: Pos2) -> Vec<Pos2> {
+    use std::f32::consts::TAU;
+    let (mut rx, mut ry) = (rx.abs(), ry.abs());
+    if rx < 1e-6 || ry < 1e-6 || p0 == p1 {
+        return vec![p1];
+    }
+    let (x1, y1) = ((p0.x - p1.x) / 2.0, (p0.y - p1.y) / 2.0);
+    let lambda = x1 * x1 / (rx * rx) + y1 * y1 / (ry * ry);
+    if lambda > 1.0 {
+        rx *= lambda.sqrt();
+        ry *= lambda.sqrt();
+    }
+    let num = rx * rx * ry * ry - rx * rx * y1 * y1 - ry * ry * x1 * x1;
+    let den = rx * rx * y1 * y1 + ry * ry * x1 * x1;
+    if den <= 0.0 {
+        return vec![p1];
+    }
+    let sign = if large == sweep { -1.0 } else { 1.0 };
+    let coef = sign * (num / den).max(0.0).sqrt();
+    let (cx1, cy1) = (coef * rx * y1 / ry, -coef * ry * x1 / rx);
+    let (cx, cy) = (cx1 + (p0.x + p1.x) / 2.0, cy1 + (p0.y + p1.y) / 2.0);
+    let angle = |ux: f32, uy: f32, vx: f32, vy: f32| (ux * vy - uy * vx).atan2(ux * vx + uy * vy);
+    let (ux, uy) = ((x1 - cx1) / rx, (y1 - cy1) / ry);
+    let (vx, vy) = ((-x1 - cx1) / rx, (-y1 - cy1) / ry);
+    let start = angle(1.0, 0.0, ux, uy);
+    let mut delta = angle(ux, uy, vx, vy);
+    if !sweep && delta > 0.0 {
+        delta -= TAU;
+    } else if sweep && delta < 0.0 {
+        delta += TAU;
+    }
+    if !delta.is_finite() || !start.is_finite() {
+        return vec![p1];
+    }
+    let steps = ((delta.abs() / (TAU / 32.0)).ceil() as usize).clamp(2, 64);
+    let mut out: Vec<Pos2> = (1..steps)
+        .map(|k| {
+            let t = start + delta * k as f32 / steps as f32;
+            pos2(cx + rx * t.cos(), cy + ry * t.sin())
+        })
+        .collect();
+    out.push(p1);
+    out
+}
+
+/// Paint the icon named `name` ([`pyrite_engine::icons::ICONS`]) into `r` in colour `c`;
+/// nothing for an unknown name.
+pub fn paint(name: &str, p: &Painter, r: Rect, c: Color32) {
+    let Some(d) = pyrite_engine::icons::path(name) else { return };
     let scale = r.width().min(r.height()) / 24.0;
     let origin = r.center() - egui::vec2(12.0, 12.0) * scale;
-    let stroke = Stroke::new((1.9 * scale * icon.weight()).clamp(1.0, 4.0), c);
-    for (pts, closed) in outline(icon.path()) {
+    let stroke = Stroke::new((1.9 * scale * weight(name)).clamp(1.0, 4.0), c);
+    for (pts, closed) in outline(d) {
         let pts: Vec<Pos2> = pts.into_iter().map(|q| origin + q.to_vec2() * scale).collect();
         p.add(if closed { Shape::closed_line(pts, stroke) } else { Shape::line(pts, stroke) });
     }
@@ -268,43 +249,45 @@ mod tests {
 
     #[test]
     fn every_icon_is_a_drawable_path_on_the_grid() {
-        use Icon::*;
-        let all = [
-            New,
-            Undo,
-            Redo,
-            Commands,
-            Settings,
-            Read,
-            Edit,
-            Bold,
-            Italic,
-            Strikethrough,
-            Highlight,
-            Code,
-            Heading,
-            Quote,
-            BulletList,
-            NumberedList,
-            TaskList,
-            CodeBlock,
-            Wikilink,
-            Graph,
-        ];
-        for icon in all {
-            let o = outline(icon.path());
-            assert!(!o.is_empty(), "{icon:?}");
+        for (name, d) in pyrite_engine::icons::ICONS {
+            let o = outline(d);
+            assert!(!o.is_empty(), "{name}");
             for (pts, _) in &o {
                 for p in pts {
-                    assert!((0.0..=24.0).contains(&p.x) && (0.0..=24.0).contains(&p.y), "{icon:?}: {p:?}");
+                    assert!((0.0..=24.0).contains(&p.x) && (0.0..=24.0).contains(&p.y), "{name}: {p:?}");
                 }
             }
         }
     }
 
     #[test]
+    fn arcs_make_circles() {
+        // Two half circles of radius 5 around (12, 12).
+        let o = outline("M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0");
+        assert_eq!(o.len(), 1);
+        for p in &o[0].0 {
+            assert!((p.distance(pos2(12.0, 12.0)) - 5.0).abs() < 0.01, "{p:?}");
+        }
+        assert!(o[0].0.iter().any(|p| p.y > 16.9) && o[0].0.iter().any(|p| p.y < 7.1), "both halves");
+    }
+
+    #[test]
     fn broken_paths_never_panic() {
-        for d in ["", "M", "M1", "L1 2", "C1 2 3", "Zz", "M1 2 x 3 4", "M1e 2", "M--1 2", "M1 2Q"] {
+        for d in [
+            "",
+            "M",
+            "M1",
+            "L1 2",
+            "C1 2 3",
+            "Zz",
+            "M1 2 x 3 4",
+            "M1e 2",
+            "M--1 2",
+            "M1 2Q",
+            "M0 0A",
+            "M0 0A0 0 0 1 1 5 5",
+            "M1 1A1e30 1e-30 0 0 1 1 1",
+        ] {
             let _ = outline(d);
         }
     }

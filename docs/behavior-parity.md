@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (links follow renames, location for new notes, templates, link suggestions) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph button, zoom and menus; tabs reopened) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -55,6 +55,10 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Add, edit and remove frontmatter properties and tags | updates note metadata and YAML frontmatter properties | `frontmatter_property_and_tag_manipulation` |
 | Search & replace in file, tag search, and quick switcher | finds/replaces occurrences in document, queries vault notes and tags | `search_and_replace_in_file_and_quick_switcher` |
 | Link extract & split, global search, file reveal & palette | refactors notes to link, performs vault-wide search, exposes palette | `link_refactor_and_split_and_global_search_and_workspace_commands` |
+| Graph button in the toolbar | the open note's local graph (depth: Settings › Graph, 2 by default), else the whole vault's; Mod+click opens the whole vault's in a new tab; over a graph it closes it; without a vault the view explains what it will show and offers to open one | `the_graph_button_opens_the_local_graph_of_the_open_note`, `the_graph_button_menu_and_zoom`, `the_graph_view_without_a_vault_explains_itself` |
+| Zoom the graph | scroll or pinch around the pointer; `graph.zoomIn` / `graph.zoomOut` / `graph.zoomToFit` (Mod+= / Mod+- / Mod+0, or + - 0 over the graph, the background's menu, the buttons) ease the view | `zoom_commands_ask_the_graph_view_to_zoom`, `the_graph_button_menu_and_zoom` |
+| Right-click a note (graph dot or explorer) | a menu headed by its name: Open in new tab, Rename…, Move file to… (a folder from the palette), Copy path › As Pyrite URL (`pyrite://open?vault=…&file=…`) / From vault folder / From system root, then Delete file (danger colour, confirmed, to `.trash`); every row shows its command's icon | `notes_paths_are_copied_and_notes_moved_into_folders`, `the_graph_button_menu_and_zoom` |
+| Reopen the vault | the tabs left open (notes, graphs) come back, the active one active, notes that are gone skipped (Settings › General › Reopen tabs at startup; the desktop app only: scripts and agents start empty, or run `workspace.restoreTabs`) | `the_tabs_come_back_when_the_vault_opens_again` |
 
 ## Known differences
 
@@ -69,6 +73,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Graph button (local graph of the open note), graph tabs, graph zoom, note context menus with icons, tabs reopened with the vault |
 | 2026-10-21 | minor | Links follow renames and moves; location for new notes; templates; daily note on the local date; `[[` suggestions |
 | 2026-10-20 | minor | Tabs: new, switch, close, reopen, open in a new tab; one tab per note |
 | 2026-10-20 | minor | BUGS.md: word moves and deletes, paragraph moves (`Mod+Up` no longer folds), unresolved links create the note |

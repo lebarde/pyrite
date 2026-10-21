@@ -50,7 +50,22 @@ pub fn specs() -> Vec<CommandSpec> {
         .params(r#"{"path"?: string}"#)
         .example(r#"{"path": "example.md"}"#)
         .pure(),
+        CommandSpec::new("file.copyUrl", "Copy Pyrite URL", "File › Copy Path", copy_url)
+            .params(COPY_PARAMS)
+            .example(r#"{"path": "example.md"}"#)
+            .pure(),
+        CommandSpec::new("file.copyPath", "Copy Path from Vault Folder", "File › Copy Path", copy_path)
+            .params(COPY_PARAMS)
+            .example(r#"{"path": "example.md"}"#)
+            .pure(),
+        CommandSpec::new("file.copySystemPath", "Copy Path from System Root", "File › Copy Path", copy_system_path)
+            .params(COPY_PARAMS)
+            .example(r#"{"path": "example.md"}"#)
+            .pure(),
         CommandSpec::new("vault.tree", "Vault Files", "File › Vault", vault_tree).pure(),
+        CommandSpec::new("vault.folders", "Vault Folders", "File › Vault", vault_folders)
+            .params(r#"{} (every folder of the vault, "" for its root first: where Move File can move a note)"#)
+            .pure(),
         CommandSpec::new("vault.browse", "Browse Folders", "File › Vault", vault_browse)
             .params(r#"{"path"?: string (default: the vault, else the home folder)}"#)
             .example(r#"{}"#)
@@ -72,9 +87,67 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "subfolder"}"#),
         CommandSpec::new("vault.moveFile", "Move File", "File › Vault", vault_move_file)
-            .params(r#"{"from": string, "to": string (a file or a folder), "updateLinks"?: bool (default: the setting, on)}"#)
+            .params(r#"{"from": string, "to"?: string (its new path), "folder"?: string (instead of `to`: into this folder of the vault, "" for its root), "updateLinks"?: bool (default: the setting, on)}"#)
             .example(r#"{"from": "note.md", "to": "archive/note.md"}"#),
     ]
+}
+
+const COPY_PARAMS: &str = r#"{"path"?: string (default: the open note)} (the text is answered and kept for `edit.paste`; the window also puts it on the system clipboard)"#;
+
+/// The file a copy-path command is about: `path`, else the open note.
+fn copied_file(s: &Session, v: &Value) -> Result<PathBuf, CmdError> {
+    match p::str(v, "path") {
+        Some(p) => Ok(resolve_path(s, p)),
+        None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no note is open".into())),
+    }
+}
+
+/// Keep `text` on the session's clipboard and answer it.
+fn copied(s: &mut Session, text: String) -> CmdResult {
+    s.clipboard.clone_from(&text);
+    Ok(json!({"text": text}))
+}
+
+/// `text` with everything but unreserved URL characters percent-encoded (RFC 3986).
+pub fn percent_encode(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for b in text.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
+            out.push(char::from(b));
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
+}
+
+/// The vault's name and a note's vault path, for a note of the open vault.
+fn in_vault(s: &Session, v: &Value) -> Result<(String, String), CmdError> {
+    let file = copied_file(s, v)?;
+    let root = s.vault_root.as_ref().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+    let rel = io::vault_relative(root, &file)
+        .ok_or_else(|| CmdError::Params(format!("{} is not in the vault", file.display())))?;
+    let name = root.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    Ok((name, rel))
+}
+
+/// `pyrite://open?vault=…&file=…`: the note, for links from other apps (the vault's folder
+/// name, the note's vault path without `.md`).
+fn copy_url(s: &mut Session, v: &Value) -> CmdResult {
+    let (vault, rel) = in_vault(s, v)?;
+    let file = rel.strip_suffix(".md").unwrap_or(&rel);
+    copied(s, format!("pyrite://open?vault={}&file={}", percent_encode(&vault), percent_encode(file)))
+}
+
+fn copy_path(s: &mut Session, v: &Value) -> CmdResult {
+    let (_, rel) = in_vault(s, v)?;
+    copied(s, rel)
+}
+
+fn copy_system_path(s: &mut Session, v: &Value) -> CmdResult {
+    let file = copied_file(s, v)?;
+    let canon = s.access.check_read(&file)?;
+    copied(s, canon.display().to_string())
 }
 
 fn resolve_path(s: &Session, p: &str) -> PathBuf {
@@ -292,8 +365,18 @@ fn vault_open(s: &mut Session, v: &Value) -> CmdResult {
     s.options = options;
     // Best effort: a list that can't be saved never keeps the vault from opening.
     let remembered = s.recent_vaults.as_deref().map(|f| crate::recent::record(f, &resolved).is_ok());
+    // The tabs left open in this vault come back, in a window that shows nothing yet.
+    let mut tabs = Value::Null;
+    if s.keep_tabs && s.options.restore_tabs && s.tab_count() == 1 && s.tab_is_empty() && !s.dirty {
+        s.saved_tabs = None;
+        if let Ok(saved) = crate::tabs::saved::read(s) {
+            tabs = crate::tabs::saved::restore(s, &saved);
+            // Notes opened, not edited: no undo step, not modified.
+            s.loaded = true;
+        }
+    }
     Ok(
-        json!({"vault": resolved, "tree": tree, "index": index, "appearance": appearance, "options": options_report, "remembered": remembered}),
+        json!({"vault": resolved, "tree": tree, "index": index, "appearance": appearance, "options": options_report, "remembered": remembered, "tabs": tabs}),
     )
 }
 
@@ -358,6 +441,24 @@ fn vault_tree(s: &mut Session, _: &Value) -> CmdResult {
     Ok(json!({"vault": root, "tree": tree}))
 }
 
+fn vault_folders(s: &mut Session, _: &Value) -> CmdResult {
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+    let tree = io::scan_vault(&s.access, &root)?;
+    let mut folders = vec![String::new()];
+    fn walk(item: &pyrite_model::VaultItem, out: &mut Vec<String>, top: bool) {
+        if let pyrite_model::VaultItem::Folder { path, children, .. } = item {
+            if !top {
+                out.push(path.as_str().to_string());
+            }
+            for c in children {
+                walk(c, out, false);
+            }
+        }
+    }
+    walk(&tree, &mut folders, true);
+    Ok(json!({"folders": folders}))
+}
+
 fn vault_new_folder(s: &mut Session, v: &Value) -> CmdResult {
     let raw = p::req_str(v, "path")?;
     let path = resolve_path(s, raw);
@@ -367,9 +468,21 @@ fn vault_new_folder(s: &mut Session, v: &Value) -> CmdResult {
 
 fn vault_move_file(s: &mut Session, v: &Value) -> CmdResult {
     let from_raw = p::req_str(v, "from")?;
-    let to_raw = p::req_str(v, "to")?;
     let from = resolve_path(s, from_raw);
-    let to = resolve_path(s, to_raw);
+    let to = match (p::str(v, "to"), p::str(v, "folder")) {
+        (Some(to), _) => resolve_path(s, to),
+        (None, Some(folder)) => {
+            let root = s.vault_root.clone().ok_or_else(|| CmdError::Params("`folder` needs an open vault".into()))?;
+            let folder = folder.trim().trim_matches('/');
+            let dir = if folder.is_empty() { root } else { root.join(pyrite_model::VaultPath::new(folder)?.as_str()) };
+            let name = from.file_name().ok_or_else(|| CmdError::Params("`from` has no file name".into()))?;
+            dir.join(name)
+        }
+        (None, None) => return Err(CmdError::Params("`to` or `folder` is required".into())),
+    };
+    if to == from {
+        return Err(CmdError::Params("the file is already there".into()));
+    }
 
     let relink = update_links(s, v).then(|| crate::relink::before(s, &from)).flatten();
     let moved = io::rename_file(&s.access, &from, &to)?;

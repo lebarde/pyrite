@@ -1,4 +1,4 @@
-//! The vault's options that aren't looks: files and links, templates. Saved in
+//! The vault's options that aren't looks: files and links, templates, the graph, the tabs. Saved in
 //! `<vault>/.pyrite/options.json`, loaded by `vault.open`; the `files.*` and `templates.*`
 //! setting commands change them, and the settings window shows them
 //! ([`crate::cmd::settings::describe`]).
@@ -53,6 +53,10 @@ pub struct Options {
     pub date_format: String,
     /// `{{time}}` in a template.
     pub time_format: String,
+    /// How many links away a local graph reaches when it opens (1 to 5).
+    pub local_graph_depth: usize,
+    /// Opening the vault reopens the tabs that were open when it was left.
+    pub restore_tabs: bool,
 }
 
 impl Default for Options {
@@ -64,6 +68,8 @@ impl Default for Options {
             templates_folder: String::new(),
             date_format: "YYYY-MM-DD".into(),
             time_format: "HH:mm".into(),
+            local_graph_depth: 2,
+            restore_tabs: true,
         }
     }
 }
@@ -108,6 +114,7 @@ impl Options {
                 *field = default;
             }
         }
+        self.local_graph_depth = self.local_graph_depth.clamp(1, crate::graph_view::MAX_DEPTH);
         self
     }
 }

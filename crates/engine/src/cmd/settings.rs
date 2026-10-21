@@ -33,8 +33,8 @@ fn choice(
 /// Every setting, by section. `kind` says how a window shows it:
 /// - `toggle`: `value` is a bool, set with `{param: bool}`;
 /// - `choice`: `value` is one option's `value`, set with that option's `params`;
-/// - `number`: `value` (or null: the theme's own) from `min` to `max`, set with `{param: n}`,
-///   reset with `{}`;
+/// - `number`: `value` (or null: the theme's own) from `min` to `max` (in `unit`, if any),
+///   set with `{param: n}`, reset with `{}` when `reset`;
 /// - `text`: `value` is a string, set with `{param: string}` (`placeholder`: what an empty one
 ///   means);
 /// - `color`: `value` is `#rrggbb` (or null: the theme's own), set with `{param: colour}`, reset
@@ -81,6 +81,9 @@ pub fn describe(s: &Session) -> Value {
     .collect();
     let text = |id: &str, label: &str, doc: &str, value: &str, command: &str, param: &str, placeholder: &str| json!({"id": id, "label": label, "doc": doc, "kind": "text", "value": value, "command": command, "param": param, "placeholder": placeholder});
     json!({"sections": [
+        {"id": "general", "label": "General", "settings": [
+            {"id": "restoreTabs", "label": "Reopen tabs at startup", "doc": "Opening the vault brings back the notes and graphs that were open in tabs", "kind": "toggle", "value": o.restore_tabs, "command": "workspace.setRestoreTabs", "param": "value"},
+        ]},
         {"id": "editor", "label": "Editor", "settings": [
             choice("view", "Default view", "How notes show when they open: Live Preview hides the Markdown syntax except where the caret is", mode, "workspace.setViewMode", views),
             {"id": "formatBar", "label": "Show formatting bar", "doc": "The bar of Markdown buttons under the note", "kind": "toggle", "value": a.format_bar, "command": "appearance.toggleFormatBar", "param": "value"},
@@ -95,11 +98,14 @@ pub fn describe(s: &Session) -> Value {
             text("dateFormat", "Date format", "{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name", &o.date_format, "templates.setDateFormat", "format", "YYYY-MM-DD"),
             text("timeFormat", "Time format", "{{time}} in a template: HH hours, mm minutes, ss seconds", &o.time_format, "templates.setTimeFormat", "format", "HH:mm"),
         ]},
+        {"id": "graph", "label": "Graph", "settings": [
+            {"id": "localGraphDepth", "label": "Local graph depth", "doc": "How many links away from the open note the graph button reaches", "kind": "number", "value": o.local_graph_depth, "min": 1, "max": crate::graph_view::MAX_DEPTH, "command": "graph.setLocalDepth", "param": "depth"},
+        ]},
         {"id": "appearance", "label": "Appearance", "settings": [
             choice("scheme", "Base color scheme", "Light or dark", scheme_name(a.scheme), "appearance.setScheme", schemes),
             choice("theme", "Theme", "A theme made for one scheme switches to it", &theme, "appearance.setTheme", themes),
             {"id": "accent", "label": "Accent color", "doc": "Links, tags, the caret and selections", "kind": "color", "value": a.settings.accent.map(|c| c.hex()), "command": "appearance.setAccentColor", "param": "color"},
-            {"id": "fontSize", "label": "Font size", "doc": "The note's text size, in pixels", "kind": "number", "value": a.settings.font_size, "min": FONT_SIZES.start(), "max": FONT_SIZES.end(), "command": "appearance.setFontSize", "param": "size"},
+            {"id": "fontSize", "label": "Font size", "doc": "The note's text size, in pixels", "kind": "number", "value": a.settings.font_size, "min": FONT_SIZES.start(), "max": FONT_SIZES.end(), "unit": "px", "reset": true, "command": "appearance.setFontSize", "param": "size"},
         ]},
     ]})
 }

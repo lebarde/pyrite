@@ -16,6 +16,7 @@ pub mod editor;
 pub mod graph;
 pub mod icons;
 pub mod look;
+pub mod menu;
 pub mod settings;
 pub mod shell;
 pub mod suggest;
@@ -67,12 +68,16 @@ struct Palette {
     choices: Option<Choices>,
 }
 
-/// What a command answered with a list: choosing an item runs `command` with `{param: item}`.
+/// What a command answered with a list: choosing an item runs `command` with `{param: item}`
+/// added to `base`.
 struct Choices {
     command: &'static str,
     param: &'static str,
     hint: &'static str,
     items: Vec<String>,
+    base: Value,
+    /// Items are folders: show each whole (`""` is the vault's root), not as a name in a folder.
+    folders: bool,
 }
 
 pub struct App {
@@ -94,6 +99,8 @@ pub struct App {
     suggest: suggest::Suggest,
     /// The vaults the picker offers first (`vault.recent`), read when it opens.
     recent: Vec<Value>,
+    /// Text a command copied, for the system clipboard at the next frame.
+    copied: Option<String>,
     /// When the document was last changed from the window (for autosave), in egui time.
     last_edit: Option<f64>,
     now: f64,
@@ -124,6 +131,7 @@ impl App {
             confirm_delete: None,
             picker: None,
             recent: Vec::new(),
+            copied: None,
             suggest: suggest::Suggest::default(),
             last_edit: None,
             now: 0.0,
@@ -163,6 +171,9 @@ impl App {
         }
         if ok {
             match id {
+                "file.copyUrl" | "file.copyPath" | "file.copySystemPath" => {
+                    self.copied = result.as_ref().ok().and_then(|r| r.get("text")?.as_str().map(String::from));
+                }
                 "workspace.commandPalette" => self.palette = Some(Palette::default()),
                 "nav.quickSwitcher" => self.open_switcher(),
                 "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
@@ -182,6 +193,8 @@ impl App {
                         param: "name",
                         hint: "Type a template name…",
                         items,
+                        base: json!({}),
+                        folders: false,
                     };
                     self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
                 }
@@ -233,8 +246,32 @@ impl App {
             }
             Ask::Rename(path) => self.ask_params("file.rename", &json!({"from": path, "to": path}).to_string()),
             Ask::Delete(path) => self.confirm_delete = Some(path),
+            Ask::Move(path) => self.ask_move(path),
+            Ask::Run(id, params) => self.run(id, params),
         }
         self.editor.reveal = true;
+    }
+
+    /// Choose a folder of the vault to move a note into (`vault.moveFile`).
+    fn ask_move(&mut self, path: String) {
+        let items = self
+            .session
+            .run("vault.folders", &json!({}))
+            .ok()
+            .and_then(|r| r.get("folders").and_then(Value::as_array).cloned())
+            .unwrap_or_default()
+            .iter()
+            .filter_map(|f| f.as_str().map(String::from))
+            .collect();
+        let choices = Choices {
+            command: "vault.moveFile",
+            param: "folder",
+            hint: "Move to a folder…",
+            items,
+            base: json!({"from": path}),
+            folders: true,
+        };
+        self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
     }
 
     /// Show the vault picker at `path` (default: the vault, else the home folder).
@@ -503,6 +540,9 @@ impl App {
         self.settings_window(&ctx);
         self.confirm_delete(&ctx);
         self.picker(&ctx);
+        if let Some(text) = self.copied.take() {
+            ctx.copy_text(text);
+        }
     }
 
     /// An empty tab (a new tab, nothing opened in it yet) in a vault: it shows what to do
@@ -544,6 +584,8 @@ impl App {
             graph::GraphAsk::Open(path, new_tab) => self.run("file.open", json!({"path": path, "newTab": new_tab})),
             graph::GraphAsk::Follow(target) => self.run("link.followLink", json!({"target": target})),
             graph::GraphAsk::Run(id, params) => self.run(id, params),
+            graph::GraphAsk::Note(ask, path) => self.panel_ask(Ask::from_note(ask, path)),
+            graph::GraphAsk::OpenVault => self.browse(None),
         }
     }
 
@@ -624,10 +666,17 @@ impl App {
 
     fn key(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers) {
         let (key, modifiers) = mac_keys(key, modifiers);
-        // Over the graph, Escape closes it and the note's editing keys do nothing.
+        // Over the graph, Escape closes it, + - 0 zoom, and the note's editing keys do nothing.
         if self.session.graph_view.is_some() && !modifiers.command && !modifiers.alt {
-            if key == Key::Escape {
-                self.run("graph.close", json!({}));
+            let id = match key {
+                Key::Escape => Some("graph.close"),
+                Key::Plus | Key::Equals => Some("graph.zoomIn"),
+                Key::Minus => Some("graph.zoomOut"),
+                Key::Num0 => Some("graph.zoomToFit"),
+                _ => None,
+            };
+            if let Some(id) = id {
+                self.run(id, json!({}));
             }
             return;
         }
@@ -732,7 +781,11 @@ impl App {
                 .iter()
                 .filter(|t| q.is_empty() || t.to_lowercase().contains(&q))
                 .map(|t| {
-                    let (folder, name) = t.rsplit_once('/').unwrap_or(("", t));
+                    let (folder, name) = if c.folders {
+                        ("", if t.is_empty() { "/" } else { t.as_str() })
+                    } else {
+                        t.rsplit_once('/').unwrap_or(("", t))
+                    };
                     Item {
                         label: name.to_string(),
                         location: folder.to_string(),
@@ -920,8 +973,11 @@ impl App {
             }
             Pick::Choice(value) => {
                 if let Some(c) = &pal.choices {
-                    let (command, param, value) = (c.command, c.param, value.clone());
-                    self.run(command, json!({ param: value }));
+                    let mut params = c.base.clone();
+                    if let Some(o) = params.as_object_mut() {
+                        o.insert(c.param.to_string(), json!(value));
+                    }
+                    self.run(c.command, params);
                 }
                 self.editor.reveal = true;
                 return false;
@@ -1212,7 +1268,7 @@ mod tests {
         let (dir, s) = vault("graph");
         let mut h = harness(s);
         h.run();
-        h.get_by_label("Open Graph View").click();
+        h.get_by_label("Open Graph").click();
         h.run_steps(3);
         assert!(h.state().session.graph_view.is_some());
         assert_eq!(h.state().graph.data().nodes.len(), 2);
@@ -1229,6 +1285,78 @@ mod tests {
         assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// BUGS.md: the graph button opens the open note's local graph; Mod+click opens the whole
+    /// vault's in a new tab; zoom keys zoom; a right click on a dot opens its menu (its name,
+    /// then its commands with their icons), whose Copy path puts the path on the clipboard.
+    #[test]
+    fn the_graph_button_menu_and_zoom() {
+        let (dir, mut s) = vault("graphmenu");
+        s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        h.get_by_label("Open Graph").click();
+        h.run_steps(3);
+        assert!(h.state().session.graph_view.as_ref().is_some_and(|g| g.local));
+        // Mod+click: the whole vault, in a new tab.
+        h.get_by_label("Close Graph View").click_modifiers(Modifiers::COMMAND);
+        h.run_steps(3);
+        assert_eq!(h.state().session.tab_count(), 2);
+        assert!(h.state().session.graph_view.as_ref().is_some_and(|g| !g.local));
+        h.run_steps(400);
+        // `+` zooms in, eased.
+        let before = h.state().graph.zoom();
+        h.key_press(Key::Plus);
+        h.run_steps(30);
+        let after = h.state().graph.zoom();
+        assert!((after / before - pyrite_engine::cmd::graph::ZOOM_STEP).abs() < 0.01, "{before} {after}");
+        // Right click on A: its menu.
+        let p = h.state().graph.screen_pos("A.md").expect("A is drawn");
+        h.hover_at(p);
+        h.run();
+        for pressed in [true, false] {
+            h.event(egui::Event::PointerButton {
+                pos: p,
+                button: egui::PointerButton::Secondary,
+                pressed,
+                modifiers: Modifiers::NONE,
+            });
+        }
+        h.run();
+        // The note's name heads the menu (the explorer shows it too).
+        assert_eq!(h.get_all_by_label("A").count(), 2);
+        for label in ["Open in new tab", "Rename…", "Move file to…", "Copy path", "Delete file"] {
+            h.get_by_label(label);
+        }
+        h.get_by_label("Copy path").hover();
+        h.run();
+        h.get_by_label("From vault folder").click();
+        h.step();
+        let copied = h
+            .output()
+            .platform_output
+            .commands
+            .iter()
+            .any(|c| matches!(c, egui::OutputCommand::CopyText(t) if t == "A.md"));
+        assert!(copied, "{:?}", h.output().platform_output.commands);
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// BUGS.md: without a vault the graph view shows what it will be, and offers to open one.
+    #[test]
+    fn the_graph_view_without_a_vault_explains_itself() {
+        let mut h = harness(Session::new(sample_document()));
+        h.run();
+        h.get_by_label("Open Graph").click();
+        h.run();
+        // The explorer offers it too: the graph's button is the last one.
+        let buttons: Vec<_> = h.get_all_by_label("Open a vault…").collect();
+        assert_eq!(buttons.len(), 2);
+        buttons.last().unwrap().click();
+        h.run();
+        assert!(h.state().picker.is_some(), "the vault picker opens");
     }
 
     /// The file explorer lists the vault; a click opens the note; its backlinks show.
@@ -1318,6 +1446,8 @@ mod tests {
         h.key_press_modifiers(Modifiers::COMMAND, Key::Comma);
         h.run();
         assert!(h.state().settings.is_some());
+        h.get_by_label("Editor").click();
+        h.run();
         h.get_by_label("Show formatting bar").click();
         h.run();
         assert!(!h.state().session.appearance.format_bar);

@@ -950,7 +950,10 @@ fn every_setting_is_a_command_that_accepts_its_values() {
                 "toggle" => vec![json!({ param: false }), json!({ param: true })],
                 "choice" => set["options"].as_array().unwrap().iter().map(|o| o["params"].clone()).collect(),
                 "color" => vec![json!({ param: "#aa3355" }), json!({})],
-                "number" => vec![json!({ param: set["max"] }), json!({ param: set["min"] }), json!({})],
+                "number" if set["reset"] == json!(true) => {
+                    vec![json!({ param: set["max"] }), json!({ param: set["min"] }), json!({})]
+                }
+                "number" => vec![json!({ param: set["max"] }), json!({ param: set["min"] })],
                 "text" => vec![json!({ param: "Notes/Sub" }), json!({ param: "" })],
                 k => panic!("unknown kind {k}"),
             };
@@ -968,7 +971,8 @@ fn every_setting_is_a_command_that_accepts_its_values() {
     t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     assert!(!t.appearance.format_bar);
     let desc = t.run("workspace.openSettings", &json!({})).unwrap();
-    assert_eq!(desc["sections"][0]["settings"][1]["value"], json!(false));
+    let editor = desc["sections"].as_array().unwrap().iter().find(|s| s["id"] == "editor").unwrap();
+    assert_eq!(editor["settings"][1]["value"], json!(false));
     // The options of files and templates too.
     s.run("files.setNewNoteFolder", &json!({"folder": "/Inbox/"})).unwrap();
     s.run("files.setUpdateLinks", &json!({"value": false})).unwrap();
@@ -1138,5 +1142,132 @@ fn typing_a_link_suggests_notes_and_completes_it() {
     s.run("text.insert", &json!({"text": " [[Plan#"})).unwrap();
     assert_eq!(s.run("link.suggest", &json!({})).unwrap()["typing"], json!(false));
     assert!(matches!(s.run("link.completeWikilink", &json!({"target": "x"})), Err(crate::CmdError::Disabled(_))));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md « Vue Graphe : this note / everything »: the graph button opens the open note's
+/// local graph (depth: the setting, 2 by default), else the whole vault's; Mod+click opens
+/// the whole vault's in a new tab. Each tab keeps its own graph.
+#[test]
+fn the_graph_button_opens_the_local_graph_of_the_open_note() {
+    let (dir, mut s) = temp_vault("graphbutton");
+    std::fs::write(dir.join("A.md"), "[[B]]").unwrap();
+    std::fs::write(dir.join("B.md"), "[[C]]").unwrap();
+    std::fs::write(dir.join("C.md"), "[[D]]").unwrap();
+    std::fs::write(dir.join("D.md"), "end").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    // No note: the whole vault.
+    let r = s.run("graph.open", &json!({})).unwrap();
+    assert_eq!(r["view"]["local"], json!(false));
+    assert_eq!(tab_titles(&s), ["Graph view"]);
+    s.run("graph.close", &json!({})).unwrap();
+    // A note: its neighbourhood, two links deep (A, B, C; not D).
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let r = s.run("graph.open", &json!({})).unwrap();
+    assert_eq!(r["view"]["local"], json!(true));
+    assert_eq!(r["view"]["query"]["depth"], json!(2));
+    assert_eq!(r["nodes"], json!(3));
+    assert_eq!(tab_titles(&s), ["Local graph · A"]);
+    // The setting changes the depth, and is saved with the vault.
+    s.run("graph.close", &json!({})).unwrap();
+    s.run("graph.setLocalDepth", &json!({"depth": 3})).unwrap();
+    assert_eq!(s.run("graph.open", &json!({})).unwrap()["nodes"], json!(4));
+    assert!(s.run("graph.setLocalDepth", &json!({"depth": 9})).is_err());
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.options.local_graph_depth, 3);
+    // Mod+click: the whole vault in a new tab; the local graph stays in its tab.
+    s.run("graph.open", &json!({"global": true, "newTab": true})).unwrap();
+    assert_eq!(tab_titles(&s), ["Local graph · A", "Graph view"]);
+    assert_eq!(s.tabs()[1].graph, Some("global"));
+    assert!(s.graph_view.as_ref().is_some_and(|g| !g.local) && s.path.is_none());
+    s.run("workspace.prevTab", &json!({})).unwrap();
+    assert!(s.graph_view.as_ref().is_some_and(|g| g.local));
+    assert!(s.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
+    // Closing a graph tab with no note leaves its note tab.
+    s.run("workspace.closeTab", &json!({"index": 1})).unwrap();
+    assert_eq!(s.tab_count(), 1);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md « Vue Graphe : zoom »: commands zoom the graph (the window applies each once).
+#[test]
+fn zoom_commands_ask_the_graph_view_to_zoom() {
+    let (dir, mut s) = temp_vault("graphzoom");
+    assert!(s.run("graph.zoomIn", &json!({})).is_err(), "no graph view open");
+    s.run("graph.openGlobal", &json!({})).unwrap();
+    let a = s.run("graph.zoomIn", &json!({})).unwrap();
+    let b = s.run("graph.zoomOut", &json!({})).unwrap();
+    let c = s.run("graph.zoomToFit", &json!({})).unwrap();
+    assert_eq!(
+        (a["zoom"]["step"].clone(), b["zoom"]["step"].clone(), c["zoom"]["step"].clone()),
+        (json!(1), json!(-1), json!(0))
+    );
+    assert_eq!(c["zoom"]["serial"], json!(3));
+    assert_eq!(s.registry().get("graph.zoomIn").map(|c| c.shortcut), Some("Mod+="));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md « Ouverture : onglets par défaut »: a session that keeps its tabs (the desktop
+/// app) saves them in `.pyrite/workspace.json` and reopens them with the vault, the active
+/// one active; the "Reopen tabs at startup" setting turns it off.
+#[test]
+fn the_tabs_come_back_when_the_vault_opens_again() {
+    let (dir, mut s) = temp_vault("restoretabs");
+    std::fs::write(dir.join("A.md"), "alpha").unwrap();
+    std::fs::write(dir.join("notes/B.md"), "beta").unwrap();
+    s.remember_workspace();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "notes/B.md", "newTab": true})).unwrap();
+    s.run("graph.openGlobal", &json!({"newTab": true})).unwrap();
+    s.run("workspace.goToTab", &json!({"index": 1})).unwrap();
+    assert!(dir.join(".pyrite/workspace.json").exists());
+    let reopen = || {
+        let mut t = Session::new(Document::new());
+        t.remember_workspace();
+        t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        t
+    };
+    let t = reopen();
+    assert_eq!(tab_titles(&t), ["A", "B", "Graph view"]);
+    assert_eq!(t.active_tab(), 1);
+    assert!(!t.dirty && !t.can_undo(), "reopened notes are not edits");
+    assert_eq!(t.doc.plain_text(), "beta");
+    // A note that is gone is skipped.
+    std::fs::remove_file(dir.join("A.md")).unwrap();
+    assert_eq!(tab_titles(&reopen()), ["B", "Graph view"]);
+    // An agent's session never reopens them by itself; asked for, they come back.
+    let mut agent = Session::new(Document::new());
+    agent.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(agent.tab_is_empty());
+    agent.run("workspace.restoreTabs", &json!({})).unwrap();
+    assert_eq!(tab_titles(&agent), ["B", "Graph view"]);
+    // Off: the vault opens on an empty tab.
+    s.run("workspace.setRestoreTabs", &json!({"value": false})).unwrap();
+    assert!(reopen().tab_is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md « options sur les nœuds »: Copy path (three ways) and Move file to a folder.
+#[test]
+fn notes_paths_are_copied_and_notes_moved_into_folders() {
+    let (dir, mut s) = temp_vault("copypath");
+    std::fs::write(dir.join("notes/Été 2.md"), "x").unwrap();
+    std::fs::write(dir.join("A.md"), "[[Été 2]]").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let vault = dir.file_name().unwrap().to_str().unwrap().to_string();
+    let url = s.run("file.copyUrl", &json!({"path": "notes/Été 2.md"})).unwrap();
+    assert_eq!(url["text"], json!(format!("pyrite://open?vault={vault}&file=notes%2F%C3%89t%C3%A9%202")));
+    assert_eq!(s.clipboard, url["text"].as_str().unwrap());
+    assert_eq!(s.run("file.copyPath", &json!({"path": "notes/Été 2.md"})).unwrap()["text"], json!("notes/Été 2.md"));
+    let sys = s.run("file.copySystemPath", &json!({"path": "notes/Été 2.md"})).unwrap();
+    assert!(std::path::Path::new(sys["text"].as_str().unwrap()).is_absolute());
+    assert!(s.run("file.copyPath", &json!({})).is_err(), "no note open, no path");
+    assert_eq!(s.run("vault.folders", &json!({})).unwrap()["folders"], json!(["", "notes"]));
+    s.run("vault.moveFile", &json!({"from": "notes/Été 2.md", "folder": ""})).unwrap();
+    assert!(dir.join("Été 2.md").exists());
+    assert!(s.run("vault.moveFile", &json!({"from": "Été 2.md", "folder": ""})).is_err());
+    s.run("vault.moveFile", &json!({"from": "A.md", "folder": "notes"})).unwrap();
+    assert!(dir.join("notes/A.md").exists());
     let _ = std::fs::remove_dir_all(&dir);
 }

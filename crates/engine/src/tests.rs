@@ -41,6 +41,17 @@ fn every_command_is_documented() {
     }
 }
 
+/// BUGS.md: every command has its icon, so menus show an icon beside each label.
+#[test]
+fn every_command_has_an_icon() {
+    let s = session();
+    for spec in s.registry().all() {
+        assert!(crate::icons::path(spec.icon).is_some(), "{}: no icon (`{}`)", spec.id, spec.icon);
+    }
+    let names: std::collections::HashSet<&str> = crate::icons::ICONS.iter().map(|(n, _)| *n).collect();
+    assert_eq!(names.len(), crate::icons::ICONS.len(), "icon names are unique");
+}
+
 #[test]
 fn shortcuts_are_unique() {
     let reg = cmd::registry();

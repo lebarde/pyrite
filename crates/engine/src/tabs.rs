@@ -12,6 +12,7 @@ use std::sync::Arc;
 use pyrite_model::Document;
 use serde::Serialize;
 
+use crate::cmd::graph::GraphView;
 use crate::session::Snapshot;
 use crate::{Selection, Session};
 
@@ -30,6 +31,7 @@ pub(crate) struct Parked {
     history: Vec<Arc<Snapshot>>,
     redo: Vec<Arc<Snapshot>>,
     typing_open: bool,
+    graph_view: Option<GraphView>,
 }
 
 /// The tabs around the active one: `others[..active]`, then the session's own note, then
@@ -57,21 +59,32 @@ pub struct TabInfo {
     pub active: bool,
     /// No note: a new tab, empty until something is opened in it.
     pub empty: bool,
+    /// The tab shows the graph view: `"global"` or `"local"` (around its note).
+    pub graph: Option<&'static str>,
 }
 
-/// A note that is no note: a new tab (no file, never edited, nothing in it).
+/// A note that is no note: a new tab (no file, never edited, nothing in it, no graph).
 fn is_blank(doc: &Document, path: Option<&PathBuf>, dirty: bool) -> bool {
     path.is_none() && !dirty && doc.blocks.len() <= 1 && doc.blocks.iter().all(|b| b.text.is_empty())
 }
 
-fn title_of(doc: &Document, path: Option<&PathBuf>, blank: bool) -> String {
+fn graph_kind(g: Option<&GraphView>) -> Option<&'static str> {
+    g.map(|g| if g.local { "local" } else { "global" })
+}
+
+fn title_of(doc: &Document, path: Option<&PathBuf>, blank: bool, graph: Option<&GraphView>) -> String {
+    if graph.is_some_and(|g| !g.local) {
+        return "Graph view".into();
+    }
     if blank {
         return "New tab".into();
     }
-    if let Some(stem) = path.and_then(|p| p.file_stem()).and_then(|s| s.to_str()) {
-        return stem.to_string();
-    }
-    if doc.title.is_empty() { "Untitled".into() } else { doc.title.clone() }
+    let name = match path.and_then(|p| p.file_stem()).and_then(|s| s.to_str()) {
+        Some(stem) => stem.to_string(),
+        None if doc.title.is_empty() => "Untitled".into(),
+        None => doc.title.clone(),
+    };
+    if graph.is_some() { format!("Local graph · {name}") } else { name }
 }
 
 /// Where `p` is after `from` moved to `to` (the same file, or a file inside the moved folder).
@@ -90,25 +103,29 @@ impl Session {
     /// Every tab, in order.
     pub fn tabs(&self) -> Vec<TabInfo> {
         let live = {
+            let graph = self.graph_view.as_ref();
             let blank = is_blank(&self.doc, self.path.as_ref(), self.dirty);
             TabInfo {
                 id: self.tabs.active_id,
-                title: title_of(&self.doc, self.path.as_ref(), blank),
+                title: title_of(&self.doc, self.path.as_ref(), blank, graph),
                 path: self.path.clone(),
                 dirty: self.dirty,
                 active: true,
-                empty: blank,
+                empty: blank && graph.is_none(),
+                graph: graph_kind(graph),
             }
         };
         let info = |p: &Parked| {
+            let graph = p.graph_view.as_ref();
             let blank = is_blank(&p.doc, p.path.as_ref(), p.dirty);
             TabInfo {
                 id: p.id,
-                title: title_of(&p.doc, p.path.as_ref(), blank),
+                title: title_of(&p.doc, p.path.as_ref(), blank, graph),
                 path: p.path.clone(),
                 dirty: p.dirty,
                 active: false,
-                empty: blank,
+                empty: blank && graph.is_none(),
+                graph: graph_kind(graph),
             }
         };
         let at = self.tabs.active.min(self.tabs.others.len());
@@ -131,9 +148,10 @@ impl Session {
         self.tabs.active_id
     }
 
-    /// The active tab shows no note (a new tab): a window shows what to do instead.
+    /// The active tab shows no note and no graph (a new tab): a window shows what to do
+    /// instead.
     pub fn tab_is_empty(&self) -> bool {
-        is_blank(&self.doc, self.path.as_ref(), self.dirty)
+        self.graph_view.is_none() && is_blank(&self.doc, self.path.as_ref(), self.dirty)
     }
 
     /// Whether a tab was closed that `workspace.reopenClosedTab` can bring back.
@@ -162,6 +180,7 @@ impl Session {
             history: std::mem::take(&mut self.history),
             redo: std::mem::take(&mut self.redo),
             typing_open: std::mem::take(&mut self.typing_open),
+            graph_view: self.graph_view.take(),
         }
     }
 
@@ -174,6 +193,7 @@ impl Session {
         self.history = p.history;
         self.redo = p.redo;
         self.typing_open = p.typing_open;
+        self.graph_view = p.graph_view;
         self.doc.ensure_nonempty();
         self.clamp_selection();
     }
@@ -213,6 +233,7 @@ impl Session {
             history: Vec::new(),
             redo: Vec::new(),
             typing_open: false,
+            graph_view: None,
         });
         true
     }
@@ -326,5 +347,123 @@ impl Session {
             }
         }
         self.tabs.closed.retain(|c| !c.starts_with(gone));
+    }
+}
+
+/// The open tabs of a vault, saved in `<vault>/.pyrite/workspace.json` by the sessions that
+/// keep it ([`Session::remember_workspace`]: the desktop app) and reopened by `vault.open`
+/// (the "Reopen tabs" setting) or `workspace.restoreTabs`.
+pub mod saved {
+    use std::path::Path;
+
+    use serde::{Deserialize, Serialize};
+    use serde_json::{Value, json};
+
+    use super::MAX_TABS;
+    use crate::appearance::SETTINGS_DIR;
+    use crate::{CmdError, Session, io};
+
+    const FILE: &str = "workspace.json";
+    const MAX_BYTES: usize = 256 * 1024;
+
+    /// One saved tab: a note (vault path), a graph (`"global"`, or `"local"` around its note).
+    #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+    #[serde(default)]
+    pub struct SavedTab {
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub path: Option<String>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub graph: Option<String>,
+    }
+
+    #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+    #[serde(default)]
+    pub struct SavedTabs {
+        pub tabs: Vec<SavedTab>,
+        pub active: usize,
+    }
+
+    /// The session's tabs as they would be saved: notes of the vault and graphs (new tabs and
+    /// notes outside the vault are left out).
+    pub fn current(s: &Session) -> SavedTabs {
+        let mut out = SavedTabs::default();
+        let active = s.active_tab();
+        for (i, t) in s.tabs().iter().enumerate() {
+            let path = t.path.as_deref().and_then(|p| crate::vault::note_path(s, p)).map(|n| n.as_str().to_string());
+            let graph = t.graph.map(str::to_string);
+            if path.is_none() && graph.as_deref() != Some("global") {
+                continue;
+            }
+            if i == active {
+                out.active = out.tabs.len();
+            }
+            out.tabs.push(SavedTab { path, graph });
+        }
+        out
+    }
+
+    fn file(root: &Path) -> std::path::PathBuf {
+        root.join(SETTINGS_DIR).join(FILE)
+    }
+
+    /// Save the tabs if they changed since the last save (after every command, in the sessions
+    /// that keep them). Best effort: a vault that can't be written still works.
+    pub fn persist(s: &mut Session) {
+        let Some(root) = s.vault_root.clone() else { return };
+        let now = current(s);
+        let key = (root.clone(), now.clone());
+        if s.saved_tabs.as_ref() == Some(&key) {
+            return;
+        }
+        let text = serde_json::to_string_pretty(&now).unwrap_or_default();
+        if io::write_text(&s.access, &file(&root), &text).is_ok() {
+            s.saved_tabs = Some(key);
+        }
+    }
+
+    /// The vault's saved tabs (none when there is no file or it can't be read).
+    pub fn read(s: &Session) -> Result<SavedTabs, CmdError> {
+        let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+        let f = file(&root);
+        if !io::exists(&s.access, &f) {
+            return Ok(SavedTabs::default());
+        }
+        let text = io::read_text(&s.access, &f, MAX_BYTES)?;
+        let mut saved: SavedTabs =
+            serde_json::from_str(&text).map_err(|e| CmdError::Failed(format!("{}: {e}", f.display())))?;
+        saved.tabs.truncate(MAX_TABS);
+        Ok(saved)
+    }
+
+    /// Open the saved tabs after the active one (the first in the active tab when it is empty),
+    /// then make the saved active tab active. Notes that are gone are skipped.
+    pub fn restore(s: &mut Session, saved: &SavedTabs) -> Value {
+        let mut opened = 0usize;
+        let mut skipped = Vec::new();
+        let mut active_at = None;
+        for (i, t) in saved.tabs.iter().enumerate() {
+            let fresh = s.tab_is_empty() && !s.dirty;
+            let new_tab = !fresh;
+            let ok = match (&t.path, t.graph.as_deref()) {
+                (Some(path), graph) => {
+                    let ok = s.run("file.open", &json!({"path": path, "newTab": new_tab})).is_ok();
+                    ok && (graph != Some("local") || s.run("graph.openLocal", &json!({})).is_ok())
+                }
+                (None, Some("global")) => s.run("graph.openGlobal", &json!({"newTab": new_tab})).is_ok(),
+                _ => false,
+            };
+            if ok {
+                opened = opened.saturating_add(1);
+                if i == saved.active {
+                    active_at = Some(s.active_tab());
+                }
+            } else {
+                skipped.push(t.path.clone().unwrap_or_default());
+            }
+        }
+        if let Some(i) = active_at {
+            let _ = s.run("workspace.goToTab", &json!({"index": i}));
+        }
+        json!({"opened": opened, "skipped": skipped})
     }
 }

@@ -25,8 +25,26 @@ pub enum Ask {
     /// A new folder inside this one.
     NewFolder(String),
     Rename(String),
+    /// Choose a folder to move this note into.
+    Move(String),
     /// Delete (after the app asks to confirm).
     Delete(String),
+    /// Run a command (copy a path).
+    Run(&'static str, serde_json::Value),
+}
+
+impl Ask {
+    /// What a note's context menu asked for, on the note at `path`.
+    pub fn from_note(ask: crate::menu::NoteAsk, path: String) -> Ask {
+        use crate::menu::NoteAsk;
+        match ask {
+            NoteAsk::OpenInNewTab => Ask::OpenInNewTab(path),
+            NoteAsk::Rename => Ask::Rename(path),
+            NoteAsk::Move => Ask::Move(path),
+            NoteAsk::Delete => Ask::Delete(path),
+            NoteAsk::Copy(id) => Ask::Run(id, json!({"path": path})),
+        }
+    }
 }
 
 /// The file explorer's state: the vault tree (reloaded when files change) and the folders
@@ -185,17 +203,19 @@ impl Explorer {
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             if let VaultItem::Folder { children, .. } = &tree {
                 for child in children {
-                    self.item(ui, look, child, 0, current.as_deref(), &mut ask);
+                    self.item(ui, look, s, child, 0, current.as_deref(), &mut ask);
                 }
             }
         });
         ask
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn item(
         &mut self,
         ui: &mut egui::Ui,
         look: &mut Look,
+        s: &Session,
         item: &VaultItem,
         depth: usize,
         current: Option<&str>,
@@ -208,15 +228,17 @@ impl Explorer {
                 let open = !self.collapsed.contains(&key);
                 let resp = row(ui, look, EXPLORER, &["folder"], indent, name, "", Some(open));
                 resp.context_menu(|ui| {
-                    if ui.button("New note").clicked() {
+                    crate::menu::title(ui, look, "folder", name);
+                    ui.separator();
+                    if crate::menu::command(ui, look, s, "file.new", Some("New note")) {
                         *ask = Some(Ask::NewNote(key.clone()));
                         ui.close();
                     }
-                    if ui.button("New folder").clicked() {
+                    if crate::menu::command(ui, look, s, "vault.newFolder", Some("New folder")) {
                         *ask = Some(Ask::NewFolder(key.clone()));
                         ui.close();
                     }
-                    if ui.button("Rename…").clicked() {
+                    if crate::menu::command(ui, look, s, "file.rename", Some("Rename…")) {
                         *ask = Some(Ask::Rename(key.clone()));
                         ui.close();
                     }
@@ -230,7 +252,7 @@ impl Explorer {
                 }
                 if open {
                     for c in children {
-                        self.item(ui, look, c, depth.saturating_add(1), current, ask);
+                        self.item(ui, look, s, c, depth.saturating_add(1), current, ask);
                     }
                 }
             }
@@ -241,17 +263,8 @@ impl Explorer {
                 let resp = row(ui, look, EXPLORER, classes, indent + 14.0, label, "", None);
                 let p = path.as_str().to_string();
                 resp.context_menu(|ui| {
-                    if ui.button("Open in new tab").clicked() {
-                        *ask = Some(Ask::OpenInNewTab(p.clone()));
-                        ui.close();
-                    }
-                    if ui.button("Rename…").clicked() {
-                        *ask = Some(Ask::Rename(p.clone()));
-                        ui.close();
-                    }
-                    if ui.button("Delete").clicked() {
-                        *ask = Some(Ask::Delete(p.clone()));
-                        ui.close();
+                    if let Some(a) = crate::menu::note(ui, look, s, label) {
+                        *ask = Some(Ask::from_note(a, p.clone()));
                     }
                 });
                 if let Some(a) = open_ask(ui, &resp, p) {

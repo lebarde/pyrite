@@ -19,31 +19,55 @@ use serde_json::{Value, json};
 use crate::graph_view::{self, GraphData, GraphQuery, Layout, MAX_DEPTH, SETTLE_TICKS};
 use crate::{CmdError, CmdResult, CommandSpec, Session, io, p};
 
-/// The graph the window shows: global or local (centred on the active note), and its filters.
+/// The graph a tab shows: global or local (centred on the tab's note), and its filters.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
 pub struct GraphView {
     pub local: bool,
     /// The filters (`center` is unused: a local graph follows the active note).
     pub query: GraphQuery,
+    /// The last zoom a command asked for (`graph.zoomIn`, `graph.zoomOut`, `graph.zoomToFit`):
+    /// a window applies each one once, by its serial number.
+    pub zoom: ZoomAsk,
 }
+
+/// A zoom asked by a command: `step` is +1 (closer), -1 (farther) or 0 (everything in view).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
+pub struct ZoomAsk {
+    pub serial: u64,
+    pub step: i8,
+}
+
+/// How much one zoom step scales the picture.
+pub const ZOOM_STEP: f32 = 1.4;
 
 /// Most ticks `graph.data` and `graph.exportSvg` run.
 const MAX_TICKS: usize = 2000;
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
+        CommandSpec::new("graph.open", "Open Graph", "View › Graph", open)
+            .params(r#"{"global"?: bool (the whole vault even with a note open), "newTab"?: bool (the global graph in a new tab)} (the open note's local graph, else the whole vault's)"#)
+            .example(r#"{"global": true}"#)
+            .pure(),
         CommandSpec::new("graph.openGlobal", "Open Graph View", "View › Graph", open_global)
             .key("Mod+G")
-            .params(r#"{"tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string} (the filters stay until changed)"#)
+            .params(r#"{"newTab"?: bool, "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string} (the filters stay until changed)"#)
             .example(r#"{"tags": true}"#)
             .pure(),
         CommandSpec::new("graph.openLocal", "Open Local Graph", "View › Graph", open_local)
-            .params(r#"{"depth"?: n (1 to 5, default 1), "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string} (follows the active note)"#)
+            .params(r#"{"depth"?: n (1 to 5, default: the "local graph depth" setting, 2), "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string} (follows the active note)"#)
             .example(r#"{"depth": 2}"#)
             .when(|s| if active_note(s).is_some() { None } else { Some("open a note of the vault first") })
             .pure(),
         CommandSpec::new("graph.close", "Close Graph View", "View › Graph", close)
-            .when(|s| if s.graph_view.is_some() { None } else { Some("the graph view isn't open") })
+            .when(shown)
+            .pure(),
+        CommandSpec::new("graph.zoomIn", "Zoom In", "View › Graph", zoom_in).key("Mod+=").when(shown).pure(),
+        CommandSpec::new("graph.zoomOut", "Zoom Out", "View › Graph", zoom_out).key("Mod+-").when(shown).pure(),
+        CommandSpec::new("graph.zoomToFit", "Zoom to Fit", "View › Graph", zoom_fit).key("Mod+0").when(shown).pure(),
+        CommandSpec::new("graph.setLocalDepth", "Local Graph Depth", "Settings › Graph", set_local_depth)
+            .params(r#"{"depth": n (1 to 5)} (how far a local graph reaches when it opens)"#)
+            .example(r#"{"depth": 2}"#)
             .pure(),
         CommandSpec::new("graph.data", "Graph Data", "View › Graph", data)
             .params(r#"{"note"?: string (a local graph around this note), "depth"?: n, "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string, "layout"?: bool (default true: positions x, y), "ticks"?: n (default 300)} (default: what the graph view shows)"#)
@@ -60,6 +84,10 @@ pub fn specs() -> Vec<CommandSpec> {
 pub fn active_note(s: &Session) -> Option<String> {
     let path = s.path.as_ref()?;
     crate::vault::note_path(s, path).map(|n| n.as_str().to_string())
+}
+
+fn shown(s: &Session) -> Option<&'static str> {
+    if s.graph_view.is_some() { None } else { Some("the graph view isn't open") }
 }
 
 /// `q` with the filters `v` sets.
@@ -98,19 +126,74 @@ fn opened(s: &mut Session, view: GraphView) -> CmdResult {
     s.graph_view = Some(view);
     let q = s.graph_query().unwrap_or_default();
     let d = graph_view::build(&s.graph, &q);
-    Ok(json!({"view": s.graph_view, "nodes": d.nodes.len(), "links": d.links.len()}))
+    Ok(json!({"view": s.graph_view, "nodes": d.nodes.len(), "links": d.links.len(), "tab": s.active_tab()}))
+}
+
+/// The filters a graph opens with: the active tab's, else the last ones used.
+fn base_query(s: &Session) -> GraphQuery {
+    s.graph_view.as_ref().map(|g| g.query.clone()).unwrap_or_else(|| s.graph_filters.clone())
 }
 
 fn open_global(s: &mut Session, v: &Value) -> CmdResult {
-    let base = s.graph_view.as_ref().map(|g| g.query.clone()).unwrap_or_default();
-    let query = filters(base, v)?;
-    opened(s, GraphView { local: false, query })
+    let query = filters(base_query(s), v)?;
+    if p::bool(v, "newTab") == Some(true) {
+        if s.tab_count() >= crate::tabs::MAX_TABS {
+            return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
+        }
+        crate::cmd::workspace::leave(s)?;
+        s.push_tab();
+    }
+    s.graph_filters = query.clone();
+    opened(s, GraphView { local: false, query, ..GraphView::default() })
 }
 
 fn open_local(s: &mut Session, v: &Value) -> CmdResult {
-    let base = s.graph_view.as_ref().map(|g| g.query.clone()).unwrap_or_default();
+    let was_local = s.graph_view.as_ref().is_some_and(|g| g.local);
+    let mut base = base_query(s);
+    if !was_local {
+        base.depth = s.options.local_graph_depth.clamp(1, MAX_DEPTH);
+    }
     let query = filters(base, v)?;
-    opened(s, GraphView { local: true, query })
+    s.graph_filters = query.clone();
+    opened(s, GraphView { local: true, query, ..GraphView::default() })
+}
+
+/// The graph button: the open note's local graph, else the whole vault's; `global` and
+/// `newTab` (what Mod+click on the button asks) open the whole vault's in a new tab.
+fn open(s: &mut Session, v: &Value) -> CmdResult {
+    let global = p::bool(v, "global") == Some(true) || p::bool(v, "newTab") == Some(true);
+    if global || active_note(s).is_none() {
+        let new_tab = p::bool(v, "newTab") == Some(true);
+        return open_global(s, &json!({"newTab": new_tab}));
+    }
+    open_local(s, &json!({}))
+}
+
+fn zoom(s: &mut Session, step: i8) -> CmdResult {
+    let view = s.graph_view.as_mut().ok_or_else(|| CmdError::Disabled("the graph view isn't open".into()))?;
+    view.zoom = ZoomAsk { serial: view.zoom.serial.wrapping_add(1), step };
+    Ok(json!({"zoom": view.zoom}))
+}
+
+fn zoom_in(s: &mut Session, _: &Value) -> CmdResult {
+    zoom(s, 1)
+}
+
+fn zoom_out(s: &mut Session, _: &Value) -> CmdResult {
+    zoom(s, -1)
+}
+
+fn zoom_fit(s: &mut Session, _: &Value) -> CmdResult {
+    zoom(s, 0)
+}
+
+fn set_local_depth(s: &mut Session, v: &Value) -> CmdResult {
+    let depth = p::usize(v, "depth")
+        .filter(|d| (1..=MAX_DEPTH).contains(d))
+        .ok_or_else(|| CmdError::Params(format!("`depth` is 1 to {MAX_DEPTH}")))?;
+    s.options.local_graph_depth = depth;
+    let report = s.options.save(&s.access, s.vault_root.as_deref());
+    Ok(json!({"depth": depth, "settings": report}))
 }
 
 fn close(s: &mut Session, _: &Value) -> CmdResult {

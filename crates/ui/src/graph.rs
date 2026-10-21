@@ -6,7 +6,13 @@
 //!
 //! The mouse: drag a dot to move it (its neighbours follow), drag the background to pan,
 //! scroll to zoom around the pointer, hover a dot to light up its links, click to open it
-//! (Mod+click: in a new tab), double-click the background to fit everything in view again.
+//! (Mod+click: in a new tab), right-click for its menu (open in a new tab, rename, move, copy
+//! its path, delete), double-click the background to fit everything in view again. The zoom
+//! commands (`graph.zoomIn`, `graph.zoomOut`, `graph.zoomToFit`: Mod+=, Mod+-, Mod+0, or +, -
+//! and 0 over the graph) ease the view in and out.
+//!
+//! Without a vault, the view shows what it will be: a constellation drawn in code, and a
+//! button to open a vault.
 
 use std::sync::Arc;
 
@@ -29,6 +35,10 @@ pub enum GraphAsk {
     Follow(String),
     /// Run a command (the filters).
     Run(&'static str, Value),
+    /// A note's context menu asked for something (on this vault path).
+    Note(crate::menu::NoteAsk, String),
+    /// Choose a vault (the view has none to show).
+    OpenVault,
 }
 
 /// Closest and farthest zoom.
@@ -69,6 +79,12 @@ pub struct GraphPane {
     search: String,
     /// Where the graph was last drawn.
     rect: Rect,
+    /// The dot the context menu is about (`None`: the background's menu).
+    menu: Option<usize>,
+    /// The tab and serial number of the last zoom command applied.
+    zoom_seen: Option<(u64, u64)>,
+    /// The zoom the view eases toward (after a zoom command).
+    zoom_goal: Option<f32>,
 }
 
 impl Default for GraphPane {
@@ -86,6 +102,9 @@ impl Default for GraphPane {
             focused: None,
             search: String::new(),
             rect: Rect::NOTHING,
+            menu: None,
+            zoom_seen: None,
+            zoom_goal: None,
         }
     }
 }
@@ -229,9 +248,40 @@ impl GraphPane {
         (GraphLook::radius(base, degree) * self.zoom.sqrt().clamp(0.4, 3.0)).max(1.5)
     }
 
+    /// The zoom (pixels per graph unit).
+    pub fn zoom(&self) -> f32 {
+        self.zoom_goal.unwrap_or(self.zoom)
+    }
+
+    /// Apply a zoom command not applied yet (one per serial number, per tab).
+    fn zoom_asked(&mut self, s: &Session) {
+        let Some(view) = &s.graph_view else { return };
+        let key = (s.tab_id(), view.zoom.serial);
+        let new = matches!(self.zoom_seen, Some((tab, serial)) if tab == key.0 && serial != key.1);
+        self.zoom_seen = Some(key);
+        if !new {
+            return;
+        }
+        match view.zoom.step {
+            0 => {
+                self.zoom_goal = None;
+                self.follow = true;
+            }
+            step => {
+                let f = pyrite_engine::cmd::graph::ZOOM_STEP.powi(i32::from(step));
+                self.zoom_goal = Some((self.zoom() * f).clamp(ZOOM.0, ZOOM.1));
+                self.follow = false;
+            }
+        }
+    }
+
     /// Draw the graph in `ui`'s remaining space; what the user asked for, if anything.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<GraphAsk> {
+        if s.vault_root.is_none() {
+            return no_vault(ui, look);
+        }
         self.sync(s);
+        self.zoom_asked(s);
         let st = Styles::read(look);
         let r = ui.available_rect_before_wrap();
         self.rect = r;
@@ -288,6 +338,7 @@ impl GraphPane {
             if (factor - 1.0).abs() > 1e-4
                 && let Some(p) = pointer
             {
+                self.zoom_goal = None;
                 // Keep the point under the pointer in place.
                 let before = self.to_graph(r, p);
                 self.zoom = (self.zoom * factor).clamp(ZOOM.0, ZOOM.1);
@@ -296,6 +347,11 @@ impl GraphPane {
                 self.follow = false;
             }
         }
+        if resp.secondary_clicked() {
+            self.menu = self.hover;
+        }
+        let mut menu_ask = None;
+        resp.context_menu(|ui| menu_ask = self.context_menu(ui, look, s));
         if resp.double_clicked() && self.hover.is_none() {
             self.follow = true;
         } else if resp.clicked()
@@ -320,6 +376,14 @@ impl GraphPane {
         if self.follow {
             let first = self.key.is_some() && self.zoom == 1.0 && self.center == Vec2::ZERO;
             self.fit(r, first);
+        } else if let Some(goal) = self.zoom_goal {
+            let dt = ui.input(|i| i.stable_dt).clamp(0.0, 0.1);
+            self.zoom += (goal - self.zoom) * (dt * 14.0).min(1.0);
+            if (goal - self.zoom).abs() < goal * 1e-3 {
+                self.zoom = goal;
+                self.zoom_goal = None;
+            }
+            ui.ctx().request_repaint();
         }
         // The hovered neighbourhood lights up and the rest dims, eased.
         if self.hover.is_some() {
@@ -346,7 +410,42 @@ impl GraphPane {
         }
         let local = s.graph_view.as_ref().is_some_and(|v| v.local);
         let controls = self.controls(ui, look, r, s, local);
-        ask.or(controls)
+        ask.or(menu_ask).or(controls)
+    }
+
+    /// The context menu: a note's (open, rename, move, copy its path, delete), a missing
+    /// note's (create it), or the background's (zoom).
+    fn context_menu(&self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<GraphAsk> {
+        let node = self.menu.and_then(|i| self.data.nodes.get(i));
+        match node {
+            Some(n) if n.kind == NodeKind::Note => {
+                crate::menu::note(ui, look, s, &n.label).map(|a| GraphAsk::Note(a, n.id.clone()))
+            }
+            Some(n) => {
+                let icon = if n.kind == NodeKind::Tag { "hash" } else { "file-text" };
+                crate::menu::title(ui, look, icon, &n.label);
+                if n.kind == NodeKind::Unresolved {
+                    ui.separator();
+                    if crate::menu::item(ui, look, "new", "Create this note", "", &[], true).clicked() {
+                        ui.close();
+                        return Some(GraphAsk::Follow(n.id.clone()));
+                    }
+                }
+                None
+            }
+            None => {
+                let mut ask = None;
+                for id in ["graph.zoomIn", "graph.zoomOut", "graph.zoomToFit"] {
+                    if crate::menu::command(ui, look, s, id, None) {
+                        ask = Some(GraphAsk::Run(id, json!({})));
+                    }
+                }
+                if ask.is_some() {
+                    ui.close();
+                }
+                ask
+            }
+        }
     }
 
     fn paint(
@@ -493,8 +592,10 @@ impl GraphPane {
                     if ui.button("Replay").on_hover_text("Unfold the graph again").clicked() {
                         self.replay();
                     }
-                    if ui.button("Fit").on_hover_text("Everything in view (double-click)").clicked() {
-                        self.follow = true;
+                    for id in ["graph.zoomOut", "graph.zoomIn", "graph.zoomToFit"] {
+                        if icon_button(ui, look, s, id).clicked() {
+                            ask = Some(GraphAsk::Run(id, json!({})));
+                        }
                     }
                 });
                 let (n, l) = (self.data.nodes.len(), self.data.links.len());
@@ -509,6 +610,135 @@ impl GraphPane {
         });
         ask
     }
+}
+
+/// A small button with a command's icon (its label and shortcut on hover).
+fn icon_button(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str) -> egui::Response {
+    let side = ui.spacing().interact_size.y;
+    let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
+    let Some(spec) = s.registry().get(id) else { return resp };
+    let state = if resp.hovered() { State::HOVER } else { 0 };
+    let style = look.style(&[Node::new("toolbar"), Node::new("button").state(state)]);
+    paint_box(ui.painter(), rect, &style);
+    crate::icons::paint(spec.icon, ui.painter(), rect.shrink(4.0), tint(style.color, &style));
+    let (label, key) = (spec.label, spec.shortcut);
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
+    resp.on_hover_text(if key.is_empty() { label.to_string() } else { format!("{label} ({key})") })
+}
+
+/// The graph view without a vault: what it will show, drawn in code (a constellation, not
+/// clickable), and a button to open a vault.
+fn no_vault(ui: &mut egui::Ui, look: &mut Look) -> Option<GraphAsk> {
+    // Dots on a unit square and the lines between them: an original, fixed picture.
+    const DOTS: [(f32, f32, u8); 16] = [
+        (0.50, 0.46, 0),
+        (0.33, 0.30, 1),
+        (0.22, 0.52, 1),
+        (0.36, 0.70, 2),
+        (0.62, 0.24, 3),
+        (0.78, 0.36, 3),
+        (0.70, 0.62, 4),
+        (0.86, 0.72, 4),
+        (0.55, 0.82, 2),
+        (0.12, 0.30, 1),
+        (0.92, 0.18, 3),
+        (0.44, 0.10, 5),
+        (0.18, 0.80, 2),
+        (0.96, 0.50, 6),
+        (0.66, 0.94, 4),
+        (0.06, 0.62, 6),
+    ];
+    const LINES: [(usize, usize); 20] = [
+        (0, 1),
+        (0, 2),
+        (0, 3),
+        (0, 4),
+        (0, 6),
+        (1, 2),
+        (1, 9),
+        (1, 11),
+        (2, 3),
+        (2, 15),
+        (3, 8),
+        (3, 12),
+        (4, 5),
+        (4, 11),
+        (5, 10),
+        (5, 13),
+        (6, 7),
+        (6, 8),
+        (7, 14),
+        (8, 14),
+    ];
+    let r = ui.available_rect_before_wrap();
+    ui.allocate_rect(r, Sense::hover());
+    let graph = look.style(&[GRAPH]);
+    let painter = ui.painter().with_clip_rect(r);
+    paint_box(&painter, r, &graph);
+    let side = r.width().min(r.height() * 0.62).clamp(80.0, 520.0);
+    let art = Rect::from_center_size(pos2(r.center().x, r.top() + r.height() * 0.38), vec2(side, side * 0.62));
+    let at = |x: f32, y: f32| pos2(art.left() + x * art.width(), art.top() + y * art.height());
+    let line = look.style(&[GRAPH, Node::new("link")]);
+    for (a, b) in LINES {
+        let (Some(&(ax, ay, _)), Some(&(bx, by, _))) = (DOTS.get(a), DOTS.get(b)) else { continue };
+        painter.line_segment(
+            [at(ax, ay), at(bx, by)],
+            Stroke::new(line.border_width.top.max(1.0), tint(line.border_color.top, &line)),
+        );
+    }
+    for (i, &(x, y, g)) in DOTS.iter().enumerate() {
+        let classes: &[&str] = match g {
+            0 => &["is-active"],
+            1 => &["group-1"],
+            2 => &["group-2"],
+            3 => &["group-3"],
+            4 => &["group-4"],
+            5 => &["group-5"],
+            _ => &["group-6"],
+        };
+        let st = look.style(&[GRAPH, Node::with("node", classes)]);
+        let fill = tint(st.background, &st);
+        let degree = LINES.iter().filter(|(a, b)| *a == i || *b == i).count() as f32;
+        let radius = (st.padding.top.max(2.0) + degree.sqrt() * 1.6) * (side / 420.0).clamp(0.6, 1.4);
+        // A soft halo, then the dot.
+        for k in 1..=3 {
+            let k = k as f32;
+            painter.circle_filled(at(x, y), radius * (1.0 + 0.7 * k), fill.gamma_multiply(0.09 / k));
+        }
+        painter.circle_filled(at(x, y), radius, fill);
+    }
+    let mut ask = None;
+    let hint = look.style(&[GRAPH]);
+    let text = tint(hint.color, &hint);
+    let column = Rect::from_min_size(pos2(r.center().x - 210.0, art.bottom() + 24.0), vec2(420.0, 200.0)).intersect(r);
+    ui.scope_builder(
+        egui::UiBuilder::new().max_rect(column).layout(egui::Layout::top_down(egui::Align::Center)),
+        |ui| {
+            let app = look.style(&[]);
+            let mut big = look.font(&app);
+            big.size *= 1.45;
+            ui.label(egui::RichText::new("Your knowledge, as a sky of stars").font(big).color(look_text(look)));
+            ui.add_space(6.0);
+            ui.label(
+                egui::RichText::new(
+                    "Open a vault and every note becomes a star here, every link a line between two of them: \
+                 a living map of what you know, to wander through by following its threads.",
+                )
+                .color(text),
+            );
+            ui.add_space(12.0);
+            if ui.button("Open a vault…").clicked() {
+                ask = Some(GraphAsk::OpenVault);
+            }
+        },
+    );
+    ask
+}
+
+/// The app's text colour.
+fn look_text(look: &mut Look) -> egui::Color32 {
+    let app = look.style(&[]);
+    tint(app.color, &app)
 }
 
 fn lerp_color(a: egui::Color32, b: egui::Color32, t: f32) -> egui::Color32 {

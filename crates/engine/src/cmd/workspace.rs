@@ -45,6 +45,14 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(|s| if s.has_closed_tab() { None } else { Some("no tab was closed") })
             .pure(),
         CommandSpec::new("workspace.tabs", "List Tabs", "View › Tabs", list_tabs).pure(),
+        CommandSpec::new("workspace.restoreTabs", "Reopen Saved Tabs", "View › Tabs", restore_tabs)
+            .when(|s| if s.vault_root.is_some() { None } else { Some("open a vault first") })
+            .params(r#"{} (the tabs open when the vault was last left, after the active one)"#)
+            .pure(),
+        CommandSpec::new("workspace.setRestoreTabs", "Reopen Tabs at Startup", "Settings › General", set_restore_tabs)
+            .params(r#"{"value"?: bool (default: toggle)}"#)
+            .example(r#"{"value": true}"#)
+            .pure(),
     ]
 }
 
@@ -209,4 +217,16 @@ fn reopen_closed_tab(s: &mut Session, _: &Value) -> CmdResult {
 
 fn list_tabs(s: &mut Session, _: &Value) -> CmdResult {
     Ok(tabs_json(s))
+}
+
+fn restore_tabs(s: &mut Session, _: &Value) -> CmdResult {
+    let saved = crate::tabs::saved::read(s)?;
+    let report = crate::tabs::saved::restore(s, &saved);
+    Ok(json!({"restored": report, "tabs": s.tabs(), "active": s.active_tab()}))
+}
+
+fn set_restore_tabs(s: &mut Session, v: &Value) -> CmdResult {
+    s.options.restore_tabs = p::bool(v, "value").unwrap_or(!s.options.restore_tabs);
+    let report = s.options.save(&s.access, s.vault_root.as_deref());
+    Ok(json!({"restoreTabs": s.options.restore_tabs, "settings": report}))
 }

@@ -66,11 +66,12 @@ pub const NODES: &[NodeDef] = &[
     node("h2", &[], &[], &["sidebar"], "a panel's heading"),
     node(
         "item",
-        &["folder", "note", "action", "is-active", "is-selected"],
+        &["folder", "note", "action", "is-active", "is-selected", "title", "danger"],
         &["hover", "disabled"],
-        &["sidebar", "palette", "editor"],
-        "a row: a file or folder, a backlink, a command or a note in the palette, a suggested link, an action in an empty tab",
+        &["sidebar", "palette", "editor", "menu"],
+        "a row: a file or folder, a backlink, a command or a note in the palette, a suggested link, an action in an empty tab, a context menu's command (`.title`: its heading, `.danger`: what deletes)",
     ),
+    node("menu", &[], &[], &["app"], "a context menu (its rows are `item`s with their command's icon)"),
     node("graph", &[], &[], &["app"], "the graph view: its background; its colour, font and size are the dots' labels"),
     node(
         "node",
@@ -184,6 +185,7 @@ pub const VARIABLES: &[VarDef] = &[
     var("--text-muted", "secondary text: quotes, done tasks, folders, panel headings"),
     var("--text-faint", "Markdown syntax, hints, disabled commands"),
     var("--text-on-accent", "text drawn on the accent colour"),
+    var("--text-error", "what deletes or failed: a context menu's Delete"),
     var("--border", "lines between things: table rows, the palette's frame"),
     var("--selection", "selected text (from the accent)"),
     var("--active", "the current row in a panel or the palette (from the accent)"),

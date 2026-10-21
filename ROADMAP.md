@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; alpha after a hand check on the desktop app (owner's call)
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (settings window, formatting bar, toolbar icons) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph button, menus with icons, tabs reopened) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -23,8 +23,8 @@ Beyond the alpha hand check, in the order of [gaps.md](docs/gaps.md):
 - **Settings panel** ([gap #7](docs/gaps.md), milestones T and M7): the window is done
   (2026-10-20: Editor, Appearance). Left: folder for new notes, fonts, CSS snippets, Files &
   links, hotkeys. ~8 h.
-- **Tabs** (milestone M5): done (2026-10-20). Left with [gap #9](docs/gaps.md): split panes,
-  pinned tabs, open tabs restored when the vault opens again. ~12 h.
+- **Tabs** (milestone M5): done (2026-10-20; reopened with the vault 2026-10-21). Left with
+  [gap #9](docs/gaps.md): split panes, pinned tabs. ~10 h.
 
 ## Headline numbers (2026-10-20)
 
@@ -59,6 +59,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-21 | BUGS.md: the graph button opens the open note's local graph (depth setting, 2), else the vault's; Mod+click opens the vault's graph in a new tab (a tab can show a graph); without a vault the graph view shows what it will be; `graph.zoomIn/zoomOut/zoomToFit`; right-click a note (graph or explorer) for Open in new tab, Rename, Move file to…, Copy path (Pyrite URL, vault path, system path: `file.copyUrl`, `file.copyPath`, `file.copySystemPath`), Delete; every command has an icon (`engine::icons`, listed by `commands`) shown in the context menus; the open tabs come back with the vault (`.pyrite/workspace.json`, Settings › General) |
 | 2026-10-21 | Graph view: the vault's notes as dots and their links as lines, laid out by a force simulation (`engine::graph_view`: Barnes–Hut repulsion, springs, gravity, cooling; deterministic) that unfolds live in the app; drag dots, pan, zoom around the pointer, hover lights a note's neighbourhood, click opens; global or local (follows the active note, depth 1–5), filters (path, tags, missing notes, orphans), one colour per top-level folder, all themed (`graph`, `node`, `link`); `graph.data` gives agents the laid-out graph as JSON and `graph.exportSvg` draws it with the theme's colours; parity raised to 91.3% |
 | 2026-10-21 | `[[` suggestions: typing `[[` lists the vault's notes under the caret, ranked (name prefix, word prefix, contains, path), Up/Down/Enter/Tab/Escape; the shortest link is written and closed (`link.suggest`, `link.completeWikilink`, usable by agents) |
 | 2026-10-21 | Templates: `tools.insertTemplate` lists the template folder's notes (the palette offers them) and inserts one at the caret, `{{title}}`, `{{date}}`, `{{time}}` and Moment-style `{{date:FORMAT}}` filled on the local clock (`engine::clock`, `chrono` for the zone offset), the template's properties merged; the daily note uses the local date (it was UTC); parity raised to 88.4% |
@@ -97,6 +98,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | BUGS.md: graph button, menus with icons, tabs reopened |
 | 2026-10-20 | minor | Settings window, formatting bar, toolbar icons |
 | 2026-10-20 | minor | Tabs; settings panel and tabs listed under Planned next |
 | 2026-10-20 | minor | BUGS.md: editing keys, unresolved links create notes |

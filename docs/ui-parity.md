@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph view) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (context menus, graph tabs, tabs reopened) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -19,7 +19,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Editor: caret, selection, mouse | | caret and multi-line selection painted from the layout; click, Shift+click, drag; click a checkbox toggles it; click a rendered link (or Mod+click) follows it; Up/Down/Page Up/Page Down by visual rows; copy, cut, paste; IME commit | 🟡 |
 | Theming | CSS on a DOM | coherent CSS subset on a style tree ([theming.md](theming.md)); light and dark; accent colour, text size and fonts as settings (commands; no settings pane yet); bundled Liberation fonts with real bold and italic | 🟡 |
 | Tables | rendered grid, source while editing | aligned cells on a column grid (left, center, right), header rule; source while the selection touches the table; no table editor yet | 🟡 |
-| Tabs | tab bar, close buttons, new tab, empty tab, context menu, open in new tab, pinned and stacked tabs | tab bar themed by `tabbar` and `tab`: the active tab joins the note, long names cut with `…`, × on the active and the hovered tab, `+` for a new tab, middle click closes, context menu (Close, Close others); an empty tab offers New Note, Go to File, Close; Mod+click or middle click in the explorer, backlinks and on links opens a new tab; each tab keeps its scroll position; no pinning, stacking, dragging or reopening tabs on restart yet | 🟡 |
+| Tabs | tab bar, close buttons, new tab, empty tab, context menu, open in new tab, pinned and stacked tabs | tab bar themed by `tabbar` and `tab`: the active tab joins the note, long names cut with `…`, × on the active and the hovered tab, `+` for a new tab, middle click closes, context menu (Close, Close others); an empty tab offers New Note, Go to File, Close; Mod+click or middle click in the explorer, backlinks and on links opens a new tab; each tab keeps its scroll position; a tab can show the graph view; the open tabs come back with the vault; no pinning, stacking or dragging yet | 🟡 |
 | Split panes | side-by-side and stacked panes | none | ❌ |
 | Folding | arrows in the gutter | folded headings hide their section, ` …` marks them; no gutter yet | 🟡 |
 | Status bar | word count, view mode, plugin items | word count, view mode, last message | 🟡 |
@@ -38,6 +38,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Context menus with icons, graph tabs and zoom, tabs reopened |
 | 2026-10-21 | minor | Graph view |
 | 2026-10-20 | minor | Toolbar of icons (SVG paths in code), formatting bar, settings window |
 | 2026-10-20 | minor | Tabs: tab bar, empty tab, open in new tab |

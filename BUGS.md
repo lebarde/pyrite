@@ -3,39 +3,6 @@
 Les bugs corrigés sont retirés de ce fichier : leur cause et leur test de
 régression sont dans le message du commit qui les corrige.
 
-## Ouverture : onglets par défaut
-
-À l'ouverture de Pyrite, on doit trouver les onglets récemments ouverts. Cela doit faire l'objet d'une option dans les Settings.
-
-## Vue Graphe : option "this note" et "everything"
-
-Lorsqu'on clique sur l'icône de la vue graphe :
-- Si une note est déjà ouverte dans l'onglet actuel, ouvrir la vue graphe sélectionnée sur la note actuelle. La profondeur par défaut est 2, et cette option doit
-pouvoir être ajustée dans les Settings.
-- Si aucune note n'est ouverte dans l'onglet actuel, ouvrir la vue graphe générale.
-- Vérifier que s'il n'y a pas de Vault, on doit afficher une *jolie* page qui montre un joli graphique (image SVG non cliquable) et qui explique que plus tard,
-votre Coffre permettra l'affichage d'un joli graphe permettant de naviguer dans vos connaissances (reformuler, aussi).
-
-Important : Si on clique sur `Ctrl + Icône Vue Graphe`, alors ouvrir la vue graphe générale dans un nouvel onglet.
-
-## Vue Graphe : zoom
-
-On devrait pouvoir zoomer dans la vue graphe (commande ?).
-
-## Vue Graphe : options sur les nœuds du graphe
-
-Lorsqu'on clique bouton droit sur un nœud du graphe, il faut faire apparaître diverses options :
-- Tout en haut du menu déroulant, afficher le titre de l'article / nœud
-- Ouvrir dans un nouvel onglet
-- Déplacer le fichier vers...
-- Supprimer le fichier (en couleur d'exergue, en bas du menu déroulant)
-- Copier le chemin > (En tant qu'URL Obsidian/Pyrite / depuis le dossier du coffre / depuis la racine du système) (cela fait donc trois commandes)
-
-## Commandes : chaque commande doit avoir son icône SVG
-
-Les commandes appelées à divers endroits de Pyrite doivent chacune avoir son icône. Ainsi, lorsqu'on fait un bouton droit quelque part, le menu doit afficher l'icône et le libellé de
-la commande.
-
 ## Vue Graphe : par grandes zones sémantiques
 
 Cette fonctionnalité est réservée pour plus tard.
@@ -57,3 +24,22 @@ sont proches de la notion donnée en prompt. Tout ceci serait calculé en local.
 Important : cette fonctionnalité serait disponible uniquement sur les systèmes suffisamment puissants pour pouvoir le supporter.
 
 Que penses-tu de cette idée ?
+
+## Démarrage : dimension de la fenêtre
+
+Au démarrage de Pyrite, la fenêtre doit être dans l'état dans lequel elle était à la fermeture : maximisée, ou bien fenêtrée (avec dimension et placement, de préférence).
+
+## Mode Plein Écran
+
+En appuyant sur F11, on doit passer en mode Plein Écran.
+Il faut avoir deux modes Plein écran possibles (choisir dans Settings) :
+- Plein Écran normal (on garde les colonnes, etc.)
+- Focus Mode
+
+Le Focus Mode doit être paramétrable dans les Settings : griser ou non les paragraphes différents du paragraphe actif, possibilité ou non de supprimer des caractères (pour s'interdire
+de supprimer du texte, façon NanoWriMo), centrer verticalement ou non la ligne active (avec le curseur).
+Par défaut, le Focus Mode doit être paramétré ainsi :
+
+- Paragraphes normaux ;
+- Suppression autorisée ;
+- Non centré verticalement (la ligne active est plutôt vers le bas de l'écran)

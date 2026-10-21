@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (links follow renames, location for new notes) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (links follow renames, location for new notes, templates) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -34,7 +34,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | New Note (`Mod+N`) with a vault | creates `Untitled.md` (`Untitled 1.md`…) in the vault or folder and opens it; the previous note is saved | `new_note_creates_an_untitled_file_in_the_vault` |
 | Delete a note | it moves to the vault's `.trash/` folder; outside a vault, deleting for good needs `permanent` | `deleting_a_note_moves_it_to_the_vault_trash` |
 | Copy, Cut, Paste | the selection goes to the clipboard; paste replaces the selection | `copy_cut_and_paste_use_the_session_clipboard` |
-| Open today's daily note | `YYYY-MM-DD.md` at the vault root, created if missing (date in UTC) | `the_daily_note_is_created_once_then_opened` |
+| Open today's daily note | `YYYY-MM-DD.md` at the vault root, created if missing (today on the local clock; UTC on the web) | `the_daily_note_is_created_once_then_opened` |
 | Code block on selection (`Mod+Shift+C`) | wraps selection in ```` ``` ```` fences; toggle off removes fences | `code_block_wraps_the_selection_in_a_markdown_fence` |
 | Toggle Fold (no shortcut: `Mod+Up` moves by paragraph), Fold All, Unfold All | folds/unfolds heading section under caret, or all headings | `toggle_fold_and_fold_all_unfold_all` |
 | `Mod+Left` / `Mod+Right` (macOS: `Alt`) | the caret skips spaces, then one word (letters, digits, `_`) or one run of punctuation; at a paragraph's end it goes to the next paragraph; `Shift` extends (confirmed by the owner) | `word_moves_skip_spaces_then_one_word_or_punctuation_run` |
@@ -47,6 +47,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Close a tab holding a new note with no file | refused unless `discard`: the unsaved note waits in its tab | `an_unsaved_new_note_survives_tab_changes` |
 | Rename, move or delete a note open in a tab | the tab follows the new name or folder; deleting closes the tab | `tabs_follow_renamed_and_deleted_notes` |
 | Rename or move a note or a folder ("Automatically update internal links", on by default; `updateLinks` per call) | every wikilink and embed to a moved note is rewritten: only its target as written changes (heading, alias, spacing and the rest of the file stay byte for byte, frontmatter included); the new target is the note's name when it is unique, else its path, and a path when the old link spelled one; notes open in tabs show the new text. standard Markdown links are not rewritten yet | `renaming_a_note_updates_the_links_to_it`, `moving_a_folder_updates_the_links_into_it` |
+| Insert Template (palette: the template folder's notes to choose from) | the template's body replaces the selection, one undo step; `{{title}}` (the note's name), `{{date}}` / `{{time}}` (the Templates formats, `YYYY-MM-DD` and `HH:mm` by default, local time), `{{date:FORMAT}}` / `{{time:FORMAT}}` with Moment tokens (`YYYY MM DD dddd MMMM Do HH mm ss A`, `[text]`); other `{{…}}` stay; the template's properties join the note's, the note's own values win | `a_template_is_inserted_with_its_placeholders_filled`, `insert_template_offers_the_templates` |
 | New Note, or a link to a missing note, with "Default location for new notes" | vault folder (default), the open note's folder, or a chosen folder (created if needed); an explicit `folder` wins; a link naming folders creates its note there | `new_notes_go_where_the_setting_says` |
 | Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
 | Insert Embed | formats as `![[target#heading]]` transclusion wikilink | `insert_embed_formats_as_transclusion_wikilink` |
@@ -67,7 +68,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
-| 2026-10-21 | minor | Links follow renames and moves; location for new notes |
+| 2026-10-21 | minor | Links follow renames and moves; location for new notes; templates; daily note on the local date |
 | 2026-10-20 | minor | Tabs: new, switch, close, reopen, open in a new tab; one tab per note |
 | 2026-10-20 | minor | BUGS.md: word moves and deletes, paragraph moves (`Mod+Up` no longer folds), unresolved links create the note |
 | 2026-10-20 | minor | G5.2: new note, delete to trash, clipboard, daily note |

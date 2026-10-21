@@ -61,6 +61,16 @@ struct Palette {
     /// A command that needs parameters: its id and the JSON being edited.
     params: Option<(&'static str, String)>,
     error: Option<String>,
+    /// A list to choose from instead of the commands (the templates of Insert Template).
+    choices: Option<Choices>,
+}
+
+/// What a command answered with a list: choosing an item runs `command` with `{param: item}`.
+struct Choices {
+    command: &'static str,
+    param: &'static str,
+    hint: &'static str,
+    items: Vec<String>,
 }
 
 pub struct App {
@@ -132,7 +142,8 @@ impl App {
     /// command palette, the Quick Switcher, the settings, the vault picker.
     pub fn run(&mut self, id: &str, params: Value) {
         let before = self.session.dirty;
-        let ok = self.session.run(id, &params).is_ok();
+        let result = self.session.run(id, &params);
+        let ok = result.is_ok();
         if self.session.dirty && !before || self.session.dirty && id.starts_with("text.") {
             self.last_edit = Some(self.now);
         }
@@ -143,6 +154,22 @@ impl App {
                 "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
                 "vault.browse" | "vault.recent" => {
                     self.browse(params.get("path").and_then(Value::as_str).map(String::from))
+                }
+                "tools.insertTemplate" if params.get("name").is_none() => {
+                    let items = result
+                        .ok()
+                        .and_then(|r| r.get("templates").and_then(Value::as_array).cloned())
+                        .unwrap_or_default()
+                        .iter()
+                        .filter_map(|t| t.as_str().map(String::from))
+                        .collect();
+                    let choices = Choices {
+                        command: "tools.insertTemplate",
+                        param: "name",
+                        hint: "Type a template name…",
+                        items,
+                    };
+                    self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
                 }
                 _ => {}
             }
@@ -646,6 +673,7 @@ impl App {
         enum Pick {
             Command(&'static str),
             Note(String),
+            Choice(String),
         }
         struct Item {
             pick: Pick,
@@ -657,7 +685,24 @@ impl App {
             enabled: bool,
         }
         let q = pal.query.to_lowercase();
-        let items: Vec<Item> = if pal.notes {
+        let items: Vec<Item> = if let Some(c) = &pal.choices {
+            c.items
+                .iter()
+                .filter(|t| q.is_empty() || t.to_lowercase().contains(&q))
+                .map(|t| {
+                    let (folder, name) = t.rsplit_once('/').unwrap_or(("", t));
+                    Item {
+                        label: name.to_string(),
+                        location: folder.to_string(),
+                        pick: Pick::Choice(t.clone()),
+                        shortcut: "",
+                        example: "",
+                        params: false,
+                        enabled: true,
+                    }
+                })
+                .collect()
+        } else if pal.notes {
             // The Quick Switcher: the vault's notes, asked once per query.
             if pal.found.as_ref().is_none_or(|(fq, _)| *fq != q) {
                 let found = if self.session.vault_root.is_some() {
@@ -754,7 +799,11 @@ impl App {
             .show(ctx, |ui| {
                 let edit = ui.add(
                     egui::TextEdit::singleline(&mut pal.query)
-                        .hint_text(if pal.notes { "Type a note name…" } else { "Type a command…" })
+                        .hint_text(match &pal.choices {
+                            Some(c) => c.hint,
+                            None if pal.notes => "Type a note name…",
+                            None => "Type a command…",
+                        })
                         .desired_width(f32::INFINITY),
                 );
                 edit.request_focus();
@@ -824,6 +873,14 @@ impl App {
             Pick::Note(path) => {
                 let path = path.clone();
                 self.run("file.open", json!({"path": path}));
+                self.editor.reveal = true;
+                return false;
+            }
+            Pick::Choice(value) => {
+                if let Some(c) = &pal.choices {
+                    let (command, param, value) = (c.command, c.param, value.clone());
+                    self.run(command, json!({ param: value }));
+                }
                 self.editor.reveal = true;
                 return false;
             }
@@ -1200,6 +1257,32 @@ mod tests {
         h.key_press(Key::Escape);
         h.run();
         assert!(h.state().settings.is_none());
+    }
+
+    /// Insert Template from the palette lists the templates; Enter on one inserts it.
+    #[test]
+    fn insert_template_offers_the_templates() {
+        let (dir, mut s) = vault("templates");
+        std::fs::create_dir_all(dir.join("Templates")).unwrap();
+        std::fs::write(dir.join("Templates/Daily.md"), "## {{title}}\n").unwrap();
+        std::fs::write(dir.join("Templates/Meeting.md"), "meeting\n").unwrap();
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        s.run("templates.setFolder", &json!({"folder": "Templates"})).unwrap();
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        s.run("caret.docEnd", &json!({})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        h.state_mut().run("tools.insertTemplate", json!({}));
+        h.run();
+        let items = h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| c.items.clone());
+        assert_eq!(items, Some(vec!["Daily".to_string(), "Meeting".to_string()]));
+        h.get_by_role(egui::accesskit::Role::TextInput).type_text("ting");
+        h.run();
+        h.key_press(Key::Enter);
+        h.run();
+        assert!(h.state().palette.is_none());
+        assert_eq!(h.state().session.doc.plain_text(), "# A\nalphameeting");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// A text setting runs its command when typing ends (Enter), not at each key.

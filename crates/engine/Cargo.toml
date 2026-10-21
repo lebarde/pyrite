@@ -16,3 +16,8 @@ thiserror = { workspace = true }
 
 [lints]
 workspace = true
+
+# The local time zone's offset (templates, daily notes): chrono reads the system's zone
+# database itself (pure Rust, MIT OR Apache-2.0). On wasm the date is UTC.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

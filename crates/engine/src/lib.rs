@@ -16,6 +16,7 @@
 
 pub mod appearance;
 pub mod catalog;
+pub mod clock;
 pub mod cmd;
 pub mod graph;
 pub mod io;

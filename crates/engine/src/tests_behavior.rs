@@ -1067,3 +1067,37 @@ fn moving_a_folder_updates_the_links_into_it() {
     assert_eq!(std::fs::read_to_string(dir.join("index.md")).unwrap(), "[[Kept]]\n");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Insert Template: the template folder's notes are listed; one is inserted at the caret with
+/// its placeholders filled, and its properties join the note's (the note's own win).
+#[test]
+fn a_template_is_inserted_with_its_placeholders_filled() {
+    let (dir, mut s) = temp_vault("template");
+    std::fs::create_dir_all(dir.join("Templates/work")).unwrap();
+    std::fs::write(
+        dir.join("Templates/Meeting.md"),
+        "---\ntags: meeting\nstatus: draft\n---\n# {{title}} — {{date:dddd D MMMM}}\nAt {{time}}, {{date}}. {{unknown}} {{\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("Templates/work/Weekly.md"), "week {{date:YYYY-[W]MM}}\n").unwrap();
+    std::fs::write(dir.join("Plan.md"), "---\nstatus: done\n---\nintro\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(matches!(s.run("tools.insertTemplate", &json!({})), Err(crate::CmdError::Disabled(_))));
+    s.run("templates.setFolder", &json!({"folder": "Templates"})).unwrap();
+    assert_eq!(s.run("tools.insertTemplate", &json!({})).unwrap()["templates"], json!(["Meeting", "work/Weekly"]));
+
+    s.run("file.open", &json!({"path": "Plan.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.enter", &json!({})).unwrap();
+    let r = s.run("tools.insertTemplate", &json!({"name": "Meeting", "now": "2026-10-21T09:05"})).unwrap();
+    assert_eq!(r["properties"], json!(["tags"]));
+    assert_eq!(s.doc.plain_text(), "intro\n# Plan — Wednesday 21 October\nAt 09:05, 2026-10-21. {{unknown}} {{");
+    s.run("file.save", &json!({})).unwrap();
+    let saved = std::fs::read_to_string(dir.join("Plan.md")).unwrap();
+    assert!(saved.starts_with("---\nstatus: done\ntags: meeting\n---\n"), "{saved}");
+    // One undo step takes it all back.
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "intro\n");
+    assert!(s.run("tools.insertTemplate", &json!({"name": "../Plan"})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}

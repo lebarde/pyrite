@@ -24,6 +24,9 @@ usage: pyrite-cli <command> [options]
   serve --control PORT [VAULT]   headless control channel on 127.0.0.1:PORT
   --version
 
+  --verbose (anywhere)           print diagnostics on standard error: each command run, its
+                                 time and result (or set PYRITE_VERBOSE=1)
+
   VAULT is one of:
     --vault DIR                  open DIR as the vault
     --vault-here                 open the current folder as the vault
@@ -75,7 +78,10 @@ enum Failure {
 }
 
 fn main() -> ExitCode {
-    let args: Vec<OsString> = std::env::args_os().skip(1).collect();
+    let mut args: Vec<OsString> = std::env::args_os().skip(1).collect();
+    let verbose = pyrite_engine::log::verbose_from_env() || args.iter().any(|a| a == "--verbose" || a == "-v");
+    args.retain(|a| a != "--verbose");
+    pyrite_engine::log::set_verbose(verbose);
     match run(&args) {
         Ok(()) => ExitCode::SUCCESS,
         Err(Failure::Usage(e)) => {

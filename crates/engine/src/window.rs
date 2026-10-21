@@ -48,6 +48,47 @@ impl WindowState {
     }
 }
 
+/// What the window system says about the window at one frame. Any of it may be unknown:
+/// Wayland never tells a window where it is, so `inner_size` must come from the drawing area
+/// when the window system's own rectangle is missing.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Observed {
+    pub minimized: bool,
+    pub maximized: bool,
+    pub fullscreen: bool,
+    /// The drawing area's size, in points.
+    pub inner_size: Option<(f32, f32)>,
+    /// The outer top-left corner, in points (unknown on Wayland).
+    pub outer_pos: Option<(f32, f32)>,
+}
+
+impl WindowState {
+    /// The state to keep after a frame, from the one kept before: maximized or full screen
+    /// keep the place and size from before, so the window comes back to them.
+    pub fn follow(prev: Option<WindowState>, now: Observed) -> Option<WindowState> {
+        if now.minimized {
+            return prev;
+        }
+        let mut w = prev.unwrap_or_default();
+        w.fullscreen = now.fullscreen;
+        if !now.fullscreen {
+            w.maximized = now.maximized;
+        }
+        // The size only while the window is neither maximized nor full screen, except for a
+        // first size (a window opened maximized must still be remembered).
+        let normal = !now.fullscreen && !now.maximized;
+        if let Some((width, height)) = now.inner_size.filter(|_| normal || w.width <= 0.0) {
+            w.width = width;
+            w.height = height;
+        }
+        if normal && let Some((x, y)) = now.outer_pos {
+            w.x = Some(x);
+            w.y = Some(y);
+        }
+        if w.width > 0.0 { Some(w) } else { prev }
+    }
+}
+
 /// The window as it was left; `None` when there is no file or it can't be used.
 pub fn read(file: &Path) -> Option<WindowState> {
     let access = FileAccess::Unrestricted;
@@ -72,6 +113,30 @@ pub fn file() -> Option<std::path::PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// bugs/Ouverture fenêtre maximisée - toujours pas: under Wayland the window system never
+    /// gives the window's position, egui then gives no window rectangle at all, and the size
+    /// was read only from it: nothing was ever kept, `window.json` never written.
+    #[test]
+    fn the_window_is_followed_without_a_position() {
+        let wayland = Observed { inner_size: Some((900.0, 600.0)), ..Observed::default() };
+        let w = WindowState::follow(None, wayland).expect("followed");
+        assert_eq!((w.width, w.height, w.x, w.maximized), (900.0, 600.0, None, false));
+        // Maximized: kept as such, the size from before stays for when it is restored.
+        let max = Observed { maximized: true, inner_size: Some((1920.0, 1080.0)), ..wayland };
+        let m = WindowState::follow(Some(w), max).expect("followed");
+        assert_eq!((m.width, m.maximized), (900.0, true));
+        // Opened maximized the first time: still remembered.
+        assert!(WindowState::follow(None, max).is_some_and(|w| w.maximized && w.width > 0.0));
+        // Full screen keeps "maximized" from before; minimized changes nothing.
+        let full = WindowState::follow(Some(m), Observed { fullscreen: true, ..max }).expect("followed");
+        assert!(full.fullscreen && full.maximized);
+        assert_eq!(WindowState::follow(Some(m), Observed { minimized: true, ..Observed::default() }), Some(m));
+        // X11 tells the place too.
+        let x11 = Observed { outer_pos: Some((10.0, 20.0)), ..wayland };
+        assert_eq!(WindowState::follow(None, x11).and_then(|w| w.x), Some(10.0));
+        assert_eq!(WindowState::follow(None, Observed::default()), None);
+    }
 
     #[test]
     fn the_window_comes_back_where_it_was_and_hostile_files_are_ignored() {

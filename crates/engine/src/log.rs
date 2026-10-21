@@ -1,0 +1,110 @@
+//! Diagnostics for debugging, off by default: `--verbose` on `pyrite` and `pyrite-cli` (or
+//! `PYRITE_VERBOSE=1`) writes one line per event on standard error: each command run (id,
+//! parameters cut short, time, result), vaults opened, files saved, the window's state.
+//! Nothing is written anywhere else, and nothing leaves the machine (zero telemetry).
+//! Typed or pasted text is shown by its length only ([`params`]).
+
+use std::sync::atomic::{AtomicBool, Ordering};
+
+static VERBOSE: AtomicBool = AtomicBool::new(false);
+
+/// How much of a command's parameters a line shows.
+pub const MAX_PARAMS: usize = 160;
+
+/// Turn the diagnostics on or off for the whole process.
+pub fn set_verbose(on: bool) {
+    VERBOSE.store(on, Ordering::Relaxed);
+}
+
+pub fn verbose() -> bool {
+    VERBOSE.load(Ordering::Relaxed)
+}
+
+/// Whether the environment asks for diagnostics (`PYRITE_VERBOSE` set to anything but `0` or
+/// empty).
+pub fn verbose_from_env() -> bool {
+    std::env::var_os("PYRITE_VERBOSE").is_some_and(|v| !v.is_empty() && v != "0")
+}
+
+/// One line on standard error, when verbose.
+pub fn debug(msg: &str) {
+    if verbose() {
+        eprintln!("[pyrite] {msg}");
+    }
+}
+
+/// `text` cut to `max` characters, with `…` when cut.
+pub fn cut(text: &str, max: usize) -> String {
+    let mut out: String = text.chars().take(max).collect();
+    if text.chars().nth(max).is_some() {
+        out.push('…');
+    }
+    out
+}
+
+/// A command's parameters for a log line: cut at [`MAX_PARAMS`] characters, and the text it
+/// would put in a note (`text`, `content`) replaced by its length.
+pub fn params(v: &serde_json::Value) -> String {
+    let shown = match v.as_object() {
+        Some(o) if o.keys().any(|k| matches!(k.as_str(), "text" | "content")) => {
+            let mut o = o.clone();
+            for k in ["text", "content"] {
+                if let Some(t) = o.get_mut(k)
+                    && let Some(n) = t.as_str().map(|t| t.chars().count())
+                {
+                    *t = serde_json::Value::String(format!("<{n} chars>"));
+                }
+            }
+            serde_json::Value::Object(o).to_string()
+        }
+        _ => v.to_string(),
+    };
+    cut(&shown, MAX_PARAMS)
+}
+
+/// Time spent since it was made, in milliseconds (wasm has no clock: always `None`).
+pub struct Timer(#[cfg(not(target_arch = "wasm32"))] Option<std::time::Instant>);
+
+impl Timer {
+    /// A timer, started only when verbose (otherwise it costs nothing).
+    pub fn start() -> Timer {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            Timer(verbose().then(std::time::Instant::now))
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            Timer()
+        }
+    }
+
+    pub fn ms(&self) -> Option<f64> {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.0.map(|t| t.elapsed().as_secs_f64() * 1000.0)
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            None
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn lines_are_cut_at_char_boundaries() {
+        assert_eq!(cut("été", 2), "ét…");
+        assert_eq!(cut("abc", 3), "abc");
+        assert_eq!(cut("", 0), "");
+    }
+
+    #[test]
+    fn typed_text_is_shown_by_its_length() {
+        let v = serde_json::json!({"text": "secret plans", "at": 3});
+        assert_eq!(params(&v), r#"{"at":3,"text":"<12 chars>"}"#);
+        assert!(params(&serde_json::json!({"to": "x".repeat(500)})).chars().count() <= MAX_PARAMS + 1);
+    }
+}

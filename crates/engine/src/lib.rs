@@ -27,6 +27,7 @@ pub mod graph;
 pub mod graph_view;
 pub mod icons;
 pub mod io;
+pub mod log;
 pub mod options;
 pub mod pdf;
 pub mod query;

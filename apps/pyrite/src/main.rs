@@ -21,33 +21,23 @@ struct Desktop {
 
 impl Desktop {
     /// Follow the window: maximized, or its place and size (kept while it is maximized or full
-    /// screen, so it comes back to them).
+    /// screen, so it comes back to them). The size comes from the drawing area when the window
+    /// system gives no rectangle (Wayland never says where a window is).
     fn track(&mut self, ctx: &egui::Context) {
-        let info = ctx.input(|i| i.viewport().clone());
-        if info.minimized == Some(true) {
-            return;
+        let (info, area) = ctx.input(|i| (i.viewport().clone(), i.viewport_rect()));
+        let size = info.inner_rect.map(|r| r.size()).or(Some(area.size()).filter(|s| s.x > 0.0 && s.y > 0.0));
+        let now = window::Observed {
+            minimized: info.minimized == Some(true),
+            maximized: info.maximized == Some(true),
+            fullscreen: info.fullscreen == Some(true),
+            inner_size: size.map(|s| (s.x, s.y)),
+            outer_pos: info.outer_rect.map(|r| (r.left(), r.top())),
+        };
+        let next = WindowState::follow(self.window, now);
+        if next != self.window {
+            pyrite_engine::log::debug(&format!("window: {next:?}"));
         }
-        let mut w = self.window.unwrap_or_default();
-        w.fullscreen = info.fullscreen == Some(true);
-        if w.fullscreen {
-            // Its place and size are kept for when it leaves full screen.
-            self.window = Some(w).filter(|w| w.width > 0.0).or(self.window);
-            return;
-        }
-        w.maximized = info.maximized == Some(true);
-        if !w.maximized {
-            if let Some(r) = info.inner_rect {
-                w.width = r.width();
-                w.height = r.height();
-            }
-            if let Some(r) = info.outer_rect {
-                w.x = Some(r.left());
-                w.y = Some(r.top());
-            }
-        }
-        if w.width > 0.0 {
-            self.window = Some(w);
-        }
+        self.window = next;
     }
 }
 
@@ -63,7 +53,9 @@ impl eframe::App for Desktop {
     /// changed outside meanwhile). The window's place is remembered for the next launch.
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         self.app.save_on_exit();
-        if let (Some(file), Some(w)) = (window::file(), self.window.and_then(WindowState::checked))
+        let saved = self.window.and_then(WindowState::checked);
+        pyrite_engine::log::debug(&format!("closing; window kept: {saved:?}"));
+        if let (Some(file), Some(w)) = (window::file(), saved)
             && let Err(e) = window::write(&file, &w)
         {
             eprintln!("{e}");
@@ -79,11 +71,17 @@ usage: pyrite [options] [NOTE]...
   --no-vault       open no vault (by default: the last vault opened)
   --sample         the sample document
   --control PORT   control channel on 127.0.0.1:PORT
+  --verbose        print diagnostics on standard error: each command (time, result), the
+                   window's state (or set PYRITE_VERBOSE=1)
   --version
 ";
 
 fn main() -> ExitCode {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    // Diagnostics first, so that opening the vault is logged too.
+    let verbose = pyrite_engine::log::verbose_from_env() || args.iter().any(|a| a == "--verbose" || a == "-v");
+    args.retain(|a| a != "--verbose");
+    pyrite_engine::log::set_verbose(verbose);
     let mut session = Session::new(Document::new());
     session.remember_vaults();
     session.keep_snapshots();
@@ -167,6 +165,7 @@ fn main() -> ExitCode {
         });
     }
     let saved = window::file().and_then(|f| window::read(&f));
+    pyrite_engine::log::debug(&format!("window as it was left: {saved:?}"));
     if let Some(w) = saved {
         viewport = viewport.with_inner_size([w.width, w.height]).with_maximized(w.maximized);
         // Full screen, as it was left (F11 leaves it).

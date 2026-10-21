@@ -282,6 +282,7 @@ impl Session {
             }));
         }
         let run = spec.run;
+        let timer = crate::log::Timer::start();
         self.depth += 1;
         let caught = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(self, params)));
         self.depth = self.depth.saturating_sub(1);
@@ -367,6 +368,15 @@ impl Session {
                 }
                 self.status = e.to_string();
             }
+        }
+        if crate::log::verbose() {
+            let ms = timer.ms().map_or(String::new(), |ms| format!(" {ms:.2} ms"));
+            let outcome = match &result {
+                Ok(_) => "ok".to_string(),
+                Err(e) => format!("error: {e}"),
+            };
+            let indent = "  ".repeat(usize::from(self.depth));
+            crate::log::debug(&format!("{indent}{id} {}{ms} {outcome}", crate::log::params(params)));
         }
         result
     }

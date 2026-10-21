@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; the owner's hand check starts on 2026-10-21; the bugs that blocked beta (large vaults, changes made outside Pyrite) are fixed
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (milestone S done, R2, bugs/ folder, state kept on closing, numbers) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-22 · **Last updated:** 2026-10-22 · **Change:** minor (R1 done: pane tree; callouts; owner's bugs; numbers) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -14,8 +14,9 @@ agent control. This page is the summary; the assessment is
 
 Reported in **[bugs/](bugs/)**, one file per bug ([how](bugs/README.md)); a fixed bug's file
 leaves in the commit that fixes it (cause and regression test in its message). Open on
-2026-10-21: the application icon (five designs proposed, one installed until the owner
-chooses) and the semantic graph idea (kept for later). No known bug blocks beta.
+2026-10-22: the application icon (five designs proposed, one installed until the owner
+chooses), the window kept maximized under Wayland (fixed, waiting for the owner's check), the
+mobile apps and the semantic graph ideas (kept for later). No known bug blocks beta.
 
 
 ## Planned next
@@ -24,26 +25,25 @@ The catalog is covered; the work now goes into depth, safety and the code's shap
 order of [gaps.md](docs/gaps.md):
 
 1. **The owner's hand check** ([gap #1](docs/gaps.md)) and the bug reports it brings.
-2. **Refactoring R1** (milestone R, [refactoring.md](docs/refactoring.md)): tabs as values
-   instead of fields swapped in and out of `Session`. Before more panes and before extensions.
-   ~8 h. (Milestone S and R2 landed on 2026-10-21.)
-3. **Markdown rendering** ([#18](docs/gaps.md)): callouts, math, code highlighting, footnotes,
-   Mermaid. ~30 h.
+2. **Markdown rendering** ([#18](docs/gaps.md)): math, code highlighting, footnotes, Mermaid
+   (callouts landed on 2026-10-22). ~26 h.
+3. **Refactoring R3** (milestone R, [refactoring.md](docs/refactoring.md)): typed command
+   parameters, before extensions. ~10 h. (R1 and R2 landed on 2026-10-21.)
 4. Then the depth gaps: search, settings, properties, panes, navigation, editor (#6–#9, #19,
    #20), and other platforms (#10).
 
-## Headline numbers (2026-10-21)
+## Headline numbers (2026-10-22)
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 100% (79 / 79) | measured (`cargo xtask parity`); depth varies: see [gaps.md](docs/gaps.md) |
+| Catalog coverage | 100% (81 / 81) | measured (`cargo xtask parity`); depth varies: see [gaps.md](docs/gaps.md) |
 | Feature depth (weighted) | ~51% | estimated ([method](docs/target-app-parity.md#method)), ±10 points |
 | Ready for real work | ~70% (essentials), ~50% (mainstream) | estimated ([readiness](docs/target-app-parity.md#readiness-numbers)) |
-| Commands / tests / code | 185 commands, 263 tests, 30.4k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
+| Commands / tests / code | 186 commands, 279 tests, 32.2k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Opening a vault | 1,000 notes 0.12 s, 5,000 notes 0.49 s (was 5 min 43 s before S1) | measured once (2026-10-21, release, `pyrite-cli run --vault`, synthetic notes of 40 lines with links and tags); `indexing_thousands_of_notes_is_fast` bounds it in CI |
 | Remaining to alpha | ~2 h: a hand check of the gate | estimated |
-| Remaining to beta | ~2 h for the blocking gap ([gaps.md](docs/gaps.md) #1, the hand check); ~115 h with #17–#20 and #5–#9 | estimated (sum of the gaps' hours) |
+| Remaining to beta | ~2 h for the blocking gap ([gaps.md](docs/gaps.md) #1, the hand check); ~105 h with #17–#20 and #5–#9 | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -59,7 +59,7 @@ estimated. Never present an estimate as a measurement.
 | Stability | zero panics in tests; panic-free lint gates; outside changes never overwritten; snapshots of earlier versions (File recovery) | ongoing | [gaps.md](docs/gaps.md) |
 | Performance | editor frame measured; vault opening linear (5,000 notes in 0.49 s); startup not measured yet | ongoing | [architecture.md](docs/architecture.md) |
 | Platforms | Linux built and run; engine and UI crates compile for wasm32 (no web app yet); macOS and Windows not built yet | ~20 h | [gaps.md](docs/gaps.md) |
-| Code health | layered, panic-free, one command registry; command traits are flags (R2); debts left: R1, R3, R4 | ~20 h | [refactoring.md](docs/refactoring.md) |
+| Code health | layered, panic-free, one command registry; tabs are values and panes a tree (R1); command traits are flags (R2); debts left: R3, R4 | ~12 h | [refactoring.md](docs/refactoring.md) |
 | Agent control | beyond Obsidian 1.8.10: every command from the CLI, the control channel and MCP, themes and rendering included | — | [mcp.md](docs/mcp.md) |
 | Extensions (WASM) and Obsidian plugin bridge | 0% (designed) | ~465 h (X0–X5) | [extensions.md](docs/extensions.md) |
 
@@ -67,6 +67,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-22 | **R1 done**: the panes are a tree (`engine::panes`), as many as wanted (16 at most), each with its own tab bar; Next/Previous Tab cycle in the pane, a pane whose last tab closes goes, Open Link in Split opens a pane. **Callouts** (#18): `> [!type]` with Obsidian's types and aliases, titles, folded ones, a colour per type (`--callout-color`), in the editor, `document.render` and the PDF. Owner's bugs: a note's name refuses `/ \ : * ? " < > \|` as it is typed (it lost the new name); the window's state is kept under Wayland (it was never saved: no window position there); `--verbose` (or `PYRITE_VERBOSE=1`) on `pyrite` and `pyrite-cli` prints each command, its time and result |
 | 2026-10-21 | R1 first half: a tab is one value (`tabs::Tab`), a failed command puts the whole tab and the layout back. bugs/Renommage.md: a Rename dialog (current name greyed, new name selected), the note's name on top as an editable H1 title (Settings › Show inline title), parameter forms instead of JSON for every command |
 | 2026-10-21 | **Milestone S** (data safety and speed): the vault index is incremental and opens 5,000 notes in 0.49 s (was 5 min 43 s); changes made outside Pyrite are noticed by file stamps and never overwritten (keep mine, the other, or both; open notes reload and the index follows when the window gets the focus back: `vault.refresh`, `file.resolveConflict`); File recovery (snapshots on save in the user's cache folder, Open Local History, restore as an undoable edit, settings); renaming the open note is no edit. R2: command traits are `CommandSpec` flags. Owner's requests: right-click menu in the note (links, Format, Paragraph, Insert, clipboard); the window reopens full screen or maximized, on the active tab, each note at its caret; an application icon drawn in code (five designs proposed); bugs now one file each in `bugs/` |
 | 2026-10-21 | Review after catalog parity 100%: vault opening measured (quadratic, filed as a bug), outside changes found unprotected, three bugs filed; gaps re-ranked with new ones (#15–#22: large vaults, outside changes, refactoring, Markdown rendering, navigation, editor, file recovery, catalog breadth); refactoring plan R1–R4 ([refactoring.md](docs/refactoring.md)); parity depth re-estimated (~51%) |
@@ -113,6 +114,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | R1 done (pane tree), callouts, owner's bugs (names, Wayland window, --verbose); numbers re-measured |
 | 2026-10-21 | minor | Milestone S, R2, editor menu, state kept on closing, icon; bugs/ folder; numbers re-measured |
 | 2026-10-21 | minor | Review: open bugs, planned next (safety, refactoring, rendering), numbers re-measured, code health row |
 | 2026-10-21 | minor | Catalog 100%: PDF, split panes, canvas, agent control |

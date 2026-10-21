@@ -11,17 +11,30 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"text": string}"#)
             .example(r#"{"text": "Hello"}"#),
         CommandSpec::new("text.enter", "New Paragraph", "Keyboard", enter).key("Enter"),
-        CommandSpec::new("text.backspace", "Delete Backward", "Keyboard", backspace).key("Backspace"),
-        CommandSpec::new("text.delete", "Delete Forward", "Keyboard", delete).key("Delete"),
+        CommandSpec::new("text.backspace", "Delete Backward", "Keyboard", backspace).key("Backspace").when(deletes),
+        CommandSpec::new("text.delete", "Delete Forward", "Keyboard", delete).key("Delete").when(deletes),
         CommandSpec::new("text.deleteWordBackward", "Delete Previous Word", "Keyboard", delete_word_backward)
-            .key("Mod+Backspace"),
+            .key("Mod+Backspace")
+            .when(deletes),
         CommandSpec::new("text.deleteWordForward", "Delete Next Word", "Keyboard", delete_word_forward)
-            .key("Mod+Delete"),
+            .key("Mod+Delete")
+            .when(deletes),
     ]
 }
 
-/// Replace the selection (if any) and return where the caret lands.
-fn delete_selection(s: &mut Session) -> CmdResult {
+/// Deleting is off in Focus Mode when its setting says so.
+pub fn deletes(s: &Session) -> Option<&'static str> {
+    if s.keeps_text() { Some("Focus Mode keeps what is written (Settings › Full screen)") } else { None }
+}
+
+/// Replace the selection (if any) and return where the caret lands. When text is kept
+/// (Focus Mode without deleting), the selection stays and the caret goes to its end.
+pub(crate) fn delete_selection(s: &mut Session) -> CmdResult {
+    if s.keeps_text() {
+        let (_, b) = s.sel.ordered();
+        s.sel = Selection::caret(b);
+        return Ok(json!({}));
+    }
     let (a, b) = s.sel.ordered();
     let at = s.doc.delete_range(a, b)?;
     s.sel = Selection::caret(at);

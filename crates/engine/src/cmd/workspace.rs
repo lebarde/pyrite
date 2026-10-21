@@ -26,6 +26,27 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.toggleRightSidebar", "Toggle Right Sidebar", "View › Sidebars", toggle_right)
             .params(r#"{"value"?: bool}"#)
             .pure(),
+        CommandSpec::new("workspace.toggleFullscreen", "Toggle Full Screen", "View › Full Screen", toggle_fullscreen)
+            .key("F11")
+            .params(r#"{"value"?: bool (default: toggle)} (Settings › Full screen: the whole window, or Focus Mode: only the note)"#)
+            .example(r#"{"value": false}"#)
+            .pure(),
+        CommandSpec::new("workspace.setFullscreenMode", "Full Screen Mode", "Settings › Full screen", set_fullscreen_mode)
+            .params(r#"{"mode": "normal" (the whole window) | "focus" (only the note)}"#)
+            .example(r#"{"mode": "focus"}"#)
+            .pure(),
+        CommandSpec::new("focus.setDimParagraphs", "Focus Mode: Dim Other Paragraphs", "Settings › Full screen", set_focus_dim)
+            .params(r#"{"value"?: bool (default: toggle)}"#)
+            .example(r#"{"value": true}"#)
+            .pure(),
+        CommandSpec::new("focus.setAllowDelete", "Focus Mode: Allow Deleting", "Settings › Full screen", set_focus_allow_delete)
+            .params(r#"{"value"?: bool (default: toggle)} (off: Backspace, Delete, Cut and Undo do nothing; typing over a selection adds after it)"#)
+            .example(r#"{"value": true}"#)
+            .pure(),
+        CommandSpec::new("focus.setTypewriter", "Focus Mode: Keep the Line Centred", "Settings › Full screen", set_focus_typewriter)
+            .params(r#"{"value"?: bool (default: toggle)}"#)
+            .example(r#"{"value": true}"#)
+            .pure(),
         CommandSpec::new("workspace.newTab", "New Tab", "View › Tabs", new_tab).key("Mod+T").pure(),
         CommandSpec::new("workspace.closeTab", "Close Active Tab", "View › Tabs", close_tab)
             .key("Mod+W")
@@ -229,4 +250,42 @@ fn set_restore_tabs(s: &mut Session, v: &Value) -> CmdResult {
     s.options.restore_tabs = p::bool(v, "value").unwrap_or(!s.options.restore_tabs);
     let report = s.options.save(&s.access, s.vault_root.as_deref());
     Ok(json!({"restoreTabs": s.options.restore_tabs, "settings": report}))
+}
+
+fn toggle_fullscreen(s: &mut Session, v: &Value) -> CmdResult {
+    s.workspace.fullscreen = p::bool(v, "value").unwrap_or(!s.workspace.fullscreen);
+    Ok(json!({"workspace": s.workspace, "focus": s.focus_mode()}))
+}
+
+/// Save the vault's options; the command's answer with the report.
+fn option_set(s: &Session, mut v: Value) -> CmdResult {
+    let report = s.options.save(&s.access, s.vault_root.as_deref());
+    if let Some(o) = v.as_object_mut() {
+        o.insert("settings".into(), report);
+    }
+    Ok(v)
+}
+
+fn set_fullscreen_mode(s: &mut Session, v: &Value) -> CmdResult {
+    s.options.fullscreen_mode = match p::req_str(v, "mode")? {
+        "normal" => crate::options::FullscreenMode::Normal,
+        "focus" => crate::options::FullscreenMode::Focus,
+        _ => return Err(CmdError::Params("`mode` is \"normal\" or \"focus\"".into())),
+    };
+    option_set(s, json!({"mode": s.options.fullscreen_mode.name()}))
+}
+
+fn set_focus_dim(s: &mut Session, v: &Value) -> CmdResult {
+    s.options.focus_dim = p::bool(v, "value").unwrap_or(!s.options.focus_dim);
+    option_set(s, json!({"dimParagraphs": s.options.focus_dim}))
+}
+
+fn set_focus_allow_delete(s: &mut Session, v: &Value) -> CmdResult {
+    s.options.focus_allow_delete = p::bool(v, "value").unwrap_or(!s.options.focus_allow_delete);
+    option_set(s, json!({"allowDelete": s.options.focus_allow_delete}))
+}
+
+fn set_focus_typewriter(s: &mut Session, v: &Value) -> CmdResult {
+    s.options.focus_typewriter = p::bool(v, "value").unwrap_or(!s.options.focus_typewriter);
+    option_set(s, json!({"typewriter": s.options.focus_typewriter}))
 }

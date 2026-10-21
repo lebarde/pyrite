@@ -185,6 +185,7 @@ pub const VARIABLES: &[VarDef] = &[
     var("--text-muted", "secondary text: quotes, done tasks, folders, panel headings"),
     var("--text-faint", "Markdown syntax, hints, disabled commands"),
     var("--text-on-accent", "text drawn on the accent colour"),
+    var("--focus-dim", "how visible the other paragraphs stay in Focus Mode, 0 to 1"),
     var("--text-error", "what deletes or failed: a context menu's Delete"),
     var("--border", "lines between things: table rows, the palette's frame"),
     var("--selection", "selected text (from the accent)"),

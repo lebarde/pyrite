@@ -29,6 +29,7 @@ pub mod sample;
 mod session;
 pub mod tabs;
 pub mod vault;
+pub mod window;
 
 use std::collections::HashMap;
 

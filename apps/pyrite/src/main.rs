@@ -9,21 +9,59 @@ use std::time::Duration;
 
 use pyrite_engine::Session;
 use pyrite_engine::model::Document;
+use pyrite_engine::window::{self, WindowState};
 use pyrite_ui::{App, ControlRequest};
 use serde_json::{Value, json};
 
-struct Desktop(App);
+struct Desktop {
+    app: App,
+    /// Where the window is (read each frame), saved when it closes.
+    window: Option<WindowState>,
+}
+
+impl Desktop {
+    /// Follow the window: maximized, or its place and size (kept while it is maximized or full
+    /// screen, so it comes back to them).
+    fn track(&mut self, ctx: &egui::Context) {
+        let info = ctx.input(|i| i.viewport().clone());
+        if info.fullscreen == Some(true) || info.minimized == Some(true) {
+            return;
+        }
+        let mut w = self.window.unwrap_or_default();
+        w.maximized = info.maximized == Some(true);
+        if !w.maximized {
+            if let Some(r) = info.inner_rect {
+                w.width = r.width();
+                w.height = r.height();
+            }
+            if let Some(r) = info.outer_rect {
+                w.x = Some(r.left());
+                w.y = Some(r.top());
+            }
+        }
+        if w.width > 0.0 {
+            self.window = Some(w);
+        }
+    }
+}
 
 impl eframe::App for Desktop {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        self.0.logic(ctx);
+        self.app.logic(ctx);
+        self.track(ctx);
     }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        self.0.ui(ui);
+        self.app.ui(ui);
     }
-    /// Closing the window never loses work: the open note is saved.
+    /// Closing the window never loses work: the open note is saved. The window's place is
+    /// remembered for the next launch.
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
-        self.0.save_now();
+        self.app.save_now();
+        if let (Some(file), Some(w)) = (window::file(), self.window.and_then(WindowState::checked))
+            && let Err(e) = window::write(&file, &w)
+        {
+            eprintln!("{e}");
+        }
     }
 }
 
@@ -107,7 +145,16 @@ fn main() -> ExitCode {
             Err(e) => eprintln!("error: the last vault: {e}"),
         }
     }
-    let options = eframe::NativeOptions::default();
+    // The window opens as it was left: maximized, or at its place and size.
+    let mut viewport = egui::ViewportBuilder::default().with_title("Pyrite");
+    let saved = window::file().and_then(|f| window::read(&f));
+    if let Some(w) = saved {
+        viewport = viewport.with_inner_size([w.width, w.height]).with_maximized(w.maximized);
+        if let (Some(x), Some(y)) = (w.x, w.y) {
+            viewport = viewport.with_position([x, y]);
+        }
+    }
+    let options = eframe::NativeOptions { viewport, ..Default::default() };
     let result = eframe::run_native(
         "Pyrite",
         options,
@@ -124,7 +171,7 @@ fn main() -> ExitCode {
                     }
                 });
             }
-            Ok(Box::new(Desktop(app)))
+            Ok(Box::new(Desktop { app, window: saved }))
         }),
     );
     match result {

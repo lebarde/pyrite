@@ -39,6 +39,26 @@ impl NewNoteLocation {
     }
 }
 
+/// What full screen (F11) shows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum FullscreenMode {
+    /// The whole window, panels included.
+    #[default]
+    Normal,
+    /// Only the note: no bars, no panels, no tabs (and the Focus settings).
+    Focus,
+}
+
+impl FullscreenMode {
+    pub fn name(self) -> &'static str {
+        match self {
+            FullscreenMode::Normal => "normal",
+            FullscreenMode::Focus => "focus",
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
@@ -57,6 +77,14 @@ pub struct Options {
     pub local_graph_depth: usize,
     /// Opening the vault reopens the tabs that were open when it was left.
     pub restore_tabs: bool,
+    /// What full screen shows.
+    pub fullscreen_mode: FullscreenMode,
+    /// Focus Mode: the paragraphs other than the caret's are dimmed.
+    pub focus_dim: bool,
+    /// Focus Mode: text can be deleted (off: only writing forward, like a writing sprint).
+    pub focus_allow_delete: bool,
+    /// Focus Mode: the caret's line stays in the middle of the screen (typewriter scrolling).
+    pub focus_typewriter: bool,
 }
 
 impl Default for Options {
@@ -70,6 +98,10 @@ impl Default for Options {
             time_format: "HH:mm".into(),
             local_graph_depth: 2,
             restore_tabs: true,
+            fullscreen_mode: FullscreenMode::Normal,
+            focus_dim: false,
+            focus_allow_delete: true,
+            focus_typewriter: false,
         }
     }
 }

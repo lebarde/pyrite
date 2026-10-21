@@ -70,7 +70,7 @@ then per element. `appearance.vocabulary {"part": "variables"}` lists them.
 |---|---|
 | Palette | `--accent`, `--background`, `--background-secondary`, `--text`, `--text-muted`, `--text-faint`, `--text-on-accent`, `--text-error` (Delete in a menu) |
 | Derived (from the palette, with `color-mix()`) | `--background-hover`, `--background-code`, `--border`, `--selection`, `--active`, `--highlight`, `--link` |
-| Type and metrics | `--font-interface`, `--font-text`, `--font-monospace`, `--font-size`, `--font-size-interface`, `--line-height`, `--line-width`, `--radius`, `--caret-width` |
+| Type and metrics | `--font-interface`, `--font-text`, `--font-monospace`, `--font-size`, `--font-size-interface`, `--line-height`, `--line-width`, `--radius`, `--caret-width`, `--focus-dim` (opacity of the other paragraphs in Focus Mode) |
 | Headings | `--h1-size` … `--h6-size`, `--heading-weight`, `--heading-color` |
 
 The built-in theme sets them on `:root` and `.theme-dark` only (the lowest specificity), so a
@@ -220,6 +220,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | `--focus-dim` |
 | 2026-10-21 | minor | `menu > item` (`.title`, `.danger`), `--text-error` |
 | 2026-10-21 | minor | `graph`, `node`, `link`; variables `--graph-node`, `--graph-line`, `--graph-1` to `--graph-6` |
 | 2026-10-20 | minor | `formatbar` |

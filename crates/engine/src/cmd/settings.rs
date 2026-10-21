@@ -79,6 +79,10 @@ pub fn describe(s: &Session) -> Value {
     .into_iter()
     .map(|(v, l)| (v.to_string(), l.to_string(), json!({"location": v})))
     .collect();
+    let modes = [("normal", "Normal: the whole window"), ("focus", "Focus Mode: only the note")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
+        .collect();
     let text = |id: &str, label: &str, doc: &str, value: &str, command: &str, param: &str, placeholder: &str| json!({"id": id, "label": label, "doc": doc, "kind": "text", "value": value, "command": command, "param": param, "placeholder": placeholder});
     json!({"sections": [
         {"id": "general", "label": "General", "settings": [
@@ -87,6 +91,12 @@ pub fn describe(s: &Session) -> Value {
         {"id": "editor", "label": "Editor", "settings": [
             choice("view", "Default view", "How notes show when they open: Live Preview hides the Markdown syntax except where the caret is", mode, "workspace.setViewMode", views),
             {"id": "formatBar", "label": "Show formatting bar", "doc": "The bar of Markdown buttons under the note", "kind": "toggle", "value": a.format_bar, "command": "appearance.toggleFormatBar", "param": "value"},
+        ]},
+        {"id": "fullscreen", "label": "Full screen", "settings": [
+            choice("fullscreenMode", "Full screen mode", "What F11 shows: the whole window, or Focus Mode with only the note", o.fullscreen_mode.name(), "workspace.setFullscreenMode", modes),
+            {"id": "focusDim", "label": "Focus Mode: dim other paragraphs", "doc": "Only the paragraph being written stays bright", "kind": "toggle", "value": o.focus_dim, "command": "focus.setDimParagraphs", "param": "value"},
+            {"id": "focusDelete", "label": "Focus Mode: allow deleting", "doc": "Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward", "kind": "toggle", "value": o.focus_allow_delete, "command": "focus.setAllowDelete", "param": "value"},
+            {"id": "focusTypewriter", "label": "Focus Mode: keep the line centred", "doc": "The line being written stays in the middle of the screen (typewriter scrolling)", "kind": "toggle", "value": o.focus_typewriter, "command": "focus.setTypewriter", "param": "value"},
         ]},
         {"id": "files", "label": "Files and links", "settings": [
             choice("newNoteLocation", "Default location for new notes", "Where New Note and links to missing notes create notes", o.new_note_location.name(), "files.setNewNoteLocation", locations),

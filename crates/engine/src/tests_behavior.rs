@@ -1271,3 +1271,49 @@ fn notes_paths_are_copied_and_notes_moved_into_folders() {
     assert!(dir.join("notes/A.md").exists());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// BUGS.md « Mode Plein Écran »: F11 toggles full screen; Settings › Full screen chooses the
+/// whole window or Focus Mode (dim the other paragraphs, deleting allowed or not, the line
+/// kept centred). Defaults: normal paragraphs, deleting allowed, not centred.
+#[test]
+fn full_screen_and_focus_mode_without_deleting() {
+    let (dir, mut s) = temp_vault("focus");
+    std::fs::write(dir.join("A.md"), "one two").unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    assert_eq!(s.registry().get("workspace.toggleFullscreen").map(|c| c.shortcut), Some("F11"));
+    let o = &s.options;
+    assert!(!o.focus_dim && o.focus_allow_delete && !o.focus_typewriter);
+    s.run("workspace.toggleFullscreen", &json!({})).unwrap();
+    assert!(s.workspace.fullscreen && !s.focus_mode(), "normal full screen by default");
+    s.run("workspace.setFullscreenMode", &json!({"mode": "focus"})).unwrap();
+    assert!(s.focus_mode());
+    // Deleting allowed: Backspace deletes.
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.backspace", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "one tw");
+    // Off: what is written stays.
+    s.run("focus.setAllowDelete", &json!({"value": false})).unwrap();
+    for id in ["text.backspace", "text.delete", "text.deleteWordBackward", "edit.undo"] {
+        assert!(matches!(s.run(id, &json!({})), Err(crate::CmdError::Disabled(_))), "{id}");
+    }
+    s.run("select.text", &json!({"text": "one"})).unwrap();
+    assert!(s.run("edit.cut", &json!({})).is_err());
+    s.run("text.insert", &json!({"text": "!"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "one! tw", "typing over a selection adds after it");
+    s.run("select.text", &json!({"text": "tw"})).unwrap();
+    s.run("edit.paste", &json!({"text": "o"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "one! two");
+    // Leaving full screen gives deleting back; the settings are the vault's.
+    s.run("workspace.toggleFullscreen", &json!({"value": false})).unwrap();
+    s.run("text.backspace", &json!({})).unwrap();
+    assert_eq!(s.doc.plain_text(), "one! tw");
+    s.run("focus.setDimParagraphs", &json!({"value": true})).unwrap();
+    s.run("focus.setTypewriter", &json!({"value": true})).unwrap();
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let o = &t.options;
+    assert!(o.focus_dim && !o.focus_allow_delete && o.focus_typewriter);
+    assert_eq!(o.fullscreen_mode, crate::options::FullscreenMode::Focus);
+    assert!(!t.workspace.fullscreen, "full screen itself is not saved");
+    let _ = std::fs::remove_dir_all(&dir);
+}

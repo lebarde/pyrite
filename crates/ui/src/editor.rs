@@ -176,6 +176,10 @@ pub struct Editor {
     goal_x: Option<f32>,
     /// Bring the caret into view at the next frame.
     pub reveal: bool,
+    /// Focus Mode: paragraphs other than the caret's are dimmed (`--focus-dim`, an opacity).
+    pub dim: bool,
+    /// Focus Mode: the caret's line is kept in the middle of the view (typewriter scrolling).
+    pub typewriter: bool,
     /// The visible height (for Page Up / Page Down).
     viewport_h: f32,
     /// Layouts by block address (see [`Cached`]).
@@ -533,7 +537,10 @@ impl Editor {
             let left = ui.max_rect().left() + ((full - width) / 2.0).max(0.0) + pad.left;
             let wrap = (width - pad.left - pad.right).max(80.0);
             let top = ui.max_rect().top();
-            let mut y = top + pad.top;
+            // Typewriter scrolling: half a view of room above and below, so the first and last
+            // lines can sit in the middle too.
+            let room = if self.typewriter { self.viewport_h * 0.5 } else { 0.0 };
+            let mut y = top + pad.top + room;
             let hidden = folded_blocks(&s.doc);
             let mut lines = Vec::with_capacity(s.doc.blocks.len());
             // Tables: a table is active (shown as source in Live Preview) when the selection
@@ -588,13 +595,24 @@ impl Editor {
             self.cache.retain(|_, c| c.used);
             self.measured.retain(|_, m| m.used);
             let content =
-                Rect::from_min_max(pos2(ui.max_rect().left(), top), pos2(ui.max_rect().right(), y + pad.bottom));
+                Rect::from_min_max(pos2(ui.max_rect().left(), top), pos2(ui.max_rect().right(), y + pad.bottom + room));
             let resp = ui.allocate_rect(content, Sense::click_and_drag());
             let painter = ui.painter();
             let clip = ui.clip_rect();
 
+            // Focus Mode dims every paragraph but the caret's (the theme's `--focus-dim`).
+            let fade = editor_style
+                .var("--focus-dim")
+                .and_then(|v| v.trim().parse::<f32>().ok())
+                .filter(|f| f.is_finite())
+                .unwrap_or(0.35)
+                .clamp(0.05, 1.0);
+            let mut faded = painter.clone();
+            faded.multiply_opacity(fade);
             for line in lines.iter().filter(|l| l.frame.intersects(clip)) {
                 let ls = &line.layout.style;
+                let painter =
+                    if self.dim && (line.block < sel_a.block || line.block > sel_b.block) { &faded } else { painter };
                 paint_box(painter, line.frame, ls);
                 let text = s.doc.block(line.block).map_or("", |b| b.text.as_str());
                 // The selection, under the text.
@@ -626,7 +644,8 @@ impl Editor {
                 let ls = &line.layout.style;
                 painter.line_segment([r.left_top(), r.left_bottom()], Stroke::new(caret_width, tint(ls.caret(), ls)));
                 if self.reveal {
-                    ui.scroll_to_rect(r.expand(24.0), None);
+                    let align = if self.typewriter { Some(egui::Align::Center) } else { None };
+                    ui.scroll_to_rect(r.expand(24.0), align);
                     self.reveal = false;
                 }
                 ui.ctx().output_mut(|o| {

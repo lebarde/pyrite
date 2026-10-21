@@ -105,6 +105,8 @@ pub struct App {
     last_edit: Option<f64>,
     now: f64,
     fonts_installed: bool,
+    /// The full screen state last asked of the window.
+    fullscreen: bool,
     control: Option<(Receiver<ControlRequest>, Handler)>,
 }
 
@@ -136,6 +138,7 @@ impl App {
             last_edit: None,
             now: 0.0,
             fonts_installed: false,
+            fullscreen: false,
             control: None,
         }
     }
@@ -433,6 +436,15 @@ impl App {
         self.autosave(&ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(&ctx);
+        // Full screen follows the session (F11, `workspace.toggleFullscreen`); Focus Mode shows
+        // only the note.
+        if self.session.workspace.fullscreen != self.fullscreen {
+            self.fullscreen = self.session.workspace.fullscreen;
+            ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(self.fullscreen));
+        }
+        let focus = self.session.focus_mode();
+        self.editor.dim = focus && self.session.options.focus_dim;
+        self.editor.typewriter = focus && self.session.options.focus_typewriter;
         if self.palette.is_none() && self.settings.is_none() && self.confirm_delete.is_none() && self.picker.is_none() {
             self.keyboard(&ctx);
         }
@@ -446,14 +458,14 @@ impl App {
         let borders = |ctx: &egui::Context, r: &egui::Response, s: &pyrite_engine::style::ComputedStyle| {
             look::paint_borders(&ctx.layer_painter(r.layer_id), r.rect, s);
         };
-        if !toolbar.hidden {
+        if !toolbar.hidden && !focus {
             let r = egui::Panel::top("toolbar")
                 .show_separator_line(false)
                 .frame(look::frame(&toolbar))
                 .show(ui, |ui| self.toolbar(ui));
             borders(&ctx, &r.response, &toolbar);
         }
-        if !status.hidden {
+        if !status.hidden && !focus {
             let r =
                 egui::Panel::bottom("status").show_separator_line(false).frame(look::frame(&status)).show(ui, |ui| {
                     ui.horizontal(|ui| {
@@ -475,7 +487,7 @@ impl App {
             borders(&ctx, &r.response, &status);
         }
         // Above the status bar, under the note and its side panels.
-        if self.session.appearance.format_bar && !formatbar.hidden {
+        if self.session.appearance.format_bar && !formatbar.hidden && !focus {
             let r = egui::Panel::bottom("formatbar")
                 .show_separator_line(false)
                 .frame(look::frame(&formatbar))
@@ -486,7 +498,7 @@ impl App {
         let backlinks = self.look.style(&[shell::BACKLINKS]);
         let layout = self.session.workspace;
         let mut ask = None;
-        if layout.left_sidebar && !explorer.hidden {
+        if layout.left_sidebar && !explorer.hidden && !focus {
             let r = egui::Panel::left("files")
                 .show_separator_line(false)
                 .resizable(true)
@@ -498,7 +510,7 @@ impl App {
             ask = r.inner;
         }
         let current = self.explorer.current().map(str::to_string);
-        if layout.right_sidebar && !backlinks.hidden {
+        if layout.right_sidebar && !backlinks.hidden && !focus {
             let r = egui::Panel::right("backlinks")
                 .show_separator_line(false)
                 .resizable(true)
@@ -516,7 +528,9 @@ impl App {
         let mut empty_ask = None;
         let mut graph_ask = None;
         egui::CentralPanel::default().frame(egui::Frame::NONE.fill(color(app.background))).show(ui, |ui| {
-            tab_ask = tabs::bar(ui, &mut self.look, &self.session);
+            if !focus {
+                tab_ask = tabs::bar(ui, &mut self.look, &self.session);
+            }
             if self.session.graph_view.is_some() {
                 graph_ask = self.graph.show(ui, &mut self.look, &self.session);
             } else if self.shows_empty_tab() {
@@ -666,9 +680,15 @@ impl App {
 
     fn key(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers) {
         let (key, modifiers) = mac_keys(key, modifiers);
+        // Escape leaves Focus Mode.
+        if key == Key::Escape && self.session.focus_mode() {
+            self.run("workspace.toggleFullscreen", json!({"value": false}));
+            return;
+        }
         // Over the graph, Escape closes it, + - 0 zoom, and the note's editing keys do nothing.
         if self.session.graph_view.is_some() && !modifiers.command && !modifiers.alt {
             let id = match key {
+                Key::F11 => Some("workspace.toggleFullscreen"),
                 Key::Escape => Some("graph.close"),
                 Key::Plus | Key::Equals => Some("graph.zoomIn"),
                 Key::Minus => Some("graph.zoomOut"),
@@ -1357,6 +1377,33 @@ mod tests {
         buttons.last().unwrap().click();
         h.run();
         assert!(h.state().picker.is_some(), "the vault picker opens");
+    }
+
+    /// BUGS.md: F11 asks the window for full screen; in Focus Mode only the note shows, its
+    /// other paragraphs dimmed when asked; Escape leaves it.
+    #[test]
+    fn focus_mode_shows_only_the_note() {
+        let (dir, mut s) = vault("focusmode");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        s.run("workspace.setFullscreenMode", &json!({"mode": "focus"})).unwrap();
+        s.run("focus.setDimParagraphs", &json!({"value": true})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        h.get_by_label("New Note");
+        h.key_press(Key::F11);
+        h.run();
+        assert!(h.state().session.focus_mode());
+        let asked =
+            h.output().viewport_output.values().any(|v| v.commands.contains(&egui::ViewportCommand::Fullscreen(true)));
+        assert!(asked || h.state().fullscreen, "the window is asked for full screen");
+        assert!(h.query_by_label("New Note").is_none(), "no toolbar");
+        assert!(h.query_by_label("Backlinks").is_none(), "no panels");
+        assert!(h.state().editor.dim);
+        h.key_press(Key::Escape);
+        h.run();
+        assert!(!h.state().session.workspace.fullscreen);
+        h.get_by_label("New Note");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// The file explorer lists the vault; a click opens the note; its backlinks show.

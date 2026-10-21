@@ -43,11 +43,14 @@ impl Selection {
 pub struct Workspace {
     pub left_sidebar: bool,
     pub right_sidebar: bool,
+    /// Full screen (`workspace.toggleFullscreen`, F11): the window fills the screen; in Focus
+    /// Mode only the note shows.
+    pub fullscreen: bool,
 }
 
 impl Default for Workspace {
     fn default() -> Self {
-        Workspace { left_sidebar: true, right_sidebar: true }
+        Workspace { left_sidebar: true, right_sidebar: true, fullscreen: false }
     }
 }
 
@@ -312,6 +315,17 @@ impl Session {
             }
         }
         result
+    }
+
+    /// Full screen in Focus Mode: only the note shows.
+    pub fn focus_mode(&self) -> bool {
+        self.workspace.fullscreen && self.options.fullscreen_mode == crate::options::FullscreenMode::Focus
+    }
+
+    /// Focus Mode with deleting turned off: what is written stays (typing over a selection
+    /// adds after it instead of replacing it).
+    pub fn keeps_text(&self) -> bool {
+        self.focus_mode() && !self.options.focus_allow_delete
     }
 
     /// Keep the selection on valid positions after any change.

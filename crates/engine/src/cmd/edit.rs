@@ -14,13 +14,13 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("edit.undo", "Undo", "Quick Access", undo)
             .key("Mod+Z")
             .no_history()
-            .when(|s| if s.can_undo() { None } else { Some("nothing to undo") }),
+            .when(|s| if s.can_undo() { crate::cmd::text::deletes(s) } else { Some("nothing to undo") }),
         CommandSpec::new("edit.redo", "Redo", "Quick Access", redo)
             .key("Mod+Y")
             .no_history()
             .when(|s| if s.can_redo() { None } else { Some("nothing to redo") }),
         CommandSpec::new("edit.copy", "Copy", "Edit › Clipboard", copy).key("Mod+C").pure(),
-        CommandSpec::new("edit.cut", "Cut", "Edit › Clipboard", cut).key("Mod+X"),
+        CommandSpec::new("edit.cut", "Cut", "Edit › Clipboard", cut).key("Mod+X").when(crate::cmd::text::deletes),
         CommandSpec::new("edit.paste", "Paste", "Edit › Clipboard", paste)
             .key("Mod+V")
             .params(r#"{"text"?: string (default: the session's clipboard)}"#)
@@ -79,9 +79,8 @@ fn paste(s: &mut Session, v: &Value) -> CmdResult {
     if text.is_empty() {
         return Err(CmdError::Disabled("the clipboard is empty".into()));
     }
-    let (a, b) = s.sel.ordered();
-    let at = s.doc.delete_range(a, b)?;
-    let end = s.doc.insert_text(at, &text)?;
+    crate::cmd::text::delete_selection(s)?;
+    let end = s.doc.insert_text(s.sel.focus, &text)?;
     s.sel = Selection::caret(end);
     Ok(json!({"caret": end}))
 }

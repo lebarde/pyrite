@@ -191,6 +191,13 @@ pub const ICONS: &[(&str, &str)] = &[
     ),
     ("globe", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M3 12h18 M12 3C9 6 9 18 12 21 M12 3C15 6 15 18 12 21"),
     ("terminal", "M4 17l6-5-6-5 M12 19h8"),
+    // Corners pushed out: full screen.
+    ("fullscreen", "M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"),
+    // A target: Focus Mode.
+    (
+        "focus",
+        "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
+    ),
 ];
 
 /// An icon's SVG path, by name.
@@ -231,6 +238,8 @@ pub fn for_command(id: &str) -> &'static str {
         "workspace.goToTab" | "workspace.tabs" => "tabs",
         "workspace.reopenClosedTab" | "workspace.restoreTabs" | "workspace.setRestoreTabs" => "history",
         "workspace.openSettings" => "settings",
+        "workspace.toggleFullscreen" | "workspace.setFullscreenMode" => "fullscreen",
+        "focus.setDimParagraphs" | "focus.setAllowDelete" | "focus.setTypewriter" => "focus",
         "workspace.togglePreviewMode" => "read",
         "workspace.toggleSourceMode" => "code",
         "workspace.setViewMode" | "document.render" => "eye",

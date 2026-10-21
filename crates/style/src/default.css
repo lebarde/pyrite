@@ -57,6 +57,7 @@
   --line-width: 44em;
   --radius: 4px;
   --caret-width: 2px;
+  --focus-dim: 0.35;
 
   /* Graph view */
   --graph-node: var(--text-muted);

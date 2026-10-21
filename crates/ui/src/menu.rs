@@ -107,6 +107,95 @@ pub fn submenu<R>(
     egui::containers::menu::SubMenu::new().show(ui, &resp, |ui| content(ui, look)).map(|r| r.inner)
 }
 
+/// The editor's context menu (a right click in the note), like Obsidian's: links, then the
+/// Format, Paragraph and Insert submenus, then the clipboard. The command chosen, with its
+/// parameters.
+pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'static str, serde_json::Value)> {
+    use serde_json::json;
+    let mut ask: Option<(&'static str, serde_json::Value)> = None;
+    let mut row = |ui: &mut egui::Ui, look: &mut Look, id: &'static str, label: &str, params: serde_json::Value| {
+        if command(ui, look, s, id, Some(label)) {
+            ask = Some((id, params));
+        }
+    };
+    let selected = !s.sel.is_collapsed();
+    if selected {
+        row(ui, look, "link.insertWikilink", "Add link", json!({}));
+        row(ui, look, "link.insertMarkdownLink", "Add external link", json!({}));
+        ui.separator();
+    }
+    let mut sub: Option<(&'static str, serde_json::Value)> = None;
+    submenu(ui, look, "type", "Format", |ui, look| {
+        for (id, label) in [
+            ("format.bold", "Bold"),
+            ("format.italic", "Italic"),
+            ("format.strikethrough", "Strikethrough"),
+            ("format.highlight", "Highlight"),
+            ("format.code", "Code"),
+        ] {
+            if command(ui, look, s, id, Some(label)) {
+                sub = Some((id, json!({})));
+            }
+        }
+    });
+    submenu(ui, look, "heading", "Paragraph", |ui, look| {
+        for (id, label) in [
+            ("format.bulletList", "Bullet list"),
+            ("format.numberedList", "Numbered list"),
+            ("format.taskList", "Task list"),
+        ] {
+            if command(ui, look, s, id, Some(label)) {
+                sub = Some((id, json!({})));
+            }
+        }
+        ui.separator();
+        for level in 1..=6u8 {
+            if command(ui, look, s, "format.heading", Some(&format!("Heading {level}"))) {
+                sub = Some(("format.heading", json!({"level": level})));
+            }
+        }
+        if command(ui, look, s, "format.heading", Some("Body")) {
+            sub = Some(("format.heading", json!({"level": 0})));
+        }
+        ui.separator();
+        if command(ui, look, s, "format.blockquote", Some("Quote")) {
+            sub = Some(("format.blockquote", json!({})));
+        }
+    });
+    submenu(ui, look, "new", "Insert", |ui, look| {
+        for (id, label) in [
+            ("link.insertWikilink", "Internal link"),
+            ("link.insertEmbed", "Embed"),
+            ("format.codeBlock", "Code block"),
+        ] {
+            if command(ui, look, s, id, Some(label)) {
+                sub = Some((id, json!({})));
+            }
+        }
+        if command(ui, look, s, "tools.insertTemplate", Some("Template…")) {
+            sub = Some(("tools.insertTemplate", json!({})));
+        }
+    });
+    ui.separator();
+    let mut row = |ui: &mut egui::Ui, look: &mut Look, id: &'static str, label: &str| {
+        if command(ui, look, s, id, Some(label)) {
+            ask = Some((id, json!({})));
+        }
+    };
+    if selected {
+        row(ui, look, "edit.cut", "Cut");
+        row(ui, look, "edit.copy", "Copy");
+    }
+    // Paste is always offered: it reads the system clipboard, which the session can't see.
+    let paste = item(ui, look, "paste", "Paste", "Mod+V", &[], true).clicked();
+    row(ui, look, "select.all", "Select all");
+    let ask = sub.or(ask).or(paste.then(|| ("edit.paste", json!({}))));
+    if ask.is_some() {
+        ui.close();
+    }
+    ask
+}
+
 /// What a note's menu asks for.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum NoteAsk {

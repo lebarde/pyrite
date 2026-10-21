@@ -120,6 +120,8 @@ pub enum Action {
     ToggleTask(usize),
     /// Follow the link at a position; `true`: in a new tab (Mod+click on a rendered link).
     FollowLink(Pos, bool),
+    /// A command chosen in the editor's context menu, with its parameters.
+    Run(&'static str, serde_json::Value),
 }
 
 /// The galley character index of a source offset.
@@ -155,6 +157,11 @@ fn offset_of(segs: &[Seg], text: &str, c: usize) -> usize {
 }
 
 impl Line {
+    /// The line's box on screen (tests click in it).
+    pub fn screen_rect(&self) -> Rect {
+        self.frame
+    }
+
     fn galley(&self) -> &Arc<Galley> {
         &self.layout.galley
     }
@@ -769,6 +776,22 @@ impl Editor {
                     None => None,
                 };
             }
+            // Right click: outside the selection it moves the caret there first (inside, the
+            // selection stays for the menu to act on).
+            if resp.secondary_clicked()
+                && let Some(p) = resp.interact_pointer_pos()
+                && let Some(at) = hit_lines(&lines, doc, p)
+            {
+                let (a, b) = sel.ordered();
+                if sel.is_collapsed() || at < a || at > b {
+                    asked = Some(Action::Select(Selection::caret(at)));
+                }
+            }
+            resp.context_menu(|ui| {
+                if let Some((id, params)) = crate::menu::editor(ui, look, s) {
+                    asked = Some(Action::Run(id, params));
+                }
+            });
             self.lines = lines;
         });
         self.viewport_h = scroll.inner_rect.height();

@@ -145,11 +145,6 @@ impl App {
                     ui.separator();
                 }
                 for id in *group {
-                    // A link needs its target: the selected text.
-                    let off = off.or_else(|| {
-                        (*id == "link.insertWikilink" && self.session.sel.is_collapsed())
-                            .then_some("select the note's name first")
-                    });
                     let Some((resp, on)) = self.button(ui, "formatbar", id, None, off) else { continue };
                     if *id == "format.heading" {
                         if on {

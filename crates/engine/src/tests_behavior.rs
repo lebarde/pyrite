@@ -1046,6 +1046,23 @@ fn renaming_a_note_updates_the_links_to_it() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Add link with nothing selected writes `[[]]` with the caret inside (the suggestions open
+/// there); Add external link leaves the caret where the address goes.
+#[test]
+fn links_without_a_target_leave_the_caret_where_it_goes() {
+    let mut s = Session::new(Document::new());
+    s.run("text.insert", &json!({"text": "see "})).unwrap();
+    s.run("link.insertWikilink", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "Note"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "see [[Note]]");
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": " and site"})).unwrap();
+    s.run("select.text", &json!({"text": "site"})).unwrap();
+    s.run("link.insertMarkdownLink", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "https://x.org"})).unwrap();
+    assert_eq!(s.doc.plain_text(), "see [[Note]] and [site](https://x.org)");
+}
+
 /// BUGS.md « Renommer la note ouverte la marque modifiée » : renaming is no edit of the text
 /// (no modified mark, no undo step), and undoing an earlier edit keeps the new name.
 #[test]

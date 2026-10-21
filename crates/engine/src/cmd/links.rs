@@ -286,7 +286,9 @@ fn insert_markdown_link(s: &mut Session, v: &Value) -> CmdResult {
     let (a, b) = s.sel.ordered();
     let at = s.doc.delete_range(a, b)?;
     let to = s.doc.insert_text(at, &formatted)?;
-    s.sel = crate::Selection::caret(to);
+    // No address yet: the caret goes between the parentheses, to type it.
+    let caret = if url.is_empty() { Pos { block: to.block, off: to.off.saturating_sub(1) } } else { to };
+    s.sel = crate::Selection::caret(caret);
     Ok(json!({"inserted": formatted}))
 }
 
@@ -321,7 +323,11 @@ fn insert_wikilink(s: &mut Session, v: &Value) -> CmdResult {
         None => {
             let sel = s.selected_text();
             if sel.is_empty() {
-                return Err(CmdError::Params("`target` is required or select text first".into()));
+                // Nothing to link yet: `[[]]` with the caret inside, where the suggestions
+                // open (like Obsidian).
+                let at = s.doc.insert_text(s.sel.focus, "[[]]")?;
+                s.sel = crate::Selection::caret(Pos { block: at.block, off: at.off.saturating_sub(2) });
+                return Ok(json!({"inserted": "[[]]"}));
             }
             sel
         }

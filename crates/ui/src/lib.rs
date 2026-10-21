@@ -960,6 +960,19 @@ impl App {
     /// Run what the mouse asked for in the editor.
     fn act(&mut self, ctx: &egui::Context, action: Action) {
         match action {
+            // The clipboard rows of the context menu use the system clipboard, like the keys.
+            Action::Run("edit.paste", _) => ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaste),
+            Action::Run(id @ ("edit.copy" | "edit.cut"), _) => {
+                if let Ok(r) = self.session.run(id, &json!({}))
+                    && let Some(text) = r.get("text").and_then(Value::as_str)
+                {
+                    self.copied = Some(text.to_string());
+                }
+                if id == "edit.cut" {
+                    self.last_edit = Some(self.now);
+                }
+            }
+            Action::Run(id, params) => self.run(id, params),
             Action::Focus => self.run("workspace.focusOtherPane", json!({})),
             Action::Select(sel) => self.run("select.set", json!({"anchor": sel.anchor, "focus": sel.focus})),
             Action::ToggleTask(block) => self.run("format.toggleTask", json!({"block": block})),
@@ -1596,7 +1609,7 @@ mod tests {
         s.run("select.text", &json!({"text": "command"})).unwrap();
         let mut h = harness(s);
         h.run();
-        h.get_by_label("Bold").click();
+        h.get_all_by_label("Bold").last().expect("the menu row").click();
         h.run();
         // Inline formatting is Markdown text: the markers are in the block's text.
         assert!(h.state().session.doc.block(1).is_some_and(|b| b.text.contains("**command**")));
@@ -1947,6 +1960,49 @@ mod tests {
         h.run();
         assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("A.md")), "A's pane is active");
         assert_eq!(h.state().session.workspace.split.map(|s| s.focus), Some(0));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// BUGS.md « Menu déroulant bouton droit sur texte sélectionné » : a right click on the
+    /// selection opens the editor's menu (links, Format, Paragraph, Insert, clipboard) and its
+    /// rows run on the selection; a right click elsewhere moves the caret first.
+    #[test]
+    fn a_right_click_in_the_note_opens_the_editor_menu() {
+        let (dir, mut s) = vault("editor-menu");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        s.run("select.text", &json!({"text": "alpha"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let secondary = |h: &mut Harness<'static, App>, p: egui::Pos2| {
+            h.hover_at(p);
+            h.run();
+            for pressed in [true, false] {
+                h.event(egui::Event::PointerButton {
+                    pos: p,
+                    button: egui::PointerButton::Secondary,
+                    pressed,
+                    modifiers: Modifiers::NONE,
+                });
+            }
+            h.run();
+        };
+        let line = h.state().editor.lines.iter().find(|l| l.block == 1).map(|l| l.screen_rect()).expect("alpha");
+        secondary(&mut h, egui::pos2(line.left() + 12.0, line.center().y));
+        assert!(!h.state().session.sel.is_collapsed(), "the selection stays");
+        for label in ["Add link", "Add external link", "Format", "Paragraph", "Insert", "Cut", "Copy", "Paste"] {
+            h.get_by_label(label);
+        }
+        h.get_by_label("Format").hover();
+        h.run();
+        h.get_all_by_label("Bold").last().expect("the menu row").click();
+        h.run();
+        assert_eq!(h.state().session.doc.plain_text(), "# A\n**alpha**");
+        // Outside the selection: the caret moves there, nothing is selected.
+        let heading = h.state().editor.lines.iter().find(|l| l.block == 0).map(|l| l.screen_rect()).expect("A");
+        secondary(&mut h, egui::pos2(heading.right() - 4.0, heading.center().y));
+        assert!(h.state().session.sel.is_collapsed());
+        assert!(h.query_by_label("Add link").is_none());
+        h.get_by_label("Format");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

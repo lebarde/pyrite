@@ -220,6 +220,8 @@ pub struct Editor {
     embeds: crate::embeds::Embeds,
     /// The inline title being edited: its tab, its text.
     title: (u64, String),
+    /// Why a character typed in the title was left out (shown under it while it has the focus).
+    title_notice: Option<String>,
     /// Where the inline title was placed last (tests click it).
     pub title_rect: Option<Rect>,
 }
@@ -850,7 +852,25 @@ impl Editor {
             .margin(egui::Margin::ZERO);
         let resp = ui.put(rect, edit);
         self.title_rect = Some(rect);
+        // bugs/Nom de fichier : a character a name can't hold never enters the field (it used
+        // to, and the rename then failed and the title went back to the old name).
+        // Only what is typed: a name that already holds one (made elsewhere) shows as it is.
+        if resp.changed()
+            && let Some(c) = pyrite_engine::model::forbidden_name_char(&self.title.1)
+        {
+            self.title.1.retain(|c| !pyrite_engine::model::FORBIDDEN_NAME_CHARS.contains(&c) && !c.is_control());
+            self.title_notice = Some(format!("A name can't contain {c} (nor / \\ : * ? \" < > |)."));
+        }
+        if let Some(notice) = self.title_notice.as_ref().filter(|_| resp.has_focus()) {
+            egui::Area::new(id.with("notice")).order(egui::Order::Tooltip).fixed_pos(rect.left_bottom()).show(
+                ui.ctx(),
+                |ui| {
+                    egui::Frame::popup(ui.style()).show(ui, |ui| ui.colored_label(ui.visuals().error_fg_color, notice));
+                },
+            );
+        }
         if resp.lost_focus() {
+            self.title_notice = None;
             let escaped = ui.input(|i| i.key_pressed(egui::Key::Escape));
             let new = self.title.1.trim().to_string();
             self.title = (tab, name.to_string());

@@ -324,6 +324,10 @@ fn vault_refresh(s: &mut Session, _: &Value) -> CmdResult {
 fn rename(s: &mut Session, v: &Value) -> CmdResult {
     let to_raw = p::req_str(v, "to")?;
     let to = resolve_path(s, to_raw);
+    let name = to.file_name().and_then(|n| n.to_str()).unwrap_or_default();
+    if let Some(c) = crate::model::forbidden_name_char(name) {
+        return Err(CmdError::Params(format!("a name can't contain {c:?} (nor any of / \\ : * ? \" < > |)")));
+    }
     let from = match p::str(v, "from") {
         Some(f) => resolve_path(s, f),
         None => {

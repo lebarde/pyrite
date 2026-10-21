@@ -245,6 +245,15 @@ impl std::fmt::Display for VaultPath {
     }
 }
 
+/// The characters a note's or folder's name can't hold, as in Obsidian: `/` and `\` separate
+/// folders, and the others are refused by Windows (a vault synced there must still open).
+pub const FORBIDDEN_NAME_CHARS: &[char] = &['/', '\\', ':', '*', '?', '"', '<', '>', '|'];
+
+/// The first character of `name` (one file or folder name, no folders) that a name can't hold.
+pub fn forbidden_name_char(name: &str) -> Option<char> {
+    name.chars().find(|c| FORBIDDEN_NAME_CHARS.contains(c) || c.is_control())
+}
+
 fn normalize_vault_path(raw: &str) -> Result<String> {
     if raw.is_empty() {
         return Err(ModelError::InvalidPath(raw.into(), "path cannot be empty".into()));
@@ -613,6 +622,15 @@ impl Document {
 mod tests {
     use super::*;
     use proptest::prelude::*;
+
+    #[test]
+    fn names_refuse_separators_and_windows_characters() {
+        assert_eq!(forbidden_name_char("Notes du jour"), None);
+        assert_eq!(forbidden_name_char("a/b"), Some('/'));
+        assert_eq!(forbidden_name_char("Ouverture : toujours pas"), Some(':'));
+        assert_eq!(forbidden_name_char(r"back\slash"), Some('\\'));
+        assert_eq!(forbidden_name_char("new\nline"), Some('\n'));
+    }
 
     #[test]
     fn insert_split_and_join() {

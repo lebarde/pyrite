@@ -477,6 +477,14 @@ impl App {
                     ui.end_row();
                     ui.label("New name");
                     let out = egui::TextEdit::singleline(&mut r.new_name).desired_width(300.0).show(ui);
+                    // A character a name can't hold never enters the field.
+                    if out.response.changed()
+                        && let Some(c) = pyrite_engine::model::forbidden_name_char(&r.new_name)
+                    {
+                        r.new_name
+                            .retain(|c| !pyrite_engine::model::FORBIDDEN_NAME_CHARS.contains(&c) && !c.is_control());
+                        r.error = Some(format!("A name can't contain {c} (nor / \\ : * ? \" < > |)."));
+                    }
                     if !r.focused {
                         r.focused = true;
                         out.response.request_focus();
@@ -504,8 +512,8 @@ impl App {
         );
         if go {
             let name = r.new_name.trim();
-            if name.is_empty() || name.contains('/') || name.contains('\\') {
-                r.error = Some("A name can't be empty or contain / or \\.".into());
+            if name.is_empty() {
+                r.error = Some("A name can't be empty.".into());
             } else if name == r.name {
                 close = true;
             } else {
@@ -1201,8 +1209,8 @@ impl App {
             }
             Action::Run(id, params) => self.run(id, params),
             Action::Rename(name) => {
-                if name.contains('/') || name.contains('\\') {
-                    self.session.status = "A note's name can't contain / or \\.".into();
+                if let Some(c) = pyrite_engine::model::forbidden_name_char(&name) {
+                    self.session.status = format!("A note's name can't contain {c}.");
                 } else if let Some(path) = self.session.tab.path.clone() {
                     let to = path.with_file_name(format!("{name}.md"));
                     self.run("file.rename", json!({"to": to}));
@@ -2403,6 +2411,43 @@ mod tests {
         h.state_mut().editor.title_rect = None;
         h.run();
         assert!(h.state().editor.title_rect.is_none());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// bugs/Nom de fichier : un Slash ne doit pas pouvoir être entré — a `/` (or `:`…) typed
+    /// in the title never entered it; before, the rename failed on Enter and the title went
+    /// back to the old name, losing what was typed.
+    #[test]
+    fn the_inline_title_refuses_a_slash() {
+        let (dir, mut s) = vault("title-slash");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let rect = h.state().editor.title_rect.expect("a title on top");
+        click(&mut h, rect.center());
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND, Key::A);
+        h.event(egui::Event::Text("Plan/B".into()));
+        h.run();
+        h.event(egui::Event::Text(": v2".into()));
+        h.run();
+        h.key_press(Key::Enter);
+        h.run();
+        h.run();
+        assert!(dir.join("PlanB v2.md").exists(), "renamed without the refused characters");
+        assert!(!dir.join("A.md").exists() && !dir.join("Plan").exists());
+        // A name made elsewhere with a `:` stays as it is when the title is only visited.
+        std::fs::write(dir.join("Q: old.md"), "text").unwrap();
+        h.state_mut().run("vault.refresh", json!({}));
+        h.state_mut().run("file.open", json!({"path": "Q: old.md"}));
+        h.run();
+        let rect = h.state().editor.title_rect.expect("a title on top");
+        click(&mut h, rect.center());
+        h.run();
+        click(&mut h, rect.center() + egui::vec2(0.0, 120.0));
+        h.run();
+        h.run();
+        assert!(dir.join("Q: old.md").exists(), "not renamed");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

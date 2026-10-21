@@ -1665,3 +1665,21 @@ fn canvases_hold_cards_and_arrows() {
     assert!(s.run("canvas.addCard", &json!({"x": "far"})).is_ok(), "a bad x is ignored");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A name can't hold `/ \ : * ? " < > |` (as in Obsidian): `file.rename` refuses it and leaves
+/// the note where it was; folders in `to` still move it.
+#[test]
+fn renaming_refuses_characters_a_name_cant_hold() {
+    let (dir, mut s) = temp_vault("bad-names");
+    std::fs::write(dir.join("A.md"), "# A\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    for bad in ["Plan: B.md", "Why?.md", "a|b.md", "notes/x*y.md"] {
+        let e = s.run("file.rename", &json!({"to": bad})).unwrap_err();
+        assert!(matches!(e, crate::CmdError::Params(_)), "{bad}: {e}");
+    }
+    assert!(dir.join("A.md").exists());
+    s.run("file.rename", &json!({"to": "notes/Plan B.md"})).unwrap();
+    assert!(dir.join("notes/Plan B.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}

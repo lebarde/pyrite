@@ -80,12 +80,11 @@ theme) and paints only visible lines. See [theming.md](theming.md) for the node 
 ## Session and tabs
 
 `Session` holds window-wide state (vault, index, appearance, options, workspace, agents) and the
-active tab's state in its own fields (`doc`, `sel`, `path`, `dirty`, undo and redo, `graph_view`,
-`canvas`). The other tabs are parked whole in `tabs::Tabs` and swapped in when they become
-active, so every command works on the active tab unchanged. Two panes (`Workspace::split`)
-name two tab ids. This swap is the first item of the refactoring plan (R1 in
-[refactoring.md](refactoring.md)): tabs become values with a content kind (note, graph, canvas),
-and panes become a tree.
+active tab, `Session::tab`: one `tabs::Tab` value (note, selection, file, dirty flag, undo and
+redo, graph view, canvas). The other tabs wait whole in `tabs::Tabs` and change places with it
+when they become active, so every command works on `s.tab` unchanged. A failed command puts the
+whole tab and the layout back. Two panes (`Workspace::split`) name two tab ids; a pane tree is
+what is left of R1 ([refactoring.md](refactoring.md)).
 
 ## Testing and gates
 

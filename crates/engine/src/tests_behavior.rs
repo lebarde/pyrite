@@ -14,7 +14,7 @@ fn session(text: &str) -> Session {
 }
 
 fn kinds(s: &Session) -> Vec<BlockKind> {
-    s.doc.blocks.iter().map(|b| b.kind).collect()
+    s.tab.doc.blocks.iter().map(|b| b.kind).collect()
 }
 
 #[test]
@@ -40,7 +40,7 @@ fn backspace_at_the_start_of_a_paragraph_joins_it_to_the_previous_one() {
     let mut s = session("one\ntwo");
     s.run("caret.lineStart", &json!({})).unwrap();
     s.run("text.backspace", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "onetwo");
+    assert_eq!(s.tab.doc.plain_text(), "onetwo");
 }
 
 #[test]
@@ -48,9 +48,9 @@ fn typing_over_a_selection_replaces_it_and_undo_brings_it_back_selected() {
     let mut s = session("hello world");
     s.run("select.text", &json!({"text": "world"})).unwrap();
     s.run("text.insert", &json!({"text": "there"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "hello there");
+    assert_eq!(s.tab.doc.plain_text(), "hello there");
     s.run("edit.undo", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "hello world");
+    assert_eq!(s.tab.doc.plain_text(), "hello world");
     assert_eq!(s.selected_text(), "world");
 }
 
@@ -59,7 +59,7 @@ fn left_with_a_selection_collapses_to_its_start() {
     let mut s = session("abc");
     s.run("select.all", &json!({})).unwrap();
     s.run("caret.left", &json!({})).unwrap();
-    assert_eq!(s.sel.focus, s.doc.start());
+    assert_eq!(s.tab.sel.focus, s.tab.doc.start());
 }
 
 #[test]
@@ -67,7 +67,7 @@ fn bold_wraps_the_selection_with_markdown_markers() {
     let mut s = session("hello world");
     s.run("select.text", &json!({"text": "world"})).unwrap();
     s.run("format.bold", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "hello **world**");
+    assert_eq!(s.tab.doc.plain_text(), "hello **world**");
     // Obsidian keeps the selection on the content, its markers included.
     assert_eq!(s.selected_text(), "**world**");
 }
@@ -78,7 +78,7 @@ fn bold_again_removes_the_markers_and_keeps_the_selection() {
     s.run("select.text", &json!({"text": "world"})).unwrap();
     s.run("format.bold", &json!({})).unwrap();
     s.run("format.bold", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "hello world");
+    assert_eq!(s.tab.doc.plain_text(), "hello world");
     assert_eq!(s.selected_text(), "world");
 }
 
@@ -125,8 +125,8 @@ fn vault_vertical_slice_create_link_save_and_reopen() {
     // 6. Re-open index note
     s.run("file.new", &json!({})).unwrap();
     s.run("file.open", &json!({"path": "notes/index.md"})).unwrap();
-    assert_eq!(s.doc.title, "index");
-    assert!(s.doc.plain_text().contains("[[target|My Target]]"));
+    assert_eq!(s.tab.doc.title, "index");
+    assert!(s.tab.doc.plain_text().contains("[[target|My Target]]"));
 
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -136,7 +136,7 @@ fn bullet_list_adds_the_markdown_prefix_and_keeps_the_selection() {
     let mut s = session("one\ntwo\nthree");
     s.run("select.all", &json!({})).unwrap();
     s.run("format.bulletList", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "- one\n- two\n- three");
+    assert_eq!(s.tab.doc.plain_text(), "- one\n- two\n- three");
     // Obsidian: Select All + Bulleted List keeps the entire list selected, prefixes included.
     assert_eq!(s.selected_text(), "- one\n- two\n- three");
 }
@@ -146,7 +146,7 @@ fn bullet_list_toggles_off_on_a_uniform_bulleted_list() {
     let mut s = session("- one\n- two");
     s.run("select.all", &json!({})).unwrap();
     s.run("format.bulletList", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "one\ntwo");
+    assert_eq!(s.tab.doc.plain_text(), "one\ntwo");
     assert_eq!(s.selected_text(), "one\ntwo");
 }
 
@@ -155,7 +155,7 @@ fn a_partial_selection_inside_a_list_item_prefixes_the_whole_paragraph() {
     let mut s = session("hello world\nsecond line");
     s.run("select.text", &json!({"text": "world"})).unwrap();
     s.run("format.bulletList", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "- hello world\nsecond line");
+    assert_eq!(s.tab.doc.plain_text(), "- hello world\nsecond line");
     assert_eq!(s.selected_text(), "world");
 }
 
@@ -164,11 +164,11 @@ fn numbered_list_and_blockquote_apply_to_every_paragraph_touched() {
     let mut s = session("one\ntwo\nthree");
     s.run("select.all", &json!({})).unwrap();
     s.run("format.numberedList", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "1. one\n1. two\n1. three");
+    assert_eq!(s.tab.doc.plain_text(), "1. one\n1. two\n1. three");
     s.run("select.all", &json!({})).unwrap();
     s.run("format.blockquote", &json!({})).unwrap();
     // The Markdown prefix of the previous kind is replaced, not stacked.
-    assert_eq!(s.doc.plain_text(), "> one\n> two\n> three");
+    assert_eq!(s.tab.doc.plain_text(), "> one\n> two\n> three");
 }
 
 #[test]
@@ -176,12 +176,12 @@ fn task_list_creates_uncheked_items_and_toggle_flips_the_checkbox() {
     let mut s = session("wash the dishes\nwater the plants");
     s.run("select.all", &json!({})).unwrap();
     s.run("format.taskList", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "- [ ] wash the dishes\n- [ ] water the plants");
+    assert_eq!(s.tab.doc.plain_text(), "- [ ] wash the dishes\n- [ ] water the plants");
     s.run("select.all", &json!({})).unwrap();
     s.run("format.toggleTask", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "- [x] wash the dishes\n- [x] water the plants");
+    assert_eq!(s.tab.doc.plain_text(), "- [x] wash the dishes\n- [x] water the plants");
     s.run("format.toggleTask", &json!({"value": false})).unwrap();
-    assert_eq!(s.doc.plain_text(), "- [ ] wash the dishes\n- [ ] water the plants");
+    assert_eq!(s.tab.doc.plain_text(), "- [ ] wash the dishes\n- [ ] water the plants");
 }
 
 #[test]
@@ -189,12 +189,12 @@ fn code_block_wraps_the_selection_in_a_markdown_fence() {
     let mut s = session("intro\nfn main() {}");
     s.run("select.text", &json!({"text": "fn main() {}"})).unwrap();
     s.run("format.codeBlock", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "intro\n```\nfn main() {}\n```");
+    assert_eq!(s.tab.doc.plain_text(), "intro\n```\nfn main() {}\n```");
     // The selection covers the code content; the fences are outside it.
     assert_eq!(s.selected_text(), "fn main() {}");
     // Toggle off removes the fences that delimit the range and returns to a plain paragraph.
     s.run("format.codeBlock", &json!({"value": false})).unwrap();
-    assert_eq!(s.doc.plain_text(), "intro\nfn main() {}");
+    assert_eq!(s.tab.doc.plain_text(), "intro\nfn main() {}");
 }
 
 #[test]
@@ -204,22 +204,22 @@ fn toggle_fold_and_fold_all_unfold_all() {
     // Caret inside content 1 folds preceding heading (Heading 1)
     s.run("select.set", &json!({"anchor": {"block": 1, "off": 2}})).unwrap();
     s.run("format.toggleFold", &json!({})).unwrap();
-    assert!(s.doc.block(0).unwrap().folded);
-    assert!(!s.doc.block(2).unwrap().folded);
+    assert!(s.tab.doc.block(0).unwrap().folded);
+    assert!(!s.tab.doc.block(2).unwrap().folded);
 
     // Toggle again unfolds
     s.run("format.toggleFold", &json!({})).unwrap();
-    assert!(!s.doc.block(0).unwrap().folded);
+    assert!(!s.tab.doc.block(0).unwrap().folded);
 
     // Fold all folds all headings
     s.run("format.foldAll", &json!({})).unwrap();
-    assert!(s.doc.block(0).unwrap().folded);
-    assert!(s.doc.block(2).unwrap().folded);
+    assert!(s.tab.doc.block(0).unwrap().folded);
+    assert!(s.tab.doc.block(2).unwrap().folded);
 
     // Unfold all unfolds all headings
     s.run("format.unfoldAll", &json!({})).unwrap();
-    assert!(!s.doc.block(0).unwrap().folded);
-    assert!(!s.doc.block(2).unwrap().folded);
+    assert!(!s.tab.doc.block(0).unwrap().folded);
+    assert!(!s.tab.doc.block(2).unwrap().folded);
 }
 
 #[test]
@@ -228,12 +228,15 @@ fn insert_markdown_link_wraps_or_inserts_markdown_link() {
     // Select "reference"
     s.run("select.set", &json!({"anchor": {"block": 0, "off": 11}, "focus": {"block": 0, "off": 20}})).unwrap();
     s.run("link.insertMarkdownLink", &json!({"url": "https://example.com"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "Check this [reference](https://example.com) today");
+    assert_eq!(s.tab.doc.plain_text(), "Check this [reference](https://example.com) today");
 
     // With explicit text and no selection
     s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
     s.run("link.insertMarkdownLink", &json!({"url": "https://rust-lang.org", "text": "Rust"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "[Rust](https://rust-lang.org)Check this [reference](https://example.com) today");
+    assert_eq!(
+        s.tab.doc.plain_text(),
+        "[Rust](https://rust-lang.org)Check this [reference](https://example.com) today"
+    );
 }
 
 #[test]
@@ -241,35 +244,35 @@ fn insert_embed_formats_as_transclusion_wikilink() {
     let mut s = session("Embed here: ");
     s.run("select.set", &json!({"anchor": {"block": 0, "off": 12}})).unwrap();
     s.run("link.insertEmbed", &json!({"target": "Diagram.png"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "Embed here: ![[Diagram.png]]");
+    assert_eq!(s.tab.doc.plain_text(), "Embed here: ![[Diagram.png]]");
 
     // Embed heading
     s.run("link.insertEmbed", &json!({"target": "Note A", "heading": "Section 1"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "Embed here: ![[Diagram.png]]![[Note A#Section 1]]");
+    assert_eq!(s.tab.doc.plain_text(), "Embed here: ![[Diagram.png]]![[Note A#Section 1]]");
 }
 
 #[test]
 fn frontmatter_property_and_tag_manipulation() {
     let mut s = session("Note content");
-    assert!(s.doc.frontmatter.is_empty());
+    assert!(s.tab.doc.frontmatter.is_empty());
 
     // 1. Add property
     s.run("props.addProperty", &json!({"key": "status", "value": "draft"})).unwrap();
-    assert_eq!(s.doc.frontmatter.get("status").map(String::as_str), Some("draft"));
+    assert_eq!(s.tab.doc.frontmatter.get("status").map(String::as_str), Some("draft"));
 
     // 2. Edit property
     s.run("props.editProperty", &json!({"key": "status", "value": "published"})).unwrap();
-    assert_eq!(s.doc.frontmatter.get("status").map(String::as_str), Some("published"));
+    assert_eq!(s.tab.doc.frontmatter.get("status").map(String::as_str), Some("published"));
 
     // 3. Add tag
     s.run("props.addTag", &json!({"tag": "#research"})).unwrap();
-    assert_eq!(s.doc.frontmatter.get("tags").map(String::as_str), Some("research"));
+    assert_eq!(s.tab.doc.frontmatter.get("tags").map(String::as_str), Some("research"));
     s.run("props.addTag", &json!({"tag": "project"})).unwrap();
-    assert_eq!(s.doc.frontmatter.get("tags").map(String::as_str), Some("research, project"));
+    assert_eq!(s.tab.doc.frontmatter.get("tags").map(String::as_str), Some("research, project"));
 
     // 4. Remove property
     s.run("props.removeProperty", &json!({"key": "status"})).unwrap();
-    assert!(!s.doc.frontmatter.contains_key("status"));
+    assert!(!s.tab.doc.frontmatter.contains_key("status"));
 }
 
 #[test]
@@ -284,12 +287,12 @@ fn search_and_replace_in_file_and_quick_switcher() {
     // 2. Replace single occurrence
     let rep = s.run("find.replace", &json!({"find": "Alpha", "replace": "Omega", "all": false})).unwrap();
     assert_eq!(rep.get("replaced").and_then(serde_json::Value::as_u64), Some(1));
-    assert_eq!(s.doc.plain_text(), "Omega Beta Gamma\nAlpha Delta Epsilon");
+    assert_eq!(s.tab.doc.plain_text(), "Omega Beta Gamma\nAlpha Delta Epsilon");
 
     // 3. Replace all occurrences
     let rep_all = s.run("find.replace", &json!({"find": "Alpha", "replace": "Zeta", "all": true})).unwrap();
     assert_eq!(rep_all.get("replaced").and_then(serde_json::Value::as_u64), Some(1));
-    assert_eq!(s.doc.plain_text(), "Omega Beta Gamma\nZeta Delta Epsilon");
+    assert_eq!(s.tab.doc.plain_text(), "Omega Beta Gamma\nZeta Delta Epsilon");
 
     // 4. Search tags and Quick Switcher
     s.graph.tags.entry("rust".into()).or_default().insert(pyrite_model::VaultPath::new("Rust Note.md").unwrap());
@@ -312,13 +315,13 @@ fn link_refactor_and_split_and_global_search_and_workspace_commands() {
     let mut s = session("Important insight to extract\nAnother line here");
     s.access = crate::FileAccess::Unrestricted;
     s.vault_root = Some(dir.clone());
-    s.path = Some(dir.join("Main.md"));
+    s.tab.path = Some(dir.join("Main.md"));
 
     // 1. Extract selection to note
     s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 17}})).unwrap();
     assert_eq!(s.selected_text(), "Important insight");
     s.run("link.extractSelection", &json!({"title": "Insight Note"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "[[Insight Note]] to extract\nAnother line here");
+    assert_eq!(s.tab.doc.plain_text(), "[[Insight Note]] to extract\nAnother line here");
 
     // 2. Open link in split
     let split_res = s.run("link.openInSplit", &json!({"target": "Insight Note"})).unwrap();
@@ -356,13 +359,13 @@ fn enter_in_a_list_item_continues_the_list() {
     let mut s = session("  - one");
     s.run("text.enter", &json!({})).unwrap();
     s.run("text.insert", &json!({"text": "two"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "  - one\n  - two");
+    assert_eq!(s.tab.doc.plain_text(), "  - one\n  - two");
     let mut s = session("9. nine");
     s.run("text.enter", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "9. nine\n10. ");
+    assert_eq!(s.tab.doc.plain_text(), "9. nine\n10. ");
     let mut s = session("- [x] done");
     s.run("text.enter", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "- [x] done\n- [ ] ");
+    assert_eq!(s.tab.doc.plain_text(), "- [x] done\n- [ ] ");
     assert_eq!(kinds(&s), vec![BlockKind::ListTask { checked: true }, BlockKind::ListTask { checked: false }]);
 }
 
@@ -371,7 +374,7 @@ fn enter_on_an_empty_list_item_ends_the_list() {
     let mut s = session("- one");
     s.run("text.enter", &json!({})).unwrap();
     s.run("text.enter", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "- one\n");
+    assert_eq!(s.tab.doc.plain_text(), "- one\n");
     assert_eq!(kinds(&s), vec![BlockKind::ListBullet, BlockKind::Normal]);
 }
 
@@ -404,15 +407,15 @@ fn up_and_down_keep_the_column_and_stop_at_the_ends() {
     let mut s = session("abcdef\nxy\n123456");
     s.run("select.set", &json!({"anchor": {"block": 0, "off": 4}})).unwrap();
     s.run("caret.down", &json!({})).unwrap();
-    assert_eq!(s.sel.focus, pyrite_model::Pos::new(1, 2));
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(1, 2));
     s.run("caret.down", &json!({"extend": true})).unwrap();
-    assert_eq!(s.sel.focus, pyrite_model::Pos::new(2, 2));
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(2, 2));
     assert_eq!(s.selected_text(), "\n12");
     s.run("caret.down", &json!({})).unwrap();
-    assert_eq!(s.sel.focus, s.doc.end());
+    assert_eq!(s.tab.sel.focus, s.tab.doc.end());
     s.run("caret.docStart", &json!({})).unwrap();
     s.run("caret.up", &json!({})).unwrap();
-    assert_eq!(s.sel.focus, s.doc.start());
+    assert_eq!(s.tab.sel.focus, s.tab.doc.start());
 }
 
 /// BUGS.md: Replace run without parameters (from the command palette) must not delete the
@@ -422,9 +425,9 @@ fn replace_without_a_replacement_changes_nothing() {
     let mut s = session("keep this word");
     s.run("select.text", &json!({"text": "word"})).unwrap();
     assert!(matches!(s.run("find.replace", &json!({})), Err(crate::CmdError::Params(_))));
-    assert_eq!(s.doc.plain_text(), "keep this word");
+    assert_eq!(s.tab.doc.plain_text(), "keep this word");
     s.run("find.replace", &json!({"replace": "term"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "keep this term");
+    assert_eq!(s.tab.doc.plain_text(), "keep this term");
 }
 
 /// Clicking a checkbox: only the mark changes (`*` and the indent stay), the caret stays.
@@ -434,11 +437,11 @@ fn toggling_a_task_by_block_changes_only_its_mark() {
     s.run("caret.docStart", &json!({})).unwrap();
     s.run("format.toggleTask", &json!({"block": 1})).unwrap();
     s.run("format.toggleTask", &json!({"block": 2})).unwrap();
-    assert_eq!(s.doc.plain_text(), "intro\n  * [x] star item\n3. [ ] numbered");
-    assert_eq!(s.sel.focus, s.doc.start());
+    assert_eq!(s.tab.doc.plain_text(), "intro\n  * [x] star item\n3. [ ] numbered");
+    assert_eq!(s.tab.sel.focus, s.tab.doc.start());
     assert!(s.run("format.toggleTask", &json!({"block": 0})).is_err());
     s.run("edit.undo", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "intro\n  * [x] star item\n3. [x] numbered");
+    assert_eq!(s.tab.doc.plain_text(), "intro\n  * [x] star item\n3. [x] numbered");
 }
 
 #[test]
@@ -461,10 +464,10 @@ fn follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault() {
     let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 20}})).unwrap();
     assert_eq!(r["opened"], json!("deep/er/Target.md"));
     assert_eq!(r["anchor"], json!("#Part"));
-    assert_eq!(s.doc.plain_text(), "# Target");
+    assert_eq!(s.tab.doc.plain_text(), "# Target");
     // The note it left was saved first, and opening is no edit.
     assert!(std::fs::read_to_string(dir.join("Index.md")).unwrap().ends_with(" edited\n"));
-    assert!(!s.dirty && !s.can_undo());
+    assert!(!s.tab.dirty && !s.can_undo());
     // Its links are indexed: Target has a backlink from Index.
     let b = s.run("link.showBacklinks", &json!({})).unwrap();
     assert_eq!(b["backlinks"], json!(["Index.md"]));
@@ -596,13 +599,13 @@ fn copy_cut_and_paste_use_the_session_clipboard() {
     assert_eq!(s.run("edit.copy", &json!({})).unwrap()["text"], json!("two"));
     s.run("caret.lineStart", &json!({})).unwrap();
     s.run("edit.paste", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "twoone two");
+    assert_eq!(s.tab.doc.plain_text(), "twoone two");
     s.run("select.text", &json!({"text": "one "})).unwrap();
     s.run("edit.cut", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "twotwo");
+    assert_eq!(s.tab.doc.plain_text(), "twotwo");
     assert_eq!(s.clipboard, "one ");
     s.run("edit.undo", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "twoone two");
+    assert_eq!(s.tab.doc.plain_text(), "twoone two");
 }
 
 #[test]
@@ -610,7 +613,7 @@ fn the_daily_note_is_created_once_then_opened() {
     let (dir, mut s) = temp_vault("daily");
     let r = s.run("tools.openDailyNote", &json!({"date": "2026-10-20"})).unwrap();
     assert_eq!(r["created"], json!(true));
-    assert!(s.path.as_ref().is_some_and(|p| p.ends_with("2026-10-20.md")));
+    assert!(s.tab.path.as_ref().is_some_and(|p| p.ends_with("2026-10-20.md")));
     let r = s.run("tools.openDailyNote", &json!({"date": "2026-10-20"})).unwrap();
     assert_eq!(r["created"], json!(false));
     assert!(s.run("tools.openDailyNote", &json!({"date": "20-10-2026"})).is_err());
@@ -685,13 +688,13 @@ fn word_moves_skip_spaces_then_one_word_or_punctuation_run() {
     let mut stops = Vec::new();
     for _ in 0..6 {
         s.run("caret.wordRight", &json!({})).unwrap();
-        stops.push((s.sel.focus.block, s.sel.focus.off));
+        stops.push((s.tab.sel.focus.block, s.tab.sel.focus.off));
     }
     assert_eq!(stops, [(0, 3), (0, 9), (0, 10), (0, 18), (1, 0), (1, 4)]);
     let mut back = Vec::new();
     for _ in 0..3 {
         s.run("caret.wordLeft", &json!({})).unwrap();
-        back.push((s.sel.focus.block, s.sel.focus.off));
+        back.push((s.tab.sel.focus.block, s.tab.sel.focus.off));
     }
     assert_eq!(back, [(1, 0), (0, 18), (0, 11)]);
     s.run("caret.wordLeft", &json!({"extend": true})).unwrap();
@@ -700,7 +703,7 @@ fn word_moves_skip_spaces_then_one_word_or_punctuation_run() {
     let mut t = session("été déjà");
     t.run("caret.docStart", &json!({})).unwrap();
     t.run("caret.wordRight", &json!({})).unwrap();
-    assert_eq!(t.sel.focus.off, "été".len());
+    assert_eq!(t.tab.sel.focus.off, "été".len());
 }
 
 /// Mod+Up / Mod+Down move to the previous / next paragraph's start, over blank lines.
@@ -711,16 +714,16 @@ fn paragraph_moves_go_to_paragraph_starts_over_blank_lines() {
     let mut down = Vec::new();
     for _ in 0..4 {
         s.run("caret.paragraphDown", &json!({})).unwrap();
-        down.push((s.sel.focus.block, s.sel.focus.off));
+        down.push((s.tab.sel.focus.block, s.tab.sel.focus.off));
     }
     assert_eq!(down, [(2, 0), (3, 0), (6, 0), (6, 4)]);
     let mut up = Vec::new();
     for _ in 0..3 {
         s.run("caret.paragraphUp", &json!({"extend": true})).unwrap();
-        up.push((s.sel.focus.block, s.sel.focus.off));
+        up.push((s.tab.sel.focus.block, s.tab.sel.focus.off));
     }
     assert_eq!(up, [(6, 0), (3, 0), (2, 0)]);
-    assert_eq!(s.sel.anchor, pyrite_model::Pos::new(6, 4));
+    assert_eq!(s.tab.sel.anchor, pyrite_model::Pos::new(6, 4));
 }
 
 /// Mod+Backspace / Mod+Delete delete a word; with a selection, the selection; undo restores.
@@ -728,19 +731,19 @@ fn paragraph_moves_go_to_paragraph_starts_over_blank_lines() {
 fn delete_word_backward_and_forward() {
     let mut s = session("alpha beta  gamma");
     s.run("text.deleteWordBackward", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "alpha beta  ");
+    assert_eq!(s.tab.doc.plain_text(), "alpha beta  ");
     s.run("text.deleteWordBackward", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "alpha ");
+    assert_eq!(s.tab.doc.plain_text(), "alpha ");
     s.run("edit.undo", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "alpha beta  ");
+    assert_eq!(s.tab.doc.plain_text(), "alpha beta  ");
     s.run("caret.docStart", &json!({})).unwrap();
     s.run("text.deleteWordForward", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), " beta  ");
+    assert_eq!(s.tab.doc.plain_text(), " beta  ");
     // At a paragraph's edge, the paragraphs join (like Backspace / Delete).
     let mut t = session("a\nb");
     t.run("select.set", &json!({"anchor": {"block": 1, "off": 0}})).unwrap();
     t.run("text.deleteWordBackward", &json!({})).unwrap();
-    assert_eq!(t.doc.plain_text(), "ab");
+    assert_eq!(t.tab.doc.plain_text(), "ab");
     // Nothing to delete at the very start: no change, no error.
     t.run("caret.docStart", &json!({})).unwrap();
     assert_eq!(t.run("text.deleteWordBackward", &json!({})).unwrap()["changed"], json!(false));
@@ -757,7 +760,7 @@ fn following_an_unresolved_link_creates_the_note() {
     assert_eq!(r["created"], json!("Fresh idea.md"));
     assert_eq!(r["opened"], json!("Fresh idea.md"));
     assert_eq!(std::fs::read_to_string(dir.join("Fresh idea.md")).unwrap(), "");
-    assert!(s.path.as_deref().is_some_and(|p| p.ends_with("Fresh idea.md")) && !s.dirty);
+    assert!(s.tab.path.as_deref().is_some_and(|p| p.ends_with("Fresh idea.md")) && !s.tab.dirty);
     // The link that pointed nowhere now resolves: Index is a backlink of the new note.
     let b = s.run("link.showBacklinks", &json!({})).unwrap();
     assert_eq!(b["backlinks"], json!(["notes/Index.md"]));
@@ -802,18 +805,18 @@ fn tabs_keep_their_note_selection_and_history() {
     assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "alpha!");
     assert!(!s.can_undo(), "B has its own, empty history");
     s.run("workspace.prevTab", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "alpha!");
-    assert_eq!(s.sel.focus, pyrite_model::Pos::new(0, 6));
-    assert!(s.can_undo() && !s.dirty);
+    assert_eq!(s.tab.doc.plain_text(), "alpha!");
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(0, 6));
+    assert!(s.can_undo() && !s.tab.dirty);
     s.run("edit.undo", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "alpha");
+    assert_eq!(s.tab.doc.plain_text(), "alpha");
     // Next wraps around; Go to Tab by index or the last one.
     s.run("workspace.nextTab", &json!({})).unwrap();
     assert_eq!(s.active_tab(), 1);
     s.run("workspace.nextTab", &json!({})).unwrap();
     assert_eq!(s.active_tab(), 0);
     s.run("workspace.goToTab", &json!({"last": true})).unwrap();
-    assert_eq!(s.doc.plain_text(), "beta");
+    assert_eq!(s.tab.doc.plain_text(), "beta");
     assert!(s.run("workspace.goToTab", &json!({"index": 2})).is_err());
     // A note open in another tab: opening it activates that tab, no second copy.
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
@@ -840,9 +843,9 @@ fn closing_tabs_saves_and_can_be_undone() {
     s.run("workspace.closeTab", &json!({})).unwrap();
     assert_eq!(std::fs::read_to_string(dir.join("B.md")).unwrap(), "bB");
     assert_eq!(tab_titles(&s), ["A", "C"]);
-    assert_eq!(s.doc.plain_text(), "C");
+    assert_eq!(s.tab.doc.plain_text(), "C");
     s.run("workspace.closeTab", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "A", "no tab on the right: the left one");
+    assert_eq!(s.tab.doc.plain_text(), "A", "no tab on the right: the left one");
     // A tab other than the active one, by index.
     s.run("workspace.newTab", &json!({})).unwrap();
     assert_eq!(tab_titles(&s), ["A", "New tab"]);
@@ -871,8 +874,8 @@ fn an_unsaved_new_note_survives_tab_changes() {
     assert!(s.run("workspace.closeTab", &json!({"index": 0})).is_err());
     assert!(s.run("workspace.closeOtherTabs", &json!({})).is_err());
     s.run("workspace.goToTab", &json!({"index": 0})).unwrap();
-    assert_eq!(s.doc.plain_text(), "draft");
-    assert!(s.dirty && s.can_undo());
+    assert_eq!(s.tab.doc.plain_text(), "draft");
+    assert!(s.tab.dirty && s.can_undo());
     assert!(s.run("workspace.closeTab", &json!({})).is_err());
     s.run("workspace.closeTab", &json!({"discard": true})).unwrap();
     assert_eq!(tab_titles(&s), ["A"]);
@@ -893,11 +896,11 @@ fn tabs_follow_renamed_and_deleted_notes() {
     assert_eq!(tab_titles(&s), ["A", "Beta"]);
     assert!(s.tabs()[0].path.as_deref().is_some_and(|p| p.ends_with("archive/A.md")));
     s.run("workspace.prevTab", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "a");
+    assert_eq!(s.tab.doc.plain_text(), "a");
     // Deleting the active note closes its tab; deleting another tab's note closes that one.
     s.run("file.delete", &json!({})).unwrap();
     assert_eq!(tab_titles(&s), ["Beta"]);
-    assert!(!s.dirty && s.path.as_deref().is_some_and(|p| p.ends_with("Beta.md")));
+    assert!(!s.tab.dirty && s.tab.path.as_deref().is_some_and(|p| p.ends_with("Beta.md")));
     s.run("workspace.newTab", &json!({})).unwrap();
     s.run("file.delete", &json!({"path": "Beta.md"})).unwrap();
     assert_eq!(tab_titles(&s), ["New tab"]);
@@ -929,7 +932,7 @@ fn close_other_tabs_keeps_the_tab_asked_for() {
     s.run("file.open", &json!({"path": "C.md", "newTab": true})).unwrap();
     s.run("workspace.closeOtherTabs", &json!({"index": 1})).unwrap();
     assert_eq!(tab_titles(&s), ["B"]);
-    assert_eq!(s.doc.plain_text(), "B");
+    assert_eq!(s.tab.doc.plain_text(), "B");
     assert!(s.run("workspace.closeOtherTabs", &json!({"index": 3})).is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -1035,7 +1038,7 @@ fn renaming_a_note_updates_the_links_to_it() {
     assert_eq!(c, "---\nup: \"[[Renamed]]\"\n---\n[[Renamed]]\n");
     // The tab of B shows its new text.
     s.run("file.open", &json!({"path": "B.md"})).unwrap();
-    assert!(s.doc.plain_text().starts_with("see [[Renamed]]"), "{}", s.doc.plain_text());
+    assert!(s.tab.doc.plain_text().starts_with("see [[Renamed]]"), "{}", s.tab.doc.plain_text());
     let back = s.run("link.showBacklinks", &json!({"path": "Renamed.md"})).unwrap();
     assert_eq!(back["backlinks"].as_array().map(Vec::len), Some(2), "{back}");
 
@@ -1054,13 +1057,13 @@ fn links_without_a_target_leave_the_caret_where_it_goes() {
     s.run("text.insert", &json!({"text": "see "})).unwrap();
     s.run("link.insertWikilink", &json!({})).unwrap();
     s.run("text.insert", &json!({"text": "Note"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "see [[Note]]");
+    assert_eq!(s.tab.doc.plain_text(), "see [[Note]]");
     s.run("caret.docEnd", &json!({})).unwrap();
     s.run("text.insert", &json!({"text": " and site"})).unwrap();
     s.run("select.text", &json!({"text": "site"})).unwrap();
     s.run("link.insertMarkdownLink", &json!({})).unwrap();
     s.run("text.insert", &json!({"text": "https://x.org"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "see [[Note]] and [site](https://x.org)");
+    assert_eq!(s.tab.doc.plain_text(), "see [[Note]] and [site](https://x.org)");
 }
 
 /// BUGS.md « Renommer la note ouverte la marque modifiée » : renaming is no edit of the text
@@ -1072,17 +1075,17 @@ fn renaming_the_open_note_is_not_an_edit() {
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
     s.run("file.rename", &json!({"to": "B.md"})).unwrap();
-    assert_eq!(s.doc.title, "B");
-    assert!(!s.dirty);
+    assert_eq!(s.tab.doc.title, "B");
+    assert!(!s.tab.dirty);
     assert!(!s.can_undo(), "{:?}", s.undo_labels());
     s.run("text.insert", &json!({"text": "x"})).unwrap();
     s.run("file.rename", &json!({"to": "C.md"})).unwrap();
     assert_eq!(s.undo_labels().len(), 1, "{:?}", s.undo_labels());
     s.run("edit.undo", &json!({})).unwrap();
-    assert_eq!(s.doc.title, "C");
-    assert_eq!(s.doc.plain_text(), "# A");
+    assert_eq!(s.tab.doc.title, "C");
+    assert_eq!(s.tab.doc.plain_text(), "# A");
     s.run("edit.redo", &json!({})).unwrap();
-    assert_eq!(s.doc.title, "C");
+    assert_eq!(s.tab.doc.title, "C");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -1135,13 +1138,13 @@ fn a_template_is_inserted_with_its_placeholders_filled() {
     s.run("text.enter", &json!({})).unwrap();
     let r = s.run("tools.insertTemplate", &json!({"name": "Meeting", "now": "2026-10-21T09:05"})).unwrap();
     assert_eq!(r["properties"], json!(["tags"]));
-    assert_eq!(s.doc.plain_text(), "intro\n# Plan — Wednesday 21 October\nAt 09:05, 2026-10-21. {{unknown}} {{");
+    assert_eq!(s.tab.doc.plain_text(), "intro\n# Plan — Wednesday 21 October\nAt 09:05, 2026-10-21. {{unknown}} {{");
     s.run("file.save", &json!({})).unwrap();
     let saved = std::fs::read_to_string(dir.join("Plan.md")).unwrap();
     assert!(saved.starts_with("---\nstatus: done\ntags: meeting\n---\n"), "{saved}");
     // One undo step takes it all back.
     s.run("edit.undo", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "intro\n");
+    assert_eq!(s.tab.doc.plain_text(), "intro\n");
     assert!(s.run("tools.insertTemplate", &json!({"name": "../Plan"})).is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -1168,8 +1171,8 @@ fn typing_a_link_suggests_notes_and_completes_it() {
     assert_eq!(r["notes"][1]["link"], json!("work/Plan"), "a name shared by two notes: the path");
 
     s.run("link.completeWikilink", &json!({"target": "work/Plan"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "see [[work/Plan]]");
-    assert_eq!(s.sel.focus.off, "see [[work/Plan]]".len());
+    assert_eq!(s.tab.doc.plain_text(), "see [[work/Plan]]");
+    assert_eq!(s.tab.sel.focus.off, "see [[work/Plan]]".len());
     assert_eq!(s.run("link.suggest", &json!({})).unwrap()["typing"], json!(false));
 
     // Inside brackets typed in pairs: the `]]` after the caret is reused.
@@ -1177,7 +1180,7 @@ fn typing_a_link_suggests_notes_and_completes_it() {
     s.run("caret.left", &json!({})).unwrap();
     s.run("caret.left", &json!({})).unwrap();
     s.run("link.completeWikilink", &json!({"target": "Notes"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "see [[work/Plan]] [[Notes]]");
+    assert_eq!(s.tab.doc.plain_text(), "see [[work/Plan]] [[Notes]]");
     // After `#`: the note's headings; after `|`: its aliases.
     std::fs::write(dir.join("Plan.md"), "---\naliases: [The plan, Roadmap]\n---\n# Goals\ntext\n## Next steps ##\n")
         .unwrap();
@@ -1186,7 +1189,7 @@ fn typing_a_link_suggests_notes_and_completes_it() {
     assert_eq!((r["mode"].clone(), r["notes"][0]["link"].clone()), (json!("heading"), json!("Plan#Next steps")));
     assert_eq!(r["notes"].as_array().unwrap().len(), 1);
     s.run("link.completeWikilink", &json!({"target": "Plan#Next steps"})).unwrap();
-    assert!(s.doc.plain_text().ends_with("[[Plan#Next steps]]"));
+    assert!(s.tab.doc.plain_text().ends_with("[[Plan#Next steps]]"));
     s.run("text.insert", &json!({"text": " [[Plan|road"})).unwrap();
     let r = s.run("link.suggest", &json!({})).unwrap();
     assert_eq!(r["notes"], json!([{"name": "Roadmap", "folder": "alias", "link": "Plan|Roadmap"}]));
@@ -1233,10 +1236,10 @@ fn the_graph_button_opens_the_local_graph_of_the_open_note() {
     s.run("graph.open", &json!({"global": true, "newTab": true})).unwrap();
     assert_eq!(tab_titles(&s), ["Local graph · A", "Graph view"]);
     assert_eq!(s.tabs()[1].graph, Some("global"));
-    assert!(s.graph_view.as_ref().is_some_and(|g| !g.local) && s.path.is_none());
+    assert!(s.tab.graph_view.as_ref().is_some_and(|g| !g.local) && s.tab.path.is_none());
     s.run("workspace.prevTab", &json!({})).unwrap();
-    assert!(s.graph_view.as_ref().is_some_and(|g| g.local));
-    assert!(s.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
+    assert!(s.tab.graph_view.as_ref().is_some_and(|g| g.local));
+    assert!(s.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
     // Closing a graph tab with no note leaves its note tab.
     s.run("workspace.closeTab", &json!({"index": 1})).unwrap();
     assert_eq!(s.tab_count(), 1);
@@ -1284,8 +1287,8 @@ fn the_tabs_come_back_when_the_vault_opens_again() {
     let t = reopen();
     assert_eq!(tab_titles(&t), ["A", "B", "Graph view"]);
     assert_eq!(t.active_tab(), 1);
-    assert!(!t.dirty && !t.can_undo(), "reopened notes are not edits");
-    assert_eq!(t.doc.plain_text(), "beta");
+    assert!(!t.tab.dirty && !t.can_undo(), "reopened notes are not edits");
+    assert_eq!(t.tab.doc.plain_text(), "beta");
     // Each note's caret comes back when the window saved them on closing.
     s.run("workspace.goToTab", &json!({"index": 0})).unwrap();
     s.run("caret.docEnd", &json!({})).unwrap();
@@ -1296,7 +1299,7 @@ fn the_tabs_come_back_when_the_vault_opens_again() {
     assert_eq!(t.active_tab(), 1);
     assert_eq!(t.selected_text(), "et");
     t.run("workspace.goToTab", &json!({"index": 0})).unwrap();
-    assert_eq!(t.sel, crate::Selection::caret(t.doc.end()));
+    assert_eq!(t.tab.sel, crate::Selection::caret(t.tab.doc.end()));
     // A note that is gone is skipped.
     std::fs::remove_file(dir.join("A.md")).unwrap();
     assert_eq!(tab_titles(&reopen()), ["B", "Graph view"]);
@@ -1354,7 +1357,7 @@ fn full_screen_and_focus_mode_without_deleting() {
     // Deleting allowed: Backspace deletes.
     s.run("caret.docEnd", &json!({})).unwrap();
     s.run("text.backspace", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "one tw");
+    assert_eq!(s.tab.doc.plain_text(), "one tw");
     // Off: what is written stays.
     s.run("focus.setAllowDelete", &json!({"value": false})).unwrap();
     for id in ["text.backspace", "text.delete", "text.deleteWordBackward", "edit.undo"] {
@@ -1363,14 +1366,14 @@ fn full_screen_and_focus_mode_without_deleting() {
     s.run("select.text", &json!({"text": "one"})).unwrap();
     assert!(s.run("edit.cut", &json!({})).is_err());
     s.run("text.insert", &json!({"text": "!"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "one! tw", "typing over a selection adds after it");
+    assert_eq!(s.tab.doc.plain_text(), "one! tw", "typing over a selection adds after it");
     s.run("select.text", &json!({"text": "tw"})).unwrap();
     s.run("edit.paste", &json!({"text": "o"})).unwrap();
-    assert_eq!(s.doc.plain_text(), "one! two");
+    assert_eq!(s.tab.doc.plain_text(), "one! two");
     // Leaving full screen gives deleting back; the settings are the vault's.
     s.run("workspace.toggleFullscreen", &json!({"value": false})).unwrap();
     s.run("text.backspace", &json!({})).unwrap();
-    assert_eq!(s.doc.plain_text(), "one! tw");
+    assert_eq!(s.tab.doc.plain_text(), "one! tw");
     s.run("focus.setDimParagraphs", &json!({"value": true})).unwrap();
     s.run("focus.setTypewriter", &json!({"value": true})).unwrap();
     let mut t = Session::new(Document::new());
@@ -1408,7 +1411,7 @@ fn the_time_lapse_replays_the_vault_growing() {
     // The graph view plays it (once per command).
     s.run("graph.openGlobal", &json!({})).unwrap();
     s.run("graph.timelapse", &json!({})).unwrap();
-    assert_eq!(s.graph_view.as_ref().map(|g| g.timelapse), Some(1));
+    assert_eq!(s.tab.graph_view.as_ref().map(|g| g.timelapse), Some(1));
     // An animated SVG: everything hidden first, then fading in.
     let svg = s.run("graph.exportSvg", &json!({"animate": true, "seconds": 10})).unwrap()["svg"]
         .as_str()
@@ -1476,7 +1479,7 @@ fn attachments_are_added_and_embeds_resolve() {
     let r = s.run("file.addAttachment", &json!({"source": src})).unwrap();
     assert_eq!(r["embed"], json!("![[Photo one.png]]"));
     assert!(dir.join("assets/Photo one.png").exists());
-    assert_eq!(s.doc.plain_text(), "![[Photo one.png]]x");
+    assert_eq!(s.tab.doc.plain_text(), "![[Photo one.png]]x");
     // Again: a free name.
     let r = s.run("file.addAttachment", &json!({"source": src, "insert": false})).unwrap();
     assert_eq!(r["path"], json!("assets/Photo one 1.png"));
@@ -1564,7 +1567,7 @@ fn notes_are_exported_to_pdf() {
             .contains("/MediaBox [0 0 612.00 792.00]")
     );
     assert!(s.run("file.exportPdf", &json!({"pageSize": "a0"})).is_err());
-    assert!(!s.dirty);
+    assert!(!s.tab.dirty);
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -1639,25 +1642,25 @@ fn canvases_hold_cards_and_arrows() {
     assert_eq!(saved["edges"][0]["fromNode"], json!(a));
     assert!(saved["nodes"][2]["x"].as_i64().unwrap() >= 250);
     // Moving the group takes its card along.
-    let gx = s.canvas.as_ref().unwrap().canvas.card(&g).unwrap().x;
+    let gx = s.tab.canvas.as_ref().unwrap().canvas.card(&g).unwrap().x;
     s.run("canvas.moveCard", &json!({"id": g, "x": gx + 100, "y": 0})).unwrap();
-    assert_eq!(s.canvas.as_ref().unwrap().canvas.card(&a).unwrap().x, 100);
+    assert_eq!(s.tab.canvas.as_ref().unwrap().canvas.card(&a).unwrap().x, 100);
     s.run("canvas.resizeCard", &json!({"id": a, "width": 300, "height": 5})).unwrap();
-    assert_eq!(s.canvas.as_ref().unwrap().canvas.card(&a).unwrap().height, 20);
+    assert_eq!(s.tab.canvas.as_ref().unwrap().canvas.card(&a).unwrap().height, 20);
     s.run("canvas.editCard", &json!({"id": a, "text": "Changed", "color": "4"})).unwrap();
     assert!(s.run("canvas.editCard", &json!({"id": a, "color": "red"})).is_err());
     // Removing a card takes its arrows; undo brings them back.
     let r = s.run("canvas.removeCard", &json!({"id": b})).unwrap();
     assert_eq!(r["arrows"], json!(1));
     s.run("canvas.undo", &json!({})).unwrap();
-    assert!(s.canvas.as_ref().unwrap().canvas.edges.iter().any(|x| x.id == e));
+    assert!(s.tab.canvas.as_ref().unwrap().canvas.edges.iter().any(|x| x.id == e));
     s.run("canvas.redo", &json!({})).unwrap();
-    assert!(s.canvas.as_ref().unwrap().canvas.edges.is_empty());
+    assert!(s.tab.canvas.as_ref().unwrap().canvas.edges.is_empty());
     // Opening a note leaves the canvas; file.open brings it back.
     s.run("file.open", &json!({"path": "notes/Idea.md"})).unwrap();
-    assert!(s.canvas.is_none());
+    assert!(s.tab.canvas.is_none());
     s.run("file.open", &json!({"path": "Board.canvas", "newTab": true})).unwrap();
-    assert_eq!(s.canvas.as_ref().unwrap().canvas.card(&a).unwrap().text.as_deref(), Some("Changed"));
+    assert_eq!(s.tab.canvas.as_ref().unwrap().canvas.card(&a).unwrap().text.as_deref(), Some("Changed"));
     assert_eq!(s.tabs()[1].title, "Board");
     assert!(s.run("canvas.addCard", &json!({"x": "far"})).is_ok(), "a bad x is ignored");
     let _ = std::fs::remove_dir_all(&dir);

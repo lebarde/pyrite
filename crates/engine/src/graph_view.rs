@@ -1193,7 +1193,7 @@ mod commands {
         assert_eq!(r["nodes"], 2, "Plan and Home");
         assert!(s.run("graph.openLocal", &json!({"depth": 9})).is_err());
         s.run("graph.close", &json!({})).unwrap();
-        assert!(s.graph_view.is_none());
+        assert!(s.tab.graph_view.is_none());
         let _ = std::fs::remove_dir_all(dir);
     }
 

@@ -95,7 +95,7 @@ fn main() -> ExitCode {
     while let Some(a) = args.get(i) {
         match a.as_str() {
             "--sample" => {
-                session.doc = pyrite_engine::sample::sample_document();
+                session.tab.doc = pyrite_engine::sample::sample_document();
                 default_vault = false;
             }
             "--vault" | "--vault-here" => {

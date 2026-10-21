@@ -79,7 +79,7 @@ mod tests {
             {"command": "caret.docEnd"}, {"command": "text.insert", "params": {"text": "!"}}]}}),
         );
         assert_eq!(r["ok"], true, "{r}");
-        assert!(s.doc.plain_text().ends_with('!'));
+        assert!(s.tab.doc.plain_text().ends_with('!'));
         let r = handle(&mut s, &json!({"id": 3, "method": "nope.nope"}));
         assert_eq!((r["id"].clone(), r["ok"].clone()), (json!(3), json!(false)));
         assert!(r["error"].as_str().unwrap().contains("unknown command"));

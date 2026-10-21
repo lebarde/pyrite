@@ -24,28 +24,28 @@ pub fn specs() -> Vec<CommandSpec> {
 }
 
 fn get_text(s: &mut Session, _: &Value) -> CmdResult {
-    Ok(json!({"text": s.doc.plain_text()}))
+    Ok(json!({"text": s.tab.doc.plain_text()}))
 }
 
 fn inspect(s: &mut Session, _: &Value) -> CmdResult {
     let blocks: Vec<Value> =
-        s.doc.blocks.iter().enumerate().map(|(i, b)| json!({"index": i, "text": b.text, "kind": b.kind})).collect();
+        s.tab.doc.blocks.iter().enumerate().map(|(i, b)| json!({"index": i, "text": b.text, "kind": b.kind})).collect();
     Ok(json!({
-        "title": s.doc.title,
+        "title": s.tab.doc.title,
         "blocks": blocks,
-        "selection": s.sel,
+        "selection": s.tab.sel,
         "selectedText": s.selected_text(),
-        "words": s.doc.word_count(),
-        "dirty": s.dirty,
-        "path": s.path,
+        "words": s.tab.doc.word_count(),
+        "dirty": s.tab.dirty,
+        "path": s.tab.path,
         "undo": s.undo_labels(),
     }))
 }
 
 fn set_text(s: &mut Session, v: &Value) -> CmdResult {
-    s.doc.set_text(p::req_str(v, "text")?)?;
-    s.sel = Selection::caret(s.doc.end());
-    Ok(json!({"blocks": s.doc.blocks.len()}))
+    s.tab.doc.set_text(p::req_str(v, "text")?)?;
+    s.tab.sel = Selection::caret(s.tab.doc.end());
+    Ok(json!({"blocks": s.tab.doc.blocks.len()}))
 }
 
 fn set_title(s: &mut Session, v: &Value) -> CmdResult {
@@ -53,7 +53,7 @@ fn set_title(s: &mut Session, v: &Value) -> CmdResult {
     if t.chars().count() > 1000 {
         return Err(CmdError::Params("`title` is limited to 1000 characters".into()));
     }
-    s.doc.title = t.to_string();
+    s.tab.doc.title = t.to_string();
     Ok(json!({"title": t}))
 }
 
@@ -70,8 +70,8 @@ pub fn headings(doc: &pyrite_model::Document) -> Vec<(u8, String, usize)> {
 }
 
 fn outline(s: &mut Session, _: &Value) -> CmdResult {
-    let hs = headings(&s.doc);
-    let caret = s.sel.focus.block;
+    let hs = headings(&s.tab.doc);
+    let caret = s.tab.sel.focus.block;
     let current = hs.iter().rposition(|(_, _, b)| *b <= caret);
     let items: Vec<Value> =
         hs.iter().map(|(level, text, block)| json!({"level": level, "text": text, "block": block})).collect();

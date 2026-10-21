@@ -262,7 +262,7 @@ impl GraphPane {
 
     /// Apply a zoom command not applied yet (one per serial number, per tab).
     fn zoom_asked(&mut self, s: &Session) {
-        let Some(view) = &s.graph_view else { return };
+        let Some(view) = &s.tab.graph_view else { return };
         let key = (s.tab_id(), view.zoom.serial);
         let new = matches!(self.zoom_seen, Some((tab, serial)) if tab == key.0 && serial != key.1);
         self.zoom_seen = Some(key);
@@ -285,7 +285,7 @@ impl GraphPane {
     /// Start the time-lapse a command asked for (once per serial number, per tab): the layout
     /// settles first, the view fits it, and the film plays.
     fn film_asked(&mut self, s: &Session) {
-        let Some(view) = &s.graph_view else { return };
+        let Some(view) = &s.tab.graph_view else { return };
         let key = (s.tab_id(), view.timelapse);
         let new = matches!(self.film_seen, Some((tab, serial)) if tab == key.0 && serial != key.1);
         self.film_seen = Some(key);
@@ -324,7 +324,7 @@ impl GraphPane {
         let painter = ui.painter().with_clip_rect(r);
         paint_box(&painter, r, &st.graph);
         let current = s.graph_query().and_then(|q| q.center).or_else(|| {
-            s.path.as_ref().and_then(|p| pyrite_engine::vault::note_path(s, p)).map(|n| n.as_str().to_string())
+            s.tab.path.as_ref().and_then(|p| pyrite_engine::vault::note_path(s, p)).map(|n| n.as_str().to_string())
         });
         let current_i = current.as_deref().and_then(|c| self.data.index_of(c));
         let base: Vec<f32> = self
@@ -473,7 +473,7 @@ impl GraphPane {
         } else if self.drag == Some(Drag::Pan) {
             ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
         }
-        let local = s.graph_view.as_ref().is_some_and(|v| v.local);
+        let local = s.tab.graph_view.as_ref().is_some_and(|v| v.local);
         let controls = self.controls(ui, look, r, s, local);
         ask.or(menu_ask).or(controls)
     }
@@ -636,7 +636,7 @@ impl GraphPane {
     fn controls(&mut self, ui: &mut egui::Ui, look: &mut Look, r: Rect, s: &Session, local: bool) -> Option<GraphAsk> {
         let frame_style = look.style(&[Node::new("palette")]);
         let hint = look.style(&[Node::new("palette"), Node::with("span", &["location"])]);
-        let view = s.graph_view.as_ref()?;
+        let view = s.tab.graph_view.as_ref()?;
         let q = &view.query;
         let id = if local { "graph.openLocal" } else { "graph.openGlobal" };
         let mut ask = None;

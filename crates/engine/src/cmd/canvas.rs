@@ -74,14 +74,14 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(open)
             .pure(),
         CommandSpec::new("canvas.undo", "Undo Canvas Change", "Canvas", undo)
-            .when(|s| match &s.canvas {
+            .when(|s| match &s.tab.canvas {
                 Some(c) if !c.undo.is_empty() => None,
                 Some(_) => Some("nothing to undo on this canvas"),
                 None => Some("no canvas is open"),
             })
             .pure(),
         CommandSpec::new("canvas.redo", "Redo Canvas Change", "Canvas", redo)
-            .when(|s| match &s.canvas {
+            .when(|s| match &s.tab.canvas {
                 Some(c) if !c.redo.is_empty() => None,
                 Some(_) => Some("nothing to redo on this canvas"),
                 None => Some("no canvas is open"),
@@ -96,7 +96,7 @@ fn vault(s: &Session) -> Option<&'static str> {
 }
 
 fn open(s: &Session) -> Option<&'static str> {
-    if s.canvas.is_some() { None } else { Some("no canvas is open in this tab") }
+    if s.tab.canvas.is_some() { None } else { Some("no canvas is open in this tab") }
 }
 
 /// Whether a path is a canvas file.
@@ -112,7 +112,7 @@ pub fn open_path(s: &mut Session, path: &Path, new_tab: bool) -> CmdResult {
         s.switch_tab(i);
         return Ok(json!({"path": view.path, "tab": i}));
     }
-    if new_tab || (s.dirty && s.path.is_none()) {
+    if new_tab || (s.tab.dirty && s.tab.path.is_none()) {
         if s.tab_count() >= crate::tabs::MAX_TABS {
             return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
         }
@@ -120,17 +120,17 @@ pub fn open_path(s: &mut Session, path: &Path, new_tab: bool) -> CmdResult {
         s.push_tab();
     } else {
         crate::cmd::workspace::leave(s)?;
-        s.doc = pyrite_model::Document::new();
-        s.sel = Selection::default();
-        s.path = None;
-        s.dirty = false;
-        s.history.clear();
-        s.redo.clear();
+        s.tab.doc = pyrite_model::Document::new();
+        s.tab.sel = Selection::default();
+        s.tab.path = None;
+        s.tab.dirty = false;
+        s.tab.history.clear();
+        s.tab.redo.clear();
     }
-    s.graph_view = None;
+    s.tab.graph_view = None;
     let cards = view.canvas.nodes.len();
     let path = view.path.clone();
-    s.canvas = Some(view);
+    s.tab.canvas = Some(view);
     Ok(json!({"path": path, "cards": cards, "tab": s.active_tab()}))
 }
 
@@ -185,7 +185,7 @@ fn color(v: &Value) -> Result<Option<String>, CmdError> {
 fn add(s: &mut Session, v: &Value, kind: &str, size: (i64, i64), make: impl FnOnce(&mut Card)) -> CmdResult {
     let access = s.access.clone();
     let color = color(v)?;
-    let view = s.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
+    let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     let seed = view.version.wrapping_add(view.canvas.nodes.len() as u64).wrapping_mul(31).wrapping_add(now_seed());
     let id = view.change(&access, |c| {
         let (fx, fy) = c.free_spot();
@@ -209,7 +209,7 @@ fn add(s: &mut Session, v: &Value, kind: &str, size: (i64, i64), make: impl FnOn
         }
         Ok(id)
     })?;
-    Ok(json!({"id": id, "cards": s.canvas.as_ref().map_or(0, |c| c.canvas.nodes.len())}))
+    Ok(json!({"id": id, "cards": s.tab.canvas.as_ref().map_or(0, |c| c.canvas.nodes.len())}))
 }
 
 fn now_seed() -> u64 {
@@ -255,7 +255,7 @@ fn add_group(s: &mut Session, v: &Value) -> CmdResult {
         .collect();
     let mut v = v.clone();
     if !around.is_empty()
-        && let Some(view) = &s.canvas
+        && let Some(view) = &s.tab.canvas
     {
         let cards: Vec<&Card> = view.canvas.nodes.iter().filter(|n| around.contains(&n.id)).collect();
         if let (Some(x0), Some(y0), Some(x1), Some(y1)) = (
@@ -278,7 +278,7 @@ fn add_group(s: &mut Session, v: &Value) -> CmdResult {
 fn change_card(s: &mut Session, v: &Value, f: impl FnOnce(&mut Card) -> Result<(), CmdError>) -> CmdResult {
     let id = p::req_str(v, "id")?.to_string();
     let access = s.access.clone();
-    let view = s.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
+    let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     view.change(&access, |c| {
         let card = c.card_mut(&id).ok_or_else(|| CmdError::Params(format!("no card `{id}` on this canvas")))?;
         f(card)
@@ -315,7 +315,7 @@ fn move_card(s: &mut Session, v: &Value) -> CmdResult {
         .ok_or_else(|| CmdError::Params("`x` and `y` (numbers) are required".into()))?;
     let id = p::req_str(v, "id")?.to_string();
     let access = s.access.clone();
-    let view = s.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
+    let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     view.change(&access, |c| {
         let card = c.card(&id).ok_or_else(|| CmdError::Params(format!("no card `{id}` on this canvas")))?.clone();
         let (dx, dy) = (x - card.x, y - card.y);
@@ -360,7 +360,7 @@ fn resize_card(s: &mut Session, v: &Value) -> CmdResult {
 fn remove_card(s: &mut Session, v: &Value) -> CmdResult {
     let id = p::req_str(v, "id")?.to_string();
     let access = s.access.clone();
-    let view = s.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
+    let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     let edges = view.change(&access, |c| {
         let before = c.nodes.len();
         c.nodes.retain(|n| n.id != id);
@@ -391,7 +391,7 @@ fn connect(s: &mut Session, v: &Value) -> CmdResult {
     let (fs, ts) = (side(v, "fromSide")?, side(v, "toSide")?);
     let label = p::str(v, "label").map(|l| l.chars().take(500).collect::<String>());
     let access = s.access.clone();
-    let view = s.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
+    let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     let seed = now_seed().wrapping_add(view.version);
     let id = view.change(&access, |c| {
         for id in [&from, &to] {
@@ -417,7 +417,7 @@ fn connect(s: &mut Session, v: &Value) -> CmdResult {
 fn disconnect(s: &mut Session, v: &Value) -> CmdResult {
     let id = p::req_str(v, "id")?.to_string();
     let access = s.access.clone();
-    let view = s.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
+    let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     view.change(&access, |c| {
         let before = c.edges.len();
         c.edges.retain(|e| e.id != id);
@@ -428,18 +428,18 @@ fn disconnect(s: &mut Session, v: &Value) -> CmdResult {
 
 fn undo(s: &mut Session, _: &Value) -> CmdResult {
     let access = s.access.clone();
-    let view = s.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
+    let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     Ok(json!({"undone": view.step(&access, true)?}))
 }
 
 fn redo(s: &mut Session, _: &Value) -> CmdResult {
     let access = s.access.clone();
-    let view = s.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
+    let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     Ok(json!({"redone": view.step(&access, false)?}))
 }
 
 fn data(s: &mut Session, _: &Value) -> CmdResult {
-    let view = s.canvas.as_ref().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
+    let view = s.tab.canvas.as_ref().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     let rel = s.vault_root.as_ref().and_then(|r| io::vault_relative(r, &view.path));
     Ok(json!({"path": rel, "canvas": view.canvas}))
 }

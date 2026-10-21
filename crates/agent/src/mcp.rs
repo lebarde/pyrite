@@ -123,7 +123,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(r["result"]["isError"], false, "{r}");
-        assert!(s.doc.plain_text().starts_with("Hi "));
+        assert!(s.tab.doc.plain_text().starts_with("Hi "));
     }
 
     #[test]

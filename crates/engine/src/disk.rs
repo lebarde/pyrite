@@ -80,7 +80,7 @@ pub(crate) fn check_write(s: &mut Session, path: &Path) -> Result<(), CmdError> 
     if !changed(s, path) {
         return Ok(());
     }
-    if s.path.as_deref() == Some(path) {
+    if s.tab.path.as_deref() == Some(path) {
         s.disk.conflict = Some(path.to_path_buf());
     }
     Err(CmdError::Conflict(format!(
@@ -92,9 +92,9 @@ pub(crate) fn check_write(s: &mut Session, path: &Path) -> Result<(), CmdError> 
 /// Load the active note's file again (its text replaces the document: no undo step).
 fn reload_active(s: &mut Session, path: &Path) -> Result<(), CmdError> {
     let (doc, resolved) = io::open_path(&s.access, path)?;
-    s.doc = doc;
+    s.tab.doc = doc;
     s.clamp_selection();
-    s.dirty = false;
+    s.tab.dirty = false;
     s.loaded = true;
     seen(s, &resolved);
     Ok(())
@@ -103,7 +103,7 @@ fn reload_active(s: &mut Session, path: &Path) -> Result<(), CmdError> {
 /// `file.resolveConflict`: keep `mine` (written over the disk's), the `disk`'s (the edits are
 /// dropped), or `both` (mine goes to a new note next to it, the disk's is loaded).
 pub fn resolve(s: &mut Session, keep: &str) -> CmdResult {
-    let path = s.path.clone().ok_or_else(|| CmdError::Disabled("the note has no file".into()))?;
+    let path = s.tab.path.clone().ok_or_else(|| CmdError::Disabled("the note has no file".into()))?;
     match keep {
         "mine" => {
             // The other program's version is kept as a snapshot.
@@ -116,7 +116,7 @@ pub fn resolve(s: &mut Session, keep: &str) -> CmdResult {
         }
         "disk" => {
             // The dropped edits are kept as a snapshot.
-            if let Some(mine) = crate::recovery::text_of(&s.doc) {
+            if let Some(mine) = crate::recovery::text_of(&s.tab.doc) {
                 crate::recovery::take(s, &path, &mine, true);
             }
             reload_active(s, &path)?;
@@ -138,9 +138,9 @@ fn save_copy(s: &mut Session, path: &Path) -> Result<PathBuf, CmdError> {
     let ext = path.extension().and_then(|n| n.to_str()).unwrap_or("md");
     let when = crate::clock::format("YYYY-MM-DD HHmm", &crate::clock::now());
     let copy = io::free_name(dir, &format!("{stem} (conflict {when})"), ext);
-    let (_, written) = io::save_path(&s.access, &copy, &s.doc)?;
+    let (_, written) = io::save_path(&s.access, &copy, &s.tab.doc)?;
     if let Some(note) = crate::vault::note_path(s, &written) {
-        let text = pyrite_formats::write(pyrite_formats::Format::Markdown, &s.doc)
+        let text = pyrite_formats::write(pyrite_formats::Format::Markdown, &s.tab.doc)
             .map(|b| String::from_utf8_lossy(&b).into_owned())
             .unwrap_or_default();
         s.graph.index_note(&note, &text);
@@ -154,11 +154,11 @@ fn save_copy(s: &mut Session, path: &Path) -> Result<PathBuf, CmdError> {
 pub fn refresh(s: &mut Session) -> CmdResult {
     let mut reloaded: Vec<PathBuf> = Vec::new();
     // The active note.
-    if let Some(path) = s.path.clone()
-        && s.canvas.is_none()
+    if let Some(path) = s.tab.path.clone()
+        && s.tab.canvas.is_none()
         && changed(s, &path)
     {
-        if s.dirty {
+        if s.tab.dirty {
             s.disk.conflict = Some(path);
         } else if reload_active(s, &path).is_ok() {
             reloaded.push(path);
@@ -273,15 +273,15 @@ mod tests {
         let e = s.run("file.save", &json!({})).unwrap_err();
         assert!(matches!(e, crate::CmdError::Conflict(_)), "{e}");
         assert_eq!(std::fs::read_to_string(&a).unwrap(), "theirs\n");
-        assert!(s.dirty);
+        assert!(s.tab.dirty);
         assert!(s.disk.conflict.is_some());
 
         // Both: mine goes to a copy, the disk's is shown.
         let r = s.run("file.resolveConflict", &json!({"keep": "both"})).unwrap();
         let copy = std::path::PathBuf::from(r["copy"].as_str().unwrap());
         assert_eq!(std::fs::read_to_string(&copy).unwrap(), "mine first\n");
-        assert_eq!(s.doc.plain_text(), "theirs");
-        assert!(!s.dirty && s.disk.conflict.is_none());
+        assert_eq!(s.tab.doc.plain_text(), "theirs");
+        assert!(!s.tab.dirty && s.disk.conflict.is_none());
 
         // Mine: written over the disk's.
         s.run("caret.docStart", &json!({})).unwrap();
@@ -297,8 +297,8 @@ mod tests {
         outside_write(&a, "theirs 3\n");
         assert!(s.run("file.save", &json!({})).is_err());
         s.run("file.resolveConflict", &json!({"keep": "disk"})).unwrap();
-        assert_eq!(s.doc.plain_text(), "theirs 3");
-        assert!(!s.dirty);
+        assert_eq!(s.tab.doc.plain_text(), "theirs 3");
+        assert!(!s.tab.dirty);
         // Saving after it is fine again.
         s.run("text.insert", &json!({"text": "ok "})).unwrap();
         s.run("file.save", &json!({})).unwrap();
@@ -320,16 +320,16 @@ mod tests {
         let back = s.run("link.showBacklinks", &json!({"path": "C.md"})).unwrap();
         assert_eq!(back["backlinks"], json!(["A.md"]));
         s.run("workspace.goToTab", &json!({"index": 0})).unwrap();
-        assert_eq!(s.doc.plain_text(), "changed [[C]]");
-        assert!(!s.dirty && !s.can_undo());
+        assert_eq!(s.tab.doc.plain_text(), "changed [[C]]");
+        assert!(!s.tab.dirty && !s.can_undo());
 
         // An edited note is not reloaded: it is in conflict.
         s.run("text.insert", &json!({"text": "mine "})).unwrap();
         outside_write(&dir.join("A.md"), "theirs\n");
         let r = s.run("vault.refresh", &json!({})).unwrap();
         assert!(r["conflict"].is_string(), "{r}");
-        assert!(s.doc.plain_text().starts_with("mine "));
-        assert!(s.dirty);
+        assert!(s.tab.doc.plain_text().starts_with("mine "));
+        assert!(s.tab.dirty);
         // Nothing changed since: a second refresh finds nothing to index.
         let r = s.run("vault.refresh", &json!({})).unwrap();
         assert_eq!(r["indexed"], json!({"added": 0, "changed": 0, "removed": 0}), "{r}");

@@ -385,18 +385,18 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
         Some(m) => parse_mode(m)?,
         None => s.appearance.mode,
     };
-    let caret = s.sel.focus.block;
+    let caret = s.tab.sel.focus.block;
     let range = match p::usize(v, "block") {
-        Some(b) if b >= s.doc.blocks.len() => {
-            return Err(CmdError::Params(format!("no block {b} (the document has {})", s.doc.blocks.len())));
+        Some(b) if b >= s.tab.doc.blocks.len() => {
+            return Err(CmdError::Params(format!("no block {b} (the document has {})", s.tab.doc.blocks.len())));
         }
         Some(b) => b..b.saturating_add(1),
-        None => 0..s.doc.blocks.len().min(200),
+        None => 0..s.tab.doc.blocks.len().min(200),
     };
-    let tables = table::tables(&s.doc);
-    let sel = s.sel.ordered();
+    let tables = table::tables(&s.tab.doc);
+    let sel = s.tab.sel.ordered();
     let lines: Vec<Value> = range
-        .filter_map(|i| s.doc.block(i).map(|b| (i, b)))
+        .filter_map(|i| s.tab.doc.block(i).map(|b| (i, b)))
         .map(|(i, b)| {
             let in_table = tables.iter().find(|t| t.blocks.contains(&i));
             let r = match in_table.and_then(|t| t.role(i).map(|role| (t, role))) {

@@ -108,12 +108,12 @@ fn search_global(s: &mut Session, v: &Value) -> CmdResult {
             tags_of.entry(n).or_default().push(tag.clone());
         }
     }
-    let active = s.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
     let mut notes = vault_notes(s);
     if notes.is_empty() && s.vault_root.is_none() {
         // No vault: the open document alone.
         notes.push(
-            VaultPath::new(&format!("{}.md", if s.doc.title.is_empty() { "Untitled" } else { &s.doc.title }))
+            VaultPath::new(&format!("{}.md", if s.tab.doc.title.is_empty() { "Untitled" } else { &s.tab.doc.title }))
                 .unwrap_or_default(),
         );
     }
@@ -124,7 +124,7 @@ fn search_global(s: &mut Session, v: &Value) -> CmdResult {
         let is_active = active.as_ref() == Some(note) || s.vault_root.is_none();
         let loaded;
         let doc = if is_active {
-            &s.doc
+            &s.tab.doc
         } else {
             let Some(root) = &s.vault_root else { continue };
             match io::open_path(&s.access, &root.join(note.as_str())) {
@@ -186,7 +186,7 @@ fn find_in_file(s: &mut Session, v: &Value) -> CmdResult {
     let mut matches = Vec::new();
     let query_cmp = if case_sensitive { query.to_string() } else { query.to_lowercase() };
 
-    for (blk_idx, blk) in s.doc.blocks.iter().enumerate() {
+    for (blk_idx, blk) in s.tab.doc.blocks.iter().enumerate() {
         let text = blk.text.as_str();
         if case_sensitive {
             for (off, _) in text.match_indices(query) {
@@ -221,7 +221,7 @@ fn find_in_file(s: &mut Session, v: &Value) -> CmdResult {
         let blk = first.get("block").and_then(Value::as_u64).unwrap_or(0) as usize;
         let off = first.get("off").and_then(Value::as_u64).unwrap_or(0) as usize;
         let len = first.get("len").and_then(Value::as_u64).unwrap_or(0) as usize;
-        s.sel = Selection { anchor: Pos::new(blk, off), focus: Pos::new(blk, off.saturating_add(len)) };
+        s.tab.sel = Selection { anchor: Pos::new(blk, off), focus: Pos::new(blk, off.saturating_add(len)) };
     }
 
     Ok(json!({
@@ -252,9 +252,9 @@ fn replace_in_file(s: &mut Session, v: &Value) -> CmdResult {
     }
 
     let mut count = 0usize;
-    let n_blocks = s.doc.blocks.len();
+    let n_blocks = s.tab.doc.blocks.len();
     for blk_idx in 0..n_blocks {
-        let current_text = s.doc.block(blk_idx).map_or("", |b| b.text.as_str()).to_string();
+        let current_text = s.tab.doc.block(blk_idx).map_or("", |b| b.text.as_str()).to_string();
         if current_text.contains(&find_str) {
             let new_text = if replace_all {
                 let occurrences = current_text.matches(&find_str).count();
@@ -268,7 +268,7 @@ fn replace_in_file(s: &mut Session, v: &Value) -> CmdResult {
             };
 
             let pos = Pos::new(blk_idx, 0);
-            let _ = s.doc.update_blocks(pos, pos, |b| {
+            let _ = s.tab.doc.update_blocks(pos, pos, |b| {
                 b.text = new_text.clone();
             });
 
@@ -279,7 +279,7 @@ fn replace_in_file(s: &mut Session, v: &Value) -> CmdResult {
     }
 
     if count > 0 {
-        s.dirty = true;
+        s.tab.dirty = true;
     }
     Ok(json!({"replaced": count}))
 }

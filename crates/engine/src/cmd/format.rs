@@ -127,11 +127,11 @@ fn wrapped_exact(text: &str, a: usize, b: usize, marker: &str) -> bool {
 }
 
 fn wrap(s: &mut Session, bold_first: bool, open: &str, close: &str, value: bool) -> CmdResult {
-    let (a, b) = s.sel.ordered();
+    let (a, b) = s.tab.sel.ordered();
     if a.block != b.block {
         return Err(CmdError::Params("inline formatting works inside one paragraph".into()));
     }
-    let text = s.doc.block(a.block).map(|blk| blk.text.clone()).unwrap_or_default();
+    let text = s.tab.doc.block(a.block).map(|blk| blk.text.clone()).unwrap_or_default();
     if !text.is_char_boundary(a.off) || !text.is_char_boundary(b.off) {
         return Err(CmdError::Params("the selection is inside a character".into()));
     }
@@ -139,8 +139,8 @@ fn wrap(s: &mut Session, bold_first: bool, open: &str, close: &str, value: bool)
     if value {
         if a == b {
             // Empty selection: insert the markers, the caret goes between them.
-            s.doc.insert_text(a, &format!("{open}{close}"))?;
-            s.sel = Selection::caret(Pos::new(a.block, a.off.saturating_add(open.len())));
+            s.tab.doc.insert_text(a, &format!("{open}{close}"))?;
+            s.tab.sel = Selection::caret(Pos::new(a.block, a.off.saturating_add(open.len())));
             return Ok(json!({"formatted": label_of(open), "value": true}));
         }
         // Wrap from the deepest style outwards: `**bold *and italic***`.
@@ -150,11 +150,11 @@ fn wrap(s: &mut Session, bold_first: bool, open: &str, close: &str, value: bool)
         } else {
             enclosing_pair(&text, a.off, b.off, open).map_or((a.off, b.off), |(o, c)| (o, c.saturating_add(open.len())))
         };
-        s.doc.insert_text(Pos::new(a.block, lo), open)?;
-        s.doc.insert_text(Pos::new(b.block, hi.saturating_add(open.len())), close)?;
+        s.tab.doc.insert_text(Pos::new(a.block, lo), open)?;
+        s.tab.doc.insert_text(Pos::new(b.block, hi.saturating_add(open.len())), close)?;
         // Obsidian keeps the selection on the content, markers included: typing replaces them.
         let end = hi.saturating_add(open.len()).saturating_add(close.len());
-        s.sel = Selection { anchor: Pos::new(a.block, lo), focus: Pos::new(b.block, end) };
+        s.tab.sel = Selection { anchor: Pos::new(a.block, lo), focus: Pos::new(b.block, end) };
         return Ok(json!({"formatted": label_of(open), "value": true}));
     }
 
@@ -169,21 +169,21 @@ fn wrap(s: &mut Session, bold_first: bool, open: &str, close: &str, value: bool)
     let content = open_at.saturating_add(open.len());
     // Delete the closing marker first, then the opening one: each delete shifts only the
     // offsets to its right, so the final selection is (content, close_at - open.len()).
-    s.doc.delete_range(Pos::new(a.block, close_at), Pos::new(a.block, close_at.saturating_add(close.len())))?;
-    s.doc.delete_range(Pos::new(a.block, open_at), Pos::new(a.block, content))?;
+    s.tab.doc.delete_range(Pos::new(a.block, close_at), Pos::new(a.block, close_at.saturating_add(close.len())))?;
+    s.tab.doc.delete_range(Pos::new(a.block, open_at), Pos::new(a.block, content))?;
     let start = open_at;
     let end = close_at.saturating_sub(open.len());
-    s.sel = Selection { anchor: Pos::new(a.block, start), focus: Pos::new(a.block, end) };
+    s.tab.sel = Selection { anchor: Pos::new(a.block, start), focus: Pos::new(a.block, end) };
     Ok(json!({"formatted": label_of(open), "value": false}))
 }
 
 fn toggle(s: &mut Session, v: &Value, style: (bool, &str, &str)) -> CmdResult {
     let (bold_first, open, close) = style;
-    let (a, b) = s.sel.ordered();
+    let (a, b) = s.tab.sel.ordered();
     if a.block != b.block {
         return Err(CmdError::Params("inline formatting works inside one paragraph".into()));
     }
-    let text = s.doc.block(a.block).map(|blk| blk.text.clone()).unwrap_or_default();
+    let text = s.tab.doc.block(a.block).map(|blk| blk.text.clone()).unwrap_or_default();
     let wrapped = wrapped_exact(&text, a.off, b.off, open);
     let value = p::bool(v, "value").unwrap_or(!wrapped);
     wrap(s, bold_first, open, close, value)
@@ -224,7 +224,7 @@ fn heading(s: &mut Session, v: &Value) -> CmdResult {
         },
         None => return Err(CmdError::Params("`level` is required".into())),
     };
-    let (a, b) = s.sel.ordered();
+    let (a, b) = s.tab.sel.ordered();
     // Only the paragraphs the selection touches change kind (Obsidian: Select All + Heading).
     set_block_kind(s, a.block, b.block, kind)
 }
@@ -246,7 +246,7 @@ fn prefixed(kind: BlockKind, blk: &Block) -> String {
 
 /// `true` when every touched block is already exactly one of `candidates` (toggle off).
 fn all_of(s: &Session, lo: usize, hi: usize, candidates: &[BlockKind]) -> bool {
-    let first = match s.doc.block(lo) {
+    let first = match s.tab.doc.block(lo) {
         Some(b) => {
             let k = b.kind;
             if candidates.contains(&k) {
@@ -257,21 +257,21 @@ fn all_of(s: &Session, lo: usize, hi: usize, candidates: &[BlockKind]) -> bool {
         }
         _ => return false,
     };
-    (lo.saturating_add(1)..=hi).all(|i| s.doc.block(i).is_some_and(|b| b.kind == first))
+    (lo.saturating_add(1)..=hi).all(|i| s.tab.doc.block(i).is_some_and(|b| b.kind == first))
 }
 
 /// Turn every touched paragraph into `kind`: strip the prefix of its current kind, add the new
 /// one. Offsets are block-local and never move: a bound inside a paragraph keeps pointing at the
 /// same characters (Obsidian: Select All + Bulleted List keeps the selection on the words).
 fn set_block_kind(s: &mut Session, lo: usize, hi: usize, kind: BlockKind) -> CmdResult {
-    let (a, b) = s.sel.ordered();
-    let is_backward = s.sel.anchor > s.sel.focus;
+    let (a, b) = s.tab.sel.ordered();
+    let is_backward = s.tab.sel.anchor > s.tab.sel.focus;
 
     // Validate the whole range before touching the document: a failed command changes nothing.
     // Per line: (old prefix length, new prefix length, new text).
     let mut lines: Vec<(usize, usize, String)> = Vec::with_capacity(hi.saturating_sub(lo).saturating_add(1));
     for i in lo..=hi {
-        let blk = s.doc.block(i).ok_or_else(|| CmdError::Params("the selection is outside the document".into()))?;
+        let blk = s.tab.doc.block(i).ok_or_else(|| CmdError::Params("the selection is outside the document".into()))?;
         if blk.kind == BlockKind::CodeBlock {
             return Err(CmdError::Params("the selection touches a code block".into()));
         }
@@ -283,7 +283,7 @@ fn set_block_kind(s: &mut Session, lo: usize, hi: usize, kind: BlockKind) -> Cmd
     let (old_hi_p, new_hi_p) = lines.last().map_or((0, 0), |l| (l.0, l.1));
 
     for (i, (_, _, new_text)) in (lo..=hi).zip(lines) {
-        s.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |blk| {
+        s.tab.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |blk| {
             blk.text = new_text.clone();
             blk.kind = kind;
         })?;
@@ -298,7 +298,7 @@ fn set_block_kind(s: &mut Session, lo: usize, hi: usize, kind: BlockKind) -> Cmd
         new_lo_p
     };
 
-    let hi_len = s.doc.block(hi).map_or(0, |blk| blk.text.len());
+    let hi_len = s.tab.doc.block(hi).map_or(0, |blk| blk.text.len());
     let new_b_off = if b.off >= old_hi_p {
         b.off.saturating_sub(old_hi_p).saturating_add(new_hi_p).min(hi_len)
     } else {
@@ -308,14 +308,14 @@ fn set_block_kind(s: &mut Session, lo: usize, hi: usize, kind: BlockKind) -> Cmd
     let new_a = Pos::new(a.block, new_a_off);
     let new_b = Pos::new(b.block, new_b_off);
 
-    s.sel =
+    s.tab.sel =
         if is_backward { Selection { anchor: new_b, focus: new_a } } else { Selection { anchor: new_a, focus: new_b } };
 
     Ok(json!({"kind": kind}))
 }
 
 fn block_toggle(s: &mut Session, v: &Value, on: BlockKind) -> CmdResult {
-    let (a, b) = s.sel.ordered();
+    let (a, b) = s.tab.sel.ordered();
     let (lo, hi) = (a.block, b.block);
     let target = match p::bool(v, "value") {
         Some(true) => on,
@@ -327,7 +327,7 @@ fn block_toggle(s: &mut Session, v: &Value, on: BlockKind) -> CmdResult {
 }
 
 fn caret_is_a_task(s: &Session) -> bool {
-    matches!(s.doc.block(s.sel.focus.block).map(|b| b.kind), Some(BlockKind::ListTask { .. }))
+    matches!(s.tab.doc.block(s.tab.sel.focus.block).map(|b| b.kind), Some(BlockKind::ListTask { .. }))
 }
 
 fn blockquote(s: &mut Session, v: &Value) -> CmdResult {
@@ -343,10 +343,10 @@ fn numbered_list(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 fn task_list(s: &mut Session, v: &Value) -> CmdResult {
-    let (a, b) = s.sel.ordered();
+    let (a, b) = s.tab.sel.ordered();
     let (lo, hi) = (a.block, b.block);
     let is_task = |k: BlockKind| matches!(k, BlockKind::ListTask { .. });
-    let all_tasks = (lo..=hi).all(|i| s.doc.block(i).is_some_and(|blk| is_task(blk.kind)));
+    let all_tasks = (lo..=hi).all(|i| s.tab.doc.block(i).is_some_and(|blk| is_task(blk.kind)));
     let target = match p::bool(v, "value") {
         Some(true) => BlockKind::ListTask { checked: false },
         Some(false) => BlockKind::Normal,
@@ -359,7 +359,7 @@ fn task_list(s: &mut Session, v: &Value) -> CmdResult {
 /// Check or uncheck one to-do item by replacing only the mark inside its `[ ]`: the list
 /// marker (`-`, `*`, `1.`), the indent and every offset stay as they are.
 fn set_checkbox(s: &mut Session, i: usize, checked: bool) -> CmdResult {
-    let blk = s.doc.block(i).ok_or_else(|| CmdError::Params(format!("no block {i}")))?;
+    let blk = s.tab.doc.block(i).ok_or_else(|| CmdError::Params(format!("no block {i}")))?;
     let info = line::classify(&blk.text);
     if !matches!(info.kind, BlockKind::ListTask { .. }) {
         return Err(CmdError::Disabled(format!("block {i} is not a to-do list item")));
@@ -376,7 +376,7 @@ fn set_checkbox(s: &mut Session, i: usize, checked: bool) -> CmdResult {
         return Err(CmdError::Failed("a to-do item without its box".into()));
     }
     text.replace_range(mark..mark.saturating_add(1), new_mark);
-    s.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
+    s.tab.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
         b.text = text.clone();
         b.kind = BlockKind::ListTask { checked };
     })?;
@@ -387,7 +387,7 @@ fn set_checkbox(s: &mut Session, i: usize, checked: bool) -> CmdResult {
 /// same length, so offsets never move).
 fn flip_tasks(s: &mut Session, lo: usize, hi: usize) -> CmdResult {
     let flags: Vec<Option<bool>> = (0..=hi)
-        .map(|i| match s.doc.block(i) {
+        .map(|i| match s.tab.doc.block(i) {
             Some(b) => match b.kind {
                 BlockKind::ListTask { checked } => Some(checked),
                 _ => None,
@@ -410,7 +410,7 @@ fn flip_tasks(s: &mut Session, lo: usize, hi: usize) -> CmdResult {
 fn toggle_task(s: &mut Session, v: &Value) -> CmdResult {
     if let Some(i) = p::usize(v, "block") {
         // A click on a checkbox: that item, the caret doesn't move.
-        let Some(BlockKind::ListTask { checked }) = s.doc.block(i).map(|b| b.kind) else {
+        let Some(BlockKind::ListTask { checked }) = s.tab.doc.block(i).map(|b| b.kind) else {
             return Err(CmdError::Disabled(format!("block {i} is not a to-do list item")));
         };
         let value = p::bool(v, "value").unwrap_or(!checked);
@@ -420,13 +420,13 @@ fn toggle_task(s: &mut Session, v: &Value) -> CmdResult {
     if !caret_is_a_task(s) {
         return Err(CmdError::Disabled("the caret is not on a to-do list item".into()));
     }
-    let (a, b) = s.sel.ordered();
+    let (a, b) = s.tab.sel.ordered();
     let (lo, hi) = (a.block, b.block);
     match p::bool(v, "value") {
         Some(checked) => {
             // Only the to-do items are touched; other paragraphs keep their kind.
             let kinds: Vec<BlockKind> =
-                (lo..=hi).map(|i| s.doc.block(i).map_or(BlockKind::Normal, |b| b.kind)).collect();
+                (lo..=hi).map(|i| s.tab.doc.block(i).map_or(BlockKind::Normal, |b| b.kind)).collect();
             let mut touched = 0usize;
             for (idx, i) in (lo..=hi).enumerate() {
                 if matches!(kinds.get(idx), Some(BlockKind::ListTask { .. })) {
@@ -447,16 +447,16 @@ fn toggle_task(s: &mut Session, v: &Value) -> CmdResult {
 /// selection, content inside. Toggle off removes the fences delimiting the touched range and
 /// returns its paragraphs to Normal.
 fn code_block(s: &mut Session, v: &Value) -> CmdResult {
-    let (a, b) = s.sel.ordered();
+    let (a, b) = s.tab.sel.ordered();
     let (lo, hi) = (a.block, b.block);
-    let n = s.doc.blocks.len();
+    let n = s.tab.doc.blocks.len();
     let is_fence = |i: usize| {
-        s.doc.block(i).is_some_and(|blk| blk.kind == BlockKind::CodeBlock && line::fence_open(&blk.text).is_some())
+        s.tab.doc.block(i).is_some_and(|blk| blk.kind == BlockKind::CodeBlock && line::fence_open(&blk.text).is_some())
     };
     let starts_open = lo > 0 && is_fence(lo.saturating_sub(1));
     let ends_closed = hi.saturating_add(1) < n && is_fence(hi.saturating_add(1));
 
-    let all_code = (lo..=hi).all(|i| s.doc.block(i).is_some_and(|blk| blk.kind == BlockKind::CodeBlock));
+    let all_code = (lo..=hi).all(|i| s.tab.doc.block(i).is_some_and(|blk| blk.kind == BlockKind::CodeBlock));
     let is_currently_fenced = all_code && (starts_open || ends_closed);
     let value = p::bool(v, "value").unwrap_or(!is_currently_fenced);
 
@@ -469,19 +469,19 @@ fn code_block(s: &mut Session, v: &Value) -> CmdResult {
 
         let mut new: Vec<Arc<Block>> = Vec::new();
         for i in lo..=hi {
-            if let Some(blk) = s.doc.block(i)
+            if let Some(blk) = s.tab.doc.block(i)
                 && !is_fence(i)
             {
                 new.push(Arc::new(Block::new(blk.content())));
             }
         }
         let new_count = new.len();
-        s.doc.blocks.splice(splice_start..splice_end, new);
-        s.doc.ensure_nonempty();
+        s.tab.doc.blocks.splice(splice_start..splice_end, new);
+        s.tab.doc.ensure_nonempty();
 
         let sel_end_block = splice_start.saturating_add(new_count.saturating_sub(1));
-        let last_len = s.doc.block(sel_end_block).map_or(0, |blk| blk.text.len());
-        s.sel = Selection { anchor: Pos::new(splice_start, 0), focus: Pos::new(sel_end_block, last_len) };
+        let last_len = s.tab.doc.block(sel_end_block).map_or(0, |blk| blk.text.len());
+        s.tab.sel = Selection { anchor: Pos::new(splice_start, 0), focus: Pos::new(sel_end_block, last_len) };
         return Ok(json!({"kind": BlockKind::Normal, "value": false}));
     }
 
@@ -490,7 +490,7 @@ fn code_block(s: &mut Session, v: &Value) -> CmdResult {
         new.push(Arc::new(Block::with_kind("```", BlockKind::CodeBlock)));
     }
     for i in lo..=hi {
-        match s.doc.block(i) {
+        match s.tab.doc.block(i) {
             Some(blk) => new.push(Arc::new(Block::with_kind(blk.content(), BlockKind::CodeBlock))),
             None => return Err(CmdError::Params("the selection is outside the document".into())),
         }
@@ -502,11 +502,11 @@ fn code_block(s: &mut Session, v: &Value) -> CmdResult {
     let content_first = if starts_open { lo } else { lo.saturating_add(1) };
     let content_last = content_first.saturating_add(hi.saturating_sub(lo));
     let end = hi.saturating_add(1).min(n);
-    s.doc.blocks.splice(lo..end, new);
-    s.doc.ensure_nonempty();
-    let last = s.doc.blocks.len().saturating_sub(1).min(content_last);
-    let last_len = s.doc.block(last).map_or(0, |blk| blk.text.len());
-    s.sel = Selection { anchor: Pos::new(content_first, 0), focus: Pos::new(last, last_len) };
+    s.tab.doc.blocks.splice(lo..end, new);
+    s.tab.doc.ensure_nonempty();
+    let last = s.tab.doc.blocks.len().saturating_sub(1).min(content_last);
+    let last_len = s.tab.doc.block(last).map_or(0, |blk| blk.text.len());
+    s.tab.sel = Selection { anchor: Pos::new(content_first, 0), focus: Pos::new(last, last_len) };
     Ok(json!({"kind": BlockKind::CodeBlock, "value": true}))
 }
 
@@ -515,10 +515,10 @@ fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
         Some(i) => i,
         None => {
             // Find current heading block or nearest preceding heading
-            let current = s.sel.focus.block;
+            let current = s.tab.sel.focus.block;
             let mut found = None;
             for i in (0..=current).rev() {
-                if let Some(blk) = s.doc.block(i)
+                if let Some(blk) = s.tab.doc.block(i)
                     && blk.kind.heading_level().is_some()
                 {
                     found = Some(i);
@@ -532,7 +532,7 @@ fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
         }
     };
 
-    let blk = s.doc.block(target_block).ok_or_else(|| CmdError::Params("block index out of bounds".into()))?;
+    let blk = s.tab.doc.block(target_block).ok_or_else(|| CmdError::Params("block index out of bounds".into()))?;
     if blk.kind.heading_level().is_none() {
         return Err(CmdError::Disabled("block is not a heading".into()));
     }
@@ -540,7 +540,7 @@ fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
     let current_folded = blk.folded;
     let new_val = p::bool(v, "value").unwrap_or(!current_folded);
 
-    s.doc.update_blocks(Pos::new(target_block, 0), Pos::new(target_block, 0), |b| {
+    s.tab.doc.update_blocks(Pos::new(target_block, 0), Pos::new(target_block, 0), |b| {
         b.folded = new_val;
     })?;
 
@@ -549,11 +549,11 @@ fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
 
 fn fold_all(s: &mut Session, _: &Value) -> CmdResult {
     let mut folded_count = 0usize;
-    for i in 0..s.doc.blocks.len() {
-        if let Some(blk) = s.doc.block(i)
+    for i in 0..s.tab.doc.blocks.len() {
+        if let Some(blk) = s.tab.doc.block(i)
             && blk.kind.heading_level().is_some()
         {
-            s.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
+            s.tab.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
                 b.folded = true;
             })?;
             folded_count = folded_count.saturating_add(1);
@@ -564,11 +564,11 @@ fn fold_all(s: &mut Session, _: &Value) -> CmdResult {
 
 fn unfold_all(s: &mut Session, _: &Value) -> CmdResult {
     let mut unfolded_count = 0usize;
-    for i in 0..s.doc.blocks.len() {
-        if let Some(blk) = s.doc.block(i)
+    for i in 0..s.tab.doc.blocks.len() {
+        if let Some(blk) = s.tab.doc.block(i)
             && blk.kind.heading_level().is_some()
         {
-            s.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
+            s.tab.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
                 b.folded = false;
             })?;
             unfolded_count = unfolded_count.saturating_add(1);
@@ -578,11 +578,11 @@ fn unfold_all(s: &mut Session, _: &Value) -> CmdResult {
 }
 
 fn state(s: &mut Session, _: &Value) -> CmdResult {
-    let caret = s.sel.focus;
-    let text = s.doc.block(caret.block).map(|blk| blk.text.as_str()).unwrap_or("");
-    let (a, b) = s.sel.ordered();
+    let caret = s.tab.sel.focus;
+    let text = s.tab.doc.block(caret.block).map(|blk| blk.text.as_str()).unwrap_or("");
+    let (a, b) = s.tab.sel.ordered();
     Ok(json!({
-        "kind": s.doc.block(caret.block).map_or(BlockKind::Normal, |blk| blk.kind),
+        "kind": s.tab.doc.block(caret.block).map_or(BlockKind::Normal, |blk| blk.kind),
         "bold": enclosing_pair(text, a.off, b.off, "**").is_some(),
         "italic": enclosing_pair(text, a.off, b.off, "*").is_some(),
         "strikethrough": enclosing_pair(text, a.off, b.off, "~~").is_some(),

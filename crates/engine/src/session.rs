@@ -106,26 +106,21 @@ pub(crate) struct Snapshot {
     pub sel: Selection,
 }
 
-/// Everything a failed command must put back.
+/// Everything a failed command must put back: the active tab whole (note, selection, undo,
+/// graph, canvas) and the window's layout.
 struct Rollback {
-    doc: Document,
-    sel: Selection,
-    history: Vec<Arc<Snapshot>>,
-    redo: Vec<Arc<Snapshot>>,
-    typing_open: bool,
-    dirty: bool,
+    tab: crate::tabs::Tab,
+    workspace: Workspace,
 }
 
 pub struct Session {
-    pub doc: Document,
-    pub sel: Selection,
-    /// The file the document was opened from or last saved to.
-    pub path: Option<PathBuf>,
+    /// The active tab: its note (`tab.doc`, `tab.sel`, `tab.path`, `tab.dirty`), undo and redo,
+    /// or the graph or canvas it shows ([`crate::tabs`]).
+    pub tab: crate::tabs::Tab,
     /// The root folder of the active vault.
     pub vault_root: Option<PathBuf>,
     /// The vault link and backlink graph.
     pub graph: LinkGraph,
-    pub dirty: bool,
     /// The last message for the status bar (errors included).
     pub status: String,
     /// Who edits: recorded on changes; agents should set their own name.
@@ -139,10 +134,6 @@ pub struct Session {
     pub clipboard: String,
     /// Which side panels show (`workspace.toggleLeftSidebar`, `workspace.toggleRightSidebar`).
     pub workspace: Workspace,
-    /// The active tab's graph view, while it shows one (`graph.openGlobal`, `graph.openLocal`).
-    pub graph_view: Option<crate::cmd::graph::GraphView>,
-    /// The active tab's canvas, while it shows one (`canvas.*`).
-    pub canvas: Option<crate::canvas::CanvasView>,
     /// The graph filters used last: a graph opened in another tab starts with them.
     pub graph_filters: crate::graph_view::GraphQuery,
     /// The channel agents reach this session on, and their last requests
@@ -172,9 +163,6 @@ pub struct Session {
     pub keep_tabs: bool,
     /// The tabs last saved, and in which vault (saved again only when they change).
     pub(crate) saved_tabs: Option<(PathBuf, crate::tabs::saved::SavedTabs)>,
-    pub(crate) history: Vec<Arc<Snapshot>>,
-    pub(crate) redo: Vec<Arc<Snapshot>>,
-    pub(crate) typing_open: bool,
     /// Set by a command that loaded a document (open, new): it is no edit, and starts a fresh
     /// undo history.
     pub(crate) loaded: bool,
@@ -197,12 +185,9 @@ impl Session {
     /// A session with its own registry (tests, plugins).
     pub fn with_registry(doc: Document, registry: Arc<Registry>) -> Self {
         Session {
-            doc,
-            sel: Selection::default(),
-            path: None,
+            tab: crate::tabs::Tab { doc, ..crate::tabs::Tab::default() },
             vault_root: None,
             graph: LinkGraph::new(),
-            dirty: false,
             status: String::new(),
             author: "Pyrite User".into(),
             access: FileAccess::Unrestricted,
@@ -214,17 +199,12 @@ impl Session {
             disk: crate::disk::Disk::default(),
             clipboard: String::new(),
             workspace: Workspace::default(),
-            graph_view: None,
             graph_filters: crate::graph_view::GraphQuery::default(),
-            canvas: None,
             search_query: String::new(),
             agents: crate::agents::AgentLog::default(),
             tabs: crate::tabs::Tabs::default(),
             keep_tabs: false,
             saved_tabs: None,
-            history: Vec::new(),
-            redo: Vec::new(),
-            typing_open: false,
             loaded: false,
             last_command: None,
             recording: None,
@@ -262,14 +242,14 @@ impl Session {
     }
 
     pub fn can_undo(&self) -> bool {
-        !self.history.is_empty()
+        !self.tab.history.is_empty()
     }
     pub fn can_redo(&self) -> bool {
-        !self.redo.is_empty()
+        !self.tab.redo.is_empty()
     }
     /// Labels of the undo steps, most recent first (the Undo list).
     pub fn undo_labels(&self) -> Vec<&'static str> {
-        self.history.iter().rev().map(|s| s.label).collect()
+        self.tab.history.iter().rev().map(|s| s.label).collect()
     }
 
     /// Run a command by id with JSON params: the single entry point for the UI, the CLI, the
@@ -286,23 +266,20 @@ impl Session {
         if self.depth >= MAX_DEPTH {
             return Err(CmdError::Failed(format!("{id}: commands nested too deep")));
         }
-        let rollback = spec.mutates.then(|| Rollback {
-            doc: self.doc.clone(),
-            sel: self.sel,
-            history: self.history.clone(),
-            redo: self.redo.clone(),
-            typing_open: self.typing_open,
-            dirty: self.dirty,
-        });
+        let rollback = spec.mutates.then(|| Rollback { tab: self.tab.clone(), workspace: self.workspace });
         // One undo step per top-level command; consecutive typing joins one step.
-        let joins_typing = spec.joins_typing && self.typing_open;
+        let joins_typing = spec.joins_typing && self.tab.typing_open;
         // A command that loads a document starts a fresh history: no step to undo it.
         let checkpoint = spec.mutates && spec.history && !spec.loads && self.depth == 0 && !joins_typing;
         // A command may make another tab active (open in a new tab, close a tab): that tab's
         // note, undo history and dirty flag are its own, not this command's result.
-        let tab = self.tabs.active_id();
+        let tab = self.tab.id;
         if checkpoint {
-            self.history.push(Arc::new(Snapshot { label: spec.label, doc: self.doc.clone(), sel: self.sel }));
+            self.tab.history.push(Arc::new(Snapshot {
+                label: spec.label,
+                doc: self.tab.doc.clone(),
+                sel: self.tab.sel,
+            }));
         }
         let run = spec.run;
         self.depth += 1;
@@ -324,43 +301,43 @@ impl Session {
         match &result {
             Ok(_) => {
                 if spec.mutates {
-                    self.doc.ensure_nonempty();
+                    self.tab.doc.ensure_nonempty();
                     // Kinds follow the text: a command that typed `# ` made a heading.
-                    self.doc.reclassify();
+                    self.tab.doc.reclassify();
                     // A note with a file takes its title from the file's name: renaming it is
                     // no edit of its text.
-                    let titled = self.path.is_none();
-                    let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.doc, titled));
-                    if self.tabs.active_id() != tab {
+                    let titled = self.tab.path.is_none();
+                    let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.tab.doc, &self.tab.doc, titled));
+                    if self.tab.id != tab {
                         self.loaded = false;
                     } else if std::mem::take(&mut self.loaded) {
                         // A new document: not an edit of the old one.
-                        self.history.clear();
-                        self.redo.clear();
-                        self.typing_open = false;
+                        self.tab.history.clear();
+                        self.tab.redo.clear();
+                        self.tab.typing_open = false;
                     } else if changed {
-                        self.dirty = true;
+                        self.tab.dirty = true;
                         if checkpoint {
-                            self.redo.clear();
+                            self.tab.redo.clear();
                         }
                     } else if checkpoint {
                         // Nothing changed: no empty undo step.
-                        self.history.pop();
+                        self.tab.history.pop();
                     }
-                    if self.history.len() > UNDO_MAX {
-                        let extra = self.history.len() - UNDO_MAX;
-                        self.history.drain(..extra);
+                    if self.tab.history.len() > UNDO_MAX {
+                        let extra = self.tab.history.len() - UNDO_MAX;
+                        self.tab.history.drain(..extra);
                     }
                     if self.depth == 0 && !matches!(id, "edit.undo" | "edit.redo" | "edit.repeat") {
                         self.last_command = Some((id.to_string(), params.clone()));
                     }
                 }
-                self.typing_open = if spec.joins_typing {
+                self.tab.typing_open = if spec.joins_typing {
                     true
                 } else if spec.mutates || spec.moves_caret {
                     false
                 } else {
-                    self.typing_open
+                    self.tab.typing_open
                 };
                 let recordable = spec.recordable && (spec.mutates || spec.moves_caret);
                 if self.depth == 0
@@ -379,18 +356,14 @@ impl Session {
             }
             Err(e) => {
                 self.loaded = false;
-                if self.tabs.active_id() != tab {
+                if self.tab.id != tab {
                     // Never put this note back into another tab (commands switch tabs last,
                     // after everything that can fail; this is the safety net).
                 } else if let Some(r) = rollback {
-                    self.doc = r.doc;
-                    self.sel = r.sel;
-                    self.history = r.history;
-                    self.redo = r.redo;
-                    self.typing_open = r.typing_open;
-                    self.dirty = r.dirty;
+                    self.tab = r.tab;
+                    self.workspace = r.workspace;
                 } else if checkpoint {
-                    self.history.pop();
+                    self.tab.history.pop();
                 }
                 self.status = e.to_string();
             }
@@ -430,12 +403,15 @@ impl Session {
 
     /// Keep the selection on valid positions after any change.
     pub fn clamp_selection(&mut self) {
-        self.sel = Selection { anchor: self.doc.clamp(self.sel.anchor), focus: self.doc.clamp(self.sel.focus) };
+        self.tab.sel = Selection {
+            anchor: self.tab.doc.clamp(self.tab.sel.anchor),
+            focus: self.tab.doc.clamp(self.tab.sel.focus),
+        };
     }
 
     pub fn selected_text(&self) -> String {
-        let (a, b) = self.sel.ordered();
-        self.doc.text_range(a, b).unwrap_or_default()
+        let (a, b) = self.tab.sel.ordered();
+        self.tab.doc.text_range(a, b).unwrap_or_default()
     }
 }
 

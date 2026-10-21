@@ -52,11 +52,11 @@ pub fn parse_pos(s: &Session, v: Option<&Value>) -> Result<Option<Pos>, CmdError
     let Some(v) = v else { return Ok(None) };
     let p: Pos = serde_json::from_value(v.clone())
         .map_err(|_| CmdError::Params("a position is {\"block\": n, \"off\": byte offset}".into()))?;
-    s.doc.check(p)?;
+    s.tab.doc.check(p)?;
     Ok(Some(p))
 }
 
 /// Enabled-check helpers shared by the modules.
 pub fn has_selection(s: &Session) -> Option<&'static str> {
-    if s.sel.is_collapsed() { Some("select some text first") } else { None }
+    if s.tab.sel.is_collapsed() { Some("select some text first") } else { None }
 }

@@ -32,21 +32,21 @@ pub fn deletes(s: &Session) -> Option<&'static str> {
 /// (Focus Mode without deleting), the selection stays and the caret goes to its end.
 pub(crate) fn delete_selection(s: &mut Session) -> CmdResult {
     if s.keeps_text() {
-        let (_, b) = s.sel.ordered();
-        s.sel = Selection::caret(b);
+        let (_, b) = s.tab.sel.ordered();
+        s.tab.sel = Selection::caret(b);
         return Ok(json!({}));
     }
-    let (a, b) = s.sel.ordered();
-    let at = s.doc.delete_range(a, b)?;
-    s.sel = Selection::caret(at);
+    let (a, b) = s.tab.sel.ordered();
+    let at = s.tab.doc.delete_range(a, b)?;
+    s.tab.sel = Selection::caret(at);
     Ok(json!({}))
 }
 
 fn insert(s: &mut Session, v: &Value) -> CmdResult {
     let text = p::req_str(v, "text")?;
     delete_selection(s)?;
-    let end = s.doc.insert_text(s.sel.focus, text)?;
-    s.sel = Selection::caret(end);
+    let end = s.tab.doc.insert_text(s.tab.sel.focus, text)?;
+    s.tab.sel = Selection::caret(end);
     Ok(json!({"caret": end}))
 }
 
@@ -55,8 +55,8 @@ fn insert(s: &mut Session, v: &Value) -> CmdResult {
 /// stays a heading. Enter on an empty list item or quote ends it (the marker goes).
 fn enter(s: &mut Session, _: &Value) -> CmdResult {
     delete_selection(s)?;
-    let at = s.sel.focus;
-    let block = s.doc.block(at.block).cloned().unwrap_or_default();
+    let at = s.tab.sel.focus;
+    let block = s.tab.doc.block(at.block).cloned().unwrap_or_default();
     let info = line::classify(&block.text);
     let markup = block.kind != BlockKind::CodeBlock && at.off >= info.prefix_len && info.prefix_len > 0;
     let listy = matches!(
@@ -64,11 +64,11 @@ fn enter(s: &mut Session, _: &Value) -> CmdResult {
         BlockKind::ListBullet | BlockKind::ListNumbered | BlockKind::ListTask { .. } | BlockKind::Quote
     );
     if markup && listy && block.content().trim().is_empty() {
-        s.doc.delete_range(Pos::new(at.block, 0), Pos::new(at.block, block.text.len()))?;
-        s.sel = Selection::caret(Pos::new(at.block, 0));
-        return Ok(json!({"caret": s.sel.focus, "ended": info.kind}));
+        s.tab.doc.delete_range(Pos::new(at.block, 0), Pos::new(at.block, block.text.len()))?;
+        s.tab.sel = Selection::caret(Pos::new(at.block, 0));
+        return Ok(json!({"caret": s.tab.sel.focus, "ended": info.kind}));
     }
-    let mut end = s.doc.insert_text(at, "\n")?;
+    let mut end = s.tab.doc.insert_text(at, "\n")?;
     let carry = match info.kind {
         _ if !markup => None,
         k if k.heading_level().is_some() && at.off < block.text.len() => {
@@ -78,56 +78,56 @@ fn enter(s: &mut Session, _: &Value) -> CmdResult {
         _ => None,
     };
     if let Some(prefix) = carry {
-        end = s.doc.insert_text(end, &prefix)?;
+        end = s.tab.doc.insert_text(end, &prefix)?;
     }
-    s.sel = Selection::caret(end);
+    s.tab.sel = Selection::caret(end);
     Ok(json!({"caret": end}))
 }
 
 fn backspace(s: &mut Session, _: &Value) -> CmdResult {
-    if !s.sel.is_collapsed() {
+    if !s.tab.sel.is_collapsed() {
         return delete_selection(s);
     }
-    let Some(prev) = s.doc.prev(s.sel.focus) else { return Ok(json!({"changed": false})) };
-    let at = s.doc.delete_range(prev, s.sel.focus)?;
-    s.sel = Selection::caret(at);
+    let Some(prev) = s.tab.doc.prev(s.tab.sel.focus) else { return Ok(json!({"changed": false})) };
+    let at = s.tab.doc.delete_range(prev, s.tab.sel.focus)?;
+    s.tab.sel = Selection::caret(at);
     Ok(json!({"caret": at}))
 }
 
 fn delete(s: &mut Session, _: &Value) -> CmdResult {
-    if !s.sel.is_collapsed() {
+    if !s.tab.sel.is_collapsed() {
         return delete_selection(s);
     }
-    let Some(next) = s.doc.next(s.sel.focus) else { return Ok(json!({"changed": false})) };
-    let at = s.doc.delete_range(s.sel.focus, next)?;
-    s.sel = Selection::caret(at);
+    let Some(next) = s.tab.doc.next(s.tab.sel.focus) else { return Ok(json!({"changed": false})) };
+    let at = s.tab.doc.delete_range(s.tab.sel.focus, next)?;
+    s.tab.sel = Selection::caret(at);
     Ok(json!({"caret": at}))
 }
 
 /// Delete back to the start of the word (a selection is deleted instead).
 fn delete_word_backward(s: &mut Session, _: &Value) -> CmdResult {
-    if !s.sel.is_collapsed() {
+    if !s.tab.sel.is_collapsed() {
         return delete_selection(s);
     }
-    let from = crate::cmd::caret::word_start(&s.doc, s.sel.focus);
-    if from == s.sel.focus {
+    let from = crate::cmd::caret::word_start(&s.tab.doc, s.tab.sel.focus);
+    if from == s.tab.sel.focus {
         return Ok(json!({"changed": false}));
     }
-    let at = s.doc.delete_range(from, s.sel.focus)?;
-    s.sel = Selection::caret(at);
+    let at = s.tab.doc.delete_range(from, s.tab.sel.focus)?;
+    s.tab.sel = Selection::caret(at);
     Ok(json!({"caret": at}))
 }
 
 /// Delete up to the end of the word (a selection is deleted instead).
 fn delete_word_forward(s: &mut Session, _: &Value) -> CmdResult {
-    if !s.sel.is_collapsed() {
+    if !s.tab.sel.is_collapsed() {
         return delete_selection(s);
     }
-    let to = crate::cmd::caret::word_end(&s.doc, s.sel.focus);
-    if to == s.sel.focus {
+    let to = crate::cmd::caret::word_end(&s.tab.doc, s.tab.sel.focus);
+    if to == s.tab.sel.focus {
         return Ok(json!({"changed": false}));
     }
-    let at = s.doc.delete_range(s.sel.focus, to)?;
-    s.sel = Selection::caret(at);
+    let at = s.tab.doc.delete_range(s.tab.sel.focus, to)?;
+    s.tab.sel = Selection::caret(at);
     Ok(json!({"caret": at}))
 }

@@ -157,7 +157,7 @@ fn toggle_right(s: &mut Session, v: &Value) -> CmdResult {
 /// Save the active note before another tab becomes active (a parked tab with a file is never
 /// dirty). Whether it was saved.
 pub(crate) fn leave(s: &mut Session) -> Result<bool, CmdError> {
-    if s.dirty && s.path.is_some() {
+    if s.tab.dirty && s.tab.path.is_some() {
         s.run("file.save", &json!({}))?;
         return Ok(true);
     }
@@ -188,7 +188,7 @@ fn close_tab(s: &mut Session, v: &Value) -> CmdResult {
             .ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", s.tab_count() - 1)))?,
     };
     if index == active {
-        if s.dirty && s.path.is_none() && !discard {
+        if s.tab.dirty && s.tab.path.is_none() && !discard {
             return Err(CmdError::Params(UNSAVED.into()));
         }
         leave(s)?;

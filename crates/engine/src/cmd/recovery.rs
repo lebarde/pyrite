@@ -53,7 +53,7 @@ fn note(s: &Session, v: &Value) -> Result<PathBuf, CmdError> {
             };
             Ok(s.access.check_read(&path).unwrap_or(path))
         }
-        None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no note is open".into())),
+        None => s.tab.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no note is open".into())),
     }
 }
 
@@ -74,20 +74,20 @@ fn show(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 fn restore(s: &mut Session, v: &Value) -> CmdResult {
-    let path = s.path.clone().ok_or_else(|| CmdError::Params("open the note first".into()))?;
+    let path = s.tab.path.clone().ok_or_else(|| CmdError::Params("open the note first".into()))?;
     let text = recovery::read(s, &path, id(v)?)?;
     // What the file holds goes through the Markdown reader, like opening it.
     let doc = pyrite_formats::read(pyrite_formats::Format::Markdown, text.as_bytes())?;
-    let title = std::mem::take(&mut s.doc.title);
-    s.doc = doc;
-    s.doc.title = title;
+    let title = std::mem::take(&mut s.tab.doc.title);
+    s.tab.doc = doc;
+    s.tab.doc.title = title;
     s.clamp_selection();
     Ok(json!({"restored": id(v)?}))
 }
 
 fn snapshot(s: &mut Session, _: &Value) -> CmdResult {
-    let path = s.path.clone().ok_or_else(|| CmdError::Params("open a note with a file first".into()))?;
-    let text = recovery::text_of(&s.doc).unwrap_or_default();
+    let path = s.tab.path.clone().ok_or_else(|| CmdError::Params("open a note with a file first".into()))?;
+    let text = recovery::text_of(&s.tab.doc).unwrap_or_default();
     Ok(json!({"taken": recovery::take(s, &path, &text, true)}))
 }
 

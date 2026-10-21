@@ -46,12 +46,12 @@ fn add_property(s: &mut Session, v: &Value) -> CmdResult {
         return Err(CmdError::Params(format!("property value exceeds max length of {MAX_PROP_VAL_LEN} bytes")));
     }
 
-    if s.doc.frontmatter.contains_key(key) {
+    if s.tab.doc.frontmatter.contains_key(key) {
         return Err(CmdError::Failed(format!("property `{key}` already exists (use props.editProperty)")));
     }
 
-    s.doc.frontmatter.insert(key.to_string(), val.to_string());
-    s.dirty = true;
+    s.tab.doc.frontmatter.insert(key.to_string(), val.to_string());
+    s.tab.dirty = true;
     Ok(json!({"key": key, "value": val}))
 }
 
@@ -65,21 +65,21 @@ fn edit_property(s: &mut Session, v: &Value) -> CmdResult {
         return Err(CmdError::Params(format!("property value exceeds max length of {MAX_PROP_VAL_LEN} bytes")));
     }
 
-    if !s.doc.frontmatter.contains_key(key) {
+    if !s.tab.doc.frontmatter.contains_key(key) {
         return Err(CmdError::Failed(format!("property `{key}` does not exist")));
     }
 
-    s.doc.frontmatter.insert(key.to_string(), val.to_string());
-    s.dirty = true;
+    s.tab.doc.frontmatter.insert(key.to_string(), val.to_string());
+    s.tab.dirty = true;
     Ok(json!({"key": key, "value": val}))
 }
 
 fn remove_property(s: &mut Session, v: &Value) -> CmdResult {
     let key = p::req_str(v, "key")?.trim();
-    let removed = s.doc.frontmatter.remove(key);
+    let removed = s.tab.doc.frontmatter.remove(key);
     match removed {
         Some(val) => {
-            s.dirty = true;
+            s.tab.dirty = true;
             Ok(json!({"removed": key, "value": val}))
         }
         None => Err(CmdError::Failed(format!("property `{key}` does not exist"))),
@@ -96,7 +96,7 @@ fn add_tag(s: &mut Session, v: &Value) -> CmdResult {
         return Err(CmdError::Params("invalid tag name".into()));
     }
 
-    let existing = s.doc.frontmatter.get("tags").cloned().unwrap_or_default();
+    let existing = s.tab.doc.frontmatter.get("tags").cloned().unwrap_or_default();
     let mut tags: Vec<String> =
         existing.split(',').map(str::trim).filter(|t| !t.is_empty()).map(ToString::to_string).collect();
 
@@ -104,7 +104,7 @@ fn add_tag(s: &mut Session, v: &Value) -> CmdResult {
         tags.push(tag.to_string());
     }
     let joined = tags.join(", ");
-    s.doc.frontmatter.insert("tags".to_string(), joined.clone());
-    s.dirty = true;
+    s.tab.doc.frontmatter.insert("tags".to_string(), joined.clone());
+    s.tab.dirty = true;
     Ok(json!({"tag": tag, "tags": joined}))
 }

@@ -116,7 +116,7 @@ impl App {
     /// The graph button: the open note's local graph, else the whole vault's (`graph.open`);
     /// Mod+click opens the whole vault's in a new tab. Over a graph, it closes it.
     fn graph_button(&mut self, ui: &mut egui::Ui) {
-        let showing = self.session.graph_view.is_some();
+        let showing = self.session.tab.graph_view.is_some();
         let id = if showing { "graph.close" } else { "graph.open" };
         let Some((resp, on)) = self.button(ui, "toolbar", id, Some("graph"), None) else { return };
         let resp = resp.on_hover_text("Mod+click: the whole vault in a new tab");

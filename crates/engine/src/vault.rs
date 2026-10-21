@@ -55,7 +55,7 @@ pub fn reindex(s: &mut Session) -> Value {
 /// The note at `p` was saved with the session's document: index its text.
 pub fn saved(s: &mut Session, p: &Path) {
     let Some(note) = note_path(s, p) else { return };
-    let text = pyrite_formats::write(Format::Markdown, &s.doc).map(|b| String::from_utf8_lossy(&b).into_owned());
+    let text = pyrite_formats::write(Format::Markdown, &s.tab.doc).map(|b| String::from_utf8_lossy(&b).into_owned());
     if let Ok(text) = text {
         s.graph.index_note(&note, &text);
         crate::disk::indexed(s, &note, p);

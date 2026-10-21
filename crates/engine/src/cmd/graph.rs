@@ -88,12 +88,12 @@ pub fn specs() -> Vec<CommandSpec> {
 
 /// The active note's vault path, if it is a note of the open vault.
 pub fn active_note(s: &Session) -> Option<String> {
-    let path = s.path.as_ref()?;
+    let path = s.tab.path.as_ref()?;
     crate::vault::note_path(s, path).map(|n| n.as_str().to_string())
 }
 
 fn shown(s: &Session) -> Option<&'static str> {
-    if s.graph_view.is_some() { None } else { Some("the graph view isn't open") }
+    if s.tab.graph_view.is_some() { None } else { Some("the graph view isn't open") }
 }
 
 /// `q` with the filters `v` sets.
@@ -121,7 +121,7 @@ fn filters(mut q: GraphQuery, v: &Value) -> Result<GraphQuery, CmdError> {
 impl Session {
     /// What the graph view shows now: its filters, centred on the active note if local.
     pub fn graph_query(&self) -> Option<GraphQuery> {
-        let view = self.graph_view.as_ref()?;
+        let view = self.tab.graph_view.as_ref()?;
         let mut q = view.query.clone();
         q.center = if view.local { Some(active_note(self).unwrap_or_default()) } else { None };
         Some(q)
@@ -129,15 +129,15 @@ impl Session {
 }
 
 fn opened(s: &mut Session, view: GraphView) -> CmdResult {
-    s.graph_view = Some(view);
+    s.tab.graph_view = Some(view);
     let q = s.graph_query().unwrap_or_default();
     let d = graph_view::build(&s.graph, &q);
-    Ok(json!({"view": s.graph_view, "nodes": d.nodes.len(), "links": d.links.len(), "tab": s.active_tab()}))
+    Ok(json!({"view": s.tab.graph_view, "nodes": d.nodes.len(), "links": d.links.len(), "tab": s.active_tab()}))
 }
 
 /// The filters a graph opens with: the active tab's, else the last ones used.
 fn base_query(s: &Session) -> GraphQuery {
-    s.graph_view.as_ref().map(|g| g.query.clone()).unwrap_or_else(|| s.graph_filters.clone())
+    s.tab.graph_view.as_ref().map(|g| g.query.clone()).unwrap_or_else(|| s.graph_filters.clone())
 }
 
 fn open_global(s: &mut Session, v: &Value) -> CmdResult {
@@ -154,7 +154,7 @@ fn open_global(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 fn open_local(s: &mut Session, v: &Value) -> CmdResult {
-    let was_local = s.graph_view.as_ref().is_some_and(|g| g.local);
+    let was_local = s.tab.graph_view.as_ref().is_some_and(|g| g.local);
     let mut base = base_query(s);
     if !was_local {
         base.depth = s.options.local_graph_depth.clamp(1, MAX_DEPTH);
@@ -176,7 +176,7 @@ fn open(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 fn zoom(s: &mut Session, step: i8) -> CmdResult {
-    let view = s.graph_view.as_mut().ok_or_else(|| CmdError::Disabled("the graph view isn't open".into()))?;
+    let view = s.tab.graph_view.as_mut().ok_or_else(|| CmdError::Disabled("the graph view isn't open".into()))?;
     view.zoom = ZoomAsk { serial: view.zoom.serial.wrapping_add(1), step };
     Ok(json!({"zoom": view.zoom}))
 }
@@ -203,7 +203,7 @@ fn set_local_depth(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 fn close(s: &mut Session, _: &Value) -> CmdResult {
-    s.graph_view = None;
+    s.tab.graph_view = None;
     Ok(json!({"view": null}))
 }
 
@@ -279,7 +279,7 @@ fn day(secs: i64) -> String {
 fn timelapse(s: &mut Session, v: &Value) -> CmdResult {
     let (_, d, _) = asked(s, v, false)?;
     let t = graph_view::timeline(&d, &births(s, &d));
-    if let Some(view) = s.graph_view.as_mut() {
+    if let Some(view) = s.tab.graph_view.as_mut() {
         view.timelapse = view.timelapse.wrapping_add(1);
     }
     let steps: Vec<Value> = t
@@ -300,7 +300,7 @@ fn timelapse(s: &mut Session, v: &Value) -> CmdResult {
         .collect();
     let first = t.born.iter().flatten().min().copied().map(day);
     let last = t.born.iter().flatten().max().copied().map(day);
-    Ok(json!({"steps": steps, "from": first, "to": last, "playing": s.graph_view.is_some()}))
+    Ok(json!({"steps": steps, "from": first, "to": last, "playing": s.tab.graph_view.is_some()}))
 }
 
 fn export_svg(s: &mut Session, v: &Value) -> CmdResult {

@@ -66,24 +66,24 @@ pub fn specs() -> Vec<CommandSpec> {
 
 fn place(s: &mut Session, v: &Value, to: pyrite_model::Pos) -> CmdResult {
     let extend = p::bool(v, "extend").unwrap_or(false);
-    s.sel = if extend { Selection { anchor: s.sel.anchor, focus: to } } else { Selection::caret(to) };
-    Ok(json!({"selection": s.sel}))
+    s.tab.sel = if extend { Selection { anchor: s.tab.sel.anchor, focus: to } } else { Selection::caret(to) };
+    Ok(json!({"selection": s.tab.sel}))
 }
 
 fn left(s: &mut Session, v: &Value) -> CmdResult {
-    let to = if !s.sel.is_collapsed() && !p::bool(v, "extend").unwrap_or(false) {
-        s.sel.ordered().0
+    let to = if !s.tab.sel.is_collapsed() && !p::bool(v, "extend").unwrap_or(false) {
+        s.tab.sel.ordered().0
     } else {
-        s.doc.prev(s.sel.focus).unwrap_or(s.sel.focus)
+        s.tab.doc.prev(s.tab.sel.focus).unwrap_or(s.tab.sel.focus)
     };
     place(s, v, to)
 }
 
 fn right(s: &mut Session, v: &Value) -> CmdResult {
-    let to = if !s.sel.is_collapsed() && !p::bool(v, "extend").unwrap_or(false) {
-        s.sel.ordered().1
+    let to = if !s.tab.sel.is_collapsed() && !p::bool(v, "extend").unwrap_or(false) {
+        s.tab.sel.ordered().1
     } else {
-        s.doc.next(s.sel.focus).unwrap_or(s.sel.focus)
+        s.tab.doc.next(s.tab.sel.focus).unwrap_or(s.tab.sel.focus)
     };
     place(s, v, to)
 }
@@ -91,14 +91,15 @@ fn right(s: &mut Session, v: &Value) -> CmdResult {
 /// The same character column one paragraph up or down (clamped to its length). The desktop
 /// editor moves by *visual* rows instead, from its layout, through `select.set`.
 fn vertical(s: &mut Session, v: &Value, down: bool) -> CmdResult {
-    let f = s.sel.focus;
-    let target = if down { f.block.checked_add(1).filter(|b| *b < s.doc.blocks.len()) } else { f.block.checked_sub(1) };
+    let f = s.tab.sel.focus;
+    let target =
+        if down { f.block.checked_add(1).filter(|b| *b < s.tab.doc.blocks.len()) } else { f.block.checked_sub(1) };
     let to = match target {
-        None if down => s.doc.end(),
-        None => s.doc.start(),
+        None if down => s.tab.doc.end(),
+        None => s.tab.doc.start(),
         Some(b) => {
-            let column = s.doc.block(f.block).and_then(|x| x.text.get(..f.off)).map_or(0, |t| t.chars().count());
-            let text = s.doc.block(b).map_or("", |x| x.text.as_str());
+            let column = s.tab.doc.block(f.block).and_then(|x| x.text.get(..f.off)).map_or(0, |t| t.chars().count());
+            let text = s.tab.doc.block(b).map_or("", |x| x.text.as_str());
             let off = text.char_indices().nth(column).map_or(text.len(), |(i, _)| i);
             pyrite_model::Pos::new(b, off)
         }
@@ -178,12 +179,12 @@ pub fn word_start(doc: &Document, from: Pos) -> Pos {
 }
 
 fn word_left(s: &mut Session, v: &Value) -> CmdResult {
-    let to = word_start(&s.doc, s.sel.focus);
+    let to = word_start(&s.tab.doc, s.tab.sel.focus);
     place(s, v, to)
 }
 
 fn word_right(s: &mut Session, v: &Value) -> CmdResult {
-    let to = word_end(&s.doc, s.sel.focus);
+    let to = word_end(&s.tab.doc, s.tab.sel.focus);
     place(s, v, to)
 }
 
@@ -194,54 +195,56 @@ fn blank(doc: &Document, b: usize) -> bool {
 /// The start of the paragraph, or of the previous one when already there (blank lines are
 /// skipped); the document start at the top.
 fn paragraph_up(s: &mut Session, v: &Value) -> CmdResult {
-    let f = s.sel.focus;
+    let f = s.tab.sel.focus;
     let to = if f.off > 0 {
         Pos::new(f.block, 0)
     } else {
-        (0..f.block).rev().find(|b| !blank(&s.doc, *b)).map_or_else(|| s.doc.start(), |b| Pos::new(b, 0))
+        (0..f.block).rev().find(|b| !blank(&s.tab.doc, *b)).map_or_else(|| s.tab.doc.start(), |b| Pos::new(b, 0))
     };
     place(s, v, to)
 }
 
 /// The start of the next paragraph (blank lines are skipped); the document end at the bottom.
 fn paragraph_down(s: &mut Session, v: &Value) -> CmdResult {
-    let f = s.sel.focus;
+    let f = s.tab.sel.focus;
     let next = f.block.saturating_add(1);
-    let to = (next..s.doc.blocks.len()).find(|b| !blank(&s.doc, *b)).map_or_else(|| s.doc.end(), |b| Pos::new(b, 0));
+    let to = (next..s.tab.doc.blocks.len())
+        .find(|b| !blank(&s.tab.doc, *b))
+        .map_or_else(|| s.tab.doc.end(), |b| Pos::new(b, 0));
     place(s, v, to)
 }
 
 fn home(s: &mut Session, v: &Value) -> CmdResult {
-    let to = pyrite_model::Pos::new(s.sel.focus.block, 0);
+    let to = pyrite_model::Pos::new(s.tab.sel.focus.block, 0);
     place(s, v, to)
 }
 
 fn end(s: &mut Session, v: &Value) -> CmdResult {
-    let b = s.sel.focus.block;
-    let to = pyrite_model::Pos::new(b, s.doc.block(b).map_or(0, |x| x.text.len()));
+    let b = s.tab.sel.focus.block;
+    let to = pyrite_model::Pos::new(b, s.tab.doc.block(b).map_or(0, |x| x.text.len()));
     place(s, v, to)
 }
 
 fn doc_start(s: &mut Session, v: &Value) -> CmdResult {
-    let to = s.doc.start();
+    let to = s.tab.doc.start();
     place(s, v, to)
 }
 
 fn doc_end(s: &mut Session, v: &Value) -> CmdResult {
-    let to = s.doc.end();
+    let to = s.tab.doc.end();
     place(s, v, to)
 }
 
 fn all(s: &mut Session, _: &Value) -> CmdResult {
-    s.sel = Selection { anchor: s.doc.start(), focus: s.doc.end() };
-    Ok(json!({"selection": s.sel}))
+    s.tab.sel = Selection { anchor: s.tab.doc.start(), focus: s.tab.doc.end() };
+    Ok(json!({"selection": s.tab.sel}))
 }
 
 fn set(s: &mut Session, v: &Value) -> CmdResult {
     let anchor = parse_pos(s, v.get("anchor"))?.ok_or_else(|| CmdError::Params("`anchor` is required".into()))?;
     let focus = parse_pos(s, v.get("focus"))?.unwrap_or(anchor);
-    s.sel = Selection { anchor, focus };
-    Ok(json!({"selection": s.sel}))
+    s.tab.sel = Selection { anchor, focus };
+    Ok(json!({"selection": s.tab.sel}))
 }
 
 fn select_text(s: &mut Session, v: &Value) -> CmdResult {
@@ -251,14 +254,14 @@ fn select_text(s: &mut Session, v: &Value) -> CmdResult {
     }
     let wanted = p::usize(v, "occurrence").unwrap_or(1).max(1);
     let mut seen = 0usize;
-    for (i, b) in s.doc.blocks.iter().enumerate() {
+    for (i, b) in s.tab.doc.blocks.iter().enumerate() {
         for (off, _) in b.text.match_indices(needle) {
             seen += 1;
             if seen == wanted {
                 let a = pyrite_model::Pos::new(i, off);
                 let f = pyrite_model::Pos::new(i, off + needle.len());
-                s.sel = Selection { anchor: a, focus: f };
-                return Ok(json!({"selection": s.sel}));
+                s.tab.sel = Selection { anchor: a, focus: f };
+                return Ok(json!({"selection": s.tab.sel}));
             }
         }
     }

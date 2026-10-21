@@ -220,18 +220,18 @@ impl App {
     /// The commands that answer with a list to choose from open the window's view of it: the
     /// command palette, the Quick Switcher, the settings, the vault picker.
     pub fn run(&mut self, id: &str, params: Value) {
-        let before = self.session.dirty;
+        let before = self.session.tab.dirty;
         let mutates = self.session.registry().get(id).is_some_and(|s| s.mutates);
         let result = self.session.run(id, &params);
         let ok = result.is_ok();
         // Each edit pushes the autosave back (it saves 2 s after the last one).
-        if self.session.dirty && (!before || mutates) {
+        if self.session.tab.dirty && (!before || mutates) {
             self.last_edit = Some(self.now);
         }
         // Opening a note from anywhere shows it: the global graph steps aside (a local graph
         // stays and moves to the note).
         let loads = self.session.registry().get(id).is_some_and(|s| s.loads);
-        if ok && loads && self.session.graph_view.as_ref().is_some_and(|v| !v.local) {
+        if ok && loads && self.session.tab.graph_view.as_ref().is_some_and(|v| !v.local) {
             let _ = self.session.run("graph.close", &json!({}));
         }
         if ok {
@@ -273,7 +273,7 @@ impl App {
 
     /// Save the open note if it has unsaved changes and a file (autosave, and on exit).
     pub fn save_now(&mut self) {
-        if self.session.dirty && self.session.path.is_some() {
+        if self.session.tab.dirty && self.session.tab.path.is_some() {
             self.run("file.save", json!({}));
         }
         self.last_edit = None;
@@ -295,7 +295,7 @@ impl App {
     /// vault (`vault.refresh`).
     fn check_outside_changes(&mut self, ctx: &egui::Context) {
         let focused = ctx.input(|i| i.focused);
-        if focused && !self.focused && (self.session.vault_root.is_some() || self.session.path.is_some()) {
+        if focused && !self.focused && (self.session.vault_root.is_some() || self.session.tab.path.is_some()) {
             let _ = self.session.run("vault.refresh", &json!({}));
         }
         self.focused = focused;
@@ -336,7 +336,7 @@ impl App {
     fn autosave(&mut self, ctx: &egui::Context) {
         let Some(t) = self.last_edit else { return };
         // A conflict waits for the user's choice.
-        if !self.session.dirty || self.session.path.is_none() || self.session.disk.conflict.is_some() {
+        if !self.session.tab.dirty || self.session.tab.path.is_none() || self.session.disk.conflict.is_some() {
             return;
         }
         let waited = self.now - t;
@@ -386,6 +386,7 @@ impl App {
     fn find(&mut self, path: &str, block: usize) {
         let active = self
             .session
+            .tab
             .path
             .as_ref()
             .and_then(|p| pyrite_engine::vault::note_path(&self.session, p))
@@ -394,7 +395,7 @@ impl App {
             self.run("file.open", json!({"path": path}));
         }
         let q = pyrite_engine::query::Query::parse(&self.session.search_query, false);
-        let line = self.session.doc.block(block).map(|b| b.text.clone()).unwrap_or_default();
+        let line = self.session.tab.doc.block(block).map(|b| b.text.clone()).unwrap_or_default();
         let (a, b) = q.hits(&line).first().copied().unwrap_or((0, 0));
         self.run("select.set", json!({"anchor": {"block": block, "off": a}, "focus": {"block": block, "off": b}}));
     }
@@ -452,7 +453,7 @@ impl App {
             });
         if let Some(id) = restore {
             let path = h.path.clone();
-            let here = self.session.path.as_ref().is_some_and(|p| p.to_string_lossy() == path);
+            let here = self.session.tab.path.as_ref().is_some_and(|p| p.to_string_lossy() == path);
             if !here {
                 self.run("file.open", json!({"path": path}));
             }
@@ -733,7 +734,7 @@ impl App {
             i.raw.dropped_files.iter().map(|f| f.path().to_path_buf()).filter(|p| !p.as_os_str().is_empty()).collect()
         });
         for path in dropped {
-            if self.session.vault_root.is_some() && !self.shows_empty_tab() && self.session.graph_view.is_none() {
+            if self.session.vault_root.is_some() && !self.shows_empty_tab() && self.session.tab.graph_view.is_none() {
                 self.run("file.addAttachment", json!({"source": path}));
                 self.editor.reveal = true;
             }
@@ -781,7 +782,7 @@ impl App {
             let r =
                 egui::Panel::bottom("status").show_separator_line(false).frame(look::frame(&status)).show(ui, |ui| {
                     ui.horizontal(|ui| {
-                        let words = self.session.doc.word_count();
+                        let words = self.session.tab.doc.word_count();
                         let mode = match self.session.appearance.mode {
                             Mode::Source => "Source",
                             Mode::LivePreview => "Live Preview",
@@ -959,10 +960,10 @@ impl App {
         ui: &mut egui::Ui,
         ctx: &egui::Context,
     ) -> (Option<graph::GraphAsk>, Option<&'static str>) {
-        if self.session.graph_view.is_some() {
+        if self.session.tab.graph_view.is_some() {
             return (self.graph.show(ui, &mut self.look, &self.session), None);
         }
-        if self.session.canvas.is_some() {
+        if self.session.tab.canvas.is_some() {
             if let Some(ask) = self.board.show(ui, &mut self.look, &self.session) {
                 self.canvas_ask(ctx, ask);
             }
@@ -1132,8 +1133,8 @@ impl App {
         // empty tab has no note to type in.
         if self.session.appearance.mode == Mode::Reading
             || self.shows_empty_tab()
-            || self.session.graph_view.is_some()
-            || self.session.canvas.is_some()
+            || self.session.tab.graph_view.is_some()
+            || self.session.tab.canvas.is_some()
         {
             return;
         }
@@ -1146,7 +1147,7 @@ impl App {
         let (key, modifiers) = mac_keys(key, modifiers);
         // On a canvas: Delete removes what is selected, Mod+Z and Mod+Y undo and redo its
         // changes; other keys without Mod do nothing (there is no note to type in).
-        if self.session.canvas.is_some() && self.session.graph_view.is_none() {
+        if self.session.tab.canvas.is_some() && self.session.tab.graph_view.is_none() {
             let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
             match name.as_str() {
                 "Delete" | "Backspace" => {
@@ -1172,7 +1173,7 @@ impl App {
         }
         // Over the graph, Escape closes it (or stops its time-lapse), Space plays or pauses the
         // time-lapse, + - 0 zoom, and the note's editing keys do nothing.
-        if self.session.graph_view.is_some() && !modifiers.command && !modifiers.alt {
+        if self.session.tab.graph_view.is_some() && !modifiers.command && !modifiers.alt {
             if key == Key::Space && self.graph.toggle_film() {
                 return;
             }
@@ -1196,9 +1197,9 @@ impl App {
         if vertical && !modifiers.command && !modifiers.alt {
             let down = matches!(key, Key::ArrowDown | Key::PageDown);
             let page = matches!(key, Key::PageUp | Key::PageDown);
-            let to = self.editor.vertical(&self.session.doc, self.session.sel.focus, down, page);
+            let to = self.editor.vertical(&self.session.tab.doc, self.session.tab.sel.focus, down, page);
             if let Some(to) = to {
-                let anchor = if modifiers.shift { self.session.sel.anchor } else { to };
+                let anchor = if modifiers.shift { self.session.tab.sel.anchor } else { to };
                 self.run("select.set", json!({"anchor": anchor, "focus": to}));
             } else {
                 // No layout yet: the engine's paragraph-wise move.
@@ -1716,7 +1717,7 @@ mod tests {
         h.get_all_by_label("Bold").last().expect("the menu row").click();
         h.run();
         // Inline formatting is Markdown text: the markers are in the block's text.
-        assert!(h.state().session.doc.block(1).is_some_and(|b| b.text.contains("**command**")));
+        assert!(h.state().session.tab.doc.block(1).is_some_and(|b| b.text.contains("**command**")));
         assert!(h.state().session.can_undo());
     }
 
@@ -1744,8 +1745,8 @@ mod tests {
         h.run();
         let p = h.state().editor.checkbox_center(1).expect("the box is drawn");
         click(&mut h, p);
-        assert_eq!(h.state().session.doc.plain_text(), "intro\n- [x] buy milk");
-        assert_eq!(h.state().session.sel.focus, pyrite_engine::model::Pos::new(0, 0));
+        assert_eq!(h.state().session.tab.doc.plain_text(), "intro\n- [x] buy milk");
+        assert_eq!(h.state().session.tab.sel.focus, pyrite_engine::model::Pos::new(0, 0));
     }
 
     /// A click on a rendered link follows it (here a web link: the window is asked to open it).
@@ -1758,7 +1759,7 @@ mod tests {
         let mut h = harness(s);
         h.run();
         let at = pyrite_engine::model::Pos::new(1, 7);
-        let p = h.state().editor.point_of(&h.state().session.doc, at).expect("the link is shown");
+        let p = h.state().editor.point_of(&h.state().session.tab.doc, at).expect("the link is shown");
         click(&mut h, p + egui::vec2(4.0, 0.0));
         let opened = h
             .output()
@@ -1768,7 +1769,7 @@ mod tests {
             .any(|c| matches!(c, egui::OutputCommand::OpenUrl(u) if u.url == "https://example.org"));
         assert!(opened, "{:?}", h.output().platform_output.commands);
         // Following a link doesn't move the caret.
-        assert_eq!(h.state().session.sel.focus, pyrite_engine::model::Pos::new(0, 0));
+        assert_eq!(h.state().session.tab.sel.focus, pyrite_engine::model::Pos::new(0, 0));
     }
 
     /// Unchanged blocks are not laid out again: a frame with nothing new lays out nothing.
@@ -1809,19 +1810,19 @@ mod tests {
         h.run();
         h.get_by_label("Open Graph").click();
         h.run_steps(3);
-        assert!(h.state().session.graph_view.is_some());
+        assert!(h.state().session.tab.graph_view.is_some());
         assert_eq!(h.state().graph.data().nodes.len(), 2);
         assert_eq!(h.state().graph.data().links, vec![(0, 1)]);
         h.run_steps(400);
         assert!(!h.state().graph.moving(), "the layout settles");
         h.event(egui::Event::Text("x".into()));
         h.run_steps(2);
-        assert!(!h.state().session.dirty, "typing doesn't edit the hidden note");
+        assert!(!h.state().session.tab.dirty, "typing doesn't edit the hidden note");
         let p = h.state().graph.screen_pos("A.md").expect("A is drawn");
         click(&mut h, p);
         h.run_steps(2);
-        assert!(h.state().session.graph_view.is_none(), "the graph steps aside");
-        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
+        assert!(h.state().session.tab.graph_view.is_none(), "the graph steps aside");
+        assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -1837,12 +1838,12 @@ mod tests {
         h.run();
         h.get_by_label("Open Graph").click();
         h.run_steps(3);
-        assert!(h.state().session.graph_view.as_ref().is_some_and(|g| g.local));
+        assert!(h.state().session.tab.graph_view.as_ref().is_some_and(|g| g.local));
         // Mod+click: the whole vault, in a new tab.
         h.get_by_label("Close Graph View").click_modifiers(Modifiers::COMMAND);
         h.run_steps(3);
         assert_eq!(h.state().session.tab_count(), 2);
-        assert!(h.state().session.graph_view.as_ref().is_some_and(|g| !g.local));
+        assert!(h.state().session.tab.graph_view.as_ref().is_some_and(|g| !g.local));
         h.run_steps(400);
         // `+` zooms in, eased.
         let before = h.state().graph.zoom();
@@ -1905,7 +1906,7 @@ mod tests {
         h.key_press(Key::Space);
         h.run_steps(1200);
         assert!(h.state().graph.film.is_none(), "the film ends by itself");
-        assert!(h.state().session.graph_view.is_some(), "the graph stays");
+        assert!(h.state().session.tab.graph_view.is_some(), "the graph stays");
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -1973,7 +1974,7 @@ mod tests {
         assert_eq!(h.state().search.results().len(), 1);
         h.get_by_label("ship the #release soon").click();
         h.run();
-        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("Plan.md")));
+        assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("Plan.md")));
         assert_eq!(h.state().session.selected_text(), "ship");
         // Tags: a click searches for the tag.
         h.get_by_label("Show Tags").click();
@@ -1987,7 +1988,7 @@ mod tests {
         h.run();
         h.get_by_label("Risks").click();
         h.run();
-        assert_eq!(h.state().session.sel.focus, pyrite_engine::model::Pos::new(2, 0));
+        assert_eq!(h.state().session.tab.sel.focus, pyrite_engine::model::Pos::new(2, 0));
         // Properties: edit a value.
         h.get_by_label("Show File Properties").click();
         h.run();
@@ -2005,7 +2006,7 @@ mod tests {
         h.run();
         h.key_press(Key::Enter);
         h.run();
-        assert_eq!(h.state().session.doc.frontmatter.get("status").map(String::as_str), Some("done"));
+        assert_eq!(h.state().session.tab.doc.frontmatter.get("status").map(String::as_str), Some("done"));
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -2062,7 +2063,7 @@ mod tests {
         let x = 300.0;
         click(&mut h, egui::pos2(x, 200.0));
         h.run();
-        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("A.md")), "A's pane is active");
+        assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")), "A's pane is active");
         assert_eq!(h.state().session.workspace.split.map(|s| s.focus), Some(0));
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -2092,7 +2093,7 @@ mod tests {
         };
         let line = h.state().editor.lines.iter().find(|l| l.block == 1).map(|l| l.screen_rect()).expect("alpha");
         secondary(&mut h, egui::pos2(line.left() + 12.0, line.center().y));
-        assert!(!h.state().session.sel.is_collapsed(), "the selection stays");
+        assert!(!h.state().session.tab.sel.is_collapsed(), "the selection stays");
         for label in ["Add link", "Add external link", "Format", "Paragraph", "Insert", "Cut", "Copy", "Paste"] {
             h.get_by_label(label);
         }
@@ -2100,11 +2101,11 @@ mod tests {
         h.run();
         h.get_all_by_label("Bold").last().expect("the menu row").click();
         h.run();
-        assert_eq!(h.state().session.doc.plain_text(), "# A\n**alpha**");
+        assert_eq!(h.state().session.tab.doc.plain_text(), "# A\n**alpha**");
         // Outside the selection: the caret moves there, nothing is selected.
         let heading = h.state().editor.lines.iter().find(|l| l.block == 0).map(|l| l.screen_rect()).expect("A");
         secondary(&mut h, egui::pos2(heading.right() - 4.0, heading.center().y));
-        assert!(h.state().session.sel.is_collapsed());
+        assert!(h.state().session.tab.sel.is_collapsed());
         assert!(h.query_by_label("Add link").is_none());
         h.get_by_label("Format");
         let _ = std::fs::remove_dir_all(&dir);
@@ -2135,8 +2136,8 @@ mod tests {
         let s = &h.state().session;
         assert_eq!(s.tabs().len(), 2);
         assert_eq!(s.active_tab(), 0, "{:?}", s.tabs());
-        assert_eq!(s.doc.plain_text(), "# A\nalpha");
-        assert_eq!(s.sel, pyrite_engine::Selection::caret(s.doc.end()));
+        assert_eq!(s.tab.doc.plain_text(), "# A\nalpha");
+        assert_eq!(s.tab.sel, pyrite_engine::Selection::caret(s.tab.doc.end()));
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -2162,7 +2163,7 @@ mod tests {
         h.run();
         h.get_by_label("Restore this version").click();
         h.run();
-        assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha");
+        assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha");
         assert!(h.state().history.is_none());
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -2208,7 +2209,7 @@ mod tests {
         h.run();
         h.run();
         let card = |h: &Harness<'static, App>, id: &str| {
-            h.state().session.canvas.as_ref().unwrap().canvas.card(id).cloned().unwrap()
+            h.state().session.tab.canvas.as_ref().unwrap().canvas.card(id).cloned().unwrap()
         };
         // Move A down by dragging its middle.
         let ra = h.state().board.screen_rect(&h.state().session, &a).unwrap();
@@ -2220,7 +2221,7 @@ mod tests {
         h.hover_at(ra.center());
         h.run();
         drag(&mut h, ra.right_center(), rb.center());
-        let edges = h.state().session.canvas.as_ref().unwrap().canvas.edges.clone();
+        let edges = h.state().session.tab.canvas.as_ref().unwrap().canvas.edges.clone();
         assert_eq!(edges.len(), 1, "an arrow");
         assert_eq!((edges[0].from_node.as_str(), edges[0].to_node.as_str()), (a.as_str(), b.as_str()));
         // Delete B (its arrow goes), then undo.
@@ -2229,22 +2230,22 @@ mod tests {
         h.run();
         h.key_press(Key::Delete);
         h.run();
-        assert!(h.state().session.canvas.as_ref().unwrap().canvas.card(&b).is_none());
+        assert!(h.state().session.tab.canvas.as_ref().unwrap().canvas.card(&b).is_none());
         h.key_press_modifiers(Modifiers::COMMAND, Key::Z);
         h.run();
-        assert!(h.state().session.canvas.as_ref().unwrap().canvas.card(&b).is_some());
+        assert!(h.state().session.tab.canvas.as_ref().unwrap().canvas.card(&b).is_some());
         // The board's Add card button makes a card and writes in it.
         h.get_by_label("Add card (double-click the board)").click();
         h.run();
         h.run();
-        assert_eq!(h.state().session.canvas.as_ref().unwrap().canvas.nodes.len(), 3);
+        assert_eq!(h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.len(), 3);
         assert!(h.state().board.is_editing());
         h.event(egui::Event::Text("Hello".into()));
         h.run();
         click(&mut h, egui::pos2(260.0, 120.0));
         h.run();
         let texts: Vec<String> =
-            h.state().session.canvas.as_ref().unwrap().canvas.nodes.iter().filter_map(|n| n.text.clone()).collect();
+            h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.iter().filter_map(|n| n.text.clone()).collect();
         assert!(texts.contains(&"Hello".to_string()), "{texts:?}");
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
         let _ = std::fs::remove_dir_all(&dir);
@@ -2258,8 +2259,8 @@ mod tests {
         h.run();
         h.get_by_label("A").click();
         h.run();
-        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
-        assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha");
+        assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
+        assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha");
         // The backlinks panel names B (in the explorer too: two "B" rows).
         assert_eq!(h.get_all_by_label("B").count(), 2);
         let _ = std::fs::remove_dir_all(&dir);
@@ -2301,7 +2302,7 @@ mod tests {
         assert!(h.state().session.tab_is_empty());
         h.key_press_modifiers(Modifiers::COMMAND, Key::Num1);
         h.run();
-        assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha");
+        assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha");
         h.key_press_modifiers(Modifiers::CTRL, Key::Tab);
         h.run();
         assert_eq!(h.state().session.active_tab(), 1);
@@ -2332,7 +2333,7 @@ mod tests {
         }
         h.get_by_label("Italic").click();
         h.run();
-        assert!(h.state().session.doc.block(1).is_some_and(|b| b.text.contains("*command*")));
+        assert!(h.state().session.tab.doc.block(1).is_some_and(|b| b.text.contains("*command*")));
         // Mod+, opens the settings (a command); the Editor section's checkbox hides the bar.
         h.key_press_modifiers(Modifiers::COMMAND, Key::Comma);
         h.run();
@@ -2370,7 +2371,7 @@ mod tests {
         h.run();
         h.key_press(Key::Enter);
         h.run();
-        assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha [[Bravo]]");
+        assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha [[Bravo]]");
         assert!(!h.state().suggest.is_open());
 
         h.event(egui::Event::Text(" [[".into()));
@@ -2380,7 +2381,7 @@ mod tests {
         assert!(!h.state().suggest.is_open());
         h.key_press(Key::Enter);
         h.run();
-        assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha [[Bravo]] [[\n");
+        assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha [[Bravo]] [[\n");
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -2406,7 +2407,7 @@ mod tests {
         h.key_press(Key::Enter);
         h.run();
         assert!(h.state().palette.is_none());
-        assert_eq!(h.state().session.doc.plain_text(), "# A\nalphameeting");
+        assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalphameeting");
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -2444,7 +2445,7 @@ mod tests {
         h.run();
         h.key_press(Key::Enter);
         h.run();
-        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("sub/B.md")));
+        assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("sub/B.md")));
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -2459,13 +2460,13 @@ mod tests {
         h.run();
         h.event(egui::Event::Text("!".into()));
         h.step();
-        assert!(h.state().session.dirty);
+        assert!(h.state().session.tab.dirty);
         h.input_mut().time = Some(11.0);
         h.step();
-        assert!(h.state().session.dirty, "saved too early");
+        assert!(h.state().session.tab.dirty, "saved too early");
         h.input_mut().time = Some(12.5);
         h.step();
-        assert!(!h.state().session.dirty);
+        assert!(!h.state().session.tab.dirty);
         assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "# A\nalpha!\n");
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -2494,7 +2495,7 @@ mod tests {
         h.get_by_label("Keep both").click();
         h.run();
         assert!(h.state().session.disk.conflict.is_none());
-        assert_eq!(h.state().session.doc.plain_text(), "theirs");
+        assert_eq!(h.state().session.tab.doc.plain_text(), "theirs");
         let copies: Vec<String> = std::fs::read_dir(&dir)
             .unwrap()
             .filter_map(|e| e.ok()?.file_name().to_str().map(String::from))
@@ -2515,7 +2516,7 @@ mod tests {
         h.get_by_label("New note").click();
         h.run();
         assert!(dir.join("Untitled.md").exists());
-        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("Untitled.md")));
+        assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("Untitled.md")));
         h.state_mut().panel_ask(Ask::Delete("A.md".into()));
         h.run();
         assert!(dir.join("A.md").exists(), "deleted before confirming");
@@ -2588,11 +2589,11 @@ mod tests {
         h.run();
         h.key_press(Key::ArrowDown);
         h.run();
-        assert_eq!(h.state().session.sel.focus.block, 2);
+        assert_eq!(h.state().session.tab.sel.focus.block, 2);
         h.key_press(Key::ArrowUp);
         h.run();
-        assert_eq!(h.state().session.sel.focus.block, 1);
-        assert_eq!(h.state().session.sel.focus.off, 3);
+        assert_eq!(h.state().session.tab.sel.focus.block, 1);
+        assert_eq!(h.state().session.tab.sel.focus.off, 3);
     }
 
     /// BUGS.md: Ctrl+arrows move by word and paragraph, Ctrl+Shift extends, Ctrl+Backspace
@@ -2603,7 +2604,7 @@ mod tests {
         s.run("caret.docStart", &json!({})).unwrap();
         let mut h = harness(s);
         h.run();
-        let focus = |h: &egui_kittest::Harness<'_, App>| h.state().session.sel.focus;
+        let focus = |h: &egui_kittest::Harness<'_, App>| h.state().session.tab.sel.focus;
         h.key_press_modifiers(Modifiers::COMMAND, Key::ArrowRight);
         h.run();
         assert_eq!((focus(&h).block, focus(&h).off), (0, 3));
@@ -2619,17 +2620,17 @@ mod tests {
         h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::ArrowUp);
         h.run();
         assert_eq!((focus(&h).block, focus(&h).off), (0, 0));
-        assert_eq!(h.state().session.sel.anchor.block, 2);
+        assert_eq!(h.state().session.tab.sel.anchor.block, 2);
         h.key_press(Key::ArrowLeft);
         h.run();
         h.key_press_modifiers(Modifiers::COMMAND, Key::Delete);
         h.run();
-        assert_eq!(h.state().session.doc.plain_text(), " two three\n\nnext para");
+        assert_eq!(h.state().session.tab.doc.plain_text(), " two three\n\nnext para");
         h.key_press_modifiers(Modifiers::COMMAND, Key::End);
         h.run();
         h.key_press_modifiers(Modifiers::COMMAND, Key::Backspace);
         h.run();
-        assert_eq!(h.state().session.doc.plain_text(), " two three\n\nnext ");
+        assert_eq!(h.state().session.tab.doc.plain_text(), " two three\n\nnext ");
     }
 
     /// BUGS.md: the palette's arrows move the selection, Enter runs the command.
@@ -2665,7 +2666,7 @@ mod tests {
         h.key_press(Key::Enter);
         h.run();
         assert!(h.state().palette.as_ref().is_some_and(|p| p.params.is_some()));
-        let before = h.state().session.doc.plain_text();
+        let before = h.state().session.tab.doc.plain_text();
         assert!(before.contains("command"));
     }
 }

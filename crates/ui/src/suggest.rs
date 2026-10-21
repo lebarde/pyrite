@@ -96,7 +96,7 @@ impl App {
         if !self.suggest.is_open() || self.palette.is_some() || self.settings.is_some() {
             return;
         }
-        let Some(at) = self.editor.point_of(&self.session.doc, self.session.sel.focus) else { return };
+        let Some(at) = self.editor.point_of(&self.session.tab.doc, self.session.tab.sel.focus) else { return };
         let frame = self.look.style(&[Node::new("palette")]);
         let loc = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
         let line = self.look.style(&[Node::new("palette"), Node::new("item")]);

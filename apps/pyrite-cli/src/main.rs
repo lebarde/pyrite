@@ -218,7 +218,7 @@ fn cmd_run(args: &[OsString]) -> Result<(), Failure> {
                 }
             }
             "--sample" => {
-                s.doc = sample::sample_document();
+                s.tab.doc = sample::sample_document();
                 if !chosen {
                     vault = Vault::None;
                 }
@@ -252,7 +252,7 @@ fn cmd_run(args: &[OsString]) -> Result<(), Failure> {
         s.run("file.saveAs", &json!({"path": out.to_string_lossy()})).map_err(|e| Failure::Run(e.to_string()))?;
     }
     if print_text {
-        println!("{}", s.doc.plain_text());
+        println!("{}", s.tab.doc.plain_text());
     }
     Ok(())
 }

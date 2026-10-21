@@ -116,7 +116,7 @@ pub fn resolve(s: &Session, target: &str) -> Option<Embedded> {
         return Some(kind(root.join(note.as_str())));
     }
     // From the note's folder, then from the root.
-    let here = s.path.as_ref().and_then(|p| p.parent().map(|d| d.join(&path)));
+    let here = s.tab.path.as_ref().and_then(|p| p.parent().map(|d| d.join(&path)));
     for p in here.into_iter().chain(std::iter::once(root.join(&path))) {
         if inside(p.clone()) {
             return Some(kind(p));
@@ -142,8 +142,12 @@ pub fn folder(s: &Session) -> Option<PathBuf> {
     let root = s.vault_root.as_ref()?;
     let f = s.options.attachment_folder.trim();
     if f == "." || f.starts_with("./") {
-        let base =
-            s.path.as_ref().and_then(|p| p.parent().map(std::path::Path::to_path_buf)).unwrap_or_else(|| root.clone());
+        let base = s
+            .tab
+            .path
+            .as_ref()
+            .and_then(|p| p.parent().map(std::path::Path::to_path_buf))
+            .unwrap_or_else(|| root.clone());
         let rest = f.trim_start_matches('.').trim_matches('/');
         return Some(if rest.is_empty() { base } else { base.join(rest) });
     }

@@ -129,7 +129,7 @@ impl SearchPane {
             s.search_query.clone_from(&self.query);
             self.seen.clone_from(&self.query);
         }
-        let key = (self.query.clone(), s.files_version, s.graph.version(), s.doc.blocks.len(), s.dirty);
+        let key = (self.query.clone(), s.files_version, s.graph.version(), s.tab.doc.blocks.len(), s.tab.dirty);
         if self.key.as_ref() != Some(&key) {
             self.key = Some(key);
             self.error = None;
@@ -292,12 +292,12 @@ impl TagsPane {
 /// The outline: the open note's headings, indented by level; the one the caret is under is
 /// highlighted; a click goes there.
 pub fn outline(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
-    let hs = pyrite_engine::cmd::document::headings(&s.doc);
+    let hs = pyrite_engine::cmd::document::headings(&s.tab.doc);
     if hs.is_empty() {
         hint(ui, look, BACKLINKS, "No headings");
         return None;
     }
-    let caret = s.sel.focus.block;
+    let caret = s.tab.sel.focus.block;
     let current = hs.iter().rposition(|(_, _, b)| *b <= caret);
     let top = hs.iter().map(|(l, _, _)| *l).min().unwrap_or(1);
     let mut ask = None;
@@ -326,19 +326,19 @@ pub struct PropertiesPane {
 impl PropertiesPane {
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
         let mut ask = None;
-        if s.tab_is_empty() || s.graph_view.is_some() {
+        if s.tab_is_empty() || s.tab.graph_view.is_some() {
             hint(ui, look, BACKLINKS, "Open a note");
             return None;
         }
         let key_style = look.style(&[BACKLINKS, Node::with("item", &["folder"])]);
-        if s.doc.frontmatter.is_empty() && self.adding.is_none() {
+        if s.tab.doc.frontmatter.is_empty() && self.adding.is_none() {
             hint(ui, look, BACKLINKS, "No properties");
         }
         let width = ui.available_width();
         // Each property on its row: its name (a fixed column), its value, ×.
         let name_w = 76.0;
         let value_w = (width - name_w - 36.0).max(60.0);
-        for (k, v) in &s.doc.frontmatter {
+        for (k, v) in &s.tab.doc.frontmatter {
             ui.horizontal(|ui| {
                 let (r, _) = ui.allocate_exact_size(vec2(name_w, ui.spacing().interact_size.y), Sense::hover());
                 ui.painter().text(

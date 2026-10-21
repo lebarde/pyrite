@@ -126,8 +126,8 @@ pub fn after(s: &mut Session, b: Before, to: &Path) -> Value {
 /// A note whose file was rewritten shows its new text, in whichever tab has it.
 fn reload(s: &mut Session, file: &Path) {
     let Ok((doc, resolved)) = io::open_path(&s.access, file) else { return };
-    if s.path.as_deref() == Some(resolved.as_path()) {
-        s.doc = doc;
+    if s.tab.path.as_deref() == Some(resolved.as_path()) {
+        s.tab.doc = doc;
         s.clamp_selection();
     } else {
         s.reload_parked(&resolved, doc);

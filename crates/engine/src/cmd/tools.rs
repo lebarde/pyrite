@@ -46,7 +46,7 @@ pub fn specs() -> Vec<CommandSpec> {
 }
 
 fn word_count(s: &mut Session, _: &Value) -> CmdResult {
-    Ok(json!({"words": s.doc.word_count(), "characters": s.doc.plain_text().chars().count()}))
+    Ok(json!({"words": s.tab.doc.word_count(), "characters": s.tab.doc.plain_text().chars().count()}))
 }
 
 /// The notes of the template folder, by their path in it without `.md` (`Meeting`,
@@ -118,17 +118,17 @@ fn insert_template(s: &mut Session, v: &Value) -> CmdResult {
             .ok_or_else(|| CmdError::Params("`now` is YYYY-MM-DD, YYYY-MM-DDTHH:MM or YYYY-MM-DDTHH:MM:SS".into()))?,
         None => crate::clock::now(),
     };
-    let title = match s.path.as_deref().and_then(|p| p.file_stem()).and_then(|t| t.to_str()) {
+    let title = match s.tab.path.as_deref().and_then(|p| p.file_stem()).and_then(|t| t.to_str()) {
         Some(t) => t.to_string(),
-        None if !s.doc.title.is_empty() => s.doc.title.clone(),
+        None if !s.tab.doc.title.is_empty() => s.tab.doc.title.clone(),
         None => "Untitled".to_string(),
     };
     let filled = fill_template(&text, &title, &now, &s.options.date_format, &s.options.time_format);
     let template = pyrite_formats::read(pyrite_formats::Format::Markdown, filled.as_bytes())?;
     let mut added = Vec::new();
     for (k, val) in &template.frontmatter {
-        if !s.doc.frontmatter.contains_key(k) {
-            s.doc.frontmatter.insert(k.clone(), val.clone());
+        if !s.tab.doc.frontmatter.contains_key(k) {
+            s.tab.doc.frontmatter.insert(k.clone(), val.clone());
             added.push(k.clone());
         }
     }
@@ -137,7 +137,7 @@ fn insert_template(s: &mut Session, v: &Value) -> CmdResult {
     if !body.is_empty() {
         s.run("text.insert", &json!({"text": body}))?;
     }
-    Ok(json!({"template": name, "properties": added, "caret": s.sel.focus}))
+    Ok(json!({"template": name, "properties": added, "caret": s.tab.sel.focus}))
 }
 
 fn record(s: &mut Session, v: &Value) -> CmdResult {

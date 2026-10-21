@@ -165,7 +165,7 @@ impl CanvasPane {
 
     /// Where a card (by id) was last drawn on screen (tests).
     pub fn screen_rect(&self, s: &Session, id: &str) -> Option<Rect> {
-        let c = s.canvas.as_ref()?.canvas.card(id)?;
+        let c = s.tab.canvas.as_ref()?.canvas.card(id)?;
         Some(self.to_screen_rect(self.rect, card_rect(c)))
     }
 
@@ -252,7 +252,7 @@ impl CanvasPane {
 
     /// Draw the board in `ui`'s remaining space; what the user asked for, if anything.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<CanvasAsk> {
-        let view = s.canvas.as_ref()?;
+        let view = s.tab.canvas.as_ref()?;
         if self.key.as_ref() != Some(&view.path) {
             self.key = Some(view.path.clone());
             self.fitted = false;
@@ -685,8 +685,8 @@ impl CanvasPane {
                         ("redo", "Redo (Mod+Y)", 4),
                     ] {
                         let enabled = match what {
-                            3 => s.canvas.as_ref().is_some_and(|c| !c.undo.is_empty()),
-                            4 => s.canvas.as_ref().is_some_and(|c| !c.redo.is_empty()),
+                            3 => s.tab.canvas.as_ref().is_some_and(|c| !c.undo.is_empty()),
+                            4 => s.tab.canvas.as_ref().is_some_and(|c| !c.redo.is_empty()),
                             _ => true,
                         };
                         if icon_button(ui, look, icon, tip, enabled).clicked() && enabled {

@@ -82,8 +82,12 @@ fn hostile_params_never_panic() {
         for j in &junk {
             let mut s = session();
             let _ = s.run(spec.id, j);
-            assert!(s.doc.validate().is_ok(), "{} left an invalid document", spec.id);
-            assert!(s.doc.check(s.sel.anchor).is_ok() && s.doc.check(s.sel.focus).is_ok(), "{}", spec.id);
+            assert!(s.tab.doc.validate().is_ok(), "{} left an invalid document", spec.id);
+            assert!(
+                s.tab.doc.check(s.tab.sel.anchor).is_ok() && s.tab.doc.check(s.tab.sel.focus).is_ok(),
+                "{}",
+                spec.id
+            );
         }
     }
 }
@@ -97,7 +101,7 @@ fn every_example_runs_and_undo_restores() {
         }
         let mut s = session();
         let _ = s.run("select.text", &json!({"text": "command"}));
-        let before = s.doc.clone();
+        let before = s.tab.doc.clone();
         let params: Value = serde_json::from_str(spec.example).unwrap();
         match s.run(spec.id, &params) {
             Ok(_) => {}
@@ -109,11 +113,11 @@ fn every_example_runs_and_undo_restores() {
             assert!(!s.can_undo(), "{}: a loaded document has no undo step", spec.id);
             continue;
         }
-        if spec.mutates && s.doc != before {
+        if spec.mutates && s.tab.doc != before {
             s.run("edit.undo", &json!({})).unwrap();
-            assert_eq!(s.doc, before, "{}: undo didn't restore the document", spec.id);
+            assert_eq!(s.tab.doc, before, "{}: undo didn't restore the document", spec.id);
             s.run("edit.redo", &json!({})).unwrap();
-            assert_ne!(s.doc, before, "{}: redo didn't reapply it", spec.id);
+            assert_ne!(s.tab.doc, before, "{}: redo didn't reapply it", spec.id);
         }
     }
 }
@@ -122,13 +126,13 @@ fn every_example_runs_and_undo_restores() {
 fn a_failed_command_changes_nothing() {
     let mut s = session();
     s.run("text.insert", &json!({"text": "a"})).unwrap();
-    let (doc, undo) = (s.doc.clone(), s.undo_labels());
+    let (doc, undo) = (s.tab.doc.clone(), s.undo_labels());
     let err = s.run(
         "tools.playMacro",
         &json!({"steps": [{"command": "text.insert", "params": {"text": "b"}}, {"command": "nope"}]}),
     );
     assert!(err.is_err());
-    assert_eq!(s.doc, doc, "the first step was rolled back");
+    assert_eq!(s.tab.doc, doc, "the first step was rolled back");
     assert_eq!(s.undo_labels(), undo);
     assert!(s.status.contains("nope"), "the status bar says why: {}", s.status);
 }
@@ -144,10 +148,10 @@ fn a_panicking_command_is_contained() {
     let mut specs = cmd::registry().all().to_vec();
     specs.push(CommandSpec::new("test.boom", "Boom", "Tests", boom));
     let mut s = Session::with_registry(sample_document(), Arc::new(Registry::new(specs)));
-    let before = s.doc.clone();
+    let before = s.tab.doc.clone();
     let err = s.run("test.boom", &json!({})).unwrap_err();
     assert!(err.to_string().contains("internal error"), "{err}");
-    assert_eq!(s.doc, before);
+    assert_eq!(s.tab.doc, before);
     assert!(!s.can_undo(), "no undo step for a failed command");
     assert!(s.run("text.insert", &json!({"text": "still alive"})).is_ok());
 }
@@ -171,7 +175,7 @@ fn a_command_without_effect_leaves_no_undo_step() {
     s.run("caret.docStart", &json!({})).unwrap();
     s.run("text.backspace", &json!({})).unwrap();
     assert!(!s.can_undo());
-    assert!(!s.dirty);
+    assert!(!s.tab.dirty);
 }
 
 #[test]
@@ -181,13 +185,13 @@ fn a_macro_is_one_undo_step_and_repeat_reruns_the_last_command() {
     s.run("caret.docEnd", &json!({})).unwrap();
     s.run("text.insert", &json!({"text": "!"})).unwrap();
     let steps = s.run("tools.recordMacro", &json!({"action": "stop"})).unwrap();
-    let before = s.doc.clone();
+    let before = s.tab.doc.clone();
     s.run("tools.playMacro", &steps).unwrap();
-    assert!(s.doc.plain_text().ends_with("!!"));
+    assert!(s.tab.doc.plain_text().ends_with("!!"));
     s.run("edit.undo", &json!({})).unwrap();
-    assert_eq!(s.doc, before);
+    assert_eq!(s.tab.doc, before);
     s.run("edit.repeat", &json!({})).unwrap();
-    assert!(s.doc.plain_text().ends_with("!!"));
+    assert!(s.tab.doc.plain_text().ends_with("!!"));
 }
 
 /// Architecture fitness: only `io.rs` touches the file system.
@@ -235,7 +239,7 @@ fn appearance_themes_snippets_and_inspection() {
     assert_eq!(check["diagnostics"].as_array().map(Vec::len), Some(2));
     // Nothing here is an edit: no undo step, the document is untouched.
     assert!(!s.can_undo());
-    assert!(!s.dirty);
+    assert!(!s.tab.dirty);
 }
 
 /// Settings (accent colour, text size, fonts) set the theme's variables over any theme, and
@@ -410,4 +414,51 @@ fn command_traits_are_flags_matching_their_areas() {
         assert_eq!(spec.recordable, !id.starts_with("tools."), "{id}");
         assert_eq!(spec.joins_typing, id == "text.insert", "{id}");
     }
+}
+
+/// R1: every command's example runs while the active tab shows a note, the graph view or a
+/// canvas: nothing panics, and a command that fails leaves the tab (graph and canvas included)
+/// and the layout as they were.
+#[test]
+fn every_example_runs_on_graph_and_canvas_tabs() {
+    let dir = std::env::temp_dir().join(format!("pyrite-r1-tabs-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("example.md"), "# Example\nsome command text [[Other]]\n").unwrap();
+    std::fs::write(dir.join("Other.md"), "other\n").unwrap();
+    let setup = |kind: &str| {
+        let mut s = Session::new(model::Document::new());
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        s.run("file.open", &json!({"path": "example.md"})).unwrap();
+        match kind {
+            "graph" => {
+                s.run("graph.openGlobal", &json!({"newTab": true})).unwrap();
+            }
+            "canvas" => {
+                s.run("canvas.new", &json!({"name": format!("Board {}", s.tab_count()), "newTab": true})).unwrap();
+                s.run("canvas.addCard", &json!({"text": "card", "x": 0, "y": 0})).unwrap();
+            }
+            _ => {}
+        }
+        // Confined to the vault: examples never write elsewhere.
+        s.access = FileAccess::confined(Some(&dir), Some(&dir)).unwrap();
+        s
+    };
+    for kind in ["note", "graph", "canvas"] {
+        for spec in cmd::registry().all() {
+            let mut s = setup(kind);
+            let before = (s.tab.clone(), s.workspace, s.tabs());
+            let params: Value = serde_json::from_str(spec.example).unwrap();
+            if let Err(e) = s.run(spec.id, &params) {
+                assert!(!e.to_string().contains("internal error"), "{kind} tab, {}: {e}", spec.id);
+                if s.tab_id() == before.0.id && spec.mutates {
+                    assert_eq!(s.tab.doc, before.0.doc, "{kind} tab, {}: failed but changed the note", spec.id);
+                    assert_eq!(s.tab.graph_view, before.0.graph_view, "{kind} tab, {}: graph half changed", spec.id);
+                    assert_eq!(s.tab.canvas, before.0.canvas, "{kind} tab, {}: canvas half changed", spec.id);
+                    assert_eq!(s.workspace, before.1, "{kind} tab, {}: layout half changed", spec.id);
+                }
+            }
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
 }

@@ -60,7 +60,7 @@ pub fn specs() -> Vec<CommandSpec> {
         .pure(),
         CommandSpec::new("file.exportPdf", "Export to PDF", "File › Export", export_pdf).files()
             .params(r#"{"path"?: string (default: next to the note, with .pdf; relative: in the vault), "pageSize"?: "a4" | "letter", "fontSize"?: n (points, default 11), "title"?: bool (default true: the note's name on top)}"#)
-            .when(|s| if s.path.is_some() || s.vault_root.is_some() { None } else { Some("save the note first (or run it with `path` from a vault)") })
+            .when(|s| if s.tab.path.is_some() || s.vault_root.is_some() { None } else { Some("save the note first (or run it with `path` from a vault)") })
             .pure(),
         CommandSpec::new("file.copyUrl", "Copy Pyrite URL", "File › Copy Path", copy_url).files()
             .params(COPY_PARAMS)
@@ -117,7 +117,7 @@ const COPY_PARAMS: &str = r#"{"path"?: string (default: the open note)} (the tex
 fn copied_file(s: &Session, v: &Value) -> Result<PathBuf, CmdError> {
     match p::str(v, "path") {
         Some(p) => Ok(resolve_path(s, p)),
-        None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no note is open".into())),
+        None => s.tab.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no note is open".into())),
     }
 }
 
@@ -192,7 +192,7 @@ fn new(s: &mut Session, v: &Value) -> CmdResult {
         let name = name.strip_suffix(".md").unwrap_or(&name).to_string();
         let path = io::free_name(&dir, &name, "md");
         // Check first that the current note can be left, then create.
-        if s.dirty && s.path.is_none() && p::bool(v, "discard") != Some(true) {
+        if s.tab.dirty && s.tab.path.is_none() && p::bool(v, "discard") != Some(true) {
             return Err(CmdError::Params(
                 "the current note has unsaved changes and no file: save it first, or pass \"discard\": true".into(),
             ));
@@ -205,21 +205,21 @@ fn new(s: &mut Session, v: &Value) -> CmdResult {
             json!({"created": crate::vault::note_path(s, &path).map(|n| n.as_str().to_string()), "opened": opened}),
         );
     }
-    if s.dirty && s.path.is_none() && p::bool(v, "discard") != Some(true) {
+    if s.tab.dirty && s.tab.path.is_none() && p::bool(v, "discard") != Some(true) {
         return Err(CmdError::Params(
             "the current note has unsaved changes and no file: save it first, or pass \"discard\": true".into(),
         ));
     }
-    if s.dirty
-        && let Some(current) = s.path.clone()
+    if s.tab.dirty
+        && let Some(current) = s.tab.path.clone()
     {
         save(s, &json!({"path": current}))?;
     }
-    s.dirty = false;
+    s.tab.dirty = false;
     s.loaded = true;
-    s.doc = Document::new();
-    s.sel = Selection::default();
-    s.path = None;
+    s.tab.doc = Document::new();
+    s.tab.sel = Selection::default();
+    s.tab.path = None;
     Ok(json!({}))
 }
 
@@ -241,10 +241,14 @@ fn open(s: &mut Session, v: &Value) -> CmdResult {
         Some(i) if i != s.active_tab() => {
             let saved = crate::cmd::workspace::leave(s)?;
             s.switch_tab(i);
-            return Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title, "savedPrevious": saved, "tab": i}));
+            return Ok(
+                json!({"blocks": s.tab.doc.blocks.len(), "title": s.tab.doc.title, "savedPrevious": saved, "tab": i}),
+            );
         }
         Some(i) if new_tab => {
-            return Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title, "savedPrevious": false, "tab": i}));
+            return Ok(
+                json!({"blocks": s.tab.doc.blocks.len(), "title": s.tab.doc.title, "savedPrevious": false, "tab": i}),
+            );
         }
         _ => {}
     }
@@ -252,8 +256,8 @@ fn open(s: &mut Session, v: &Value) -> CmdResult {
         return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
     }
     let mut saved = false;
-    if s.dirty && s.path.as_ref() != Some(&resolved) {
-        match s.path.clone() {
+    if s.tab.dirty && s.tab.path.as_ref() != Some(&resolved) {
+        match s.tab.path.clone() {
             Some(current) => {
                 save(s, &json!({"path": current}))?;
                 saved = true;
@@ -270,20 +274,22 @@ fn open(s: &mut Session, v: &Value) -> CmdResult {
     if new_tab {
         s.push_tab();
     }
-    s.doc = doc;
-    s.sel = Selection::default();
+    s.tab.doc = doc;
+    s.tab.sel = Selection::default();
     crate::disk::seen(s, &resolved);
-    s.path = Some(resolved);
-    s.dirty = false;
+    s.tab.path = Some(resolved);
+    s.tab.dirty = false;
     s.loaded = true;
-    s.canvas = None;
-    Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title, "savedPrevious": saved, "tab": s.active_tab()}))
+    s.tab.canvas = None;
+    Ok(
+        json!({"blocks": s.tab.doc.blocks.len(), "title": s.tab.doc.title, "savedPrevious": saved, "tab": s.active_tab()}),
+    )
 }
 
 fn save(s: &mut Session, v: &Value) -> CmdResult {
     let path = match p::str(v, "path") {
         Some(p) => resolve_path(s, p),
-        None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required for a new document".into()))?,
+        None => s.tab.path.clone().ok_or_else(|| CmdError::Params("`path` is required for a new document".into()))?,
     };
     let target = s.access.check_write(&path)?;
     crate::disk::check_write(s, &target)?;
@@ -291,14 +297,14 @@ fn save(s: &mut Session, v: &Value) -> CmdResult {
     if markdown {
         crate::recovery::before_save(s, &target);
     }
-    let (format, resolved) = io::save_path(&s.access, &path, &s.doc)?;
+    let (format, resolved) = io::save_path(&s.access, &path, &s.tab.doc)?;
     if !format.is_lossy() {
         crate::disk::seen(s, &resolved);
     }
     // A lossy format keeps the document "dirty" against its native file.
     if !format.is_lossy() {
-        s.path = Some(resolved.clone());
-        s.dirty = false;
+        s.tab.path = Some(resolved.clone());
+        s.tab.dirty = false;
     }
     if format == pyrite_formats::Format::Markdown {
         crate::vault::saved(s, &resolved);
@@ -320,17 +326,19 @@ fn rename(s: &mut Session, v: &Value) -> CmdResult {
     let to = resolve_path(s, to_raw);
     let from = match p::str(v, "from") {
         Some(f) => resolve_path(s, f),
-        None => s.path.clone().ok_or_else(|| CmdError::Params("`from` is required when no document is open".into()))?,
+        None => {
+            s.tab.path.clone().ok_or_else(|| CmdError::Params("`from` is required when no document is open".into()))?
+        }
     };
 
     let relink = update_links(s, v).then(|| crate::relink::before(s, &from)).flatten();
     let new_path = io::rename_file(&s.access, &from, &to)?;
     crate::vault::moved(s, &from, &new_path);
     crate::recovery::moved(s, &from, &new_path);
-    if s.path.as_ref() == Some(&from)
+    if s.tab.path.as_ref() == Some(&from)
         && let Some(file_name) = new_path.file_name().and_then(|n| n.to_str())
     {
-        s.doc.title = file_name.strip_suffix(".md").unwrap_or(file_name).to_string();
+        s.tab.doc.title = file_name.strip_suffix(".md").unwrap_or(file_name).to_string();
     }
     follow_move(s, &from, &new_path);
     let links = relink.map(|b| crate::relink::after(s, b, &new_path));
@@ -340,7 +348,9 @@ fn rename(s: &mut Session, v: &Value) -> CmdResult {
 fn delete(s: &mut Session, v: &Value) -> CmdResult {
     let target = match p::str(v, "path") {
         Some(p) => resolve_path(s, p),
-        None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?,
+        None => {
+            s.tab.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?
+        }
     };
 
     s.access.check_write(&target)?;
@@ -369,8 +379,8 @@ fn delete(s: &mut Session, v: &Value) -> CmdResult {
     };
     // The tabs showing the deleted note (or a note in the deleted folder) close.
     s.tabs_removed(&target);
-    if s.path.as_ref().is_some_and(|p| p.starts_with(&target))
-        || s.canvas.as_ref().is_some_and(|c| c.path.starts_with(&target))
+    if s.tab.path.as_ref().is_some_and(|p| p.starts_with(&target))
+        || s.tab.canvas.as_ref().is_some_and(|c| c.path.starts_with(&target))
     {
         s.drop_active_tab();
         s.tabs_removed(&target);
@@ -381,7 +391,9 @@ fn delete(s: &mut Session, v: &Value) -> CmdResult {
 fn reveal_in_navigation(s: &mut Session, v: &Value) -> CmdResult {
     let target = match p::str(v, "path") {
         Some(p) => resolve_path(s, p),
-        None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?,
+        None => {
+            s.tab.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?
+        }
     };
     let canon = s.access.check_read(&target)?;
     Ok(json!({"revealed": canon}))
@@ -390,7 +402,9 @@ fn reveal_in_navigation(s: &mut Session, v: &Value) -> CmdResult {
 fn show_in_system_explorer(s: &mut Session, v: &Value) -> CmdResult {
     let target = match p::str(v, "path") {
         Some(p) => resolve_path(s, p),
-        None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?,
+        None => {
+            s.tab.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?
+        }
     };
     let canon = s.access.check_read(&target)?;
     let parent = canon.parent().unwrap_or(&canon);
@@ -412,7 +426,7 @@ fn vault_open(s: &mut Session, v: &Value) -> CmdResult {
     let remembered = s.recent_vaults.as_deref().map(|f| crate::recent::record(f, &resolved).is_ok());
     // The tabs left open in this vault come back, in a window that shows nothing yet.
     let mut tabs = Value::Null;
-    if s.keep_tabs && s.options.restore_tabs && s.tab_count() == 1 && s.tab_is_empty() && !s.dirty {
+    if s.keep_tabs && s.options.restore_tabs && s.tab_count() == 1 && s.tab_is_empty() && !s.tab.dirty {
         s.saved_tabs = None;
         if let Ok(saved) = crate::tabs::saved::read(s) {
             tabs = crate::tabs::saved::restore(s, &saved);
@@ -546,8 +560,8 @@ fn update_links(s: &Session, v: &Value) -> bool {
 
 /// The open notes follow a file or folder that moved: the active one and the other tabs'.
 fn follow_move(s: &mut Session, from: &std::path::Path, to: &std::path::Path) {
-    if let Some(p) = s.path.as_deref().and_then(|p| crate::tabs::moved_path(p, from, to)) {
-        s.path = Some(p);
+    if let Some(p) = s.tab.path.as_deref().and_then(|p| crate::tabs::moved_path(p, from, to)) {
+        s.tab.path = Some(p);
     }
     s.tabs_moved(from, to);
 }
@@ -583,8 +597,8 @@ fn add_attachment(s: &mut Session, v: &Value) -> CmdResult {
     let embed = format!("![[{link}]]");
     if p::bool(v, "insert") != Some(false) {
         crate::cmd::text::delete_selection(s)?;
-        let end = s.doc.insert_text(s.sel.focus, &embed)?;
-        s.sel = Selection::caret(end);
+        let end = s.tab.doc.insert_text(s.tab.sel.focus, &embed)?;
+        s.tab.sel = Selection::caret(end);
     }
     Ok(json!({"path": rel, "embed": embed}))
 }
@@ -610,15 +624,16 @@ fn export_pdf(s: &mut Session, v: &Value) -> CmdResult {
         _ => return Err(CmdError::Params("`pageSize` is \"a4\" or \"letter\"".into())),
     };
     let name = s
+        .tab
         .path
         .as_ref()
         .and_then(|p| p.file_stem())
         .map(|n| n.to_string_lossy().into_owned())
-        .unwrap_or_else(|| if s.doc.title.is_empty() { "Untitled".into() } else { s.doc.title.clone() });
+        .unwrap_or_else(|| if s.tab.doc.title.is_empty() { "Untitled".into() } else { s.tab.doc.title.clone() });
     let dest = match p::str(v, "path") {
         Some(p) if !p.trim().is_empty() => resolve_path(s, p),
         Some(_) => return Err(CmdError::Params("`path` is empty".into())),
-        None => match &s.path {
+        None => match &s.tab.path {
             Some(p) => p.with_extension("pdf"),
             None => s
                 .vault_root
@@ -632,7 +647,7 @@ fn export_pdf(s: &mut Session, v: &Value) -> CmdResult {
         title: (p::bool(v, "title") != Some(false)).then_some(name),
         font_size: p::f64(v, "fontSize").map_or(11.0, |f| f as f32),
     };
-    let (bytes, pages) = crate::pdf::export(&s.doc, &opts)?;
+    let (bytes, pages) = crate::pdf::export(&s.tab.doc, &opts)?;
     let written = io::write_bytes(&s.access, &dest, &bytes)?;
     s.files_version = s.files_version.wrapping_add(1);
     Ok(json!({"path": written, "pages": pages, "bytes": bytes.len()}))

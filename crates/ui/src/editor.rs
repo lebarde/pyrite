@@ -561,7 +561,7 @@ impl Editor {
 
     /// Paint the document (only the visible lines); returns what the mouse asks for, if any.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Action> {
-        let view = View { doc: &s.doc, sel: s.sel, tab: s.tab_id(), active: true };
+        let view = View { doc: &s.tab.doc, sel: s.tab.sel, tab: s.tab_id(), active: true };
         self.show_view(ui, look, s, view)
     }
 

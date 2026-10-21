@@ -32,15 +32,15 @@ pub fn specs() -> Vec<CommandSpec> {
 }
 
 fn undo(s: &mut Session, _: &Value) -> CmdResult {
-    let snap = s.history.pop().ok_or_else(|| CmdError::Disabled("nothing to undo".into()))?;
-    s.redo.push(Arc::new(Snapshot { label: snap.label, doc: s.doc.clone(), sel: s.sel }));
+    let snap = s.tab.history.pop().ok_or_else(|| CmdError::Disabled("nothing to undo".into()))?;
+    s.tab.redo.push(Arc::new(Snapshot { label: snap.label, doc: s.tab.doc.clone(), sel: s.tab.sel }));
     restore(s, &snap);
     Ok(json!({"undone": snap.label}))
 }
 
 fn redo(s: &mut Session, _: &Value) -> CmdResult {
-    let snap = s.redo.pop().ok_or_else(|| CmdError::Disabled("nothing to redo".into()))?;
-    s.history.push(Arc::new(Snapshot { label: snap.label, doc: s.doc.clone(), sel: s.sel }));
+    let snap = s.tab.redo.pop().ok_or_else(|| CmdError::Disabled("nothing to redo".into()))?;
+    s.tab.history.push(Arc::new(Snapshot { label: snap.label, doc: s.tab.doc.clone(), sel: s.tab.sel }));
     restore(s, &snap);
     Ok(json!({"redone": snap.label}))
 }
@@ -48,12 +48,12 @@ fn redo(s: &mut Session, _: &Value) -> CmdResult {
 /// Put a snapshot's text and selection back. A note with a file keeps its title: it is the
 /// file's name (renamed since, maybe), not part of the text.
 fn restore(s: &mut Session, snap: &Snapshot) {
-    let title = std::mem::take(&mut s.doc.title);
-    s.doc = snap.doc.clone();
-    if s.path.is_some() {
-        s.doc.title = title;
+    let title = std::mem::take(&mut s.tab.doc.title);
+    s.tab.doc = snap.doc.clone();
+    if s.tab.path.is_some() {
+        s.tab.doc.title = title;
     }
-    s.sel = snap.sel;
+    s.tab.sel = snap.sel;
 }
 
 fn repeat(s: &mut Session, _: &Value) -> CmdResult {
@@ -76,9 +76,9 @@ fn cut(s: &mut Session, _: &Value) -> CmdResult {
         return Err(CmdError::Disabled("nothing is selected".into()));
     }
     s.clipboard = text.clone();
-    let (a, b) = s.sel.ordered();
-    let at = s.doc.delete_range(a, b)?;
-    s.sel = Selection::caret(at);
+    let (a, b) = s.tab.sel.ordered();
+    let at = s.tab.doc.delete_range(a, b)?;
+    s.tab.sel = Selection::caret(at);
     Ok(json!({"text": text}))
 }
 
@@ -89,7 +89,7 @@ fn paste(s: &mut Session, v: &Value) -> CmdResult {
         return Err(CmdError::Disabled("the clipboard is empty".into()));
     }
     crate::cmd::text::delete_selection(s)?;
-    let end = s.doc.insert_text(s.sel.focus, &text)?;
-    s.sel = Selection::caret(end);
+    let end = s.tab.doc.insert_text(s.tab.sel.focus, &text)?;
+    s.tab.sel = Selection::caret(end);
     Ok(json!({"caret": end}))
 }

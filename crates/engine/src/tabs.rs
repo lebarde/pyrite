@@ -1,7 +1,7 @@
-//! Tabs: several notes open at once, one of them active. The active tab lives in the
-//! session's own fields (`doc`, `sel`, `path`, `dirty`, undo and redo), so every command works
-//! on it unchanged; the other tabs are parked here, whole, and swapped in when they become
-//! active.
+//! Tabs: several notes open at once, one of them active. A tab is one value, [`Tab`]: its note,
+//! selection, file, undo and redo, or the graph or canvas it shows. The active one is the
+//! session's `tab`; the others wait here, whole, and change places with it when they become
+//! active (one move, nothing copied). A new kind of tab is one new field of [`Tab`].
 //!
 //! A parked tab with a file is never dirty: a tab is saved before it is parked (like Obsidian,
 //! which saves as you type). Only a new note without a file can wait, unsaved, in a tab.
@@ -21,29 +21,56 @@ pub const MAX_TABS: usize = 100;
 /// Closed tabs remembered for `workspace.reopenClosedTab`.
 pub const MAX_CLOSED: usize = 20;
 
-/// A tab that is not the active one: everything the session holds for its note.
-pub(crate) struct Parked {
-    id: u64,
-    doc: Document,
-    sel: Selection,
-    path: Option<PathBuf>,
-    dirty: bool,
-    history: Vec<Arc<Snapshot>>,
-    redo: Vec<Arc<Snapshot>>,
-    typing_open: bool,
-    graph_view: Option<GraphView>,
-    canvas: Option<crate::canvas::CanvasView>,
+/// One tab: everything it shows and keeps.
+#[derive(Clone, Debug, Default)]
+pub struct Tab {
+    /// Never changes while the tab is open (a window keys its scroll position on it).
+    pub id: u64,
+    pub doc: Document,
+    pub sel: Selection,
+    /// The file the note was opened from or last saved to.
+    pub path: Option<PathBuf>,
+    pub dirty: bool,
+    pub(crate) history: Vec<Arc<Snapshot>>,
+    pub(crate) redo: Vec<Arc<Snapshot>>,
+    pub(crate) typing_open: bool,
+    /// The graph view it shows instead of its note (`graph.openGlobal`, `graph.openLocal`).
+    pub graph_view: Option<GraphView>,
+    /// The canvas it shows (`canvas.*`).
+    pub canvas: Option<crate::canvas::CanvasView>,
 }
 
-/// The tabs around the active one: `others[..active]`, then the session's own note, then
+impl Tab {
+    fn with_id(id: u64) -> Tab {
+        Tab { id, ..Tab::default() }
+    }
+
+    /// How a tab bar shows it.
+    fn info(&self, active: bool) -> TabInfo {
+        let graph = self.graph_view.as_ref();
+        let canvas = self.canvas.as_ref().map(|c| &c.path);
+        let path = canvas.or(self.path.as_ref());
+        let blank = is_blank(&self.doc, path, self.dirty);
+        TabInfo {
+            id: self.id,
+            title: title_of(&self.doc, path, blank, graph),
+            path: path.cloned(),
+            dirty: self.dirty,
+            active,
+            empty: blank && graph.is_none(),
+            graph: graph_kind(graph),
+            canvas: canvas.is_some(),
+            sel: self.sel,
+        }
+    }
+}
+
+/// The tabs around the active one: `others[..active]`, then the session's `tab`, then
 /// `others[active..]`.
 #[derive(Default)]
 pub struct Tabs {
-    others: Vec<Parked>,
+    others: Vec<Tab>,
     active: usize,
-    /// The active tab's id (ids never change while a tab is open: a window keys its scroll
-    /// position on them).
-    active_id: u64,
     next_id: u64,
     /// The files of closed tabs, most recent last.
     closed: Vec<PathBuf>,
@@ -98,52 +125,17 @@ pub(crate) fn moved_path(p: &Path, from: &Path, to: &Path) -> Option<PathBuf> {
     Some(if rest.as_os_str().is_empty() { to.to_path_buf() } else { to.join(rest) })
 }
 
-impl Tabs {
-    pub(crate) fn active_id(&self) -> u64 {
-        self.active_id
-    }
-}
-
 impl Session {
     /// Every tab, in order.
     pub fn tabs(&self) -> Vec<TabInfo> {
-        let live = {
-            let graph = self.graph_view.as_ref();
-            let canvas = self.canvas.as_ref().map(|c| &c.path);
-            let path = canvas.or(self.path.as_ref());
-            let blank = is_blank(&self.doc, path, self.dirty);
-            TabInfo {
-                id: self.tabs.active_id,
-                title: title_of(&self.doc, path, blank, graph),
-                path: path.cloned(),
-                dirty: self.dirty,
-                active: true,
-                empty: blank && graph.is_none(),
-                graph: graph_kind(graph),
-                canvas: canvas.is_some(),
-                sel: self.sel,
-            }
-        };
-        let info = |p: &Parked| {
-            let graph = p.graph_view.as_ref();
-            let canvas = p.canvas.as_ref().map(|c| &c.path);
-            let path = canvas.or(p.path.as_ref());
-            let blank = is_blank(&p.doc, path, p.dirty);
-            TabInfo {
-                id: p.id,
-                title: title_of(&p.doc, path, blank, graph),
-                path: path.cloned(),
-                dirty: p.dirty,
-                active: false,
-                empty: blank && graph.is_none(),
-                graph: graph_kind(graph),
-                canvas: canvas.is_some(),
-                sel: p.sel,
-            }
-        };
         let at = self.tabs.active.min(self.tabs.others.len());
         let (before, after) = self.tabs.others.split_at(at);
-        before.iter().map(info).chain(std::iter::once(live)).chain(after.iter().map(info)).collect()
+        before
+            .iter()
+            .map(|t| t.info(false))
+            .chain(std::iter::once(self.tab.info(true)))
+            .chain(after.iter().map(|t| t.info(false)))
+            .collect()
     }
 
     /// How many tabs are open (at least one).
@@ -158,13 +150,15 @@ impl Session {
 
     /// The active tab's id.
     pub fn tab_id(&self) -> u64 {
-        self.tabs.active_id
+        self.tab.id
     }
 
     /// The active tab shows no note and no graph (a new tab): a window shows what to do
     /// instead.
     pub fn tab_is_empty(&self) -> bool {
-        self.graph_view.is_none() && self.canvas.is_none() && is_blank(&self.doc, self.path.as_ref(), self.dirty)
+        self.tab.graph_view.is_none()
+            && self.tab.canvas.is_none()
+            && is_blank(&self.tab.doc, self.tab.path.as_ref(), self.tab.dirty)
     }
 
     /// Whether a tab was closed that `workspace.reopenClosedTab` can bring back.
@@ -182,34 +176,14 @@ impl Session {
         self.tabs.next_id
     }
 
-    /// Take the active note out of the session, leaving an empty one.
-    fn park(&mut self) -> Parked {
-        Parked {
-            id: self.tabs.active_id,
-            doc: std::mem::take(&mut self.doc),
-            sel: std::mem::take(&mut self.sel),
-            path: self.path.take(),
-            dirty: std::mem::take(&mut self.dirty),
-            history: std::mem::take(&mut self.history),
-            redo: std::mem::take(&mut self.redo),
-            typing_open: std::mem::take(&mut self.typing_open),
-            graph_view: self.graph_view.take(),
-            canvas: self.canvas.take(),
-        }
+    /// Take the active tab out of the session, leaving an empty one in its place.
+    fn park(&mut self) -> Tab {
+        std::mem::take(&mut self.tab)
     }
 
-    fn unpark(&mut self, p: Parked) {
-        self.tabs.active_id = p.id;
-        self.doc = p.doc;
-        self.sel = p.sel;
-        self.path = p.path;
-        self.dirty = p.dirty;
-        self.history = p.history;
-        self.redo = p.redo;
-        self.typing_open = p.typing_open;
-        self.graph_view = p.graph_view;
-        self.canvas = p.canvas;
-        self.doc.ensure_nonempty();
+    fn unpark(&mut self, t: Tab) {
+        self.tab = t;
+        self.tab.doc.ensure_nonempty();
         self.clamp_selection();
     }
 
@@ -239,18 +213,7 @@ impl Session {
         self.tabs.others.insert(at, live);
         self.tabs.active = at.saturating_add(1);
         let id = self.fresh_id();
-        self.unpark(Parked {
-            id,
-            doc: Document::new(),
-            sel: Selection::default(),
-            path: None,
-            dirty: false,
-            history: Vec::new(),
-            redo: Vec::new(),
-            typing_open: false,
-            graph_view: None,
-            canvas: None,
-        });
+        self.unpark(Tab::with_id(id));
         true
     }
 
@@ -272,8 +235,8 @@ impl Session {
             Some(p) => self.unpark(p),
             None => {
                 self.tabs.active = 0;
-                self.tabs.active_id = self.fresh_id();
-                self.doc.ensure_nonempty();
+                let id = self.fresh_id();
+                self.unpark(Tab::with_id(id));
             }
         }
     }
@@ -337,7 +300,7 @@ impl Session {
                 c.path = new;
             }
         }
-        if let Some(c) = self.canvas.as_mut()
+        if let Some(c) = self.tab.canvas.as_mut()
             && let Some(new) = moved_path(&c.path, from, to)
         {
             c.path = new;
@@ -514,14 +477,14 @@ pub mod saved {
         let mut skipped = Vec::new();
         let mut active_at = None;
         for (i, t) in saved.tabs.iter().enumerate() {
-            let fresh = s.tab_is_empty() && !s.dirty;
+            let fresh = s.tab_is_empty() && !s.tab.dirty;
             let new_tab = !fresh;
             let ok = match (&t.path, t.graph.as_deref()) {
                 (Some(path), graph) => {
                     let ok = s.run("file.open", &json!({"path": path, "newTab": new_tab})).is_ok();
                     if ok && let Some(c) = t.caret {
                         // The note may have changed since: the caret stays inside it.
-                        s.sel = Selection { anchor: s.doc.clamp(c.anchor), focus: s.doc.clamp(c.focus) };
+                        s.tab.sel = Selection { anchor: s.tab.doc.clamp(c.anchor), focus: s.tab.doc.clamp(c.focus) };
                     }
                     ok && (graph != Some("local") || s.run("graph.openLocal", &json!({})).is_ok())
                 }

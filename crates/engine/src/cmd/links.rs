@@ -62,11 +62,11 @@ pub const MAX_SUGGESTIONS: usize = 200;
 /// since. Its query starts at `start` (just after the `[[`) and ends at the caret; it may hold
 /// a `#heading` and an `|alias` part.
 pub fn typing_link(s: &Session) -> Option<(Pos, String)> {
-    if !s.sel.is_collapsed() {
+    if !s.tab.sel.is_collapsed() {
         return None;
     }
-    let at = s.sel.focus;
-    let text = s.doc.block(at.block)?.text.get(..at.off)?;
+    let at = s.tab.sel.focus;
+    let text = s.tab.doc.block(at.block)?.text.get(..at.off)?;
     let open = text.rfind("[[")?.saturating_add(2);
     let query = text.get(open..)?;
     if query.contains("]]") || query.contains('[') || query.matches('|').count() > 1 {
@@ -152,13 +152,13 @@ fn suggest(s: &mut Session, v: &Value) -> CmdResult {
 /// The document a link target names: the open note for `""` or its own name, else the note
 /// read from the vault.
 fn linked_doc(s: &Session, target: &str) -> Option<(pyrite_model::Document, String)> {
-    let active = s.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
     if target.trim().is_empty() {
-        return Some((s.doc.clone(), String::new()));
+        return Some((s.tab.doc.clone(), String::new()));
     }
     let note = s.graph.resolve(target)?.clone();
     if active.as_ref() == Some(&note) {
-        return Some((s.doc.clone(), link_text(s, &note)));
+        return Some((s.tab.doc.clone(), link_text(s, &note)));
     }
     let root = s.vault_root.as_ref()?;
     let (doc, _) = crate::io::open_path(&s.access, &root.join(note.as_str())).ok()?;
@@ -214,12 +214,12 @@ fn complete_wikilink(s: &mut Session, v: &Value) -> CmdResult {
         return Err(CmdError::Params("`target` is one line without `]]`".into()));
     }
     let (start, _) = typing_link(s).ok_or_else(|| CmdError::Params("no link is being typed at the caret".into()))?;
-    let at = s.sel.focus;
-    let after = s.doc.block(at.block).and_then(|b| b.text.get(at.off..)).unwrap_or("");
+    let at = s.tab.sel.focus;
+    let after = s.tab.doc.block(at.block).and_then(|b| b.text.get(at.off..)).unwrap_or("");
     let end = if after.starts_with("]]") { Pos::new(at.block, at.off.saturating_add(2)) } else { at };
-    s.doc.delete_range(start, end)?;
-    let caret = s.doc.insert_text(start, &format!("{target}]]"))?;
-    s.sel = crate::Selection::caret(caret);
+    s.tab.doc.delete_range(start, end)?;
+    let caret = s.tab.doc.insert_text(start, &format!("{target}]]"))?;
+    s.tab.sel = crate::Selection::caret(caret);
     Ok(json!({"caret": caret}))
 }
 
@@ -253,10 +253,10 @@ fn extract_selection(s: &mut Session, v: &Value) -> CmdResult {
 
     // In current document, replace selected text by wikilink [[title]]
     let link_text = format!("[[{title}]]");
-    let (a, b) = s.sel.ordered();
-    let at = s.doc.delete_range(a, b)?;
-    let to = s.doc.insert_text(at, &link_text)?;
-    s.sel = crate::Selection::caret(to);
+    let (a, b) = s.tab.sel.ordered();
+    let at = s.tab.doc.delete_range(a, b)?;
+    let to = s.tab.doc.insert_text(at, &link_text)?;
+    s.tab.sel = crate::Selection::caret(to);
 
     Ok(json!({"extractedTo": target_path, "link": link_text}))
 }
@@ -283,12 +283,12 @@ fn insert_markdown_link(s: &mut Session, v: &Value) -> CmdResult {
     };
     let formatted = format!("[{label}]({url})");
 
-    let (a, b) = s.sel.ordered();
-    let at = s.doc.delete_range(a, b)?;
-    let to = s.doc.insert_text(at, &formatted)?;
+    let (a, b) = s.tab.sel.ordered();
+    let at = s.tab.doc.delete_range(a, b)?;
+    let to = s.tab.doc.insert_text(at, &formatted)?;
     // No address yet: the caret goes between the parentheses, to type it.
     let caret = if url.is_empty() { Pos { block: to.block, off: to.off.saturating_sub(1) } } else { to };
-    s.sel = crate::Selection::caret(caret);
+    s.tab.sel = crate::Selection::caret(caret);
     Ok(json!({"inserted": formatted}))
 }
 
@@ -310,10 +310,10 @@ fn insert_embed(s: &mut Session, v: &Value) -> CmdResult {
         _ => format!("![[{target}]]"),
     };
 
-    let (a, b) = s.sel.ordered();
-    let at = s.doc.delete_range(a, b)?;
-    let to = s.doc.insert_text(at, &formatted)?;
-    s.sel = crate::Selection::caret(to);
+    let (a, b) = s.tab.sel.ordered();
+    let at = s.tab.doc.delete_range(a, b)?;
+    let to = s.tab.doc.insert_text(at, &formatted)?;
+    s.tab.sel = crate::Selection::caret(to);
     Ok(json!({"inserted": formatted}))
 }
 
@@ -325,8 +325,8 @@ fn insert_wikilink(s: &mut Session, v: &Value) -> CmdResult {
             if sel.is_empty() {
                 // Nothing to link yet: `[[]]` with the caret inside, where the suggestions
                 // open (like Obsidian).
-                let at = s.doc.insert_text(s.sel.focus, "[[]]")?;
-                s.sel = crate::Selection::caret(Pos { block: at.block, off: at.off.saturating_sub(2) });
+                let at = s.tab.doc.insert_text(s.tab.sel.focus, "[[]]")?;
+                s.tab.sel = crate::Selection::caret(Pos { block: at.block, off: at.off.saturating_sub(2) });
                 return Ok(json!({"inserted": "[[]]"}));
             }
             sel
@@ -338,10 +338,10 @@ fn insert_wikilink(s: &mut Session, v: &Value) -> CmdResult {
     let link = WikiLink { target, heading, alias };
     let formatted = format_wikilink(&link);
 
-    let (a, b) = s.sel.ordered();
-    let at = s.doc.delete_range(a, b)?;
-    let to = s.doc.insert_text(at, &formatted)?;
-    s.sel = crate::Selection::caret(to);
+    let (a, b) = s.tab.sel.ordered();
+    let at = s.tab.doc.delete_range(a, b)?;
+    let to = s.tab.doc.insert_text(at, &formatted)?;
+    s.tab.sel = crate::Selection::caret(to);
     Ok(json!({"inserted": formatted}))
 }
 
@@ -349,7 +349,7 @@ fn show_backlinks(s: &mut Session, v: &Value) -> CmdResult {
     let target_path = match p::str(v, "path") {
         Some(p) => VaultPath::new(p)?,
         // The open note, by its path in the vault.
-        None => match s.path.clone().and_then(|p| crate::vault::note_path(s, &p)) {
+        None => match s.tab.path.clone().and_then(|p| crate::vault::note_path(s, &p)) {
             Some(p) => p,
             None => return Err(CmdError::Params("`path` is required when no vault note is open".into())),
         },
@@ -363,7 +363,7 @@ fn show_backlinks(s: &mut Session, v: &Value) -> CmdResult {
 /// The link at a position of the document (any kind: wikilink, embed, Markdown link, URL),
 /// as the renderer finds it: its target and whether it points outside the vault.
 fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
-    let b = s.doc.block(at.block)?;
+    let b = s.tab.doc.block(at.block)?;
     if b.kind == pyrite_model::BlockKind::CodeBlock {
         return None;
     }
@@ -385,7 +385,7 @@ fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
     let (target, external) = match p::str(v, "target") {
         Some(t) => (t.to_string(), false),
         None => {
-            let at = crate::cmd::parse_pos(s, v.get("at"))?.unwrap_or(s.sel.focus);
+            let at = crate::cmd::parse_pos(s, v.get("at"))?.unwrap_or(s.tab.sel.focus);
             link_at(s, at).ok_or_else(|| CmdError::Params("no link there (give `target` or `at`)".into()))?
         }
     };
@@ -434,6 +434,7 @@ pub fn new_note_folder(s: &Session) -> String {
         NewNoteLocation::Root => String::new(),
         NewNoteLocation::Folder => s.options.new_note_folder.clone(),
         NewNoteLocation::Current => s
+            .tab
             .path
             .as_deref()
             .and_then(|p| crate::vault::note_path(s, p))
@@ -464,7 +465,7 @@ fn create_linked_note(
     if full.exists() {
         return Ok(None);
     }
-    if s.dirty && s.path.is_none() && !new_tab {
+    if s.tab.dirty && s.tab.path.is_none() && !new_tab {
         return Err(CmdError::Params(
             "the current note has unsaved changes and no file: save it first, then follow the link".into(),
         ));

@@ -136,7 +136,7 @@ pub(crate) fn before_save(s: &Session, file: &Path) {
 /// interval).
 pub(crate) fn saved(s: &Session, file: &Path) {
     if s.snapshots.is_some()
-        && let Some(text) = text_of(&s.doc)
+        && let Some(text) = text_of(&s.tab.doc)
     {
         take(s, file, &text, false);
     }
@@ -190,10 +190,10 @@ mod tests {
         let older = snaps[1]["id"].clone();
         assert_eq!(s.run("recovery.show", &json!({"id": older})).unwrap()["text"], json!("one two\n"));
         s.run("recovery.restore", &json!({"id": older})).unwrap();
-        assert_eq!(s.doc.plain_text(), "one two");
-        assert!(s.dirty);
+        assert_eq!(s.tab.doc.plain_text(), "one two");
+        assert!(s.tab.dirty);
         s.run("edit.undo", &json!({})).unwrap();
-        assert_eq!(s.doc.plain_text(), "one two three");
+        assert_eq!(s.tab.doc.plain_text(), "one two three");
 
         // A longer interval: saves in between leave no snapshot; a forced one does.
         s.run("recovery.setInterval", &json!({"minutes": 5})).unwrap();

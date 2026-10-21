@@ -152,10 +152,10 @@ fn heading(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str)
 impl Explorer {
     /// Reload the tree when the vault's files changed.
     fn sync(&mut self, s: &mut Session) {
-        if self.current.as_ref().is_none_or(|(p, _)| *p != s.path) {
+        if self.current.as_ref().is_none_or(|(p, _)| *p != s.tab.path) {
             let rel =
-                s.path.clone().and_then(|p| pyrite_engine::vault::note_path(s, &p)).map(|p| p.as_str().to_string());
-            self.current = Some((s.path.clone(), rel));
+                s.tab.path.clone().and_then(|p| pyrite_engine::vault::note_path(s, &p)).map(|p| p.as_str().to_string());
+            self.current = Some((s.tab.path.clone(), rel));
         }
         if self.version == Some(s.files_version) {
             return;

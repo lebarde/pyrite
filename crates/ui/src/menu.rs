@@ -118,7 +118,7 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
             ask = Some((id, params));
         }
     };
-    let selected = !s.sel.is_collapsed();
+    let selected = !s.tab.sel.is_collapsed();
     if selected {
         row(ui, look, "link.insertWikilink", "Add link", json!({}));
         row(ui, look, "link.insertMarkdownLink", "Add external link", json!({}));

@@ -8,6 +8,7 @@ use crate::{CmdResult, CommandSpec, Selection, Session, p};
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("text.insert", "Type Text", "Keyboard", insert)
+            .typing()
             .params(r#"{"text": string}"#)
             .example(r#"{"text": "Hello"}"#),
         CommandSpec::new("text.enter", "New Paragraph", "Keyboard", enter).key("Enter"),

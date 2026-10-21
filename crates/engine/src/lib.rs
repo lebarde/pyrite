@@ -105,6 +105,15 @@ pub struct CommandSpec {
     pub history: bool,
     /// Replaces the document with another one (open, new): a fresh undo history, not an edit.
     pub loads: bool,
+    /// It changes the vault's files: a file explorer reloads the tree after it.
+    pub touches_files: bool,
+    /// It moves the caret or the selection: it closes the typing step, is recorded in macros,
+    /// and its shortcut works while the editor has the keyboard.
+    pub moves_caret: bool,
+    /// Macros record it (when it mutates or moves the caret).
+    pub recordable: bool,
+    /// Consecutive runs join one undo step (typing).
+    pub joins_typing: bool,
     pub enabled: EnabledFn,
     pub run: RunFn,
 }
@@ -126,6 +135,10 @@ impl CommandSpec {
             mutates: true,
             history: true,
             loads: false,
+            touches_files: false,
+            moves_caret: false,
+            recordable: true,
+            joins_typing: false,
             enabled: always,
             run,
         }
@@ -160,6 +173,26 @@ impl CommandSpec {
     /// Loads another document (see [`CommandSpec::loads`]).
     pub const fn loads(mut self) -> Self {
         self.loads = true;
+        self
+    }
+    /// It changes the vault's files (`file.*`, `vault.*`).
+    pub const fn files(mut self) -> Self {
+        self.touches_files = true;
+        self
+    }
+    /// It moves the caret or the selection (`caret.*`, `select.*`).
+    pub const fn caret(mut self) -> Self {
+        self.moves_caret = true;
+        self
+    }
+    /// Macros never record it (`tools.*`: recording, agents).
+    pub const fn unrecorded(mut self) -> Self {
+        self.recordable = false;
+        self
+    }
+    /// Consecutive runs join one undo step (`text.insert`).
+    pub const fn typing(mut self) -> Self {
+        self.joins_typing = true;
         self
     }
     pub const fn when(mut self, f: EnabledFn) -> Self {
@@ -199,6 +232,7 @@ impl Registry {
                     serde_json::json!({
                         "id": s.id, "label": s.label, "location": s.location, "shortcut": s.shortcut,
                         "params": s.params, "example": s.example, "mutates": s.mutates, "icon": s.icon,
+                        "touchesFiles": s.touches_files, "movesCaret": s.moves_caret,
                     })
                 })
                 .collect(),

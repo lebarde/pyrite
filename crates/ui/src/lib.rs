@@ -181,9 +181,11 @@ impl App {
     /// command palette, the Quick Switcher, the settings, the vault picker.
     pub fn run(&mut self, id: &str, params: Value) {
         let before = self.session.dirty;
+        let mutates = self.session.registry().get(id).is_some_and(|s| s.mutates);
         let result = self.session.run(id, &params);
         let ok = result.is_ok();
-        if self.session.dirty && !before || self.session.dirty && id.starts_with("text.") {
+        // Each edit pushes the autosave back (it saves 2 s after the last one).
+        if self.session.dirty && (!before || mutates) {
             self.last_edit = Some(self.now);
         }
         // Opening a note from anywhere shows it: the global graph steps aside (a local graph
@@ -1060,7 +1062,7 @@ impl App {
         } else if modifiers.shift {
             // Shift + a caret key extends the selection.
             let plain = shortcut_name(key, modifiers.command, false, modifiers.alt);
-            if let Some(spec) = reg.by_shortcut(&plain).filter(|s| s.id.starts_with("caret.")) {
+            if let Some(spec) = reg.by_shortcut(&plain).filter(|s| s.moves_caret) {
                 let id = spec.id;
                 self.run(id, json!({"extend": true}));
                 self.editor.reveal = true;

@@ -274,7 +274,7 @@ impl Session {
             dirty: self.dirty,
         });
         // One undo step per top-level command; consecutive typing joins one step.
-        let joins_typing = id == "text.insert" && self.typing_open;
+        let joins_typing = spec.joins_typing && self.typing_open;
         // A command that loads a document starts a fresh history: no step to undo it.
         let checkpoint = spec.mutates && spec.history && !spec.loads && self.depth == 0 && !joins_typing;
         // A command may make another tab active (open in a new tab, close a tab): that tab's
@@ -297,7 +297,7 @@ impl Session {
             let msg: String = msg.chars().take(200).collect();
             Err(CmdError::Failed(format!("{id}: internal error ({msg}); nothing was changed")))
         });
-        if result.is_ok() && (id.starts_with("file.") || id.starts_with("vault.")) {
+        if result.is_ok() && spec.touches_files {
             self.files_version = self.files_version.wrapping_add(1);
         }
         match &result {
@@ -334,17 +334,16 @@ impl Session {
                         self.last_command = Some((id.to_string(), params.clone()));
                     }
                 }
-                self.typing_open = if id == "text.insert" {
+                self.typing_open = if spec.joins_typing {
                     true
-                } else if spec.mutates || id.starts_with("caret.") || id.starts_with("select.") {
+                } else if spec.mutates || spec.moves_caret {
                     false
                 } else {
                     self.typing_open
                 };
-                let recordable = spec.mutates || id.starts_with("caret.") || id.starts_with("select.");
+                let recordable = spec.recordable && (spec.mutates || spec.moves_caret);
                 if self.depth == 0
                     && recordable
-                    && !id.starts_with("tools.")
                     && let Some(steps) = self.recording.as_mut()
                 {
                     steps.push((id.to_string(), params.clone()));

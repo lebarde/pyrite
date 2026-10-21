@@ -11,33 +11,33 @@ use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, p};
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("file.new", "New Note", "File", new)
+        CommandSpec::new("file.new", "New Note", "File", new).files()
             .key("Mod+N")
             .params(r#"{"folder"?: string (in the vault; default: the "location for new notes" setting), "name"?: string (default "Untitled"), "discard"?: bool (drop an unsaved new note)} (with a vault: a new file, opened)"#)
             .loads(),
-        CommandSpec::new("file.open", "Open", "File", open)
+        CommandSpec::new("file.open", "Open", "File", open).files()
             .key("Mod+Shift+O")
             .params(r#"{"path": string, "newTab"?: bool, "discard"?: bool (drop an unsaved new note)} (a note open in another tab: that tab becomes active)"#)
             .example(r#"{"path": "example.md"}"#)
             .loads(),
-        CommandSpec::new("file.save", "Save", "File", save)
+        CommandSpec::new("file.save", "Save", "File", save).files()
             .key("Mod+S")
             .params(r#"{"path"?: string (default: the document's file)}"#)
             .example(r#"{"path": "example.md"}"#)
             .pure(),
-        CommandSpec::new("file.saveAs", "Save As", "File", save)
+        CommandSpec::new("file.saveAs", "Save As", "File", save).files()
             .key("Mod+Shift+S")
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "example.txt"}"#)
             .pure(),
-        CommandSpec::new("file.rename", "Rename File", "File › Operations", rename)
+        CommandSpec::new("file.rename", "Rename File", "File › Operations", rename).files()
             .key("F2")
             .params(r#"{"to": string, "from"?: string, "updateLinks"?: bool (default: the setting, on)}"#)
             .example(r#"{"from": "old.md", "to": "renamed.md"}"#),
-        CommandSpec::new("file.delete", "Delete File", "File › Operations", delete)
+        CommandSpec::new("file.delete", "Delete File", "File › Operations", delete).files()
             .params(r#"{"path"?: string, "permanent"?: bool (outside a vault: required)} (a vault's file goes to its .trash folder)"#)
             .example(r#"{"path": "old.md"}"#),
-        CommandSpec::new("file.revealInNavigation", "Reveal in Navigation", "File › Operations", reveal_in_navigation)
+        CommandSpec::new("file.revealInNavigation", "Reveal in Navigation", "File › Operations", reveal_in_navigation).files()
             .params(r#"{"path"?: string}"#)
             .example(r#"{"path": "example.md"}"#)
             .pure(),
@@ -46,58 +46,58 @@ pub fn specs() -> Vec<CommandSpec> {
             "Show in System Explorer",
             "File › Operations",
             show_in_system_explorer,
-        )
+        ).files()
         .params(r#"{"path"?: string}"#)
         .example(r#"{"path": "example.md"}"#)
         .pure(),
-        CommandSpec::new("file.exportPdf", "Export to PDF", "File › Export", export_pdf)
+        CommandSpec::new("file.exportPdf", "Export to PDF", "File › Export", export_pdf).files()
             .params(r#"{"path"?: string (default: next to the note, with .pdf; relative: in the vault), "pageSize"?: "a4" | "letter", "fontSize"?: n (points, default 11), "title"?: bool (default true: the note's name on top)}"#)
             .when(|s| if s.path.is_some() || s.vault_root.is_some() { None } else { Some("save the note first (or run it with `path` from a vault)") })
             .pure(),
-        CommandSpec::new("file.copyUrl", "Copy Pyrite URL", "File › Copy Path", copy_url)
+        CommandSpec::new("file.copyUrl", "Copy Pyrite URL", "File › Copy Path", copy_url).files()
             .params(COPY_PARAMS)
             .example(r#"{"path": "example.md"}"#)
             .pure(),
-        CommandSpec::new("file.copyPath", "Copy Path from Vault Folder", "File › Copy Path", copy_path)
+        CommandSpec::new("file.copyPath", "Copy Path from Vault Folder", "File › Copy Path", copy_path).files()
             .params(COPY_PARAMS)
             .example(r#"{"path": "example.md"}"#)
             .pure(),
-        CommandSpec::new("file.copySystemPath", "Copy Path from System Root", "File › Copy Path", copy_system_path)
+        CommandSpec::new("file.copySystemPath", "Copy Path from System Root", "File › Copy Path", copy_system_path).files()
             .params(COPY_PARAMS)
             .example(r#"{"path": "example.md"}"#)
             .pure(),
-        CommandSpec::new("file.addAttachment", "Add Attachment", "File › Attachments", add_attachment)
+        CommandSpec::new("file.addAttachment", "Add Attachment", "File › Attachments", add_attachment).files()
             .params(r#"{"source": string (a file to copy into the vault's attachments folder), "insert"?: bool (default true: embed it at the caret, `![[name]]`)}"#)
             .when(|s| if s.vault_root.is_some() { None } else { Some("open a vault first") }),
         CommandSpec::new("link.resolveEmbed", "Resolve Embed", "Links › Embeds", resolve_embed)
             .params(r#"{"target": string (what follows `![[`, or a Markdown image's address)} (the file it shows: an image, a note, another file, or nothing)"#)
             .example(r#"{"target": "picture.png|300"}"#)
             .pure(),
-        CommandSpec::new("vault.tree", "Vault Files", "File › Vault", vault_tree).pure(),
-        CommandSpec::new("vault.folders", "Vault Folders", "File › Vault", vault_folders)
+        CommandSpec::new("vault.tree", "Vault Files", "File › Vault", vault_tree).files().pure(),
+        CommandSpec::new("vault.folders", "Vault Folders", "File › Vault", vault_folders).files()
             .params(r#"{} (every folder of the vault, "" for its root first: where Move File can move a note)"#)
             .pure(),
-        CommandSpec::new("vault.browse", "Browse Folders", "File › Vault", vault_browse)
+        CommandSpec::new("vault.browse", "Browse Folders", "File › Vault", vault_browse).files()
             .params(r#"{"path"?: string (default: the vault, else the home folder)}"#)
             .example(r#"{}"#)
             .pure(),
-        CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open)
+        CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open).files()
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "my-vault"}"#),
-        CommandSpec::new("vault.recent", "Recent Vaults", "File › Vault", vault_recent)
+        CommandSpec::new("vault.recent", "Recent Vaults", "File › Vault", vault_recent).files()
             .when(keeps_recent)
             .pure(),
-        CommandSpec::new("vault.openLast", "Open Last Vault", "File › Vault", vault_open_last)
+        CommandSpec::new("vault.openLast", "Open Last Vault", "File › Vault", vault_open_last).files()
             .when(keeps_recent),
-        CommandSpec::new("vault.forget", "Remove Vault from List", "File › Vault", vault_forget)
+        CommandSpec::new("vault.forget", "Remove Vault from List", "File › Vault", vault_forget).files()
             .when(keeps_recent)
             .params(r#"{"path": string} (the folder stays: only the list of recent vaults changes)"#)
             .example(r#"{"path": "my-vault"}"#)
             .pure(),
-        CommandSpec::new("vault.newFolder", "New Folder", "File › Vault", vault_new_folder)
+        CommandSpec::new("vault.newFolder", "New Folder", "File › Vault", vault_new_folder).files()
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "subfolder"}"#),
-        CommandSpec::new("vault.moveFile", "Move File", "File › Vault", vault_move_file)
+        CommandSpec::new("vault.moveFile", "Move File", "File › Vault", vault_move_file).files()
             .params(r#"{"from": string, "to"?: string (its new path), "folder"?: string (instead of `to`: into this folder of the vault, "" for its root), "updateLinks"?: bool (default: the setting, on)}"#)
             .example(r#"{"from": "note.md", "to": "archive/note.md"}"#),
     ]

@@ -10,33 +10,54 @@ use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};
 pub fn specs() -> Vec<CommandSpec> {
     let ext = r#"{"extend"?: bool}"#;
     vec![
-        CommandSpec::new("caret.left", "Move Left", "Keyboard", left).key("Left").params(ext).pure(),
-        CommandSpec::new("caret.right", "Move Right", "Keyboard", right).key("Right").params(ext).pure(),
-        CommandSpec::new("caret.up", "Move Up", "Keyboard", up).key("Up").params(ext).pure(),
-        CommandSpec::new("caret.down", "Move Down", "Keyboard", down).key("Down").params(ext).pure(),
-        CommandSpec::new("caret.wordLeft", "Previous Word", "Keyboard", word_left).key("Mod+Left").params(ext).pure(),
-        CommandSpec::new("caret.wordRight", "Next Word", "Keyboard", word_right).key("Mod+Right").params(ext).pure(),
+        CommandSpec::new("caret.left", "Move Left", "Keyboard", left).caret().key("Left").params(ext).pure(),
+        CommandSpec::new("caret.right", "Move Right", "Keyboard", right).caret().key("Right").params(ext).pure(),
+        CommandSpec::new("caret.up", "Move Up", "Keyboard", up).caret().key("Up").params(ext).pure(),
+        CommandSpec::new("caret.down", "Move Down", "Keyboard", down).caret().key("Down").params(ext).pure(),
+        CommandSpec::new("caret.wordLeft", "Previous Word", "Keyboard", word_left)
+            .caret()
+            .key("Mod+Left")
+            .params(ext)
+            .pure(),
+        CommandSpec::new("caret.wordRight", "Next Word", "Keyboard", word_right)
+            .caret()
+            .key("Mod+Right")
+            .params(ext)
+            .pure(),
         CommandSpec::new("caret.paragraphUp", "Previous Paragraph", "Keyboard", paragraph_up)
+            .caret()
             .key("Mod+Up")
             .params(ext)
             .pure(),
         CommandSpec::new("caret.paragraphDown", "Next Paragraph", "Keyboard", paragraph_down)
+            .caret()
             .key("Mod+Down")
             .params(ext)
             .pure(),
-        CommandSpec::new("caret.lineStart", "Start of Paragraph", "Keyboard", home).key("Home").params(ext).pure(),
-        CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end).key("End").params(ext).pure(),
+        CommandSpec::new("caret.lineStart", "Start of Paragraph", "Keyboard", home)
+            .caret()
+            .key("Home")
+            .params(ext)
+            .pure(),
+        CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end).caret().key("End").params(ext).pure(),
         CommandSpec::new("caret.docStart", "Start of Document", "Keyboard", doc_start)
+            .caret()
             .key("Mod+Home")
             .params(ext)
             .pure(),
-        CommandSpec::new("caret.docEnd", "End of Document", "Keyboard", doc_end).key("Mod+End").params(ext).pure(),
-        CommandSpec::new("select.all", "Select All", "Edit › Selection", all).key("Mod+A").pure(),
+        CommandSpec::new("caret.docEnd", "End of Document", "Keyboard", doc_end)
+            .caret()
+            .key("Mod+End")
+            .params(ext)
+            .pure(),
+        CommandSpec::new("select.all", "Select All", "Edit › Selection", all).caret().key("Mod+A").pure(),
         CommandSpec::new("select.set", "Set Selection", "Agents", set)
+            .caret()
             .params(r#"{"anchor": {"block": n, "off": n}, "focus"?: {"block": n, "off": n}}"#)
             .example(r#"{"anchor": {"block": 1, "off": 0}, "focus": {"block": 1, "off": 4}}"#)
             .pure(),
         CommandSpec::new("select.text", "Select Text", "Agents", select_text)
+            .caret()
             .params(r#"{"text": string, "occurrence"?: n (1-based)}"#)
             .example(r#"{"text": "command"}"#)
             .pure(),

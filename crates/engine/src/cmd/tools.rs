@@ -11,17 +11,17 @@ const MAX_MACRO_STEPS: usize = 10_000;
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("tools.agentControl", "Inspect Agent Control", "Tools › Agent", agent_control)
+        CommandSpec::new("tools.agentControl", "Inspect Agent Control", "Tools › Agent", agent_control).unrecorded()
             .params(r#"{"clear"?: bool (forget the requests)} (the channel agents reach this session on, how many requests they made, the last ones)"#)
             .example(r#"{}"#)
             .pure(),
-        CommandSpec::new("tools.wordCount", "Word Count", "Review › Proofing", word_count).pure(),
-        CommandSpec::new("tools.openDailyNote", "Open Today's Daily Note", "Tools › Notes", daily_note)
+        CommandSpec::new("tools.wordCount", "Word Count", "Review › Proofing", word_count).unrecorded().pure(),
+        CommandSpec::new("tools.openDailyNote", "Open Today's Daily Note", "Tools › Notes", daily_note).unrecorded()
             .params(r#"{"date"?: "YYYY-MM-DD" (default: today, local time)}"#)
             .example(r#"{"date": "2026-10-20"}"#)
             .when(|s| if s.vault_root.is_some() { None } else { Some("no vault is open") })
             .loads(),
-        CommandSpec::new("tools.insertTemplate", "Insert Template", "Tools › Notes", insert_template)
+        CommandSpec::new("tools.insertTemplate", "Insert Template", "Tools › Notes", insert_template).unrecorded()
             .params(r#"{"name"?: string (a note of the template folder; without it: the list of templates), "now"?: "YYYY-MM-DD[THH:MM[:SS]]" (default: the local time)} (replaces {{title}}, {{date}}, {{time}}, {{date:FORMAT}}, {{time:FORMAT}}; the template's properties are added to the note's)"#)
             .example(r#"{}"#)
             .when(|s| {
@@ -33,11 +33,11 @@ pub fn specs() -> Vec<CommandSpec> {
                     None
                 }
             }),
-        CommandSpec::new("tools.recordMacro", "Record Macro", "View › Macros", record)
+        CommandSpec::new("tools.recordMacro", "Record Macro", "View › Macros", record).unrecorded()
             .params(r#"{"action": "start" | "stop"}"#)
             .example(r#"{"action": "start"}"#)
             .pure(),
-        CommandSpec::new("tools.playMacro", "Play Macro", "View › Macros", play)
+        CommandSpec::new("tools.playMacro", "Play Macro", "View › Macros", play).unrecorded()
             .params(r#"{"steps": [{"command": id, "params"?: object}]}"#)
             .example(
                 r#"{"steps": [{"command": "caret.docEnd"}, {"command": "text.insert", "params": {"text": "!"}}]}"#,

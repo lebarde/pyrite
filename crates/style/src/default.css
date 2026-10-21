@@ -20,6 +20,7 @@
  *         strong, em, del, mark, code, a (.wikilink .external .embed)
  *         span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
  *         ::selection
+ *       figure (.image .note .missing)              an embed under its line
  *
  * A theme usually overrides the variables below, then any rule. The variables come in
  * tiers: the palette (--accent, --background…, --text…), what is derived from it
@@ -185,6 +186,14 @@ editor {
   padding: 24px 32px;
 }
 ::selection { background: var(--selection); }
+figure.note {
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+}
+figure.missing { color: var(--text-faint); background: var(--background-code); border-radius: var(--radius); padding: 4px 8px; }
 
 h1, h2, h3, h4, h5, h6 {
   font-weight: var(--heading-weight);

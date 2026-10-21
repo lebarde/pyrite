@@ -9,6 +9,8 @@ description = "Pyrite L6: the egui front end (thin: reads the Session, runs comm
 pyrite-engine = { workspace = true }
 egui = "0.36"
 serde_json = { workspace = true }
+# Decodes pictures embedded in notes (pure Rust, MIT/Apache-2.0).
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
 
 [dev-dependencies]
 egui_kittest = "0.36"

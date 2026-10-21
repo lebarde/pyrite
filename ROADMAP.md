@@ -59,6 +59,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-21 | Core features: search pane (Mod+Shift+F; a query language: words, "phrases", -exclusions, path:, file:, tag:; hits highlighted, a click opens the note on the hit); fuzzy palette and Quick Switcher with command icons; tags pane (counts, nested tags), outline, properties panel (edit, add, remove); `[[note#` suggests headings, `[[note\|` aliases; embeds in the editor (pictures with `\|width`, embedded notes and sections, missing names; the `image` crate decodes), attachments folder setting and drop-to-attach (`file.addAttachment`); text and interface fonts in the settings; parity 92.4% |
 | 2026-10-21 | Graph time-lapse (`graph.timelapse`, Obsidian's "Animate", made into a film): the vault grows again note after note in the order the notes were made (their `created` or `date` property, else the file's date; a copied vault with no dates grows out from its most linked note), each dot born out of the note it links to with a pop and a ring of light, its lines growing toward it, the month and the number of notes running on a bar you can scrub (Space pauses, Escape stops); agents get the order and dates as JSON, and `graph.exportSvg {"animate": true}` writes an animated SVG any browser plays; parity raised to 91.9% |
 | 2026-10-21 | BUGS.md: F11 full screen, Normal or Focus Mode (Settings › Full screen: only the note; dim the other paragraphs, writing without deleting, typewriter scrolling; `workspace.toggleFullscreen`, `workspace.setFullscreenMode`, `focus.*`); the desktop window reopens maximized or at its place and size (`engine::window`, `window.json` in the user's cache folder) |
 | 2026-10-21 | BUGS.md: the graph button opens the open note's local graph (depth setting, 2), else the vault's; Mod+click opens the vault's graph in a new tab (a tab can show a graph); without a vault the graph view shows what it will be; `graph.zoomIn/zoomOut/zoomToFit`; right-click a note (graph or explorer) for Open in new tab, Rename, Move file to…, Copy path (Pyrite URL, vault path, system path: `file.copyUrl`, `file.copyPath`, `file.copySystemPath`), Delete; every command has an icon (`engine::icons`, listed by `commands`) shown in the context menus; the open tabs come back with the vault (`.pyrite/workspace.json`, Settings › General) |
@@ -100,6 +101,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Search pane, panels, embeds |
 | 2026-10-21 | minor | Graph time-lapse; full screen and Focus Mode; headline numbers |
 | 2026-10-21 | minor | BUGS.md: graph button, menus with icons, tabs reopened |
 | 2026-10-20 | minor | Settings window, formatting bar, toolbar icons |

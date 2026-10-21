@@ -335,14 +335,24 @@ impl PropertiesPane {
             hint(ui, look, BACKLINKS, "No properties");
         }
         let width = ui.available_width();
-        egui::Grid::new("properties").num_columns(3).spacing([6.0, 4.0]).show(ui, |ui| {
-            for (k, v) in &s.doc.frontmatter {
-                ui.label(egui::RichText::new(k).font(look.font(&key_style)).color(color(key_style.color)));
+        // Each property on its row: its name (a fixed column), its value, ×.
+        let name_w = 76.0;
+        let value_w = (width - name_w - 36.0).max(60.0);
+        for (k, v) in &s.doc.frontmatter {
+            ui.horizontal(|ui| {
+                let (r, _) = ui.allocate_exact_size(vec2(name_w, ui.spacing().interact_size.y), Sense::hover());
+                ui.painter().text(
+                    r.left_center(),
+                    egui::Align2::LEFT_CENTER,
+                    k,
+                    look.font(&key_style),
+                    color(key_style.color),
+                );
                 let mut text = match &self.editing {
                     Some((ek, t)) if ek == k => t.clone(),
                     _ => v.clone(),
                 };
-                let resp = ui.add(egui::TextEdit::singleline(&mut text).desired_width((width * 0.55).max(60.0)));
+                let resp = ui.add(egui::TextEdit::singleline(&mut text).desired_width(value_w));
                 if resp.changed() || resp.has_focus() {
                     self.editing = Some((k.clone(), text.clone()));
                 }
@@ -358,22 +368,25 @@ impl PropertiesPane {
                 if ui.small_button("×").on_hover_text("Remove Property").clicked() {
                     ask = Some(Ask::Run("props.removeProperty", json!({"key": k})));
                 }
-                ui.end_row();
-            }
-            if let Some((name, value)) = &mut self.adding {
-                let a = ui.add(egui::TextEdit::singleline(name).hint_text("name").desired_width(70.0));
-                let b = ui
-                    .add(egui::TextEdit::singleline(value).hint_text("value").desired_width((width * 0.55).max(60.0)));
+            });
+        }
+        if let Some((mut name, mut value)) = self.adding.take() {
+            let mut keep = true;
+            ui.horizontal(|ui| {
+                let a = ui.add(egui::TextEdit::singleline(&mut name).hint_text("name").desired_width(name_w - 6.0));
+                let b = ui.add(egui::TextEdit::singleline(&mut value).hint_text("value").desired_width(value_w));
                 let enter = ui.input(|i| i.key_pressed(egui::Key::Enter)) && (a.lost_focus() || b.lost_focus());
                 if ui.small_button("✓").clicked() || enter {
                     if !name.trim().is_empty() {
                         ask = Some(Ask::Run("props.addProperty", json!({"key": name.trim(), "value": value})));
                     }
-                    self.adding = None;
+                    keep = false;
                 }
-                ui.end_row();
+            });
+            if keep {
+                self.adding = Some((name, value));
             }
-        });
+        }
         if self.adding.is_none() && row(ui, look, BACKLINKS, &["action"], 0.0, "Add property", "", None).clicked() {
             self.adding = Some((String::new(), String::new()));
         }

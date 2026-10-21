@@ -117,6 +117,13 @@ pub const NODES: &[NodeDef] = &[
     node("tr", TR, &[], &["editor"], "a table row (`.head`, `.delimiter`)"),
     node("th", &[], &[], &["tr"], "a header cell"),
     node("td", &[], &[], &["tr"], "a cell"),
+    node(
+        "figure",
+        &["image", "note", "missing"],
+        &[],
+        &["editor"],
+        "an embed under its line: a picture (`.image`), an embedded note's text (`.note`), a name the vault doesn't have (`.missing`)",
+    ),
     node("strong", &[], &[], INLINE_PARENTS, "`**bold**`"),
     node("em", &[], &[], INLINE_PARENTS, "`*italic*`"),
     node("del", &[], &[], INLINE_PARENTS, "`~~struck~~`"),

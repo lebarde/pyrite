@@ -94,6 +94,10 @@ pub struct Line {
     frame: Rect,
     /// Its Markdown syntax is hidden: links and boxes react to a plain click.
     rendered: bool,
+    /// Its embeds (pictures, notes), placed on screen.
+    embeds: Vec<(Rect, crate::embeds::Shown)>,
+    /// Only embeds, caret elsewhere: the embeds show in place of the text.
+    hide_text: bool,
 }
 
 /// What the mouse asks the app to do (each is a command).
@@ -188,6 +192,8 @@ pub struct Editor {
     measured: HashMap<usize, Measured>,
     /// Blocks laid out in the last frame (the rest came from the cache), for tests.
     pub laid_out: usize,
+    /// Pictures and notes shown by embeds.
+    embeds: crate::embeds::Embeds,
 }
 
 /// The blocks hidden by folded headings.
@@ -514,6 +520,25 @@ impl Editor {
         Columns { x, w, pad, aligns: t.aligns.clone() }
     }
 
+    /// What line `block` embeds, as last placed: `image`, `note` or `missing`, with its size;
+    /// and whether its text is hidden (tests).
+    pub fn embeds_of(&self, block: usize) -> (Vec<(&'static str, Vec2)>, bool) {
+        let Some(line) = self.lines.iter().find(|l| l.block == block) else { return (Vec::new(), false) };
+        let kinds = line
+            .embeds
+            .iter()
+            .map(|(r, e)| {
+                let k = match e {
+                    crate::embeds::Shown::Image(..) => "image",
+                    crate::embeds::Shown::Note(..) => "note",
+                    crate::embeds::Shown::Missing(..) => "missing",
+                };
+                (k, r.size())
+            })
+            .collect();
+        (kinds, line.hide_text)
+    }
+
     /// Paint the document (only the visible lines); returns what the mouse asks for, if any.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Action> {
         let editor_style = look.style(&[EDITOR]);
@@ -585,12 +610,34 @@ impl Editor {
                 let (pad, border) = (st.padding, st.border_width);
                 y += st.margin.top;
                 let origin = pos2(left + pad.left + border.left, y + border.top + pad.top);
+                // Embeds show under the line (Source mode shows only the text); a line of
+                // nothing but embeds shows them in its place while the caret is elsewhere.
+                let rendered = mode != Mode::Source && !active;
+                let found = if mode == Mode::Source || kind != Kind::Line {
+                    Vec::new()
+                } else {
+                    crate::embeds::of_line(&block.text, &l.links)
+                };
+                let hide_text = rendered && !found.is_empty() && crate::embeds::only_embeds(&block.text, &l.links);
+                let inner_w = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
+                let mut placed = Vec::new();
+                let mut ey = if hide_text { origin.y } else { origin.y + l.galley.size().y + 4.0 };
+                for (_, target) in &found {
+                    if let Some(shown) = self.embeds.show(ui, look, s, target, inner_w) {
+                        let size = shown.size();
+                        placed.push((Rect::from_min_size(pos2(origin.x, ey), size), shown));
+                        ey += size.y + 6.0;
+                    }
+                }
+                let text_h = if hide_text && !placed.is_empty() { 0.0 } else { l.galley.size().y };
+                let embeds_h = if placed.is_empty() { 0.0 } else { ey - origin.y - text_h - 6.0 };
                 let frame = Rect::from_min_size(
                     pos2(left, y),
-                    vec2(wrap, l.galley.size().y + border.top + pad.top + pad.bottom + border.bottom),
+                    vec2(wrap, text_h + embeds_h.max(0.0) + border.top + pad.top + pad.bottom + border.bottom),
                 );
                 y = frame.bottom() + st.margin.bottom;
-                lines.push(Line { block: i, layout: l, origin, frame, rendered: mode != Mode::Source && !active });
+                let hide_text = hide_text && !placed.is_empty();
+                lines.push(Line { block: i, layout: l, origin, frame, rendered, embeds: placed, hide_text });
             }
             self.cache.retain(|_, c| c.used);
             self.measured.retain(|_, m| m.used);
@@ -629,9 +676,14 @@ impl Editor {
                         tint(line.layout.selection.background, &line.layout.selection),
                     );
                 }
-                painter.galley(line.origin, Arc::clone(line.galley()), color(ls.color));
-                for b in &line.layout.boxes {
-                    paint_checkbox(painter, line, b);
+                if !line.hide_text {
+                    painter.galley(line.origin, Arc::clone(line.galley()), color(ls.color));
+                    for b in &line.layout.boxes {
+                        paint_checkbox(painter, line, b);
+                    }
+                }
+                for (r, shown) in &line.embeds {
+                    paint_embed(painter, *r, shown);
                 }
             }
 
@@ -843,6 +895,21 @@ fn paint_checkbox(painter: &egui::Painter, line: &Line, b: &Checkbox) {
         painter.line_segment([p(0.42, 0.72), p(0.78, 0.30)], ink);
     } else {
         painter.rect_stroke(rect, size / 5.0, stroke, egui::StrokeKind::Inside);
+    }
+}
+
+/// Paint an embed in its place: a picture, or a note's text (or a missing name) in its frame.
+fn paint_embed(painter: &egui::Painter, r: Rect, shown: &crate::embeds::Shown) {
+    use crate::embeds::Shown;
+    match shown {
+        Shown::Image(tex, _) => {
+            let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+            painter.image(*tex, r, uv, egui::Color32::WHITE);
+        }
+        Shown::Note(g, st) | Shown::Missing(g, st) => {
+            paint_box(painter, r, st);
+            painter.galley(r.min + vec2(st.padding.left, st.padding.top), Arc::clone(g), color(st.color));
+        }
     }
 }
 

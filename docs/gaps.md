@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (tabs reopened, graph menus) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (search pane, panels, embeds) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: alpha now, then beta). Each says what's missing, the
@@ -13,11 +13,10 @@ gap closes.
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
 | 1 | **Hand check of the alpha gate** | B | every row passes in automated tests and headless screenshots only | no person has used the desktop app on a real vault | ~2 | [roadmap.md](roadmap.md#alpha-gate-core-workflows) |
-| 3 | **Images and embeds in the editor** | B | embeds (`![[note]]`) and Markdown images render as styled links | notes with pictures, transclusion | ~12 | [ui-parity.md](ui-parity.md) |
 | 5 | **CSS theming and visual polish** | — | coherent CSS subset, vocabulary, variable tiers and accent/size/font settings done (T1–T4); no settings UI for them yet, two bundled font families, not yet compared side by side | first impression, comfort | ~10 | [theming.md](theming.md) |
-| 6 | **Search pane and fuzzy ranking** | — | `search.global`, `search.tags` are commands without a pane; palette and switcher match substrings | finding notes in large vaults | ~15 | [ui-parity.md](ui-parity.md) |
-| 7 | **More settings** | — | the settings window exists (`workspace.openSettings`: Editor, Files and links, Templates, Appearance; saved in `.pyrite/`); missing: fonts, CSS snippets, attachments folder, hotkeys | discoverability for non-agents | ~8 | [ui-parity.md](ui-parity.md) |
-| 8 | **Properties view and tags pane** | — | `props.*` commands, frontmatter kept verbatim; no panel | metadata users | ~12 | [file-format-parity.md](file-format-parity.md) |
+| 6 | **Search, the rest** | — | search pane with a query language (words, phrases, exclusions, path:, file:, tag:), fuzzy palette and switcher done; no regex, `line:`/`section:` operators, search-and-replace across files, saved searches | power search | ~6 | [ui-parity.md](ui-parity.md) |
+| 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts; saved in `.pyrite/`); missing: CSS snippets list, hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
+| 8 | **Properties, the rest** | — | properties panel (edit, add, remove) and tags pane done; no typed properties (dates, checkboxes, lists as chips), no properties in the note itself | metadata users | ~6 | [file-format-parity.md](file-format-parity.md) |
 | 9 | **Split panes, pinned tabs** | — | tabs done (commands, tab bar, open in new tab, graph tabs, reopened with the vault); no split panes, no pinned tabs | multitasking | ~12 | [ui-parity.md](ui-parity.md) |
 | 10 | **macOS, Windows and web builds** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
 | 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs, time-lapse); no force sliders, search-query colour groups, local graph in the sidebar | visual links | ~8 | [ui-parity.md](ui-parity.md) |
@@ -40,6 +39,7 @@ gap closes.
 | Wikilinks and backlinks engine | M1.4–M1.5, G4.4 (follow at the position), G5.1 (hashed resolution, backlinks panel) |
 | Quick Switcher and command palette | M3.1, G4.3 (palette fixes), G5.1 (switcher in the desktop app) |
 | Markdown source and rendering | G4.1 (lossless), G4.2 (render runs), G4.3 (rendered editor), G4.5 (tables) |
+| Images and embeds in the editor (#3) | G6: pictures (`\|width`), embedded notes and sections, missing names; attachments folder, drop to attach |
 | File explorer sidebar | G5.1 (tree), G5.2 (create, rename, delete) |
 | `[[` suggestions while typing | 2026-10-21: `link.suggest`, `link.completeWikilink`, the list under the caret; headings and aliases after `#` / `\|` left |
 | Graph view (global and local) | 2026-10-21: `graph.openGlobal` (`Mod+G`), `graph.openLocal`, `graph.data`, `graph.exportSvg`; force layout in `engine::graph_view`, drawn live in the app |
@@ -49,6 +49,7 @@ gap closes.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | #3 closed (embeds); #6, #7, #8 narrowed (search pane, panels, settings) |
 | 2026-10-21 | minor | #11: time-lapse |
 | 2026-10-21 | minor | #9: tabs reopened with the vault; #11: zoom commands, note menus, graph tabs |
 | 2026-10-21 | minor | #11 graph view landed (the rest: force settings, groups, sidebar local graph) |

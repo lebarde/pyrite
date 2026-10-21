@@ -37,6 +37,7 @@ app (:root, .theme-light | .theme-dark)
       strong, em, del, mark, code, a (.wikilink .external .embed)
       span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
       ::selection
+    figure (.image .note .missing)                                  an embed: picture, note, missing
 ```
 
 - The graph view is drawn from `graph` (background; its colour, font and size are the labels'),
@@ -221,7 +222,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
-| 2026-10-21 | minor | `sidebar > button` (the panels' views) |
+| 2026-10-21 | minor | `sidebar > button` (the panels' views), `editor > figure` (embeds) |
 | 2026-10-21 | minor | `--focus-dim` |
 | 2026-10-21 | minor | `menu > item` (`.title`, `.danger`), `--text-error` |
 | 2026-10-21 | minor | `graph`, `node`, `link`; variables `--graph-node`, `--graph-line`, `--graph-1` to `--graph-6` |

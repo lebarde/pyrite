@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 use crate::Registry;
 
 /// The parity percentage may never fall below this. Raise it when you close gaps; never lower it.
-pub const PARITY_FLOOR: f64 = 91.5;
+pub const PARITY_FLOOR: f64 = 92.0;
 
 /// `Area|Group|Feature|command id`
 pub const CATALOG: &str = "\
@@ -63,6 +63,11 @@ Search|Vault|Search in Vault|search.global
 Search|In File|Find|find.find
 Search|In File|Replace|find.replace
 Search|Tags|Search Tags|search.tags
+Search|Tags|Tags View|workspace.showTags
+Search|Vault|Search Pane|workspace.showSearch
+View|Sidebars|Outline|workspace.showOutline
+Properties|Metadata|File Properties View|workspace.showProperties
+File|Attachments|Attach File|file.addAttachment
 View|Panes|Split Vertically|workspace.splitVertical
 View|Panes|Split Horizontally|workspace.splitHorizontal
 View|Panes|Close Active Tab|workspace.closeTab

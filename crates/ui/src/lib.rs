@@ -13,6 +13,7 @@
 
 pub mod bars;
 pub mod editor;
+pub mod embeds;
 pub mod film;
 pub mod graph;
 pub mod icons;
@@ -469,6 +470,16 @@ impl App {
         }
         self.now = ctx.input(|i| i.time);
         self.autosave(&ctx);
+        // Files dropped on the window become attachments, embedded at the caret.
+        let dropped: Vec<std::path::PathBuf> = ctx.input(|i| {
+            i.raw.dropped_files.iter().map(|f| f.path().to_path_buf()).filter(|p| !p.as_os_str().is_empty()).collect()
+        });
+        for path in dropped {
+            if self.session.vault_root.is_some() && !self.shows_empty_tab() && self.session.graph_view.is_none() {
+                self.run("file.addAttachment", json!({"source": path}));
+                self.editor.reveal = true;
+            }
+        }
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(&ctx);
         // Full screen follows the session (F11, `workspace.toggleFullscreen`); Focus Mode shows
@@ -1581,6 +1592,42 @@ mod tests {
         h.key_press(Key::Enter);
         h.run();
         assert_eq!(h.state().session.doc.frontmatter.get("status").map(String::as_str), Some("done"));
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Embeds: a picture shows (at its `|width`), a note's section shows in a frame, a missing
+    /// name says so; a line of only embeds shows them in its place until the caret comes.
+    #[test]
+    fn pictures_and_notes_are_embedded() {
+        let (dir, mut s) = vault("embeds");
+        let img = image::RgbaImage::from_pixel(40, 20, image::Rgba([200, 30, 30, 255]));
+        img.save(dir.join("red.png")).unwrap();
+        std::fs::write(dir.join("Part.md"), "# One\nfirst\n# Two\nsecond").unwrap();
+        std::fs::write(
+            dir.join("Host.md"),
+            "top\n![[red.png]]\n![[red.png|20]] and text\n![[Part#Two]]\n![[nowhere.png]]",
+        )
+        .unwrap();
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        s.run("file.open", &json!({"path": "Host.md"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let e = |h: &Harness<'static, App>, b: usize| h.state().editor.embeds_of(b);
+        assert_eq!(e(&h, 1), (vec![("image", egui::vec2(40.0, 20.0))], true));
+        let (third, hidden) = e(&h, 2);
+        assert_eq!(third, vec![("image", egui::vec2(20.0, 10.0))]);
+        assert!(!hidden, "text beside an embed stays");
+        assert_eq!(e(&h, 3).0.first().map(|x| x.0), Some("note"));
+        assert_eq!(e(&h, 4).0.first().map(|x| x.0), Some("missing"));
+        // The caret on the line: its source shows, the picture under it.
+        h.state_mut().run("select.set", json!({"anchor": {"block": 1, "off": 0}, "focus": {"block": 1, "off": 0}}));
+        h.run();
+        assert!(!e(&h, 1).1);
+        // Source mode shows no embeds.
+        h.state_mut().run("workspace.setViewMode", json!({"mode": "source"}));
+        h.run();
+        assert!(e(&h, 2).0.is_empty());
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
         let _ = std::fs::remove_dir_all(&dir);
     }

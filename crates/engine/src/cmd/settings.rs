@@ -70,6 +70,18 @@ pub fn describe(s: &Session) -> Value {
             t.name.clone()
         }
     };
+    // The bundled families a font role can use; "default": the theme's own.
+    let fonts = |role: &str| -> Vec<(String, String, Value)> {
+        vec![
+            ("default".into(), "Theme default".into(), json!({"role": role})),
+            ("Liberation Sans".into(), "Liberation Sans".into(), json!({"role": role, "family": "Liberation Sans"})),
+            (
+                "Liberation Mono".into(),
+                "Liberation Mono (typewriter)".into(),
+                json!({"role": role, "family": "Liberation Mono"}),
+            ),
+        ]
+    };
     let o = &s.options;
     let locations = [
         ("root", "Vault folder"),
@@ -116,6 +128,8 @@ pub fn describe(s: &Session) -> Value {
             choice("scheme", "Base color scheme", "Light or dark", scheme_name(a.scheme), "appearance.setScheme", schemes),
             choice("theme", "Theme", "A theme made for one scheme switches to it", &theme, "appearance.setTheme", themes),
             {"id": "accent", "label": "Accent color", "doc": "Links, tags, the caret and selections", "kind": "color", "value": a.settings.accent.map(|c| c.hex()), "command": "appearance.setAccentColor", "param": "color"},
+            choice("textFont", "Text font", "The note's font (bundled: Liberation Sans, Liberation Mono)", a.settings.font_text.as_deref().unwrap_or("default"), "appearance.setFont", fonts("text")),
+            choice("interfaceFont", "Interface font", "The panels', bars' and menus' font", a.settings.font_interface.as_deref().unwrap_or("default"), "appearance.setFont", fonts("interface")),
             {"id": "fontSize", "label": "Font size", "doc": "The note's text size, in pixels", "kind": "number", "value": a.settings.font_size, "min": FONT_SIZES.start(), "max": FONT_SIZES.end(), "unit": "px", "reset": true, "command": "appearance.setFontSize", "param": "size"},
         ]},
     ]})

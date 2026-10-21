@@ -56,8 +56,13 @@ pub fn removed(s: &mut Session, p: &Path) {
     }
 }
 
-/// A note moved from `from` (already gone) to `to`: index it at its new place.
+/// A note moved from `from` (already gone) to `to`: index it at its new place. A folder that
+/// moved takes its notes along: the vault is indexed again.
 pub fn moved(s: &mut Session, from: &Path, to: &Path) {
+    if io::is_folder(&s.access, to) {
+        reindex(s);
+        return;
+    }
     let old = s.vault_root.as_ref().and_then(|root| {
         // `from` no longer exists: its folder still does.
         let rel = io::vault_relative(root, from)?;

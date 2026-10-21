@@ -951,6 +951,7 @@ fn every_setting_is_a_command_that_accepts_its_values() {
                 "choice" => set["options"].as_array().unwrap().iter().map(|o| o["params"].clone()).collect(),
                 "color" => vec![json!({ param: "#aa3355" }), json!({})],
                 "number" => vec![json!({ param: set["max"] }), json!({ param: set["min"] }), json!({})],
+                "text" => vec![json!({ param: "Notes/Sub" }), json!({ param: "" })],
                 k => panic!("unknown kind {k}"),
             };
             for t in tries {
@@ -968,5 +969,101 @@ fn every_setting_is_a_command_that_accepts_its_values() {
     assert!(!t.appearance.format_bar);
     let desc = t.run("workspace.openSettings", &json!({})).unwrap();
     assert_eq!(desc["sections"][0]["settings"][1]["value"], json!(false));
+    // The options of files and templates too.
+    s.run("files.setNewNoteFolder", &json!({"folder": "/Inbox/"})).unwrap();
+    s.run("files.setUpdateLinks", &json!({"value": false})).unwrap();
+    s.run("templates.setDateFormat", &json!({"format": "DD/MM/YYYY"})).unwrap();
+    assert!(s.run("files.setNewNoteFolder", &json!({"folder": "../out"})).is_err());
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.options.new_note_folder, "Inbox");
+    assert_eq!(t.options.new_note_location, crate::options::NewNoteLocation::Folder);
+    assert!(!t.options.update_links);
+    assert_eq!(t.options.date_format, "DD/MM/YYYY");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// "Default location for new notes": New Note and links to missing notes create their note
+/// in the vault's root, the open note's folder, or a chosen folder (created if needed).
+#[test]
+fn new_notes_go_where_the_setting_says() {
+    let (dir, mut s) = temp_vault("newnotes-location");
+    std::fs::create_dir_all(dir.join("projects")).unwrap();
+    std::fs::write(dir.join("projects/plan.md"), "see [[Missing]]\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "projects/plan.md"})).unwrap();
+
+    s.run("files.setNewNoteLocation", &json!({"location": "current"})).unwrap();
+    let r = s.run("file.new", &json!({})).unwrap();
+    assert_eq!(r["created"], json!("projects/Untitled.md"));
+
+    s.run("files.setNewNoteFolder", &json!({"folder": "Inbox"})).unwrap();
+    let r = s.run("file.new", &json!({})).unwrap();
+    assert_eq!(r["created"], json!("Inbox/Untitled.md"));
+    let r = s.run("file.new", &json!({"folder": ""})).unwrap();
+    assert_eq!(r["created"], json!("Untitled.md"), "an explicit folder wins");
+
+    s.run("file.open", &json!({"path": "projects/plan.md"})).unwrap();
+    s.run("link.followLink", &json!({"target": "Missing"})).unwrap();
+    assert!(dir.join("Inbox/Missing.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Renaming a note rewrites the links to it, byte for byte elsewhere; the notes open in tabs
+/// show the new text; the backlinks follow.
+#[test]
+fn renaming_a_note_updates_the_links_to_it() {
+    let (dir, mut s) = temp_vault("relink");
+    std::fs::write(dir.join("A.md"), "# A\n").unwrap();
+    std::fs::write(dir.join("B.md"), "see [[A]], [[ A#Sec | alias ]] and ![[A]]\r\nnot [[Other]]\r\n").unwrap();
+    std::fs::write(dir.join("notes/C.md"), "---\nup: \"[[A]]\"\n---\n[[A.md]]\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    s.run("file.open", &json!({"path": "notes/C.md", "newTab": true})).unwrap();
+    s.run("file.open", &json!({"path": "A.md", "newTab": true})).unwrap();
+
+    let r = s.run("file.rename", &json!({"to": "Renamed.md"})).unwrap();
+    assert_eq!(r["linksUpdated"]["notes"], json!(2));
+    assert_eq!(r["linksUpdated"]["links"], json!(5));
+    let b = std::fs::read_to_string(dir.join("B.md")).unwrap();
+    assert_eq!(b, "see [[Renamed]], [[ Renamed#Sec | alias ]] and ![[Renamed]]\r\nnot [[Other]]\r\n");
+    let c = std::fs::read_to_string(dir.join("notes/C.md")).unwrap();
+    assert_eq!(c, "---\nup: \"[[Renamed]]\"\n---\n[[Renamed]]\n");
+    // The tab of B shows its new text.
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    assert!(s.doc.plain_text().starts_with("see [[Renamed]]"), "{}", s.doc.plain_text());
+    let back = s.run("link.showBacklinks", &json!({"path": "Renamed.md"})).unwrap();
+    assert_eq!(back["backlinks"].as_array().map(Vec::len), Some(2), "{back}");
+
+    // Off: the links stay.
+    s.run("files.setUpdateLinks", &json!({"value": false})).unwrap();
+    s.run("file.rename", &json!({"from": "Renamed.md", "to": "Again.md"})).unwrap();
+    assert!(std::fs::read_to_string(dir.join("B.md")).unwrap().contains("[[Renamed]]"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Moving a folder moves its notes: path links follow, name links stay while the name is
+/// unique, and become paths when it no longer is; the index follows the folder.
+#[test]
+fn moving_a_folder_updates_the_links_into_it() {
+    let (dir, mut s) = temp_vault("relink-folder");
+    std::fs::create_dir_all(dir.join("archive")).unwrap();
+    std::fs::write(dir.join("notes/D.md"), "# D\n").unwrap();
+    std::fs::write(dir.join("notes/Plan.md"), "# Plan\n").unwrap();
+    std::fs::write(dir.join("index.md"), "[[notes/D]] [[D]] [[Plan]]\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let r = s.run("vault.moveFile", &json!({"from": "notes", "to": "archive/notes"})).unwrap();
+    assert_eq!(r["linksUpdated"]["links"], json!(1), "{r}");
+    assert_eq!(std::fs::read_to_string(dir.join("index.md")).unwrap(), "[[archive/notes/D]] [[D]] [[Plan]]\n");
+    let back = s.run("link.showBacklinks", &json!({"path": "archive/notes/D.md"})).unwrap();
+    assert_eq!(back["backlinks"].as_array().map(Vec::len), Some(1), "{back}");
+
+    // Another `Plan` nearer the root: the moved one is named by its path.
+    std::fs::write(dir.join("Plan.md"), "# other\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    std::fs::write(dir.join("index.md"), "[[archive/notes/Plan]]\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("vault.moveFile", &json!({"from": "archive/notes/Plan.md", "to": "Kept.md"})).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join("index.md")).unwrap(), "[[Kept]]\n");
     let _ = std::fs::remove_dir_all(&dir);
 }

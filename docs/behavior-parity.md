@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (tabs) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (links follow renames, location for new notes) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -40,12 +40,14 @@ changes, change it here and in the tests together. A row without a test is a wis
 | `Mod+Left` / `Mod+Right` (macOS: `Alt`) | the caret skips spaces, then one word (letters, digits, `_`) or one run of punctuation; at a paragraph's end it goes to the next paragraph; `Shift` extends (confirmed by the owner) | `word_moves_skip_spaces_then_one_word_or_punctuation_run` |
 | `Mod+Up` / `Mod+Down` | the caret goes to the start of the paragraph (source line), else the previous one / the next one's start, over blank lines; `Shift` extends (owner's request, confirmed) | `paragraph_moves_go_to_paragraph_starts_over_blank_lines` |
 | `Mod+Backspace` / `Mod+Delete` (macOS: `Alt`) | delete back to the word's start / up to its end; at a paragraph's edge, join the paragraphs; a selection is deleted instead | `delete_word_backward_and_forward` |
-| Click an unresolved link | the note is created empty and opened: at the link's path when it names folders, else in the folder for new notes (the vault root until a setting chooses it) | `following_an_unresolved_link_creates_the_note` |
+| Click an unresolved link | the note is created empty and opened: at the link's path when it names folders, else in the folder for new notes (the "Default location for new notes" setting) | `following_an_unresolved_link_creates_the_note` |
 | New Tab (`Mod+T`), Next / Previous Tab (`Ctrl+Tab`, `Mod+PageDown` / `Ctrl+Shift+Tab`, `Mod+PageUp`, wrapping), `Mod+1`…`Mod+8`, `Mod+9` (last) | each tab keeps its note, caret and undo history; the note left is saved; a new tab is empty and offers New Note, Go to File, Close | `tabs_keep_their_note_selection_and_history` |
 | Mod+click a note in the explorer or the backlinks, or middle-click it; Mod+click a rendered link (`newTab`) | the note opens in a new tab after the active one (an unresolved link creates its note) | `a_link_opens_in_a_new_tab` |
 | Close Tab (`Mod+W`, the tab's ×, middle click), Close Other Tabs, Reopen Closed Tab (`Mod+Shift+T`) | the note is saved; the tab on the right becomes active, else the one on the left (to confirm by observation); closing the last tab leaves an empty one; reopen brings back the most recently closed note | `closing_tabs_saves_and_can_be_undone` |
 | Close a tab holding a new note with no file | refused unless `discard`: the unsaved note waits in its tab | `an_unsaved_new_note_survives_tab_changes` |
 | Rename, move or delete a note open in a tab | the tab follows the new name or folder; deleting closes the tab | `tabs_follow_renamed_and_deleted_notes` |
+| Rename or move a note or a folder ("Automatically update internal links", on by default; `updateLinks` per call) | every wikilink and embed to a moved note is rewritten: only its target as written changes (heading, alias, spacing and the rest of the file stay byte for byte, frontmatter included); the new target is the note's name when it is unique, else its path, and a path when the old link spelled one; notes open in tabs show the new text. standard Markdown links are not rewritten yet | `renaming_a_note_updates_the_links_to_it`, `moving_a_folder_updates_the_links_into_it` |
+| New Note, or a link to a missing note, with "Default location for new notes" | vault folder (default), the open note's folder, or a chosen folder (created if needed); an explicit `folder` wins; a link naming folders creates its note there | `new_notes_go_where_the_setting_says` |
 | Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
 | Insert Embed | formats as `![[target#heading]]` transclusion wikilink | `insert_embed_formats_as_transclusion_wikilink` |
 | Add, edit and remove frontmatter properties and tags | updates note metadata and YAML frontmatter properties | `frontmatter_property_and_tag_manipulation` |
@@ -65,6 +67,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Links follow renames and moves; location for new notes |
 | 2026-10-20 | minor | Tabs: new, switch, close, reopen, open in a new tab; one tab per note |
 | 2026-10-20 | minor | BUGS.md: word moves and deletes, paragraph moves (`Mod+Up` no longer folds), unresolved links create the note |
 | 2026-10-20 | minor | G5.2: new note, delete to trash, clipboard, daily note |

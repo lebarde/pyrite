@@ -302,6 +302,15 @@ impl Session {
         }
     }
 
+    /// A parked tab's note was rewritten on disk (its links updated): it shows the new text.
+    /// Parked notes with a file are never dirty, so nothing is lost.
+    pub(crate) fn reload_parked(&mut self, path: &Path, doc: Document) {
+        if let Some(p) = self.tabs.others.iter_mut().find(|p| p.path.as_deref() == Some(path) && !p.dirty) {
+            p.doc = doc;
+            p.doc.ensure_nonempty();
+        }
+    }
+
     /// A file or folder was deleted: the parked tabs showing it (or a note inside it) close.
     pub(crate) fn tabs_removed(&mut self, gone: &Path) {
         let mut i = 0;

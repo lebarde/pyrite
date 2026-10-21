@@ -14,6 +14,9 @@ pub struct Dialog {
     pub section: usize,
     /// A number being dragged: its setting and value (the command runs when the drag ends).
     dragging: Option<(String, f64)>,
+    /// A text being typed: its setting and text (the command runs on Enter or when the field
+    /// loses focus).
+    editing: Option<(String, String)>,
 }
 
 /// A field of a description (null when it is missing).
@@ -124,6 +127,22 @@ fn setting(ui: &mut egui::Ui, set: &Value, accent: [u8; 3], dialog: &mut Dialog,
                 if ui.color_edit_button_srgb(&mut c).changed() {
                     let hex = format!("#{:02x}{:02x}{:02x}", c[0], c[1], c[2]);
                     runs.push((command, json!({ param: hex })));
+                }
+            }
+            Some("text") => {
+                let mut text = match &dialog.editing {
+                    Some((d, t)) if *d == id => t.clone(),
+                    _ => value.as_str().unwrap_or("").to_string(),
+                };
+                let hint = at(set, "placeholder").as_str().unwrap_or("");
+                let resp = ui.add(egui::TextEdit::singleline(&mut text).hint_text(hint).desired_width(180.0));
+                if resp.lost_focus() {
+                    dialog.editing = None;
+                    if Some(text.as_str()) != value.as_str() {
+                        runs.push((command, json!({ param: text })));
+                    }
+                } else if resp.has_focus() {
+                    dialog.editing = Some((id, text));
                 }
             }
             Some("number") => {

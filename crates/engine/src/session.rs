@@ -92,6 +92,8 @@ pub struct Session {
     pub clipboard: String,
     /// Which side panels show (`workspace.toggleLeftSidebar`, `workspace.toggleRightSidebar`).
     pub workspace: Workspace,
+    /// The vault's options: files and links, templates (`files.*`, `templates.*`).
+    pub options: crate::options::Options,
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
     /// keeps it: `vault.open` records each vault there. `None` (the default): no list.
     pub recent_vaults: Option<PathBuf>,
@@ -135,6 +137,7 @@ impl Session {
             author: "Pyrite User".into(),
             access: FileAccess::Unrestricted,
             appearance: Appearance::default(),
+            options: crate::options::Options::default(),
             recent_vaults: None,
             files_version: 0,
             clipboard: String::new(),

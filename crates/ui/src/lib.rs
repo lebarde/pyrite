@@ -1202,6 +1202,26 @@ mod tests {
         assert!(h.state().settings.is_none());
     }
 
+    /// A text setting runs its command when typing ends (Enter), not at each key.
+    #[test]
+    fn a_text_setting_runs_its_command_on_enter() {
+        let mut h = harness(Session::new(sample_document()));
+        h.run();
+        h.state_mut().run("workspace.openSettings", json!({}));
+        h.run();
+        h.get_by_label("Files and links").click();
+        h.run();
+        h.get_by_role(egui::accesskit::Role::TextInput).click();
+        h.run();
+        h.get_by_role(egui::accesskit::Role::TextInput).type_text("Inbox");
+        h.run();
+        assert_eq!(h.state().session.options.new_note_folder, "");
+        h.key_press(Key::Enter);
+        h.run();
+        assert_eq!(h.state().session.options.new_note_folder, "Inbox");
+        assert_eq!(h.state().session.options.new_note_location, pyrite_engine::options::NewNoteLocation::Folder);
+    }
+
     /// Mod+O: the Quick Switcher finds a note by name, Enter opens it.
     #[test]
     fn the_quick_switcher_opens_a_note() {

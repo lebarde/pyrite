@@ -244,10 +244,21 @@ fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"opened": created.clone().unwrap_or(path), "anchor": rest, "created": created}))
 }
 
-/// The folder new notes go to, relative to the vault (`""`: its root). A setting will choose
-/// it (Obsidian's "Default location for new notes"); until then, the vault root.
-pub fn new_note_folder(_: &Session) -> String {
-    String::new()
+/// The folder new notes go to, relative to the vault (`""`: its root), as the "Default
+/// location for new notes" setting says (`files.setNewNoteLocation`).
+pub fn new_note_folder(s: &Session) -> String {
+    use crate::options::NewNoteLocation;
+    match s.options.new_note_location {
+        NewNoteLocation::Root => String::new(),
+        NewNoteLocation::Folder => s.options.new_note_folder.clone(),
+        NewNoteLocation::Current => s
+            .path
+            .as_deref()
+            .and_then(|p| crate::vault::note_path(s, p))
+            .and_then(|n| n.parent())
+            .map(|f| f.as_str().to_string())
+            .unwrap_or_default(),
+    }
 }
 
 /// A link to a note that doesn't exist creates it, like Obsidian: an empty note at the link's

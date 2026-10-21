@@ -293,26 +293,35 @@ fn write_markdown(doc: &Document) -> String {
 
 /// Extract all `[[WikiLink]]` occurrences from a text.
 pub fn extract_wikilinks(text: &str) -> Vec<WikiLink> {
+    wikilink_spans(text).into_iter().map(|(_, link)| link).collect()
+}
+
+/// Every `[[WikiLink]]` of a text with the byte range of its target as written (trimmed,
+/// before any `#heading` or `|alias`): what renaming a note rewrites, leaving the rest of the
+/// text byte for byte.
+pub fn wikilink_spans(text: &str) -> Vec<(std::ops::Range<usize>, WikiLink)> {
     let mut links = Vec::new();
+    let mut base = 0usize;
     let mut rest = text;
     while let Some(start) = rest.find("[[") {
-        let after = match rest.get(start + 2..) {
-            Some(a) => a,
-            None => break,
-        };
-        let Some(end) = after.find("]]") else {
-            break;
-        };
-        let inner = match after.get(..end) {
-            Some(i) => i.trim(),
-            None => break,
-        };
+        let Some(after) = rest.get(start.saturating_add(2)..) else { break };
+        let Some(end) = after.find("]]") else { break };
+        let Some(raw) = after.get(..end) else { break };
+        let inner_at = base.saturating_add(start).saturating_add(2);
+        let inner = raw.trim();
         if !inner.is_empty()
             && let Some(link) = parse_wikilink_inner(inner)
         {
-            links.push(link);
+            // The target is what comes before the first `|`, then before the first `#`.
+            let head = raw.split('|').next().unwrap_or("");
+            let target_raw = head.split('#').next().unwrap_or("");
+            let lead = target_raw.len().saturating_sub(target_raw.trim_start().len());
+            let from = inner_at.saturating_add(lead);
+            links.push((from..from.saturating_add(target_raw.trim().len()), link));
         }
-        rest = match after.get(end + 2..) {
+        let consumed = start.saturating_add(2).saturating_add(end).saturating_add(2);
+        base = base.saturating_add(consumed);
+        rest = match rest.get(consumed..) {
             Some(r) => r,
             None => break,
         };
@@ -397,6 +406,36 @@ mod tests {
     use super::*;
     use proptest::prelude::*;
     use pyrite_model::{BlockKind, Pos};
+
+    /// The span is the target as written: what follows (`#heading`, `|alias`) and the spaces
+    /// around it are not part of it.
+    #[test]
+    fn wikilink_spans_cover_the_target_only() {
+        let text = "a [[ Note #Sec | Alias ]] b ![[dir/Pic.png]] [[#Local]] [[]] [[x|y#z]] é[[É]]";
+        let got: Vec<(&str, String)> =
+            wikilink_spans(text).into_iter().map(|(r, l)| (text.get(r).unwrap(), l.target)).collect();
+        assert_eq!(
+            got,
+            vec![
+                ("Note", "Note".into()),
+                ("dir/Pic.png", "dir/Pic.png".into()),
+                ("", "".into()),
+                ("x", "x".into()),
+                ("É", "É".into())
+            ]
+        );
+    }
+
+    proptest! {
+        /// Spans are char-aligned ranges of the text, whatever it holds.
+        #[test]
+        fn wikilink_spans_never_panic(text in ".{0,80}", extra in "[\\[\\]|#a ]{0,40}") {
+            let t = format!("{text}{extra}");
+            for (r, l) in wikilink_spans(&t) {
+                prop_assert_eq!(t.get(r).map(str::trim), Some(l.target.as_str()));
+            }
+        }
+    }
 
     fn round_trip(input: &str) -> String {
         String::from_utf8(write(Format::Markdown, &read(Format::Markdown, input.as_bytes()).unwrap()).unwrap()).unwrap()

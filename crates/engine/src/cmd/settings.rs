@@ -35,6 +35,8 @@ fn choice(
 /// - `choice`: `value` is one option's `value`, set with that option's `params`;
 /// - `number`: `value` (or null: the theme's own) from `min` to `max`, set with `{param: n}`,
 ///   reset with `{}`;
+/// - `text`: `value` is a string, set with `{param: string}` (`placeholder`: what an empty one
+///   means);
 /// - `color`: `value` is `#rrggbb` (or null: the theme's own), set with `{param: colour}`, reset
 ///   with `{}`.
 pub fn describe(s: &Session) -> Value {
@@ -68,10 +70,30 @@ pub fn describe(s: &Session) -> Value {
             t.name.clone()
         }
     };
+    let o = &s.options;
+    let locations = [
+        ("root", "Vault folder"),
+        ("current", "Same folder as current file"),
+        ("folder", "In the folder specified below"),
+    ]
+    .into_iter()
+    .map(|(v, l)| (v.to_string(), l.to_string(), json!({"location": v})))
+    .collect();
+    let text = |id: &str, label: &str, doc: &str, value: &str, command: &str, param: &str, placeholder: &str| json!({"id": id, "label": label, "doc": doc, "kind": "text", "value": value, "command": command, "param": param, "placeholder": placeholder});
     json!({"sections": [
         {"id": "editor", "label": "Editor", "settings": [
             choice("view", "Default view", "How notes show when they open: Live Preview hides the Markdown syntax except where the caret is", mode, "workspace.setViewMode", views),
             {"id": "formatBar", "label": "Show formatting bar", "doc": "The bar of Markdown buttons under the note", "kind": "toggle", "value": a.format_bar, "command": "appearance.toggleFormatBar", "param": "value"},
+        ]},
+        {"id": "files", "label": "Files and links", "settings": [
+            choice("newNoteLocation", "Default location for new notes", "Where New Note and links to missing notes create notes", o.new_note_location.name(), "files.setNewNoteLocation", locations),
+            text("newNoteFolder", "Folder to create new notes in", "Used when the location above is a folder", &o.new_note_folder, "files.setNewNoteFolder", "folder", "Vault folder"),
+            {"id": "updateLinks", "label": "Automatically update internal links", "doc": "Renaming or moving a note rewrites the links to it", "kind": "toggle", "value": o.update_links, "command": "files.setUpdateLinks", "param": "value"},
+        ]},
+        {"id": "templates", "label": "Templates", "settings": [
+            text("templatesFolder", "Template folder location", "Insert Template offers the notes of this folder", &o.templates_folder, "templates.setFolder", "folder", "Templates"),
+            text("dateFormat", "Date format", "{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name", &o.date_format, "templates.setDateFormat", "format", "YYYY-MM-DD"),
+            text("timeFormat", "Time format", "{{time}} in a template: HH hours, mm minutes, ss seconds", &o.time_format, "templates.setTimeFormat", "format", "HH:mm"),
         ]},
         {"id": "appearance", "label": "Appearance", "settings": [
             choice("scheme", "Base color scheme", "Light or dark", scheme_name(a.scheme), "appearance.setScheme", schemes),

@@ -13,7 +13,7 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("file.new", "New Note", "File", new)
             .key("Mod+N")
-            .params(r#"{"folder"?: string (in the vault), "name"?: string (default "Untitled"), "discard"?: bool (drop an unsaved new note)} (with a vault: a new file, opened)"#)
+            .params(r#"{"folder"?: string (in the vault; default: the "location for new notes" setting), "name"?: string (default "Untitled"), "discard"?: bool (drop an unsaved new note)} (with a vault: a new file, opened)"#)
             .loads(),
         CommandSpec::new("file.open", "Open", "File", open)
             .key("Mod+Shift+O")
@@ -32,7 +32,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .pure(),
         CommandSpec::new("file.rename", "Rename File", "File › Operations", rename)
             .key("F2")
-            .params(r#"{"to": string, "from"?: string}"#)
+            .params(r#"{"to": string, "from"?: string, "updateLinks"?: bool (default: the setting, on)}"#)
             .example(r#"{"from": "old.md", "to": "renamed.md"}"#),
         CommandSpec::new("file.delete", "Delete File", "File › Operations", delete)
             .params(r#"{"path"?: string, "permanent"?: bool (outside a vault: required)} (a vault's file goes to its .trash folder)"#)
@@ -72,7 +72,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "subfolder"}"#),
         CommandSpec::new("vault.moveFile", "Move File", "File › Vault", vault_move_file)
-            .params(r#"{"from": string, "to": string}"#)
+            .params(r#"{"from": string, "to": string (a file or a folder), "updateLinks"?: bool (default: the setting, on)}"#)
             .example(r#"{"from": "note.md", "to": "archive/note.md"}"#),
     ]
 }
@@ -92,7 +92,8 @@ fn resolve_path(s: &Session, p: &str) -> PathBuf {
 /// in the vault or `folder`, created and opened. Without one: an empty document in memory.
 fn new(s: &mut Session, v: &Value) -> CmdResult {
     if let Some(root) = s.vault_root.clone() {
-        let folder = p::str(v, "folder").unwrap_or("").trim_matches('/');
+        let default = crate::cmd::links::new_note_folder(s);
+        let folder = p::str(v, "folder").unwrap_or(&default).trim_matches('/');
         let dir =
             if folder.is_empty() { root.clone() } else { root.join(pyrite_model::VaultPath::new(folder)?.as_str()) };
         let name = crate::appearance::file_name(p::str(v, "name").unwrap_or("Untitled"));
@@ -104,6 +105,7 @@ fn new(s: &mut Session, v: &Value) -> CmdResult {
                 "the current note has unsaved changes and no file: save it first, or pass \"discard\": true".into(),
             ));
         }
+        io::ensure_folder(&s.access, &dir)?;
         io::create_file(&s.access, &path)?;
         let opened = open(s, &json!({"path": path, "discard": p::bool(v, "discard")}))?;
         crate::vault::saved(s, &path);
@@ -206,6 +208,7 @@ fn rename(s: &mut Session, v: &Value) -> CmdResult {
         None => s.path.clone().ok_or_else(|| CmdError::Params("`from` is required when no document is open".into()))?,
     };
 
+    let relink = update_links(s, v).then(|| crate::relink::before(s, &from)).flatten();
     let new_path = io::rename_file(&s.access, &from, &to)?;
     crate::vault::moved(s, &from, &new_path);
     if s.path.as_ref() == Some(&from)
@@ -214,7 +217,8 @@ fn rename(s: &mut Session, v: &Value) -> CmdResult {
         s.doc.title = file_name.strip_suffix(".md").unwrap_or(file_name).to_string();
     }
     follow_move(s, &from, &new_path);
-    Ok(json!({"from": from, "to": new_path}))
+    let links = relink.map(|b| crate::relink::after(s, b, &new_path));
+    Ok(json!({"from": from, "to": new_path, "linksUpdated": links}))
 }
 
 fn delete(s: &mut Session, v: &Value) -> CmdResult {
@@ -284,9 +288,13 @@ fn vault_open(s: &mut Session, v: &Value) -> CmdResult {
     let index = crate::vault::reindex(s);
     // The vault's appearance (`.pyrite/appearance.json`, themes, snippets) applies.
     let appearance = s.appearance.load(&s.access, &resolved);
+    let (options, options_report) = crate::options::Options::load(&s.access, &resolved);
+    s.options = options;
     // Best effort: a list that can't be saved never keeps the vault from opening.
     let remembered = s.recent_vaults.as_deref().map(|f| crate::recent::record(f, &resolved).is_ok());
-    Ok(json!({"vault": resolved, "tree": tree, "index": index, "appearance": appearance, "remembered": remembered}))
+    Ok(
+        json!({"vault": resolved, "tree": tree, "index": index, "appearance": appearance, "options": options_report, "remembered": remembered}),
+    )
 }
 
 fn keeps_recent(s: &Session) -> Option<&'static str> {
@@ -363,10 +371,18 @@ fn vault_move_file(s: &mut Session, v: &Value) -> CmdResult {
     let from = resolve_path(s, from_raw);
     let to = resolve_path(s, to_raw);
 
+    let relink = update_links(s, v).then(|| crate::relink::before(s, &from)).flatten();
     let moved = io::rename_file(&s.access, &from, &to)?;
     crate::vault::moved(s, &from, &moved);
     follow_move(s, &from, &moved);
-    Ok(json!({"from": from, "to": moved}))
+    let links = relink.map(|b| crate::relink::after(s, b, &moved));
+    Ok(json!({"from": from, "to": moved, "linksUpdated": links}))
+}
+
+/// Whether a rename or move rewrites the links to what moved: `updateLinks`, else the
+/// "Automatically update internal links" setting.
+fn update_links(s: &Session, v: &Value) -> bool {
+    p::bool(v, "updateLinks").unwrap_or(s.options.update_links)
 }
 
 /// The open notes follow a file or folder that moved: the active one and the other tabs'.

@@ -1,0 +1,113 @@
+//! The vault's options that aren't looks: files and links, templates. Saved in
+//! `<vault>/.pyrite/options.json`, loaded by `vault.open`; the `files.*` and `templates.*`
+//! setting commands change them, and the settings window shows them
+//! ([`crate::cmd::settings::describe`]).
+
+use std::path::Path;
+
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+
+use crate::appearance::SETTINGS_DIR;
+use crate::{FileAccess, io};
+
+const FILE: &str = "options.json";
+const MAX_BYTES: usize = 64 * 1024;
+/// Longest folder or format setting, in bytes.
+pub const MAX_SETTING: usize = 256;
+
+/// Where a new note goes (Obsidian's "Default location for new notes").
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum NewNoteLocation {
+    /// The vault's root folder.
+    #[default]
+    Root,
+    /// The folder of the note open in the active tab.
+    Current,
+    /// [`Options::new_note_folder`].
+    Folder,
+}
+
+impl NewNoteLocation {
+    pub fn name(self) -> &'static str {
+        match self {
+            NewNoteLocation::Root => "root",
+            NewNoteLocation::Current => "current",
+            NewNoteLocation::Folder => "folder",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Options {
+    /// Renaming or moving a note rewrites the links to it.
+    pub update_links: bool,
+    pub new_note_location: NewNoteLocation,
+    /// The folder for new notes when the location is [`NewNoteLocation::Folder`] (vault path).
+    pub new_note_folder: String,
+    /// The folder of templates (vault path; `""`: none chosen).
+    pub templates_folder: String,
+    /// `{{date}}` in a template (Moment-style tokens: `YYYY-MM-DD`).
+    pub date_format: String,
+    /// `{{time}}` in a template.
+    pub time_format: String,
+}
+
+impl Default for Options {
+    fn default() -> Self {
+        Options {
+            update_links: true,
+            new_note_location: NewNoteLocation::Root,
+            new_note_folder: String::new(),
+            templates_folder: String::new(),
+            date_format: "YYYY-MM-DD".into(),
+            time_format: "HH:mm".into(),
+        }
+    }
+}
+
+impl Options {
+    /// Save into the vault. Best effort: the change is made either way; the report says
+    /// whether it was saved.
+    pub fn save(&self, access: &FileAccess, root: Option<&Path>) -> Value {
+        let Some(root) = root else { return json!({"saved": false, "reason": "no vault is open"}) };
+        let text = serde_json::to_string_pretty(self).unwrap_or_default();
+        match io::write_text(access, &root.join(SETTINGS_DIR).join(FILE), &text) {
+            Ok(_) => json!({"saved": true}),
+            Err(e) => json!({"saved": false, "reason": e.to_string()}),
+        }
+    }
+
+    /// The vault's options (the defaults when it has none, or for what can't be read).
+    pub fn load(access: &FileAccess, root: &Path) -> (Options, Value) {
+        let file = root.join(SETTINGS_DIR).join(FILE);
+        if !io::exists(access, &file) {
+            return (Options::default(), json!({"loaded": false}));
+        }
+        let read = io::read_text(access, &file, MAX_BYTES).and_then(|t| {
+            serde_json::from_str::<Options>(&t).map_err(|e| crate::CmdError::Failed(format!("{}: {e}", file.display())))
+        });
+        match read {
+            Ok(o) => (o.clamped(), json!({"loaded": true})),
+            Err(e) => (Options::default(), json!({"loaded": false, "problems": [e.to_string()]})),
+        }
+    }
+
+    /// The file is the user's to edit: oversized strings are dropped.
+    fn clamped(mut self) -> Options {
+        let d = Options::default();
+        for (field, default) in [
+            (&mut self.new_note_folder, d.new_note_folder),
+            (&mut self.templates_folder, d.templates_folder),
+            (&mut self.date_format, d.date_format),
+            (&mut self.time_format, d.time_format),
+        ] {
+            if field.len() > MAX_SETTING {
+                *field = default;
+            }
+        }
+        self
+    }
+}

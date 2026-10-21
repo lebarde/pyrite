@@ -193,6 +193,11 @@ pub fn list_folders(access: &FileAccess, dir: &Path) -> Result<Vec<(String, Path
     Ok(out)
 }
 
+/// Whether `p` is a folder.
+pub fn is_folder(access: &FileAccess, p: &Path) -> bool {
+    access.check_read(p).is_ok_and(|c| c.is_dir())
+}
+
 /// Whether a folder looks like a vault (it has Pyrite's or Obsidian's settings folder).
 pub fn is_vault(dir: &Path) -> bool {
     dir.join(".pyrite").is_dir() || dir.join(".obsidian").is_dir()

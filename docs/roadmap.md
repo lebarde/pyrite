@@ -1,6 +1,6 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (settings window landed) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (links follow renames) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
@@ -12,7 +12,7 @@ Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked w
 2. **T: CSS theming and visual polish:** the subset, the vocabulary and the settings are done
    (T1–T4), with a settings window; left: font settings in it, more bundled fonts, a
    side-by-side look.
-3. **Towards beta:** `[[` suggestions, images and embeds, renaming updates links, search pane,
+3. **Towards beta:** `[[` suggestions, images and embeds, search pane,
    more settings (gap #7), split panes ([gaps.md](gaps.md) has the ranked list). Tabs and the
    settings window are done.
 4. **X: extensions** (prototype X0 first) when scheduled ([extensions.md](extensions.md)).
@@ -52,6 +52,7 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Renaming updates links; Files and links settings |
 | 2026-10-20 | minor | Settings window and formatting bar |
 | 2026-10-20 | minor | Tabs landed (M5: splits left) |
 | 2026-10-20 | minor | T1–T4: theming milestone mostly done |

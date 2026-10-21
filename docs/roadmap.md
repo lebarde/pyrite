@@ -1,21 +1,28 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph view) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (review after catalog 100%: milestones S and R, focus rewritten) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
 
 ## Current focus
 
-1. **Alpha:** every row of the gate below passes in automated tests; check it by hand on the
-   desktop app (`cargo run -p pyrite -- --vault DIR`), then call it alpha (the owner's decision).
-2. **T: CSS theming and visual polish:** the subset, the vocabulary and the settings are done
-   (T1–T4), with a settings window; left: font settings in it, more bundled fonts, a
-   side-by-side look.
-3. **Towards beta:** images and embeds, search pane,
-   more settings (gap #7), split panes ([gaps.md](gaps.md) has the ranked list). Tabs and the
-   settings window are done.
-4. **X: extensions** (prototype X0 first) when scheduled ([extensions.md](extensions.md)).
+The catalog is covered (79 / 79, 2026-10-21). The review that followed found two bugs that block
+beta and a few structural debts; the focus moves from breadth to safety, depth and the code's
+shape.
+
+1. **Alpha:** every row of the gate below passes in automated tests; the owner checks it by
+   hand on the desktop app from 2026-10-21 (`cargo run -p pyrite -- --vault DIR`), files what
+   breaks in [BUGS.md](../BUGS.md), then calls it alpha.
+2. **S: data safety and speed** (blocks beta): the vault index in linear time ([gaps.md](gaps.md)
+   #15), changes made outside Pyrite detected and never overwritten (#16), file recovery (#21).
+3. **R: refactoring** ([refactoring.md](refactoring.md)): R1 tabs as values (before more panes),
+   R2 command traits as flags, R3 typed parameters (before extensions), R4 with the tickets.
+4. **Towards beta:** Markdown rendering (#18: callouts, math, code highlighting, footnotes,
+   Mermaid), then search, settings, properties, panes, navigation and editor depth (#6–#9, #19,
+   #20), and a wider catalog (#22).
+5. **X: extensions** (prototype X0 first) when scheduled, after R2 and R3
+   ([extensions.md](extensions.md)).
 
 ## Alpha gate (core workflows)
 
@@ -39,19 +46,22 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 |---|---|---|---|
 | M0 | Skeleton, CI, catalog, and baseline tests | complete | 0 h |
 | M1 | Vault model, local note store, wikilinks, atomic I/O | complete (M1.1–M1.6, lossless Markdown G4.1, vault index G5.1) | 0 h |
-| M2 | Markdown editing, formatting and preview | in progress: formatting commands (M2.1–M2.5), rendered editor with Live Preview / Source / Reading (G4.2–G4.5) done; left: images and embeds, callouts, code highlighting, math rendering | ~30 h |
-| M3 | UI shell, file explorer, command palette and quick switcher | nearly complete (M3.1–M3.2, G5.1–G5.2); left: fuzzy ranking, drag and drop in the explorer | ~8 h |
-| M4 | Frontmatter properties and tag management | in progress: commands (M4.1), frontmatter kept verbatim (G4.1); left: properties view, tags pane | ~15 h |
-| M5 | Multi-pane workspace (splits, tabs) and backlinks view | in progress: backlinks panel, sidebar toggles (G5.1–G5.2), tabs (commands, tab bar, open in new tab); left: splits, pinned tabs, tabs restored on restart | ~12 h |
-| M6 | Visualizations (local/global graph view, canvas) | in progress: graph view (global and local, filters, folder colours, animated force layout, `graph.data`, `graph.exportSvg`); left: force settings, query groups, sidebar local graph, canvas | ~45 h |
-| M7 | Search pane, export (PDF), settings UI, platforms (macOS, Windows, web), 1.0 release | not started (`search.global` exists as a command) | ~70 h |
-| T | CSS theming and visual polish: theme vocabulary review, built-in light/dark refinement, theme settings | in progress: coherent CSS subset, vocabulary as data, variable tiers, accent/size/font settings (T1–T4, [theming.md](theming.md)); left: settings UI, fonts, side-by-side comparison | ~10 h |
-| X | Extensions (WASM) and the Obsidian plugin bridge: X0 prototype, X1–X2 core, X3–X4 bridge levels 1–2, X5 compatibility campaign ([extensions.md](extensions.md)) | designed | ~465 h |
+| M2 | Markdown editing, formatting and preview | in progress: formatting commands (M2.1–M2.5), rendered editor with Live Preview / Source / Reading (G4.2–G4.5), images and embeds (G6) done; left: callouts, code highlighting, math, footnotes, Mermaid (gap #18), editor depth (#20) | ~50 h |
+| M3 | UI shell, file explorer, command palette and quick switcher | nearly complete (M3.1–M3.2, G5.1–G5.2, fuzzy ranking G6); left: drag and drop in the explorer, bookmarks, hover preview (#19) | ~15 h |
+| M4 | Frontmatter properties and tag management | in progress: commands (M4.1), frontmatter kept verbatim (G4.1), properties panel and tags pane (G6); left: typed properties, properties in the note (#8) | ~6 h |
+| M5 | Multi-pane workspace (splits, tabs) and backlinks view | in progress: backlinks panel, sidebar toggles, tabs, tabs restored with the vault, two panes (G9); left after R1: more panes, a tab bar per pane, pinned tabs (#9) | ~8 h |
+| M6 | Visualizations (local/global graph view, canvas) | in progress: graph view (global and local, filters, folder colours, animated layout, time-lapse, SVG export), Canvas (M8, JSON Canvas); left: force settings, query groups, sidebar local graph (#11), canvas depth (#12) | ~18 h |
+| M7 | Search pane, export (PDF), settings UI, platforms (macOS, Windows, web), 1.0 release | in progress: search pane with a query language, PDF export, settings window (G6, G9); left: search depth (#6), settings (#7), PDF depth (#13), platforms and packaging (#10), release (owner's call) | ~40 h |
+| S | Data safety and speed: the vault index in linear time, changes made outside Pyrite detected and never overwritten, file recovery ([gaps.md](gaps.md) #15, #16, #21; [BUGS.md](../BUGS.md)) | not started (found by the review of 2026-10-21) | ~14 h |
+| R | Refactoring: R1 tabs as values, R2 command traits as flags, R3 typed parameters, R4 long UI functions ([refactoring.md](refactoring.md)) | planned (agreed by the owner, 2026-10-21) | ~20 h |
+| T | CSS theming and visual polish: theme vocabulary review, built-in light/dark refinement, theme settings | in progress: coherent CSS subset, vocabulary as data, variable tiers, accent/size/font settings (T1–T4, [theming.md](theming.md)), fonts and appearance in the settings window; left: more bundled fonts, side-by-side comparison (#5) | ~8 h |
+| X | Extensions (WASM) and the Obsidian plugin bridge: X0 prototype, X1–X2 core, X3–X4 bridge levels 1–2, X5 compatibility campaign ([extensions.md](extensions.md)) | designed; after R2 and R3 | ~465 h |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Review after catalog 100%: focus rewritten, milestones M2–M7 brought up to date, milestones S (data safety and speed) and R (refactoring) added |
 | 2026-10-21 | minor | Renaming updates links; Files and links settings |
 | 2026-10-20 | minor | Settings window and formatting bar |
 | 2026-10-20 | minor | Tabs landed (M5: splits left) |

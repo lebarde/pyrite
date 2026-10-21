@@ -12,11 +12,14 @@
   didn't edit. Deleted notes go to the vault's `.trash/`.
 - **Fast.** Native Rust, no browser engine; the editor paints a frame in well under a millisecond
   for typical notes (first measurements in the [roadmap](ROADMAP.md); benchmarks to come).
+  Opening large vaults is still slow (a known bug: [gaps.md](docs/gaps.md) #15).
 - **Everywhere (goal).** One Rust codebase for Linux, macOS, Windows and the web; today it is
   built and run on Linux, and the core compiles for WebAssembly.
 - **Built for agents.** Every action is a command with an id: the same commands drive the UI,
   the shortcuts, the command palette, a CLI, a JSON control channel and an MCP server.
 - **Never loses your work.** No panic paths, atomic saves, a guard that restores the document.
+  Not yet: protection against a note changed by another program while open
+  ([gaps.md](docs/gaps.md) #16).
 - **Yours to style.** Themes and snippets in CSS ([docs/theming.md](docs/theming.md)).
 - **Open.** MIT OR Apache-2.0; every asset original or openly licensed ([ATTRIBUTION.md](ATTRIBUTION.md)).
 

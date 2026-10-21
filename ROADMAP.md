@@ -1,8 +1,8 @@
 # Pyrite roadmap
 
-**Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; alpha after a hand check on the desktop app (owner's call)
+**Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; the owner's hand check starts on 2026-10-21; two bugs found by the review of 2026-10-21 (large vaults, changes made outside Pyrite) block beta
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph time-lapse, Focus Mode, menus with icons, tabs reopened) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (review after catalog 100%: bugs, gaps, refactoring plan, numbers) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -13,30 +13,47 @@ agent control. This page is the summary; the assessment is
 ## Bugs
 
 Reported in **[BUGS.md](BUGS.md)**; fixed bugs leave the file (cause and regression test in
-their commit). None is open.
+their commit). Open on 2026-10-21, from the review:
+
+- **Opening a large vault takes minutes** (quadratic index: 5,000 notes in 5 min 43 s), [gap #15](docs/gaps.md).
+- **A note changed outside Pyrite is overwritten without warning** (no file watching, no date
+  check before saving), [gap #16](docs/gaps.md).
+- **Renaming the open note marks it modified and adds an undo step** that brings the old title
+  back without renaming the file.
+
+The owner's own entries (application icon, right-click menu on a selection, the semantic graph
+idea) are there too.
 
 
 ## Planned next
 
-Beyond the alpha hand check, in the order of [gaps.md](docs/gaps.md):
+The catalog is covered; the work now goes into depth, safety and the code's shape. In the
+order of [gaps.md](docs/gaps.md):
 
-- **Settings panel** ([gap #7](docs/gaps.md), milestones T and M7): the window is done
-  (2026-10-20: Editor, Appearance). Left: folder for new notes, fonts, CSS snippets, Files &
-  links, hotkeys. ~8 h.
-- **Tabs** (milestone M5): done (2026-10-20; reopened with the vault 2026-10-21). Left with
-  [gap #9](docs/gaps.md): split panes, pinned tabs. ~10 h.
+1. **The owner's hand check** ([gap #1](docs/gaps.md)) and the bug reports it brings.
+2. **Data safety and speed** (milestone S, blocks beta): the vault index in linear time
+   ([#15](docs/gaps.md)), changes made outside Pyrite detected and never overwritten
+   ([#16](docs/gaps.md)), then file recovery ([#21](docs/gaps.md)). ~14 h.
+3. **Refactoring R1, then R2** (milestone R, [refactoring.md](docs/refactoring.md)): tabs as
+   values instead of fields swapped in and out of `Session`, command traits as flags. Before more
+   panes and before extensions. ~10 h.
+4. **Markdown rendering** ([#18](docs/gaps.md)): callouts, math, code highlighting, footnotes,
+   Mermaid. ~30 h.
+5. Then the depth gaps: search, settings, properties, panes, navigation, editor (#6–#9, #19,
+   #20), and other platforms (#10).
 
 ## Headline numbers (2026-10-21)
 
 | Number | Value | Kind |
 |---|---|---|
 | Catalog coverage | 100% (79 / 79) | measured (`cargo xtask parity`); depth varies: see [gaps.md](docs/gaps.md) |
-| Feature depth (weighted) | ~39% | estimated ([method](docs/target-app-parity.md#method)), ±10 points |
-| Ready for real work | ~70% (essentials), ~40% (mainstream) | estimated ([readiness](docs/target-app-parity.md#readiness-numbers)) |
-| Commands / tests / code | 145 commands, 234 tests, 23.9k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
+| Feature depth (weighted) | ~51% | estimated ([method](docs/target-app-parity.md#method)), ±10 points |
+| Ready for real work | ~70% (essentials), ~50% (mainstream) | estimated ([readiness](docs/target-app-parity.md#readiness-numbers)) |
+| Commands / tests / code | 177 commands, 249 tests, 28.7k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
+| Opening a vault | 250 notes 0.26 s, 1,000 notes 5.8 s, 5,000 notes 5 min 43 s (quadratic: a bug, [gap #15](docs/gaps.md)) | measured once (2026-10-21, release, `pyrite-cli run --vault`, synthetic notes of 40 lines with links and tags) |
 | Remaining to alpha | ~2 h: a hand check of the gate | estimated |
-| Remaining to beta | ~26 h for the blocking gaps ([gaps.md](docs/gaps.md) #2–#4); ~105 h with #5–#9 | estimated (sum of the gaps' hours) |
+| Remaining to beta | ~11 h for the blocking gaps ([gaps.md](docs/gaps.md) #1, #15, #16); ~130 h with #17–#21 and #5–#9 | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -45,13 +62,14 @@ estimated. Never present an estimate as a measurement.
 
 | Dimension | Parity | Hours to full | Doc |
 |---|---|---|---|
-| Features (depth) | ~39% | ~550 h | [target-app-parity.md](docs/target-app-parity.md) |
+| Features (depth) | ~51% | ~450 h | [target-app-parity.md](docs/target-app-parity.md) |
 | Behaviour and UI fidelity | ~20% (not yet compared side by side) | ~200 h | [behavior-parity.md](docs/behavior-parity.md) · [ui-parity.md](docs/ui-parity.md) |
-| File formats | ~40% (Markdown byte-exact, frontmatter partial; no canvas, attachments) | ~80 h | [file-format-parity.md](docs/file-format-parity.md) |
+| File formats | ~50% (Markdown byte-exact, frontmatter partial, JSON Canvas, attachments, PDF export; outside changes not detected) | ~70 h | [file-format-parity.md](docs/file-format-parity.md) |
 | Theming | coherent CSS subset (property table, `calc()`, `color-mix()`, `:is()`/`:not()`, `::selection`), vocabulary checked, accent/font/size settings, light/dark, saved per vault | ~10 h (milestone T: settings UI, more fonts, side-by-side look) | [theming.md](docs/theming.md) |
-| Stability | zero panics in tests; panic-free lint gates | ongoing | [gaps.md](docs/gaps.md) |
-| Performance | editor frame measured (above); startup not measured yet | ongoing | [architecture.md](docs/architecture.md) |
+| Stability | zero panics in tests; panic-free lint gates; data loss possible when a note changes outside Pyrite ([#16](docs/gaps.md)) | ongoing | [gaps.md](docs/gaps.md) |
+| Performance | editor frame measured; vault opening quadratic ([#15](docs/gaps.md)); startup not measured yet | ongoing | [architecture.md](docs/architecture.md) |
 | Platforms | Linux built and run; engine and UI crates compile for wasm32 (no web app yet); macOS and Windows not built yet | ~20 h | [gaps.md](docs/gaps.md) |
+| Code health | layered, panic-free, one command registry; debts listed with a plan (R1–R4) | ~20 h | [refactoring.md](docs/refactoring.md) |
 | Agent control | beyond Obsidian 1.8.10: every command from the CLI, the control channel and MCP, themes and rendering included | — | [mcp.md](docs/mcp.md) |
 | Extensions (WASM) and Obsidian plugin bridge | 0% (designed) | ~465 h (X0–X5) | [extensions.md](docs/extensions.md) |
 
@@ -59,6 +77,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-21 | Review after catalog parity 100%: vault opening measured (quadratic, [BUGS.md](BUGS.md)), outside changes found unprotected, three bugs filed; gaps re-ranked with new ones (#15–#22: large vaults, outside changes, refactoring, Markdown rendering, navigation, editor, file recovery, catalog breadth); refactoring plan R1–R4 ([refactoring.md](docs/refactoring.md)); parity depth re-estimated (~51%) |
 | 2026-10-21 | **Catalog parity 100%** (79 / 79): export to PDF (`engine::pdf`, written from ISO 32000-1: Reading-view typography, Liberation fonts embedded, searchable text), split panes (two panes, side by side or stacked), Canvas (JSON Canvas boards: text, note, picture, link and group cards, arrows, colours, undo; drawn and edited in the app, every change a command), Inspect Agent Control (the agents' channel and last requests) |
 | 2026-10-21 | Core features: search pane (Mod+Shift+F; a query language: words, "phrases", -exclusions, path:, file:, tag:; hits highlighted, a click opens the note on the hit); fuzzy palette and Quick Switcher with command icons; tags pane (counts, nested tags), outline, properties panel (edit, add, remove); `[[note#` suggests headings, `[[note\|` aliases; embeds in the editor (pictures with `\|width`, embedded notes and sections, missing names; the `image` crate decodes), attachments folder setting and drop-to-attach (`file.addAttachment`); text and interface fonts in the settings; parity 92.4% |
 | 2026-10-21 | Graph time-lapse (`graph.timelapse`, Obsidian's "Animate", made into a film): the vault grows again note after note in the order the notes were made (their `created` or `date` property, else the file's date; a copied vault with no dates grows out from its most linked note), each dot born out of the note it links to with a pop and a ring of light, its lines growing toward it, the month and the number of notes running on a bar you can scrub (Space pauses, Escape stops); agents get the order and dates as JSON, and `graph.exportSvg {"animate": true}` writes an animated SVG any browser plays; parity raised to 91.9% |
@@ -102,6 +121,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Review: open bugs, planned next (safety, refactoring, rendering), numbers re-measured, code health row |
 | 2026-10-21 | minor | Catalog 100%: PDF, split panes, canvas, agent control |
 | 2026-10-21 | minor | Search pane, panels, embeds |
 | 2026-10-21 | minor | Graph time-lapse; full screen and Focus Mode; headline numbers |

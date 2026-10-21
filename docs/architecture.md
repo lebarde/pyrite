@@ -1,8 +1,9 @@
 # Pyrite architecture
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (recent vaults) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (review: known limits, refactoring plan) · **Target:** Obsidian 1.8.10
 
-How Pyrite is built today. Rules for working in the code are in [`AGENTS.md`](../AGENTS.md).
+How Pyrite is built today. Rules for working in the code are in [`AGENTS.md`](../AGENTS.md); the
+structural debts and the plan to pay them are in [`refactoring.md`](refactoring.md).
 
 ## Layers
 
@@ -39,8 +40,16 @@ is derived from the text too, never stored.
 `vault.open` reads every note (capped, through `engine::io`) into `LinkGraph`: outgoing links
 and tags per note, notes resolved like Obsidian (exact path without `.md`, else the shortest
 path with that note name, both hash lookups), backlinks recomputed when the set of notes
-changes. `crate::vault` keeps it current on save, rename, move and delete. The vault's own
-state lives in its hidden `.pyrite/` folder (appearance, themes, snippets); deleted notes go to
+changes. `crate::vault` keeps it current on save, rename, move and delete.
+
+Known limits (2026-10-21, [BUGS.md](../BUGS.md)):
+
+- **Quadratic open.** Each new note recomputes every backlink (`rebuild_incoming`), so opening
+  5,000 notes takes minutes ([gaps.md](gaps.md) #15). `vault.open` runs on the UI thread.
+- **Only Pyrite's own changes are seen.** The index and open notes do not follow changes made by
+  other programs; nothing watches the folder ([gaps.md](gaps.md) #16).
+
+The vault's own state lives in its hidden `.pyrite/` folder (appearance, themes, snippets); deleted notes go to
 `.trash/`.
 
 ## From a line to pixels
@@ -61,7 +70,19 @@ theme) and paints only visible lines. See [theming.md](theming.md) for the node 
    (blocks are `Arc`-shared, so snapshots are cheap), rolls back on error, catches panics and
    re-derives block kinds.
 3. **Save:** `engine::io` writes to a temporary sibling, syncs it and renames it over the file;
-   the desktop app saves 2 s after typing pauses and on exit.
+   the desktop app saves 2 s after typing pauses and on exit. The save does not yet check
+   whether the file changed on disk since it was read, so it can overwrite an outside change
+   ([gaps.md](gaps.md) #16).
+
+## Session and tabs
+
+`Session` holds window-wide state (vault, index, appearance, options, workspace, agents) and the
+active tab's state in its own fields (`doc`, `sel`, `path`, `dirty`, undo and redo, `graph_view`,
+`canvas`). The other tabs are parked whole in `tabs::Tabs` and swapped in when they become
+active, so every command works on the active tab unchanged. Two panes (`Workspace::split`)
+name two tab ids. This swap is the first item of the refactoring plan (R1 in
+[refactoring.md](refactoring.md)): tabs become values with a content kind (note, graph, canvas),
+and panes become a tree.
 
 ## Testing and gates
 
@@ -77,6 +98,7 @@ theme) and paints only visible lines. See [theming.md](theming.md) for the node 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Review: vault index limits (quadratic open, outside changes), save without a date check, session and tabs, link to the refactoring plan |
 | 2026-10-21 | minor | Recent vaults: the apps start in the last vault opened |
 | 2026-10-20 | minor | T1–T4: property table and vocabulary in `style` |
 | 2026-10-20 | minor | G4.3–G5.2: L6 and apps, vault index, editor pipeline, open/save rules |

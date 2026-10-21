@@ -1,6 +1,6 @@
 # File-format parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (canvas, attachments, PDF export) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (outside changes and file recovery listed) · **Target:** Obsidian 1.8.10
 
 Every format Obsidian 1.8.10 reads or writes, and where Pyrite stands. Formats are implemented
 from public specifications only. ✅ done · 🟡 partial · ❌ missing.
@@ -14,6 +14,8 @@ from public specifications only. ✅ done · 🟡 partial · ❌ missing.
 | Obsidian vault settings (`.obsidian/`) | ❌ | ❌ | — | — | not read; a folder with it is recognised as a vault by the picker. Pyrite keeps its own state in `.pyrite/` (appearance, themes, snippets) |
 | Vault trash (`.trash/`) | — | ✅ | — | — | deleted notes are moved there (`Name 1.md` if taken), recoverable by hand |
 | Attachments (images, PDFs in the vault) | 🟡 | ✅ | — | — | pictures (png, jpeg, gif, webp, bmp) shown in notes and on canvases; files added by `file.addAttachment` or dropped; PDFs and audio not shown yet |
+| Notes changed outside Pyrite | ❌ | ❌ | — | — | not detected: an open note is not reloaded, the index is not updated, and a save can overwrite the outside change ([gaps.md](gaps.md) #16, [BUGS.md](../BUGS.md)) |
+| Earlier versions (file recovery) | ❌ | ❌ | — | — | no snapshots; deleted notes go to `.trash/` ([gaps.md](gaps.md) #21) |
 | PDF (export) | — | 🟡 | — | ISO 32000-1 (PDF 1.7) | `file.exportPdf`: Reading-view typography, Liberation fonts embedded (CID TrueType, ToUnicode); no pictures yet |
 | YAML Frontmatter | 🟡 | 🟡 | byte-exact when unedited | YAML 1.2 spec | top-level `key: value`, inline `[a, b]` and `- item` lists; untouched entries and comments are written back verbatim, edited ones keep their list style; nested maps are kept but not editable |
 
@@ -21,6 +23,9 @@ from public specifications only. ✅ done · 🟡 partial · ❌ missing.
 
 Saves write a temporary sibling created exclusively, sync it, then rename it over the
 destination: an error before the rename leaves the original untouched.
+
+Not yet guaranteed: that the file on disk is still the one that was read. A save overwrites a
+change made by another program since then ([gaps.md](gaps.md) #16).
 
 ## Lossless guarantee
 
@@ -34,6 +39,7 @@ Known normalisation: a CRLF file with stray LF-only lines is written with CRLF t
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Outside changes (not detected, can be overwritten) and file recovery listed as missing |
 | 2026-10-21 | minor | Canvas read and written, attachments shown, PDF export |
 | 2026-10-20 | minor | Vault folders (`.obsidian/`, `.pyrite/`, `.trash/`) and attachments listed |
 | 2026-10-20 | minor | G4.5: GFM tables rendered; inline syntax rendered |

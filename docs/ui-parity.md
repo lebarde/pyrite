@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (split panes, canvas, agent control, PDF) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (review: stale rows fixed, missing elements listed) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -11,26 +11,29 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | File explorer | folders, notes, context menus | folders (collapsible, chevrons drawn in code) and notes, the open note highlighted, click opens; New note / New folder buttons; context menu (new note, new folder, rename, delete with confirmation); no drag and drop yet | 🟡 |
 | Open vault | vault switcher | in-app folder picker (vaults marked) with the recent vaults first (reopen, remove from list), "Switch vault" in the explorer; the app starts in the last vault opened; `--vault DIR`, `--vault-here`, `--no-vault` | 🟡 |
 | Quick Switcher (`Mod+O`) | fuzzy note search | fuzzy search over names and paths (the name counts more), arrows, Enter opens | 🟡 |
-| Backlinks | linked and unlinked mentions | linked mentions from the vault index, click opens | 🟡 |
+| Backlinks | linked and unlinked mentions | linked mentions from the vault index, click opens; no unlinked mentions ([gaps.md](gaps.md) #19) | 🟡 |
 | Shortcuts | | `CommandSpec::shortcut` | 🟡 |
 | Command palette | fuzzy search, arrows, Enter | fuzzy search with each command's icon; arrows, Page Up/Down scroll to the selection; Enter runs; required parameters asked for (JSON, prefilled with the example) | 🟡 |
 | Editor: Live Preview | syntax hidden except on the caret's line | same, from `crates/render` runs (headings, emphasis, links and aliases, embeds, lists, to-dos drawn in code, quotes, code fences, comments, math as code) | 🟡 |
 | Editor: Source mode, Reading view | `Mod+E` toggles Reading view | `workspace.toggleSourceMode`, `workspace.togglePreviewMode` (`Mod+E`); Reading view takes no typing | 🟡 |
 | Editor: caret, selection, mouse | | caret and multi-line selection painted from the layout; click, Shift+click, drag; click a checkbox toggles it; click a rendered link (or Mod+click) follows it; Up/Down/Page Up/Page Down by visual rows; copy, cut, paste; IME commit | 🟡 |
-| Theming | CSS on a DOM | coherent CSS subset on a style tree ([theming.md](theming.md)); light and dark; accent colour, text size and fonts as settings (commands; no settings pane yet); bundled Liberation fonts with real bold and italic | 🟡 |
+| Theming | CSS on a DOM | coherent CSS subset on a style tree ([theming.md](theming.md)); light and dark; accent colour, text size and fonts as settings (commands, and in the settings window); bundled Liberation fonts with real bold and italic | 🟡 |
 | Tables | rendered grid, source while editing | aligned cells on a column grid (left, center, right), header rule; source while the selection touches the table; no table editor yet | 🟡 |
 | Tabs | tab bar, close buttons, new tab, empty tab, context menu, open in new tab, pinned and stacked tabs | tab bar themed by `tabbar` and `tab`: the active tab joins the note, long names cut with `…`, × on the active and the hovered tab, `+` for a new tab, middle click closes, context menu (Close, Close others); an empty tab offers New Note, Go to File, Close; Mod+click or middle click in the explorer, backlinks and on links opens a new tab; each tab keeps its scroll position; a tab can show the graph view; the open tabs come back with the vault; no pinning, stacking or dragging yet | 🟡 |
 | Split panes | side-by-side and stacked panes | two panes, side by side or one over the other (`workspace.splitVertical`, `splitHorizontal`, the tab menu); the other pane paints its note, a click there makes it active; one tab bar for both | 🟡 |
 | Canvas | infinite board of cards and arrows | `.canvas` files (JSON Canvas): text, note, picture, link and group cards, coloured, joined by arrows; pan, zoom, drag to move, corner to resize, side dots to draw arrows, double-click to add or write, Delete, undo/redo; every change a command and saved at once | 🟡 |
 | Folding | arrows in the gutter | folded headings hide their section, ` …` marks them; no gutter yet | 🟡 |
 | Status bar | word count, view mode, plugin items | word count, view mode, last message | 🟡 |
-| `[[` suggestions | a note list while typing a link | none | ❌ |
+| `[[` suggestions | a note list while typing a link | the vault's notes under the caret while typing `[[`, ranked; headings after `#`, aliases after `\|`; Up/Down/Enter/Tab/Escape (`link.suggest`, `link.completeWikilink`) | 🟡 |
 | Search pane | results by note with context | left panel view (Mod+Shift+F): query language (words, "phrases", -exclusions, path:, file:, tag:), notes with their lines, hits highlighted, a click opens the note on the hit; no regex or line/section operators | 🟡 |
 | Tags, outline | tag pane with counts and nesting; outline of headings | tags pane (counts, nested, a click searches the tag), outline (by level, the caret's heading highlighted, a click goes there) | 🟡 |
 | Properties view | a typed editor over the frontmatter | right panel view: each property's value edited in place, × removes, Add property; values are text (no dates, checkboxes or chips yet) | 🟡 |
 | Embeds and attachments | pictures and notes shown in place; drop or paste files | pictures (png, jpeg, gif, webp, bmp; `\|width`), embedded notes and sections in a frame, missing names; drop a file to copy it into the attachments folder and embed it; no paste of clipboard images, no PDF or audio embeds yet | 🟡 |
-| Settings | a settings window | a settings window (`Mod+,`, gear button) drawn from `workspace.openSettings`: Editor (default view, formatting bar), Appearance (scheme, theme, accent colour, font size); each control runs the setting's command; saved in `.pyrite/`; no fonts, snippets, files or hotkeys sections yet | 🟡 |
+| Settings | a settings window | a settings window (`Mod+,`, gear button) drawn from `workspace.openSettings`: General, Editor, Full screen, Files and links (new notes, attachments folder, links on rename), Templates, Graph, Appearance (scheme, theme, accent colour, font size, fonts); each control runs the setting's command; saved in `.pyrite/`; no CSS snippets list or hotkeys yet ([gaps.md](gaps.md) #7) | 🟡 |
 | Graph view | global and local graph, filters, groups, forces, animation | global and local graph in the note's place (`Mod+G`, toolbar button), animated force layout (Barnes–Hut), drag dots, pan, zoom around the pointer, hover lights the neighbourhood, click opens (Mod+click: new tab; a missing note is created), filters (path, tags, missing notes, orphans, depth), colour per top-level folder, Replay, zoom buttons and commands, a note's context menu, a graph in its own tab, a time-lapse of the vault's growth with a scrubbable bar (`graph.timelapse`; animated SVG export); `graph.data` and `graph.exportSvg` for agents; no force sliders, query groups or local graph in the sidebar yet | 🟡 |
+| Bookmarks, page preview, outgoing links, random note | bookmarks pane; a note shown on hovering its link; outgoing links pane; open a random note | none ([gaps.md](gaps.md) #19) | ❌ |
+| Slash commands, multiple cursors, moving lines | `/` lists commands in the note; Alt+click adds a cursor; Alt+Up/Down moves a line | none ([gaps.md](gaps.md) #20) | ❌ |
+| Callouts, math, Mermaid, code highlighting | rendered in Live Preview and Reading | callouts shown as quotes, math as code, Mermaid as a code block, code without colours ([gaps.md](gaps.md) #18) | ❌ |
 
 None of these rows has been compared side by side with the reference application yet; the
 evidence is Pyrite's own tests and headless screenshots.
@@ -39,6 +42,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Review: `[[` suggestions, settings and theming rows brought up to date; bookmarks, page preview, slash commands, callouts and math listed as missing |
 | 2026-10-21 | minor | Split panes, canvas, Agent control window, PDF export |
 | 2026-10-21 | minor | Search pane, tags, outline, properties, embeds, fuzzy palette |
 | 2026-10-21 | minor | Graph time-lapse, Focus Mode |

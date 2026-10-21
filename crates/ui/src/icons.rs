@@ -25,6 +25,7 @@ pub enum Icon {
     TaskList,
     CodeBlock,
     Wikilink,
+    Graph,
 }
 
 impl Icon {
@@ -70,6 +71,13 @@ impl Icon {
             Icon::CodeBlock => "M3 4h18v16H3z M9 10l-2 2 2 2 M15 10l2 2-2 2 M13 9l-2 6",
             // Double brackets: `[[ ]]`.
             Icon::Wikilink => "M5 5H3v14h2 M8 5H6v14h2 M16 5h2v14h-2 M19 5h2v14h-2",
+            // Three dots, linked.
+            Icon::Graph => {
+                "M14.5 5.5C14.5 6.9 13.4 8 12 8C10.6 8 9.5 6.9 9.5 5.5C9.5 4.1 10.6 3 12 3C13.4 3 14.5 4.1 14.5 5.5z \
+                 M8.5 18C8.5 19.4 7.4 20.5 6 20.5C4.6 20.5 3.5 19.4 3.5 18C3.5 16.6 4.6 15.5 6 15.5C7.4 15.5 8.5 16.6 8.5 18z \
+                 M20.5 16C20.5 17.4 19.4 18.5 18 18.5C16.6 18.5 15.5 17.4 15.5 16C15.5 14.6 16.6 13.5 18 13.5C19.4 13.5 20.5 14.6 20.5 16z \
+                 M10.8 7.7L7.2 15.8 M13.3 7.7l3.4 6 M8.5 17.6l7-1.2"
+            }
         }
     }
 
@@ -281,6 +289,7 @@ mod tests {
             TaskList,
             CodeBlock,
             Wikilink,
+            Graph,
         ];
         for icon in all {
             let o = outline(icon.path());

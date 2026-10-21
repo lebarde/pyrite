@@ -17,6 +17,7 @@ pub const TOOLBAR: &[(&str, Icon)] = &[
     ("file.new", Icon::New),
     ("edit.undo", Icon::Undo),
     ("edit.redo", Icon::Redo),
+    ("graph.openGlobal", Icon::Graph),
     ("workspace.commandPalette", Icon::Commands),
     ("workspace.openSettings", Icon::Settings),
 ];
@@ -94,9 +95,12 @@ impl App {
     pub(crate) fn toolbar(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             for (id, icon) in TOOLBAR {
-                if *id == "workspace.commandPalette" {
+                if *id == "graph.openGlobal" {
                     ui.separator();
                 }
+                // The graph button closes the graph view it opened.
+                let id: &'static str =
+                    if *id == "graph.openGlobal" && self.session.graph_view.is_some() { "graph.close" } else { id };
                 if let Some((resp, on)) = self.button(ui, "toolbar", id, *icon, None)
                     && resp.clicked()
                     && on

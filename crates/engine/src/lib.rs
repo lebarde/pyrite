@@ -19,6 +19,7 @@ pub mod catalog;
 pub mod clock;
 pub mod cmd;
 pub mod graph;
+pub mod graph_view;
 pub mod io;
 pub mod options;
 pub mod recent;

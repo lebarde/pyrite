@@ -9,6 +9,7 @@
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, item (.folder .note .action .is-active :hover) > span.hint
  *     statusbar
+ *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
  *     editor > item (.action :hover), span.hint      an empty tab: what to do
  *     editor
@@ -55,6 +56,16 @@
   --radius: 4px;
   --caret-width: 2px;
 
+  /* Graph view */
+  --graph-node: var(--text-muted);
+  --graph-line: color-mix(in srgb, var(--text) 18%, transparent);
+  --graph-1: #c0633f;
+  --graph-2: #3d7fb8;
+  --graph-3: #8a5bb0;
+  --graph-4: #b8902a;
+  --graph-5: #3f9a6b;
+  --graph-6: #b84c7a;
+
   /* Headings */
   --h1-size: 1.8em;
   --h2-size: 1.5em;
@@ -85,6 +96,13 @@
   --selection: color-mix(in srgb, var(--accent) 30%, transparent);
   --active: color-mix(in srgb, var(--accent) 18%, transparent);
   --highlight: color-mix(in srgb, #b8901f 60%, transparent);
+  --graph-line: color-mix(in srgb, var(--text) 16%, transparent);
+  --graph-1: #e08a62;
+  --graph-2: #6aa8e0;
+  --graph-3: #b48ae0;
+  --graph-4: #e0bd5c;
+  --graph-5: #66c493;
+  --graph-6: #e07aa6;
 }
 
 /* Chrome */
@@ -107,6 +125,21 @@ sidebar item.is-active { background: var(--active); }
 sidebar item.folder { color: var(--text-muted); }
 sidebar item.action { color: var(--accent); }
 span.hint { color: var(--text-faint); font-size: 0.85em; }
+
+graph { background: var(--background); color: var(--text-muted); font-size: 12px; }
+node { background: var(--graph-node); padding: 4px; }
+node:hover { background: var(--accent); }
+node.is-active { background: var(--accent); border: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+node.unresolved { background: color-mix(in srgb, var(--text-faint) 70%, transparent); padding: 3px; }
+node.tag { background: color-mix(in srgb, var(--accent) 55%, var(--graph-node)); padding: 3px; }
+node.group-1 { background: var(--graph-1); }
+node.group-2 { background: var(--graph-2); }
+node.group-3 { background: var(--graph-3); }
+node.group-4 { background: var(--graph-4); }
+node.group-5 { background: var(--graph-5); }
+node.group-6 { background: var(--graph-6); }
+link { border: 1px solid var(--graph-line); }
+link.is-active { border: 1.5px solid var(--accent); }
 
 tabbar { background: var(--background-secondary); padding: 4px 6px 0 6px; border-bottom: 1px solid var(--border); }
 tab { color: var(--text-muted); padding: 5px 6px 5px 10px; border-radius: var(--radius); max-width: 200px; }

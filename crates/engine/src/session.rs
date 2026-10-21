@@ -92,6 +92,8 @@ pub struct Session {
     pub clipboard: String,
     /// Which side panels show (`workspace.toggleLeftSidebar`, `workspace.toggleRightSidebar`).
     pub workspace: Workspace,
+    /// The graph view, while it is open (`graph.openGlobal`, `graph.openLocal`).
+    pub graph_view: Option<crate::cmd::graph::GraphView>,
     /// The vault's options: files and links, templates (`files.*`, `templates.*`).
     pub options: crate::options::Options,
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
@@ -142,6 +144,7 @@ impl Session {
             files_version: 0,
             clipboard: String::new(),
             workspace: Workspace::default(),
+            graph_view: None,
             tabs: crate::tabs::Tabs::default(),
             history: Vec::new(),
             redo: Vec::new(),

@@ -36,6 +36,7 @@ pub fn reindex(s: &mut Session) -> Value {
         }
     }
     let indexed = graph.notes().count();
+    graph.succeed(&s.graph);
     s.graph = graph;
     json!({"notes": indexed, "skipped": skipped})
 }

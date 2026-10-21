@@ -1,6 +1,6 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (links follow renames, `[[` suggestions) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph view) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
@@ -43,7 +43,7 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 | M3 | UI shell, file explorer, command palette and quick switcher | nearly complete (M3.1–M3.2, G5.1–G5.2); left: fuzzy ranking, drag and drop in the explorer | ~8 h |
 | M4 | Frontmatter properties and tag management | in progress: commands (M4.1), frontmatter kept verbatim (G4.1); left: properties view, tags pane | ~15 h |
 | M5 | Multi-pane workspace (splits, tabs) and backlinks view | in progress: backlinks panel, sidebar toggles (G5.1–G5.2), tabs (commands, tab bar, open in new tab); left: splits, pinned tabs, tabs restored on restart | ~12 h |
-| M6 | Visualizations (local/global graph view, canvas) | not started | ~50 h |
+| M6 | Visualizations (local/global graph view, canvas) | in progress: graph view (global and local, filters, folder colours, animated force layout, `graph.data`, `graph.exportSvg`); left: force settings, query groups, sidebar local graph, canvas | ~45 h |
 | M7 | Search pane, export (PDF), settings UI, platforms (macOS, Windows, web), 1.0 release | not started (`search.global` exists as a command) | ~70 h |
 | T | CSS theming and visual polish: theme vocabulary review, built-in light/dark refinement, theme settings | in progress: coherent CSS subset, vocabulary as data, variable tiers, accent/size/font settings (T1–T4, [theming.md](theming.md)); left: settings UI, fonts, side-by-side comparison | ~10 h |
 | X | Extensions (WASM) and the Obsidian plugin bridge: X0 prototype, X1–X2 core, X3–X4 bridge levels 1–2, X5 compatibility campaign ([extensions.md](extensions.md)) | designed | ~465 h |

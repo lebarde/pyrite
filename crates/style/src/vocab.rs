@@ -71,6 +71,21 @@ pub const NODES: &[NodeDef] = &[
         &["sidebar", "palette", "editor"],
         "a row: a file or folder, a backlink, a command or a note in the palette, a suggested link, an action in an empty tab",
     ),
+    node("graph", &[], &[], &["app"], "the graph view: its background; its colour, font and size are the dots' labels"),
+    node(
+        "node",
+        &["is-active", "unresolved", "tag", "group-1", "group-2", "group-3", "group-4", "group-5", "group-6"],
+        &["hover"],
+        &["graph"],
+        "a dot of the graph: `background` fills it, `border` rings it, `padding` is its radius (it grows with its links); `.is-active`: the active note, `.unresolved`: a missing note, `.tag`: a tag, `.group-1`…`.group-6`: a note in a top-level folder",
+    ),
+    node(
+        "link",
+        &["is-active"],
+        &[],
+        &["graph"],
+        "a line of the graph, drawn with its border's width and colour (`.is-active`: touching the dot under the pointer)",
+    ),
     node("statusbar", &[], &[], &["app"], "the bar at the bottom: word count, view, last message"),
     node(
         "palette",
@@ -191,6 +206,14 @@ pub const VARIABLES: &[VarDef] = &[
     var("--heading-color", "the colour of headings"),
     var("--link", "the colour of links"),
     var("--caret-width", "the caret's thickness"),
+    var("--graph-node", "the graph's dots"),
+    var("--graph-line", "the graph's lines"),
+    var("--graph-1", "the dots of notes in top-level folders, one colour per folder (`--graph-1` to `--graph-6`)"),
+    var("--graph-2", ""),
+    var("--graph-3", ""),
+    var("--graph-4", ""),
+    var("--graph-5", ""),
+    var("--graph-6", ""),
 ];
 
 /// Whether `tag` is a node of the tree.

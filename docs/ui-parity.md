@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (recent vaults) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph view) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -28,7 +28,8 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Search pane | results by note with context | `search.global` as a command only | ❌ |
 | Properties view | a typed editor over the frontmatter | `props.*` commands only | ❌ |
 | Settings | a settings window | a settings window (`Mod+,`, gear button) drawn from `workspace.openSettings`: Editor (default view, formatting bar), Appearance (scheme, theme, accent colour, font size); each control runs the setting's command; saved in `.pyrite/`; no fonts, snippets, files or hotkeys sections yet | 🟡 |
-| Graph view, canvas | | none | ❌ |
+| Graph view | global and local graph, filters, groups, forces, animation | global and local graph in the note's place (`Mod+G`, toolbar button), animated force layout (Barnes–Hut), drag dots, pan, zoom around the pointer, hover lights the neighbourhood, click opens (Mod+click: new tab; a missing note is created), filters (path, tags, missing notes, orphans, depth), colour per top-level folder, Replay, Fit; `graph.data` and `graph.exportSvg` for agents; no force sliders, query groups or local graph in the sidebar yet | 🟡 |
+| Canvas | an infinite board of cards | none | ❌ |
 
 None of these rows has been compared side by side with the reference application yet; the
 evidence is Pyrite's own tests and headless screenshots.
@@ -37,6 +38,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Graph view |
 | 2026-10-20 | minor | Toolbar of icons (SVG paths in code), formatting bar, settings window |
 | 2026-10-20 | minor | Tabs: tab bar, empty tab, open in new tab |
 | 2026-10-20 | minor | T1–T4: theming row |

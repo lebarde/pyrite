@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (`[[` suggestions and rename links closed; Files and links settings) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph view landed) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: alpha now, then beta). Each says what's missing, the
@@ -20,7 +20,7 @@ gap closes.
 | 8 | **Properties view and tags pane** | — | `props.*` commands, frontmatter kept verbatim; no panel | metadata users | ~12 | [file-format-parity.md](file-format-parity.md) |
 | 9 | **Split panes, and tabs restored on restart** | — | tabs done (commands, tab bar, open in new tab); no split panes, no pinned tabs, open tabs not saved with the vault | multitasking | ~12 | [ui-parity.md](ui-parity.md) |
 | 10 | **macOS, Windows and web builds** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
-| 11 | **Graph view (local and global)** | — | not started | visual links | ~30 | [parity-checklist.md](parity-checklist.md) |
+| 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export); no force sliders, search-query colour groups, local graph in the sidebar, timelapse | visual links | ~8 | [ui-parity.md](ui-parity.md) |
 | 12 | **Canvas** | — | not started | infinite board | ~40 | [parity-checklist.md](parity-checklist.md) |
 | 13 | **PDF export** | — | `file.exportPdf` missing | sharing | ~20 | [parity-checklist.md](parity-checklist.md) |
 | 14 | **Extensions and the Obsidian plugin bridge** | — | designed only ([extensions.md](extensions.md)) | the plugin ecosystem | ~465 | [extensions.md](extensions.md) |
@@ -42,12 +42,14 @@ gap closes.
 | Markdown source and rendering | G4.1 (lossless), G4.2 (render runs), G4.3 (rendered editor), G4.5 (tables) |
 | File explorer sidebar | G5.1 (tree), G5.2 (create, rename, delete) |
 | `[[` suggestions while typing | 2026-10-21: `link.suggest`, `link.completeWikilink`, the list under the caret; headings and aliases after `#` / `\|` left |
+| Graph view (global and local) | 2026-10-21: `graph.openGlobal` (`Mod+G`), `graph.openLocal`, `graph.data`, `graph.exportSvg`; force layout in `engine::graph_view`, drawn live in the app |
 | Renaming a note updates its links | 2026-10-21: `file.rename` and `vault.moveFile` (notes and folders) rewrite the wikilinks and embeds to what moved (`engine::relink`); Markdown links left |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | #11 graph view landed (the rest: force settings, groups, sidebar local graph) |
 | 2026-10-21 | minor | #2 (`[[` suggestions) and #4 (links follow renames) closed; #7: Files and links, Templates settings |
 | 2026-10-20 | minor | #5 theming: T1–T4 landed, estimate lowered |
 | 2026-10-20 | minor | Settings window landed (#7 now: more settings) |

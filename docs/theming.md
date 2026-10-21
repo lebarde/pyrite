@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (formatting bar node) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (graph view nodes) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -25,6 +25,8 @@ app (:root, .theme-light | .theme-dark)
   tabbar > tab (.is-active :hover) > button, tabbar > button       the tabs, a tab's ×, New Tab
   sidebar (.explorer | .backlinks) > h2, item (.folder .note .action .is-active :hover) > span.hint
   statusbar
+  graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
+                                                                  the graph view
   palette > input, item (.is-selected :hover :disabled) > kbd, span.location
   editor > item (.action :hover), span.hint                       an empty tab: what to do
   editor
@@ -35,6 +37,11 @@ app (:root, .theme-light | .theme-dark)
       ::selection
 ```
 
+- The graph view is drawn from `graph` (background; its colour, font and size are the labels'),
+  `node` (a dot: `background` fills it, `border` rings it, `padding` is its radius, which
+  grows with its links) and `link` (a line: its border's width and colour). Notes in a
+  top-level folder get `.group-1` to `.group-6` (one per folder, in order), coloured by
+  `--graph-1` to `--graph-6`; the same nodes colour `graph.exportSvg`.
 - A line is one element: `h2` for `## Plan`, `li.task.done` for `- [x] …`, `pre` inside a code
   fence (`pre.fence` for the fence lines), `tr.head` / `tr` for a table's rows (their cells
   are `th` / `td`; the delimiter row is hidden while the table is rendered). The caret's lines
@@ -209,6 +216,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | `graph`, `node`, `link`; variables `--graph-node`, `--graph-line`, `--graph-1` to `--graph-6` |
 | 2026-10-20 | minor | `formatbar` |
 | 2026-10-20 | minor | `tabbar`, `tab` and the empty tab's nodes |
 | 2026-10-20 | minor | T5: built-in dark themes Nocturne and Ember, `appearance.listThemes` |

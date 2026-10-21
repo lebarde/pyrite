@@ -13,6 +13,7 @@
 
 pub mod bars;
 pub mod editor;
+pub mod graph;
 pub mod icons;
 pub mod look;
 pub mod settings;
@@ -81,6 +82,8 @@ pub struct App {
     palette: Option<Palette>,
     explorer: Explorer,
     backlinks: Backlinks,
+    /// The graph view's picture and simulation (shown while `Session::graph_view` is set).
+    pub graph: graph::GraphPane,
     /// The settings window, while it is open.
     settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
@@ -116,6 +119,7 @@ impl App {
             palette: None,
             explorer: Explorer::default(),
             backlinks: Backlinks::default(),
+            graph: graph::GraphPane::default(),
             settings: None,
             confirm_delete: None,
             picker: None,
@@ -150,6 +154,12 @@ impl App {
         let ok = result.is_ok();
         if self.session.dirty && !before || self.session.dirty && id.starts_with("text.") {
             self.last_edit = Some(self.now);
+        }
+        // Opening a note from anywhere shows it: the global graph steps aside (a local graph
+        // stays and moves to the note).
+        let loads = self.session.registry().get(id).is_some_and(|s| s.loads);
+        if ok && loads && self.session.graph_view.as_ref().is_some_and(|v| !v.local) {
+            let _ = self.session.run("graph.close", &json!({}));
         }
         if ok {
             match id {
@@ -467,9 +477,12 @@ impl App {
         }
         let mut tab_ask = None;
         let mut empty_ask = None;
+        let mut graph_ask = None;
         egui::CentralPanel::default().frame(egui::Frame::NONE.fill(color(app.background))).show(ui, |ui| {
             tab_ask = tabs::bar(ui, &mut self.look, &self.session);
-            if self.shows_empty_tab() {
+            if self.session.graph_view.is_some() {
+                graph_ask = self.graph.show(ui, &mut self.look, &self.session);
+            } else if self.shows_empty_tab() {
                 empty_ask = self.empty_tab(ui);
             } else if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
                 self.act(&ctx, action);
@@ -482,6 +495,9 @@ impl App {
         }
         if let Some(id) = empty_ask {
             self.run(id, json!({}));
+        }
+        if let Some(ask) = graph_ask {
+            self.graph_ask(ask);
         }
         self.palette(&ctx);
         self.settings_window(&ctx);
@@ -520,6 +536,15 @@ impl App {
             }
         });
         asked
+    }
+
+    /// Run what the graph view asked for.
+    fn graph_ask(&mut self, ask: graph::GraphAsk) {
+        match ask {
+            graph::GraphAsk::Open(path, new_tab) => self.run("file.open", json!({"path": path, "newTab": new_tab})),
+            graph::GraphAsk::Follow(target) => self.run("link.followLink", json!({"target": target})),
+            graph::GraphAsk::Run(id, params) => self.run(id, params),
+        }
     }
 
     /// Run what the tab bar asked for.
@@ -588,7 +613,8 @@ impl App {
     fn typed(&mut self, id: &str, params: Value) {
         // Reading view shows the note; it doesn't take typing (switch back with Mod+E). An
         // empty tab has no note to type in.
-        if self.session.appearance.mode == Mode::Reading || self.shows_empty_tab() {
+        if self.session.appearance.mode == Mode::Reading || self.shows_empty_tab() || self.session.graph_view.is_some()
+        {
             return;
         }
         self.editor.reset_goal();
@@ -598,6 +624,13 @@ impl App {
 
     fn key(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers) {
         let (key, modifiers) = mac_keys(key, modifiers);
+        // Over the graph, Escape closes it and the note's editing keys do nothing.
+        if self.session.graph_view.is_some() && !modifiers.command && !modifiers.alt {
+            if key == Key::Escape {
+                self.run("graph.close", json!({}));
+            }
+            return;
+        }
         let vertical = matches!(key, Key::ArrowUp | Key::ArrowDown | Key::PageUp | Key::PageDown);
         if vertical && !modifiers.command && !modifiers.alt {
             let down = matches!(key, Key::ArrowDown | Key::PageDown);
@@ -1170,6 +1203,32 @@ mod tests {
         let mut s = Session::new(pyrite_engine::model::Document::new());
         s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
         (dir, s)
+    }
+
+    /// The graph view: the toolbar opens it, it unfolds and settles, typing doesn't reach the
+    /// hidden note, a click on a dot opens that note and the graph steps aside.
+    #[test]
+    fn the_graph_view_shows_the_vault_and_opens_a_note() {
+        let (dir, s) = vault("graph");
+        let mut h = harness(s);
+        h.run();
+        h.get_by_label("Open Graph View").click();
+        h.run_steps(3);
+        assert!(h.state().session.graph_view.is_some());
+        assert_eq!(h.state().graph.data().nodes.len(), 2);
+        assert_eq!(h.state().graph.data().links, vec![(0, 1)]);
+        h.run_steps(400);
+        assert!(!h.state().graph.moving(), "the layout settles");
+        h.event(egui::Event::Text("x".into()));
+        h.run_steps(2);
+        assert!(!h.state().session.dirty, "typing doesn't edit the hidden note");
+        let p = h.state().graph.screen_pos("A.md").expect("A is drawn");
+        click(&mut h, p);
+        h.run_steps(2);
+        assert!(h.state().session.graph_view.is_none(), "the graph steps aside");
+        assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// The file explorer lists the vault; a click opens the note; its backlinks show.

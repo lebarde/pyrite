@@ -33,11 +33,23 @@ pub struct LinkGraph {
     by_path: HashMap<String, VaultPath>,
     /// Note name -> its notes, shortest path first.
     by_name: HashMap<String, Vec<VaultPath>>,
+    /// Bumped by every change (a view drawn from the graph knows when to rebuild).
+    version: u64,
 }
 
 impl LinkGraph {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Changes with every note indexed or removed.
+    pub fn version(&self) -> u64 {
+        self.version
+    }
+
+    /// Take over from `before` (a vault indexed again): the version keeps counting up.
+    pub(crate) fn succeed(&mut self, before: &LinkGraph) {
+        self.version = before.version.wrapping_add(self.version).wrapping_add(1);
     }
 
     /// Every note the graph knows.
@@ -79,6 +91,7 @@ impl LinkGraph {
 
     /// Index or re-index a note's text (it becomes a note of the vault if it wasn't).
     pub fn index_note(&mut self, path: &VaultPath, text: &str) {
+        self.version = self.version.wrapping_add(1);
         let is_new = self.add_note(path);
         for sources in self.incoming.values_mut() {
             sources.remove(path);
@@ -113,6 +126,7 @@ impl LinkGraph {
         if !self.notes.remove(path) {
             return;
         }
+        self.version = self.version.wrapping_add(1);
         self.outgoing.remove(path);
         let key = path.as_str().strip_suffix(".md").unwrap_or(path.as_str());
         self.by_path.remove(key);

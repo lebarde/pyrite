@@ -151,7 +151,7 @@ fn main() -> ExitCode {
         }
     }
     // The window opens as it was left: maximized, or at its place and size.
-    // Pyrite's own icon (Alt-Tab, task bar), drawn in code; the app id names the window's
+    // Pyrite's own icon (Alt-Tab, task bar), `assets/pyrite.svg` drawn by `app_icon`; the app id names the window's
     // class for the window manager.
     let (rgba, size) = pyrite_ui::app_icon::rgba(256);
     let icon = egui::IconData { rgba, width: size, height: size };
@@ -184,6 +184,7 @@ fn main() -> ExitCode {
         Box::new(move |cc| {
             pyrite_ui::look::install_fonts(&cc.egui_ctx);
             let mut app = App::new(session).fonts_installed();
+            app.pick_folder = Some(pick_folder);
             if let Some(port) = control {
                 let (tx, rx) = mpsc::channel::<ControlRequest>();
                 app = app.with_control(rx, pyrite_agent::protocol::handle);
@@ -218,4 +219,14 @@ fn window_handler(tx: Sender<ControlRequest>, ctx: egui::Context) -> pyrite_agen
             .recv_timeout(Duration::from_secs(30))
             .unwrap_or_else(|_| json!({"ok": false, "error": "the window didn't answer"}))
     })
+}
+
+/// The system's folder dialog (the XDG desktop portal on Linux, the native one on macOS and
+/// Windows), for the vault picker.
+fn pick_folder(start: Option<&std::path::Path>) -> Option<std::path::PathBuf> {
+    let mut dialog = rfd::FileDialog::new().set_title("Open folder as vault");
+    if let Some(dir) = start {
+        dialog = dialog.set_directory(dir);
+    }
+    dialog.pick_folder()
 }

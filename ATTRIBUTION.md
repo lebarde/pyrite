@@ -17,3 +17,4 @@ other proprietary product.
 | `assets/fonts/LiberationMono-Regular.ttf` | Red Hat, Inc.; digitized data Google Corporation (Liberation Fonts 2.1.5) | https://github.com/liberationfonts/liberation-fonts | SIL Open Font License 1.1 |
 | `assets/fonts/LiberationMono-Bold.ttf` | Red Hat, Inc.; digitized data Google Corporation (Liberation Fonts 2.1.5) | https://github.com/liberationfonts/liberation-fonts | SIL Open Font License 1.1 |
 | `assets/fonts/LICENSE-Liberation.txt` | Red Hat, Inc. | Liberation Fonts 2.1.5 distribution | the licence text of the fonts above (SIL OFL 1.1) |
+| `assets/pyrite.svg` | Pyrite Team (the owner) | original, made for Pyrite | MIT (as the project) |

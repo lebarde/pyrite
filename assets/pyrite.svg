@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="#1A1F27"/>
+      <polygon points="32.0,32.0 35.7,45.9 47.7,47.7 54.0,33.6 42.2,21.8" fill="#949AA2" fill-opacity="0.5"/>
+      <polygon points="35.7,45.9 19.6,50.3 26.2,53.5 41.6,51.8 47.7,47.7" fill="#7D848E" fill-opacity="0.5"/>
+      <polygon points="18.1,28.3 22.4,12.2 16.3,16.3 10.0,30.4 10.5,37.8" fill="#7D848E" fill-opacity="0.5"/>
+      <polygon points="32.0,32.0 18.1,28.3 10.5,37.8 19.6,50.3 35.7,45.9" fill="#949AA2" fill-opacity="0.5"/>
+      <polygon points="32.0,32.0 42.2,21.8 37.8,10.5 22.4,12.2 18.1,28.3" fill="#949AA2" fill-opacity="0.5"/>
+      <polygon points="42.2,21.8 54.0,33.6 53.5,26.2 44.4,13.7 37.8,10.5" fill="#7D848E" fill-opacity="0.5"/>
+      <g stroke="#C3C8CF" stroke-width="1.5" stroke-linecap="round">
+        <line x1="26.2" y1="53.5" x2="41.6" y2="51.8"/>
+        <line x1="26.2" y1="53.5" x2="19.6" y2="50.3"/>
+        <line x1="16.3" y1="16.3" x2="10.0" y2="30.4"/>
+        <line x1="16.3" y1="16.3" x2="22.4" y2="12.2"/>
+        <line x1="10.5" y1="37.8" x2="10.0" y2="30.4"/>
+        <line x1="10.5" y1="37.8" x2="19.6" y2="50.3"/>
+        <line x1="10.5" y1="37.8" x2="18.1" y2="28.3"/>
+        <line x1="53.5" y1="26.2" x2="44.4" y2="13.7"/>
+        <line x1="53.5" y1="26.2" x2="54.0" y2="33.6"/>
+        <line x1="47.7" y1="47.7" x2="41.6" y2="51.8"/>
+        <line x1="47.7" y1="47.7" x2="54.0" y2="33.6"/>
+        <line x1="47.7" y1="47.7" x2="35.7" y2="45.9"/>
+        <line x1="37.8" y1="10.5" x2="44.4" y2="13.7"/>
+        <line x1="37.8" y1="10.5" x2="22.4" y2="12.2"/>
+        <line x1="37.8" y1="10.5" x2="42.2" y2="21.8"/>
+        <line x1="32.0" y1="32.0" x2="18.1" y2="28.3"/>
+        <line x1="32.0" y1="32.0" x2="35.7" y2="45.9"/>
+        <line x1="32.0" y1="32.0" x2="42.2" y2="21.8"/>
+        <line x1="22.4" y1="12.2" x2="18.1" y2="28.3"/>
+        <line x1="19.6" y1="50.3" x2="35.7" y2="45.9"/>
+        <line x1="54.0" y1="33.6" x2="42.2" y2="21.8"/>
+      </g>
+      <circle cx="26.2" cy="53.5" r="2.30" fill="#9EA5AF"/>
+      <circle cx="16.3" cy="16.3" r="2.30" fill="#9EA5AF"/>
+      <circle cx="53.5" cy="26.2" r="2.30" fill="#9EA5AF"/>
+      <circle cx="41.6" cy="51.8" r="2.37" fill="#A4ABB4"/>
+      <circle cx="10.0" cy="30.4" r="2.37" fill="#A4ABB4"/>
+      <circle cx="44.4" cy="13.7" r="2.37" fill="#A4ABB4"/>
+      <circle cx="19.6" cy="50.3" r="2.78" fill="#C8CCD2"/>
+      <circle cx="22.4" cy="12.2" r="2.78" fill="#C8CCD2"/>
+      <circle cx="54.0" cy="33.6" r="2.78" fill="#C8CCD2"/>
+      <circle cx="10.5" cy="37.8" r="2.85" fill="#CED2D7"/>
+      <circle cx="47.7" cy="47.7" r="2.85" fill="#CED2D7"/>
+      <circle cx="37.8" cy="10.5" r="2.85" fill="#CED2D7"/>
+      <circle cx="18.1" cy="28.3" r="3.19" fill="#EDEEF0"/>
+      <circle cx="35.7" cy="45.9" r="3.19" fill="#EDEEF0"/>
+      <circle cx="42.2" cy="21.8" r="3.19" fill="#EDEEF0"/>
+      <circle cx="32.0" cy="32.0" r="3.40" fill="#FFFFFF"/>
+    </svg>

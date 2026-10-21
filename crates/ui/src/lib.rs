@@ -113,6 +113,9 @@ pub struct App {
     rename: Option<Rename>,
     /// The vault picker: the last `vault.browse` answer, or its error.
     picker: Option<Result<Value, String>>,
+    /// The system's folder dialog, when the window has one (the desktop app sets it): the
+    /// picker offers it first, its own folder browser stays for the rest (web, tests).
+    pub pick_folder: Option<FolderDialog>,
     /// The link suggestions while a `[[` is being typed.
     suggest: suggest::Suggest,
     /// The vaults the picker offers first (`vault.recent`), read when it opens.
@@ -216,6 +219,9 @@ fn needs_params(params: &str) -> bool {
     })
 }
 
+/// Asks the system to choose a folder, starting at the given one; `None` when cancelled.
+pub type FolderDialog = fn(Option<&std::path::Path>) -> Option<std::path::PathBuf>;
+
 impl App {
     pub fn new(session: Session) -> Self {
         let look = Look::new(std::sync::Arc::clone(session.appearance.theme()));
@@ -233,6 +239,7 @@ impl App {
             graph: graph::GraphPane::default(),
             board: canvas::CanvasPane::default(),
             settings: None,
+            pick_folder: None,
             confirm_delete: None,
             rename: None,
             picker: None,
@@ -754,6 +761,7 @@ impl App {
         let mut go: Option<String> = None;
         let mut open: Option<String> = None;
         let mut forget: Option<String> = None;
+        let mut system = false;
         let recent = self.recent.clone();
         egui::Window::new("Open a vault")
             .collapsible(false)
@@ -782,6 +790,16 @@ impl App {
                                 forget = Some(path.to_string());
                             }
                         });
+                    }
+                    ui.separator();
+                }
+                if self.pick_folder.is_some() {
+                    if ui
+                        .button("Open folder as vault…")
+                        .on_hover_text("Choose the folder in the system's dialog")
+                        .clicked()
+                    {
+                        system = true;
                     }
                     ui.separator();
                 }
@@ -823,6 +841,11 @@ impl App {
                     }
                 }
             });
+        if system && let Some(dialog) = self.pick_folder {
+            let start = state.as_ref().ok().and_then(|v| v["path"].as_str()).map(std::path::PathBuf::from);
+            // Cancelled: the picker stays.
+            open = dialog(start.as_deref()).map(|p| p.display().to_string()).or(open);
+        }
         if let Some(p) = forget {
             let _ = self.session.run("vault.forget", &json!({"path": p}));
             let here =
@@ -2931,6 +2954,29 @@ mod tests {
         assert!(h.state().picker.is_none());
         assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.join("sub").canonicalize().unwrap().as_path()));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// With the system's folder dialog, the picker offers it first: the folder it gives opens as
+    /// the vault; cancelling it leaves the picker open.
+    #[test]
+    fn the_vault_picker_offers_the_system_dialog() {
+        let mut h = harness(Session::new(sample_document()));
+        h.state_mut().pick_folder = Some(|_| None);
+        h.state_mut().browse(None);
+        h.run();
+        h.get_by_label("Open folder as vault…").click();
+        h.run();
+        assert!(h.state().picker.is_some() && h.state().session.vault_root.is_none());
+        h.state_mut().pick_folder = Some(|_| {
+            let (dir, _) = vault("system-dialog");
+            Some(dir)
+        });
+        h.get_by_label("Open folder as vault…").click();
+        h.run();
+        assert!(h.state().picker.is_none());
+        let root = h.state().session.vault_root.clone().unwrap();
+        assert!(root.to_string_lossy().contains("system-dialog"), "{root:?}");
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     /// The picker lists the vaults opened lately first: a click reopens one; "Remove from list"

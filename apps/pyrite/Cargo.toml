@@ -12,6 +12,8 @@ pyrite-ui = { path = "../../crates/ui" }
 eframe = { version = "0.36", default-features = false, features = ["default_fonts", "glow", "accesskit", "wayland", "x11"] }
 egui = "0.36"
 serde_json = { workspace = true }
+# The system's file dialogs (pure Rust: the XDG portal over D-Bus on Linux). MIT.
+rfd = "0.17"
 
 [lints]
 workspace = true

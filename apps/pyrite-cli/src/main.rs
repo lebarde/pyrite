@@ -181,6 +181,11 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
             let port = port.ok_or_else(|| Failure::Usage("serve --control PORT".into()))?;
             let mut session = Session::new(sample::sample_document());
             vault.open(&mut session)?;
+            session.agents.channel = Some(pyrite_engine::agents::Channel {
+                kind: "control".into(),
+                port: Some(port),
+                key_file: pyrite_agent::control::key_path(port).map(|p| p.display().to_string()),
+            });
             let session = Arc::new(Mutex::new(session));
             pyrite_agent::control::serve(pyrite_agent::control::session_handler(session), port).map_err(Failure::Run)
         }
@@ -282,5 +287,6 @@ fn cmd_mcp(args: &[OsString]) -> Result<(), Failure> {
     if let Some(a) = author {
         s.author = a;
     }
+    s.agents.channel = Some(pyrite_engine::agents::Channel { kind: "mcp".into(), port: None, key_file: None });
     pyrite_agent::mcp::serve_stdio(&mut s).map_err(Failure::Run)
 }

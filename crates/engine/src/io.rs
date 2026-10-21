@@ -173,6 +173,18 @@ pub fn read_head(access: &FileAccess, p: &Path, max: usize) -> Result<String, Cm
     })
 }
 
+/// Write bytes atomically (exports), creating the folders.
+pub fn write_bytes(access: &FileAccess, p: &Path, bytes: &[u8]) -> Result<PathBuf, CmdError> {
+    if let Some(parent) = p.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        ensure_folder(access, parent)?;
+    }
+    let dest = access.check_write(p)?;
+    atomic_write(&dest, bytes).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?;
+    Ok(dest)
+}
+
 /// Read a whole file of at most `max` bytes (images, attachments).
 pub fn read_bytes(access: &FileAccess, p: &Path, max: usize) -> Result<Vec<u8>, CmdError> {
     let path = access.check_read(p)?;

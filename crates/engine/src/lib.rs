@@ -14,6 +14,7 @@
     clippy::indexing_slicing
 )]
 
+pub mod agents;
 pub mod appearance;
 pub mod attachments;
 pub mod catalog;
@@ -25,6 +26,7 @@ pub mod graph_view;
 pub mod icons;
 pub mod io;
 pub mod options;
+pub mod pdf;
 pub mod query;
 pub mod recent;
 pub mod relink;

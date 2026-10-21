@@ -14,7 +14,17 @@ pub fn handle(s: &mut Session, req: &Value) -> Value {
     let id = req.get("id").cloned().unwrap_or(Value::Null);
     let method = req.get("method").and_then(Value::as_str).unwrap_or("");
     let params = req.get("params").cloned().unwrap_or_else(|| json!({}));
-    match dispatch(s, method, &params) {
+    let reply = dispatch(s, method, &params);
+    // The session keeps a log of what agents asked (Inspect Agent Control).
+    let asked = if method == "engine.execute" {
+        params.get("command").and_then(Value::as_str).unwrap_or(method)
+    } else {
+        method
+    };
+    if asked != "tools.agentControl" {
+        s.agents.record(asked, reply.as_ref().err().map(String::as_str));
+    }
+    match reply {
         Ok(result) => json!({"id": id, "ok": true, "result": result}),
         Err(error) => json!({"id": id, "ok": false, "error": error}),
     }
@@ -73,6 +83,20 @@ mod tests {
         let r = handle(&mut s, &json!({"id": 3, "method": "nope.nope"}));
         assert_eq!((r["id"].clone(), r["ok"].clone()), (json!(3), json!(false)));
         assert!(r["error"].as_str().unwrap().contains("unknown command"));
+    }
+
+    /// Inspect Agent Control: the requests agents made are logged in the session.
+    #[test]
+    fn agent_requests_are_logged() {
+        let mut s = Session::new(sample_document());
+        handle(&mut s, &json!({"id": 1, "method": "engine.execute", "params": {"command": "caret.docEnd"}}));
+        handle(&mut s, &json!({"id": 2, "method": "nope.nope"}));
+        let r = handle(&mut s, &json!({"id": 3, "method": "tools.agentControl"}));
+        let r = &r["result"];
+        assert_eq!((r["count"].clone(), r["failed"].clone()), (json!(2), json!(1)));
+        assert_eq!(r["recent"][0]["command"], json!("caret.docEnd"));
+        assert_eq!(r["recent"][1]["ok"], json!(false));
+        assert_eq!(r["listening"], json!(false));
     }
 
     #[test]

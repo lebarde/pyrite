@@ -129,6 +129,9 @@ pub struct Session {
     pub graph_view: Option<crate::cmd::graph::GraphView>,
     /// The graph filters used last: a graph opened in another tab starts with them.
     pub graph_filters: crate::graph_view::GraphQuery,
+    /// The channel agents reach this session on, and their last requests
+    /// (`tools.agentControl`).
+    pub agents: crate::agents::AgentLog,
     /// What the search pane looks for (`workspace.showSearch {"query"}`; the pane runs
     /// `search.global` with it).
     pub search_query: String,
@@ -190,6 +193,7 @@ impl Session {
             graph_view: None,
             graph_filters: crate::graph_view::GraphQuery::default(),
             search_query: String::new(),
+            agents: crate::agents::AgentLog::default(),
             tabs: crate::tabs::Tabs::default(),
             keep_tabs: false,
             saved_tabs: None,

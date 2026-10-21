@@ -11,6 +11,10 @@ const MAX_MACRO_STEPS: usize = 10_000;
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
+        CommandSpec::new("tools.agentControl", "Inspect Agent Control", "Tools › Agent", agent_control)
+            .params(r#"{"clear"?: bool (forget the requests)} (the channel agents reach this session on, how many requests they made, the last ones)"#)
+            .example(r#"{}"#)
+            .pure(),
         CommandSpec::new("tools.wordCount", "Word Count", "Review › Proofing", word_count).pure(),
         CommandSpec::new("tools.openDailyNote", "Open Today's Daily Note", "Tools › Notes", daily_note)
             .params(r#"{"date"?: "YYYY-MM-DD" (default: today, local time)}"#)
@@ -200,4 +204,20 @@ fn daily_note(s: &mut Session, v: &Value) -> CmdResult {
     s.run("file.open", &json!({"path": path}))?;
     s.loaded = true;
     Ok(json!({"note": format!("{date}.md"), "created": created}))
+}
+
+fn agent_control(s: &mut Session, v: &Value) -> CmdResult {
+    if p::bool(v, "clear") == Some(true) {
+        s.agents.recent.clear();
+    }
+    let a = &s.agents;
+    Ok(json!({
+        "channel": a.channel,
+        "listening": a.channel.is_some(),
+        "author": s.author,
+        "count": a.count,
+        "failed": a.failed,
+        "recent": a.recent,
+        "commands": s.registry().all().len(),
+    }))
 }

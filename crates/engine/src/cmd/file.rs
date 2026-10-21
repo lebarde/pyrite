@@ -50,6 +50,10 @@ pub fn specs() -> Vec<CommandSpec> {
         .params(r#"{"path"?: string}"#)
         .example(r#"{"path": "example.md"}"#)
         .pure(),
+        CommandSpec::new("file.exportPdf", "Export to PDF", "File › Export", export_pdf)
+            .params(r#"{"path"?: string (default: next to the note, with .pdf; relative: in the vault), "pageSize"?: "a4" | "letter", "fontSize"?: n (points, default 11), "title"?: bool (default true: the note's name on top)}"#)
+            .when(|s| if s.path.is_some() || s.vault_root.is_some() { None } else { Some("save the note first (or run it with `path` from a vault)") })
+            .pure(),
         CommandSpec::new("file.copyUrl", "Copy Pyrite URL", "File › Copy Path", copy_url)
             .params(COPY_PARAMS)
             .example(r#"{"path": "example.md"}"#)
@@ -561,4 +565,40 @@ fn resolve_embed(s: &mut Session, v: &Value) -> CmdResult {
         Some(Embedded::File(p)) => json!({"kind": "file", "path": rel(&p)}),
         None => json!({"kind": "missing"}),
     })
+}
+
+/// Lay the note out on pages and write a PDF (`crate::pdf`).
+fn export_pdf(s: &mut Session, v: &Value) -> CmdResult {
+    let page = match p::str(v, "pageSize").unwrap_or("a4") {
+        "a4" => crate::pdf::A4,
+        "letter" => crate::pdf::LETTER,
+        _ => return Err(CmdError::Params("`pageSize` is \"a4\" or \"letter\"".into())),
+    };
+    let name = s
+        .path
+        .as_ref()
+        .and_then(|p| p.file_stem())
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| if s.doc.title.is_empty() { "Untitled".into() } else { s.doc.title.clone() });
+    let dest = match p::str(v, "path") {
+        Some(p) if !p.trim().is_empty() => resolve_path(s, p),
+        Some(_) => return Err(CmdError::Params("`path` is empty".into())),
+        None => match &s.path {
+            Some(p) => p.with_extension("pdf"),
+            None => s
+                .vault_root
+                .clone()
+                .map(|r| r.join(format!("{}.pdf", crate::appearance::file_name(&name))))
+                .ok_or_else(|| CmdError::Params("give `path`".into()))?,
+        },
+    };
+    let opts = crate::pdf::Options {
+        page,
+        title: (p::bool(v, "title") != Some(false)).then_some(name),
+        font_size: p::f64(v, "fontSize").map_or(11.0, |f| f as f32),
+    };
+    let (bytes, pages) = crate::pdf::export(&s.doc, &opts)?;
+    let written = io::write_bytes(&s.access, &dest, &bytes)?;
+    s.files_version = s.files_version.wrapping_add(1);
+    Ok(json!({"path": written, "pages": pages, "bytes": bytes.len()}))
 }

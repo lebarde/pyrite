@@ -147,6 +147,13 @@ fn main() -> ExitCode {
     }
     // The window opens as it was left: maximized, or at its place and size.
     let mut viewport = egui::ViewportBuilder::default().with_title("Pyrite");
+    if let Some(port) = control {
+        session.agents.channel = Some(pyrite_engine::agents::Channel {
+            kind: "control".into(),
+            port: Some(port),
+            key_file: pyrite_agent::control::key_path(port).map(|p| p.display().to_string()),
+        });
+    }
     let saved = window::file().and_then(|f| window::read(&f));
     if let Some(w) = saved {
         viewport = viewport.with_inner_size([w.width, w.height]).with_maximized(w.maximized);

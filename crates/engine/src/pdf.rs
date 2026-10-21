@@ -1,0 +1,680 @@
+//! PDF export (`file.exportPdf`): a note laid out on pages, written from the PDF 1.7
+//! specification (ISO 32000-1) by hand. The bundled Liberation fonts are embedded whole
+//! (TrueType in a CID font, Identity-H, with a ToUnicode map, so text can be searched and
+//! copied); the note is read as in Reading view (`pyrite_render::render_line`): headings, bold,
+//! italic, code, strikethrough, highlights, links, lists, tasks, quotes, code blocks, rules.
+//! Pictures are named, not drawn (yet).
+#![deny(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::unimplemented,
+    clippy::todo,
+    clippy::unreachable,
+    clippy::indexing_slicing
+)]
+
+use std::collections::BTreeMap;
+use std::fmt::Write as _;
+
+use pyrite_model::{Block, BlockKind, Document, line};
+use pyrite_render::{Display, Mode, render_line};
+use ttf_parser::{Face, GlyphId};
+
+use crate::CmdError;
+
+/// Most pages written (a hostile note can't make an endless file).
+pub const MAX_PAGES: usize = 2000;
+
+const SANS: &[u8] = include_bytes!("../../../assets/fonts/LiberationSans-Regular.ttf");
+const SANS_BOLD: &[u8] = include_bytes!("../../../assets/fonts/LiberationSans-Bold.ttf");
+const SANS_ITALIC: &[u8] = include_bytes!("../../../assets/fonts/LiberationSans-Italic.ttf");
+const SANS_BOLD_ITALIC: &[u8] = include_bytes!("../../../assets/fonts/LiberationSans-BoldItalic.ttf");
+const MONO: &[u8] = include_bytes!("../../../assets/fonts/LiberationMono-Regular.ttf");
+const MONO_BOLD: &[u8] = include_bytes!("../../../assets/fonts/LiberationMono-Bold.ttf");
+
+/// Page sizes in points.
+pub const A4: (f32, f32) = (595.28, 841.89);
+pub const LETTER: (f32, f32) = (612.0, 792.0);
+
+#[derive(Clone, Debug)]
+pub struct Options {
+    /// Width and height, in points.
+    pub page: (f32, f32),
+    /// A title printed first (the note's name), if any.
+    pub title: Option<String>,
+    /// The body text size, in points.
+    pub font_size: f32,
+}
+
+impl Default for Options {
+    fn default() -> Self {
+        Options { page: A4, title: None, font_size: 11.0 }
+    }
+}
+
+type Rgb = (f32, f32, f32);
+const TEXT: Rgb = (0.12, 0.12, 0.11);
+const MUTED: Rgb = (0.40, 0.39, 0.37);
+const LINK: Rgb = (0.18, 0.44, 0.37);
+const CODE_BG: Rgb = (0.94, 0.94, 0.92);
+const MARK_BG: Rgb = (1.0, 0.90, 0.55);
+const RULE: Rgb = (0.80, 0.80, 0.78);
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum FontKey {
+    Sans,
+    SansBold,
+    SansItalic,
+    SansBoldItalic,
+    Mono,
+    MonoBold,
+}
+
+impl FontKey {
+    fn of(bold: bool, italic: bool, mono: bool) -> FontKey {
+        match (mono, bold, italic) {
+            (true, true, _) => FontKey::MonoBold,
+            (true, false, _) => FontKey::Mono,
+            (false, true, true) => FontKey::SansBoldItalic,
+            (false, true, false) => FontKey::SansBold,
+            (false, false, true) => FontKey::SansItalic,
+            (false, false, false) => FontKey::Sans,
+        }
+    }
+    fn data(self) -> &'static [u8] {
+        match self {
+            FontKey::Sans => SANS,
+            FontKey::SansBold => SANS_BOLD,
+            FontKey::SansItalic => SANS_ITALIC,
+            FontKey::SansBoldItalic => SANS_BOLD_ITALIC,
+            FontKey::Mono => MONO,
+            FontKey::MonoBold => MONO_BOLD,
+        }
+    }
+    fn base_name(self) -> &'static str {
+        match self {
+            FontKey::Sans => "LiberationSans",
+            FontKey::SansBold => "LiberationSans-Bold",
+            FontKey::SansItalic => "LiberationSans-Italic",
+            FontKey::SansBoldItalic => "LiberationSans-BoldItalic",
+            FontKey::Mono => "LiberationMono",
+            FontKey::MonoBold => "LiberationMono-Bold",
+        }
+    }
+    fn resource(self) -> usize {
+        self as usize
+    }
+}
+
+/// A font in use: its parsed face and the glyphs the document used (for the widths and the
+/// ToUnicode map).
+struct Font {
+    face: Face<'static>,
+    used: BTreeMap<u16, char>,
+}
+
+struct Fonts {
+    fonts: BTreeMap<FontKey, Font>,
+}
+
+impl Fonts {
+    fn new() -> Fonts {
+        Fonts { fonts: BTreeMap::new() }
+    }
+
+    fn get(&mut self, k: FontKey) -> Option<&mut Font> {
+        if let std::collections::btree_map::Entry::Vacant(e) = self.fonts.entry(k) {
+            let face = Face::parse(k.data(), 0).ok()?;
+            e.insert(Font { face, used: BTreeMap::new() });
+        }
+        self.fonts.get_mut(&k)
+    }
+
+    /// The glyph for `c` (with a stand-in for what the font lacks) and its advance in points.
+    fn glyph(&mut self, k: FontKey, c: char, size: f32) -> (u16, f32) {
+        let Some(f) = self.get(k) else { return (0, 0.0) };
+        let gid = f.face.glyph_index(c).or_else(|| f.face.glyph_index('?')).unwrap_or(GlyphId(0));
+        let em = f32::from(f.face.units_per_em().max(1));
+        let adv = f32::from(f.face.glyph_hor_advance(gid).unwrap_or(0)) * size / em;
+        (gid.0, adv)
+    }
+
+    fn width(&mut self, k: FontKey, text: &str, size: f32) -> f32 {
+        text.chars().map(|c| self.glyph(k, c, size).1).sum()
+    }
+
+    /// The hex string of `text`'s glyphs, recording them as used.
+    fn encode(&mut self, k: FontKey, text: &str) -> String {
+        let mut out = String::with_capacity(text.len() * 4);
+        for c in text.chars() {
+            let (gid, _) = self.glyph(k, c, 1.0);
+            if let Some(f) = self.fonts.get_mut(&k) {
+                f.used.entry(gid).or_insert(c);
+            }
+            let _ = write!(out, "{gid:04X}");
+        }
+        out
+    }
+}
+
+/// A piece of text with one look.
+#[derive(Clone, Debug)]
+struct Span {
+    text: String,
+    font: FontKey,
+    color: Rgb,
+    strike: bool,
+    mark: bool,
+}
+
+/// How a block is laid out.
+#[derive(Clone, Debug)]
+struct Para {
+    spans: Vec<Span>,
+    size: f32,
+    /// Left indent, in points.
+    indent: f32,
+    space_before: f32,
+    space_after: f32,
+    /// A bar on the left (quotes).
+    bar: bool,
+    /// A background behind each line (code blocks).
+    background: Option<Rgb>,
+    /// A horizontal rule instead of text.
+    rule: bool,
+}
+
+/// Characters a font may lack, as text it has.
+fn stand_in(c: char) -> Option<&'static str> {
+    match c {
+        '☐' => Some("[ ] "),
+        '☑' => Some("[x] "),
+        _ => None,
+    }
+}
+
+fn para_of(block: &Block, base: f32) -> Option<Para> {
+    let text = block.text.as_str();
+    let trimmed = text.trim();
+    let mut p = Para {
+        spans: Vec::new(),
+        size: base,
+        indent: 0.0,
+        space_before: 0.0,
+        space_after: base * 0.45,
+        bar: false,
+        background: None,
+        rule: false,
+    };
+    if block.kind == BlockKind::Normal && matches!(trimmed, "---" | "***" | "___") {
+        p.rule = true;
+        p.space_before = base * 0.4;
+        p.space_after = base * 0.8;
+        return Some(p);
+    }
+    let rl = render_line(block, Mode::Reading, false);
+    let heading = block.kind.heading_level();
+    let (mut bold_line, mut mono_line, mut color_line) = (false, false, TEXT);
+    if let Some(level) = heading {
+        p.size =
+            base * [2.0, 1.6, 1.35, 1.18, 1.05, 1.0].get(usize::from(level).saturating_sub(1)).copied().unwrap_or(1.0);
+        p.space_before = p.size * 0.7;
+        p.space_after = p.size * 0.35;
+        bold_line = true;
+    }
+    match rl.elem.tag {
+        "blockquote" => {
+            p.bar = true;
+            p.indent = 14.0;
+            color_line = MUTED;
+        }
+        "pre" => {
+            if rl.elem.classes.contains(&"fence") {
+                return None;
+            }
+            mono_line = true;
+            p.size = base * 0.88;
+            p.background = Some(CODE_BG);
+            p.indent = 6.0;
+            p.space_after = 0.0;
+        }
+        "li" => {
+            let info = line::classify(text);
+            let depth = text
+                .get(..info.indent)
+                .map_or(0, |s| s.chars().map(|c| if c == '\t' { 2 } else { 1 }).sum::<usize>() / 2);
+            p.indent = 14.0 * (depth.min(8) as f32 + 1.0);
+            p.space_after = base * 0.2;
+            if rl.elem.classes.contains(&"done") {
+                color_line = MUTED;
+            }
+        }
+        _ => {}
+    }
+    for r in &rl.runs {
+        let piece = match r.display {
+            Display::Hidden => continue,
+            Display::Text => text.get(r.range.clone()).unwrap_or("").to_string(),
+            Display::Replace(s) => {
+                s.chars().map(|c| stand_in(c).map_or_else(|| c.to_string(), str::to_string)).collect()
+            }
+        };
+        if piece.is_empty() {
+            continue;
+        }
+        let (mut bold, mut italic, mut mono, mut color, mut strike, mut mark) =
+            (bold_line, false, mono_line, color_line, false, false);
+        for n in &r.nodes {
+            match n.tag {
+                "strong" => bold = true,
+                "em" => italic = true,
+                "code" => mono = true,
+                "del" => strike = true,
+                "mark" => mark = true,
+                "a" => color = LINK,
+                "span" if n.classes.contains(&"tag") => color = LINK,
+                "span" if n.classes.contains(&"comment") => continue,
+                _ => {}
+            }
+        }
+        p.spans.push(Span { text: piece, font: FontKey::of(bold, italic, mono), color, strike, mark });
+    }
+    if p.spans.iter().all(|s| s.text.trim().is_empty()) && p.background.is_none() {
+        // An empty line: a little space.
+        p.spans.clear();
+        p.space_after = base * 0.5;
+    }
+    Some(p)
+}
+
+/// One placed line of a paragraph: its pieces (x from the indent, span) and height.
+struct PlacedLine {
+    pieces: Vec<(f32, Span, f32)>,
+}
+
+/// Break a paragraph into lines no wider than `width` (words stay whole unless longer).
+fn break_lines(fonts: &mut Fonts, p: &Para, width: f32) -> Vec<PlacedLine> {
+    let mut lines: Vec<PlacedLine> = Vec::new();
+    let mut cur: Vec<(f32, Span, f32)> = Vec::new();
+    let mut x = 0.0f32;
+    let size = p.size;
+    for span in &p.spans {
+        // Words with the spaces that follow them.
+        let mut word = String::new();
+        let mut words: Vec<String> = Vec::new();
+        for c in span.text.chars() {
+            word.push(c);
+            if c == ' ' {
+                words.push(std::mem::take(&mut word));
+            }
+        }
+        if !word.is_empty() {
+            words.push(word);
+        }
+        for w in words {
+            let ww = fonts.width(span.font, &w, size);
+            let visible = fonts.width(span.font, w.trim_end(), size);
+            if x + visible > width && x > 0.0 {
+                lines.push(PlacedLine { pieces: std::mem::take(&mut cur) });
+                x = 0.0;
+                if w.trim().is_empty() {
+                    continue;
+                }
+            }
+            if visible > width {
+                // A word longer than the line: cut it by characters.
+                let mut piece = String::new();
+                let mut pw = 0.0;
+                for c in w.chars() {
+                    let cw = fonts.glyph(span.font, c, size).1;
+                    if x + pw + cw > width && !piece.is_empty() {
+                        cur.push((x, Span { text: std::mem::take(&mut piece), ..span.clone() }, pw));
+                        lines.push(PlacedLine { pieces: std::mem::take(&mut cur) });
+                        x = 0.0;
+                        pw = 0.0;
+                    }
+                    piece.push(c);
+                    pw += cw;
+                }
+                cur.push((x, Span { text: piece, ..span.clone() }, pw));
+                x += pw;
+                continue;
+            }
+            cur.push((x, Span { text: w, ..span.clone() }, ww));
+            x += ww;
+        }
+    }
+    if !cur.is_empty() || lines.is_empty() {
+        lines.push(PlacedLine { pieces: cur });
+    }
+    lines
+}
+
+fn color_op(c: Rgb, stroke: bool) -> String {
+    format!("{:.3} {:.3} {:.3} {}", c.0, c.1, c.2, if stroke { "RG" } else { "rg" })
+}
+
+fn deflate(data: &[u8]) -> Vec<u8> {
+    miniz_oxide::deflate::compress_to_vec_zlib(data, 6)
+}
+
+/// A PDF text string: UTF-16BE with its byte order mark, in hex.
+fn pdf_text(s: &str) -> String {
+    let mut out = String::from("<FEFF");
+    for u in s.encode_utf16() {
+        let _ = write!(out, "{u:04X}");
+    }
+    out.push('>');
+    out
+}
+
+/// The note as a PDF file, and its number of pages.
+pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdError> {
+    let (pw, ph) = opts.page;
+    if !(pw.is_finite() && ph.is_finite() && (100.0..=5000.0).contains(&pw) && (100.0..=5000.0).contains(&ph)) {
+        return Err(CmdError::Params("the page size is 100 to 5000 points a side".into()));
+    }
+    let base = opts.font_size.clamp(6.0, 24.0);
+    let margin = 56.0f32;
+    let width = pw - 2.0 * margin;
+    let mut fonts = Fonts::new();
+    let mut paras: Vec<Para> = Vec::new();
+    if let Some(t) = opts.title.as_ref().filter(|t| !t.trim().is_empty()) {
+        // The title, unless the note starts with a title of its own.
+        let first = doc.blocks.iter().find(|b| !b.text.trim().is_empty());
+        let same = first.is_some_and(|b| b.kind.heading_level() == Some(1));
+        if !same {
+            paras.push(Para {
+                spans: vec![Span { text: t.clone(), font: FontKey::SansBold, color: TEXT, strike: false, mark: false }],
+                size: base * 2.2,
+                indent: 0.0,
+                space_before: 0.0,
+                space_after: base * 1.2,
+                bar: false,
+                background: None,
+                rule: false,
+            });
+        }
+    }
+    paras.extend(doc.blocks.iter().filter_map(|b| para_of(b, base)));
+
+    // Lay out on pages: each page's content stream.
+    let mut pages: Vec<String> = Vec::new();
+    let mut page = String::new();
+    let top = ph - margin;
+    let mut y = top;
+    let mut after_block = false;
+    for p in &paras {
+        // Room after a code block.
+        if after_block && p.background.is_none() {
+            y -= base * 0.6;
+        }
+        after_block = p.background.is_some();
+        let line_h = p.size * 1.42;
+        if p.rule {
+            if y - p.space_before - 2.0 < margin {
+                pages.push(std::mem::take(&mut page));
+                y = top;
+            }
+            y -= p.space_before;
+            let _ = writeln!(page, "{} 0.8 w {margin:.2} {y:.2} m {:.2} {y:.2} l S", color_op(RULE, true), pw - margin);
+            y -= p.space_after;
+            continue;
+        }
+        if p.spans.is_empty() {
+            y -= p.space_after;
+            continue;
+        }
+        y -= p.space_before;
+        let lines = break_lines(&mut fonts, p, width - p.indent);
+        for l in &lines {
+            if y - line_h < margin {
+                pages.push(std::mem::take(&mut page));
+                if pages.len() >= MAX_PAGES {
+                    return Err(CmdError::Failed(format!("the note makes more than {MAX_PAGES} pages")));
+                }
+                y = top;
+            }
+            let x0 = margin + p.indent;
+            let baseline = y - p.size * 1.05;
+            if let Some(bg) = p.background {
+                let _ = writeln!(
+                    page,
+                    "{} {:.2} {:.2} {:.2} {:.2} re f",
+                    color_op(bg, false),
+                    x0 - 4.0,
+                    y - line_h,
+                    width - p.indent + 8.0,
+                    line_h
+                );
+            }
+            if p.bar {
+                let _ = writeln!(
+                    page,
+                    "{} {:.2} {:.2} 2.5 {:.2} re f",
+                    color_op(RULE, false),
+                    margin + 2.0,
+                    y - line_h,
+                    line_h
+                );
+            }
+            for (x, span, w) in &l.pieces {
+                let text = span.text.trim_end_matches('\n');
+                if text.is_empty() {
+                    continue;
+                }
+                let x = x0 + x;
+                if span.mark {
+                    let _ = writeln!(
+                        page,
+                        "{} {x:.2} {:.2} {w:.2} {:.2} re f",
+                        color_op(MARK_BG, false),
+                        y - line_h + 1.0,
+                        line_h - 2.0
+                    );
+                }
+                let hex = fonts.encode(span.font, text);
+                let _ = writeln!(
+                    page,
+                    "BT /F{} {:.2} Tf {} {x:.2} {baseline:.2} Td <{hex}> Tj ET",
+                    span.font.resource(),
+                    p.size,
+                    color_op(span.color, false)
+                );
+                if span.strike {
+                    let sy = baseline + p.size * 0.3;
+                    let _ = writeln!(
+                        page,
+                        "{} 0.7 w {x:.2} {sy:.2} m {:.2} {sy:.2} l S",
+                        color_op(span.color, true),
+                        x + w
+                    );
+                }
+            }
+            y -= line_h;
+        }
+        y -= p.space_after;
+    }
+    pages.push(page);
+
+    // The objects: 1 catalog, 2 page tree, 3 info, then fonts, then pages and their contents.
+    let mut objects: Vec<Vec<u8>> = vec![Vec::new(), Vec::new(), Vec::new()];
+    let title = opts.title.clone().unwrap_or_default();
+    if let Some(info) = objects.get_mut(2) {
+        *info = format!("<< /Title {} /Producer (Pyrite) /Creator (Pyrite) >>", pdf_text(&title)).into_bytes();
+    }
+    let mut font_refs: Vec<(usize, usize)> = Vec::new();
+    for (key, font) in &fonts.fonts {
+        let face = &font.face;
+        let em = f32::from(face.units_per_em().max(1));
+        let scale = |v: f32| (v * 1000.0 / em).round() as i64;
+        let bbox = face.global_bounding_box();
+        let data = key.data();
+        let packed = deflate(data);
+        let file_id = objects.len() + 1;
+        let mut file = format!("<< /Length {} /Length1 {} /Filter /FlateDecode >>\nstream\n", packed.len(), data.len())
+            .into_bytes();
+        file.extend_from_slice(&packed);
+        file.extend_from_slice(b"\nendstream");
+        objects.push(file);
+        let flags = if matches!(key, FontKey::Mono | FontKey::MonoBold) { 1 + 32 } else { 32 };
+        let italic = if matches!(key, FontKey::SansItalic | FontKey::SansBoldItalic) { -12 } else { 0 };
+        let desc_id = objects.len() + 1;
+        objects.push(
+            format!(
+                "<< /Type /FontDescriptor /FontName /{} /Flags {flags} /FontBBox [{} {} {} {}] /ItalicAngle {italic} /Ascent {} /Descent {} /CapHeight {} /StemV 80 /FontFile2 {file_id} 0 R >>",
+                key.base_name(),
+                scale(f32::from(bbox.x_min)),
+                scale(f32::from(bbox.y_min)),
+                scale(f32::from(bbox.x_max)),
+                scale(f32::from(bbox.y_max)),
+                scale(f32::from(face.ascender())),
+                scale(f32::from(face.descender())),
+                scale(f32::from(face.capital_height().unwrap_or(face.ascender())))
+            )
+            .into_bytes(),
+        );
+        let mut widths = String::new();
+        for gid in font.used.keys() {
+            let adv = f32::from(face.glyph_hor_advance(GlyphId(*gid)).unwrap_or(0));
+            let _ = write!(widths, "{gid} [{}] ", scale(adv));
+        }
+        let cid_id = objects.len() + 1;
+        objects.push(
+            format!(
+                "<< /Type /Font /Subtype /CIDFontType2 /BaseFont /{} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor {desc_id} 0 R /DW 0 /W [{widths}] /CIDToGIDMap /Identity >>",
+                key.base_name()
+            )
+            .into_bytes(),
+        );
+        let mut cmap = String::from(
+            "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n",
+        );
+        let used: Vec<(&u16, &char)> = font.used.iter().collect();
+        for chunk in used.chunks(100) {
+            let _ = writeln!(cmap, "{} beginbfchar", chunk.len());
+            for (gid, c) in chunk {
+                let mut utf16 = String::new();
+                for u in c.encode_utf16(&mut [0u16; 2]) {
+                    let _ = write!(utf16, "{u:04X}");
+                }
+                let _ = writeln!(cmap, "<{gid:04X}> <{utf16}>");
+            }
+            cmap.push_str("endbfchar\n");
+        }
+        cmap.push_str("endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n");
+        let packed = deflate(cmap.as_bytes());
+        let cmap_id = objects.len() + 1;
+        let mut obj = format!("<< /Length {} /Filter /FlateDecode >>\nstream\n", packed.len()).into_bytes();
+        obj.extend_from_slice(&packed);
+        obj.extend_from_slice(b"\nendstream");
+        objects.push(obj);
+        let font_id = objects.len() + 1;
+        objects.push(
+            format!(
+                "<< /Type /Font /Subtype /Type0 /BaseFont /{} /Encoding /Identity-H /DescendantFonts [{cid_id} 0 R] /ToUnicode {cmap_id} 0 R >>",
+                key.base_name()
+            )
+            .into_bytes(),
+        );
+        font_refs.push((key.resource(), font_id));
+    }
+    let resources = {
+        let mut r = String::from("<< /Font << ");
+        for (res, id) in &font_refs {
+            let _ = write!(r, "/F{res} {id} 0 R ");
+        }
+        r.push_str(">> >>");
+        r
+    };
+    let mut kids = Vec::new();
+    for content in &pages {
+        let packed = deflate(content.as_bytes());
+        let content_id = objects.len() + 1;
+        let mut obj = format!("<< /Length {} /Filter /FlateDecode >>\nstream\n", packed.len()).into_bytes();
+        obj.extend_from_slice(&packed);
+        obj.extend_from_slice(b"\nendstream");
+        objects.push(obj);
+        let page_id = objects.len() + 1;
+        objects.push(
+            format!(
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {pw:.2} {ph:.2}] /Resources {resources} /Contents {content_id} 0 R >>"
+            )
+            .into_bytes(),
+        );
+        kids.push(page_id);
+    }
+    let kid_list: Vec<String> = kids.iter().map(|k| format!("{k} 0 R")).collect();
+    if let Some(catalog) = objects.get_mut(0) {
+        *catalog = b"<< /Type /Catalog /Pages 2 0 R >>".to_vec();
+    }
+    if let Some(tree) = objects.get_mut(1) {
+        *tree = format!("<< /Type /Pages /Kids [{}] /Count {} >>", kid_list.join(" "), kids.len()).into_bytes();
+    }
+
+    // The file: header, objects, cross-reference table, trailer.
+    let mut out: Vec<u8> = b"%PDF-1.7\n%\xE2\xE3\xCF\xD3\n".to_vec();
+    let mut offsets = Vec::with_capacity(objects.len());
+    for (i, obj) in objects.iter().enumerate() {
+        offsets.push(out.len());
+        out.extend_from_slice(format!("{} 0 obj\n", i + 1).as_bytes());
+        out.extend_from_slice(obj);
+        out.extend_from_slice(b"\nendobj\n");
+    }
+    let xref = out.len();
+    let mut table = format!("xref\n0 {}\n0000000000 65535 f \n", objects.len() + 1);
+    for o in &offsets {
+        let _ = writeln!(table, "{o:010} 00000 n ");
+    }
+    let _ =
+        write!(table, "trailer\n<< /Size {} /Root 1 0 R /Info 3 0 R >>\nstartxref\n{xref}\n%%EOF\n", objects.len() + 1);
+    out.extend_from_slice(table.as_bytes());
+    Ok((out, kids.len()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn read_xref(pdf: &[u8]) -> usize {
+        let tail = String::from_utf8_lossy(pdf.get(pdf.len().saturating_sub(40)..).unwrap_or(&[])).to_string();
+        tail.split("startxref").nth(1).and_then(|r| r.split_whitespace().next()).and_then(|n| n.parse().ok()).unwrap()
+    }
+
+    #[test]
+    fn a_note_becomes_a_valid_pdf() {
+        let doc = Document::from_text(
+            "# Title\nSome **bold**, *italic*, `code`, ~~gone~~, ==marked== and [[link]]. Été ✓ 漢\n- [ ] task\n- item\n> quote\n---\n```\nlet x = 1;\n```",
+        )
+        .unwrap();
+        let (pdf, pages) = export(&doc, &Options { title: Some("My note".into()), ..Options::default() }).unwrap();
+        assert_eq!(pages, 1);
+        assert!(pdf.starts_with(b"%PDF-1.7"));
+        let xref = read_xref(&pdf);
+        assert_eq!(pdf.get(xref..xref + 4), Some(&b"xref"[..]));
+        let text = String::from_utf8_lossy(&pdf);
+        for needle in
+            ["/Type /Catalog", "/Count 1", "/LiberationSans-Bold", "/LiberationMono", "/ToUnicode", "/Identity-H"]
+        {
+            assert!(text.contains(needle), "{needle}");
+        }
+        // Every object's offset in the table is where the object starts.
+        let table = text.split("xref\n").last().unwrap();
+        for (i, line) in table.lines().skip(2).take_while(|l| l.ends_with(" n ")).enumerate() {
+            let off: usize = line.get(..10).unwrap().parse().unwrap();
+            assert!(pdf[off..].starts_with(format!("{} 0 obj", i + 1).as_bytes()), "object {}", i + 1);
+        }
+    }
+
+    #[test]
+    fn long_notes_take_pages_and_long_words_are_cut() {
+        let text = format!("{}\n{}", "word ".repeat(4000), "x".repeat(3000));
+        let doc = Document::from_text(&text).unwrap();
+        let (_, pages) = export(&doc, &Options::default()).unwrap();
+        assert!(pages > 2, "{pages}");
+        assert!(export(&doc, &Options { page: (1.0, f32::NAN), ..Options::default() }).is_err());
+        let (_, pages) = export(&Document::new(), &Options::default()).unwrap();
+        assert_eq!(pages, 1);
+    }
+}

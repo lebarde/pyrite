@@ -194,6 +194,11 @@ pub const ICONS: &[(&str, &str)] = &[
     ),
     ("globe", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M3 12h18 M12 3C9 6 9 18 12 21 M12 3C15 6 15 18 12 21"),
     ("terminal", "M4 17l6-5-6-5 M12 19h8"),
+    // A small robot head: agents.
+    (
+        "agent",
+        "M5 8h14v11H5z M12 8V4 M10.5 3.5h3 M9 12.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M13 12.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M9 16h6 M3 12v3 M21 12v3",
+    ),
     // Corners pushed out: full screen.
     ("fullscreen", "M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"),
     // A target: Focus Mode.
@@ -268,6 +273,7 @@ pub fn for_command(id: &str) -> &'static str {
         "text.backspace" | "text.deleteWordBackward" => "delete-left",
         "text.delete" | "text.deleteWordForward" => "delete-right",
         "tools.wordCount" => "tally",
+        "tools.agentControl" => "agent",
         "tools.openDailyNote" => "calendar",
         "tools.insertTemplate" => "template",
         "tools.recordMacro" => "record",
@@ -281,6 +287,7 @@ pub fn for_command(id: &str) -> &'static str {
         "file.showInSystemExplorer" => "external",
         "file.copyUrl" => "link",
         "file.addAttachment" | "files.setAttachmentFolder" => "image",
+        "file.exportPdf" => "download",
         "link.resolveEmbed" => "embed",
         "file.copyPath" => "copy",
         "file.copySystemPath" => "terminal",

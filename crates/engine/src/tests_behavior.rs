@@ -1496,3 +1496,23 @@ fn outline_search_switcher_and_tags() {
     assert_eq!(s.workspace.right_view, crate::RightView::Outline);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Export to PDF: next to the note by default, or where asked; the note is unchanged.
+#[test]
+fn notes_are_exported_to_pdf() {
+    let (dir, mut s) = temp_vault("pdf");
+    std::fs::write(dir.join("notes/Trip.md"), "# Trip\nSome **text**.").unwrap();
+    s.run("file.open", &json!({"path": "notes/Trip.md"})).unwrap();
+    let r = s.run("file.exportPdf", &json!({})).unwrap();
+    assert_eq!(r["pages"], json!(1));
+    let pdf = std::fs::read(dir.join("notes/Trip.pdf")).unwrap();
+    assert!(pdf.starts_with(b"%PDF-1.7") && pdf.ends_with(b"%%EOF\n"));
+    s.run("file.exportPdf", &json!({"path": "out/letter.pdf", "pageSize": "letter"})).unwrap();
+    assert!(
+        String::from_utf8_lossy(&std::fs::read(dir.join("out/letter.pdf")).unwrap())
+            .contains("/MediaBox [0 0 612.00 792.00]")
+    );
+    assert!(s.run("file.exportPdf", &json!({"pageSize": "a0"})).is_err());
+    assert!(!s.dirty);
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -106,6 +106,8 @@ pub struct App {
     suggest: suggest::Suggest,
     /// The vaults the picker offers first (`vault.recent`), read when it opens.
     recent: Vec<Value>,
+    /// The Agent Control window, while it is open.
+    agent_window: bool,
     /// Text a command copied, for the system clipboard at the next frame.
     copied: Option<String>,
     /// When the document was last changed from the window (for autosave), in egui time.
@@ -144,6 +146,7 @@ impl App {
             picker: None,
             recent: Vec::new(),
             copied: None,
+            agent_window: false,
             suggest: suggest::Suggest::default(),
             last_edit: None,
             now: 0.0,
@@ -189,6 +192,7 @@ impl App {
                 }
                 "workspace.commandPalette" => self.palette = Some(Palette::default()),
                 "workspace.showSearch" => self.search.focus(),
+                "tools.agentControl" => self.agent_window = true,
                 "nav.quickSwitcher" => self.open_switcher(),
                 "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
                 "vault.browse" | "vault.recent" => {
@@ -289,6 +293,91 @@ impl App {
         let line = self.session.doc.block(block).map(|b| b.text.clone()).unwrap_or_default();
         let (a, b) = q.hits(&line).first().copied().unwrap_or((0, 0));
         self.run("select.set", json!({"anchor": {"block": block, "off": a}, "focus": {"block": block, "off": b}}));
+    }
+
+    /// The Agent Control window: the channel agents reach this window on, and their last
+    /// requests (`tools.agentControl`, read again each frame while it shows).
+    fn agent_control(&mut self, ctx: &egui::Context) {
+        if !self.agent_window {
+            return;
+        }
+        let info = self.session.run("tools.agentControl", &json!({})).unwrap_or_default();
+        let at = |k: &str| info.get(k).cloned().unwrap_or(Value::Null);
+        let mut open = !ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        let mut clear = false;
+        egui::Window::new("Agent control")
+            .open(&mut open)
+            .collapsible(false)
+            .default_width(460.0)
+            .anchor(Align2::CENTER_TOP, [0.0, 60.0])
+            .show(ctx, |ui| {
+                match at("channel").as_object() {
+                    Some(c) => {
+                        let kind = c.get("kind").and_then(Value::as_str).unwrap_or("");
+                        let port = c
+                            .get("port")
+                            .and_then(Value::as_u64)
+                            .map(|p| format!(" on 127.0.0.1:{p}"))
+                            .unwrap_or_default();
+                        ui.label(format!("Listening: {kind}{port}"));
+                        if let Some(k) = c.get("keyFile").and_then(Value::as_str) {
+                            ui.label(egui::RichText::new(format!("Key file: {k}")).small().weak());
+                        }
+                    }
+                    None => {
+                        ui.label("No agent channel is open in this window.");
+                        ui.label(
+                            egui::RichText::new(
+                                "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`.",
+                            )
+                            .small()
+                            .weak(),
+                        );
+                    }
+                }
+                ui.label(format!(
+                    "{} requests, {} failed · {} commands available · edits signed “{}”",
+                    at("count"),
+                    at("failed"),
+                    at("commands"),
+                    at("author").as_str().unwrap_or("")
+                ));
+                ui.separator();
+                let recent = at("recent").as_array().cloned().unwrap_or_default();
+                if recent.is_empty() {
+                    ui.label(egui::RichText::new("No request yet").weak());
+                }
+                egui::ScrollArea::vertical().max_height(280.0).show(ui, |ui| {
+                    for r in recent.iter().rev() {
+                        let ok = r.get("ok").and_then(Value::as_bool) == Some(true);
+                        let when = r
+                            .get("at")
+                            .and_then(Value::as_i64)
+                            .map(|t| {
+                                pyrite_engine::clock::format("HH:mm:ss", &pyrite_engine::clock::DateTime::from_unix(t))
+                            })
+                            .unwrap_or_default();
+                        let cmd = r.get("command").and_then(Value::as_str).unwrap_or("");
+                        ui.horizontal(|ui| {
+                            ui.label(egui::RichText::new(when).monospace().weak());
+                            ui.label(if ok { "✓" } else { "✗" });
+                            ui.label(egui::RichText::new(cmd).monospace());
+                            if let Some(e) = r.get("error").and_then(Value::as_str) {
+                                ui.label(egui::RichText::new(e).small().color(ui.visuals().error_fg_color));
+                            }
+                        });
+                    }
+                });
+                if ui.button("Clear").clicked() {
+                    clear = true;
+                }
+            });
+        if clear {
+            let _ = self.session.run("tools.agentControl", &json!({"clear": true}));
+        }
+        if !open {
+            self.agent_window = false;
+        }
     }
 
     /// Choose a folder of the vault to move a note into (`vault.moveFile`).
@@ -625,6 +714,7 @@ impl App {
         self.settings_window(&ctx);
         self.confirm_delete(&ctx);
         self.picker(&ctx);
+        self.agent_control(&ctx);
         if let Some(text) = self.copied.take() {
             ctx.copy_text(text);
         }

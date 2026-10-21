@@ -1,6 +1,6 @@
 # Pyrite parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (re-estimated after catalog 100%) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (milestone S: large vaults, outside changes, file recovery) · **Target:** Obsidian 1.8.10
 
 The authoritative assessment of how close Pyrite is to Obsidian 1.8.10. [`ROADMAP.md`](../ROADMAP.md)
 summarizes it; [`gaps.md`](gaps.md) itemizes every shortfall; the generated catalog coverage is
@@ -28,7 +28,7 @@ a typical user's time in the area (the column sums to 100).
 |---|---|---|---|---|
 | Editing basics (typing, caret, selection, undo) | 25 | 50% | ~22 | rendered editor: caret and selection from the layout, mouse select/drag, visual Up/Down/Page, word and paragraph moves and deletes, clipboard, IME commit, undo per note, autosave, Focus Mode (`tests_behavior.rs`, `crates/ui` tests) · missing: slash commands, multiple cursors, moving lines, drag-and-drop of text, spell check ([gaps.md](gaps.md) #20) |
 | Markdown formatting (headings, lists, code) | 20 | 45% | ~30 | lossless source, Live Preview / Source / Reading, inline syntax, lists and to-dos, quotes, code fences, GFM tables, folding, embedded pictures and notes · missing: callouts, code syntax highlighting, math and Mermaid rendering, footnote definitions, list indentation commands (#18) |
-| Vault & File operations (notes, folders, atomic save) | 20 | 50% | ~25 | open (picker with recent vaults, last vault reopened at launch, `--vault`), create (`Untitled.md`, location setting), rename and move with links updated, delete to `.trash/`, attachments (drop to attach), atomic byte-exact save, autosave · missing: changes made outside Pyrite (not detected, can be overwritten: #16), opening large vaults (quadratic: #15), drag and drop in the explorer, Markdown links on rename, file recovery (#21) |
+| Vault & File operations (notes, folders, atomic save) | 20 | 50% | ~25 | open (picker with recent vaults, last vault reopened at launch, `--vault`), create (`Untitled.md`, location setting), rename and move with links updated, delete to `.trash/`, attachments (drop to attach), atomic byte-exact save, autosave · changes made outside Pyrite detected and never overwritten, linear index (5,000 notes in 0.49 s), snapshots (File recovery) · missing: drag and drop in the explorer, Markdown links on rename |
 | Wikilinks & Link graph (resolution, backlinks) | 15 | 60% | ~15 | vault index kept current, Obsidian resolution (path, then shortest name match), follow by click or `Mod+Enter`, backlinks panel, `[[` suggestions with headings and aliases, links follow renames · missing: unlinked mentions, outgoing-links panel, block links, hover preview (#19) |
 | Navigation & Search (Quick Switcher, search, palette) | 10 | 55% | ~15 | fuzzy command palette and Quick Switcher, find/replace in the note, search pane with a query language, tags pane, outline · missing: regex and `line:`/`section:`, replace across files (#6), bookmarks, random note (#19) |
 | Visualizations & Properties (Graph, Canvas, YAML) | 10 | 45% | ~30 | properties panel, tags pane, global and local graph (filters, animation, SVG export, time-lapse), Canvas (JSON Canvas) · missing: typed properties (#8), force settings and groups (#11), canvas depth (#12) |
@@ -41,10 +41,10 @@ Weighted feature depth: **Σ weight × parity / 100 ≈ 51%** (was ≈ 42% befor
 |---|---|---|---|
 | Full target | ~30% | ~450 h (plus ~465 h for extensions and the plugin bridge, [extensions.md](extensions.md)) | canvas, graph, settings, panes, plugins, themes |
 | Mainstream user | ~50% | ~130 h | outside changes and large vaults, Markdown rendering (callouts, math, code), navigation, settings, typed properties |
-| Essentials user | ~70% | ~11 h | the hand check of the alpha gate, large vaults (#15), changes made outside Pyrite (#16) |
+| Essentials user | ~70% | ~11 h | the hand check of the alpha gate |
 
 Discounts applied to the mainstream and essentials numbers (each with its evidence): no person
-has used the desktop app on a real vault yet (the owner starts on 2026-10-21); opening a vault is quadratic (5,000 notes: 5 min 43 s) and outside changes can be overwritten, which counts against the essentials number until fixed (all evidence is automated tests and headless
+has used the desktop app on a real vault yet (the owner starts on 2026-10-21); large vaults and outside changes were fixed on 2026-10-21 (all evidence is automated tests and headless
 screenshots); only Linux has been built and run; exchanging files with Obsidian 1.8.10 users is
 safe for Markdown (byte-exact saves) but the `.obsidian/` settings are not read.
 
@@ -52,6 +52,7 @@ safe for Markdown (byte-exact saves) but the `.obsidian/` settings are not read.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Milestone S: vault rows updated |
 | 2026-10-21 | minor | Re-estimated after catalog 100%: ≈ 51% weighted depth; essentials lowered to ~70% (large vaults, outside changes) |
 | 2026-10-21 | minor | Recent vaults (vault switcher); links follow renames; `[[` suggestions: wikilinks 40 → 55% |
 | 2026-10-20 | minor | Tabs landed: mainstream gap now names split panes |

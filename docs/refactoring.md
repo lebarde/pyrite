@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** major (first version) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (R2 done) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -66,7 +66,10 @@ example while a graph tab and a canvas tab are open.
 
 ## R2 — Command traits as flags, not id prefixes
 
-**~2 h, with or right after R1.**
+**Done (2026-10-21):** `touches_files`, `moves_caret`, `recordable`, `joins_typing` on
+`CommandSpec` (`.files()`, `.caret()`, `.unrecorded()`, `.typing()`), listed by `commands`;
+`command_traits_are_flags_matching_their_areas` pins the built-in ones. What follows is the
+plan as written.
 
 `Session::run` decides behaviour from the command id's text:
 
@@ -134,8 +137,8 @@ Two other engine functions are long too. They are measured, not urgent: `engine:
 
 ## Not debts
 
-- **The vault index's quadratic open** ([BUGS.md](../BUGS.md)) is a bug, not a refactor. Its fix
-  is local to `engine::graph`.
+- **The vault index's quadratic open** was a bug, not a refactor; fixed locally in
+  `engine::graph` (S1, 2026-10-21).
 - **Static `fn` pointers in the registry** are known and planned in
   [extensions.md](extensions.md). R2 and R3 prepare the ground.
 
@@ -143,4 +146,5 @@ Two other engine functions are long too. They are measured, not urgent: `engine:
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | R2 done; the quadratic index fixed |
 | 2026-10-21 | major | First version: review after catalog parity 100 %; R1–R4 |

@@ -1,6 +1,6 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (review after catalog 100%: milestones S and R, focus rewritten) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (milestone S done, R2 done, bugs/ folder) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
@@ -13,11 +13,11 @@ shape.
 
 1. **Alpha:** every row of the gate below passes in automated tests; the owner checks it by
    hand on the desktop app from 2026-10-21 (`cargo run -p pyrite -- --vault DIR`), files what
-   breaks in [BUGS.md](../BUGS.md), then calls it alpha.
-2. **S: data safety and speed** (blocks beta): the vault index in linear time ([gaps.md](gaps.md)
-   #15), changes made outside Pyrite detected and never overwritten (#16), file recovery (#21).
+   breaks in [bugs/](../bugs/) (one file per bug), then calls it alpha.
+2. **S: data safety and speed** — done on 2026-10-21 (S1 linear index, S2 outside changes, S3
+   file recovery).
 3. **R: refactoring** ([refactoring.md](refactoring.md)): R1 tabs as values (before more panes),
-   R2 command traits as flags, R3 typed parameters (before extensions), R4 with the tickets.
+   R3 typed parameters (before extensions), R4 with the tickets; R2 done.
 4. **Towards beta:** Markdown rendering (#18: callouts, math, code highlighting, footnotes,
    Mermaid), then search, settings, properties, panes, navigation and editor depth (#6–#9, #19,
    #20), and a wider catalog (#22).
@@ -52,8 +52,8 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 | M5 | Multi-pane workspace (splits, tabs) and backlinks view | in progress: backlinks panel, sidebar toggles, tabs, tabs restored with the vault, two panes (G9); left after R1: more panes, a tab bar per pane, pinned tabs (#9) | ~8 h |
 | M6 | Visualizations (local/global graph view, canvas) | in progress: graph view (global and local, filters, folder colours, animated layout, time-lapse, SVG export), Canvas (M8, JSON Canvas); left: force settings, query groups, sidebar local graph (#11), canvas depth (#12) | ~18 h |
 | M7 | Search pane, export (PDF), settings UI, platforms (macOS, Windows, web), 1.0 release | in progress: search pane with a query language, PDF export, settings window (G6, G9); left: search depth (#6), settings (#7), PDF depth (#13), platforms and packaging (#10), release (owner's call) | ~40 h |
-| S | Data safety and speed: the vault index in linear time, changes made outside Pyrite detected and never overwritten, file recovery ([gaps.md](gaps.md) #15, #16, #21; [BUGS.md](../BUGS.md)) | not started (found by the review of 2026-10-21) | ~14 h |
-| R | Refactoring: R1 tabs as values, R2 command traits as flags, R3 typed parameters, R4 long UI functions ([refactoring.md](refactoring.md)) | planned (agreed by the owner, 2026-10-21) | ~20 h |
+| S | Data safety and speed: the vault index in linear time, changes made outside Pyrite detected and never overwritten, file recovery ([gaps.md](gaps.md) #15, #16, #21) | complete (S1–S3, 2026-10-21) | 0 h |
+| R | Refactoring: R1 tabs as values, R2 command traits as flags, R3 typed parameters, R4 long UI functions ([refactoring.md](refactoring.md)) | in progress: R2 done | ~18 h |
 | T | CSS theming and visual polish: theme vocabulary review, built-in light/dark refinement, theme settings | in progress: coherent CSS subset, vocabulary as data, variable tiers, accent/size/font settings (T1–T4, [theming.md](theming.md)), fonts and appearance in the settings window; left: more bundled fonts, side-by-side comparison (#5) | ~8 h |
 | X | Extensions (WASM) and the Obsidian plugin bridge: X0 prototype, X1–X2 core, X3–X4 bridge levels 1–2, X5 compatibility campaign ([extensions.md](extensions.md)) | designed; after R2 and R3 | ~465 h |
 
@@ -61,6 +61,7 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Milestone S complete; R2 done; bugs filed in bugs/ |
 | 2026-10-21 | minor | Review after catalog 100%: focus rewritten, milestones M2–M7 brought up to date, milestones S (data safety and speed) and R (refactoring) added |
 | 2026-10-21 | minor | Renaming updates links; Files and links settings |
 | 2026-10-20 | minor | Settings window and formatting bar |

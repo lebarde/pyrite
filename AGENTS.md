@@ -103,6 +103,14 @@ parity, wasm). Commit after every arc of work that builds, with a task id in the
 (`M2.3: italic`, `G4: atomic save on Windows`). Never commit with a failing gate; never skip a
 gate in CI.
 
+## Bugs
+
+The owner files bugs in `bugs/`, one Markdown file per bug ([`bugs/README.md`](bugs/README.md));
+the folder may be open as a vault in Pyrite (its `.pyrite/` is ignored). Fix a bug with a
+regression test, delete its file in the same commit, and put the cause and the test in the
+commit message. Entries kept for later or waiting for the owner's choice stay. Stage files by
+path: never commit the owner's work in progress there.
+
 ## Behaviour follows Obsidian 1.8.10
 
 Keyboard, mouse and editing behaviour follow Obsidian 1.8.10's observed behaviour in

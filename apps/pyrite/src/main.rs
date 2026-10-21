@@ -53,10 +53,10 @@ impl eframe::App for Desktop {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);
     }
-    /// Closing the window never loses work: the open note is saved. The window's place is
-    /// remembered for the next launch.
+    /// Closing the window never loses work: the open note is saved (both versions kept if it
+    /// changed outside meanwhile). The window's place is remembered for the next launch.
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
-        self.app.save_now();
+        self.app.save_on_exit();
         if let (Some(file), Some(w)) = (window::file(), self.window.and_then(WindowState::checked))
             && let Err(e) = window::write(&file, &w)
         {

@@ -20,6 +20,8 @@ pub const ICONS: &[(&str, &str)] = &[
     // A hooked arrow; Redo is its mirror image.
     ("undo", "M9 7L5 11l4 4 M5 11h9C17 11 19 13 19 15.5C19 18 17 20 14 20h-3"),
     ("redo", "M15 7l4 4-4 4 M19 11h-9C7 11 5 13 5 15.5C5 18 7 20 10 20h3"),
+    // An arrow running round a circle, back to its start.
+    ("refresh", "M20 12a8 8 0 1 1 -2.4 -5.7 M20 4v6h-6"),
     // A prompt in a window.
     ("commands", "M3 4h18v16H3z M7 9l3 3-3 3 M12 15h5"),
     // A toothed wheel: a ring, a hub, eight teeth.
@@ -301,6 +303,8 @@ pub fn for_command(id: &str) -> &'static str {
         "file.open" => "folder-open",
         "file.save" | "file.saveAs" => "save",
         "file.rename" => "rename",
+        "file.resolveConflict" => "split",
+        "vault.refresh" => "refresh",
         "file.delete" => "trash",
         "file.revealInNavigation" => "locate",
         "file.showInSystemExplorer" => "external",

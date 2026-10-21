@@ -21,6 +21,7 @@ pub mod canvas;
 pub mod catalog;
 pub mod clock;
 pub mod cmd;
+pub mod disk;
 pub mod fuzzy;
 pub mod graph;
 pub mod graph_view;
@@ -60,6 +61,10 @@ pub enum CmdError {
     Disabled(String),
     #[error("file access refused: {0}")]
     Access(String),
+    /// The file changed on disk since Pyrite read it: writing would lose that change
+    /// (`file.resolveConflict` says which version to keep).
+    #[error("changed outside Pyrite: {0}")]
+    Conflict(String),
     #[error("{0}")]
     Failed(String),
 }

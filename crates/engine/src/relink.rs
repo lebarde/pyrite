@@ -113,6 +113,7 @@ pub fn after(s: &mut Session, b: Before, to: &Path) -> Value {
                 notes = notes.saturating_add(1);
                 links = links.saturating_add(n);
                 s.graph.index_note(&source, &text);
+                crate::disk::indexed(s, &source, &file);
                 reload(s, &file);
             }
             Ok(None) => {}
@@ -131,6 +132,7 @@ fn reload(s: &mut Session, file: &Path) {
     } else {
         s.reload_parked(&resolved, doc);
     }
+    crate::disk::seen(s, &resolved);
 }
 
 #[cfg(test)]

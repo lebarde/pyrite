@@ -403,7 +403,9 @@ fn command_traits_are_flags_matching_their_areas() {
     let s = Session::new(model::Document::new());
     for spec in s.registry().all() {
         let id = spec.id;
-        assert_eq!(spec.touches_files, id.starts_with("file.") || id.starts_with("vault."), "{id}");
+        // Checking for outside changes bumps the explorer only when it found some.
+        let files = (id.starts_with("file.") || id.starts_with("vault.")) && id != "vault.refresh";
+        assert_eq!(spec.touches_files, files, "{id}");
         assert_eq!(spec.moves_caret, id.starts_with("caret.") || id.starts_with("select."), "{id}");
         assert_eq!(spec.recordable, !id.starts_with("tools."), "{id}");
         assert_eq!(spec.joins_typing, id == "text.insert", "{id}");

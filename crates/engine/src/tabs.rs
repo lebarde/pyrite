@@ -375,6 +375,11 @@ impl Session {
         }
     }
 
+    /// The files of the parked tabs that show a note.
+    pub(crate) fn parked_files(&self) -> Vec<PathBuf> {
+        self.tabs.others.iter().filter(|p| p.canvas.is_none() && !p.dirty).filter_map(|p| p.path.clone()).collect()
+    }
+
     /// A file or folder was deleted: the parked tabs showing it (or a note inside it) close.
     pub(crate) fn tabs_removed(&mut self, gone: &Path) {
         let mut i = 0;

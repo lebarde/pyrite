@@ -116,6 +116,21 @@ pub fn save_path(access: &FileAccess, p: &Path, doc: &Document) -> Result<(Forma
     Ok((format, path))
 }
 
+/// What a file looked like when Pyrite last read or wrote it: a different stamp means another
+/// program changed it since.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FileStamp {
+    pub modified: Option<std::time::SystemTime>,
+    pub len: u64,
+}
+
+/// The file's stamp now (`None`: it doesn't exist or can't be read).
+pub fn stamp(access: &FileAccess, p: &Path) -> Option<FileStamp> {
+    let path = access.check_read(p).ok()?;
+    let meta = fs::metadata(path).ok()?;
+    meta.is_file().then(|| FileStamp { modified: meta.modified().ok(), len: meta.len() })
+}
+
 /// `p` relative to the vault `root`, with `/` separators (`None` outside the vault). Both are
 /// made canonical first, so links and `..` can't confuse it.
 pub fn vault_relative(root: &Path, p: &Path) -> Option<String> {

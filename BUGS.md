@@ -3,26 +3,6 @@
 Les bugs corrigés sont retirés de ce fichier : leur cause et leur test de
 régression sont dans le message du commit qui les corrige.
 
-## Une note modifiée hors de Pyrite est écrasée sans prévenir
-
-Vu dans le code lors de l'état des lieux, pas encore reproduit à la main. Pyrite ne surveille
-pas le coffre et `file.save` (`crates/engine/src/cmd/file.rs`, puis `io::save_path`) écrit
-sans regarder si le fichier a changé sur le disque depuis son ouverture.
-
-Scénario : une note est ouverte dans Pyrite ; un `git pull`, Syncthing ou un autre éditeur la
-modifie ; on tape un caractère dans Pyrite ; la sauvegarde automatique (2 s) ou la sauvegarde
-à la fermeture réécrit l'ancienne version plus la frappe. La modification externe est perdue
-sans message. De même, l'index du coffre (rétroliens, tags, explorateur) ignore les notes
-créées, modifiées ou supprimées par un autre programme jusqu'à la réouverture du coffre.
-
-Correction attendue :
-1. Retenir la date de modification et la taille du fichier à l'ouverture et à chaque
-   sauvegarde.
-2. Avant d'écrire, si le fichier a changé, refuser d'écraser et signaler le conflit. La
-   commande dit lequel garder ; dans l'app, une boîte de dialogue le demande.
-3. Recharger une note ouverte non modifiée quand son fichier change, et réindexer le coffre
-   (au retour du focus dans la fenêtre, ou par une surveillance des fichiers).
-
 ## Vue Graphe : par grandes zones sémantiques
 
 Cette fonctionnalité est réservée pour plus tard.

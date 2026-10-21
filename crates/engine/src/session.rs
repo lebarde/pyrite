@@ -159,6 +159,9 @@ pub struct Session {
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
+    /// What Pyrite last saw of the files it read and wrote: changes made by other programs are
+    /// noticed, never overwritten ([`crate::disk`]).
+    pub disk: crate::disk::Disk,
     /// The other open notes (`workspace.*Tab` commands); the active one is this session's.
     pub(crate) tabs: crate::tabs::Tabs,
     /// Whether this session saves the vault's open tabs and reopens them with the vault
@@ -204,6 +207,7 @@ impl Session {
             options: crate::options::Options::default(),
             recent_vaults: None,
             files_version: 0,
+            disk: crate::disk::Disk::default(),
             clipboard: String::new(),
             workspace: Workspace::default(),
             graph_view: None,

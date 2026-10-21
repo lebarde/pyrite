@@ -31,8 +31,13 @@ pub fn reindex(s: &mut Session) -> Value {
     // Every note known first: indexing is then linear in the vault's links.
     let mut graph = LinkGraph::with_notes(notes.iter().copied());
     let mut skipped = 0usize;
+    let mut stamps = std::collections::HashMap::new();
     for note in notes {
-        match io::read_text(&s.access, &root.join(note.as_str()), pyrite_model::MAX_DOC_BYTES) {
+        let file = root.join(note.as_str());
+        if let Some(st) = io::stamp(&s.access, &file) {
+            stamps.insert(note.clone(), st);
+        }
+        match io::read_text(&s.access, &file, pyrite_model::MAX_DOC_BYTES) {
             Ok(text) => graph.index_note(note, &text),
             Err(_) => {
                 skipped = skipped.saturating_add(1);
@@ -43,6 +48,7 @@ pub fn reindex(s: &mut Session) -> Value {
     let indexed = graph.notes().count();
     graph.succeed(&s.graph);
     s.graph = graph;
+    crate::disk::set_indexed(s, stamps);
     json!({"notes": indexed, "skipped": skipped})
 }
 
@@ -52,6 +58,7 @@ pub fn saved(s: &mut Session, p: &Path) {
     let text = pyrite_formats::write(Format::Markdown, &s.doc).map(|b| String::from_utf8_lossy(&b).into_owned());
     if let Ok(text) = text {
         s.graph.index_note(&note, &text);
+        crate::disk::indexed(s, &note, p);
     }
 }
 
@@ -59,6 +66,7 @@ pub fn saved(s: &mut Session, p: &Path) {
 pub fn removed(s: &mut Session, p: &Path) {
     if let Some(note) = note_path(s, p) {
         s.graph.remove_note(&note);
+        crate::disk::unindexed(s, &note);
     }
 }
 
@@ -76,10 +84,12 @@ pub fn moved(s: &mut Session, from: &Path, to: &Path) {
     });
     if let Some(old) = old {
         s.graph.remove_note(&old);
+        crate::disk::unindexed(s, &old);
     }
     if let Some(note) = note_path(s, to)
         && let Ok(text) = io::read_text(&s.access, to, pyrite_model::MAX_DOC_BYTES)
     {
         s.graph.index_note(&note, &text);
+        crate::disk::indexed(s, &note, to);
     }
 }

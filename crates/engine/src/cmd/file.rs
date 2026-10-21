@@ -30,6 +30,14 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "example.txt"}"#)
             .pure(),
+        CommandSpec::new("file.resolveConflict", "Resolve Conflict with Disk", "File", resolve_conflict).files()
+            .params(r#"{"keep": "mine" | "disk" | "both"} (the open note changed outside Pyrite while edited here: write mine over it, load the disk's, or keep both — mine goes to "<name> (conflict <date>).md")"#)
+            .example(r#"{"keep": "both"}"#)
+            .when(|s| if s.disk.conflict.is_some() { None } else { Some("the note is not in conflict with its file") })
+            .no_history(),
+        CommandSpec::new("vault.refresh", "Check for Outside Changes", "File › Vault", vault_refresh)
+            .params(r#"{} (reload the open notes changed by other programs, flag a conflict for an edited one, index the vault's changed notes again; the window runs it when it gets the focus back)"#)
+            .no_history(),
         CommandSpec::new("file.rename", "Rename File", "File › Operations", rename).files()
             .key("F2")
             .params(r#"{"to": string, "from"?: string, "updateLinks"?: bool (default: the setting, on)}"#)
@@ -264,6 +272,7 @@ fn open(s: &mut Session, v: &Value) -> CmdResult {
     }
     s.doc = doc;
     s.sel = Selection::default();
+    crate::disk::seen(s, &resolved);
     s.path = Some(resolved);
     s.dirty = false;
     s.loaded = true;
@@ -276,7 +285,12 @@ fn save(s: &mut Session, v: &Value) -> CmdResult {
         Some(p) => resolve_path(s, p),
         None => s.path.clone().ok_or_else(|| CmdError::Params("`path` is required for a new document".into()))?,
     };
+    let target = s.access.check_write(&path)?;
+    crate::disk::check_write(s, &target)?;
     let (format, resolved) = io::save_path(&s.access, &path, &s.doc)?;
+    if !format.is_lossy() {
+        crate::disk::seen(s, &resolved);
+    }
     // A lossy format keeps the document "dirty" against its native file.
     if !format.is_lossy() {
         s.path = Some(resolved.clone());
@@ -286,6 +300,14 @@ fn save(s: &mut Session, v: &Value) -> CmdResult {
         crate::vault::saved(s, &resolved);
     }
     Ok(json!({"path": resolved, "lossy": format.is_lossy()}))
+}
+
+fn resolve_conflict(s: &mut Session, v: &Value) -> CmdResult {
+    crate::disk::resolve(s, p::req_str(v, "keep")?)
+}
+
+fn vault_refresh(s: &mut Session, _: &Value) -> CmdResult {
+    crate::disk::refresh(s)
 }
 
 fn rename(s: &mut Session, v: &Value) -> CmdResult {

@@ -121,6 +121,9 @@ pub struct App {
     fonts_installed: bool,
     /// The full screen state last asked of the window.
     fullscreen: bool,
+    /// Whether the window had the focus at the last frame (getting it back checks the vault
+    /// for changes made by other programs).
+    focused: bool,
     control: Option<(Receiver<ControlRequest>, Handler)>,
 }
 
@@ -159,6 +162,7 @@ impl App {
             now: 0.0,
             fonts_installed: false,
             fullscreen: false,
+            focused: true,
             control: None,
         }
     }
@@ -238,10 +242,62 @@ impl App {
         self.last_edit = None;
     }
 
+    /// Closing the window: save the open note. If it changed outside Pyrite meanwhile, both
+    /// versions are kept (mine goes to a "conflict" copy next to it): closing never asks and
+    /// never loses either.
+    pub fn save_on_exit(&mut self) {
+        self.save_now();
+        if self.session.disk.conflict.is_some() {
+            self.run("file.resolveConflict", json!({"keep": "both"}));
+        }
+    }
+
+    /// Back in the window: catch up with what other programs did to the open notes and the
+    /// vault (`vault.refresh`).
+    fn check_outside_changes(&mut self, ctx: &egui::Context) {
+        let focused = ctx.input(|i| i.focused);
+        if focused && !self.focused && (self.session.vault_root.is_some() || self.session.path.is_some()) {
+            let _ = self.session.run("vault.refresh", &json!({}));
+        }
+        self.focused = focused;
+    }
+
+    /// The open note changed on disk while it had unsaved edits: which version to keep.
+    fn conflict(&mut self, ctx: &egui::Context) {
+        let Some(path) = self.session.disk.conflict.clone() else { return };
+        let name = path.file_stem().and_then(|n| n.to_str()).unwrap_or("This note").to_string();
+        let mut keep = None;
+        egui::Window::new("Note changed outside Pyrite")
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::CENTER_TOP, [0.0, 80.0])
+            .show(ctx, |ui| {
+                ui.label(format!("“{name}” was changed by another program while you were editing it here."));
+                ui.label("Which version do you want to keep?");
+                ui.horizontal(|ui| {
+                    if ui.button("Keep both").on_hover_text("Yours goes to a new note named “(conflict …)”").clicked()
+                    {
+                        keep = Some("both");
+                    }
+                    if ui.button("Keep mine").on_hover_text("Write your version over the other one").clicked() {
+                        keep = Some("mine");
+                    }
+                    if ui.button("Keep the other").on_hover_text("Your unsaved edits are dropped").clicked() {
+                        keep = Some("disk");
+                    }
+                });
+            });
+        if let Some(keep) = keep {
+            self.run("file.resolveConflict", json!({"keep": keep}));
+            self.last_edit = None;
+        }
+    }
+
     /// Autosave once typing has paused for [`AUTOSAVE_AFTER`] seconds.
     fn autosave(&mut self, ctx: &egui::Context) {
         let Some(t) = self.last_edit else { return };
-        if !self.session.dirty || self.session.path.is_none() {
+        // A conflict waits for the user's choice.
+        if !self.session.dirty || self.session.path.is_none() || self.session.disk.conflict.is_some() {
             return;
         }
         let waited = self.now - t;
@@ -567,6 +623,7 @@ impl App {
             ctx.request_repaint();
         }
         self.now = ctx.input(|i| i.time);
+        self.check_outside_changes(&ctx);
         self.autosave(&ctx);
         // Files dropped on the window become attachments, embedded at the caret.
         let dropped: Vec<std::path::PathBuf> = ctx.input(|i| {
@@ -594,6 +651,7 @@ impl App {
         if self.palette.is_none()
             && self.settings.is_none()
             && self.confirm_delete.is_none()
+            && self.session.disk.conflict.is_none()
             && self.picker.is_none()
             && !field
         {
@@ -750,6 +808,7 @@ impl App {
         self.palette(&ctx);
         self.settings_window(&ctx);
         self.confirm_delete(&ctx);
+        self.conflict(&ctx);
         self.picker(&ctx);
         self.agent_control(&ctx);
         if let Some(text) = self.copied.take() {
@@ -2191,6 +2250,41 @@ mod tests {
         h.step();
         assert!(!h.state().session.dirty);
         assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "# A\nalpha!\n");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// BUGS.md « Une note modifiée hors de Pyrite » : autosave never writes over a change made
+    /// by another program; the window asks, and "Keep both" keeps each version.
+    #[test]
+    fn autosave_asks_before_overwriting_an_outside_change() {
+        let (dir, mut s) = vault("outside");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        s.run("caret.docEnd", &json!({})).unwrap();
+        let mut h = harness(s);
+        h.input_mut().time = Some(10.0);
+        h.run();
+        h.event(egui::Event::Text("!".into()));
+        h.step();
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        std::fs::write(dir.join("A.md"), "theirs\n").unwrap();
+        let later = std::time::SystemTime::now() + std::time::Duration::from_secs(2);
+        std::fs::File::options().write(true).open(dir.join("A.md")).unwrap().set_modified(later).unwrap();
+        h.input_mut().time = Some(12.5);
+        h.step();
+        h.step();
+        assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "theirs\n");
+        assert!(h.state().session.disk.conflict.is_some());
+        h.get_by_label("Keep both").click();
+        h.run();
+        assert!(h.state().session.disk.conflict.is_none());
+        assert_eq!(h.state().session.doc.plain_text(), "theirs");
+        let copies: Vec<String> = std::fs::read_dir(&dir)
+            .unwrap()
+            .filter_map(|e| e.ok()?.file_name().to_str().map(String::from))
+            .filter(|n| n.contains("(conflict"))
+            .collect();
+        assert_eq!(copies.len(), 1, "{copies:?}");
+        assert_eq!(std::fs::read_to_string(dir.join(&copies[0])).unwrap(), "# A\nalpha!\n");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

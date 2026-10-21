@@ -15,11 +15,13 @@
  *     menu > item (.title .danger :hover :disabled)   a context menu
  *     editor > item (.action :hover), span.hint      an empty tab: what to do
  *     editor
- *       p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
+ *       p (.footnote-def), h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
  *       tr (.head .delimiter) > th | td               one per line; .is-active on the caret's
  *                                                     lines, .is-source where syntax shows
  *         strong, em, del, mark, code, a (.wikilink .external .embed)
  *         span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
+ *         span (.code-keyword .code-string .code-comment .code-number .code-literal
+ *               .code-type .code-function .code-variable .code-property)   in a `pre`
  *         ::selection
  *       figure (.image .note .missing)              an embed under its line
  *
@@ -71,6 +73,16 @@
   --graph-5: #3f9a6b;
   --graph-6: #b84c7a;
 
+  /* Code blocks' syntax */
+  --code-keyword: #8b3f9e;
+  --code-string: #3d7a2c;
+  --code-comment: var(--text-faint);
+  --code-number: #b1582a;
+  --code-type: #2a6b96;
+  --code-function: #2f5cae;
+  --code-variable: #a63d5e;
+  --code-property: #7d5a12;
+
   /* Headings */
   --h1-size: 1.8em;
   --h2-size: 1.5em;
@@ -109,6 +121,13 @@
   --graph-4: #e0bd5c;
   --graph-5: #66c493;
   --graph-6: #e07aa6;
+  --code-keyword: #c99ced;
+  --code-string: #a4cf86;
+  --code-number: #eea870;
+  --code-type: #7ec2e6;
+  --code-function: #92b2fa;
+  --code-variable: #ee8cab;
+  --code-property: #dcc074;
 }
 
 /* Chrome */
@@ -266,6 +285,16 @@ span.bullet, span.checkbox { color: var(--accent); text-decoration: none; }
 span.tag { color: var(--accent); }
 span.math { font-family: var(--font-monospace); color: var(--accent); }
 span.comment { color: var(--text-faint); }
-span.footnote { color: var(--accent); font-size: 0.8em; }
+span.footnote { color: var(--accent); font-size: 0.75em; vertical-align: super; }
+p.footnote-def { color: var(--text-muted); font-size: 0.9em; }
+p.footnote-def span.footnote { font-size: 1em; vertical-align: baseline; }
+span.code-keyword { color: var(--code-keyword); }
+span.code-string { color: var(--code-string); }
+span.code-comment { color: var(--code-comment); font-style: italic; }
+span.code-number, span.code-literal { color: var(--code-number); }
+span.code-type { color: var(--code-type); }
+span.code-function { color: var(--code-function); }
+span.code-variable { color: var(--code-variable); }
+span.code-property { color: var(--code-property); }
 span.url { color: var(--text-faint); }
 span.escape { color: var(--text-faint); }

@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (callouts) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (code highlighting, footnotes) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -34,7 +34,9 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Bookmarks, page preview, outgoing links, random note | bookmarks pane; a note shown on hovering its link; outgoing links pane; open a random note | none ([gaps.md](gaps.md) #19) | ❌ |
 | Slash commands, multiple cursors, moving lines | `/` lists commands in the note; Alt+click adds a cursor; Alt+Up/Down moves a line | none ([gaps.md](gaps.md) #20) | ❌ |
 | Callouts | rendered in Live Preview and Reading: a tinted box per type, an icon and a title, foldable | a tinted box per type (Obsidian's types and aliases, `--callout-color`), the title written or the type's name, folded (`-`) ones show their title until the caret enters; no icon, no click to unfold | 🟡 |
-| Math, Mermaid, code highlighting | rendered in Live Preview and Reading | math as code, Mermaid as a code block, code without colours ([gaps.md](gaps.md) #18) | ❌ |
+| Code highlighting | coloured tokens in Live Preview and Reading | coloured tokens for 18 language families (keywords, strings, comments, numbers, types, functions, variables, keys), themed by `--code-*`; other languages plain | 🟡 |
+| Footnotes | `[^1]` a raised number; Reading gathers the definitions at the end, numbered | the label raised; definitions in place as "label. text" (`p.footnote-def`) | 🟡 |
+| Math, Mermaid | rendered in Live Preview and Reading | math as code, Mermaid as a code block ([gaps.md](gaps.md) #18) | ❌ |
 
 None of these rows has been compared side by side with the reference application yet; the
 evidence is Pyrite's own tests and headless screenshots.
@@ -43,6 +45,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Code highlighting, footnotes |
 | 2026-10-22 | minor | Callouts rendered |
 | 2026-10-21 | minor | Panes: any number, a tab bar each |
 | 2026-10-21 | minor | Review: `[[` suggestions, settings and theming rows brought up to date; bookmarks, page preview, slash commands, callouts and math listed as missing |

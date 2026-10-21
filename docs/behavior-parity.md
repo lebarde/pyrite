@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (panes, names) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (footnotes) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -82,11 +82,16 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
   active instead of showing the note twice. Each tab holds its own copy of the note, so two
   tabs on one file would overwrite each other's changes; Obsidian shares one buffer between
   them. Revisit when tabs share documents (splits).
+- **Footnotes keep their labels and their place.** A reference shows its label as written
+  (`[^src]` shows "src"), and a definition stays on its line; Obsidian's Reading view numbers
+  references in order and gathers the definitions at the end. A note is one element per
+  source line, so gathering lines elsewhere waits for a block-level Reading view (#18).
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Footnotes: a known difference |
 | 2026-10-21 | minor | PDF export, split panes, canvas, agent control |
 | 2026-10-21 | minor | Search pane, fuzzy palette, heading and alias links, panels, embeds, attachments |
 | 2026-10-21 | minor | Graph time-lapse |

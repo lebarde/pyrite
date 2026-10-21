@@ -157,7 +157,12 @@ pub fn text_format(s: &ComputedStyle, named: bool) -> TextFormat {
         background: tint(s.background, s),
         underline: if s.underline { deco } else { Stroke::NONE },
         strikethrough: if s.line_through { deco } else { Stroke::NONE },
-        valign: egui::Align::BOTTOM,
+        valign: match s.vertical_align {
+            pyrite_engine::style::VerticalAlign::Super => egui::Align::TOP,
+            pyrite_engine::style::VerticalAlign::Sub | pyrite_engine::style::VerticalAlign::Baseline => {
+                egui::Align::BOTTOM
+            }
+        },
         ..TextFormat::default()
     }
 }

@@ -18,6 +18,7 @@
 )]
 
 pub mod callout;
+pub mod code;
 pub mod inline;
 pub mod table;
 
@@ -119,6 +120,8 @@ const UL: Elem = Elem::new("li", &["ul"]);
 const OL: Elem = Elem::new("li", &["ol"]);
 const TASK: Elem = Elem::new("li", &["task"]);
 const DONE: Elem = Elem::new("li", &["task", "done"]);
+const FOOTNOTE_DEF: Elem = Elem::new("p", &["footnote-def"]);
+const FOOTNOTE: Elem = Elem::new("span", &["footnote"]);
 const PRE: Elem = Elem::new("pre", &[]);
 const FENCE: Elem = Elem::new("pre", &["fence"]);
 
@@ -169,7 +172,7 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
     }
 
     let info = line::classify(text);
-    let elem = match info.kind {
+    let mut elem = match info.kind {
         BlockKind::Normal => P,
         BlockKind::Quote => QUOTE,
         BlockKind::ListBullet => UL,
@@ -183,8 +186,18 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
     let indent = info.indent;
     let prefix = info.prefix_len;
     let shown = |d: Display| if hide { d } else { Display::Text };
+    let mut prefix = prefix;
     match info.kind {
-        BlockKind::Normal => {}
+        BlockKind::Normal => {
+            // A footnote's definition, `[^label]: text`: the label shows, then ". ".
+            if let Some((label, end)) = footnote_def(text) {
+                elem = FOOTNOTE_DEF;
+                push(0..label.start, vec![FOOTNOTE, MARKER], shown(Display::Hidden));
+                push(label.clone(), vec![FOOTNOTE], Display::Text);
+                push(label.end..end, vec![MARKER], shown(Display::Replace(". ")));
+                prefix = end;
+            }
+        }
         BlockKind::ListBullet => {
             push(0..indent, Vec::new(), Display::Text);
             let glyph = if hide { Display::Replace(BULLET_GLYPH) } else { Display::Text };
@@ -208,6 +221,53 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
     let parsed = inline::parse(text, prefix..text.len());
     inline_runs(text, prefix..text.len(), &parsed.marks, mode, hide, &mut push);
     RenderLine { elem, runs, links: parsed.links }
+}
+
+/// A footnote's definition, `[^label]: `: the label's range and where the text starts.
+pub fn footnote_def(text: &str) -> Option<(Range<usize>, usize)> {
+    let rest = text.strip_prefix("[^")?;
+    let (label, after) = rest.split_once("]:")?;
+    if label.is_empty() || label.contains(|c: char| c.is_whitespace() || c == ']' || c == '[') {
+        return None;
+    }
+    let start = 2usize;
+    let end = start.saturating_add(label.len()).saturating_add(2);
+    let spaces = after.len().saturating_sub(after.trim_start_matches([' ', '\t']).len());
+    Some((start..start.saturating_add(label.len()), end.saturating_add(spaces)))
+}
+
+/// A token's style node.
+fn token_elem(t: code::Token) -> Elem {
+    match t {
+        code::Token::Keyword => Elem::new("span", &["code-keyword"]),
+        code::Token::String => Elem::new("span", &["code-string"]),
+        code::Token::Comment => Elem::new("span", &["code-comment"]),
+        code::Token::Number => Elem::new("span", &["code-number"]),
+        code::Token::Literal => Elem::new("span", &["code-literal"]),
+        code::Token::Type => Elem::new("span", &["code-type"]),
+        code::Token::Function => Elem::new("span", &["code-function"]),
+        code::Token::Variable => Elem::new("span", &["code-variable"]),
+        code::Token::Property => Elem::new("span", &["code-property"]),
+    }
+}
+
+/// A line inside a fenced code block of a language Pyrite knows (see [`code::lines`]): a
+/// `pre` whose tokens are `span.code-*` nodes, the same in every mode.
+pub fn render_code_line(block: &Block, code: code::CodeLine) -> RenderLine {
+    let text = block.text.as_str();
+    let mut runs = Vec::new();
+    let mut at = 0usize;
+    for (range, token) in code::highlight(text, code).0 {
+        if range.start > at {
+            runs.push(Run { range: at..range.start, nodes: Vec::new(), display: Display::Text, cell: None });
+        }
+        at = range.end;
+        runs.push(Run { range, nodes: vec![token_elem(token)], display: Display::Text, cell: None });
+    }
+    if at < text.len() {
+        runs.push(Run { range: at..text.len(), nodes: Vec::new(), display: Display::Text, cell: None });
+    }
+    RenderLine { elem: PRE, runs, links: Vec::new() }
 }
 
 /// Each callout class: its title line's element and its body lines'.
@@ -457,9 +517,51 @@ mod tests {
         assert_eq!(render(3, Mode::Source, false).0, "> [!custom]");
     }
 
+    /// Footnotes (#18): a reference shows its label (a raised `span.footnote`), a definition
+    /// line is a `p.footnote-def` showing "label. text"; the caret's line shows the syntax.
+    #[test]
+    fn footnotes_show_their_labels() {
+        assert_eq!(shown("Fact[^1] and[^note].", Mode::LivePreview, false), "Fact1 andnote.");
+        assert_eq!(shown("Fact[^1].", Mode::LivePreview, true), "Fact[^1].");
+        let r = line("Fact[^1].", Mode::Reading, false);
+        let label = r.runs.iter().find(|run| run.range == (6..7)).map(|run| run.nodes.clone());
+        assert_eq!(label, Some(vec![FOOTNOTE]));
+        let d = line("[^1]: The **source**.", Mode::Reading, false);
+        assert_eq!(d.elem, FOOTNOTE_DEF);
+        assert_eq!(d.shown("[^1]: The **source**.").0, "1. The source.");
+        assert_eq!(shown("[^1]: x", Mode::LivePreview, true), "[^1]: x");
+        assert_eq!(line("[^a b]: x", Mode::Reading, false).elem, P);
+        assert_eq!(footnote_def("[^]: x"), None);
+    }
+
+    /// Code blocks of a known language (#18): tokens become `span.code-*` runs covering the
+    /// line; an unknown language stays one plain run.
+    #[test]
+    fn code_lines_are_highlighted() {
+        let doc = Document::from_text(
+            "```rust
+let x = 1; // one
+```
+```text
+let x
+```",
+        )
+        .unwrap();
+        let lines = code::lines(&doc);
+        let c = lines[1].unwrap();
+        let r = render_code_line(doc.block(1).unwrap(), c);
+        assert_eq!(r.elem, PRE);
+        let classes: Vec<_> = r.runs.iter().map(|run| run.nodes.first().map(|e| e.classes[0])).collect();
+        assert_eq!(classes, vec![Some("code-keyword"), None, Some("code-number"), None, Some("code-comment")]);
+        assert_eq!(r.shown(&doc.block(1).unwrap().text).0, "let x = 1; // one");
+        assert_eq!(lines[4], None);
+    }
+
     #[test]
     fn runs_cover_the_whole_line_in_order() {
-        for text in ["", "plain", "## **Bold** [[Note|alias]] `c`", "  - [x] done ==yes==", "> quote *em*"] {
+        for text in
+            ["", "plain", "## **Bold** [[Note|alias]] `c`", "  - [x] done ==yes==", "> quote *em*", "[^1]: a[^2]"]
+        {
             let r = line(text, Mode::Source, false);
             let mut at = 0;
             for run in &r.runs {

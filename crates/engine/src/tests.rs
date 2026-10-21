@@ -359,6 +359,25 @@ fn view_modes_and_rendered_lines() {
     assert_eq!(r["lines"][0]["shown"], json!("Careful"));
     assert_eq!(r["lines"][0]["elem"]["classes"], json!(["callout", "callout-title", "callout-warning"]));
     assert_eq!(r["lines"][1]["shown"], json!("body"));
+
+    // Code blocks: tokens of a known language are `span.code-*` runs; footnotes show their
+    // labels (#18).
+    let mut s = Session::new(
+        pyrite_model::Document::from_text(
+            "```python
+return None
+```
+A[^1]
+[^1]: B",
+        )
+        .unwrap(),
+    );
+    let r = s.run("document.render", &json!({"mode": "reading"})).unwrap();
+    assert_eq!(r["lines"][1]["runs"][0]["nodes"][0]["classes"], json!(["code-keyword"]));
+    assert_eq!(r["lines"][1]["runs"][2]["nodes"][0]["classes"], json!(["code-literal"]));
+    assert_eq!(r["lines"][3]["shown"], json!("A1"));
+    assert_eq!(r["lines"][4]["shown"], json!("1. B"));
+    assert_eq!(r["lines"][4]["elem"]["classes"], json!(["footnote-def"]));
 }
 
 /// BUGS.md « Vault par défaut »: `vault.open` records the vault; `vault.openLast` reopens the

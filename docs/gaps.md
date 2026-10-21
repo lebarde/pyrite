@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (#18: callouts) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (#18: code highlighting, footnotes; #10: the owner's icon) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: alpha now, then beta). Each says what's missing, the
@@ -17,7 +17,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 |---|---|---|---|---|---|---|
 | 1 | **Hand check of the alpha gate** | B | every row passes in automated tests and headless screenshots only; the owner starts testing on 2026-10-21 | no person has used the desktop app on a real vault | ~2 | [roadmap.md](roadmap.md#alpha-gate-core-workflows) |
 | 17 | **Refactoring R3** | — | R1 (tabs as values, the pane tree) and R2 done; left: free-text parameters (R3) ([refactoring.md](refactoring.md)) | extensions (#14) cost more until it's done | ~10 | [refactoring.md](refactoring.md) |
-| 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (types, titles, folded) done; `$math$` and `[^footnotes]` recognised but not rendered; no Mermaid, code syntax highlighting, footnote definitions, callout icons or a click to unfold | notes written in Obsidian look wrong | ~26 | [target-app-parity.md](target-app-parity.md) |
+| 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (types, titles, folded), code syntax highlighting (18 language families, `span.code-*`), footnotes (raised labels, definitions) done; `$math$` recognised but not rendered; no Mermaid, footnotes not renumbered or gathered at the end in Reading view, no callout icons or click to unfold; the PDF prints code without colours | notes written in Obsidian look wrong | ~18 | [target-app-parity.md](target-app-parity.md) |
 | 5 | **CSS theming and visual polish** | — | coherent CSS subset, vocabulary, variable tiers and accent/size/font settings done (T1–T4), fonts in the settings; two bundled font families, not yet compared side by side | first impression, comfort | ~8 | [theming.md](theming.md) |
 | 6 | **Search, the rest** | — | search pane with a query language (words, phrases, exclusions, path:, file:, tag:), fuzzy palette and switcher done; no regex, `line:`/`section:` operators, search-and-replace across files, saved searches | power search | ~6 | [ui-parity.md](ui-parity.md) |
 | 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts; saved in `.pyrite/`); missing: CSS snippets list, hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
@@ -25,7 +25,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | 9 | **Pane layout, the rest** | — | tabs, graph and canvas tabs, any number of panes as a tree with a tab bar each (R1), tabs reopened with the vault done; no pinned or stacked tabs, no dragging tabs between panes, no resizing panes, panes not reopened with the vault (their tabs are, in one pane) | multitasking | ~6 | [ui-parity.md](ui-parity.md) |
 | 19 | **Navigation, the rest** | — | no bookmarks, page preview on hover, outgoing-links panel, unlinked mentions, random note; Markdown-style links not rewritten on rename | moving around a large vault | ~12 | [ui-parity.md](ui-parity.md) |
 | 20 | **Editor, the rest** | — | no slash commands, multiple cursors, moving lines up/down, spell check, drag and drop of text | writing comfort | ~20 | [behavior-parity.md](behavior-parity.md) |
-| 10 | **macOS, Windows and web builds; packaging** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app; an application icon drawn in code (the owner chooses among five designs, [bugs/](../bugs/)), no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
+| 10 | **macOS, Windows and web builds; packaging** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app; the application icon is the owner's `assets/pyrite.svg`, no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
 | 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs, time-lapse); no force sliders, search-query colour groups, local graph in the sidebar | visual links | ~8 | [ui-parity.md](ui-parity.md) |
 | 12 | **Canvas, the rest** | — | boards in the JSON Canvas format (text, note, picture, link and group cards; arrows with labels; colours; undo), drawn and edited in the app, every change a command; no Markdown rendering inside text cards, no arrow editing beyond delete, no card colour picker in the window, no embedded web pages | visual thinking | ~10 | [ui-parity.md](ui-parity.md) |
 | 13 | **PDF export, the rest** | — | `file.exportPdf`: A4/Letter, typography of Reading view, fonts embedded, text searchable; no pictures, tables as text, no page numbers or margins setting | sharing | ~5 | [file-format-parity.md](file-format-parity.md) |
@@ -62,6 +62,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | #18 narrowed: code highlighting, footnotes; #10: the owner's icon |
 | 2026-10-22 | minor | #18 narrowed: callouts |
 | 2026-10-21 | minor | #17: R1 done (pane tree); #9 narrowed (any number of panes, a tab bar each) |
 | 2026-10-21 | minor | #15, #16, #21 closed (milestone S); #17 narrowed (R2 done); #10: application icon |

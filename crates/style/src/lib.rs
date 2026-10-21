@@ -218,6 +218,18 @@ impl LineStyle {
     }
 }
 
+/// Where a run of text sits on its line (`vertical-align`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum VerticalAlign {
+    #[default]
+    Baseline,
+    /// Raised: the top of the line (a footnote's number).
+    Super,
+    /// Lowered.
+    Sub,
+}
+
 /// Everything a painter needs about one node, resolved to pixels and colours.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ComputedStyle {
@@ -236,6 +248,7 @@ pub struct ComputedStyle {
     pub line_height: f32,
     /// Extra space between letters, in pixels.
     pub letter_spacing: f32,
+    pub vertical_align: VerticalAlign,
     /// The caret's colour (`None`: `auto`, the text's).
     pub caret_color: Option<Rgba>,
     pub padding: Sides,
@@ -269,6 +282,7 @@ impl Default for ComputedStyle {
             decoration_color: None,
             line_height: 1.2,
             letter_spacing: 0.0,
+            vertical_align: VerticalAlign::Baseline,
             caret_color: None,
             padding: Sides::default(),
             margin: Sides::default(),
@@ -305,6 +319,7 @@ impl ComputedStyle {
             underline: parent.underline,
             line_through: parent.line_through,
             decoration_color: parent.decoration_color,
+            vertical_align: parent.vertical_align,
             line_height: parent.line_height,
             letter_spacing: parent.letter_spacing,
             caret_color: parent.caret_color,

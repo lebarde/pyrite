@@ -38,6 +38,7 @@ pub const LINE_TAGS: &[&str] = &["p", "h1", "h2", "h3", "h4", "h5", "h6", "block
 const INLINE_PARENTS: &[&str] =
     &["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li", "th", "td", "a", "strong", "em", "del", "mark"];
 const LINE: &[&str] = LINE_CLASSES;
+const P: &[&str] = &["footnote-def", "is-active", "is-source", "is-folded"];
 const LI: &[&str] = &["ul", "ol", "task", "done", "is-active", "is-source", "is-folded"];
 const PRE: &[&str] = &["fence", "is-active", "is-source", "is-folded"];
 const TR: &[&str] = &["head", "delimiter", "is-active", "is-source", "is-folded"];
@@ -145,7 +146,7 @@ pub const NODES: &[NodeDef] = &[
     node("input", &[], &[], &["palette"], "the palette's search field"),
     node("kbd", &[], &[], &["item"], "a command's shortcut"),
     node("editor", &[], &[], &["app"], "the note"),
-    node("p", LINE, &[], &["editor"], "a paragraph line"),
+    node("p", P, &[], &["editor"], "a paragraph line (`.footnote-def`: a footnote's definition, `[^1]: …`)"),
     node("h1", LINE, &[], &["editor"], "a heading line, `#`"),
     node("h1", &["inline-title"], &[], &["editor"], "the note's name on top of it (its inline title)"),
     node("h2", LINE, &[], &["editor"], "a heading line, `##`"),
@@ -192,7 +193,28 @@ pub const NODES: &[NodeDef] = &[
     ),
     node(
         "span",
-        &["marker", "tag", "math", "comment", "footnote", "url", "escape", "bullet", "checkbox", "hint", "location"],
+        &[
+            "marker",
+            "tag",
+            "math",
+            "comment",
+            "footnote",
+            "url",
+            "escape",
+            "bullet",
+            "checkbox",
+            "hint",
+            "location",
+            "code-keyword",
+            "code-string",
+            "code-comment",
+            "code-number",
+            "code-literal",
+            "code-type",
+            "code-function",
+            "code-variable",
+            "code-property",
+        ],
         &[],
         &[
             "p",
@@ -212,7 +234,7 @@ pub const NODES: &[NodeDef] = &[
             "sidebar",
             "editor",
         ],
-        "Markdown syntax (`.marker`), `#tag`, `$math$`, `%%comment%%`, `[^1]`, a bare URL, `\\*`, a list bullet or task box; in panels and an empty tab a faint hint",
+        "Markdown syntax (`.marker`), `#tag`, `$math$`, `%%comment%%`, `[^1]` (its label, raised), a bare URL, `\\*`, a list bullet or task box; in a code block's line a token (`.code-keyword`, `.code-string`…, coloured by `--code-*`); in panels and an empty tab a faint hint",
     ),
     node(
         "::selection",
@@ -242,6 +264,14 @@ pub const VARIABLES: &[VarDef] = &[
     var("--background-secondary", "panels and bars"),
     var("--background-hover", "a row or button under the pointer"),
     var("--background-code", "code spans and blocks"),
+    var("--code-keyword", "keywords in code blocks"),
+    var("--code-string", "strings in code blocks"),
+    var("--code-comment", "comments in code blocks"),
+    var("--code-number", "numbers and literals (`true`, `null`) in code blocks"),
+    var("--code-type", "type names in code blocks"),
+    var("--code-function", "function names in code blocks"),
+    var("--code-variable", "variables (`$HOME`) in code blocks"),
+    var("--code-property", "keys (`key:`, attributes) in code blocks"),
     var("--text", "body text"),
     var("--text-muted", "secondary text: quotes, done tasks, folders, panel headings"),
     var("--text-faint", "Markdown syntax, hints, disabled commands"),

@@ -14,7 +14,7 @@
 use serde::Serialize;
 
 use crate::value::{Ctx, Rgba, length, number, number_or_length, parse_color, sides, split_top};
-use crate::{ComputedStyle, LineStyle, Sides};
+use crate::{ComputedStyle, LineStyle, Sides, VerticalAlign};
 
 /// A property of the subset.
 #[derive(Clone, Copy, Debug, Serialize)]
@@ -76,6 +76,7 @@ pub const PROPERTIES: &[Prop] = &[
     ),
     long("line-height", true, "normal | <number> | <length> | <percentage> of the font size"),
     long("letter-spacing", true, "normal | <length>"),
+    long("vertical-align", false, "baseline | super | sub (a run of text; drawn through its descendants)"),
     long("caret-color", true, "auto | <color>"),
     short(
         "text-decoration",
@@ -212,6 +213,7 @@ fn copy(s: &mut ComputedStyle, from: &ComputedStyle, longhand: &str) {
         "font-style" => s.italic = from.italic,
         "line-height" => s.line_height = from.line_height,
         "letter-spacing" => s.letter_spacing = from.letter_spacing,
+        "vertical-align" => s.vertical_align = from.vertical_align,
         "caret-color" => s.caret_color = from.caret_color,
         "text-decoration-line" => {
             s.underline = from.underline;
@@ -503,6 +505,15 @@ pub fn apply(s: &mut ComputedStyle, parent: &ComputedStyle, name: &str, v: &str,
             let ls = if v.eq_ignore_ascii_case("normal") { Some(0.0) } else { length(v, ctx) };
             set(ls, |l| s.letter_spacing = l.clamp(-100.0, 100.0))
         }
+        ("vertical-align", _) => {
+            let a = match v.to_ascii_lowercase().as_str() {
+                "baseline" => Some(VerticalAlign::Baseline),
+                "super" => Some(VerticalAlign::Super),
+                "sub" => Some(VerticalAlign::Sub),
+                _ => None,
+            };
+            set(a, |a| s.vertical_align = a)
+        }
         ("caret-color", _) => {
             let c = if v.eq_ignore_ascii_case("auto") { Some(None) } else { color_or_current(v, s.color).map(Some) };
             set(c, |c| s.caret_color = c)
@@ -631,6 +642,7 @@ mod tests {
                 "text-decoration-line" => "underline",
                 "display" => "none",
                 "opacity" => "0.5",
+                "vertical-align" => "super",
                 _ => "7px",
             };
             for pass in 0..3 {

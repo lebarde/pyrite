@@ -4,7 +4,7 @@
 
 use std::path::Path;
 
-use pyrite_render::{Mode, callout, render_callout_line, render_line, render_table_row, table};
+use pyrite_render::{Mode, callout, code, render_callout_line, render_code_line, render_line, render_table_row, table};
 use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
@@ -404,6 +404,7 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
     };
     let tables = table::tables(&s.tab.doc);
     let callouts = callout::callouts(&s.tab.doc);
+    let code_lines = code::lines(&s.tab.doc);
     let sel = s.tab.sel.ordered();
     let lines: Vec<Value> = range
         .filter_map(|i| s.tab.doc.block(i).map(|b| (i, b)))
@@ -417,7 +418,10 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
                 }
                 None => match callouts.iter().find(|c| c.blocks.contains(&i)) {
                     Some(c) => render_callout_line(b, c.kind, i == c.blocks.start, mode, i == caret),
-                    None => render_line(b, mode, i == caret),
+                    None => match code_lines.get(i).copied().flatten() {
+                        Some(c) => render_code_line(b, c),
+                        None => render_line(b, mode, i == caret),
+                    },
                 },
             };
             let (shown, _) = r.shown(&b.text);

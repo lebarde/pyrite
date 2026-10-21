@@ -374,6 +374,9 @@ fn markdown_link(text: &str, i: usize, end: usize, image: bool, depth: usize, ou
         let label = text.get(text_start..close)?;
         if !image && label.starts_with('^') && label.len() > 1 && !label.contains(char::is_whitespace) {
             push(out, Kind::Footnote, i, paren);
+            // `[^` and `]` are syntax: the label shows.
+            push(out, Kind::Marker, i, text_start.saturating_add(1));
+            push(out, Kind::Marker, close, paren);
             return Some(paren);
         }
         return None;

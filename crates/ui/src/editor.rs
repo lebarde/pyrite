@@ -16,7 +16,8 @@ use egui::{Galley, Pos2, Rect, Sense, Stroke, Vec2, pos2, vec2};
 use pyrite_engine::model::{Block, Document, Pos};
 use pyrite_engine::render::inline::LinkSpan;
 use pyrite_engine::render::{
-    Display, Elem, Mode, RenderLine, callout, render_callout_line, render_line, render_table_row, table,
+    Display, Elem, Mode, RenderLine, callout, code, render_callout_line, render_code_line, render_line,
+    render_table_row, table,
 };
 use pyrite_engine::style::{ComputedStyle, Node};
 use pyrite_engine::{Selection, Session};
@@ -271,13 +272,14 @@ fn line_node<'a>(elem: &Elem, classes: &'a [&'a str]) -> Node<'a> {
 }
 
 /// Lay out one block: its galley, the source map, the checkboxes to draw, and the line style.
-/// How a block renders: a plain line, a row of table `t` with its role, or a line of a
-/// callout of this type (`true`: its first line).
+/// How a block renders: a plain line, a row of table `t` with its role, a line of a
+/// callout of this type (`true`: its first line), or a line of highlighted code.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Kind {
     Line,
     Row(table::Role),
     Callout(callout::CalloutType, bool),
+    Code(code::CodeLine),
 }
 
 /// The column grid of a rendered table, from the start of a row's text: each column's x and
@@ -327,6 +329,7 @@ fn pieces(
         Kind::Line => render_line(block, mode, active),
         Kind::Row(role) => render_table_row(block, role, mode, active),
         Kind::Callout(kind, title) => render_callout_line(block, kind, title, mode, active),
+        Kind::Code(c) => render_code_line(block, c),
     };
     let mut classes: Vec<&str> = rl.elem.classes.to_vec();
     if active {
@@ -651,15 +654,16 @@ impl Editor {
                 grids.push((active, rendered.then(|| self.columns(ui, look, doc, t, mode))));
             }
 
+            // Code blocks of a known language: each line with what the previous one left open.
             // Callouts: each line knows its callout's type and whether it is the first.
             // A folded one (`[!type]-`) shows only its title while the selection is outside it.
-            let mut callout_of: Vec<Option<Kind>> = vec![None; doc.blocks.len()];
+            let mut kind_of: Vec<Option<Kind>> = code::lines(doc).into_iter().map(|c| c.map(Kind::Code)).collect();
             let mut folded_body = vec![false; doc.blocks.len()];
             for c in callout::callouts(doc) {
                 let touched = live && c.blocks.start <= sel_b.block && sel_a.block < c.blocks.end;
                 let fold = c.fold == Some('-') && mode != Mode::Source && !touched;
                 for b in c.blocks.clone() {
-                    if let Some(slot) = callout_of.get_mut(b) {
+                    if let Some(slot) = kind_of.get_mut(b) {
                         *slot = Some(Kind::Callout(c.kind, b == c.blocks.start));
                     }
                     if let Some(f) = folded_body.get_mut(b) {
@@ -683,7 +687,7 @@ impl Editor {
                         (Kind::Row(role), active, cols)
                     }
                     None => {
-                        let kind = callout_of.get(i).copied().flatten().unwrap_or(Kind::Line);
+                        let kind = kind_of.get(i).copied().flatten().unwrap_or(Kind::Line);
                         (kind, live && mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block, None)
                     }
                 };

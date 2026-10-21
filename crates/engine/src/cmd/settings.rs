@@ -130,6 +130,7 @@ pub fn describe(s: &Session) -> Value {
         ]},
         {"id": "appearance", "label": "Appearance", "settings": [
             choice("scheme", "Base color scheme", "Light or dark", scheme_name(a.scheme), "appearance.setScheme", schemes),
+            {"id": "inlineTitle", "label": "Show inline title", "doc": "The note's name on top of it, as its title; editing it renames the note", "kind": "toggle", "value": a.inline_title, "command": "appearance.toggleInlineTitle", "param": "value"},
             choice("theme", "Theme", "A theme made for one scheme switches to it", &theme, "appearance.setTheme", themes),
             {"id": "accent", "label": "Accent color", "doc": "Links, tags, the caret and selections", "kind": "color", "value": a.settings.accent.map(|c| c.hex()), "command": "appearance.setAccentColor", "param": "color"},
             choice("textFont", "Text font", "The note's font (bundled: Liberation Sans, Liberation Mono)", a.settings.font_text.as_deref().unwrap_or("default"), "appearance.setFont", fonts("text")),

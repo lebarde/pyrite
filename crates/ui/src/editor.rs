@@ -109,6 +109,8 @@ pub struct View<'a> {
     pub tab: u64,
     /// The active tab: it has the caret and takes the mouse.
     pub active: bool,
+    /// The note's name, shown on top as its title (editing it renames the file).
+    pub title: Option<&'a str>,
 }
 
 /// What the mouse asks the app to do (each is a command).
@@ -122,6 +124,8 @@ pub enum Action {
     FollowLink(Pos, bool),
     /// A command chosen in the editor's context menu, with its parameters.
     Run(&'static str, serde_json::Value),
+    /// The title on top of the note was edited: rename the note to this name.
+    Rename(String),
 }
 
 /// The galley character index of a source offset.
@@ -214,6 +218,10 @@ pub struct Editor {
     pub laid_out: usize,
     /// Pictures and notes shown by embeds.
     embeds: crate::embeds::Embeds,
+    /// The inline title being edited: its tab, its text.
+    title: (u64, String),
+    /// Where the inline title was placed last (tests click it).
+    pub title_rect: Option<Rect>,
 }
 
 /// The blocks hidden by folded headings.
@@ -561,7 +569,9 @@ impl Editor {
 
     /// Paint the document (only the visible lines); returns what the mouse asks for, if any.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Action> {
-        let view = View { doc: &s.tab.doc, sel: s.tab.sel, tab: s.tab_id(), active: true };
+        // The title on top: the note's file name, without `.md` (Settings › Show inline title).
+        let title = s.tab.path.as_deref().filter(|_| s.appearance.inline_title).and_then(|p| p.file_stem()?.to_str());
+        let view = View { doc: &s.tab.doc, sel: s.tab.sel, tab: s.tab_id(), active: true, title };
         self.show_view(ui, look, s, view)
     }
 
@@ -594,6 +604,15 @@ impl Editor {
             // lines can sit in the middle too.
             let room = if self.typewriter { self.viewport_h * 0.5 } else { 0.0 };
             let mut y = top + pad.top + room;
+            // The inline title takes its room above the first line; its field is placed after
+            // the text's own area, so it gets the clicks.
+            let title_style = look.style(&[EDITOR, Node::with("h1", &["inline-title"])]);
+            let title_rect = view.title.map(|_| {
+                let h = title_style.font_size * title_style.line_height.max(1.0);
+                let r = Rect::from_min_size(pos2(left, y + title_style.margin.top), vec2(wrap, h));
+                y = r.bottom() + title_style.margin.bottom.max(8.0);
+                r
+            });
             let hidden = folded_blocks(doc);
             let mut lines = Vec::with_capacity(doc.blocks.len());
             // Tables: a table is active (shown as source in Live Preview) when the selection
@@ -673,6 +692,11 @@ impl Editor {
             let content =
                 Rect::from_min_max(pos2(ui.max_rect().left(), top), pos2(ui.max_rect().right(), y + pad.bottom + room));
             let resp = ui.allocate_rect(content, Sense::click_and_drag());
+            if let (Some(name), Some(rect)) = (view.title, title_rect)
+                && let Some(new) = self.title_field(ui, look, &title_style, rect, view.tab, name)
+            {
+                asked = Some(new);
+            }
             let painter = ui.painter();
             let clip = ui.clip_rect();
 
@@ -799,6 +823,42 @@ impl Editor {
             self.goal_x = None;
         }
         asked
+    }
+
+    /// The note's title on top, editable: Enter or leaving the field renames the note (Escape
+    /// gives up); while it isn't being edited it follows the file's name.
+    fn title_field(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        style: &pyrite_engine::style::ComputedStyle,
+        rect: Rect,
+        tab: u64,
+        name: &str,
+    ) -> Option<Action> {
+        let id = ui.id().with(("inline-title", tab));
+        let editing = ui.memory(|m| m.has_focus(id));
+        if !editing || self.title.0 != tab {
+            self.title = (tab, name.to_string());
+        }
+        let edit = egui::TextEdit::singleline(&mut self.title.1)
+            .id(id)
+            .font(look.font(style))
+            .text_color(crate::look::color(style.color))
+            .frame(egui::Frame::NONE)
+            .desired_width(rect.width())
+            .margin(egui::Margin::ZERO);
+        let resp = ui.put(rect, edit);
+        self.title_rect = Some(rect);
+        if resp.lost_focus() {
+            let escaped = ui.input(|i| i.key_pressed(egui::Key::Escape));
+            let new = self.title.1.trim().to_string();
+            self.title = (tab, name.to_string());
+            if !escaped && !new.is_empty() && new != name {
+                return Some(Action::Rename(new));
+            }
+        }
+        None
     }
 
     /// The position one visual row up or down from `from` (or a page, `page: true`), keeping

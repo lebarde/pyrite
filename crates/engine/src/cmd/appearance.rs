@@ -56,6 +56,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"role": "interface" | "text" | "monospace", "family"?: string} (no family: the theme's own)"#)
             .example(r#"{"role": "text", "family": "Liberation Serif"}"#)
             .pure(),
+        CommandSpec::new("appearance.toggleInlineTitle", "Show Inline Title", "Settings › Appearance", toggle_inline_title)
+            .params(r#"{"value"?: bool (default: toggle)} (the note's name on top of it, editable: editing it renames the note)"#)
+            .example(r#"{"value": false}"#)
+            .pure(),
         CommandSpec::new("appearance.toggleFormatBar", "Toggle Formatting Bar", "Settings › Editor", toggle_format_bar)
             .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": false}"#)
@@ -125,6 +129,11 @@ fn toggle_scheme(s: &mut Session, _: &Value) -> CmdResult {
 
 /// The bar of Markdown formatting buttons under the note (the window shows it; saved in the
 /// vault like the appearance).
+fn toggle_inline_title(s: &mut Session, v: &Value) -> CmdResult {
+    s.appearance.inline_title = p::bool(v, "value").unwrap_or(!s.appearance.inline_title);
+    done(s, json!({"inlineTitle": s.appearance.inline_title}))
+}
+
 fn toggle_format_bar(s: &mut Session, v: &Value) -> CmdResult {
     s.appearance.format_bar = p::bool(v, "value").unwrap_or(!s.appearance.format_bar);
     done(s, json!({"formatBar": s.appearance.format_bar}))

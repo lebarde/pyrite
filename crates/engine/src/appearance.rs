@@ -173,6 +173,8 @@ pub struct Appearance {
     pub settings: ThemeSettings,
     /// The formatting bar shows under the note (Settings › Editor).
     pub format_bar: bool,
+    /// The note's name shows on top of it, as its title, editable (Settings › Appearance).
+    pub inline_title: bool,
     built: Arc<Theme>,
 }
 
@@ -185,6 +187,7 @@ impl Default for Appearance {
             snippets: Vec::new(),
             settings: ThemeSettings::default(),
             format_bar: true,
+            inline_title: true,
             built: Arc::new(Theme::default()),
         };
         a.rebuild();
@@ -304,6 +307,8 @@ pub struct Settings {
     pub font_monospace: Option<String>,
     /// Whether the formatting bar shows (`None`: it does).
     pub format_bar: Option<bool>,
+    /// Whether the inline title shows (`None`: it does).
+    pub inline_title: Option<bool>,
 }
 
 /// A name usable as a file name: letters, digits, space, `-`, `_`, `.`, not starting with a
@@ -339,6 +344,7 @@ impl Appearance {
             font_text: self.settings.font_text.clone(),
             font_monospace: self.settings.font_monospace.clone(),
             format_bar: Some(self.format_bar),
+            inline_title: Some(self.inline_title),
         }
     }
 
@@ -382,6 +388,7 @@ impl Appearance {
             self.mode = m;
         }
         self.format_bar = settings.format_bar.unwrap_or(true);
+        self.inline_title = settings.inline_title.unwrap_or(true);
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {
             let path = sheet_path(root, folder, name);
             match io::read_text(access, &path, pyrite_style::parse::MAX_CSS_BYTES) {

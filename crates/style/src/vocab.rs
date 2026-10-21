@@ -127,6 +127,7 @@ pub const NODES: &[NodeDef] = &[
     node("editor", &[], &[], &["app"], "the note"),
     node("p", LINE, &[], &["editor"], "a paragraph line"),
     node("h1", LINE, &[], &["editor"], "a heading line, `#`"),
+    node("h1", &["inline-title"], &[], &["editor"], "the note's name on top of it (its inline title)"),
     node("h2", LINE, &[], &["editor"], "a heading line, `##`"),
     node("h3", LINE, &[], &["editor"], "a heading line, `###`"),
     node("h4", LINE, &[], &["editor"], "a heading line, `####`"),

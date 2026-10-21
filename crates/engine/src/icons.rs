@@ -288,6 +288,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setAccentColor" => "droplet",
         "appearance.setFontSize" => "text-size",
         "appearance.toggleFormatBar" => "formatbar",
+        "appearance.toggleInlineTitle" => "heading",
         "appearance.vocabulary" => "read",
         "appearance.checkTheme" => "check-circle",
         "text.enter" => "enter",

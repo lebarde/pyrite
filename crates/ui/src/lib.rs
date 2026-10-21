@@ -22,6 +22,7 @@ pub mod icons;
 pub mod look;
 pub mod menu;
 pub mod panels;
+pub mod params;
 pub mod settings;
 pub mod shell;
 pub mod suggest;
@@ -66,8 +67,10 @@ struct Palette {
     selected: usize,
     /// Scroll the selected row into view at the next frame.
     reveal: bool,
-    /// A command that needs parameters: its id and the JSON being edited.
-    params: Option<(&'static str, String)>,
+    /// A command that needs parameters: its id and the form being filled.
+    params: Option<(&'static str, Vec<params::Field>)>,
+    /// The form's first field took the keyboard.
+    form_focused: bool,
     error: Option<String>,
     /// A list to choose from instead of the commands (the templates of Insert Template).
     choices: Option<Choices>,
@@ -106,6 +109,8 @@ pub struct App {
     settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
     confirm_delete: Option<String>,
+    /// The Rename dialog, while it is open.
+    rename: Option<Rename>,
     /// The vault picker: the last `vault.browse` answer, or its error.
     picker: Option<Result<Value, String>>,
     /// The link suggestions while a `[[` is being typed.
@@ -128,6 +133,40 @@ pub struct App {
     /// for changes made by other programs).
     focused: bool,
     control: Option<(Receiver<ControlRequest>, Handler)>,
+}
+
+/// The Rename dialog: what is renamed (vault path), its folder (`dir/`), its name without
+/// its extension, the extension kept (`.md`), and the name being typed.
+struct Rename {
+    from: String,
+    folder: String,
+    name: String,
+    ext: String,
+    new_name: String,
+    focused: bool,
+    error: Option<String>,
+}
+
+impl Rename {
+    fn new(from: &str) -> Rename {
+        let (folder, file) = match from.rsplit_once('/') {
+            Some((dir, file)) => (format!("{dir}/"), file),
+            None => (String::new(), from),
+        };
+        let (name, ext) = match file.rsplit_once('.') {
+            Some((stem, ext)) if !stem.is_empty() && matches!(ext, "md" | "canvas") => (stem, format!(".{ext}")),
+            _ => (file, String::new()),
+        };
+        Rename {
+            from: from.to_string(),
+            folder,
+            name: name.to_string(),
+            ext,
+            new_name: name.to_string(),
+            focused: false,
+            error: None,
+        }
+    }
 }
 
 /// The Local History window's state: the note, its snapshots (id, time, size), the one
@@ -185,6 +224,7 @@ impl App {
             board: canvas::CanvasPane::default(),
             settings: None,
             confirm_delete: None,
+            rename: None,
             picker: None,
             recent: Vec::new(),
             copied: None,
@@ -220,6 +260,18 @@ impl App {
     /// The commands that answer with a list to choose from open the window's view of it: the
     /// command palette, the Quick Switcher, the settings, the vault picker.
     pub fn run(&mut self, id: &str, params: Value) {
+        // Rename without a new name (F2, the palette): ask for it, about the open note.
+        if id == "file.rename" && params.get("to").is_none() {
+            let from = params.get("from").and_then(Value::as_str).map(String::from).or_else(|| {
+                let p = self.session.tab.path.as_deref()?;
+                let root = self.session.vault_root.as_deref()?;
+                Some(p.strip_prefix(root).ok()?.to_string_lossy().replace('\\', "/"))
+            });
+            if let Some(from) = from {
+                self.rename = Some(Rename::new(&from));
+            }
+            return;
+        }
         let before = self.session.tab.dirty;
         let mutates = self.session.registry().get(id).is_some_and(|s| s.mutates);
         let result = self.session.run(id, &params);
@@ -353,7 +405,14 @@ impl App {
     }
 
     fn ask_params(&mut self, id: &'static str, json: &str) {
-        self.palette = Some(Palette { params: Some((id, json.to_string())), ..Palette::default() });
+        let form = self.form(id, json);
+        self.palette = Some(Palette { params: Some((id, form)), ..Palette::default() });
+    }
+
+    /// The parameter form of a command, filled from `json`.
+    fn form(&self, id: &str, json: &str) -> Vec<params::Field> {
+        let doc = self.session.registry().get(id).map_or("{}", |s| s.params);
+        params::form(doc, &serde_json::from_str(json).unwrap_or(Value::Null))
     }
 
     fn panel_ask(&mut self, ask: Ask) {
@@ -366,7 +425,7 @@ impl App {
                 let path = if parent.is_empty() { "New folder".to_string() } else { format!("{parent}/New folder") };
                 self.ask_params("vault.newFolder", &json!({"path": path}).to_string());
             }
-            Ask::Rename(path) => self.ask_params("file.rename", &json!({"from": path, "to": path}).to_string()),
+            Ask::Rename(path) => self.rename = Some(Rename::new(&path)),
             Ask::Delete(path) => self.confirm_delete = Some(path),
             Ask::Move(path) => self.ask_move(path),
             Ask::Run(id, params) => self.run(id, params),
@@ -402,6 +461,66 @@ impl App {
 
     /// The Agent Control window: the channel agents reach this window on, and their last
     /// requests (`tools.agentControl`, read again each frame while it shows).
+    /// Rename a note or folder: its name now (greyed), and the new name, selected whole so
+    /// typing replaces it.
+    fn rename_dialog(&mut self, ctx: &egui::Context) {
+        let Some(mut r) = self.rename.take() else { return };
+        let mut close = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        let mut go = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
+        egui::Window::new("Rename").collapsible(false).resizable(false).anchor(Align2::CENTER_TOP, [0.0, 80.0]).show(
+            ctx,
+            |ui| {
+                egui::Grid::new("rename").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
+                    ui.label("Current name");
+                    let mut current = r.name.clone();
+                    ui.add_enabled(false, egui::TextEdit::singleline(&mut current).desired_width(300.0));
+                    ui.end_row();
+                    ui.label("New name");
+                    let out = egui::TextEdit::singleline(&mut r.new_name).desired_width(300.0).show(ui);
+                    if !r.focused {
+                        r.focused = true;
+                        out.response.request_focus();
+                        let mut state = out.state;
+                        let end = egui::text::CCursor::new(r.new_name.chars().count());
+                        state
+                            .cursor
+                            .set_char_range(Some(egui::text::CCursorRange::two(egui::text::CCursor::new(0), end)));
+                        state.store(ui.ctx(), out.response.id);
+                    }
+                    ui.end_row();
+                });
+                if let Some(e) = &r.error {
+                    ui.colored_label(ui.visuals().error_fg_color, e);
+                }
+                ui.horizontal(|ui| {
+                    if ui.button("Rename").clicked() {
+                        go = true;
+                    }
+                    if ui.button("Cancel").clicked() {
+                        close = true;
+                    }
+                });
+            },
+        );
+        if go {
+            let name = r.new_name.trim();
+            if name.is_empty() || name.contains('/') || name.contains('\\') {
+                r.error = Some("A name can't be empty or contain / or \\.".into());
+            } else if name == r.name {
+                close = true;
+            } else {
+                let to = format!("{}{name}{}", r.folder, r.ext);
+                match self.session.run("file.rename", &json!({"from": r.from, "to": to})) {
+                    Ok(_) => close = true,
+                    Err(e) => r.error = Some(e.to_string()),
+                }
+            }
+        }
+        if !close {
+            self.rename = Some(r);
+        }
+    }
+
     /// A note's snapshots: pick one on the left, read it on the right, put it back.
     fn local_history(&mut self, ctx: &egui::Context) {
         let Some(mut h) = self.history.take() else { return };
@@ -592,7 +711,8 @@ impl App {
             .resizable(false)
             .anchor(Align2::CENTER_TOP, [0.0, 80.0])
             .show(ctx, |ui| {
-                ui.label(format!("Delete “{path}”?"));
+                // A note's name, without `.md` (implicit everywhere).
+                ui.label(format!("Delete “{}”?", path.strip_suffix(".md").unwrap_or(&path)));
                 ui.label("It goes to the vault's .trash folder, where it can be recovered.");
                 ui.horizontal(|ui| {
                     if ui.button("Delete").clicked() {
@@ -755,6 +875,7 @@ impl App {
         if self.palette.is_none()
             && self.settings.is_none()
             && self.confirm_delete.is_none()
+            && self.rename.is_none()
             && self.session.disk.conflict.is_none()
             && self.picker.is_none()
             && !field
@@ -912,6 +1033,7 @@ impl App {
         self.palette(&ctx);
         self.settings_window(&ctx);
         self.confirm_delete(&ctx);
+        self.rename_dialog(&ctx);
         self.conflict(&ctx);
         self.picker(&ctx);
         self.agent_control(&ctx);
@@ -994,7 +1116,7 @@ impl App {
             ui.painter().text(r.center(), Align2::CENTER_CENTER, text, self.look.font(&hint), color(hint.color));
             return resp.clicked();
         }
-        let view = editor::View { doc, sel, tab: id, active: false };
+        let view = editor::View { doc, sel, tab: id, active: false, title: None };
         matches!(self.editor2.show_view(ui, &mut self.look, &self.session, view), Some(Action::Focus))
     }
 
@@ -1078,6 +1200,14 @@ impl App {
                 }
             }
             Action::Run(id, params) => self.run(id, params),
+            Action::Rename(name) => {
+                if name.contains('/') || name.contains('\\') {
+                    self.session.status = "A note's name can't contain / or \\.".into();
+                } else if let Some(path) = self.session.tab.path.clone() {
+                    let to = path.with_file_name(format!("{name}.md"));
+                    self.run("file.rename", json!({"to": to}));
+                }
+            }
             Action::Focus => self.run("workspace.focusOtherPane", json!({})),
             Action::Select(sel) => self.run("select.set", json!({"anchor": sel.anchor, "focus": sel.focus})),
             Action::ToggleTask(block) => self.run("format.toggleTask", json!({"block": block})),
@@ -1259,10 +1389,10 @@ impl App {
         }
         let enter = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
 
-        if let Some((id, mut text)) = pal.params.take() {
-            open = self.palette_params(ctx, &mut pal, id, &mut text, enter);
+        if let Some((id, mut form)) = pal.params.take() {
+            open = self.palette_params(ctx, &mut pal, id, &mut form, enter);
             if open && pal.params.is_none() {
-                pal.params = Some((id, text));
+                pal.params = Some((id, form));
             }
         } else {
             open &= self.palette_list(ctx, &mut pal, enter);
@@ -1524,9 +1654,10 @@ impl App {
             }
             Pick::Command(id) => *id,
         };
-        if item.params {
+        // Rename has its own dialog (App::run opens it).
+        if item.params && id != "file.rename" {
             // Ask for the parameters, starting from the command's example.
-            pal.params = Some((id, item.example.to_string()));
+            pal.params = Some((id, self.form(id, item.example)));
             pal.error = None;
             return true;
         }
@@ -1535,50 +1666,99 @@ impl App {
         false
     }
 
-    /// The parameters of a command, as JSON. Returns `false` once it ran.
+    /// The parameters of a command, as a form. Returns `false` once it ran.
     fn palette_params(
         &mut self,
         ctx: &egui::Context,
         pal: &mut Palette,
         id: &'static str,
-        text: &mut String,
+        form: &mut [params::Field],
         enter: bool,
     ) -> bool {
         let (label, doc) = self.session.registry().get(id).map_or(("", ""), |s| (s.label, s.params));
         let faint = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
+        let mut run = enter;
         egui::Window::new("Command parameters")
             .title_bar(false)
             .collapsible(false)
             .resizable(false)
-            .default_width(560.0)
-            .min_width(560.0)
+            .default_width(480.0)
+            .min_width(480.0)
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
                 ui.label(egui::RichText::new(label).strong());
-                ui.label(egui::RichText::new(doc).font(self.look.font(&faint)).color(color(faint.color)));
-                let edit =
-                    ui.add(egui::TextEdit::singleline(text).font(FontId::monospace(13.0)).desired_width(f32::INFINITY));
-                edit.request_focus();
+                let faint_text =
+                    |t: &str| egui::RichText::new(t.to_string()).font(self.look.font(&faint)).color(color(faint.color));
+                if form.is_empty() {
+                    ui.label(faint_text(doc));
+                }
+                egui::Grid::new("params").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
+                    for (i, f) in form.iter_mut().enumerate() {
+                        let name = params::label(&f.name);
+                        ui.label(if f.required { name } else { format!("{name} (optional)") });
+                        ui.vertical(|ui| {
+                            let resp = match &f.kind {
+                                params::Kind::Bool => {
+                                    let mut on = f.value == "true";
+                                    let r = ui.checkbox(&mut on, "");
+                                    if r.changed() {
+                                        f.value = on.to_string();
+                                    }
+                                    r
+                                }
+                                params::Kind::Choice(options) => {
+                                    let shown =
+                                        if f.value.is_empty() { "(default)".to_string() } else { f.value.clone() };
+                                    egui::ComboBox::from_id_salt(("param", i))
+                                        .selected_text(shown)
+                                        .show_ui(ui, |ui| {
+                                            if !f.required {
+                                                ui.selectable_value(&mut f.value, String::new(), "(default)");
+                                            }
+                                            for o in options {
+                                                ui.selectable_value(&mut f.value, o.clone(), o.as_str());
+                                            }
+                                        })
+                                        .response
+                                }
+                                params::Kind::Text | params::Kind::Number | params::Kind::Json => {
+                                    let mono = f.kind == params::Kind::Json;
+                                    let mut edit = egui::TextEdit::singleline(&mut f.value).desired_width(320.0);
+                                    if mono {
+                                        edit = edit.font(FontId::monospace(13.0));
+                                    }
+                                    ui.add(edit)
+                                }
+                            };
+                            // The first field takes the keyboard when the form opens.
+                            if i == 0 && !pal.form_focused {
+                                resp.request_focus();
+                                pal.form_focused = true;
+                            }
+                            if !f.note.is_empty() {
+                                ui.label(faint_text(&f.note));
+                            }
+                        });
+                        ui.end_row();
+                    }
+                });
                 if let Some(err) = &pal.error {
                     ui.colored_label(ui.visuals().error_fg_color, err);
                 }
-                ui.label(
-                    egui::RichText::new("Enter runs it · Escape goes back")
-                        .font(self.look.font(&faint))
-                        .color(color(faint.color)),
-                );
+                ui.horizontal(|ui| {
+                    if ui.button(label).clicked() {
+                        run = true;
+                    }
+                    ui.label(faint_text("Enter runs it · Escape goes back"));
+                });
             });
-        if !enter {
+        if !run {
             return true;
         }
-        let params: Value = match serde_json::from_str(text) {
-            Ok(v @ Value::Object(_)) => v,
-            Ok(_) => {
-                pal.error = Some("parameters are a JSON object: {…}".into());
-                return true;
-            }
+        let params = match params::params(form) {
+            Ok(v) => v,
             Err(e) => {
-                pal.error = Some(format!("not JSON: {e}"));
+                pal.error = Some(e);
                 return true;
             }
         };
@@ -2168,6 +2348,64 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+    /// bugs/Renommage.md: renaming shows the current name (greyed) and the new name selected
+    /// whole, so typing replaces it; no JSON. F2 asks the same about the open note.
+    #[test]
+    fn rename_asks_for_a_name_not_json() {
+        let (dir, mut s) = vault("rename-dialog");
+        s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        h.key_press(Key::F2);
+        h.run();
+        h.run();
+        assert!(h.state().palette.is_none(), "no JSON form");
+        let r = h.state().rename.as_ref().expect("the dialog");
+        assert_eq!((r.from.as_str(), r.name.as_str()), ("sub/B.md", "B"));
+        // The new name is selected: typing replaces it.
+        h.event(egui::Event::Text("Bee".into()));
+        h.run();
+        assert_eq!(h.state().rename.as_ref().map(|r| r.new_name.as_str()), Some("Bee"));
+        h.key_press(Key::Enter);
+        h.run();
+        assert!(h.state().rename.is_none());
+        assert!(dir.join("sub/Bee.md").exists() && !dir.join("sub/B.md").exists());
+        // From the explorer's menu, about another note.
+        h.state_mut().panel_ask(Ask::Rename("A.md".into()));
+        h.run();
+        h.get_by_label("Cancel").click();
+        h.run();
+        assert!(h.state().rename.is_none() && dir.join("A.md").exists());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// bugs/Renommage.md: the note's name shows on top as an H1 title, without `.md`; editing
+    /// it renames the file (Escape gives up); the setting hides it.
+    #[test]
+    fn the_inline_title_renames_the_note() {
+        let (dir, mut s) = vault("inline-title");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let rect = h.state().editor.title_rect.expect("a title on top");
+        click(&mut h, rect.center());
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND, Key::A);
+        h.event(egui::Event::Text("Alpha".into()));
+        h.run();
+        h.key_press(Key::Enter);
+        h.run();
+        h.run();
+        assert!(dir.join("Alpha.md").exists() && !dir.join("A.md").exists());
+        assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha", "the text is untouched");
+        assert!(!h.state().session.tab.dirty);
+        h.state_mut().run("appearance.toggleInlineTitle", json!({"value": false}));
+        h.state_mut().editor.title_rect = None;
+        h.run();
+        assert!(h.state().editor.title_rect.is_none());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     fn drag(h: &mut Harness<'static, App>, from: egui::Pos2, to: egui::Pos2) {
         h.hover_at(from);
         h.run();
@@ -2402,7 +2640,8 @@ mod tests {
         h.run();
         let items = h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| c.items.clone());
         assert_eq!(items, Some(vec!["Daily".to_string(), "Meeting".to_string()]));
-        h.get_by_role(egui::accesskit::Role::TextInput).type_text("ting");
+        // The palette's field (the note's title is a text field too).
+        h.get_all_by_role(egui::accesskit::Role::TextInput).last().expect("the palette's field").type_text("ting");
         h.run();
         h.key_press(Key::Enter);
         h.run();

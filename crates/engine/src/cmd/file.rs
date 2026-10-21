@@ -58,6 +58,16 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open)
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "my-vault"}"#),
+        CommandSpec::new("vault.recent", "Recent Vaults", "File › Vault", vault_recent)
+            .when(keeps_recent)
+            .pure(),
+        CommandSpec::new("vault.openLast", "Open Last Vault", "File › Vault", vault_open_last)
+            .when(keeps_recent),
+        CommandSpec::new("vault.forget", "Remove Vault from List", "File › Vault", vault_forget)
+            .when(keeps_recent)
+            .params(r#"{"path": string} (the folder stays: only the list of recent vaults changes)"#)
+            .example(r#"{"path": "my-vault"}"#)
+            .pure(),
         CommandSpec::new("vault.newFolder", "New Folder", "File › Vault", vault_new_folder)
             .params(r#"{"path": string}"#)
             .example(r#"{"path": "subfolder"}"#),
@@ -274,7 +284,46 @@ fn vault_open(s: &mut Session, v: &Value) -> CmdResult {
     let index = crate::vault::reindex(s);
     // The vault's appearance (`.pyrite/appearance.json`, themes, snippets) applies.
     let appearance = s.appearance.load(&s.access, &resolved);
-    Ok(json!({"vault": resolved, "tree": tree, "index": index, "appearance": appearance}))
+    // Best effort: a list that can't be saved never keeps the vault from opening.
+    let remembered = s.recent_vaults.as_deref().map(|f| crate::recent::record(f, &resolved).is_ok());
+    Ok(json!({"vault": resolved, "tree": tree, "index": index, "appearance": appearance, "remembered": remembered}))
+}
+
+fn keeps_recent(s: &Session) -> Option<&'static str> {
+    if s.recent_vaults.is_none() { Some("this session keeps no list of recent vaults") } else { None }
+}
+
+fn recent_file(s: &Session) -> Result<PathBuf, CmdError> {
+    s.recent_vaults.clone().ok_or_else(|| CmdError::Disabled("this session keeps no list of recent vaults".into()))
+}
+
+/// The vaults opened lately, most recent first (the vault picker lists them).
+fn vault_recent(s: &mut Session, _: &Value) -> CmdResult {
+    let vaults = crate::recent::read(&recent_file(s)?)?;
+    let open = s.vault_root.clone();
+    Ok(json!({"vaults": vaults.iter().map(|v| json!({
+        "path": v,
+        "name": v.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default(),
+        "exists": io::exists(&s.access, v),
+        "open": open.as_ref() == Some(v),
+    })).collect::<Vec<_>>()}))
+}
+
+/// Open the most recent vault whose folder still exists (what the app and the CLI do at launch).
+fn vault_open_last(s: &mut Session, _: &Value) -> CmdResult {
+    let vaults = crate::recent::read(&recent_file(s)?)?;
+    let Some(last) = vaults.iter().find(|v| io::exists(&s.access, v)) else {
+        return Err(CmdError::Disabled("no recent vault still exists".into()));
+    };
+    vault_open(s, &json!({"path": last}))
+}
+
+fn vault_forget(s: &mut Session, v: &Value) -> CmdResult {
+    let file = recent_file(s)?;
+    let raw = PathBuf::from(p::req_str(v, "path")?);
+    // The list holds resolved paths: compare with the folder's, when it still exists.
+    let path = s.access.check_read(&raw).unwrap_or(raw);
+    Ok(json!({"forgotten": crate::recent::forget(&file, &path)?}))
 }
 
 /// The folders in a folder, for a vault picker (programmatic calls never open a dialog: the

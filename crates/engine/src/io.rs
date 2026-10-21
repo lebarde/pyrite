@@ -216,6 +216,28 @@ pub fn home() -> Option<PathBuf> {
     std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(PathBuf::from)
 }
 
+/// The user's cache folder for Pyrite (the recent vaults): `PYRITE_CACHE_DIR`, else
+/// `%LOCALAPPDATA%\Pyrite` on Windows, `~/Library/Caches/Pyrite` on macOS,
+/// `$XDG_CACHE_HOME/pyrite` or `~/.cache/pyrite` elsewhere. `None` without a home (wasm).
+pub fn cache_dir() -> Option<PathBuf> {
+    if let Some(d) = std::env::var_os("PYRITE_CACHE_DIR").filter(|d| !d.is_empty()) {
+        return Some(PathBuf::from(d));
+    }
+    if cfg!(target_os = "windows") {
+        return std::env::var_os("LOCALAPPDATA").map(|a| PathBuf::from(a).join("Pyrite"));
+    }
+    let home = std::env::var_os("HOME").filter(|h| !h.is_empty()).map(PathBuf::from);
+    if cfg!(target_os = "macos") {
+        return home.map(|h| h.join("Library/Caches/Pyrite"));
+    }
+    std::env::var_os("XDG_CACHE_HOME")
+        .filter(|d| !d.is_empty())
+        .map(PathBuf::from)
+        .filter(|d| d.is_absolute())
+        .or_else(|| home.map(|h| h.join(".cache")))
+        .map(|c| c.join("pyrite"))
+}
+
 /// Delete a file safely, checking permissions first.
 pub fn delete_file(access: &FileAccess, p: &Path) -> Result<(), CmdError> {
     let path = access.check_write(p)?;

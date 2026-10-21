@@ -24,6 +24,7 @@ File|Operations|Delete File|file.delete
 File|Operations|Reveal in Navigation|file.revealInNavigation
 File|Operations|Show in System Explorer|file.showInSystemExplorer
 File|Vault|Open Vault|vault.open
+File|Vault|Open Another Vault|vault.recent
 File|Vault|New Folder|vault.newFolder
 File|Vault|Move File|vault.moveFile
 File|Export|Export PDF|file.exportPdf

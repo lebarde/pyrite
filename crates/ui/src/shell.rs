@@ -178,6 +178,9 @@ impl Explorer {
             if ui.small_button("New folder").clicked() {
                 ask = Some(Ask::NewFolder(String::new()));
             }
+            if ui.small_button("Switch vault").on_hover_text("Open another vault").clicked() {
+                ask = Some(Ask::OpenVault);
+            }
         });
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             if let VaultItem::Folder { children, .. } = &tree {

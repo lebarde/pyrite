@@ -76,6 +76,8 @@ pub struct App {
     confirm_delete: Option<String>,
     /// The vault picker: the last `vault.browse` answer, or its error.
     picker: Option<Result<Value, String>>,
+    /// The vaults the picker offers first (`vault.recent`), read when it opens.
+    recent: Vec<Value>,
     /// When the document was last changed from the window (for autosave), in egui time.
     last_edit: Option<f64>,
     now: f64,
@@ -104,6 +106,7 @@ impl App {
             settings: None,
             confirm_delete: None,
             picker: None,
+            recent: Vec::new(),
             last_edit: None,
             now: 0.0,
             fonts_installed: false,
@@ -126,7 +129,7 @@ impl App {
 
     /// Run a command; errors land in the status bar (`Session::run` already put them there).
     /// The commands that answer with a list to choose from open the window's view of it: the
-    /// command palette, the Quick Switcher, the settings.
+    /// command palette, the Quick Switcher, the settings, the vault picker.
     pub fn run(&mut self, id: &str, params: Value) {
         let before = self.session.dirty;
         let ok = self.session.run(id, &params).is_ok();
@@ -138,6 +141,9 @@ impl App {
                 "workspace.commandPalette" => self.palette = Some(Palette::default()),
                 "nav.quickSwitcher" => self.open_switcher(),
                 "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
+                "vault.browse" | "vault.recent" => {
+                    self.browse(params.get("path").and_then(Value::as_str).map(String::from))
+                }
                 _ => {}
             }
         }
@@ -194,6 +200,12 @@ impl App {
     fn browse(&mut self, path: Option<String>) {
         let params = path.map_or_else(|| json!({}), |p| json!({"path": p}));
         self.picker = Some(self.session.run("vault.browse", &params).map_err(|e| e.to_string()));
+        self.recent = self
+            .session
+            .run("vault.recent", &json!({}))
+            .ok()
+            .and_then(|r| r.get("vaults").and_then(Value::as_array).cloned())
+            .unwrap_or_default();
     }
 
     /// Confirm before a note goes to the vault's trash.
@@ -228,48 +240,83 @@ impl App {
         let mut close = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
         let mut go: Option<String> = None;
         let mut open: Option<String> = None;
+        let mut forget: Option<String> = None;
+        let recent = self.recent.clone();
         egui::Window::new("Open a vault")
             .collapsible(false)
             .resizable(false)
             .default_width(520.0)
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
-            .show(ctx, |ui| match &state {
-                Err(e) => {
-                    ui.colored_label(ui.visuals().error_fg_color, e);
-                    if ui.button("Home folder").clicked() {
-                        go = Some(String::new());
-                    }
-                }
-                Ok(v) => {
-                    let here = v["path"].as_str().unwrap_or("").to_string();
-                    ui.label(egui::RichText::new(&here).monospace());
-                    ui.horizontal(|ui| {
-                        if let Some(parent) = v["parent"].as_str()
-                            && ui.button("Up").clicked()
-                        {
-                            go = Some(parent.to_string());
-                        }
-                        if ui.button("Open this folder").clicked() {
-                            open = Some(here.clone());
-                        }
-                    });
-                    egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
-                        for f in v["folders"].as_array().into_iter().flatten() {
-                            let name = f["name"].as_str().unwrap_or("");
-                            let label = if f["isVault"].as_bool() == Some(true) {
-                                format!("{name}   (vault)")
+            .show(ctx, |ui| {
+                if !recent.is_empty() {
+                    ui.strong("Recent vaults");
+                    for v in &recent {
+                        let (Some(path), name) = (v["path"].as_str(), v["name"].as_str().unwrap_or("")) else {
+                            continue;
+                        };
+                        ui.horizontal(|ui| {
+                            let exists = v["exists"].as_bool() == Some(true);
+                            let label = if v["open"].as_bool() == Some(true) {
+                                format!("{name}   (open)")
                             } else {
                                 name.to_string()
                             };
-                            if ui.button(label).clicked()
-                                && let Some(p) = f["path"].as_str()
-                            {
-                                go = Some(p.to_string());
+                            if ui.add_enabled(exists, egui::Button::new(label)).on_hover_text(path).clicked() {
+                                open = Some(path.to_string());
                             }
+                            ui.label(egui::RichText::new(path).small().weak());
+                            if ui.small_button("Remove from list").clicked() {
+                                forget = Some(path.to_string());
+                            }
+                        });
+                    }
+                    ui.separator();
+                }
+                match &state {
+                    Err(e) => {
+                        ui.colored_label(ui.visuals().error_fg_color, e);
+                        if ui.button("Home folder").clicked() {
+                            go = Some(String::new());
                         }
-                    });
+                    }
+                    Ok(v) => {
+                        let here = v["path"].as_str().unwrap_or("").to_string();
+                        ui.label(egui::RichText::new(&here).monospace());
+                        ui.horizontal(|ui| {
+                            if let Some(parent) = v["parent"].as_str()
+                                && ui.button("Up").clicked()
+                            {
+                                go = Some(parent.to_string());
+                            }
+                            if ui.button("Open this folder").clicked() {
+                                open = Some(here.clone());
+                            }
+                        });
+                        egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+                            for f in v["folders"].as_array().into_iter().flatten() {
+                                let name = f["name"].as_str().unwrap_or("");
+                                let label = if f["isVault"].as_bool() == Some(true) {
+                                    format!("{name}   (vault)")
+                                } else {
+                                    name.to_string()
+                                };
+                                if ui.button(label).clicked()
+                                    && let Some(p) = f["path"].as_str()
+                                {
+                                    go = Some(p.to_string());
+                                }
+                            }
+                        });
+                    }
                 }
             });
+        if let Some(p) = forget {
+            let _ = self.session.run("vault.forget", &json!({"path": p}));
+            let here =
+                self.picker.as_ref().and_then(|r| r.as_ref().ok()).and_then(|v| v["path"].as_str().map(String::from));
+            self.browse(here);
+            return;
+        }
         if let Some(p) = go {
             self.browse(if p.is_empty() { None } else { Some(p) });
             return;
@@ -1223,16 +1270,48 @@ mod tests {
         h.get_by_label("Open a vault…").click();
         h.run();
         assert!(h.state().picker.is_some());
-        let parent = dir.parent().unwrap().to_str().unwrap().to_string();
-        h.state_mut().browse(Some(parent));
+        // Browse a folder of our own: the system's temporary folder may hold any number of
+        // folders, and the one to click could be scrolled out of sight.
+        h.state_mut().browse(Some(dir.to_str().unwrap().to_string()));
         h.run();
-        let name = dir.file_name().unwrap().to_str().unwrap().to_string();
-        h.get_by_label(&name).click();
+        h.get_by_label("sub").click();
         h.run();
         h.get_by_label("Open this folder").click();
         h.run();
         assert!(h.state().picker.is_none());
+        assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.join("sub").canonicalize().unwrap().as_path()));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The picker lists the vaults opened lately first: a click reopens one; "Remove from list"
+    /// forgets it (its folder stays).
+    #[test]
+    fn the_vault_picker_offers_the_recent_vaults() {
+        let (dir, _) = vault("recent");
+        let list = dir.with_extension("cache").join(pyrite_engine::recent::FILE);
+        let _ = std::fs::remove_dir_all(list.parent().unwrap());
+        let mut s = Session::new(sample_document());
+        s.recent_vaults = Some(list.clone());
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        s.vault_root = None;
+        let mut h = harness(s);
+        h.run();
+        h.get_by_label("Open a vault…").click();
+        h.run();
+        let name = dir.file_name().unwrap().to_str().unwrap().to_string();
+        assert!(h.query_by_label("Recent vaults").is_some());
+        h.get_all_by_label(&name).next().unwrap().click();
+        h.run();
+        assert!(h.state().picker.is_none());
         assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.canonicalize().unwrap().as_path()));
+        h.get_by_label("Switch vault").click();
+        h.run();
+        assert!(h.query_by_label(&format!("{name}   (open)")).is_some());
+        h.get_by_label("Remove from list").click();
+        h.run();
+        assert!(h.query_by_label("Recent vaults").is_none());
+        assert!(dir.is_dir());
+        let _ = std::fs::remove_dir_all(list.parent().unwrap());
         let _ = std::fs::remove_dir_all(&dir);
     }
 

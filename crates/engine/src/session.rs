@@ -92,6 +92,9 @@ pub struct Session {
     pub clipboard: String,
     /// Which side panels show (`workspace.toggleLeftSidebar`, `workspace.toggleRightSidebar`).
     pub workspace: Workspace,
+    /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
+    /// keeps it: `vault.open` records each vault there. `None` (the default): no list.
+    pub recent_vaults: Option<PathBuf>,
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
@@ -132,6 +135,7 @@ impl Session {
             author: "Pyrite User".into(),
             access: FileAccess::Unrestricted,
             appearance: Appearance::default(),
+            recent_vaults: None,
             files_version: 0,
             clipboard: String::new(),
             workspace: Workspace::default(),
@@ -145,6 +149,11 @@ impl Session {
             depth: 0,
             registry,
         }
+    }
+
+    /// Keep the user's list of recent vaults (the app and the CLI do; see [`crate::recent`]).
+    pub fn remember_vaults(&mut self) {
+        self.recent_vaults = crate::io::cache_dir().map(|d| d.join(crate::recent::FILE));
     }
 
     pub fn registry(&self) -> &Registry {

@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (toolbars, settings window) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (recent vaults) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -9,7 +9,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 |---|---|---|---|
 | Main window layout | ribbon, sidebars, tabs, editor, status bar | toolbar (icons: new note, undo, redo, command palette, settings, reading view), file explorer (left), tab bar and editor, backlinks (right), formatting bar (Markdown buttons, can be hidden), status bar; no ribbon | 🟡 |
 | File explorer | folders, notes, context menus | folders (collapsible, chevrons drawn in code) and notes, the open note highlighted, click opens; New note / New folder buttons; context menu (new note, new folder, rename, delete with confirmation); no drag and drop yet | 🟡 |
-| Open vault | vault switcher | in-app folder picker (vaults marked), `--vault` | 🟡 |
+| Open vault | vault switcher | in-app folder picker (vaults marked) with the recent vaults first (reopen, remove from list), "Switch vault" in the explorer; the app starts in the last vault opened; `--vault DIR`, `--vault-here`, `--no-vault` | 🟡 |
 | Quick Switcher (`Mod+O`) | fuzzy note search | substring search over names and paths, arrows, Enter opens | 🟡 |
 | Backlinks | linked and unlinked mentions | linked mentions from the vault index, click opens | 🟡 |
 | Shortcuts | | `CommandSpec::shortcut` | 🟡 |
@@ -41,6 +41,7 @@ evidence is Pyrite's own tests and headless screenshots.
 | 2026-10-20 | minor | Tabs: tab bar, empty tab, open in new tab |
 | 2026-10-20 | minor | T1–T4: theming row |
 | 2026-10-20 | minor | Missing elements listed (images, suggestions, search, tabs, properties, settings, graph) |
+| 2026-10-21 | minor | Recent vaults in the vault picker, last vault reopened at launch |
 | 2026-10-20 | minor | G5.2: explorer menus, vault picker |
 | 2026-10-20 | minor | G5.1: file explorer, Quick Switcher, backlinks panel, autosave |
 | 2026-10-20 | minor | G4.5: tables |

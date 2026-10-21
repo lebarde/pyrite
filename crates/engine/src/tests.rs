@@ -6,7 +6,7 @@ use std::sync::Arc;
 use serde_json::{Value, json};
 
 use crate::sample::sample_document;
-use crate::{CmdError, CommandSpec, FileAccess, Registry, Session, cmd};
+use crate::{CmdError, CommandSpec, FileAccess, Registry, Session, cmd, model};
 
 fn session() -> Session {
     let mut s = Session::new(sample_document());
@@ -336,4 +336,51 @@ fn view_modes_and_rendered_lines() {
     assert_eq!(r["tables"][0]["aligns"], json!(["left", "right"]));
     assert_eq!(r["lines"][0]["elem"]["tag"], json!("tr"));
     assert_eq!(r["lines"][2]["shown"], json!("12"));
+}
+
+/// BUGS.md « Vault par défaut »: `vault.open` records the vault; `vault.openLast` reopens the
+/// most recent one that still exists, as the app and the CLI do at launch.
+#[test]
+fn the_last_opened_vault_is_reopened() {
+    let base = std::env::temp_dir().join(format!("pyrite-last-vault-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let (a, b) = (base.join("a"), base.join("b"));
+    std::fs::create_dir_all(&a).unwrap();
+    std::fs::create_dir_all(&b).unwrap();
+    let list = base.join("cache").join(crate::recent::FILE);
+    let fresh = || {
+        let mut s = Session::new(model::Document::new());
+        s.recent_vaults = Some(list.clone());
+        s
+    };
+
+    // A session without the list neither records nor offers it.
+    let mut plain = Session::new(model::Document::new());
+    plain.run("vault.open", &json!({"path": a})).unwrap();
+    assert!(matches!(plain.run("vault.openLast", &json!({})), Err(CmdError::Disabled(_))));
+    assert!(!list.exists());
+
+    let mut s = fresh();
+    assert!(matches!(s.run("vault.openLast", &json!({})), Err(CmdError::Disabled(_))));
+    assert_eq!(s.run("vault.open", &json!({"path": a})).unwrap()["remembered"], json!(true));
+    s.run("vault.open", &json!({"path": b})).unwrap();
+
+    let mut next = fresh();
+    next.run("vault.openLast", &json!({})).unwrap();
+    assert_eq!(next.vault_root, Some(std::fs::canonicalize(&b).unwrap()));
+    let r = next.run("vault.recent", &json!({})).unwrap();
+    assert_eq!(r["vaults"].as_array().map(Vec::len), Some(2));
+    assert_eq!(r["vaults"][0]["open"], json!(true));
+    assert_eq!(r["vaults"][1]["name"], json!("a"));
+
+    // A vault whose folder is gone is skipped; forgetting one leaves its folder alone.
+    std::fs::remove_dir_all(&b).unwrap();
+    let mut after = fresh();
+    after.run("vault.openLast", &json!({})).unwrap();
+    assert_eq!(after.vault_root, Some(std::fs::canonicalize(&a).unwrap()));
+    assert_eq!(after.run("vault.forget", &json!({"path": a})).unwrap()["forgotten"], json!(true));
+    assert!(a.is_dir());
+    let r = after.run("vault.recent", &json!({})).unwrap();
+    assert_eq!(r["vaults"][0]["exists"], json!(false));
+    let _ = std::fs::remove_dir_all(&base);
 }

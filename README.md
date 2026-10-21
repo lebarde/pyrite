@@ -24,6 +24,7 @@
 
 ```sh
 cargo run -p pyrite -- --vault ~/Notes        # the desktop app on a folder of notes
+cargo run -p pyrite                           # then: the last vault opened (--vault-here: this folder)
 cargo run -p pyrite -- --sample               # or on the sample note
 cargo run -p pyrite-cli -- run --sample --cmd document.inspect
 cargo run -p pyrite-cli -- convert notes.txt notes.pyrite

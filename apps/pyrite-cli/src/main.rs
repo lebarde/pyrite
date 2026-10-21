@@ -14,16 +14,59 @@ const USAGE: &str = "\
 usage: pyrite-cli <command> [options]
 
   commands                       list every command (JSON)
-  run [--file F | --sample] [--cmd ID[=JSON]]... [--save OUT] [--print] [--author NAME]
+  run [--file F | --sample] [VAULT] [--cmd ID[=JSON]]... [--save OUT] [--print] [--author NAME]
                                  run commands in order; stops at the first error
   convert IN OUT                 convert by extension
   inspect FILE                   document structure (JSON)
   parity [--markdown]            catalog coverage against Obsidian 1.8.10
-  mcp [--read-root D] [--write-root D] [--author NAME]
+  mcp [--read-root D] [--write-root D] [--author NAME] [VAULT]
                                  MCP server on stdio (confined to the roots if given)
-  serve --control PORT           headless control channel on 127.0.0.1:PORT
+  serve --control PORT [VAULT]   headless control channel on 127.0.0.1:PORT
   --version
+
+  VAULT is one of:
+    --vault DIR                  open DIR as the vault
+    --vault-here                 open the current folder as the vault
+    --no-vault                   open none
+  By default `run` (without --file or --sample), `mcp` (without roots) and `serve` open the
+  last vault opened, which every vault opened is remembered as (PYRITE_CACHE_DIR moves the list).
 ";
+
+/// Which vault a command starts in.
+#[derive(Clone, Debug, PartialEq)]
+enum Vault {
+    /// The last vault opened, if any still exists.
+    Last,
+    Dir(OsString),
+    None,
+}
+
+impl Vault {
+    /// Reads a vault option at `args[*i]`; `Ok(false)`: not one.
+    fn parse(&mut self, args: &[OsString], i: &mut usize) -> Result<bool, Failure> {
+        match args.get(*i).map(utf8).transpose()? {
+            Some("--vault") => *self = Vault::Dir(value_of(args, i, "--vault")?.clone()),
+            Some("--vault-here") => *self = Vault::Dir(".".into()),
+            Some("--no-vault") => *self = Vault::None,
+            _ => return Ok(false),
+        }
+        Ok(true)
+    }
+
+    /// Open it in `s` (which remembers the vaults it opens).
+    fn open(&self, s: &mut Session) -> Result<(), Failure> {
+        s.remember_vaults();
+        let r = match self {
+            Vault::None => return Ok(()),
+            Vault::Dir(d) => s.run("vault.open", &json!({"path": d.to_string_lossy()})),
+            Vault::Last => match s.run("vault.openLast", &json!({})) {
+                Err(pyrite_engine::CmdError::Disabled(_)) => return Ok(()),
+                r => r,
+            },
+        };
+        r.map(|_| ()).map_err(|e| Failure::Run(format!("vault: {e}")))
+    }
+}
 
 enum Failure {
     Usage(String),
@@ -113,8 +156,13 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
         "mcp" => cmd_mcp(args),
         "serve" => {
             let mut port = None;
+            let mut vault = Vault::Last;
             let mut i = 1;
             while i < args.len() {
+                if vault.parse(args, &mut i)? {
+                    i += 1;
+                    continue;
+                }
                 match args.get(i).map(utf8).transpose()? {
                     Some("--control") => {
                         let v = utf8(value_of(args, &mut i, "--control")?)?;
@@ -131,7 +179,9 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
                 i += 1;
             }
             let port = port.ok_or_else(|| Failure::Usage("serve --control PORT".into()))?;
-            let session = Arc::new(Mutex::new(Session::new(sample::sample_document())));
+            let mut session = Session::new(sample::sample_document());
+            vault.open(&mut session)?;
+            let session = Arc::new(Mutex::new(session));
             pyrite_agent::control::serve(pyrite_agent::control::session_handler(session), port).map_err(Failure::Run)
         }
         other => Err(Failure::Usage(format!("unknown command `{other}`"))),
@@ -142,12 +192,31 @@ fn cmd_run(args: &[OsString]) -> Result<(), Failure> {
     let mut s = Session::new(Document::new());
     let mut steps: Vec<(String, Value)> = Vec::new();
     let (mut save, mut print_text) = (None::<OsString>, false);
+    let mut vault = Vault::Last;
+    let mut chosen = false;
     let mut i = 1;
     while i < args.len() {
+        if vault.parse(args, &mut i)? {
+            chosen = true;
+            i += 1;
+            continue;
+        }
         let a = args.get(i).map(utf8).transpose()?.unwrap_or("");
         match a {
-            "--file" => s = open(value_of(args, &mut i, "--file")?)?,
-            "--sample" => s = Session::new(sample::sample_document()),
+            "--file" => {
+                let author = std::mem::take(&mut s.author);
+                s = open(value_of(args, &mut i, "--file")?)?;
+                s.author = author;
+                if !chosen {
+                    vault = Vault::None;
+                }
+            }
+            "--sample" => {
+                s.doc = sample::sample_document();
+                if !chosen {
+                    vault = Vault::None;
+                }
+            }
             "--author" => s.author = utf8(value_of(args, &mut i, "--author")?)?.to_string(),
             "--save" => save = Some(value_of(args, &mut i, "--save")?.clone()),
             "--print" => print_text = true,
@@ -166,6 +235,7 @@ fn cmd_run(args: &[OsString]) -> Result<(), Failure> {
         }
         i += 1;
     }
+    vault.open(&mut s)?;
     for (n, (id, params)) in steps.iter().enumerate() {
         let r = s.run(id, params).map_err(|e| Failure::Run(format!("step {} ({id}): {e}", n + 1)))?;
         if !r.as_object().is_some_and(|o| o.is_empty()) {
@@ -183,8 +253,13 @@ fn cmd_run(args: &[OsString]) -> Result<(), Failure> {
 
 fn cmd_mcp(args: &[OsString]) -> Result<(), Failure> {
     let (mut read, mut write, mut author) = (None::<PathBuf>, None::<PathBuf>, None::<String>);
+    let mut vault = Vault::Last;
     let mut i = 1;
     while i < args.len() {
+        if vault.parse(args, &mut i)? {
+            i += 1;
+            continue;
+        }
         match args.get(i).map(utf8).transpose()?.unwrap_or("") {
             "--read-root" => read = Some(PathBuf::from(value_of(args, &mut i, "--read-root")?)),
             "--write-root" => write = Some(PathBuf::from(value_of(args, &mut i, "--write-root")?)),
@@ -196,6 +271,13 @@ fn cmd_mcp(args: &[OsString]) -> Result<(), Failure> {
     let mut s = Session::new(Document::new());
     if read.is_some() || write.is_some() {
         s.access = FileAccess::confined(read.as_deref(), write.as_deref()).map_err(Failure::Usage)?;
+        // A confined agent only opens the vault it is given, and leaves the user's list alone.
+        if let Vault::Dir(d) = &vault {
+            s.run("vault.open", &json!({"path": d.to_string_lossy()}))
+                .map_err(|e| Failure::Run(format!("vault: {e}")))?;
+        }
+    } else {
+        vault.open(&mut s)?;
     }
     if let Some(a) = author {
         s.author = a;

@@ -1,6 +1,6 @@
 # Pyrite parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (tabs landed) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (recent vaults) · **Target:** Obsidian 1.8.10
 
 The authoritative assessment of how close Pyrite is to Obsidian 1.8.10. [`ROADMAP.md`](../ROADMAP.md)
 summarizes it; [`gaps.md`](gaps.md) itemizes every shortfall; the generated catalog coverage is
@@ -28,7 +28,7 @@ a typical user's time in the area (the column sums to 100).
 |---|---|---|---|---|
 | Editing basics (typing, caret, selection, undo) | 25 | 45% | ~25 | rendered editor: caret and selection from the layout, mouse select/drag, visual Up/Down/Page, clipboard, IME commit, undo per note, autosave (`tests_behavior.rs`, `crates/ui` tests) · missing: word moves (`Mod+Left`), double-click selects a word, multiple cursors, drag-and-drop of text, spell check |
 | Markdown formatting (headings, lists, code) | 20 | 40% | ~35 | lossless source, Live Preview / Source / Reading, inline syntax, lists and to-dos, quotes, code fences, GFM tables, folding · missing: images and embeds, callouts, code syntax highlighting, math and Mermaid rendering, footnote definitions, list indentation commands |
-| Vault & File operations (notes, folders, atomic save) | 20 | 50% | ~25 | open (picker, `--vault`), create (`Untitled.md`), rename, delete to `.trash/`, move by command, atomic byte-exact save, autosave, appearance in `.pyrite/` · missing: drag and drop in the explorer, renaming updates links, attachments, file recovery, vault switcher |
+| Vault & File operations (notes, folders, atomic save) | 20 | 50% | ~25 | open (picker with recent vaults, last vault reopened at launch, `--vault`), create (`Untitled.md`), rename, delete to `.trash/`, move by command, atomic byte-exact save, autosave, appearance in `.pyrite/` · missing: drag and drop in the explorer, renaming updates links, attachments, file recovery |
 | Wikilinks & Link graph (resolution, backlinks) | 15 | 40% | ~20 | vault index kept current, Obsidian resolution (path, then shortest name match), follow by click or `Mod+Enter`, backlinks panel · missing: `[[` suggestions while typing, unlinked mentions, outgoing-links panel, heading/block links resolved to a place |
 | Navigation & Search (Quick Switcher, search, palette) | 10 | 30% | ~20 | command palette, Quick Switcher, find/replace in the note, `search.global` and `search.tags` commands · missing: fuzzy ranking, a search pane, bookmarks, recent files, outline pane |
 | Visualizations & Properties (Graph, Canvas, YAML) | 10 | 10% | ~50 | properties and tags commands, frontmatter kept verbatim · missing: properties view, tags pane, graph view, canvas |
@@ -52,6 +52,7 @@ safe for Markdown (byte-exact saves) but the `.obsidian/` settings are not read.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Recent vaults: vault switcher no longer missing |
 | 2026-10-20 | minor | Tabs landed: mainstream gap now names split panes |
 | 2026-10-20 | minor | Re-estimated after G4.1–G5.2 (rendered editor, vault shell, note management): ≈ 39% weighted depth |
 | 2026-10-17 | major | First version |

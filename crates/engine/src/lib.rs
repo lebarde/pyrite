@@ -19,6 +19,7 @@ pub mod catalog;
 pub mod cmd;
 pub mod graph;
 pub mod io;
+pub mod recent;
 pub mod sample;
 mod session;
 pub mod tabs;

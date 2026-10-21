@@ -27,23 +27,51 @@ impl eframe::App for Desktop {
     }
 }
 
+const USAGE: &str = "\
+usage: pyrite [options] [NOTE]...
+
+  --vault DIR      open DIR as the vault
+  --vault-here     open the current folder as the vault
+  --no-vault       open no vault (by default: the last vault opened)
+  --sample         the sample document
+  --control PORT   control channel on 127.0.0.1:PORT
+  --version
+";
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut session = Session::new(Document::new());
+    session.remember_vaults();
     let mut control = None;
+    // Without a vault, a note or the sample named: the last vault opened.
+    let mut default_vault = true;
     let mut i = 0;
     while let Some(a) = args.get(i) {
         match a.as_str() {
-            "--sample" => session = Session::new(pyrite_engine::sample::sample_document()),
-            "--vault" => {
-                i += 1;
-                let Some(dir) = args.get(i) else {
-                    eprintln!("error: --vault needs a folder");
-                    return ExitCode::from(2);
+            "--sample" => {
+                session.doc = pyrite_engine::sample::sample_document();
+                default_vault = false;
+            }
+            "--vault" | "--vault-here" => {
+                let dir = if a == "--vault" {
+                    i += 1;
+                    let Some(dir) = args.get(i) else {
+                        eprintln!("error: --vault needs a folder\n\n{USAGE}");
+                        return ExitCode::from(2);
+                    };
+                    dir.clone()
+                } else {
+                    ".".to_string()
                 };
                 if let Err(e) = session.run("vault.open", &json!({"path": dir})) {
                     eprintln!("error: {e}");
                 }
+                default_vault = false;
+            }
+            "--no-vault" => default_vault = false,
+            "-h" | "--help" => {
+                print!("{USAGE}");
+                return ExitCode::SUCCESS;
             }
             "--control" => {
                 i += 1;
@@ -59,13 +87,24 @@ fn main() -> ExitCode {
                 println!("pyrite {}", env!("CARGO_PKG_VERSION"));
                 return ExitCode::SUCCESS;
             }
+            flag if flag.starts_with("--") => {
+                eprintln!("error: unknown option `{flag}`\n\n{USAGE}");
+                return ExitCode::from(2);
+            }
             path => {
                 if let Err(e) = session.run("file.open", &json!({"path": path})) {
                     eprintln!("error: {e}");
                 }
+                default_vault = false;
             }
         }
         i += 1;
+    }
+    if default_vault {
+        match session.run("vault.openLast", &json!({})) {
+            Ok(_) | Err(pyrite_engine::CmdError::Disabled(_)) => {}
+            Err(e) => eprintln!("error: the last vault: {e}"),
+        }
     }
     let options = eframe::NativeOptions::default();
     let result = eframe::run_native(

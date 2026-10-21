@@ -1,9 +1,21 @@
 //! End-to-end: the real binary, as an agent or a script would use it.
 
 use std::process::Command;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
+/// The binary with an empty list of recent vaults of its own: it never opens the user's.
 fn cli() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_pyrite-cli"))
+    static NEXT: AtomicUsize = AtomicUsize::new(0);
+    let n = NEXT.fetch_add(1, Ordering::Relaxed);
+    let cache = std::env::temp_dir().join(format!("pyrite-cli-cache-{}-{n}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&cache);
+    with_cache(&cache)
+}
+
+fn with_cache(cache: &std::path::Path) -> Command {
+    let mut c = Command::new(env!("CARGO_BIN_EXE_pyrite-cli"));
+    c.env("PYRITE_CACHE_DIR", cache);
+    c
 }
 
 #[test]
@@ -82,4 +94,44 @@ fn themes_apply_without_a_window() {
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
     let stdout = String::from_utf8_lossy(&out.stdout);
     assert!(stdout.contains("#123456") && stdout.contains("40"), "{stdout}");
+}
+
+/// BUGS.md « Vault par défaut »: `pyrite-cli` starts in the last vault opened; `--vault-here`
+/// opens the current folder; `--no-vault` and `--file` open none.
+#[test]
+fn the_last_vault_opened_is_the_default() {
+    let base = std::env::temp_dir().join(format!("pyrite-cli-last-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let (vault, cache) = (base.join("notes"), base.join("cache"));
+    std::fs::create_dir_all(&vault).unwrap();
+    std::fs::write(vault.join("hello.md"), "# Hello\n").unwrap();
+    let root = |out: std::process::Output| -> String {
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        String::from_utf8_lossy(&out.stdout).to_string()
+    };
+
+    // Nothing remembered yet: no vault.
+    let out = with_cache(&cache).args(["run", "--cmd", "vault.tree"]).output().unwrap();
+    assert_eq!(out.status.code(), Some(1));
+
+    // The current folder as the vault: remembered.
+    let out = root(
+        with_cache(&cache).current_dir(&vault).args(["run", "--vault-here", "--cmd", "vault.tree"]).output().unwrap(),
+    );
+    assert!(out.contains("hello.md"), "{out}");
+
+    // Next launch, anywhere: the same vault.
+    let out = root(with_cache(&cache).current_dir(&base).args(["run", "--cmd", "vault.tree"]).output().unwrap());
+    assert!(out.contains("hello.md"), "{out}");
+    let out = root(
+        with_cache(&cache).args(["run", "--cmd", "file.open={\"path\":\"hello.md\"}", "--print"]).output().unwrap(),
+    );
+    assert!(out.contains("# Hello"), "{out}");
+
+    // Opting out.
+    let out = with_cache(&cache).args(["run", "--no-vault", "--cmd", "vault.tree"]).output().unwrap();
+    assert_eq!(out.status.code(), Some(1));
+    let out = with_cache(&cache).args(["run", "--sample", "--cmd", "vault.tree"]).output().unwrap();
+    assert_eq!(out.status.code(), Some(1));
+    let _ = std::fs::remove_dir_all(&base);
 }

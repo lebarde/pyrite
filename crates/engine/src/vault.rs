@@ -27,12 +27,17 @@ pub fn reindex(s: &mut Session) -> Value {
     if let Ok(tree) = io::scan_vault(&s.access, &root) {
         crate::cmd::search::collect_notes(&tree, &mut notes);
     }
-    let mut graph = LinkGraph::new();
+    let notes: Vec<&VaultPath> = notes.iter().filter(|n| n.is_markdown()).take(MAX_NOTES).collect();
+    // Every note known first: indexing is then linear in the vault's links.
+    let mut graph = LinkGraph::with_notes(notes.iter().copied());
     let mut skipped = 0usize;
-    for note in notes.iter().filter(|n| n.is_markdown()).take(MAX_NOTES) {
+    for note in notes {
         match io::read_text(&s.access, &root.join(note.as_str()), pyrite_model::MAX_DOC_BYTES) {
             Ok(text) => graph.index_note(note, &text),
-            Err(_) => skipped = skipped.saturating_add(1),
+            Err(_) => {
+                skipped = skipped.saturating_add(1);
+                graph.remove_note(note);
+            }
         }
     }
     let indexed = graph.notes().count();

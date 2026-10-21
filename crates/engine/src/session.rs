@@ -306,7 +306,10 @@ impl Session {
                     self.doc.ensure_nonempty();
                     // Kinds follow the text: a command that typed `# ` made a heading.
                     self.doc.reclassify();
-                    let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.doc));
+                    // A note with a file takes its title from the file's name: renaming it is
+                    // no edit of its text.
+                    let titled = self.path.is_none();
+                    let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.doc, titled));
                     if self.tabs.active_id() != tab {
                         self.loaded = false;
                     } else if std::mem::take(&mut self.loaded) {
@@ -416,9 +419,10 @@ impl Session {
     }
 }
 
-/// Same content without comparing text: every block is the same shared allocation.
-fn same_document(a: &Document, b: &Document) -> bool {
-    a.title == b.title
+/// Same content without comparing text: every block is the same shared allocation. The
+/// title counts only when `titled` (a document without a file).
+fn same_document(a: &Document, b: &Document, titled: bool) -> bool {
+    (!titled || a.title == b.title)
         && a.frontmatter == b.frontmatter
         && a.blocks.len() == b.blocks.len()
         && a.blocks.iter().zip(&b.blocks).all(|(x, y)| Arc::ptr_eq(x, y))

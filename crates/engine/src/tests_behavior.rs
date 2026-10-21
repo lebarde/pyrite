@@ -1046,6 +1046,29 @@ fn renaming_a_note_updates_the_links_to_it() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// BUGS.md « Renommer la note ouverte la marque modifiée » : renaming is no edit of the text
+/// (no modified mark, no undo step), and undoing an earlier edit keeps the new name.
+#[test]
+fn renaming_the_open_note_is_not_an_edit() {
+    let (dir, mut s) = temp_vault("rename-clean");
+    std::fs::write(dir.join("A.md"), "# A\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.rename", &json!({"to": "B.md"})).unwrap();
+    assert_eq!(s.doc.title, "B");
+    assert!(!s.dirty);
+    assert!(!s.can_undo(), "{:?}", s.undo_labels());
+    s.run("text.insert", &json!({"text": "x"})).unwrap();
+    s.run("file.rename", &json!({"to": "C.md"})).unwrap();
+    assert_eq!(s.undo_labels().len(), 1, "{:?}", s.undo_labels());
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.doc.title, "C");
+    assert_eq!(s.doc.plain_text(), "# A");
+    s.run("edit.redo", &json!({})).unwrap();
+    assert_eq!(s.doc.title, "C");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Moving a folder moves its notes: path links follow, name links stay while the name is
 /// unique, and become paths when it no longer is; the index follows the folder.
 #[test]

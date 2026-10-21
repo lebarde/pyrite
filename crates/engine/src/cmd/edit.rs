@@ -34,17 +34,26 @@ pub fn specs() -> Vec<CommandSpec> {
 fn undo(s: &mut Session, _: &Value) -> CmdResult {
     let snap = s.history.pop().ok_or_else(|| CmdError::Disabled("nothing to undo".into()))?;
     s.redo.push(Arc::new(Snapshot { label: snap.label, doc: s.doc.clone(), sel: s.sel }));
-    s.doc = snap.doc.clone();
-    s.sel = snap.sel;
+    restore(s, &snap);
     Ok(json!({"undone": snap.label}))
 }
 
 fn redo(s: &mut Session, _: &Value) -> CmdResult {
     let snap = s.redo.pop().ok_or_else(|| CmdError::Disabled("nothing to redo".into()))?;
     s.history.push(Arc::new(Snapshot { label: snap.label, doc: s.doc.clone(), sel: s.sel }));
-    s.doc = snap.doc.clone();
-    s.sel = snap.sel;
+    restore(s, &snap);
     Ok(json!({"redone": snap.label}))
+}
+
+/// Put a snapshot's text and selection back. A note with a file keeps its title: it is the
+/// file's name (renamed since, maybe), not part of the text.
+fn restore(s: &mut Session, snap: &Snapshot) {
+    let title = std::mem::take(&mut s.doc.title);
+    s.doc = snap.doc.clone();
+    if s.path.is_some() {
+        s.doc.title = title;
+    }
+    s.sel = snap.sel;
 }
 
 fn repeat(s: &mut Session, _: &Value) -> CmdResult {

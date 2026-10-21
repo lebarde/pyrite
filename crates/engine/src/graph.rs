@@ -17,8 +17,9 @@ use pyrite_model::{VaultPath, WikiLink};
 /// The vault's notes and how wikilinks resolve to them, plus the links and tags of each note.
 ///
 /// Resolution follows Obsidian: an exact path (without `.md`), else the shortest path among
-/// notes with that name. Both are hash lookups. `incoming` is recomputed whenever the set of
-/// notes changes (a new note can make a dangling link resolve), and per note on re-index.
+/// notes with that name. Both are hash lookups. Every change is local: indexing a note touches
+/// its own links and tags, and a note that appears or goes away re-resolves only the links that
+/// name it (`by_key`). Indexing a vault of N notes is linear in its links.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct LinkGraph {
     /// Outgoing wikilinks from each note.
@@ -33,13 +34,41 @@ pub struct LinkGraph {
     by_path: HashMap<String, VaultPath>,
     /// Note name -> its notes, shortest path first.
     by_name: HashMap<String, Vec<VaultPath>>,
+    /// Link key (a target as written, trimmed, without `.md`) -> the notes that link to it.
+    by_key: HashMap<String, BTreeSet<VaultPath>>,
+    /// Each note's resolved targets (what it adds to `incoming`).
+    targets: HashMap<VaultPath, BTreeSet<VaultPath>>,
+    /// Each note's tags (what it adds to `tags`).
+    note_tags: HashMap<VaultPath, BTreeSet<String>>,
     /// Bumped by every change (a view drawn from the graph knows when to rebuild).
     version: u64,
+}
+
+/// The key a link target is resolved by.
+fn link_key(target: &str) -> &str {
+    let t = target.trim();
+    t.strip_suffix(".md").unwrap_or(t)
+}
+
+/// The keys under which links can name `path`: its path without `.md`, and its name.
+fn keys_of(path: &VaultPath) -> [String; 2] {
+    let key = path.as_str().strip_suffix(".md").unwrap_or(path.as_str()).to_string();
+    [key, path.note_name().to_string()]
 }
 
 impl LinkGraph {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// A graph that knows these notes, none indexed yet. Indexing a whole vault this way never
+    /// re-resolves links: every note a link can name is known before the first is indexed.
+    pub fn with_notes<'a>(notes: impl IntoIterator<Item = &'a VaultPath>) -> Self {
+        let mut g = Self::new();
+        for path in notes {
+            g.add_note(path);
+        }
+        g
     }
 
     /// Changes with every note indexed or removed.
@@ -59,8 +88,7 @@ impl LinkGraph {
 
     /// The note a link target names, if any.
     pub fn resolve(&self, target: &str) -> Option<&VaultPath> {
-        let t = target.trim();
-        let t = t.strip_suffix(".md").unwrap_or(t);
+        let t = link_key(target);
         self.by_path.get(t).or_else(|| self.by_name.get(t).and_then(|v| v.first()))
     }
 
@@ -68,56 +96,103 @@ impl LinkGraph {
         if !self.notes.insert(path.clone()) {
             return false;
         }
-        let key = path.as_str().strip_suffix(".md").unwrap_or(path.as_str()).to_string();
+        let [key, name] = keys_of(path);
         self.by_path.insert(key, path.clone());
-        let list = self.by_name.entry(path.note_name().to_string()).or_default();
+        let list = self.by_name.entry(name).or_default();
         list.push(path.clone());
         list.sort_by(|a, b| a.as_str().len().cmp(&b.as_str().len()).then_with(|| a.cmp(b)));
         true
     }
 
-    /// Recompute every backlink from the outgoing links.
-    fn rebuild_incoming(&mut self) {
-        let mut incoming: BTreeMap<VaultPath, BTreeSet<VaultPath>> = BTreeMap::new();
-        for (source, links) in &self.outgoing {
-            for link in links {
-                if let Some(target) = self.resolve(&link.target) {
-                    incoming.entry(target.clone()).or_default().insert(source.clone());
+    /// Withdraw what `path`'s links and tags added to the indexes.
+    fn clear_links(&mut self, path: &VaultPath) {
+        for link in self.outgoing.remove(path).unwrap_or_default() {
+            let key = link_key(&link.target);
+            if let Some(sources) = self.by_key.get_mut(key) {
+                sources.remove(path);
+                if sources.is_empty() {
+                    self.by_key.remove(key);
                 }
             }
         }
-        self.incoming = incoming;
+        for target in self.targets.remove(path).unwrap_or_default() {
+            if let Some(sources) = self.incoming.get_mut(&target) {
+                sources.remove(path);
+                if sources.is_empty() {
+                    self.incoming.remove(&target);
+                }
+            }
+        }
+        for tag in self.note_tags.remove(path).unwrap_or_default() {
+            if let Some(notes) = self.tags.get_mut(&tag) {
+                notes.remove(path);
+                if notes.is_empty() {
+                    self.tags.remove(&tag);
+                }
+            }
+        }
+    }
+
+    /// Resolve `source`'s links again and put its backlinks in `incoming`.
+    fn resolve_links(&mut self, source: &VaultPath) {
+        let new: BTreeSet<VaultPath> =
+            self.outgoing.get(source).into_iter().flatten().filter_map(|l| self.resolve(&l.target).cloned()).collect();
+        let old = self.targets.remove(source).unwrap_or_default();
+        for gone in old.difference(&new) {
+            if let Some(sources) = self.incoming.get_mut(gone) {
+                sources.remove(source);
+                if sources.is_empty() {
+                    self.incoming.remove(gone);
+                }
+            }
+        }
+        for target in &new {
+            self.incoming.entry(target.clone()).or_default().insert(source.clone());
+        }
+        if !new.is_empty() {
+            self.targets.insert(source.clone(), new);
+        }
+    }
+
+    /// Replace a known note's links and tags with those of `text`.
+    fn set_text(&mut self, path: &VaultPath, text: &str) {
+        self.clear_links(path);
+        let links = extract_wikilinks(text);
+        for link in &links {
+            self.by_key.entry(link_key(&link.target).to_string()).or_default().insert(path.clone());
+        }
+        let tags: BTreeSet<String> = extract_tags(text).into_iter().collect();
+        for tag in &tags {
+            self.tags.entry(tag.clone()).or_default().insert(path.clone());
+        }
+        if !tags.is_empty() {
+            self.note_tags.insert(path.clone(), tags);
+        }
+        self.outgoing.insert(path.clone(), links);
+        self.resolve_links(path);
+    }
+
+    /// The set of notes changed by `path`: resolve again the links that could name it.
+    fn notes_changed(&mut self, path: &VaultPath) {
+        let mut sources = BTreeSet::new();
+        for key in keys_of(path) {
+            if let Some(s) = self.by_key.get(&key) {
+                sources.extend(s.iter().cloned());
+            }
+        }
+        for source in sources {
+            self.resolve_links(&source);
+        }
     }
 
     /// Index or re-index a note's text (it becomes a note of the vault if it wasn't).
     pub fn index_note(&mut self, path: &VaultPath, text: &str) {
         self.version = self.version.wrapping_add(1);
         let is_new = self.add_note(path);
-        for sources in self.incoming.values_mut() {
-            sources.remove(path);
-        }
-        for notes in self.tags.values_mut() {
-            notes.remove(path);
-        }
-        let links = extract_wikilinks(text);
-        for tag in extract_tags(text) {
-            self.tags.entry(tag).or_default().insert(path.clone());
-        }
-        self.outgoing.insert(path.clone(), links);
+        self.set_text(path, text);
         if is_new {
-            // Links elsewhere that named this note now resolve.
-            self.rebuild_incoming();
-        } else {
-            let resolved: Vec<VaultPath> = self
-                .outgoing
-                .get(path)
-                .into_iter()
-                .flatten()
-                .filter_map(|l| self.resolve(&l.target).cloned())
-                .collect();
-            for target in resolved {
-                self.incoming.entry(target).or_default().insert(path.clone());
-            }
+            // Links elsewhere that named this note may now resolve to it.
+            self.notes_changed(path);
         }
     }
 
@@ -127,17 +202,17 @@ impl LinkGraph {
             return;
         }
         self.version = self.version.wrapping_add(1);
-        self.outgoing.remove(path);
-        let key = path.as_str().strip_suffix(".md").unwrap_or(path.as_str());
-        self.by_path.remove(key);
-        if let Some(list) = self.by_name.get_mut(path.note_name()) {
+        self.clear_links(path);
+        let [key, name] = keys_of(path);
+        self.by_path.remove(&key);
+        if let Some(list) = self.by_name.get_mut(&name) {
             list.retain(|p| p != path);
+            if list.is_empty() {
+                self.by_name.remove(&name);
+            }
         }
-        for notes in self.tags.values_mut() {
-            notes.remove(path);
-        }
-        self.tags.retain(|_, n| !n.is_empty());
-        self.rebuild_incoming();
+        // Links to it now resolve elsewhere, or nowhere.
+        self.notes_changed(path);
     }
 
     /// Get incoming backlinks for a note.
@@ -196,5 +271,71 @@ mod tests {
         // Re-indexing a note replaces its links.
         g.index_note(&note_b, "no links now");
         assert!(g.backlinks(&note_c).is_empty());
+    }
+
+    /// Backlinks recomputed from scratch, to check the incremental ones against.
+    fn naive_incoming(g: &LinkGraph) -> BTreeMap<VaultPath, BTreeSet<VaultPath>> {
+        let mut incoming: BTreeMap<VaultPath, BTreeSet<VaultPath>> = BTreeMap::new();
+        for (source, links) in &g.outgoing {
+            for link in links {
+                if let Some(target) = g.resolve(&link.target) {
+                    incoming.entry(target.clone()).or_default().insert(source.clone());
+                }
+            }
+        }
+        incoming
+    }
+
+    #[test]
+    fn incremental_backlinks_match_a_full_rebuild() {
+        let p = |s: &str| VaultPath::new(s).unwrap();
+        let mut g = LinkGraph::new();
+        // Shadowing by name: `b` first resolves to `deep/x/b.md`, then to the shorter `x/b.md`.
+        g.index_note(&p("a.md"), "[[b]] [[c]] [[x/b]] #t");
+        g.index_note(&p("deep/x/b.md"), "[[a]]");
+        assert_eq!(naive_incoming(&g), g.incoming);
+        assert_eq!(g.backlinks(&p("deep/x/b.md")), vec![p("a.md")]);
+        g.index_note(&p("x/b.md"), "[[c]] #t #u");
+        assert_eq!(naive_incoming(&g), g.incoming);
+        assert_eq!(g.backlinks(&p("x/b.md")), vec![p("a.md")]);
+        assert!(g.backlinks(&p("deep/x/b.md")).is_empty());
+        g.index_note(&p("c.md"), "");
+        assert_eq!(naive_incoming(&g), g.incoming);
+        g.remove_note(&p("x/b.md"));
+        assert_eq!(naive_incoming(&g), g.incoming);
+        assert_eq!(g.backlinks(&p("deep/x/b.md")), vec![p("a.md")]);
+        assert_eq!(g.notes_with_tag("u"), Vec::<VaultPath>::new());
+        assert!(!g.tags.contains_key("u"));
+        g.index_note(&p("a.md"), "nothing");
+        assert_eq!(naive_incoming(&g), g.incoming);
+        assert_eq!(g.incoming.keys().collect::<Vec<_>>(), vec![&p("a.md")]);
+        assert_eq!(g.notes_with_tag("t"), Vec::<VaultPath>::new());
+    }
+
+    /// BUGS.md « Ouvrir un gros coffre » : indexing was quadratic (5,000 notes took minutes).
+    #[test]
+    fn indexing_thousands_of_notes_is_fast() {
+        let n = 5_000;
+        let started = std::time::Instant::now();
+        let paths: Vec<VaultPath> =
+            (0..n).map(|i| VaultPath::new(&format!("dir{}/Note {i}.md", i % 10)).unwrap()).collect();
+        // One by one, each new note re-resolving the links that name it.
+        let mut g = LinkGraph::new();
+        // Then as `vault.open` does it: every note known first.
+        let mut bulk = LinkGraph::with_notes(&paths);
+        for (i, path) in paths.iter().enumerate() {
+            let mut text = String::new();
+            for j in 1..=40 {
+                text.push_str(&format!("Line {j} links [[Note {}]] and tag #t{}\n", (i + j * 7) % n, j % 9));
+            }
+            g.index_note(path, &text);
+            bulk.index_note(path, &text);
+        }
+        let elapsed = started.elapsed();
+        assert_eq!(g.notes().count(), n);
+        assert_eq!(g.incoming.len(), n);
+        assert_eq!(g.incoming, bulk.incoming);
+        // Both, release: ~3 s; debug builds are ~10× slower. Quadratic took minutes.
+        assert!(elapsed.as_secs() < 30, "indexing {n} notes took {elapsed:?}");
     }
 }

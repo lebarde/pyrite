@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (panes as a tree, a tab bar each) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (callouts) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -33,7 +33,8 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Graph view | global and local graph, filters, groups, forces, animation | global and local graph in the note's place (`Mod+G`, toolbar button), animated force layout (Barnes–Hut), drag dots, pan, zoom around the pointer, hover lights the neighbourhood, click opens (Mod+click: new tab; a missing note is created), filters (path, tags, missing notes, orphans, depth), colour per top-level folder, Replay, zoom buttons and commands, a note's context menu, a graph in its own tab, a time-lapse of the vault's growth with a scrubbable bar (`graph.timelapse`; animated SVG export); `graph.data` and `graph.exportSvg` for agents; no force sliders, query groups or local graph in the sidebar yet | 🟡 |
 | Bookmarks, page preview, outgoing links, random note | bookmarks pane; a note shown on hovering its link; outgoing links pane; open a random note | none ([gaps.md](gaps.md) #19) | ❌ |
 | Slash commands, multiple cursors, moving lines | `/` lists commands in the note; Alt+click adds a cursor; Alt+Up/Down moves a line | none ([gaps.md](gaps.md) #20) | ❌ |
-| Callouts, math, Mermaid, code highlighting | rendered in Live Preview and Reading | callouts shown as quotes, math as code, Mermaid as a code block, code without colours ([gaps.md](gaps.md) #18) | ❌ |
+| Callouts | rendered in Live Preview and Reading: a tinted box per type, an icon and a title, foldable | a tinted box per type (Obsidian's types and aliases, `--callout-color`), the title written or the type's name, folded (`-`) ones show their title until the caret enters; no icon, no click to unfold | 🟡 |
+| Math, Mermaid, code highlighting | rendered in Live Preview and Reading | math as code, Mermaid as a code block, code without colours ([gaps.md](gaps.md) #18) | ❌ |
 
 None of these rows has been compared side by side with the reference application yet; the
 evidence is Pyrite's own tests and headless screenshots.
@@ -42,6 +43,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Callouts rendered |
 | 2026-10-21 | minor | Panes: any number, a tab bar each |
 | 2026-10-21 | minor | Review: `[[` suggestions, settings and theming rows brought up to date; bookmarks, page preview, slash commands, callouts and math listed as missing |
 | 2026-10-21 | minor | Split panes, canvas, Agent control window, PDF export |

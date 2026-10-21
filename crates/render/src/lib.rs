@@ -17,6 +17,7 @@
     clippy::indexing_slicing
 )]
 
+pub mod callout;
 pub mod inline;
 pub mod table;
 
@@ -209,6 +210,118 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
     RenderLine { elem, runs, links: parsed.links }
 }
 
+/// Each callout class: its title line's element and its body lines'.
+const CALLOUT_ELEMS: &[(&str, Elem, Elem)] = &[
+    (
+        "callout-note",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-note"]),
+        Elem::new("blockquote", &["callout", "callout-note"]),
+    ),
+    (
+        "callout-abstract",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-abstract"]),
+        Elem::new("blockquote", &["callout", "callout-abstract"]),
+    ),
+    (
+        "callout-info",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-info"]),
+        Elem::new("blockquote", &["callout", "callout-info"]),
+    ),
+    (
+        "callout-todo",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-todo"]),
+        Elem::new("blockquote", &["callout", "callout-todo"]),
+    ),
+    (
+        "callout-tip",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-tip"]),
+        Elem::new("blockquote", &["callout", "callout-tip"]),
+    ),
+    (
+        "callout-success",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-success"]),
+        Elem::new("blockquote", &["callout", "callout-success"]),
+    ),
+    (
+        "callout-question",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-question"]),
+        Elem::new("blockquote", &["callout", "callout-question"]),
+    ),
+    (
+        "callout-warning",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-warning"]),
+        Elem::new("blockquote", &["callout", "callout-warning"]),
+    ),
+    (
+        "callout-failure",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-failure"]),
+        Elem::new("blockquote", &["callout", "callout-failure"]),
+    ),
+    (
+        "callout-danger",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-danger"]),
+        Elem::new("blockquote", &["callout", "callout-danger"]),
+    ),
+    (
+        "callout-bug",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-bug"]),
+        Elem::new("blockquote", &["callout", "callout-bug"]),
+    ),
+    (
+        "callout-example",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-example"]),
+        Elem::new("blockquote", &["callout", "callout-example"]),
+    ),
+    (
+        "callout-quote",
+        Elem::new("blockquote", &["callout", "callout-title", "callout-quote"]),
+        Elem::new("blockquote", &["callout", "callout-quote"]),
+    ),
+];
+
+/// A line of a callout (see [`callout::callouts`]). The first line (`title`) shows the title
+/// written, else the type's name; its `> [!type]±` is syntax. The other lines render as quote
+/// lines. Every line is a `blockquote.callout` with the type's class.
+pub fn render_callout_line(
+    block: &Block,
+    kind: callout::CalloutType,
+    title: bool,
+    mode: Mode,
+    active: bool,
+) -> RenderLine {
+    let found = CALLOUT_ELEMS.iter().find(|(c, _, _)| *c == kind.class).or(CALLOUT_ELEMS.first());
+    let elem = found.map_or(QUOTE, |(_, t, b)| if title { *t } else { *b });
+    let header = if title { callout::header(&block.text) } else { None };
+    let Some(h) = header else {
+        let mut rl = render_line(block, mode, active);
+        rl.elem = elem;
+        return rl;
+    };
+    let text = block.text.as_str();
+    let hide = mode == Mode::Reading || (mode == Mode::LivePreview && !active);
+    let syntax = if hide { Display::Hidden } else { Display::Text };
+    let mut runs = Vec::new();
+    let mut push = |range: Range<usize>, nodes: Vec<Elem>, display: Display| {
+        if range.end > range.start {
+            runs.push(Run { range, nodes, display, cell: None });
+        }
+    };
+    push(0..h.marker.start, vec![MARKER], syntax);
+    if h.title.is_empty() && hide {
+        // No title written: the type's name stands for it (as written when Pyrite doesn't
+        // know the type).
+        push(h.marker.start..h.name.start, vec![MARKER], Display::Hidden);
+        let name = if kind.title.is_empty() { Display::Text } else { Display::Replace(kind.title) };
+        push(h.name.clone(), Vec::new(), name);
+        push(h.name.end..text.len(), vec![MARKER], Display::Hidden);
+        return RenderLine { elem, runs, links: Vec::new() };
+    }
+    push(h.marker.start..h.title.start, vec![MARKER], syntax);
+    let parsed = inline::parse(text, h.title.clone());
+    inline_runs(text, h.title.clone(), &parsed.marks, mode, hide, &mut push);
+    RenderLine { elem, runs, links: parsed.links }
+}
+
 /// A row of a GFM table (see [`table::tables`]): the pipes and the spaces around cells are
 /// syntax (hidden when the table is rendered: the painter aligns the cells), each cell's
 /// content is parsed like a line's and sits in a `th` (header) or `td` node. A delimiter row
@@ -317,6 +430,31 @@ mod tests {
 
     fn shown(text: &str, mode: Mode, active: bool) -> String {
         line(text, mode, active).shown(text).0
+    }
+
+    /// Callouts (#18): the first line shows its title (or the type's name), the body renders
+    /// as quote lines; every line is a `blockquote.callout` of its type; the caret's line in
+    /// Live Preview and Source mode show the syntax.
+    #[test]
+    fn callout_lines_show_their_title() {
+        let doc =
+            Document::from_text("> [!warning]- Mind **the** gap\n> body [[Link]]\n> [!faq]\n> [!custom]").unwrap();
+        let cs = callout::callouts(&doc);
+        let render = |i: usize, mode: Mode, active: bool| {
+            let c = cs.iter().find(|c| c.blocks.contains(&i)).unwrap();
+            let b = doc.block(i).unwrap();
+            let rl = render_callout_line(b, c.kind, i == c.blocks.start, mode, active);
+            (rl.shown(&b.text).0, rl.elem)
+        };
+        let (text, elem) = render(0, Mode::LivePreview, false);
+        assert_eq!(text, "Mind the gap");
+        assert_eq!(elem.classes, &["callout", "callout-title", "callout-warning"]);
+        assert_eq!(render(0, Mode::LivePreview, true).0, "> [!warning]- Mind **the** gap");
+        let (text, elem) = render(1, Mode::Reading, false);
+        assert_eq!((text.as_str(), elem.classes), ("body Link", &["callout", "callout-warning"][..]));
+        assert_eq!(render(2, Mode::Reading, false).0, "Faq");
+        assert_eq!(render(3, Mode::Reading, false).0, "custom", "an unknown type shows as written");
+        assert_eq!(render(3, Mode::Source, false).0, "> [!custom]");
     }
 
     #[test]

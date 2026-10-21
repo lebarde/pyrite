@@ -1,6 +1,6 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (R1 done) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (R1 done; callouts) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
@@ -46,7 +46,7 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 |---|---|---|---|
 | M0 | Skeleton, CI, catalog, and baseline tests | complete | 0 h |
 | M1 | Vault model, local note store, wikilinks, atomic I/O | complete (M1.1–M1.6, lossless Markdown G4.1, vault index G5.1) | 0 h |
-| M2 | Markdown editing, formatting and preview | in progress: formatting commands (M2.1–M2.5), rendered editor with Live Preview / Source / Reading (G4.2–G4.5), images and embeds (G6) done; left: callouts, code highlighting, math, footnotes, Mermaid (gap #18), editor depth (#20) | ~50 h |
+| M2 | Markdown editing, formatting and preview | in progress: formatting commands (M2.1–M2.5), rendered editor with Live Preview / Source / Reading (G4.2–G4.5), images and embeds (G6) done; callouts (2026-10-22); left: code highlighting, math, footnotes, Mermaid (gap #18), editor depth (#20) | ~50 h |
 | M3 | UI shell, file explorer, command palette and quick switcher | nearly complete (M3.1–M3.2, G5.1–G5.2, fuzzy ranking G6); left: drag and drop in the explorer, bookmarks, hover preview (#19) | ~15 h |
 | M4 | Frontmatter properties and tag management | in progress: commands (M4.1), frontmatter kept verbatim (G4.1), properties panel and tags pane (G6); left: typed properties, properties in the note (#8) | ~6 h |
 | M5 | Multi-pane workspace (splits, tabs) and backlinks view | in progress: backlinks panel, sidebar toggles, tabs, tabs restored with the vault, panes as a tree with a tab bar each (G9, R1); left: pinned tabs, dragging tabs, resizing panes, panes reopened (#9) | ~6 h |

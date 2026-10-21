@@ -31,7 +31,7 @@
 .theme-dark h1 { border-bottom: 1px solid var(--border); padding-bottom: 0.1em; margin-bottom: 0.3em; }
 .theme-dark h2 { color: #e9d3a5; }
 .theme-dark h6 { color: var(--text-muted); }
-.theme-dark blockquote { color: #b3bcd8; border-left: 3px solid var(--link); }
+.theme-dark blockquote:not(.callout) { color: #b3bcd8; border-left: 3px solid var(--link); }
 .theme-dark code, .theme-dark pre { color: #c4d4ff; }
 .theme-dark pre.fence { color: var(--text-faint); }
 .theme-dark span.tag {

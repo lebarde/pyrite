@@ -351,6 +351,14 @@ fn view_modes_and_rendered_lines() {
     assert_eq!(r["tables"][0]["aligns"], json!(["left", "right"]));
     assert_eq!(r["lines"][0]["elem"]["tag"], json!("tr"));
     assert_eq!(r["lines"][2]["shown"], json!("12"));
+
+    // Callouts: listed with their type, their title line rendered (#18).
+    let mut s = Session::new(pyrite_model::Document::from_text("> [!warning]- Careful\n> body").unwrap());
+    let r = s.run("document.render", &json!({"mode": "reading"})).unwrap();
+    assert_eq!(r["callouts"][0], json!({"blocks": [0, 2], "class": "callout-warning", "folded": true}));
+    assert_eq!(r["lines"][0]["shown"], json!("Careful"));
+    assert_eq!(r["lines"][0]["elem"]["classes"], json!(["callout", "callout-title", "callout-warning"]));
+    assert_eq!(r["lines"][1]["shown"], json!("body"));
 }
 
 /// BUGS.md « Vault par défaut »: `vault.open` records the vault; `vault.openLast` reopens the

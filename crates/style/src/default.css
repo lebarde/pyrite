@@ -225,6 +225,24 @@ h5 { font-size: var(--h5-size); }
 h6 { font-size: var(--h6-size); color: var(--text-muted); }
 
 blockquote { color: var(--text-muted); border-left: 3px solid var(--accent); padding-left: 12px; }
+/* Callouts (`> [!type]`): one colour per type, a tinted box made of their lines. */
+.callout-note, .callout-todo { --callout-color: #3a7bd5; }
+.callout-abstract { --callout-color: #1f9e9e; }
+.callout-info { --callout-color: #3a7bd5; }
+.callout-tip { --callout-color: #1f9e8a; }
+.callout-success { --callout-color: #3f9c4a; }
+.callout-question { --callout-color: #d58a1c; }
+.callout-warning { --callout-color: #d97a1c; }
+.callout-failure, .callout-danger, .callout-bug { --callout-color: #d0453a; }
+.callout-example { --callout-color: #8a5cd0; }
+.callout-quote { --callout-color: #8a8a8a; }
+blockquote.callout {
+  color: var(--text);
+  border-left: 3px solid var(--callout-color);
+  background: color-mix(in srgb, var(--callout-color) 10%, transparent);
+  padding: 0 12px;
+}
+blockquote.callout-title { color: var(--callout-color); font-weight: bold; padding-top: 4px; }
 li.done { color: var(--text-muted); text-decoration: line-through; }
 pre { font-family: var(--font-monospace); font-size: 0.9em; background: var(--background-code); padding: 0 8px; }
 pre.fence { color: var(--text-faint); }

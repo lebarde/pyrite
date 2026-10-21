@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (context menus) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callouts) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -34,7 +34,7 @@ app (:root, .theme-light | .theme-dark)
   menu > item (.title .danger :hover :disabled)                   a context menu: icon and label
   editor > item (.action :hover), span.hint                       an empty tab: what to do
   editor
-    p, h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
+    p, h1…h6, blockquote (.callout .callout-title .callout-<type>), li (.ul .ol .task .done), pre (.fence),
     tr (.head .delimiter) > th | td                                 one per line
       strong, em, del, mark, code, a (.wikilink .external .embed)
       span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
@@ -42,6 +42,9 @@ app (:root, .theme-light | .theme-dark)
     figure (.image .note .missing)                                  an embed: picture, note, missing
 ```
 
+- A callout's lines (`> [!type]`) are `blockquote.callout` with their type's class
+  (`.callout-note`, `.callout-warning`…), the first also `.callout-title`; the built-in theme
+  sets `--callout-color` per type class and draws the box from it.
 - The graph view is drawn from `graph` (background; its colour, font and size are the labels'),
   `node` (a dot: `background` fills it, `border` rings it, `padding` is its radius, which
   grows with its links) and `link` (a line: its border's width and colour). Notes in a
@@ -224,6 +227,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Callout classes and `--callout-color` |
 | 2026-10-21 | minor | `canvas`, `card`, `arrow` |
 | 2026-10-21 | minor | `sidebar > button` (the panels' views), `editor > figure` (embeds) |
 | 2026-10-21 | minor | `--focus-dim` |

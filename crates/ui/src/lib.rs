@@ -2294,6 +2294,37 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+    /// Callouts (#18): the title line shows its title in the type's colour, the body its
+    /// text; a folded callout shows only its title until the caret enters it; the theme knows
+    /// every node.
+    #[test]
+    fn callouts_show_their_title_and_fold() {
+        let (dir, mut s) = vault("callouts");
+        std::fs::write(dir.join("C.md"), "intro\n> [!tip] Remember\n> the **body**\n\n> [!faq]-\n> hidden answer\nend")
+            .unwrap();
+        s.run("vault.refresh", &json!({})).unwrap();
+        s.run("file.open", &json!({"path": "C.md"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let shown = |h: &Harness<'static, App>| -> Vec<(usize, String)> {
+            h.state().editor.lines.iter().map(|l| (l.block, l.shown_text().to_string())).collect()
+        };
+        let lines = shown(&h);
+        assert!(lines.contains(&(1, "Remember".into())), "{lines:?}");
+        assert!(lines.contains(&(2, "the body".into())), "{lines:?}");
+        assert!(lines.contains(&(4, "Faq".into())), "{lines:?}");
+        assert!(!lines.iter().any(|(b, _)| *b == 5), "folded: {lines:?}");
+        let tip = h.state().editor.lines.iter().find(|l| l.block == 1).map(|l| l.style().color);
+        let body = h.state().editor.lines.iter().find(|l| l.block == 0).map(|l| l.style().color);
+        assert_ne!(tip, body, "the title takes the type's colour");
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        // The caret in the folded callout opens it.
+        h.state_mut().run("select.set", json!({"anchor": {"block": 4, "off": 0}, "focus": {"block": 4, "off": 0}}));
+        h.run();
+        assert!(shown(&h).iter().any(|(b, t)| *b == 5 && t.contains("hidden answer")));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     /// Panes: every pane is painted with its own tab bar; a click in a pane without the focus
     /// gives it the focus (three panes here: A | B over C).
     #[test]

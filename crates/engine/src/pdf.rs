@@ -194,7 +194,8 @@ fn stand_in(c: char) -> Option<&'static str> {
     }
 }
 
-fn para_of(block: &Block, base: f32) -> Option<Para> {
+/// A block as a paragraph; `callout`: the callout it is a line of (type, first line).
+fn para_of(block: &Block, base: f32, callout: Option<(pyrite_render::callout::CalloutType, bool)>) -> Option<Para> {
     let text = block.text.as_str();
     let trimmed = text.trim();
     let mut p = Para {
@@ -213,7 +214,10 @@ fn para_of(block: &Block, base: f32) -> Option<Para> {
         p.space_after = base * 0.8;
         return Some(p);
     }
-    let rl = render_line(block, Mode::Reading, false);
+    let rl = match callout {
+        Some((kind, title)) => pyrite_render::render_callout_line(block, kind, title, Mode::Reading, false),
+        None => render_line(block, Mode::Reading, false),
+    };
     let heading = block.kind.heading_level();
     let (mut bold_line, mut mono_line, mut color_line) = (false, false, TEXT);
     if let Some(level) = heading {
@@ -228,6 +232,8 @@ fn para_of(block: &Block, base: f32) -> Option<Para> {
             p.bar = true;
             p.indent = 14.0;
             color_line = MUTED;
+            // A callout's title line.
+            bold_line = rl.elem.classes.contains(&"callout-title");
         }
         "pre" => {
             if rl.elem.classes.contains(&"fence") {
@@ -397,7 +403,17 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
             });
         }
     }
-    paras.extend(doc.blocks.iter().filter_map(|b| para_of(b, base)));
+    let mut callout_of = vec![None; doc.blocks.len()];
+    for c in pyrite_render::callout::callouts(doc) {
+        for b in c.blocks.clone() {
+            if let Some(slot) = callout_of.get_mut(b) {
+                *slot = Some((c.kind, b == c.blocks.start));
+            }
+        }
+    }
+    paras.extend(
+        doc.blocks.iter().enumerate().filter_map(|(i, b)| para_of(b, base, callout_of.get(i).copied().flatten())),
+    );
 
     // Lay out on pages: each page's content stream.
     let mut pages: Vec<String> = Vec::new();

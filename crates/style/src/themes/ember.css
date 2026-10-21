@@ -34,7 +34,7 @@
 .theme-dark h1, .theme-dark h2 { letter-spacing: 0.01em; }
 .theme-dark h3, .theme-dark h4 { color: #f2c6a4; }
 .theme-dark h5, .theme-dark h6 { color: var(--text-muted); }
-.theme-dark blockquote {
+.theme-dark blockquote:not(.callout) {
   color: #d3bfb2;
   background: color-mix(in srgb, var(--accent) 6%, transparent);
   border-left: 4px solid var(--accent);

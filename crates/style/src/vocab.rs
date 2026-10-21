@@ -41,6 +41,26 @@ const LINE: &[&str] = LINE_CLASSES;
 const LI: &[&str] = &["ul", "ol", "task", "done", "is-active", "is-source", "is-folded"];
 const PRE: &[&str] = &["fence", "is-active", "is-source", "is-folded"];
 const TR: &[&str] = &["head", "delimiter", "is-active", "is-source", "is-folded"];
+const QUOTE: &[&str] = &[
+    "is-active",
+    "is-source",
+    "is-folded",
+    "callout",
+    "callout-title",
+    "callout-note",
+    "callout-abstract",
+    "callout-info",
+    "callout-todo",
+    "callout-tip",
+    "callout-success",
+    "callout-question",
+    "callout-warning",
+    "callout-failure",
+    "callout-danger",
+    "callout-bug",
+    "callout-example",
+    "callout-quote",
+];
 
 /// Every node of the style tree.
 pub const NODES: &[NodeDef] = &[
@@ -133,7 +153,13 @@ pub const NODES: &[NodeDef] = &[
     node("h4", LINE, &[], &["editor"], "a heading line, `####`"),
     node("h5", LINE, &[], &["editor"], "a heading line, `#####`"),
     node("h6", LINE, &[], &["editor"], "a heading line, `######`"),
-    node("blockquote", LINE, &[], &["editor"], "a quote line, `>`"),
+    node(
+        "blockquote",
+        QUOTE,
+        &[],
+        &["editor"],
+        "a quote line, `>`; a callout's line (`> [!type]`): `.callout` and its type, `.callout-note`, `.callout-warning`… (aliases share their type's class), the first line also `.callout-title`; `--callout-color` colours it",
+    ),
     node(
         "li",
         LI,

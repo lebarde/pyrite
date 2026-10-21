@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (R1 done; #9 narrowed) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (#18: callouts) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: alpha now, then beta). Each says what's missing, the
@@ -17,7 +17,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 |---|---|---|---|---|---|---|
 | 1 | **Hand check of the alpha gate** | B | every row passes in automated tests and headless screenshots only; the owner starts testing on 2026-10-21 | no person has used the desktop app on a real vault | ~2 | [roadmap.md](roadmap.md#alpha-gate-core-workflows) |
 | 17 | **Refactoring R3** | — | R1 (tabs as values, the pane tree) and R2 done; left: free-text parameters (R3) ([refactoring.md](refactoring.md)) | extensions (#14) cost more until it's done | ~10 | [refactoring.md](refactoring.md) |
-| 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds done; `$math$` and `[^footnotes]` recognised but not rendered; no callouts (`> [!note]`), Mermaid, code syntax highlighting, footnote definitions | notes written in Obsidian look wrong | ~30 | [target-app-parity.md](target-app-parity.md) |
+| 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (types, titles, folded) done; `$math$` and `[^footnotes]` recognised but not rendered; no Mermaid, code syntax highlighting, footnote definitions, callout icons or a click to unfold | notes written in Obsidian look wrong | ~26 | [target-app-parity.md](target-app-parity.md) |
 | 5 | **CSS theming and visual polish** | — | coherent CSS subset, vocabulary, variable tiers and accent/size/font settings done (T1–T4), fonts in the settings; two bundled font families, not yet compared side by side | first impression, comfort | ~8 | [theming.md](theming.md) |
 | 6 | **Search, the rest** | — | search pane with a query language (words, phrases, exclusions, path:, file:, tag:), fuzzy palette and switcher done; no regex, `line:`/`section:` operators, search-and-replace across files, saved searches | power search | ~6 | [ui-parity.md](ui-parity.md) |
 | 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts; saved in `.pyrite/`); missing: CSS snippets list, hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
@@ -62,6 +62,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | #18 narrowed: callouts |
 | 2026-10-21 | minor | #17: R1 done (pane tree); #9 narrowed (any number of panes, a tab bar each) |
 | 2026-10-21 | minor | #15, #16, #21 closed (milestone S); #17 narrowed (R2 done); #10: application icon |
 | 2026-10-21 | minor | Review after catalog 100%: large vaults (#15) and outside changes (#16) block beta; refactoring (#17), Markdown rendering (#18), navigation (#19), editor (#20), file recovery (#21), catalog breadth (#22) added; re-ranked; "By kind" fixed |

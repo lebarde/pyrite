@@ -4,7 +4,7 @@
 
 use std::path::Path;
 
-use pyrite_render::{Mode, render_line, render_table_row, table};
+use pyrite_render::{Mode, callout, render_callout_line, render_line, render_table_row, table};
 use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
@@ -403,6 +403,7 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
         None => 0..s.tab.doc.blocks.len().min(200),
     };
     let tables = table::tables(&s.tab.doc);
+    let callouts = callout::callouts(&s.tab.doc);
     let sel = s.tab.sel.ordered();
     let lines: Vec<Value> = range
         .filter_map(|i| s.tab.doc.block(i).map(|b| (i, b)))
@@ -414,7 +415,10 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
                     let active = mode != Mode::Reading && t.blocks.start <= sel.1.block && sel.0.block < t.blocks.end;
                     render_table_row(b, role, mode, active)
                 }
-                None => render_line(b, mode, i == caret),
+                None => match callouts.iter().find(|c| c.blocks.contains(&i)) {
+                    Some(c) => render_callout_line(b, c.kind, i == c.blocks.start, mode, i == caret),
+                    None => render_line(b, mode, i == caret),
+                },
             };
             let (shown, _) = r.shown(&b.text);
             json!({"block": i, "elem": r.elem, "shown": shown, "runs": r.runs})
@@ -422,5 +426,11 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
         .collect();
     let tables: Vec<Value> =
         tables.iter().map(|t| json!({"blocks": [t.blocks.start, t.blocks.end], "aligns": t.aligns})).collect();
-    Ok(json!({"mode": mode_name(mode), "lines": lines, "tables": tables}))
+    let callouts: Vec<Value> = callouts
+        .iter()
+        .map(
+            |c| json!({"blocks": [c.blocks.start, c.blocks.end], "class": c.kind.class, "folded": c.fold == Some('-')}),
+        )
+        .collect();
+    Ok(json!({"mode": mode_name(mode), "lines": lines, "tables": tables, "callouts": callouts}))
 }

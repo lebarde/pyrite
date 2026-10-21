@@ -26,6 +26,8 @@ app (:root, .theme-light | .theme-dark)
   sidebar (.explorer | .backlinks) > h2, button (.is-active :hover),
                                     item (.folder .note .action .is-active :hover) > span.hint
   statusbar
+  canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
+                                                                  a canvas board
   graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
                                                                   the graph view
   palette > input, item (.is-selected :hover :disabled) > kbd, span.location
@@ -222,6 +224,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | `canvas`, `card`, `arrow` |
 | 2026-10-21 | minor | `sidebar > button` (the panels' views), `editor > figure` (embeds) |
 | 2026-10-21 | minor | `--focus-dim` |
 | 2026-10-21 | minor | `menu > item` (`.title`, `.danger`), `--text-error` |

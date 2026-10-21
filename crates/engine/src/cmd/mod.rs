@@ -2,6 +2,7 @@
 //! Command modules never touch the file system: they go through `crate::io` (tested).
 
 pub mod appearance;
+pub mod canvas;
 pub mod caret;
 pub mod document;
 pub mod edit;
@@ -40,6 +41,7 @@ pub fn registry() -> Registry {
     v.extend(settings::specs());
     v.extend(options::specs());
     v.extend(graph::specs());
+    v.extend(canvas::specs());
     Registry::new(v)
 }
 

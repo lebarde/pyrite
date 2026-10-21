@@ -30,7 +30,7 @@ Beyond the alpha hand check, in the order of [gaps.md](docs/gaps.md):
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 91.9% (68 / 74) | measured (`cargo xtask parity`) |
+| Catalog coverage | 100% (79 / 79) | measured (`cargo xtask parity`); depth varies: see [gaps.md](docs/gaps.md) |
 | Feature depth (weighted) | ~39% | estimated ([method](docs/target-app-parity.md#method)), ±10 points |
 | Ready for real work | ~70% (essentials), ~40% (mainstream) | estimated ([readiness](docs/target-app-parity.md#readiness-numbers)) |
 | Commands / tests / code | 145 commands, 234 tests, 23.9k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
@@ -59,6 +59,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-21 | **Catalog parity 100%** (79 / 79): export to PDF (`engine::pdf`, written from ISO 32000-1: Reading-view typography, Liberation fonts embedded, searchable text), split panes (two panes, side by side or stacked), Canvas (JSON Canvas boards: text, note, picture, link and group cards, arrows, colours, undo; drawn and edited in the app, every change a command), Inspect Agent Control (the agents' channel and last requests) |
 | 2026-10-21 | Core features: search pane (Mod+Shift+F; a query language: words, "phrases", -exclusions, path:, file:, tag:; hits highlighted, a click opens the note on the hit); fuzzy palette and Quick Switcher with command icons; tags pane (counts, nested tags), outline, properties panel (edit, add, remove); `[[note#` suggests headings, `[[note\|` aliases; embeds in the editor (pictures with `\|width`, embedded notes and sections, missing names; the `image` crate decodes), attachments folder setting and drop-to-attach (`file.addAttachment`); text and interface fonts in the settings; parity 92.4% |
 | 2026-10-21 | Graph time-lapse (`graph.timelapse`, Obsidian's "Animate", made into a film): the vault grows again note after note in the order the notes were made (their `created` or `date` property, else the file's date; a copied vault with no dates grows out from its most linked note), each dot born out of the note it links to with a pop and a ring of light, its lines growing toward it, the month and the number of notes running on a bar you can scrub (Space pauses, Escape stops); agents get the order and dates as JSON, and `graph.exportSvg {"animate": true}` writes an animated SVG any browser plays; parity raised to 91.9% |
 | 2026-10-21 | BUGS.md: F11 full screen, Normal or Focus Mode (Settings › Full screen: only the note; dim the other paragraphs, writing without deleting, typewriter scrolling; `workspace.toggleFullscreen`, `workspace.setFullscreenMode`, `focus.*`); the desktop window reopens maximized or at its place and size (`engine::window`, `window.json` in the user's cache folder) |
@@ -101,6 +102,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Catalog 100%: PDF, split panes, canvas, agent control |
 | 2026-10-21 | minor | Search pane, panels, embeds |
 | 2026-10-21 | minor | Graph time-lapse; full screen and Focus Mode; headline numbers |
 | 2026-10-21 | minor | BUGS.md: graph button, menus with icons, tabs reopened |

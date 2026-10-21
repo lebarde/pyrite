@@ -141,6 +141,8 @@ pub struct Session {
     pub workspace: Workspace,
     /// The active tab's graph view, while it shows one (`graph.openGlobal`, `graph.openLocal`).
     pub graph_view: Option<crate::cmd::graph::GraphView>,
+    /// The active tab's canvas, while it shows one (`canvas.*`).
+    pub canvas: Option<crate::canvas::CanvasView>,
     /// The graph filters used last: a graph opened in another tab starts with them.
     pub graph_filters: crate::graph_view::GraphQuery,
     /// The channel agents reach this session on, and their last requests
@@ -206,6 +208,7 @@ impl Session {
             workspace: Workspace::default(),
             graph_view: None,
             graph_filters: crate::graph_view::GraphQuery::default(),
+            canvas: None,
             search_query: String::new(),
             agents: crate::agents::AgentLog::default(),
             tabs: crate::tabs::Tabs::default(),

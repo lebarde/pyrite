@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (search pane, panels, embeds) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (canvas, PDF, split panes: catalog 100%) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: alpha now, then beta). Each says what's missing, the
@@ -17,11 +17,11 @@ gap closes.
 | 6 | **Search, the rest** | — | search pane with a query language (words, phrases, exclusions, path:, file:, tag:), fuzzy palette and switcher done; no regex, `line:`/`section:` operators, search-and-replace across files, saved searches | power search | ~6 | [ui-parity.md](ui-parity.md) |
 | 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts; saved in `.pyrite/`); missing: CSS snippets list, hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
 | 8 | **Properties, the rest** | — | properties panel (edit, add, remove) and tags pane done; no typed properties (dates, checkboxes, lists as chips), no properties in the note itself | metadata users | ~6 | [file-format-parity.md](file-format-parity.md) |
-| 9 | **Split panes, pinned tabs** | — | tabs done (commands, tab bar, open in new tab, graph tabs, reopened with the vault); no split panes, no pinned tabs | multitasking | ~12 | [ui-parity.md](ui-parity.md) |
+| 9 | **Pane layout, the rest** | — | tabs, graph and canvas tabs, two panes (split right or down), tabs reopened with the vault done; no pinned or stacked tabs, no tab bar per pane, no more than two panes, no dragging tabs between panes | multitasking | ~8 | [ui-parity.md](ui-parity.md) |
 | 10 | **macOS, Windows and web builds** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
 | 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs, time-lapse); no force sliders, search-query colour groups, local graph in the sidebar | visual links | ~8 | [ui-parity.md](ui-parity.md) |
-| 12 | **Canvas** | — | not started | infinite board | ~40 | [parity-checklist.md](parity-checklist.md) |
-| 13 | **PDF export** | — | `file.exportPdf` missing | sharing | ~20 | [parity-checklist.md](parity-checklist.md) |
+| 12 | **Canvas, the rest** | — | boards in the JSON Canvas format (text, note, picture, link and group cards; arrows with labels; colours; undo), drawn and edited in the app, every change a command; no Markdown rendering inside text cards, no arrow editing beyond delete, no card colour picker in the window, no embedded web pages | visual thinking | ~10 | [ui-parity.md](ui-parity.md) |
+| 13 | **PDF export, the rest** | — | `file.exportPdf`: A4/Letter, typography of Reading view, fonts embedded, text searchable; no pictures, tables as text, no page numbers or margins setting | sharing | ~5 | [file-format-parity.md](file-format-parity.md) |
 | 14 | **Extensions and the Obsidian plugin bridge** | — | designed only ([extensions.md](extensions.md)) | the plugin ecosystem | ~465 | [extensions.md](extensions.md) |
 
 ## By kind
@@ -49,6 +49,7 @@ gap closes.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | #9, #12, #13 narrowed: split panes, canvas, PDF export landed (catalog 100%) |
 | 2026-10-21 | minor | #3 closed (embeds); #6, #7, #8 narrowed (search pane, panels, settings) |
 | 2026-10-21 | minor | #11: time-lapse |
 | 2026-10-21 | minor | #9: tabs reopened with the vault; #11: zoom commands, note menus, graph tabs |

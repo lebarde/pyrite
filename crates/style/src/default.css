@@ -9,6 +9,7 @@
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, button (.is-active :hover), item (.folder .note .action .is-active :hover) > span.hint
  *     statusbar
+ *     canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
  *     menu > item (.title .danger :hover :disabled)   a context menu
@@ -147,6 +148,21 @@ node.group-5 { background: var(--graph-5); }
 node.group-6 { background: var(--graph-6); }
 link { border: 1px solid var(--graph-line); }
 link.is-active { border: 1.5px solid var(--accent); }
+
+canvas { background: var(--background); color: color-mix(in srgb, var(--text) 16%, transparent); font-size: 13px; }
+card { color: var(--text); background: var(--background); border: 1.5px solid color-mix(in srgb, var(--text) 22%, transparent); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+card:hover { border-color: color-mix(in srgb, var(--text) 40%, transparent); }
+card.group { background: color-mix(in srgb, var(--text) 4%, transparent); color: var(--text-muted); font-size: 16px; }
+card.link { background: var(--background-secondary); }
+card.color-1 { border-color: var(--graph-1); background: color-mix(in srgb, var(--graph-1) 10%, var(--background)); }
+card.color-2 { border-color: var(--graph-2); background: color-mix(in srgb, var(--graph-2) 10%, var(--background)); }
+card.color-3 { border-color: var(--graph-3); background: color-mix(in srgb, var(--graph-3) 10%, var(--background)); }
+card.color-4 { border-color: var(--graph-4); background: color-mix(in srgb, var(--graph-4) 10%, var(--background)); }
+card.color-5 { border-color: var(--graph-5); background: color-mix(in srgb, var(--graph-5) 10%, var(--background)); }
+card.color-6 { border-color: var(--graph-6); background: color-mix(in srgb, var(--graph-6) 10%, var(--background)); }
+card.is-selected { border: 2px solid var(--accent); }
+arrow { border: 2px solid color-mix(in srgb, var(--text) 40%, transparent); }
+arrow.is-selected { border-color: var(--accent); }
 
 tabbar { background: var(--background-secondary); padding: 4px 6px 0 6px; border-bottom: 1px solid var(--border); }
 tab { color: var(--text-muted); padding: 5px 6px 5px 10px; border-radius: var(--radius); max-width: 200px; }

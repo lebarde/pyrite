@@ -17,6 +17,7 @@
 pub mod agents;
 pub mod appearance;
 pub mod attachments;
+pub mod canvas;
 pub mod catalog;
 pub mod clock;
 pub mod cmd;

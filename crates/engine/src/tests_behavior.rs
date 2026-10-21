@@ -1534,7 +1534,7 @@ fn panes_split_and_follow_the_active_tab() {
     s.run("file.open", &json!({"path": "B.md"})).unwrap();
     let b = s.tab_id();
     // The other pane shows A, parked.
-    assert_eq!(s.parked_view(a).map(|v| v.0.plain_text()), Some("A".into()));
+    assert_eq!(s.parked_view(a).map(|v| (v.0.plain_text(), v.2)), Some(("A".into(), None)));
     s.run("workspace.focusOtherPane", &json!({})).unwrap();
     assert_eq!((s.tab_id(), s.workspace.split.unwrap().focus), (a, 0));
     // A new tab opens in the focused pane.
@@ -1552,5 +1552,62 @@ fn panes_split_and_follow_the_active_tab() {
     assert!(sp.first != sp.second && [sp.first, sp.second].contains(&s.tab_id()));
     s.run("workspace.closeOtherTabs", &json!({})).unwrap();
     assert!(s.workspace.split.is_none(), "one tab left: one pane");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Canvas: a new board opens in its tab; cards, notes, links, groups and arrows are added,
+/// moved (a group takes its cards), resized, edited, removed; every change is saved as JSON
+/// Canvas and can be undone; the tab, file.open and the saved tabs know canvases.
+#[test]
+fn canvases_hold_cards_and_arrows() {
+    let (dir, mut s) = temp_vault("canvas");
+    std::fs::write(dir.join("notes/Idea.md"), "# Idea").unwrap();
+    let r = s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+    assert_eq!(r["created"], json!("Board.canvas"));
+    assert_eq!(s.tabs()[0].title, "Board");
+    assert!(s.tabs()[0].canvas && !s.tab_is_empty());
+    let a =
+        s.run("canvas.addCard", &json!({"text": "First", "x": 0, "y": 0})).unwrap()["id"].as_str().unwrap().to_string();
+    let b = s.run("canvas.addNote", &json!({"file": "notes/Idea.md"})).unwrap()["id"].as_str().unwrap().to_string();
+    assert!(s.run("canvas.addNote", &json!({"file": "nope.md"})).is_err());
+    s.run("canvas.addLink", &json!({"url": "https://example.org", "x": 0, "y": 500})).unwrap();
+    let e = s.run("canvas.connect", &json!({"from": a, "to": b, "fromSide": "right", "toSide": "left"})).unwrap()["id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    assert!(s.run("canvas.connect", &json!({"from": a, "to": "zz"})).is_err());
+    let g = s.run("canvas.addGroup", &json!({"label": "Start", "around": [a]})).unwrap()["id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    // Saved as JSON Canvas: the note card is to the right of the first card.
+    let saved: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(dir.join("Board.canvas")).unwrap()).unwrap();
+    assert_eq!(saved["nodes"].as_array().unwrap().len(), 4);
+    assert_eq!(saved["nodes"][0]["type"], json!("group"), "groups first");
+    assert_eq!(saved["edges"][0]["fromNode"], json!(a));
+    assert!(saved["nodes"][2]["x"].as_i64().unwrap() >= 250);
+    // Moving the group takes its card along.
+    let gx = s.canvas.as_ref().unwrap().canvas.card(&g).unwrap().x;
+    s.run("canvas.moveCard", &json!({"id": g, "x": gx + 100, "y": 0})).unwrap();
+    assert_eq!(s.canvas.as_ref().unwrap().canvas.card(&a).unwrap().x, 100);
+    s.run("canvas.resizeCard", &json!({"id": a, "width": 300, "height": 5})).unwrap();
+    assert_eq!(s.canvas.as_ref().unwrap().canvas.card(&a).unwrap().height, 20);
+    s.run("canvas.editCard", &json!({"id": a, "text": "Changed", "color": "4"})).unwrap();
+    assert!(s.run("canvas.editCard", &json!({"id": a, "color": "red"})).is_err());
+    // Removing a card takes its arrows; undo brings them back.
+    let r = s.run("canvas.removeCard", &json!({"id": b})).unwrap();
+    assert_eq!(r["arrows"], json!(1));
+    s.run("canvas.undo", &json!({})).unwrap();
+    assert!(s.canvas.as_ref().unwrap().canvas.edges.iter().any(|x| x.id == e));
+    s.run("canvas.redo", &json!({})).unwrap();
+    assert!(s.canvas.as_ref().unwrap().canvas.edges.is_empty());
+    // Opening a note leaves the canvas; file.open brings it back.
+    s.run("file.open", &json!({"path": "notes/Idea.md"})).unwrap();
+    assert!(s.canvas.is_none());
+    s.run("file.open", &json!({"path": "Board.canvas", "newTab": true})).unwrap();
+    assert_eq!(s.canvas.as_ref().unwrap().canvas.card(&a).unwrap().text.as_deref(), Some("Changed"));
+    assert_eq!(s.tabs()[1].title, "Board");
+    assert!(s.run("canvas.addCard", &json!({"x": "far"})).is_ok(), "a bad x is ignored");
     let _ = std::fs::remove_dir_all(&dir);
 }

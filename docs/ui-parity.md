@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (search pane, side panels, embeds) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (split panes, canvas, agent control, PDF) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -20,7 +20,8 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Theming | CSS on a DOM | coherent CSS subset on a style tree ([theming.md](theming.md)); light and dark; accent colour, text size and fonts as settings (commands; no settings pane yet); bundled Liberation fonts with real bold and italic | 🟡 |
 | Tables | rendered grid, source while editing | aligned cells on a column grid (left, center, right), header rule; source while the selection touches the table; no table editor yet | 🟡 |
 | Tabs | tab bar, close buttons, new tab, empty tab, context menu, open in new tab, pinned and stacked tabs | tab bar themed by `tabbar` and `tab`: the active tab joins the note, long names cut with `…`, × on the active and the hovered tab, `+` for a new tab, middle click closes, context menu (Close, Close others); an empty tab offers New Note, Go to File, Close; Mod+click or middle click in the explorer, backlinks and on links opens a new tab; each tab keeps its scroll position; a tab can show the graph view; the open tabs come back with the vault; no pinning, stacking or dragging yet | 🟡 |
-| Split panes | side-by-side and stacked panes | none | ❌ |
+| Split panes | side-by-side and stacked panes | two panes, side by side or one over the other (`workspace.splitVertical`, `splitHorizontal`, the tab menu); the other pane paints its note, a click there makes it active; one tab bar for both | 🟡 |
+| Canvas | infinite board of cards and arrows | `.canvas` files (JSON Canvas): text, note, picture, link and group cards, coloured, joined by arrows; pan, zoom, drag to move, corner to resize, side dots to draw arrows, double-click to add or write, Delete, undo/redo; every change a command and saved at once | 🟡 |
 | Folding | arrows in the gutter | folded headings hide their section, ` …` marks them; no gutter yet | 🟡 |
 | Status bar | word count, view mode, plugin items | word count, view mode, last message | 🟡 |
 | `[[` suggestions | a note list while typing a link | none | ❌ |
@@ -30,7 +31,6 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Embeds and attachments | pictures and notes shown in place; drop or paste files | pictures (png, jpeg, gif, webp, bmp; `\|width`), embedded notes and sections in a frame, missing names; drop a file to copy it into the attachments folder and embed it; no paste of clipboard images, no PDF or audio embeds yet | 🟡 |
 | Settings | a settings window | a settings window (`Mod+,`, gear button) drawn from `workspace.openSettings`: Editor (default view, formatting bar), Appearance (scheme, theme, accent colour, font size); each control runs the setting's command; saved in `.pyrite/`; no fonts, snippets, files or hotkeys sections yet | 🟡 |
 | Graph view | global and local graph, filters, groups, forces, animation | global and local graph in the note's place (`Mod+G`, toolbar button), animated force layout (Barnes–Hut), drag dots, pan, zoom around the pointer, hover lights the neighbourhood, click opens (Mod+click: new tab; a missing note is created), filters (path, tags, missing notes, orphans, depth), colour per top-level folder, Replay, zoom buttons and commands, a note's context menu, a graph in its own tab, a time-lapse of the vault's growth with a scrubbable bar (`graph.timelapse`; animated SVG export); `graph.data` and `graph.exportSvg` for agents; no force sliders, query groups or local graph in the sidebar yet | 🟡 |
-| Canvas | an infinite board of cards | none | ❌ |
 
 None of these rows has been compared side by side with the reference application yet; the
 evidence is Pyrite's own tests and headless screenshots.
@@ -39,6 +39,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Split panes, canvas, Agent control window, PDF export |
 | 2026-10-21 | minor | Search pane, tags, outline, properties, embeds, fuzzy palette |
 | 2026-10-21 | minor | Graph time-lapse, Focus Mode |
 | 2026-10-21 | minor | Context menus with icons, graph tabs and zoom, tabs reopened |

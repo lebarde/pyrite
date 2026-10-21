@@ -67,6 +67,10 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Embeds `![[picture.png]]`, Markdown images, `![[Note#Heading]]` | Live Preview and Reading show the picture (`\|300`: its width) or the note's section in a frame under the line, in its place when the line holds only embeds and the caret is elsewhere; Source mode shows the text; a missing name says so | `pictures_and_notes_are_embedded`, `attachments_are_added_and_embeds_resolve` |
 | Drop a file on the window | copied into the attachments folder (Settings › Files and links: a folder, or `./` under the note's), under a free name, embedded at the caret | `attachments_are_added_and_embeds_resolve` |
 | Graph time-lapse (`graph.timelapse`, the graph's background menu or button) | the dots appear in the order the notes were made (`created`, else `date` in the frontmatter, else the file's date; equal dates grow out from the most linked note), each from the linked note born before it; its lines grow toward it; the bar shows the month and the notes so far; click or drag the bar to go there (pauses), Space plays or pauses, Escape or × stops, it ends by itself 3 s after the last note; pacing is half by rank, half by date | `the_time_lapse_replays_the_vault_growing`, `a_vault_without_dates_grows_from_its_hub`, `the_time_lapse_plays_pauses_and_ends` |
+| Export to PDF (`file.exportPdf`) | the note as in Reading view on A4 (or Letter) pages: its name as a title unless it starts with one, headings, emphasis, code, highlights, links, lists, tasks, quotes, code blocks, rules; text searchable; next to the note by default | `notes_are_exported_to_pdf`, `a_note_becomes_a_valid_pdf` |
+| Split right / down (tab menu, `workspace.splitVertical`, `splitHorizontal`) | a second pane with a new tab; the active tab is always one of the two; a tab chosen from the bar shows in the focused pane; Mod+Alt+Right goes to the other pane; Close Split | `panes_split_and_follow_the_active_tab`, `split_panes_show_two_notes` |
+| Canvas (`canvas.new`, a `.canvas` file opened) | drag the board to pan, scroll to zoom; drag a card to move it (a group takes its cards), its corner to resize, a side dot to another card for an arrow; double-click the board for a card, a text card to write (click away to keep), a note card to open it; Delete removes the selection (its arrows too); Mod+Z / Mod+Y; saved at once as JSON Canvas | `canvases_hold_cards_and_arrows`, `the_canvas_board_moves_connects_and_writes`, `json_canvas_round_trips_with_unknown_fields` |
+| Inspect Agent Control (`tools.agentControl`) | a window: the channel agents reach the app on (control port and key file, or MCP), how many requests they made, the last ones with their errors | `agent_requests_are_logged` |
 | Launch | the window opens as it was closed: maximized, or at its place and size (`window.json` in the user's cache folder) | `the_window_comes_back_where_it_was_and_hostile_files_are_ignored` |
 
 ## Known differences
@@ -82,6 +86,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | PDF export, split panes, canvas, agent control |
 | 2026-10-21 | minor | Search pane, fuzzy palette, heading and alias links, panels, embeds, attachments |
 | 2026-10-21 | minor | Graph time-lapse |
 | 2026-10-21 | minor | Full screen and Focus Mode; the window reopens as it was |

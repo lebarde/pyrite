@@ -225,6 +225,9 @@ fn open(s: &mut Session, v: &Value) -> CmdResult {
     let raw = p::req_str(v, "path")?;
     let path = resolve_path(s, raw);
     let new_tab = p::bool(v, "newTab") == Some(true);
+    if crate::cmd::canvas::is_canvas(&path) {
+        return crate::cmd::canvas::open_path(s, &path, new_tab);
+    }
     let (doc, resolved) = io::open_path(&s.access, &path)?;
     match s.tab_with(&resolved) {
         Some(i) if i != s.active_tab() => {
@@ -264,6 +267,7 @@ fn open(s: &mut Session, v: &Value) -> CmdResult {
     s.path = Some(resolved);
     s.dirty = false;
     s.loaded = true;
+    s.canvas = None;
     Ok(json!({"blocks": s.doc.blocks.len(), "title": s.doc.title, "savedPrevious": saved, "tab": s.active_tab()}))
 }
 
@@ -337,7 +341,9 @@ fn delete(s: &mut Session, v: &Value) -> CmdResult {
     };
     // The tabs showing the deleted note (or a note in the deleted folder) close.
     s.tabs_removed(&target);
-    if s.path.as_ref().is_some_and(|p| p.starts_with(&target)) {
+    if s.path.as_ref().is_some_and(|p| p.starts_with(&target))
+        || s.canvas.as_ref().is_some_and(|c| c.path.starts_with(&target))
+    {
         s.drop_active_tab();
         s.tabs_removed(&target);
     }

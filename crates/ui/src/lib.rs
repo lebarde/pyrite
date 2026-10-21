@@ -12,6 +12,7 @@
 )]
 
 pub mod bars;
+pub mod canvas;
 pub mod editor;
 pub mod embeds;
 pub mod film;
@@ -98,6 +99,8 @@ pub struct App {
     properties: panels::PropertiesPane,
     /// The graph view's picture and simulation (shown while `Session::graph_view` is set).
     pub graph: graph::GraphPane,
+    /// The canvas board (shown while `Session::canvas` is set).
+    pub board: canvas::CanvasPane,
     /// The settings window, while it is open.
     settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
@@ -144,6 +147,7 @@ impl App {
             tags_pane: panels::TagsPane::default(),
             properties: panels::PropertiesPane::default(),
             graph: graph::GraphPane::default(),
+            board: canvas::CanvasPane::default(),
             settings: None,
             confirm_delete: None,
             picker: None,
@@ -793,6 +797,12 @@ impl App {
         if self.session.graph_view.is_some() {
             return (self.graph.show(ui, &mut self.look, &self.session), None);
         }
+        if self.session.canvas.is_some() {
+            if let Some(ask) = self.board.show(ui, &mut self.look, &self.session) {
+                self.canvas_ask(ctx, ask);
+            }
+            return (None, None);
+        }
         if self.shows_empty_tab() {
             return (None, self.empty_tab(ui));
         }
@@ -805,18 +815,59 @@ impl App {
     /// The other pane: tab `id`'s note, read only (a graph or an empty tab is named). Whether it
     /// was clicked.
     fn other_pane(&mut self, ui: &mut egui::Ui, id: u64) -> bool {
-        let Some((doc, sel, graph, blank)) = self.session.parked_view(id) else { return false };
-        if graph.is_some() || blank {
+        let Some((doc, sel, other)) = self.session.parked_view(id) else { return false };
+        if let Some(kind) = other {
             let r = ui.available_rect_before_wrap();
             let resp = ui.allocate_rect(r, Sense::click());
             let hint = self.look.style(&[editor::EDITOR, Node::with("span", &["hint"])]);
-            let text =
-                if graph.is_some() { "Graph view — click to show it here" } else { "New tab — click to use it" };
+            let text = match kind {
+                "graph" => "Graph view — click to show it here",
+                "canvas" => "Canvas — click to show it here",
+                _ => "New tab — click to use it",
+            };
             ui.painter().text(r.center(), Align2::CENTER_CENTER, text, self.look.font(&hint), color(hint.color));
             return resp.clicked();
         }
         let view = editor::View { doc, sel, tab: id, active: false };
         matches!(self.editor2.show_view(ui, &mut self.look, &self.session, view), Some(Action::Focus))
+    }
+
+    /// Run what the canvas board asked for.
+    fn canvas_ask(&mut self, ctx: &egui::Context, ask: canvas::CanvasAsk) {
+        match ask {
+            canvas::CanvasAsk::Run(id, params) => self.run(id, params),
+            canvas::CanvasAsk::AddAndEdit(x, y) => {
+                let r = self.session.run("canvas.addCard", &json!({"x": x, "y": y}));
+                if let Some(id) = r.ok().and_then(|r| r.get("id").and_then(Value::as_str).map(String::from)) {
+                    self.board.start_edit(id, String::new());
+                }
+            }
+            canvas::CanvasAsk::Open(file) => self.run("file.open", json!({"path": file, "newTab": true})),
+            canvas::CanvasAsk::Url(url) => {
+                let url = if url.contains("://") { url } else { format!("https://{url}") };
+                ctx.open_url(egui::OpenUrl::new_tab(url));
+            }
+            canvas::CanvasAsk::PickNote(x, y) => {
+                let items = self
+                    .session
+                    .run("nav.quickSwitcher", &json!({}))
+                    .ok()
+                    .and_then(|r| r.get("notes").and_then(Value::as_array).cloned())
+                    .unwrap_or_default()
+                    .iter()
+                    .filter_map(|n| n.as_str().map(String::from))
+                    .collect();
+                let choices = Choices {
+                    command: "canvas.addNote",
+                    param: "file",
+                    hint: "Choose a note to add…",
+                    items,
+                    base: json!({"x": x, "y": y}),
+                    folders: false,
+                };
+                self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
+            }
+        }
     }
 
     /// Run what the graph view asked for.
@@ -901,7 +952,10 @@ impl App {
     fn typed(&mut self, id: &str, params: Value) {
         // Reading view shows the note; it doesn't take typing (switch back with Mod+E). An
         // empty tab has no note to type in.
-        if self.session.appearance.mode == Mode::Reading || self.shows_empty_tab() || self.session.graph_view.is_some()
+        if self.session.appearance.mode == Mode::Reading
+            || self.shows_empty_tab()
+            || self.session.graph_view.is_some()
+            || self.session.canvas.is_some()
         {
             return;
         }
@@ -912,6 +966,27 @@ impl App {
 
     fn key(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers) {
         let (key, modifiers) = mac_keys(key, modifiers);
+        // On a canvas: Delete removes what is selected, Mod+Z and Mod+Y undo and redo its
+        // changes; other keys without Mod do nothing (there is no note to type in).
+        if self.session.canvas.is_some() && self.session.graph_view.is_none() {
+            let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
+            match name.as_str() {
+                "Delete" | "Backspace" => {
+                    if let Some(canvas::CanvasAsk::Run(id, p)) = self.board.delete_selected() {
+                        self.run(id, p);
+                    }
+                    return;
+                }
+                "Escape" => {
+                    self.board.selected = None;
+                    return;
+                }
+                "Mod+Z" => return self.run("canvas.undo", json!({})),
+                "Mod+Y" | "Mod+Shift+Z" => return self.run("canvas.redo", json!({})),
+                _ if !modifiers.command && key != Key::F11 => return,
+                _ => {}
+            }
+        }
         // Escape leaves Focus Mode.
         if key == Key::Escape && self.session.focus_mode() {
             self.run("workspace.toggleFullscreen", json!({"value": false}));
@@ -1811,6 +1886,89 @@ mod tests {
         h.run();
         assert!(h.state().session.path.as_ref().is_some_and(|p| p.ends_with("A.md")), "A's pane is active");
         assert_eq!(h.state().session.workspace.split.map(|s| s.focus), Some(0));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    fn drag(h: &mut Harness<'static, App>, from: egui::Pos2, to: egui::Pos2) {
+        h.hover_at(from);
+        h.run();
+        h.event(egui::Event::PointerButton {
+            pos: from,
+            button: egui::PointerButton::Primary,
+            pressed: true,
+            modifiers: Modifiers::NONE,
+        });
+        h.run();
+        for k in 1..=6 {
+            let p = from + (to - from) * (k as f32 / 6.0);
+            h.event(egui::Event::PointerMoved(p));
+            h.run();
+        }
+        h.event(egui::Event::PointerButton {
+            pos: to,
+            button: egui::PointerButton::Primary,
+            pressed: false,
+            modifiers: Modifiers::NONE,
+        });
+        h.run();
+        h.run();
+    }
+
+    /// Canvas: cards are moved by dragging, joined by dragging from a side dot, written in after
+    /// a double-click on the board; Delete removes the selected card; Mod+Z undoes.
+    #[test]
+    fn the_canvas_board_moves_connects_and_writes() {
+        let (dir, mut s) = vault("board");
+        s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+        let a =
+            s.run("canvas.addCard", &json!({"text": "A", "x": 0, "y": 0})).unwrap()["id"].as_str().unwrap().to_string();
+        let b = s.run("canvas.addCard", &json!({"text": "B", "x": 400, "y": 0})).unwrap()["id"]
+            .as_str()
+            .unwrap()
+            .to_string();
+        let mut h = harness(s);
+        h.run();
+        h.run();
+        let card = |h: &Harness<'static, App>, id: &str| {
+            h.state().session.canvas.as_ref().unwrap().canvas.card(id).cloned().unwrap()
+        };
+        // Move A down by dragging its middle.
+        let ra = h.state().board.screen_rect(&h.state().session, &a).unwrap();
+        drag(&mut h, ra.center(), ra.center() + egui::vec2(0.0, 40.0));
+        assert!(card(&h, &a).y > 10, "A moved: {}", card(&h, &a).y);
+        // Join A to B from A's right dot.
+        let ra = h.state().board.screen_rect(&h.state().session, &a).unwrap();
+        let rb = h.state().board.screen_rect(&h.state().session, &b).unwrap();
+        h.hover_at(ra.center());
+        h.run();
+        drag(&mut h, ra.right_center(), rb.center());
+        let edges = h.state().session.canvas.as_ref().unwrap().canvas.edges.clone();
+        assert_eq!(edges.len(), 1, "an arrow");
+        assert_eq!((edges[0].from_node.as_str(), edges[0].to_node.as_str()), (a.as_str(), b.as_str()));
+        // Delete B (its arrow goes), then undo.
+        let rb = h.state().board.screen_rect(&h.state().session, &b).unwrap();
+        click(&mut h, rb.center());
+        h.run();
+        h.key_press(Key::Delete);
+        h.run();
+        assert!(h.state().session.canvas.as_ref().unwrap().canvas.card(&b).is_none());
+        h.key_press_modifiers(Modifiers::COMMAND, Key::Z);
+        h.run();
+        assert!(h.state().session.canvas.as_ref().unwrap().canvas.card(&b).is_some());
+        // The board's Add card button makes a card and writes in it.
+        h.get_by_label("Add card (double-click the board)").click();
+        h.run();
+        h.run();
+        assert_eq!(h.state().session.canvas.as_ref().unwrap().canvas.nodes.len(), 3);
+        assert!(h.state().board.is_editing());
+        h.event(egui::Event::Text("Hello".into()));
+        h.run();
+        click(&mut h, egui::pos2(260.0, 120.0));
+        h.run();
+        let texts: Vec<String> =
+            h.state().session.canvas.as_ref().unwrap().canvas.nodes.iter().filter_map(|n| n.text.clone()).collect();
+        assert!(texts.contains(&"Hello".to_string()), "{texts:?}");
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

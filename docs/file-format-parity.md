@@ -1,6 +1,6 @@
 # File-format parity
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-20 · **Change:** minor (vault folders listed) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (canvas, attachments, PDF export) · **Target:** Obsidian 1.8.10
 
 Every format Obsidian 1.8.10 reads or writes, and where Pyrite stands. Formats are implemented
 from public specifications only. ✅ done · 🟡 partial · ❌ missing.
@@ -10,10 +10,11 @@ from public specifications only. ✅ done · 🟡 partial · ❌ missing.
 | Native (`.pyrite`, JSON) | ✅ | ✅ | lossless | this repo | internal snapshot format |
 | Plain text (`.txt`) | ✅ | ✅ | lossy | — | formatting lost (warned) |
 | Markdown (`.md` CommonMark / GFM) | 🟡 | ✅ | byte-exact | CommonMark 0.31.2 & GFM | one block per source line, verbatim; kinds derived (headings, quotes, lists, to-dos, fences); inline syntax rendered by `crates/render` (emphasis, links, embeds, tags, math, comments, footnotes), GFM tables |
-| Obsidian Canvas (`.canvas`) | ❌ | ❌ | — | JSON canvas spec 1.0 | planned M6 |
+| Canvas (`.canvas`) | ✅ | ✅ | lossless (unknown fields kept) | JSON Canvas 1.0 | `engine::canvas`: text, file, link and group cards, edges with sides, ends, colours, labels; fractional coordinates rounded |
 | Obsidian vault settings (`.obsidian/`) | ❌ | ❌ | — | — | not read; a folder with it is recognised as a vault by the picker. Pyrite keeps its own state in `.pyrite/` (appearance, themes, snippets) |
 | Vault trash (`.trash/`) | — | ✅ | — | — | deleted notes are moved there (`Name 1.md` if taken), recoverable by hand |
-| Attachments (images, PDFs in the vault) | ❌ | ❌ | — | — | files are listed by the vault scan only when they are notes; embeds render as links |
+| Attachments (images, PDFs in the vault) | 🟡 | ✅ | — | — | pictures (png, jpeg, gif, webp, bmp) shown in notes and on canvases; files added by `file.addAttachment` or dropped; PDFs and audio not shown yet |
+| PDF (export) | — | 🟡 | — | ISO 32000-1 (PDF 1.7) | `file.exportPdf`: Reading-view typography, Liberation fonts embedded (CID TrueType, ToUnicode); no pictures yet |
 | YAML Frontmatter | 🟡 | 🟡 | byte-exact when unedited | YAML 1.2 spec | top-level `key: value`, inline `[a, b]` and `- item` lists; untouched entries and comments are written back verbatim, edited ones keep their list style; nested maps are kept but not editable |
 
 ## Save-path guarantees
@@ -33,6 +34,7 @@ Known normalisation: a CRLF file with stray LF-only lines is written with CRLF t
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-21 | minor | Canvas read and written, attachments shown, PDF export |
 | 2026-10-20 | minor | Vault folders (`.obsidian/`, `.pyrite/`, `.trash/`) and attachments listed |
 | 2026-10-20 | minor | G4.5: GFM tables rendered; inline syntax rendered |
 | 2026-10-20 | minor | G4.1: lossless Markdown source (verbatim lines, source style, frontmatter merge) |

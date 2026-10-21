@@ -1,0 +1,274 @@
+//! Canvas: an infinite board of cards (text, notes, links, groups) joined by arrows, saved as
+//! `.canvas` files in the open JSON Canvas format (jsoncanvas.org, version 1.0), so boards
+//! made elsewhere open here and the other way round. Unknown fields are kept as they were.
+//! A canvas lives in a tab like a note ([`CanvasView`], parked with its tab); every change is
+//! saved at once (atomically) and can be undone (`canvas.undo`).
+#![deny(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::unimplemented,
+    clippy::todo,
+    clippy::unreachable,
+    clippy::indexing_slicing
+)]
+
+use std::path::{Path, PathBuf};
+
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
+
+use crate::{CmdError, FileAccess, io};
+
+/// Largest canvas file read.
+pub const MAX_BYTES: usize = 16 * 1024 * 1024;
+/// Most cards and arrows on one canvas.
+pub const MAX_ITEMS: usize = 20_000;
+/// Undo steps kept per canvas.
+pub const MAX_UNDO: usize = 200;
+/// Coordinates and sizes are kept within this (hostile files can't make infinities).
+pub const FAR: i64 = 1_000_000_000;
+
+fn is_none<T>(v: &Option<T>) -> bool {
+    v.is_none()
+}
+
+/// A coordinate or size: any JSON number (some apps write fractions), rounded and bounded.
+fn num<'de, D: serde::Deserializer<'de>>(d: D) -> Result<i64, D::Error> {
+    let v = f64::deserialize(d)?;
+    Ok(if v.is_finite() { v.round().clamp(-(FAR as f64), FAR as f64) as i64 } else { 0 })
+}
+
+/// A card: `text`, `file` (a note or a file of the vault), `link` (a web page) or `group`.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Card {
+    pub id: String,
+    #[serde(rename = "type")]
+    pub kind: String,
+    #[serde(default, deserialize_with = "num")]
+    pub x: i64,
+    #[serde(default, deserialize_with = "num")]
+    pub y: i64,
+    #[serde(default, deserialize_with = "num")]
+    pub width: i64,
+    #[serde(default, deserialize_with = "num")]
+    pub height: i64,
+    /// A preset `"1"`…`"6"` or `#rrggbb`.
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub color: Option<String>,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub text: Option<String>,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub file: Option<String>,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub subpath: Option<String>,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub url: Option<String>,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub label: Option<String>,
+    /// Fields this version doesn't know, kept as they were.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+/// An arrow from one card to another.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Edge {
+    pub id: String,
+    pub from_node: String,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub from_side: Option<String>,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub from_end: Option<String>,
+    pub to_node: String,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub to_side: Option<String>,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub to_end: Option<String>,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub color: Option<String>,
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub label: Option<String>,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+/// A board: its cards (drawn in order: groups first is the convention) and arrows.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Canvas {
+    #[serde(default)]
+    pub nodes: Vec<Card>,
+    #[serde(default)]
+    pub edges: Vec<Edge>,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+/// The sides an arrow can leave or reach a card by.
+pub const SIDES: [&str; 4] = ["top", "right", "bottom", "left"];
+
+impl Canvas {
+    pub fn parse(text: &str) -> Result<Canvas, CmdError> {
+        if text.trim().is_empty() {
+            return Ok(Canvas::default());
+        }
+        let mut c: Canvas =
+            serde_json::from_str(text).map_err(|e| CmdError::Failed(format!("not a JSON Canvas file: {e}")))?;
+        c.nodes.truncate(MAX_ITEMS);
+        c.edges.truncate(MAX_ITEMS);
+        for n in &mut c.nodes {
+            n.x = n.x.clamp(-FAR, FAR);
+            n.y = n.y.clamp(-FAR, FAR);
+            n.width = n.width.clamp(1, FAR);
+            n.height = n.height.clamp(1, FAR);
+        }
+        Ok(c)
+    }
+
+    pub fn to_text(&self) -> String {
+        // Tabs, like the files other apps write.
+        let mut out = Vec::new();
+        let fmt = serde_json::ser::PrettyFormatter::with_indent(b"\t");
+        let mut ser = serde_json::Serializer::with_formatter(&mut out, fmt);
+        if self.serialize(&mut ser).is_err() {
+            return "{}".into();
+        }
+        String::from_utf8(out).unwrap_or_else(|_| "{}".into())
+    }
+
+    pub fn card(&self, id: &str) -> Option<&Card> {
+        self.nodes.iter().find(|n| n.id == id)
+    }
+
+    pub fn card_mut(&mut self, id: &str) -> Option<&mut Card> {
+        self.nodes.iter_mut().find(|n| n.id == id)
+    }
+
+    /// A fresh id (16 hex digits, like other apps write), not used on this canvas.
+    pub fn new_id(&self, seed: u64) -> String {
+        let mut x = seed ^ 0x9E37_79B9_7F4A_7C15;
+        loop {
+            // SplitMix64.
+            x = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
+            let mut z = x;
+            z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+            z ^= z >> 31;
+            let id = format!("{z:016x}");
+            if self.card(&id).is_none() && !self.edges.iter().any(|e| e.id == id) {
+                return id;
+            }
+        }
+    }
+
+    /// Where a new card goes when none is asked: right of the rightmost card.
+    pub fn free_spot(&self) -> (i64, i64) {
+        match self.nodes.iter().filter(|n| n.kind != "group").max_by_key(|n| n.x.saturating_add(n.width)) {
+            Some(n) => (n.x.saturating_add(n.width).saturating_add(60).min(FAR), n.y),
+            None => (0, 0),
+        }
+    }
+
+    /// The bounds of every card: (x0, y0, x1, y1).
+    pub fn bounds(&self) -> Option<(i64, i64, i64, i64)> {
+        let mut it = self.nodes.iter();
+        let first = it.next()?;
+        let mut b = (first.x, first.y, first.x.saturating_add(first.width), first.y.saturating_add(first.height));
+        for n in it {
+            b.0 = b.0.min(n.x);
+            b.1 = b.1.min(n.y);
+            b.2 = b.2.max(n.x.saturating_add(n.width));
+            b.3 = b.3.max(n.y.saturating_add(n.height));
+        }
+        Some(b)
+    }
+}
+
+/// A canvas open in a tab: its file, its board, and its undo and redo steps.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct CanvasView {
+    pub path: PathBuf,
+    pub canvas: Canvas,
+    pub undo: Vec<Canvas>,
+    pub redo: Vec<Canvas>,
+    /// Bumped by every change (a window redraws, an id seed).
+    pub version: u64,
+}
+
+impl CanvasView {
+    pub fn open(access: &FileAccess, path: &Path) -> Result<CanvasView, CmdError> {
+        let canon = access.check_read(path)?;
+        let text = io::read_text(access, &canon, MAX_BYTES)?;
+        Ok(CanvasView { path: canon, canvas: Canvas::parse(&text)?, ..CanvasView::default() })
+    }
+
+    pub fn save(&self, access: &FileAccess) -> Result<(), CmdError> {
+        io::write_text(access, &self.path, &self.canvas.to_text()).map(|_| ())
+    }
+
+    /// Change the board: the old one becomes an undo step, then the file is saved. A failed
+    /// change leaves everything as it was.
+    pub fn change<T>(
+        &mut self,
+        access: &FileAccess,
+        f: impl FnOnce(&mut Canvas) -> Result<T, CmdError>,
+    ) -> Result<T, CmdError> {
+        let before = self.canvas.clone();
+        let out = match f(&mut self.canvas) {
+            Ok(v) => v,
+            Err(e) => {
+                self.canvas = before;
+                return Err(e);
+            }
+        };
+        if self.canvas.nodes.len() > MAX_ITEMS || self.canvas.edges.len() > MAX_ITEMS {
+            self.canvas = before;
+            return Err(CmdError::Failed(format!("a canvas holds at most {MAX_ITEMS} cards and arrows")));
+        }
+        if let Err(e) = self.save(access) {
+            self.canvas = before;
+            return Err(e);
+        }
+        self.undo.push(before);
+        if self.undo.len() > MAX_UNDO {
+            self.undo.remove(0);
+        }
+        self.redo.clear();
+        self.version = self.version.wrapping_add(1);
+        Ok(out)
+    }
+
+    /// Undo (`back`) or redo the last change; whether there was one.
+    pub fn step(&mut self, access: &FileAccess, back: bool) -> Result<bool, CmdError> {
+        let (from, to) = if back { (&mut self.undo, &mut self.redo) } else { (&mut self.redo, &mut self.undo) };
+        let Some(prev) = from.pop() else { return Ok(false) };
+        to.push(std::mem::replace(&mut self.canvas, prev));
+        self.version = self.version.wrapping_add(1);
+        self.save(access)?;
+        Ok(true)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn json_canvas_round_trips_with_unknown_fields() {
+        let text = r##"{"nodes":[{"id":"a1","type":"text","x":10,"y":-20,"width":250,"height":60,"text":"Hello","color":"2","styleAttributes":{}},{"id":"b2","type":"file","x":300,"y":0,"width":400,"height":400,"file":"Notes/A.md"}],"edges":[{"id":"e","fromNode":"a1","fromSide":"right","toNode":"b2","toSide":"left","toEnd":"arrow"}],"metadata":{"v":1}}"##;
+        let c = Canvas::parse(text).unwrap();
+        assert_eq!(c.nodes.len(), 2);
+        assert_eq!(c.edges[0].from_side.as_deref(), Some("right"));
+        let again = Canvas::parse(&c.to_text()).unwrap();
+        assert_eq!(again, c);
+        assert!(c.to_text().contains("styleAttributes") && c.to_text().contains("metadata"));
+        assert_eq!(Canvas::parse("").unwrap(), Canvas::default());
+        assert!(Canvas::parse("[1,2]").is_err());
+        let huge = Canvas::parse(r#"{"nodes":[{"id":"x","type":"text","x":1e30,"y":0,"width":-5,"height":0}]}"#);
+        assert!(huge.is_err() || huge.unwrap().nodes[0].width >= 1);
+        let id = c.new_id(7);
+        assert_eq!(id.len(), 16);
+        assert_ne!(id, c.new_id(8));
+    }
+}

@@ -11,6 +11,7 @@
     clippy::indexing_slicing
 )]
 
+pub mod app_icon;
 pub mod bars;
 pub mod canvas;
 pub mod editor;

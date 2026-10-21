@@ -152,7 +152,12 @@ fn main() -> ExitCode {
         }
     }
     // The window opens as it was left: maximized, or at its place and size.
-    let mut viewport = egui::ViewportBuilder::default().with_title("Pyrite");
+    // Pyrite's own icon (Alt-Tab, task bar), drawn in code; the app id names the window's
+    // class for the window manager.
+    let (rgba, size) = pyrite_ui::app_icon::rgba(256);
+    let icon = egui::IconData { rgba, width: size, height: size };
+    let mut viewport =
+        egui::ViewportBuilder::default().with_title("Pyrite").with_app_id("pyrite").with_icon(Arc::new(icon));
     if let Some(port) = control {
         session.agents.channel = Some(pyrite_engine::agents::Channel {
             kind: "control".into(),

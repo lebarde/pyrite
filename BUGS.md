@@ -29,3 +29,5 @@ Que penses-tu de cette idée ?
 
 Alt-Tab donne l'icône par défaut (je suis sous XFCE). Pyrite nécessite une icône digne de ce nom, à inventer. Pourrais-tu me proposer plusieurs alternatives
 très différentes pour Pyrite ?
+
+*2026-10-21 : cinq pistes proposées (A cube strié, B pyritoèdre, C pierre à feu, D P taillé, E cristal de notes) ; B est installée en attendant le choix (`crates/ui/src/app_icon.rs`).*

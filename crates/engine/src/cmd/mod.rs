@@ -12,6 +12,7 @@ pub mod graph;
 pub mod links;
 pub mod options;
 pub mod props;
+pub mod recovery;
 pub mod search;
 pub mod settings;
 pub mod text;
@@ -42,6 +43,7 @@ pub fn registry() -> Registry {
     v.extend(options::specs());
     v.extend(graph::specs());
     v.extend(canvas::specs());
+    v.extend(recovery::specs());
     Registry::new(v)
 }
 

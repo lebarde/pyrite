@@ -31,6 +31,7 @@ pub mod options;
 pub mod pdf;
 pub mod query;
 pub mod recent;
+pub mod recovery;
 pub mod relink;
 pub mod sample;
 mod session;

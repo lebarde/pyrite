@@ -121,6 +121,10 @@ pub fn describe(s: &Session) -> Value {
             text("dateFormat", "Date format", "{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name", &o.date_format, "templates.setDateFormat", "format", "YYYY-MM-DD"),
             text("timeFormat", "Time format", "{{time}} in a template: HH hours, mm minutes, ss seconds", &o.time_format, "templates.setTimeFormat", "format", "HH:mm"),
         ]},
+        {"id": "recovery", "label": "File recovery", "settings": [
+            {"id": "snapshotMinutes", "label": "Snapshot interval", "doc": "Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them", "kind": "number", "value": o.snapshot_minutes, "min": 0, "max": crate::options::MAX_SNAPSHOT_MINUTES, "unit": "min", "command": "recovery.setInterval", "param": "minutes"},
+            {"id": "snapshotDays", "label": "History length", "doc": "Days a snapshot is kept", "kind": "number", "value": o.snapshot_days, "min": 1, "max": crate::options::MAX_SNAPSHOT_DAYS, "unit": "days", "command": "recovery.setKeepDays", "param": "days"},
+        ]},
         {"id": "graph", "label": "Graph", "settings": [
             {"id": "localGraphDepth", "label": "Local graph depth", "doc": "How many links away from the open note the graph button reaches", "kind": "number", "value": o.local_graph_depth, "min": 1, "max": crate::graph_view::MAX_DEPTH, "command": "graph.setLocalDepth", "param": "depth"},
         ]},

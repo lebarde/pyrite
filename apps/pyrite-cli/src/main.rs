@@ -56,6 +56,7 @@ impl Vault {
     /// Open it in `s` (which remembers the vaults it opens).
     fn open(&self, s: &mut Session) -> Result<(), Failure> {
         s.remember_vaults();
+        s.keep_snapshots();
         let r = match self {
             Vault::None => return Ok(()),
             Vault::Dir(d) => s.run("vault.open", &json!({"path": d.to_string_lossy()})),

@@ -114,6 +114,8 @@ pub struct App {
     recent: Vec<Value>,
     /// The Agent Control window, while it is open.
     agent_window: bool,
+    /// The Local History window (File recovery), while it is open.
+    history: Option<History>,
     /// Text a command copied, for the system clipboard at the next frame.
     copied: Option<String>,
     /// When the document was last changed from the window (for autosave), in egui time.
@@ -126,6 +128,35 @@ pub struct App {
     /// for changes made by other programs).
     focused: bool,
     control: Option<(Receiver<ControlRequest>, Handler)>,
+}
+
+/// The Local History window's state: the note, its snapshots (id, time, size), the one
+/// chosen and its text.
+struct History {
+    path: String,
+    snapshots: Vec<(u64, String, u64)>,
+    selected: Option<u64>,
+    preview: Option<(u64, String)>,
+}
+
+impl History {
+    fn new(r: &Value) -> History {
+        let snapshots: Vec<(u64, String, u64)> = r
+            .get("snapshots")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(|s| {
+                Some((s.get("id")?.as_u64()?, s.get("time")?.as_str()?.to_string(), s.get("size")?.as_u64()?))
+            })
+            .collect();
+        History {
+            path: r.get("path").and_then(Value::as_str).unwrap_or_default().to_string(),
+            selected: snapshots.first().map(|s| s.0),
+            snapshots,
+            preview: None,
+        }
+    }
 }
 
 /// Whether a command's parameter description has a required field (`"x": …`, not `"x"?: …`).
@@ -158,6 +189,7 @@ impl App {
             recent: Vec::new(),
             copied: None,
             agent_window: false,
+            history: None,
             suggest: suggest::Suggest::default(),
             last_edit: None,
             now: 0.0,
@@ -210,6 +242,7 @@ impl App {
                 "workspace.commandPalette" => self.palette = Some(Palette::default()),
                 "workspace.showSearch" => self.search.focus(),
                 "tools.agentControl" => self.agent_window = true,
+                "recovery.list" => self.history = result.as_ref().ok().map(History::new),
                 "nav.quickSwitcher" => self.open_switcher(),
                 "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
                 "vault.browse" | "vault.recent" => {
@@ -368,6 +401,70 @@ impl App {
 
     /// The Agent Control window: the channel agents reach this window on, and their last
     /// requests (`tools.agentControl`, read again each frame while it shows).
+    /// A note's snapshots: pick one on the left, read it on the right, put it back.
+    fn local_history(&mut self, ctx: &egui::Context) {
+        let Some(mut h) = self.history.take() else { return };
+        let mut open = !ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        if h.preview.as_ref().map(|(id, _)| *id) != h.selected {
+            h.preview = h.selected.map(|id| {
+                let text = self
+                    .session
+                    .run("recovery.show", &json!({"id": id, "path": h.path}))
+                    .ok()
+                    .and_then(|r| r.get("text").and_then(Value::as_str).map(String::from))
+                    .unwrap_or_default();
+                (id, text)
+            });
+        }
+        let mut restore = None;
+        let name = std::path::Path::new(&h.path).file_stem().and_then(|n| n.to_str()).unwrap_or("").to_string();
+        egui::Window::new(format!("Local history · {name}"))
+            .open(&mut open)
+            .collapsible(false)
+            .default_size([680.0, 420.0])
+            .anchor(Align2::CENTER_TOP, [0.0, 60.0])
+            .show(ctx, |ui| {
+                if h.snapshots.is_empty() {
+                    ui.label("No snapshot of this note yet: one is taken when it is saved.");
+                    return;
+                }
+                ui.horizontal_top(|ui| {
+                    egui::ScrollArea::vertical().id_salt("snapshots").max_width(190.0).show(ui, |ui| {
+                        for (id, time, size) in &h.snapshots {
+                            let label = format!("{time}  ·  {size} B");
+                            if ui.selectable_label(h.selected == Some(*id), label).clicked() {
+                                h.selected = Some(*id);
+                            }
+                        }
+                    });
+                    ui.separator();
+                    ui.vertical(|ui| {
+                        egui::ScrollArea::vertical().id_salt("snapshot-text").max_height(340.0).show(ui, |ui| {
+                            let text = h.preview.as_ref().map_or("", |(_, t)| t.as_str());
+                            ui.add(egui::Label::new(egui::RichText::new(text).monospace()).wrap());
+                        });
+                        ui.separator();
+                        if ui.button("Restore this version").on_hover_text("Undo takes it back").clicked() {
+                            restore = h.selected;
+                        }
+                    });
+                });
+            });
+        if let Some(id) = restore {
+            let path = h.path.clone();
+            let here = self.session.path.as_ref().is_some_and(|p| p.to_string_lossy() == path);
+            if !here {
+                self.run("file.open", json!({"path": path}));
+            }
+            self.run("recovery.restore", json!({"id": id}));
+            self.editor.reveal = true;
+            open = false;
+        }
+        if open {
+            self.history = Some(h);
+        }
+    }
+
     fn agent_control(&mut self, ctx: &egui::Context) {
         if !self.agent_window {
             return;
@@ -817,6 +914,7 @@ impl App {
         self.conflict(&ctx);
         self.picker(&ctx);
         self.agent_control(&ctx);
+        self.local_history(&ctx);
         if let Some(text) = self.copied.take() {
             ctx.copy_text(text);
         }
@@ -2039,6 +2137,33 @@ mod tests {
         assert_eq!(s.active_tab(), 0, "{:?}", s.tabs());
         assert_eq!(s.doc.plain_text(), "# A\nalpha");
         assert_eq!(s.sel, pyrite_engine::Selection::caret(s.doc.end()));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// File recovery: Open Local History lists the note's snapshots and puts one back.
+    #[test]
+    fn local_history_restores_a_snapshot() {
+        let (dir, mut s) = vault("history");
+        s.snapshots = Some(dir.join(".cache-recovery"));
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        s.run("caret.docEnd", &json!({})).unwrap();
+        s.run("text.insert", &json!({"text": " beta"})).unwrap();
+        s.run("file.save", &json!({})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        h.state_mut().run("recovery.list", json!({}));
+        h.run();
+        // The note before Pyrite saved it (the save itself is within the 5-minute interval, and
+        // is the file on disk anyway).
+        let n = h.state().history.as_ref().map(|w| w.snapshots.len());
+        assert_eq!(n, Some(1));
+        let oldest = h.state().history.as_ref().and_then(|w| w.snapshots.last().map(|s| s.0));
+        h.state_mut().history.as_mut().unwrap().selected = oldest;
+        h.run();
+        h.get_by_label("Restore this version").click();
+        h.run();
+        assert_eq!(h.state().session.doc.plain_text(), "# A\nalpha");
+        assert!(h.state().history.is_none());
         let _ = std::fs::remove_dir_all(&dir);
     }
 

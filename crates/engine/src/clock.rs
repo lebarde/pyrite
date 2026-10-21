@@ -93,6 +93,11 @@ pub fn now() -> DateTime {
     DateTime::from_unix(secs.saturating_add(local_offset()))
 }
 
+/// A Unix time (seconds) on the local wall clock.
+pub fn local(secs: i64) -> DateTime {
+    DateTime::from_unix(secs.saturating_add(local_offset()))
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 fn local_offset() -> i64 {
     use chrono::Offset;

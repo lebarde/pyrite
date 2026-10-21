@@ -86,6 +86,7 @@ fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut session = Session::new(Document::new());
     session.remember_vaults();
+    session.keep_snapshots();
     session.remember_workspace();
     let mut control = None;
     // Without a vault, a note or the sample named: the last vault opened.

@@ -287,6 +287,10 @@ fn save(s: &mut Session, v: &Value) -> CmdResult {
     };
     let target = s.access.check_write(&path)?;
     crate::disk::check_write(s, &target)?;
+    let markdown = io::format_of(&target).is_ok_and(|f| f == pyrite_formats::Format::Markdown);
+    if markdown {
+        crate::recovery::before_save(s, &target);
+    }
     let (format, resolved) = io::save_path(&s.access, &path, &s.doc)?;
     if !format.is_lossy() {
         crate::disk::seen(s, &resolved);
@@ -298,6 +302,7 @@ fn save(s: &mut Session, v: &Value) -> CmdResult {
     }
     if format == pyrite_formats::Format::Markdown {
         crate::vault::saved(s, &resolved);
+        crate::recovery::saved(s, &resolved);
     }
     Ok(json!({"path": resolved, "lossy": format.is_lossy()}))
 }
@@ -321,6 +326,7 @@ fn rename(s: &mut Session, v: &Value) -> CmdResult {
     let relink = update_links(s, v).then(|| crate::relink::before(s, &from)).flatten();
     let new_path = io::rename_file(&s.access, &from, &to)?;
     crate::vault::moved(s, &from, &new_path);
+    crate::recovery::moved(s, &from, &new_path);
     if s.path.as_ref() == Some(&from)
         && let Some(file_name) = new_path.file_name().and_then(|n| n.to_str())
     {
@@ -526,6 +532,7 @@ fn vault_move_file(s: &mut Session, v: &Value) -> CmdResult {
     let relink = update_links(s, v).then(|| crate::relink::before(s, &from)).flatten();
     let moved = io::rename_file(&s.access, &from, &to)?;
     crate::vault::moved(s, &from, &moved);
+    crate::recovery::moved(s, &from, &moved);
     follow_move(s, &from, &moved);
     let links = relink.map(|b| crate::relink::after(s, b, &moved));
     Ok(json!({"from": from, "to": moved, "linksUpdated": links}))

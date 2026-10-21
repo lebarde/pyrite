@@ -15,6 +15,10 @@ const FILE: &str = "options.json";
 const MAX_BYTES: usize = 64 * 1024;
 /// Longest folder or format setting, in bytes.
 pub const MAX_SETTING: usize = 256;
+/// The longest interval between snapshots, in minutes (a day).
+pub const MAX_SNAPSHOT_MINUTES: u32 = 1440;
+/// The longest a snapshot is kept, in days (ten years).
+pub const MAX_SNAPSHOT_DAYS: u32 = 3650;
 
 /// Where a new note goes (Obsidian's "Default location for new notes").
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -88,6 +92,10 @@ pub struct Options {
     pub focus_allow_delete: bool,
     /// Focus Mode: the caret's line stays in the middle of the screen (typewriter scrolling).
     pub focus_typewriter: bool,
+    /// File recovery: minutes between two snapshots of a note (0: at every save).
+    pub snapshot_minutes: u32,
+    /// File recovery: days a snapshot is kept.
+    pub snapshot_days: u32,
 }
 
 impl Default for Options {
@@ -106,6 +114,8 @@ impl Default for Options {
             focus_dim: false,
             focus_allow_delete: true,
             focus_typewriter: false,
+            snapshot_minutes: 5,
+            snapshot_days: 7,
         }
     }
 }
@@ -152,6 +162,8 @@ impl Options {
             }
         }
         self.local_graph_depth = self.local_graph_depth.clamp(1, crate::graph_view::MAX_DEPTH);
+        self.snapshot_minutes = self.snapshot_minutes.min(MAX_SNAPSHOT_MINUTES);
+        self.snapshot_days = self.snapshot_days.clamp(1, MAX_SNAPSHOT_DAYS);
         self
     }
 }

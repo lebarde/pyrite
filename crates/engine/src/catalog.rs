@@ -30,6 +30,8 @@ File|Vault|Move File|vault.moveFile
 File|Operations|Copy Obsidian URL|file.copyUrl
 File|Operations|Copy File Path|file.copyPath
 File|Export|Export PDF|file.exportPdf
+File|Recovery|Open Local History|recovery.list
+File|Recovery|Restore Snapshot|recovery.restore
 Edit|History|Undo|edit.undo
 Edit|History|Redo|edit.redo
 Edit|History|Repeat Last Action|edit.repeat

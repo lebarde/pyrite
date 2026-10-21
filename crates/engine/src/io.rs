@@ -282,6 +282,24 @@ pub fn is_folder(access: &FileAccess, p: &Path) -> bool {
     access.check_read(p).is_ok_and(|c| c.is_dir())
 }
 
+/// The files in `dir` (hidden ones skipped), sorted by name: `(name, size in bytes)`. At most
+/// `max` of them.
+pub fn list_files(access: &FileAccess, dir: &Path, max: usize) -> Result<Vec<(String, u64)>, CmdError> {
+    let dir = access.check_read(dir)?;
+    let entries = fs::read_dir(&dir).map_err(|e| CmdError::Failed(format!("{}: {e}", dir.display())))?;
+    let mut out: Vec<(String, u64)> = entries
+        .filter_map(Result::ok)
+        .filter_map(|e| {
+            let meta = e.metadata().ok().filter(fs::Metadata::is_file)?;
+            Some((e.file_name().to_string_lossy().into_owned(), meta.len()))
+        })
+        .filter(|(n, _)| !n.starts_with('.'))
+        .take(max)
+        .collect();
+    out.sort();
+    Ok(out)
+}
+
 /// Whether a folder looks like a vault (it has Pyrite's or Obsidian's settings folder).
 pub fn is_vault(dir: &Path) -> bool {
     dir.join(".pyrite").is_dir() || dir.join(".obsidian").is_dir()

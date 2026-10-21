@@ -106,11 +106,19 @@ pub fn resolve(s: &mut Session, keep: &str) -> CmdResult {
     let path = s.path.clone().ok_or_else(|| CmdError::Disabled("the note has no file".into()))?;
     match keep {
         "mine" => {
+            // The other program's version is kept as a snapshot.
+            if let Ok(theirs) = io::read_text(&s.access, &path, pyrite_model::MAX_DOC_BYTES) {
+                crate::recovery::take(s, &path, &theirs, true);
+            }
             s.disk.open.remove(&path);
             let r = s.run("file.save", &json!({}))?;
             Ok(json!({"kept": "mine", "path": r.get("path")}))
         }
         "disk" => {
+            // The dropped edits are kept as a snapshot.
+            if let Some(mine) = crate::recovery::text_of(&s.doc) {
+                crate::recovery::take(s, &path, &mine, true);
+            }
             reload_active(s, &path)?;
             Ok(json!({"kept": "disk", "path": path}))
         }

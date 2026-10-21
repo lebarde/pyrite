@@ -156,6 +156,9 @@ pub struct Session {
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
     /// keeps it: `vault.open` records each vault there. `None` (the default): no list.
     pub recent_vaults: Option<PathBuf>,
+    /// Where this session keeps the notes' snapshots (`recovery/` in the user's cache folder,
+    /// [`crate::recovery`]), when it does. `None` (the default): none.
+    pub snapshots: Option<PathBuf>,
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
@@ -206,6 +209,7 @@ impl Session {
             appearance: Appearance::default(),
             options: crate::options::Options::default(),
             recent_vaults: None,
+            snapshots: None,
             files_version: 0,
             disk: crate::disk::Disk::default(),
             clipboard: String::new(),
@@ -232,6 +236,11 @@ impl Session {
     /// Keep the user's list of recent vaults (the app and the CLI do; see [`crate::recent`]).
     pub fn remember_vaults(&mut self) {
         self.recent_vaults = crate::io::cache_dir().map(|d| d.join(crate::recent::FILE));
+    }
+
+    /// Keep snapshots of the notes as they are saved (File recovery; the app and the CLI do).
+    pub fn keep_snapshots(&mut self) {
+        self.snapshots = crate::io::cache_dir().map(|d| d.join(crate::recovery::DIR));
     }
 
     /// Save the vault's open tabs as they change, and reopen them when the vault opens (the

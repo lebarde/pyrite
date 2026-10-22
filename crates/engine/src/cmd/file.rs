@@ -59,7 +59,7 @@ pub fn specs() -> Vec<CommandSpec> {
         .example(r#"{"path": "example.md"}"#)
         .pure(),
         CommandSpec::new("file.exportPdf", "Export to PDF", "File › Export", export_pdf).files()
-            .params(r#"{"path"?: string (default: next to the note, with .pdf; relative: in the vault), "pageSize"?: "a4" | "letter", "fontSize"?: n (points, default 11), "title"?: bool (default true: the note's name on top)}"#)
+            .params(r#"{"path"?: string (default: next to the note, with .pdf; relative: in the vault), "pageSize"?: "a4" | "letter", "fontSize"?: n (points, default 11), "title"?: bool (default true: the note's name on top), "pageNumbers"?: bool (default false: "n / N" at the foot of each page)} (pictures embedded alone on a line are drawn)"#)
             .when(|s| if s.tab.path.is_some() || s.vault_root.is_some() { None } else { Some("save the note first (or run it with `path` from a vault)") })
             .pure(),
         CommandSpec::new("file.copyUrl", "Copy Pyrite URL", "File › Copy Path", copy_url).files()
@@ -652,6 +652,8 @@ fn export_pdf(s: &mut Session, v: &Value) -> CmdResult {
         font_size: p::f64(v, "fontSize").map_or(11.0, |f| f as f32),
         // The theme's colours (code tokens, callouts), in its light scheme: paper is white.
         palette: crate::pdf::Palette::of(&s.appearance),
+        pictures: crate::pdf::load_pictures(s, &s.tab.doc),
+        page_numbers: p::bool(v, "pageNumbers") == Some(true),
     };
     let (bytes, pages) = crate::pdf::export(&s.tab.doc, &opts)?;
     let written = io::write_bytes(&s.access, &dest, &bytes)?;

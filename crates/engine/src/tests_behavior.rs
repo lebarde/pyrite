@@ -1739,6 +1739,24 @@ fn notes_are_exported_to_pdf() {
     );
     assert!(s.run("file.exportPdf", &json!({"pageSize": "a0"})).is_err());
     assert!(!s.tab.dirty);
+
+    // #13: a picture embedded alone on its line is drawn (with its transparency); page numbers.
+    let mut png = Vec::new();
+    image::RgbaImage::from_fn(40, 20, |x, _| image::Rgba([200, 30, 30, if x < 20 { 255 } else { 0 }]))
+        .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+        .unwrap();
+    std::fs::write(dir.join("notes/red.png"), &png).unwrap();
+    std::fs::write(
+        dir.join("notes/Pics.md"),
+        "# Pics\n![[red.png|100]]\ntext ![[red.png]] inline\n![missing](nope.png)",
+    )
+    .unwrap();
+    s.run("file.open", &json!({"path": "notes/Pics.md"})).unwrap();
+    s.run("file.exportPdf", &json!({"pageNumbers": true})).unwrap();
+    let pdf = String::from_utf8_lossy(&std::fs::read(dir.join("notes/Pics.pdf")).unwrap()).into_owned();
+    assert_eq!(pdf.matches("/Subtype /Image").count(), 2, "the picture and its alpha");
+    assert!(pdf.contains("/Width 40 /Height 20 /ColorSpace /DeviceRGB") && pdf.contains("/SMask"));
+    assert!(pdf.contains("/XObject << /Im0"));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

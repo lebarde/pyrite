@@ -2441,6 +2441,7 @@ name = "pyrite-engine"
 version = "0.1.0"
 dependencies = [
  "chrono",
+ "image",
  "miniz_oxide 0.8.9",
  "pyrite-formats",
  "pyrite-model",

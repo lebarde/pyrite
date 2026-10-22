@@ -8,7 +8,8 @@
 //! diagrams (vector paths, in the theme's `div.mermaid` colours, light scheme), and math
 //! (`$…$` and `$$` blocks, drawn from the same layout as on screen,
 //! `pyrite_render::math::layout`, in STIX Two Math, embedded as OpenType/CFF).
-//! Pictures are named, not drawn (yet).
+//! Pictures embedded alone on their line are drawn (decoded by [`load_pictures`], with their
+//! transparency); page numbers on request.
 #![deny(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -124,12 +125,91 @@ pub struct Options {
     pub font_size: f32,
     /// The theme's colours.
     pub palette: Palette,
+    /// The pictures embeds name, by their target as written ([`load_pictures`]).
+    pub pictures: std::collections::HashMap<String, Picture>,
+    /// "n / N" at the foot of each page.
+    pub page_numbers: bool,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { page: A4, title: None, font_size: 11.0, palette: Palette::default() }
+        Options {
+            page: A4,
+            title: None,
+            font_size: 11.0,
+            palette: Palette::default(),
+            pictures: std::collections::HashMap::new(),
+            page_numbers: false,
+        }
     }
+}
+
+/// A decoded picture: 8-bit RGB pixels, row after row, and its alpha if it has any; the
+/// width its embed asks for (`![[a.png|300]]`), in pixels.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Picture {
+    pub width: u32,
+    pub height: u32,
+    pub rgb: Vec<u8>,
+    pub alpha: Option<Vec<u8>>,
+}
+
+/// Most pictures drawn in one PDF.
+pub const MAX_PICTURES: usize = 64;
+/// Longest side a picture keeps (larger ones are scaled down), in pixels.
+pub const MAX_PICTURE_SIDE: u32 = 2000;
+
+/// The embed alone on a line (`![[a.png|300]]`, `![alt](a.png)`): its target as written,
+/// and the width asked for.
+fn picture_embed(line: &str) -> Option<(String, Option<f32>)> {
+    let t = line.trim();
+    let inner = if let Some(rest) = t.strip_prefix("![[") {
+        rest.strip_suffix("]]")?
+    } else {
+        let rest = t.strip_prefix("![")?;
+        let (_, url) = rest.split_once("](")?;
+        url.strip_suffix(')')?
+    };
+    if inner.is_empty() || inner.contains("]]") || inner.contains("![") {
+        return None;
+    }
+    let (_, _, size) = crate::attachments::split_target(inner);
+    Some((inner.to_string(), size))
+}
+
+/// The pictures the note embeds alone on a line, decoded (those that can't be read or
+/// decoded are left out: their embed prints as text).
+pub fn load_pictures(s: &crate::Session, doc: &Document) -> std::collections::HashMap<String, Picture> {
+    let mut out = std::collections::HashMap::new();
+    for b in &doc.blocks {
+        if out.len() >= MAX_PICTURES {
+            break;
+        }
+        let Some((target, _)) = picture_embed(&b.text) else { continue };
+        if out.contains_key(&target) {
+            continue;
+        }
+        let Some(crate::attachments::Embedded::Image(path)) = crate::attachments::resolve(s, &target) else { continue };
+        let Ok(bytes) = crate::attachments::read(s, &path) else { continue };
+        let Ok(img) = image::load_from_memory(&bytes) else { continue };
+        let img = if img.width().max(img.height()) > MAX_PICTURE_SIDE {
+            img.thumbnail(MAX_PICTURE_SIDE, MAX_PICTURE_SIDE)
+        } else {
+            img
+        };
+        let rgba = img.to_rgba8();
+        let (width, height) = rgba.dimensions();
+        let raw = rgba.into_raw();
+        let mut rgb = Vec::with_capacity(raw.len() / 4 * 3);
+        let mut alpha = Vec::with_capacity(raw.len() / 4);
+        for &[r, g, b, a] in raw.as_chunks::<4>().0 {
+            rgb.extend_from_slice(&[r, g, b]);
+            alpha.push(a);
+        }
+        let alpha = alpha.iter().any(|a| *a < 255).then_some(alpha);
+        out.insert(target, Picture { width, height, rgb, alpha });
+    }
+    out
 }
 
 /// A colour: red, green, blue from 0 to 1.
@@ -278,6 +358,8 @@ struct Para {
     figure: Option<pyrite_render::mermaid::Geometry>,
     /// A `$$` block's formula instead of text, centred.
     math: Option<MathLayout>,
+    /// A picture instead of text: its target, and the width asked for (pixels).
+    picture: Option<(String, Option<f32>)>,
 }
 
 /// Characters a font may lack, as text it has.
@@ -314,6 +396,7 @@ fn para_of(block: &Block, base: f32, role: Role, notes: &footnote::Footnotes, pa
         rule: false,
         figure: None,
         math: None,
+        picture: None,
     };
     if block.kind == BlockKind::Normal && matches!(trimmed, "---" | "***" | "___") {
         p.rule = true;
@@ -734,6 +817,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                 rule: false,
                 figure: None,
                 math: None,
+                picture: None,
             });
         }
     }
@@ -761,6 +845,22 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
         }
     }
     for (i, b) in doc.blocks.iter().enumerate().filter(|(i, _)| !notes.is_def(*i)) {
+        if let Some((target, size)) = picture_embed(&b.text).filter(|(t, _)| opts.pictures.contains_key(t)) {
+            paras.push(Para {
+                spans: Vec::new(),
+                size: base,
+                indent: 0.0,
+                space_before: base * 0.4,
+                space_after: base * 0.8,
+                bar: None,
+                background: None,
+                rule: false,
+                figure: None,
+                math: None,
+                picture: Some((target, size)),
+            });
+            continue;
+        }
         match math_of.get(i).cloned().flatten() {
             Some(Some(tex)) => {
                 paras.push(Para {
@@ -774,6 +874,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                     rule: false,
                     figure: None,
                     math: Some(math::layout(&tex, true)),
+                    picture: None,
                 });
                 continue;
             }
@@ -792,6 +893,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                 rule: false,
                 figure: Some(g.clone()),
                 math: None,
+                picture: None,
             }),
             Some(_) => {}
             None => paras.extend(para_of(b, base, role(i), &notes, pal)),
@@ -809,6 +911,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
             rule: true,
             figure: None,
             math: None,
+            picture: None,
         });
         let gathered = notes.notes.iter().filter_map(|n| doc.block(n.def));
         paras.extend(gathered.filter_map(|b| para_of(b, base * 0.9, Role::Footnote, &notes, pal)));
@@ -820,6 +923,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
     let top = ph - margin;
     let mut y = top;
     let mut after_block = false;
+    let mut used_pictures: Vec<String> = Vec::new();
     for p in &paras {
         // Room after a code block.
         if after_block && p.background.is_none() {
@@ -850,6 +954,38 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
             y -= p.space_before;
             let x = margin + ((width - m.width * size) / 2.0).max(0.0);
             draw_math(&mut page, &mut fonts, m, x, y - m.ascent * size, size, TEXT);
+            y -= h + p.space_after;
+            continue;
+        }
+        if let Some((target, asked)) = &p.picture
+            && let Some(pic) = opts.pictures.get(target)
+        {
+            // Its own size (a pixel is ¾ of a point), or the width asked for; never wider than
+            // the text nor taller than a page.
+            let (px_w, px_h) = (pic.width.max(1) as f32, pic.height.max(1) as f32);
+            let mut w = asked.unwrap_or(px_w) * 0.75;
+            w = w.min(width);
+            let mut h = w * px_h / px_w;
+            if h > top - margin {
+                h = top - margin;
+                w = h * px_w / px_h;
+            }
+            if y - p.space_before - h < margin {
+                pages.push(std::mem::take(&mut page));
+                if pages.len() >= MAX_PAGES {
+                    return Err(CmdError::Failed(format!("the note makes more than {MAX_PAGES} pages")));
+                }
+                y = top;
+            }
+            y -= p.space_before;
+            let index = match used_pictures.iter().position(|t| t == target) {
+                Some(i) => i,
+                None => {
+                    used_pictures.push(target.clone());
+                    used_pictures.len() - 1
+                }
+            };
+            let _ = writeln!(page, "q {w:.2} 0 0 {h:.2} {margin:.2} {:.2} cm /Im{index} Do Q", y - h);
             y -= h + p.space_after;
             continue;
         }
@@ -949,6 +1085,23 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
         y -= p.space_after;
     }
     pages.push(page);
+    if opts.page_numbers {
+        let n = pages.len();
+        for (i, page) in pages.iter_mut().enumerate() {
+            let label = format!("{} / {n}", i + 1);
+            let size = (base * 0.8).max(6.0);
+            let w = fonts.width(FontKey::Sans, &label, size);
+            let hex = fonts.encode(FontKey::Sans, &label);
+            let _ = writeln!(
+                page,
+                "BT /F{} {size:.2} Tf {} 0 Ts {:.2} {:.2} Td <{hex}> Tj ET",
+                FontKey::Sans.resource(),
+                color_op(MUTED, false),
+                (pw - w) / 2.0,
+                margin / 2.0
+            );
+        }
+    }
 
     // The objects: 1 catalog, 2 page tree, 3 info, then fonts, then pages and their contents.
     let mut objects: Vec<Vec<u8>> = vec![Vec::new(), Vec::new(), Vec::new()];
@@ -1045,12 +1198,54 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
         );
         font_refs.push((key.resource(), font_id));
     }
+    // The pictures: an RGB image each, its alpha as a soft mask.
+    let mut picture_refs: Vec<(usize, usize)> = Vec::new();
+    for (i, target) in used_pictures.iter().enumerate() {
+        let Some(pic) = opts.pictures.get(target) else { continue };
+        let mut smask = String::new();
+        if let Some(alpha) = &pic.alpha {
+            let packed = deflate(alpha);
+            let id = objects.len() + 1;
+            let mut obj = format!(
+                "<< /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length {} >>\nstream\n",
+                pic.width,
+                pic.height,
+                packed.len()
+            )
+            .into_bytes();
+            obj.extend_from_slice(&packed);
+            obj.extend_from_slice(b"\nendstream");
+            objects.push(obj);
+            smask = format!(" /SMask {id} 0 R");
+        }
+        let packed = deflate(&pic.rgb);
+        let id = objects.len() + 1;
+        let mut obj = format!(
+            "<< /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode{smask} /Length {} >>\nstream\n",
+            pic.width,
+            pic.height,
+            packed.len()
+        )
+        .into_bytes();
+        obj.extend_from_slice(&packed);
+        obj.extend_from_slice(b"\nendstream");
+        objects.push(obj);
+        picture_refs.push((i, id));
+    }
     let resources = {
         let mut r = String::from("<< /Font << ");
         for (res, id) in &font_refs {
             let _ = write!(r, "/F{res} {id} 0 R ");
         }
-        r.push_str(">> >>");
+        r.push_str(">> ");
+        if !picture_refs.is_empty() {
+            r.push_str("/XObject << ");
+            for (i, id) in &picture_refs {
+                let _ = write!(r, "/Im{i} {id} 0 R ");
+            }
+            r.push_str(">> ");
+        }
+        r.push_str(">>");
         r
     };
     let mut kids = Vec::new();
@@ -1177,6 +1372,29 @@ mod tests {
         dark.scheme = pyrite_style::Scheme::Dark;
         dark.rebuild();
         assert_eq!(Palette::of(&dark), *pal);
+    }
+
+    /// #13: a picture alone on its line is drawn at the width asked for (a pixel is ¾ point),
+    /// never wider than the text; an embed inside text stays text; page numbers at the foot.
+    #[test]
+    fn pictures_and_page_numbers() {
+        let doc = Document::from_text("![[a.png|200]]\nsee ![[a.png]] here\n![[big.png]]").unwrap();
+        let mut opts = Options { page_numbers: true, ..Options::default() };
+        let pic = |w: u32, h: u32| Picture { width: w, height: h, rgb: vec![9; (w * h * 3) as usize], alpha: None };
+        opts.pictures.insert("a.png|200".into(), pic(10, 5));
+        opts.pictures.insert("big.png".into(), pic(4000, 1000));
+        let (pdf, pages) = export(&doc, &opts).unwrap();
+        assert_eq!(pages, 1);
+        let c = contents(&pdf);
+        assert!(c.contains("q 150.00 0 0 75.00 56.00"), "200 px asked: 150 pt wide");
+        let width = A4.0 - 112.0;
+        assert!(c.contains(&format!("q {width:.2} 0 0 {:.2} 56.00", width / 4.0)), "too wide: the text's width");
+        assert_eq!(c.matches(" Do Q").count(), 2);
+        assert!(c.contains(" 28.00 Td"), "the page number at the foot");
+        assert!(!String::from_utf8_lossy(&pdf).contains("/SMask"));
+        for junk in ["![[", "![[]]", "![]()", "![a](b", "![[a]] ![[b]]", "![x](![y](z))"] {
+            let _ = picture_embed(junk);
+        }
     }
 
     /// Mermaid diagrams are drawn (paths and their labels); one that can't be drawn stays code.

@@ -45,6 +45,7 @@ pub enum LeftView {
     Files,
     Search,
     Tags,
+    Bookmarks,
 }
 
 /// What the right side panel shows.
@@ -130,6 +131,8 @@ pub struct Session {
     pub search_query: String,
     /// The vault's options: files and links, templates (`files.*`, `templates.*`).
     pub options: crate::options::Options,
+    /// The vault's bookmarks (`bookmark.*`), loaded on first use ([`crate::bookmarks::of`]).
+    pub bookmarks: crate::bookmarks::Bookmarks,
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
     /// keeps it: `vault.open` records each vault there. `None` (the default): no list.
     pub recent_vaults: Option<PathBuf>,
@@ -179,6 +182,7 @@ impl Session {
             access: FileAccess::Unrestricted,
             appearance: Appearance::default(),
             options: crate::options::Options::default(),
+            bookmarks: crate::bookmarks::Bookmarks::default(),
             recent_vaults: None,
             snapshots: None,
             files_version: 0,

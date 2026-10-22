@@ -48,6 +48,7 @@ impl Ask {
             NoteAsk::Delete => Ask::Delete(path),
             NoteAsk::Copy(id) => Ask::Run(id, json!({"path": path})),
             NoteAsk::History => Ask::Run("recovery.list", json!({"path": path})),
+            NoteAsk::Bookmark => Ask::Run("bookmark.toggleFile", json!({"path": path})),
         }
     }
 }

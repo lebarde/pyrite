@@ -73,6 +73,11 @@ pub fn removed(s: &mut Session, p: &Path) {
 /// A note moved from `from` (already gone) to `to`: index it at its new place. A folder that
 /// moved takes its notes along: the vault is indexed again.
 pub fn moved(s: &mut Session, from: &Path, to: &Path) {
+    if let Some(root) = s.vault_root.clone()
+        && let (Some(a), Some(b)) = (io::vault_relative(&root, from), io::vault_relative(&root, to))
+    {
+        crate::bookmarks::moved(s, &a, &b);
+    }
     if io::is_folder(&s.access, to) {
         reindex(s);
         return;

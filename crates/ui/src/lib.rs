@@ -986,6 +986,7 @@ impl App {
                         pyrite_engine::LeftView::Files => self.explorer.show(ui, &mut self.look, &mut self.session),
                         pyrite_engine::LeftView::Search => self.search.show(ui, &mut self.look, &mut self.session),
                         pyrite_engine::LeftView::Tags => self.tags_pane.show(ui, &mut self.look, &mut self.session),
+                        pyrite_engine::LeftView::Bookmarks => panels::bookmarks(ui, &mut self.look, &mut self.session),
                     };
                     switch.or(view)
                 });

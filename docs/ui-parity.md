@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (backlinks: mentions) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (backlinks: mentions; bookmarks; random note) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -12,6 +12,8 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Open vault | vault switcher | in-app folder picker (vaults marked) with the recent vaults first (reopen, remove from list), "Switch vault" in the explorer; the app starts in the last vault opened; `--vault DIR`, `--vault-here`, `--no-vault` | 🟡 |
 | Quick Switcher (`Mod+O`) | fuzzy note search | fuzzy search over names and paths (the name counts more), arrows, Enter opens | 🟡 |
 | Backlinks | linked and unlinked mentions | linked mentions with their lines (a click goes to the line), unlinked mentions (the name or an alias as a word, outside links and code; looked for when the section opens) with a Link action (`link.mentions`, `link.linkMention`); outgoing links and the notes named without a link as a command (`link.outgoing`), no pane yet | 🟡 |
+| Bookmarks | notes, headings, folders, searches, groups; drag to reorder | a left pane (`workspace.showBookmarks`): notes, headings, folders, searches in order; a click opens, Mod+click in a new tab; the menu moves up/down or removes; Bookmark in a note's menu; saved in `.pyrite/bookmarks.json`, a vault's Obsidian list read (never written), its groups flattened; follow moves; no groups, no dragging | 🟡 |
+| Random note | opens a random note | `nav.openRandomNote` (palette), never the open note | ✅ |
 | Shortcuts | | `CommandSpec::shortcut` | 🟡 |
 | Command palette | fuzzy search, arrows, Enter | fuzzy search with each command's icon; arrows, Page Up/Down scroll to the selection; Enter runs; required parameters asked for (JSON, prefilled with the example) | 🟡 |
 | Editor: Live Preview | syntax hidden except on the caret's line | same, from `crates/render` runs (headings, emphasis, links and aliases, embeds, lists, to-dos drawn in code, quotes, code fences, comments, math as code) | 🟡 |
@@ -60,6 +62,7 @@ evidence is Pyrite's own tests and headless screenshots.
 | 2026-10-20 | minor | Missing elements listed (images, suggestions, search, tabs, properties, settings, graph) |
 | 2026-10-21 | minor | Recent vaults in the vault picker, last vault reopened at launch |
 | 2026-10-20 | minor | G5.2: explorer menus, vault picker |
+| 2026-10-22 | minor | Bookmarks pane, random note |
 | 2026-10-22 | minor | Backlinks pane: lines, unlinked mentions, Link |
 | 2026-10-20 | minor | G5.1: file explorer, Quick Switcher, backlinks panel, autosave |
 | 2026-10-20 | minor | G4.5: tables |

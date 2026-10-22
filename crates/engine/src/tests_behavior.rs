@@ -1209,6 +1209,69 @@ fn mentions_linked_unlinked_and_outgoing() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Bookmarks: a note (toggled), a heading, a folder, a search; listed in order, renamed,
+/// reordered, opened; saved in `.pyrite/bookmarks.json`; a moved note's bookmark follows it.
+/// A vault from Obsidian brings its list (read, never written). Random note: never the open
+/// one, the same seed the same note.
+#[test]
+fn bookmarks_and_random_note() {
+    let (dir, mut s) = temp_vault("bookmarks");
+    std::fs::create_dir_all(dir.join(".obsidian")).unwrap();
+    std::fs::write(
+        dir.join(".obsidian/bookmarks.json"),
+        r#"{"items":[{"type":"group","title":"G","items":[{"type":"file","path":"A.md"}]}]}"#,
+    )
+    .unwrap();
+    std::fs::write(dir.join("A.md"), "# A\n## Part\ntext\n").unwrap();
+    std::fs::write(dir.join("B.md"), "b\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let l = s.run("bookmark.list", &json!({})).unwrap();
+    assert_eq!(l["items"][0]["label"], json!("A"), "the vault's Obsidian list is read");
+
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    assert_eq!(s.run("bookmark.toggleFile", &json!({})).unwrap()["bookmarked"], json!(true));
+    s.run("bookmark.toggleFile", &json!({"path": "A.md", "heading": "Part"})).unwrap();
+    s.run("bookmark.addFolder", &json!({"path": "notes"})).unwrap();
+    s.run("bookmark.addSearch", &json!({"query": "tag:#x", "title": "Tagged"})).unwrap();
+    let l = s.run("bookmark.list", &json!({})).unwrap();
+    let labels: Vec<&str> = l["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap()).collect();
+    assert_eq!(labels, vec!["A", "B", "A#Part", "notes", "Tagged"]);
+    assert!(std::fs::read_to_string(dir.join(".pyrite/bookmarks.json")).unwrap().contains("\"subpath\": \"#Part\""));
+    assert!(!std::fs::read_to_string(dir.join(".obsidian/bookmarks.json")).unwrap().contains("B.md"), "never written");
+
+    s.run("bookmark.move", &json!({"from": 4, "to": 0})).unwrap();
+    s.run("bookmark.rename", &json!({"index": 0, "title": "X"})).unwrap();
+    s.run("bookmark.remove", &json!({"index": 1})).unwrap();
+    assert_eq!(s.run("bookmark.toggleFile", &json!({"path": "B.md"})).unwrap()["bookmarked"], json!(false));
+    let l = s.run("bookmark.list", &json!({})).unwrap();
+    let labels: Vec<&str> = l["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap()).collect();
+    assert_eq!(labels, vec!["X", "A#Part", "notes"]);
+
+    let r = s.run("bookmark.open", &json!({"index": 1})).unwrap();
+    assert_eq!(r["opened"], json!("A.md"));
+    assert_eq!(s.tab.sel.focus.block, 1, "at the heading");
+    s.run("bookmark.open", &json!({"index": 0})).unwrap();
+    assert_eq!((s.workspace.left_view, s.search_query.as_str()), (crate::LeftView::Search, "tag:#x"));
+    assert!(s.run("bookmark.open", &json!({"index": 9})).is_err());
+
+    s.run("file.rename", &json!({"from": "A.md", "to": "notes/A2.md"})).unwrap();
+    let l = s.run("bookmark.list", &json!({})).unwrap();
+    assert_eq!(l["items"][1]["path"], json!("notes/A2.md"), "{l}");
+    // A new session reads the saved list.
+    let mut again = Session::new(Document::new());
+    again.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(again.run("bookmark.list", &json!({})).unwrap()["items"].as_array().map(Vec::len), Some(3));
+
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    let a = s.run("nav.openRandomNote", &json!({"seed": 7})).unwrap();
+    assert_ne!(a["opened"], json!("B.md"));
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    assert_eq!(s.run("nav.openRandomNote", &json!({"seed": 7})).unwrap()["opened"], a["opened"]);
+    s.run("workspace.showBookmarks", &json!({})).unwrap();
+    assert_eq!(s.workspace.left_view, crate::LeftView::Bookmarks);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Insert Template: the template folder's notes are listed; one is inserted at the caret with
 /// its placeholders filled, and its properties join the note's (the note's own win).
 #[test]

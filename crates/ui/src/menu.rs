@@ -209,6 +209,8 @@ pub enum NoteAsk {
     Copy(&'static str),
     /// Its snapshots (`recovery.list`).
     History,
+    /// Bookmark it, or remove its bookmark (`bookmark.toggleFile`).
+    Bookmark,
 }
 
 /// A note's context menu (the file explorer, the graph view): its name on top, then open,
@@ -241,6 +243,9 @@ pub fn note(ui: &mut egui::Ui, look: &mut Look, s: &Session, title_text: &str) -
     });
     if let Some(Some(a)) = copy {
         ask = Some(a);
+    }
+    if command(ui, look, s, "bookmark.toggleFile", Some("Bookmark")) {
+        ask = Some(NoteAsk::Bookmark);
     }
     if command(ui, look, s, "recovery.list", Some("Open local history")) {
         ask = Some(NoteAsk::History);

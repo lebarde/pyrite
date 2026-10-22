@@ -184,6 +184,10 @@ pub const ICONS: &[(&str, &str)] = &[
     ("embed", "M6 4H4v16h2 M18 4h2v16h-2 M8 15l3-3 2 2 3-4"),
     // An arrow into a sheet: the notes that link here.
     ("backlinks", "M6 3h8l4 4v14H6z M14 3v4h4 M2 14h9 M8 11l3 3-3 3"),
+    // A ribbon hanging from a bar, notched at the bottom.
+    ("bookmark", "M7 3h10v18l-5-4-5 4z"),
+    // A die showing five.
+    ("random", "M4 4h16v16H4z M7.5 8h1 M15.5 8h1 M11.5 12h1 M7.5 16h1 M15.5 16h1"),
     ("split", "M3 4h18v16H3z M12 4v16"),
     ("split-h", "M3 4h18v16H3z M3 12h18"),
     // Three cards joined by arrows: a canvas.
@@ -367,6 +371,16 @@ pub fn for_command(id: &str) -> &'static str {
         "link.insertEmbed" => "embed",
         "link.showBacklinks" | "link.mentions" => "backlinks",
         "link.linkMention" => "wikilink",
+        "bookmark.toggleFile"
+        | "bookmark.addFolder"
+        | "bookmark.addSearch"
+        | "bookmark.list"
+        | "bookmark.open"
+        | "workspace.showBookmarks" => "bookmark",
+        "bookmark.remove" => "minus-circle",
+        "bookmark.rename" => "edit",
+        "bookmark.move" => "refresh",
+        "nav.openRandomNote" => "random",
         "link.outgoing" => "external",
         "link.followLink" => "external",
         "link.openInSplit" => "split",

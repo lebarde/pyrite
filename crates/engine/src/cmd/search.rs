@@ -98,6 +98,9 @@ fn snippet(line: &str, hits: &[(usize, usize)]) -> (String, Vec<(usize, usize)>)
 fn search_global(s: &mut Session, v: &Value) -> CmdResult {
     let raw = p::req_str(v, "query")?;
     let q = crate::query::Query::parse(raw, p::bool(v, "caseSensitive").unwrap_or(false));
+    if let Some(e) = &q.error {
+        return Err(CmdError::Params(e.clone()));
+    }
     if q.is_empty() {
         return Err(CmdError::Params("`query` has nothing to look for".into()));
     }
@@ -138,7 +141,8 @@ fn search_global(s: &mut Session, v: &Value) -> CmdResult {
         let text = doc.plain_text();
         let tags = tags_of.get(note).unwrap_or(&empty);
         let name = note.note_name();
-        let cand = crate::query::Candidate { path: note.as_str(), name, text: &text, tags };
+        let cand =
+            crate::query::Candidate { path: note.as_str(), name, text: &text, tags, properties: &doc.frontmatter };
         if !q.matches(&cand) {
             continue;
         }
@@ -161,7 +165,7 @@ fn search_global(s: &mut Session, v: &Value) -> CmdResult {
             }
         }
         // Notes whose name holds a searched word come first, then those with more hits.
-        let named = q.terms.iter().any(|t| !t.negated && name.to_lowercase().contains(&t.text));
+        let named = q.names_match(name);
         let rank = i64::from(named) * 1_000_000 + i64::try_from(lines.len()).unwrap_or(0);
         results.push((rank, json!({"path": note.as_str(), "name": name, "active": is_active, "matches": lines})));
     }

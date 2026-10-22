@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-21 · **Change:** minor (footnotes) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (search operators) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -61,7 +61,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Right-click a note (graph dot or explorer) | a menu headed by its name: Open in new tab, Rename…, Move file to… (a folder from the palette), Copy path › As Pyrite URL (`pyrite://open?vault=…&file=…`) / From vault folder / From system root, then Delete file (danger colour, confirmed, to `.trash`); every row shows its command's icon | `notes_paths_are_copied_and_notes_moved_into_folders`, `the_graph_button_menu_and_zoom` |
 | Reopen the vault | the tabs left open (notes, graphs) come back, the active one active, notes that are gone skipped (Settings › General › Reopen tabs at startup; the desktop app only: scripts and agents start empty, or run `workspace.restoreTabs`) | `the_tabs_come_back_when_the_vault_opens_again` |
 | F11 (`workspace.toggleFullscreen`) | full screen; Settings › Full screen: Normal (the whole window) or Focus Mode (only the note; Escape leaves it). Focus Mode options: dim the other paragraphs (off by default), allow deleting (on; off: Backspace, Delete, Cut and Undo do nothing and typing over a selection adds after it), keep the line centred (off: the caret's line stays where scrolling leaves it, toward the bottom) | `full_screen_and_focus_mode_without_deleting`, `focus_mode_shows_only_the_note` |
-| Search pane (Mod+Shift+F, the selection as the query) | words must all appear, `"phrases"`, `-word` excludes, `path:`, `file:`, `tag:` (nested tags too); the open note is searched as edited; each note lists its lines with the hits highlighted; a click on a line opens the note with the hit selected | `outline_search_switcher_and_tags`, `search_tags_outline_and_properties_panels` |
+| Search pane (Mod+Shift+F, the selection as the query) | words must all appear, `"phrases"`, `/regex/`, `OR`, `( … )` groups, `-` excludes a word or a group, `path:`, `file:`, `content:`, `tag:` (nested tags too), `line:`, `block:`, `section:`, `task:`, `task-todo:`, `task-done:`, `match-case:`, `ignore-case:`, `[property]`, `[property:value]`; an invalid regex says why; the open note is searched as edited; each note lists its lines with the hits highlighted; a click on a line opens the note with the hit selected | `outline_search_switcher_and_tags`, `search_tags_outline_and_properties_panels` |
 | Palette, Quick Switcher | fuzzy: letters in order, word starts and runs first; the note's name counts more than its folder | `letters_in_order_match_and_better_matches_score_higher` |
 | `[[Note#` / `[[Note\|` | the note's headings / aliases are suggested (`[[#`: the open note's); Enter writes `Note#Heading` / `Note\|alias` | `typing_a_link_suggests_notes_and_completes_it` |
 | Outline, tags, properties panels | outline: headings by level, the caret's highlighted, a click goes there; tags: counts, nested under parents, a click searches `tag:#…`; properties: edit (Enter), × removes, Add property | `search_tags_outline_and_properties_panels` |
@@ -91,6 +91,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Search: regex, OR, groups, line/block/section/task, case and property operators |
 | 2026-10-22 | minor | Footnotes: a known difference |
 | 2026-10-21 | minor | PDF export, split panes, canvas, agent control |
 | 2026-10-21 | minor | Search pane, fuzzy palette, heading and alias links, panels, embeds, attachments |

@@ -1544,6 +1544,18 @@ fn outline_search_switcher_and_tags() {
     s.run("text.insert", &json!({"text": " zebra"})).unwrap();
     assert_eq!(s.run("search.global", &json!({"query": "zebra"})).unwrap()["count"], json!(1));
     assert!(s.run("search.global", &json!({"query": "-only"})).is_err());
+    // OR, groups, regular expressions, line scopes, properties.
+    let r = s.run("search.global", &json!({"query": "bread OR zebra"})).unwrap();
+    assert_eq!(r["count"], json!(2));
+    let r = s.run("search.global", &json!({"query": r"/dr\w+t/ -(tag:home)"})).unwrap();
+    assert_eq!(r["count"], json!(2), "Draft.md and the weekly plan");
+    let r = s.run("search.global", &json!({"query": "line:(ship draft)"})).unwrap();
+    assert_eq!(r["count"], json!(0), "never on one line");
+    assert!(s.run("search.global", &json!({"query": "/(/"})).is_err(), "an invalid regex says why");
+    std::fs::write(dir.join("Status.md"), "---\nstatus: done\n---\nbody").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    let r = s.run("search.global", &json!({"query": "[status:done]"})).unwrap();
+    assert_eq!(r["results"][0]["path"], json!("Status.md"));
     let q = s.run("nav.quickSwitcher", &json!({"query": "wp"})).unwrap();
     assert_eq!(q["notes"][0], json!("notes/Weekly plan.md"));
     let t = s.run("search.tags", &json!({})).unwrap();

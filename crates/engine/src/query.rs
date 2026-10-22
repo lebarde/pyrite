@@ -1,8 +1,18 @@
-//! The search language of the search pane (`search.global`): words that must all appear
-//! (anywhere in the note), `"exact phrases"`, `-excluded` words, and operators
-//! `path:`, `file:`, `tag:` (also `tag:#x`; `tag:a` also finds `#a/b`), `line:(…)` is not
-//! supported yet. Case is ignored unless asked. Original syntax inspired by common search
-//! conventions.
+//! The search language of the search pane (`search.global`). Terms side by side must all match;
+//! `OR` between them makes either enough; `( … )` groups; `-` excludes a term or a group.
+//! A term is a word, a `"quoted phrase"` or a `/regular expression/`, alone or under an
+//! operator:
+//!
+//! - `file:` (the note's name), `path:` (its vault path), `content:` (its text), `tag:` (`tag:#x`
+//!   also finds `#x/y`);
+//! - `line:(…)`, `block:(…)` (a paragraph), `section:(…)` (from a heading to the next): the
+//!   whole group matches inside one line, block or section;
+//! - `task:`, `task-todo:`, `task-done:`: inside one task line (any, unchecked, checked);
+//! - `match-case:`, `ignore-case:`: case for the terms under it;
+//! - `[property]` (the note has it) and `[property:value]` (its value matches the term).
+//!
+//! Bare words look in the text. Case is ignored unless asked. The grammar follows the search
+//! syntax Obsidian 1.8.10 documents (feature names only); the code is ours.
 #![deny(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -13,10 +23,19 @@
     clippy::indexing_slicing
 )]
 
+use std::collections::BTreeMap;
+
 /// Most terms in a query.
 pub const MAX_TERMS: usize = 32;
+/// Deepest nesting of groups and operators.
+pub const MAX_DEPTH: usize = 16;
+/// Longest regular expression, in bytes.
+pub const MAX_REGEX: usize = 512;
+/// Most memory a compiled regular expression may take.
+const REGEX_SIZE: usize = 1 << 20;
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// Where a term looks.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Field {
     /// The note's text.
     Content,
@@ -28,18 +47,58 @@ pub enum Field {
     Tag,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Term {
-    pub field: Field,
-    pub text: String,
-    pub negated: bool,
+/// Which lines `task:` operators look at.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TaskKind {
+    Any,
+    Todo,
+    Done,
+}
+
+/// The pieces of text a scoped group must match within one of.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Unit {
+    Line,
+    Block,
+    Section,
+    Task(TaskKind),
+}
+
+/// What a term looks for.
+#[derive(Clone, Debug)]
+pub enum Pat {
+    /// A word or phrase (lowercased already when the case is ignored).
+    Text(String),
+    Regex(regex::Regex),
+}
+
+/// A parsed query expression.
+#[derive(Clone, Debug)]
+pub enum Expr {
+    And(Vec<Expr>),
+    Or(Vec<Expr>),
+    Not(Box<Expr>),
+    Term {
+        field: Field,
+        pat: Pat,
+        case_sensitive: bool,
+    },
+    /// The group must match inside one unit of the text.
+    Within(Unit, Box<Expr>),
+    /// `[name]` or `[name:value]`.
+    Property {
+        name: String,
+        value: Option<Box<Expr>>,
+    },
 }
 
 /// A parsed query.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug)]
 pub struct Query {
-    pub terms: Vec<Term>,
+    pub expr: Expr,
     pub case_sensitive: bool,
+    /// Why part of the query was not understood (e.g. an invalid regular expression), if so.
+    pub error: Option<String>,
 }
 
 /// What a note offers to a query.
@@ -48,101 +107,489 @@ pub struct Candidate<'a> {
     pub name: &'a str,
     pub text: &'a str,
     pub tags: &'a [String],
+    pub properties: &'a BTreeMap<String, String>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+enum Tok {
+    Open,
+    Close,
+    Or,
+    Minus,
+    /// `name:` before a term or group.
+    Op(String),
+    /// `[name]` or `[name:value]` (value raw).
+    Prop(String, Option<String>),
+    Phrase(String),
+    Regex(String),
+    Word(String),
+}
+
+fn tokenize(q: &str) -> Vec<Tok> {
+    let mut out = Vec::new();
+    let mut rest = q;
+    let mut budget = MAX_TERMS.saturating_mul(4);
+    loop {
+        rest = rest.trim_start();
+        let Some(c) = rest.chars().next() else { break };
+        budget = budget.saturating_sub(1);
+        if budget == 0 {
+            break;
+        }
+        let step = c.len_utf8();
+        let after = rest.get(step..).unwrap_or("");
+        match c {
+            '(' => {
+                out.push(Tok::Open);
+                rest = after;
+            }
+            ')' => {
+                out.push(Tok::Close);
+                rest = after;
+            }
+            '-' if !after.is_empty() && !after.starts_with(char::is_whitespace) => {
+                out.push(Tok::Minus);
+                rest = after;
+            }
+            '"' => {
+                let (inside, next) = until(after, '"');
+                out.push(Tok::Phrase(inside.to_string()));
+                rest = next;
+            }
+            '/' if after.contains('/') => {
+                let (inside, next) = regex_body(after);
+                out.push(Tok::Regex(inside));
+                rest = next;
+            }
+            '[' if after.contains(']') => {
+                let (inside, next) = until(after, ']');
+                let (name, value) = match inside.split_once(':') {
+                    Some((n, v)) => (n.trim().to_string(), Some(v.trim().to_string())),
+                    None => (inside.trim().to_string(), None),
+                };
+                out.push(Tok::Prop(name, value));
+                rest = next;
+            }
+            _ => {
+                let end = rest.find(|ch: char| ch.is_whitespace() || ch == '(' || ch == ')').unwrap_or(rest.len());
+                let word = rest.get(..end).unwrap_or("");
+                rest = rest.get(end..).unwrap_or("");
+                if word == "OR" {
+                    out.push(Tok::Or);
+                } else if let Some(op) = word.strip_suffix(':').filter(|op| is_operator(op)) {
+                    out.push(Tok::Op(op.to_string()));
+                } else if let Some((op, term)) = word.split_once(':').filter(|(op, _)| is_operator(op)) {
+                    out.push(Tok::Op(op.to_string()));
+                    // `path:"a b"` and `path:/re/` were cut at the first space: take them whole.
+                    let tail = term.len().saturating_add(rest.len());
+                    let from = q.len().saturating_sub(tail);
+                    rest = q.get(from..).unwrap_or("");
+                } else {
+                    out.push(Tok::Word(word.to_string()));
+                }
+            }
+        }
+    }
+    out
+}
+
+fn is_operator(op: &str) -> bool {
+    matches!(
+        op,
+        "file"
+            | "path"
+            | "content"
+            | "tag"
+            | "line"
+            | "block"
+            | "section"
+            | "task"
+            | "task-todo"
+            | "task-done"
+            | "match-case"
+            | "ignore-case"
+    )
+}
+
+/// The text up to `end` (or the rest) and what follows `end`.
+fn until(s: &str, end: char) -> (&str, &str) {
+    match s.find(end) {
+        Some(i) => (s.get(..i).unwrap_or(""), s.get(i.saturating_add(end.len_utf8())..).unwrap_or("")),
+        None => (s, ""),
+    }
+}
+
+/// A regular expression's body up to the closing `/` (`\/` stays inside).
+fn regex_body(s: &str) -> (String, &str) {
+    let mut body = String::new();
+    let mut escaped = false;
+    for (i, c) in s.char_indices() {
+        if c == '/' && !escaped {
+            return (body, s.get(i.saturating_add(1)..).unwrap_or(""));
+        }
+        escaped = c == '\\' && !escaped;
+        body.push(c);
+    }
+    (body, "")
+}
+
+struct Parser {
+    toks: Vec<Tok>,
+    at: usize,
+    terms: usize,
+    error: Option<String>,
+}
+
+#[derive(Clone, Copy)]
+struct Scope {
+    field: Field,
+    case_sensitive: bool,
+    depth: usize,
+}
+
+impl Parser {
+    fn peek(&self) -> Option<&Tok> {
+        self.toks.get(self.at)
+    }
+
+    fn bump(&mut self) -> Option<Tok> {
+        let t = self.toks.get(self.at).cloned();
+        self.at = self.at.saturating_add(1);
+        t
+    }
+
+    fn or(&mut self, sc: Scope) -> Expr {
+        let mut alts = vec![self.and(sc)];
+        while self.peek() == Some(&Tok::Or) {
+            self.bump();
+            alts.push(self.and(sc));
+        }
+        if alts.len() == 1 { alts.pop().unwrap_or(Expr::And(Vec::new())) } else { Expr::Or(alts) }
+    }
+
+    fn and(&mut self, sc: Scope) -> Expr {
+        let mut all = Vec::new();
+        while let Some(t) = self.peek() {
+            if matches!(t, Tok::Or | Tok::Close) {
+                break;
+            }
+            if let Some(e) = self.unary(sc) {
+                all.push(e);
+            }
+        }
+        if all.len() == 1 { all.pop().unwrap_or(Expr::And(Vec::new())) } else { Expr::And(all) }
+    }
+
+    fn unary(&mut self, sc: Scope) -> Option<Expr> {
+        if self.peek() == Some(&Tok::Minus) {
+            self.bump();
+            return self.unary(sc).map(|e| Expr::Not(Box::new(e)));
+        }
+        self.primary(sc)
+    }
+
+    /// One term or group; `None` for something empty (skipped).
+    fn primary(&mut self, sc: Scope) -> Option<Expr> {
+        if sc.depth >= MAX_DEPTH {
+            self.at = self.toks.len();
+            self.error = Some(format!("the query nests more than {MAX_DEPTH} levels deep"));
+            return None;
+        }
+        let inner = Scope { depth: sc.depth.saturating_add(1), ..sc };
+        match self.bump()? {
+            Tok::Open => {
+                let e = self.or(inner);
+                if self.peek() == Some(&Tok::Close) {
+                    self.bump();
+                }
+                Some(e)
+            }
+            Tok::Close | Tok::Or | Tok::Minus => None,
+            Tok::Op(op) => match op.as_str() {
+                "file" => self.primary(Scope { field: Field::File, ..inner }),
+                "path" => self.primary(Scope { field: Field::Path, ..inner }),
+                "content" => self.primary(Scope { field: Field::Content, ..inner }),
+                "tag" => self.primary(Scope { field: Field::Tag, ..inner }),
+                "match-case" => self.primary(Scope { case_sensitive: true, ..inner }),
+                "ignore-case" => self.primary(Scope { case_sensitive: false, ..inner }),
+                other => {
+                    let unit = match other {
+                        "line" => Unit::Line,
+                        "block" => Unit::Block,
+                        "section" => Unit::Section,
+                        "task-todo" => Unit::Task(TaskKind::Todo),
+                        "task-done" => Unit::Task(TaskKind::Done),
+                        _ => Unit::Task(TaskKind::Any),
+                    };
+                    let body = self.primary(Scope { field: Field::Content, ..inner });
+                    Some(Expr::Within(unit, Box::new(body.unwrap_or(Expr::And(Vec::new())))))
+                }
+            },
+            Tok::Prop(name, value) => {
+                if name.is_empty() {
+                    return None;
+                }
+                let value = value.filter(|v| !v.is_empty()).map(|v| {
+                    let mut sub = Parser { toks: tokenize(&v), at: 0, terms: self.terms, error: None };
+                    let e = sub.or(Scope { field: Field::Content, ..inner });
+                    self.terms = sub.terms;
+                    if self.error.is_none() {
+                        self.error = sub.error;
+                    }
+                    Box::new(e)
+                });
+                Some(Expr::Property { name: fold(&name, false), value })
+            }
+            Tok::Phrase(t) | Tok::Word(t) => self.term(sc, Pat::Text(t)),
+            Tok::Regex(r) => {
+                if r.len() > MAX_REGEX {
+                    self.error = Some(format!("a regular expression is longer than {MAX_REGEX} bytes"));
+                    return None;
+                }
+                match regex::RegexBuilder::new(&r)
+                    .case_insensitive(!sc.case_sensitive)
+                    .size_limit(REGEX_SIZE)
+                    .dfa_size_limit(REGEX_SIZE)
+                    .build()
+                {
+                    Ok(re) => self.term(sc, Pat::Regex(re)),
+                    Err(e) => {
+                        self.error = Some(format!("/{r}/ is not a valid regular expression: {e}"));
+                        None
+                    }
+                }
+            }
+        }
+    }
+
+    fn term(&mut self, sc: Scope, pat: Pat) -> Option<Expr> {
+        if self.terms >= MAX_TERMS {
+            return None;
+        }
+        let pat = match pat {
+            Pat::Text(t) => {
+                let t = if sc.field == Field::Tag { t.trim_start_matches('#').to_string() } else { t };
+                if t.is_empty() {
+                    return None;
+                }
+                Pat::Text(fold(&t, sc.case_sensitive))
+            }
+            re => re,
+        };
+        self.terms = self.terms.saturating_add(1);
+        Some(Expr::Term { field: sc.field, pat, case_sensitive: sc.case_sensitive })
+    }
+}
+
+fn fold(s: &str, case_sensitive: bool) -> String {
+    if case_sensitive { s.to_string() } else { s.to_lowercase() }
+}
+
+impl Pat {
+    fn found(&self, hay: &str, case_sensitive: bool) -> bool {
+        match self {
+            Pat::Text(t) if case_sensitive => hay.contains(t.as_str()),
+            Pat::Text(t) => hay.to_lowercase().contains(t.as_str()),
+            Pat::Regex(re) => re.is_match(hay),
+        }
+    }
+}
+
+/// The text's units: lines, blocks (paragraphs between blank lines), sections (from a heading
+/// to the next), or task lines (their text after the checkbox).
+fn units(text: &str, unit: Unit) -> Vec<&str> {
+    match unit {
+        Unit::Line => text.lines().collect(),
+        Unit::Block => {
+            split_at_lines(text, |l, _| l.trim().is_empty()).into_iter().filter(|b| !b.trim().is_empty()).collect()
+        }
+        Unit::Section => split_at_lines(text, |l, first| !first && is_heading(l)),
+        Unit::Task(kind) => text.lines().filter_map(|l| task_text(l, kind)).collect(),
+    }
+}
+
+fn is_heading(line: &str) -> bool {
+    let hashes = line.bytes().take_while(|b| *b == b'#').count();
+    (1..=6).contains(&hashes) && line.get(hashes..).is_some_and(|r| r.is_empty() || r.starts_with(' '))
+}
+
+/// Cut `text` before every line `cut` says starts a new piece (it gets whether it is the first).
+fn split_at_lines(text: &str, cut: impl Fn(&str, bool) -> bool) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut start = 0usize;
+    let mut pos = 0usize;
+    for line in text.split_inclusive('\n') {
+        if cut(line.trim_end_matches(['\n', '\r']), pos == 0) && pos > start {
+            out.push(text.get(start..pos).unwrap_or(""));
+            start = pos;
+        }
+        pos = pos.saturating_add(line.len());
+    }
+    out.push(text.get(start..).unwrap_or(""));
+    out
+}
+
+/// A task line's text after its checkbox, if it is a task of that kind.
+fn task_text(line: &str, kind: TaskKind) -> Option<&str> {
+    let t = line.trim_start();
+    let t = t.strip_prefix(['-', '*', '+']).or_else(|| {
+        let digits = t.bytes().take_while(u8::is_ascii_digit).count();
+        t.get(digits..).filter(|_| digits > 0).and_then(|r| r.strip_prefix(['.', ')']))
+    })?;
+    let t = t.strip_prefix(' ')?;
+    let mark = t.get(..3)?;
+    let mut chars = mark.chars();
+    let (open, mid, close) = (chars.next()?, chars.next()?, chars.next()?);
+    if open != '[' || close != ']' {
+        return None;
+    }
+    let done = mid != ' ';
+    let wanted = match kind {
+        TaskKind::Any => true,
+        TaskKind::Todo => !done,
+        TaskKind::Done => done,
+    };
+    wanted.then(|| t.get(3..).unwrap_or("").trim_start())
+}
+
+/// What an expression is evaluated against: the note and the slice of its text in scope.
+struct Ctx<'a> {
+    c: &'a Candidate<'a>,
+    text: &'a str,
+}
+
+impl Expr {
+    fn eval(&self, cx: &Ctx) -> bool {
+        match self {
+            Expr::And(all) => all.iter().all(|e| e.eval(cx)),
+            Expr::Or(any) => any.iter().any(|e| e.eval(cx)),
+            Expr::Not(e) => !e.eval(cx),
+            Expr::Term { field, pat, case_sensitive } => match field {
+                Field::Content => pat.found(cx.text, *case_sensitive),
+                Field::Path => pat.found(cx.c.path, *case_sensitive),
+                Field::File => pat.found(cx.c.name, *case_sensitive),
+                Field::Tag => cx.c.tags.iter().any(|tag| match pat {
+                    Pat::Text(t) => {
+                        let tag = fold(tag, *case_sensitive);
+                        tag == *t || tag.strip_prefix(t.as_str()).is_some_and(|r| r.starts_with('/'))
+                    }
+                    Pat::Regex(re) => re.is_match(tag),
+                }),
+            },
+            Expr::Within(unit, e) => units(cx.text, *unit).into_iter().any(|u| e.eval(&Ctx { c: cx.c, text: u })),
+            Expr::Property { name, value } => {
+                let found = cx.c.properties.iter().find(|(k, _)| k.to_lowercase() == *name);
+                match (found, value) {
+                    (None, _) => false,
+                    (Some(_), None) => true,
+                    (Some((_, v)), Some(e)) => e.eval(&Ctx { c: cx.c, text: v }),
+                }
+            }
+        }
+    }
+
+    /// Whether the expression has a term that must be present (not only exclusions).
+    fn positive(&self) -> bool {
+        match self {
+            Expr::And(all) => all.iter().any(Expr::positive),
+            Expr::Or(any) => !any.is_empty() && any.iter().all(Expr::positive),
+            Expr::Not(_) => false,
+            Expr::Term { .. } | Expr::Property { .. } => true,
+            Expr::Within(_, e) => e.positive(),
+        }
+    }
+
+    /// The text patterns that are looked for (not excluded), for highlighting.
+    fn content_pats<'a>(&'a self, out: &mut Vec<(&'a Pat, bool)>) {
+        match self {
+            Expr::And(v) | Expr::Or(v) => v.iter().for_each(|e| e.content_pats(out)),
+            Expr::Not(_) | Expr::Property { .. } => {}
+            Expr::Term { field: Field::Content, pat, case_sensitive } => out.push((pat, *case_sensitive)),
+            Expr::Term { .. } => {}
+            Expr::Within(_, e) => e.content_pats(out),
+        }
+    }
+
+    fn name_pats<'a>(&'a self, out: &mut Vec<(&'a Pat, bool)>) {
+        match self {
+            Expr::And(v) | Expr::Or(v) => v.iter().for_each(|e| e.name_pats(out)),
+            Expr::Not(_) | Expr::Property { .. } => {}
+            Expr::Term { field: Field::Content | Field::File, pat, case_sensitive } => out.push((pat, *case_sensitive)),
+            Expr::Term { .. } => {}
+            Expr::Within(_, e) => e.name_pats(out),
+        }
+    }
 }
 
 impl Query {
     pub fn parse(q: &str, case_sensitive: bool) -> Query {
-        let mut terms = Vec::new();
-        let mut rest = q.trim();
-        while !rest.is_empty() && terms.len() < MAX_TERMS {
-            let negated = rest.starts_with('-') && rest.len() > 1;
-            if negated {
-                rest = rest.get(1..).unwrap_or("");
+        let mut p = Parser { toks: tokenize(q), at: 0, terms: 0, error: None };
+        let sc = Scope { field: Field::Content, case_sensitive, depth: 0 };
+        let mut alts = Vec::new();
+        // A stray `)` ends `or` early: skip it and go on.
+        while p.at < p.toks.len() {
+            alts.push(p.or(sc));
+            if p.peek() == Some(&Tok::Close) {
+                p.bump();
             }
-            let (field, after) = [("path:", Field::Path), ("file:", Field::File), ("tag:", Field::Tag)]
-                .into_iter()
-                .find_map(|(p, f)| rest.strip_prefix(p).map(|r| (f, r)))
-                .unwrap_or((Field::Content, rest));
-            let (word, next) = if let Some(quoted) = after.strip_prefix('"') {
-                match quoted.find('"') {
-                    Some(end) => (quoted.get(..end).unwrap_or(""), quoted.get(end.saturating_add(1)..).unwrap_or("")),
-                    None => (quoted, ""),
-                }
-            } else {
-                let end = after.find(char::is_whitespace).unwrap_or(after.len());
-                (after.get(..end).unwrap_or(""), after.get(end..).unwrap_or(""))
-            };
-            let mut text = word.to_string();
-            if field == Field::Tag {
-                text = text.trim_start_matches('#').to_string();
-            }
-            if !case_sensitive {
-                text = text.to_lowercase();
-            }
-            if !text.is_empty() {
-                terms.push(Term { field, text, negated });
-            }
-            rest = next.trim_start();
         }
-        Query { terms, case_sensitive }
+        let expr = if alts.len() == 1 { alts.pop().unwrap_or(Expr::And(Vec::new())) } else { Expr::And(alts) };
+        Query { expr, case_sensitive, error: p.error }
     }
 
+    /// Whether the query looks for nothing (empty, or only exclusions).
     pub fn is_empty(&self) -> bool {
-        self.terms.iter().all(|t| t.negated)
+        !self.expr.positive()
     }
 
-    fn norm(&self, s: &str) -> String {
-        if self.case_sensitive { s.to_string() } else { s.to_lowercase() }
-    }
-
-    fn has(&self, t: &Term, c: &Candidate, text_norm: &str) -> bool {
-        match t.field {
-            Field::Content => text_norm.contains(&t.text),
-            Field::Path => self.norm(c.path).contains(&t.text),
-            Field::File => self.norm(c.name).contains(&t.text),
-            Field::Tag => c.tags.iter().any(|tag| {
-                let tag = self.norm(tag);
-                tag == t.text || tag.starts_with(&format!("{}/", t.text))
-            }),
-        }
-    }
-
-    /// Whether a note matches: every term there, every negated term absent.
+    /// Whether a note matches.
     pub fn matches(&self, c: &Candidate) -> bool {
-        if self.is_empty() {
-            return false;
-        }
-        let text = self.norm(c.text);
-        self.terms.iter().all(|t| self.has(t, c, &text) != t.negated)
+        !self.is_empty() && self.expr.eval(&Ctx { c, text: c.text })
     }
 
-    /// The byte ranges of `line` the content terms hit (for highlighting), sorted.
+    /// The byte ranges of `line` the looked-for text terms hit (for highlighting), sorted.
     pub fn hits(&self, line: &str) -> Vec<(usize, usize)> {
-        let hay = self.norm(line);
-        // Lowercasing can change byte lengths: only highlight when it didn't.
-        if hay.len() != line.len() {
-            return if self.terms.iter().any(|t| !t.negated && t.field == Field::Content && hay.contains(&t.text)) {
-                vec![(0, 0)]
-            } else {
-                Vec::new()
-            };
-        }
+        let mut pats = Vec::new();
+        self.expr.content_pats(&mut pats);
         let mut out = Vec::new();
-        for t in self.terms.iter().filter(|t| !t.negated && t.field == Field::Content) {
-            for (i, m) in hay.match_indices(t.text.as_str()) {
-                out.push((i, i.saturating_add(m.len())));
-                if out.len() > 64 {
-                    break;
+        for (pat, case_sensitive) in pats {
+            match pat {
+                Pat::Regex(re) => {
+                    out.extend(re.find_iter(line).filter(|m| !m.is_empty()).take(64).map(|m| (m.start(), m.end())));
                 }
+                Pat::Text(t) => {
+                    let hay = fold(line, case_sensitive);
+                    // Lowercasing can change byte lengths: only highlight when it didn't.
+                    if hay.len() != line.len() {
+                        if hay.contains(t.as_str()) {
+                            out.push((0, 0));
+                        }
+                        continue;
+                    }
+                    out.extend(hay.match_indices(t.as_str()).take(64).map(|(i, m)| (i, i.saturating_add(m.len()))));
+                }
+            }
+            if out.len() > 64 {
+                break;
             }
         }
         out.sort_unstable();
+        out.dedup();
         out
     }
 
-    /// Whether the query has words to look for in the text (else every match is the note).
+    /// Whether the query has text to look for in the note (else every match is the note).
     pub fn has_content_terms(&self) -> bool {
-        self.terms.iter().any(|t| !t.negated && t.field == Field::Content)
+        let mut pats = Vec::new();
+        self.expr.content_pats(&mut pats);
+        !pats.is_empty()
+    }
+
+    /// Whether a looked-for word is in the note's name (such notes rank first).
+    pub fn names_match(&self, name: &str) -> bool {
+        let mut pats = Vec::new();
+        self.expr.name_pats(&mut pats);
+        pats.iter().any(|(p, cs)| p.found(name, *cs))
     }
 }
 
@@ -150,19 +597,111 @@ impl Query {
 mod tests {
     use super::*;
 
+    fn note<'a>(text: &'a str, tags: &'a [String], props: &'a BTreeMap<String, String>) -> Candidate<'a> {
+        Candidate { path: "work/Plan.md", name: "Plan", text, tags, properties: props }
+    }
+
     #[test]
     fn queries_combine_words_phrases_operators_and_exclusions() {
         let q = Query::parse(r#"plan "next week" -draft path:work tag:#project"#, false);
-        assert_eq!(q.terms.len(), 5);
         let tags = vec!["project/alpha".to_string()];
-        let c = Candidate { path: "work/Plan.md", name: "Plan", text: "The PLAN for next week.", tags: &tags };
+        let props = BTreeMap::new();
+        let c = note("The PLAN for next week.", &tags, &props);
         assert!(q.matches(&c));
-        let draft = Candidate { text: "plan for next week, draft", ..c };
-        assert!(!q.matches(&draft));
+        assert!(!q.matches(&note("plan for next week, draft", &tags, &props)));
         assert_eq!(Query::parse("plan", false).hits("A plan, a Plan"), vec![(2, 6), (10, 14)]);
         assert!(!Query::parse("-x", false).matches(&c), "only exclusions match nothing");
         assert!(Query::parse("", false).is_empty());
         let _ = Query::parse(r#"" "tag: -  path:"#, true);
         let _ = Query::parse("İ", false).hits("İstanbul");
+        assert!(!Query::parse("tag:proj", false).matches(&c), "a tag matches whole, or as a parent");
+    }
+
+    #[test]
+    fn or_groups_and_negated_groups() {
+        let props = BTreeMap::new();
+        let c = note("apples and pears", &[], &props);
+        assert!(Query::parse("plums OR pears", false).matches(&c));
+        assert!(!Query::parse("plums OR cherries", false).matches(&c));
+        assert!(Query::parse("apples (plums OR pears)", false).matches(&c));
+        assert!(!Query::parse("apples -(plums OR pears)", false).matches(&c));
+        assert!(Query::parse("apples -(plums cherries)", false).matches(&c));
+        assert!(Query::parse("file:plan OR nothing", false).matches(&c));
+        assert!(Query::parse("path:(work plan)", false).matches(&c));
+    }
+
+    #[test]
+    fn regular_expressions_match_and_highlight() {
+        let props = BTreeMap::new();
+        let c = note("Meeting on 2026-10-22 at noon", &[], &props);
+        let q = Query::parse(r"/\d{4}-\d{2}-\d{2}/", false);
+        assert!(q.error.is_none(), "{:?}", q.error);
+        assert!(q.matches(&c));
+        assert_eq!(q.hits("on 2026-10-22."), vec![(3, 13)]);
+        assert!(Query::parse("/MEETING/", false).matches(&c), "case ignored");
+        assert!(!Query::parse("match-case:/MEETING/", false).matches(&c));
+        assert!(Query::parse(r"/a\/b/", false).matches(&note("x a/b y", &[], &props)), "escaped slash");
+        let bad = Query::parse("/(unclosed/", false);
+        assert!(bad.error.is_some() && bad.is_empty());
+        assert!(Query::parse("file:/^Pl/", false).matches(&c));
+    }
+
+    #[test]
+    fn line_block_section_and_task_scopes() {
+        let props = BTreeMap::new();
+        let text = "# Fruit\napples here\n\npears there\n# Veg\nleeks\n- [ ] buy leeks\n- [x] buy apples\n";
+        let c = note(text, &[], &props);
+        assert!(Query::parse("apples pears", false).matches(&c));
+        assert!(!Query::parse("line:(apples pears)", false).matches(&c));
+        assert!(Query::parse("line:(apples here)", false).matches(&c));
+        assert!(!Query::parse("block:(fruit pears)", false).matches(&c));
+        assert!(Query::parse("block:(pears leeks)", false).matches(&c));
+        assert!(Query::parse("section:(apples pears)", false).matches(&c));
+        assert!(!Query::parse("section:(apples leeks fruit)", false).matches(&c), "leeks are under Veg… and apples");
+        assert!(Query::parse("task:leeks", false).matches(&c));
+        assert!(Query::parse("task-todo:leeks", false).matches(&c));
+        assert!(!Query::parse("task-done:leeks", false).matches(&c));
+        assert!(Query::parse("task-done:apples", false).matches(&c));
+        assert!(!Query::parse("task:pears", false).matches(&c));
+        assert_eq!(Query::parse("line:(apples)", false).hits("apples here"), vec![(0, 6)]);
+    }
+
+    #[test]
+    fn properties_and_case_operators() {
+        let mut props = BTreeMap::new();
+        props.insert("Status".to_string(), "In progress".to_string());
+        let c = note("Text", &[], &props);
+        assert!(Query::parse("[status]", false).matches(&c));
+        assert!(Query::parse("[status:progress]", false).matches(&c));
+        assert!(Query::parse("[status:done OR progress]", false).matches(&c));
+        assert!(!Query::parse("[status:done]", false).matches(&c));
+        assert!(!Query::parse("[author]", false).matches(&c));
+        assert!(Query::parse("-[author] text", false).matches(&c));
+        assert!(!Query::parse("match-case:text", false).matches(&c));
+        assert!(Query::parse("ignore-case:TEXT", true).matches(&c));
+        assert!(!Query::parse("TEXT", true).matches(&c));
+    }
+
+    #[test]
+    fn hostile_queries_stay_bounded() {
+        let props = BTreeMap::new();
+        let c = note("x", &[], &props);
+        let deep = format!("{}x{}", "(".repeat(10_000), ")".repeat(10_000));
+        let q = Query::parse(&deep, false);
+        let _ = q.matches(&c);
+        let ops = "line:".repeat(5_000) + "x";
+        let _ = Query::parse(&ops, false).matches(&c);
+        let many = "a ".repeat(10_000);
+        let _ = Query::parse(&many, false).matches(&c);
+        let big = format!("/{}/", "a".repeat(10_000));
+        assert!(Query::parse(&big, false).error.is_some());
+        let huge = r"/(\w{1000}){1000}/";
+        assert!(Query::parse(huge, false).error.is_some(), "the regex size limit holds");
+        for junk in ["[", "[:]", "[]", "/", "//", "-", "--", "OR", "OR OR", ")(", "\"", "-(", "tag:#", "[a:", "é/ü/"]
+        {
+            let q = Query::parse(junk, false);
+            let _ = q.matches(&c);
+            let _ = q.hits("é ü x");
+        }
     }
 }

@@ -17,6 +17,9 @@ thiserror = { workspace = true }
 # the PDF's streams (pure Rust, MIT/Zlib/Apache-2.0; already in the tree through `png`).
 ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
 miniz_oxide = "0.8"
+# The search pane's `/regular expressions/` (pure Rust, MIT/Apache-2.0, the Rust project's;
+# linear-time matching, so a hostile pattern cannot hang a search).
+regex = "1"
 
 [lints]
 workspace = true

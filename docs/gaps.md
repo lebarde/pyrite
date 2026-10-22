@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (#18: code highlighting, footnotes; #10: the owner's icon) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (#6: the full query language) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: alpha now, then beta). Each says what's missing, the
@@ -19,7 +19,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | 17 | **Refactoring R3** | — | R1 (tabs as values, the pane tree) and R2 done; left: free-text parameters (R3) ([refactoring.md](refactoring.md)) | extensions (#14) cost more until it's done | ~10 | [refactoring.md](refactoring.md) |
 | 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (types, titles, folded), code syntax highlighting (18 language families, `span.code-*`), footnotes (raised labels, definitions) done; `$math$` recognised but not rendered; no Mermaid, footnotes not renumbered or gathered at the end in Reading view, no callout icons or click to unfold; the PDF prints code without colours | notes written in Obsidian look wrong | ~18 | [target-app-parity.md](target-app-parity.md) |
 | 5 | **CSS theming and visual polish** | — | coherent CSS subset, vocabulary, variable tiers and accent/size/font settings done (T1–T4), fonts in the settings; two bundled font families, not yet compared side by side | first impression, comfort | ~8 | [theming.md](theming.md) |
-| 6 | **Search, the rest** | — | search pane with a query language (words, phrases, exclusions, path:, file:, tag:), fuzzy palette and switcher done; no regex, `line:`/`section:` operators, search-and-replace across files, saved searches | power search | ~6 | [ui-parity.md](ui-parity.md) |
+| 6 | **Search, the rest** | — | search pane with Obsidian's query language (words, phrases, `/regex/`, `OR`, groups, exclusions, `file:` `path:` `content:` `tag:` `line:` `block:` `section:` `task:` `match-case:`, `[property:value]`), fuzzy palette and switcher done; no search-and-replace across files, saved searches, embedded query blocks | power search | ~6 | [ui-parity.md](ui-parity.md) |
 | 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts; saved in `.pyrite/`); missing: CSS snippets list, hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
 | 8 | **Properties, the rest** | — | properties panel (edit, add, remove) and tags pane done; no typed properties (dates, checkboxes, lists as chips), no properties in the note itself | metadata users | ~6 | [file-format-parity.md](file-format-parity.md) |
 | 9 | **Pane layout, the rest** | — | tabs, graph and canvas tabs, any number of panes as a tree with a tab bar each (R1), tabs reopened with the vault done; no pinned or stacked tabs, no dragging tabs between panes, no resizing panes, panes not reopened with the vault (their tabs are, in one pane) | multitasking | ~6 | [ui-parity.md](ui-parity.md) |
@@ -62,6 +62,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | #6 narrowed: regex, OR, groups, scoped and property operators |
 | 2026-10-22 | minor | #18 narrowed: code highlighting, footnotes; #10: the owner's icon |
 | 2026-10-22 | minor | #18 narrowed: callouts |
 | 2026-10-21 | minor | #17: R1 done (pane tree); #9 narrowed (any number of panes, a tab bar each) |

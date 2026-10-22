@@ -1,0 +1,174 @@
+//! Painting over the laid-out lines: formulas, the selection, task checkboxes, embeds; and
+//! Markdown laid out as in Reading view for small views (a canvas's text cards).
+
+use std::sync::Arc;
+
+use egui::epaint::text::cursor::CCursor;
+use egui::epaint::text::{LayoutJob, TextWrapping};
+use egui::{Galley, Pos2, Rect, Stroke, Vec2, pos2, vec2};
+use pyrite_engine::model::Document;
+use pyrite_engine::render::math::{self, MathLayout};
+use pyrite_engine::render::{Display, Mode, code};
+
+use super::layout::{Checkbox, Kind, Line, Painted, pieces};
+use crate::look::{Look, color, paint_box};
+
+/// A formula's look: its layout, its font size in points, its colour and its errors' colour.
+#[derive(Clone)]
+pub(super) struct MathLook {
+    pub(super) layout: Arc<MathLayout>,
+    pub(super) em: f32,
+    pub(super) color: egui::Color32,
+    pub(super) error: egui::Color32,
+}
+
+/// Turn a formula's layout into galleys and shapes (origin at its baseline's left end).
+pub(super) fn prepare_math(ui: &egui::Ui, named: bool, m: &MathLook) -> Painted {
+    let em = m.em;
+    let mut out =
+        Painted { origin: Vec2::ZERO, glyphs: Vec::new(), rules: Vec::new(), paths: Vec::new(), color: m.color };
+    for item in &m.layout.items {
+        match item {
+            math::Item::Glyph { x, y, size, text, error } => {
+                let font = egui::FontId::new((size * em).clamp(1.0, 2000.0), crate::look::math_family(named));
+                let color = if *error { m.error } else { m.color };
+                let job = LayoutJob::simple_singleline(text.clone(), font, color);
+                let g = ui.ctx().fonts_mut(|f| f.layout_job(job));
+                // Where the galley's baseline is, from its top.
+                let base = g
+                    .rows
+                    .first()
+                    .map_or(0.0, |r| r.pos.y + r.row.glyphs.first().map_or(r.row.size.y * 0.8, |gl| gl.pos.y));
+                out.glyphs.push((vec2(x * em, y * em - base), g));
+            }
+            math::Item::Rule { x, y, w, h } => {
+                out.rules.push(Rect::from_min_size(pos2(x * em, y * em), vec2(w * em, (h * em).max(1.0))));
+            }
+            math::Item::Path { points, width } => {
+                out.paths.push((points.iter().map(|(x, y)| pos2(x * em, y * em)).collect(), (width * em).max(1.0)));
+            }
+        }
+    }
+    out
+}
+
+/// Paint a prepared formula whose baseline starts at `at`.
+pub(super) fn paint_math(painter: &egui::Painter, at: Pos2, m: &Painted) {
+    let d = at.to_vec2();
+    for (off, g) in &m.glyphs {
+        painter.galley(at + *off, Arc::clone(g), m.color);
+    }
+    for r in &m.rules {
+        painter.rect_filled(r.translate(d), 0.0, m.color);
+    }
+    for (pts, w) in &m.paths {
+        painter.add(egui::Shape::line(pts.iter().map(|p| *p + d).collect(), Stroke::new(*w, m.color)));
+    }
+}
+
+/// The baseline position of galley character `c`, from the galley's top-left.
+pub(super) fn baseline_of(galley: &Galley, c: usize) -> Option<Pos2> {
+    let mut at = 0usize;
+    for row in &galley.rows {
+        let n = row.row.glyphs.len();
+        if c < at.saturating_add(n) {
+            let g = row.row.glyphs.get(c.saturating_sub(at))?;
+            return Some(row.pos + g.pos.to_vec2());
+        }
+        at = at.saturating_add(row.char_count_including_newline().0);
+    }
+    None
+}
+
+/// Selection rectangles of `from..to` in one line, row by row; `to_eol` extends the last row
+/// to show that the line break is selected.
+pub(super) fn paint_selection(
+    painter: &egui::Painter,
+    line: &Line,
+    text: &str,
+    from: usize,
+    to: usize,
+    to_eol: bool,
+    fill: egui::Color32,
+) {
+    let (a, b) = (line.cursor_of(text, from), line.cursor_of(text, to));
+    let mut idx = 0usize;
+    for row in &line.galley().rows {
+        let n = row.char_count_including_newline().0;
+        let (r0, r1) = (idx, idx.saturating_add(row.char_count_excluding_newline().0));
+        idx = idx.saturating_add(n);
+        let (s0, s1) = (a.max(r0), b.min(r1));
+        let last_row = idx >= b && b <= r1;
+        if s0 > s1 || (s0 == s1 && !(to_eol && last_row)) {
+            continue;
+        }
+        let x0 = row.pos.x + row.x_offset(s0.saturating_sub(r0).into());
+        let mut x1 = row.pos.x + row.x_offset(s1.saturating_sub(r0).into());
+        if to_eol && b >= r1 && idx >= line.galley().end().index.0 {
+            x1 += 6.0;
+        }
+        let rect = Rect::from_min_max(pos2(x0, row.pos.y), pos2(x1, row.pos.y + row.row.size.y));
+        painter.rect_filled(rect.translate(line.origin.to_vec2()), 2.0, fill);
+    }
+}
+
+/// A to-do checkbox, drawn over its placeholder: a rounded square, a check when done.
+pub(super) fn paint_checkbox(painter: &egui::Painter, line: &Line, b: &Checkbox) {
+    let r0 = line.galley().pos_from_cursor(CCursor::new(b.shown.start));
+    let size = (b.style.font_size * 0.85).max(8.0);
+    let min = pos2(r0.left() + 1.0, r0.center().y - size / 2.0) + line.origin.to_vec2();
+    let rect = Rect::from_min_size(min, Vec2::splat(size));
+    let c = color(b.style.color);
+    let stroke = Stroke::new((size / 9.0).max(1.2), c);
+    if b.checked {
+        painter.rect_filled(rect, size / 5.0, c);
+        let ink = Stroke::new((size / 7.0).max(1.4), color(pyrite_engine::style::Rgba::rgb(255, 255, 255)));
+        let p = |x: f32, y: f32| pos2(rect.left() + x * size, rect.top() + y * size);
+        painter.line_segment([p(0.22, 0.52), p(0.42, 0.72)], ink);
+        painter.line_segment([p(0.42, 0.72), p(0.78, 0.30)], ink);
+    } else {
+        painter.rect_stroke(rect, size / 5.0, stroke, egui::StrokeKind::Inside);
+    }
+}
+
+/// Paint an embed in its place: a picture, or a note's text (or a missing name) in its frame.
+pub(super) fn paint_embed(painter: &egui::Painter, r: Rect, shown: &crate::embeds::Shown) {
+    use crate::embeds::Shown;
+    match shown {
+        Shown::Image(tex, _) => {
+            let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+            painter.image(*tex, r, uv, egui::Color32::WHITE);
+        }
+        Shown::Note(g, st) | Shown::Missing(g, st) => {
+            paint_box(painter, r, st);
+            painter.galley(r.min + vec2(st.padding.left, st.padding.top), Arc::clone(g), color(st.color));
+        }
+        Shown::Diagram(d, _) => d.paint(painter, r, egui::Color32::GRAY),
+    }
+}
+
+/// Markdown text laid out as in Reading view, for small views such as a canvas's text cards:
+/// each line's runs styled by the theme (headings, emphasis, code, links, tasks…), fonts
+/// scaled by `scale`, wrapped at `wrap`. No boxes, icons or embeds.
+pub fn markdown_job(look: &mut Look, text: &str, wrap: f32, scale: f32) -> LayoutJob {
+    let mut job = LayoutJob { wrap: TextWrapping::wrap_at_width(wrap.max(10.0)), ..LayoutJob::default() };
+    let Ok(doc) = Document::from_text(text) else { return job };
+    let code_lines = code::lines(&doc);
+    for (i, block) in doc.blocks.iter().enumerate() {
+        let kind = code_lines.get(i).copied().flatten().map_or(Kind::Line, Kind::Code);
+        let (pieces, line_style, _, rl) = pieces(look, block, kind, "", Mode::Reading, false, None);
+        let done = rl.elem.classes.contains(&"done");
+        if i > 0 {
+            let mut f = look.text_format(&line_style);
+            f.font_id.size *= scale;
+            job.append("\n", 0.0, f);
+        }
+        for p in pieces.iter().filter(|p| p.display != Display::Hidden) {
+            let mut f = p.format.clone();
+            f.font_id.size = (f.font_id.size * scale).max(1.0);
+            let text = if p.is_box { if done { "☑ " } else { "☐ " } } else { p.text.as_str() };
+            job.append(text, 0.0, f);
+        }
+    }
+    job
+}

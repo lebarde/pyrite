@@ -1,0 +1,713 @@
+//! A note's lines laid out for the screen: each block's render runs styled by the theme (fonts,
+//! colours, boxes), tables in columns, embeds measured, folded headings hidden; and the map from
+//! the characters shown to the source's bytes (Live Preview hides syntax), so that positions go
+//! both ways.
+
+use std::ops::Range;
+use std::sync::Arc;
+
+use egui::epaint::text::cursor::CCursor;
+use egui::epaint::text::{LayoutJob, TextWrapping};
+use egui::{Galley, Pos2, Rect, Vec2, vec2};
+use pyrite_engine::model::{Block, Document};
+use pyrite_engine::render::footnote::{self, Footnotes};
+use pyrite_engine::render::inline::LinkSpan;
+use pyrite_engine::render::math;
+use pyrite_engine::render::{
+    Display, Elem, Mode, RenderLine, callout, code, render_callout_line, render_code_line, render_line,
+    render_math_line, render_table_row, table,
+};
+use pyrite_engine::style::{ComputedStyle, Node};
+
+use super::paint::{MathLook, baseline_of, prepare_math};
+use super::{EDITOR, Editor};
+use crate::look::{Look, tint};
+
+/// A piece of the shown text and the source it comes from.
+#[derive(Clone, Debug)]
+pub(super) struct Seg {
+    /// Shown characters (galley char indices).
+    pub(super) shown: Range<usize>,
+    /// Source bytes in the block.
+    pub(super) source: Range<usize>,
+    /// Shown characters are the source characters, one for one (not a replacement).
+    pub(super) verbatim: bool,
+}
+
+/// A checkbox to draw in code over its placeholder.
+#[derive(Clone, Debug)]
+pub(super) struct Checkbox {
+    pub(super) shown: Range<usize>,
+    pub(super) checked: bool,
+    pub(super) style: Arc<ComputedStyle>,
+}
+
+/// An icon drawn in code over its room in the text (`render::ICON_SLOT`): a callout's type,
+/// its fold chevron, a footnote's way back.
+#[derive(Clone, Debug)]
+pub(super) struct Icon {
+    /// The em space it sits on (a galley char index).
+    pub(super) at: usize,
+    /// Its name in `pyrite_engine::icons`.
+    pub(super) name: &'static str,
+    pub(super) role: IconRole,
+    pub(super) style: Arc<ComputedStyle>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum IconRole {
+    /// A callout's type (`span.callout-icon`).
+    Callout,
+    /// A foldable callout's chevron (`span.callout-fold`).
+    Fold,
+    /// After a footnote gathered at the end: back to its reference (`span.footnote-backref`).
+    Back,
+}
+
+/// A block's layout, independent of where it is placed: cached between frames.
+#[derive(Clone)]
+pub(super) struct Layout {
+    pub(super) galley: Arc<Galley>,
+    pub(super) segs: Vec<Seg>,
+    pub(super) boxes: Vec<Checkbox>,
+    pub(super) icons: Vec<Icon>,
+    pub(super) links: Vec<LinkSpan>,
+    pub(super) style: Arc<ComputedStyle>,
+    /// The line's `::selection`.
+    pub(super) selection: Arc<ComputedStyle>,
+    /// Its rendered formulas.
+    pub(super) maths: Vec<Painted>,
+}
+
+/// A formula ready to paint: its glyphs' galleys, rules and strokes, from `origin` (the left
+/// end of its baseline, relative to the line's galley).
+#[derive(Clone)]
+pub(super) struct Painted {
+    pub(super) origin: Vec2,
+    pub(super) glyphs: Vec<(Vec2, Arc<Galley>)>,
+    pub(super) rules: Vec<Rect>,
+    pub(super) paths: Vec<(Vec<Pos2>, f32)>,
+    pub(super) color: egui::Color32,
+}
+
+/// What a layout was made from: the same block (kept alive, so its address can't be reused),
+/// view, width, theme and fonts give the same layout.
+pub(super) struct Cached {
+    pub(super) block: Arc<Block>,
+    key: LayoutKey,
+    pub(super) layout: Arc<Layout>,
+    pub(super) used: bool,
+}
+
+/// Everything a block's layout depends on besides its text.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct LayoutKey {
+    pub(super) active: bool,
+    pub(super) mode: Mode,
+    pub(super) wrap: u32,
+    pub(super) theme: u64,
+    pub(super) fonts: bool,
+    pub(super) kind: Kind,
+    /// The table's column grid ([`Columns::key`]), `0` outside rendered tables.
+    pub(super) cols: u64,
+    /// The footnotes' numbering ([`Footnotes::key`]) in Reading view, else `0`.
+    pub(super) notes: u64,
+}
+
+/// Measured cell widths of a table row, by block (same rules as [`Cached`]).
+pub(super) struct Measured {
+    pub(super) block: Arc<Block>,
+    pub(super) key: (Mode, u64, bool, Kind),
+    pub(super) widths: Arc<Vec<f32>>,
+    pub(super) used: bool,
+}
+
+/// One placed block, from the last frame.
+#[derive(Clone)]
+pub struct Line {
+    pub block: usize,
+    /// Shared with the cache: placing a line costs no copy.
+    pub(super) layout: Arc<Layout>,
+    /// Where the galley's top-left is on screen.
+    pub(super) origin: Pos2,
+    /// The line's box (background, border), on screen.
+    pub(super) frame: Rect,
+    /// Its Markdown syntax is hidden: links and boxes react to a plain click.
+    pub(super) rendered: bool,
+    /// Its embeds (pictures, notes), placed on screen.
+    pub(super) embeds: Vec<(Rect, crate::embeds::Shown)>,
+    /// Only embeds, caret elsewhere: the embeds show in place of the text.
+    pub(super) hide_text: bool,
+}
+
+/// The galley character index of a source offset.
+pub(super) fn cursor_of(segs: &[Seg], text: &str, off: usize) -> usize {
+    for s in segs {
+        if s.source.start <= off && off <= s.source.end {
+            return if s.verbatim {
+                s.shown.start.saturating_add(text.get(s.source.start..off).map_or(0, |t| t.chars().count()))
+            } else if off == s.source.start {
+                s.shown.start
+            } else {
+                s.shown.end
+            };
+        }
+    }
+    segs.last().map_or(0, |s| s.shown.end)
+}
+
+/// The source offset of a galley character index.
+pub(super) fn offset_of(segs: &[Seg], text: &str, c: usize) -> usize {
+    for s in segs.iter().filter(|s| !s.shown.is_empty()) {
+        if s.shown.start <= c && c <= s.shown.end {
+            if !s.verbatim {
+                return if c == s.shown.start { s.source.start } else { s.source.end };
+            }
+            let k = c.saturating_sub(s.shown.start);
+            let src = text.get(s.source.clone()).unwrap_or("");
+            let bytes = src.char_indices().nth(k).map_or(src.len(), |(i, _)| i);
+            return s.source.start.saturating_add(bytes);
+        }
+    }
+    if c == 0 { segs.first().map_or(0, |s| s.source.start) } else { text.len() }
+}
+
+impl Line {
+    /// The text it shows (tests).
+    #[cfg(test)]
+    pub(crate) fn shown_text(&self) -> &str {
+        self.layout.galley.text()
+    }
+
+    /// Its line style (tests).
+    #[cfg(test)]
+    pub(crate) fn style(&self) -> &ComputedStyle {
+        &self.layout.style
+    }
+
+    /// How many formulas it paints (tests).
+    #[cfg(test)]
+    pub(crate) fn formulas(&self) -> usize {
+        self.layout.maths.len()
+    }
+
+    /// The line's box on screen (tests click in it).
+    pub fn screen_rect(&self) -> Rect {
+        self.frame
+    }
+
+    pub(super) fn galley(&self) -> &Arc<Galley> {
+        &self.layout.galley
+    }
+
+    pub(super) fn cursor_of(&self, text: &str, off: usize) -> usize {
+        cursor_of(&self.layout.segs, text, off)
+    }
+
+    pub(super) fn offset_of(&self, text: &str, c: usize) -> usize {
+        offset_of(&self.layout.segs, text, c)
+    }
+
+    /// The caret rectangle (zero width) of a source offset, on screen.
+    pub(super) fn caret_rect(&self, text: &str, off: usize) -> Rect {
+        let r = self.layout.galley.pos_from_cursor(CCursor::new(self.cursor_of(text, off)));
+        r.translate(self.origin.to_vec2())
+    }
+
+    pub(crate) fn rect(&self) -> Rect {
+        Rect::from_min_size(self.origin, self.layout.galley.size())
+    }
+
+    /// The source offset nearest to a screen point.
+    pub(super) fn hit(&self, text: &str, p: Pos2) -> usize {
+        let c = self.layout.galley.cursor_from_pos(p - self.origin);
+        self.offset_of(text, c.index.0)
+    }
+}
+
+/// The blocks hidden by folded headings.
+pub(super) fn folded_blocks(doc: &Document) -> Vec<bool> {
+    let mut hidden = vec![false; doc.blocks.len()];
+    let mut fold_level: Option<u8> = None;
+    for (i, b) in doc.blocks.iter().enumerate() {
+        let level = b.kind.heading_level();
+        if let (Some(f), Some(l)) = (fold_level, level)
+            && l <= f
+        {
+            fold_level = None;
+        }
+        if fold_level.is_some() {
+            if let Some(h) = hidden.get_mut(i) {
+                *h = true;
+            }
+            continue;
+        }
+        if b.folded && level.is_some() {
+            fold_level = level;
+        }
+    }
+    hidden
+}
+
+fn line_node<'a>(elem: &Elem, classes: &'a [&'a str]) -> Node<'a> {
+    Node::with(elem.tag, classes)
+}
+
+/// Lay out one block: its galley, the source map, the checkboxes to draw, and the line style.
+/// How a block renders: a plain line, a row of table `t` with its role, a line of a
+/// callout of this type (`true`: its first line), or a line of highlighted code.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Kind {
+    Line,
+    Row(table::Role),
+    /// A callout's line: its type, whether it is the first line, whether it shows folded.
+    Callout(callout::CalloutType, bool, bool),
+    Code(code::CodeLine),
+    /// A footnote's definition gathered at the end of the note (Reading view).
+    Footnote,
+    /// The first line of a Mermaid fence shown as its diagram (`true`: it can't be drawn).
+    Diagram(bool),
+    /// A line of a `$$` block: the first one?, the selection touches the block?, the hash of
+    /// its TeX (passed beside: a kind is a cache key).
+    Math {
+        first: bool,
+        active: bool,
+        hash: u64,
+    },
+}
+
+/// The column grid of a rendered table, from the start of a row's text: each column's x and
+/// width (cell padding included), and its alignment.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub(super) struct Columns {
+    pub(super) x: Vec<f32>,
+    pub(super) w: Vec<f32>,
+    pub(super) pad: f32,
+    pub(super) aligns: Vec<table::Align>,
+}
+
+impl Columns {
+    /// A cache key: the same grid gives the same row layout.
+    fn key(&self) -> u64 {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        for v in self.x.iter().chain(&self.w) {
+            v.to_bits().hash(&mut h);
+        }
+        self.aligns.hash(&mut h);
+        h.finish()
+    }
+}
+
+/// One styled piece of a line, before it is assembled into a galley.
+pub(super) struct Piece {
+    pub(super) text: String,
+    pub(super) format: egui::TextFormat,
+    pub(super) source: Range<usize>,
+    pub(super) display: Display,
+    pub(super) is_box: bool,
+    pub(super) icon: Option<IconRole>,
+    pub(super) style: Arc<ComputedStyle>,
+    pub(super) cell: Option<usize>,
+    /// Rendered inline math: its look (the piece is a placeholder as wide as the formula).
+    pub(super) math: Option<MathLook>,
+}
+
+/// The icon a run's nodes ask for, if any.
+fn icon_role(nodes: &[Elem]) -> Option<IconRole> {
+    nodes.iter().find_map(|e| match e.classes.first().copied() {
+        Some("callout-icon") => Some(IconRole::Callout),
+        Some("callout-fold") => Some(IconRole::Fold),
+        Some("footnote-backref") => Some(IconRole::Back),
+        _ => None,
+    })
+}
+
+/// The line's render runs, styled: its pieces, the line's style, its `::selection` style and
+/// its render line.
+pub(super) fn pieces(
+    look: &mut Look,
+    block: &Block,
+    kind: Kind,
+    tex: &str,
+    mode: Mode,
+    active: bool,
+    notes: Option<&Footnotes>,
+) -> (Vec<Piece>, Arc<ComputedStyle>, Arc<ComputedStyle>, RenderLine) {
+    let mut rl = match (kind, notes) {
+        (Kind::Footnote, Some(n)) => footnote::render_footnote(block, n),
+        (Kind::Line | Kind::Footnote, _) => render_line(block, mode, active),
+        (Kind::Row(role), _) => render_table_row(block, role, mode, active),
+        (Kind::Callout(kind, title, _), _) => render_callout_line(block, kind, title, mode, active),
+        (Kind::Code(c), _) => render_code_line(block, c),
+        (Kind::Math { first, active, .. }, _) => render_math_line(block, first, tex, mode, active),
+        // The diagram is painted in place of the fence's text, in a `div.mermaid` box.
+        (Kind::Diagram(error), _) => RenderLine {
+            elem: Elem::new("div", if error { &["mermaid", "error"] } else { &["mermaid"] }),
+            runs: vec![pyrite_engine::render::Run {
+                range: 0..block.text.len(),
+                nodes: Vec::new(),
+                display: Display::Hidden,
+                cell: None,
+            }],
+            links: Vec::new(),
+            math: None,
+        },
+    };
+    // Reading view numbers the footnotes.
+    if let Some(n) = notes.filter(|_| mode == Mode::Reading && kind != Kind::Footnote) {
+        footnote::renumber(&mut rl, &block.text, n);
+    }
+    let mut classes: Vec<&str> = rl.elem.classes.to_vec();
+    if active {
+        classes.push("is-active");
+    }
+    if active || mode == Mode::Source {
+        classes.push("is-source");
+    }
+    // A folded heading; a callout's title while the callout shows folded.
+    let heading_fold = block.folded && block.kind.heading_level().is_some();
+    if heading_fold || matches!(kind, Kind::Callout(_, true, true)) {
+        classes.push("is-folded");
+    }
+    let lnode = line_node(&rl.elem, &classes);
+    let line_style = look.style(&[EDITOR, lnode]);
+    let selection = look.style(&[EDITOR, lnode, Node::new("::selection")]);
+    let mut out = Vec::with_capacity(rl.runs.len().saturating_add(1));
+    for run in &rl.runs {
+        let class_lists: Vec<Vec<&str>> = run.nodes.iter().map(|e| e.classes.to_vec()).collect();
+        let mut path = vec![EDITOR, lnode];
+        path.extend(run.nodes.iter().zip(&class_lists).map(|(e, c)| Node::with(e.tag, c)));
+        let style = look.style(&path);
+        let display = if style.hidden { Display::Hidden } else { run.display };
+        let is_box =
+            run.nodes.iter().any(|e| e.classes.contains(&"checkbox")) && matches!(display, Display::Replace(_));
+        let icon = icon_role(&run.nodes).filter(|_| matches!(display, Display::Replace(_)));
+        let text = match display {
+            Display::Hidden => String::new(),
+            Display::Text => block.text.get(run.range.clone()).unwrap_or("").to_string(),
+            // A placeholder the width of a box; the box is drawn in code.
+            Display::Replace(_) if is_box => "\u{2003} ".to_string(),
+            Display::Replace(r) => r.to_string(),
+            // A zero-width placeholder after the formula's width (see `layout_block`).
+            Display::Math => "\u{200b}".to_string(),
+        };
+        let math = (display == Display::Math).then(|| {
+            let source = block.text.get(run.range.clone()).unwrap_or("");
+            let layout = Arc::new(math::layout(source, math::display_inline(&block.text, &run.range)));
+            let mut err_path = path.clone();
+            err_path.push(Node::with("span", &["math-error"]));
+            let err = look.style(&err_path);
+            MathLook { layout, em: style.font_size, color: tint(style.color, &style), error: tint(err.color, &err) }
+        });
+        let mut format = look.text_format(&style);
+        if style.background == line_style.background {
+            // The line's box paints its background; text over it would paint it twice.
+            format.background = egui::Color32::TRANSPARENT;
+        }
+        out.push(Piece { text, format, source: run.range.clone(), display, is_box, icon, style, cell: run.cell, math });
+    }
+    if heading_fold {
+        let marker = look.style(&[EDITOR, lnode, Node::with("span", &["marker"])]);
+        out.push(Piece {
+            text: " …".into(),
+            format: look.text_format(&marker),
+            source: block.text.len()..block.text.len(),
+            display: Display::Replace("…"),
+            is_box: false,
+            icon: None,
+            style: marker,
+            cell: None,
+            math: None,
+        });
+    }
+    (out, line_style, selection, rl)
+}
+
+/// The width of each cell's visible text (a table row's), for the column grid.
+fn cell_widths(ui: &egui::Ui, pieces: &[Piece]) -> Vec<f32> {
+    let n = pieces.iter().filter_map(|p| p.cell).max().map_or(0, |m| m.saturating_add(1));
+    (0..n)
+        .map(|k| {
+            let mut job = LayoutJob { wrap: TextWrapping::no_max_width(), ..LayoutJob::default() };
+            for p in pieces.iter().filter(|p| p.cell == Some(k) && p.display != Display::Hidden) {
+                job.append(&p.text, p.math.as_ref().map_or(0.0, |m| m.layout.width * m.em), p.format.clone());
+            }
+            if job.text.is_empty() {
+                return 0.0;
+            }
+            ui.ctx().fonts_mut(|f| f.layout_job(job)).size().x
+        })
+        .collect()
+}
+
+/// Lay out one block: its galley, the source map, the checkboxes to draw, and the line style.
+/// A table row is placed on `cols` (its cells start at their column, aligned) and not wrapped.
+fn layout_block(
+    ui: &egui::Ui,
+    look: &mut Look,
+    block: &Block,
+    kind: Kind,
+    tex: &str,
+    mode: Mode,
+    active: bool,
+    wrap: f32,
+    cols: Option<&Columns>,
+    notes: Option<&Footnotes>,
+) -> Layout {
+    let (pieces, line_style, selection, rl) = pieces(look, block, kind, tex, mode, active, notes);
+    let (pad, border) = (line_style.padding, line_style.border_width);
+    let inner = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
+    let wrapping = if cols.is_some() { TextWrapping::no_max_width() } else { TextWrapping::wrap_at_width(inner) };
+    let own = if cols.is_some() { cell_widths(ui, &pieces) } else { Vec::new() };
+
+    let mut job = LayoutJob { wrap: wrapping, ..LayoutJob::default() };
+    let mut segs = Vec::with_capacity(pieces.len());
+    let mut boxes = Vec::new();
+    let mut icons = Vec::new();
+    let mut chars = 0usize;
+    let mut x = 0.0f32;
+    let mut started: Option<usize> = None;
+    let mut pending: Vec<(usize, MathLook)> = Vec::new();
+    for p in &pieces {
+        if p.display == Display::Hidden {
+            segs.push(Seg { shown: chars..chars, source: p.source.clone(), verbatim: false });
+            continue;
+        }
+        // The first piece of a cell starts at its column.
+        let mut lead = 0.0;
+        if let (Some(c), Some(k)) = (cols, p.cell)
+            && started != Some(k)
+        {
+            started = Some(k);
+            let width = own.get(k).copied().unwrap_or(0.0);
+            let col_w = c.w.get(k).copied().unwrap_or(width);
+            let free = (col_w - 2.0 * c.pad - width).max(0.0);
+            let shift = match c.aligns.get(k) {
+                Some(table::Align::Center) => free / 2.0,
+                Some(table::Align::Right) => free,
+                _ => 0.0,
+            };
+            let target = c.x.get(k).copied().unwrap_or(x) + c.pad + shift;
+            lead = (target - x).max(0.0);
+            x = target + width;
+        }
+        let n = p.text.chars().count();
+        if let Some(m) = &p.math {
+            // The formula takes the room before its placeholder.
+            let w = m.layout.width * m.em;
+            lead += w;
+            x += w;
+            pending.push((chars, m.clone()));
+        }
+        job.append(&p.text, lead, p.format.clone());
+        if p.is_box {
+            let checked = rl.elem.classes.contains(&"done");
+            boxes.push(Checkbox { shown: chars..chars.saturating_add(1), checked, style: Arc::clone(&p.style) });
+        }
+        if let Some(role) = p.icon {
+            let name = match (role, kind) {
+                (IconRole::Callout, Kind::Callout(t, _, _)) => t.class,
+                (IconRole::Callout, _) => "callout-note",
+                (IconRole::Fold, Kind::Callout(_, _, true)) => "chevron-right",
+                (IconRole::Fold, _) => "chevron-down",
+                (IconRole::Back, _) => "footnote-back",
+            };
+            // The em space of the room.
+            let at = p.text.chars().position(|c| c == '\u{2003}').unwrap_or(0);
+            icons.push(Icon { at: chars.saturating_add(at), name, role, style: Arc::clone(&p.style) });
+        }
+        segs.push(Seg {
+            shown: chars..chars.saturating_add(n),
+            source: p.source.clone(),
+            verbatim: p.display == Display::Text,
+        });
+        chars = chars.saturating_add(n);
+    }
+    // A rendered `$$` block: one placeholder as tall as the formula, which is centred on it.
+    let block_math = rl.math.as_deref().map(|tex| {
+        let err = look.style(&[EDITOR, line_node(&rl.elem, rl.elem.classes), Node::with("span", &["math-error"])]);
+        let m = MathLook {
+            layout: Arc::new(math::layout(tex, true)),
+            em: line_style.font_size,
+            color: tint(line_style.color, &line_style),
+            error: tint(err.color, &err),
+        };
+        let h = ((m.layout.ascent + m.layout.descent) * m.em).ceil().max(line_style.font_size);
+        let mut format = look.text_format(&line_style);
+        format.line_height = Some(h);
+        job.append("\u{200b}", 0.0, format);
+        segs.push(Seg { shown: chars..chars.saturating_add(1), source: 0..block.text.len(), verbatim: false });
+        m
+    });
+    if job.text.is_empty() {
+        // An empty line still has the height of its font.
+        job.append("", 0.0, look.text_format(&line_style));
+    }
+    let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
+    let mut maths = Vec::with_capacity(pending.len());
+    for (c, m) in pending {
+        let mut p = prepare_math(ui, look.fonts_ready, &m);
+        if let Some(b) = baseline_of(&galley, c) {
+            p.origin = vec2(b.x - m.layout.width * m.em, b.y);
+        }
+        maths.push(p);
+    }
+    if let Some(m) = block_math {
+        let mut p = prepare_math(ui, look.fonts_ready, &m);
+        let w = m.layout.width * m.em;
+        let h = (m.layout.ascent + m.layout.descent) * m.em;
+        let x = ((inner - w) / 2.0).max(0.0);
+        p.origin = vec2(x, (galley.size().y - h) / 2.0 + m.layout.ascent * m.em);
+        maths.push(p);
+    }
+    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection, maths }
+}
+
+impl Editor {
+    /// The layout of block `i`, from the cache when nothing it depends on changed.
+    pub(super) fn layout(
+        &mut self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        block: &Arc<Block>,
+        kind: Kind,
+        tex: &str,
+        mode: Mode,
+        active: bool,
+        wrap: f32,
+        cols: Option<&Columns>,
+        notes: Option<&Footnotes>,
+    ) -> Arc<Layout> {
+        let key = LayoutKey {
+            notes: notes.filter(|_| mode == Mode::Reading).map_or(0, Footnotes::key),
+            active,
+            mode,
+            wrap: wrap.to_bits(),
+            theme: look.theme.version(),
+            fonts: look.fonts_ready,
+            kind,
+            cols: cols.map_or(0, Columns::key),
+        };
+        let addr = Arc::as_ptr(block) as usize;
+        if let Some(c) = self.cache.get_mut(&addr)
+            && Arc::ptr_eq(&c.block, block)
+            && c.key == key
+        {
+            c.used = true;
+            return Arc::clone(&c.layout);
+        }
+        self.laid_out = self.laid_out.saturating_add(1);
+        let layout = Arc::new(layout_block(ui, look, block, kind, tex, mode, active, wrap, cols, notes));
+        self.cache.insert(addr, Cached { block: Arc::clone(block), key, layout: Arc::clone(&layout), used: true });
+        layout
+    }
+
+    /// The cell widths of a rendered table row, cached like layouts.
+    pub(super) fn widths(
+        &mut self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        block: &Arc<Block>,
+        role: table::Role,
+        mode: Mode,
+    ) -> Arc<Vec<f32>> {
+        let key = (mode, look.theme.version(), look.fonts_ready, Kind::Row(role));
+        let addr = Arc::as_ptr(block) as usize;
+        if let Some(m) = self.measured.get_mut(&addr)
+            && Arc::ptr_eq(&m.block, block)
+            && m.key == key
+        {
+            m.used = true;
+            return Arc::clone(&m.widths);
+        }
+        let (p, _, _, _) = pieces(look, block, Kind::Row(role), "", mode, false, None);
+        let widths = Arc::new(cell_widths(ui, &p));
+        self.measured.insert(addr, Measured { block: Arc::clone(block), key, widths: Arc::clone(&widths), used: true });
+        widths
+    }
+
+    /// The column grid of a rendered table: each column as wide as its widest cell.
+    pub(super) fn columns(
+        &mut self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        doc: &Document,
+        t: &table::Table,
+        mode: Mode,
+    ) -> Columns {
+        let cell = look.style(&[EDITOR, Node::with("tr", &[]), Node::new("td")]);
+        let pad = cell.padding.left.max(cell.padding.right);
+        let mut w: Vec<f32> = vec![0.0; t.aligns.len()];
+        for i in t.blocks.clone() {
+            let Some(role) = t.role(i).filter(|r| *r != table::Role::Delimiter) else { continue };
+            let Some(block) = doc.blocks.get(i) else { continue };
+            for (k, cw) in self.widths(ui, look, block, role, mode).iter().enumerate() {
+                if let Some(col) = w.get_mut(k) {
+                    *col = col.max(*cw + 2.0 * pad);
+                }
+            }
+        }
+        let mut x = Vec::with_capacity(w.len());
+        let mut at = 0.0f32;
+        for cw in &w {
+            x.push(at);
+            at += cw.max(2.0 * pad + 8.0);
+        }
+        let w = w.into_iter().map(|cw| cw.max(2.0 * pad + 8.0)).collect();
+        Columns { x, w, pad, aligns: t.aligns.clone() }
+    }
+
+    /// What line `block` embeds, as last placed: `image`, `note` or `missing`, with its size;
+    /// and whether its text is hidden (tests).
+    pub fn embeds_of(&self, block: usize) -> (Vec<(&'static str, Vec2)>, bool) {
+        let Some(line) = self.lines.iter().find(|l| l.block == block) else { return (Vec::new(), false) };
+        let kinds = line
+            .embeds
+            .iter()
+            .map(|(r, e)| {
+                let k = match e {
+                    crate::embeds::Shown::Image(..) => "image",
+                    crate::embeds::Shown::Note(..) => "note",
+                    crate::embeds::Shown::Missing(..) => "missing",
+                    crate::embeds::Shown::Diagram(d, _) if d.is_error() => "diagram-error",
+                    crate::embeds::Shown::Diagram(..) => "diagram",
+                };
+                (k, r.size())
+            })
+            .collect();
+        (kinds, line.hide_text)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use pyrite_engine::model::Pos;
+
+    use super::*;
+
+    #[test]
+    fn folded_headings_hide_their_section() {
+        let mut d = Document::from_text("# A\na\n## B\nb\n# C\nc").unwrap_or_default();
+        let _ = d.update_blocks(Pos::new(0, 0), Pos::new(0, 0), |b| b.folded = true);
+        assert_eq!(folded_blocks(&d), vec![false, true, true, true, false, false]);
+    }
+
+    #[test]
+    fn shown_and_source_offsets_map_both_ways() {
+        // "**b** x" in Live Preview, inactive: shown "b x".
+        let segs = vec![
+            Seg { shown: 0..0, source: 0..2, verbatim: false },
+            Seg { shown: 0..1, source: 2..3, verbatim: true },
+            Seg { shown: 1..1, source: 3..5, verbatim: false },
+            Seg { shown: 1..3, source: 5..7, verbatim: true },
+        ];
+        let text = "**b** x";
+        assert_eq!(cursor_of(&segs, text, 0), 0);
+        assert_eq!(cursor_of(&segs, text, 3), 1);
+        assert_eq!(cursor_of(&segs, text, 7), 3);
+        assert_eq!(offset_of(&segs, text, 0), 2);
+        assert_eq!(offset_of(&segs, text, 2), 6);
+        assert_eq!(offset_of(&segs, text, 3), 7);
+    }
+}

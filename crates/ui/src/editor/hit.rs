@@ -1,0 +1,104 @@
+//! What lies under the pointer: a link, a checkbox, a callout's fold, a footnote, a box; and
+//! the line and offset a click lands on.
+
+use egui::epaint::text::cursor::CCursor;
+use egui::{Pos2, Rect, Vec2, pos2};
+use pyrite_engine::model::{Document, Pos};
+use pyrite_engine::render::Mode;
+use pyrite_engine::render::footnote::Footnotes;
+
+use super::layout::{Icon, IconRole, Line};
+
+/// A clickable thing under the pointer.
+pub(super) enum Target {
+    Box(usize),
+    /// A foldable callout's title (its icon or chevron; in Reading view, the whole line).
+    Fold(usize),
+    /// A footnote's reference or its way back: the line to go to.
+    Jump(usize),
+    /// A link, and whether its line is rendered (a plain click follows it there; Mod+click
+    /// opens it in a new tab).
+    Link(Pos, bool),
+}
+
+/// Where an icon is painted on screen: a square over its em space.
+pub(super) fn icon_rect(line: &Line, ic: &Icon) -> Rect {
+    let g = line.galley();
+    let r0 = g.pos_from_cursor(CCursor::new(ic.at));
+    let r1 = g.pos_from_cursor(CCursor::new(ic.at.saturating_add(1)));
+    let em = ic.style.font_size.max(4.0);
+    let w = if (r1.top() - r0.top()).abs() < 0.5 && r1.left() > r0.left() { r1.left() - r0.left() } else { em };
+    let size = (em * 1.1).min(w.max(8.0) * 1.1);
+    Rect::from_center_size(pos2(r0.left() + w / 2.0, r0.center().y), Vec2::splat(size)).translate(line.origin.to_vec2())
+}
+
+pub(super) fn target_at(
+    lines: &[Line],
+    doc: &Document,
+    p: Pos2,
+    command: bool,
+    mode: Mode,
+    notes: Option<&Footnotes>,
+) -> Option<Target> {
+    let line = lines.iter().find(|l| l.frame.contains(p))?;
+    // A foldable callout's title: its icons, or (Reading view) the whole line.
+    let foldable = line.layout.icons.iter().any(|ic| ic.role == IconRole::Fold);
+    for ic in &line.layout.icons {
+        if !icon_rect(line, ic).expand(3.0).contains(p) {
+            continue;
+        }
+        match ic.role {
+            IconRole::Back => {
+                let note = notes.and_then(|n| n.defined_at(line.block));
+                return note.map(|n| Target::Jump(n.first_ref.0));
+            }
+            _ if foldable => return Some(Target::Fold(line.block)),
+            _ => {}
+        }
+    }
+    if foldable && mode == Mode::Reading {
+        return Some(Target::Fold(line.block));
+    }
+    let c = line.galley().cursor_from_pos(p - line.origin).index.0;
+    // Reading view: a footnote's number leads to its definition at the end.
+    if let Some(n) = notes.filter(|_| mode == Mode::Reading) {
+        let text = doc.block(line.block).map_or("", |b| b.text.as_str());
+        if let Some(def) = n.ref_at(text, line.offset_of(text, c)) {
+            return Some(Target::Jump(def));
+        }
+    }
+    // A box spans its placeholder: the click lands on either side of its first character.
+    if line.layout.boxes.iter().any(|b| c >= b.shown.start && c <= b.shown.end) {
+        return Some(Target::Box(line.block));
+    }
+    if !(line.rendered || command) {
+        return None;
+    }
+    let text = doc.block(line.block).map_or("", |b| b.text.as_str());
+    let off = line.offset_of(text, c);
+    line.layout
+        .links
+        .iter()
+        .find(|l| l.range.start < off && off < l.range.end || (l.range.start == off && c > 0))
+        .map(|l| Target::Link(Pos::new(line.block, l.range.start.max(off).min(l.range.end)), line.rendered))
+}
+
+/// The source position under a screen point: the line whose box is nearest vertically.
+pub(super) fn hit_lines(lines: &[Line], doc: &Document, p: Pos2) -> Option<Pos> {
+    let line = lines.iter().min_by(|a, b| {
+        let d = |l: &Line| {
+            let r = l.rect();
+            if p.y < r.top() {
+                r.top() - p.y
+            } else if p.y > r.bottom() {
+                p.y - r.bottom()
+            } else {
+                0.0
+            }
+        };
+        d(a).total_cmp(&d(b))
+    })?;
+    let text = doc.block(line.block).map_or("", |b| b.text.as_str());
+    let off = line.hit(text, p);
+    Some(doc.clamp(Pos::new(line.block, off)))
+}

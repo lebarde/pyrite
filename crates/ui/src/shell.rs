@@ -1,5 +1,5 @@
 //! The panels around the editor: the file explorer (left) and the backlinks (right). Thin:
-//! they read the session (`vault.tree`, `link.showBacklinks`) and ask for commands
+//! they read the session (`vault.tree`, `link.mentions`) and ask for commands
 //! (`file.open`); every colour and spacing comes from the theme's `sidebar` nodes.
 
 use std::collections::BTreeSet;
@@ -280,11 +280,27 @@ impl Explorer {
     }
 }
 
-/// The open note's backlinks, read again when the note or the vault's files change.
+/// The open note's backlinks with their lines (`link.mentions`), read again when the note or
+/// the vault's files change; below, the unlinked mentions, looked for only while that section
+/// is open (it reads the whole vault), each with a Link action (`link.linkMention`).
 #[derive(Default)]
 pub struct Backlinks {
     key: Option<(Option<String>, u64)>,
-    list: Vec<String>,
+    linked: Vec<serde_json::Value>,
+    unlinked: Option<Vec<serde_json::Value>>,
+    show_unlinked: bool,
+}
+
+fn mention_list(s: &mut Session, path: &str, unlinked: bool, key: &str) -> Vec<serde_json::Value> {
+    s.run("link.mentions", &json!({"path": path, "unlinked": unlinked}))
+        .ok()
+        .and_then(|v| v.get(key).and_then(|b| b.as_array()).cloned())
+        .unwrap_or_default()
+}
+
+fn split_name(path: &str) -> (String, String) {
+    let (folder, name) = path.rsplit_once('/').unwrap_or(("", path));
+    (folder.to_string(), name.strip_suffix(".md").unwrap_or(name).to_string())
 }
 
 impl Backlinks {
@@ -292,38 +308,80 @@ impl Backlinks {
         heading(ui, look, BACKLINKS, "Backlinks");
         let key = (current.map(str::to_string), s.files_version);
         if self.key.as_ref() != Some(&key) {
-            self.list = match current {
-                Some(path) => s
-                    .run("link.showBacklinks", &json!({"path": path}))
-                    .ok()
-                    .and_then(|v| v.get("backlinks").and_then(|b| b.as_array()).cloned())
-                    .into_iter()
-                    .flatten()
-                    .filter_map(|v| v.as_str().map(str::to_string))
-                    .collect(),
-                None => Vec::new(),
-            };
+            self.linked = current.map(|p| mention_list(s, p, false, "linked")).unwrap_or_default();
+            self.unlinked = None;
             self.key = Some(key);
         }
         let faint = look.style(&[BACKLINKS, Node::with("span", &["hint"])]);
-        if current.is_none() {
+        let Some(current) = current else {
             ui.label(egui::RichText::new("Open a note of a vault").color(color(faint.color)).font(look.font(&faint)));
             return None;
+        };
+        if self.show_unlinked && self.unlinked.is_none() {
+            self.unlinked = Some(mention_list(s, current, true, "unlinked"));
         }
-        if self.list.is_empty() {
-            ui.label(egui::RichText::new("No backlinks").color(color(faint.color)).font(look.font(&faint)));
-        }
+        let item = look.style(&[BACKLINKS, Node::new("item")]);
+        let mark = look.style(&[crate::editor::EDITOR, Node::new("p"), Node::new("mark")]);
         let mut ask = None;
-        for path in self.list.clone() {
-            let (folder, name) = match path.rsplit_once('/') {
-                Some((f, n)) => (f.to_string(), n.to_string()),
-                None => (String::new(), path.clone()),
-            };
-            let resp =
-                row(ui, look, BACKLINKS, &["note"], 0.0, name.strip_suffix(".md").unwrap_or(&name), &folder, None);
-            if let Some(a) = open_ask(ui, &resp, path) {
-                ask = Some(a);
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            let n = self.linked.len();
+            row(ui, look, BACKLINKS, &["section"], 0.0, "Linked mentions", &n.to_string(), None);
+            if self.linked.is_empty() {
+                ui.label(egui::RichText::new("No backlinks").color(color(faint.color)).font(look.font(&faint)));
             }
+            for note in &self.linked {
+                let path = note.get("path").and_then(|p| p.as_str()).unwrap_or("").to_string();
+                let (folder, name) = split_name(&path);
+                let resp = row(ui, look, BACKLINKS, &["note"], 0.0, &name, &folder, None);
+                if let Some(a) = open_ask(ui, &resp, path.clone()) {
+                    ask = Some(a);
+                }
+                for line in note.get("lines").and_then(|l| l.as_array()).into_iter().flatten().take(8) {
+                    let text = line.get("text").and_then(|t| t.as_str()).unwrap_or("");
+                    let block = line.get("block").and_then(serde_json::Value::as_u64).unwrap_or(0) as usize;
+                    if crate::panels::snippet_row(ui, look, &item, &mark, text, &[]).clicked() {
+                        ask = Some(Ask::Find(path.clone(), block));
+                    }
+                }
+            }
+            let count = self.unlinked.as_ref().map_or(String::new(), |u| u.len().to_string());
+            let toggle =
+                row(ui, look, BACKLINKS, &["section"], 0.0, "Unlinked mentions", &count, Some(self.show_unlinked));
+            if toggle.clicked() {
+                self.show_unlinked = !self.show_unlinked;
+            }
+            if !self.show_unlinked {
+                return;
+            }
+            let list = self.unlinked.clone().unwrap_or_default();
+            if list.is_empty() {
+                ui.label(egui::RichText::new("No unlinked mentions").color(color(faint.color)).font(look.font(&faint)));
+            }
+            for note in &list {
+                let path = note.get("path").and_then(|p| p.as_str()).unwrap_or("").to_string();
+                let (folder, name) = split_name(&path);
+                let resp = row(ui, look, BACKLINKS, &["note"], 0.0, &name, &folder, None);
+                if let Some(a) = open_ask(ui, &resp, path.clone()) {
+                    ask = Some(a);
+                }
+                for line in note.get("lines").and_then(|l| l.as_array()).into_iter().flatten().take(8) {
+                    let num = |k: &str| line.get(k).and_then(serde_json::Value::as_u64).unwrap_or(0) as usize;
+                    let (block, off, len) = (num("block"), num("off"), num("len"));
+                    let text = line.get("text").and_then(|t| t.as_str()).unwrap_or("");
+                    let hit = [(off, off.saturating_add(len))];
+                    if crate::panels::snippet_row(ui, look, &item, &mark, text, &hit).clicked() {
+                        ask = Some(Ask::Find(path.clone(), block));
+                    }
+                    if row(ui, look, BACKLINKS, &["action"], 12.0, "Link", "", None).clicked() {
+                        let params = json!({"path": path, "block": block, "off": off, "len": len, "target": current});
+                        ask = Some(Ask::Run("link.linkMention", params));
+                    }
+                }
+            }
+        });
+        if matches!(ask, Some(Ask::Run(..))) {
+            // The mention becomes a link: read the lists again next frame.
+            self.key = None;
         }
         ask
     }

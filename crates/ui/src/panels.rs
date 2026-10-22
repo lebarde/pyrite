@@ -194,7 +194,7 @@ impl SearchPane {
 }
 
 /// One matching line, its hits on the `mark` background, wrapped to two rows at most.
-fn snippet_row(
+pub(crate) fn snippet_row(
     ui: &mut egui::Ui,
     look: &mut Look,
     item: &pyrite_engine::style::ComputedStyle,

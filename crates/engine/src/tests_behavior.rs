@@ -1163,6 +1163,52 @@ fn markdown_links_follow_renames_and_moves() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The backlinks pane's mentions: linked ones with their lines, unlinked ones (the name or an
+/// alias as a word, outside links and code); Link turns one into a link, in a closed note's
+/// file or through the editor for the open note. Outgoing links list resolved and unresolved
+/// targets, and the notes named without a link.
+#[test]
+fn mentions_linked_unlinked_and_outgoing() {
+    let (dir, mut s) = temp_vault("mentions");
+    std::fs::write(dir.join("Rust lang.md"), "---\naliases: [Rust]\n---\n# R\nsee [[Ghost]] and Coffee\n").unwrap();
+    std::fs::write(dir.join("Coffee.md"), "I like rust lang.\nAlso [[Rust lang]] here.\n").unwrap();
+    std::fs::write(dir.join("Other.md"), "Rust, and `Rust lang` in code, and rusty.\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let m = s.run("link.mentions", &json!({"path": "Rust lang.md"})).unwrap();
+    assert_eq!(
+        m["linked"],
+        json!([{"path": "Coffee.md", "lines": [{"block": 1, "text": "Also [[Rust lang]] here."}]}])
+    );
+    assert_eq!(
+        m["unlinked"],
+        json!([{"path": "Other.md", "lines": [{"block": 0, "off": 0, "len": 4, "text": "Rust, and `Rust lang` in code, and rusty."}]}]),
+        "{m}"
+    );
+
+    // Link the mention in a closed note: its file changes, the backlink appears.
+    s.run("link.linkMention", &json!({"path": "Other.md", "block": 0, "off": 0, "len": 4, "target": "Rust lang.md"}))
+        .unwrap();
+    assert_eq!(
+        std::fs::read_to_string(dir.join("Other.md")).unwrap(),
+        "[[Rust lang|Rust]], and `Rust lang` in code, and rusty.\n"
+    );
+    assert_eq!(s.graph.backlinks(&pyrite_model::VaultPath::new("Rust lang.md").unwrap()).len(), 2);
+
+    // In the open note: through the editor, one undo step.
+    s.run("file.open", &json!({"path": "Rust lang.md"})).unwrap();
+    let o = s.run("link.outgoing", &json!({})).unwrap();
+    assert_eq!(o["links"], json!([{"target": "Ghost", "resolved": null}]));
+    let mention = &o["mentions"][0];
+    assert_eq!(mention["path"], json!("Coffee.md"), "{o}");
+    let at = json!({"path": "Rust lang.md", "block": mention["block"], "off": mention["off"], "len": mention["len"], "target": "Coffee.md"});
+    s.run("link.linkMention", &at).unwrap();
+    assert!(s.tab.doc.plain_text().contains("and [[Coffee]]"), "{}", s.tab.doc.plain_text());
+    s.run("edit.undo", &json!({})).unwrap();
+    assert!(s.tab.doc.plain_text().contains("and Coffee"));
+    assert!(s.run("link.linkMention", &json!({"path": "Other.md", "block": 99, "off": 0, "len": 4})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Insert Template: the template folder's notes are listed; one is inserted at the caret with
 /// its placeholders filled, and its properties join the note's (the note's own win).
 #[test]

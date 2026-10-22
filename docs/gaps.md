@@ -23,7 +23,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts; saved in `.pyrite/`); missing: CSS snippets list, hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
 | 8 | **Properties, the rest** | — | properties panel (edit, add, remove) and tags pane done; no typed properties (dates, checkboxes, lists as chips), no properties in the note itself | metadata users | ~6 | [file-format-parity.md](file-format-parity.md) |
 | 9 | **Pane layout, the rest** | — | tabs, graph and canvas tabs, any number of panes as a tree with a tab bar each (R1), tabs reopened with the vault done; no pinned or stacked tabs, no dragging tabs between panes, no resizing panes, panes not reopened with the vault (their tabs are, in one pane) | multitasking | ~6 | [ui-parity.md](ui-parity.md) |
-| 19 | **Navigation, the rest** | — | no bookmarks, page preview on hover, outgoing-links panel, unlinked mentions, random note (Markdown links to notes now count as links, are followed from the note's folder and rewritten on rename and move) | moving around a large vault | ~12 | [ui-parity.md](ui-parity.md) |
+| 19 | **Navigation, the rest** | — | no bookmarks, page preview on hover, outgoing-links pane (the command `link.outgoing` exists), random note; unlinked mentions done (Markdown links to notes now count as links, are followed from the note's folder and rewritten on rename and move) | moving around a large vault | ~12 | [ui-parity.md](ui-parity.md) |
 | 20 | **Editor, the rest** | — | no slash commands, multiple cursors, moving lines up/down, spell check, drag and drop of text | writing comfort | ~20 | [behavior-parity.md](behavior-parity.md) |
 | 10 | **macOS, Windows and web builds; packaging** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app; the application icon is the owner's `assets/pyrite.svg` (`pyrite --install-desktop` gives Wayland desktops its desktop entry), no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
 | 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs, time-lapse); no force sliders, search-query colour groups, local graph in the sidebar | visual links | ~8 | [ui-parity.md](ui-parity.md) |
@@ -62,6 +62,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | #19 narrowed: unlinked mentions, linked mentions with lines |
 | 2026-10-22 | minor | #19 narrowed: Markdown links are links (backlinks, graph, follow, rewritten on rename) |
 | 2026-10-22 | minor | #6 narrowed: regex, OR, groups, scoped and property operators |
 | 2026-10-22 | minor | #18 narrowed: code highlighting, footnotes; #10: the owner's icon |

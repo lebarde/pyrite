@@ -87,10 +87,10 @@ pub const NODES: &[NodeDef] = &[
     node("h2", &[], &[], &["sidebar"], "a panel's heading"),
     node(
         "item",
-        &["folder", "note", "action", "is-active", "is-selected", "title", "danger"],
+        &["folder", "note", "action", "section", "is-active", "is-selected", "title", "danger"],
         &["hover", "disabled"],
         &["sidebar", "palette", "editor", "menu"],
-        "a row: a file or folder, a backlink, a command or a note in the palette, a suggested link, an action in an empty tab, a context menu's command (`.title`: its heading, `.danger`: what deletes)",
+        "a row: a file or folder, a backlink, a command or a note in the palette, a suggested link, an action in an empty tab, a context menu's command (`.title`: its heading, `.danger`: what deletes, `.section`: a panel's section header such as Unlinked mentions)",
     ),
     node("menu", &[], &[], &["app"], "a context menu (its rows are `item`s with their command's icon)"),
     node("graph", &[], &[], &["app"], "the graph view: its background; its colour, font and size are the dots' labels"),

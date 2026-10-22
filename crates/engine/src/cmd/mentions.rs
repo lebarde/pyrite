@@ -1,0 +1,303 @@
+//! Mentions: where a note is linked from (with the lines), where its name appears without a
+//! link (Obsidian's "unlinked mentions"), turning such a mention into a link, and a note's
+//! outgoing links.
+#![deny(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::unimplemented,
+    clippy::todo,
+    clippy::unreachable,
+    clippy::indexing_slicing
+)]
+
+use pyrite_model::{BlockKind, Document, Pos, VaultPath};
+use serde_json::{Value, json};
+
+use crate::{CmdError, CmdResult, CommandSpec, Session, io, p};
+
+/// Most notes listed in each kind of mention.
+pub const MAX_MENTION_NOTES: usize = 500;
+/// Most lines listed per note.
+const MAX_LINES: usize = 20;
+/// Names shorter than this are not looked for as mentions (too many false hits).
+const MIN_NAME: usize = 2;
+
+pub fn specs() -> Vec<CommandSpec> {
+    vec![
+        CommandSpec::new("link.mentions", "Show Mentions", "Links › Navigation", mentions)
+            .params(r#"{"path"?: string (default: the open note), "unlinked"?: bool (default true: also look for the name without a link, which reads the whole vault)} → {"linked": [{"path", "lines": [{"block", "text"}]}], "unlinked": [{"path", "lines": [{"block", "off", "len", "text"}]}]}"#)
+            .example(r#"{"path": "My Note.md"}"#)
+            .pure(),
+        CommandSpec::new("link.linkMention", "Link Mention", "Links › Creation", link_mention)
+            .params(r#"{"path": string (the note with the mention), "block": n, "off": n, "len": n, "target"?: string (default: the open note)} (the mention becomes [[Target]], or [[Target|mention]] when written differently)"#)
+            .example(r#"{"path": "Other.md", "block": 3, "off": 10, "len": 7, "target": "My Note.md"}"#)
+            .when(|s| if s.vault_root.is_none() { Some("no vault is open") } else { None }),
+        CommandSpec::new("link.outgoing", "Show Outgoing Links", "Links › Navigation", outgoing)
+            .params(r#"{"path"?: string (default: the open note)} → {"links": [{"target", "resolved": path | null}], "mentions": [{"path", "block", "off", "len"}] (other notes named in its text without a link)}"#)
+            .example(r#"{"path": "My Note.md"}"#)
+            .pure(),
+    ]
+}
+
+fn note_param(s: &Session, v: &Value, key: &str) -> Result<VaultPath, CmdError> {
+    match p::str(v, key) {
+        Some(p) => Ok(VaultPath::new(p)?),
+        None => s
+            .tab
+            .path
+            .clone()
+            .and_then(|p| crate::vault::note_path(s, &p))
+            .ok_or_else(|| CmdError::Params(format!("`{key}` is required when no vault note is open"))),
+    }
+}
+
+/// A note's document: the open one as edited, else read from its file.
+fn load(s: &Session, note: &VaultPath) -> Option<Document> {
+    let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    if active.as_ref() == Some(note) {
+        return Some(s.tab.doc.clone());
+    }
+    let root = s.vault_root.as_ref()?;
+    io::open_path(&s.access, &root.join(note.as_str())).ok().map(|(d, _)| d)
+}
+
+/// The names a note goes by: its name and its `aliases`.
+fn names_of(s: &Session, note: &VaultPath) -> Vec<String> {
+    let mut names = vec![note.note_name().to_string()];
+    if let Some(doc) = load(s, note) {
+        for key in ["aliases", "alias"] {
+            if let Some(v) = doc.frontmatter.get(key) {
+                names.extend(v.split(',').map(|a| a.trim().trim_matches('"').to_string()).filter(|a| !a.is_empty()));
+            }
+        }
+    }
+    names.retain(|n| n.chars().count() >= MIN_NAME);
+    names.sort_by_key(|n| std::cmp::Reverse(n.len()));
+    names.dedup();
+    names
+}
+
+/// The byte ranges of `line` taken by links and inline code (mentions there don't count).
+fn taken(line: &str) -> Vec<(usize, usize)> {
+    let mut out = Vec::new();
+    let mut rest = 0usize;
+    while let Some(i) = line.get(rest..).and_then(|r| r.find("[[")) {
+        let start = rest.saturating_add(i);
+        let end = line
+            .get(start..)
+            .and_then(|r| r.find("]]"))
+            .map_or(line.len(), |e| start.saturating_add(e).saturating_add(2));
+        out.push((start, end));
+        rest = end;
+    }
+    for l in pyrite_formats::markdown_link_spans(line) {
+        let start = line.get(..l.range.start).and_then(|h| h.rfind('[')).unwrap_or(l.range.start);
+        out.push((start, l.range.end.saturating_add(1)));
+    }
+    let mut code = None;
+    for (i, c) in line.char_indices() {
+        if c == '`' {
+            match code.take() {
+                Some(a) => out.push((a, i.saturating_add(1))),
+                None => code = Some(i),
+            }
+        }
+    }
+    out
+}
+
+/// Where `name` appears in `line` as a whole word, case ignored, outside links and code.
+fn find_name(line: &str, name: &str, taken: &[(usize, usize)]) -> Vec<(usize, usize)> {
+    let lower = name.to_lowercase();
+    let len = name.len();
+    let mut out = Vec::new();
+    for (i, _) in line.char_indices() {
+        let end = i.saturating_add(len);
+        let Some(cand) = line.get(i..end) else { continue };
+        if cand.to_lowercase() != lower {
+            continue;
+        }
+        let before = line.get(..i).and_then(|h| h.chars().next_back());
+        let after = line.get(end..).and_then(|t| t.chars().next());
+        let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || c == '_');
+        if word(before) || word(after) || taken.iter().any(|(a, b)| i < *b && end > *a) {
+            continue;
+        }
+        if out.last().is_some_and(|(_, e)| i < *e) {
+            continue;
+        }
+        out.push((i, end));
+    }
+    out
+}
+
+/// The mentions of any of `names` in a document: (block, off, len, line).
+fn mentions_in(doc: &Document, names: &[String]) -> Vec<(usize, usize, usize, String)> {
+    let mut out = Vec::new();
+    for (bi, b) in doc.blocks.iter().enumerate() {
+        if matches!(b.kind, BlockKind::CodeBlock) || out.len() >= MAX_LINES {
+            continue;
+        }
+        let taken = taken(&b.text);
+        let mut hits: Vec<(usize, usize)> = Vec::new();
+        for n in names {
+            for h in find_name(&b.text, n, &taken) {
+                if !hits.iter().any(|(a, e)| h.0 < *e && h.1 > *a) {
+                    hits.push(h);
+                }
+            }
+        }
+        hits.sort_unstable();
+        for (a, e) in hits {
+            out.push((bi, a, e.saturating_sub(a), b.text.clone()));
+        }
+    }
+    out
+}
+
+/// Whether a block holds a link that resolves to `target`.
+fn links_to(s: &Session, source: &VaultPath, text: &str, target: &VaultPath) -> bool {
+    pyrite_formats::extract_wikilinks(text).iter().any(|l| s.graph.resolve(&l.target) == Some(target))
+        || pyrite_formats::markdown_link_spans(text)
+            .iter()
+            .any(|l| s.graph.resolve(&s.graph.markdown_target(source, &l.path).0) == Some(target))
+}
+
+fn mentions(s: &mut Session, v: &Value) -> CmdResult {
+    let target = note_param(s, v, "path")?;
+    let mut linked = Vec::new();
+    for source in s.graph.backlinks(&target).into_iter().take(MAX_MENTION_NOTES) {
+        let Some(doc) = load(s, &source) else { continue };
+        let lines: Vec<Value> = doc
+            .blocks
+            .iter()
+            .enumerate()
+            .filter(|(_, b)| links_to(s, &source, &b.text, &target))
+            .take(MAX_LINES)
+            .map(|(i, b)| json!({"block": i, "text": b.text}))
+            .collect();
+        linked.push(json!({"path": source.as_str(), "lines": lines}));
+    }
+    let mut unlinked = Vec::new();
+    let mut truncated = false;
+    if p::bool(v, "unlinked").unwrap_or(true) {
+        let names = names_of(s, &target);
+        let linking: std::collections::BTreeSet<VaultPath> = s.graph.backlinks(&target).into_iter().collect();
+        let notes: Vec<VaultPath> = s.graph.notes().cloned().collect();
+        for note in notes {
+            if note == target || linking.contains(&note) {
+                continue;
+            }
+            if unlinked.len() >= MAX_MENTION_NOTES {
+                truncated = true;
+                break;
+            }
+            let Some(doc) = load(s, &note) else { continue };
+            let found = mentions_in(&doc, &names);
+            if found.is_empty() {
+                continue;
+            }
+            let lines: Vec<Value> = found
+                .into_iter()
+                .map(|(block, off, len, text)| json!({"block": block, "off": off, "len": len, "text": text}))
+                .collect();
+            unlinked.push(json!({"path": note.as_str(), "lines": lines}));
+        }
+    }
+    Ok(json!({"target": target.as_str(), "linked": linked, "unlinked": unlinked, "truncated": truncated}))
+}
+
+/// The link text for a mention: `[[Name]]` when written like the name, else
+/// `[[Name|mention]]` (the shortest target that resolves, else the path).
+fn link_text(s: &Session, target: &VaultPath, mention: &str) -> String {
+    let name = target.note_name();
+    let t = if s.graph.resolve(name) == Some(target) {
+        name.to_string()
+    } else {
+        target.as_str().strip_suffix(".md").unwrap_or(target.as_str()).to_string()
+    };
+    if mention == t { format!("[[{t}]]") } else { format!("[[{t}|{mention}]]") }
+}
+
+fn link_mention(s: &mut Session, v: &Value) -> CmdResult {
+    let note = VaultPath::new(p::req_str(v, "path")?)?;
+    let target = note_param(s, v, "target")?;
+    let num = |k: &str| p::usize(v, k).ok_or_else(|| CmdError::Params(format!("`{k}` (a number) is required")));
+    let (block, off, len) = (num("block")?, num("off")?, num("len")?);
+    let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p)).as_ref() == Some(&note);
+    let mut doc = load(s, &note).ok_or_else(|| CmdError::Failed(format!("cannot read {}", note.as_str())))?;
+    let (a, b) = (Pos { block, off }, Pos { block, off: off.saturating_add(len) });
+    doc.check(a)?;
+    doc.check(b)?;
+    let mention = doc.text_range(a, b)?;
+    if mention.is_empty() || mention.contains('\n') {
+        return Err(CmdError::Params("`off` and `len` must cover the mention on one line".into()));
+    }
+    let link = link_text(s, &target, &mention);
+    if active {
+        // Through the editor's commands: one undo step.
+        s.run("select.set", &json!({"anchor": {"block": block, "off": off}, "focus": {"block": block, "off": b.off}}))?;
+        s.run("text.insert", &json!({"text": link}))?;
+        return Ok(json!({"path": note.as_str(), "link": link}));
+    }
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Failed("no vault is open".into()))?;
+    let file = root.join(note.as_str());
+    doc.delete_range(a, b)?;
+    doc.insert_text(a, &link)?;
+    let (_, written) = io::save_path(&s.access, &file, &doc)?;
+    if let Ok(text) = pyrite_formats::write(pyrite_formats::Format::Markdown, &doc) {
+        s.graph.index_note(&note, &String::from_utf8_lossy(&text));
+    }
+    crate::disk::indexed(s, &note, &written);
+    crate::relink::reload(s, &written);
+    s.files_version = s.files_version.wrapping_add(1);
+    Ok(json!({"path": note.as_str(), "link": link}))
+}
+
+fn outgoing(s: &mut Session, v: &Value) -> CmdResult {
+    let source = note_param(s, v, "path")?;
+    let links: Vec<Value> = s
+        .graph
+        .outgoing
+        .get(&source)
+        .into_iter()
+        .flatten()
+        .map(|l| json!({"target": l.target, "resolved": s.graph.resolve(&l.target).map(VaultPath::as_str)}))
+        .collect();
+    let mut mentions = Vec::new();
+    if let Some(doc) = load(s, &source) {
+        let linked: std::collections::BTreeSet<&VaultPath> =
+            s.graph.outgoing.get(&source).into_iter().flatten().filter_map(|l| s.graph.resolve(&l.target)).collect();
+        for note in s.graph.notes() {
+            if *note == source || linked.contains(note) || mentions.len() >= MAX_MENTION_NOTES {
+                continue;
+            }
+            let name = note.note_name();
+            if name.chars().count() < MIN_NAME {
+                continue;
+            }
+            if let Some((block, off, len, _)) = mentions_in(&doc, &[name.to_string()]).into_iter().next() {
+                mentions.push(json!({"path": note.as_str(), "block": block, "off": off, "len": len}));
+            }
+        }
+    }
+    Ok(json!({"source": source.as_str(), "links": links, "mentions": mentions}))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn names_are_found_as_words_outside_links_and_code() {
+        let line = "My note, [[My Note]], `my note` and mynote; MY NOTE! [x](My%20Note.md)";
+        let t = taken(line);
+        let hits = find_name(line, "My Note", &t);
+        let words: Vec<&str> = hits.iter().map(|(a, b)| &line[*a..*b]).collect();
+        assert_eq!(words, vec!["My note", "MY NOTE"]);
+        assert!(find_name("İİİ", "i̇", &[]).len() <= 3);
+        let _ = find_name("é", "éé", &[]);
+        let _ = taken("[[ unclosed ` [a](");
+    }
+}

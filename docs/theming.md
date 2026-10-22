@@ -24,7 +24,7 @@ app (:root, .theme-light | .theme-dark)
   formatbar > button (:hover :active :disabled)                   Markdown buttons under the note
   tabbar > tab (.is-active :hover) > button, tabbar > button       the tabs, a tab's ×, New Tab
   sidebar (.explorer | .backlinks) > h2, button (.is-active :hover),
-                                    item (.folder .note .action .is-active :hover) > span.hint
+                                    item (.folder .note .action .section .is-active :hover) > span.hint
   statusbar
   canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
                                                                   a canvas board

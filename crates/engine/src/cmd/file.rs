@@ -650,6 +650,8 @@ fn export_pdf(s: &mut Session, v: &Value) -> CmdResult {
         page,
         title: (p::bool(v, "title") != Some(false)).then_some(name),
         font_size: p::f64(v, "fontSize").map_or(11.0, |f| f as f32),
+        // The theme's colours (code tokens, callouts), in its light scheme: paper is white.
+        palette: crate::pdf::Palette::of(&s.appearance),
     };
     let (bytes, pages) = crate::pdf::export(&s.tab.doc, &opts)?;
     let written = io::write_bytes(&s.access, &dest, &bytes)?;

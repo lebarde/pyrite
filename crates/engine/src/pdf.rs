@@ -2,7 +2,9 @@
 //! specification (ISO 32000-1) by hand. The bundled Liberation fonts are embedded whole
 //! (TrueType in a CID font, Identity-H, with a ToUnicode map, so text can be searched and
 //! copied); the note is read as in Reading view (`pyrite_render::render_line`): headings, bold,
-//! italic, code, strikethrough, highlights, links, lists, tasks, quotes, code blocks, rules.
+//! italic, code, strikethrough, highlights, links, lists, tasks, quotes, code blocks
+//! (highlighted, in the theme's `--code-*` colours), callouts (their colour's bar, tint and
+//! title), footnotes (numbered by first reference, gathered at the end), rules.
 //! Pictures are named, not drawn (yet).
 #![deny(
     clippy::unwrap_used,
@@ -18,7 +20,7 @@ use std::collections::BTreeMap;
 use std::fmt::Write as _;
 
 use pyrite_model::{Block, BlockKind, Document, line};
-use pyrite_render::{Display, Mode, render_line};
+use pyrite_render::{Display, Mode, code, footnote, render_code_line, render_line};
 use ttf_parser::{Face, GlyphId};
 
 use crate::CmdError;
@@ -37,6 +39,74 @@ const MONO_BOLD: &[u8] = include_bytes!("../../../assets/fonts/LiberationMono-Bo
 pub const A4: (f32, f32) = (595.28, 841.89);
 pub const LETTER: (f32, f32) = (612.0, 792.0);
 
+/// The theme's colours the PDF uses, read from its light scheme (paper is white).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Palette {
+    /// Code tokens by class (`code-keyword`…).
+    pub code: Vec<(&'static str, Rgb)>,
+    /// Callout types by class (`callout-note`…): their colour, and their lines' tint.
+    pub callout: Vec<(&'static str, Rgb, Rgb)>,
+}
+
+/// The token classes of a highlighted code line.
+const CODE_CLASSES: &[&str] = &[
+    "code-keyword",
+    "code-string",
+    "code-comment",
+    "code-number",
+    "code-literal",
+    "code-type",
+    "code-function",
+    "code-variable",
+    "code-property",
+];
+
+/// A colour over white paper.
+fn on_paper(c: pyrite_style::Rgba) -> Rgb {
+    let a = f32::from(c.a) / 255.0;
+    let mix = |v: u8| (f32::from(v) / 255.0) * a + (1.0 - a);
+    (mix(c.r), mix(c.g), mix(c.b))
+}
+
+impl Palette {
+    /// The colours of `a`'s theme, in its light scheme.
+    pub fn of(a: &crate::appearance::Appearance) -> Palette {
+        let mut light = a.clone();
+        light.scheme = pyrite_style::Scheme::Light;
+        light.rebuild();
+        let color = |path: &str| light.inspect(path).ok().map(|st| on_paper(st.color));
+        let code = CODE_CLASSES
+            .iter()
+            .filter_map(|c| color(&format!("editor > pre > span.{c}")).map(|rgb| (*c, rgb)))
+            .collect();
+        let callout = pyrite_render::callout::CLASSES
+            .iter()
+            .filter(|c| !matches!(**c, "callout" | "callout-title"))
+            .filter_map(|c| {
+                let title = light.inspect(&format!("editor > blockquote.callout.callout-title.{c}")).ok()?;
+                let body = light.inspect(&format!("editor > blockquote.callout.{c}")).ok()?;
+                Some((*c, on_paper(title.color), on_paper(body.background)))
+            })
+            .collect();
+        Palette { code, callout }
+    }
+
+    fn code(&self, class: &str) -> Option<Rgb> {
+        self.code.iter().find(|(c, _)| *c == class).map(|(_, rgb)| *rgb)
+    }
+
+    fn callout(&self, class: &str) -> Option<(Rgb, Rgb)> {
+        self.callout.iter().find(|(c, _, _)| *c == class).map(|(_, a, b)| (*a, *b))
+    }
+}
+
+impl Default for Palette {
+    /// The built-in theme's.
+    fn default() -> Self {
+        Palette::of(&crate::appearance::Appearance::default())
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Options {
     /// Width and height, in points.
@@ -45,15 +115,18 @@ pub struct Options {
     pub title: Option<String>,
     /// The body text size, in points.
     pub font_size: f32,
+    /// The theme's colours.
+    pub palette: Palette,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { page: A4, title: None, font_size: 11.0 }
+        Options { page: A4, title: None, font_size: 11.0, palette: Palette::default() }
     }
 }
 
-type Rgb = (f32, f32, f32);
+/// A colour: red, green, blue from 0 to 1.
+pub type Rgb = (f32, f32, f32);
 const TEXT: Rgb = (0.12, 0.12, 0.11);
 const MUTED: Rgb = (0.40, 0.39, 0.37);
 const LINK: Rgb = (0.18, 0.44, 0.37);
@@ -166,6 +239,8 @@ struct Span {
     color: Rgb,
     strike: bool,
     mark: bool,
+    /// Raised and smaller (a footnote's number).
+    rise: bool,
 }
 
 /// How a block is laid out.
@@ -177,8 +252,8 @@ struct Para {
     indent: f32,
     space_before: f32,
     space_after: f32,
-    /// A bar on the left (quotes).
-    bar: bool,
+    /// A bar on the left (quotes; a callout's in its colour).
+    bar: Option<Rgb>,
     /// A background behind each line (code blocks).
     background: Option<Rgb>,
     /// A horizontal rule instead of text.
@@ -194,8 +269,18 @@ fn stand_in(c: char) -> Option<&'static str> {
     }
 }
 
-/// A block as a paragraph; `callout`: the callout it is a line of (type, first line).
-fn para_of(block: &Block, base: f32, callout: Option<(pyrite_render::callout::CalloutType, bool)>) -> Option<Para> {
+/// How a block is read: a plain line, a callout's (type, first line), a highlighted code
+/// line, a footnote gathered at the end.
+#[derive(Clone, Copy, Debug)]
+enum Role {
+    Line,
+    Callout(pyrite_render::callout::CalloutType, bool),
+    Code(code::CodeLine),
+    Footnote,
+}
+
+/// A block as a paragraph.
+fn para_of(block: &Block, base: f32, role: Role, notes: &footnote::Footnotes, palette: &Palette) -> Option<Para> {
     let text = block.text.as_str();
     let trimmed = text.trim();
     let mut p = Para {
@@ -204,7 +289,7 @@ fn para_of(block: &Block, base: f32, callout: Option<(pyrite_render::callout::Ca
         indent: 0.0,
         space_before: 0.0,
         space_after: base * 0.45,
-        bar: false,
+        bar: None,
         background: None,
         rule: false,
     };
@@ -214,10 +299,13 @@ fn para_of(block: &Block, base: f32, callout: Option<(pyrite_render::callout::Ca
         p.space_after = base * 0.8;
         return Some(p);
     }
-    let rl = match callout {
-        Some((kind, title)) => pyrite_render::render_callout_line(block, kind, title, Mode::Reading, false),
-        None => render_line(block, Mode::Reading, false),
+    let mut rl = match role {
+        Role::Callout(kind, title) => pyrite_render::render_callout_line(block, kind, title, Mode::Reading, false),
+        Role::Code(c) => render_code_line(block, c),
+        Role::Footnote => footnote::render_footnote(block, notes),
+        Role::Line => render_line(block, Mode::Reading, false),
     };
+    footnote::renumber(&mut rl, text, notes);
     let heading = block.kind.heading_level();
     let (mut bold_line, mut mono_line, mut color_line) = (false, false, TEXT);
     if let Some(level) = heading {
@@ -229,11 +317,18 @@ fn para_of(block: &Block, base: f32, callout: Option<(pyrite_render::callout::Ca
     }
     match rl.elem.tag {
         "blockquote" => {
-            p.bar = true;
+            p.bar = Some(RULE);
             p.indent = 14.0;
             color_line = MUTED;
-            // A callout's title line.
-            bold_line = rl.elem.classes.contains(&"callout-title");
+            // A callout: its colour's bar and tint, its title bold in its colour.
+            let title = rl.elem.classes.contains(&"callout-title");
+            bold_line = title;
+            if let Some((c, tint)) = rl.elem.classes.iter().find_map(|c| palette.callout(c)) {
+                p.bar = Some(c);
+                p.background = Some(tint);
+                p.space_after = 0.0;
+                color_line = if title { c } else { TEXT };
+            }
         }
         "pre" => {
             if rl.elem.classes.contains(&"fence") {
@@ -259,6 +354,11 @@ fn para_of(block: &Block, base: f32, callout: Option<(pyrite_render::callout::Ca
         _ => {}
     }
     for r in &rl.runs {
+        // The icons the screen draws in code (a callout's, its chevron, a footnote's way back).
+        let icon = ["callout-icon", "callout-fold", "footnote-backref"];
+        if r.nodes.iter().any(|n| n.classes.first().is_some_and(|c| icon.contains(c))) {
+            continue;
+        }
         let piece = match r.display {
             Display::Hidden => continue,
             Display::Text => text.get(r.range.clone()).unwrap_or("").to_string(),
@@ -269,8 +369,8 @@ fn para_of(block: &Block, base: f32, callout: Option<(pyrite_render::callout::Ca
         if piece.is_empty() {
             continue;
         }
-        let (mut bold, mut italic, mut mono, mut color, mut strike, mut mark) =
-            (bold_line, false, mono_line, color_line, false, false);
+        let (mut bold, mut italic, mut mono, mut color, mut strike, mut mark, mut rise) =
+            (bold_line, false, mono_line, color_line, false, false, false);
         for n in &r.nodes {
             match n.tag {
                 "strong" => bold = true,
@@ -281,10 +381,22 @@ fn para_of(block: &Block, base: f32, callout: Option<(pyrite_render::callout::Ca
                 "a" => color = LINK,
                 "span" if n.classes.contains(&"tag") => color = LINK,
                 "span" if n.classes.contains(&"comment") => continue,
+                "span" if n.classes.contains(&"footnote") => {
+                    color = LINK;
+                    rise = rl.elem.classes != ["footnote-def"];
+                }
+                "span" => {
+                    if let Some(c) = n.classes.first().and_then(|c| palette.code(c)) {
+                        color = c;
+                    }
+                    italic |= n.classes.contains(&"code-comment");
+                }
                 _ => {}
             }
         }
-        p.spans.push(Span { text: piece, font: FontKey::of(bold, italic, mono), color, strike, mark });
+        // Liberation Mono has no italic: a code comment stays upright there.
+        let italic = italic && !mono;
+        p.spans.push(Span { text: piece, font: FontKey::of(bold, italic, mono), color, strike, mark, rise });
     }
     if p.spans.iter().all(|s| s.text.trim().is_empty()) && p.background.is_none() {
         // An empty line: a little space.
@@ -292,6 +404,11 @@ fn para_of(block: &Block, base: f32, callout: Option<(pyrite_render::callout::Ca
         p.space_after = base * 0.5;
     }
     Some(p)
+}
+
+/// A span's text size (a raised footnote number is smaller).
+fn span_size(p: &Para, s: &Span) -> f32 {
+    if s.rise { p.size * 0.7 } else { p.size }
 }
 
 /// One placed line of a paragraph: its pieces (x from the indent, span) and height.
@@ -304,8 +421,8 @@ fn break_lines(fonts: &mut Fonts, p: &Para, width: f32) -> Vec<PlacedLine> {
     let mut lines: Vec<PlacedLine> = Vec::new();
     let mut cur: Vec<(f32, Span, f32)> = Vec::new();
     let mut x = 0.0f32;
-    let size = p.size;
     for span in &p.spans {
+        let size = span_size(p, span);
         // Words with the spaces that follow them.
         let mut word = String::new();
         let mut words: Vec<String> = Vec::new();
@@ -392,28 +509,57 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
         let same = first.is_some_and(|b| b.kind.heading_level() == Some(1));
         if !same {
             paras.push(Para {
-                spans: vec![Span { text: t.clone(), font: FontKey::SansBold, color: TEXT, strike: false, mark: false }],
+                spans: vec![Span {
+                    text: t.clone(),
+                    font: FontKey::SansBold,
+                    color: TEXT,
+                    strike: false,
+                    mark: false,
+                    rise: false,
+                }],
                 size: base * 2.2,
                 indent: 0.0,
                 space_before: 0.0,
                 space_after: base * 1.2,
-                bar: false,
+                bar: None,
                 background: None,
                 rule: false,
             });
         }
     }
-    let mut callout_of = vec![None; doc.blocks.len()];
+    let mut role_of: Vec<Role> = code::lines(doc).into_iter().map(|c| c.map_or(Role::Line, Role::Code)).collect();
     for c in pyrite_render::callout::callouts(doc) {
         for b in c.blocks.clone() {
-            if let Some(slot) = callout_of.get_mut(b) {
-                *slot = Some((c.kind, b == c.blocks.start));
+            if let Some(slot) = role_of.get_mut(b) {
+                *slot = Role::Callout(c.kind, b == c.blocks.start);
             }
         }
     }
+    // Footnotes as in Reading view: numbered, their definitions gathered at the end.
+    let notes = footnote::footnotes(doc);
+    let pal = &opts.palette;
+    let role = |i: usize| role_of.get(i).copied().unwrap_or(Role::Line);
     paras.extend(
-        doc.blocks.iter().enumerate().filter_map(|(i, b)| para_of(b, base, callout_of.get(i).copied().flatten())),
+        doc.blocks
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| !notes.is_def(*i))
+            .filter_map(|(i, b)| para_of(b, base, role(i), &notes, pal)),
     );
+    if !notes.notes.is_empty() {
+        paras.push(Para {
+            spans: Vec::new(),
+            size: base,
+            indent: 0.0,
+            space_before: base * 1.2,
+            space_after: base * 0.6,
+            bar: None,
+            background: None,
+            rule: true,
+        });
+        let gathered = notes.notes.iter().filter_map(|n| doc.block(n.def));
+        paras.extend(gathered.filter_map(|b| para_of(b, base * 0.9, Role::Footnote, &notes, pal)));
+    }
 
     // Lay out on pages: each page's content stream.
     let mut pages: Vec<String> = Vec::new();
@@ -465,11 +611,11 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                     line_h
                 );
             }
-            if p.bar {
+            if let Some(bar) = p.bar {
                 let _ = writeln!(
                     page,
                     "{} {:.2} {:.2} 2.5 {:.2} re f",
-                    color_op(RULE, false),
+                    color_op(bar, false),
                     margin + 2.0,
                     y - line_h,
                     line_h
@@ -491,11 +637,12 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                     );
                 }
                 let hex = fonts.encode(span.font, text);
+                let rise = if span.rise { p.size * 0.35 } else { 0.0 };
                 let _ = writeln!(
                     page,
-                    "BT /F{} {:.2} Tf {} {x:.2} {baseline:.2} Td <{hex}> Tj ET",
+                    "BT /F{} {:.2} Tf {} {rise:.2} Ts {x:.2} {baseline:.2} Td <{hex}> Tj ET",
                     span.font.resource(),
-                    p.size,
+                    span_size(p, span),
                     color_op(span.color, false)
                 );
                 if span.strike {
@@ -681,6 +828,53 @@ mod tests {
             let off: usize = line.get(..10).unwrap().parse().unwrap();
             assert!(pdf[off..].starts_with(format!("{} 0 obj", i + 1).as_bytes()), "object {}", i + 1);
         }
+    }
+
+    /// Every content stream of a PDF, inflated.
+    fn contents(pdf: &[u8]) -> String {
+        let mut out = String::new();
+        let mut at = 0;
+        while let Some(i) = pdf[at..].windows(10).position(|w| w == b">>\nstream\n") {
+            let start = at + i + 10;
+            let Some(len) = pdf[start..].windows(10).position(|w| w == b"\nendstream") else { break };
+            if let Ok(d) = miniz_oxide::inflate::decompress_to_vec_zlib(&pdf[start..start + len]) {
+                out.push_str(&String::from_utf8_lossy(&d));
+            }
+            at = start + len;
+        }
+        out
+    }
+
+    /// #18: code blocks in the theme's `--code-*` colours, callouts in their colour (bar and
+    /// title), footnotes numbered and gathered at the end as in Reading view.
+    #[test]
+    fn code_callouts_and_footnotes_are_printed_in_colour() {
+        let doc = Document::from_text(
+            "```rust\nfn main() { let x = 1; }\n```\n> [!warning] Careful\n> body\nClaim[^src].\n[^src]: Second\nend",
+        )
+        .unwrap();
+        let opts = Options::default();
+        let (pdf, _) = export(&doc, &opts).unwrap();
+        let c = contents(&pdf);
+        let pal = &opts.palette;
+        let keyword = pal.code("code-keyword").unwrap();
+        assert_ne!(keyword, TEXT);
+        assert!(c.contains(&color_op(keyword, false)), "keywords in --code-keyword");
+        assert!(c.contains(&color_op(pal.code("code-number").unwrap(), false)));
+        let (warning, _) = pal.callout("callout-warning").unwrap();
+        assert!(c.contains(&format!("{} {:.2}", color_op(warning, false), 56.0 + 2.0)), "the bar in its colour");
+        assert!(c.matches(&color_op(warning, false)).count() >= 2, "the bar and the title");
+        // The footnote's number is raised; its definition comes after the note's last line.
+        assert!(c.contains(&format!("{:.2} Ts", 11.0 * 0.35)));
+        let mut f = Fonts::new();
+        let (end, second) = (f.encode(FontKey::Sans, "end"), f.encode(FontKey::Sans, "Second"));
+        let (e, s) = (c.find(&format!("<{end}>")).unwrap(), c.find(&format!("<{second}>")).unwrap());
+        assert!(e < s, "gathered at the end");
+        // A dark theme prints its light colours.
+        let mut dark = crate::appearance::Appearance::default();
+        dark.scheme = pyrite_style::Scheme::Dark;
+        dark.rebuild();
+        assert_eq!(Palette::of(&dark), *pal);
     }
 
     #[test]

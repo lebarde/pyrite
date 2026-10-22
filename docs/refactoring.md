@@ -114,7 +114,7 @@ parsed into `P` before it runs, and a bad parameter is refused with a message th
 `note`. The schema feeds:
 
 - `commands` and `engine.commands` (`schema` beside `params`); `pyrite-cli commands [ID|AREA]
-  [--summary]`;
+  [--summary | --json]` (one command a line by default: id, label, shortcut);
 - MCP: one `execute` tool whose `command` is an enum of the ids, and `list_commands` with
   `command` / `area` filters answering each schema (not one tool per command: about 200 tools
   exceed what clients list and cost every turn; not a `oneOf`: clients handle it unevenly);

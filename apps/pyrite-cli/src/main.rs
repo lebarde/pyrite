@@ -13,10 +13,10 @@ use serde_json::{Value, json};
 const USAGE: &str = "\
 usage: pyrite-cli <command> [options]
 
-  commands [ID | AREA] [--summary]
-                                 list the commands (JSON: each with its parameters' JSON
-                                 Schema); one command, or an area's (`file`); --summary: one
-                                 line each, its id and parameters
+  commands [ID | AREA] [--summary | --json]
+                                 list the commands, one per line: id, label, shortcut; one
+                                 command, or an area's (`file`); --summary: id and parameters;
+                                 --json: each in full, with its parameters' JSON Schema
   run [--file F | --sample] [VAULT] [--cmd ID[=JSON]]... [--save OUT] [--print] [--author NAME]
                                  run commands in order; stops at the first error
   convert IN OUT                 convert by extension
@@ -112,6 +112,20 @@ fn print(v: &Value) {
     println!("{}", serde_json::to_string_pretty(v).unwrap_or_default());
 }
 
+/// The commands as a table, one per line: id, label, shortcut (columns aligned; no header,
+/// so `grep`, `cut` and `awk` read it).
+fn table(specs: &[&pyrite_engine::CommandSpec]) -> String {
+    let id_w = specs.iter().map(|c| c.id.chars().count()).max().unwrap_or(0);
+    let label_w = specs.iter().map(|c| c.label.chars().count()).max().unwrap_or(0);
+    let mut out = String::new();
+    for c in specs {
+        let line = format!("{:id_w$}  {:label_w$}  {}", c.id, c.label, c.shortcut);
+        out.push_str(line.trim_end());
+        out.push('\n');
+    }
+    out
+}
+
 fn open(path: &OsString) -> Result<Session, Failure> {
     let mut s = Session::new(Document::new());
     let p = path.to_string_lossy().to_string();
@@ -133,6 +147,10 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
         "commands" => {
             let rest: Vec<&str> = args.iter().skip(1).map(utf8).collect::<Result<_, _>>()?;
             let summary = rest.contains(&"--summary");
+            let as_json = rest.contains(&"--json");
+            if let Some(bad) = rest.iter().find(|a| a.starts_with("--") && !matches!(**a, "--summary" | "--json")) {
+                return Err(Failure::Usage(format!("unknown option `{bad}`")));
+            }
             let only = rest.iter().find(|a| !a.starts_with("--")).copied();
             let s = Session::new(Document::new());
             let specs: Vec<_> = s
@@ -148,6 +166,8 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
                 for c in specs {
                     println!("{}  {}", c.id, c.params);
                 }
+            } else if !as_json {
+                print!("{}", table(&specs));
             } else {
                 let ids: Vec<&str> = specs.iter().map(|c| c.id).collect();
                 let all = s.registry().describe();

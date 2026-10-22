@@ -135,3 +135,23 @@ fn the_last_vault_opened_is_the_default() {
     assert_eq!(out.status.code(), Some(1));
     let _ = std::fs::remove_dir_all(&base);
 }
+
+/// Bug "pyrite-cli commands renvoie du JSON": the list reads as a UNIX listing, one command a
+/// line (id, label, shortcut); the full JSON stays behind `--json`.
+#[test]
+fn commands_list_one_per_line_and_json_on_request() {
+    let out = cli().args(["commands", "file"]).output().unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let text = String::from_utf8_lossy(&out.stdout);
+    assert!(!text.trim_start().starts_with('['), "not JSON: {text}");
+    let new = text.lines().find(|l| l.starts_with("file.new ")).unwrap();
+    assert!(new.contains("New Note") && new.ends_with("Mod+N"), "{new}");
+    assert!(text.lines().all(|l| l.starts_with("file.")), "{text}");
+
+    let out = cli().args(["commands", "file.new", "--json"]).output().unwrap();
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(v[0]["id"], "file.new");
+    assert!(v[0]["schema"].is_object());
+
+    assert_eq!(cli().args(["commands", "--bogus"]).output().unwrap().status.code(), Some(2));
+}

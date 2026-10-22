@@ -13,6 +13,7 @@ pub mod graph;
 pub mod layout;
 pub mod links;
 pub mod mentions;
+pub mod mermaid;
 pub mod options;
 pub mod props;
 pub mod recovery;
@@ -50,6 +51,7 @@ pub fn registry() -> Registry {
     v.extend(graph::specs());
     v.extend(canvas::specs());
     v.extend(recovery::specs());
+    v.extend(mermaid::specs());
     Registry::new(v)
 }
 

@@ -1,6 +1,6 @@
 # Pyrite parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (callout icons and folding, footnotes in Reading view) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (callout icons and folding, footnotes in Reading view, Mermaid) · **Target:** Obsidian 1.8.10
 
 The authoritative assessment of how close Pyrite is to Obsidian 1.8.10. [`ROADMAP.md`](../ROADMAP.md)
 summarizes it; [`gaps.md`](gaps.md) itemizes every shortfall; the generated catalog coverage is
@@ -27,7 +27,7 @@ a typical user's time in the area (the column sums to 100).
 | Area | Weight | Parity | Hours | Evidence and what's missing |
 |---|---|---|---|---|
 | Editing basics (typing, caret, selection, undo) | 25 | 50% | ~22 | rendered editor: caret and selection from the layout, mouse select/drag, visual Up/Down/Page, word and paragraph moves and deletes, clipboard, IME commit, undo per note, autosave, Focus Mode (`tests_behavior.rs`, `crates/ui` tests) · missing: slash commands, multiple cursors, moving lines, drag-and-drop of text, spell check ([gaps.md](gaps.md) #20) |
-| Markdown formatting (headings, lists, code) | 20 | 52% | ~22 | lossless source, Live Preview / Source / Reading, inline syntax, lists and to-dos, quotes, code fences with syntax highlighting, GFM tables, folding, embedded pictures and notes, callouts (icons, click to fold), footnotes (numbered and gathered in Reading view) · missing: math and Mermaid rendering, list indentation commands (#18) |
+| Markdown formatting (headings, lists, code) | 20 | 52% | ~22 | lossless source, Live Preview / Source / Reading, inline syntax, lists and to-dos, quotes, code fences with syntax highlighting, GFM tables, folding, embedded pictures and notes, callouts (icons, click to fold), footnotes (numbered and gathered in Reading view), Mermaid diagrams (flowchart, sequence, pie) · missing: math rendering, other Mermaid diagram types, list indentation commands (#18) |
 | Vault & File operations (notes, folders, atomic save) | 20 | 50% | ~25 | open (picker with recent vaults, last vault reopened at launch, `--vault`), create (`Untitled.md`, location setting), rename and move with links updated, delete to `.trash/`, attachments (drop to attach), atomic byte-exact save, autosave · changes made outside Pyrite detected and never overwritten, linear index (5,000 notes in 0.49 s), snapshots (File recovery) · missing: drag and drop in the explorer, Markdown links on rename |
 | Wikilinks & Link graph (resolution, backlinks) | 15 | 60% | ~15 | vault index kept current, Obsidian resolution (path, then shortest name match), follow by click or `Mod+Enter`, backlinks panel, `[[` suggestions with headings and aliases, links follow renames · missing: unlinked mentions, outgoing-links panel, block links, hover preview (#19) |
 | Navigation & Search (Quick Switcher, search, palette) | 10 | 55% | ~15 | fuzzy command palette and Quick Switcher, find/replace in the note, search pane with a query language, tags pane, outline · missing: regex and `line:`/`section:`, replace across files (#6), bookmarks, random note (#19) |
@@ -52,6 +52,7 @@ safe for Markdown (byte-exact saves) but the `.obsidian/` settings are not read.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Mermaid diagrams rendered: flowchart, sequence, pie (#18) |
 | 2026-10-22 | minor | Callout icons and folding, footnotes gathered in Reading view (#18) |
 | 2026-10-22 | minor | Code highlighting and footnotes rendered (#18) |
 | 2026-10-22 | minor | Callouts rendered (#18) |

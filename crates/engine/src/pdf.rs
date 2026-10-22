@@ -4,7 +4,8 @@
 //! copied); the note is read as in Reading view (`pyrite_render::render_line`): headings, bold,
 //! italic, code, strikethrough, highlights, links, lists, tasks, quotes, code blocks
 //! (highlighted, in the theme's `--code-*` colours), callouts (their colour's bar, tint and
-//! title), footnotes (numbered by first reference, gathered at the end), rules.
+//! title), footnotes (numbered by first reference, gathered at the end), rules, and Mermaid
+//! diagrams (vector paths, in the theme's `div.mermaid` colours, light scheme).
 //! Pictures are named, not drawn (yet).
 #![deny(
     clippy::unwrap_used,
@@ -46,6 +47,8 @@ pub struct Palette {
     pub code: Vec<(&'static str, Rgb)>,
     /// Callout types by class (`callout-note`…): their colour, and their lines' tint.
     pub callout: Vec<(&'static str, Rgb, Rgb)>,
+    /// Mermaid diagrams' colours (`div.mermaid` and its shapes and lines).
+    pub mermaid: pyrite_render::mermaid::Look,
 }
 
 /// The token classes of a highlighted code line.
@@ -88,7 +91,8 @@ impl Palette {
                 Some((*c, on_paper(title.color), on_paper(body.background)))
             })
             .collect();
-        Palette { code, callout }
+        let mermaid = crate::mermaid::look(light.theme());
+        Palette { code, callout, mermaid }
     }
 
     fn code(&self, class: &str) -> Option<Rgb> {
@@ -258,6 +262,8 @@ struct Para {
     background: Option<Rgb>,
     /// A horizontal rule instead of text.
     rule: bool,
+    /// A Mermaid diagram instead of text.
+    figure: Option<pyrite_render::mermaid::Geometry>,
 }
 
 /// Characters a font may lack, as text it has.
@@ -292,6 +298,7 @@ fn para_of(block: &Block, base: f32, role: Role, notes: &footnote::Footnotes, pa
         bar: None,
         background: None,
         rule: false,
+        figure: None,
     };
     if block.kind == BlockKind::Normal && matches!(trimmed, "---" | "***" | "___") {
         p.rule = true;
@@ -492,6 +499,116 @@ fn pdf_text(s: &str) -> String {
     out
 }
 
+/// The note's Mermaid diagrams that can be drawn: their blocks and their geometry (in
+/// points, measured with the bundled fonts).
+fn figures(doc: &Document, base: f32) -> Vec<(std::ops::Range<usize>, pyrite_render::mermaid::Geometry)> {
+    use pyrite_render::mermaid;
+    let fonts = std::cell::RefCell::new(Fonts::new());
+    let size = base * 0.9;
+    let measure = |t: &str| fonts.borrow_mut().width(FontKey::Sans, t, size);
+    let m = mermaid::Metrics { font_size: size, line_height: 1.35, measure: &measure };
+    mermaid::fences(doc)
+        .into_iter()
+        .take(crate::mermaid::MAX_DIAGRAMS)
+        .filter_map(|f| mermaid::render(&f.source(doc), &m).ok().map(|g| (f.blocks, g)))
+        .collect()
+}
+
+/// A colour of the theme on white paper (PDF colours here have no transparency).
+fn paper(c: [u8; 4]) -> Rgb {
+    let a = f32::from(c[3]) / 255.0;
+    let mix = |v: u8| f32::from(v) / 255.0 * a + (1.0 - a);
+    (mix(c[0]), mix(c[1]), mix(c[2]))
+}
+
+fn path_ops(points: &[pyrite_render::mermaid::Point], x0: f32, y0: f32, scale: f32) -> String {
+    let mut out = String::new();
+    for (i, p) in points.iter().enumerate() {
+        let (x, y) = (x0 + p.x * scale, y0 - p.y * scale);
+        if x.is_finite() && y.is_finite() {
+            let _ = write!(out, "{x:.2} {y:.2} {} ", if i == 0 { "m" } else { "l" });
+        }
+    }
+    out
+}
+
+/// Draw a diagram with its top left at (`x0`, `y0`), scaled.
+fn draw_figure(
+    page: &mut String,
+    fonts: &mut Fonts,
+    g: &pyrite_render::mermaid::Geometry,
+    look: &pyrite_render::mermaid::Look,
+    x0: f32,
+    y0: f32,
+    scale: f32,
+) {
+    use pyrite_render::mermaid::{Anchor, Item};
+    for it in &g.items {
+        match it {
+            Item::Shape(s) => {
+                let p = look.paint(s.role);
+                let path = path_ops(&s.polygon(), x0, y0, scale);
+                let (fill, stroke) = (p.fill[3] > 0, p.stroke[3] > 0 && p.stroke_width > 0.0);
+                let op = match (fill, stroke) {
+                    (true, true) => "h B",
+                    (true, false) => "h f",
+                    (false, true) => "h S",
+                    (false, false) => continue,
+                };
+                let _ = writeln!(
+                    page,
+                    "{} {} {:.2} w {path}{op}",
+                    color_op(paper(p.fill), false),
+                    color_op(paper(p.stroke), true),
+                    p.stroke_width * scale
+                );
+                for d in s.details() {
+                    let _ = writeln!(page, "{}S", path_ops(&d, x0, y0, scale));
+                }
+            }
+            Item::Line(l) => {
+                let p = look.paint(l.role);
+                let dash = if l.dashed { format!("[{0:.2} {0:.2}] 0 d ", 3.0 * scale) } else { String::new() };
+                let _ = writeln!(
+                    page,
+                    "{} {:.2} w 1 j {dash}{}S [] 0 d",
+                    color_op(paper(p.stroke), true),
+                    p.stroke_width * scale,
+                    path_ops(&l.points, x0, y0, scale)
+                );
+            }
+            Item::Head(h) => {
+                let p = look.paint(h.role);
+                let _ =
+                    writeln!(page, "{} {}h f", color_op(paper(p.stroke), false), path_ops(&h.points, x0, y0, scale));
+            }
+            Item::Text(t) => {
+                let p = look.paint(t.role);
+                let size = g.font_size * t.size * scale;
+                let step = g.font_size * g.line_height * t.size * scale;
+                let font = if t.bold { FontKey::SansBold } else { FontKey::Sans };
+                let cy = y0 - t.at.y * scale;
+                let first = cy + step * (t.lines.len().saturating_sub(1) as f32) / 2.0;
+                for (i, line) in t.lines.iter().enumerate() {
+                    if line.is_empty() {
+                        continue;
+                    }
+                    let w = fonts.width(font, line, size);
+                    let x = x0 + t.at.x * scale - if t.anchor == Anchor::Middle { w / 2.0 } else { 0.0 };
+                    let baseline = first - step * i as f32 - size * 0.35;
+                    let hex = fonts.encode(font, line);
+                    let _ = writeln!(
+                        page,
+                        "BT /F{} {size:.2} Tf {} {x:.2} {baseline:.2} Td <{hex}> Tj ET",
+                        font.resource(),
+                        color_op(paper(p.text), false)
+                    );
+                }
+            }
+        }
+    }
+}
+
 /// The note as a PDF file, and its number of pages.
 pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdError> {
     let (pw, ph) = opts.page;
@@ -524,6 +641,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                 bar: None,
                 background: None,
                 rule: false,
+                figure: None,
             });
         }
     }
@@ -536,16 +654,28 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
         }
     }
     // Footnotes as in Reading view: numbered, their definitions gathered at the end.
+    // Mermaid diagrams that can be drawn take their code block's place.
     let notes = footnote::footnotes(doc);
     let pal = &opts.palette;
     let role = |i: usize| role_of.get(i).copied().unwrap_or(Role::Line);
-    paras.extend(
-        doc.blocks
-            .iter()
-            .enumerate()
-            .filter(|(i, _)| !notes.is_def(*i))
-            .filter_map(|(i, b)| para_of(b, base, role(i), &notes, pal)),
-    );
+    let figures = figures(doc, base);
+    for (i, b) in doc.blocks.iter().enumerate().filter(|(i, _)| !notes.is_def(*i)) {
+        match figures.iter().find(|(blocks, _)| blocks.contains(&i)) {
+            Some((blocks, g)) if blocks.start == i => paras.push(Para {
+                spans: Vec::new(),
+                size: base,
+                indent: 0.0,
+                space_before: base * 0.4,
+                space_after: base * 0.8,
+                bar: None,
+                background: None,
+                rule: false,
+                figure: Some(g.clone()),
+            }),
+            Some(_) => {}
+            None => paras.extend(para_of(b, base, role(i), &notes, pal)),
+        }
+    }
     if !notes.notes.is_empty() {
         paras.push(Para {
             spans: Vec::new(),
@@ -556,6 +686,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
             bar: None,
             background: None,
             rule: true,
+            figure: None,
         });
         let gathered = notes.notes.iter().filter_map(|n| doc.block(n.def));
         paras.extend(gathered.filter_map(|b| para_of(b, base * 0.9, Role::Footnote, &notes, pal)));
@@ -582,6 +713,22 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
             y -= p.space_before;
             let _ = writeln!(page, "{} 0.8 w {margin:.2} {y:.2} m {:.2} {y:.2} l S", color_op(RULE, true), pw - margin);
             y -= p.space_after;
+            continue;
+        }
+        if let Some(g) = &p.figure {
+            // Scaled to the text's width, and to a page's height.
+            let scale = (width / g.width.max(1.0)).min((top - margin) / g.height.max(1.0)).min(1.0);
+            if y - p.space_before - g.height * scale < margin {
+                pages.push(std::mem::take(&mut page));
+                if pages.len() >= MAX_PAGES {
+                    return Err(CmdError::Failed(format!("the note makes more than {MAX_PAGES} pages")));
+                }
+                y = top;
+            }
+            y -= p.space_before;
+            let x0 = margin + (width - g.width * scale) / 2.0;
+            draw_figure(&mut page, &mut fonts, g, &opts.palette.mermaid, x0, y, scale);
+            y -= g.height * scale + p.space_after;
             continue;
         }
         if p.spans.is_empty() {
@@ -875,6 +1022,22 @@ mod tests {
         dark.scheme = pyrite_style::Scheme::Dark;
         dark.rebuild();
         assert_eq!(Palette::of(&dark), *pal);
+    }
+
+    /// Mermaid diagrams are drawn (paths and their labels); one that can't be drawn stays code.
+    #[test]
+    fn mermaid_diagrams_are_drawn() {
+        let doc = Document::from_text("```mermaid\ngraph TD\nStart-->Finish\n```\n```mermaid\ngraph TD\nA[oops\n```")
+            .unwrap();
+        assert_eq!(figures(&doc, 11.0).len(), 1);
+        let mut fonts = Fonts::new();
+        let mut page = String::new();
+        let (_, g) = figures(&doc, 11.0).into_iter().next().unwrap();
+        draw_figure(&mut page, &mut fonts, &g, &Palette::default().mermaid, 56.0, 700.0, 1.0);
+        assert!(page.contains(" B") && page.contains(" Tj ET"), "{page}");
+        let (pdf, pages) = export(&doc, &Options::default()).unwrap();
+        assert_eq!(pages, 1);
+        assert!(pdf.starts_with(b"%PDF"));
     }
 
     #[test]

@@ -21,6 +21,7 @@ pub mod graph;
 pub mod icons;
 pub mod look;
 pub mod menu;
+pub mod mermaid;
 pub mod panels;
 pub mod params;
 pub mod settings;
@@ -2362,6 +2363,40 @@ mod tests {
         assert!(e(&h, 2).0.is_empty());
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Mermaid (#18): a fence shows its diagram in place of its code while the caret is
+    /// outside it (always in Reading view, never in Source mode); one that can't be drawn
+    /// shows why; the theme knows every node painted.
+    #[test]
+    fn mermaid_fences_show_their_diagram() {
+        let text = "top\n```mermaid\ngraph LR\nA-->|go|B((B))\nsubgraph s\nB\nend\n```\n```mermaid\ngraph LR\nA[oops\n```\nend";
+        let mut s = Session::new(pyrite_engine::model::Document::from_text(text).unwrap());
+        s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let blocks =
+            |h: &Harness<'static, App>| -> Vec<usize> { h.state().editor.lines.iter().map(|l| l.block).collect() };
+        let e = |h: &Harness<'static, App>, b: usize| h.state().editor.embeds_of(b);
+        let (shown, hidden) = e(&h, 1);
+        assert_eq!(shown.first().map(|x| x.0), Some("diagram"));
+        assert!(hidden, "the diagram stands for the fence's code");
+        assert!(shown[0].1.y > 40.0, "{shown:?}");
+        assert!(!blocks(&h).contains(&3), "the fence's other lines are hidden: {:?}", blocks(&h));
+        assert_eq!(e(&h, 8).0.first().map(|x| x.0), Some("diagram-error"));
+        // The caret in the fence: its source.
+        h.state_mut().run("select.set", json!({"anchor": {"block": 3, "off": 1}, "focus": {"block": 3, "off": 1}}));
+        h.run();
+        assert!(e(&h, 1).0.is_empty());
+        assert!(blocks(&h).contains(&3));
+        // Reading view: always the diagram; Source mode: never.
+        h.state_mut().run("workspace.setViewMode", json!({"mode": "reading"}));
+        h.run();
+        assert_eq!(e(&h, 1).0.first().map(|x| x.0), Some("diagram"));
+        h.state_mut().run("workspace.setViewMode", json!({"mode": "source"}));
+        h.run();
+        assert!(e(&h, 1).0.is_empty());
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
     }
 
     /// Callouts (#18): the title line shows its title in the type's colour, the body its

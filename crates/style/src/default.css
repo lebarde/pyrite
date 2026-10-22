@@ -25,6 +25,9 @@
  *               .code-type .code-function .code-variable .code-property)   in a `pre`
  *         ::selection
  *       figure (.image .note .missing)              an embed under its line
+ *       div.mermaid (.error) > shape (.node .cluster .actor .note .frame .tab .label
+ *                              .slice-1….slice-6), edge (.dotted .thick .lifeline)
+ *                                                   a diagram in place of its code block
  *
  * A theme usually overrides the variables below, then any rule. The variables come in
  * tiers: the palette (--accent, --background…, --text…), what is derived from it
@@ -73,6 +76,13 @@
   --graph-4: #b8902a;
   --graph-5: #3f9a6b;
   --graph-6: #b84c7a;
+
+  /* Mermaid diagrams */
+  --mermaid-node-background: color-mix(in srgb, var(--accent) 9%, var(--background));
+  --mermaid-node-border: color-mix(in srgb, var(--accent) 55%, var(--background));
+  --mermaid-line-color: color-mix(in srgb, var(--text) 62%, var(--background));
+  --mermaid-cluster-background: color-mix(in srgb, var(--text) 4%, transparent);
+  --mermaid-note-background: color-mix(in srgb, #e8c34a 22%, var(--background));
 
   /* Code blocks' syntax */
   --code-keyword: #8b3f9e;
@@ -303,3 +313,33 @@ span.code-variable { color: var(--code-variable); }
 span.code-property { color: var(--code-property); }
 span.url { color: var(--text-faint); }
 span.escape { color: var(--text-faint); }
+
+/* Mermaid diagrams: a box in place of the code block; its shapes and lines. */
+div.mermaid { font-family: var(--font-interface); font-size: var(--font-size-interface); color: var(--text); padding: 8px 0; margin: 4px 0; }
+div.mermaid.error {
+  color: var(--text-error);
+  background: var(--background-code);
+  border-radius: var(--radius);
+  font-family: var(--font-monospace);
+  font-size: 0.85em;
+  padding: 8px 12px;
+}
+shape { background: var(--mermaid-node-background); border: 1.5px solid var(--mermaid-node-border); color: var(--text); }
+shape.cluster { background: var(--mermaid-cluster-background); border: 1px solid var(--border); color: var(--text-muted); }
+shape.note { background: var(--mermaid-note-background); border: 1px solid color-mix(in srgb, #b8902a 45%, transparent); }
+shape.frame { background: transparent; border: 1px solid var(--mermaid-line-color); color: var(--text-muted); }
+shape.tab { background: var(--mermaid-node-background); border: 1px solid var(--mermaid-line-color); }
+shape.label { background: var(--background); border-width: 0; color: var(--text-muted); }
+shape.slice-1 { background: var(--graph-1); }
+shape.slice-2 { background: var(--graph-2); }
+shape.slice-3 { background: var(--graph-3); }
+shape.slice-4 { background: var(--graph-4); }
+shape.slice-5 { background: var(--graph-5); }
+shape.slice-6 { background: var(--graph-6); }
+shape.slice-1, shape.slice-2, shape.slice-3, shape.slice-4, shape.slice-5, shape.slice-6 {
+  border: 1.5px solid var(--background);
+  color: var(--text-on-accent);
+}
+edge { border: 1.5px solid var(--mermaid-line-color); color: var(--text-muted); }
+edge.thick { border-width: 3px; }
+edge.lifeline { border: 1px solid var(--border); }

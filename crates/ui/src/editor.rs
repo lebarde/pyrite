@@ -16,6 +16,7 @@ use egui::{Galley, Pos2, Rect, Sense, Stroke, Vec2, pos2, vec2};
 use pyrite_engine::model::{Block, Document, Pos};
 use pyrite_engine::render::footnote::{self, Footnotes};
 use pyrite_engine::render::inline::LinkSpan;
+use pyrite_engine::render::mermaid;
 use pyrite_engine::render::{
     Display, Elem, Mode, RenderLine, callout, code, render_callout_line, render_code_line, render_line,
     render_table_row, table,
@@ -266,6 +267,8 @@ pub struct Editor {
     pub laid_out: usize,
     /// Pictures and notes shown by embeds.
     embeds: crate::embeds::Embeds,
+    /// Mermaid diagrams, laid out.
+    diagrams: crate::mermaid::Diagrams,
     /// The inline title being edited: its tab, its text.
     title: (u64, String),
     /// Why a character typed in the title was left out (shown under it while it has the focus).
@@ -318,6 +321,8 @@ enum Kind {
     Code(code::CodeLine),
     /// A footnote's definition gathered at the end of the note (Reading view).
     Footnote,
+    /// The first line of a Mermaid fence shown as its diagram (`true`: it can't be drawn).
+    Diagram(bool),
 }
 
 /// The column grid of a rendered table, from the start of a row's text: each column's x and
@@ -381,6 +386,17 @@ fn pieces(
         (Kind::Row(role), _) => render_table_row(block, role, mode, active),
         (Kind::Callout(kind, title, _), _) => render_callout_line(block, kind, title, mode, active),
         (Kind::Code(c), _) => render_code_line(block, c),
+        // The diagram is painted in place of the fence's text, in a `div.mermaid` box.
+        (Kind::Diagram(error), _) => RenderLine {
+            elem: Elem::new("div", if error { &["mermaid", "error"] } else { &["mermaid"] }),
+            runs: vec![pyrite_engine::render::Run {
+                range: 0..block.text.len(),
+                nodes: Vec::new(),
+                display: Display::Hidden,
+                cell: None,
+            }],
+            links: Vec::new(),
+        },
     };
     // Reading view numbers the footnotes.
     if let Some(n) = notes.filter(|_| mode == Mode::Reading && kind != Kind::Footnote) {
@@ -668,6 +684,8 @@ impl Editor {
                     crate::embeds::Shown::Image(..) => "image",
                     crate::embeds::Shown::Note(..) => "note",
                     crate::embeds::Shown::Missing(..) => "missing",
+                    crate::embeds::Shown::Diagram(d, _) if d.is_error() => "diagram-error",
+                    crate::embeds::Shown::Diagram(..) => "diagram",
                 };
                 (k, r.size())
             })
@@ -762,6 +780,27 @@ impl Editor {
                 }
             }
 
+            // Mermaid fences: shown as their diagram (on their first line) unless the selection
+            // touches them in Live Preview, or in Source mode.
+            let mut diagram_of: Vec<Option<String>> = vec![None; doc.blocks.len()];
+            if mode != Mode::Source {
+                for f in mermaid::fences(doc) {
+                    let touched =
+                        live && mode != Mode::Reading && f.blocks.start <= sel_b.block && sel_a.block < f.blocks.end;
+                    if touched {
+                        continue;
+                    }
+                    for b in f.blocks.clone() {
+                        if let Some(h) = folded_body.get_mut(b) {
+                            *h = b != f.blocks.start;
+                        }
+                    }
+                    if let Some(slot) = diagram_of.get_mut(f.blocks.start) {
+                        *slot = Some(f.source(doc));
+                    }
+                }
+            }
+
             // Reading view: footnotes numbered, their definitions gathered at the end of the
             // note under a rule, in the order of their first reference.
             let notes = (mode == Mode::Reading).then(|| footnote::footnotes(doc)).filter(|n| !n.def_lines.is_empty());
@@ -787,6 +826,12 @@ impl Editor {
                 if hidden_here && !at_end {
                     continue;
                 }
+                let diagram = diagram_of.get(i).and_then(Option::as_ref).filter(|_| !at_end).map(|src| {
+                    let st = crate::mermaid::frame_style(look, true);
+                    let w = wrap - st.padding.left - st.padding.right - st.border_width.left - st.border_width.right;
+                    let w = w.max(40.0);
+                    (self.diagrams.get(ui, look, src, w), w)
+                });
                 let row = row_of.get(i).copied().flatten().filter(|_| !at_end);
                 let (kind, active, cols) = match row {
                     Some((ti, role)) => {
@@ -798,6 +843,9 @@ impl Editor {
                         (Kind::Row(role), active, cols)
                     }
                     None if at_end => (Kind::Footnote, false, None),
+                    None if diagram.is_some() => {
+                        (Kind::Diagram(diagram.as_ref().is_some_and(|(d, _)| d.is_error())), false, None)
+                    }
                     None => {
                         let kind = kind_of.get(i).copied().flatten().unwrap_or(Kind::Line);
                         (kind, live && mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block, None)
@@ -821,10 +869,17 @@ impl Editor {
                 } else {
                     crate::embeds::of_line(&block.text, &l.links)
                 };
-                let hide_text = rendered && !found.is_empty() && crate::embeds::only_embeds(&block.text, &l.links);
+                let hide_text = diagram.is_some()
+                    || (rendered && !found.is_empty() && crate::embeds::only_embeds(&block.text, &l.links));
                 let inner_w = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
                 let mut placed = Vec::new();
                 let mut ey = if hide_text { origin.y } else { origin.y + l.galley.size().y + 4.0 };
+                if let Some((d, _)) = diagram {
+                    let shown = crate::embeds::Shown::Diagram(d, inner_w);
+                    let size = shown.size();
+                    placed.push((Rect::from_min_size(pos2(origin.x, ey), size), shown));
+                    ey += size.y + 6.0;
+                }
                 for (_, target) in &found {
                     if let Some(shown) = self.embeds.show(ui, look, s, target, inner_w) {
                         let size = shown.size();
@@ -1262,6 +1317,7 @@ fn paint_embed(painter: &egui::Painter, r: Rect, shown: &crate::embeds::Shown) {
             paint_box(painter, r, st);
             painter.galley(r.min + vec2(st.padding.left, st.padding.top), Arc::clone(g), color(st.color));
         }
+        Shown::Diagram(d, _) => d.paint(painter, r, egui::Color32::GRAY),
     }
 }
 

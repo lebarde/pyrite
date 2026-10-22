@@ -21,6 +21,7 @@ pub mod callout;
 pub mod code;
 pub mod footnote;
 pub mod inline;
+pub mod mermaid;
 pub mod table;
 
 use std::ops::Range;

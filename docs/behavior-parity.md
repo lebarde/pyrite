@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callout folding, footnotes in Reading view, PDF colours) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callout folding, footnotes in Reading view, PDF colours, Mermaid diagrams) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -70,7 +70,8 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Footnotes in Reading view | references show numbers in the order of first reference (`[^note]` → 1, 2, 3…); the definitions are gathered at the end under a rule, in that order, each with a way back (↩, a click goes to the reference; a click on a number goes to its note); definitions nothing refers to are left out; Live Preview keeps the labels and the lines in place (to confirm by observation) | `reading_view_numbers_footnotes_by_first_reference`, `reading_view_gathers_footnotes` |
 | Drop a file on the window | copied into the attachments folder (Settings › Files and links: a folder, or `./` under the note's), under a free name, embedded at the caret | `attachments_are_added_and_embeds_resolve` |
 | Graph time-lapse (`graph.timelapse`, the graph's background menu or button) | the dots appear in the order the notes were made (`created`, else `date` in the frontmatter, else the file's date; equal dates grow out from the most linked note), each from the linked note born before it; its lines grow toward it; the bar shows the month and the notes so far; click or drag the bar to go there (pauses), Space plays or pauses, Escape or × stops, it ends by itself 3 s after the last note; pacing is half by rank, half by date | `the_time_lapse_replays_the_vault_growing`, `a_vault_without_dates_grows_from_its_hub`, `the_time_lapse_plays_pauses_and_ends` |
-| Export to PDF (`file.exportPdf`) | the note as in Reading view on A4 (or Letter) pages: its name as a title unless it starts with one, headings, emphasis, code, highlights, links, lists, tasks, quotes, code blocks (highlighted in the theme's `--code-*` colours, light scheme), callouts (their colour's bar, tint and title), footnotes (numbered, gathered at the end), rules; text searchable; next to the note by default | `notes_are_exported_to_pdf`, `a_note_becomes_a_valid_pdf`, `code_callouts_and_footnotes_are_printed_in_colour` |
+| Mermaid diagrams (```` ```mermaid ```` fences) | Live Preview shows the diagram in place of the code while the selection is outside the fence (a click on it puts the caret in, showing the source); Reading view always shows it, Source mode never; a diagram that can't be drawn shows "Mermaid: line N: why" instead. Drawn: `flowchart`/`graph` (TB/TD/BT/LR/RL, every node shape, solid/dotted/thick/invisible edges with arrow, circle and cross ends, labels, chains, `&`, subgraphs), `sequenceDiagram` (participants, actors, messages, notes, `loop`/`alt`/`opt`/`par`/`critical`/`break`/`rect`, `autonumber`), `pie`; other types say they aren't supported yet. Colours come from the theme; `classDef`/`style` are ignored. `document.exportMermaid` gives agents the SVG | `mermaid_fences_show_their_diagram`, `agents_export_diagrams`, `crates/render/src/mermaid/tests.rs` |
+| Export to PDF (`file.exportPdf`) | the note as in Reading view on A4 (or Letter) pages: its name as a title unless it starts with one, headings, emphasis, code, highlights, links, lists, tasks, quotes, code blocks (highlighted in the theme's `--code-*` colours, light scheme), callouts (their colour's bar, tint and title), footnotes (numbered, gathered at the end), rules, Mermaid diagrams (vector paths); text searchable; next to the note by default | `notes_are_exported_to_pdf`, `a_note_becomes_a_valid_pdf`, `code_callouts_and_footnotes_are_printed_in_colour`, `mermaid_diagrams_are_drawn` |
 | Split right / down (tab menu, `workspace.splitVertical`, `splitHorizontal`) | a new pane with a new tab beside or under the focused one, as many as wanted (16 at most); each pane has its own tab bar; a new tab opens in the focused pane; Next/Previous Tab cycle in the pane; a pane whose last tab closes goes; Mod+Alt+Right goes to the next pane; Close Split puts every tab in one pane; Open Link in Split (Mod+Alt+Enter) opens the link in a new pane on the right | `panes_split_and_follow_the_active_tab`, `split_panes_show_their_notes`, `link_refactor_and_split_and_global_search_and_workspace_commands` |
 | Canvas (`canvas.new`, a `.canvas` file opened) | drag the board to pan, scroll to zoom; drag a card to move it (a group takes its cards), its corner to resize, a side dot to another card for an arrow; double-click the board for a card, a text card to write (click away to keep), a note card to open it; Delete removes the selection (its arrows too); Mod+Z / Mod+Y; saved at once as JSON Canvas | `canvases_hold_cards_and_arrows`, `the_canvas_board_moves_connects_and_writes`, `json_canvas_round_trips_with_unknown_fields` |
 | Inspect Agent Control (`tools.agentControl`) | a window: the channel agents reach the app on (control port and key file, or MCP), how many requests they made, the last ones with their errors | `agent_requests_are_logged` |
@@ -84,11 +85,16 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
   active instead of showing the note twice. Each tab holds its own copy of the note, so two
   tabs on one file would overwrite each other's changes; Obsidian shares one buffer between
   them. Revisit when tabs share documents (splits).
+- **Mermaid is Pyrite's own drawing, not Mermaid's.** Diagrams are parsed and laid out in Rust
+  (layered layout for flowcharts) and coloured by the theme: the same graph may be placed
+  differently than Mermaid.js places it, `classDef`/`style`/`click` are ignored, and the
+  diagram types beyond flowchart, sequence and pie are not drawn yet.
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Mermaid diagrams (flowchart, sequence, pie) in Live Preview, Reading and PDF |
 | 2026-10-22 | minor | The PDF prints code, callouts and footnotes in colour |
 | 2026-10-22 | minor | Callouts fold on a click (view only); Reading view numbers and gathers footnotes |
 | 2026-10-22 | minor | Markdown links are links, rewritten on rename and move |

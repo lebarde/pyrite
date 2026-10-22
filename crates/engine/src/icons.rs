@@ -396,7 +396,7 @@ pub fn for_command(id: &str) -> &'static str {
         "graph.zoomIn" => "zoom-in",
         "graph.zoomOut" => "zoom-out",
         "graph.zoomToFit" => "fit",
-        "graph.exportSvg" => "image",
+        "graph.exportSvg" | "document.exportMermaid" => "image",
         "graph.setLocalDepth" => "graph",
         "graph.timelapse" => "timelapse",
         "props.addProperty" => "property",

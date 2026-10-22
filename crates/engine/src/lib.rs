@@ -30,6 +30,7 @@ pub mod graph_view;
 pub mod icons;
 pub mod io;
 pub mod log;
+pub mod mermaid;
 pub mod options;
 pub mod panes;
 pub mod pdf;

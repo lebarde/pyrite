@@ -1,0 +1,673 @@
+//! Sequence diagrams: participants and actors (`participant A as Alice`), messages (`->>`,
+//! `-->>`, `->`, `-->`, `-x`, `--x`, `-)`, `--)`, `<<->>`), notes (`Note right of A`,
+//! `Note over A,B`), and the boxes `loop`, `alt`/`else`, `opt`, `par`/`and`, `critical`/
+//! `option`, `break`, `rect`. Activations (`activate`, `+`/`-`) are read and not drawn.
+//! Laid out in columns (one per participant, as far apart as their messages need) and rows.
+
+use std::collections::HashMap;
+
+use super::{
+    Anchor, Error, Geometry, Head, Item, Line, MAX_EDGES, MAX_PARTICIPANTS, Metrics, Outline, Point, Role, Shape, Text,
+    clip, label_lines, pt,
+};
+
+/// The most nested boxes.
+const MAX_NESTING: usize = 20;
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Participant {
+    pub id: String,
+    pub label: Vec<String>,
+    pub actor: bool,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Tip {
+    None,
+    Arrow,
+    Cross,
+    /// An open arrow, `)`: asynchronous.
+    Open,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Place {
+    Left(usize),
+    Right(usize),
+    Over(usize, usize),
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Event {
+    Message {
+        from: usize,
+        to: usize,
+        label: Vec<String>,
+        dotted: bool,
+        tip: Tip,
+        both: bool,
+    },
+    Note {
+        place: Place,
+        label: Vec<String>,
+    },
+    /// A box opens: its kind (`loop`…) and label.
+    Open {
+        kind: String,
+        label: String,
+    },
+    /// A new section of the open box (`else`, `and`, `option`).
+    Section {
+        label: String,
+    },
+    Close,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Sequence {
+    pub participants: Vec<Participant>,
+    pub events: Vec<Event>,
+    pub autonumber: bool,
+    pub title: Option<String>,
+}
+
+const ARROWS: &[(&str, bool, Tip, bool)] = &[
+    ("<<-->>", true, Tip::Arrow, true),
+    ("<<->>", false, Tip::Arrow, true),
+    ("-->>", true, Tip::Arrow, false),
+    ("->>", false, Tip::Arrow, false),
+    ("--x", true, Tip::Cross, false),
+    ("-x", false, Tip::Cross, false),
+    ("--)", true, Tip::Open, false),
+    ("-)", false, Tip::Open, false),
+    ("-->", true, Tip::None, false),
+    ("->", false, Tip::None, false),
+];
+
+struct Parser {
+    seq: Sequence,
+    ids: HashMap<String, usize>,
+    line: usize,
+}
+
+impl Parser {
+    fn participant(&mut self, id: &str) -> Result<usize, Error> {
+        let id = id.trim();
+        if id.is_empty() {
+            return Err(Error::new(self.line, "a participant's name is missing"));
+        }
+        if let Some(k) = self.ids.get(id) {
+            return Ok(*k);
+        }
+        if self.seq.participants.len() >= MAX_PARTICIPANTS {
+            return Err(Error::new(self.line, format!("more than {MAX_PARTICIPANTS} participants")));
+        }
+        let id = clip(id, 100);
+        self.seq.participants.push(Participant { id: id.clone(), label: label_lines(&id), actor: false });
+        let k = self.seq.participants.len().saturating_sub(1);
+        self.ids.insert(id, k);
+        Ok(k)
+    }
+
+    fn push(&mut self, e: Event) -> Result<(), Error> {
+        if self.seq.events.len() >= MAX_EDGES.saturating_mul(2) {
+            return Err(Error::new(self.line, format!("more than {} messages and notes", MAX_EDGES * 2)));
+        }
+        self.seq.events.push(e);
+        Ok(())
+    }
+}
+
+/// `word rest` with `word` compared without case.
+fn keyword<'a>(text: &'a str, word: &str) -> Option<&'a str> {
+    let head = text.get(..word.len())?;
+    if !head.eq_ignore_ascii_case(word) {
+        return None;
+    }
+    let rest = text.get(word.len()..)?;
+    if rest.is_empty() || rest.starts_with(char::is_whitespace) || rest.starts_with(':') {
+        Some(rest.trim_start_matches(':').trim())
+    } else {
+        None
+    }
+}
+
+pub fn parse(lines: &[(usize, String)]) -> Result<Sequence, Error> {
+    let mut p = Parser {
+        seq: Sequence { participants: Vec::new(), events: Vec::new(), autonumber: false, title: None },
+        ids: HashMap::new(),
+        line: 1,
+    };
+    // Open boxes: `true` for a drawn box, `false` for `box … end` (a group of participants).
+    let mut open: Vec<bool> = Vec::new();
+    let mut header = true;
+    for (n, text) in lines {
+        p.line = *n;
+        let t = text.trim();
+        if t.is_empty() {
+            continue;
+        }
+        if header {
+            header = false;
+            continue;
+        }
+        let t = t.trim_end_matches(';');
+        if let Some(rest) = keyword(t, "participant").or_else(|| keyword(t, "actor")) {
+            let actor = t.get(..5).is_some_and(|w| w.eq_ignore_ascii_case("actor"));
+            let (id, label) = match rest.split_once(" as ") {
+                Some((id, label)) => (id.trim(), Some(label.trim())),
+                None => (rest, None),
+            };
+            let k = p.participant(id)?;
+            if let Some(part) = p.seq.participants.get_mut(k) {
+                part.actor = actor;
+                if let Some(l) = label {
+                    part.label = label_lines(l);
+                }
+            }
+            continue;
+        }
+        if let Some(rest) = keyword(t, "create") {
+            // `create participant A`: the participant is listed like any other.
+            if let Some(r) = keyword(rest, "participant").or_else(|| keyword(rest, "actor")) {
+                let id = r.split_once(" as ").map_or(r, |(a, _)| a);
+                p.participant(id)?;
+            }
+            continue;
+        }
+        if t.eq_ignore_ascii_case("autonumber") || keyword(t, "autonumber").is_some() {
+            p.seq.autonumber = true;
+            continue;
+        }
+        if let Some(rest) = keyword(t, "title") {
+            p.seq.title = Some(clip(rest, 200));
+            continue;
+        }
+        if ["activate", "deactivate", "destroy", "link", "links", "properties", "details"]
+            .iter()
+            .any(|w| keyword(t, w).is_some())
+        {
+            continue;
+        }
+        if let Some(rest) = keyword(t, "box") {
+            let _ = rest;
+            if open.len() >= MAX_NESTING {
+                return Err(Error::new(p.line, format!("boxes nest deeper than {MAX_NESTING}")));
+            }
+            open.push(false);
+            continue;
+        }
+        if let Some(rest) = keyword(t, "note") {
+            let (head, body) = rest.split_once(':').unwrap_or((rest, ""));
+            let place = if let Some(r) = keyword(head, "left of") {
+                Place::Left(p.participant(r)?)
+            } else if let Some(r) = keyword(head, "right of") {
+                Place::Right(p.participant(r)?)
+            } else if let Some(r) = keyword(head, "over") {
+                match r.split_once(',') {
+                    Some((a, b)) => {
+                        let (a, b) = (p.participant(a)?, p.participant(b)?);
+                        Place::Over(a.min(b), a.max(b))
+                    }
+                    None => {
+                        let a = p.participant(r)?;
+                        Place::Over(a, a)
+                    }
+                }
+            } else {
+                return Err(Error::new(p.line, "a note is `Note left of A`, `Note right of A` or `Note over A[,B]`"));
+            };
+            p.push(Event::Note { place, label: label_lines(body) })?;
+            continue;
+        }
+        let opens = ["loop", "alt", "opt", "par", "critical", "break", "rect"];
+        if let Some((kind, rest)) = opens.iter().find_map(|w| keyword(t, w).map(|r| (*w, r))) {
+            if open.len() >= MAX_NESTING {
+                return Err(Error::new(p.line, format!("boxes nest deeper than {MAX_NESTING}")));
+            }
+            open.push(true);
+            // `rect rgb(…)` is a colour, not a label.
+            let label = if kind == "rect" { String::new() } else { clip(rest, 200) };
+            p.push(Event::Open { kind: kind.to_string(), label })?;
+            continue;
+        }
+        if let Some(rest) = ["else", "and", "option"].iter().find_map(|w| keyword(t, w)) {
+            if open.last() != Some(&true) {
+                return Err(Error::new(
+                    p.line,
+                    "`else`, `and` and `option` belong in a box (`alt`, `par`, `critical`)",
+                ));
+            }
+            p.push(Event::Section { label: clip(rest, 200) })?;
+            continue;
+        }
+        if t.eq_ignore_ascii_case("end") {
+            match open.pop() {
+                Some(true) => p.push(Event::Close)?,
+                Some(false) => {}
+                None => return Err(Error::new(p.line, "`end` without a box to close")),
+            }
+            continue;
+        }
+        // A message: `A->>B: text`.
+        let (head, body) = t.split_once(':').unwrap_or((t, ""));
+        let found = head.char_indices().find_map(|(i, _)| {
+            let rest = head.get(i..)?;
+            ARROWS.iter().find(|a| rest.starts_with(a.0)).map(|a| (i, *a))
+        });
+        let Some((i, (arrow, dotted, tip, both))) = found.filter(|(i, _)| *i > 0) else {
+            return Err(Error::new(
+                p.line,
+                format!("expected a message such as `A->>B: text`, found `{}`", clip(t, 40)),
+            ));
+        };
+        let from = head.get(..i).unwrap_or("");
+        let to = head.get(i.saturating_add(arrow.len())..).unwrap_or("").trim().trim_start_matches(['+', '-']);
+        let (from, to) = (p.participant(from)?, p.participant(to)?);
+        p.push(Event::Message { from, to, label: label_lines(body), dotted, tip, both })?;
+    }
+    if open.iter().any(|b| *b) {
+        return Err(Error::new(p.line, "a box (`loop`, `alt`…) has no `end`"));
+    }
+    if p.seq.participants.is_empty() {
+        return Err(Error::new(p.line, "the diagram has no participants"));
+    }
+    Ok(p.seq)
+}
+
+// ---------------------------------------------------------------------------------------------
+// Layout
+
+fn tip_items(at: Point, dir: f32, tip: Tip, fs: f32, role: Role) -> Vec<Item> {
+    let size = fs * 0.65;
+    let w = size * 0.45;
+    let base = at.x - dir * size;
+    match tip {
+        Tip::None => Vec::new(),
+        Tip::Arrow => vec![Item::Head(Head { points: vec![at, pt(base, at.y - w), pt(base, at.y + w)], role })],
+        Tip::Open => {
+            vec![Item::Line(Line { points: vec![pt(base, at.y - w), at, pt(base, at.y + w)], role, dashed: false })]
+        }
+        Tip::Cross => {
+            let r = size * 0.4;
+            let c = pt(at.x - dir * r, at.y);
+            vec![
+                Item::Line(Line { points: vec![pt(c.x - r, c.y - r), pt(c.x + r, c.y + r)], role, dashed: false }),
+                Item::Line(Line { points: vec![pt(c.x - r, c.y + r), pt(c.x + r, c.y - r)], role, dashed: false }),
+            ]
+        }
+    }
+}
+
+struct OpenBox {
+    kind: String,
+    label: String,
+    top: f32,
+    sections: Vec<(f32, String)>,
+    cols: Option<(usize, usize)>,
+}
+
+pub fn layout(seq: &Sequence, m: &Metrics<'_>) -> Geometry {
+    let fs = m.fs();
+    let lh = m.line_h();
+    let n = seq.participants.len();
+    let pad = fs * 0.9;
+    // Participants' boxes.
+    let boxes: Vec<(f32, f32)> = seq
+        .participants
+        .iter()
+        .map(|p| {
+            let (tw, th) = m.text_size(&p.label, 1.0);
+            if p.actor {
+                ((tw + fs).max(fs * 3.0), th + fs * 3.2)
+            } else {
+                ((tw + 2.0 * pad).max(fs * 5.0), th + fs * 1.2)
+            }
+        })
+        .collect();
+    let bw = |k: usize| boxes.get(k).map_or(fs * 5.0, |b| b.0);
+    // Gaps between neighbouring columns, widened for what lies between them.
+    let mut gap: Vec<f32> =
+        (0..n.saturating_sub(1)).map(|k| (bw(k) + bw(k.saturating_add(1))) / 2.0 + fs * 2.0).collect();
+    let mut needs: Vec<(usize, usize, f32)> = Vec::new();
+    let numbered = |k: usize, label: &[String]| -> Vec<String> {
+        if !seq.autonumber {
+            return label.to_vec();
+        }
+        let mut l = label.to_vec();
+        if let Some(first) = l.first_mut() {
+            *first = format!("{}. {first}", k.saturating_add(1));
+        }
+        l
+    };
+    let mut msg_no = 0usize;
+    for e in &seq.events {
+        match e {
+            Event::Message { from, to, label, .. } => {
+                let (tw, _) = m.text_size(&numbered(msg_no, label), 1.0);
+                msg_no = msg_no.saturating_add(1);
+                let (a, b) = ((*from).min(*to), (*from).max(*to));
+                if a == b {
+                    needs.push((a, a.saturating_add(1), tw + fs * 3.0));
+                } else {
+                    needs.push((a, b, tw + fs * 2.0));
+                }
+            }
+            Event::Note { place, label } => {
+                let (tw, _) = m.text_size(label, 1.0);
+                let w = tw + 2.0 * pad;
+                match place {
+                    Place::Left(p) if *p > 0 => needs.push((p.saturating_sub(1), *p, w + fs * 1.5)),
+                    Place::Right(p) => needs.push((*p, p.saturating_add(1), w + fs * 1.5)),
+                    Place::Over(a, b) if a != b => needs.push((*a, *b, w - fs * 2.0)),
+                    _ => {}
+                }
+            }
+            _ => {}
+        }
+    }
+    needs.sort_by_key(|(a, b, _)| b.saturating_sub(*a));
+    for (a, b, d) in needs {
+        let (a, b) = (a.min(n.saturating_sub(1)), b.min(n.saturating_sub(1)));
+        if a >= b {
+            continue;
+        }
+        let have: f32 = (a..b).filter_map(|k| gap.get(k)).sum();
+        if have < d
+            && let Some(g) = gap.get_mut(b.saturating_sub(1))
+        {
+            *g += d - have;
+        }
+    }
+    let mut xs = Vec::with_capacity(n);
+    let mut x = bw(0) / 2.0;
+    for k in 0..n {
+        xs.push(x);
+        x += gap.get(k).copied().unwrap_or(0.0);
+    }
+    let col = |k: usize| xs.get(k).copied().unwrap_or(0.0);
+
+    let mut items: Vec<Item> = Vec::new();
+    let mut frames: Vec<Item> = Vec::new();
+    let mut over: Vec<Item> = Vec::new();
+    let mut y = 0.0f32;
+    if let Some(t) = &seq.title {
+        over.push(Item::Text(Text {
+            at: pt(col(0) + (col(n.saturating_sub(1)) - col(0)) / 2.0, lh * 0.6),
+            lines: vec![t.clone()],
+            role: Role::Title,
+            anchor: Anchor::Middle,
+            size: 1.2,
+            bold: true,
+            width: 0.0,
+        }));
+        y += lh * 1.6;
+    }
+    let top_h = boxes.iter().map(|b| b.1).fold(0.0f32, f32::max);
+    let top_y = y;
+    y += top_h + fs * 1.2;
+
+    let mut stack: Vec<OpenBox> = Vec::new();
+    let touch = |stack: &mut Vec<OpenBox>, a: usize, b: usize| {
+        for o in stack.iter_mut() {
+            o.cols = Some(match o.cols {
+                Some((x0, x1)) => (x0.min(a), x1.max(b)),
+                None => (a, b),
+            });
+        }
+    };
+    let mut msg_no = 0usize;
+    for e in &seq.events {
+        match e {
+            Event::Message { from, to, label, dotted, tip, both } => {
+                let label = numbered(msg_no, label);
+                msg_no = msg_no.saturating_add(1);
+                let role = if *dotted { Role::Dotted } else { Role::Edge };
+                let (_, th) = m.text_size(&label, 1.0);
+                let has_text = label.iter().any(|l| !l.is_empty());
+                let th = if has_text { th } else { 0.0 };
+                let (xa, xb) = (col(*from), col(*to));
+                touch(&mut stack, (*from).min(*to), (*from).max(*to));
+                if from == to {
+                    y += th + fs * 0.2;
+                    let (x0, x1) = (xa, xa + fs * 2.5);
+                    let pts = vec![pt(x0, y), pt(x1, y), pt(x1, y + fs * 1.4), pt(x0 + fs * 0.6, y + fs * 1.4)];
+                    if has_text {
+                        over.push(Item::Text(Text {
+                            at: pt(x0 + fs * 0.4, y - th / 2.0 - fs * 0.15),
+                            lines: label,
+                            role,
+                            anchor: Anchor::Start,
+                            size: 1.0,
+                            bold: false,
+                            width: 0.0,
+                        }));
+                    }
+                    items.push(Item::Line(Line { points: pts, role, dashed: *dotted }));
+                    items.extend(tip_items(pt(x0, y + fs * 1.4), -1.0, *tip, fs, role));
+                    y += fs * 1.4 + fs * 1.2;
+                } else {
+                    y += th + fs * 0.3;
+                    let dir = if xb > xa { 1.0 } else { -1.0 };
+                    let size = if matches!(tip, Tip::Arrow) { fs * 0.65 } else { 0.0 };
+                    let start = if *both { xa + dir * size } else { xa };
+                    items.push(Item::Line(Line {
+                        points: vec![pt(start, y), pt(xb - dir * size, y)],
+                        role,
+                        dashed: *dotted,
+                    }));
+                    items.extend(tip_items(pt(xb, y), dir, *tip, fs, role));
+                    if *both {
+                        items.extend(tip_items(pt(xa, y), -dir, *tip, fs, role));
+                    }
+                    if has_text {
+                        over.push(Item::Text(Text {
+                            at: pt((xa + xb) / 2.0, y - th / 2.0 - fs * 0.25),
+                            lines: label,
+                            role,
+                            anchor: Anchor::Middle,
+                            size: 1.0,
+                            bold: false,
+                            width: 0.0,
+                        }));
+                    }
+                    y += fs * 1.2;
+                }
+            }
+            Event::Note { place, label } => {
+                let (tw, th) = m.text_size(label, 1.0);
+                let w = tw + 2.0 * pad;
+                let h = th + fs * 0.9;
+                let (x0, w) = match place {
+                    Place::Left(p) => (col(*p) - fs * 0.6 - w, w),
+                    Place::Right(p) => (col(*p) + fs * 0.6, w),
+                    Place::Over(a, b) => {
+                        let (l, r) = (col(*a), col(*b));
+                        let w = w.max(r - l + fs * 3.0);
+                        ((l + r) / 2.0 - w / 2.0, w)
+                    }
+                };
+                let cols = match place {
+                    Place::Left(p) | Place::Right(p) => (*p, *p),
+                    Place::Over(a, b) => (*a, *b),
+                };
+                touch(&mut stack, cols.0, cols.1);
+                y += fs * 0.3;
+                over.push(Item::Shape(Shape {
+                    x: x0,
+                    y,
+                    w,
+                    h,
+                    outline: Outline::Rect { round: 0.0 },
+                    role: Role::Note,
+                }));
+                over.push(Item::Text(Text {
+                    at: pt(x0 + w / 2.0, y + h / 2.0),
+                    lines: label.clone(),
+                    role: Role::Note,
+                    anchor: Anchor::Middle,
+                    size: 1.0,
+                    bold: false,
+                    width: 0.0,
+                }));
+                y += h + fs * 0.8;
+            }
+            Event::Open { kind, label } => {
+                stack.push(OpenBox {
+                    kind: kind.clone(),
+                    label: label.clone(),
+                    top: y,
+                    sections: Vec::new(),
+                    cols: None,
+                });
+                y += lh + fs * 0.8;
+            }
+            Event::Section { label } => {
+                if let Some(o) = stack.last_mut() {
+                    o.sections.push((y, label.clone()));
+                }
+                y += lh + fs * 0.6;
+            }
+            Event::Close => {
+                let depth = stack.len().saturating_sub(1);
+                let Some(o) = stack.pop() else { continue };
+                let (a, b) = o.cols.unwrap_or((0, n.saturating_sub(1)));
+                let inset = (depth as f32 * fs * 0.5).min(fs * 2.0);
+                let mut x0 = col(a) - fs * 2.6 + inset;
+                let mut x1 = col(b) + fs * 2.6 - inset;
+                // Wide enough for its labels.
+                let tab_w = m.text_size(std::slice::from_ref(&o.kind), 1.0).0 + fs * 1.4;
+                let label_w = m.text_size(&[format!("[{}]", o.label)], 1.0).0;
+                let need = tab_w + label_w + fs * 1.5;
+                if x1 - x0 < need {
+                    let grow = (need - (x1 - x0)) / 2.0;
+                    x0 -= grow;
+                    x1 += grow;
+                }
+                let bottom = y + fs * 0.2;
+                frames.push(Item::Shape(Shape {
+                    x: x0,
+                    y: o.top,
+                    w: x1 - x0,
+                    h: bottom - o.top,
+                    outline: Outline::Rect { round: 0.0 },
+                    role: Role::Frame,
+                }));
+                let tab_h = lh + fs * 0.2;
+                over.push(Item::Shape(Shape {
+                    x: x0,
+                    y: o.top,
+                    w: tab_w,
+                    h: tab_h,
+                    outline: Outline::Tab,
+                    role: Role::Tab,
+                }));
+                over.push(Item::Text(Text {
+                    at: pt(x0 + tab_w / 2.0 - fs * 0.15, o.top + tab_h / 2.0),
+                    lines: vec![o.kind.clone()],
+                    role: Role::Tab,
+                    anchor: Anchor::Middle,
+                    size: 1.0,
+                    bold: true,
+                    width: 0.0,
+                }));
+                if !o.label.is_empty() {
+                    over.push(Item::Text(Text {
+                        at: pt((x0 + tab_w + x1) / 2.0, o.top + tab_h / 2.0),
+                        lines: vec![format!("[{}]", o.label)],
+                        role: Role::Frame,
+                        anchor: Anchor::Middle,
+                        size: 1.0,
+                        bold: false,
+                        width: 0.0,
+                    }));
+                }
+                for (sy, label) in &o.sections {
+                    frames.push(Item::Line(Line {
+                        points: vec![pt(x0, *sy), pt(x1, *sy)],
+                        role: Role::Lifeline,
+                        dashed: true,
+                    }));
+                    if !label.is_empty() {
+                        over.push(Item::Text(Text {
+                            at: pt((x0 + x1) / 2.0, sy + lh / 2.0 + fs * 0.2),
+                            lines: vec![format!("[{label}]")],
+                            role: Role::Frame,
+                            anchor: Anchor::Middle,
+                            size: 1.0,
+                            bold: false,
+                            width: 0.0,
+                        }));
+                    }
+                }
+                y = bottom + fs * 0.8;
+            }
+        }
+    }
+    let bottom_y = y + fs * 0.4;
+    // Lifelines, behind everything.
+    let mut out: Vec<Item> = Vec::new();
+    for k in 0..n {
+        let x = col(k);
+        out.push(Item::Line(Line {
+            points: vec![pt(x, top_y + top_h), pt(x, bottom_y)],
+            role: Role::Lifeline,
+            dashed: true,
+        }));
+    }
+    out.extend(frames);
+    // Participants, on top and at the bottom.
+    for (k, p) in seq.participants.iter().enumerate() {
+        let (w, h) = boxes.get(k).copied().unwrap_or((fs * 5.0, fs * 2.0));
+        for ty in [top_y + top_h - h, bottom_y] {
+            out.extend(participant(p, col(k), ty, w, h, m));
+        }
+    }
+    out.extend(items);
+    out.extend(over);
+    Geometry { items: out, ..Geometry::default() }
+}
+
+/// A participant's box (or an actor's figure) with its name.
+fn participant(p: &Participant, cx: f32, y: f32, w: f32, h: f32, m: &Metrics<'_>) -> Vec<Item> {
+    let fs = m.fs();
+    let text = |at: Point| {
+        Item::Text(Text {
+            at,
+            lines: p.label.clone(),
+            role: Role::Actor,
+            anchor: Anchor::Middle,
+            size: 1.0,
+            bold: false,
+            width: 0.0,
+        })
+    };
+    if !p.actor {
+        return vec![
+            Item::Shape(Shape {
+                x: cx - w / 2.0,
+                y,
+                w,
+                h,
+                outline: Outline::Rect { round: fs * 0.2 },
+                role: Role::Actor,
+            }),
+            text(pt(cx, y + h / 2.0)),
+        ];
+    }
+    // A stick figure: head, body, arms, legs; the name under it.
+    let r = fs * 0.45;
+    let head = Shape { x: cx - r, y, w: 2.0 * r, h: 2.0 * r, outline: Outline::Circle, role: Role::Actor };
+    let neck = y + 2.0 * r;
+    let hip = neck + fs * 0.9;
+    let foot = hip + fs * 0.8;
+    let line = |pts: Vec<Point>| Item::Line(Line { points: pts, role: Role::Edge, dashed: false });
+    let (_, th) = m.text_size(&p.label, 1.0);
+    vec![
+        line(vec![pt(cx, neck), pt(cx, hip)]),
+        line(vec![pt(cx - fs * 0.7, neck + fs * 0.35), pt(cx + fs * 0.7, neck + fs * 0.35)]),
+        line(vec![pt(cx - fs * 0.6, foot), pt(cx, hip), pt(cx + fs * 0.6, foot)]),
+        Item::Shape(head),
+        text(pt(cx, foot + fs * 0.2 + th / 2.0)),
+    ]
+}

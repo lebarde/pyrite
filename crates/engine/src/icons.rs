@@ -421,6 +421,7 @@ pub fn for_command(id: &str) -> &'static str {
         "bookmark.rename" => "edit",
         "bookmark.move" => "refresh",
         "nav.openRandomNote" => "random",
+        "workspace.resizeSplit" => "split",
         "link.outgoing" | "workspace.showOutgoing" => "external",
         "link.followLink" => "external",
         "link.openInSplit" => "split",

@@ -22,13 +22,22 @@ pub struct Pane {
 }
 
 /// A pane, or panes side by side (`vertical`: a vertical line between them) or one over the
-/// other.
+/// other, `sizes` giving each child's share (weights; empty or not one per child: equal
+/// shares).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase", tag = "kind")]
 pub enum PaneNode {
     Pane(Pane),
-    Split { vertical: bool, children: Vec<PaneNode> },
+    Split {
+        vertical: bool,
+        children: Vec<PaneNode>,
+        #[serde(skip_serializing_if = "Vec::is_empty")]
+        sizes: Vec<u32>,
+    },
 }
+
+/// The smallest share a resized pane keeps, in thousandths.
+pub const MIN_SHARE: u32 = 50;
 
 /// The tree and which pane has the focus.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -67,17 +76,28 @@ impl PaneNode {
         match self {
             PaneNode::Pane(p) if p.id == id => {
                 let Some(n) = new.take() else { return false };
-                let old = std::mem::replace(self, PaneNode::Split { vertical, children: Vec::new() });
-                *self = PaneNode::Split { vertical, children: vec![old, PaneNode::Pane(n)] };
+                let old =
+                    std::mem::replace(self, PaneNode::Split { vertical, children: Vec::new(), sizes: Vec::new() });
+                *self = PaneNode::Split { vertical, children: vec![old, PaneNode::Pane(n)], sizes: Vec::new() };
                 true
             }
             PaneNode::Pane(_) => false,
-            PaneNode::Split { vertical: v, children } => {
+            PaneNode::Split { vertical: v, children, sizes } => {
                 let at = children.iter().position(|c| matches!(c, PaneNode::Pane(p) if p.id == id));
                 match at {
                     Some(i) if *v == vertical => match new.take() {
                         Some(n) => {
                             children.insert(i.saturating_add(1), PaneNode::Pane(n));
+                            // The new pane takes half of the one it splits.
+                            if sizes.len() == children.len().saturating_sub(1)
+                                && let Some(w) = sizes.get_mut(i)
+                            {
+                                let half = *w / 2;
+                                *w = w.saturating_sub(half);
+                                sizes.insert(i.saturating_add(1), half);
+                            } else {
+                                sizes.clear();
+                            }
                             true
                         }
                         None => false,
@@ -90,26 +110,40 @@ impl PaneNode {
 
     /// Remove pane `id`; whether it was found.
     fn remove_pane(&mut self, id: u64) -> bool {
-        let PaneNode::Split { children, .. } = self else { return false };
-        let before = children.len();
-        children.retain(|c| !matches!(c, PaneNode::Pane(p) if p.id == id));
-        before != children.len() || children.iter_mut().any(|c| c.remove_pane(id))
+        let PaneNode::Split { children, sizes, .. } = self else { return false };
+        if let Some(i) = children.iter().position(|c| matches!(c, PaneNode::Pane(p) if p.id == id)) {
+            children.remove(i);
+            if sizes.len() == children.len().saturating_add(1) {
+                sizes.remove(i);
+            } else {
+                sizes.clear();
+            }
+            return true;
+        }
+        children.iter_mut().any(|c| c.remove_pane(id))
     }
 
     /// A split with one child becomes it; a split inside a split of the same direction is
     /// flattened.
     fn normalize(&mut self) {
-        let PaneNode::Split { vertical, children } = self else { return };
+        let PaneNode::Split { vertical, children, sizes } = self else { return };
         let vertical = *vertical;
         let mut flat = Vec::with_capacity(children.len());
+        let mut flattened = false;
         for mut c in std::mem::take(children) {
             c.normalize();
             match c {
-                PaneNode::Split { vertical: v, children: inner } if v == vertical => flat.extend(inner),
+                PaneNode::Split { vertical: v, children: inner, .. } if v == vertical => {
+                    flat.extend(inner);
+                    flattened = true;
+                }
                 other => flat.push(other),
             }
         }
         *children = flat;
+        if flattened {
+            sizes.clear();
+        }
         if children.len() == 1
             && let Some(only) = children.pop()
         {
@@ -118,7 +152,47 @@ impl PaneNode {
     }
 }
 
+impl PaneNode {
+    /// Each child's share of a split, summing to 1 (equal shares when `sizes` doesn't fit).
+    pub fn shares(&self) -> Vec<f32> {
+        let PaneNode::Split { children, sizes, .. } = self else { return vec![1.0] };
+        let n = children.len().max(1);
+        let total: u64 = sizes.iter().map(|w| u64::from(*w)).sum();
+        if sizes.len() != children.len() || total == 0 {
+            return vec![1.0 / n as f32; n];
+        }
+        sizes.iter().map(|w| *w as f32 / total as f32).collect()
+    }
+
+    /// The split at `path` (child indexes from here).
+    fn split_mut(&mut self, path: &[usize]) -> Option<&mut PaneNode> {
+        match path.split_first() {
+            None => matches!(self, PaneNode::Split { .. }).then_some(self),
+            Some((i, rest)) => match self {
+                PaneNode::Split { children, .. } => children.get_mut(*i)?.split_mut(rest),
+                PaneNode::Pane(_) => None,
+            },
+        }
+    }
+}
+
 impl Layout {
+    /// Set the shares of the split at `path` (child indexes from the root; `[]`: the root):
+    /// one weight per child, any positive numbers, kept as thousandths with at least
+    /// [`MIN_SHARE`] each. Whether there is such a split.
+    pub fn resize(&mut self, path: &[usize], weights: &[f64]) -> bool {
+        let Some(PaneNode::Split { children, sizes, .. }) = self.root.split_mut(path) else { return false };
+        if weights.len() != children.len() || weights.iter().any(|w| !w.is_finite() || *w <= 0.0) {
+            return false;
+        }
+        let total: f64 = weights.iter().sum();
+        if total <= 0.0 || !total.is_finite() {
+            return false;
+        }
+        *sizes = weights.iter().map(|w| ((w / total * 1000.0).round() as u32).max(MIN_SHARE)).collect();
+        true
+    }
+
     /// One pane holding `tab`.
     pub fn new(tab: u64) -> Layout {
         Layout { root: PaneNode::Pane(Pane { id: 1, tabs: vec![tab], shown: tab }), focus: 1, next_pane: 1 }
@@ -270,7 +344,7 @@ mod tests {
         fn go(n: &PaneNode) -> String {
             match n {
                 PaneNode::Pane(p) => format!("{:?}", p.tabs),
-                PaneNode::Split { vertical, children } => {
+                PaneNode::Split { vertical, children, .. } => {
                     let inner: Vec<String> = children.iter().map(go).collect();
                     format!("{}({})", if *vertical { "V" } else { "H" }, inner.join(" "))
                 }
@@ -287,6 +361,14 @@ mod tests {
         assert!(l.split(true, 3));
         assert!(l.split(true, 4));
         assert_eq!(shape(&l), "V([1, 2] [3] [4])", "same direction: flat");
+        // A new pane beside a resized one takes half of its share.
+        let mut r = l.clone();
+        assert!(r.resize(&[], &[2.0, 1.0, 1.0]));
+        r.focus = r.panes().get(1).unwrap().id;
+        assert!(r.split(true, 9));
+        assert!(matches!(&r.root, PaneNode::Split { sizes, .. } if sizes == &vec![500, 125, 125, 250]), "{:?}", r.root);
+        assert!(r.remove(9).is_some());
+        assert!(matches!(&r.root, PaneNode::Split { sizes, .. } if sizes == &vec![500, 125, 250]));
         assert!(l.split(false, 5));
         assert_eq!(shape(&l), "V([1, 2] [3] H([4] [5]))");
         assert_eq!(l.focused().map(|p| p.shown), Some(5));

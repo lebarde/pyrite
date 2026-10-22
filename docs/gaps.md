@@ -22,7 +22,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | 6 | **Search, the rest** | — | search pane with Obsidian's query language (words, phrases, `/regex/`, `OR`, groups, exclusions, `file:` `path:` `content:` `tag:` `line:` `block:` `section:` `task:` `match-case:`, `[property:value]`), fuzzy palette and switcher done; no search-and-replace across files, saved searches, embedded query blocks | power search | ~6 | [ui-parity.md](ui-parity.md) |
 | 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts; saved in `.pyrite/`); missing: CSS snippets list, hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
 | 8 | **Properties, the rest** | — | properties panel (edit, add, remove) and tags pane done; no typed properties (dates, checkboxes, lists as chips), no properties in the note itself | metadata users | ~6 | [file-format-parity.md](file-format-parity.md) |
-| 9 | **Pane layout, the rest** | — | tabs, graph and canvas tabs, any number of panes as a tree with a tab bar each (R1), tabs reopened with the vault done; no pinned or stacked tabs, no dragging tabs between panes, no resizing panes, panes not reopened with the vault (their tabs are, in one pane) | multitasking | ~6 | [ui-parity.md](ui-parity.md) |
+| 9 | **Pane layout, the rest** | — | tabs, graph and canvas tabs, any number of panes as a tree with a tab bar each (R1), tabs reopened with the vault done; no pinned or stacked tabs, no dragging tabs between panes, panes not reopened with the vault (their tabs are, in one pane) | multitasking | ~6 | [ui-parity.md](ui-parity.md) |
 | 19 | **Navigation, the rest** | — | no page preview on hover, bookmark groups; outgoing-links pane, unlinked mentions, bookmarks (notes, headings, folders, searches; the vault's Obsidian list read) and random note done (Markdown links to notes now count as links, are followed from the note's folder and rewritten on rename and move) | moving around a large vault | ~12 | [ui-parity.md](ui-parity.md) |
 | 20 | **Editor, the rest** | — | no slash commands, multiple cursors, moving lines up/down, spell check, drag and drop of text | writing comfort | ~20 | [behavior-parity.md](behavior-parity.md) |
 | 10 | **macOS, Windows and web builds; packaging** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app; the application icon is the owner's `assets/pyrite.svg` (`pyrite --install-desktop` gives Wayland desktops its desktop entry), no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
@@ -62,6 +62,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | #9 narrowed: panes resized by dragging (`workspace.resizeSplit`) |
 | 2026-10-22 | minor | #18 narrowed: callout icons and folding, footnotes in Reading view, PDF colours |
 | 2026-10-22 | minor | #19 narrowed: bookmarks, random note |
 | 2026-10-22 | minor | #19 narrowed: unlinked mentions, linked mentions with lines |

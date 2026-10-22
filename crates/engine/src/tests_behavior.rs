@@ -1757,7 +1757,7 @@ fn panes_split_and_follow_the_active_tab() {
     let a = s.tab_id();
     assert!(s.run("workspace.focusOtherPane", &json!({})).is_err(), "one pane");
     s.run("workspace.splitVertical", &json!({})).unwrap();
-    assert!(matches!(&s.panes().root, PaneNode::Split { vertical: true, children } if children.len() == 2));
+    assert!(matches!(&s.panes().root, PaneNode::Split { vertical: true, children, .. } if children.len() == 2));
     assert!(s.tab_is_empty() && s.tab_id() != a);
     s.run("file.open", &json!({"path": "B.md"})).unwrap();
     let b = s.tab_id();

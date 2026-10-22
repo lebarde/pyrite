@@ -157,6 +157,11 @@ impl Session {
         &self.tabs.layout
     }
 
+    /// Set the shares of a split of the panes ([`crate::panes::Layout::resize`]).
+    pub fn resize_split(&mut self, path: &[usize], weights: &[f64]) -> bool {
+        self.tabs.layout.resize(path, weights)
+    }
+
     /// How many tabs are open (at least one).
     pub fn tab_count(&self) -> usize {
         self.tabs.others.len().saturating_add(1)

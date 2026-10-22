@@ -10,6 +10,7 @@ pub mod edit;
 pub mod file;
 pub mod format;
 pub mod graph;
+pub mod layout;
 pub mod links;
 pub mod mentions;
 pub mod options;
@@ -36,6 +37,7 @@ pub fn registry() -> Registry {
     v.extend(links::specs());
     v.extend(mentions::specs());
     v.extend(bookmarks::specs());
+    v.extend(layout::specs());
     v.extend(props::specs());
     v.extend(search::specs());
     v.extend(document::specs());

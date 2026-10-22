@@ -147,6 +147,8 @@ struct PaneAsks {
     empty: Option<&'static str>,
     /// A pane without the focus was clicked: the tab it shows.
     focus: Option<u64>,
+    /// The line between two panes was dragged: the split (its path) and its new sizes.
+    resize: Option<(Vec<usize>, Vec<f64>)>,
 }
 
 /// The Rename dialog: what is renamed (vault path), its folder (`dir/`), its name without
@@ -1033,9 +1035,12 @@ impl App {
             } else {
                 let layout = self.session.panes().clone();
                 let mut asks = PaneAsks::default();
-                self.pane_node(ui, &ctx, &layout, &layout.root, &mut asks);
+                self.pane_node(ui, &ctx, &layout, &layout.root, &[], &mut asks);
                 self.pane_editors.retain(|id, _| layout.panes().iter().any(|p| p.id == *id && p.id != layout.focus));
                 (tab_ask, graph_ask, empty_ask) = (asks.tab, asks.graph, asks.empty);
+                if let Some((split, sizes)) = asks.resize {
+                    self.run("workspace.resizeSplit", json!({"split": split, "sizes": sizes}));
+                }
                 if let Some(i) = asks.focus.and_then(|tab| self.session.tab_index(tab)) {
                     self.run("workspace.goToTab", json!({"index": i}));
                 }
@@ -1130,6 +1135,7 @@ impl App {
         ctx: &egui::Context,
         layout: &pyrite_engine::panes::Layout,
         node: &pyrite_engine::panes::PaneNode,
+        path: &[usize],
         asks: &mut PaneAsks,
     ) {
         use pyrite_engine::panes::PaneNode;
@@ -1140,13 +1146,17 @@ impl App {
                     self.pane(ui, ctx, layout, pane, asks);
                 });
             }
-            PaneNode::Split { vertical, children } => {
+            PaneNode::Split { vertical, children, .. } => {
                 let r = ui.available_rect_before_wrap();
-                let n = children.len().max(1) as f32;
+                let shares = node.shares();
                 let line = self.look.style(&[tabs::TABBAR]);
                 let stroke = Stroke::new(1.0, look::tint(line.border_color.bottom, &line));
+                let span = if *vertical { r.width() } else { r.height() }.max(1.0);
+                let mut at = 0.0f32;
                 for (i, child) in children.iter().enumerate() {
-                    let (a, b) = (i as f32 / n, (i as f32 + 1.0) / n);
+                    let share = shares.get(i).copied().unwrap_or(0.0);
+                    let (a, b) = (at, at + share);
+                    at = b;
                     let part = if *vertical {
                         let (x0, x1) = (r.left() + r.width() * a, r.left() + r.width() * b);
                         egui::Rect::from_x_y_ranges((x0 + 1.0)..=(x1 - 1.0), r.y_range())
@@ -1161,9 +1171,40 @@ impl App {
                             [egui::pos2(part.left(), part.top() - 1.0), egui::pos2(part.right(), part.top() - 1.0)]
                         };
                         ui.painter().line_segment(edge, stroke);
+                        // Dragging the line between two panes moves it.
+                        let grip = egui::Rect::from_two_pos(edge[0], edge[1]).expand2(if *vertical {
+                            egui::vec2(3.0, 0.0)
+                        } else {
+                            egui::vec2(0.0, 3.0)
+                        });
+                        let resp = ui.interact(grip, ui.id().with(("grip", path, i)), Sense::drag());
+                        if resp.hovered() || resp.dragged() {
+                            ui.ctx().set_cursor_icon(if *vertical {
+                                egui::CursorIcon::ResizeHorizontal
+                            } else {
+                                egui::CursorIcon::ResizeVertical
+                            });
+                        }
+                        let delta = if *vertical { resp.drag_delta().x } else { resp.drag_delta().y } / span;
+                        if delta != 0.0 {
+                            let mut sizes: Vec<f64> = shares.iter().map(|x| f64::from(*x)).collect();
+                            let min = f64::from(pyrite_engine::panes::MIN_SHARE) / 1000.0;
+                            if let (Some(&before), Some(&after)) = (sizes.get(i - 1), sizes.get(i)) {
+                                let d = f64::from(delta).clamp(min - before, after - min);
+                                if let Some(x) = sizes.get_mut(i - 1) {
+                                    *x = before + d;
+                                }
+                                if let Some(x) = sizes.get_mut(i) {
+                                    *x = after - d;
+                                }
+                                asks.resize = Some((path.to_vec(), sizes));
+                            }
+                        }
                     }
+                    let mut inner = path.to_vec();
+                    inner.push(i);
                     ui.scope_builder(egui::UiBuilder::new().max_rect(part).id_salt(("part", i)), |ui| {
-                        self.pane_node(ui, ctx, layout, child, asks);
+                        self.pane_node(ui, ctx, layout, child, &inner, asks);
                     });
                 }
             }
@@ -2445,6 +2486,16 @@ mod tests {
         h.run();
         assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")), "A's pane is active");
         assert_eq!(h.state().pane_editors.len(), 2);
+        // Resized: the left pane takes three quarters, B's tab (right) moves right.
+        let width = |h: &Harness<'static, App>| {
+            let by = egui_kittest::kittest::by().label("B").role(egui::accesskit::Role::Button);
+            // B's tab, not the format bar's Bold button.
+            h.query_all(by).map(|n| n.rect()).filter(|r| r.top() < 100.0).map(|r| r.left()).fold(f32::MIN, f32::max)
+        };
+        let before = width(&h);
+        h.state_mut().run("workspace.resizeSplit", json!({"split": [], "sizes": [3, 1]}));
+        h.run();
+        assert!(width(&h) > before + 50.0, "{before} → {}", width(&h));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

@@ -329,6 +329,128 @@ pub fn wikilink_spans(text: &str) -> Vec<(std::ops::Range<usize>, WikiLink)> {
     links
 }
 
+/// A Markdown link to a file of the vault, `[text](path)` or `![alt](path)`: the byte range of
+/// its path as written (inside `<…>` if bracketed, before any `#heading`), the path decoded
+/// (`%20` → space), its heading. Links with a scheme (`https:`, `mailto:`…) and `#heading`-only
+/// links are not vault links and are left out.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MarkdownLink {
+    pub range: std::ops::Range<usize>,
+    pub path: String,
+    pub heading: Option<String>,
+    /// Written `<like this>` (spaces stay spaces).
+    pub angle: bool,
+}
+
+/// Most Markdown links read from one text.
+const MAX_MD_LINKS: usize = 10_000;
+
+/// Every Markdown link to a vault file in `text` (see [`MarkdownLink`]).
+pub fn markdown_link_spans(text: &str) -> Vec<MarkdownLink> {
+    let mut out = Vec::new();
+    let mut from = 0usize;
+    while out.len() < MAX_MD_LINKS {
+        let Some(rel) = text.get(from..).and_then(|r| r.find("](")) else { break };
+        let open = from.saturating_add(rel).saturating_add(2);
+        from = open;
+        // A `[` must open the text before (on the same line), and not be a wikilink's.
+        let head = text.get(..open.saturating_sub(2)).unwrap_or("");
+        let line_head = head.rsplit('\n').next().unwrap_or("");
+        if !line_head.contains('[') || line_head.ends_with(']') {
+            continue;
+        }
+        let Some(rest) = text.get(open..) else { break };
+        let (start, raw, angle) = if let Some(inner) = rest.strip_prefix('<') {
+            let Some(end) = inner.find(['>', '\n']) else { continue };
+            if !inner.get(end..).is_some_and(|r| r.starts_with('>')) {
+                continue;
+            }
+            (open.saturating_add(1), inner.get(..end).unwrap_or(""), true)
+        } else {
+            let mut level = 0usize;
+            let mut end = rest.len();
+            for (i, c) in rest.char_indices() {
+                match c {
+                    '(' => level = level.saturating_add(1),
+                    ')' if level == 0 => {
+                        end = i;
+                        break;
+                    }
+                    ')' => level = level.saturating_sub(1),
+                    c if c.is_whitespace() => {
+                        end = i;
+                        break;
+                    }
+                    _ => {}
+                }
+            }
+            (open, rest.get(..end).unwrap_or(""), false)
+        };
+        let (path_raw, heading) = match raw.split_once('#') {
+            Some((p, h)) => (p, Some(percent_decode(h)).filter(|h| !h.is_empty())),
+            None => (raw, None),
+        };
+        if path_raw.is_empty() || has_scheme(path_raw) {
+            continue;
+        }
+        let path = if angle { path_raw.to_string() } else { percent_decode(path_raw) };
+        out.push(MarkdownLink { range: start..start.saturating_add(path_raw.len()), path, heading, angle });
+    }
+    out
+}
+
+/// `https:`, `mailto:`, `obsidian:`…: a URL, not a vault path (`C:` drive letters aside).
+fn has_scheme(s: &str) -> bool {
+    match s.split_once(':') {
+        Some((scheme, _)) => {
+            scheme.len() > 1
+                && scheme.starts_with(|c: char| c.is_ascii_alphabetic())
+                && scheme.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '+' | '-' | '.'))
+        }
+        None => false,
+    }
+}
+
+/// `%XX` escapes decoded; the text as written when they don't make UTF-8.
+pub fn percent_decode(s: &str) -> String {
+    let bytes = s.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0usize;
+    while let Some(&b) = bytes.get(i) {
+        let hex = bytes.get(i.saturating_add(1)..i.saturating_add(3)).and_then(|h| std::str::from_utf8(h).ok());
+        match hex.filter(|_| b == b'%').and_then(|h| u8::from_str_radix(h, 16).ok()) {
+            Some(v) => {
+                out.push(v);
+                i = i.saturating_add(3);
+            }
+            None => {
+                out.push(b);
+                i = i.saturating_add(1);
+            }
+        }
+    }
+    String::from_utf8(out).unwrap_or_else(|_| s.to_string())
+}
+
+/// A vault path as a Markdown link writes it: spaces and the characters that would end or
+/// break the link escaped.
+pub fn percent_encode_path(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            ' ' => out.push_str("%20"),
+            '(' => out.push_str("%28"),
+            ')' => out.push_str("%29"),
+            '<' => out.push_str("%3C"),
+            '>' => out.push_str("%3E"),
+            '#' => out.push_str("%23"),
+            '%' => out.push_str("%25"),
+            c => out.push(c),
+        }
+    }
+    out
+}
+
 fn parse_wikilink_inner(inner: &str) -> Option<WikiLink> {
     let (target_and_heading, alias) = match inner.split_once('|') {
         Some((th, a)) => (th.trim(), Some(a.trim().to_string())),
@@ -461,6 +583,25 @@ mod tests {
             "| a | b |\n|---|---|\n| 1 | 2 |\n$$\nx^2\n$$\n<div>html</div>\n",
         ] {
             assert_eq!(round_trip(input), input, "{input:?}");
+        }
+    }
+
+    #[test]
+    fn markdown_links_to_vault_files() {
+        let text = "See [a](My%20Note.md), ![img](pics/a.png#x) [b](<dir/B c.md#Sec>) [w](https://x.y) [h](#top) [[w]](x) [c](C.md \"title\") [d]( ) (no)[e](f(1).md)";
+        let links = markdown_link_spans(text);
+        let paths: Vec<&str> = links.iter().map(|l| l.path.as_str()).collect();
+        assert_eq!(paths, vec!["My Note.md", "pics/a.png", "dir/B c.md", "C.md", "f(1).md"]);
+        let first = links.first().unwrap();
+        assert_eq!(&text[first.range.clone()], "My%20Note.md");
+        assert_eq!(links[2].heading.as_deref(), Some("Sec"));
+        assert!(links[2].angle);
+        assert_eq!(&text[links[2].range.clone()], "dir/B c.md");
+        assert_eq!(percent_decode("%E2%9C%93%2"), "✓%2");
+        assert_eq!(percent_decode("%FF"), "%FF");
+        assert_eq!(percent_encode_path("a b(1)#.md"), "a%20b%281%29%23.md");
+        for junk in ["](", "[](", "[a](<", "[a](<b", "[a](%", "[a](%e", "é](ü", "[\n](x)"] {
+            let _ = markdown_link_spans(junk);
         }
     }
 

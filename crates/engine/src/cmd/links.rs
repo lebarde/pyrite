@@ -392,7 +392,20 @@ fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
         || lower.starts_with("https://")
         || lower.starts_with("www.")
         || lower.starts_with("mailto:");
-    Some((link.target, external))
+    if external || link.kind != pyrite_render::inline::Kind::Link {
+        return Some((link.target, external));
+    }
+    // A Markdown link names a file by its path, `%20`-escaped or `<bracketed>`, from the
+    // note's folder or the vault's root.
+    let raw = link.target.trim().trim_start_matches('<').trim_end_matches('>');
+    let (path, heading) = raw.split_once('#').map_or((raw, None), |(p, h)| (p, Some(h)));
+    let path = pyrite_formats::percent_decode(path);
+    let source = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    let target = match source {
+        Some(src) if !path.is_empty() => s.graph.markdown_target(&src, &path).0,
+        _ => path,
+    };
+    Some((heading.map_or_else(|| target.clone(), |h| format!("{target}#{}", pyrite_formats::percent_decode(h))), false))
 }
 
 /// Follow a link: the `target` given, else the link at `at`, else the link under the caret.

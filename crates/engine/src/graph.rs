@@ -11,7 +11,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use pyrite_formats::{extract_tags, extract_wikilinks};
+use pyrite_formats::{extract_tags, extract_wikilinks, markdown_link_spans};
 use pyrite_model::{VaultPath, WikiLink};
 
 /// The vault's notes and how wikilinks resolve to them, plus the links and tags of each note.
@@ -48,6 +48,21 @@ pub struct LinkGraph {
 fn link_key(target: &str) -> &str {
     let t = target.trim();
     t.strip_suffix(".md").unwrap_or(t)
+}
+
+/// `a/./b/../c` → `a/c` (a `..` above the root is dropped).
+pub fn normalize(path: &str) -> String {
+    let mut parts: Vec<&str> = Vec::new();
+    for part in path.split('/') {
+        match part {
+            "" | "." => {}
+            ".." => {
+                parts.pop();
+            }
+            p => parts.push(p),
+        }
+    }
+    parts.join("/")
 }
 
 /// The keys under which links can name `path`: its path without `.md`, and its name.
@@ -90,6 +105,24 @@ impl LinkGraph {
     pub fn resolve(&self, target: &str) -> Option<&VaultPath> {
         let t = link_key(target);
         self.by_path.get(t).or_else(|| self.by_name.get(t).and_then(|v| v.first()))
+    }
+
+    /// The vault path a Markdown link written `link` in `source` names, and whether it was read
+    /// relative to `source`'s folder. Like Obsidian: `/x` is from the vault's root; `./x` and
+    /// `../x` from the note's folder; any other path from the note's folder when a note is
+    /// there, else as written (from the root, or a name).
+    pub fn markdown_target(&self, source: &VaultPath, link: &str) -> (String, bool) {
+        if let Some(abs) = link.strip_prefix('/') {
+            return (normalize(abs), false);
+        }
+        let dir = source.as_str().rsplit_once('/').map_or("", |(d, _)| d);
+        let joined = normalize(&if dir.is_empty() { link.to_string() } else { format!("{dir}/{link}") });
+        let explicit = link.starts_with("./") || link.starts_with("../");
+        if dir.is_empty() || explicit || self.by_path.contains_key(link_key(&joined)) {
+            (joined, !dir.is_empty())
+        } else {
+            (normalize(link), false)
+        }
     }
 
     fn add_note(&mut self, path: &VaultPath) -> bool {
@@ -157,7 +190,13 @@ impl LinkGraph {
     /// Replace a known note's links and tags with those of `text`.
     fn set_text(&mut self, path: &VaultPath, text: &str) {
         self.clear_links(path);
-        let links = extract_wikilinks(text);
+        let mut links = extract_wikilinks(text);
+        // `[text](path.md)` links count like wikilinks, their target the path they lead to.
+        links.extend(markdown_link_spans(text).into_iter().map(|l| WikiLink {
+            target: self.markdown_target(path, &l.path).0,
+            heading: l.heading,
+            alias: None,
+        }));
         for link in &links {
             self.by_key.entry(link_key(&link.target).to_string()).or_default().insert(path.clone());
         }
@@ -271,6 +310,25 @@ mod tests {
         // Re-indexing a note replaces its links.
         g.index_note(&note_b, "no links now");
         assert!(g.backlinks(&note_c).is_empty());
+    }
+
+    #[test]
+    fn markdown_links_are_links() {
+        let p = |s: &str| VaultPath::new(s).unwrap();
+        let (top, a, b, sib) = (p("Top.md"), p("dir/A.md"), p("dir/sub/B c.md"), p("dir/Sib.md"));
+        let mut g = LinkGraph::with_notes([&top, &a, &b, &sib]);
+        g.index_note(&top, "[x](dir/A.md) [web](https://a.b/Top.md)");
+        g.index_note(&a, "[b](sub/B%20c.md) [s](Sib.md) [t](../Top.md) [r](/dir/A.md) [n](Top.md)");
+        g.index_note(&b, "[s](<../Sib.md#Part>)");
+        g.index_note(&sib, "");
+        assert_eq!(g.backlinks(&a), vec![top.clone(), a.clone()]);
+        assert_eq!(g.backlinks(&b), vec![a.clone()]);
+        assert_eq!(g.backlinks(&sib), vec![a.clone(), b.clone()]);
+        assert_eq!(g.backlinks(&top), vec![a.clone()], "../Top.md, and Top.md from the root as no dir/Top.md exists");
+        assert_eq!(g.markdown_target(&a, "Sib.md"), ("dir/Sib.md".to_string(), true));
+        assert_eq!(g.markdown_target(&a, "Top.md"), ("Top.md".to_string(), false));
+        assert_eq!(g.markdown_target(&top, "../../x.md"), ("x.md".to_string(), false));
+        assert_eq!(normalize("a/./b/../../../c"), "c");
     }
 
     /// Backlinks recomputed from scratch, to check the incremental ones against.

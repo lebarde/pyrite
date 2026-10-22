@@ -1002,7 +1002,7 @@ fn every_setting_is_a_command_that_accepts_its_values() {
 #[test]
 fn new_notes_go_where_the_setting_says() {
     let (dir, mut s) = temp_vault("newnotes-location");
-    std::fs::create_dir_all(dir.join("projects")).unwrap();
+    std::fs::create_dir_all(dir.join("projects/deep")).unwrap();
     std::fs::write(dir.join("projects/plan.md"), "see [[Missing]]\n").unwrap();
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     s.run("file.open", &json!({"path": "projects/plan.md"})).unwrap();
@@ -1119,6 +1119,47 @@ fn moving_a_folder_updates_the_links_into_it() {
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     s.run("vault.moveFile", &json!({"from": "archive/notes/Plan.md", "to": "Kept.md"})).unwrap();
     assert_eq!(std::fs::read_to_string(dir.join("index.md")).unwrap(), "[[Kept]]\n");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Markdown links `[text](path.md)` are links: they count as backlinks and are rewritten on a
+/// rename or a move, keeping their spelling (relative, from the root, a name; `.md` or not;
+/// `%20` or `<…>`). A moved note's relative links still lead where they did.
+#[test]
+fn markdown_links_follow_renames_and_moves() {
+    let (dir, mut s) = temp_vault("relink-md");
+    std::fs::create_dir_all(dir.join("projects/deep")).unwrap();
+    std::fs::write(dir.join("notes/Target note.md"), "# T\n").unwrap();
+    std::fs::write(dir.join("notes/Near.md"), "[t](Target%20note.md) [up](../Home.md)\n").unwrap();
+    std::fs::write(
+        dir.join("Home.md"),
+        "[a](notes/Target%20note.md#Sec) [b](</notes/Target note>) [w](https://x.y/notes/Target%20note.md)\n",
+    )
+    .unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let back = s.run("link.showBacklinks", &json!({"path": "notes/Target note.md"})).unwrap();
+    assert_eq!(back["backlinks"].as_array().map(Vec::len), Some(2), "{back}");
+
+    let r = s.run("file.rename", &json!({"from": "notes/Target note.md", "to": "notes/Goal.md"})).unwrap();
+    assert_eq!(r["linksUpdated"]["links"], json!(3), "{r}");
+    assert_eq!(
+        std::fs::read_to_string(dir.join("Home.md")).unwrap(),
+        "[a](notes/Goal.md#Sec) [b](</notes/Goal>) [w](https://x.y/notes/Target%20note.md)\n"
+    );
+    assert_eq!(std::fs::read_to_string(dir.join("notes/Near.md")).unwrap(), "[t](Goal.md) [up](../Home.md)\n");
+
+    // Moving Near into another folder: its relative links are rewritten from there.
+    s.run("vault.moveFile", &json!({"from": "notes/Near.md", "to": "projects/deep/Near.md"})).unwrap();
+    assert_eq!(
+        std::fs::read_to_string(dir.join("projects/deep/Near.md")).unwrap(),
+        "[t](../../notes/Goal.md) [up](../../Home.md)\n"
+    );
+    let back = s.run("link.showBacklinks", &json!({"path": "Home.md"})).unwrap();
+    assert_eq!(back["backlinks"].as_array().map(Vec::len), Some(1), "{back}");
+    // Following one opens the note it leads to, from the note's folder.
+    s.run("file.open", &json!({"path": "projects/deep/Near.md"})).unwrap();
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 2}})).unwrap();
+    assert_eq!(r["opened"], json!("notes/Goal.md"), "{r}");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

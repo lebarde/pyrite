@@ -28,6 +28,7 @@ pub mod settings;
 pub mod shell;
 pub mod suggest;
 pub mod tabs;
+pub mod titlebar;
 
 use std::sync::mpsc::{Receiver, Sender};
 
@@ -44,6 +45,16 @@ use crate::tabs::TabAsk;
 
 /// Seconds without typing before a note with a file is saved (Obsidian saves as you type).
 pub const AUTOSAVE_AFTER: f64 = 2.0;
+
+/// The files of `canvas.addMedia`'s answer.
+fn media_list(r: &Value) -> Vec<String> {
+    r.get("media")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|m| m.as_str().map(String::from))
+        .collect()
+}
 
 /// A control-channel request the window must answer on its own thread.
 pub struct ControlRequest {
@@ -138,6 +149,22 @@ pub struct App {
     /// for changes made by other programs).
     focused: bool,
     control: Option<(Receiver<ControlRequest>, Handler)>,
+    /// The window has no system frame (the desktop app): the title bar draws the window's
+    /// buttons, moves the window, and its edges resize it.
+    pub frameless: bool,
+    /// The title bar's place this frame, when it shows, and its room for tabs (left and right
+    /// edges).
+    title_rect: Option<egui::Rect>,
+    title_room: Option<(f32, f32)>,
+    /// The panes along the top whose tabs the title bar shows this frame: their id and their
+    /// left and right edges.
+    top_strips: Vec<(u64, f32, f32)>,
+    /// Pyrite's icon for the title bar.
+    icon: Option<egui::TextureHandle>,
+    /// The vault switcher's list (`vault.recent`), read when the vault's files change.
+    vault_list: Option<(u64, Vec<Value>)>,
+    /// The help window (`workspace.openHelp`'s answer), while it is open.
+    help: Option<Value>,
 }
 
 /// What the panes asked for while they were drawn.
@@ -251,6 +278,13 @@ impl App {
             fullscreen: false,
             focused: true,
             control: None,
+            frameless: false,
+            title_rect: None,
+            title_room: None,
+            top_strips: Vec::new(),
+            icon: None,
+            vault_list: None,
+            help: None,
         };
         // The caret of a reopened note is brought into view.
         app.editor.reveal = true;
@@ -311,6 +345,11 @@ impl App {
                 "recovery.list" => self.history = result.as_ref().ok().map(History::new),
                 "nav.quickSwitcher" => self.open_switcher(),
                 "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
+                "workspace.openHelp" => self.help = result.as_ref().ok().cloned(),
+                "canvas.addMedia" if params.get("file").is_none() => {
+                    let items = result.as_ref().ok().map(media_list).unwrap_or_default();
+                    self.choose_media(items, json!({}));
+                }
                 "vault.browse" | "vault.recent" => {
                     self.browse(params.get("path").and_then(Value::as_str).map(String::from))
                 }
@@ -916,11 +955,15 @@ impl App {
             && self.rename.is_none()
             && self.session.disk.conflict.is_none()
             && self.picker.is_none()
+            && self.help.is_none()
             && !field
         {
             self.keyboard(&ctx);
         }
+        self.window_request(&ctx);
+        self.resize_edges(&ctx);
 
+        let titlebar = self.look.style(&[titlebar::TITLEBAR]);
         let toolbar = self.look.style(&[Node::new("toolbar")]);
         let status = self.look.style(&[Node::new("statusbar")]);
         let formatbar = self.look.style(&[Node::new("formatbar")]);
@@ -930,12 +973,22 @@ impl App {
         let borders = |ctx: &egui::Context, r: &egui::Response, s: &pyrite_engine::style::ComputedStyle| {
             look::paint_borders(&ctx.layer_painter(r.layer_id), r.rect, s);
         };
-        if !toolbar.hidden && !focus {
-            let r = egui::Panel::top("toolbar")
+        // The title bar's place, across the window; it is drawn once the panes are, so that
+        // the tabs of those along the top go in it, over them.
+        self.top_strips.clear();
+        self.title_room = None;
+        self.title_rect = None;
+        if !titlebar.hidden && !focus {
+            let h = self.titlebar_height();
+            let r = egui::Panel::top("titlebar")
                 .show_separator_line(false)
-                .frame(look::frame(&toolbar))
-                .show(ui, |ui| self.toolbar(ui));
-            borders(&ctx, &r.response, &toolbar);
+                .resizable(false)
+                .exact_size(h)
+                .frame(egui::Frame::NONE.fill(color(titlebar.background)))
+                .show(ui, |ui| ui.max_rect());
+            borders(&ctx, &r.response, &titlebar);
+            self.title_room = Some(self.title_room(r.inner));
+            self.title_rect = Some(r.inner);
         }
         if !status.hidden && !focus {
             let r =
@@ -970,6 +1023,17 @@ impl App {
         let backlinks = self.look.style(&[shell::BACKLINKS]);
         let layout = self.session.workspace;
         let mut ask = None;
+        // The ribbon, under the left panel's toggle; it stays when the panel is collapsed.
+        if !toolbar.hidden && !focus {
+            let w = self.ribbon_width();
+            let r = egui::Panel::left("toolbar")
+                .show_separator_line(false)
+                .resizable(false)
+                .exact_size(w)
+                .frame(look::frame(&toolbar))
+                .show(ui, |ui| self.toolbar(ui));
+            borders(&ctx, &r.response, &toolbar);
+        }
         if layout.left_sidebar && !explorer.hidden && !focus {
             let r = egui::Panel::left("files")
                 .show_separator_line(false)
@@ -978,6 +1042,11 @@ impl App {
                 .min_size(140.0)
                 .frame(look::frame(&explorer))
                 .show(ui, |ui| {
+                    // At the bottom: the vault switcher, Help, Settings.
+                    egui::Panel::bottom("files-footer")
+                        .show_separator_line(false)
+                        .frame(egui::Frame::NONE.inner_margin(egui::Margin { top: 6, ..Default::default() }))
+                        .show(ui, |ui| self.left_footer(ui));
                     let switch = panels::left_switcher(ui, &mut self.look, &self.session);
                     let view = match self.session.workspace.left_view {
                         pyrite_engine::LeftView::Files => self.explorer.show(ui, &mut self.look, &mut self.session),
@@ -1028,7 +1097,7 @@ impl App {
             } else {
                 let layout = self.session.panes().clone();
                 let mut asks = PaneAsks::default();
-                self.pane_node(ui, &ctx, &layout, &layout.root, &[], &mut asks);
+                self.pane_node(ui, &ctx, &layout, &layout.root, &[], true, &mut asks);
                 self.pane_editors.retain(|id, _| layout.panes().iter().any(|p| p.id == *id && p.id != layout.focus));
                 (tab_ask, graph_ask, empty_ask) = (asks.tab, asks.graph, asks.empty);
                 if let Some((split, sizes)) = asks.resize {
@@ -1039,6 +1108,9 @@ impl App {
                 }
             }
         });
+        if let Some(rect) = self.title_rect {
+            ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt("titlebar"), |ui| self.titlebar(ui));
+        }
         self.refresh_suggestions();
         self.suggestions(&ctx);
         if let Some(ask) = tab_ask {
@@ -1052,6 +1124,7 @@ impl App {
         }
         self.palette(&ctx);
         self.settings_window(&ctx);
+        self.help_window(&ctx);
         self.confirm_delete(&ctx);
         self.rename_dialog(&ctx);
         self.conflict(&ctx);
@@ -1121,7 +1194,8 @@ impl App {
     }
 
     /// A part of the pane tree in `ui`'s room: a pane, or panes side by side (or one over the
-    /// other) with a line between them.
+    /// other) with a line between them. `top`: it touches the top of the panes' room.
+    #[allow(clippy::too_many_arguments)]
     fn pane_node(
         &mut self,
         ui: &mut egui::Ui,
@@ -1129,14 +1203,23 @@ impl App {
         layout: &pyrite_engine::panes::Layout,
         node: &pyrite_engine::panes::PaneNode,
         path: &[usize],
+        top: bool,
         asks: &mut PaneAsks,
     ) {
         use pyrite_engine::panes::PaneNode;
         match node {
             PaneNode::Pane(pane) => {
                 let rect = ui.available_rect_before_wrap();
+                // Along the top, with room enough in the title bar: its tabs go there.
+                let merged = top
+                    && self
+                        .title_room
+                        .is_some_and(|(lo, hi)| rect.right().min(hi) - rect.left().max(lo) >= titlebar::MIN_STRIP);
+                if merged {
+                    self.top_strips.push((pane.id, rect.left(), rect.right()));
+                }
                 ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt(("pane", pane.id)), |ui| {
-                    self.pane(ui, ctx, layout, pane, asks);
+                    self.pane(ui, ctx, layout, pane, merged, asks);
                 });
             }
             PaneNode::Split { vertical, children, .. } => {
@@ -1197,14 +1280,15 @@ impl App {
                     let mut inner = path.to_vec();
                     inner.push(i);
                     ui.scope_builder(egui::UiBuilder::new().max_rect(part).id_salt(("part", i)), |ui| {
-                        self.pane_node(ui, ctx, layout, child, &inner, asks);
+                        // Side by side, every part touches the top; one over the other, the first.
+                        self.pane_node(ui, ctx, layout, child, &inner, top && (*vertical || i == 0), asks);
                     });
                 }
             }
         }
     }
 
-    /// One pane: its tab bar, then the tab it shows (the focused pane's in the editor, the
+    /// One pane: its tab bar (unless the title bar has it: `merged`), then the tab it shows (the focused pane's in the editor, the
     /// others painted from their parked tab; a click there gives the pane the focus).
     fn pane(
         &mut self,
@@ -1212,9 +1296,10 @@ impl App {
         ctx: &egui::Context,
         layout: &pyrite_engine::panes::Layout,
         pane: &pyrite_engine::panes::Pane,
+        merged: bool,
         asks: &mut PaneAsks,
     ) {
-        if let Some(a) = tabs::bar(ui, &mut self.look, &self.session, pane) {
+        if !merged && let Some(a) = tabs::bar(ui, &mut self.look, &self.session, pane) {
             asks.tab = Some(a);
         }
         if pane.id == layout.focus {
@@ -1264,6 +1349,10 @@ impl App {
                 let url = if url.contains("://") { url } else { format!("https://{url}") };
                 ctx.open_url(egui::OpenUrl::new_tab(url));
             }
+            canvas::CanvasAsk::PickMedia(x, y) => {
+                let items = self.session.run("canvas.addMedia", &json!({})).ok().as_ref().map(media_list);
+                self.choose_media(items.unwrap_or_default(), json!({"x": x, "y": y}));
+            }
             canvas::CanvasAsk::PickNote(x, y) => {
                 let items = self
                     .session
@@ -1285,6 +1374,19 @@ impl App {
                 self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
             }
         }
+    }
+
+    /// Choose a medium of the vault to put on the canvas (`canvas.addMedia`), at `base`'s place.
+    fn choose_media(&mut self, items: Vec<String>, base: Value) {
+        let choices = Choices {
+            command: "canvas.addMedia",
+            param: "file",
+            hint: "Choose a picture, PDF, sound or video of the vault…",
+            items,
+            base,
+            folders: false,
+        };
+        self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
     }
 
     /// Run what the graph view asked for.
@@ -2839,7 +2941,8 @@ mod tests {
         assert!(h.state().board.is_editing());
         h.event(egui::Event::Text("Hello".into()));
         h.run();
-        click(&mut h, egui::pos2(260.0, 120.0));
+        // The board's empty top left (right of the ribbon and the file explorer).
+        click(&mut h, egui::pos2(300.0, 120.0));
         h.run();
         let texts: Vec<String> =
             h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.iter().filter_map(|n| n.text.clone()).collect();
@@ -3190,7 +3293,10 @@ mod tests {
         h.run();
         assert!(h.state().picker.is_none());
         assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.canonicalize().unwrap().as_path()));
+        // The left panel's vault switcher: Manage vaults… is the picker.
         h.get_by_label("Switch vault").click();
+        h.run();
+        h.get_by_label("Manage vaults…").click();
         h.run();
         assert!(h.query_by_label(&format!("{name}   (open)")).is_some());
         h.get_by_label("Remove from list").click();
@@ -3289,5 +3395,200 @@ mod tests {
         assert!(h.state().palette.as_ref().is_some_and(|p| p.params.is_some()));
         let before = h.state().session.tab.doc.plain_text();
         assert!(before.contains("command"));
+    }
+
+    /// Bug "Barre supérieure fusionnée": one bar at the top holds the left panel's toggle, the
+    /// tabs and the right panel's toggle; the toggles collapse the panels (commands) and the
+    /// ribbon stays, down the left side under the left toggle, with Settings and Help at its
+    /// foot while the panel is collapsed.
+    #[test]
+    fn the_title_bar_holds_the_tabs_and_the_panel_toggles() {
+        let (dir, mut s) = vault("titlebar");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let bar = h.state().title_rect.unwrap().bottom();
+        // The tab is in the title bar, right of the explorer (the explorer has an "A" too).
+        let tab_of = |h: &Harness<'static, App>| {
+            let top: Vec<egui::Rect> =
+                h.get_all_by_label("A").map(|n| n.rect()).filter(|r| r.bottom() <= bar + 0.5).collect();
+            assert_eq!(top.len(), 1, "{top:?}");
+            top[0]
+        };
+        let tab = tab_of(&h);
+        assert!(tab.bottom() <= bar + 0.5, "the tab {tab:?} is in the title bar ({bar})");
+        assert!(tab.left() > 200.0, "{tab:?}");
+        let new_tab = h.get_by_label("New tab").rect();
+        assert!(new_tab.bottom() <= bar + 0.5);
+        // The left toggle is above the ribbon, whose buttons run down.
+        let toggle = h.get_by_label("Toggle Left Sidebar").rect();
+        let ribbon: Vec<egui::Rect> = ["New Note", "Undo", "Redo", "Open Quick Switcher", "Open Today's Daily Note"]
+            .iter()
+            .map(|l| h.get_by_label(l).rect())
+            .collect();
+        assert!(toggle.bottom() <= bar + 0.5);
+        for (above, below) in std::iter::once(&toggle).chain(&ribbon).zip(&ribbon) {
+            assert!((above.center().x - below.center().x).abs() < 1.0, "{above:?} over {below:?}");
+            assert!(above.bottom() <= below.top(), "{above:?} over {below:?}");
+        }
+        for label in ["New Canvas", "Open Command Palette", "Open Graph", "Toggle Right Sidebar", "Toggle Reading View"]
+        {
+            h.get_by_label(label);
+        }
+        // Settings and Help: once each, at the left panel's foot.
+        assert_eq!(h.get_all_by_label("Open Settings").count(), 1);
+        assert!(h.get_by_label("Open Help").rect().top() > 400.0);
+        // Collapse the left panel: the ribbon stays, Settings and Help go to its foot.
+        h.get_by_label("Toggle Left Sidebar").click();
+        h.run();
+        assert!(!h.state().session.workspace.left_sidebar);
+        assert!(h.query_by_label("Manage vaults…").is_none());
+        let foot = h.get_by_label("Open Settings").rect();
+        assert!((foot.center().x - toggle.center().x).abs() < 1.0 && foot.top() > 400.0, "{foot:?}");
+        assert!((h.get_by_label("New Note").rect().center().x - toggle.center().x).abs() < 1.0);
+        // The tab follows its pane, now along the ribbon.
+        assert!(tab_of(&h).left() < 100.0);
+        h.get_by_label("Toggle Left Sidebar").click();
+        h.run();
+        assert!(h.state().session.workspace.left_sidebar);
+        h.get_by_label("Toggle Right Sidebar").click();
+        h.run();
+        assert!(!h.state().session.workspace.right_sidebar);
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Panes side by side both have their tabs in the title bar; a pane under another keeps
+    /// its own tab bar.
+    #[test]
+    fn panes_along_the_top_have_their_tabs_in_the_title_bar() {
+        let (dir, mut s) = vault("titlebar-panes");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        s.run("workspace.splitVertical", &json!({})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let bar = h.state().title_rect.unwrap().bottom();
+        // The New Tab buttons (square; the split's empty tab is called "New tab" too).
+        let buttons = |h: &Harness<'static, App>| -> Vec<egui::Rect> {
+            h.get_all_by_label("New tab").map(|n| n.rect()).filter(|r| r.width() < 40.0).collect()
+        };
+        let tops = buttons(&h);
+        assert_eq!(tops.len(), 2);
+        assert!(tops.iter().all(|r| r.bottom() <= bar + 0.5), "{tops:?}");
+        h.state_mut().session.run("workspace.splitHorizontal", &json!({})).unwrap();
+        h.run();
+        let mut all = buttons(&h);
+        all.sort_by(|a, b| a.top().total_cmp(&b.top()));
+        assert_eq!(all.len(), 3);
+        assert!(all[1].bottom() <= bar + 0.5 && all[2].top() > bar + 50.0, "{all:?}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The ribbon's daily note and canvas buttons: today's note (YYYY-MM-DD), a new board.
+    #[test]
+    fn the_ribbon_opens_the_daily_note_and_a_new_canvas() {
+        let (dir, s) = vault("ribbon");
+        let mut h = harness(s);
+        h.run();
+        h.get_by_label("Open Today's Daily Note").click();
+        h.run();
+        let name =
+            h.state().session.tab.path.as_ref().and_then(|p| p.file_name()).unwrap().to_string_lossy().into_owned();
+        let date = name.strip_suffix(".md").unwrap();
+        assert!(date.len() == 10 && date.chars().nth(4) == Some('-') && date.chars().nth(7) == Some('-'), "{name}");
+        assert!(dir.join(&name).exists());
+        h.get_by_label("New Canvas").click();
+        h.run();
+        assert!(h.state().session.tab.canvas.is_some());
+        assert!(dir.join("Untitled.canvas").exists());
+        h.get_by_label("Open Quick Switcher").click();
+        h.run();
+        assert!(h.state().palette.as_ref().is_some_and(|p| p.notes));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The left panel's foot: the vault switcher lists the vaults opened, then Manage vaults…
+    /// (the vault picker); Help opens its window, which runs a command it names.
+    #[test]
+    fn the_left_panel_ends_with_the_vault_switcher_help_and_settings() {
+        let (dir, mut s) = vault("footer");
+        let other = std::env::temp_dir().join(format!("pyrite-ui-footer-other-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&other);
+        std::fs::create_dir_all(&other).unwrap();
+        s.recent_vaults = Some(other.join("vaults.json"));
+        s.run("vault.open", &json!({"path": other.to_str().unwrap()})).unwrap();
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        h.get_by_label("Switch vault").click();
+        h.run();
+        let other_name = other.file_name().unwrap().to_string_lossy().into_owned();
+        h.get_by_label(&other_name).click();
+        h.run();
+        assert_eq!(h.state().session.vault_root.as_deref(), Some(other.canonicalize().unwrap().as_path()));
+        h.get_by_label("Switch vault").click();
+        h.run();
+        h.get_by_label("Manage vaults…").click();
+        h.run();
+        assert!(h.state().picker.is_some());
+        h.key_press(Key::Escape);
+        h.run();
+        assert!(h.state().picker.is_none());
+        h.get_by_label("Open Help").click();
+        h.run();
+        assert!(h.state().help.is_some());
+        h.get_by_label("Mod+Shift+P");
+        h.get_all_by_label("Open Command Palette").last().unwrap().click();
+        h.run();
+        assert!(h.state().help.is_none());
+        assert!(h.state().palette.is_some());
+        let _ = std::fs::remove_dir_all(&dir);
+        let _ = std::fs::remove_dir_all(&other);
+    }
+
+    /// Without the system's frame, the title bar has the window's buttons; each is a command
+    /// the window carries out.
+    #[test]
+    fn the_window_buttons_minimize_maximize_and_close() {
+        let mut h = harness(Session::new(sample_document()));
+        h.run();
+        assert!(h.query_by_label("Minimize Window").is_none(), "only without the system's frame");
+        h.state_mut().frameless = true;
+        h.run();
+        for (label, want) in [
+            ("Minimize Window", egui::ViewportCommand::Minimized(true)),
+            ("Maximize or Restore Window", egui::ViewportCommand::Maximized(true)),
+            ("Close Window", egui::ViewportCommand::Close),
+        ] {
+            h.get_by_label(label).click();
+            h.step();
+            h.step();
+            let sent = &h.output().viewport_output.get(&egui::ViewportId::ROOT).unwrap().commands;
+            assert!(sent.contains(&want), "{label}: {sent:?}");
+            h.run();
+        }
+    }
+
+    /// The canvas board's buttons are big; Add media from vault offers the vault's pictures,
+    /// PDFs, sounds and videos, and puts the one chosen on the board.
+    #[test]
+    fn the_canvas_adds_a_medium_of_the_vault() {
+        let (dir, mut s) = vault("board-media");
+        std::fs::write(dir.join("photo.png"), b"not really a png").unwrap();
+        s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let button = h.get_by_label("Add media from vault").rect();
+        assert!(button.width() >= 60.0, "{button:?}");
+        h.get_by_label("Add media from vault").click();
+        h.run();
+        let items = h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| c.items.clone());
+        assert_eq!(items, Some(vec!["photo.png".to_string()]));
+        h.key_press(Key::Enter);
+        h.run();
+        let nodes = h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.clone();
+        assert_eq!(nodes.len(), 1);
+        assert_eq!(nodes[0].file.as_deref(), Some("photo.png"));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

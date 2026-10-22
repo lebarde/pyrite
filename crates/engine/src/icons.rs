@@ -113,6 +113,16 @@ pub const ICONS: &[(&str, &str)] = &[
     ("history", "M4 12a8 8 0 1 0 2.3 -5.7 M6.3 6.3V2.5 M6.3 6.3h3.8 M12 8v4l3 2"),
     ("file-text", "M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 15h6 M9 18h4"),
     ("info", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M12 11v6 M12 7.5v1"),
+    // A question mark in a circle.
+    (
+        "help",
+        "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 \
+         M9.5 9.5C9.5 8 10.6 7 12 7C13.4 7 14.5 8 14.5 9.3C14.5 11.5 12 11.5 12 13.5 M12 16.5v1",
+    ),
+    // The window's buttons: a bar, a square, two squares.
+    ("window-minimize", "M6 12h12"),
+    ("window-maximize", "M6 6h12v12H6z"),
+    ("window-restore", "M6 9h9v9H6z M9 9V6h9v9h-3"),
     ("type", "M5 7V4h14v3 M12 4v16 M9 20h6"),
     // A disc, half hatched.
     ("contrast", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M12 3v18 M12 7h4.5 M12 11h6 M12 15h5.5"),
@@ -296,6 +306,10 @@ pub fn for_command(id: &str) -> &'static str {
         "workspace.goToTab" | "workspace.tabs" => "tabs",
         "workspace.reopenClosedTab" | "workspace.restoreTabs" | "workspace.setRestoreTabs" => "history",
         "workspace.openSettings" => "settings",
+        "workspace.openHelp" => "help",
+        "window.minimize" => "window-minimize",
+        "window.toggleMaximize" => "window-maximize",
+        "window.close" => "x",
         "workspace.toggleFullscreen" | "workspace.setFullscreenMode" => "fullscreen",
         "focus.setDimParagraphs" | "focus.setAllowDelete" | "focus.setTypewriter" => "focus",
         "workspace.togglePreviewMode" => "read",
@@ -308,6 +322,7 @@ pub fn for_command(id: &str) -> &'static str {
         "canvas.new" | "canvas.open" | "canvas.data" => "canvas",
         "canvas.addCard" | "canvas.addGroup" => "card-plus",
         "canvas.addNote" => "file-text",
+        "canvas.addMedia" => "image",
         "canvas.addLink" => "globe",
         "canvas.editCard" => "edit",
         "canvas.moveCard" => "arrow-right",

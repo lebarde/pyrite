@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callout folding, footnotes in Reading view, PDF colours, Mermaid diagrams, math) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-23 · **Change:** minor (the title bar, the ribbon, the left panel's foot, canvas media) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -56,7 +56,9 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Add, edit and remove frontmatter properties and tags | updates note metadata and YAML frontmatter properties | `frontmatter_property_and_tag_manipulation` |
 | Search & replace in file, tag search, and quick switcher | finds/replaces occurrences in document, queries vault notes and tags | `search_and_replace_in_file_and_quick_switcher` |
 | Link extract & split, global search, file reveal & palette | refactors notes to link, performs vault-wide search, exposes palette | `link_refactor_and_split_and_global_search_and_workspace_commands` |
-| Graph button in the toolbar | the open note's local graph (depth: Settings › Graph, 2 by default), else the whole vault's; Mod+click opens the whole vault's in a new tab; over a graph it closes it; without a vault the view explains what it will show and offers to open one | `the_graph_button_opens_the_local_graph_of_the_open_note`, `the_graph_button_menu_and_zoom`, `the_graph_view_without_a_vault_explains_itself` |
+| The window's title bar and the ribbon | one bar at the top: the left panel's toggle above the ribbon, Pyrite's icon (no ground of its own), the tabs of each pane along the top over that pane (a pane under another keeps its own tab bar), the view's button, the right panel's toggle, minimize / maximize or restore / close; the toggles collapse the panels (`workspace.toggleLeftSidebar`, `workspace.toggleRightSidebar`), the ribbon stays (Settings and Help at its foot while the left panel is collapsed); the left panel ends with the vault switcher (the vaults opened so far, the open one first, then Manage vaults…), Help (`workspace.openHelp`: the main commands and their shortcuts) and Settings | `the_title_bar_holds_the_tabs_and_the_panel_toggles`, `panes_along_the_top_have_their_tabs_in_the_title_bar`, `the_ribbon_opens_the_daily_note_and_a_new_canvas`, `the_left_panel_ends_with_the_vault_switcher_help_and_settings`, `the_window_buttons_minimize_maximize_and_close`, `window_buttons_and_help_are_commands` |
+| Canvas: Add media from vault | the vault's pictures, PDFs, sounds and videos to choose from; the one chosen is a file card at the view's centre (`canvas.addMedia`); the board's buttons are large | `a_canvas_adds_a_medium_of_the_vault`, `the_canvas_adds_a_medium_of_the_vault` |
+| Graph button in the ribbon | the open note's local graph (depth: Settings › Graph, 2 by default), else the whole vault's; Mod+click opens the whole vault's in a new tab; over a graph it closes it; without a vault the view explains what it will show and offers to open one | `the_graph_button_opens_the_local_graph_of_the_open_note`, `the_graph_button_menu_and_zoom`, `the_graph_view_without_a_vault_explains_itself` |
 | Zoom the graph | scroll or pinch around the pointer; `graph.zoomIn` / `graph.zoomOut` / `graph.zoomToFit` (Mod+= / Mod+- / Mod+0, or + - 0 over the graph, the background's menu, the buttons) ease the view | `zoom_commands_ask_the_graph_view_to_zoom`, `the_graph_button_menu_and_zoom` |
 | Right-click a note (graph dot or explorer) | a menu headed by its name: Open in new tab, Rename…, Move file to… (a folder from the palette), Copy path › As Pyrite URL (`pyrite://open?vault=…&file=…`) / From vault folder / From system root, then Delete file (danger colour, confirmed, to `.trash`); every row shows its command's icon | `notes_paths_are_copied_and_notes_moved_into_folders`, `the_graph_button_menu_and_zoom` |
 | Reopen the vault | the tabs left open (notes, graphs) come back, the active one active, notes that are gone skipped (Settings › General › Reopen tabs at startup; the desktop app only: scripts and agents start empty, or run `workspace.restoreTabs`) | `the_tabs_come_back_when_the_vault_opens_again` |
@@ -102,6 +104,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-23 | minor | The title bar, the ribbon, the left panel's foot; canvas media |
 | 2026-10-22 | minor | Math: a known difference |
 | 2026-10-22 | minor | Mermaid diagrams (flowchart, sequence, pie) in Live Preview, Reading and PDF |
 | 2026-10-22 | minor | The PDF prints code, callouts and footnotes in colour |

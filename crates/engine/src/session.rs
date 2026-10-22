@@ -147,6 +147,8 @@ pub struct Session {
     /// What Pyrite last saw of the files it read and wrote: changes made by other programs are
     /// noticed, never overwritten ([`crate::disk`]).
     pub disk: crate::disk::Disk,
+    /// What a `window.*` command asked of the desktop window, until it does it.
+    pub window_request: Option<crate::window::Request>,
     /// The other open notes (`workspace.*Tab` commands); the active one is this session's.
     pub(crate) tabs: crate::tabs::Tabs,
     /// Whether this session saves the vault's open tabs and reopens them with the vault
@@ -194,6 +196,7 @@ impl Session {
             graph_filters: crate::graph_view::GraphQuery::default(),
             search_query: String::new(),
             agents: crate::agents::AgentLog::default(),
+            window_request: None,
             tabs: crate::tabs::Tabs::default(),
             keep_tabs: false,
             saved_tabs: None,

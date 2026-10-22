@@ -1,15 +1,15 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (backlinks: mentions; bookmarks; random note) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-23 · **Change:** minor (one title bar with the tabs; the ribbon; vault switcher, Help, Settings at the left panel's foot) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
 
 | Element | Obsidian 1.8.10 | Pyrite | State |
 |---|---|---|---|
-| Main window layout | ribbon, sidebars, tabs, editor, status bar | toolbar (icons: new note, undo, redo, command palette, settings, reading view), file explorer (left), tab bar and editor, backlinks (right), formatting bar (Markdown buttons, can be hidden), status bar; no ribbon | 🟡 |
+| Main window layout | ribbon, sidebars, tabs, editor, status bar | Pyrite's own title bar (no system frame on the desktop): the left panel's toggle, the icon, the tabs of the panes along the top, the view's button, the right panel's toggle, minimize / maximize / close (`window.*`); its empty part moves the window, a double click maximizes it, the edges resize it. The ribbon down the left side under the left toggle (new note, undo, redo, graph, Quick Switcher, daily note, new canvas, command palette), kept when the left panel collapses (then with Settings and Help at its foot); file explorer (left) ending with the vault switcher, Help and Settings; editor; backlinks (right); formatting bar (can be hidden); status bar | 🟡 |
 | File explorer | folders, notes, context menus | folders (collapsible, chevrons drawn in code) and notes, the open note highlighted, click opens; New note / New folder buttons; context menu (new note, new folder, rename, delete with confirmation); no drag and drop yet | 🟡 |
-| Open vault | vault switcher | in-app folder picker (vaults marked) with the recent vaults first (reopen, remove from list), "Switch vault" in the explorer; the app starts in the last vault opened; `--vault DIR`, `--vault-here`, `--no-vault` | 🟡 |
+| Open vault | vault switcher | in-app folder picker (vaults marked) with the recent vaults first (reopen, remove from list), the vault switcher at the foot of the left panel (the vaults opened so far, then Manage vaults…, the picker); the app starts in the last vault opened; `--vault DIR`, `--vault-here`, `--no-vault` | 🟡 |
 | Quick Switcher (`Mod+O`) | fuzzy note search | fuzzy search over names and paths (the name counts more), arrows, Enter opens | 🟡 |
 | Backlinks | linked and unlinked mentions | linked mentions with their lines (a click goes to the line), unlinked mentions (the name or an alias as a word, outside links and code; looked for when the section opens) with a Link action (`link.mentions`, `link.linkMention`); an Outgoing links pane (`workspace.showOutgoing`, `link.outgoing`): links (a click opens, or creates a note not there yet) and the notes named without a link, with Link | 🟡 |
 | Bookmarks | notes, headings, folders, searches, groups; drag to reorder | a left pane (`workspace.showBookmarks`): notes, headings, folders, searches in order; a click opens, Mod+click in a new tab; the menu moves up/down or removes; Bookmark in a note's menu; saved in `.pyrite/bookmarks.json`, a vault's Obsidian list read (never written), its groups flattened; follow moves; no groups, no dragging | 🟡 |
@@ -47,6 +47,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-23 | minor | One title bar (tabs, panel toggles, window buttons); the ribbon; the left panel's foot |
 | 2026-10-22 | minor | Code highlighting, footnotes |
 | 2026-10-22 | minor | Callouts rendered |
 | 2026-10-21 | minor | Panes: any number, a tab bar each |

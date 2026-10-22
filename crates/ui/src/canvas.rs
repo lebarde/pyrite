@@ -40,6 +40,8 @@ pub enum CanvasAsk {
     Url(String),
     /// Choose a note to put on the board at this point.
     PickNote(i64, i64),
+    /// Choose a medium of the vault (picture, PDF, sound, video) to put there.
+    PickMedia(i64, i64),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -654,11 +656,16 @@ impl CanvasPane {
         }
     }
 
-    /// The buttons under the board: a card, a note, fit, undo, redo.
+    /// The buttons under the board: a card, a note, a medium of the vault, fit, undo, redo.
     fn buttons(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, r: Rect) -> Option<CanvasAsk> {
         let frame_style = look.style(&[Node::new("palette")]);
-        let w = 230.0f32.min(r.width() - 20.0).max(60.0);
-        let area = Rect::from_min_size(pos2(r.center().x - w / 2.0, r.bottom() - 54.0), vec2(w, 44.0));
+        let pad = frame_style.padding.left + frame_style.padding.right + frame_style.border_width.left * 2.0;
+        let gap = ui.spacing().item_spacing.x;
+        // Big buttons, smaller on a narrow board so that the six fit.
+        let side = ((r.width() - 20.0 - pad) / 6.0 - gap).clamp(20.0, BOARD_BUTTON);
+        let w = 6.0 * (side + gap) + pad;
+        let h = side + frame_style.padding.top + frame_style.padding.bottom + 4.0;
+        let area = Rect::from_min_size(pos2(r.center().x - w / 2.0, r.bottom() - h - 12.0), vec2(w, h));
         let mut ask = None;
         ui.scope_builder(egui::UiBuilder::new().max_rect(area), |ui| {
             let shown = crate::look::frame(&frame_style).show(ui, |ui| {
@@ -667,6 +674,7 @@ impl CanvasPane {
                     for (icon, tip, what) in [
                         ("card-plus", "Add card (double-click the board)", 0),
                         ("file-text", "Add note", 1),
+                        ("image", "Add media from vault", 5),
                         ("fit", "Zoom to fit", 2),
                         ("undo", "Undo (Mod+Z)", 3),
                         ("redo", "Redo (Mod+Y)", 4),
@@ -676,7 +684,7 @@ impl CanvasPane {
                             4 => s.tab.canvas.as_ref().is_some_and(|c| !c.redo.is_empty()),
                             _ => true,
                         };
-                        if icon_button(ui, look, icon, tip, enabled).clicked() && enabled {
+                        if icon_button(ui, look, icon, tip, enabled, side).clicked() && enabled {
                             ask = match what {
                                 0 => Some(CanvasAsk::AddAndEdit(cx - 125, cy - 30)),
                                 1 => Some(CanvasAsk::PickNote(cx - 200, cy - 200)),
@@ -685,6 +693,7 @@ impl CanvasPane {
                                     None
                                 }
                                 3 => Some(CanvasAsk::Run("canvas.undo", json!({}))),
+                                5 => Some(CanvasAsk::PickMedia(cx - 200, cy - 150)),
                                 _ => Some(CanvasAsk::Run("canvas.redo", json!({}))),
                             };
                         }
@@ -703,8 +712,10 @@ fn dist_to_segment(p: Pos2, a: Pos2, b: Pos2) -> f32 {
     p.distance(a + ab * t)
 }
 
-fn icon_button(ui: &mut egui::Ui, look: &mut Look, icon: &str, tip: &str, enabled: bool) -> egui::Response {
-    let side = ui.spacing().interact_size.y + 4.0;
+/// Side of the board's buttons: big, easy to hit on a board one zooms and pans with the mouse.
+const BOARD_BUTTON: f32 = 64.0;
+
+fn icon_button(ui: &mut egui::Ui, look: &mut Look, icon: &str, tip: &str, enabled: bool, side: f32) -> egui::Response {
     let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
     let state = if !enabled {
         State::DISABLED
@@ -715,7 +726,7 @@ fn icon_button(ui: &mut egui::Ui, look: &mut Look, icon: &str, tip: &str, enable
     };
     let style: std::sync::Arc<ComputedStyle> = look.style(&[Node::new("toolbar"), Node::new("button").state(state)]);
     paint_box(ui.painter(), rect, &style);
-    crate::icons::paint(icon, ui.painter(), rect.shrink(5.0), tint(style.color, &style));
+    crate::icons::paint(icon, ui.painter(), rect.shrink(side / 8.0), tint(style.color, &style));
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, tip));
     resp.on_hover_text(tip)
 }

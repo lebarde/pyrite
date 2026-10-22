@@ -159,8 +159,14 @@ fn main() -> ExitCode {
     // class for the window manager.
     let (rgba, size) = pyrite_ui::app_icon::rgba(256);
     let icon = egui::IconData { rgba, width: size, height: size };
-    let mut viewport =
-        egui::ViewportBuilder::default().with_title("Pyrite").with_app_id("pyrite").with_icon(Arc::new(icon));
+    // No system title bar: Pyrite's own holds the tabs, the side panels' toggles and the
+    // window's buttons (`pyrite_ui::titlebar`).
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_title("Pyrite")
+        .with_app_id("pyrite")
+        .with_icon(Arc::new(icon))
+        .with_decorations(false)
+        .with_min_inner_size([window::MIN_SIZE, window::MIN_SIZE]);
     if let Some(port) = control {
         session.agents.channel = Some(pyrite_engine::agents::Channel {
             kind: "control".into(),
@@ -189,6 +195,7 @@ fn main() -> ExitCode {
             pyrite_ui::look::install_fonts(&cc.egui_ctx);
             let mut app = App::new(session).fonts_installed();
             app.pick_folder = Some(pick_folder);
+            app.frameless = true;
             if let Some(port) = control {
                 let (tx, rx) = mpsc::channel::<ControlRequest>();
                 app = app.with_control(rx, pyrite_agent::protocol::handle);

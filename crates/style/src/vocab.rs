@@ -67,13 +67,26 @@ const QUOTE: &[&str] = &[
 /// Every node of the style tree.
 pub const NODES: &[NodeDef] = &[
     node("app", &["theme-light", "theme-dark"], &[], &[], "the root (`:root`); its class is the colour scheme"),
-    node("toolbar", &[], &[], &["app"], "the bar of buttons at the top"),
+    node(
+        "titlebar",
+        &[],
+        &[],
+        &["app"],
+        "the window's top bar: the side panels' toggles, the icon, the tabs, the window's buttons",
+    ),
+    node(
+        "toolbar",
+        &[],
+        &[],
+        &["app"],
+        "the column of buttons at the left (the ribbon), under the left panel's toggle",
+    ),
     node(
         "button",
-        &["is-active"],
+        &["is-active", "close"],
         &["hover", "active", "disabled"],
-        &["toolbar", "formatbar", "tabbar", "tab", "sidebar"],
-        "a button: in the toolbar or the formatting bar, New Tab in the tab bar, a tab's close button, a side panel's view (`.is-active`: the view shown)",
+        &["titlebar", "toolbar", "formatbar", "tabbar", "tab", "sidebar"],
+        "a button: in the title bar (`.close`: the window's close button), the toolbar or the formatting bar, New Tab in the tab bar, a tab's close button, a side panel's view or footer (`.is-active`: the view shown, a side panel shown)",
     ),
     node("formatbar", &[], &[], &["app"], "the bar of Markdown formatting buttons under the note"),
     node("tabbar", &[], &[], &["app"], "the tabs above the note"),

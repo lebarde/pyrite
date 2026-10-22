@@ -1,7 +1,8 @@
-//! The two bars of buttons: the toolbar at the top (notes, history, the palette, the
-//! settings, the view) and the formatting bar under the note (Markdown structure, hidden from
-//! Settings › Editor). Buttons are command ids, never closures: everything they do, an agent
-//! can do. Their boxes are styled by `toolbar > button` and `formatbar > button`.
+//! The two bars of buttons: the toolbar down the left side, the ribbon (notes, history, the
+//! graph, the Quick Switcher, the daily note, a canvas, the palette), and the formatting bar
+//! under the note (Markdown structure, hidden from Settings › Editor). Buttons are command ids,
+//! never closures: everything they do, an agent can do. Their boxes are styled by
+//! `toolbar > button` and `formatbar > button`.
 
 use egui::{Sense, Vec2};
 use pyrite_engine::render::Mode;
@@ -12,10 +13,21 @@ use crate::App;
 use crate::icons;
 use crate::look;
 
-/// The toolbar's buttons, left to right (each shows its command's icon); the view toggle sits
-/// at its right end.
-pub const TOOLBAR: &[&str] =
-    &["file.new", "edit.undo", "edit.redo", "graph.open", "workspace.commandPalette", "workspace.openSettings"];
+/// The ribbon's buttons, top to bottom (each shows its command's icon), under the left panel's
+/// toggle in the title bar.
+pub const TOOLBAR: &[&str] = &[
+    "file.new",
+    "edit.undo",
+    "edit.redo",
+    "graph.open",
+    "nav.quickSwitcher",
+    "tools.openDailyNote",
+    "canvas.new",
+    "workspace.commandPalette",
+];
+
+/// At the ribbon's foot while the left panel is collapsed (its footer has them otherwise).
+pub const TOOLBAR_FOOT: &[&str] = &["workspace.openSettings", "workspace.openHelp"];
 
 /// The formatting bar's buttons, in groups: inline, lines, links.
 pub const FORMATBAR: &[&[&str]] = &[
@@ -43,13 +55,13 @@ const HEADINGS: &[(&str, u64)] = &[
 ];
 
 /// Side of a button.
-const BUTTON: f32 = 28.0;
+pub(crate) const BUTTON: f32 = 28.0;
 
 impl App {
     /// One command's button in `bar`: its icon (or `icon`) in a box styled by `bar > button`.
     /// `off` is a reason it can't run now besides the command's own. The response, and whether
     /// it runs.
-    fn button(
+    pub(crate) fn button(
         &mut self,
         ui: &mut egui::Ui,
         bar: &'static str,
@@ -83,11 +95,12 @@ impl App {
         Some((resp.on_hover_text(tip), why.is_none()))
     }
 
+    /// The ribbon: a column of buttons; at its foot, while the left panel is collapsed,
+    /// Settings and Help.
     pub(crate) fn toolbar(&mut self, ui: &mut egui::Ui) {
-        ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::top_down(egui::Align::Center), |ui| {
             for id in TOOLBAR {
                 if *id == "graph.open" {
-                    ui.separator();
                     self.graph_button(ui);
                     continue;
                 }
@@ -98,18 +111,19 @@ impl App {
                     self.run(id, json!({}));
                 }
             }
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                // The note's view: the book reads it, the pencil edits it again.
-                let reading = self.session.appearance.mode == Mode::Reading;
-                let icon = if reading { "edit" } else { "read" };
-                let id = "workspace.togglePreviewMode";
-                if let Some((resp, on)) = self.button(ui, "toolbar", id, Some(icon), None)
+        });
+        if self.session.workspace.left_sidebar {
+            return;
+        }
+        ui.with_layout(egui::Layout::bottom_up(egui::Align::Center), |ui| {
+            for id in TOOLBAR_FOOT {
+                if let Some((resp, on)) = self.button(ui, "toolbar", id, None, None)
                     && resp.clicked()
                     && on
                 {
                     self.run(id, json!({}));
                 }
-            });
+            }
         });
     }
 

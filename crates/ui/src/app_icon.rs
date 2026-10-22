@@ -207,8 +207,19 @@ fn sample(shapes: &[Shape], p: Pt) -> [f32; 4] {
 
 /// The icon as RGBA pixels, `size` × `size` (clamped to 16..=[`MAX_SIZE`]).
 pub fn rgba(size: u32) -> (Vec<u8>, u32) {
+    raster(&shapes(SVG), size)
+}
+
+/// The crystal alone, on a transparent ground (no rounded square): the window's title bar
+/// shows it on the theme's colour.
+pub fn glyph(size: u32) -> (Vec<u8>, u32) {
+    let crystal: Vec<Shape> =
+        shapes(SVG).into_iter().filter(|s| !matches!(s.geometry, Geometry::Rect { .. })).collect();
+    raster(&crystal, size)
+}
+
+fn raster(shapes: &[Shape], size: u32) -> (Vec<u8>, u32) {
     const N: u32 = 4;
-    let shapes = shapes(SVG);
     let size = size.clamp(16, MAX_SIZE);
     let scale = GRID / size as f32;
     let mut out = Vec::with_capacity((size * size * 4) as usize);
@@ -221,7 +232,7 @@ pub fn rgba(size: u32) -> (Vec<u8>, u32) {
                         (x as f32 + (sx as f32 + 0.5) / N as f32) * scale,
                         (y as f32 + (sy as f32 + 0.5) / N as f32) * scale,
                     );
-                    let [r, g, b, a] = sample(&shapes, p);
+                    let [r, g, b, a] = sample(shapes, p);
                     acc = [acc[0] + r, acc[1] + g, acc[2] + b, acc[3] + a];
                 }
             }
@@ -273,6 +284,21 @@ mod tests {
         // Out-of-range sizes are clamped.
         assert_eq!(rgba(0).1, 16);
         assert_eq!(rgba(100_000).1, MAX_SIZE);
+    }
+
+    /// Bug "Barre supérieure fusionnée": in the title bar the icon has no ground of its own.
+    #[test]
+    fn the_glyph_has_a_transparent_ground() {
+        let (px, size) = glyph(64);
+        assert_eq!(size, 64);
+        let at = |x: usize, y: usize| {
+            let i = (y * 64 + x) * 4;
+            [px[i], px[i + 1], px[i + 2], px[i + 3]]
+        };
+        // Where the square was dark, nothing; the crystal's middle dot stays white.
+        assert_eq!(at(3, 32)[3], 0);
+        assert_eq!(at(0, 0)[3], 0);
+        assert_eq!(at(32, 32), [0xFF, 0xFF, 0xFF, 255]);
     }
 
     #[test]

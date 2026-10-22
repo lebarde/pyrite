@@ -4,6 +4,7 @@
  * docs/theming.md):
  *
  *   app (:root, .theme-light | .theme-dark)
+ *     titlebar > button (.is-active .close :hover :active :disabled)
  *     toolbar > button (:hover :active :disabled)
  *     formatbar > button (:hover :active :disabled)
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
@@ -144,8 +145,12 @@
 }
 
 /* Chrome */
-toolbar, formatbar, statusbar, sidebar { background: var(--background-secondary); }
-toolbar { padding: 4px 8px; border-bottom: 1px solid var(--border); }
+titlebar, toolbar, formatbar, statusbar, sidebar { background: var(--background-secondary); }
+titlebar { border-bottom: 1px solid var(--border); }
+titlebar button { color: var(--text-muted); }
+titlebar button.is-active { color: var(--text); }
+titlebar button.close:hover { background: #c42b1c; color: #ffffff; }
+toolbar { padding: 6px 4px; border-right: 1px solid var(--border); }
 formatbar { padding: 2px 8px; border-top: 1px solid var(--border); }
 statusbar { color: var(--text-muted); padding: 3px 8px; border-top: 1px solid var(--border); }
 button { border-radius: var(--radius); padding: 4px; }

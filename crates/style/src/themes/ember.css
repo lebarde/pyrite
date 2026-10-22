@@ -47,6 +47,6 @@
 .theme-dark li.done { opacity: 0.75; }
 .theme-dark a.wikilink { color: var(--link); }
 
-.theme-dark toolbar, .theme-dark statusbar { background: #19140f; }
+.theme-dark titlebar, .theme-dark toolbar, .theme-dark statusbar { background: #19140f; }
 .theme-dark sidebar { background: #211a17; }
 .theme-dark sidebar item.is-active { color: #ffd2b8; }

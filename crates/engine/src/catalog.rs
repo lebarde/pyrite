@@ -91,6 +91,7 @@ View|Modes|Toggle Preview Mode|workspace.togglePreviewMode
 View|Modes|Toggle Source Mode|workspace.toggleSourceMode
 View|Command Palette|Open Command Palette|workspace.commandPalette
 View|Settings|Open Settings|workspace.openSettings
+View|Help|Open Help|workspace.openHelp
 Graph|Graph View|Open Global Graph|graph.openGlobal
 Graph|Graph View|Open Local Graph|graph.openLocal
 Graph|Graph View|Animate (time-lapse)|graph.timelapse
@@ -98,6 +99,7 @@ Graph|Graph View|Zoom In|graph.zoomIn
 Graph|Graph View|Zoom Out|graph.zoomOut
 Graph|Canvas|New Canvas|canvas.new
 Graph|Canvas|Add Card to Canvas|canvas.addCard
+Graph|Canvas|Add Media from Vault|canvas.addMedia
 Properties|Metadata|Add Property|props.addProperty
 Properties|Metadata|Edit Property|props.editProperty
 Properties|Metadata|Remove Property|props.removeProperty

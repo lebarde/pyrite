@@ -1,0 +1,374 @@
+//! The window's frame, drawn by Pyrite (the system's title bar is off on the desktop): one bar
+//! at the top holds the left panel's toggle (above the ribbon), Pyrite's icon, the tabs of the
+//! panes along the top, the view's button, the right panel's toggle and the window's buttons
+//! (minimize, maximize or restore, close). Its empty part moves the window; a double click
+//! maximizes it. Under it, the ribbon runs down the left side (`bars.rs`); the left panel ends
+//! with the vault switcher, Help and Settings. Every button is a command
+//! (`workspace.toggleLeftSidebar`, `window.minimize`…): an agent can do what it does. Themed by
+//! `titlebar > button` (`.close`, `.is-active`).
+
+use egui::{Align2, Rect, Sense, Vec2, pos2, vec2};
+use pyrite_engine::render::Mode;
+use pyrite_engine::style::{Node, State};
+use pyrite_engine::window::Request;
+use serde_json::{Value, json};
+
+use crate::look;
+use crate::{App, icons, tabs};
+
+pub const TITLEBAR: Node<'static> = Node::new("titlebar");
+
+/// Side of a title bar button (the window's buttons are wider, as on most systems).
+const BUTTON: f32 = 28.0;
+const WINDOW_BUTTON: f32 = 40.0;
+/// Pixels along the window's edges that resize it (a frameless window has no border of its own).
+const EDGE: f32 = 5.0;
+/// The narrowest room a pane's tabs get in the title bar (narrower: the pane keeps its own).
+pub(crate) const MIN_STRIP: f32 = 80.0;
+/// The gap around the tabs in the title bar.
+const GAP: f32 = 8.0;
+
+/// What the left panel's footer asks for.
+enum Footer {
+    Run(&'static str, Value),
+    ManageVaults,
+}
+
+/// A field of a command's answer (null when missing).
+fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
+    v.get(k).unwrap_or(&Value::Null)
+}
+
+impl App {
+    /// The ribbon's width: a button and the `toolbar` node's padding and border. The left
+    /// panel's toggle sits above it, in the title bar.
+    pub(crate) fn ribbon_width(&mut self) -> f32 {
+        let s = self.look.style(&[Node::new("toolbar")]);
+        crate::bars::BUTTON + s.padding.left + s.padding.right + s.border_width.left + s.border_width.right
+    }
+
+    /// The title bar's height: the tab bar's, so the tabs fit in it.
+    pub(crate) fn titlebar_height(&mut self) -> f32 {
+        tabs::bar_height(&mut self.look).max(BUTTON + 4.0)
+    }
+
+    /// The icon's side in a title bar `h` high.
+    fn icon_side(h: f32) -> f32 {
+        (h - 10.0).clamp(12.0, 22.0)
+    }
+
+    /// Where the tabs may go in the title bar at `full`: between the icon and the buttons at
+    /// the right (the view, the right panel's toggle, the window's buttons).
+    pub(crate) fn title_room(&mut self, full: Rect) -> (f32, f32) {
+        let lo = full.left() + self.ribbon_width() + 6.0 + Self::icon_side(full.height()) + GAP;
+        let window = if self.frameless { 3.0 * WINDOW_BUTTON + 6.0 } else { 0.0 };
+        let hi = full.right() - window - (BUTTON + 4.0) - (BUTTON + 2.0) - GAP;
+        (lo, hi)
+    }
+
+    /// One of the title bar's buttons at `rect`: the command's icon (or `icon`), its label and
+    /// shortcut as a tooltip. Whether it was clicked and can run.
+    fn title_button(
+        &mut self,
+        ui: &mut egui::Ui,
+        rect: Rect,
+        id: &'static str,
+        icon: Option<&'static str>,
+        classes: &'static [&'static str],
+    ) -> bool {
+        let Some(spec) = self.session.registry().get(id) else { return false };
+        let (label, shortcut, why) = (spec.label, spec.shortcut, (spec.enabled)(&self.session));
+        let icon = icon.unwrap_or(spec.icon);
+        let resp = ui.interact(rect, ui.id().with(("title-button", id)), Sense::click());
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, why.is_none(), label));
+        let state = match (why.is_some(), resp.hovered()) {
+            (true, _) => State::DISABLED,
+            (false, true) => State::HOVER,
+            _ => 0,
+        };
+        let style = self.look.style(&[TITLEBAR, Node::with("button", classes).state(state)]);
+        if style.hidden {
+            return false;
+        }
+        look::paint_box(ui.painter(), rect, &style);
+        let side = rect.height().min(rect.width()).min(BUTTON);
+        let inset = style.padding.top.max(style.padding.left) + 2.0;
+        let glyph = Rect::from_center_size(rect.center(), Vec2::splat(side)).shrink(inset.min(side / 3.0));
+        icons::paint(icon, ui.painter(), glyph, look::tint(style.color, &style));
+        let tip = match why {
+            Some(reason) => format!("{label} — {reason}"),
+            None if shortcut.is_empty() => label.to_string(),
+            None => format!("{label} ({shortcut})"),
+        };
+        resp.on_hover_text(tip).clicked() && why.is_none()
+    }
+
+    /// The title bar, across the window's width.
+    pub(crate) fn titlebar(&mut self, ui: &mut egui::Ui) {
+        let full = ui.max_rect();
+        // The bar's empty part: it moves the window, a double click maximizes it. Interacted
+        // with first, so the buttons over it win.
+        let ground = ui.interact(full, ui.id().with("titlebar-ground"), Sense::click_and_drag());
+        if self.frameless {
+            if ground.drag_started() {
+                ui.ctx().send_viewport_cmd(egui::ViewportCommand::StartDrag);
+            }
+            if ground.double_clicked() {
+                self.run("window.toggleMaximize", json!({}));
+            }
+        }
+        let h = full.height();
+        let mid = full.center().y;
+        let ribbon = self.ribbon_width();
+
+        // Left: the left panel's toggle, above the ribbon; then the icon.
+        let left_open = self.session.workspace.left_sidebar;
+        let toggle = Rect::from_center_size(pos2(full.left() + ribbon / 2.0, mid), Vec2::splat(BUTTON));
+        let classes: &[&str] = if left_open { &["is-active"] } else { &[] };
+        if self.title_button(ui, toggle, "workspace.toggleLeftSidebar", None, classes) {
+            self.run("workspace.toggleLeftSidebar", json!({}));
+        }
+        let icon_side = Self::icon_side(h);
+        let icon =
+            Rect::from_center_size(pos2(full.left() + ribbon + 6.0 + icon_side / 2.0, mid), Vec2::splat(icon_side));
+        if let Some(tex) = self.icon_texture(ui.ctx()) {
+            ui.painter().image(
+                tex.id(),
+                icon,
+                Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)),
+                egui::Color32::WHITE,
+            );
+        }
+
+        // Right, from the edge: the window's buttons, the right panel's toggle, the view.
+        let mut x = full.right();
+        if self.frameless {
+            let maximized = ui.ctx().input(|i| i.viewport().maximized == Some(true));
+            for (id, icon, classes) in [
+                ("window.close", None, &["close"][..]),
+                ("window.toggleMaximize", Some(if maximized { "window-restore" } else { "window-maximize" }), &[][..]),
+                ("window.minimize", None, &[][..]),
+            ] {
+                x -= WINDOW_BUTTON;
+                let r = Rect::from_min_size(pos2(x, full.top()), vec2(WINDOW_BUTTON, h));
+                if self.title_button(ui, r, id, icon, classes) {
+                    self.run(id, json!({}));
+                }
+            }
+            x -= 6.0;
+        }
+        let right_open = self.session.workspace.right_sidebar;
+        x -= BUTTON + 4.0;
+        let r = Rect::from_center_size(pos2(x + BUTTON / 2.0, mid), Vec2::splat(BUTTON));
+        let classes: &[&str] = if right_open { &["is-active"] } else { &[] };
+        if self.title_button(ui, r, "workspace.toggleRightSidebar", None, classes) {
+            self.run("workspace.toggleRightSidebar", json!({}));
+        }
+        // The note's view: the book reads it, the pencil edits it again.
+        x -= BUTTON + 2.0;
+        let r = Rect::from_center_size(pos2(x + BUTTON / 2.0, mid), Vec2::splat(BUTTON));
+        let reading = self.session.appearance.mode == Mode::Reading;
+        let view = "workspace.togglePreviewMode";
+        if self.title_button(ui, r, view, Some(if reading { "edit" } else { "read" }), &[]) {
+            self.run(view, json!({}));
+        }
+
+        // The middle: the tabs of the panes along the top, each over its pane.
+        let (lo, hi) = self.title_room(full);
+        let layout = self.session.panes().clone();
+        let mut asked = None;
+        for (pane_id, x0, x1) in self.top_strips.clone() {
+            let (x0, x1) = (x0.max(lo), x1.min(hi));
+            let Some(pane) = layout.panes().into_iter().find(|p| p.id == pane_id) else { continue };
+            let rect = Rect::from_x_y_ranges(x0..=x1, full.y_range());
+            ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt(("title-tabs", pane_id)), |ui| {
+                if let Some(a) = tabs::bar(ui, &mut self.look, &self.session, pane) {
+                    asked = Some(a);
+                }
+            });
+        }
+        if let Some(a) = asked {
+            self.tab_ask(a);
+        }
+    }
+
+    /// Pyrite's icon on a transparent ground, made once.
+    fn icon_texture(&mut self, ctx: &egui::Context) -> Option<egui::TextureHandle> {
+        if self.icon.is_none() {
+            let (rgba, size) = crate::app_icon::glyph(64);
+            let side = size as usize;
+            let image = egui::ColorImage::from_rgba_unmultiplied([side, side], &rgba);
+            self.icon = Some(ctx.load_texture("pyrite-icon", image, egui::TextureOptions::LINEAR));
+        }
+        self.icon.clone()
+    }
+
+    /// The bottom of the left panel: the vault switcher (the vaults opened so far, the open one
+    /// first, then Manage vaults…), Help and Settings.
+    pub(crate) fn left_footer(&mut self, ui: &mut egui::Ui) {
+        let mut ask = None;
+        if self.vault_list.as_ref().is_none_or(|(v, _)| *v != self.session.files_version) {
+            // A session without a list of vaults (tests, the web) has none to offer.
+            let list = if self.session.recent_vaults.is_some() {
+                self.session.run("vault.recent", &json!({})).ok()
+            } else {
+                None
+            }
+            .and_then(|r| r.get("vaults").and_then(Value::as_array).cloned())
+            .unwrap_or_default();
+            self.vault_list = Some((self.session.files_version, list));
+        }
+        let vaults = self.vault_list.as_ref().map(|(_, l)| l.clone()).unwrap_or_default();
+        let current = self
+            .session
+            .vault_root
+            .as_ref()
+            .and_then(|r| r.file_name())
+            .map_or("No vault".to_string(), |n| n.to_string_lossy().into_owned());
+        ui.horizontal(|ui| {
+            let spacing = ui.spacing().item_spacing.x;
+            let room = (ui.available_width() - 2.0 * (crate::bars::BUTTON + spacing)).max(40.0);
+            let combo = egui::ComboBox::from_id_salt("vault-switcher")
+                .selected_text(current)
+                .width(room)
+                .show_ui(ui, |ui| {
+                    let open: Vec<&Value> = vaults.iter().filter(|v| *at(v, "open") == json!(true)).collect();
+                    let others = vaults.iter().filter(|v| *at(v, "open") != json!(true));
+                    for v in open.into_iter().chain(others) {
+                        let (Some(path), name) = (at(v, "path").as_str(), at(v, "name").as_str().unwrap_or("")) else {
+                            continue;
+                        };
+                        let exists = *at(v, "exists") == json!(true);
+                        let is_open = *at(v, "open") == json!(true);
+                        let resp = ui.add_enabled(exists, egui::Button::selectable(is_open, name)).on_hover_text(path);
+                        if resp.clicked() {
+                            if !is_open {
+                                ask = Some(Footer::Run("vault.open", json!({"path": path})));
+                            }
+                            ui.close();
+                        }
+                    }
+                    if !vaults.is_empty() {
+                        ui.separator();
+                    }
+                    if ui.button("Manage vaults…").clicked() {
+                        ask = Some(Footer::ManageVaults);
+                        ui.close();
+                    }
+                })
+                .response
+                .on_hover_text("Switch vault");
+            combo.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, true, "Switch vault"));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                for id in ["workspace.openSettings", "workspace.openHelp"] {
+                    if let Some((resp, on)) = self.button(ui, "sidebar", id, None, None)
+                        && resp.clicked()
+                        && on
+                    {
+                        ask = Some(Footer::Run(id, json!({})));
+                    }
+                }
+            });
+        });
+        match ask {
+            Some(Footer::Run(id, params)) => self.run(id, params),
+            Some(Footer::ManageVaults) => self.browse(None),
+            None => {}
+        }
+    }
+
+    /// The help window (`workspace.openHelp`): the main commands and their shortcuts.
+    pub(crate) fn help_window(&mut self, ctx: &egui::Context) {
+        let Some(help) = self.help.clone() else { return };
+        let mut close = ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
+        let mut run = None;
+        egui::Window::new("Help")
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::LEFT_BOTTOM, [self.ribbon_width() + 12.0, -48.0])
+            .show(ctx, |ui| {
+                let version = at(&help, "version").as_str().unwrap_or("");
+                ui.strong(format!("Pyrite {version}"));
+                ui.add_space(4.0);
+                egui::Grid::new("help-commands").num_columns(2).spacing([16.0, 4.0]).show(ui, |ui| {
+                    for c in at(&help, "commands").as_array().into_iter().flatten() {
+                        let (Some(id), Some(label)) = (at(c, "id").as_str(), at(c, "label").as_str()) else { continue };
+                        if ui.link(label).clicked() {
+                            run = self.session.registry().get(id).map(|s| s.id);
+                        }
+                        ui.label(egui::RichText::new(at(c, "shortcut").as_str().unwrap_or("")).weak().monospace());
+                        ui.end_row();
+                    }
+                });
+                ui.add_space(4.0);
+                ui.label(at(&help, "more").as_str().unwrap_or(""));
+                if ui.button("Close").clicked() {
+                    close = true;
+                }
+            });
+        if let Some(id) = run {
+            close = true;
+            self.run(id, json!({}));
+        }
+        if close {
+            self.help = None;
+        }
+    }
+
+    /// Do what a `window.*` command asked of the window.
+    pub(crate) fn window_request(&mut self, ctx: &egui::Context) {
+        let Some(r) = self.session.window_request.take() else { return };
+        let cmd = match r {
+            Request::Minimize => egui::ViewportCommand::Minimized(true),
+            Request::ToggleMaximize => {
+                egui::ViewportCommand::Maximized(!ctx.input(|i| i.viewport().maximized == Some(true)))
+            }
+            Request::Close => egui::ViewportCommand::Close,
+        };
+        ctx.send_viewport_cmd(cmd);
+    }
+
+    /// Without the system's frame, the window's edges resize it (not while maximized or full
+    /// screen).
+    pub(crate) fn resize_edges(&self, ctx: &egui::Context) {
+        use egui::viewport::ResizeDirection as D;
+        if !self.frameless {
+            return;
+        }
+        let (maximized, fullscreen, area, pointer, pressed) = ctx.input(|i| {
+            (
+                i.viewport().maximized == Some(true),
+                i.viewport().fullscreen == Some(true),
+                i.viewport_rect(),
+                i.pointer.hover_pos(),
+                i.pointer.primary_pressed(),
+            )
+        });
+        let Some(p) = pointer else { return };
+        if maximized || fullscreen {
+            return;
+        }
+        let (w, e) = (p.x - area.left() < EDGE, area.right() - p.x < EDGE);
+        let (n, s) = (p.y - area.top() < EDGE, area.bottom() - p.y < EDGE);
+        let dir = match (n, s, w, e) {
+            (true, _, true, _) => D::NorthWest,
+            (true, _, _, true) => D::NorthEast,
+            (_, true, true, _) => D::SouthWest,
+            (_, true, _, true) => D::SouthEast,
+            (true, ..) => D::North,
+            (_, true, ..) => D::South,
+            (_, _, true, _) => D::West,
+            (_, _, _, true) => D::East,
+            _ => return,
+        };
+        ctx.set_cursor_icon(match dir {
+            D::North | D::South => egui::CursorIcon::ResizeVertical,
+            D::East | D::West => egui::CursorIcon::ResizeHorizontal,
+            D::NorthWest | D::SouthEast => egui::CursorIcon::ResizeNwSe,
+            D::NorthEast | D::SouthWest => egui::CursorIcon::ResizeNeSw,
+        });
+        if pressed {
+            ctx.send_viewport_cmd(egui::ViewportCommand::BeginResize(dir));
+        }
+    }
+}

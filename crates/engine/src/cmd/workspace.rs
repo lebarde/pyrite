@@ -70,6 +70,20 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.toggleLeftSidebar", "Toggle Left Sidebar", "View › Sidebars", toggle_left).pure(),
         CommandSpec::new("workspace.toggleRightSidebar", "Toggle Right Sidebar", "View › Sidebars", toggle_right)
             .pure(),
+        CommandSpec::new("workspace.openHelp", "Open Help", "View › Help", open_help).pure(),
+        CommandSpec::new("window.minimize", "Minimize Window", "View › Window", |s, _: NoParams| {
+            window(s, crate::window::Request::Minimize)
+        })
+        .pure(),
+        CommandSpec::new("window.toggleMaximize", "Maximize or Restore Window", "View › Window", |s, _: NoParams| {
+            window(s, crate::window::Request::ToggleMaximize)
+        })
+        .pure(),
+        CommandSpec::new("window.close", "Close Window", "View › Window", |s, _: NoParams| {
+            window(s, crate::window::Request::Close)
+        })
+        .note("the open note is saved first")
+        .pure(),
         CommandSpec::new("workspace.toggleFullscreen", "Toggle Full Screen", "View › Full Screen", toggle_fullscreen)
             .key("F11")
             .note("Settings › Full screen: the whole window, or Focus Mode: only the note")
@@ -205,6 +219,42 @@ fn toggle_left(s: &mut Session, v: Toggle) -> CmdResult {
 fn toggle_right(s: &mut Session, v: Toggle) -> CmdResult {
     s.workspace.right_sidebar = v.value.unwrap_or(!s.workspace.right_sidebar);
     Ok(json!({"workspace": s.workspace}))
+}
+
+/// The commands the help names first, with their shortcuts.
+const HELP: &[&str] = &[
+    "workspace.commandPalette",
+    "nav.quickSwitcher",
+    "file.new",
+    "tools.openDailyNote",
+    "workspace.showSearch",
+    "graph.open",
+    "canvas.new",
+    "workspace.togglePreviewMode",
+    "workspace.toggleLeftSidebar",
+    "workspace.toggleRightSidebar",
+    "workspace.openSettings",
+];
+
+/// What the help window shows: the version, the main commands and their shortcuts, and how
+/// to find the others.
+fn open_help(s: &mut Session, _: NoParams) -> CmdResult {
+    let commands: Vec<Value> = HELP
+        .iter()
+        .filter_map(|id| s.registry().get(id))
+        .map(|c| json!({"id": c.id, "label": c.label, "shortcut": c.shortcut}))
+        .collect();
+    Ok(json!({
+        "version": env!("CARGO_PKG_VERSION"),
+        "commands": commands,
+        "more": "Every command is in the command palette (Mod+Shift+P), with its shortcut.",
+    }))
+}
+
+/// Ask the desktop window to do something (it does it on its next frame).
+fn window(s: &mut Session, r: crate::window::Request) -> CmdResult {
+    s.window_request = Some(r);
+    Ok(json!({"window": r}))
 }
 
 /// Save the active note before another tab becomes active (a parked tab with a file is never

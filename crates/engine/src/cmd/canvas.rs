@@ -70,6 +70,24 @@ params! {
 }
 
 params! {
+    pub struct AddMedia {
+        /// A picture, PDF, sound or video of the vault; without it: the list of the vault's media.
+        file: Option<String>,
+        /// Default: right of the last card.
+        x: Option<f64>,
+        /// Default: right of the last card.
+        y: Option<f64>,
+        width: Option<f64>,
+        height: Option<f64>,
+        /// "1"…"6" or "#rrggbb".
+        color: Option<String>,
+    }
+}
+
+/// The most media `canvas.addMedia` lists.
+const MAX_MEDIA: usize = 10_000;
+
+params! {
     pub struct AddLink {
         /// A web address.
         url: String,
@@ -189,6 +207,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .pure(),
         CommandSpec::new("canvas.addNote", "Add Note to Canvas", "Canvas", add_note)
             .example(r##"{"file": "Notes/A.md"}"##)
+            .when(open)
+            .pure(),
+        CommandSpec::new("canvas.addMedia", "Add Media from Vault to Canvas", "Canvas", add_media)
+            .example(r##"{"file": "pictures/photo.png"}"##)
             .when(open)
             .pure(),
         CommandSpec::new("canvas.addLink", "Add Web Page to Canvas", "Canvas", add_link)
@@ -386,6 +408,28 @@ fn add_note(s: &mut Session, v: AddNote) -> CmdResult {
         c.file = Some(vp.as_str().to_string());
         c.subpath = subpath;
     })
+}
+
+/// A medium of the vault on the board (a file card, which shows a picture); without `file`, the
+/// vault's media to choose from.
+fn add_media(s: &mut Session, v: AddMedia) -> CmdResult {
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
+    let Some(file) = v.file.as_deref() else {
+        let tree = io::scan_vault(&s.access, &root)?;
+        return Ok(json!({"media": crate::attachments::media(&tree, MAX_MEDIA)}));
+    };
+    let file = file.trim().trim_start_matches('/').to_string();
+    if !crate::attachments::is_media(&file) {
+        return Err(CmdError::Params(format!(
+            "`{file}` is not a picture, PDF, sound or video ({})",
+            crate::attachments::MEDIA.join(", ")
+        )));
+    }
+    let vp = pyrite_model::VaultPath::new(&file)?;
+    if !io::exists(&s.access, &root.join(vp.as_str())) {
+        return Err(CmdError::Params(format!("no file `{file}` in the vault")));
+    }
+    add(s, place_of!(v), "file", (400, 300), |c| c.file = Some(vp.as_str().to_string()))
 }
 
 fn add_link(s: &mut Session, v: AddLink) -> CmdResult {

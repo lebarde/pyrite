@@ -43,6 +43,15 @@ fn plus(painter: &egui::Painter, r: Rect, c: egui::Color32) {
     painter.line_segment([pos2(r.center().x, r.top()), pos2(r.center().x, r.bottom())], s);
 }
 
+/// A tab bar's height (the title bar takes it, so the panes' tabs fit in it).
+pub fn bar_height(look: &mut Look) -> f32 {
+    let bar = look.style(&[TABBAR]);
+    let base = look.style(&[TABBAR, Node::new("tab")]);
+    let (pad, bw) = (base.padding, base.border_width);
+    let tab_h = base.font_size * base.line_height + pad.top + pad.bottom + bw.top + bw.bottom;
+    tab_h + bar.padding.top + bar.padding.bottom + bar.border_width.top + bar.border_width.bottom
+}
+
 /// Paint `pane`'s tab bar across `ui`'s width; what the user asked for, if anything (tabs by
 /// their place in [`Session::tabs`]).
 pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> Option<TabAsk> {

@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callout icons, gathered footnotes, Mermaid diagrams, math) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-23 · **Change:** minor (`titlebar`; `toolbar` is the ribbon) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -20,7 +20,8 @@ summary:
 
 ```
 app (:root, .theme-light | .theme-dark)
-  toolbar > button (:hover :active :disabled)
+  titlebar > button (.is-active .close :hover :active :disabled)  the window's top bar
+  toolbar > button (:hover :active :disabled)                     the ribbon, at the left
   formatbar > button (:hover :active :disabled)                   Markdown buttons under the note
   tabbar > tab (.is-active :hover) > button, tabbar > button       the tabs, a tab's ×, New Tab
   sidebar (.explorer | .backlinks) > h2, button (.is-active :hover),
@@ -269,6 +270,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-23 | minor | `titlebar > button` (`.close`, `.is-active`); `toolbar` is the ribbon at the left |
 | 2026-10-22 | minor | Math: `span.math-inline`, `span.math-error`, `div.math-block`, `--math-color` |
 | 2026-10-22 | minor | Mermaid diagrams: `div.mermaid`, `shape`, `edge`, `--mermaid-*` variables |
 | 2026-10-22 | minor | Callout icons and chevrons (`span.callout-icon`, `.callout-fold`), gathered footnotes (`hr.footnotes`, `span.footnote-backref`) |

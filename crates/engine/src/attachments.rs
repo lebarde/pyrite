@@ -25,6 +25,42 @@ pub const MAX_ATTACHMENT: usize = 32 * 1024 * 1024;
 /// Image file extensions shown as pictures.
 pub const IMAGES: &[&str] = &["png", "jpg", "jpeg", "gif", "webp", "bmp"];
 
+/// The files a canvas offers as media (`canvas.addMedia`): pictures, PDFs, sound, video.
+pub const MEDIA: &[&str] = &[
+    "png", "jpg", "jpeg", "gif", "webp", "bmp", "svg", "pdf", "mp3", "wav", "ogg", "m4a", "flac", "mp4", "webm", "mov",
+    "mkv",
+];
+
+/// Whether a file name is a medium ([`MEDIA`]).
+pub fn is_media(name: &str) -> bool {
+    MEDIA.contains(&ext_of(name).as_str())
+}
+
+/// The vault's media files, by their path in it, sorted (at most `max`).
+pub fn media(tree: &VaultItem, max: usize) -> Vec<String> {
+    fn walk(item: &VaultItem, out: &mut Vec<String>, max: usize) {
+        match item {
+            VaultItem::Folder { children, .. } => {
+                for c in children {
+                    if out.len() >= max {
+                        return;
+                    }
+                    walk(c, out, max);
+                }
+            }
+            VaultItem::Note { path, name, .. } => {
+                if is_media(name) && out.len() < max {
+                    out.push(path.as_str().to_string());
+                }
+            }
+        }
+    }
+    let mut out = Vec::new();
+    walk(tree, &mut out, max);
+    out.sort();
+    out
+}
+
 /// What an embed shows.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Embedded {

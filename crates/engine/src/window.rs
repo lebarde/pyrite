@@ -17,6 +17,18 @@ pub const MIN_SIZE: f32 = 320.0;
 /// The largest coordinate or size believed (bigger: the file is wrong).
 pub const MAX_COORD: f32 = 100_000.0;
 
+/// What a `window.*` command asks of the desktop window (its own title bar's buttons run
+/// them): the window does it on its next frame and clears it. Without a window, nothing.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Request {
+    Minimize,
+    /// Maximize, or restore a maximized window.
+    ToggleMaximize,
+    /// Close (the open note is saved first, as with the system's close button).
+    Close,
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct WindowState {

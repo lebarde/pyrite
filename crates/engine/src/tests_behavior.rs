@@ -1930,3 +1930,49 @@ fn reading_view_numbers_footnotes_by_first_reference() {
     let order: Vec<_> = r["footnotes"].as_array().unwrap().iter().map(|f| f["def"].clone()).collect();
     assert_eq!(order, vec![json!(2), json!(0)], "gathered in reference order");
 }
+
+/// Bug "Barre supérieure fusionnée": a canvas takes a medium of the vault (Add media from
+/// vault): without a file, the vault's pictures, PDFs, sounds and videos to choose from; a
+/// note or a missing file is refused.
+#[test]
+fn a_canvas_adds_a_medium_of_the_vault() {
+    let (dir, mut s) = temp_vault("canvas-media");
+    std::fs::create_dir_all(dir.join("pictures")).unwrap();
+    std::fs::write(dir.join("pictures/photo.png"), b"png").unwrap();
+    std::fs::write(dir.join("talk.mp3"), b"mp3").unwrap();
+    std::fs::write(dir.join("notes/Idea.md"), "# Idea").unwrap();
+    s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+    let r = s.run("canvas.addMedia", &json!({})).unwrap();
+    assert_eq!(r["media"], json!(["pictures/photo.png", "talk.mp3"]));
+    let id =
+        s.run("canvas.addMedia", &json!({"file": "pictures/photo.png"})).unwrap()["id"].as_str().unwrap().to_string();
+    let card = s.tab.canvas.as_ref().unwrap().canvas.card(&id).unwrap().clone();
+    assert_eq!((card.kind.as_str(), card.file.as_deref()), ("file", Some("pictures/photo.png")));
+    assert!(s.run("canvas.addMedia", &json!({"file": "notes/Idea.md"})).is_err());
+    assert!(s.run("canvas.addMedia", &json!({"file": "nope.png"})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Bug "Barre supérieure fusionnée": the window's own buttons are commands; each leaves its
+/// request for the window. Help lists the main commands with their shortcuts.
+#[test]
+fn window_buttons_and_help_are_commands() {
+    let mut s = Session::new(Document::new());
+    assert_eq!(s.window_request, None);
+    for (id, r) in [
+        ("window.minimize", crate::window::Request::Minimize),
+        ("window.toggleMaximize", crate::window::Request::ToggleMaximize),
+        ("window.close", crate::window::Request::Close),
+    ] {
+        s.run(id, &json!({})).unwrap();
+        assert_eq!(s.window_request.take(), Some(r));
+    }
+    let help = s.run("workspace.openHelp", &json!({})).unwrap();
+    let palette = help["commands"].as_array().unwrap().iter().find(|c| c["id"] == "workspace.commandPalette").unwrap();
+    assert_eq!(palette["shortcut"], json!("Mod+Shift+P"));
+    assert!(help["commands"].as_array().unwrap().iter().any(|c| c["id"] == "tools.openDailyNote"));
+    let mut on = |id: &str| s.run(id, &json!({})).unwrap()["workspace"].clone();
+    assert_eq!(on("workspace.toggleLeftSidebar")["leftSidebar"], json!(false));
+    assert_eq!(on("workspace.toggleLeftSidebar")["leftSidebar"], json!(true));
+    assert_eq!(on("workspace.toggleRightSidebar")["rightSidebar"], json!(false));
+}

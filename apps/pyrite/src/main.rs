@@ -240,12 +240,33 @@ fn install_desktop() -> ExitCode {
             for f in files {
                 println!("wrote {}", f.display());
             }
+            refresh_icon_cache(&data);
             println!("Pyrite is in the applications menu; restart it to see its icon.");
             ExitCode::SUCCESS
         }
         Err(e) => {
             eprintln!("error: {e}");
             ExitCode::FAILURE
+        }
+    }
+}
+
+/// Another program's icon cache in the user's theme hides the new icon (GNOME trusts it): rebuild
+/// it with `gtk-update-icon-cache`, else remove it (GTK then reads the folders).
+fn refresh_icon_cache(data: &std::path::Path) {
+    use pyrite_engine::desktop;
+    let Some(cache) = desktop::icon_cache(data) else { return };
+    let rebuilt = std::process::Command::new("gtk-update-icon-cache")
+        .args(["-q", "-f", "-t"])
+        .arg(desktop::icon_theme(data))
+        .status()
+        .is_ok_and(|s| s.success());
+    if rebuilt {
+        println!("rebuilt {}", cache.display());
+    } else {
+        match pyrite_engine::io::delete_file(&pyrite_engine::FileAccess::Unrestricted, &cache) {
+            Ok(()) => println!("removed the stale {}", cache.display()),
+            Err(e) => eprintln!("warning: {} hides the icon and can't be removed: {e}", cache.display()),
         }
     }
 }

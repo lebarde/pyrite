@@ -43,13 +43,24 @@ pub fn entry(exe: &Path) -> Result<String, CmdError> {
     ))
 }
 
+/// The user's hicolor icon theme under `data`, where the icon goes.
+pub fn icon_theme(data: &Path) -> PathBuf {
+    data.join("icons/hicolor")
+}
+
+/// The theme's icon cache, when another program left one: GTK and GNOME trust it while the
+/// theme's folder is no newer, so it hides an icon added later. It must be rebuilt or removed.
+pub fn icon_cache(data: &Path) -> Option<PathBuf> {
+    Some(icon_theme(data).join("icon-theme.cache")).filter(|c| io::exists(&FileAccess::Unrestricted, c))
+}
+
 /// Write the desktop entry for `exe` and the icon under `data` (see [`data_dir`]); returns the
 /// files written.
 pub fn install(data: &Path, exe: &Path) -> Result<Vec<PathBuf>, CmdError> {
     let access = FileAccess::Unrestricted;
     let entry = entry(exe)?;
     let apps = data.join("applications");
-    let icons = data.join("icons/hicolor/scalable/apps");
+    let icons = icon_theme(data).join("scalable/apps");
     io::ensure_folder(&access, &apps)?;
     io::ensure_folder(&access, &icons)?;
     Ok(vec![
@@ -79,6 +90,19 @@ mod tests {
         // Installing again replaces the files.
         assert!(install(&dir, Path::new("/usr/bin/pyrite")).is_ok());
         assert!(std::fs::read_to_string(dir.join("applications/pyrite.desktop")).unwrap().contains("/usr/bin/pyrite"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// bugs/« Icône d'application sous GNOME (ALT + TAB) »: an icon cache left by another
+    /// program hid Pyrite's icon; it is found so it can be rebuilt.
+    #[test]
+    fn an_icon_cache_left_in_the_theme_is_found() {
+        let dir = std::env::temp_dir().join(format!("pyrite-icon-cache-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        install(&dir, Path::new("/usr/bin/pyrite")).unwrap();
+        assert_eq!(icon_cache(&dir), None);
+        std::fs::write(dir.join("icons/hicolor/icon-theme.cache"), b"stale").unwrap();
+        assert_eq!(icon_cache(&dir), Some(dir.join("icons/hicolor/icon-theme.cache")));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

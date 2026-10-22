@@ -100,6 +100,7 @@ pub struct App {
     /// The search pane (left panel).
     pub search: panels::SearchPane,
     tags_pane: panels::TagsPane,
+    outgoing: shell::Outgoing,
     properties: panels::PropertiesPane,
     /// The graph view's picture and simulation (shown while `Session::graph_view` is set).
     pub graph: graph::GraphPane,
@@ -235,6 +236,7 @@ impl App {
             backlinks: Backlinks::default(),
             search: panels::SearchPane::default(),
             tags_pane: panels::TagsPane::default(),
+            outgoing: shell::Outgoing::default(),
             properties: panels::PropertiesPane::default(),
             graph: graph::GraphPane::default(),
             board: canvas::CanvasPane::default(),
@@ -1009,6 +1011,9 @@ impl App {
                         }
                         pyrite_engine::RightView::Outline => panels::outline(ui, &mut self.look, &self.session),
                         pyrite_engine::RightView::Properties => self.properties.show(ui, &mut self.look, &self.session),
+                        pyrite_engine::RightView::Outgoing => {
+                            self.outgoing.show(ui, &mut self.look, &mut self.session, current.as_deref())
+                        }
                     };
                     switch.or(view)
                 });

@@ -56,6 +56,8 @@ pub enum RightView {
     Backlinks,
     Outline,
     Properties,
+    /// The open note's outgoing links and the notes it names without a link.
+    Outgoing,
 }
 
 /// The window's layout, as commands see it.

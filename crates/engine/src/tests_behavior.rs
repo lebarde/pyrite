@@ -1206,6 +1206,8 @@ fn mentions_linked_unlinked_and_outgoing() {
     s.run("edit.undo", &json!({})).unwrap();
     assert!(s.tab.doc.plain_text().contains("and Coffee"));
     assert!(s.run("link.linkMention", &json!({"path": "Other.md", "block": 99, "off": 0, "len": 4})).is_err());
+    s.run("workspace.showOutgoing", &json!({})).unwrap();
+    assert_eq!(s.workspace.right_view, crate::RightView::Outgoing);
     let _ = std::fs::remove_dir_all(&dir);
 }
 

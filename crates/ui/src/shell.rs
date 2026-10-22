@@ -387,3 +387,73 @@ impl Backlinks {
         ask
     }
 }
+
+/// The open note's outgoing links (`link.outgoing`): a click opens the note, or creates it for
+/// a link to nothing yet; below, the notes it names without a link, each with a Link action.
+/// Read again when the vault index changes.
+#[derive(Default)]
+pub struct Outgoing {
+    key: Option<(Option<String>, u64)>,
+    data: serde_json::Value,
+}
+
+impl Outgoing {
+    pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session, current: Option<&str>) -> Option<Ask> {
+        heading(ui, look, BACKLINKS, "Outgoing links");
+        let faint = look.style(&[BACKLINKS, Node::with("span", &["hint"])]);
+        let Some(current) = current else {
+            ui.label(egui::RichText::new("Open a note of a vault").color(color(faint.color)).font(look.font(&faint)));
+            return None;
+        };
+        let key = (Some(current.to_string()), s.graph.version());
+        if self.key.as_ref() != Some(&key) {
+            self.data = s.run("link.outgoing", &json!({"path": current})).unwrap_or_default();
+            self.key = Some(key);
+        }
+        let list = |k: &str| self.data.get(k).and_then(|v| v.as_array()).cloned().unwrap_or_default();
+        let (links, mentions) = (list("links"), list("mentions"));
+        let mut ask = None;
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            row(ui, look, BACKLINKS, &["section"], 0.0, "Links", &links.len().to_string(), None);
+            if links.is_empty() {
+                ui.label(egui::RichText::new("No links").color(color(faint.color)).font(look.font(&faint)));
+            }
+            for l in &links {
+                let target = l.get("target").and_then(|t| t.as_str()).unwrap_or("");
+                match l.get("resolved").and_then(|r| r.as_str()) {
+                    Some(path) => {
+                        let (folder, name) = split_name(path);
+                        let resp = row(ui, look, BACKLINKS, &["note"], 0.0, &name, &folder, None);
+                        if let Some(a) = open_ask(ui, &resp, path.to_string()) {
+                            ask = Some(a);
+                        }
+                    }
+                    None => {
+                        let resp = row(ui, look, BACKLINKS, &["note"], 0.0, target, "not created yet", None);
+                        if resp.clicked() {
+                            ask = Some(Ask::Run("link.followLink", json!({"target": target})));
+                        }
+                    }
+                }
+            }
+            row(ui, look, BACKLINKS, &["section"], 0.0, "Unlinked mentions", &mentions.len().to_string(), None);
+            for m in &mentions {
+                let path = m.get("path").and_then(|p| p.as_str()).unwrap_or("").to_string();
+                let num = |k: &str| m.get(k).and_then(serde_json::Value::as_u64).unwrap_or(0) as usize;
+                let (folder, name) = split_name(&path);
+                let resp = row(ui, look, BACKLINKS, &["note"], 0.0, &name, &folder, None);
+                if let Some(a) = open_ask(ui, &resp, path.clone()) {
+                    ask = Some(a);
+                }
+                if row(ui, look, BACKLINKS, &["action"], 12.0, "Link", "", None).clicked() {
+                    let params = json!({"path": current, "block": num("block"), "off": num("off"), "len": num("len"), "target": path});
+                    ask = Some(Ask::Run("link.linkMention", params));
+                }
+            }
+        });
+        if matches!(ask, Some(Ask::Run(..))) {
+            self.key = None;
+        }
+        ask
+    }
+}

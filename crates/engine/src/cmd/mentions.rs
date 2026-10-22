@@ -37,7 +37,14 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"path"?: string (default: the open note)} → {"links": [{"target", "resolved": path | null}], "mentions": [{"path", "block", "off", "len"}] (other notes named in its text without a link)}"#)
             .example(r#"{"path": "My Note.md"}"#)
             .pure(),
+        CommandSpec::new("workspace.showOutgoing", "Show Outgoing Links", "View › Sidebars", show_outgoing).pure(),
     ]
+}
+
+fn show_outgoing(s: &mut Session, _: &Value) -> CmdResult {
+    s.workspace.right_view = crate::RightView::Outgoing;
+    s.workspace.right_sidebar = true;
+    Ok(json!({"workspace": s.workspace}))
 }
 
 fn note_param(s: &Session, v: &Value, key: &str) -> Result<VaultPath, CmdError> {

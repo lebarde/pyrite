@@ -72,6 +72,7 @@ pub fn right_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option
             ("workspace.showBacklinks", v == RightView::Backlinks),
             ("workspace.showOutline", v == RightView::Outline),
             ("workspace.showProperties", v == RightView::Properties),
+            ("workspace.showOutgoing", v == RightView::Outgoing),
         ],
     )
 }

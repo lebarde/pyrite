@@ -23,10 +23,7 @@ pub mod text;
 pub mod tools;
 pub mod workspace;
 
-use pyrite_model::Pos;
-use serde_json::Value;
-
-use crate::{CmdError, Registry, Session};
+use crate::{Registry, Session};
 
 /// The full registry.
 pub fn registry() -> Registry {
@@ -53,15 +50,6 @@ pub fn registry() -> Registry {
     v.extend(recovery::specs());
     v.extend(mermaid::specs());
     Registry::new(v)
-}
-
-/// Parse a position `{"block": 0, "off": 3}`; it must exist in the document.
-pub fn parse_pos(s: &Session, v: Option<&Value>) -> Result<Option<Pos>, CmdError> {
-    let Some(v) = v else { return Ok(None) };
-    let p: Pos = serde_json::from_value(v.clone())
-        .map_err(|_| CmdError::Params("a position is {\"block\": n, \"off\": byte offset}".into()))?;
-    s.tab.doc.check(p)?;
-    Ok(Some(p))
 }
 
 /// Enabled-check helpers shared by the modules.

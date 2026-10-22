@@ -11,46 +11,106 @@
 
 use serde_json::{Value, json};
 
-use crate::{CmdError, CmdResult, CommandSpec, Session, p};
+use crate::params::{NoParams, Toggle};
+use crate::{CmdError, CmdResult, CommandSpec, Session, params};
+
+params! {
+    pub struct Query {
+        /// Fuzzy text over labels and ids.
+        query: Option<String>,
+    }
+}
+
+params! {
+    pub struct Search {
+        /// What the search pane looks for (default: the selected text, else what it had).
+        query: Option<String>,
+    }
+}
+
+params! {
+    pub struct CloseTab {
+        /// The tab, from 0 (default: the active tab).
+        index: Option<usize>,
+        /// Drop unsaved new notes.
+        discard: Option<bool>,
+    }
+}
+
+params! {
+    pub struct GoToTab {
+        /// The tab, from 0.
+        index: Option<usize>,
+        /// The last tab instead.
+        last: Option<bool>,
+    }
+}
+
+crate::choice! {
+    pub enum FullscreenMode {
+        /// the whole window
+        Normal = "normal",
+        /// only the note
+        Focus = "focus",
+    }
+}
+
+params! {
+    pub struct Mode {
+        mode: FullscreenMode,
+    }
+}
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.commandPalette", "Open Command Palette", "View › Command Palette", command_palette)
             .key("Mod+Shift+P")
-            .params(r#"{"query"?: string}"#)
             .example(r#"{"query": ""}"#)
             .pure(),
-        CommandSpec::new("workspace.toggleLeftSidebar", "Toggle Left Sidebar", "View › Sidebars", toggle_left)
-            .params(r#"{"value"?: bool}"#)
-            .pure(),
+        CommandSpec::new("workspace.toggleLeftSidebar", "Toggle Left Sidebar", "View › Sidebars", toggle_left).pure(),
         CommandSpec::new("workspace.toggleRightSidebar", "Toggle Right Sidebar", "View › Sidebars", toggle_right)
-            .params(r#"{"value"?: bool}"#)
             .pure(),
         CommandSpec::new("workspace.toggleFullscreen", "Toggle Full Screen", "View › Full Screen", toggle_fullscreen)
             .key("F11")
-            .params(r#"{"value"?: bool (default: toggle)} (Settings › Full screen: the whole window, or Focus Mode: only the note)"#)
+            .note("Settings › Full screen: the whole window, or Focus Mode: only the note")
             .example(r#"{"value": false}"#)
             .pure(),
-        CommandSpec::new("workspace.setFullscreenMode", "Full Screen Mode", "Settings › Full screen", set_fullscreen_mode)
-            .params(r#"{"mode": "normal" (the whole window) | "focus" (only the note)}"#)
-            .example(r#"{"mode": "focus"}"#)
-            .pure(),
-        CommandSpec::new("focus.setDimParagraphs", "Focus Mode: Dim Other Paragraphs", "Settings › Full screen", set_focus_dim)
-            .params(r#"{"value"?: bool (default: toggle)}"#)
-            .example(r#"{"value": true}"#)
-            .pure(),
-        CommandSpec::new("focus.setAllowDelete", "Focus Mode: Allow Deleting", "Settings › Full screen", set_focus_allow_delete)
-            .params(r#"{"value"?: bool (default: toggle)} (off: Backspace, Delete, Cut and Undo do nothing; typing over a selection adds after it)"#)
-            .example(r#"{"value": true}"#)
-            .pure(),
-        CommandSpec::new("focus.setTypewriter", "Focus Mode: Keep the Line Centred", "Settings › Full screen", set_focus_typewriter)
-            .params(r#"{"value"?: bool (default: toggle)}"#)
-            .example(r#"{"value": true}"#)
-            .pure(),
+        CommandSpec::new(
+            "workspace.setFullscreenMode",
+            "Full Screen Mode",
+            "Settings › Full screen",
+            set_fullscreen_mode,
+        )
+        .example(r#"{"mode": "focus"}"#)
+        .pure(),
+        CommandSpec::new(
+            "focus.setDimParagraphs",
+            "Focus Mode: Dim Other Paragraphs",
+            "Settings › Full screen",
+            set_focus_dim,
+        )
+        .example(r#"{"value": true}"#)
+        .pure(),
+        CommandSpec::new(
+            "focus.setAllowDelete",
+            "Focus Mode: Allow Deleting",
+            "Settings › Full screen",
+            set_focus_allow_delete,
+        )
+        .note("off: Backspace, Delete, Cut and Undo do nothing; typing over a selection adds after it")
+        .example(r#"{"value": true}"#)
+        .pure(),
+        CommandSpec::new(
+            "focus.setTypewriter",
+            "Focus Mode: Keep the Line Centred",
+            "Settings › Full screen",
+            set_focus_typewriter,
+        )
+        .example(r#"{"value": true}"#)
+        .pure(),
         CommandSpec::new("workspace.showFiles", "Show File Explorer", "View › Sidebars", show_files).pure(),
         CommandSpec::new("workspace.showSearch", "Search in All Files", "View › Sidebars", show_search)
             .key("Mod+Shift+F")
-            .params(r#"{"query"?: string (what the search pane looks for; default: the selected text, else what it had)}"#)
             .example(r#"{"query": "tag:#project"}"#)
             .pure(),
         CommandSpec::new("workspace.showTags", "Show Tags", "View › Sidebars", show_tags).pure(),
@@ -58,61 +118,51 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.showOutline", "Show Outline", "View › Sidebars", show_outline).pure(),
         CommandSpec::new("workspace.showProperties", "Show File Properties", "View › Sidebars", show_properties).pure(),
         CommandSpec::new("workspace.splitVertical", "Split Vertically", "View › Panes", split_vertical)
-            .params(r#"{} (a new pane beside the focused one, with a new tab; at most 16 panes)"#)
+            .note("a new pane beside the focused one, with a new tab; at most 16 panes")
             .pure(),
         CommandSpec::new("workspace.splitHorizontal", "Split Horizontally", "View › Panes", split_horizontal)
-            .params(r#"{} (a new pane under the focused one, with a new tab; at most 16 panes)"#)
+            .note("a new pane under the focused one, with a new tab; at most 16 panes")
             .pure(),
         CommandSpec::new("workspace.focusOtherPane", "Focus Next Pane", "View › Panes", focus_other_pane)
             .key("Mod+Alt+Right")
-            .params(r#"{} (the pane after the focused one; after the last: the first)"#)
+            .note("the pane after the focused one; after the last: the first")
             .when(split_open)
             .pure(),
         CommandSpec::new("workspace.unsplit", "Close Split", "View › Panes", unsplit)
-            .params(r#"{} (one pane again: every tab in it, the active tab shown)"#)
+            .note("one pane again: every tab in it, the active tab shown")
             .when(split_open)
             .pure(),
         CommandSpec::new("workspace.newTab", "New Tab", "View › Tabs", new_tab).key("Mod+T").pure(),
-        CommandSpec::new("workspace.closeTab", "Close Active Tab", "View › Tabs", close_tab)
-            .key("Mod+W")
-            .params(DISCARD_INDEX)
-            .pure(),
+        CommandSpec::new("workspace.closeTab", "Close Active Tab", "View › Tabs", close_tab).key("Mod+W").pure(),
         CommandSpec::new("workspace.closeOtherTabs", "Close Other Tabs", "View › Tabs", close_other_tabs)
-            .params(r#"{"index"?: n (the tab to keep, from 0; default: the active tab), "discard"?: bool (drop unsaved new notes in the others)}"#)
+            .note("`index`: the tab to keep (default: the active tab); `discard`: drop unsaved new notes in the others")
             .pure(),
         CommandSpec::new("workspace.nextTab", "Next Tab", "View › Tabs", next_tab).key("Mod+PageDown").pure(),
         CommandSpec::new("workspace.prevTab", "Previous Tab", "View › Tabs", prev_tab).key("Mod+PageUp").pure(),
-        CommandSpec::new("workspace.goToTab", "Go to Tab", "View › Tabs", go_to_tab)
-            .params(r#"{"index"?: n (from 0), "last"?: bool}"#)
-            .example(r#"{"index": 0}"#)
-            .pure(),
+        CommandSpec::new("workspace.goToTab", "Go to Tab", "View › Tabs", go_to_tab).example(r#"{"index": 0}"#).pure(),
         CommandSpec::new("workspace.reopenClosedTab", "Reopen Closed Tab", "View › Tabs", reopen_closed_tab)
             .key("Mod+Shift+T")
             .when(|s| if s.has_closed_tab() { None } else { Some("no tab was closed") })
             .pure(),
         CommandSpec::new("workspace.tabs", "List Tabs", "View › Tabs", list_tabs)
-            .params(r#"{} (every tab, pane after pane; `panes`: the panes' tree, each pane's tab ids and the one it shows)"#)
+            .note("every tab, pane after pane; `panes`: the panes' tree, each pane's tab ids and the one it shows")
             .pure(),
         CommandSpec::new("workspace.restoreTabs", "Reopen Saved Tabs", "View › Tabs", restore_tabs)
             .when(|s| if s.vault_root.is_some() { None } else { Some("open a vault first") })
-            .params(r#"{} (the tabs open when the vault was last left, after the active one)"#)
+            .note("the tabs open when the vault was last left, after the active one")
             .pure(),
         CommandSpec::new("workspace.setRestoreTabs", "Reopen Tabs at Startup", "Settings › General", set_restore_tabs)
-            .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": true}"#)
             .pure(),
     ]
 }
 
-const DISCARD_INDEX: &str =
-    r#"{"index"?: n (from 0; default: the active tab), "discard"?: bool (drop an unsaved new note)}"#;
-
 const UNSAVED: &str =
     "the tab has a new note with unsaved changes and no file: save it first, or pass \"discard\": true";
 
 /// The commands for the palette, best fuzzy match of the label (or id) first.
-fn command_palette(s: &mut Session, v: &Value) -> CmdResult {
-    let q = p::str(v, "query").unwrap_or("").trim().to_string();
+fn command_palette(s: &mut Session, v: Query) -> CmdResult {
+    let q = v.query.as_deref().unwrap_or("").trim().to_string();
     let mut found: Vec<(i32, &crate::CommandSpec)> = s
         .registry()
         .all()
@@ -147,13 +197,13 @@ fn command_palette(s: &mut Session, v: &Value) -> CmdResult {
     }))
 }
 
-fn toggle_left(s: &mut Session, v: &Value) -> CmdResult {
-    s.workspace.left_sidebar = p::bool(v, "value").unwrap_or(!s.workspace.left_sidebar);
+fn toggle_left(s: &mut Session, v: Toggle) -> CmdResult {
+    s.workspace.left_sidebar = v.value.unwrap_or(!s.workspace.left_sidebar);
     Ok(json!({"workspace": s.workspace}))
 }
 
-fn toggle_right(s: &mut Session, v: &Value) -> CmdResult {
-    s.workspace.right_sidebar = p::bool(v, "value").unwrap_or(!s.workspace.right_sidebar);
+fn toggle_right(s: &mut Session, v: Toggle) -> CmdResult {
+    s.workspace.right_sidebar = v.value.unwrap_or(!s.workspace.right_sidebar);
     Ok(json!({"workspace": s.workspace}))
 }
 
@@ -171,7 +221,7 @@ fn tabs_json(s: &Session) -> Value {
     json!({"tabs": s.tabs(), "active": s.active_tab(), "panes": s.panes()})
 }
 
-fn new_tab(s: &mut Session, _: &Value) -> CmdResult {
+fn new_tab(s: &mut Session, _: NoParams) -> CmdResult {
     if s.tab_count() >= crate::tabs::MAX_TABS {
         return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
     }
@@ -181,12 +231,12 @@ fn new_tab(s: &mut Session, _: &Value) -> CmdResult {
 }
 
 /// Close a tab: its note is saved first; an unsaved new note needs `discard`.
-fn close_tab(s: &mut Session, v: &Value) -> CmdResult {
-    let discard = p::bool(v, "discard") == Some(true);
+fn close_tab(s: &mut Session, v: CloseTab) -> CmdResult {
+    let discard = v.discard == Some(true);
     let active = s.active_tab();
-    let index = match v.get("index") {
+    let index = match v.index {
         None => active,
-        Some(_) => p::usize(v, "index")
+        Some(i) => Some(i)
             .filter(|i| *i < s.tab_count())
             .ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", s.tab_count() - 1)))?,
     };
@@ -206,15 +256,15 @@ fn close_tab(s: &mut Session, v: &Value) -> CmdResult {
     Ok(tabs_json(s))
 }
 
-fn close_other_tabs(s: &mut Session, v: &Value) -> CmdResult {
-    if v.get("index").is_some() {
+fn close_other_tabs(s: &mut Session, v: CloseTab) -> CmdResult {
+    if let Some(keep) = v.index {
         let n = s.tab_count();
-        let keep = p::usize(v, "index")
+        let keep = Some(keep)
             .filter(|i| *i < n)
             .ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", n - 1)))?;
         // The kept tab becomes active first: the others are then the parked ones.
         let unsaved = s.tabs().iter().enumerate().filter(|(i, t)| *i != keep && t.dirty && t.path.is_none()).count();
-        if unsaved > 0 && p::bool(v, "discard") != Some(true) {
+        if unsaved > 0 && v.discard != Some(true) {
             return Err(CmdError::Params(format!(
                 "{unsaved} other tab(s) have new notes with unsaved changes and no file: save them first, or pass \"discard\": true"
             )));
@@ -222,7 +272,7 @@ fn close_other_tabs(s: &mut Session, v: &Value) -> CmdResult {
         switch(s, keep)?;
     }
     let unsaved = s.unsaved_parked();
-    if unsaved > 0 && p::bool(v, "discard") != Some(true) {
+    if unsaved > 0 && v.discard != Some(true) {
         return Err(CmdError::Params(format!(
             "{unsaved} other tab(s) have new notes with unsaved changes and no file: save them first, or pass \"discard\": true"
         )));
@@ -250,53 +300,51 @@ fn pane_neighbour(s: &Session, forward: bool) -> usize {
 }
 
 /// The next tab of the focused pane (Obsidian cycles in the pane).
-fn next_tab(s: &mut Session, _: &Value) -> CmdResult {
+fn next_tab(s: &mut Session, _: NoParams) -> CmdResult {
     let to = pane_neighbour(s, true);
     switch(s, to)
 }
 
-fn prev_tab(s: &mut Session, _: &Value) -> CmdResult {
+fn prev_tab(s: &mut Session, _: NoParams) -> CmdResult {
     let to = pane_neighbour(s, false);
     switch(s, to)
 }
 
-fn go_to_tab(s: &mut Session, v: &Value) -> CmdResult {
+fn go_to_tab(s: &mut Session, v: GoToTab) -> CmdResult {
     let n = s.tab_count();
-    let to = if p::bool(v, "last") == Some(true) {
+    let to = if v.last == Some(true) {
         n - 1
     } else {
-        p::usize(v, "index")
-            .filter(|i| *i < n)
-            .ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", n - 1)))?
+        v.index.filter(|i| *i < n).ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", n - 1)))?
     };
     switch(s, to)
 }
 
 /// Open the last closed tab's note again, in a new tab.
-fn reopen_closed_tab(s: &mut Session, _: &Value) -> CmdResult {
+fn reopen_closed_tab(s: &mut Session, _: NoParams) -> CmdResult {
     let path = s.pop_closed().ok_or_else(|| CmdError::Disabled("no tab was closed".into()))?;
     s.run("file.open", &json!({"path": path, "newTab": true}))?;
     Ok(tabs_json(s))
 }
 
-fn list_tabs(s: &mut Session, _: &Value) -> CmdResult {
+fn list_tabs(s: &mut Session, _: NoParams) -> CmdResult {
     Ok(tabs_json(s))
 }
 
-fn restore_tabs(s: &mut Session, _: &Value) -> CmdResult {
+fn restore_tabs(s: &mut Session, _: NoParams) -> CmdResult {
     let saved = crate::tabs::saved::read(s)?;
     let report = crate::tabs::saved::restore(s, &saved);
     Ok(json!({"restored": report, "tabs": s.tabs(), "active": s.active_tab()}))
 }
 
-fn set_restore_tabs(s: &mut Session, v: &Value) -> CmdResult {
-    s.options.restore_tabs = p::bool(v, "value").unwrap_or(!s.options.restore_tabs);
+fn set_restore_tabs(s: &mut Session, v: Toggle) -> CmdResult {
+    s.options.restore_tabs = v.value.unwrap_or(!s.options.restore_tabs);
     let report = s.options.save(&s.access, s.vault_root.as_deref());
     Ok(json!({"restoreTabs": s.options.restore_tabs, "settings": report}))
 }
 
-fn toggle_fullscreen(s: &mut Session, v: &Value) -> CmdResult {
-    s.workspace.fullscreen = p::bool(v, "value").unwrap_or(!s.workspace.fullscreen);
+fn toggle_fullscreen(s: &mut Session, v: Toggle) -> CmdResult {
+    s.workspace.fullscreen = v.value.unwrap_or(!s.workspace.fullscreen);
     Ok(json!({"workspace": s.workspace, "focus": s.focus_mode()}))
 }
 
@@ -309,27 +357,26 @@ fn option_set(s: &Session, mut v: Value) -> CmdResult {
     Ok(v)
 }
 
-fn set_fullscreen_mode(s: &mut Session, v: &Value) -> CmdResult {
-    s.options.fullscreen_mode = match p::req_str(v, "mode")? {
-        "normal" => crate::options::FullscreenMode::Normal,
-        "focus" => crate::options::FullscreenMode::Focus,
-        _ => return Err(CmdError::Params("`mode` is \"normal\" or \"focus\"".into())),
+fn set_fullscreen_mode(s: &mut Session, v: Mode) -> CmdResult {
+    s.options.fullscreen_mode = match v.mode {
+        FullscreenMode::Normal => crate::options::FullscreenMode::Normal,
+        FullscreenMode::Focus => crate::options::FullscreenMode::Focus,
     };
     option_set(s, json!({"mode": s.options.fullscreen_mode.name()}))
 }
 
-fn set_focus_dim(s: &mut Session, v: &Value) -> CmdResult {
-    s.options.focus_dim = p::bool(v, "value").unwrap_or(!s.options.focus_dim);
+fn set_focus_dim(s: &mut Session, v: Toggle) -> CmdResult {
+    s.options.focus_dim = v.value.unwrap_or(!s.options.focus_dim);
     option_set(s, json!({"dimParagraphs": s.options.focus_dim}))
 }
 
-fn set_focus_allow_delete(s: &mut Session, v: &Value) -> CmdResult {
-    s.options.focus_allow_delete = p::bool(v, "value").unwrap_or(!s.options.focus_allow_delete);
+fn set_focus_allow_delete(s: &mut Session, v: Toggle) -> CmdResult {
+    s.options.focus_allow_delete = v.value.unwrap_or(!s.options.focus_allow_delete);
     option_set(s, json!({"allowDelete": s.options.focus_allow_delete}))
 }
 
-fn set_focus_typewriter(s: &mut Session, v: &Value) -> CmdResult {
-    s.options.focus_typewriter = p::bool(v, "value").unwrap_or(!s.options.focus_typewriter);
+fn set_focus_typewriter(s: &mut Session, v: Toggle) -> CmdResult {
+    s.options.focus_typewriter = v.value.unwrap_or(!s.options.focus_typewriter);
     option_set(s, json!({"typewriter": s.options.focus_typewriter}))
 }
 
@@ -345,13 +392,13 @@ fn right(s: &mut Session, view: crate::RightView) -> CmdResult {
     Ok(json!({"workspace": s.workspace}))
 }
 
-fn show_files(s: &mut Session, _: &Value) -> CmdResult {
+fn show_files(s: &mut Session, _: NoParams) -> CmdResult {
     left(s, crate::LeftView::Files)
 }
 
-fn show_search(s: &mut Session, v: &Value) -> CmdResult {
+fn show_search(s: &mut Session, v: Search) -> CmdResult {
     let selected = s.selected_text();
-    if let Some(q) = p::str(v, "query") {
+    if let Some(q) = v.query.as_deref() {
         s.search_query = q.chars().take(1000).collect();
     } else if !selected.is_empty() && !selected.contains('\n') {
         s.search_query = selected.chars().take(1000).collect();
@@ -363,19 +410,19 @@ fn show_search(s: &mut Session, v: &Value) -> CmdResult {
     Ok(r)
 }
 
-fn show_tags(s: &mut Session, _: &Value) -> CmdResult {
+fn show_tags(s: &mut Session, _: NoParams) -> CmdResult {
     left(s, crate::LeftView::Tags)
 }
 
-fn show_backlinks(s: &mut Session, _: &Value) -> CmdResult {
+fn show_backlinks(s: &mut Session, _: NoParams) -> CmdResult {
     right(s, crate::RightView::Backlinks)
 }
 
-fn show_outline(s: &mut Session, _: &Value) -> CmdResult {
+fn show_outline(s: &mut Session, _: NoParams) -> CmdResult {
     right(s, crate::RightView::Outline)
 }
 
-fn show_properties(s: &mut Session, _: &Value) -> CmdResult {
+fn show_properties(s: &mut Session, _: NoParams) -> CmdResult {
     right(s, crate::RightView::Properties)
 }
 
@@ -400,22 +447,22 @@ fn split(s: &mut Session, vertical: bool) -> CmdResult {
     Ok(panes_json(s))
 }
 
-fn split_vertical(s: &mut Session, _: &Value) -> CmdResult {
+fn split_vertical(s: &mut Session, _: NoParams) -> CmdResult {
     split(s, true)
 }
 
-fn split_horizontal(s: &mut Session, _: &Value) -> CmdResult {
+fn split_horizontal(s: &mut Session, _: NoParams) -> CmdResult {
     split(s, false)
 }
 
-fn focus_other_pane(s: &mut Session, _: &Value) -> CmdResult {
+fn focus_other_pane(s: &mut Session, _: NoParams) -> CmdResult {
     let next = s.panes().next_pane().ok_or_else(|| CmdError::Disabled("the window has one pane".into()))?;
     let i = s.tab_index(next).ok_or_else(|| CmdError::Failed("the other pane's tab is gone".into()))?;
     switch(s, i)?;
     Ok(panes_json(s))
 }
 
-fn unsplit(s: &mut Session, _: &Value) -> CmdResult {
+fn unsplit(s: &mut Session, _: NoParams) -> CmdResult {
     s.merge_panes();
     Ok(panes_json(s))
 }

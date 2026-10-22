@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (R1 done: the pane tree) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-22 · **Last updated:** 2026-10-22 · **Change:** minor (R3 done: typed parameters) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -100,7 +100,34 @@ that the built-in commands keep the traits they have today.
 
 ## R3 — Typed command parameters
 
-**~10 h; before the extension prototype X0.**
+**Done (2026-10-22).** Every command's parameters are a struct declared with `params!`
+(`crates/engine/src/params.rs`): serde deserializes it (names in camelCase,
+`deny_unknown_fields`), and the same field list gives its description (`Shape`: each field's
+name, JSON Schema, required or not, default, doc comment). No new dependency: the schema comes
+from a small `Schema` trait on the field types (`String`, numbers, `bool`, `Option`, `Vec`,
+`Pos`, `FilePath` with `format: "path"`, enums from `choice!`, a few hand-written ones like the
+heading level). `CommandSpec::new` takes a typed `run` (`fn(&mut Session, P)`); the JSON is
+parsed into `P` before it runs, and a bad parameter is refused with a message that names it
+(`unknown parameter `txt`; accepted: `text``, `` `limit`: invalid type… ``,
+`` `to` (path) is required ``). `CommandSpec::raw` remains for commands described at run time
+(tests, later extensions). The `params` summary is written from the shape, with the command's
+`note`. The schema feeds:
+
+- `commands` and `engine.commands` (`schema` beside `params`); `pyrite-cli commands [ID|AREA]
+  [--summary]`;
+- MCP: one `execute` tool whose `command` is an enum of the ids, and `list_commands` with
+  `command` / `area` filters answering each schema (not one tool per command: about 200 tools
+  exceed what clients list and cost every turn; not a `oneOf`: clients handle it unevenly);
+- the palette's form (`crates/ui/src/params.rs`): text, path, whole number, number, box,
+  choices, JSON for the rest; required fields; defaults as hints;
+- `hostile_params_per_schema_never_panic`: every field of every command gets every kind of
+  junk, each required field is left out, an unknown field must be refused by name. It found a
+  real bug at once: `find.replace` with a line break in the replacement put it inside a block.
+
+Behaviour change: a parameter of the wrong type used to be ignored (`p::bool` gave `None`); it
+is an error now (`canvases_hold_cards_and_arrows` pins it).
+
+What it was:
 
 Each command describes its parameters in a free-text string (`params`). It reads them one by one
 with `p::str`, `p::req_str` and the like (about 150 calls). MCP therefore exposes a single
@@ -160,6 +187,7 @@ Two other engine functions are long too. They are measured, not urgent: `engine:
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | R3 done: typed parameters, their schema in commands, MCP, the palette and the hostile test |
 | 2026-10-21 | minor | R1 done: panes as a tree, a tab bar per pane |
 | 2026-10-21 | minor | R1 first half: tabs as values, whole-tab rollback |
 | 2026-10-21 | minor | R2 done; the quadratic index fixed |

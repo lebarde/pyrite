@@ -6,6 +6,7 @@
 use serde_json::{Value, json};
 
 use crate::appearance::{FONT_SIZES, scheme_name};
+use crate::params::NoParams;
 use crate::{CmdResult, CommandSpec, Session};
 
 pub fn specs() -> Vec<CommandSpec> {
@@ -140,6 +141,6 @@ pub fn describe(s: &Session) -> Value {
     ]})
 }
 
-fn open_settings(s: &mut Session, _: &Value) -> CmdResult {
+fn open_settings(s: &mut Session, _: NoParams) -> CmdResult {
     Ok(describe(s))
 }

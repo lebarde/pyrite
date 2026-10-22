@@ -28,8 +28,8 @@ ship a feature through a panic path, and fix a crash before building on top of i
 - **Last-resort guard:** `Session::run` turns an escaped panic into an error and restores the
   document. It's a safety net, not a licence. Never set `panic = "abort"`.
 - **Prove it:** every crash fix lands with a regression test.
-  `crates/engine/src/tests.rs::hostile_params_never_panic` runs every command with junk
-  params — keep it green.
+  `crates/engine/src/tests.rs::hostile_params_never_panic` (and `…_per_schema_…`) runs every
+  command with junk params — keep it green.
 - Production crate roots carry
   `#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable, clippy::indexing_slicing)]`;
   new crates start with it. Tests may unwrap (`clippy.toml`).
@@ -71,8 +71,8 @@ ship a feature through a panic path, and fix a crash before building on top of i
 | apps | `apps/pyrite`, `apps/pyrite-cli` | binaries |
 
 - **Everything is a command.** User-visible behaviour = a `CommandSpec` in
-  `crates/engine/src/cmd/*.rs` (id, label, location, shortcut, params doc, example, `enabled`,
-  `run`) + tests. Menus, toolbar, shortcuts, command palette, CLI, control channel and MCP all
+  `crates/engine/src/cmd/*.rs` (id, label, location, shortcut, typed params (`params!`),
+  example, `enabled`, `run`) + tests. Menus, toolbar, shortcuts, command palette, CLI, control channel and MCP all
   dispatch by id through `Session::run`. Programmatic calls never open dialogs.
 - **Vault integrity:** notes are plain files in the vault. Pyrite never corrupts or alters notes
   outside explicit user/command edits; saving is always atomic.

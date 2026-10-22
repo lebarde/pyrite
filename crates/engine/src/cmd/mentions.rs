@@ -14,7 +14,38 @@
 use pyrite_model::{BlockKind, Document, Pos, VaultPath};
 use serde_json::{Value, json};
 
-use crate::{CmdError, CmdResult, CommandSpec, Session, io, p};
+use crate::params::{FilePath, NoParams};
+use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
+
+params! {
+    pub struct Mentions {
+        /// Default: the open note.
+        path: Option<FilePath>,
+        /// Also look for the name without a link (reads the whole vault).
+        unlinked: Option<bool> = true,
+    }
+}
+
+params! {
+    pub struct LinkMention {
+        /// The note with the mention.
+        path: FilePath,
+        block: usize,
+        /// A byte offset in the block.
+        off: usize,
+        /// In bytes.
+        len: usize,
+        /// Default: the open note.
+        target: Option<FilePath>,
+    }
+}
+
+params! {
+    pub struct Outgoing {
+        /// Default: the open note.
+        path: Option<FilePath>,
+    }
+}
 
 /// Most notes listed in each kind of mention.
 pub const MAX_MENTION_NOTES: usize = 500;
@@ -26,29 +57,29 @@ const MIN_NAME: usize = 2;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.mentions", "Show Mentions", "Links › Navigation", mentions)
-            .params(r#"{"path"?: string (default: the open note), "unlinked"?: bool (default true: also look for the name without a link, which reads the whole vault)} → {"linked": [{"path", "lines": [{"block", "text"}]}], "unlinked": [{"path", "lines": [{"block", "off", "len", "text"}]}]}"#)
+            .note("answers {\"linked\": [{\"path\", \"lines\": [{\"block\", \"text\"}]}], \"unlinked\": [{\"path\", \"lines\": [{\"block\", \"off\", \"len\", \"text\"}]}]}")
             .example(r#"{"path": "My Note.md"}"#)
             .pure(),
         CommandSpec::new("link.linkMention", "Link Mention", "Links › Creation", link_mention)
-            .params(r#"{"path": string (the note with the mention), "block": n, "off": n, "len": n, "target"?: string (default: the open note)} (the mention becomes [[Target]], or [[Target|mention]] when written differently)"#)
+            .note("the mention becomes [[Target]], or [[Target|mention]] when written differently")
             .example(r#"{"path": "Other.md", "block": 3, "off": 10, "len": 7, "target": "My Note.md"}"#)
             .when(|s| if s.vault_root.is_none() { Some("no vault is open") } else { None }),
         CommandSpec::new("link.outgoing", "Show Outgoing Links", "Links › Navigation", outgoing)
-            .params(r#"{"path"?: string (default: the open note)} → {"links": [{"target", "resolved": path | null}], "mentions": [{"path", "block", "off", "len"}] (other notes named in its text without a link)}"#)
+            .note("answers {\"links\": [{\"target\", \"resolved\": path | null}], \"mentions\": [{\"path\", \"block\", \"off\", \"len\"}]}: the mentions are other notes named in its text without a link")
             .example(r#"{"path": "My Note.md"}"#)
             .pure(),
         CommandSpec::new("workspace.showOutgoing", "Show Outgoing Links", "View › Sidebars", show_outgoing).pure(),
     ]
 }
 
-fn show_outgoing(s: &mut Session, _: &Value) -> CmdResult {
+fn show_outgoing(s: &mut Session, _: NoParams) -> CmdResult {
     s.workspace.right_view = crate::RightView::Outgoing;
     s.workspace.right_sidebar = true;
     Ok(json!({"workspace": s.workspace}))
 }
 
-fn note_param(s: &Session, v: &Value, key: &str) -> Result<VaultPath, CmdError> {
-    match p::str(v, key) {
+fn note_param(s: &Session, given: Option<&str>, key: &str) -> Result<VaultPath, CmdError> {
+    match given {
         Some(p) => Ok(VaultPath::new(p)?),
         None => s
             .tab
@@ -171,8 +202,8 @@ fn links_to(s: &Session, source: &VaultPath, text: &str, target: &VaultPath) -> 
             .any(|l| s.graph.resolve(&s.graph.markdown_target(source, &l.path).0) == Some(target))
 }
 
-fn mentions(s: &mut Session, v: &Value) -> CmdResult {
-    let target = note_param(s, v, "path")?;
+fn mentions(s: &mut Session, v: Mentions) -> CmdResult {
+    let target = note_param(s, v.path.as_deref(), "path")?;
     let mut linked = Vec::new();
     for source in s.graph.backlinks(&target).into_iter().take(MAX_MENTION_NOTES) {
         let Some(doc) = load(s, &source) else { continue };
@@ -188,7 +219,7 @@ fn mentions(s: &mut Session, v: &Value) -> CmdResult {
     }
     let mut unlinked = Vec::new();
     let mut truncated = false;
-    if p::bool(v, "unlinked").unwrap_or(true) {
+    if v.unlinked.unwrap_or(true) {
         let names = names_of(s, &target);
         let linking: std::collections::BTreeSet<VaultPath> = s.graph.backlinks(&target).into_iter().collect();
         let notes: Vec<VaultPath> = s.graph.notes().cloned().collect();
@@ -227,11 +258,10 @@ fn link_text(s: &Session, target: &VaultPath, mention: &str) -> String {
     if mention == t { format!("[[{t}]]") } else { format!("[[{t}|{mention}]]") }
 }
 
-fn link_mention(s: &mut Session, v: &Value) -> CmdResult {
-    let note = VaultPath::new(p::req_str(v, "path")?)?;
-    let target = note_param(s, v, "target")?;
-    let num = |k: &str| p::usize(v, k).ok_or_else(|| CmdError::Params(format!("`{k}` (a number) is required")));
-    let (block, off, len) = (num("block")?, num("off")?, num("len")?);
+fn link_mention(s: &mut Session, v: LinkMention) -> CmdResult {
+    let note = VaultPath::new(&v.path)?;
+    let target = note_param(s, v.target.as_deref(), "target")?;
+    let (block, off, len) = (v.block, v.off, v.len);
     let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p)).as_ref() == Some(&note);
     let mut doc = load(s, &note).ok_or_else(|| CmdError::Failed(format!("cannot read {}", note.as_str())))?;
     let (a, b) = (Pos { block, off }, Pos { block, off: off.saturating_add(len) });
@@ -262,8 +292,8 @@ fn link_mention(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"path": note.as_str(), "link": link}))
 }
 
-fn outgoing(s: &mut Session, v: &Value) -> CmdResult {
-    let source = note_param(s, v, "path")?;
+fn outgoing(s: &mut Session, v: Outgoing) -> CmdResult {
+    let source = note_param(s, v.path.as_deref(), "path")?;
     let links: Vec<Value> = s
         .graph
         .outgoing

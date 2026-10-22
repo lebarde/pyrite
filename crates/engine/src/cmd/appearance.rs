@@ -12,7 +12,145 @@ use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
 use crate::appearance::{FONT_SIZES, FontRole, MAX_SNIPPETS, Sheet, font_name, scheme_name};
-use crate::{CmdError, CmdResult, CommandSpec, Session, io, p};
+use crate::params::{FilePath, NoParams, Schema, Toggle};
+use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
+
+crate::choice! {
+    pub enum SchemeName {
+        Light = "light",
+        Dark = "dark",
+    }
+}
+
+params! {
+    pub struct SetScheme {
+        scheme: SchemeName,
+    }
+}
+
+crate::choice! {
+    pub enum ModeName {
+        Source = "source",
+        LivePreview = "livePreview",
+        Reading = "reading",
+    }
+}
+
+params! {
+    pub struct SetMode {
+        mode: ModeName,
+    }
+}
+
+params! {
+    pub struct SetTheme {
+        /// See appearance.listThemes.
+        builtin: Option<String>,
+        css: Option<String>,
+        /// A .css file.
+        path: Option<FilePath>,
+        name: Option<String>,
+    }
+}
+
+params! {
+    pub struct AddSnippet {
+        name: String,
+        css: Option<String>,
+        /// A .css file.
+        path: Option<FilePath>,
+    }
+}
+
+params! {
+    pub struct Name {
+        name: String,
+    }
+}
+
+params! {
+    pub struct Accent {
+        /// A CSS colour.
+        color: Option<String>,
+    }
+}
+
+params! {
+    pub struct FontSize {
+        /// Pixels, 8 to 48.
+        size: Option<f64>,
+    }
+}
+
+crate::choice! {
+    pub enum Role {
+        Interface = "interface",
+        Text = "text",
+        Monospace = "monospace",
+    }
+}
+
+params! {
+    pub struct SetFont {
+        role: Role,
+        /// A font name.
+        family: Option<String>,
+    }
+}
+
+crate::choice! {
+    pub enum Part {
+        Nodes = "nodes",
+        Variables = "variables",
+        Properties = "properties",
+    }
+}
+
+params! {
+    pub struct Vocabulary {
+        part: Option<Part>,
+    }
+}
+
+params! {
+    pub struct CheckTheme {
+        css: Option<String>,
+        /// A .css file.
+        path: Option<FilePath>,
+    }
+}
+
+/// The custom properties `appearance.inspect` answers: `true` (all in scope) or some names.
+#[derive(Debug, Clone, serde::Deserialize)]
+#[serde(untagged)]
+pub enum Vars {
+    All(bool),
+    Names(Vec<String>),
+}
+
+impl Schema for Vars {
+    fn schema() -> Value {
+        json!({"anyOf": [{"type": "boolean"}, {"type": "array", "items": {"type": "string"}}]})
+    }
+}
+
+params! {
+    pub struct Inspect {
+        /// Style nodes, e.g. "editor > h1 > strong" or "palette item.is-selected:hover".
+        path: String,
+        /// The custom properties in scope.
+        vars: Option<Vars>,
+    }
+}
+
+params! {
+    pub struct Render {
+        /// Default: all, up to 200.
+        block: Option<usize>,
+        /// Default: the current one.
+        mode: Option<ModeName>,
+    }
+}
 
 /// Largest theme or snippet accepted.
 const MAX_CSS: usize = pyrite_style::parse::MAX_CSS_BYTES;
@@ -20,7 +158,6 @@ const MAX_CSS: usize = pyrite_style::parse::MAX_CSS_BYTES;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("appearance.setScheme", "Use Light or Dark Mode", "Settings › Appearance", set_scheme)
-            .params(r#"{"scheme": "light" | "dark"}"#)
             .example(r#"{"scheme": "dark"}"#)
             .pure(),
         CommandSpec::new("appearance.toggleScheme", "Toggle Light/Dark Mode", "Settings › Appearance", toggle_scheme)
@@ -28,62 +165,65 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.togglePreviewMode", "Toggle Reading View", "View › Modes", toggle_reading)
             .key("Mod+E")
             .pure(),
-        CommandSpec::new("workspace.toggleSourceMode", "Toggle Live Preview/Source Mode", "View › Modes", toggle_source)
-            .pure(),
+        CommandSpec::new(
+            "workspace.toggleSourceMode",
+            "Toggle Live Preview/Source Mode",
+            "View › Modes",
+            toggle_source,
+        )
+        .pure(),
         CommandSpec::new("workspace.setViewMode", "Set Editing View", "View › Modes", set_mode)
-            .params(r#"{"mode": "source" | "livePreview" | "reading"}"#)
             .example(r#"{"mode": "source"}"#)
             .pure(),
         CommandSpec::new("appearance.setTheme", "Set Theme", "Settings › Appearance", set_theme)
-            .params(r#"{"builtin"?: string (see appearance.listThemes), "css"?: string, "path"?: string (a .css file), "name"?: string} (none: back to the default theme)"#)
+            .note("none: back to the default theme")
             .example(r#"{"css": ":root { --accent: #8a4fff; }", "name": "violet"}"#)
             .pure(),
         CommandSpec::new("appearance.listThemes", "List Themes", "Settings › Appearance", list_themes).pure(),
         CommandSpec::new("appearance.addSnippet", "Add CSS Snippet", "Settings › Appearance", add_snippet)
-            .params(r#"{"name": string, "css"?: string, "path"?: string} (same name: replaced)"#)
+            .note("same name: replaced")
             .example(r#"{"name": "big-headings", "css": "h1 { font-size: 2.4em; }"}"#)
             .pure(),
         CommandSpec::new("appearance.removeSnippet", "Remove CSS Snippet", "Settings › Appearance", remove_snippet)
-            .params(r#"{"name": string}"#)
             .example(r#"{"name": "big-headings"}"#)
             .pure(),
         CommandSpec::new("appearance.setAccentColor", "Set Accent Color", "Settings › Appearance", set_accent)
-            .params(r#"{"color"?: CSS colour} (none: the theme's own)"#)
+            .note("none: the theme's own")
             .example(r##"{"color": "#8a4fff"}"##)
             .pure(),
         CommandSpec::new("appearance.setFontSize", "Set Font Size", "Settings › Appearance", set_font_size)
-            .params(r#"{"size"?: number (pixels, 8 to 48)} (none: the theme's own)"#)
+            .note("none: the theme's own")
             .example(r#"{"size": 18}"#)
             .pure(),
         CommandSpec::new("appearance.setFont", "Set Font", "Settings › Appearance", set_font)
-            .params(r#"{"role": "interface" | "text" | "monospace", "family"?: string} (no family: the theme's own)"#)
+            .note("no family: the theme's own")
             .example(r#"{"role": "text", "family": "Liberation Serif"}"#)
             .pure(),
-        CommandSpec::new("appearance.toggleInlineTitle", "Show Inline Title", "Settings › Appearance", toggle_inline_title)
-            .params(r#"{"value"?: bool (default: toggle)} (the note's name on top of it, editable: editing it renames the note)"#)
-            .example(r#"{"value": false}"#)
-            .pure(),
+        CommandSpec::new(
+            "appearance.toggleInlineTitle",
+            "Show Inline Title",
+            "Settings › Appearance",
+            toggle_inline_title,
+        )
+        .note("the note's name on top of it, editable: editing it renames the note")
+        .example(r#"{"value": false}"#)
+        .pure(),
         CommandSpec::new("appearance.toggleFormatBar", "Toggle Formatting Bar", "Settings › Editor", toggle_format_bar)
-            .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": false}"#)
             .pure(),
         CommandSpec::new("appearance.vocabulary", "Theme Vocabulary", "Agents", vocabulary)
-            .params(r#"{"part"?: "nodes" | "variables" | "properties"} (default: all)"#)
+            .note("default: all")
             .example(r#"{"part": "variables"}"#)
             .pure(),
         CommandSpec::new("appearance.checkTheme", "Check Theme", "Agents", check_theme)
-            .params(r#"{"css"?: string, "path"?: string} (neither: the current theme and snippets)"#)
+            .note("neither: the current theme and snippets")
             .example(r#"{"css": "h1 { colour: red }"}"#)
             .pure(),
         CommandSpec::new("appearance.inspect", "Inspect Style", "Agents", inspect)
-            .params(r#"{"path": string (style nodes, e.g. "editor > h1 > strong" or "palette item.is-selected:hover"), "vars"?: true | [string] (the custom properties in scope)}"#)
             .example(r#"{"path": "editor > h1"}"#)
             .pure(),
         CommandSpec::new("appearance.state", "Appearance State", "Agents", state).pure(),
-        CommandSpec::new("document.render", "Render Lines", "Agents", render)
-            .params(r#"{"block"?: usize (default: all, up to 200), "mode"?: "source" | "livePreview" | "reading"}"#)
-            .example(r#"{"block": 0}"#)
-            .pure(),
+        CommandSpec::new("document.render", "Render Lines", "Agents", render).example(r#"{"block": 0}"#).pure(),
     ]
 }
 
@@ -97,12 +237,11 @@ fn done(s: &Session, mut v: Value) -> CmdResult {
     Ok(v)
 }
 
-fn parse_mode(v: &str) -> Result<Mode, CmdError> {
+fn parse_mode(v: ModeName) -> Mode {
     match v {
-        "source" => Ok(Mode::Source),
-        "livePreview" => Ok(Mode::LivePreview),
-        "reading" => Ok(Mode::Reading),
-        _ => Err(CmdError::Params("`mode` is \"source\", \"livePreview\" or \"reading\"".into())),
+        ModeName::Source => Mode::Source,
+        ModeName::LivePreview => Mode::LivePreview,
+        ModeName::Reading => Mode::Reading,
     }
 }
 
@@ -114,54 +253,53 @@ fn mode_name(m: Mode) -> &'static str {
     }
 }
 
-fn set_scheme(s: &mut Session, v: &Value) -> CmdResult {
-    let scheme = match p::req_str(v, "scheme")? {
-        "light" => Scheme::Light,
-        "dark" => Scheme::Dark,
-        _ => return Err(CmdError::Params("`scheme` is \"light\" or \"dark\"".into())),
+fn set_scheme(s: &mut Session, v: SetScheme) -> CmdResult {
+    let scheme = match v.scheme {
+        SchemeName::Light => Scheme::Light,
+        SchemeName::Dark => Scheme::Dark,
     };
     s.appearance.scheme = scheme;
     s.appearance.rebuild();
     done(s, json!({"scheme": scheme_name(scheme)}))
 }
 
-fn toggle_scheme(s: &mut Session, _: &Value) -> CmdResult {
-    let next = if s.appearance.scheme == Scheme::Dark { "light" } else { "dark" };
-    set_scheme(s, &json!({"scheme": next}))
+fn toggle_scheme(s: &mut Session, _: NoParams) -> CmdResult {
+    let next = if s.appearance.scheme == Scheme::Dark { SchemeName::Light } else { SchemeName::Dark };
+    set_scheme(s, SetScheme { scheme: next })
 }
 
 /// The bar of Markdown formatting buttons under the note (the window shows it; saved in the
 /// vault like the appearance).
-fn toggle_inline_title(s: &mut Session, v: &Value) -> CmdResult {
-    s.appearance.inline_title = p::bool(v, "value").unwrap_or(!s.appearance.inline_title);
+fn toggle_inline_title(s: &mut Session, v: Toggle) -> CmdResult {
+    s.appearance.inline_title = v.value.unwrap_or(!s.appearance.inline_title);
     done(s, json!({"inlineTitle": s.appearance.inline_title}))
 }
 
-fn toggle_format_bar(s: &mut Session, v: &Value) -> CmdResult {
-    s.appearance.format_bar = p::bool(v, "value").unwrap_or(!s.appearance.format_bar);
+fn toggle_format_bar(s: &mut Session, v: Toggle) -> CmdResult {
+    s.appearance.format_bar = v.value.unwrap_or(!s.appearance.format_bar);
     done(s, json!({"formatBar": s.appearance.format_bar}))
 }
 
-fn set_mode(s: &mut Session, v: &Value) -> CmdResult {
-    s.appearance.mode = parse_mode(p::req_str(v, "mode")?)?;
+fn set_mode(s: &mut Session, v: SetMode) -> CmdResult {
+    s.appearance.mode = parse_mode(v.mode);
     done(s, json!({"mode": mode_name(s.appearance.mode)}))
 }
 
 /// Reading view and back to the editing view (Live Preview).
-fn toggle_reading(s: &mut Session, _: &Value) -> CmdResult {
+fn toggle_reading(s: &mut Session, _: NoParams) -> CmdResult {
     s.appearance.mode = if s.appearance.mode == Mode::Reading { Mode::LivePreview } else { Mode::Reading };
     Ok(json!({"mode": mode_name(s.appearance.mode)}))
 }
 
 /// Source mode and Live Preview (from Reading view: Source).
-fn toggle_source(s: &mut Session, _: &Value) -> CmdResult {
+fn toggle_source(s: &mut Session, _: NoParams) -> CmdResult {
     s.appearance.mode = if s.appearance.mode == Mode::Source { Mode::LivePreview } else { Mode::Source };
     Ok(json!({"mode": mode_name(s.appearance.mode)}))
 }
 
 /// The CSS of `css` or of the file at `path` (read through `io`, under the session's access).
-fn css_param(s: &Session, v: &Value) -> Result<Option<(String, String)>, CmdError> {
-    match (p::str(v, "css"), p::str(v, "path")) {
+fn css_param(s: &Session, css: Option<&str>, path: Option<&str>) -> Result<Option<(String, String)>, CmdError> {
+    match (css, path) {
         (Some(_), Some(_)) => Err(CmdError::Params("give `css` or `path`, not both".into())),
         (Some(css), None) => {
             if css.len() > MAX_CSS {
@@ -187,9 +325,9 @@ fn errors(d: &[pyrite_style::Diagnostic]) -> usize {
     d.iter().filter(|d| d.level == pyrite_style::Level::Error).count()
 }
 
-fn set_theme(s: &mut Session, v: &Value) -> CmdResult {
-    if let Some(name) = p::str(v, "builtin") {
-        if v.get("css").is_some() || v.get("path").is_some() {
+fn set_theme(s: &mut Session, v: SetTheme) -> CmdResult {
+    if let Some(name) = v.builtin.as_deref() {
+        if v.css.is_some() || v.path.is_some() {
             return Err(CmdError::Params("give `builtin`, `css` or `path`, not several".into()));
         }
         let t = pyrite_style::builtin_theme(name).ok_or_else(|| {
@@ -206,12 +344,12 @@ fn set_theme(s: &mut Session, v: &Value) -> CmdResult {
         s.appearance.rebuild();
         return done(s, json!({"theme": t.name, "builtin": true, "scheme": scheme_name(t.scheme)}));
     }
-    let Some((default_name, css)) = css_param(s, v)? else {
+    let Some((default_name, css)) = css_param(s, v.css.as_deref(), v.path.as_deref())? else {
         s.appearance.theme = None;
         s.appearance.rebuild();
         return done(s, json!({"theme": "default"}));
     };
-    let name: String = p::str(v, "name").unwrap_or(&default_name).chars().take(80).collect();
+    let name: String = v.name.as_deref().unwrap_or(&default_name).chars().take(80).collect();
     let sheet = Sheet::new(name.clone(), css);
     let report = json!({"theme": name, "rules": sheet.parsed.rules.len(), "diagnostics": diagnostics_json(&sheet.parsed.diagnostics)});
     s.appearance.theme = Some(sheet);
@@ -220,14 +358,14 @@ fn set_theme(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 /// The themes Pyrite ships and the one in use.
-fn list_themes(s: &mut Session, _: &Value) -> CmdResult {
+fn list_themes(s: &mut Session, _: NoParams) -> CmdResult {
     let current = s.appearance.theme.as_ref().map(|t| json!({"name": t.name, "builtin": t.builtin}));
     Ok(json!({"default": "default", "builtin": pyrite_style::BUILTIN_THEMES, "current": current}))
 }
 
-fn add_snippet(s: &mut Session, v: &Value) -> CmdResult {
-    let name: String = p::req_str(v, "name")?.chars().take(80).collect();
-    let Some((_, css)) = css_param(s, v)? else {
+fn add_snippet(s: &mut Session, v: AddSnippet) -> CmdResult {
+    let name: String = v.name.chars().take(80).collect();
+    let Some((_, css)) = css_param(s, v.css.as_deref(), v.path.as_deref())? else {
         return Err(CmdError::Params("give the snippet's `css` or `path`".into()));
     };
     let replaces = s.appearance.snippets.iter().any(|x| x.name == name);
@@ -244,8 +382,8 @@ fn add_snippet(s: &mut Session, v: &Value) -> CmdResult {
     done(s, report)
 }
 
-fn remove_snippet(s: &mut Session, v: &Value) -> CmdResult {
-    let name = p::req_str(v, "name")?;
+fn remove_snippet(s: &mut Session, v: Name) -> CmdResult {
+    let name = v.name.as_str();
     let before = s.appearance.snippets.len();
     s.appearance.snippets.retain(|x| x.name != name);
     if s.appearance.snippets.len() == before {
@@ -255,8 +393,8 @@ fn remove_snippet(s: &mut Session, v: &Value) -> CmdResult {
     done(s, json!({"removed": name}))
 }
 
-fn check_theme(s: &mut Session, v: &Value) -> CmdResult {
-    match css_param(s, v)? {
+fn check_theme(s: &mut Session, v: CheckTheme) -> CmdResult {
+    match css_param(s, v.css.as_deref(), v.path.as_deref())? {
         Some((name, css)) => {
             let sheet = pyrite_style::parse_linted(&css);
             let d = &sheet.diagnostics;
@@ -286,14 +424,14 @@ fn check_theme(s: &mut Session, v: &Value) -> CmdResult {
     }
 }
 
-fn inspect(s: &mut Session, v: &Value) -> CmdResult {
-    let path = p::req_str(v, "path")?;
+fn inspect(s: &mut Session, v: Inspect) -> CmdResult {
+    let path = v.path.as_str();
     let style = s.appearance.inspect(path).map_err(CmdError::Params)?;
     let mut out = serde_json::to_value(&style).map_err(|e| CmdError::Failed(e.to_string()))?;
     // The variables in scope, resolved: what `var()` would give here.
-    let wanted: Vec<String> = match v.get("vars") {
-        Some(Value::Array(names)) => names.iter().filter_map(Value::as_str).take(64).map(str::to_string).collect(),
-        Some(Value::Bool(true)) => style.vars.keys().take(256).cloned().collect(),
+    let wanted: Vec<String> = match v.vars {
+        Some(Vars::Names(names)) => names.into_iter().take(64).collect(),
+        Some(Vars::All(true)) => style.vars.keys().take(256).cloned().collect(),
         _ => Vec::new(),
     };
     if !wanted.is_empty()
@@ -315,7 +453,7 @@ fn resolved(v: String) -> Value {
     }
 }
 
-fn state(s: &mut Session, _: &Value) -> CmdResult {
+fn state(s: &mut Session, _: NoParams) -> CmdResult {
     let a = &s.appearance;
     Ok(json!({
         "scheme": scheme_name(a.scheme),
@@ -328,8 +466,8 @@ fn state(s: &mut Session, _: &Value) -> CmdResult {
     }))
 }
 
-fn set_accent(s: &mut Session, v: &Value) -> CmdResult {
-    let accent = match p::str(v, "color") {
+fn set_accent(s: &mut Session, v: Accent) -> CmdResult {
+    let accent = match v.color.as_deref() {
         None => None,
         Some(c) => Some(pyrite_style::value::parse_color(c).ok_or_else(|| {
             CmdError::Params(format!("`{}` is not a CSS colour", c.chars().take(40).collect::<String>()))
@@ -340,17 +478,20 @@ fn set_accent(s: &mut Session, v: &Value) -> CmdResult {
     done(s, json!({"accent": accent.map(|c| c.hex())}))
 }
 
-fn set_font_size(s: &mut Session, v: &Value) -> CmdResult {
-    let size = match v.get("size") {
-        None | Some(Value::Null) => None,
+fn set_font_size(s: &mut Session, v: FontSize) -> CmdResult {
+    let size = match v.size {
+        None => None,
         Some(n) => {
-            let px = n.as_f64().map(|x| x as f32).filter(|x| FONT_SIZES.contains(x)).ok_or_else(|| {
-                CmdError::Params(format!(
-                    "`size` is a number of pixels from {} to {}",
-                    FONT_SIZES.start(),
-                    FONT_SIZES.end()
-                ))
-            })?;
+            let px =
+                Some(n).filter(|x| x.is_finite()).map(|x| x as f32).filter(|x| FONT_SIZES.contains(x)).ok_or_else(
+                    || {
+                        CmdError::Params(format!(
+                            "`size` is a number of pixels from {} to {}",
+                            FONT_SIZES.start(),
+                            FONT_SIZES.end()
+                        ))
+                    },
+                )?;
             Some(px)
         }
     };
@@ -359,10 +500,10 @@ fn set_font_size(s: &mut Session, v: &Value) -> CmdResult {
     done(s, json!({"fontSize": size}))
 }
 
-fn set_font(s: &mut Session, v: &Value) -> CmdResult {
-    let role = FontRole::parse(p::req_str(v, "role")?)
+fn set_font(s: &mut Session, v: SetFont) -> CmdResult {
+    let role = FontRole::parse(v.role.as_str())
         .ok_or_else(|| CmdError::Params("`role` is \"interface\", \"text\" or \"monospace\"".into()))?;
-    let family = match p::str(v, "family") {
+    let family = match v.family.as_deref() {
         None => None,
         Some(f) => Some(font_name(f).ok_or_else(|| {
             CmdError::Params("`family` is a font name: letters, digits, spaces, `-`, `_`, at most 64".into())
@@ -375,7 +516,7 @@ fn set_font(s: &mut Session, v: &Value) -> CmdResult {
 
 /// What a theme can select and change: the style tree's nodes, the built-in theme's variables,
 /// the properties of the subset.
-fn vocabulary(_: &mut Session, v: &Value) -> CmdResult {
+fn vocabulary(_: &mut Session, v: Vocabulary) -> CmdResult {
     use pyrite_style::{State, parse::PSEUDO_ELEMENTS, props::PROPERTIES, vocab};
     let all = json!({
         "nodes": vocab::NODES,
@@ -384,21 +525,20 @@ fn vocabulary(_: &mut Session, v: &Value) -> CmdResult {
         "pseudoClasses": State::NAMES.iter().copied().chain(["root", "is()", "where()", "not()"]).collect::<Vec<_>>(),
         "pseudoElements": PSEUDO_ELEMENTS.iter().map(|p| format!("::{p}")).collect::<Vec<_>>(),
     });
-    match p::str(v, "part") {
+    match v.part {
         None => Ok(all),
-        Some(part @ ("nodes" | "variables" | "properties")) => Ok(json!({ part: all.get(part) })),
-        Some(_) => Err(CmdError::Params("`part` is \"nodes\", \"variables\" or \"properties\"".into())),
+        Some(part) => Ok(json!({ part.as_str(): all.get(part.as_str()) })),
     }
 }
 
 /// How lines render: their element and runs (source range, style nodes, display).
-fn render(s: &mut Session, v: &Value) -> CmdResult {
-    let mode = match p::str(v, "mode") {
-        Some(m) => parse_mode(m)?,
+fn render(s: &mut Session, v: Render) -> CmdResult {
+    let mode = match v.mode {
+        Some(m) => parse_mode(m),
         None => s.appearance.mode,
     };
     let caret = s.tab.sel.focus.block;
-    let range = match p::usize(v, "block") {
+    let range = match v.block {
         Some(b) if b >= s.tab.doc.blocks.len() => {
             return Err(CmdError::Params(format!("no block {b} (the document has {})", s.tab.doc.blocks.len())));
         }

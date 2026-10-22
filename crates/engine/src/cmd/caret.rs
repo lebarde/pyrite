@@ -1,96 +1,96 @@
 //! Caret movement and selection. Pure: they never change the document.
 
-use serde_json::{Value, json};
+use serde_json::json;
 
 use pyrite_model::{Document, Pos};
 
-use crate::cmd::parse_pos;
-use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};
+use crate::params::NoParams;
+use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, params};
+
+params! {
+    pub struct Extend {
+        /// Move the selection's end only (Shift).
+        extend: Option<bool>,
+    }
+}
+
+params! {
+    pub struct Set {
+        /// Where the selection starts.
+        anchor: Pos,
+        /// Where it ends, with the caret (default: the anchor).
+        focus: Option<Pos>,
+    }
+}
+
+params! {
+    pub struct Find {
+        /// Text to select, on one line.
+        text: String,
+        /// Which match, from 1.
+        occurrence: Option<usize> = 1,
+    }
+}
 
 pub fn specs() -> Vec<CommandSpec> {
-    let ext = r#"{"extend"?: bool}"#;
     vec![
-        CommandSpec::new("caret.left", "Move Left", "Keyboard", left).caret().key("Left").params(ext).pure(),
-        CommandSpec::new("caret.right", "Move Right", "Keyboard", right).caret().key("Right").params(ext).pure(),
-        CommandSpec::new("caret.up", "Move Up", "Keyboard", up).caret().key("Up").params(ext).pure(),
-        CommandSpec::new("caret.down", "Move Down", "Keyboard", down).caret().key("Down").params(ext).pure(),
-        CommandSpec::new("caret.wordLeft", "Previous Word", "Keyboard", word_left)
-            .caret()
-            .key("Mod+Left")
-            .params(ext)
-            .pure(),
-        CommandSpec::new("caret.wordRight", "Next Word", "Keyboard", word_right)
-            .caret()
-            .key("Mod+Right")
-            .params(ext)
-            .pure(),
+        CommandSpec::new("caret.left", "Move Left", "Keyboard", left).caret().key("Left").pure(),
+        CommandSpec::new("caret.right", "Move Right", "Keyboard", right).caret().key("Right").pure(),
+        CommandSpec::new("caret.up", "Move Up", "Keyboard", up).caret().key("Up").pure(),
+        CommandSpec::new("caret.down", "Move Down", "Keyboard", down).caret().key("Down").pure(),
+        CommandSpec::new("caret.wordLeft", "Previous Word", "Keyboard", word_left).caret().key("Mod+Left").pure(),
+        CommandSpec::new("caret.wordRight", "Next Word", "Keyboard", word_right).caret().key("Mod+Right").pure(),
         CommandSpec::new("caret.paragraphUp", "Previous Paragraph", "Keyboard", paragraph_up)
             .caret()
             .key("Mod+Up")
-            .params(ext)
             .pure(),
         CommandSpec::new("caret.paragraphDown", "Next Paragraph", "Keyboard", paragraph_down)
             .caret()
             .key("Mod+Down")
-            .params(ext)
             .pure(),
-        CommandSpec::new("caret.lineStart", "Start of Paragraph", "Keyboard", home)
-            .caret()
-            .key("Home")
-            .params(ext)
-            .pure(),
-        CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end).caret().key("End").params(ext).pure(),
-        CommandSpec::new("caret.docStart", "Start of Document", "Keyboard", doc_start)
-            .caret()
-            .key("Mod+Home")
-            .params(ext)
-            .pure(),
-        CommandSpec::new("caret.docEnd", "End of Document", "Keyboard", doc_end)
-            .caret()
-            .key("Mod+End")
-            .params(ext)
-            .pure(),
+        CommandSpec::new("caret.lineStart", "Start of Paragraph", "Keyboard", home).caret().key("Home").pure(),
+        CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end).caret().key("End").pure(),
+        CommandSpec::new("caret.docStart", "Start of Document", "Keyboard", doc_start).caret().key("Mod+Home").pure(),
+        CommandSpec::new("caret.docEnd", "End of Document", "Keyboard", doc_end).caret().key("Mod+End").pure(),
         CommandSpec::new("select.all", "Select All", "Edit › Selection", all).caret().key("Mod+A").pure(),
         CommandSpec::new("select.set", "Set Selection", "Agents", set)
             .caret()
-            .params(r#"{"anchor": {"block": n, "off": n}, "focus"?: {"block": n, "off": n}}"#)
             .example(r#"{"anchor": {"block": 1, "off": 0}, "focus": {"block": 1, "off": 4}}"#)
             .pure(),
         CommandSpec::new("select.text", "Select Text", "Agents", select_text)
             .caret()
-            .params(r#"{"text": string, "occurrence"?: n (1-based)}"#)
             .example(r#"{"text": "command"}"#)
             .pure(),
     ]
 }
 
-fn place(s: &mut Session, v: &Value, to: pyrite_model::Pos) -> CmdResult {
-    let extend = p::bool(v, "extend").unwrap_or(false);
+fn place(s: &mut Session, v: &Extend, to: pyrite_model::Pos) -> CmdResult {
+    let extend = v.extend.unwrap_or(false);
     s.tab.sel = if extend { Selection { anchor: s.tab.sel.anchor, focus: to } } else { Selection::caret(to) };
     Ok(json!({"selection": s.tab.sel}))
 }
 
-fn left(s: &mut Session, v: &Value) -> CmdResult {
-    let to = if !s.tab.sel.is_collapsed() && !p::bool(v, "extend").unwrap_or(false) {
+fn left(s: &mut Session, v: Extend) -> CmdResult {
+    let to = if !s.tab.sel.is_collapsed() && !v.extend.unwrap_or(false) {
         s.tab.sel.ordered().0
     } else {
         s.tab.doc.prev(s.tab.sel.focus).unwrap_or(s.tab.sel.focus)
     };
-    place(s, v, to)
+    place(s, &v, to)
 }
 
-fn right(s: &mut Session, v: &Value) -> CmdResult {
-    let to = if !s.tab.sel.is_collapsed() && !p::bool(v, "extend").unwrap_or(false) {
+fn right(s: &mut Session, v: Extend) -> CmdResult {
+    let to = if !s.tab.sel.is_collapsed() && !v.extend.unwrap_or(false) {
         s.tab.sel.ordered().1
     } else {
         s.tab.doc.next(s.tab.sel.focus).unwrap_or(s.tab.sel.focus)
     };
-    place(s, v, to)
+    place(s, &v, to)
 }
 
 /// The same character column one paragraph up or down (clamped to its length). The desktop
 /// editor moves by *visual* rows instead, from its layout, through `select.set`.
-fn vertical(s: &mut Session, v: &Value, down: bool) -> CmdResult {
+fn vertical(s: &mut Session, v: &Extend, down: bool) -> CmdResult {
     let f = s.tab.sel.focus;
     let target =
         if down { f.block.checked_add(1).filter(|b| *b < s.tab.doc.blocks.len()) } else { f.block.checked_sub(1) };
@@ -107,12 +107,12 @@ fn vertical(s: &mut Session, v: &Value, down: bool) -> CmdResult {
     place(s, v, to)
 }
 
-fn up(s: &mut Session, v: &Value) -> CmdResult {
-    vertical(s, v, false)
+fn up(s: &mut Session, v: Extend) -> CmdResult {
+    vertical(s, &v, false)
 }
 
-fn down(s: &mut Session, v: &Value) -> CmdResult {
-    vertical(s, v, true)
+fn down(s: &mut Session, v: Extend) -> CmdResult {
+    vertical(s, &v, true)
 }
 
 /// What a word move skips over as one group: spaces, word characters, or punctuation.
@@ -178,14 +178,14 @@ pub fn word_start(doc: &Document, from: Pos) -> Pos {
     Pos::new(from.block, off)
 }
 
-fn word_left(s: &mut Session, v: &Value) -> CmdResult {
+fn word_left(s: &mut Session, v: Extend) -> CmdResult {
     let to = word_start(&s.tab.doc, s.tab.sel.focus);
-    place(s, v, to)
+    place(s, &v, to)
 }
 
-fn word_right(s: &mut Session, v: &Value) -> CmdResult {
+fn word_right(s: &mut Session, v: Extend) -> CmdResult {
     let to = word_end(&s.tab.doc, s.tab.sel.focus);
-    place(s, v, to)
+    place(s, &v, to)
 }
 
 fn blank(doc: &Document, b: usize) -> bool {
@@ -194,65 +194,66 @@ fn blank(doc: &Document, b: usize) -> bool {
 
 /// The start of the paragraph, or of the previous one when already there (blank lines are
 /// skipped); the document start at the top.
-fn paragraph_up(s: &mut Session, v: &Value) -> CmdResult {
+fn paragraph_up(s: &mut Session, v: Extend) -> CmdResult {
     let f = s.tab.sel.focus;
     let to = if f.off > 0 {
         Pos::new(f.block, 0)
     } else {
         (0..f.block).rev().find(|b| !blank(&s.tab.doc, *b)).map_or_else(|| s.tab.doc.start(), |b| Pos::new(b, 0))
     };
-    place(s, v, to)
+    place(s, &v, to)
 }
 
 /// The start of the next paragraph (blank lines are skipped); the document end at the bottom.
-fn paragraph_down(s: &mut Session, v: &Value) -> CmdResult {
+fn paragraph_down(s: &mut Session, v: Extend) -> CmdResult {
     let f = s.tab.sel.focus;
     let next = f.block.saturating_add(1);
     let to = (next..s.tab.doc.blocks.len())
         .find(|b| !blank(&s.tab.doc, *b))
         .map_or_else(|| s.tab.doc.end(), |b| Pos::new(b, 0));
-    place(s, v, to)
+    place(s, &v, to)
 }
 
-fn home(s: &mut Session, v: &Value) -> CmdResult {
+fn home(s: &mut Session, v: Extend) -> CmdResult {
     let to = pyrite_model::Pos::new(s.tab.sel.focus.block, 0);
-    place(s, v, to)
+    place(s, &v, to)
 }
 
-fn end(s: &mut Session, v: &Value) -> CmdResult {
+fn end(s: &mut Session, v: Extend) -> CmdResult {
     let b = s.tab.sel.focus.block;
     let to = pyrite_model::Pos::new(b, s.tab.doc.block(b).map_or(0, |x| x.text.len()));
-    place(s, v, to)
+    place(s, &v, to)
 }
 
-fn doc_start(s: &mut Session, v: &Value) -> CmdResult {
+fn doc_start(s: &mut Session, v: Extend) -> CmdResult {
     let to = s.tab.doc.start();
-    place(s, v, to)
+    place(s, &v, to)
 }
 
-fn doc_end(s: &mut Session, v: &Value) -> CmdResult {
+fn doc_end(s: &mut Session, v: Extend) -> CmdResult {
     let to = s.tab.doc.end();
-    place(s, v, to)
+    place(s, &v, to)
 }
 
-fn all(s: &mut Session, _: &Value) -> CmdResult {
+fn all(s: &mut Session, _: NoParams) -> CmdResult {
     s.tab.sel = Selection { anchor: s.tab.doc.start(), focus: s.tab.doc.end() };
     Ok(json!({"selection": s.tab.sel}))
 }
 
-fn set(s: &mut Session, v: &Value) -> CmdResult {
-    let anchor = parse_pos(s, v.get("anchor"))?.ok_or_else(|| CmdError::Params("`anchor` is required".into()))?;
-    let focus = parse_pos(s, v.get("focus"))?.unwrap_or(anchor);
+fn set(s: &mut Session, v: Set) -> CmdResult {
+    let anchor = s.tab.doc.check(v.anchor).map(|()| v.anchor)?;
+    let focus = v.focus.unwrap_or(anchor);
+    s.tab.doc.check(focus)?;
     s.tab.sel = Selection { anchor, focus };
     Ok(json!({"selection": s.tab.sel}))
 }
 
-fn select_text(s: &mut Session, v: &Value) -> CmdResult {
-    let needle = p::req_str(v, "text")?;
+fn select_text(s: &mut Session, v: Find) -> CmdResult {
+    let needle = v.text.as_str();
     if needle.is_empty() || needle.contains('\n') {
         return Err(CmdError::Params("`text` must be non-empty and on one line".into()));
     }
-    let wanted = p::usize(v, "occurrence").unwrap_or(1).max(1);
+    let wanted = v.occurrence.unwrap_or(1).max(1);
     let mut seen = 0usize;
     for (i, b) in s.tab.doc.blocks.iter().enumerate() {
         for (off, _) in b.text.match_indices(needle) {

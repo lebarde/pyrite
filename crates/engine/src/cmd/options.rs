@@ -5,36 +5,109 @@ use pyrite_model::VaultPath;
 use serde_json::{Value, json};
 
 use crate::options::{MAX_SETTING, NewNoteLocation};
-use crate::{CmdError, CmdResult, CommandSpec, Session, p};
+use crate::params::Toggle;
+use crate::{CmdError, CmdResult, CommandSpec, Session, params};
+
+crate::choice! {
+    pub enum Location {
+        Root = "root",
+        /// the open note's folder
+        Current = "current",
+        /// the `folder` setting
+        Folder = "folder",
+    }
+}
+
+params! {
+    pub struct NewLocation {
+        location: Location,
+        /// With "folder": the folder, in the vault ("" for its root).
+        folder: Option<String>,
+    }
+}
+
+params! {
+    /// The location becomes "folder".
+    pub struct Folder {
+        /// In the vault; "" for its root.
+        folder: String,
+    }
+}
+
+params! {
+    pub struct AttachmentFolder {
+        /// A vault folder, "" for its root, "./" or "./sub" under the open note's folder.
+        folder: String,
+    }
+}
+
+params! {
+    pub struct TemplatesFolder {
+        /// In the vault; "" for none.
+        folder: String,
+    }
+}
+
+params! {
+    pub struct DateFormat {
+        /// YYYY MM DD dddd MMMM… ; [text] is kept as is.
+        format: String,
+    }
+}
+
+params! {
+    pub struct TimeFormat {
+        /// HH mm ss h A…
+        format: String,
+    }
+}
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("files.setUpdateLinks", "Automatically Update Internal Links", "Settings › Files and links", set_update_links)
-            .params(r#"{"value"?: bool (default: toggle)}"#)
-            .example(r#"{"value": true}"#)
-            .pure(),
-        CommandSpec::new("files.setNewNoteLocation", "Default Location for New Notes", "Settings › Files and links", set_new_note_location)
-            .params(r#"{"location": "root" | "current" (the open note's folder) | "folder", "folder"?: string (with "folder")}"#)
-            .example(r#"{"location": "current"}"#)
-            .pure(),
-        CommandSpec::new("files.setNewNoteFolder", "Folder for New Notes", "Settings › Files and links", set_new_note_folder)
-            .params(r#"{"folder": string (in the vault; "" for its root)} (the location becomes "folder")"#)
-            .example(r#"{"folder": "Inbox"}"#)
-            .pure(),
-        CommandSpec::new("files.setAttachmentFolder", "Default Location for New Attachments", "Settings › Files and links", set_attachment_folder)
-            .params(r#"{"folder": string (a vault folder, "" for its root, "./" or "./sub" under the open note's folder)}"#)
-            .example(r#"{"folder": "attachments"}"#)
-            .pure(),
-        CommandSpec::new("templates.setFolder", "Template Folder Location", "Settings › Templates", set_templates_folder)
-            .params(r#"{"folder": string (in the vault; "" for none)}"#)
-            .example(r#"{"folder": "Templates"}"#)
-            .pure(),
+        CommandSpec::new(
+            "files.setUpdateLinks",
+            "Automatically Update Internal Links",
+            "Settings › Files and links",
+            set_update_links,
+        )
+        .example(r#"{"value": true}"#)
+        .pure(),
+        CommandSpec::new(
+            "files.setNewNoteLocation",
+            "Default Location for New Notes",
+            "Settings › Files and links",
+            set_new_note_location,
+        )
+        .example(r#"{"location": "current"}"#)
+        .pure(),
+        CommandSpec::new(
+            "files.setNewNoteFolder",
+            "Folder for New Notes",
+            "Settings › Files and links",
+            set_new_note_folder,
+        )
+        .example(r#"{"folder": "Inbox"}"#)
+        .pure(),
+        CommandSpec::new(
+            "files.setAttachmentFolder",
+            "Default Location for New Attachments",
+            "Settings › Files and links",
+            set_attachment_folder,
+        )
+        .example(r#"{"folder": "attachments"}"#)
+        .pure(),
+        CommandSpec::new(
+            "templates.setFolder",
+            "Template Folder Location",
+            "Settings › Templates",
+            set_templates_folder,
+        )
+        .example(r#"{"folder": "Templates"}"#)
+        .pure(),
         CommandSpec::new("templates.setDateFormat", "Template Date Format", "Settings › Templates", set_date_format)
-            .params(r#"{"format": string (YYYY MM DD dddd MMMM… ; [text] is kept as is)}"#)
             .example(r#"{"format": "DD/MM/YYYY"}"#)
             .pure(),
         CommandSpec::new("templates.setTimeFormat", "Template Time Format", "Settings › Templates", set_time_format)
-            .params(r#"{"format": string (HH mm ss h A…)}"#)
             .example(r#"{"format": "HH:mm"}"#)
             .pure(),
     ]
@@ -50,8 +123,8 @@ fn done(s: &Session, mut v: Value) -> CmdResult {
 }
 
 /// A folder of the vault as a setting: `""` (the root) or a clean vault path.
-fn folder(v: &Value) -> Result<String, CmdError> {
-    let raw = p::req_str(v, "folder")?.trim().trim_matches('/');
+fn folder(raw: &str) -> Result<String, CmdError> {
+    let raw = raw.trim().trim_matches('/');
     if raw.len() > MAX_SETTING {
         return Err(CmdError::Params(format!("`folder` is at most {MAX_SETTING} bytes")));
     }
@@ -61,62 +134,60 @@ fn folder(v: &Value) -> Result<String, CmdError> {
     Ok(VaultPath::new(raw)?.as_str().to_string())
 }
 
-fn format(v: &Value) -> Result<String, CmdError> {
-    let f = p::req_str(v, "format")?;
+fn format(f: &str) -> Result<String, CmdError> {
     if f.len() > MAX_SETTING {
         return Err(CmdError::Params(format!("`format` is at most {MAX_SETTING} bytes")));
     }
     Ok(f.to_string())
 }
 
-fn set_update_links(s: &mut Session, v: &Value) -> CmdResult {
-    s.options.update_links = p::bool(v, "value").unwrap_or(!s.options.update_links);
+fn set_update_links(s: &mut Session, v: Toggle) -> CmdResult {
+    s.options.update_links = v.value.unwrap_or(!s.options.update_links);
     done(s, json!({"updateLinks": s.options.update_links}))
 }
 
-fn set_new_note_location(s: &mut Session, v: &Value) -> CmdResult {
-    let location = match p::req_str(v, "location")? {
-        "root" => NewNoteLocation::Root,
-        "current" => NewNoteLocation::Current,
-        "folder" => NewNoteLocation::Folder,
-        _ => return Err(CmdError::Params("`location` is \"root\", \"current\" or \"folder\"".into())),
+fn set_new_note_location(s: &mut Session, v: NewLocation) -> CmdResult {
+    let location = match v.location {
+        Location::Root => NewNoteLocation::Root,
+        Location::Current => NewNoteLocation::Current,
+        Location::Folder => NewNoteLocation::Folder,
     };
-    if v.get("folder").is_some() {
-        s.options.new_note_folder = folder(v)?;
+    if let Some(f) = &v.folder {
+        s.options.new_note_folder = folder(f)?;
     }
     s.options.new_note_location = location;
     done(s, json!({"location": location.name(), "folder": s.options.new_note_folder}))
 }
 
-fn set_new_note_folder(s: &mut Session, v: &Value) -> CmdResult {
-    s.options.new_note_folder = folder(v)?;
+fn set_new_note_folder(s: &mut Session, v: Folder) -> CmdResult {
+    s.options.new_note_folder = folder(&v.folder)?;
     s.options.new_note_location = NewNoteLocation::Folder;
     done(s, json!({"location": "folder", "folder": s.options.new_note_folder}))
 }
 
-fn set_attachment_folder(s: &mut Session, v: &Value) -> CmdResult {
-    let raw = p::req_str(v, "folder")?.trim();
+fn set_attachment_folder(s: &mut Session, v: AttachmentFolder) -> CmdResult {
+    let raw = v.folder.trim();
     let folder = if raw == "." || raw.starts_with("./") {
         let rest = raw.get(1..).unwrap_or("").trim_matches('/');
         if rest.is_empty() { "./".to_string() } else { format!("./{}", VaultPath::new(rest)?.as_str()) }
     } else {
-        folder(v)?
+        folder(raw)?
     };
     s.options.attachment_folder = folder;
     done(s, json!({"folder": s.options.attachment_folder}))
 }
 
-fn set_templates_folder(s: &mut Session, v: &Value) -> CmdResult {
-    s.options.templates_folder = folder(v)?;
+fn set_templates_folder(s: &mut Session, v: TemplatesFolder) -> CmdResult {
+    s.options.templates_folder = folder(&v.folder)?;
     done(s, json!({"folder": s.options.templates_folder}))
 }
 
-fn set_date_format(s: &mut Session, v: &Value) -> CmdResult {
-    s.options.date_format = format(v)?;
+fn set_date_format(s: &mut Session, v: DateFormat) -> CmdResult {
+    s.options.date_format = format(&v.format)?;
     done(s, json!({"format": s.options.date_format}))
 }
 
-fn set_time_format(s: &mut Session, v: &Value) -> CmdResult {
-    s.options.time_format = format(v)?;
+fn set_time_format(s: &mut Session, v: TimeFormat) -> CmdResult {
+    s.options.time_format = format(&v.format)?;
     done(s, json!({"format": s.options.time_format}))
 }

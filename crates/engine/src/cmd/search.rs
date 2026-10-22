@@ -12,7 +12,52 @@
 use pyrite_model::{Pos, VaultItem, VaultPath};
 use serde_json::{Value, json};
 
-use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, p};
+use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, params};
+
+params! {
+    pub struct Find {
+        /// The text to find.
+        query: String,
+        case_sensitive: Option<bool> = false,
+    }
+}
+
+params! {
+    pub struct Replace {
+        /// The text to replace (default: the selected text).
+        find: Option<String>,
+        /// What replaces it.
+        replace: String,
+        /// Every match, not only the next one.
+        all: Option<bool> = false,
+        case_sensitive: Option<bool> = true,
+    }
+}
+
+params! {
+    pub struct Tags {
+        /// A tag, with or without `#`.
+        tag: Option<String>,
+    }
+}
+
+params! {
+    pub struct Switcher {
+        /// Fuzzy text over note names.
+        query: Option<String>,
+    }
+}
+
+params! {
+    /// Each note with its matching lines: block, text, highlighted byte ranges.
+    pub struct Global {
+        /// Words that must all appear, "exact phrases", -excluded, path:…, file:…, tag:….
+        query: String,
+        case_sensitive: Option<bool> = false,
+        /// Notes, at most 1000.
+        limit: Option<usize> = 200,
+    }
+}
 
 const MAX_SEARCH_RESULTS: usize = 1_000;
 
@@ -20,24 +65,20 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("find.find", "Find in File", "Search › In File", find_in_file)
             .key("Mod+F")
-            .params(r#"{"query": string, "caseSensitive"?: bool}"#)
             .example(r#"{"query": "Pyrite"}"#)
             .pure(),
         CommandSpec::new("find.replace", "Replace in File", "Search › In File", replace_in_file)
             .key("Mod+H")
-            .params(r#"{"find": string, "replace": string, "all"?: bool, "caseSensitive"?: bool}"#)
             .example(r#"{"find": "Pyrite", "replace": "Pyrite App", "all": false}"#),
         CommandSpec::new("search.tags", "Search Tags", "Search › Tags", search_tags)
-            .params(r#"{"tag"?: string} (with a tag: its notes; without: every tag, and `counts`: each tag and nested-tag parent with its number of notes)"#)
+            .note("with a tag: its notes; without: every tag, and `counts`: each tag and nested-tag parent with its number of notes")
             .example(r#"{"tag": "project"}"#)
             .pure(),
         CommandSpec::new("nav.quickSwitcher", "Open Quick Switcher", "Search › Quick Switcher", quick_switcher)
             .key("Mod+O")
-            .params(r#"{"query"?: string}"#)
             .example(r#"{"query": "Note"}"#)
             .pure(),
         CommandSpec::new("search.global", "Search in Vault", "Search › Vault", search_global)
-            .params(r#"{"query": string (words that must all appear, "exact phrases", -excluded, path:…, file:…, tag:…), "caseSensitive"?: bool, "limit"?: n (notes, default 200)} (each note with its matching lines: block, text, highlighted byte ranges)"#)
             .example(r#"{"query": "Pyrite"}"#)
             .pure(),
     ]
@@ -95,16 +136,16 @@ fn snippet(line: &str, hits: &[(usize, usize)]) -> (String, Vec<(usize, usize)>)
 /// The search pane's search: every note matching the query (see [`crate::query`]), with its
 /// matching lines (block index, text, highlighted ranges). The open note is searched as it is
 /// in the editor, unsaved changes included.
-fn search_global(s: &mut Session, v: &Value) -> CmdResult {
-    let raw = p::req_str(v, "query")?;
-    let q = crate::query::Query::parse(raw, p::bool(v, "caseSensitive").unwrap_or(false));
+fn search_global(s: &mut Session, v: Global) -> CmdResult {
+    let raw = v.query.as_str();
+    let q = crate::query::Query::parse(raw, v.case_sensitive.unwrap_or(false));
     if let Some(e) = &q.error {
         return Err(CmdError::Params(e.clone()));
     }
     if q.is_empty() {
         return Err(CmdError::Params("`query` has nothing to look for".into()));
     }
-    let limit = p::usize(v, "limit").unwrap_or(200).clamp(1, MAX_SEARCH_RESULTS);
+    let limit = v.limit.unwrap_or(200).clamp(1, MAX_SEARCH_RESULTS);
     let mut tags_of: std::collections::HashMap<&VaultPath, Vec<String>> = std::collections::HashMap::new();
     for (tag, notes) in &s.graph.tags {
         for n in notes {
@@ -180,12 +221,12 @@ fn search_global(s: &mut Session, v: &Value) -> CmdResult {
     }))
 }
 
-fn find_in_file(s: &mut Session, v: &Value) -> CmdResult {
-    let query = p::req_str(v, "query")?;
+fn find_in_file(s: &mut Session, v: Find) -> CmdResult {
+    let query = v.query.as_str();
     if query.is_empty() {
         return Err(CmdError::Params("`query` cannot be empty".into()));
     }
-    let case_sensitive = p::bool(v, "caseSensitive").unwrap_or(false);
+    let case_sensitive = v.case_sensitive.unwrap_or(false);
 
     let mut matches = Vec::new();
     let query_cmp = if case_sensitive { query.to_string() } else { query.to_lowercase() };
@@ -235,8 +276,8 @@ fn find_in_file(s: &mut Session, v: &Value) -> CmdResult {
     }))
 }
 
-fn replace_in_file(s: &mut Session, v: &Value) -> CmdResult {
-    let find_str = match p::str(v, "find") {
+fn replace_in_file(s: &mut Session, v: Replace) -> CmdResult {
+    let find_str = match v.find.as_deref() {
         Some(f) if !f.is_empty() => f.to_string(),
         _ => {
             let sel = s.selected_text();
@@ -247,9 +288,13 @@ fn replace_in_file(s: &mut Session, v: &Value) -> CmdResult {
         }
     };
     // Required: a missing `replace` must not silently delete the text found.
-    let replace_str = p::req_str(v, "replace")?;
-    let replace_all = p::bool(v, "all").unwrap_or(false);
-    let case_sensitive = p::bool(v, "caseSensitive").unwrap_or(true);
+    let replace_str = v.replace.as_str();
+    // A block is one line: a line break in the replacement would corrupt the document.
+    if replace_str.contains(['\n', '\r']) {
+        return Err(CmdError::Params("`replace` is one line (no line break)".into()));
+    }
+    let replace_all = v.all.unwrap_or(false);
+    let case_sensitive = v.case_sensitive.unwrap_or(true);
 
     if !case_sensitive {
         return Err(CmdError::Params("case-insensitive replacement is not supported yet".into()));
@@ -288,8 +333,8 @@ fn replace_in_file(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"replaced": count}))
 }
 
-fn search_tags(s: &mut Session, v: &Value) -> CmdResult {
-    let tag = p::str(v, "tag").map(|t| t.strip_prefix('#').unwrap_or(t).trim());
+fn search_tags(s: &mut Session, v: Tags) -> CmdResult {
+    let tag = v.tag.as_deref().map(|t| t.strip_prefix('#').unwrap_or(t).trim());
     match tag {
         Some(t) if !t.is_empty() => {
             let notes = s.graph.notes_with_tag(t);
@@ -319,8 +364,8 @@ fn search_tags(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 /// The notes for the Quick Switcher, best fuzzy match first (the name counts more than the path).
-fn quick_switcher(s: &mut Session, v: &Value) -> CmdResult {
-    let query = p::str(v, "query").unwrap_or("").trim().to_string();
+fn quick_switcher(s: &mut Session, v: Switcher) -> CmdResult {
+    let query = v.query.as_deref().unwrap_or("").trim().to_string();
     let notes = vault_notes(s);
     let mut found: Vec<(i32, &VaultPath)> = notes
         .iter()

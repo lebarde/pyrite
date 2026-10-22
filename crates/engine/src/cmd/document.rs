@@ -3,31 +3,41 @@
 
 use serde_json::{Value, json};
 
-use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};
+use crate::params::NoParams;
+use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, params};
+
+params! {
+    pub struct Text {
+        /// The whole text, in Markdown (lines become blocks).
+        text: String,
+    }
+}
+
+params! {
+    pub struct Title {
+        /// At most 1000 characters.
+        title: String,
+    }
+}
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("document.getText", "Get Text", "Agents", get_text).pure(),
         CommandSpec::new("document.inspect", "Inspect Document", "Agents", inspect).pure(),
         CommandSpec::new("document.outline", "Outline", "View › Outline", outline)
-            .params(
-                r#"{} (the note's headings in order: level, text, block; `current`: the heading the caret is under)"#,
-            )
+            .note("the note's headings in order: level, text, block; `current`: the heading the caret is under")
             .pure(),
-        CommandSpec::new("document.setText", "Set Text", "Agents", set_text)
-            .params(r#"{"text": string}"#)
-            .example(r#"{"text": "One\nTwo"}"#),
+        CommandSpec::new("document.setText", "Set Text", "Agents", set_text).example(r#"{"text": "One\nTwo"}"#),
         CommandSpec::new("document.setTitle", "Set Title", "File › Properties", set_title)
-            .params(r#"{"title": string}"#)
             .example(r#"{"title": "Notes"}"#),
     ]
 }
 
-fn get_text(s: &mut Session, _: &Value) -> CmdResult {
+fn get_text(s: &mut Session, _: NoParams) -> CmdResult {
     Ok(json!({"text": s.tab.doc.plain_text()}))
 }
 
-fn inspect(s: &mut Session, _: &Value) -> CmdResult {
+fn inspect(s: &mut Session, _: NoParams) -> CmdResult {
     let blocks: Vec<Value> =
         s.tab.doc.blocks.iter().enumerate().map(|(i, b)| json!({"index": i, "text": b.text, "kind": b.kind})).collect();
     Ok(json!({
@@ -42,14 +52,14 @@ fn inspect(s: &mut Session, _: &Value) -> CmdResult {
     }))
 }
 
-fn set_text(s: &mut Session, v: &Value) -> CmdResult {
-    s.tab.doc.set_text(p::req_str(v, "text")?)?;
+fn set_text(s: &mut Session, a: Text) -> CmdResult {
+    s.tab.doc.set_text(&a.text)?;
     s.tab.sel = Selection::caret(s.tab.doc.end());
     Ok(json!({"blocks": s.tab.doc.blocks.len()}))
 }
 
-fn set_title(s: &mut Session, v: &Value) -> CmdResult {
-    let t = p::req_str(v, "title")?;
+fn set_title(s: &mut Session, a: Title) -> CmdResult {
+    let t = a.title.as_str();
     if t.chars().count() > 1000 {
         return Err(CmdError::Params("`title` is limited to 1000 characters".into()));
     }
@@ -69,7 +79,7 @@ pub fn headings(doc: &pyrite_model::Document) -> Vec<(u8, String, usize)> {
     doc.blocks.iter().enumerate().filter_map(|(i, b)| b.kind.heading_level().map(|l| (l, heading_text(b), i))).collect()
 }
 
-fn outline(s: &mut Session, _: &Value) -> CmdResult {
+fn outline(s: &mut Session, _: NoParams) -> CmdResult {
     let hs = headings(&s.tab.doc);
     let caret = s.tab.sel.focus.block;
     let current = hs.iter().rposition(|(_, _, b)| *b <= caret);

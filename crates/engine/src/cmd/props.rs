@@ -9,39 +9,57 @@
     clippy::indexing_slicing
 )]
 
-use serde_json::{Value, json};
+use serde_json::json;
 
-use crate::{CmdError, CmdResult, CommandSpec, Session, p};
+use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
 const MAX_PROP_KEY_LEN: usize = 256;
 const MAX_PROP_VAL_LEN: usize = 8192;
 
+params! {
+    pub struct Property {
+        /// The property's name.
+        key: String,
+        /// Its value (default: empty).
+        value: Option<String>,
+    }
+}
+
+params! {
+    pub struct Key {
+        /// The property's name.
+        key: String,
+    }
+}
+
+params! {
+    pub struct Tag {
+        /// A tag, with or without `#` (nested: `a/b`).
+        tag: String,
+    }
+}
+
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("props.addProperty", "Add Property", "Properties › Metadata", add_property)
-            .params(r#"{"key": string, "value": string}"#)
             .example(r#"{"key": "author", "value": "Pyrite"}"#),
         CommandSpec::new("props.editProperty", "Edit Property", "Properties › Metadata", edit_property)
-            .params(r#"{"key": string, "value": string}"#)
             .example(r#"{"key": "status", "value": "published"}"#),
         CommandSpec::new("props.removeProperty", "Remove Property", "Properties › Metadata", remove_property)
-            .params(r#"{"key": string}"#)
             .example(r#"{"key": "status"}"#),
-        CommandSpec::new("props.addTag", "Add Tag", "Properties › Tags", add_tag)
-            .params(r#"{"tag": string}"#)
-            .example(r#"{"tag": "project"}"#),
+        CommandSpec::new("props.addTag", "Add Tag", "Properties › Tags", add_tag).example(r#"{"tag": "project"}"#),
     ]
 }
 
-fn add_property(s: &mut Session, v: &Value) -> CmdResult {
-    let key = p::req_str(v, "key")?.trim();
+fn add_property(s: &mut Session, a: Property) -> CmdResult {
+    let key = a.key.trim();
     if key.is_empty() {
         return Err(CmdError::Params("property `key` cannot be empty".into()));
     }
     if key.len() > MAX_PROP_KEY_LEN {
         return Err(CmdError::Params(format!("property key exceeds max length of {MAX_PROP_KEY_LEN} bytes")));
     }
-    let val = p::str(v, "value").unwrap_or("");
+    let val = a.value.as_deref().unwrap_or("");
     if val.len() > MAX_PROP_VAL_LEN {
         return Err(CmdError::Params(format!("property value exceeds max length of {MAX_PROP_VAL_LEN} bytes")));
     }
@@ -55,12 +73,12 @@ fn add_property(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"key": key, "value": val}))
 }
 
-fn edit_property(s: &mut Session, v: &Value) -> CmdResult {
-    let key = p::req_str(v, "key")?.trim();
+fn edit_property(s: &mut Session, a: Property) -> CmdResult {
+    let key = a.key.trim();
     if key.is_empty() {
         return Err(CmdError::Params("property `key` cannot be empty".into()));
     }
-    let val = p::str(v, "value").unwrap_or("");
+    let val = a.value.as_deref().unwrap_or("");
     if val.len() > MAX_PROP_VAL_LEN {
         return Err(CmdError::Params(format!("property value exceeds max length of {MAX_PROP_VAL_LEN} bytes")));
     }
@@ -74,8 +92,8 @@ fn edit_property(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"key": key, "value": val}))
 }
 
-fn remove_property(s: &mut Session, v: &Value) -> CmdResult {
-    let key = p::req_str(v, "key")?.trim();
+fn remove_property(s: &mut Session, a: Key) -> CmdResult {
+    let key = a.key.trim();
     let removed = s.tab.doc.frontmatter.remove(key);
     match removed {
         Some(val) => {
@@ -86,8 +104,8 @@ fn remove_property(s: &mut Session, v: &Value) -> CmdResult {
     }
 }
 
-fn add_tag(s: &mut Session, v: &Value) -> CmdResult {
-    let raw_tag = p::req_str(v, "tag")?.trim();
+fn add_tag(s: &mut Session, a: Tag) -> CmdResult {
+    let raw_tag = a.tag.trim();
     let tag = raw_tag.strip_prefix('#').unwrap_or(raw_tag).trim();
     if tag.is_empty() {
         return Err(CmdError::Params("`tag` cannot be empty".into()));

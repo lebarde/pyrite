@@ -6,28 +6,41 @@ use std::path::PathBuf;
 
 use serde_json::{Value, json};
 
-use crate::{CmdError, CmdResult, CommandSpec, Session, io, mermaid, p};
+use crate::params::FilePath;
+use crate::{CmdError, CmdResult, CommandSpec, Session, io, mermaid, params};
+
+params! {
+    pub struct Export {
+        /// A block of the diagram (default: every diagram of the note).
+        block: Option<usize>,
+        /// Draw this instead.
+        source: Option<String>,
+        /// Write the SVG of the one diagram there; relative: in the vault.
+        path: Option<FilePath>,
+        /// Also its shapes, lines and texts.
+        geometry: Option<bool>,
+    }
+}
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("document.exportMermaid", "Export Mermaid Diagrams", "Agents", export)
-            .params(r#"{"block"?: usize (a block of the diagram; default: every diagram of the note), "source"?: string (draw this instead), "path"?: string (write the SVG of the one diagram there; relative: in the vault), "geometry"?: bool (also its shapes, lines and texts)}"#)
             .example(r#"{"source": "graph LR\nA-->B"}"#),
     ]
 }
 
-fn export(s: &mut Session, v: &Value) -> CmdResult {
+fn export(s: &mut Session, v: Export) -> CmdResult {
     let theme = std::sync::Arc::clone(s.appearance.theme());
     let look = mermaid::look(&theme);
-    let with_geometry = p::bool(v, "geometry") == Some(true);
+    let with_geometry = v.geometry == Some(true);
     let mut found: Vec<(Option<(usize, usize)>, String)> = Vec::new();
-    if let Some(src) = p::str(v, "source") {
+    if let Some(src) = v.source.as_deref() {
         if src.len() > pyrite_render::mermaid::MAX_SOURCE_BYTES {
             return Err(CmdError::Params("`source` is too large".into()));
         }
         found.push((None, src.to_string()));
     } else {
-        let block = p::usize(v, "block");
+        let block = v.block;
         if let Some(b) = block
             && b >= s.tab.doc.blocks.len()
         {
@@ -68,7 +81,7 @@ fn export(s: &mut Session, v: &Value) -> CmdResult {
         }
         out.push(Value::Object(d));
     }
-    let Some(path) = p::str(v, "path") else { return Ok(json!({"diagrams": out})) };
+    let Some(path) = v.path.as_deref() else { return Ok(json!({"diagrams": out})) };
     if path.trim().is_empty() {
         return Err(CmdError::Params("`path` is empty".into()));
     }

@@ -273,7 +273,7 @@ impl Session {
                 sel: self.tab.sel,
             }));
         }
-        let run = spec.run;
+        let run = &spec.run;
         let timer = crate::log::Timer::start();
         self.depth += 1;
         let caught = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(self, params)));

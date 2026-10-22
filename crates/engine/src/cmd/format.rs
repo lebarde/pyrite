@@ -10,67 +10,98 @@ use std::sync::Arc;
 use pyrite_model::{Block, BlockKind, Pos, line};
 use serde_json::{Value, json};
 
-use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};
+use crate::params::{NoParams, Schema, Toggle};
+use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, params};
+
+/// A heading level: 0 (a paragraph), 1 to 6, or "quote".
+#[derive(Debug, Clone, Copy)]
+pub struct Level(BlockKind);
+
+impl<'de> serde::Deserialize<'de> for Level {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        let kind = match Value::deserialize(d)? {
+            Value::String(q) if q == "quote" => BlockKind::Quote,
+            l => match l.as_u64() {
+                Some(0) => BlockKind::Normal,
+                Some(1) => BlockKind::Heading1,
+                Some(2) => BlockKind::Heading2,
+                Some(3) => BlockKind::Heading3,
+                Some(4) => BlockKind::Heading4,
+                Some(5) => BlockKind::Heading5,
+                Some(6) => BlockKind::Heading6,
+                _ => return Err(serde::de::Error::custom("`level` is 0 to 6 or \"quote\"")),
+            },
+        };
+        Ok(Level(kind))
+    }
+}
+
+impl Schema for Level {
+    fn schema() -> Value {
+        json!({"anyOf": [{"type": "integer", "minimum": 0, "maximum": 6}, {"const": "quote"}]})
+    }
+}
+
+params! {
+    pub struct Heading {
+        /// 0: a paragraph again.
+        level: Level,
+    }
+}
+
+params! {
+    pub struct CalloutFold {
+        /// A line of the callout (default: the caret's).
+        block: Option<usize>,
+        /// Folded (default: toggle).
+        value: Option<bool>,
+    }
+}
+
+params! {
+    pub struct BlockToggle {
+        /// On or off (default: toggle).
+        value: Option<bool>,
+        /// That block only, from 0; the selection stays (default: the caret's).
+        block: Option<usize>,
+    }
+}
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("format.bold", "Bold", "Home › Font", bold)
-            .key("Mod+B")
-            .params(r#"{"value"?: bool (default: toggle)}"#)
-            .example(r#"{"value": true}"#),
-        CommandSpec::new("format.italic", "Italic", "Home › Font", italic)
-            .key("Mod+I")
-            .params(r#"{"value"?: bool (default: toggle)}"#)
-            .example(r#"{"value": true}"#),
+        CommandSpec::new("format.bold", "Bold", "Home › Font", bold).key("Mod+B").example(r#"{"value": true}"#),
+        CommandSpec::new("format.italic", "Italic", "Home › Font", italic).key("Mod+I").example(r#"{"value": true}"#),
         CommandSpec::new("format.strikethrough", "Strikethrough", "Home › Font", strikethrough)
             .key("Mod+Shift+X")
-            .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": true}"#),
-        CommandSpec::new("format.highlight", "Highlight", "Home › Font", highlight)
-            .params(r#"{"value"?: bool (default: toggle)}"#)
-            .example(r#"{"value": true}"#),
+        CommandSpec::new("format.highlight", "Highlight", "Home › Font", highlight).example(r#"{"value": true}"#),
         CommandSpec::new("format.code", "Inline Code", "Home › Font", code)
             .key("Mod+Shift+`")
-            .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": true}"#),
-        CommandSpec::new("format.heading", "Heading", "Home › Styles", heading)
-            .params(r#"{"level": 0 | 1..6 | "quote"}"#)
-            .example(r#"{"level": 1}"#),
+        CommandSpec::new("format.heading", "Heading", "Home › Styles", heading).example(r#"{"level": 1}"#),
         CommandSpec::new("format.blockquote", "Quote", "Home › Styles", blockquote)
             .key("Mod+Shift+'")
-            .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": true}"#),
         CommandSpec::new("format.codeBlock", "Code Block", "Home › Styles", code_block)
             .key("Mod+Shift+C")
-            .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": true}"#),
         CommandSpec::new("format.bulletList", "Bulleted List", "Home › Insert", bullet_list)
             .key("Mod+Shift+8")
-            .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": true}"#),
         CommandSpec::new("format.numberedList", "Numbered List", "Home › Insert", numbered_list)
             .key("Mod+Shift+7")
-            .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": true}"#),
         CommandSpec::new("format.taskList", "To-do List", "Home › Insert", task_list)
             .key("Mod+Shift+9")
-            .params(r#"{"value"?: bool (default: toggle)}"#)
             .example(r#"{"value": true}"#),
         CommandSpec::new("format.toggleTask", "Toggle Checkable Item", "Home › Editing", toggle_task)
-            .key("Mod+Shift+Enter")
-            .params(r#"{"value"?: bool (default: toggle), "block"?: usize (that item only; the selection stays)}"#)
-            .example(r#"{}"#),
-        CommandSpec::new("format.toggleFold", "Toggle Fold", "View › Folding", toggle_fold)
-            .params(r#"{"value"?: bool (default: toggle), "block"?: usize}"#)
-            .example(r#"{}"#),
+            .key("Mod+Shift+Enter"),
+        CommandSpec::new("format.toggleFold", "Toggle Fold", "View › Folding", toggle_fold),
         CommandSpec::new("format.toggleCalloutFold", "Toggle Callout Fold", "View › Folding", toggle_callout_fold)
-            .params(r#"{"block"?: usize (a line of the callout; default: the caret's), "value"?: bool (folded; default: toggle)}"#)
             .example(r#"{"block": 0}"#)
             .pure(),
-        CommandSpec::new("format.foldAll", "Fold All", "View › Folding", fold_all).params(r#"{}"#).example(r#"{}"#),
-        CommandSpec::new("format.unfoldAll", "Unfold All", "View › Folding", unfold_all)
-            .params(r#"{}"#)
-            .example(r#"{}"#),
+        CommandSpec::new("format.foldAll", "Fold All", "View › Folding", fold_all),
+        CommandSpec::new("format.unfoldAll", "Unfold All", "View › Folding", unfold_all),
         CommandSpec::new("format.state", "Formatting State", "Agents", state).pure(),
     ]
 }
@@ -181,7 +212,7 @@ fn wrap(s: &mut Session, bold_first: bool, open: &str, close: &str, value: bool)
     Ok(json!({"formatted": label_of(open), "value": false}))
 }
 
-fn toggle(s: &mut Session, v: &Value, style: (bool, &str, &str)) -> CmdResult {
+fn toggle(s: &mut Session, v: Toggle, style: (bool, &str, &str)) -> CmdResult {
     let (bold_first, open, close) = style;
     let (a, b) = s.tab.sel.ordered();
     if a.block != b.block {
@@ -189,45 +220,32 @@ fn toggle(s: &mut Session, v: &Value, style: (bool, &str, &str)) -> CmdResult {
     }
     let text = s.tab.doc.block(a.block).map(|blk| blk.text.clone()).unwrap_or_default();
     let wrapped = wrapped_exact(&text, a.off, b.off, open);
-    let value = p::bool(v, "value").unwrap_or(!wrapped);
+    let value = v.value.unwrap_or(!wrapped);
     wrap(s, bold_first, open, close, value)
 }
 
-fn bold(s: &mut Session, v: &Value) -> CmdResult {
+fn bold(s: &mut Session, v: Toggle) -> CmdResult {
     toggle(s, v, BOLD)
 }
 
-fn italic(s: &mut Session, v: &Value) -> CmdResult {
+fn italic(s: &mut Session, v: Toggle) -> CmdResult {
     toggle(s, v, ITALIC)
 }
 
-fn strikethrough(s: &mut Session, v: &Value) -> CmdResult {
+fn strikethrough(s: &mut Session, v: Toggle) -> CmdResult {
     toggle(s, v, STRIKETHROUGH)
 }
 
-fn highlight(s: &mut Session, v: &Value) -> CmdResult {
+fn highlight(s: &mut Session, v: Toggle) -> CmdResult {
     toggle(s, v, HIGHLIGHT)
 }
 
-fn code(s: &mut Session, v: &Value) -> CmdResult {
+fn code(s: &mut Session, v: Toggle) -> CmdResult {
     toggle(s, v, CODE)
 }
 
-fn heading(s: &mut Session, v: &Value) -> CmdResult {
-    let kind = match v.get("level") {
-        Some(Value::String(q)) if q == "quote" => BlockKind::Quote,
-        Some(l) => match l.as_u64() {
-            Some(0) => BlockKind::Normal,
-            Some(1) => BlockKind::Heading1,
-            Some(2) => BlockKind::Heading2,
-            Some(3) => BlockKind::Heading3,
-            Some(4) => BlockKind::Heading4,
-            Some(5) => BlockKind::Heading5,
-            Some(6) => BlockKind::Heading6,
-            _ => return Err(CmdError::Params("`level` is 0 to 6 or \"quote\"".into())),
-        },
-        None => return Err(CmdError::Params("`level` is required".into())),
-    };
+fn heading(s: &mut Session, v: Heading) -> CmdResult {
+    let kind = v.level.0;
     let (a, b) = s.tab.sel.ordered();
     // Only the paragraphs the selection touches change kind (Obsidian: Select All + Heading).
     set_block_kind(s, a.block, b.block, kind)
@@ -318,10 +336,10 @@ fn set_block_kind(s: &mut Session, lo: usize, hi: usize, kind: BlockKind) -> Cmd
     Ok(json!({"kind": kind}))
 }
 
-fn block_toggle(s: &mut Session, v: &Value, on: BlockKind) -> CmdResult {
+fn block_toggle(s: &mut Session, v: Toggle, on: BlockKind) -> CmdResult {
     let (a, b) = s.tab.sel.ordered();
     let (lo, hi) = (a.block, b.block);
-    let target = match p::bool(v, "value") {
+    let target = match v.value {
         Some(true) => on,
         Some(false) => BlockKind::Normal,
         None if all_of(s, lo, hi, &[on]) => BlockKind::Normal,
@@ -334,24 +352,24 @@ fn caret_is_a_task(s: &Session) -> bool {
     matches!(s.tab.doc.block(s.tab.sel.focus.block).map(|b| b.kind), Some(BlockKind::ListTask { .. }))
 }
 
-fn blockquote(s: &mut Session, v: &Value) -> CmdResult {
+fn blockquote(s: &mut Session, v: Toggle) -> CmdResult {
     block_toggle(s, v, BlockKind::Quote)
 }
 
-fn bullet_list(s: &mut Session, v: &Value) -> CmdResult {
+fn bullet_list(s: &mut Session, v: Toggle) -> CmdResult {
     block_toggle(s, v, BlockKind::ListBullet)
 }
 
-fn numbered_list(s: &mut Session, v: &Value) -> CmdResult {
+fn numbered_list(s: &mut Session, v: Toggle) -> CmdResult {
     block_toggle(s, v, BlockKind::ListNumbered)
 }
 
-fn task_list(s: &mut Session, v: &Value) -> CmdResult {
+fn task_list(s: &mut Session, v: Toggle) -> CmdResult {
     let (a, b) = s.tab.sel.ordered();
     let (lo, hi) = (a.block, b.block);
     let is_task = |k: BlockKind| matches!(k, BlockKind::ListTask { .. });
     let all_tasks = (lo..=hi).all(|i| s.tab.doc.block(i).is_some_and(|blk| is_task(blk.kind)));
-    let target = match p::bool(v, "value") {
+    let target = match v.value {
         Some(true) => BlockKind::ListTask { checked: false },
         Some(false) => BlockKind::Normal,
         None if all_tasks => BlockKind::Normal,
@@ -411,13 +429,13 @@ fn flip_tasks(s: &mut Session, lo: usize, hi: usize) -> CmdResult {
     Ok(json!({"toggled": touched}))
 }
 
-fn toggle_task(s: &mut Session, v: &Value) -> CmdResult {
-    if let Some(i) = p::usize(v, "block") {
+fn toggle_task(s: &mut Session, v: BlockToggle) -> CmdResult {
+    if let Some(i) = v.block {
         // A click on a checkbox: that item, the caret doesn't move.
         let Some(BlockKind::ListTask { checked }) = s.tab.doc.block(i).map(|b| b.kind) else {
             return Err(CmdError::Disabled(format!("block {i} is not a to-do list item")));
         };
-        let value = p::bool(v, "value").unwrap_or(!checked);
+        let value = v.value.unwrap_or(!checked);
         set_checkbox(s, i, value)?;
         return Ok(json!({"toggled": 1, "value": value}));
     }
@@ -426,7 +444,7 @@ fn toggle_task(s: &mut Session, v: &Value) -> CmdResult {
     }
     let (a, b) = s.tab.sel.ordered();
     let (lo, hi) = (a.block, b.block);
-    match p::bool(v, "value") {
+    match v.value {
         Some(checked) => {
             // Only the to-do items are touched; other paragraphs keep their kind.
             let kinds: Vec<BlockKind> =
@@ -450,7 +468,7 @@ fn toggle_task(s: &mut Session, v: &Value) -> CmdResult {
 /// A code block is a run of `CodeBlock` paragraphs delimited by ``` fences: fences outside the
 /// selection, content inside. Toggle off removes the fences delimiting the touched range and
 /// returns its paragraphs to Normal.
-fn code_block(s: &mut Session, v: &Value) -> CmdResult {
+fn code_block(s: &mut Session, v: Toggle) -> CmdResult {
     let (a, b) = s.tab.sel.ordered();
     let (lo, hi) = (a.block, b.block);
     let n = s.tab.doc.blocks.len();
@@ -462,7 +480,7 @@ fn code_block(s: &mut Session, v: &Value) -> CmdResult {
 
     let all_code = (lo..=hi).all(|i| s.tab.doc.block(i).is_some_and(|blk| blk.kind == BlockKind::CodeBlock));
     let is_currently_fenced = all_code && (starts_open || ends_closed);
-    let value = p::bool(v, "value").unwrap_or(!is_currently_fenced);
+    let value = v.value.unwrap_or(!is_currently_fenced);
 
     if !value {
         if !is_currently_fenced {
@@ -514,8 +532,8 @@ fn code_block(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"kind": BlockKind::CodeBlock, "value": true}))
 }
 
-fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
-    let target_block = match p::usize(v, "block") {
+fn toggle_fold(s: &mut Session, v: BlockToggle) -> CmdResult {
+    let target_block = match v.block {
         Some(i) => i,
         None => {
             // Find current heading block or nearest preceding heading
@@ -542,7 +560,7 @@ fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
     }
 
     let current_folded = blk.folded;
-    let new_val = p::bool(v, "value").unwrap_or(!current_folded);
+    let new_val = v.value.unwrap_or(!current_folded);
 
     s.tab.doc.update_blocks(Pos::new(target_block, 0), Pos::new(target_block, 0), |b| {
         b.folded = new_val;
@@ -554,9 +572,9 @@ fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
 /// Fold or unfold a foldable callout (`> [!type]-` folded, `> [!type]+` open) in the view, as a
 /// click on its title does: the note's text doesn't change (the first line's `folded` flag
 /// records that the reader flipped what the source asks for).
-fn toggle_callout_fold(s: &mut Session, v: &Value) -> CmdResult {
+fn toggle_callout_fold(s: &mut Session, v: CalloutFold) -> CmdResult {
     let n = s.tab.doc.blocks.len();
-    let at = match p::usize(v, "block") {
+    let at = match v.block {
         Some(b) if b >= n => return Err(CmdError::Params(format!("no block {b} (the document has {n})"))),
         Some(b) => b,
         None => s.tab.sel.focus.block,
@@ -571,12 +589,12 @@ fn toggle_callout_fold(s: &mut Session, v: &Value) -> CmdResult {
     let head = c.blocks.start;
     let by_source = sign == '-';
     let flipped = s.tab.doc.block(head).is_some_and(|b| b.folded);
-    let want = p::bool(v, "value").unwrap_or(by_source == flipped);
+    let want = v.value.unwrap_or(by_source == flipped);
     s.tab.doc.update_blocks(Pos::new(head, 0), Pos::new(head, 0), |b| b.folded = want != by_source)?;
     Ok(json!({"block": head, "folded": want}))
 }
 
-fn fold_all(s: &mut Session, _: &Value) -> CmdResult {
+fn fold_all(s: &mut Session, _: NoParams) -> CmdResult {
     let mut folded_count = 0usize;
     for i in 0..s.tab.doc.blocks.len() {
         if let Some(blk) = s.tab.doc.block(i)
@@ -591,7 +609,7 @@ fn fold_all(s: &mut Session, _: &Value) -> CmdResult {
     Ok(json!({"folded": folded_count}))
 }
 
-fn unfold_all(s: &mut Session, _: &Value) -> CmdResult {
+fn unfold_all(s: &mut Session, _: NoParams) -> CmdResult {
     let mut unfolded_count = 0usize;
     for i in 0..s.tab.doc.blocks.len() {
         if let Some(blk) = s.tab.doc.block(i)
@@ -606,7 +624,7 @@ fn unfold_all(s: &mut Session, _: &Value) -> CmdResult {
     Ok(json!({"unfolded": unfolded_count}))
 }
 
-fn state(s: &mut Session, _: &Value) -> CmdResult {
+fn state(s: &mut Session, _: NoParams) -> CmdResult {
     let caret = s.tab.sel.focus;
     let text = s.tab.doc.block(caret.block).map(|blk| blk.text.as_str()).unwrap_or("");
     let (a, b) = s.tab.sel.ordered();

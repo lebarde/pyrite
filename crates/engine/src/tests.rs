@@ -92,6 +92,102 @@ fn hostile_params_never_panic() {
     }
 }
 
+/// R3: the never-crash test, driven by each command's schema: every field gets every kind of
+/// junk (wrong types, huge, negative, fractional, unicode, traversal, nested), each required
+/// field is left out, and an unknown field is refused with a message naming it.
+#[test]
+fn hostile_params_per_schema_never_panic() {
+    let deep = (0..64).fold(json!(1), |acc, _| json!([acc]));
+    let junk = [
+        json!(null),
+        json!(true),
+        json!(0),
+        json!(-1),
+        json!(u64::MAX),
+        json!(i64::MIN),
+        json!(1e300),
+        json!(0.5),
+        json!(""),
+        json!("é\u{0}\u{202e}\r\n\r🙂"),
+        json!("x".repeat(5000)),
+        json!("../../../../etc/passwd"),
+        json!([]),
+        json!([1, "a", null]),
+        json!({}),
+        json!({"block": 9_999_999, "off": 99_999}),
+        deep,
+    ];
+    let check = |s: &Session, id: &str| {
+        assert!(s.tab.doc.validate().is_ok(), "{id} left an invalid document");
+        assert!(s.tab.doc.check(s.tab.sel.anchor).is_ok() && s.tab.doc.check(s.tab.sel.focus).is_ok(), "{id}");
+    };
+    for spec in cmd::registry().all() {
+        let Some(shape) = &spec.shape else { continue };
+        let example: Value = serde_json::from_str(spec.example).unwrap();
+        for f in &shape.fields {
+            for j in &junk {
+                let mut p = example.clone();
+                p[f.name.as_str()] = j.clone();
+                let mut s = session();
+                let _ = s.run(spec.id, &p);
+                check(&s, spec.id);
+            }
+            if f.required {
+                let mut p = example.clone();
+                if let Some(m) = p.as_object_mut() {
+                    m.remove(&f.name);
+                }
+                let mut s = session();
+                match s.run(spec.id, &p) {
+                    Err(CmdError::Params(e)) => assert!(e.contains(&f.name), "{}: {e}", spec.id),
+                    Err(CmdError::Disabled(_)) => {}
+                    other => panic!("{}: `{}` left out: {other:?}", spec.id, f.name),
+                }
+            }
+        }
+        let mut p = example.clone();
+        p["zzUnknown"] = json!(1);
+        let mut s = session();
+        match s.run(spec.id, &p) {
+            Err(CmdError::Params(e)) => assert!(e.contains("zzUnknown"), "{}: {e}", spec.id),
+            Err(CmdError::Disabled(_)) => {}
+            other => panic!("{}: an unknown field was accepted: {other:?}", spec.id),
+        }
+    }
+}
+
+/// Found by the schema-driven hostile test: a replacement with a line break put it inside a
+/// block (an invalid document).
+#[test]
+fn replace_refuses_a_line_break() {
+    let mut s = session();
+    let before = s.tab.doc.clone();
+    let r = s.run("find.replace", &json!({"find": "Pyrite", "replace": "a\nb", "all": true}));
+    assert!(matches!(r, Err(CmdError::Params(_))), "{r:?}");
+    assert_eq!(s.tab.doc, before);
+}
+
+/// R3: each example is valid for its command's type, and the schema says what the summary says.
+#[test]
+fn examples_fit_their_schema() {
+    for spec in cmd::registry().all() {
+        let example: Value = serde_json::from_str(spec.example).unwrap();
+        if let Err(e) = (spec.check)(&example) {
+            panic!("{}: its example doesn't fit its parameters: {e}", spec.id);
+        }
+        assert!(spec.shape.is_some(), "{}: its parameters are typed (CommandSpec::new)", spec.id);
+        let schema = spec.schema();
+        assert_eq!(schema["type"], "object", "{}", spec.id);
+        if let Some(shape) = &spec.shape {
+            assert_eq!(schema["additionalProperties"], json!(false), "{}", spec.id);
+            for f in &shape.fields {
+                assert!(spec.params.contains(&format!("\"{}\"", f.name)), "{}: {}", spec.id, spec.params);
+                assert!(f.name.chars().all(|c| c.is_ascii_alphanumeric()), "{}: `{}` is camelCase", spec.id, f.name);
+            }
+        }
+    }
+}
+
 /// Every example works on the sample, and Undo after it restores the document exactly.
 #[test]
 fn every_example_runs_and_undo_restores() {
@@ -146,7 +242,7 @@ fn a_panicking_command_is_contained() {
         Ok(json!(x))
     }
     let mut specs = cmd::registry().all().to_vec();
-    specs.push(CommandSpec::new("test.boom", "Boom", "Tests", boom));
+    specs.push(CommandSpec::raw("test.boom", "Boom", "Tests", boom));
     let mut s = Session::with_registry(sample_document(), Arc::new(Registry::new(specs)));
     let before = s.tab.doc.clone();
     let err = s.run("test.boom", &json!({})).unwrap_err();

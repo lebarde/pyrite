@@ -33,6 +33,7 @@ pub mod log;
 pub mod mermaid;
 pub mod options;
 pub mod panes;
+pub mod params;
 pub mod pdf;
 pub mod query;
 pub mod recent;
@@ -45,6 +46,7 @@ pub mod vault;
 pub mod window;
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use serde_json::Value;
 
@@ -91,7 +93,10 @@ pub type CmdResult = Result<Value, CmdError>;
 
 /// `None` = enabled; `Some(reason)` = disabled, with a reason a user or an agent can act on.
 pub type EnabledFn = fn(&Session) -> Option<&'static str>;
-pub type RunFn = fn(&mut Session, &Value) -> CmdResult;
+/// How a command runs: its parameters already checked against its type (see [`params`]).
+pub type RunFn = Arc<dyn Fn(&mut Session, &Value) -> CmdResult + Send + Sync>;
+/// Checks parameters without running the command (examples, forms, recorded macros).
+pub type CheckFn = fn(&Value) -> Result<(), CmdError>;
 
 /// A registered command.
 #[derive(Clone)]
@@ -103,8 +108,14 @@ pub struct CommandSpec {
     pub location: &'static str,
     /// Default shortcut in portable form (`Mod+B`, `Mod+Shift+Z`, `F7`); `Mod` = Ctrl, ⌘ on macOS.
     pub shortcut: &'static str,
-    /// Parameter description for people and agents (`{"text": string}`).
-    pub params: &'static str,
+    /// Parameter summary for people and agents (`{"text": string}`), written from [`Self::shape`].
+    pub params: String,
+    /// The command's own remark about its parameters (after the summary).
+    pub note: &'static str,
+    /// Its parameters, typed (`None`: an untyped command, whatever object it is given).
+    pub shape: Option<params::Shape>,
+    /// Checks parameters against its type without running it.
+    pub check: CheckFn,
     /// A JSON object of parameters that must work on the sample document (tested).
     pub example: &'static str,
     /// Its icon's name in [`icons::ICONS`] (menus, the palette, toolbars). Built-in commands
@@ -133,14 +144,44 @@ fn always(_: &Session) -> Option<&'static str> {
     None
 }
 
+fn any_params(_: &Value) -> Result<(), CmdError> {
+    Ok(())
+}
+
 impl CommandSpec {
-    pub const fn new(id: &'static str, label: &'static str, location: &'static str, run: RunFn) -> Self {
+    /// A command whose parameters are `P` ([`params!`](crate::params!)): the caller's JSON is
+    /// parsed into it before `run`, unknown fields and wrong types refused with a message that
+    /// names the field.
+    pub fn new<P, F>(id: &'static str, label: &'static str, location: &'static str, run: F) -> Self
+    where
+        P: params::Params,
+        F: Fn(&mut Session, P) -> CmdResult + Send + Sync + 'static,
+    {
+        let shape = P::shape();
+        let mut spec = Self::raw(id, label, location, |_, _| Ok(Value::Null));
+        spec.params = shape.summary("");
+        spec.shape = Some(shape);
+        spec.check = params::validate::<P>;
+        spec.run = Arc::new(move |s: &mut Session, v: &Value| run(s, params::parse::<P>(v)?));
+        spec
+    }
+    /// A command that reads its parameters itself from the JSON value (tests, extensions whose
+    /// parameters are described at run time). Prefer [`Self::new`].
+    pub fn raw(
+        id: &'static str,
+        label: &'static str,
+        location: &'static str,
+        run: fn(&mut Session, &Value) -> CmdResult,
+    ) -> Self {
         CommandSpec {
             id,
             label,
             location,
             shortcut: "",
-            params: "{}",
+            params: "{}".into(),
+            note: "",
+            shape: None,
+            check: any_params,
             example: "{}",
             icon: "",
             mutates: true,
@@ -151,62 +192,86 @@ impl CommandSpec {
             recordable: true,
             joins_typing: false,
             enabled: always,
-            run,
+            run: Arc::new(run),
         }
     }
-    pub const fn key(mut self, s: &'static str) -> Self {
+    pub fn key(mut self, s: &'static str) -> Self {
         self.shortcut = s;
         self
     }
-    pub const fn params(mut self, p: &'static str) -> Self {
-        self.params = p;
+    /// The parameter summary of an untyped command ([`Self::raw`]).
+    pub fn params(mut self, p: &'static str) -> Self {
+        self.params = p.into();
         self
     }
-    pub const fn example(mut self, e: &'static str) -> Self {
+    /// The command's remark about its parameters, shown after the summary.
+    pub fn note(mut self, n: &'static str) -> Self {
+        self.note = n;
+        if let Some(shape) = &self.shape {
+            self.params = shape.summary(n);
+        }
+        self
+    }
+    /// The JSON Schema of its parameters (an open object for an untyped command).
+    pub fn schema(&self) -> Value {
+        match &self.shape {
+            Some(shape) => {
+                let mut s = shape.schema();
+                if !self.note.is_empty()
+                    && let Value::Object(m) = &mut s
+                {
+                    m.insert("description".into(), Value::String(self.note.into()));
+                }
+                s
+            }
+            None => serde_json::json!({"type": "object", "description": self.params}),
+        }
+    }
+    pub fn example(mut self, e: &'static str) -> Self {
         self.example = e;
         self
     }
-    pub const fn icon(mut self, name: &'static str) -> Self {
+    pub fn icon(mut self, name: &'static str) -> Self {
         self.icon = name;
         self
     }
     /// Doesn't change the document (navigation, view, queries, export).
-    pub const fn pure(mut self) -> Self {
+    pub fn pure(mut self) -> Self {
         self.mutates = false;
         self.history = false;
         self
     }
     /// Changes the document but manages the undo stacks itself (Undo, Redo).
-    pub const fn no_history(mut self) -> Self {
+    pub fn no_history(mut self) -> Self {
         self.history = false;
         self
     }
     /// Loads another document (see [`CommandSpec::loads`]).
-    pub const fn loads(mut self) -> Self {
+    pub fn loads(mut self) -> Self {
         self.loads = true;
         self
     }
     /// It changes the vault's files (`file.*`, `vault.*`).
-    pub const fn files(mut self) -> Self {
+    pub fn files(mut self) -> Self {
         self.touches_files = true;
         self
     }
     /// It moves the caret or the selection (`caret.*`, `select.*`).
-    pub const fn caret(mut self) -> Self {
+    pub fn caret(mut self) -> Self {
         self.moves_caret = true;
         self
     }
     /// Macros never record it (`tools.*`: recording, agents).
-    pub const fn unrecorded(mut self) -> Self {
+    pub fn unrecorded(mut self) -> Self {
         self.recordable = false;
         self
     }
     /// Consecutive runs join one undo step (`text.insert`).
-    pub const fn typing(mut self) -> Self {
+    pub fn typing(mut self) -> Self {
         self.joins_typing = true;
         self
     }
-    pub const fn when(mut self, f: EnabledFn) -> Self {
+    pub fn when(mut self, f: EnabledFn) -> Self {
         self.enabled = f;
         self
     }
@@ -242,7 +307,7 @@ impl Registry {
                 .map(|s| {
                     serde_json::json!({
                         "id": s.id, "label": s.label, "location": s.location, "shortcut": s.shortcut,
-                        "params": s.params, "example": s.example, "mutates": s.mutates, "icon": s.icon,
+                        "params": s.params, "schema": s.schema(), "example": s.example, "mutates": s.mutates, "icon": s.icon,
                         "touchesFiles": s.touches_files, "movesCaret": s.moves_caret,
                     })
                 })
@@ -252,33 +317,6 @@ impl Registry {
     /// The command bound to a shortcut (`Mod+B`), if any.
     pub fn by_shortcut(&self, key: &str) -> Option<&CommandSpec> {
         self.specs.iter().find(|s| !s.shortcut.is_empty() && s.shortcut.eq_ignore_ascii_case(key))
-    }
-}
-
-/// Parameter helpers: every parameter is hostile (wrong type, NaN, huge, missing).
-pub mod p {
-    use serde_json::Value;
-
-    use crate::CmdError;
-
-    pub fn str<'a>(v: &'a Value, k: &str) -> Option<&'a str> {
-        v.get(k).and_then(Value::as_str)
-    }
-    pub fn req_str<'a>(v: &'a Value, k: &str) -> Result<&'a str, CmdError> {
-        str(v, k).ok_or_else(|| CmdError::Params(format!("`{k}` (string) is required")))
-    }
-    pub fn f64(v: &Value, k: &str) -> Option<f64> {
-        v.get(k).and_then(Value::as_f64).filter(|x| x.is_finite())
-    }
-    /// A non-negative integer, also from a finite float; `None` for anything else.
-    pub fn usize(v: &Value, k: &str) -> Option<usize> {
-        let x = v.get(k)?;
-        x.as_u64()
-            .or_else(|| x.as_f64().filter(|f| f.is_finite() && *f >= 0.0 && *f <= u64::MAX as f64).map(|f| f as u64))
-            .and_then(|n| usize::try_from(n).ok())
-    }
-    pub fn bool(v: &Value, k: &str) -> Option<bool> {
-        v.get(k).and_then(Value::as_bool)
     }
 }
 

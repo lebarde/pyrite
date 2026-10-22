@@ -13,7 +13,10 @@ use serde_json::{Value, json};
 const USAGE: &str = "\
 usage: pyrite-cli <command> [options]
 
-  commands                       list every command (JSON)
+  commands [ID | AREA] [--summary]
+                                 list the commands (JSON: each with its parameters' JSON
+                                 Schema); one command, or an area's (`file`); --summary: one
+                                 line each, its id and parameters
   run [--file F | --sample] [VAULT] [--cmd ID[=JSON]]... [--save OUT] [--print] [--author NAME]
                                  run commands in order; stops at the first error
   convert IN OUT                 convert by extension
@@ -128,7 +131,31 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
             Ok(())
         }
         "commands" => {
-            print(&Session::new(Document::new()).registry().describe());
+            let rest: Vec<&str> = args.iter().skip(1).map(utf8).collect::<Result<_, _>>()?;
+            let summary = rest.contains(&"--summary");
+            let only = rest.iter().find(|a| !a.starts_with("--")).copied();
+            let s = Session::new(Document::new());
+            let specs: Vec<_> = s
+                .registry()
+                .all()
+                .iter()
+                .filter(|c| only.is_none_or(|o| c.id == o || c.id.split('.').next() == Some(o)))
+                .collect();
+            if specs.is_empty() {
+                return Err(Failure::Usage(format!("no command or area `{}`", only.unwrap_or(""))));
+            }
+            if summary {
+                for c in specs {
+                    println!("{}  {}", c.id, c.params);
+                }
+            } else {
+                let ids: Vec<&str> = specs.iter().map(|c| c.id).collect();
+                let all = s.registry().describe();
+                let listed: Vec<Value> = all.as_array().map_or(Vec::new(), |a| {
+                    a.iter().filter(|c| c["id"].as_str().is_some_and(|id| ids.contains(&id))).cloned().collect()
+                });
+                print(&Value::Array(listed));
+            }
             Ok(())
         }
         "parity" => {

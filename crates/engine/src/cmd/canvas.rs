@@ -13,64 +13,217 @@
 
 use std::path::Path;
 
-use serde_json::{Value, json};
+use serde_json::json;
 
 use crate::canvas::{CanvasView, Card, Edge, FAR, SIDES};
-use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, p};
+use crate::params::{FilePath, NoParams};
+use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, params};
+
+params! {
+    pub struct NewCanvas {
+        /// Default "Untitled".
+        name: Option<String>,
+        /// Default: the location for new notes.
+        folder: Option<String>,
+        new_tab: Option<bool>,
+    }
+}
+
+params! {
+    pub struct OpenCanvas {
+        /// A .canvas file.
+        path: FilePath,
+        new_tab: Option<bool>,
+    }
+}
+
+params! {
+    pub struct AddCard {
+        /// Markdown.
+        text: Option<String>,
+        /// Default: right of the last card.
+        x: Option<f64>,
+        /// Default: right of the last card.
+        y: Option<f64>,
+        width: Option<f64>,
+        height: Option<f64>,
+        /// "1"…"6" or "#rrggbb".
+        color: Option<String>,
+    }
+}
+
+params! {
+    pub struct AddNote {
+        /// A file of the vault.
+        file: String,
+        /// "#Heading".
+        subpath: Option<String>,
+        /// Default: right of the last card.
+        x: Option<f64>,
+        /// Default: right of the last card.
+        y: Option<f64>,
+        width: Option<f64>,
+        height: Option<f64>,
+        /// "1"…"6" or "#rrggbb".
+        color: Option<String>,
+    }
+}
+
+params! {
+    pub struct AddLink {
+        /// A web address.
+        url: String,
+        /// Default: right of the last card.
+        x: Option<f64>,
+        /// Default: right of the last card.
+        y: Option<f64>,
+        width: Option<f64>,
+        height: Option<f64>,
+        /// "1"…"6" or "#rrggbb".
+        color: Option<String>,
+    }
+}
+
+params! {
+    pub struct AddGroup {
+        label: Option<String>,
+        /// Card ids: the group goes around them (instead of a position and size).
+        around: Option<Vec<String>>,
+        /// Default: right of the last card.
+        x: Option<f64>,
+        /// Default: right of the last card.
+        y: Option<f64>,
+        width: Option<f64>,
+        height: Option<f64>,
+        /// "1"…"6" or "#rrggbb".
+        color: Option<String>,
+    }
+}
+
+params! {
+    pub struct EditCard {
+        /// The card.
+        id: String,
+        text: Option<String>,
+        label: Option<String>,
+        url: Option<String>,
+        /// "1"…"6" or "#rrggbb"; "" removes it.
+        color: Option<String>,
+    }
+}
+
+params! {
+    pub struct MoveCard {
+        /// The card.
+        id: String,
+        x: f64,
+        y: f64,
+    }
+}
+
+params! {
+    pub struct ResizeCard {
+        /// The card.
+        id: String,
+        width: f64,
+        height: f64,
+    }
+}
+
+params! {
+    pub struct Id {
+        /// A card or an arrow.
+        id: String,
+    }
+}
+
+crate::choice! {
+    pub enum Side {
+        Top = "top",
+        Right = "right",
+        Bottom = "bottom",
+        Left = "left",
+    }
+}
+
+params! {
+    pub struct Connect {
+        /// A card id.
+        from: String,
+        /// A card id.
+        to: String,
+        from_side: Option<Side>,
+        to_side: Option<Side>,
+        label: Option<String>,
+    }
+}
+
+/// Where a new card goes and its colour.
+struct Place {
+    x: Option<f64>,
+    y: Option<f64>,
+    width: Option<f64>,
+    height: Option<f64>,
+    color: Option<String>,
+}
+
+macro_rules! place_of {
+    ($v:expr) => {
+        Place { x: $v.x, y: $v.y, width: $v.width, height: $v.height, color: $v.color.clone() }
+    };
+}
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("canvas.new", "New Canvas", "Canvas", new_canvas)
-            .params(r##"{"name"?: string (default "Untitled"), "folder"?: string (default: the location for new notes), "newTab"?: bool} (an empty .canvas file, opened)"##)
+            .note("an empty .canvas file, opened")
             .when(vault)
             .pure(),
         CommandSpec::new("canvas.open", "Open Canvas", "Canvas", open_canvas)
-            .params(r##"{"path": string (a .canvas file), "newTab"?: bool}"##)
             .example(r##"{"path": "board.canvas"}"##)
             .when(vault)
             .pure(),
         CommandSpec::new("canvas.addCard", "Add Card to Canvas", "Canvas", add_card)
-            .params(r##"{"text"?: string (Markdown), "x"?: n, "y"?: n (default: right of the last card), "width"?: n, "height"?: n, "color"?: "1"…"6" or "#rrggbb"}"##)
             .example(r##"{"text": "An idea"}"##)
             .when(open)
             .pure(),
         CommandSpec::new("canvas.addNote", "Add Note to Canvas", "Canvas", add_note)
-            .params(r##"{"file": string (a file of the vault), "subpath"?: string ("#Heading"), …position and size}"##)
             .example(r##"{"file": "Notes/A.md"}"##)
             .when(open)
             .pure(),
         CommandSpec::new("canvas.addLink", "Add Web Page to Canvas", "Canvas", add_link)
-            .params(r##"{"url": string, …position and size}"##)
             .example(r##"{"url": "https://example.org"}"##)
             .when(open)
             .pure(),
         CommandSpec::new("canvas.addGroup", "Add Group to Canvas", "Canvas", add_group)
-            .params(r##"{"label"?: string, …position and size (default: around the cards given in "around")}, "around"?: [id]}"##)
             .example(r##"{"label": "Ideas"}"##)
             .when(open)
             .pure(),
         CommandSpec::new("canvas.editCard", "Edit Card", "Canvas", edit_card)
-            .params(r##"{"id": string, "text"?: string, "label"?: string, "url"?: string, "color"?: string ("" removes it)}"##)
+            .example(r#"{"id": "card1", "text": "Changed"}"#)
             .when(open)
             .pure(),
         CommandSpec::new("canvas.moveCard", "Move Card", "Canvas", move_card)
-            .params(r##"{"id": string, "x": n, "y": n} (a group takes the cards inside it along)"##)
+            .example(r#"{"id": "card1", "x": 0, "y": 0}"#)
+            .note("a group takes the cards inside it along")
             .when(open)
             .pure(),
         CommandSpec::new("canvas.resizeCard", "Resize Card", "Canvas", resize_card)
-            .params(r##"{"id": string, "width": n, "height": n}"##)
+            .example(r#"{"id": "card1", "width": 300, "height": 200}"#)
             .when(open)
             .pure(),
         CommandSpec::new("canvas.removeCard", "Remove Card", "Canvas", remove_card)
-            .params(r##"{"id": string} (its arrows go too)"##)
+            .example(r#"{"id": "card1"}"#)
+            .note("its arrows go too")
             .when(open)
             .pure(),
         CommandSpec::new("canvas.connect", "Connect Cards", "Canvas", connect)
-            .params(r##"{"from": id, "to": id, "fromSide"?: "top" | "right" | "bottom" | "left", "toSide"?: …, "label"?: string} (an arrow)"##)
+            .example(r#"{"from": "card1", "to": "card2"}"#)
+            .note("an arrow")
             .when(open)
             .pure(),
         CommandSpec::new("canvas.disconnect", "Remove Arrow", "Canvas", disconnect)
-            .params(r##"{"id": string}"##)
+            .example(r#"{"id": "arrow1"}"#)
             .when(open)
             .pure(),
         CommandSpec::new("canvas.undo", "Undo Canvas Change", "Canvas", undo)
@@ -134,26 +287,26 @@ pub fn open_path(s: &mut Session, path: &Path, new_tab: bool) -> CmdResult {
     Ok(json!({"path": path, "cards": cards, "tab": s.active_tab()}))
 }
 
-fn new_canvas(s: &mut Session, v: &Value) -> CmdResult {
+fn new_canvas(s: &mut Session, v: NewCanvas) -> CmdResult {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
     let default = crate::cmd::links::new_note_folder(s);
-    let folder = p::str(v, "folder").unwrap_or(&default).trim_matches('/');
+    let folder = v.folder.as_deref().unwrap_or(&default).trim_matches('/');
     let dir = if folder.is_empty() { root } else { root.join(pyrite_model::VaultPath::new(folder)?.as_str()) };
-    let name = crate::appearance::file_name(p::str(v, "name").unwrap_or("Untitled"));
+    let name = crate::appearance::file_name(v.name.as_deref().unwrap_or("Untitled"));
     let name = name.strip_suffix(".canvas").unwrap_or(&name).to_string();
     io::ensure_folder(&s.access, &dir)?;
     let path = io::free_name(&dir, &name, "canvas");
     io::write_text(&s.access, &path, &crate::canvas::Canvas::default().to_text())?;
     s.files_version = s.files_version.wrapping_add(1);
-    let mut r = open_path(s, &path, p::bool(v, "newTab") == Some(true))?;
+    let mut r = open_path(s, &path, v.new_tab == Some(true))?;
     if let (Some(o), Some(root)) = (r.as_object_mut(), &s.vault_root) {
         o.insert("created".into(), json!(io::vault_relative(root, &path)));
     }
     Ok(r)
 }
 
-fn open_canvas(s: &mut Session, v: &Value) -> CmdResult {
-    let raw = p::req_str(v, "path")?;
+fn open_canvas(s: &mut Session, v: OpenCanvas) -> CmdResult {
+    let raw = v.path.as_str();
     let path = match &s.vault_root {
         Some(root) if !Path::new(raw).is_absolute() => root.join(raw),
         _ => raw.into(),
@@ -161,16 +314,16 @@ fn open_canvas(s: &mut Session, v: &Value) -> CmdResult {
     if !is_canvas(&path) {
         return Err(CmdError::Params("`path` is a .canvas file".into()));
     }
-    open_path(s, &path, p::bool(v, "newTab") == Some(true))
+    open_path(s, &path, v.new_tab == Some(true))
 }
 
 /// A number parameter as a coordinate or size.
-fn coord(v: &Value, k: &str) -> Option<i64> {
-    p::f64(v, k).map(|x| x.round().clamp(-(FAR as f64), FAR as f64) as i64)
+fn coord(x: Option<f64>) -> Option<i64> {
+    x.filter(|x| x.is_finite()).map(|x| x.round().clamp(-(FAR as f64), FAR as f64) as i64)
 }
 
-fn color(v: &Value) -> Result<Option<String>, CmdError> {
-    match p::str(v, "color") {
+fn color(c: Option<&str>) -> Result<Option<String>, CmdError> {
+    match c {
         None => Ok(None),
         Some(c) if matches!(c, "1" | "2" | "3" | "4" | "5" | "6") => Ok(Some(c.to_string())),
         Some(c) if c.len() == 7 && c.starts_with('#') && c.chars().skip(1).all(|h| h.is_ascii_hexdigit()) => {
@@ -182,9 +335,9 @@ fn color(v: &Value) -> Result<Option<String>, CmdError> {
 }
 
 /// Add a card made by `make` (given its id and place); answer its id.
-fn add(s: &mut Session, v: &Value, kind: &str, size: (i64, i64), make: impl FnOnce(&mut Card)) -> CmdResult {
+fn add(s: &mut Session, v: Place, kind: &str, size: (i64, i64), make: impl FnOnce(&mut Card)) -> CmdResult {
     let access = s.access.clone();
-    let color = color(v)?;
+    let color = color(v.color.as_deref())?;
     let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     let seed = view.version.wrapping_add(view.canvas.nodes.len() as u64).wrapping_mul(31).wrapping_add(now_seed());
     let id = view.change(&access, |c| {
@@ -192,10 +345,10 @@ fn add(s: &mut Session, v: &Value, kind: &str, size: (i64, i64), make: impl FnOn
         let mut card = Card {
             id: c.new_id(seed),
             kind: kind.to_string(),
-            x: coord(v, "x").unwrap_or(fx),
-            y: coord(v, "y").unwrap_or(fy),
-            width: coord(v, "width").unwrap_or(size.0).clamp(20, FAR),
-            height: coord(v, "height").unwrap_or(size.1).clamp(20, FAR),
+            x: coord(v.x).unwrap_or(fx),
+            y: coord(v.y).unwrap_or(fy),
+            width: coord(v.width).unwrap_or(size.0).clamp(20, FAR),
+            height: coord(v.height).unwrap_or(size.1).clamp(20, FAR),
             color,
             ..Card::default()
         };
@@ -216,44 +369,38 @@ fn now_seed() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() as u64)
 }
 
-fn add_card(s: &mut Session, v: &Value) -> CmdResult {
-    let text = p::str(v, "text").unwrap_or("").chars().take(100_000).collect::<String>();
-    add(s, v, "text", (250, 60), |c| c.text = Some(text))
+fn add_card(s: &mut Session, v: AddCard) -> CmdResult {
+    let text = v.text.as_deref().unwrap_or("").chars().take(100_000).collect::<String>();
+    add(s, place_of!(v), "text", (250, 60), |c| c.text = Some(text))
 }
 
-fn add_note(s: &mut Session, v: &Value) -> CmdResult {
-    let file = p::req_str(v, "file")?.trim().trim_start_matches('/').to_string();
+fn add_note(s: &mut Session, v: AddNote) -> CmdResult {
+    let file = v.file.as_str().trim().trim_start_matches('/').to_string();
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
     let vp = pyrite_model::VaultPath::new(&file)?;
     if !io::exists(&s.access, &root.join(vp.as_str())) {
         return Err(CmdError::Params(format!("no file `{file}` in the vault")));
     }
-    let subpath = p::str(v, "subpath").map(|h| if h.starts_with('#') { h.to_string() } else { format!("#{h}") });
-    add(s, v, "file", (400, 400), |c| {
+    let subpath = v.subpath.as_deref().map(|h| if h.starts_with('#') { h.to_string() } else { format!("#{h}") });
+    add(s, place_of!(v), "file", (400, 400), |c| {
         c.file = Some(vp.as_str().to_string());
         c.subpath = subpath;
     })
 }
 
-fn add_link(s: &mut Session, v: &Value) -> CmdResult {
-    let url = p::req_str(v, "url")?.trim().to_string();
+fn add_link(s: &mut Session, v: AddLink) -> CmdResult {
+    let url = v.url.as_str().trim().to_string();
     if url.is_empty() || url.len() > 4096 {
         return Err(CmdError::Params("`url` is a web address".into()));
     }
-    add(s, v, "link", (400, 300), |c| c.url = Some(url))
+    add(s, place_of!(v), "link", (400, 300), |c| c.url = Some(url))
 }
 
-fn add_group(s: &mut Session, v: &Value) -> CmdResult {
-    let label = p::str(v, "label").map(|l| l.chars().take(500).collect::<String>());
+fn add_group(s: &mut Session, v: AddGroup) -> CmdResult {
+    let label = v.label.as_deref().map(|l| l.chars().take(500).collect::<String>());
     // Around cards: their bounds and a margin.
-    let around: Vec<String> = v
-        .get("around")
-        .and_then(Value::as_array)
-        .into_iter()
-        .flatten()
-        .filter_map(|i| i.as_str().map(String::from))
-        .collect();
-    let mut v = v.clone();
+    let around: Vec<String> = v.around.clone().unwrap_or_default();
+    let mut place = place_of!(v);
     if !around.is_empty()
         && let Some(view) = &s.tab.canvas
     {
@@ -263,20 +410,19 @@ fn add_group(s: &mut Session, v: &Value) -> CmdResult {
             cards.iter().map(|n| n.y).min(),
             cards.iter().map(|n| n.x.saturating_add(n.width)).max(),
             cards.iter().map(|n| n.y.saturating_add(n.height)).max(),
-        ) && let Some(o) = v.as_object_mut()
-        {
-            o.insert("x".into(), json!(x0 - 40));
-            o.insert("y".into(), json!(y0 - 60));
-            o.insert("width".into(), json!(x1 - x0 + 80));
-            o.insert("height".into(), json!(y1 - y0 + 100));
+        ) {
+            place.x = Some(x0.saturating_sub(40) as f64);
+            place.y = Some(y0.saturating_sub(60) as f64);
+            place.width = Some(x1.saturating_sub(x0).saturating_add(80) as f64);
+            place.height = Some(y1.saturating_sub(y0).saturating_add(100) as f64);
         }
     }
-    add(s, &v, "group", (500, 400), |c| c.label = label)
+    add(s, place, "group", (500, 400), |c| c.label = label)
 }
 
 /// Change the card `id` with `f`.
-fn change_card(s: &mut Session, v: &Value, f: impl FnOnce(&mut Card) -> Result<(), CmdError>) -> CmdResult {
-    let id = p::req_str(v, "id")?.to_string();
+fn change_card(s: &mut Session, id: &str, f: impl FnOnce(&mut Card) -> Result<(), CmdError>) -> CmdResult {
+    let id = id.to_string();
     let access = s.access.clone();
     let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     view.change(&access, |c| {
@@ -286,20 +432,20 @@ fn change_card(s: &mut Session, v: &Value, f: impl FnOnce(&mut Card) -> Result<(
     Ok(json!({"id": id}))
 }
 
-fn edit_card(s: &mut Session, v: &Value) -> CmdResult {
-    let color = match p::str(v, "color") {
+fn edit_card(s: &mut Session, v: EditCard) -> CmdResult {
+    let color = match v.color.as_deref() {
         Some("") => Some(None),
-        Some(_) => Some(color(v)?),
+        Some(c) => Some(color(Some(c))?),
         None => None,
     };
-    change_card(s, v, |c| {
-        if let Some(t) = p::str(v, "text") {
+    change_card(s, &v.id, |c| {
+        if let Some(t) = v.text.as_deref() {
             c.text = Some(t.chars().take(100_000).collect());
         }
-        if let Some(l) = p::str(v, "label") {
+        if let Some(l) = v.label.as_deref() {
             c.label = Some(l.chars().take(500).collect());
         }
-        if let Some(u) = p::str(v, "url") {
+        if let Some(u) = v.url.as_deref() {
             c.url = Some(u.chars().take(4096).collect());
         }
         if let Some(col) = color {
@@ -309,11 +455,11 @@ fn edit_card(s: &mut Session, v: &Value) -> CmdResult {
     })
 }
 
-fn move_card(s: &mut Session, v: &Value) -> CmdResult {
-    let (x, y) = coord(v, "x")
-        .zip(coord(v, "y"))
-        .ok_or_else(|| CmdError::Params("`x` and `y` (numbers) are required".into()))?;
-    let id = p::req_str(v, "id")?.to_string();
+fn move_card(s: &mut Session, v: MoveCard) -> CmdResult {
+    let (x, y) = coord(Some(v.x))
+        .zip(coord(Some(v.y)))
+        .ok_or_else(|| CmdError::Params("`x` and `y` are finite numbers".into()))?;
+    let id = v.id.as_str().to_string();
     let access = s.access.clone();
     let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     view.change(&access, |c| {
@@ -346,19 +492,19 @@ fn move_card(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"id": id, "x": x, "y": y}))
 }
 
-fn resize_card(s: &mut Session, v: &Value) -> CmdResult {
-    let (w, h) = coord(v, "width")
-        .zip(coord(v, "height"))
-        .ok_or_else(|| CmdError::Params("`width` and `height` (numbers) are required".into()))?;
-    change_card(s, v, |c| {
+fn resize_card(s: &mut Session, v: ResizeCard) -> CmdResult {
+    let (w, h) = coord(Some(v.width))
+        .zip(coord(Some(v.height)))
+        .ok_or_else(|| CmdError::Params("`width` and `height` are finite numbers".into()))?;
+    change_card(s, &v.id, |c| {
         c.width = w.clamp(20, FAR);
         c.height = h.clamp(20, FAR);
         Ok(())
     })
 }
 
-fn remove_card(s: &mut Session, v: &Value) -> CmdResult {
-    let id = p::req_str(v, "id")?.to_string();
+fn remove_card(s: &mut Session, v: Id) -> CmdResult {
+    let id = v.id.as_str().to_string();
     let access = s.access.clone();
     let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     let edges = view.change(&access, |c| {
@@ -374,22 +520,18 @@ fn remove_card(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"removed": id, "arrows": edges}))
 }
 
-fn side(v: &Value, k: &str) -> Result<Option<String>, CmdError> {
-    match p::str(v, k) {
-        None => Ok(None),
-        Some(x) if SIDES.contains(&x) => Ok(Some(x.to_string())),
-        Some(_) => Err(CmdError::Params(format!("`{k}` is top, right, bottom or left"))),
-    }
+fn side(x: Option<Side>) -> Option<String> {
+    x.map(|x| x.as_str().to_string()).filter(|x| SIDES.contains(&x.as_str()))
 }
 
-fn connect(s: &mut Session, v: &Value) -> CmdResult {
-    let from = p::req_str(v, "from")?.to_string();
-    let to = p::req_str(v, "to")?.to_string();
+fn connect(s: &mut Session, v: Connect) -> CmdResult {
+    let from = v.from.as_str().to_string();
+    let to = v.to.as_str().to_string();
     if from == to {
         return Err(CmdError::Params("an arrow joins two cards".into()));
     }
-    let (fs, ts) = (side(v, "fromSide")?, side(v, "toSide")?);
-    let label = p::str(v, "label").map(|l| l.chars().take(500).collect::<String>());
+    let (fs, ts) = (side(v.from_side), side(v.to_side));
+    let label = v.label.as_deref().map(|l| l.chars().take(500).collect::<String>());
     let access = s.access.clone();
     let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     let seed = now_seed().wrapping_add(view.version);
@@ -414,8 +556,8 @@ fn connect(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"id": id}))
 }
 
-fn disconnect(s: &mut Session, v: &Value) -> CmdResult {
-    let id = p::req_str(v, "id")?.to_string();
+fn disconnect(s: &mut Session, v: Id) -> CmdResult {
+    let id = v.id.as_str().to_string();
     let access = s.access.clone();
     let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     view.change(&access, |c| {
@@ -426,19 +568,19 @@ fn disconnect(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"removed": id}))
 }
 
-fn undo(s: &mut Session, _: &Value) -> CmdResult {
+fn undo(s: &mut Session, _: NoParams) -> CmdResult {
     let access = s.access.clone();
     let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     Ok(json!({"undone": view.step(&access, true)?}))
 }
 
-fn redo(s: &mut Session, _: &Value) -> CmdResult {
+fn redo(s: &mut Session, _: NoParams) -> CmdResult {
     let access = s.access.clone();
     let view = s.tab.canvas.as_mut().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     Ok(json!({"redone": view.step(&access, false)?}))
 }
 
-fn data(s: &mut Session, _: &Value) -> CmdResult {
+fn data(s: &mut Session, _: NoParams) -> CmdResult {
     let view = s.tab.canvas.as_ref().ok_or_else(|| CmdError::Disabled("no canvas is open in this tab".into()))?;
     let rel = s.vault_root.as_ref().and_then(|r| io::vault_relative(r, &view.path));
     Ok(json!({"path": rel, "canvas": view.canvas}))

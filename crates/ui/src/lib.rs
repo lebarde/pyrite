@@ -215,14 +215,6 @@ impl History {
     }
 }
 
-/// Whether a command's parameter description has a required field (`"x": …`, not `"x"?: …`).
-fn needs_params(params: &str) -> bool {
-    params.match_indices('"').collect::<Vec<_>>().chunks(2).any(|pair| match pair {
-        [(_, _), (end, _)] => params.get(end.saturating_add(1)..).is_some_and(|rest| rest.starts_with(':')),
-        _ => false,
-    })
-}
-
 /// Asks the system to choose a folder, starting at the given one; `None` when cancelled.
 pub type FolderDialog = fn(Option<&std::path::Path>) -> Option<std::path::PathBuf>;
 
@@ -433,8 +425,8 @@ impl App {
 
     /// The parameter form of a command, filled from `json`.
     fn form(&self, id: &str, json: &str) -> Vec<params::Field> {
-        let doc = self.session.registry().get(id).map_or("{}", |s| s.params);
-        params::form(doc, &serde_json::from_str(json).unwrap_or(Value::Null))
+        let shape = self.session.registry().get(id).and_then(|s| s.shape.clone()).unwrap_or_default();
+        params::form(&shape, &serde_json::from_str(json).unwrap_or(Value::Null))
     }
 
     fn panel_ask(&mut self, ask: Ask) {
@@ -1509,7 +1501,8 @@ impl App {
             let plain = shortcut_name(key, modifiers.command, false, modifiers.alt);
             if let Some(spec) = reg.by_shortcut(&plain).filter(|s| s.moves_caret) {
                 let id = spec.id;
-                self.run(id, json!({"extend": true}));
+                let extends = spec.shape.as_ref().is_some_and(|s| s.names().contains(&"extend"));
+                self.run(id, if extends { json!({"extend": true}) } else { json!({}) });
                 self.editor.reveal = true;
             }
         }
@@ -1648,7 +1641,7 @@ impl App {
                     location: spec.location.to_string(),
                     shortcut: spec.shortcut,
                     example: spec.example,
-                    params: needs_params(spec.params),
+                    params: params::needs_params(spec.shape.as_ref()),
                     enabled: (spec.enabled)(&self.session).is_none(),
                 })
                 .collect()
@@ -1813,7 +1806,7 @@ impl App {
         form: &mut [params::Field],
         enter: bool,
     ) -> bool {
-        let (label, doc) = self.session.registry().get(id).map_or(("", ""), |s| (s.label, s.params));
+        let (label, doc) = self.session.registry().get(id).map_or(("", ""), |s| (s.label, s.params.as_str()));
         let faint = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
         let mut run = enter;
         egui::Window::new("Command parameters")
@@ -1859,9 +1852,15 @@ impl App {
                                         })
                                         .response
                                 }
-                                params::Kind::Text | params::Kind::Number | params::Kind::Json => {
-                                    let mono = f.kind == params::Kind::Json;
-                                    let mut edit = egui::TextEdit::singleline(&mut f.value).desired_width(320.0);
+                                params::Kind::Text
+                                | params::Kind::Path
+                                | params::Kind::Integer
+                                | params::Kind::Number
+                                | params::Kind::Json => {
+                                    let mono = matches!(f.kind, params::Kind::Json | params::Kind::Path);
+                                    let mut edit = egui::TextEdit::singleline(&mut f.value)
+                                        .desired_width(320.0)
+                                        .hint_text(f.default.as_str());
                                     if mono {
                                         edit = edit.font(FontId::monospace(13.0));
                                     }
@@ -1985,14 +1984,6 @@ mod tests {
             s.registry().by_shortcut(&shortcut_name(egui::Key::Z, true, false, false)).map(|c| c.id),
             Some("edit.undo")
         );
-    }
-
-    #[test]
-    fn required_parameters_are_detected() {
-        assert!(needs_params(r#"{"text": string}"#));
-        assert!(needs_params(r#"{"find": string, "replace": string, "all"?: bool}"#));
-        assert!(!needs_params(r#"{"value"?: bool (default: toggle)}"#));
-        assert!(!needs_params("{}"));
     }
 
     /// Every node the UI asks the theme for is in the style tree's vocabulary: the editor in

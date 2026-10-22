@@ -13,44 +13,119 @@ use pyrite_formats::format_wikilink;
 use pyrite_model::{Pos, VaultPath, WikiLink};
 use serde_json::{Value, json};
 
-use crate::{CmdError, CmdResult, CommandSpec, Session, p};
+use crate::params::FilePath;
+use crate::{CmdError, CmdResult, CommandSpec, Session, params};
+
+params! {
+    pub struct InsertLink {
+        /// The note to link to (default: the selected text; none: `[[]]` to type it).
+        target: Option<String>,
+        /// A heading of it (`#Heading`).
+        heading: Option<String>,
+        /// The text shown instead (`|alias`).
+        alias: Option<String>,
+    }
+}
+
+params! {
+    pub struct MarkdownLink {
+        /// The address (none: the caret goes between the parentheses).
+        url: Option<String>,
+        /// The text shown (default: the selected text, else "link").
+        text: Option<String>,
+    }
+}
+
+params! {
+    pub struct Embed {
+        /// What to embed (default: the selected text).
+        target: Option<String>,
+        /// A heading of it.
+        heading: Option<String>,
+    }
+}
+
+params! {
+    pub struct NotePath {
+        /// A note of the vault (default: the open note).
+        path: Option<FilePath>,
+    }
+}
+
+params! {
+    pub struct Follow {
+        /// The link to follow (default: the link at `at`).
+        target: Option<String>,
+        /// A place in the note (default: the caret).
+        at: Option<Pos>,
+        /// Open it in a new tab.
+        new_tab: Option<bool>,
+    }
+}
+
+params! {
+    /// The note opens in a new pane on the right; a note open already shows where it is.
+    pub struct Split {
+        /// The link to follow (default: the link at `at`).
+        target: Option<String>,
+        /// A place in the note (default: the caret).
+        at: Option<Pos>,
+    }
+}
+
+params! {
+    /// Notes ranked: name starts with the query, then a word of it, then contains it, then
+    /// the path does; `note#…`: its headings; `note|…`: its aliases.
+    pub struct Suggest {
+        /// Default: what follows an open `[[` before the caret.
+        query: Option<String>,
+        /// At most 200.
+        limit: Option<usize> = 20,
+    }
+}
+
+params! {
+    /// Replaces what follows the open `[[` before the caret; closes it with `]]`.
+    pub struct Complete {
+        /// The link's target, one line.
+        target: String,
+    }
+}
+
+params! {
+    pub struct Extract {
+        /// The new note's name.
+        title: String,
+    }
+}
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.insertWikilink", "Insert Wikilink", "Links › Creation", insert_wikilink)
             .key("Mod+K")
-            .params(r#"{"target"?: string, "heading"?: string, "alias"?: string}"#)
             .example(r#"{"target": "My Note"}"#),
         CommandSpec::new("link.insertMarkdownLink", "Insert Markdown Link", "Links › Creation", insert_markdown_link)
-            .params(r#"{"url"?: string, "text"?: string}"#)
             .example(r#"{"url": "https://example.com", "text": "Example"}"#),
         CommandSpec::new("link.insertEmbed", "Insert Embed", "Links › Creation", insert_embed)
-            .params(r#"{"target"?: string, "heading"?: string}"#)
             .example(r#"{"target": "My Note"}"#),
         CommandSpec::new("link.showBacklinks", "Show Backlinks", "Links › Navigation", show_backlinks)
-            .params(r#"{"path"?: string}"#)
             .example(r#"{"path": "My Note.md"}"#)
             .pure(),
         CommandSpec::new("link.followLink", "Follow Link", "Links › Navigation", follow_link)
             .key("Mod+Enter")
-            .params(r#"{"target"?: string, "at"?: {"block": n, "off": n} (default: the caret), "newTab"?: bool}"#)
             .example(r#"{"target": "My Note"}"#)
             .pure(),
         CommandSpec::new("link.openInSplit", "Open Link in Split", "Links › Navigation", open_in_split)
             .key("Mod+Alt+Enter")
-            .params(r#"{"target"?: string, "at"?: {"block": n, "off": n} (default: the caret)} (the note opens in a new pane on the right; a note open already shows where it is)"#)
             .example(r#"{"target": "My Note"}"#)
             .pure(),
         CommandSpec::new("link.suggest", "Suggest Links", "Links › Creation", suggest)
-            .params(r#"{"query"?: string (default: what follows an open `[[` before the caret), "limit"?: n (default 20, at most 200)} (notes ranked: name starts with the query, then a word of it, then contains it, then the path does; `note#…`: its headings; `note|…`: its aliases)"#)
             .example(r#"{"query": "note"}"#)
             .pure(),
         CommandSpec::new("link.completeWikilink", "Complete Link", "Links › Creation", complete_wikilink)
-            .params(r#"{"target": string} (replaces what follows the open `[[` before the caret; closes it with `]]`)"#)
             .example(r#"{"target": "My Note"}"#)
             .when(|s| if typing_link(s).is_some() { None } else { Some("no link is being typed at the caret") }),
         CommandSpec::new("link.extractSelection", "Extract Selection to Note", "Links › Refactor", extract_selection)
-            .params(r#"{"title": string}"#)
             .example(r#"{"title": "Extracted Note"}"#),
     ]
 }
@@ -104,14 +179,14 @@ pub fn link_text(s: &Session, note: &VaultPath) -> String {
     }
 }
 
-fn suggest(s: &mut Session, v: &Value) -> CmdResult {
+fn suggest(s: &mut Session, v: Suggest) -> CmdResult {
     let typing = typing_link(s);
-    let query = match (p::str(v, "query"), &typing) {
+    let query = match (v.query.as_deref(), &typing) {
         (Some(q), _) => q.to_string(),
         (None, Some((_, q))) => q.clone(),
         (None, None) => return Ok(json!({"typing": false, "notes": []})),
     };
-    let limit = p::usize(v, "limit").unwrap_or(20).min(MAX_SUGGESTIONS);
+    let limit = v.limit.unwrap_or(20).min(MAX_SUGGESTIONS);
     let start = typing.as_ref().map(|(p, _)| *p);
     // `target|alias`: the target's aliases; `target#heading`: its headings.
     if let Some((target, alias)) = query.split_once('|') {
@@ -208,8 +283,8 @@ fn suggest_aliases(s: &Session, target: &str, q: &str, limit: usize) -> Vec<Valu
 
 /// Accept a suggestion: the query becomes `target]]` (a `]]` already after the caret is
 /// reused), and the caret goes after it.
-fn complete_wikilink(s: &mut Session, v: &Value) -> CmdResult {
-    let target = p::req_str(v, "target")?;
+fn complete_wikilink(s: &mut Session, v: Complete) -> CmdResult {
+    let target = v.target.as_str();
     if target.contains(['\n', '\r']) || target.contains("]]") {
         return Err(CmdError::Params("`target` is one line without `]]`".into()));
     }
@@ -224,14 +299,14 @@ fn complete_wikilink(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 /// Follow a link into a new pane on the right (Obsidian's "Open link in new pane").
-fn open_in_split(s: &mut Session, v: &Value) -> CmdResult {
-    let (target, external) = link_target(s, v)?;
+fn open_in_split(s: &mut Session, v: Split) -> CmdResult {
+    let (target, external) = link_target(s, v.target, v.at)?;
     let in_note = target.split(['#', '^']).next().is_none_or(|n| n.trim().is_empty());
     if external {
         return Ok(json!({"external": target}));
     }
     if in_note {
-        return follow_link(s, &json!({"target": target}));
+        return follow_link(s, Follow { target: Some(target), at: None, new_tab: None });
     }
     s.run("workspace.splitVertical", &json!({}))?;
     let pane_tab = s.tab_id();
@@ -249,8 +324,8 @@ fn open_in_split(s: &mut Session, v: &Value) -> CmdResult {
     Ok(res)
 }
 
-fn extract_selection(s: &mut Session, v: &Value) -> CmdResult {
-    let title = p::req_str(v, "title")?.trim();
+fn extract_selection(s: &mut Session, v: Extract) -> CmdResult {
+    let title = v.title.as_str().trim();
     if title.is_empty() {
         return Err(CmdError::Params("`title` cannot be empty".into()));
     }
@@ -290,9 +365,9 @@ fn resolve_note_path(s: &Session, rel: &str) -> std::path::PathBuf {
     }
 }
 
-fn insert_markdown_link(s: &mut Session, v: &Value) -> CmdResult {
-    let url = p::str(v, "url").unwrap_or("");
-    let label = match p::str(v, "text") {
+fn insert_markdown_link(s: &mut Session, v: MarkdownLink) -> CmdResult {
+    let url = v.url.as_deref().unwrap_or("");
+    let label = match v.text.as_deref() {
         Some(t) => t.to_string(),
         None => {
             let sel = s.selected_text();
@@ -310,8 +385,8 @@ fn insert_markdown_link(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"inserted": formatted}))
 }
 
-fn insert_embed(s: &mut Session, v: &Value) -> CmdResult {
-    let target = match p::str(v, "target") {
+fn insert_embed(s: &mut Session, v: Embed) -> CmdResult {
+    let target = match v.target.as_deref() {
         Some(t) => t.to_string(),
         None => {
             let sel = s.selected_text();
@@ -322,7 +397,7 @@ fn insert_embed(s: &mut Session, v: &Value) -> CmdResult {
         }
     };
 
-    let heading = p::str(v, "heading");
+    let heading = v.heading.as_deref();
     let formatted = match heading {
         Some(h) if !h.is_empty() => format!("![[{target}#{h}]]"),
         _ => format!("![[{target}]]"),
@@ -335,8 +410,8 @@ fn insert_embed(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"inserted": formatted}))
 }
 
-fn insert_wikilink(s: &mut Session, v: &Value) -> CmdResult {
-    let target = match p::str(v, "target") {
+fn insert_wikilink(s: &mut Session, v: InsertLink) -> CmdResult {
+    let target = match v.target.as_deref() {
         Some(t) => t.to_string(),
         None => {
             let sel = s.selected_text();
@@ -351,8 +426,8 @@ fn insert_wikilink(s: &mut Session, v: &Value) -> CmdResult {
         }
     };
 
-    let heading = p::str(v, "heading").map(ToString::to_string);
-    let alias = p::str(v, "alias").map(ToString::to_string);
+    let heading = v.heading.as_deref().map(ToString::to_string);
+    let alias = v.alias.as_deref().map(ToString::to_string);
     let link = WikiLink { target, heading, alias };
     let formatted = format_wikilink(&link);
 
@@ -363,8 +438,8 @@ fn insert_wikilink(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"inserted": formatted}))
 }
 
-fn show_backlinks(s: &mut Session, v: &Value) -> CmdResult {
-    let target_path = match p::str(v, "path") {
+fn show_backlinks(s: &mut Session, v: NotePath) -> CmdResult {
+    let target_path = match v.path.as_deref() {
         Some(p) => VaultPath::new(p)?,
         // The open note, by its path in the vault.
         None => match s.tab.path.clone().and_then(|p| crate::vault::note_path(s, &p)) {
@@ -414,18 +489,19 @@ fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
 /// as `{"external": url}` for the caller to open (the engine never launches programs).
 /// The link a command follows: `target`, else the link at `at` or the caret; whether it is a
 /// web address.
-fn link_target(s: &Session, v: &Value) -> Result<(String, bool), CmdError> {
-    match p::str(v, "target") {
-        Some(t) => Ok((t.to_string(), false)),
+fn link_target(s: &Session, target: Option<String>, at: Option<Pos>) -> Result<(String, bool), CmdError> {
+    match target {
+        Some(t) => Ok((t, false)),
         None => {
-            let at = crate::cmd::parse_pos(s, v.get("at"))?.unwrap_or(s.tab.sel.focus);
+            let at = at.unwrap_or(s.tab.sel.focus);
+            s.tab.doc.check(at)?;
             link_at(s, at).ok_or_else(|| CmdError::Params("no link there (give `target` or `at`)".into()))
         }
     }
 }
 
-fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
-    let (target, external) = link_target(s, v)?;
+fn follow_link(s: &mut Session, v: Follow) -> CmdResult {
+    let (target, external) = link_target(s, v.target, v.at)?;
     if external {
         return Ok(json!({"external": target}));
     }
@@ -449,7 +525,7 @@ fn follow_link(s: &mut Session, v: &Value) -> CmdResult {
         None if note.ends_with(".md") => note.to_string(),
         None => format!("{note}.md"),
     };
-    let new_tab = p::bool(v, "newTab") == Some(true);
+    let new_tab = v.new_tab == Some(true);
     let created = match s.vault_root.clone() {
         Some(root) if !notes.iter().any(|n| n.as_str() == path) => create_linked_note(s, &root, &path, new_tab)?,
         _ => None,

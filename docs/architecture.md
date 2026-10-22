@@ -1,6 +1,6 @@
 # Pyrite architecture
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-21 · **Change:** minor (pane tree) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-22 · **Last updated:** 2026-10-22 · **Change:** minor (typed parameters) · **Target:** Obsidian 1.8.10
 
 How Pyrite is built today. Rules for working in the code are in [`AGENTS.md`](../AGENTS.md); the
 structural debts and the plan to pay them are in [`refactoring.md`](refactoring.md).
@@ -87,10 +87,20 @@ whole tab and the layout back. The panes are a tree (`panes::Layout`): each pane
 ids in its tab bar's order and shows one; the focused pane shows the active tab, and
 `Session::tabs` lists the tabs pane after pane ([refactoring.md](refactoring.md), R1).
 
+## Command parameters
+
+A command's parameters are a struct declared with `params!` (`engine::params`): serde reads the
+caller's JSON into it (camelCase names, unknown fields refused) and the same declaration gives
+its `Shape` (fields, JSON Schema, defaults, docs). `CommandSpec::new` takes `fn(&mut Session,
+P) -> CmdResult`; the summary `params`, `CommandSpec::schema`, the palette's form, MCP and the
+hostile test all come from the shape ([refactoring.md](refactoring.md), R3).
+
 ## Testing and gates
 
-- Structural tests over the whole registry: unique ids, documented params, valid examples,
-  undo restores after every example, junk params never panic, failed commands change nothing.
+- Structural tests over the whole registry: unique ids, typed params (`params!`), examples that
+  fit their schema, undo restores after every example, junk params never panic (also junk
+  made from each schema: wrong types, huge, negative, unicode, missing, unknown fields), failed
+  commands change nothing.
 - Behaviour tests pinned to [`behavior-parity.md`](behavior-parity.md).
 - Property tests (`proptest`) on the model and the parsers (Markdown round trip, CSS, inline syntax, table rows).
 - UI tests with `egui_kittest` (clicks, keys, the palette, the explorer, autosave); headless
@@ -101,6 +111,7 @@ ids in its tab bar's order and shows one; the focused pane shows the active tab,
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Command parameters: typed, with their schema (R3) |
 | 2026-10-21 | minor | Session and tabs: the pane tree |
 | 2026-10-21 | minor | Vault index linear; outside changes (`disk`); snapshots (`recovery`) |
 | 2026-10-21 | minor | Review: vault index limits (quadratic open, outside changes), save without a date check, session and tabs, link to the refactoring plan |

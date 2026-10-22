@@ -1,16 +1,21 @@
 //! Typing: insert, Enter, Backspace, Delete. Behaviour follows docs/behavior-parity.md.
 
 use pyrite_model::{BlockKind, Pos, line};
-use serde_json::{Value, json};
+use serde_json::json;
 
-use crate::{CmdResult, CommandSpec, Selection, Session, p};
+use crate::params::NoParams;
+use crate::{CmdResult, CommandSpec, Selection, Session, params};
+
+params! {
+    pub struct Text {
+        /// What to type (it replaces the selection).
+        text: String,
+    }
+}
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("text.insert", "Type Text", "Keyboard", insert)
-            .typing()
-            .params(r#"{"text": string}"#)
-            .example(r#"{"text": "Hello"}"#),
+        CommandSpec::new("text.insert", "Type Text", "Keyboard", insert).typing().example(r#"{"text": "Hello"}"#),
         CommandSpec::new("text.enter", "New Paragraph", "Keyboard", enter).key("Enter"),
         CommandSpec::new("text.backspace", "Delete Backward", "Keyboard", backspace).key("Backspace").when(deletes),
         CommandSpec::new("text.delete", "Delete Forward", "Keyboard", delete).key("Delete").when(deletes),
@@ -42,8 +47,8 @@ pub(crate) fn delete_selection(s: &mut Session) -> CmdResult {
     Ok(json!({}))
 }
 
-fn insert(s: &mut Session, v: &Value) -> CmdResult {
-    let text = p::req_str(v, "text")?;
+fn insert(s: &mut Session, a: Text) -> CmdResult {
+    let text = a.text.as_str();
     delete_selection(s)?;
     let end = s.tab.doc.insert_text(s.tab.sel.focus, text)?;
     s.tab.sel = Selection::caret(end);
@@ -53,7 +58,7 @@ fn insert(s: &mut Session, v: &Value) -> CmdResult {
 /// Enter splits the line. The new line continues the old one's Markdown: a list item starts
 /// the next item (`- `, `2. `, `- [ ] `), a quote stays a quote, a heading split in the middle
 /// stays a heading. Enter on an empty list item or quote ends it (the marker goes).
-fn enter(s: &mut Session, _: &Value) -> CmdResult {
+fn enter(s: &mut Session, _: NoParams) -> CmdResult {
     delete_selection(s)?;
     let at = s.tab.sel.focus;
     let block = s.tab.doc.block(at.block).cloned().unwrap_or_default();
@@ -84,7 +89,7 @@ fn enter(s: &mut Session, _: &Value) -> CmdResult {
     Ok(json!({"caret": end}))
 }
 
-fn backspace(s: &mut Session, _: &Value) -> CmdResult {
+fn backspace(s: &mut Session, _: NoParams) -> CmdResult {
     if !s.tab.sel.is_collapsed() {
         return delete_selection(s);
     }
@@ -94,7 +99,7 @@ fn backspace(s: &mut Session, _: &Value) -> CmdResult {
     Ok(json!({"caret": at}))
 }
 
-fn delete(s: &mut Session, _: &Value) -> CmdResult {
+fn delete(s: &mut Session, _: NoParams) -> CmdResult {
     if !s.tab.sel.is_collapsed() {
         return delete_selection(s);
     }
@@ -105,7 +110,7 @@ fn delete(s: &mut Session, _: &Value) -> CmdResult {
 }
 
 /// Delete back to the start of the word (a selection is deleted instead).
-fn delete_word_backward(s: &mut Session, _: &Value) -> CmdResult {
+fn delete_word_backward(s: &mut Session, _: NoParams) -> CmdResult {
     if !s.tab.sel.is_collapsed() {
         return delete_selection(s);
     }
@@ -119,7 +124,7 @@ fn delete_word_backward(s: &mut Session, _: &Value) -> CmdResult {
 }
 
 /// Delete up to the end of the word (a selection is deleted instead).
-fn delete_word_forward(s: &mut Session, _: &Value) -> CmdResult {
+fn delete_word_forward(s: &mut Session, _: NoParams) -> CmdResult {
     if !s.tab.sel.is_collapsed() {
         return delete_selection(s);
     }

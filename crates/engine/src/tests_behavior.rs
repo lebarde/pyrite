@@ -1879,7 +1879,9 @@ fn canvases_hold_cards_and_arrows() {
     s.run("file.open", &json!({"path": "Board.canvas", "newTab": true})).unwrap();
     assert_eq!(s.tab.canvas.as_ref().unwrap().canvas.card(&a).unwrap().text.as_deref(), Some("Changed"));
     assert_eq!(s.tabs()[1].title, "Board");
-    assert!(s.run("canvas.addCard", &json!({"x": "far"})).is_ok(), "a bad x is ignored");
+    // R3: a parameter of the wrong type is refused, naming it (it used to be ignored).
+    let bad = s.run("canvas.addCard", &json!({"x": "far"})).unwrap_err().to_string();
+    assert!(bad.contains("`x`"), "{bad}");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

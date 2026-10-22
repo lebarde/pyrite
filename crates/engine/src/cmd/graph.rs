@@ -17,7 +17,138 @@ use serde::Serialize;
 use serde_json::{Value, json};
 
 use crate::graph_view::{self, GraphData, GraphQuery, Layout, MAX_DEPTH, SETTLE_TICKS};
-use crate::{CmdError, CmdResult, CommandSpec, Session, io, p};
+use crate::params::{FilePath, NoParams};
+use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
+
+params! {
+    pub struct Open {
+        /// The whole vault even with a note open.
+        global: Option<bool>,
+        /// The global graph in a new tab.
+        new_tab: Option<bool>,
+    }
+}
+
+params! {
+    pub struct OpenGlobal {
+        /// In a new tab.
+        new_tab: Option<bool>,
+        /// Show tags as dots.
+        tags: Option<bool>,
+        /// Show links to notes that don't exist.
+        unresolved: Option<bool>,
+        /// Show notes without links.
+        orphans: Option<bool>,
+        /// Only the notes whose path or name contains it.
+        search: Option<String>,
+    }
+}
+
+params! {
+    pub struct OpenLocal {
+        /// 1 to 5 (default: the "local graph depth" setting, 2).
+        depth: Option<usize>,
+        /// Show tags as dots.
+        tags: Option<bool>,
+        /// Show links to notes that don't exist.
+        unresolved: Option<bool>,
+        /// Show notes without links.
+        orphans: Option<bool>,
+        /// Only the notes whose path or name contains it.
+        search: Option<String>,
+    }
+}
+
+params! {
+    pub struct Timelapse {
+        /// A local graph around this note.
+        note: Option<String>,
+        /// How far a local graph reaches, 1 to 5.
+        depth: Option<usize>,
+        /// Show tags as dots.
+        tags: Option<bool>,
+        /// Show links to notes that don't exist.
+        unresolved: Option<bool>,
+        /// Show notes without links.
+        orphans: Option<bool>,
+        /// Only the notes whose path or name contains it.
+        search: Option<String>,
+    }
+}
+
+params! {
+    pub struct Depth {
+        /// 1 to 5.
+        depth: usize,
+    }
+}
+
+params! {
+    pub struct Data {
+        /// A local graph around this note.
+        note: Option<String>,
+        /// How far a local graph reaches, 1 to 5.
+        depth: Option<usize>,
+        /// Show tags as dots.
+        tags: Option<bool>,
+        /// Show links to notes that don't exist.
+        unresolved: Option<bool>,
+        /// Show notes without links.
+        orphans: Option<bool>,
+        /// Only the notes whose path or name contains it.
+        search: Option<String>,
+        /// Positions x, y.
+        layout: Option<bool> = true,
+        /// Layout steps, at most 2000.
+        ticks: Option<usize> = 300,
+    }
+}
+
+params! {
+    pub struct ExportSvg {
+        /// A file to write, in the vault when relative (default: the SVG is answered).
+        path: Option<FilePath>,
+        /// Pixels.
+        width: Option<f64> = 1200,
+        /// A time-lapse: dots and lines fade in as the vault grew them.
+        animate: Option<bool>,
+        /// The time-lapse's length.
+        seconds: Option<f64> = 12,
+        /// A local graph around this note.
+        note: Option<String>,
+        /// How far a local graph reaches, 1 to 5.
+        depth: Option<usize>,
+        /// Show tags as dots.
+        tags: Option<bool>,
+        /// Show links to notes that don't exist.
+        unresolved: Option<bool>,
+        /// Show notes without links.
+        orphans: Option<bool>,
+        /// Only the notes whose path or name contains it.
+        search: Option<String>,
+    }
+}
+
+/// The filters a graph command sets.
+struct Filters {
+    tags: Option<bool>,
+    unresolved: Option<bool>,
+    orphans: Option<bool>,
+    search: Option<String>,
+    depth: Option<usize>,
+}
+
+macro_rules! filters_of {
+    ($v:expr, $depth:expr) => {
+        Filters {
+            tags: $v.tags,
+            unresolved: $v.unresolved,
+            orphans: $v.orphans,
+            search: $v.search.clone(),
+            depth: $depth,
+        }
+    };
+}
 
 /// The graph a tab shows: global or local (centred on the tab's note), and its filters.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
@@ -48,16 +179,16 @@ const MAX_TICKS: usize = 2000;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("graph.open", "Open Graph", "View › Graph", open)
-            .params(r#"{"global"?: bool (the whole vault even with a note open), "newTab"?: bool (the global graph in a new tab)} (the open note's local graph, else the whole vault's)"#)
+            .note("the open note's local graph, else the whole vault's")
             .example(r#"{"global": true}"#)
             .pure(),
         CommandSpec::new("graph.openGlobal", "Open Graph View", "View › Graph", open_global)
+            .note("the filters stay until changed")
             .key("Mod+G")
-            .params(r#"{"newTab"?: bool, "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string} (the filters stay until changed)"#)
             .example(r#"{"tags": true}"#)
             .pure(),
         CommandSpec::new("graph.openLocal", "Open Local Graph", "View › Graph", open_local)
-            .params(r#"{"depth"?: n (1 to 5, default: the "local graph depth" setting, 2), "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string} (follows the active note)"#)
+            .note("follows the active note")
             .example(r#"{"depth": 2}"#)
             .when(|s| if active_note(s).is_some() { None } else { Some("open a note of the vault first") })
             .pure(),
@@ -68,19 +199,18 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("graph.zoomOut", "Zoom Out", "View › Graph", zoom_out).key("Mod+-").when(shown).pure(),
         CommandSpec::new("graph.zoomToFit", "Zoom to Fit", "View › Graph", zoom_fit).key("Mod+0").when(shown).pure(),
         CommandSpec::new("graph.timelapse", "Play Time-lapse", "View › Graph", timelapse)
-            .params(r#"{"note"?: string, "depth"?: n, "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string} (the vault growing note after note, by each note's `created` or `date` property, else its file's date: the graph view plays it; the answer lists the dots in the order they appear)"#)
+            .note("the vault growing note after note, by each note's `created` or `date` property, else its file's date: the graph view plays it; the answer lists the dots in the order they appear")
             .example(r#"{}"#)
             .pure(),
         CommandSpec::new("graph.setLocalDepth", "Local Graph Depth", "Settings › Graph", set_local_depth)
-            .params(r#"{"depth": n (1 to 5)} (how far a local graph reaches when it opens)"#)
+            .note("how far a local graph reaches when it opens")
             .example(r#"{"depth": 2}"#)
             .pure(),
         CommandSpec::new("graph.data", "Graph Data", "View › Graph", data)
-            .params(r#"{"note"?: string (a local graph around this note), "depth"?: n, "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string, "layout"?: bool (default true: positions x, y), "ticks"?: n (default 300)} (default: what the graph view shows)"#)
+            .note("default: what the graph view shows")
             .example(r#"{"tags": true}"#)
             .pure(),
         CommandSpec::new("graph.exportSvg", "Export Graph as SVG", "View › Graph", export_svg)
-            .params(r#"{"path"?: string (a file to write, in the vault when relative; default: the SVG is answered), "width"?: n (pixels, default 1200), "animate"?: bool (a time-lapse: dots and lines fade in as the vault grew them), "seconds"?: n (its length, default 12), "note"?: string, "depth"?: n, "tags"?: bool, "unresolved"?: bool, "orphans"?: bool, "search"?: string}"#)
             .example(r#"{"width": 800}"#)
             .pure(),
     ]
@@ -97,21 +227,21 @@ fn shown(s: &Session) -> Option<&'static str> {
 }
 
 /// `q` with the filters `v` sets.
-fn filters(mut q: GraphQuery, v: &Value) -> Result<GraphQuery, CmdError> {
-    if let Some(b) = p::bool(v, "tags") {
+fn filters(mut q: GraphQuery, v: &Filters) -> Result<GraphQuery, CmdError> {
+    if let Some(b) = v.tags {
         q.tags = b;
     }
-    if let Some(b) = p::bool(v, "unresolved") {
+    if let Some(b) = v.unresolved {
         q.unresolved = b;
     }
-    if let Some(b) = p::bool(v, "orphans") {
+    if let Some(b) = v.orphans {
         q.orphans = b;
     }
-    if let Some(t) = p::str(v, "search") {
+    if let Some(t) = &v.search {
         q.search = t.chars().take(200).collect();
     }
-    if v.get("depth").is_some() {
-        q.depth = p::usize(v, "depth")
+    if let Some(d) = v.depth {
+        q.depth = Some(d)
             .filter(|d| (1..=MAX_DEPTH).contains(d))
             .ok_or_else(|| CmdError::Params(format!("`depth` is 1 to {MAX_DEPTH}")))?;
     }
@@ -140,9 +270,9 @@ fn base_query(s: &Session) -> GraphQuery {
     s.tab.graph_view.as_ref().map(|g| g.query.clone()).unwrap_or_else(|| s.graph_filters.clone())
 }
 
-fn open_global(s: &mut Session, v: &Value) -> CmdResult {
-    let query = filters(base_query(s), v)?;
-    if p::bool(v, "newTab") == Some(true) {
+fn open_global(s: &mut Session, v: OpenGlobal) -> CmdResult {
+    let query = filters(base_query(s), &filters_of!(v, None))?;
+    if v.new_tab == Some(true) {
         if s.tab_count() >= crate::tabs::MAX_TABS {
             return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
         }
@@ -153,26 +283,27 @@ fn open_global(s: &mut Session, v: &Value) -> CmdResult {
     opened(s, GraphView { local: false, query, ..GraphView::default() })
 }
 
-fn open_local(s: &mut Session, v: &Value) -> CmdResult {
+fn open_local(s: &mut Session, v: OpenLocal) -> CmdResult {
     let was_local = s.tab.graph_view.as_ref().is_some_and(|g| g.local);
     let mut base = base_query(s);
     if !was_local {
         base.depth = s.options.local_graph_depth.clamp(1, MAX_DEPTH);
     }
-    let query = filters(base, v)?;
+    let query = filters(base, &filters_of!(v, v.depth))?;
     s.graph_filters = query.clone();
     opened(s, GraphView { local: true, query, ..GraphView::default() })
 }
 
 /// The graph button: the open note's local graph, else the whole vault's; `global` and
 /// `newTab` (what Mod+click on the button asks) open the whole vault's in a new tab.
-fn open(s: &mut Session, v: &Value) -> CmdResult {
-    let global = p::bool(v, "global") == Some(true) || p::bool(v, "newTab") == Some(true);
+fn open(s: &mut Session, v: Open) -> CmdResult {
+    let global = v.global == Some(true) || v.new_tab == Some(true);
     if global || active_note(s).is_none() {
-        let new_tab = p::bool(v, "newTab") == Some(true);
-        return open_global(s, &json!({"newTab": new_tab}));
+        let new_tab = v.new_tab == Some(true);
+        let all = OpenGlobal { new_tab: Some(new_tab), tags: None, unresolved: None, orphans: None, search: None };
+        return open_global(s, all);
     }
-    open_local(s, &json!({}))
+    open_local(s, OpenLocal { depth: None, tags: None, unresolved: None, orphans: None, search: None })
 }
 
 fn zoom(s: &mut Session, step: i8) -> CmdResult {
@@ -181,20 +312,20 @@ fn zoom(s: &mut Session, step: i8) -> CmdResult {
     Ok(json!({"zoom": view.zoom}))
 }
 
-fn zoom_in(s: &mut Session, _: &Value) -> CmdResult {
+fn zoom_in(s: &mut Session, _: NoParams) -> CmdResult {
     zoom(s, 1)
 }
 
-fn zoom_out(s: &mut Session, _: &Value) -> CmdResult {
+fn zoom_out(s: &mut Session, _: NoParams) -> CmdResult {
     zoom(s, -1)
 }
 
-fn zoom_fit(s: &mut Session, _: &Value) -> CmdResult {
+fn zoom_fit(s: &mut Session, _: NoParams) -> CmdResult {
     zoom(s, 0)
 }
 
-fn set_local_depth(s: &mut Session, v: &Value) -> CmdResult {
-    let depth = p::usize(v, "depth")
+fn set_local_depth(s: &mut Session, v: Depth) -> CmdResult {
+    let depth = Some(v.depth)
         .filter(|d| (1..=MAX_DEPTH).contains(d))
         .ok_or_else(|| CmdError::Params(format!("`depth` is 1 to {MAX_DEPTH}")))?;
     s.options.local_graph_depth = depth;
@@ -202,15 +333,21 @@ fn set_local_depth(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"depth": depth, "settings": report}))
 }
 
-fn close(s: &mut Session, _: &Value) -> CmdResult {
+fn close(s: &mut Session, _: NoParams) -> CmdResult {
     s.tab.graph_view = None;
     Ok(json!({"view": null}))
 }
 
 /// The graph a `graph.data` or `graph.exportSvg` call asks for, laid out when `layout`.
-fn asked(s: &Session, v: &Value, layout: bool) -> Result<(GraphQuery, GraphData, Option<Layout>), CmdError> {
+fn asked(
+    s: &Session,
+    note: Option<&str>,
+    v: &Filters,
+    ticks: Option<usize>,
+    layout: bool,
+) -> Result<(GraphQuery, GraphData, Option<Layout>), CmdError> {
     let mut q = filters(s.graph_query().unwrap_or_default(), v)?;
-    if let Some(note) = p::str(v, "note") {
+    if let Some(note) = note {
         let n = s.graph.resolve(note).ok_or_else(|| CmdError::Params(format!("no note `{note}` in the vault")))?;
         q.center = Some(n.as_str().to_string());
     }
@@ -218,15 +355,15 @@ fn asked(s: &Session, v: &Value, layout: bool) -> Result<(GraphQuery, GraphData,
     if !layout {
         return Ok((q, d, None));
     }
-    let ticks = p::usize(v, "ticks").unwrap_or(SETTLE_TICKS).min(MAX_TICKS);
+    let ticks = ticks.unwrap_or(SETTLE_TICKS).min(MAX_TICKS);
     let mut l = Layout::new(d.nodes.len());
     l.settle(&d, ticks);
     Ok((q, d, Some(l)))
 }
 
-fn data(s: &mut Session, v: &Value) -> CmdResult {
-    let layout = p::bool(v, "layout").unwrap_or(true);
-    let (q, d, l) = asked(s, v, layout)?;
+fn data(s: &mut Session, v: Data) -> CmdResult {
+    let layout = v.layout.unwrap_or(true);
+    let (q, d, l) = asked(s, v.note.as_deref(), &filters_of!(v, v.depth), v.ticks, layout)?;
     let nodes: Vec<Value> = d
         .nodes
         .iter()
@@ -276,8 +413,8 @@ fn day(secs: i64) -> String {
     crate::clock::format("YYYY-MM-DD", &crate::clock::DateTime::from_unix(secs))
 }
 
-fn timelapse(s: &mut Session, v: &Value) -> CmdResult {
-    let (_, d, _) = asked(s, v, false)?;
+fn timelapse(s: &mut Session, v: Timelapse) -> CmdResult {
+    let (_, d, _) = asked(s, v.note.as_deref(), &filters_of!(v, v.depth), None, false)?;
     let t = graph_view::timeline(&d, &births(s, &d));
     if let Some(view) = s.tab.graph_view.as_mut() {
         view.timelapse = view.timelapse.wrapping_add(1);
@@ -303,20 +440,20 @@ fn timelapse(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"steps": steps, "from": first, "to": last, "playing": s.tab.graph_view.is_some()}))
 }
 
-fn export_svg(s: &mut Session, v: &Value) -> CmdResult {
-    let width = p::f64(v, "width").unwrap_or(1200.0).clamp(64.0, 16_384.0) as f32;
-    let (q, d, l) = asked(s, v, true)?;
+fn export_svg(s: &mut Session, v: ExportSvg) -> CmdResult {
+    let width = v.width.filter(|w| w.is_finite()).unwrap_or(1200.0).clamp(64.0, 16_384.0) as f32;
+    let (q, d, l) = asked(s, v.note.as_deref(), &filters_of!(v, v.depth), None, true)?;
     let l = l.unwrap_or_default();
     let look = graph_view::graph_look(s.appearance.theme());
     let current = q.center.clone().or_else(|| active_note(s));
-    let film = if p::bool(v, "animate") == Some(true) {
-        let seconds = p::f64(v, "seconds").unwrap_or(12.0).clamp(1.0, 600.0) as f32;
+    let film = if v.animate == Some(true) {
+        let seconds = v.seconds.filter(|x| x.is_finite()).unwrap_or(12.0).clamp(1.0, 600.0) as f32;
         Some((graph_view::timeline(&d, &births(s, &d)), seconds))
     } else {
         None
     };
     let svg = graph_view::svg_animated(&d, &l, &look, current.as_deref(), width, film.as_ref().map(|(t, s)| (t, *s)));
-    let Some(path) = p::str(v, "path") else {
+    let Some(path) = v.path.as_deref() else {
         return Ok(json!({"svg": svg, "nodes": d.nodes.len(), "links": d.links.len()}));
     };
     if path.trim().is_empty() {

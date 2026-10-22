@@ -9,9 +9,18 @@
     clippy::indexing_slicing
 )]
 
-use serde_json::{Value, json};
+use serde_json::json;
 
-use crate::{CmdError, CmdResult, CommandSpec, Session};
+use crate::{CmdError, CmdResult, CommandSpec, Session, params};
+
+params! {
+    pub struct Resize {
+        /// Child indexes from the root to the split; []: the root.
+        split: Vec<usize>,
+        /// One positive weight per child; each keeps at least 5 %.
+        sizes: Vec<f64>,
+    }
+}
 
 /// Deepest split path accepted.
 const MAX_PATH: usize = 32;
@@ -19,27 +28,20 @@ const MAX_PATH: usize = 32;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.resizeSplit", "Resize Split", "View › Panes", resize_split)
-            .params(r#"{"split": [n, …] (child indexes from the root to the split; []: the root), "sizes": [n, …] (one positive weight per child; each keeps at least 5 %)}"#)
             .example(r#"{"split": [], "sizes": [2, 1]}"#)
             .when(|s| if s.panes().pane_count() > 1 { None } else { Some("the window has one pane") })
             .pure(),
     ]
 }
 
-fn numbers<T>(v: &Value, key: &str, f: impl Fn(&Value) -> Option<T>) -> Result<Vec<T>, CmdError> {
-    let list = v
-        .get(key)
-        .and_then(Value::as_array)
-        .ok_or_else(|| CmdError::Params(format!("`{key}` must be a list of numbers")))?;
-    if list.len() > crate::panes::MAX_PANES.max(MAX_PATH) {
-        return Err(CmdError::Params(format!("`{key}` is too long")));
+fn resize_split(s: &mut Session, v: Resize) -> CmdResult {
+    let longest = crate::panes::MAX_PANES.max(MAX_PATH);
+    for (key, n) in [("split", v.split.len()), ("sizes", v.sizes.len())] {
+        if n > longest {
+            return Err(CmdError::Params(format!("`{key}` is too long")));
+        }
     }
-    list.iter().map(|x| f(x).ok_or_else(|| CmdError::Params(format!("`{key}` must be a list of numbers")))).collect()
-}
-
-fn resize_split(s: &mut Session, v: &Value) -> CmdResult {
-    let path = numbers(v, "split", |x| x.as_u64().and_then(|n| usize::try_from(n).ok()))?;
-    let sizes = numbers(v, "sizes", Value::as_f64)?;
+    let (path, sizes) = (v.split, v.sizes);
     if !s.resize_split(&path, &sizes) {
         return Err(CmdError::Params(
             "no split there, or not one positive size per pane (see `workspace.panes`)".into(),

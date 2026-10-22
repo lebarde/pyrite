@@ -4,7 +4,62 @@
 
 use serde_json::{Value, json};
 
-use crate::{CmdError, CmdResult, CommandSpec, Session, io, p};
+use crate::params::NoParams;
+use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
+
+params! {
+    pub struct Agent {
+        /// Forget the requests.
+        clear: Option<bool>,
+    }
+}
+
+params! {
+    pub struct Daily {
+        /// "YYYY-MM-DD" (default: today, local time).
+        date: Option<String>,
+    }
+}
+
+params! {
+    pub struct Template {
+        /// A note of the template folder; without it: the list of templates.
+        name: Option<String>,
+        /// "YYYY-MM-DD[THH:MM[:SS]]" (default: the local time).
+        now: Option<String>,
+    }
+}
+
+crate::choice! {
+    pub enum Action {
+        Start = "start",
+        /// answers the steps, ready for tools.playMacro
+        Stop = "stop",
+    }
+}
+
+params! {
+    pub struct Record {
+        action: Action,
+    }
+}
+
+params! {
+    /// One step of a macro.
+    pub struct Step {
+        /// A command id.
+        command: String,
+        /// Its parameters (default: {}).
+        params: Option<Value>,
+    }
+}
+
+params! {
+    pub struct Play {
+        /// At most 10000; a macro can't play a macro.
+        steps: Vec<Step>,
+    }
+}
 
 /// Steps a macro may contain.
 const MAX_MACRO_STEPS: usize = 10_000;
@@ -12,17 +67,16 @@ const MAX_MACRO_STEPS: usize = 10_000;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("tools.agentControl", "Inspect Agent Control", "Tools › Agent", agent_control).unrecorded()
-            .params(r#"{"clear"?: bool (forget the requests)} (the channel agents reach this session on, how many requests they made, the last ones)"#)
+            .note("the channel agents reach this session on, how many requests they made, the last ones")
             .example(r#"{}"#)
             .pure(),
         CommandSpec::new("tools.wordCount", "Word Count", "Review › Proofing", word_count).unrecorded().pure(),
         CommandSpec::new("tools.openDailyNote", "Open Today's Daily Note", "Tools › Notes", daily_note).unrecorded()
-            .params(r#"{"date"?: "YYYY-MM-DD" (default: today, local time)}"#)
             .example(r#"{"date": "2026-10-20"}"#)
             .when(|s| if s.vault_root.is_some() { None } else { Some("no vault is open") })
             .loads(),
         CommandSpec::new("tools.insertTemplate", "Insert Template", "Tools › Notes", insert_template).unrecorded()
-            .params(r#"{"name"?: string (a note of the template folder; without it: the list of templates), "now"?: "YYYY-MM-DD[THH:MM[:SS]]" (default: the local time)} (replaces {{title}}, {{date}}, {{time}}, {{date:FORMAT}}, {{time:FORMAT}}; the template's properties are added to the note's)"#)
+            .note("replaces {{title}}, {{date}}, {{time}}, {{date:FORMAT}}, {{time:FORMAT}}; the template's properties are added to the note's")
             .example(r#"{}"#)
             .when(|s| {
                 if s.vault_root.is_none() {
@@ -34,18 +88,16 @@ pub fn specs() -> Vec<CommandSpec> {
                 }
             }),
         CommandSpec::new("tools.recordMacro", "Record Macro", "View › Macros", record).unrecorded()
-            .params(r#"{"action": "start" | "stop"}"#)
             .example(r#"{"action": "start"}"#)
             .pure(),
         CommandSpec::new("tools.playMacro", "Play Macro", "View › Macros", play).unrecorded()
-            .params(r#"{"steps": [{"command": id, "params"?: object}]}"#)
             .example(
                 r#"{"steps": [{"command": "caret.docEnd"}, {"command": "text.insert", "params": {"text": "!"}}]}"#,
             ),
     ]
 }
 
-fn word_count(s: &mut Session, _: &Value) -> CmdResult {
+fn word_count(s: &mut Session, _: NoParams) -> CmdResult {
     Ok(json!({"words": s.tab.doc.word_count(), "characters": s.tab.doc.plain_text().chars().count()}))
 }
 
@@ -103,9 +155,9 @@ pub fn fill_template(text: &str, title: &str, now: &crate::clock::DateTime, date
 
 /// Insert a template at the caret (Obsidian's core Templates plugin): its body replaces the
 /// selection, its properties join the note's (a property the note has already is kept).
-fn insert_template(s: &mut Session, v: &Value) -> CmdResult {
+fn insert_template(s: &mut Session, v: Template) -> CmdResult {
     let list = templates(s);
-    let Some(name) = p::str(v, "name") else { return Ok(json!({"templates": list})) };
+    let Some(name) = v.name.as_deref() else { return Ok(json!({"templates": list})) };
     let name = name.strip_suffix(".md").unwrap_or(name);
     if !list.iter().any(|t| t == name) {
         return Err(CmdError::Params(format!("no template `{name}` in the folder `{}`", s.options.templates_folder)));
@@ -113,7 +165,7 @@ fn insert_template(s: &mut Session, v: &Value) -> CmdResult {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
     let rel = pyrite_model::VaultPath::new(&format!("{}/{name}.md", s.options.templates_folder))?;
     let text = io::read_text(&s.access, &root.join(rel.as_str()), pyrite_model::MAX_DOC_BYTES)?;
-    let now = match p::str(v, "now") {
+    let now = match v.now.as_deref() {
         Some(t) => crate::clock::DateTime::parse(t)
             .ok_or_else(|| CmdError::Params("`now` is YYYY-MM-DD, YYYY-MM-DDTHH:MM or YYYY-MM-DDTHH:MM:SS".into()))?,
         None => crate::clock::now(),
@@ -140,39 +192,32 @@ fn insert_template(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"template": name, "properties": added, "caret": s.tab.sel.focus}))
 }
 
-fn record(s: &mut Session, v: &Value) -> CmdResult {
-    match v.get("action").and_then(Value::as_str) {
-        Some("start") => {
+fn record(s: &mut Session, v: Record) -> CmdResult {
+    match v.action {
+        Action::Start => {
             s.recording = Some(Vec::new());
             Ok(json!({"recording": true}))
         }
-        Some("stop") => {
+        Action::Stop => {
             let steps = s.recording.take().ok_or_else(|| CmdError::Disabled("not recording".into()))?;
             let steps: Vec<Value> = steps.into_iter().map(|(c, p)| json!({"command": c, "params": p})).collect();
             Ok(json!({"steps": steps}))
         }
-        _ => Err(CmdError::Params("`action` is \"start\" or \"stop\"".into())),
     }
 }
 
 /// All steps or none: the first failing step fails the macro and `Session::run` rolls back.
-fn play(s: &mut Session, v: &Value) -> CmdResult {
-    let steps = v
-        .get("steps")
-        .and_then(Value::as_array)
-        .ok_or_else(|| CmdError::Params("`steps` (array) is required".into()))?;
+fn play(s: &mut Session, v: Play) -> CmdResult {
+    let steps = v.steps;
     if steps.len() > MAX_MACRO_STEPS {
         return Err(CmdError::Params(format!("at most {MAX_MACRO_STEPS} steps")));
     }
     for (i, step) in steps.iter().enumerate() {
-        let id = step
-            .get("command")
-            .and_then(Value::as_str)
-            .ok_or_else(|| CmdError::Params(format!("step {i}: `command` is required")))?;
+        let id = step.command.as_str();
         if id == "tools.playMacro" {
             return Err(CmdError::Params(format!("step {i}: a macro can't play a macro")));
         }
-        let params = step.get("params").cloned().unwrap_or_else(|| json!({}));
+        let params = step.params.clone().unwrap_or_else(|| json!({}));
         s.run(id, &params).map_err(|e| CmdError::Failed(format!("step {i} ({id}): {e}")))?;
     }
     Ok(json!({"steps": steps.len()}))
@@ -183,9 +228,9 @@ fn today() -> String {
 }
 
 /// Open the daily note `YYYY-MM-DD.md` at the vault's root, created empty if needed.
-fn daily_note(s: &mut Session, v: &Value) -> CmdResult {
+fn daily_note(s: &mut Session, v: Daily) -> CmdResult {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
-    let date = match p::str(v, "date") {
+    let date = match v.date.as_deref() {
         Some(d) => {
             let ok = d.len() == 10
                 && d.char_indices().all(|(i, c)| if i == 4 || i == 7 { c == '-' } else { c.is_ascii_digit() });
@@ -206,8 +251,8 @@ fn daily_note(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"note": format!("{date}.md"), "created": created}))
 }
 
-fn agent_control(s: &mut Session, v: &Value) -> CmdResult {
-    if p::bool(v, "clear") == Some(true) {
+fn agent_control(s: &mut Session, v: Agent) -> CmdResult {
+    if v.clear == Some(true) {
         s.agents.recent.clear();
     }
     let a = &s.agents;

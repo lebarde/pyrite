@@ -1,0 +1,222 @@
+//! The panes in the central area: the tree of splits (`engine::panes`), each pane with its tab
+//! bar (unless the title bar has it) and the tab it shows: the focused one in the editor, the
+//! others painted read-only; an empty tab offers what to do.
+
+use egui::{Align2, Sense, Stroke, vec2};
+use pyrite_engine::style::Node;
+
+use crate::editor::Action;
+use crate::look::color;
+use crate::tabs::TabAsk;
+use crate::{App, editor, graph, look, shell, tabs, titlebar};
+
+/// What the panes asked for while they were drawn.
+#[derive(Default)]
+pub(crate) struct PaneAsks {
+    pub(crate) tab: Option<TabAsk>,
+    pub(crate) graph: Option<graph::GraphAsk>,
+    pub(crate) empty: Option<&'static str>,
+    /// A pane without the focus was clicked: the tab it shows.
+    pub(crate) focus: Option<u64>,
+    /// The line between two panes was dragged: the split (its path) and its new sizes.
+    pub(crate) resize: Option<(Vec<usize>, Vec<f64>)>,
+}
+impl App {
+    /// An empty tab (a new tab, nothing opened in it yet) in a vault: it shows what to do
+    /// instead of an editor.
+    pub(crate) fn shows_empty_tab(&self) -> bool {
+        self.session.vault_root.is_some() && self.session.tab_is_empty()
+    }
+
+    /// What an empty tab offers; the command asked for, if any.
+    pub(crate) fn empty_tab(&mut self, ui: &mut egui::Ui) -> Option<&'static str> {
+        let hint = self.look.style(&[editor::EDITOR, Node::with("span", &["hint"])]);
+        let r = ui.available_rect_before_wrap();
+        let w = 300.0f32.min(r.width());
+        let col = egui::Rect::from_min_size(
+            egui::pos2(r.center().x - w / 2.0, r.top() + r.height() * 0.25),
+            vec2(w, r.height() * 0.6),
+        );
+        let mut asked = None;
+        ui.scope_builder(egui::UiBuilder::new().max_rect(col), |ui| {
+            ui.add_space(hint.margin.top);
+            ui.label(egui::RichText::new("No file is open").font(self.look.font(&hint)).color(color(hint.color)));
+            ui.add_space(hint.margin.bottom);
+            for (label, key, id) in [
+                ("Create new note", "Mod+N", "file.new"),
+                ("Go to file", "Mod+O", "nav.quickSwitcher"),
+                ("Close", "Mod+W", "workspace.closeTab"),
+            ] {
+                if shell::row(ui, &mut self.look, editor::EDITOR, &["action"], 0.0, label, key, None).clicked() {
+                    asked = Some(id);
+                }
+            }
+        });
+        asked
+    }
+
+    /// The active tab's content: its graph, its empty page, or its note in the editor.
+    pub(crate) fn active_pane(
+        &mut self,
+        ui: &mut egui::Ui,
+        ctx: &egui::Context,
+    ) -> (Option<graph::GraphAsk>, Option<&'static str>) {
+        if self.session.tab.graph_view.is_some() {
+            return (self.graph.show(ui, &mut self.look, &self.session), None);
+        }
+        if self.session.tab.canvas.is_some() {
+            if let Some(ask) = self.board.show(ui, &mut self.look, &self.session) {
+                self.canvas_ask(ctx, ask);
+            }
+            return (None, None);
+        }
+        if self.shows_empty_tab() {
+            return (None, self.empty_tab(ui));
+        }
+        if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
+            self.act(ctx, action);
+        }
+        (None, None)
+    }
+
+    /// A part of the pane tree in `ui`'s room: a pane, or panes side by side (or one over the
+    /// other) with a line between them. `top`: it touches the top of the panes' room.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn pane_node(
+        &mut self,
+        ui: &mut egui::Ui,
+        ctx: &egui::Context,
+        layout: &pyrite_engine::panes::Layout,
+        node: &pyrite_engine::panes::PaneNode,
+        path: &[usize],
+        top: bool,
+        asks: &mut PaneAsks,
+    ) {
+        use pyrite_engine::panes::PaneNode;
+        match node {
+            PaneNode::Pane(pane) => {
+                let rect = ui.available_rect_before_wrap();
+                // Along the top, with room enough in the title bar: its tabs go there.
+                let merged = top
+                    && self
+                        .title_room
+                        .is_some_and(|(lo, hi)| rect.right().min(hi) - rect.left().max(lo) >= titlebar::MIN_STRIP);
+                if merged {
+                    self.top_strips.push((pane.id, rect.left(), rect.right()));
+                }
+                ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt(("pane", pane.id)), |ui| {
+                    self.pane(ui, ctx, layout, pane, merged, asks);
+                });
+            }
+            PaneNode::Split { vertical, children, .. } => {
+                let r = ui.available_rect_before_wrap();
+                let shares = node.shares();
+                let line = self.look.style(&[tabs::TABBAR]);
+                let stroke = Stroke::new(1.0, look::tint(line.border_color.bottom, &line));
+                let span = if *vertical { r.width() } else { r.height() }.max(1.0);
+                let mut at = 0.0f32;
+                for (i, child) in children.iter().enumerate() {
+                    let share = shares.get(i).copied().unwrap_or(0.0);
+                    let (a, b) = (at, at + share);
+                    at = b;
+                    let part = if *vertical {
+                        let (x0, x1) = (r.left() + r.width() * a, r.left() + r.width() * b);
+                        egui::Rect::from_x_y_ranges((x0 + 1.0)..=(x1 - 1.0), r.y_range())
+                    } else {
+                        let (y0, y1) = (r.top() + r.height() * a, r.top() + r.height() * b);
+                        egui::Rect::from_x_y_ranges(r.x_range(), (y0 + 1.0)..=(y1 - 1.0))
+                    };
+                    if i > 0 {
+                        let edge = if *vertical {
+                            [egui::pos2(part.left() - 1.0, part.top()), egui::pos2(part.left() - 1.0, part.bottom())]
+                        } else {
+                            [egui::pos2(part.left(), part.top() - 1.0), egui::pos2(part.right(), part.top() - 1.0)]
+                        };
+                        ui.painter().line_segment(edge, stroke);
+                        // Dragging the line between two panes moves it.
+                        let grip = egui::Rect::from_two_pos(edge[0], edge[1]).expand2(if *vertical {
+                            egui::vec2(3.0, 0.0)
+                        } else {
+                            egui::vec2(0.0, 3.0)
+                        });
+                        let resp = ui.interact(grip, ui.id().with(("grip", path, i)), Sense::drag());
+                        if resp.hovered() || resp.dragged() {
+                            ui.ctx().set_cursor_icon(if *vertical {
+                                egui::CursorIcon::ResizeHorizontal
+                            } else {
+                                egui::CursorIcon::ResizeVertical
+                            });
+                        }
+                        let delta = if *vertical { resp.drag_delta().x } else { resp.drag_delta().y } / span;
+                        if delta != 0.0 {
+                            let mut sizes: Vec<f64> = shares.iter().map(|x| f64::from(*x)).collect();
+                            let min = f64::from(pyrite_engine::panes::MIN_SHARE) / 1000.0;
+                            if let (Some(&before), Some(&after)) = (sizes.get(i - 1), sizes.get(i)) {
+                                let d = f64::from(delta).clamp(min - before, after - min);
+                                if let Some(x) = sizes.get_mut(i - 1) {
+                                    *x = before + d;
+                                }
+                                if let Some(x) = sizes.get_mut(i) {
+                                    *x = after - d;
+                                }
+                                asks.resize = Some((path.to_vec(), sizes));
+                            }
+                        }
+                    }
+                    let mut inner = path.to_vec();
+                    inner.push(i);
+                    ui.scope_builder(egui::UiBuilder::new().max_rect(part).id_salt(("part", i)), |ui| {
+                        // Side by side, every part touches the top; one over the other, the first.
+                        self.pane_node(ui, ctx, layout, child, &inner, top && (*vertical || i == 0), asks);
+                    });
+                }
+            }
+        }
+    }
+
+    /// One pane: its tab bar (unless the title bar has it: `merged`), then the tab it shows (the focused pane's in the editor, the
+    /// others painted from their parked tab; a click there gives the pane the focus).
+    pub(crate) fn pane(
+        &mut self,
+        ui: &mut egui::Ui,
+        ctx: &egui::Context,
+        layout: &pyrite_engine::panes::Layout,
+        pane: &pyrite_engine::panes::Pane,
+        merged: bool,
+        asks: &mut PaneAsks,
+    ) {
+        if !merged && let Some(a) = tabs::bar(ui, &mut self.look, &self.session, pane) {
+            asks.tab = Some(a);
+        }
+        if pane.id == layout.focus {
+            let (g, e) = self.active_pane(ui, ctx);
+            if g.is_some() {
+                asks.graph = g;
+            }
+            asks.empty = asks.empty.or(e);
+        } else if self.other_pane(ui, pane.id, pane.shown) {
+            asks.focus = Some(pane.shown);
+        }
+    }
+
+    /// A pane without the focus: tab `id`'s note, read only (a graph, a canvas or an empty
+    /// tab is named). Whether it was clicked.
+    pub(crate) fn other_pane(&mut self, ui: &mut egui::Ui, pane: u64, id: u64) -> bool {
+        let Some((doc, sel, other)) = self.session.parked_view(id) else { return false };
+        if let Some(kind) = other {
+            let r = ui.available_rect_before_wrap();
+            let resp = ui.allocate_rect(r, Sense::click());
+            let hint = self.look.style(&[editor::EDITOR, Node::with("span", &["hint"])]);
+            let text = match kind {
+                "graph" => "Graph view — click to show it here",
+                "canvas" => "Canvas — click to show it here",
+                _ => "New tab — click to use it",
+            };
+            ui.painter().text(r.center(), Align2::CENTER_CENTER, text, self.look.font(&hint), color(hint.color));
+            return resp.clicked();
+        }
+        let view = editor::View { doc, sel, tab: id, active: false, title: None };
+        let ed = self.pane_editors.entry(pane).or_default();
+        matches!(ed.show_view(ui, &mut self.look, &self.session, view), Some(Action::Focus))
+    }
+}

@@ -1,0 +1,1535 @@
+//! The window's tests: egui_kittest drives the real `App` (clicks, keys, the accessibility
+//! tree) and checks the session.
+
+use super::*;
+use egui::{Key, Modifiers};
+use pyrite_engine::Session;
+use serde_json::json;
+
+use crate::keys::shortcut_name;
+use egui_kittest::Harness;
+use egui_kittest::kittest::Queryable;
+use pyrite_engine::sample::sample_document;
+
+fn harness(s: Session) -> Harness<'static, App> {
+    Harness::builder().with_size(egui::vec2(900.0, 600.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s),
+    )
+}
+
+#[test]
+fn shortcut_names_match_the_registry() {
+    assert_eq!(shortcut_name(egui::Key::B, true, false, false), "Mod+B");
+    assert_eq!(shortcut_name(egui::Key::S, true, true, false), "Mod+Shift+S");
+    assert_eq!(shortcut_name(egui::Key::ArrowUp, false, false, false), "Up");
+    assert_eq!(shortcut_name(egui::Key::Comma, true, false, false), "Mod+,");
+    assert_eq!(shortcut_name(egui::Key::Backtick, true, true, false), "Mod+Shift+`");
+    assert_eq!(shortcut_name(egui::Key::Quote, true, true, false), "Mod+Shift+'");
+    let s = Session::new(sample_document());
+    assert_eq!(
+        s.registry().by_shortcut(&shortcut_name(egui::Key::Z, true, false, false)).map(|c| c.id),
+        Some("edit.undo")
+    );
+}
+
+/// Every node the UI asks the theme for is in the style tree's vocabulary: the editor in
+/// each view, the panels, the palette.
+#[test]
+fn the_ui_only_paints_nodes_of_the_vocabulary() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-vocab-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("folder")).unwrap();
+    std::fs::write(dir.join("Note.md"), "# Title\n[[Other]] #tag\n- [x] done\n| a | b |\n|---|---|\n| 1 | 2 |")
+        .unwrap();
+    std::fs::write(dir.join("Other.md"), "back to [[Note]]").unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": dir.join("Note.md").to_str().unwrap()})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    for mode in ["source", "reading", "livePreview"] {
+        h.state_mut().session.run("workspace.setViewMode", &json!({"mode": mode})).unwrap();
+        h.run();
+    }
+    h.state_mut().session.run("select.all", &json!({})).unwrap();
+    h.state_mut().session.run("workspace.newTab", &json!({})).unwrap();
+    h.run();
+    h.state_mut().session.run("workspace.prevTab", &json!({})).unwrap();
+    h.state_mut().palette = Some(Palette::default());
+    h.run();
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The toolbar runs commands: click Bold through the accessibility tree, check the session.
+#[test]
+fn clicking_bold_runs_format_bold() {
+    let mut s = Session::new(sample_document());
+    s.run("select.text", &json!({"text": "command"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.get_all_by_label("Bold").last().expect("the menu row").click();
+    h.run();
+    // Inline formatting is Markdown text: the markers are in the block's text.
+    assert!(h.state().session.tab.doc.block(1).is_some_and(|b| b.text.contains("**command**")));
+    assert!(h.state().session.can_undo());
+}
+
+fn click(h: &mut Harness<'static, App>, p: egui::Pos2) {
+    h.hover_at(p);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    // One frame: its output holds what the click asked the window to do.
+    h.step();
+}
+
+/// Live Preview: a click on a checkbox toggles that item, the caret stays where it was.
+#[test]
+fn clicking_a_checkbox_toggles_the_task() {
+    let mut s = Session::new(pyrite_engine::model::Document::from_text("intro\n- [ ] buy milk").unwrap());
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let p = h.state().editor.checkbox_center(1).expect("the box is drawn");
+    click(&mut h, p);
+    assert_eq!(h.state().session.tab.doc.plain_text(), "intro\n- [x] buy milk");
+    assert_eq!(h.state().session.tab.sel.focus, pyrite_engine::model::Pos::new(0, 0));
+}
+
+/// A click on a rendered link follows it (here a web link: the window is asked to open it).
+#[test]
+fn clicking_a_rendered_link_follows_it() {
+    let mut s =
+        Session::new(pyrite_engine::model::Document::from_text("intro\nsee [site](https://example.org) now").unwrap());
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let at = pyrite_engine::model::Pos::new(1, 7);
+    let p = h.state().editor.point_of(&h.state().session.tab.doc, at).expect("the link is shown");
+    click(&mut h, p + egui::vec2(4.0, 0.0));
+    let opened = h
+        .output()
+        .platform_output
+        .commands
+        .iter()
+        .any(|c| matches!(c, egui::OutputCommand::OpenUrl(u) if u.url == "https://example.org"));
+    assert!(opened, "{:?}", h.output().platform_output.commands);
+    // Following a link doesn't move the caret.
+    assert_eq!(h.state().session.tab.sel.focus, pyrite_engine::model::Pos::new(0, 0));
+}
+
+/// Unchanged blocks are not laid out again: a frame with nothing new lays out nothing.
+#[test]
+fn unchanged_lines_come_from_the_layout_cache() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.step();
+    assert_eq!(h.state().editor.laid_out, 0);
+    // The caret moves: the line it leaves and the line it reaches change view.
+    h.state_mut().session.run("caret.docEnd", &json!({})).unwrap();
+    h.step();
+    assert_eq!(h.state().editor.laid_out, 2);
+    // Typing: the edited line only.
+    h.state_mut().session.run("text.insert", &json!({"text": "!"})).unwrap();
+    h.step();
+    assert_eq!(h.state().editor.laid_out, 1);
+}
+
+/// A vault on disk for the shell tests: `A.md`, and `sub/B.md` linking to it.
+fn vault(name: &str) -> (std::path::PathBuf, Session) {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("sub")).unwrap();
+    std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
+    std::fs::write(dir.join("sub/B.md"), "see [[A]]\n").unwrap();
+    let mut s = Session::new(pyrite_engine::model::Document::new());
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    (dir, s)
+}
+
+/// The graph view: the toolbar opens it, it unfolds and settles, typing doesn't reach the
+/// hidden note, a click on a dot opens that note and the graph steps aside.
+#[test]
+fn the_graph_view_shows_the_vault_and_opens_a_note() {
+    let (dir, s) = vault("graph");
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Open Graph").click();
+    h.run_steps(3);
+    assert!(h.state().session.tab.graph_view.is_some());
+    assert_eq!(h.state().graph.data().nodes.len(), 2);
+    assert_eq!(h.state().graph.data().links, vec![(0, 1)]);
+    h.run_steps(400);
+    assert!(!h.state().graph.moving(), "the layout settles");
+    h.event(egui::Event::Text("x".into()));
+    h.run_steps(2);
+    assert!(!h.state().session.tab.dirty, "typing doesn't edit the hidden note");
+    let p = h.state().graph.screen_pos("A.md").expect("A is drawn");
+    click(&mut h, p);
+    h.run_steps(2);
+    assert!(h.state().session.tab.graph_view.is_none(), "the graph steps aside");
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md: the graph button opens the open note's local graph; Mod+click opens the whole
+/// vault's in a new tab; zoom keys zoom; a right click on a dot opens its menu (its name,
+/// then its commands with their icons), whose Copy path puts the path on the clipboard.
+#[test]
+fn the_graph_button_menu_and_zoom() {
+    let (dir, mut s) = vault("graphmenu");
+    s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Open Graph").click();
+    h.run_steps(3);
+    assert!(h.state().session.tab.graph_view.as_ref().is_some_and(|g| g.local));
+    // Mod+click: the whole vault, in a new tab.
+    h.get_by_label("Close Graph View").click_modifiers(Modifiers::COMMAND);
+    h.run_steps(3);
+    assert_eq!(h.state().session.tab_count(), 2);
+    assert!(h.state().session.tab.graph_view.as_ref().is_some_and(|g| !g.local));
+    h.run_steps(400);
+    // `+` zooms in, eased.
+    let before = h.state().graph.zoom();
+    h.key_press(Key::Plus);
+    h.run_steps(30);
+    let after = h.state().graph.zoom();
+    assert!((after / before - pyrite_engine::cmd::graph::ZOOM_STEP).abs() < 0.01, "{before} {after}");
+    // Right click on A: its menu.
+    let p = h.state().graph.screen_pos("A.md").expect("A is drawn");
+    h.hover_at(p);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Secondary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+    // The note's name heads the menu (the explorer shows it too).
+    assert_eq!(h.get_all_by_label("A").count(), 2);
+    for label in ["Open in new tab", "Rename…", "Move file to…", "Copy path", "Delete file"] {
+        h.get_by_label(label);
+    }
+    h.get_by_label("Copy path").hover();
+    h.run();
+    h.get_by_label("From vault folder").click();
+    h.step();
+    let copied = h
+        .output()
+        .platform_output
+        .commands
+        .iter()
+        .any(|c| matches!(c, egui::OutputCommand::CopyText(t) if t == "A.md"));
+    assert!(copied, "{:?}", h.output().platform_output.commands);
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The time-lapse: the button starts it, Space pauses and resumes it, it ends by itself.
+#[test]
+fn the_time_lapse_plays_pauses_and_ends() {
+    let (dir, s) = vault("film");
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Open Graph").click();
+    h.run_steps(3);
+    h.get_by_label("Play Time-lapse").click();
+    h.run_steps(10);
+    let progress = |h: &Harness<'static, App>| h.state().graph.film.as_ref().map(|f| f.progress());
+    let p = progress(&h).expect("the film plays");
+    assert!(p > 0.0 && p < 1.0, "{p}");
+    h.key_press(Key::Space);
+    h.run_steps(10);
+    let paused = progress(&h);
+    h.run_steps(10);
+    assert_eq!(progress(&h), paused, "paused");
+    h.get_by_label("Time-lapse position");
+    h.key_press(Key::Space);
+    h.run_steps(1200);
+    assert!(h.state().graph.film.is_none(), "the film ends by itself");
+    assert!(h.state().session.tab.graph_view.is_some(), "the graph stays");
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md: without a vault the graph view shows what it will be, and offers to open one.
+#[test]
+fn the_graph_view_without_a_vault_explains_itself() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.get_by_label("Open Graph").click();
+    h.run();
+    // The explorer offers it too: the graph's button is the last one.
+    let buttons: Vec<_> = h.get_all_by_label("Open a vault…").collect();
+    assert_eq!(buttons.len(), 2);
+    buttons.last().unwrap().click();
+    h.run();
+    assert!(h.state().picker.is_some(), "the vault picker opens");
+}
+
+/// BUGS.md: F11 asks the window for full screen; in Focus Mode only the note shows, its
+/// other paragraphs dimmed when asked; Escape leaves it.
+#[test]
+fn focus_mode_shows_only_the_note() {
+    let (dir, mut s) = vault("focusmode");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("workspace.setFullscreenMode", &json!({"mode": "focus"})).unwrap();
+    s.run("focus.setDimParagraphs", &json!({"value": true})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("New Note");
+    h.key_press(Key::F11);
+    h.run();
+    assert!(h.state().session.focus_mode());
+    let asked =
+        h.output().viewport_output.values().any(|v| v.commands.contains(&egui::ViewportCommand::Fullscreen(true)));
+    assert!(asked || h.state().fullscreen, "the window is asked for full screen");
+    assert!(h.query_by_label("New Note").is_none(), "no toolbar");
+    assert!(h.query_by_label("Backlinks").is_none(), "no panels");
+    assert!(h.state().editor.dim);
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(!h.state().session.workspace.fullscreen);
+    h.get_by_label("New Note");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The side panels' views: search (a click on a line opens the note on the hit), tags (a
+/// click searches for the tag), outline (a click goes to the heading), properties (edit,
+/// add).
+#[test]
+fn search_tags_outline_and_properties_panels() {
+    let (dir, mut s) = vault("panels");
+    std::fs::write(dir.join("Plan.md"), "---\nstatus: draft\n---\n# Goals\nship the #release soon\n## Risks\nnone")
+        .unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::F);
+    h.run();
+    assert_eq!(h.state().session.workspace.left_view, pyrite_engine::LeftView::Search);
+    h.get_by_role(egui::accesskit::Role::TextInput).click();
+    h.run();
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("ship");
+    h.run();
+    assert_eq!(h.state().search.results().len(), 1);
+    h.get_by_label("ship the #release soon").click();
+    h.run();
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("Plan.md")));
+    assert_eq!(h.state().session.selected_text(), "ship");
+    // Tags: a click searches for the tag.
+    h.get_by_label("Show Tags").click();
+    h.run();
+    h.get_by_label("#release").click();
+    h.run();
+    assert_eq!(h.state().session.search_query, "tag:#release");
+    assert_eq!(h.state().session.workspace.left_view, pyrite_engine::LeftView::Search);
+    // Outline: a click goes to the heading.
+    h.get_by_label("Show Outline").click();
+    h.run();
+    h.get_by_label("Risks").click();
+    h.run();
+    assert_eq!(h.state().session.tab.sel.focus, pyrite_engine::model::Pos::new(2, 0));
+    // Properties: edit a value.
+    h.get_by_label("Show File Properties").click();
+    h.run();
+    let field =
+        h.get_all_by_role(egui::accesskit::Role::TextInput).find(|n| n.value().as_deref() == Some("draft")).unwrap();
+    field.click();
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::A);
+    h.get_all_by_role(egui::accesskit::Role::TextInput)
+        .find(|n| n.value().as_deref() == Some("draft"))
+        .unwrap()
+        .type_text("done");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.frontmatter.get("status").map(String::as_str), Some("done"));
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Embeds: a picture shows (at its `|width`), a note's section shows in a frame, a missing
+/// name says so; a line of only embeds shows them in its place until the caret comes.
+#[test]
+fn pictures_and_notes_are_embedded() {
+    let (dir, mut s) = vault("embeds");
+    let img = image::RgbaImage::from_pixel(40, 20, image::Rgba([200, 30, 30, 255]));
+    img.save(dir.join("red.png")).unwrap();
+    std::fs::write(dir.join("Part.md"), "# One\nfirst\n# Two\nsecond").unwrap();
+    std::fs::write(dir.join("Host.md"), "top\n![[red.png]]\n![[red.png|20]] and text\n![[Part#Two]]\n![[nowhere.png]]")
+        .unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "Host.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let e = |h: &Harness<'static, App>, b: usize| h.state().editor.embeds_of(b);
+    assert_eq!(e(&h, 1), (vec![("image", egui::vec2(40.0, 20.0))], true));
+    let (third, hidden) = e(&h, 2);
+    assert_eq!(third, vec![("image", egui::vec2(20.0, 10.0))]);
+    assert!(!hidden, "text beside an embed stays");
+    assert_eq!(e(&h, 3).0.first().map(|x| x.0), Some("note"));
+    assert_eq!(e(&h, 4).0.first().map(|x| x.0), Some("missing"));
+    // The caret on the line: its source shows, the picture under it.
+    h.state_mut().run("select.set", json!({"anchor": {"block": 1, "off": 0}, "focus": {"block": 1, "off": 0}}));
+    h.run();
+    assert!(!e(&h, 1).1);
+    // Source mode shows no embeds.
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "source"}));
+    h.run();
+    assert!(e(&h, 2).0.is_empty());
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Mermaid (#18): a fence shows its diagram in place of its code while the caret is
+/// outside it (always in Reading view, never in Source mode); one that can't be drawn
+/// shows why; the theme knows every node painted.
+#[test]
+fn mermaid_fences_show_their_diagram() {
+    let text =
+        "top\n```mermaid\ngraph LR\nA-->|go|B((B))\nsubgraph s\nB\nend\n```\n```mermaid\ngraph LR\nA[oops\n```\nend";
+    let mut s = Session::new(pyrite_engine::model::Document::from_text(text).unwrap());
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let blocks = |h: &Harness<'static, App>| -> Vec<usize> { h.state().editor.lines.iter().map(|l| l.block).collect() };
+    let e = |h: &Harness<'static, App>, b: usize| h.state().editor.embeds_of(b);
+    let (shown, hidden) = e(&h, 1);
+    assert_eq!(shown.first().map(|x| x.0), Some("diagram"));
+    assert!(hidden, "the diagram stands for the fence's code");
+    assert!(shown[0].1.y > 40.0, "{shown:?}");
+    assert!(!blocks(&h).contains(&3), "the fence's other lines are hidden: {:?}", blocks(&h));
+    assert_eq!(e(&h, 8).0.first().map(|x| x.0), Some("diagram-error"));
+    // The caret in the fence: its source.
+    h.state_mut().run("select.set", json!({"anchor": {"block": 3, "off": 1}, "focus": {"block": 3, "off": 1}}));
+    h.run();
+    assert!(e(&h, 1).0.is_empty());
+    assert!(blocks(&h).contains(&3));
+    // Reading view: always the diagram; Source mode: never.
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "reading"}));
+    h.run();
+    assert_eq!(e(&h, 1).0.first().map(|x| x.0), Some("diagram"));
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "source"}));
+    h.run();
+    assert!(e(&h, 1).0.is_empty());
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+}
+
+/// Math (#18): inline math and a `$$` block are painted as formulas (the block's other
+/// lines hidden) until the caret enters them; the theme knows every node.
+#[test]
+fn math_is_painted_until_edited() {
+    let (dir, mut s) = vault("math");
+    std::fs::write(dir.join("M.md"), "intro\nArea $\\pi r^2$ and $\\foo$.\n$$\n\\frac{a}{b}\n$$\nend").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "M.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let placed = |h: &Harness<'static, App>| -> Vec<(usize, usize)> {
+        h.state().editor.lines.iter().map(|l| (l.block, l.formulas())).collect()
+    };
+    let lines = placed(&h);
+    assert!(lines.contains(&(1, 2)), "{lines:?}");
+    assert!(lines.contains(&(2, 1)), "{lines:?}");
+    assert!(!lines.iter().any(|(b, _)| *b == 3 || *b == 4), "the block's other lines: {lines:?}");
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    // The caret in the block shows its source.
+    h.state_mut().run("select.set", json!({"anchor": {"block": 3, "off": 0}, "focus": {"block": 3, "off": 0}}));
+    h.run();
+    let lines = placed(&h);
+    assert!(lines.contains(&(2, 0)) && lines.contains(&(3, 0)) && lines.contains(&(4, 0)), "{lines:?}");
+    assert!(lines.contains(&(1, 2)), "{lines:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Reading view shows a code block's code without its ``` fences (Live Preview keeps them).
+#[test]
+fn reading_view_hides_code_fences() {
+    let (dir, mut s) = vault("fences");
+    std::fs::write(dir.join("F.md"), "a\n```rust\nfn x() {}\n```\n~~~\n```\n~~~\nb").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "F.md"})).unwrap();
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let blocks: Vec<usize> = h.state().editor.lines.iter().map(|l| l.block).collect();
+    assert_eq!(blocks, vec![0, 2, 5, 7], "a ``` inside a ~~~ block is code");
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "livePreview"}));
+    h.run();
+    assert_eq!(h.state().editor.lines.len(), 8);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Callouts (#18): the title line shows its title in the type's colour, the body its
+/// text; a folded callout shows only its title until the caret enters it; the theme knows
+/// every node.
+#[test]
+fn callouts_show_their_title_and_fold() {
+    let (dir, mut s) = vault("callouts");
+    std::fs::write(dir.join("C.md"), "intro\n> [!tip] Remember\n> the **body**\n\n> [!faq]-\n> hidden answer\nend")
+        .unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "C.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let shown = |h: &Harness<'static, App>| -> Vec<(usize, String)> {
+        h.state().editor.lines.iter().map(|l| (l.block, l.shown_text().to_string())).collect()
+    };
+    let lines = shown(&h);
+    let (slot, after) = (pyrite_engine::render::ICON_SLOT, pyrite_engine::render::ICON_SLOT_AFTER);
+    assert!(lines.contains(&(1, format!("{slot}Remember"))), "{lines:?}");
+    assert!(lines.contains(&(2, "the body".into())), "{lines:?}");
+    assert!(lines.contains(&(4, format!("{slot}Faq{after}"))), "{lines:?}");
+    // Each title shows its type's icon; a foldable one its chevron (folded: right).
+    let names = |h: &Harness<'static, App>, b| -> Vec<&str> {
+        h.state().editor.icons_of(b).into_iter().map(|(n, _)| n).collect()
+    };
+    assert_eq!(names(&h, 1), vec!["callout-tip"]);
+    assert_eq!(names(&h, 4), vec!["callout-question", "chevron-right"]);
+    assert!(!lines.iter().any(|(b, _)| *b == 5), "folded: {lines:?}");
+    let tip = h.state().editor.lines.iter().find(|l| l.block == 1).map(|l| l.style().color);
+    let body = h.state().editor.lines.iter().find(|l| l.block == 0).map(|l| l.style().color);
+    assert_ne!(tip, body, "the title takes the type's colour");
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    // A click on the chevron unfolds it in the view; the note's text doesn't change.
+    let text = h.state().session.tab.doc.plain_text();
+    let chevron = h.state().editor.icons_of(4).get(1).map(|(_, p)| *p).unwrap();
+    click(&mut h, chevron);
+    h.run();
+    assert!(shown(&h).iter().any(|(b, t)| *b == 5 && t.contains("hidden answer")), "{:?}", shown(&h));
+    assert_eq!(names(&h, 4), vec!["callout-question", "chevron-down"]);
+    assert_eq!(h.state().session.tab.doc.plain_text(), text);
+    assert!(!h.state().session.tab.dirty);
+    // Reading view: a click anywhere on the title folds it again.
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "reading"}));
+    h.run();
+    let title = h.state().editor.lines.iter().find(|l| l.block == 4).map(|l| l.screen_rect().center()).unwrap();
+    click(&mut h, title);
+    h.run();
+    assert!(!shown(&h).iter().any(|(b, _)| *b == 5), "{:?}", shown(&h));
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "livePreview"}));
+    // The caret in the folded callout opens it.
+    h.state_mut().run("select.set", json!({"anchor": {"block": 4, "off": 0}, "focus": {"block": 4, "off": 0}}));
+    h.run();
+    assert!(shown(&h).iter().any(|(b, t)| *b == 5 && t.contains("hidden answer")));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Footnotes in Reading view (#18): numbered by first reference, their definitions gathered
+/// at the end under a rule, each with a way back; a click on a number goes to its note and
+/// back. Live Preview keeps labels and places.
+#[test]
+fn reading_view_gathers_footnotes() {
+    let (dir, mut s) = vault("footnotes");
+    std::fs::write(dir.join("F.md"), "[^b]: Bee.\nOne[^a] two[^b].\n[^a]: Ay.\n[^z]: Unused.\nend").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "F.md"})).unwrap();
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let shown = |h: &Harness<'static, App>| -> Vec<(usize, String)> {
+        h.state().editor.lines.iter().map(|l| (l.block, l.shown_text().to_string())).collect()
+    };
+    let after = pyrite_engine::render::ICON_SLOT_AFTER;
+    assert_eq!(
+        shown(&h),
+        vec![
+            (1, "One1 two2.".into()),
+            (4, "end".into()),
+            (2, format!("1. Ay.{after}")),
+            (0, format!("2. Bee.{after}")),
+        ]
+    );
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    // The way back goes to the reference's line.
+    let back = h.state().editor.icons_of(0).first().map(|(n, p)| (*n, *p)).unwrap();
+    assert_eq!(back.0, "footnote-back");
+    click(&mut h, back.1);
+    assert_eq!(h.state().editor.jumped_to(), Some(1));
+    // Live Preview: labels, in place.
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "livePreview"}));
+    h.run();
+    assert_eq!(shown(&h).iter().map(|(b, _)| *b).collect::<Vec<_>>(), vec![0, 1, 2, 3, 4]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Panes: every pane is painted with its own tab bar; a click in a pane without the focus
+/// gives it the focus (three panes here: A | B over C).
+#[test]
+fn split_panes_show_their_notes() {
+    let (dir, mut s) = vault("split");
+    std::fs::write(dir.join("C.md"), "# C\ngamma").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("workspace.splitVertical", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
+    s.run("workspace.splitHorizontal", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "C.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    // A (left) and B (top right) are painted from their parked tabs, C in the editor.
+    assert_eq!(h.state().pane_editors.len(), 2, "two panes without the focus");
+    assert!(h.state().pane_editors.values().all(|e| !e.lines.is_empty()), "both painted");
+    assert!(!h.state().editor.lines.is_empty());
+    // One tab bar per pane: each pane's tab is a button.
+    for name in ["A", "B", "C"] {
+        let by = egui_kittest::kittest::by().label(name).role(egui::accesskit::Role::Button);
+        assert!(h.query_all(by).next().is_some(), "{name}'s tab");
+    }
+    let first = h.state().session.panes().panes().first().map(|p| p.id).unwrap();
+    let at = h.state().pane_editors.get(&first).and_then(|e| e.lines.first()).map(|l| l.rect().center()).unwrap();
+    click(&mut h, at);
+    h.run();
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")), "A's pane is active");
+    assert_eq!(h.state().pane_editors.len(), 2);
+    // Resized: the left pane takes three quarters, B's tab (right) moves right.
+    let width = |h: &Harness<'static, App>| {
+        let by = egui_kittest::kittest::by().label("B").role(egui::accesskit::Role::Button);
+        // B's tab, not the format bar's Bold button.
+        h.query_all(by).map(|n| n.rect()).filter(|r| r.top() < 100.0).map(|r| r.left()).fold(f32::MIN, f32::max)
+    };
+    let before = width(&h);
+    h.state_mut().run("workspace.resizeSplit", json!({"split": [], "sizes": [3, 1]}));
+    h.run();
+    assert!(width(&h) > before + 50.0, "{before} → {}", width(&h));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md « Menu déroulant bouton droit sur texte sélectionné » : a right click on the
+/// selection opens the editor's menu (links, Format, Paragraph, Insert, clipboard) and its
+/// rows run on the selection; a right click elsewhere moves the caret first.
+#[test]
+fn a_right_click_in_the_note_opens_the_editor_menu() {
+    let (dir, mut s) = vault("editor-menu");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("select.text", &json!({"text": "alpha"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let secondary = |h: &mut Harness<'static, App>, p: egui::Pos2| {
+        h.hover_at(p);
+        h.run();
+        for pressed in [true, false] {
+            h.event(egui::Event::PointerButton {
+                pos: p,
+                button: egui::PointerButton::Secondary,
+                pressed,
+                modifiers: Modifiers::NONE,
+            });
+        }
+        h.run();
+    };
+    let line = h.state().editor.lines.iter().find(|l| l.block == 1).map(|l| l.screen_rect()).expect("alpha");
+    secondary(&mut h, egui::pos2(line.left() + 12.0, line.center().y));
+    assert!(!h.state().session.tab.sel.is_collapsed(), "the selection stays");
+    for label in ["Add link", "Add external link", "Format", "Paragraph", "Insert", "Cut", "Copy", "Paste"] {
+        h.get_by_label(label);
+    }
+    h.get_by_label("Format").hover();
+    h.run();
+    h.get_all_by_label("Bold").last().expect("the menu row").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\n**alpha**");
+    // Outside the selection: the caret moves there, nothing is selected.
+    let heading = h.state().editor.lines.iter().find(|l| l.block == 0).map(|l| l.screen_rect()).expect("A");
+    secondary(&mut h, egui::pos2(heading.right() - 4.0, heading.center().y));
+    assert!(h.state().session.tab.sel.is_collapsed());
+    assert!(h.query_by_label("Add link").is_none());
+    h.get_by_label("Format");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Closing and reopening the window: the active tab and each note's caret come back
+/// (owner's request, 2026-10-21).
+#[test]
+fn the_active_tab_and_carets_come_back_after_closing() {
+    let (dir, mut s) = vault("reopen");
+    s.remember_workspace();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "sub/B.md", "newTab": true})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    // Back to A from the tab bar, caret on "alpha"'s end.
+    h.state_mut().tab_ask(tabs::TabAsk::Activate(0));
+    h.run();
+    h.state_mut().run("caret.docEnd", json!({}));
+    h.run();
+    h.state_mut().save_on_exit();
+    drop(h);
+    let mut t = Session::new(pyrite_engine::model::Document::new());
+    t.remember_workspace();
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let mut h = harness(t);
+    h.run();
+    let s = &h.state().session;
+    assert_eq!(s.tabs().len(), 2);
+    assert_eq!(s.active_tab(), 0, "{:?}", s.tabs());
+    assert_eq!(s.tab.doc.plain_text(), "# A\nalpha");
+    assert_eq!(s.tab.sel, pyrite_engine::Selection::caret(s.tab.doc.end()));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// File recovery: Open Local History lists the note's snapshots and puts one back.
+#[test]
+fn local_history_restores_a_snapshot() {
+    let (dir, mut s) = vault("history");
+    s.snapshots = Some(dir.join(".cache-recovery"));
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": " beta"})).unwrap();
+    s.run("file.save", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("recovery.list", json!({}));
+    h.run();
+    // The note before Pyrite saved it (the save itself is within the 5-minute interval, and
+    // is the file on disk anyway).
+    let n = h.state().history.as_ref().map(|w| w.snapshots.len());
+    assert_eq!(n, Some(1));
+    let oldest = h.state().history.as_ref().and_then(|w| w.snapshots.last().map(|s| s.0));
+    h.state_mut().history.as_mut().unwrap().selected = oldest;
+    h.run();
+    h.get_by_label("Restore this version").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha");
+    assert!(h.state().history.is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// bugs/Renommage.md: renaming shows the current name (greyed) and the new name selected
+/// whole, so typing replaces it; no JSON. F2 asks the same about the open note.
+#[test]
+fn rename_asks_for_a_name_not_json() {
+    let (dir, mut s) = vault("rename-dialog");
+    s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press(Key::F2);
+    h.run();
+    h.run();
+    assert!(h.state().palette.is_none(), "no JSON form");
+    let r = h.state().rename.as_ref().expect("the dialog");
+    assert_eq!((r.from.as_str(), r.name.as_str()), ("sub/B.md", "B"));
+    // The new name is selected: typing replaces it.
+    h.event(egui::Event::Text("Bee".into()));
+    h.run();
+    assert_eq!(h.state().rename.as_ref().map(|r| r.new_name.as_str()), Some("Bee"));
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().rename.is_none());
+    assert!(dir.join("sub/Bee.md").exists() && !dir.join("sub/B.md").exists());
+    // From the explorer's menu, about another note.
+    h.state_mut().panel_ask(Ask::Rename("A.md".into()));
+    h.run();
+    h.get_by_label("Cancel").click();
+    h.run();
+    assert!(h.state().rename.is_none() && dir.join("A.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// bugs/Renommage.md: the note's name shows on top as an H1 title, without `.md`; editing
+/// it renames the file (Escape gives up); the setting hides it.
+#[test]
+fn the_inline_title_renames_the_note() {
+    let (dir, mut s) = vault("inline-title");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let rect = h.state().editor.title_rect.expect("a title on top");
+    click(&mut h, rect.center());
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::A);
+    h.event(egui::Event::Text("Alpha".into()));
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    h.run();
+    assert!(dir.join("Alpha.md").exists() && !dir.join("A.md").exists());
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha", "the text is untouched");
+    assert!(!h.state().session.tab.dirty);
+    h.state_mut().run("appearance.toggleInlineTitle", json!({"value": false}));
+    h.state_mut().editor.title_rect = None;
+    h.run();
+    assert!(h.state().editor.title_rect.is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// bugs/Nom de fichier : un Slash ne doit pas pouvoir être entré — a `/` (or `:`…) typed
+/// in the title never entered it; before, the rename failed on Enter and the title went
+/// back to the old name, losing what was typed.
+#[test]
+fn the_inline_title_refuses_a_slash() {
+    let (dir, mut s) = vault("title-slash");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let rect = h.state().editor.title_rect.expect("a title on top");
+    click(&mut h, rect.center());
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::A);
+    h.event(egui::Event::Text("Plan/B".into()));
+    h.run();
+    h.event(egui::Event::Text(": v2".into()));
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    h.run();
+    assert!(dir.join("PlanB v2.md").exists(), "renamed without the refused characters");
+    assert!(!dir.join("A.md").exists() && !dir.join("Plan").exists());
+    // A name made elsewhere with a `:` stays as it is when the title is only visited.
+    std::fs::write(dir.join("Q: old.md"), "text").unwrap();
+    h.state_mut().run("vault.refresh", json!({}));
+    h.state_mut().run("file.open", json!({"path": "Q: old.md"}));
+    h.run();
+    let rect = h.state().editor.title_rect.expect("a title on top");
+    click(&mut h, rect.center());
+    h.run();
+    click(&mut h, rect.center() + egui::vec2(0.0, 120.0));
+    h.run();
+    h.run();
+    assert!(dir.join("Q: old.md").exists(), "not renamed");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+fn drag(h: &mut Harness<'static, App>, from: egui::Pos2, to: egui::Pos2) {
+    h.hover_at(from);
+    h.run();
+    h.event(egui::Event::PointerButton {
+        pos: from,
+        button: egui::PointerButton::Primary,
+        pressed: true,
+        modifiers: Modifiers::NONE,
+    });
+    h.run();
+    for k in 1..=6 {
+        let p = from + (to - from) * (k as f32 / 6.0);
+        h.event(egui::Event::PointerMoved(p));
+        h.run();
+    }
+    h.event(egui::Event::PointerButton {
+        pos: to,
+        button: egui::PointerButton::Primary,
+        pressed: false,
+        modifiers: Modifiers::NONE,
+    });
+    h.run();
+    h.run();
+}
+
+/// Canvas: cards are moved by dragging, joined by dragging from a side dot, written in after
+/// a double-click on the board; Delete removes the selected card; Mod+Z undoes.
+#[test]
+fn the_canvas_board_moves_connects_and_writes() {
+    let (dir, mut s) = vault("board");
+    s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+    let a = s.run("canvas.addCard", &json!({"text": "A", "x": 0, "y": 0})).unwrap()["id"].as_str().unwrap().to_string();
+    let b =
+        s.run("canvas.addCard", &json!({"text": "B", "x": 400, "y": 0})).unwrap()["id"].as_str().unwrap().to_string();
+    let mut h = harness(s);
+    h.run();
+    h.run();
+    let card = |h: &Harness<'static, App>, id: &str| {
+        h.state().session.tab.canvas.as_ref().unwrap().canvas.card(id).cloned().unwrap()
+    };
+    // Move A down by dragging its middle.
+    let ra = h.state().board.screen_rect(&h.state().session, &a).unwrap();
+    drag(&mut h, ra.center(), ra.center() + egui::vec2(0.0, 40.0));
+    assert!(card(&h, &a).y > 10, "A moved: {}", card(&h, &a).y);
+    // Join A to B from A's right dot.
+    let ra = h.state().board.screen_rect(&h.state().session, &a).unwrap();
+    let rb = h.state().board.screen_rect(&h.state().session, &b).unwrap();
+    h.hover_at(ra.center());
+    h.run();
+    drag(&mut h, ra.right_center(), rb.center());
+    let edges = h.state().session.tab.canvas.as_ref().unwrap().canvas.edges.clone();
+    assert_eq!(edges.len(), 1, "an arrow");
+    assert_eq!((edges[0].from_node.as_str(), edges[0].to_node.as_str()), (a.as_str(), b.as_str()));
+    // Delete B (its arrow goes), then undo.
+    let rb = h.state().board.screen_rect(&h.state().session, &b).unwrap();
+    click(&mut h, rb.center());
+    h.run();
+    h.key_press(Key::Delete);
+    h.run();
+    assert!(h.state().session.tab.canvas.as_ref().unwrap().canvas.card(&b).is_none());
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Z);
+    h.run();
+    assert!(h.state().session.tab.canvas.as_ref().unwrap().canvas.card(&b).is_some());
+    // The board's Add card button makes a card and writes in it.
+    h.get_by_label("Add card (double-click the board)").click();
+    h.run();
+    h.run();
+    assert_eq!(h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.len(), 3);
+    assert!(h.state().board.is_editing());
+    h.event(egui::Event::Text("Hello".into()));
+    h.run();
+    // The board's empty top left (right of the ribbon and the file explorer).
+    click(&mut h, egui::pos2(300.0, 120.0));
+    h.run();
+    let texts: Vec<String> =
+        h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.iter().filter_map(|n| n.text.clone()).collect();
+    assert!(texts.contains(&"Hello".to_string()), "{texts:?}");
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The file explorer lists the vault; a click opens the note; its backlinks show.
+#[test]
+fn the_explorer_opens_notes_and_the_backlinks_follow() {
+    let (dir, s) = vault("explorer");
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("A").click();
+    h.run();
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha");
+    // The backlinks panel names B (in the explorer too: two "B" rows).
+    assert_eq!(h.get_all_by_label("B").count(), 2);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+fn tab_titles(h: &Harness<'static, App>) -> Vec<String> {
+    h.state().session.tabs().into_iter().map(|t| t.title).collect()
+}
+
+/// Tabs from the window: a middle click in the explorer opens a new tab, `+` an empty one
+/// (which shows what to do and takes no typing), Mod+1 and Ctrl+Tab switch, Mod+W closes,
+/// a tab's close button too.
+#[test]
+fn tabs_open_switch_and_close_from_the_window() {
+    let (dir, mut s) = vault("tabs");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    // The explorer's row comes first (the backlinks panel names B too).
+    let p = h.get_all_by_label("B").next().unwrap().rect().center();
+    h.hover_at(p);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Middle,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+    assert_eq!(tab_titles(&h), ["A", "B"]);
+    h.get_by_label("New tab").click();
+    h.run();
+    assert_eq!(tab_titles(&h), ["A", "B", "New tab"]);
+    h.get_by_label("No file is open");
+    h.event(egui::Event::Text("typed".into()));
+    h.run();
+    assert!(h.state().session.tab_is_empty());
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Num1);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha");
+    h.key_press_modifiers(Modifiers::CTRL, Key::Tab);
+    h.run();
+    assert_eq!(h.state().session.active_tab(), 1);
+    h.key_press_modifiers(Modifiers::COMMAND, Key::W);
+    h.run();
+    assert_eq!(tab_titles(&h), ["A", "New tab"]);
+    // The active tab's close button.
+    h.get_by_label("Close New tab").click();
+    h.run();
+    assert_eq!(tab_titles(&h), ["A"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The toolbar: notes, history, the palette, the settings, the view; no theme button. The
+/// formatting bar holds the Markdown buttons; Settings › Editor hides it.
+#[test]
+fn the_formatting_bar_is_hidden_from_the_settings() {
+    let mut s = Session::new(sample_document());
+    s.run("select.text", &json!({"text": "command"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    for label in ["New Note", "Undo", "Redo", "Open Command Palette", "Open Settings", "Toggle Reading View"] {
+        h.get_by_label(label);
+    }
+    assert!(h.query_by_label("Toggle Light/Dark Mode").is_none());
+    for label in ["Italic", "Heading", "Quote", "Bulleted List", "To-do List", "Code Block", "Insert Wikilink"] {
+        h.get_by_label(label);
+    }
+    h.get_by_label("Italic").click();
+    h.run();
+    assert!(h.state().session.tab.doc.block(1).is_some_and(|b| b.text.contains("*command*")));
+    // Mod+, opens the settings (a command); the Editor section's checkbox hides the bar.
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Comma);
+    h.run();
+    assert!(h.state().settings.is_some());
+    h.get_by_label("Editor").click();
+    h.run();
+    h.get_by_label("Show formatting bar").click();
+    h.run();
+    assert!(!h.state().session.appearance.format_bar);
+    assert!(h.query_by_label("Italic").is_none());
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.state().settings.is_none());
+}
+
+/// Typing `[[` lists the notes; typing narrows them, Down and Enter write the link;
+/// Escape closes the list and Enter is a line break again.
+#[test]
+fn typing_a_link_offers_the_notes() {
+    let (dir, mut s) = vault("suggest");
+    std::fs::write(dir.join("Bravo.md"), "").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.event(egui::Event::Text(" [[".into()));
+    h.run();
+    assert!(h.state().suggest.is_open());
+    h.event(egui::Event::Text("b".into()));
+    h.run();
+    let names: Vec<String> = h.state().suggest.items.iter().map(|i| i.name.clone()).collect();
+    assert_eq!(names, ["B", "Bravo"]);
+    h.key_press(Key::ArrowDown);
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha [[Bravo]]");
+    assert!(!h.state().suggest.is_open());
+
+    h.event(egui::Event::Text(" [[".into()));
+    h.run();
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(!h.state().suggest.is_open());
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha [[Bravo]] [[\n");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Insert Template from the palette lists the templates; Enter on one inserts it.
+#[test]
+fn insert_template_offers_the_templates() {
+    let (dir, mut s) = vault("templates");
+    std::fs::create_dir_all(dir.join("Templates")).unwrap();
+    std::fs::write(dir.join("Templates/Daily.md"), "## {{title}}\n").unwrap();
+    std::fs::write(dir.join("Templates/Meeting.md"), "meeting\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("templates.setFolder", &json!({"folder": "Templates"})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("tools.insertTemplate", json!({}));
+    h.run();
+    let items = h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| c.items.clone());
+    assert_eq!(items, Some(vec!["Daily".to_string(), "Meeting".to_string()]));
+    // The palette's field (the note's title is a text field too).
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().expect("the palette's field").type_text("ting");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().palette.is_none());
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalphameeting");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A text setting runs its command when typing ends (Enter), not at each key.
+#[test]
+fn a_text_setting_runs_its_command_on_enter() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.state_mut().run("workspace.openSettings", json!({}));
+    h.run();
+    h.get_by_label("Files and links").click();
+    h.run();
+    // The first text field of the section: the folder for new notes.
+    h.get_all_by_role(egui::accesskit::Role::TextInput).next().unwrap().click();
+    h.run();
+    h.get_all_by_role(egui::accesskit::Role::TextInput).next().unwrap().type_text("Inbox");
+    h.run();
+    assert_eq!(h.state().session.options.new_note_folder, "");
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(h.state().session.options.new_note_folder, "Inbox");
+    assert_eq!(h.state().session.options.new_note_location, pyrite_engine::options::NewNoteLocation::Folder);
+}
+
+/// Mod+O: the Quick Switcher finds a note by name, Enter opens it.
+#[test]
+fn the_quick_switcher_opens_a_note() {
+    let (dir, s) = vault("switcher");
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::O);
+    h.run();
+    assert!(h.state().palette.as_ref().is_some_and(|p| p.notes));
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("b");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("sub/B.md")));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Typing in a note with a file saves it once typing pauses.
+#[test]
+fn notes_are_saved_after_a_pause_in_typing() {
+    let (dir, mut s) = vault("autosave");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.input_mut().time = Some(10.0);
+    h.run();
+    h.event(egui::Event::Text("!".into()));
+    h.step();
+    assert!(h.state().session.tab.dirty);
+    h.input_mut().time = Some(11.0);
+    h.step();
+    assert!(h.state().session.tab.dirty, "saved too early");
+    h.input_mut().time = Some(12.5);
+    h.step();
+    assert!(!h.state().session.tab.dirty);
+    assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "# A\nalpha!\n");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md « Une note modifiée hors de Pyrite » : autosave never writes over a change made
+/// by another program; the window asks, and "Keep both" keeps each version.
+#[test]
+fn autosave_asks_before_overwriting_an_outside_change() {
+    let (dir, mut s) = vault("outside");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.input_mut().time = Some(10.0);
+    h.run();
+    h.event(egui::Event::Text("!".into()));
+    h.step();
+    std::thread::sleep(std::time::Duration::from_millis(20));
+    std::fs::write(dir.join("A.md"), "theirs\n").unwrap();
+    let later = std::time::SystemTime::now() + std::time::Duration::from_secs(2);
+    std::fs::File::options().write(true).open(dir.join("A.md")).unwrap().set_modified(later).unwrap();
+    h.input_mut().time = Some(12.5);
+    h.step();
+    h.step();
+    assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "theirs\n");
+    assert!(h.state().session.disk.conflict.is_some());
+    h.get_by_label("Keep both").click();
+    h.run();
+    assert!(h.state().session.disk.conflict.is_none());
+    assert_eq!(h.state().session.tab.doc.plain_text(), "theirs");
+    let copies: Vec<String> = std::fs::read_dir(&dir)
+        .unwrap()
+        .filter_map(|e| e.ok()?.file_name().to_str().map(String::from))
+        .filter(|n| n.contains("(conflict"))
+        .collect();
+    assert_eq!(copies.len(), 1, "{copies:?}");
+    assert_eq!(std::fs::read_to_string(dir.join(&copies[0])).unwrap(), "# A\nalpha!\n");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The explorer's New note button creates `Untitled.md` and opens it; Delete asks first and
+/// sends the note to the vault's trash.
+#[test]
+fn notes_are_created_and_deleted_from_the_explorer() {
+    let (dir, s) = vault("manage");
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("New note").click();
+    h.run();
+    assert!(dir.join("Untitled.md").exists());
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("Untitled.md")));
+    h.state_mut().panel_ask(Ask::Delete("A.md".into()));
+    h.run();
+    assert!(dir.join("A.md").exists(), "deleted before confirming");
+    h.get_by_label("Delete").click();
+    h.run();
+    assert!(!dir.join("A.md").exists() && dir.join(".trash/A.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Without a vault, "Open a vault…" shows the folder picker; a folder opens as the vault.
+#[test]
+fn the_vault_picker_opens_a_folder() {
+    let (dir, _) = vault("picker");
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.get_by_label("Open a vault…").click();
+    h.run();
+    assert!(h.state().picker.is_some());
+    // Browse a folder of our own: the system's temporary folder may hold any number of
+    // folders, and the one to click could be scrolled out of sight.
+    h.state_mut().browse(Some(dir.to_str().unwrap().to_string()));
+    h.run();
+    h.get_by_label("sub").click();
+    h.run();
+    h.get_by_label("Open this folder").click();
+    h.run();
+    assert!(h.state().picker.is_none());
+    assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.join("sub").canonicalize().unwrap().as_path()));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// With the system's folder dialog, the picker offers it first: the folder it gives opens as
+/// the vault; cancelling it leaves the picker open.
+#[test]
+fn the_vault_picker_offers_the_system_dialog() {
+    let mut h = harness(Session::new(sample_document()));
+    h.state_mut().pick_folder = Some(|_| None);
+    h.state_mut().browse(None);
+    h.run();
+    h.get_by_label("Open folder as vault…").click();
+    h.run();
+    assert!(h.state().picker.is_some() && h.state().session.vault_root.is_none());
+    h.state_mut().pick_folder = Some(|_| {
+        let (dir, _) = vault("system-dialog");
+        Some(dir)
+    });
+    h.get_by_label("Open folder as vault…").click();
+    h.run();
+    assert!(h.state().picker.is_none());
+    let root = h.state().session.vault_root.clone().unwrap();
+    assert!(root.to_string_lossy().contains("system-dialog"), "{root:?}");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+/// The picker lists the vaults opened lately first: a click reopens one; "Remove from list"
+/// forgets it (its folder stays).
+#[test]
+fn the_vault_picker_offers_the_recent_vaults() {
+    let (dir, _) = vault("recent");
+    let list = dir.with_extension("cache").join(pyrite_engine::recent::FILE);
+    let _ = std::fs::remove_dir_all(list.parent().unwrap());
+    let mut s = Session::new(sample_document());
+    s.recent_vaults = Some(list.clone());
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.vault_root = None;
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Open a vault…").click();
+    h.run();
+    let name = dir.file_name().unwrap().to_str().unwrap().to_string();
+    assert!(h.query_by_label("Recent vaults").is_some());
+    h.get_all_by_label(&name).next().unwrap().click();
+    h.run();
+    assert!(h.state().picker.is_none());
+    assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.canonicalize().unwrap().as_path()));
+    // The left panel's vault switcher: Manage vaults… is the picker.
+    h.get_by_label("Switch vault").click();
+    h.run();
+    h.get_by_label("Manage vaults…").click();
+    h.run();
+    assert!(h.query_by_label(&format!("{name}   (open)")).is_some());
+    h.get_by_label("Remove from list").click();
+    h.run();
+    assert!(h.query_by_label("Recent vaults").is_none());
+    assert!(dir.is_dir());
+    let _ = std::fs::remove_dir_all(list.parent().unwrap());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md: Down moves to the next visual row, and Up comes back.
+#[test]
+fn up_and_down_move_the_caret_between_lines() {
+    let mut s = Session::new(sample_document());
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 3}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press(Key::ArrowDown);
+    h.run();
+    assert_eq!(h.state().session.tab.sel.focus.block, 2);
+    h.key_press(Key::ArrowUp);
+    h.run();
+    assert_eq!(h.state().session.tab.sel.focus.block, 1);
+    assert_eq!(h.state().session.tab.sel.focus.off, 3);
+}
+
+/// BUGS.md: Ctrl+arrows move by word and paragraph, Ctrl+Shift extends, Ctrl+Backspace
+/// and Ctrl+Delete delete a word.
+#[test]
+fn ctrl_keys_move_and_delete_by_word_and_paragraph() {
+    let mut s = Session::new(pyrite_engine::model::Document::from_text("one two three\n\nnext para").unwrap());
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let focus = |h: &egui_kittest::Harness<'_, App>| h.state().session.tab.sel.focus;
+    h.key_press_modifiers(Modifiers::COMMAND, Key::ArrowRight);
+    h.run();
+    assert_eq!((focus(&h).block, focus(&h).off), (0, 3));
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::ArrowRight);
+    h.run();
+    assert_eq!(h.state().session.selected_text(), " two");
+    h.key_press_modifiers(Modifiers::COMMAND, Key::ArrowLeft);
+    h.run();
+    assert_eq!((focus(&h).block, focus(&h).off), (0, 4));
+    h.key_press_modifiers(Modifiers::COMMAND, Key::ArrowDown);
+    h.run();
+    assert_eq!((focus(&h).block, focus(&h).off), (2, 0));
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::ArrowUp);
+    h.run();
+    assert_eq!((focus(&h).block, focus(&h).off), (0, 0));
+    assert_eq!(h.state().session.tab.sel.anchor.block, 2);
+    h.key_press(Key::ArrowLeft);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Delete);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), " two three\n\nnext para");
+    h.key_press_modifiers(Modifiers::COMMAND, Key::End);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Backspace);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), " two three\n\nnext ");
+}
+
+/// BUGS.md: the palette's arrows move the selection, Enter runs the command.
+#[test]
+fn the_palette_moves_with_arrows_and_runs_with_enter() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::P);
+    h.run();
+    assert!(h.state().palette.is_some());
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("light/dark");
+    h.run();
+    h.key_press(Key::ArrowDown);
+    h.key_press(Key::ArrowUp);
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().palette.is_none());
+    assert_eq!(h.state().session.appearance.scheme, pyrite_engine::style::Scheme::Dark);
+}
+
+/// A command with required parameters asks for them instead of running with none.
+#[test]
+fn the_palette_asks_for_required_parameters() {
+    let mut s = Session::new(sample_document());
+    s.run("select.text", &json!({"text": "command"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::P);
+    h.run();
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("Replace in File");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().palette.as_ref().is_some_and(|p| p.params.is_some()));
+    let before = h.state().session.tab.doc.plain_text();
+    assert!(before.contains("command"));
+}
+
+/// Bug "Barre supérieure fusionnée": one bar at the top holds the left panel's toggle, the
+/// tabs and the right panel's toggle; the toggles collapse the panels (commands) and the
+/// ribbon stays, down the left side under the left toggle, with Settings and Help at its
+/// foot while the panel is collapsed.
+#[test]
+fn the_title_bar_holds_the_tabs_and_the_panel_toggles() {
+    let (dir, mut s) = vault("titlebar");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let bar = h.state().title_rect.unwrap().bottom();
+    // The tab is in the title bar, right of the explorer (the explorer has an "A" too).
+    let tab_of = |h: &Harness<'static, App>| {
+        let top: Vec<egui::Rect> =
+            h.get_all_by_label("A").map(|n| n.rect()).filter(|r| r.bottom() <= bar + 0.5).collect();
+        assert_eq!(top.len(), 1, "{top:?}");
+        top[0]
+    };
+    let tab = tab_of(&h);
+    assert!(tab.bottom() <= bar + 0.5, "the tab {tab:?} is in the title bar ({bar})");
+    assert!(tab.left() > 200.0, "{tab:?}");
+    let new_tab = h.get_by_label("New tab").rect();
+    assert!(new_tab.bottom() <= bar + 0.5);
+    // The left toggle is above the ribbon, whose buttons run down.
+    let toggle = h.get_by_label("Toggle Left Sidebar").rect();
+    let ribbon: Vec<egui::Rect> = ["New Note", "Undo", "Redo", "Open Quick Switcher", "Open Today's Daily Note"]
+        .iter()
+        .map(|l| h.get_by_label(l).rect())
+        .collect();
+    assert!(toggle.bottom() <= bar + 0.5);
+    for (above, below) in std::iter::once(&toggle).chain(&ribbon).zip(&ribbon) {
+        assert!((above.center().x - below.center().x).abs() < 1.0, "{above:?} over {below:?}");
+        assert!(above.bottom() <= below.top(), "{above:?} over {below:?}");
+    }
+    for label in ["New Canvas", "Open Command Palette", "Open Graph", "Toggle Right Sidebar", "Toggle Reading View"] {
+        h.get_by_label(label);
+    }
+    // Settings and Help: once each, at the left panel's foot.
+    assert_eq!(h.get_all_by_label("Open Settings").count(), 1);
+    assert!(h.get_by_label("Open Help").rect().top() > 400.0);
+    // Collapse the left panel: the ribbon stays, Settings and Help go to its foot.
+    h.get_by_label("Toggle Left Sidebar").click();
+    h.run();
+    assert!(!h.state().session.workspace.left_sidebar);
+    assert!(h.query_by_label("Manage vaults…").is_none());
+    let foot = h.get_by_label("Open Settings").rect();
+    assert!((foot.center().x - toggle.center().x).abs() < 1.0 && foot.top() > 400.0, "{foot:?}");
+    assert!((h.get_by_label("New Note").rect().center().x - toggle.center().x).abs() < 1.0);
+    // The tab follows its pane, now along the ribbon.
+    assert!(tab_of(&h).left() < 100.0);
+    h.get_by_label("Toggle Left Sidebar").click();
+    h.run();
+    assert!(h.state().session.workspace.left_sidebar);
+    h.get_by_label("Toggle Right Sidebar").click();
+    h.run();
+    assert!(!h.state().session.workspace.right_sidebar);
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Panes side by side both have their tabs in the title bar; a pane under another keeps
+/// its own tab bar.
+#[test]
+fn panes_along_the_top_have_their_tabs_in_the_title_bar() {
+    let (dir, mut s) = vault("titlebar-panes");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("workspace.splitVertical", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let bar = h.state().title_rect.unwrap().bottom();
+    // The New Tab buttons (square; the split's empty tab is called "New tab" too).
+    let buttons = |h: &Harness<'static, App>| -> Vec<egui::Rect> {
+        h.get_all_by_label("New tab").map(|n| n.rect()).filter(|r| r.width() < 40.0).collect()
+    };
+    let tops = buttons(&h);
+    assert_eq!(tops.len(), 2);
+    assert!(tops.iter().all(|r| r.bottom() <= bar + 0.5), "{tops:?}");
+    h.state_mut().session.run("workspace.splitHorizontal", &json!({})).unwrap();
+    h.run();
+    let mut all = buttons(&h);
+    all.sort_by(|a, b| a.top().total_cmp(&b.top()));
+    assert_eq!(all.len(), 3);
+    assert!(all[1].bottom() <= bar + 0.5 && all[2].top() > bar + 50.0, "{all:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The ribbon's daily note and canvas buttons: today's note (YYYY-MM-DD), a new board.
+#[test]
+fn the_ribbon_opens_the_daily_note_and_a_new_canvas() {
+    let (dir, s) = vault("ribbon");
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Open Today's Daily Note").click();
+    h.run();
+    let name = h.state().session.tab.path.as_ref().and_then(|p| p.file_name()).unwrap().to_string_lossy().into_owned();
+    let date = name.strip_suffix(".md").unwrap();
+    assert!(date.len() == 10 && date.chars().nth(4) == Some('-') && date.chars().nth(7) == Some('-'), "{name}");
+    assert!(dir.join(&name).exists());
+    h.get_by_label("New Canvas").click();
+    h.run();
+    assert!(h.state().session.tab.canvas.is_some());
+    assert!(dir.join("Untitled.canvas").exists());
+    h.get_by_label("Open Quick Switcher").click();
+    h.run();
+    assert!(h.state().palette.as_ref().is_some_and(|p| p.notes));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The left panel's foot: the vault switcher lists the vaults opened, then Manage vaults…
+/// (the vault picker); Help opens its window, which runs a command it names.
+#[test]
+fn the_left_panel_ends_with_the_vault_switcher_help_and_settings() {
+    let (dir, mut s) = vault("footer");
+    let other = std::env::temp_dir().join(format!("pyrite-ui-footer-other-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&other);
+    std::fs::create_dir_all(&other).unwrap();
+    s.recent_vaults = Some(other.join("vaults.json"));
+    s.run("vault.open", &json!({"path": other.to_str().unwrap()})).unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Switch vault").click();
+    h.run();
+    let other_name = other.file_name().unwrap().to_string_lossy().into_owned();
+    h.get_by_label(&other_name).click();
+    h.run();
+    assert_eq!(h.state().session.vault_root.as_deref(), Some(other.canonicalize().unwrap().as_path()));
+    // The other vault's note is gone with its vault (bug "changer de coffre").
+    assert!(h.state().session.tab.path.is_none() && h.state().session.tab_is_empty());
+    assert_eq!(h.state().session.tab_count(), 1);
+    h.get_by_label("Switch vault").click();
+    h.run();
+    h.get_by_label("Manage vaults…").click();
+    h.run();
+    assert!(h.state().picker.is_some());
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.state().picker.is_none());
+    h.get_by_label("Open Help").click();
+    h.run();
+    assert!(h.state().help.is_some());
+    h.get_by_label("Mod+Shift+P");
+    h.get_all_by_label("Open Command Palette").last().unwrap().click();
+    h.run();
+    assert!(h.state().help.is_none());
+    assert!(h.state().palette.is_some());
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&other);
+}
+
+/// Without the system's frame, the title bar has the window's buttons; each is a command
+/// the window carries out.
+#[test]
+fn the_window_buttons_minimize_maximize_and_close() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    assert!(h.query_by_label("Minimize Window").is_none(), "only without the system's frame");
+    h.state_mut().frameless = true;
+    h.run();
+    for (label, want) in [
+        ("Minimize Window", egui::ViewportCommand::Minimized(true)),
+        ("Maximize or Restore Window", egui::ViewportCommand::Maximized(true)),
+        ("Close Window", egui::ViewportCommand::Close),
+    ] {
+        h.get_by_label(label).click();
+        h.step();
+        h.step();
+        let sent = &h.output().viewport_output.get(&egui::ViewportId::ROOT).unwrap().commands;
+        assert!(sent.contains(&want), "{label}: {sent:?}");
+        h.run();
+    }
+}
+
+/// The canvas board's buttons are big; Add media from vault offers the vault's pictures,
+/// PDFs, sounds and videos, and puts the one chosen on the board.
+#[test]
+fn the_canvas_adds_a_medium_of_the_vault() {
+    let (dir, mut s) = vault("board-media");
+    std::fs::write(dir.join("photo.png"), b"not really a png").unwrap();
+    s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let button = h.get_by_label("Add media from vault").rect();
+    assert!(button.width() >= 60.0, "{button:?}");
+    h.get_by_label("Add media from vault").click();
+    h.run();
+    let items = h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| c.items.clone());
+    assert_eq!(items, Some(vec!["photo.png".to_string()]));
+    h.key_press(Key::Enter);
+    h.run();
+    let nodes = h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.clone();
+    assert_eq!(nodes.len(), 1);
+    assert_eq!(nodes[0].file.as_deref(), Some("photo.png"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

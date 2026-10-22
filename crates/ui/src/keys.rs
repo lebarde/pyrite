@@ -1,0 +1,201 @@
+//! The keyboard: keys become commands through the registry's shortcuts (`Mod+B`), typed text
+//! becomes `text.insert`; Up, Down, Page Up and Page Down move by the editor's visual rows.
+
+use egui::{Key, Modifiers};
+use pyrite_engine::render::Mode;
+use serde_json::{Value, json};
+
+use crate::{App, canvas};
+
+impl App {
+    /// Keys become commands through the registry; typed text becomes `text.insert`. Up, Down,
+    /// Page Up and Page Down move by the editor's visual rows (`select.set`).
+    pub(crate) fn keyboard(&mut self, ctx: &egui::Context) {
+        let events = ctx.input(|i| i.events.clone());
+        for e in events {
+            match e {
+                egui::Event::Text(text) | egui::Event::Ime(egui::ImeEvent::Commit(text)) if !text.is_empty() => {
+                    self.typed("text.insert", json!({"text": text}));
+                }
+                // The clipboard commands, with the system clipboard on both ends.
+                egui::Event::Paste(text) => self.typed("edit.paste", json!({"text": text})),
+                egui::Event::Copy | egui::Event::Cut => {
+                    let id = if matches!(e, egui::Event::Cut) { "edit.cut" } else { "edit.copy" };
+                    if self.session.selected_text().is_empty() {
+                        continue;
+                    }
+                    if id == "edit.cut" && self.session.appearance.mode == Mode::Reading {
+                        continue;
+                    }
+                    if let Ok(r) = self.session.run(id, &json!({}))
+                        && let Some(text) = r.get("text").and_then(Value::as_str)
+                    {
+                        ctx.copy_text(text.to_string());
+                    }
+                    self.last_edit = Some(self.now);
+                }
+                // The link suggestions take their keys first while they show.
+                egui::Event::Key { key, pressed: true, modifiers, .. } if !self.suggestion_key(key, modifiers) => {
+                    self.key(ctx, key, modifiers)
+                }
+                _ => {}
+            }
+        }
+    }
+
+    pub(crate) fn typed(&mut self, id: &str, params: Value) {
+        // Reading view shows the note; it doesn't take typing (switch back with Mod+E). An
+        // empty tab has no note to type in.
+        if self.session.appearance.mode == Mode::Reading
+            || self.shows_empty_tab()
+            || self.session.tab.graph_view.is_some()
+            || self.session.tab.canvas.is_some()
+        {
+            return;
+        }
+        self.editor.reset_goal();
+        self.editor.reveal = true;
+        self.run(id, params);
+    }
+
+    pub(crate) fn key(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers) {
+        let (key, modifiers) = mac_keys(key, modifiers);
+        // On a canvas: Delete removes what is selected, Mod+Z and Mod+Y undo and redo its
+        // changes; other keys without Mod do nothing (there is no note to type in).
+        if self.session.tab.canvas.is_some() && self.session.tab.graph_view.is_none() {
+            let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
+            match name.as_str() {
+                "Delete" | "Backspace" => {
+                    if let Some(canvas::CanvasAsk::Run(id, p)) = self.board.delete_selected() {
+                        self.run(id, p);
+                    }
+                    return;
+                }
+                "Escape" => {
+                    self.board.selected = None;
+                    return;
+                }
+                "Mod+Z" => return self.run("canvas.undo", json!({})),
+                "Mod+Y" | "Mod+Shift+Z" => return self.run("canvas.redo", json!({})),
+                _ if !modifiers.command && key != Key::F11 => return,
+                _ => {}
+            }
+        }
+        // Escape leaves Focus Mode.
+        if key == Key::Escape && self.session.focus_mode() {
+            self.run("workspace.toggleFullscreen", json!({"value": false}));
+            return;
+        }
+        // Over the graph, Escape closes it (or stops its time-lapse), Space plays or pauses the
+        // time-lapse, + - 0 zoom, and the note's editing keys do nothing.
+        if self.session.tab.graph_view.is_some() && !modifiers.command && !modifiers.alt {
+            if key == Key::Space && self.graph.toggle_film() {
+                return;
+            }
+            if key == Key::Escape && self.graph.film.take().is_some() {
+                return;
+            }
+            let id = match key {
+                Key::F11 => Some("workspace.toggleFullscreen"),
+                Key::Escape => Some("graph.close"),
+                Key::Plus | Key::Equals => Some("graph.zoomIn"),
+                Key::Minus => Some("graph.zoomOut"),
+                Key::Num0 => Some("graph.zoomToFit"),
+                _ => None,
+            };
+            if let Some(id) = id {
+                self.run(id, json!({}));
+            }
+            return;
+        }
+        let vertical = matches!(key, Key::ArrowUp | Key::ArrowDown | Key::PageUp | Key::PageDown);
+        if vertical && !modifiers.command && !modifiers.alt {
+            let down = matches!(key, Key::ArrowDown | Key::PageDown);
+            let page = matches!(key, Key::PageUp | Key::PageDown);
+            let to = self.editor.vertical(&self.session.tab.doc, self.session.tab.sel.focus, down, page);
+            if let Some(to) = to {
+                let anchor = if modifiers.shift { self.session.tab.sel.anchor } else { to };
+                self.run("select.set", json!({"anchor": anchor, "focus": to}));
+            } else {
+                // No layout yet: the engine's paragraph-wise move.
+                self.run(if down { "caret.down" } else { "caret.up" }, json!({"extend": modifiers.shift}));
+            }
+            self.editor.reveal = true;
+            return;
+        }
+        // Ctrl+Tab and Ctrl+Shift+Tab (Control on macOS too) cycle tabs, besides their
+        // registry shortcuts; Mod+1…8 go to a tab, Mod+9 to the last.
+        if modifiers.ctrl && !modifiers.alt && key == Key::Tab {
+            self.run(if modifiers.shift { "workspace.prevTab" } else { "workspace.nextTab" }, json!({}));
+            return;
+        }
+        if modifiers.command && !modifiers.alt && !modifiers.shift {
+            let digit =
+                [Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5, Key::Num6, Key::Num7, Key::Num8, Key::Num9]
+                    .iter()
+                    .position(|k| *k == key);
+            match digit {
+                Some(8) => return self.run("workspace.goToTab", json!({"last": true})),
+                Some(i) => return self.run("workspace.goToTab", json!({"index": i})),
+                None => {}
+            }
+        }
+        let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
+        // The clipboard keys arrive as Copy, Cut and Paste events too: handled there, once.
+        if matches!(name.as_str(), "Mod+C" | "Mod+X" | "Mod+V") {
+            return;
+        }
+        self.editor.reset_goal();
+        let reg = self.session.registry();
+        if let Some(spec) = reg.by_shortcut(&name) {
+            let id = spec.id;
+            self.run(id, json!({}));
+            self.editor.reveal = true;
+        } else if modifiers.shift {
+            // Shift + a caret key extends the selection.
+            let plain = shortcut_name(key, modifiers.command, false, modifiers.alt);
+            if let Some(spec) = reg.by_shortcut(&plain).filter(|s| s.moves_caret) {
+                let id = spec.id;
+                let extends = spec.shape.as_ref().is_some_and(|s| s.names().contains(&"extend"));
+                self.run(id, if extends { json!({"extend": true}) } else { json!({}) });
+                self.editor.reveal = true;
+            }
+        }
+        ctx.request_repaint();
+    }
+}
+
+/// On macOS, words are moved over and deleted with Option (`Alt`) and Cmd+Left/Right go to
+/// the paragraph's ends: map them to the portable shortcuts (`Mod+Left`, `Home`).
+pub(crate) fn mac_keys(key: Key, modifiers: Modifiers) -> (Key, Modifiers) {
+    if !cfg!(target_os = "macos") {
+        return (key, modifiers);
+    }
+    let wordy = matches!(key, Key::ArrowLeft | Key::ArrowRight | Key::Backspace | Key::Delete);
+    if wordy && modifiers.alt && !modifiers.command {
+        return (key, Modifiers { alt: false, command: true, mac_cmd: true, ..modifiers });
+    }
+    if modifiers.command && !modifiers.alt && matches!(key, Key::ArrowLeft | Key::ArrowRight) {
+        let to = if key == Key::ArrowLeft { Key::Home } else { Key::End };
+        return (to, Modifiers { command: false, mac_cmd: false, ..modifiers });
+    }
+    (key, modifiers)
+}
+/// The portable shortcut name of a key press: `Mod+Shift+B`, `Enter`, `F4`.
+pub fn shortcut_name(key: egui::Key, command: bool, shift: bool, alt: bool) -> String {
+    let mut s = String::new();
+    if command {
+        s.push_str("Mod+");
+    }
+    if alt {
+        s.push_str("Alt+");
+    }
+    if shift {
+        s.push_str("Shift+");
+    }
+    // Punctuation by its character, as the registry writes it (`Mod+,`, `Mod+Shift+'`).
+    let symbol = if key == egui::Key::Quote { "'" } else { key.symbol_or_name() };
+    let punct = symbol.len() == 1 && symbol.bytes().all(|b| b.is_ascii_punctuation());
+    s.push_str(if punct { symbol } else { key.name() });
+    s
+}

@@ -135,6 +135,15 @@ params! {
 }
 
 params! {
+    pub struct OpenVault {
+        /// A folder.
+        path: FilePath,
+        /// Give up new notes with unsaved changes and no file (another vault's notes close).
+        discard: Option<bool>,
+    }
+}
+
+params! {
     pub struct Folder {
         /// A folder.
         path: FilePath,
@@ -551,11 +560,14 @@ fn show_in_system_explorer(s: &mut Session, v: OptPath) -> CmdResult {
     Ok(json!({"path": canon, "folder": parent}))
 }
 
-fn vault_open(s: &mut Session, v: Folder) -> CmdResult {
+fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
     let raw = &*v.path;
     let path = PathBuf::from(raw);
     let tree = io::scan_vault(&s.access, &path)?;
     let resolved = s.access.check_read(&path)?;
+    if s.vault_root.as_ref().is_some_and(|r| *r != resolved) {
+        leave_vault(s, v.discard == Some(true))?;
+    }
     s.vault_root = Some(resolved.clone());
     let index = crate::vault::reindex(s);
     // The vault's appearance (`.pyrite/appearance.json`, themes, snippets) applies.
@@ -577,6 +589,27 @@ fn vault_open(s: &mut Session, v: Folder) -> CmdResult {
     Ok(
         json!({"vault": resolved, "tree": tree, "index": index, "appearance": appearance, "options": options_report, "remembered": remembered, "tabs": tabs}),
     )
+}
+
+/// Another vault opens: the open one's notes close, so that none seems to belong to the new
+/// one. Its edited notes are saved first and its tabs stay saved in it (they come back when it
+/// opens again); a new note with no file stops the switch unless `discard` gives it up.
+fn leave_vault(s: &mut Session, discard: bool) -> Result<(), CmdError> {
+    let unsaved = s.tabs().iter().filter(|t| t.dirty && t.path.is_none()).count();
+    if unsaved > 0 && !discard {
+        return Err(CmdError::Params(format!(
+            "{unsaved} tab(s) have new notes with unsaved changes and no file: save them first, or pass \"discard\": true"
+        )));
+    }
+    if s.tab.dirty && s.tab.path.is_some() {
+        s.run("file.save", &json!({}))?;
+    }
+    if s.keep_tabs {
+        crate::tabs::saved::save(s);
+    }
+    s.close_all_tabs();
+    s.saved_tabs = None;
+    Ok(())
 }
 
 fn keeps_recent(s: &Session) -> Option<&'static str> {
@@ -605,7 +638,7 @@ fn vault_open_last(s: &mut Session, _: NoParams) -> CmdResult {
     let Some(last) = vaults.iter().find(|v| io::exists(&s.access, v)) else {
         return Err(CmdError::Disabled("no recent vault still exists".into()));
     };
-    vault_open(s, Folder { path: FilePath(last.display().to_string()) })
+    vault_open(s, OpenVault { path: FilePath(last.display().to_string()), discard: None })
 }
 
 fn vault_forget(s: &mut Session, v: Folder) -> CmdResult {

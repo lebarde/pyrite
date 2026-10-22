@@ -3518,6 +3518,7 @@ mod tests {
         s.recent_vaults = Some(other.join("vaults.json"));
         s.run("vault.open", &json!({"path": other.to_str().unwrap()})).unwrap();
         s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
         let mut h = harness(s);
         h.run();
         h.get_by_label("Switch vault").click();
@@ -3526,6 +3527,9 @@ mod tests {
         h.get_by_label(&other_name).click();
         h.run();
         assert_eq!(h.state().session.vault_root.as_deref(), Some(other.canonicalize().unwrap().as_path()));
+        // The other vault's note is gone with its vault (bug "changer de coffre").
+        assert!(h.state().session.tab.path.is_none() && h.state().session.tab_is_empty());
+        assert_eq!(h.state().session.tab_count(), 1);
         h.get_by_label("Switch vault").click();
         h.run();
         h.get_by_label("Manage vaults…").click();

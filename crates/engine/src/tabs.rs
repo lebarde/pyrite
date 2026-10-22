@@ -308,6 +308,17 @@ impl Session {
         self.tabs.layout.retain(|t| t == id);
     }
 
+    /// Close every tab, active included, and forget the closed ones: one pane with one new,
+    /// empty tab (another vault opens). The caller saved or gave up the notes first.
+    pub(crate) fn close_all_tabs(&mut self) {
+        self.tabs.others.clear();
+        let id = self.fresh_id();
+        self.tabs.layout = crate::panes::Layout::default();
+        self.tabs.layout.open(id);
+        self.tabs.closed.clear();
+        self.unpark(Tab::with_id(id));
+    }
+
     fn remember_closed(&mut self, path: Option<PathBuf>) {
         if let Some(p) = path {
             self.tabs.closed.retain(|c| *c != p);

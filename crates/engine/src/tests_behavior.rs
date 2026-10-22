@@ -1976,3 +1976,58 @@ fn window_buttons_and_help_are_commands() {
     assert_eq!(on("workspace.toggleLeftSidebar")["leftSidebar"], json!(true));
     assert_eq!(on("workspace.toggleRightSidebar")["rightSidebar"], json!(false));
 }
+
+/// Bug "changer de coffre" (2026-10-23): switching vaults showed the old vault's note, as if it
+/// belonged to the new one. Now the old vault's notes are saved and its tabs closed (kept in its
+/// own `.pyrite/workspace.json`); the new vault's tabs come back, else an empty tab. Going back
+/// brings the old tabs back.
+#[test]
+fn switching_vaults_closes_the_old_vaults_tabs() {
+    let (one, mut s) = temp_vault("switch-one");
+    let (two, _) = temp_vault("switch-two");
+    std::fs::write(one.join("A.md"), "alpha").unwrap();
+    std::fs::write(one.join("notes/B.md"), "beta").unwrap();
+    std::fs::write(two.join("C.md"), "gamma").unwrap();
+    s.remember_workspace();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "notes/B.md", "newTab": true})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "!"})).unwrap();
+    s.run("vault.open", &json!({"path": two.to_str().unwrap()})).unwrap();
+    // The edit was saved; nothing of the old vault is shown.
+    assert_eq!(std::fs::read_to_string(one.join("notes/B.md")).unwrap(), "beta!");
+    assert_eq!(s.tab_count(), 1);
+    assert!(s.tab_is_empty() && s.tab.path.is_none(), "{:?}", s.tab.path);
+    assert!(!s.has_closed_tab(), "Reopen Closed Tab can't bring a note of the old vault");
+    s.run("file.open", &json!({"path": "C.md"})).unwrap();
+    // Back in the first vault: its tabs come back; and the second's when going there again.
+    s.run("vault.open", &json!({"path": one.to_str().unwrap()})).unwrap();
+    assert_eq!(tab_titles(&s), ["A", "B"]);
+    assert_eq!(s.tab.doc.plain_text(), "beta!");
+    s.run("vault.open", &json!({"path": two.to_str().unwrap()})).unwrap();
+    assert_eq!(tab_titles(&s), ["C"]);
+    // Opening the open vault again changes nothing.
+    s.run("vault.open", &json!({"path": two.to_str().unwrap()})).unwrap();
+    assert_eq!(tab_titles(&s), ["C"]);
+    let _ = std::fs::remove_dir_all(&one);
+    let _ = std::fs::remove_dir_all(&two);
+}
+
+/// A new note with no file is never lost by a vault switch: the switch is refused, unless
+/// `discard` gives it up.
+#[test]
+fn switching_vaults_keeps_an_unsaved_note_without_a_file() {
+    let (one, mut s) = temp_vault("switch-unsaved-one");
+    let (two, _) = temp_vault("switch-unsaved-two");
+    s.tab.path = None;
+    s.run("text.insert", &json!({"text": "draft"})).unwrap();
+    assert!(s.tab.dirty && s.tab.path.is_none());
+    let err = s.run("vault.open", &json!({"path": two.to_str().unwrap()})).unwrap_err().to_string();
+    assert!(err.contains("discard"), "{err}");
+    assert_eq!(s.vault_root.as_deref(), Some(one.canonicalize().unwrap().as_path()));
+    assert_eq!(s.tab.doc.plain_text(), "draft");
+    s.run("vault.open", &json!({"path": two.to_str().unwrap(), "discard": true})).unwrap();
+    assert!(s.tab_is_empty());
+    let _ = std::fs::remove_dir_all(&one);
+    let _ = std::fs::remove_dir_all(&two);
+}

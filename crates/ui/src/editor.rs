@@ -960,6 +960,34 @@ impl Editor {
                 }
             }
 
+            // Reading view: a code block shows its code, not its ``` fences.
+            if mode == Mode::Reading {
+                use pyrite_engine::model::line::{fence_closes, fence_open};
+                let mut open = None;
+                for (i, b) in doc.blocks.iter().enumerate() {
+                    if b.kind != pyrite_engine::model::BlockKind::CodeBlock {
+                        open = None;
+                        continue;
+                    }
+                    let fence = match open {
+                        None => {
+                            open = fence_open(&b.text);
+                            open.is_some()
+                        }
+                        Some(o) => {
+                            let closes = fence_closes(&b.text, o);
+                            if closes {
+                                open = None;
+                            }
+                            closes
+                        }
+                    };
+                    if fence && let Some(h) = folded_body.get_mut(i) {
+                        *h = true;
+                    }
+                }
+            }
+
             // Mermaid fences: shown as their diagram (on their first line) unless the selection
             // touches them in Live Preview, or in Source mode.
             let mut diagram_of: Vec<Option<String>> = vec![None; doc.blocks.len()];

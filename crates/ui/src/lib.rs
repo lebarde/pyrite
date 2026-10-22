@@ -2426,6 +2426,24 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+    /// Reading view shows a code block's code without its ``` fences (Live Preview keeps them).
+    #[test]
+    fn reading_view_hides_code_fences() {
+        let (dir, mut s) = vault("fences");
+        std::fs::write(dir.join("F.md"), "a\n```rust\nfn x() {}\n```\n~~~\n```\n~~~\nb").unwrap();
+        s.run("vault.refresh", &json!({})).unwrap();
+        s.run("file.open", &json!({"path": "F.md"})).unwrap();
+        s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let blocks: Vec<usize> = h.state().editor.lines.iter().map(|l| l.block).collect();
+        assert_eq!(blocks, vec![0, 2, 5, 7], "a ``` inside a ~~~ block is code");
+        h.state_mut().run("workspace.setViewMode", json!({"mode": "livePreview"}));
+        h.run();
+        assert_eq!(h.state().editor.lines.len(), 8);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     /// Callouts (#18): the title line shows its title in the type's colour, the body its
     /// text; a folded callout shows only its title until the caret enters it; the theme knows
     /// every node.

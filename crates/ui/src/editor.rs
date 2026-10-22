@@ -1321,6 +1321,32 @@ fn paint_embed(painter: &egui::Painter, r: Rect, shown: &crate::embeds::Shown) {
     }
 }
 
+/// Markdown text laid out as in Reading view, for small views such as a canvas's text cards:
+/// each line's runs styled by the theme (headings, emphasis, code, links, tasks…), fonts
+/// scaled by `scale`, wrapped at `wrap`. No boxes, icons or embeds.
+pub fn markdown_job(look: &mut Look, text: &str, wrap: f32, scale: f32) -> LayoutJob {
+    let mut job = LayoutJob { wrap: TextWrapping::wrap_at_width(wrap.max(10.0)), ..LayoutJob::default() };
+    let Ok(doc) = Document::from_text(text) else { return job };
+    let code_lines = code::lines(&doc);
+    for (i, block) in doc.blocks.iter().enumerate() {
+        let kind = code_lines.get(i).copied().flatten().map_or(Kind::Line, Kind::Code);
+        let (pieces, line_style, _, rl) = pieces(look, block, kind, Mode::Reading, false, None);
+        let done = rl.elem.classes.contains(&"done");
+        if i > 0 {
+            let mut f = look.text_format(&line_style);
+            f.font_id.size *= scale;
+            job.append("\n", 0.0, f);
+        }
+        for p in pieces.iter().filter(|p| p.display != Display::Hidden) {
+            let mut f = p.format.clone();
+            f.font_id.size = (f.font_id.size * scale).max(1.0);
+            let text = if p.is_box { if done { "☑ " } else { "☐ " } } else { p.text.as_str() };
+            job.append(text, 0.0, f);
+        }
+    }
+    job
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

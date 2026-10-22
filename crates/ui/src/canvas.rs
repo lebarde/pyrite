@@ -644,22 +644,9 @@ impl CanvasPane {
                 let editing = self.editing.as_ref().is_some_and(|(id, _)| *id == c.id);
                 if !editing {
                     let text = c.text.clone().unwrap_or_default();
-                    let mut job = LayoutJob::default();
-                    for (i, line) in text.lines().enumerate() {
-                        let heading = line.trim_start().starts_with('#');
-                        let shown = line.trim_start().trim_start_matches('#').trim_start();
-                        let mut f = font.clone();
-                        if heading {
-                            f.size *= 1.3;
-                        }
-                        let nl = if i > 0 { "\n" } else { "" };
-                        job.append(
-                            &format!("{nl}{shown}"),
-                            0.0,
-                            egui::TextFormat { font_id: f, color: fg, ..Default::default() },
-                        );
-                    }
-                    job.wrap = TextWrapping { max_width: inner.width().max(10.0), ..Default::default() };
+                    // Rendered as in Reading view, scaled like the board.
+                    let base = look.style(&[crate::editor::EDITOR, Node::new("p")]).font_size.max(1.0);
+                    let job = crate::editor::markdown_job(look, &text, inner.width(), font.size / base);
                     let g = ui.fonts_mut(|f| f.layout_job(job));
                     clip.galley(inner.min, g, fg);
                 }

@@ -16,10 +16,11 @@ use egui::{Galley, Pos2, Rect, Sense, Stroke, Vec2, pos2, vec2};
 use pyrite_engine::model::{Block, Document, Pos};
 use pyrite_engine::render::footnote::{self, Footnotes};
 use pyrite_engine::render::inline::LinkSpan;
+use pyrite_engine::render::math::{self, MathLayout};
 use pyrite_engine::render::mermaid;
 use pyrite_engine::render::{
     Display, Elem, Mode, RenderLine, callout, code, render_callout_line, render_code_line, render_line,
-    render_table_row, table,
+    render_math_line, render_table_row, table,
 };
 use pyrite_engine::style::{ComputedStyle, Node};
 use pyrite_engine::{Selection, Session};
@@ -78,6 +79,86 @@ struct Layout {
     style: Arc<ComputedStyle>,
     /// The line's `::selection`.
     selection: Arc<ComputedStyle>,
+    /// Its rendered formulas.
+    maths: Vec<Painted>,
+}
+
+/// A formula ready to paint: its glyphs' galleys, rules and strokes, from `origin` (the left
+/// end of its baseline, relative to the line's galley).
+#[derive(Clone)]
+struct Painted {
+    origin: Vec2,
+    glyphs: Vec<(Vec2, Arc<Galley>)>,
+    rules: Vec<Rect>,
+    paths: Vec<(Vec<Pos2>, f32)>,
+    color: egui::Color32,
+}
+
+/// A formula's look: its layout, its font size in points, its colour and its errors' colour.
+#[derive(Clone)]
+struct MathLook {
+    layout: Arc<MathLayout>,
+    em: f32,
+    color: egui::Color32,
+    error: egui::Color32,
+}
+
+/// Turn a formula's layout into galleys and shapes (origin at its baseline's left end).
+fn prepare_math(ui: &egui::Ui, named: bool, m: &MathLook) -> Painted {
+    let em = m.em;
+    let mut out =
+        Painted { origin: Vec2::ZERO, glyphs: Vec::new(), rules: Vec::new(), paths: Vec::new(), color: m.color };
+    for item in &m.layout.items {
+        match item {
+            math::Item::Glyph { x, y, size, text, error } => {
+                let font = egui::FontId::new((size * em).clamp(1.0, 2000.0), crate::look::math_family(named));
+                let color = if *error { m.error } else { m.color };
+                let job = LayoutJob::simple_singleline(text.clone(), font, color);
+                let g = ui.ctx().fonts_mut(|f| f.layout_job(job));
+                // Where the galley's baseline is, from its top.
+                let base = g
+                    .rows
+                    .first()
+                    .map_or(0.0, |r| r.pos.y + r.row.glyphs.first().map_or(r.row.size.y * 0.8, |gl| gl.pos.y));
+                out.glyphs.push((vec2(x * em, y * em - base), g));
+            }
+            math::Item::Rule { x, y, w, h } => {
+                out.rules.push(Rect::from_min_size(pos2(x * em, y * em), vec2(w * em, (h * em).max(1.0))));
+            }
+            math::Item::Path { points, width } => {
+                out.paths.push((points.iter().map(|(x, y)| pos2(x * em, y * em)).collect(), (width * em).max(1.0)));
+            }
+        }
+    }
+    out
+}
+
+/// Paint a prepared formula whose baseline starts at `at`.
+fn paint_math(painter: &egui::Painter, at: Pos2, m: &Painted) {
+    let d = at.to_vec2();
+    for (off, g) in &m.glyphs {
+        painter.galley(at + *off, Arc::clone(g), m.color);
+    }
+    for r in &m.rules {
+        painter.rect_filled(r.translate(d), 0.0, m.color);
+    }
+    for (pts, w) in &m.paths {
+        painter.add(egui::Shape::line(pts.iter().map(|p| *p + d).collect(), Stroke::new(*w, m.color)));
+    }
+}
+
+/// The baseline position of galley character `c`, from the galley's top-left.
+fn baseline_of(galley: &Galley, c: usize) -> Option<Pos2> {
+    let mut at = 0usize;
+    for row in &galley.rows {
+        let n = row.row.glyphs.len();
+        if c < at.saturating_add(n) {
+            let g = row.row.glyphs.get(c.saturating_sub(at))?;
+            return Some(row.pos + g.pos.to_vec2());
+        }
+        at = at.saturating_add(row.char_count_including_newline().0);
+    }
+    None
 }
 
 /// What a layout was made from: the same block (kept alive, so its address can't be reused),
@@ -210,6 +291,12 @@ impl Line {
         &self.layout.style
     }
 
+    /// How many formulas it paints (tests).
+    #[cfg(test)]
+    pub(crate) fn formulas(&self) -> usize {
+        self.layout.maths.len()
+    }
+
     /// The line's box on screen (tests click in it).
     pub fn screen_rect(&self) -> Rect {
         self.frame
@@ -323,6 +410,13 @@ enum Kind {
     Footnote,
     /// The first line of a Mermaid fence shown as its diagram (`true`: it can't be drawn).
     Diagram(bool),
+    /// A line of a `$$` block: the first one?, the selection touches the block?, the hash of
+    /// its TeX (passed beside: a kind is a cache key).
+    Math {
+        first: bool,
+        active: bool,
+        hash: u64,
+    },
 }
 
 /// The column grid of a rendered table, from the start of a row's text: each column's x and
@@ -358,6 +452,8 @@ struct Piece {
     icon: Option<IconRole>,
     style: Arc<ComputedStyle>,
     cell: Option<usize>,
+    /// Rendered inline math: its look (the piece is a placeholder as wide as the formula).
+    math: Option<MathLook>,
 }
 
 /// The icon a run's nodes ask for, if any.
@@ -376,6 +472,7 @@ fn pieces(
     look: &mut Look,
     block: &Block,
     kind: Kind,
+    tex: &str,
     mode: Mode,
     active: bool,
     notes: Option<&Footnotes>,
@@ -386,6 +483,7 @@ fn pieces(
         (Kind::Row(role), _) => render_table_row(block, role, mode, active),
         (Kind::Callout(kind, title, _), _) => render_callout_line(block, kind, title, mode, active),
         (Kind::Code(c), _) => render_code_line(block, c),
+        (Kind::Math { first, active, .. }, _) => render_math_line(block, first, tex, mode, active),
         // The diagram is painted in place of the fence's text, in a `div.mermaid` box.
         (Kind::Diagram(error), _) => RenderLine {
             elem: Elem::new("div", if error { &["mermaid", "error"] } else { &["mermaid"] }),
@@ -396,6 +494,7 @@ fn pieces(
                 cell: None,
             }],
             links: Vec::new(),
+            math: None,
         },
     };
     // Reading view numbers the footnotes.
@@ -433,13 +532,23 @@ fn pieces(
             // A placeholder the width of a box; the box is drawn in code.
             Display::Replace(_) if is_box => "\u{2003} ".to_string(),
             Display::Replace(r) => r.to_string(),
+            // A zero-width placeholder after the formula's width (see `layout_block`).
+            Display::Math => "\u{200b}".to_string(),
         };
+        let math = (display == Display::Math).then(|| {
+            let source = block.text.get(run.range.clone()).unwrap_or("");
+            let layout = Arc::new(math::layout(source, math::display_inline(&block.text, &run.range)));
+            let mut err_path = path.clone();
+            err_path.push(Node::with("span", &["math-error"]));
+            let err = look.style(&err_path);
+            MathLook { layout, em: style.font_size, color: tint(style.color, &style), error: tint(err.color, &err) }
+        });
         let mut format = look.text_format(&style);
         if style.background == line_style.background {
             // The line's box paints its background; text over it would paint it twice.
             format.background = egui::Color32::TRANSPARENT;
         }
-        out.push(Piece { text, format, source: run.range.clone(), display, is_box, icon, style, cell: run.cell });
+        out.push(Piece { text, format, source: run.range.clone(), display, is_box, icon, style, cell: run.cell, math });
     }
     if heading_fold {
         let marker = look.style(&[EDITOR, lnode, Node::with("span", &["marker"])]);
@@ -452,6 +561,7 @@ fn pieces(
             icon: None,
             style: marker,
             cell: None,
+            math: None,
         });
     }
     (out, line_style, selection, rl)
@@ -464,7 +574,7 @@ fn cell_widths(ui: &egui::Ui, pieces: &[Piece]) -> Vec<f32> {
         .map(|k| {
             let mut job = LayoutJob { wrap: TextWrapping::no_max_width(), ..LayoutJob::default() };
             for p in pieces.iter().filter(|p| p.cell == Some(k) && p.display != Display::Hidden) {
-                job.append(&p.text, 0.0, p.format.clone());
+                job.append(&p.text, p.math.as_ref().map_or(0.0, |m| m.layout.width * m.em), p.format.clone());
             }
             if job.text.is_empty() {
                 return 0.0;
@@ -481,13 +591,14 @@ fn layout_block(
     look: &mut Look,
     block: &Block,
     kind: Kind,
+    tex: &str,
     mode: Mode,
     active: bool,
     wrap: f32,
     cols: Option<&Columns>,
     notes: Option<&Footnotes>,
 ) -> Layout {
-    let (pieces, line_style, selection, rl) = pieces(look, block, kind, mode, active, notes);
+    let (pieces, line_style, selection, rl) = pieces(look, block, kind, tex, mode, active, notes);
     let (pad, border) = (line_style.padding, line_style.border_width);
     let inner = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
     let wrapping = if cols.is_some() { TextWrapping::no_max_width() } else { TextWrapping::wrap_at_width(inner) };
@@ -500,6 +611,7 @@ fn layout_block(
     let mut chars = 0usize;
     let mut x = 0.0f32;
     let mut started: Option<usize> = None;
+    let mut pending: Vec<(usize, MathLook)> = Vec::new();
     for p in &pieces {
         if p.display == Display::Hidden {
             segs.push(Seg { shown: chars..chars, source: p.source.clone(), verbatim: false });
@@ -524,6 +636,13 @@ fn layout_block(
             x = target + width;
         }
         let n = p.text.chars().count();
+        if let Some(m) = &p.math {
+            // The formula takes the room before its placeholder.
+            let w = m.layout.width * m.em;
+            lead += w;
+            x += w;
+            pending.push((chars, m.clone()));
+        }
         job.append(&p.text, lead, p.format.clone());
         if p.is_box {
             let checked = rl.elem.classes.contains(&"done");
@@ -548,12 +667,44 @@ fn layout_block(
         });
         chars = chars.saturating_add(n);
     }
+    // A rendered `$$` block: one placeholder as tall as the formula, which is centred on it.
+    let block_math = rl.math.as_deref().map(|tex| {
+        let err = look.style(&[EDITOR, line_node(&rl.elem, rl.elem.classes), Node::with("span", &["math-error"])]);
+        let m = MathLook {
+            layout: Arc::new(math::layout(tex, true)),
+            em: line_style.font_size,
+            color: tint(line_style.color, &line_style),
+            error: tint(err.color, &err),
+        };
+        let h = ((m.layout.ascent + m.layout.descent) * m.em).ceil().max(line_style.font_size);
+        let mut format = look.text_format(&line_style);
+        format.line_height = Some(h);
+        job.append("\u{200b}", 0.0, format);
+        segs.push(Seg { shown: chars..chars.saturating_add(1), source: 0..block.text.len(), verbatim: false });
+        m
+    });
     if job.text.is_empty() {
         // An empty line still has the height of its font.
         job.append("", 0.0, look.text_format(&line_style));
     }
     let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
-    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection }
+    let mut maths = Vec::with_capacity(pending.len());
+    for (c, m) in pending {
+        let mut p = prepare_math(ui, look.fonts_ready, &m);
+        if let Some(b) = baseline_of(&galley, c) {
+            p.origin = vec2(b.x - m.layout.width * m.em, b.y);
+        }
+        maths.push(p);
+    }
+    if let Some(m) = block_math {
+        let mut p = prepare_math(ui, look.fonts_ready, &m);
+        let w = m.layout.width * m.em;
+        let h = (m.layout.ascent + m.layout.descent) * m.em;
+        let x = ((inner - w) / 2.0).max(0.0);
+        p.origin = vec2(x, (galley.size().y - h) / 2.0 + m.layout.ascent * m.em);
+        maths.push(p);
+    }
+    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection, maths }
 }
 
 impl Editor {
@@ -594,6 +745,7 @@ impl Editor {
         look: &mut Look,
         block: &Arc<Block>,
         kind: Kind,
+        tex: &str,
         mode: Mode,
         active: bool,
         wrap: f32,
@@ -619,7 +771,7 @@ impl Editor {
             return Arc::clone(&c.layout);
         }
         self.laid_out = self.laid_out.saturating_add(1);
-        let layout = Arc::new(layout_block(ui, look, block, kind, mode, active, wrap, cols, notes));
+        let layout = Arc::new(layout_block(ui, look, block, kind, tex, mode, active, wrap, cols, notes));
         self.cache.insert(addr, Cached { block: Arc::clone(block), key, layout: Arc::clone(&layout), used: true });
         layout
     }
@@ -642,7 +794,7 @@ impl Editor {
             m.used = true;
             return Arc::clone(&m.widths);
         }
-        let (p, _, _, _) = pieces(look, block, Kind::Row(role), mode, false, None);
+        let (p, _, _, _) = pieces(look, block, Kind::Row(role), "", mode, false, None);
         let widths = Arc::new(cell_widths(ui, &p));
         self.measured.insert(addr, Measured { block: Arc::clone(block), key, widths: Arc::clone(&widths), used: true });
         widths
@@ -780,6 +932,34 @@ impl Editor {
                 }
             }
 
+            // `$$` blocks: shown as source while the selection touches them; rendered, the first
+            // line shows the formula and the others are hidden.
+            let maths = math::blocks(doc);
+            let mut math_of: Vec<Option<usize>> = vec![None; doc.blocks.len()];
+            for (k, mb) in maths.iter().enumerate() {
+                let touched =
+                    live && mode != Mode::Reading && mb.blocks.start <= sel_b.block && sel_a.block < mb.blocks.end;
+                let rendered = mode != Mode::Source && !touched;
+                let hash = {
+                    use std::hash::{Hash, Hasher};
+                    let mut h = std::collections::hash_map::DefaultHasher::new();
+                    mb.tex.hash(&mut h);
+                    h.finish()
+                };
+                for b in mb.blocks.clone() {
+                    let first = b == mb.blocks.start;
+                    if let Some(slot) = kind_of.get_mut(b) {
+                        *slot = Some(Kind::Math { first, active: touched, hash });
+                    }
+                    if let Some(slot) = math_of.get_mut(b) {
+                        *slot = Some(k);
+                    }
+                    if let Some(f) = folded_body.get_mut(b) {
+                        *f = rendered && !first;
+                    }
+                }
+            }
+
             // Mermaid fences: shown as their diagram (on their first line) unless the selection
             // touches them in Live Preview, or in Source mode.
             let mut diagram_of: Vec<Option<String>> = vec![None; doc.blocks.len()];
@@ -848,10 +1028,21 @@ impl Editor {
                     }
                     None => {
                         let kind = kind_of.get(i).copied().flatten().unwrap_or(Kind::Line);
-                        (kind, live && mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block, None)
+                        let active = match kind {
+                            Kind::Math { active, .. } => active,
+                            _ => live && mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block,
+                        };
+                        (kind, active, None)
                     }
                 };
-                let l = self.layout(ui, look, block, kind, mode, active, wrap, cols, notes.as_ref());
+                let tex = math_of
+                    .get(i)
+                    .copied()
+                    .flatten()
+                    .filter(|_| !at_end)
+                    .and_then(|k| maths.get(k))
+                    .map_or("", |m| m.tex.as_str());
+                let l = self.layout(ui, look, block, kind, tex, mode, active, wrap, cols, notes.as_ref());
                 let st = &l.style;
                 // A line the theme hides (`display: none`) still shows while it holds the
                 // caret or the selection: what is being edited never disappears.
@@ -949,6 +1140,9 @@ impl Editor {
                     }
                     for ic in &line.layout.icons {
                         crate::icons::paint(ic.name, painter, icon_rect(line, ic), color(ic.style.color));
+                    }
+                    for m in &line.layout.maths {
+                        paint_math(painter, line.origin + m.origin, m);
                     }
                 }
                 for (r, shown) in &line.embeds {
@@ -1330,7 +1524,7 @@ pub fn markdown_job(look: &mut Look, text: &str, wrap: f32, scale: f32) -> Layou
     let code_lines = code::lines(&doc);
     for (i, block) in doc.blocks.iter().enumerate() {
         let kind = code_lines.get(i).copied().flatten().map_or(Kind::Line, Kind::Code);
-        let (pieces, line_style, _, rl) = pieces(look, block, kind, Mode::Reading, false, None);
+        let (pieces, line_style, _, rl) = pieces(look, block, kind, "", Mode::Reading, false, None);
         let done = rl.elem.classes.contains(&"done");
         if i > 0 {
             let mut f = look.text_format(&line_style);

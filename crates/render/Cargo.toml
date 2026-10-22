@@ -8,6 +8,8 @@ description = "Pyrite L3: Markdown lines to styled runs (inline syntax, Live Pre
 [dependencies]
 pyrite-model = { workspace = true }
 serde = { workspace = true }
+# Glyph metrics of the math font (already used by the PDF export; pure Rust, MIT/Apache-2.0).
+ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
 
 [dev-dependencies]
 proptest = { workspace = true }

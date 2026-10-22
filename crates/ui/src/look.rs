@@ -9,8 +9,9 @@ use egui::{
 };
 use pyrite_engine::style::{ComputedStyle, Node, Rgba, StyleCache, Theme};
 
-/// The bundled fonts (Liberation 2.1.5, SIL OFL 1.1, see ATTRIBUTION.md).
+/// The bundled fonts (Liberation 2.1.5 and STIX Two Math 2.13, SIL OFL 1.1, see ATTRIBUTION.md).
 const FONTS: &[(&str, &[u8])] = &[
+    ("math", pyrite_engine::render::math::FONT),
     ("sans", include_bytes!("../../../assets/fonts/LiberationSans-Regular.ttf")),
     ("sans-bold", include_bytes!("../../../assets/fonts/LiberationSans-Bold.ttf")),
     ("sans-italic", include_bytes!("../../../assets/fonts/LiberationSans-Italic.ttf")),
@@ -139,6 +140,11 @@ pub fn family(s: &ComputedStyle, named: bool) -> FontFamily {
         (false, false, false) => "sans",
     };
     FontFamily::Name(name.into())
+}
+
+/// The family rendered math is painted in (STIX Two Math, once loaded).
+pub fn math_family(named: bool) -> FontFamily {
+    if named { FontFamily::Name("math".into()) } else { FontFamily::Proportional }
 }
 
 pub fn font(s: &ComputedStyle, named: bool) -> FontId {

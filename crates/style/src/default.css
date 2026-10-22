@@ -16,11 +16,12 @@
  *     editor > item (.action :hover), span.hint      an empty tab: what to do
  *     editor
  *       p (.footnote-def), h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
- *       tr (.head .delimiter) > th | td               one per line; .is-active on the caret's
+ *       tr (.head .delimiter) > th | td, div (.math-block)   one per line; .is-active on the caret's
  *                                                     lines, .is-source where syntax shows
  *         strong, em, del, mark, code, a (.wikilink .external .embed)
- *         span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox
+ *         span (.marker .tag .math .math-inline .comment .footnote .url .escape .bullet .checkbox
  *               .callout-icon .callout-fold .footnote-backref)
+ *         span.math-error                           in rendered math: what Pyrite can't lay out
  *         span (.code-keyword .code-string .code-comment .code-number .code-literal
  *               .code-type .code-function .code-variable .code-property)   in a `pre`
  *         ::selection
@@ -54,6 +55,7 @@
   --active: color-mix(in srgb, var(--accent) 15%, transparent);
   --highlight: color-mix(in srgb, #f0c94a 55%, transparent);
   --link: var(--accent);
+  --math-color: var(--text);
 
   /* Type and metrics */
   --font-interface: "Liberation Sans", sans-serif;
@@ -297,6 +299,10 @@ span.marker { color: var(--text-faint); font-weight: normal; font-style: normal;
 span.bullet, span.checkbox { color: var(--accent); text-decoration: none; }
 span.tag { color: var(--accent); }
 span.math { font-family: var(--font-monospace); color: var(--accent); }
+span.math-inline { color: var(--math-color); font-family: var(--font-text); font-size: 1.1em; }
+span.math-error { color: var(--text-error); }
+div.math-block { color: var(--math-color); font-size: 1.15em; padding: 6px 0; }
+div.math-block.is-source { color: var(--accent); font-size: 1em; padding: 0; }
 span.comment { color: var(--text-faint); }
 span.footnote { color: var(--accent); font-size: 0.75em; vertical-align: super; }
 p.footnote-def { color: var(--text-muted); font-size: 0.9em; }

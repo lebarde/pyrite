@@ -416,6 +416,19 @@ A[^1]
     s.tab.sel = crate::Selection::caret(model::Pos::new(2, 0));
     let r = s.run("document.render", &json!({"mode": "livePreview"})).unwrap();
     assert_eq!(r["lines"][0]["shown"], json!("Az Ba"), "Live Preview keeps the labels");
+
+    // Math: inline math reads as its linear form, a `$$` block is listed and shows on its
+    // first line; with the caret in it, its source shows (#18).
+    let mut s = Session::new(pyrite_model::Document::from_text("Area $\\pi r^2$.\n$$\n\\frac{a}{b}\n$$").unwrap());
+    let r = s.run("document.render", &json!({"mode": "reading"})).unwrap();
+    assert_eq!(r["lines"][0]["shown"], json!("Area πr²."));
+    assert_eq!(r["lines"][0]["runs"][2]["display"], json!({"kind": "math"}));
+    assert_eq!(r["math"][0], json!({"blocks": [1, 4], "tex": "\\frac{a}{b}", "linear": "a/b"}));
+    assert_eq!(r["lines"][1]["elem"]["classes"], json!(["math-block"]));
+    assert_eq!((r["lines"][1]["shown"].clone(), r["lines"][2]["shown"].clone()), (json!("a/b"), json!("")));
+    s.run("select.set", &json!({"anchor": {"block": 2, "off": 0}, "focus": {"block": 2, "off": 0}})).unwrap();
+    let r = s.run("document.render", &json!({"mode": "livePreview"})).unwrap();
+    assert_eq!(r["lines"][2]["shown"], json!("\\frac{a}{b}"));
 }
 
 /// BUGS.md « Vault par défaut »: `vault.open` records the vault; `vault.openLast` reopens the

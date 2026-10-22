@@ -5,7 +5,8 @@
 use std::path::Path;
 
 use pyrite_render::{
-    Mode, callout, code, footnote, render_callout_line, render_code_line, render_line, render_table_row, table,
+    Mode, callout, code, footnote, math, render_callout_line, render_code_line, render_line, render_math_line,
+    render_table_row, table,
 };
 use pyrite_style::Scheme;
 use serde_json::{Value, json};
@@ -409,6 +410,7 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
     let code_lines = code::lines(&s.tab.doc);
     // Reading view numbers the footnotes (and gathers their definitions at the end).
     let notes = (mode == Mode::Reading).then(|| footnote::footnotes(&s.tab.doc));
+    let maths = math::blocks(&s.tab.doc);
     let sel = s.tab.sel.ordered();
     let lines: Vec<Value> = range
         .filter_map(|i| s.tab.doc.block(i).map(|b| (i, b)))
@@ -422,10 +424,19 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
                 }
                 None => match callouts.iter().find(|c| c.blocks.contains(&i)) {
                     Some(c) => render_callout_line(b, c.kind, i == c.blocks.start, mode, i == caret),
-                    None => match code_lines.get(i).copied().flatten() {
-                        Some(c) => render_code_line(b, c),
-                        None => render_line(b, mode, i == caret),
-                    },
+                    None => {
+                        match (maths.iter().find(|m| m.blocks.contains(&i)), code_lines.get(i).copied().flatten()) {
+                            // A `$$` block shows as source while the selection touches it.
+                            (Some(m), _) => {
+                                let active = mode != Mode::Reading
+                                    && m.blocks.start <= sel.1.block
+                                    && sel.0.block < m.blocks.end;
+                                render_math_line(b, i == m.blocks.start, &m.tex, mode, active)
+                            }
+                            (None, Some(c)) => render_code_line(b, c),
+                            (None, None) => render_line(b, mode, i == caret),
+                        }
+                    }
                 },
             };
             if let Some(n) = &notes {
@@ -446,7 +457,12 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
             json!({"blocks": [c.blocks.start, c.blocks.end], "class": c.kind.class, "foldable": c.fold.is_some(), "folded": folded})
         })
         .collect();
-    let mut out = json!({"mode": mode_name(mode), "lines": lines, "tables": tables, "callouts": callouts});
+    let maths: Vec<Value> = maths
+        .iter()
+        .map(|m| json!({"blocks": [m.blocks.start, m.blocks.end], "tex": m.tex, "linear": math::linear(&m.tex)}))
+        .collect();
+    let mut out =
+        json!({"mode": mode_name(mode), "lines": lines, "tables": tables, "callouts": callouts, "math": maths});
     if let (Some(n), Some(o)) = (&notes, out.as_object_mut()) {
         let list =
             n.notes.iter().map(|f| json!({"label": f.label, "number": f.number, "def": f.def, "ref": f.first_ref.0}));

@@ -34,7 +34,7 @@ const fn node(
 /// Classes every line of the editor may carry.
 pub const LINE_CLASSES: &[&str] = &["is-active", "is-source", "is-folded"];
 /// The tags of the editor's lines (one element per Markdown source line).
-pub const LINE_TAGS: &[&str] = &["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li", "pre", "tr"];
+pub const LINE_TAGS: &[&str] = &["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li", "pre", "tr", "div"];
 const INLINE_PARENTS: &[&str] =
     &["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li", "th", "td", "a", "strong", "em", "del", "mark"];
 const LINE: &[&str] = LINE_CLASSES;
@@ -42,6 +42,7 @@ const P: &[&str] = &["footnote-def", "is-active", "is-source", "is-folded"];
 const LI: &[&str] = &["ul", "ol", "task", "done", "is-active", "is-source", "is-folded"];
 const PRE: &[&str] = &["fence", "is-active", "is-source", "is-folded"];
 const TR: &[&str] = &["head", "delimiter", "is-active", "is-source", "is-folded"];
+const DIV: &[&str] = &["math-block", "is-active", "is-source", "is-folded"];
 const QUOTE: &[&str] = &[
     "is-active",
     "is-source",
@@ -170,6 +171,13 @@ pub const NODES: &[NodeDef] = &[
     ),
     node("pre", PRE, &[], &["editor"], "a line of a code block (`.fence`: its fences)"),
     node("tr", TR, &[], &["editor"], "a table row (`.head`, `.delimiter`)"),
+    node(
+        "div",
+        DIV,
+        &[],
+        &["editor"],
+        "a line of a `$$` display-math block (`.math-block`): rendered, the block's formula, centred, in its colour and size (the first line; the others are hidden); while edited, its TeX",
+    ),
     node("th", &[], &[], &["tr"], "a header cell"),
     node("td", &[], &[], &["tr"], "a cell"),
     node(
@@ -228,6 +236,8 @@ pub const NODES: &[NodeDef] = &[
             "marker",
             "tag",
             "math",
+            "math-inline",
+            "math-error",
             "comment",
             "footnote",
             "url",
@@ -261,20 +271,22 @@ pub const NODES: &[NodeDef] = &[
             "blockquote",
             "li",
             "pre",
+            "div",
             "th",
             "td",
             "a",
+            "span",
             "item",
             "sidebar",
             "editor",
         ],
-        "Markdown syntax (`.marker`), `#tag`, `$math$`, `%%comment%%`, `[^1]` (its label, raised), a bare URL, `\\*`, a list bullet or task box; a callout title's icon (`.callout-icon`) and fold chevron (`.callout-fold`), drawn in its colour; a gathered footnote's way back (`.footnote-backref`); in a code block's line a token (`.code-keyword`, `.code-string`…, coloured by `--code-*`); in panels and an empty tab a faint hint",
+        "Markdown syntax (`.marker`), `#tag`, `$math$` (`.math`: its TeX as typed; `.math-inline`: rendered; `.math-error`: a command Pyrite can't lay out, in a rendered formula), `%%comment%%`, `[^1]` (its label, raised), a bare URL, `\\*`, a list bullet or task box; a callout title's icon (`.callout-icon`) and fold chevron (`.callout-fold`), drawn in its colour; a gathered footnote's way back (`.footnote-backref`); in a code block's line a token (`.code-keyword`, `.code-string`…, coloured by `--code-*`); in panels and an empty tab a faint hint",
     ),
     node(
         "::selection",
         &[],
         &[],
-        &["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li", "pre", "tr"],
+        &["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li", "pre", "tr", "div"],
         "selected text, under its line (`h1::selection`, or `::selection` for all)",
     ),
 ];
@@ -316,6 +328,7 @@ pub const VARIABLES: &[VarDef] = &[
     var("--selection", "selected text (from the accent)"),
     var("--active", "the current row in a panel or the palette (from the accent)"),
     var("--highlight", "`==highlight==`"),
+    var("--math-color", "rendered math (`$…$`, `$$…$$`)"),
     var("--font-interface", "the font of panels and bars (a setting)"),
     var("--font-text", "the font of notes (a setting)"),
     var("--font-monospace", "the font of code (a setting)"),

@@ -2489,6 +2489,7 @@ dependencies = [
  "proptest",
  "pyrite-model",
  "serde",
+ "ttf-parser",
 ]
 
 [[package]]

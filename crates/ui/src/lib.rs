@@ -2399,6 +2399,33 @@ mod tests {
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
     }
 
+    /// Math (#18): inline math and a `$$` block are painted as formulas (the block's other
+    /// lines hidden) until the caret enters them; the theme knows every node.
+    #[test]
+    fn math_is_painted_until_edited() {
+        let (dir, mut s) = vault("math");
+        std::fs::write(dir.join("M.md"), "intro\nArea $\\pi r^2$ and $\\foo$.\n$$\n\\frac{a}{b}\n$$\nend").unwrap();
+        s.run("vault.refresh", &json!({})).unwrap();
+        s.run("file.open", &json!({"path": "M.md"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let placed = |h: &Harness<'static, App>| -> Vec<(usize, usize)> {
+            h.state().editor.lines.iter().map(|l| (l.block, l.formulas())).collect()
+        };
+        let lines = placed(&h);
+        assert!(lines.contains(&(1, 2)), "{lines:?}");
+        assert!(lines.contains(&(2, 1)), "{lines:?}");
+        assert!(!lines.iter().any(|(b, _)| *b == 3 || *b == 4), "the block's other lines: {lines:?}");
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        // The caret in the block shows its source.
+        h.state_mut().run("select.set", json!({"anchor": {"block": 3, "off": 0}, "focus": {"block": 3, "off": 0}}));
+        h.run();
+        let lines = placed(&h);
+        assert!(lines.contains(&(2, 0)) && lines.contains(&(3, 0)) && lines.contains(&(4, 0)), "{lines:?}");
+        assert!(lines.contains(&(1, 2)), "{lines:?}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     /// Callouts (#18): the title line shows its title in the type's colour, the body its
     /// text; a folded callout shows only its title until the caret enters it; the theme knows
     /// every node.

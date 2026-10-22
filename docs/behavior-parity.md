@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callout folding, footnotes in Reading view, PDF colours, Mermaid diagrams) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callout folding, footnotes in Reading view, PDF colours, Mermaid diagrams, math) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -89,11 +89,20 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
   (layered layout for flowcharts) and coloured by the theme: the same graph may be placed
   differently than Mermaid.js places it, `classDef`/`style`/`click` are ignored, and the
   diagram types beyond flowchart, sequence and pie are not drawn yet.
+- **Math is laid out by Pyrite, not MathJax.** `$…$` and `$$…$$` (one line, or a block of
+  lines up to the line ending with `$$`) render a TeX subset — Greek, symbols, scripts,
+  `\frac`, `\sqrt`, big operators with limits, `\left…\right`, font commands, accents,
+  `matrix`/`pmatrix`/`bmatrix`/`cases`/`aligned`… — in STIX Two Math with simplified TeX
+  metrics, so spacing differs slightly from Obsidian's MathJax. A command outside the subset
+  shows as its source in the error colour (MathJax shows it in red too). Live Preview shows a
+  block's source while the selection touches it (Obsidian also previews the formula under
+  the source); a `$$` inside a quote or a list item stays text (#18).
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Math: a known difference |
 | 2026-10-22 | minor | Mermaid diagrams (flowchart, sequence, pie) in Live Preview, Reading and PDF |
 | 2026-10-22 | minor | The PDF prints code, callouts and footnotes in colour |
 | 2026-10-22 | minor | Callouts fold on a click (view only); Reading view numbers and gathers footnotes |

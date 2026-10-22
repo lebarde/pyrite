@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callout icons, gathered footnotes, Mermaid diagrams) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callout icons, gathered footnotes, Mermaid diagrams, math) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -35,10 +35,11 @@ app (:root, .theme-light | .theme-dark)
   editor > item (.action :hover), span.hint                       an empty tab: what to do
   editor
     p (.footnote-def), h1…h6, blockquote (.callout .callout-title .callout-<type>), li (.ul .ol .task .done), pre (.fence),
-    tr (.head .delimiter) > th | td                                 one per line
+    tr (.head .delimiter) > th | td, div (.math-block)              one per line
       strong, em, del, mark, code, a (.wikilink .external .embed)
-      span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox
+      span (.marker .tag .math .math-inline .comment .footnote .url .escape .bullet .checkbox
             .callout-icon .callout-fold .footnote-backref)
+      span.math-error                                             in rendered math: what Pyrite can't lay out
       span (.code-keyword .code-string .code-comment .code-number .code-literal
             .code-type .code-function .code-variable .code-property)  a token in a code block
       ::selection
@@ -60,6 +61,12 @@ app (:root, .theme-light | .theme-dark)
   JavaScript/TypeScript, Go, Swift, Python, Ruby, Lua, shells, PowerShell, JSON, YAML, TOML,
   CSS, SQL, HTML/XML) is cut into tokens, each a `span.code-*` coloured by `--code-*`; other
   languages stay plain.
+- Math: `$…$` is `span.math` (its TeX, as typed) where its syntax shows, and `span.math-inline`
+  where it is rendered; a `$$` block's lines are `div.math-block` (rendered: the formula,
+  centred on its first line, the others hidden; `.is-source` while edited). Rendered math takes
+  its colour (`--math-color`) and size from those nodes (`font-size: 1.1em` / `1.15em` in the
+  built-in theme); its glyphs are always STIX Two Math, bundled. A command Pyrite can't lay out
+  shows as its source in `span.math-error` (`--text-error`).
 - A footnote reference `[^1]` shows its label in a raised `span.footnote`
   (`vertical-align: super`); a definition line `[^1]: …` is a `p.footnote-def`. Reading view
   shows numbers in the order of first reference and gathers the definitions at the end,
@@ -108,7 +115,7 @@ then per element. `appearance.vocabulary {"part": "variables"}` lists them.
 | Tier | Variables |
 |---|---|
 | Palette | `--accent`, `--background`, `--background-secondary`, `--text`, `--text-muted`, `--text-faint`, `--text-on-accent`, `--text-error` (Delete in a menu) |
-| Derived (from the palette, with `color-mix()`) | `--background-hover`, `--background-code`, `--border`, `--selection`, `--active`, `--highlight`, `--link` |
+| Derived (from the palette, with `color-mix()`) | `--background-hover`, `--background-code`, `--border`, `--selection`, `--active`, `--highlight`, `--link`, `--math-color` |
 | Type and metrics | `--font-interface`, `--font-text`, `--font-monospace`, `--font-size`, `--font-size-interface`, `--line-height`, `--line-width`, `--radius`, `--caret-width`, `--focus-dim` (opacity of the other paragraphs in Focus Mode) |
 | Headings | `--h1-size` … `--h6-size`, `--heading-weight`, `--heading-color` |
 
@@ -262,6 +269,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Math: `span.math-inline`, `span.math-error`, `div.math-block`, `--math-color` |
 | 2026-10-22 | minor | Mermaid diagrams: `div.mermaid`, `shape`, `edge`, `--mermaid-*` variables |
 | 2026-10-22 | minor | Callout icons and chevrons (`span.callout-icon`, `.callout-fold`), gathered footnotes (`hr.footnotes`, `span.footnote-backref`) |
 | 2026-10-22 | minor | Code tokens (`span.code-*`, `--code-*`), footnotes (`p.footnote-def`), `vertical-align` |

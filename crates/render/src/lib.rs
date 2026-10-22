@@ -21,6 +21,7 @@ pub mod callout;
 pub mod code;
 pub mod footnote;
 pub mod inline;
+pub mod math;
 pub mod mermaid;
 pub mod table;
 
@@ -64,6 +65,9 @@ pub enum Display {
     Hidden,
     /// Shown as this text instead (a bullet for `- `, a box for `[ ]`).
     Replace(&'static str),
+    /// TeX shown as math: the painter lays it out with [`math::layout`] (in display style
+    /// when written `$$…$$`, see [`math::display_inline`]); as text it reads [`math::linear`].
+    Math,
 }
 
 /// A piece of the line with one style.
@@ -86,6 +90,10 @@ pub struct RenderLine {
     pub runs: Vec<Run>,
     #[serde(skip)]
     pub links: Vec<LinkSpan>,
+    /// The first line of a rendered `$$` block: the block's TeX, shown as display math in
+    /// place of the block's lines (which are all hidden).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub math: Option<String>,
 }
 
 impl RenderLine {
@@ -97,12 +105,18 @@ impl RenderLine {
         for r in &self.runs {
             let piece = match r.display {
                 Display::Hidden => continue,
-                Display::Text => source.get(r.range.clone()).unwrap_or(""),
-                Display::Replace(s) => s,
+                Display::Text => source.get(r.range.clone()).unwrap_or("").to_string(),
+                Display::Replace(s) => s.to_string(),
+                Display::Math => math::linear(source.get(r.range.clone()).unwrap_or("")),
             };
             let start = text.len();
-            text.push_str(piece);
+            text.push_str(&piece);
             map.push((start..text.len(), r.range.clone()));
+        }
+        if let Some(tex) = &self.math {
+            let start = text.len();
+            text.push_str(&math::linear(tex));
+            map.push((start..text.len(), 0..source.len()));
         }
         (text, map)
     }
@@ -126,6 +140,10 @@ const FOOTNOTE_DEF: Elem = Elem::new("p", &["footnote-def"]);
 const FOOTNOTE: Elem = Elem::new("span", &["footnote"]);
 const PRE: Elem = Elem::new("pre", &[]);
 const FENCE: Elem = Elem::new("pre", &["fence"]);
+const MATH_BLOCK: Elem = Elem::new("div", &["math-block"]);
+const MATH: Elem = Elem::new("span", &["math"]);
+/// Rendered inline math (its TeX, laid out).
+pub const MATH_INLINE: Elem = Elem::new("span", &["math-inline"]);
 
 const MARKER: Elem = Elem::new("span", &["marker"]);
 const BULLET: Elem = Elem::new("span", &["bullet"]);
@@ -178,7 +196,7 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
     if block.kind == BlockKind::CodeBlock {
         let elem = if line::fence_open(text).is_some() { FENCE } else { PRE };
         push(0..text.len(), Vec::new(), Display::Text);
-        return RenderLine { elem, runs, links: Vec::new() };
+        return RenderLine { elem, runs, links: Vec::new(), math: None };
     }
 
     let info = line::classify(text);
@@ -230,7 +248,7 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
 
     let parsed = inline::parse(text, prefix..text.len());
     inline_runs(text, prefix..text.len(), &parsed.marks, mode, hide, &mut push);
-    RenderLine { elem, runs, links: parsed.links }
+    RenderLine { elem, runs, links: parsed.links, math: None }
 }
 
 /// A footnote's definition, `[^label]: `: the label's range and where the text starts.
@@ -277,7 +295,23 @@ pub fn render_code_line(block: &Block, code: code::CodeLine) -> RenderLine {
     if at < text.len() {
         runs.push(Run { range: at..text.len(), nodes: Vec::new(), display: Display::Text, cell: None });
     }
-    RenderLine { elem: PRE, runs, links: Vec::new() }
+    RenderLine { elem: PRE, runs, links: Vec::new(), math: None }
+}
+
+/// A line of a `$$` block (see [`math::blocks`]), a `div.math-block`. Rendered (Reading
+/// view, Live Preview with the selection outside the block), every line is hidden and the
+/// first carries the block's TeX in [`RenderLine::math`]; otherwise the source shows as
+/// `span.math`.
+pub fn render_math_line(block: &Block, first: bool, tex: &str, mode: Mode, active: bool) -> RenderLine {
+    let text = block.text.as_str();
+    let hide = mode == Mode::Reading || (mode == Mode::LivePreview && !active);
+    let mut runs = Vec::new();
+    if !text.is_empty() {
+        let display = if hide { Display::Hidden } else { Display::Text };
+        runs.push(Run { range: 0..text.len(), nodes: vec![MATH], display, cell: None });
+    }
+    let math = (hide && first).then(|| tex.to_string());
+    RenderLine { elem: MATH_BLOCK, runs, links: Vec::new(), math }
 }
 
 /// Each callout class: its title line's element and its body lines'.
@@ -397,13 +431,13 @@ pub fn render_callout_line(
         push(h.name.clone(), Vec::new(), name);
         push(h.name.end..text.len(), vec![MARKER], Display::Hidden);
         runs.extend(chevron);
-        return RenderLine { elem, runs, links: Vec::new() };
+        return RenderLine { elem, runs, links: Vec::new(), math: None };
     }
     push(h.marker.start..h.title.start, vec![MARKER], syntax);
     let parsed = inline::parse(text, h.title.clone());
     inline_runs(text, h.title.clone(), &parsed.marks, mode, hide, &mut push);
     runs.extend(chevron);
-    RenderLine { elem, runs, links: parsed.links }
+    RenderLine { elem, runs, links: parsed.links, math: None }
 }
 
 /// A row of a GFM table (see [`table::tables`]): the pipes and the spaces around cells are
@@ -424,7 +458,7 @@ pub fn render_table_row(block: &Block, role: table::Role, mode: Mode, active: bo
         if !text.is_empty() {
             runs.push(Run { range: 0..text.len(), nodes: vec![MARKER], display: syntax, cell: None });
         }
-        return RenderLine { elem, runs, links: Vec::new() };
+        return RenderLine { elem, runs, links: Vec::new(), math: None };
     }
     let cell_elem = if role == table::Role::Header { Elem::new("th", &[]) } else { Elem::new("td", &[]) };
     let mut links = Vec::new();
@@ -458,7 +492,7 @@ pub fn render_table_row(block: &Block, role: table::Role, mode: Mode, active: bo
     if at < text.len() {
         runs.push(Run { range: at..text.len(), nodes: vec![MARKER], display: syntax, cell: None });
     }
-    RenderLine { elem, runs, links }
+    RenderLine { elem, runs, links, math: None }
 }
 
 /// Split `text[from..]` at every mark boundary; each piece gets the nodes of the marks that
@@ -491,8 +525,10 @@ fn inline_runs(
         let in_comment = covering.contains(&Kind::Comment) || is_comment_marker(marks, a, b);
         let display =
             if (marker && hide) || (in_comment && mode == Mode::Reading) { Display::Hidden } else { Display::Text };
-        let nodes = covering.into_iter().map(elem_of).collect();
-        push(a..b, nodes, display);
+        let math = hide && display == Display::Text && covering.contains(&Kind::Math);
+        let nodes =
+            covering.into_iter().map(|k| if math && k == Kind::Math { MATH_INLINE } else { elem_of(k) }).collect();
+        push(a..b, nodes, if math { Display::Math } else { display });
     }
 }
 
@@ -584,6 +620,33 @@ let x
         assert_eq!(classes, vec![Some("code-keyword"), None, Some("code-number"), None, Some("code-comment")]);
         assert_eq!(r.shown(&doc.block(1).unwrap().text).0, "let x = 1; // one");
         assert_eq!(lines[4], None);
+    }
+
+    /// Math (#18): rendered inline math is one `span.math-inline` run shown as math (its text
+    /// is the linear form); the caret's line shows the TeX; a `$$` block hides its lines and
+    /// carries its TeX on the first.
+    #[test]
+    fn math_renders_unless_edited() {
+        let t = r"Area $\pi r^2$ here";
+        let r = line(t, Mode::LivePreview, false);
+        let run = r.runs.iter().find(|run| run.display == Display::Math).unwrap();
+        assert_eq!(run.nodes, vec![MATH_INLINE]);
+        assert_eq!(&t[run.range.clone()], r"\pi r^2");
+        assert_eq!(r.shown(t).0, "Area πr² here");
+        assert_eq!(shown(t, Mode::LivePreview, true), t);
+        assert!(line(t, Mode::Source, false).runs.iter().all(|run| run.display != Display::Math));
+
+        let doc = Document::from_text("$$\n\\frac{a}{b}\n$$").unwrap();
+        let blocks = math::blocks(&doc);
+        let mb = blocks.first().unwrap();
+        let first = render_math_line(doc.block(0).unwrap(), true, &mb.tex, Mode::Reading, false);
+        assert_eq!(first.elem, MATH_BLOCK);
+        assert_eq!(first.math.as_deref(), Some("\\frac{a}{b}"));
+        assert_eq!(first.shown("$$").0, "a/b");
+        let body = render_math_line(doc.block(1).unwrap(), false, &mb.tex, Mode::Reading, false);
+        assert_eq!((body.shown(&doc.block(1).unwrap().text).0.as_str(), body.math.is_none()), ("", true));
+        let editing = render_math_line(doc.block(1).unwrap(), false, &mb.tex, Mode::LivePreview, true);
+        assert_eq!(editing.shown(&doc.block(1).unwrap().text).0, "\\frac{a}{b}");
     }
 
     #[test]

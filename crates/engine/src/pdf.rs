@@ -5,7 +5,9 @@
 //! italic, code, strikethrough, highlights, links, lists, tasks, quotes, code blocks
 //! (highlighted, in the theme's `--code-*` colours), callouts (their colour's bar, tint and
 //! title), footnotes (numbered by first reference, gathered at the end), rules, and Mermaid
-//! diagrams (vector paths, in the theme's `div.mermaid` colours, light scheme).
+//! diagrams (vector paths, in the theme's `div.mermaid` colours, light scheme), and math
+//! (`$…$` and `$$` blocks, drawn from the same layout as on screen,
+//! `pyrite_render::math::layout`, in STIX Two Math, embedded as OpenType/CFF).
 //! Pictures are named, not drawn (yet).
 #![deny(
     clippy::unwrap_used,
@@ -21,6 +23,7 @@ use std::collections::BTreeMap;
 use std::fmt::Write as _;
 
 use pyrite_model::{Block, BlockKind, Document, line};
+use pyrite_render::math::{self, MathLayout};
 use pyrite_render::{Display, Mode, code, footnote, render_code_line, render_line};
 use ttf_parser::{Face, GlyphId};
 
@@ -137,6 +140,10 @@ const LINK: Rgb = (0.18, 0.44, 0.37);
 const CODE_BG: Rgb = (0.94, 0.94, 0.92);
 const MARK_BG: Rgb = (1.0, 0.90, 0.55);
 const RULE: Rgb = (0.80, 0.80, 0.78);
+const ERROR: Rgb = (0.70, 0.22, 0.18);
+/// Math is set a little larger than the text around it (as on screen).
+const MATH_INLINE: f32 = 1.1;
+const MATH_DISPLAY: f32 = 1.15;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 enum FontKey {
@@ -146,6 +153,7 @@ enum FontKey {
     SansBoldItalic,
     Mono,
     MonoBold,
+    Math,
 }
 
 impl FontKey {
@@ -167,6 +175,7 @@ impl FontKey {
             FontKey::SansBoldItalic => SANS_BOLD_ITALIC,
             FontKey::Mono => MONO,
             FontKey::MonoBold => MONO_BOLD,
+            FontKey::Math => math::FONT,
         }
     }
     fn base_name(self) -> &'static str {
@@ -177,6 +186,7 @@ impl FontKey {
             FontKey::SansBoldItalic => "LiberationSans-BoldItalic",
             FontKey::Mono => "LiberationMono",
             FontKey::MonoBold => "LiberationMono-Bold",
+            FontKey::Math => "STIXTwoMath-Regular",
         }
     }
     fn resource(self) -> usize {
@@ -245,6 +255,8 @@ struct Span {
     mark: bool,
     /// Raised and smaller (a footnote's number).
     rise: bool,
+    /// Inline math: drawn from its layout (the span's text is its linear form).
+    math: Option<std::sync::Arc<MathLayout>>,
 }
 
 /// How a block is laid out.
@@ -264,6 +276,8 @@ struct Para {
     rule: bool,
     /// A Mermaid diagram instead of text.
     figure: Option<pyrite_render::mermaid::Geometry>,
+    /// A `$$` block's formula instead of text, centred.
+    math: Option<MathLayout>,
 }
 
 /// Characters a font may lack, as text it has.
@@ -299,6 +313,7 @@ fn para_of(block: &Block, base: f32, role: Role, notes: &footnote::Footnotes, pa
         background: None,
         rule: false,
         figure: None,
+        math: None,
     };
     if block.kind == BlockKind::Normal && matches!(trimmed, "---" | "***" | "___") {
         p.rule = true;
@@ -372,6 +387,20 @@ fn para_of(block: &Block, base: f32, role: Role, notes: &footnote::Footnotes, pa
             Display::Replace(s) => {
                 s.chars().map(|c| stand_in(c).map_or_else(|| c.to_string(), str::to_string)).collect()
             }
+            Display::Math => {
+                let tex = text.get(r.range.clone()).unwrap_or("");
+                let layout = math::layout(tex, math::display_inline(text, &r.range));
+                p.spans.push(Span {
+                    text: math::linear(tex),
+                    font: FontKey::Math,
+                    color: color_line,
+                    strike: false,
+                    mark: false,
+                    rise: false,
+                    math: Some(std::sync::Arc::new(layout)),
+                });
+                continue;
+            }
         };
         if piece.is_empty() {
             continue;
@@ -403,7 +432,15 @@ fn para_of(block: &Block, base: f32, role: Role, notes: &footnote::Footnotes, pa
         }
         // Liberation Mono has no italic: a code comment stays upright there.
         let italic = italic && !mono;
-        p.spans.push(Span { text: piece, font: FontKey::of(bold, italic, mono), color, strike, mark, rise });
+        p.spans.push(Span {
+            text: piece,
+            font: FontKey::of(bold, italic, mono),
+            color,
+            strike,
+            mark,
+            rise,
+            math: None,
+        });
     }
     if p.spans.iter().all(|s| s.text.trim().is_empty()) && p.background.is_none() {
         // An empty line: a little space.
@@ -430,6 +467,17 @@ fn break_lines(fonts: &mut Fonts, p: &Para, width: f32) -> Vec<PlacedLine> {
     let mut x = 0.0f32;
     for span in &p.spans {
         let size = span_size(p, span);
+        if let Some(m) = &span.math {
+            // A formula is one word.
+            let w = m.width * size * MATH_INLINE;
+            if x + w > width && x > 0.0 {
+                lines.push(PlacedLine { pieces: std::mem::take(&mut cur) });
+                x = 0.0;
+            }
+            cur.push((x, span.clone(), w));
+            x += w;
+            continue;
+        }
         // Words with the spaces that follow them.
         let mut word = String::new();
         let mut words: Vec<String> = Vec::new();
@@ -609,6 +657,48 @@ fn draw_figure(
     }
 }
 
+/// Draw a formula whose baseline starts at `(x, baseline)` (PDF coordinates, y up), its em
+/// `size` points.
+fn draw_math(page: &mut String, fonts: &mut Fonts, m: &MathLayout, x: f32, baseline: f32, size: f32, color: Rgb) {
+    let px = |v: f32| x + v * size;
+    let py = |v: f32| baseline - v * size;
+    for item in &m.items {
+        match item {
+            math::Item::Glyph { x: gx, y: gy, size: gs, text, error } => {
+                let hex = fonts.encode(FontKey::Math, text);
+                let c = if *error { ERROR } else { color };
+                let _ = writeln!(
+                    page,
+                    "BT /F{} {:.2} Tf {} 0 Ts {:.2} {:.2} Td <{hex}> Tj ET",
+                    FontKey::Math.resource(),
+                    gs * size,
+                    color_op(c, false),
+                    px(*gx),
+                    py(*gy)
+                );
+            }
+            math::Item::Rule { x: rx, y: ry, w, h } => {
+                let _ = writeln!(
+                    page,
+                    "{} {:.2} {:.2} {:.2} {:.2} re f",
+                    color_op(color, false),
+                    px(*rx),
+                    py(ry + h),
+                    w * size,
+                    (h * size).max(0.3)
+                );
+            }
+            math::Item::Path { points, width } => {
+                let mut ops = format!("{} {:.2} w 1 J 1 j", color_op(color, true), (width * size).max(0.3));
+                for (k, (a, b)) in points.iter().enumerate() {
+                    let _ = write!(ops, " {:.2} {:.2} {}", px(*a), py(*b), if k == 0 { "m" } else { "l" });
+                }
+                let _ = writeln!(page, "{ops} S");
+            }
+        }
+    }
+}
+
 /// The note as a PDF file, and its number of pages.
 pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdError> {
     let (pw, ph) = opts.page;
@@ -633,6 +723,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                     strike: false,
                     mark: false,
                     rise: false,
+                    math: None,
                 }],
                 size: base * 2.2,
                 indent: 0.0,
@@ -642,6 +733,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                 background: None,
                 rule: false,
                 figure: None,
+                math: None,
             });
         }
     }
@@ -659,7 +751,35 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
     let pal = &opts.palette;
     let role = |i: usize| role_of.get(i).copied().unwrap_or(Role::Line);
     let figures = figures(doc, base);
+    // `$$` blocks: the first line is the formula, the others are part of it.
+    let mut math_of: Vec<Option<Option<String>>> = vec![None; doc.blocks.len()];
+    for mb in math::blocks(doc) {
+        for b in mb.blocks.clone() {
+            if let Some(slot) = math_of.get_mut(b) {
+                *slot = Some((b == mb.blocks.start).then(|| mb.tex.clone()));
+            }
+        }
+    }
     for (i, b) in doc.blocks.iter().enumerate().filter(|(i, _)| !notes.is_def(*i)) {
+        match math_of.get(i).cloned().flatten() {
+            Some(Some(tex)) => {
+                paras.push(Para {
+                    spans: Vec::new(),
+                    size: base,
+                    indent: 0.0,
+                    space_before: base * 0.4,
+                    space_after: base * 0.8,
+                    bar: None,
+                    background: None,
+                    rule: false,
+                    figure: None,
+                    math: Some(math::layout(&tex, true)),
+                });
+                continue;
+            }
+            Some(None) => continue,
+            None => {}
+        }
         match figures.iter().find(|(blocks, _)| blocks.contains(&i)) {
             Some((blocks, g)) if blocks.start == i => paras.push(Para {
                 spans: Vec::new(),
@@ -671,6 +791,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                 background: None,
                 rule: false,
                 figure: Some(g.clone()),
+                math: None,
             }),
             Some(_) => {}
             None => paras.extend(para_of(b, base, role(i), &notes, pal)),
@@ -687,6 +808,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
             background: None,
             rule: true,
             figure: None,
+            math: None,
         });
         let gathered = notes.notes.iter().filter_map(|n| doc.block(n.def));
         paras.extend(gathered.filter_map(|b| para_of(b, base * 0.9, Role::Footnote, &notes, pal)));
@@ -713,6 +835,22 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
             y -= p.space_before;
             let _ = writeln!(page, "{} 0.8 w {margin:.2} {y:.2} m {:.2} {y:.2} l S", color_op(RULE, true), pw - margin);
             y -= p.space_after;
+            continue;
+        }
+        if let Some(m) = &p.math {
+            let size = p.size * MATH_DISPLAY;
+            let h = (m.ascent + m.descent) * size;
+            if y - p.space_before - h < margin {
+                pages.push(std::mem::take(&mut page));
+                if pages.len() >= MAX_PAGES {
+                    return Err(CmdError::Failed(format!("the note makes more than {MAX_PAGES} pages")));
+                }
+                y = top;
+            }
+            y -= p.space_before;
+            let x = margin + ((width - m.width * size) / 2.0).max(0.0);
+            draw_math(&mut page, &mut fonts, m, x, y - m.ascent * size, size, TEXT);
+            y -= h + p.space_after;
             continue;
         }
         if let Some(g) = &p.figure {
@@ -774,6 +912,10 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                     continue;
                 }
                 let x = x0 + x;
+                if let Some(m) = &span.math {
+                    draw_math(&mut page, &mut fonts, m, x, baseline, p.size * MATH_INLINE, span.color);
+                    continue;
+                }
                 if span.mark {
                     let _ = writeln!(
                         page,
@@ -823,17 +965,27 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
         let data = key.data();
         let packed = deflate(data);
         let file_id = objects.len() + 1;
-        let mut file = format!("<< /Length {} /Length1 {} /Filter /FlateDecode >>\nstream\n", packed.len(), data.len())
-            .into_bytes();
+        let cff = *key == FontKey::Math;
+        let mut file = if cff {
+            format!("<< /Length {} /Subtype /OpenType /Filter /FlateDecode >>\nstream\n", packed.len())
+        } else {
+            format!("<< /Length {} /Length1 {} /Filter /FlateDecode >>\nstream\n", packed.len(), data.len())
+        }
+        .into_bytes();
         file.extend_from_slice(&packed);
         file.extend_from_slice(b"\nendstream");
         objects.push(file);
-        let flags = if matches!(key, FontKey::Mono | FontKey::MonoBold) { 1 + 32 } else { 32 };
+        let flags = match key {
+            FontKey::Mono | FontKey::MonoBold => 1 + 32,
+            FontKey::Math => 4,
+            _ => 32,
+        };
+        let file_key = if cff { "FontFile3" } else { "FontFile2" };
         let italic = if matches!(key, FontKey::SansItalic | FontKey::SansBoldItalic) { -12 } else { 0 };
         let desc_id = objects.len() + 1;
         objects.push(
             format!(
-                "<< /Type /FontDescriptor /FontName /{} /Flags {flags} /FontBBox [{} {} {} {}] /ItalicAngle {italic} /Ascent {} /Descent {} /CapHeight {} /StemV 80 /FontFile2 {file_id} 0 R >>",
+                "<< /Type /FontDescriptor /FontName /{} /Flags {flags} /FontBBox [{} {} {} {}] /ItalicAngle {italic} /Ascent {} /Descent {} /CapHeight {} /StemV 80 /{file_key} {file_id} 0 R >>",
                 key.base_name(),
                 scale(f32::from(bbox.x_min)),
                 scale(f32::from(bbox.y_min)),
@@ -853,8 +1005,11 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
         let cid_id = objects.len() + 1;
         objects.push(
             format!(
-                "<< /Type /Font /Subtype /CIDFontType2 /BaseFont /{} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor {desc_id} 0 R /DW 0 /W [{widths}] /CIDToGIDMap /Identity >>",
-                key.base_name()
+                "<< /Type /Font /Subtype /{} /BaseFont /{} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor {desc_id} 0 R /DW 0 /W [{widths}]{} >>",
+                // A CFF font's glyphs are its CIDs; a TrueType one maps them.
+                if cff { "CIDFontType0" } else { "CIDFontType2" },
+                key.base_name(),
+                if cff { "" } else { " /CIDToGIDMap /Identity" }
             )
             .into_bytes(),
         );
@@ -1038,6 +1193,20 @@ mod tests {
         let (pdf, pages) = export(&doc, &Options::default()).unwrap();
         assert_eq!(pages, 1);
         assert!(pdf.starts_with(b"%PDF"));
+    }
+
+    /// Math (#18) is drawn from its layout in the embedded math font.
+    #[test]
+    fn math_is_drawn() {
+        let doc = Document::from_text("Euler: $e^{i\\pi} + 1 = 0$\n$$\n\\sum_{k=1}^n k = \\frac{n(n+1)}{2}\n$$\nafter")
+            .unwrap();
+        let (pdf, pages) = export(&doc, &Options::default()).unwrap();
+        assert_eq!(pages, 1);
+        let text = String::from_utf8_lossy(&pdf);
+        for needle in ["/STIXTwoMath-Regular", "/CIDFontType0", "/FontFile3", "/Subtype /OpenType"] {
+            assert!(text.contains(needle), "{needle}");
+        }
+        assert!(text.contains("/F6 "), "the math font is a page resource");
     }
 
     #[test]

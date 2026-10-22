@@ -1,0 +1,450 @@
+//! Links between notes: following them (creating what is missing), suggestions while typing
+//! `[[`, links rewritten on rename and move, mentions, bookmarks, search and the outline.
+
+use super::*;
+
+#[test]
+fn link_refactor_and_split_and_global_search_and_workspace_commands() {
+    let dir = std::env::temp_dir().join(format!("pyrite-refactor-vault-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+
+    let mut s = session("Important insight to extract\nAnother line here");
+    s.access = crate::FileAccess::Unrestricted;
+    s.vault_root = Some(dir.clone());
+    s.tab.path = Some(dir.join("Main.md"));
+
+    // 1. Extract selection to note
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 17}})).unwrap();
+    assert_eq!(s.selected_text(), "Important insight");
+    s.run("link.extractSelection", &json!({"title": "Insight Note"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "[[Insight Note]] to extract\nAnother line here");
+
+    // 2. Open link in split
+    let split_res = s.run("link.openInSplit", &json!({"target": "Insight Note"})).unwrap();
+    assert_eq!(split_res.get("split").and_then(serde_json::Value::as_bool), Some(true));
+    assert_eq!(s.panes().pane_count(), 2);
+    assert!(s.tab.path.as_ref().is_some_and(|p| p.ends_with("Insight Note.md")), "in the new pane");
+    // Open already: it shows where it is, no empty pane is left.
+    s.run("workspace.focusOtherPane", &json!({})).unwrap();
+    s.run("link.openInSplit", &json!({"target": "Insight Note"})).unwrap();
+    assert_eq!(s.panes().pane_count(), 2);
+    s.run("workspace.unsplit", &json!({})).unwrap();
+
+    // 3. Global vault search
+    let global_res = s.run("search.global", &json!({"query": "Insight"})).unwrap();
+    assert!(global_res.get("count").and_then(serde_json::Value::as_u64).unwrap_or(0) >= 1);
+
+    // 4. Reveal in navigation & show in system explorer
+    let rev = s.run("file.revealInNavigation", &json!({})).unwrap();
+    assert!(rev.get("revealed").is_some());
+    let exp = s.run("file.showInSystemExplorer", &json!({})).unwrap();
+    assert!(exp.get("folder").is_some());
+
+    // 5. Command palette programmatic query
+    let pal = s.run("workspace.commandPalette", &json!({"query": "extract"})).unwrap();
+    assert_eq!(pal.get("count").and_then(serde_json::Value::as_u64), Some(1));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-follow-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("deep/er")).unwrap();
+    std::fs::write(dir.join("deep/er/Target.md"), "# Target\n").unwrap();
+    std::fs::write(dir.join("Other.md"), "other\n").unwrap();
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("text.insert", &json!({"text": "[[Other]] and [[Target#Part|t]] and https://x.org"})).unwrap();
+    // An unsaved new note is never dropped by following a link.
+    assert!(s.run("link.followLink", &json!({"at": {"block": 0, "off": 20}})).is_err());
+    s.run("file.save", &json!({"path": "Index.md"})).unwrap();
+    s.run("text.insert", &json!({"text": " edited"})).unwrap();
+    let ext = s.run("link.followLink", &json!({"at": {"block": 0, "off": 45}})).unwrap();
+    assert_eq!(ext["external"], json!("https://x.org"));
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 20}})).unwrap();
+    assert_eq!(r["opened"], json!("deep/er/Target.md"));
+    assert_eq!(r["anchor"], json!("#Part"));
+    assert_eq!(s.tab.doc.plain_text(), "# Target");
+    // The note it left was saved first, and opening is no edit.
+    assert!(std::fs::read_to_string(dir.join("Index.md")).unwrap().ends_with(" edited\n"));
+    assert!(!s.tab.dirty && !s.can_undo());
+    // Its links are indexed: Target has a backlink from Index.
+    let b = s.run("link.showBacklinks", &json!({})).unwrap();
+    assert_eq!(b["backlinks"], json!(["Index.md"]));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Following a link to a note that doesn't exist creates it (empty) and opens it: in the
+/// folder for new notes (the vault root), or at the link's own path when it names folders.
+#[test]
+fn following_an_unresolved_link_creates_the_note() {
+    let (dir, mut s) = temp_vault("unresolved");
+    s.run("text.insert", &json!({"text": "[[Fresh idea]] and [[plans/Q4#Goals]]"})).unwrap();
+    s.run("file.save", &json!({"path": "notes/Index.md"})).unwrap();
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 3}})).unwrap();
+    assert_eq!(r["created"], json!("Fresh idea.md"));
+    assert_eq!(r["opened"], json!("Fresh idea.md"));
+    assert_eq!(std::fs::read_to_string(dir.join("Fresh idea.md")).unwrap(), "");
+    assert!(s.tab.path.as_deref().is_some_and(|p| p.ends_with("Fresh idea.md")) && !s.tab.dirty);
+    // The link that pointed nowhere now resolves: Index is a backlink of the new note.
+    let b = s.run("link.showBacklinks", &json!({})).unwrap();
+    assert_eq!(b["backlinks"], json!(["notes/Index.md"]));
+    // A path link creates its folders; the anchor is kept.
+    s.run("file.open", &json!({"path": "notes/Index.md"})).unwrap();
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 25}})).unwrap();
+    assert_eq!(r["created"], json!("plans/Q4.md"));
+    assert_eq!(r["anchor"], json!("#Goals"));
+    assert!(dir.join("plans/Q4.md").exists());
+    // Following again opens it; nothing new is created.
+    s.run("file.open", &json!({"path": "notes/Index.md"})).unwrap();
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 3}})).unwrap();
+    assert_eq!(r["created"], json!(null));
+    assert_eq!(r["opened"], json!("Fresh idea.md"));
+    // A link outside the vault is refused, nothing is written.
+    assert!(s.run("link.followLink", &json!({"target": "../escape"})).is_err());
+    assert!(!dir.parent().unwrap().join("escape.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Renaming a note rewrites the links to it, byte for byte elsewhere; the notes open in tabs
+/// show the new text; the backlinks follow.
+#[test]
+fn renaming_a_note_updates_the_links_to_it() {
+    let (dir, mut s) = temp_vault("relink");
+    std::fs::write(dir.join("A.md"), "# A\n").unwrap();
+    std::fs::write(dir.join("B.md"), "see [[A]], [[ A#Sec | alias ]] and ![[A]]\r\nnot [[Other]]\r\n").unwrap();
+    std::fs::write(dir.join("notes/C.md"), "---\nup: \"[[A]]\"\n---\n[[A.md]]\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    s.run("file.open", &json!({"path": "notes/C.md", "newTab": true})).unwrap();
+    s.run("file.open", &json!({"path": "A.md", "newTab": true})).unwrap();
+
+    let r = s.run("file.rename", &json!({"to": "Renamed.md"})).unwrap();
+    assert_eq!(r["linksUpdated"]["notes"], json!(2));
+    assert_eq!(r["linksUpdated"]["links"], json!(5));
+    let b = std::fs::read_to_string(dir.join("B.md")).unwrap();
+    assert_eq!(b, "see [[Renamed]], [[ Renamed#Sec | alias ]] and ![[Renamed]]\r\nnot [[Other]]\r\n");
+    let c = std::fs::read_to_string(dir.join("notes/C.md")).unwrap();
+    assert_eq!(c, "---\nup: \"[[Renamed]]\"\n---\n[[Renamed]]\n");
+    // The tab of B shows its new text.
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    assert!(s.tab.doc.plain_text().starts_with("see [[Renamed]]"), "{}", s.tab.doc.plain_text());
+    let back = s.run("link.showBacklinks", &json!({"path": "Renamed.md"})).unwrap();
+    assert_eq!(back["backlinks"].as_array().map(Vec::len), Some(2), "{back}");
+
+    // Off: the links stay.
+    s.run("files.setUpdateLinks", &json!({"value": false})).unwrap();
+    s.run("file.rename", &json!({"from": "Renamed.md", "to": "Again.md"})).unwrap();
+    assert!(std::fs::read_to_string(dir.join("B.md")).unwrap().contains("[[Renamed]]"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Add link with nothing selected writes `[[]]` with the caret inside (the suggestions open
+/// there); Add external link leaves the caret where the address goes.
+#[test]
+fn links_without_a_target_leave_the_caret_where_it_goes() {
+    let mut s = Session::new(Document::new());
+    s.run("text.insert", &json!({"text": "see "})).unwrap();
+    s.run("link.insertWikilink", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "Note"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "see [[Note]]");
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": " and site"})).unwrap();
+    s.run("select.text", &json!({"text": "site"})).unwrap();
+    s.run("link.insertMarkdownLink", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "https://x.org"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "see [[Note]] and [site](https://x.org)");
+}
+
+/// Moving a folder moves its notes: path links follow, name links stay while the name is
+/// unique, and become paths when it no longer is; the index follows the folder.
+#[test]
+fn moving_a_folder_updates_the_links_into_it() {
+    let (dir, mut s) = temp_vault("relink-folder");
+    std::fs::create_dir_all(dir.join("archive")).unwrap();
+    std::fs::write(dir.join("notes/D.md"), "# D\n").unwrap();
+    std::fs::write(dir.join("notes/Plan.md"), "# Plan\n").unwrap();
+    std::fs::write(dir.join("index.md"), "[[notes/D]] [[D]] [[Plan]]\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let r = s.run("vault.moveFile", &json!({"from": "notes", "to": "archive/notes"})).unwrap();
+    assert_eq!(r["linksUpdated"]["links"], json!(1), "{r}");
+    assert_eq!(std::fs::read_to_string(dir.join("index.md")).unwrap(), "[[archive/notes/D]] [[D]] [[Plan]]\n");
+    let back = s.run("link.showBacklinks", &json!({"path": "archive/notes/D.md"})).unwrap();
+    assert_eq!(back["backlinks"].as_array().map(Vec::len), Some(1), "{back}");
+
+    // Another `Plan` nearer the root: the moved one is named by its path.
+    std::fs::write(dir.join("Plan.md"), "# other\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    std::fs::write(dir.join("index.md"), "[[archive/notes/Plan]]\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("vault.moveFile", &json!({"from": "archive/notes/Plan.md", "to": "Kept.md"})).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join("index.md")).unwrap(), "[[Kept]]\n");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Markdown links `[text](path.md)` are links: they count as backlinks and are rewritten on a
+/// rename or a move, keeping their spelling (relative, from the root, a name; `.md` or not;
+/// `%20` or `<…>`). A moved note's relative links still lead where they did.
+#[test]
+fn markdown_links_follow_renames_and_moves() {
+    let (dir, mut s) = temp_vault("relink-md");
+    std::fs::create_dir_all(dir.join("projects/deep")).unwrap();
+    std::fs::write(dir.join("notes/Target note.md"), "# T\n").unwrap();
+    std::fs::write(dir.join("notes/Near.md"), "[t](Target%20note.md) [up](../Home.md)\n").unwrap();
+    std::fs::write(
+        dir.join("Home.md"),
+        "[a](notes/Target%20note.md#Sec) [b](</notes/Target note>) [w](https://x.y/notes/Target%20note.md)\n",
+    )
+    .unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let back = s.run("link.showBacklinks", &json!({"path": "notes/Target note.md"})).unwrap();
+    assert_eq!(back["backlinks"].as_array().map(Vec::len), Some(2), "{back}");
+
+    let r = s.run("file.rename", &json!({"from": "notes/Target note.md", "to": "notes/Goal.md"})).unwrap();
+    assert_eq!(r["linksUpdated"]["links"], json!(3), "{r}");
+    assert_eq!(
+        std::fs::read_to_string(dir.join("Home.md")).unwrap(),
+        "[a](notes/Goal.md#Sec) [b](</notes/Goal>) [w](https://x.y/notes/Target%20note.md)\n"
+    );
+    assert_eq!(std::fs::read_to_string(dir.join("notes/Near.md")).unwrap(), "[t](Goal.md) [up](../Home.md)\n");
+
+    // Moving Near into another folder: its relative links are rewritten from there.
+    s.run("vault.moveFile", &json!({"from": "notes/Near.md", "to": "projects/deep/Near.md"})).unwrap();
+    assert_eq!(
+        std::fs::read_to_string(dir.join("projects/deep/Near.md")).unwrap(),
+        "[t](../../notes/Goal.md) [up](../../Home.md)\n"
+    );
+    let back = s.run("link.showBacklinks", &json!({"path": "Home.md"})).unwrap();
+    assert_eq!(back["backlinks"].as_array().map(Vec::len), Some(1), "{back}");
+    // Following one opens the note it leads to, from the note's folder.
+    s.run("file.open", &json!({"path": "projects/deep/Near.md"})).unwrap();
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 2}})).unwrap();
+    assert_eq!(r["opened"], json!("notes/Goal.md"), "{r}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The backlinks pane's mentions: linked ones with their lines, unlinked ones (the name or an
+/// alias as a word, outside links and code); Link turns one into a link, in a closed note's
+/// file or through the editor for the open note. Outgoing links list resolved and unresolved
+/// targets, and the notes named without a link.
+#[test]
+fn mentions_linked_unlinked_and_outgoing() {
+    let (dir, mut s) = temp_vault("mentions");
+    std::fs::write(dir.join("Rust lang.md"), "---\naliases: [Rust]\n---\n# R\nsee [[Ghost]] and Coffee\n").unwrap();
+    std::fs::write(dir.join("Coffee.md"), "I like rust lang.\nAlso [[Rust lang]] here.\n").unwrap();
+    std::fs::write(dir.join("Other.md"), "Rust, and `Rust lang` in code, and rusty.\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let m = s.run("link.mentions", &json!({"path": "Rust lang.md"})).unwrap();
+    assert_eq!(
+        m["linked"],
+        json!([{"path": "Coffee.md", "lines": [{"block": 1, "text": "Also [[Rust lang]] here."}]}])
+    );
+    assert_eq!(
+        m["unlinked"],
+        json!([{"path": "Other.md", "lines": [{"block": 0, "off": 0, "len": 4, "text": "Rust, and `Rust lang` in code, and rusty."}]}]),
+        "{m}"
+    );
+
+    // Link the mention in a closed note: its file changes, the backlink appears.
+    s.run("link.linkMention", &json!({"path": "Other.md", "block": 0, "off": 0, "len": 4, "target": "Rust lang.md"}))
+        .unwrap();
+    assert_eq!(
+        std::fs::read_to_string(dir.join("Other.md")).unwrap(),
+        "[[Rust lang|Rust]], and `Rust lang` in code, and rusty.\n"
+    );
+    assert_eq!(s.graph.backlinks(&pyrite_model::VaultPath::new("Rust lang.md").unwrap()).len(), 2);
+
+    // In the open note: through the editor, one undo step.
+    s.run("file.open", &json!({"path": "Rust lang.md"})).unwrap();
+    let o = s.run("link.outgoing", &json!({})).unwrap();
+    assert_eq!(o["links"], json!([{"target": "Ghost", "resolved": null}]));
+    let mention = &o["mentions"][0];
+    assert_eq!(mention["path"], json!("Coffee.md"), "{o}");
+    let at = json!({"path": "Rust lang.md", "block": mention["block"], "off": mention["off"], "len": mention["len"], "target": "Coffee.md"});
+    s.run("link.linkMention", &at).unwrap();
+    assert!(s.tab.doc.plain_text().contains("and [[Coffee]]"), "{}", s.tab.doc.plain_text());
+    s.run("edit.undo", &json!({})).unwrap();
+    assert!(s.tab.doc.plain_text().contains("and Coffee"));
+    assert!(s.run("link.linkMention", &json!({"path": "Other.md", "block": 99, "off": 0, "len": 4})).is_err());
+    s.run("workspace.showOutgoing", &json!({})).unwrap();
+    assert_eq!(s.workspace.right_view, crate::RightView::Outgoing);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Bookmarks: a note (toggled), a heading, a folder, a search; listed in order, renamed,
+/// reordered, opened; saved in `.pyrite/bookmarks.json`; a moved note's bookmark follows it.
+/// A vault from Obsidian brings its list (read, never written). Random note: never the open
+/// one, the same seed the same note.
+#[test]
+fn bookmarks_and_random_note() {
+    let (dir, mut s) = temp_vault("bookmarks");
+    std::fs::create_dir_all(dir.join(".obsidian")).unwrap();
+    std::fs::write(
+        dir.join(".obsidian/bookmarks.json"),
+        r#"{"items":[{"type":"group","title":"G","items":[{"type":"file","path":"A.md"}]}]}"#,
+    )
+    .unwrap();
+    std::fs::write(dir.join("A.md"), "# A\n## Part\ntext\n").unwrap();
+    std::fs::write(dir.join("B.md"), "b\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let l = s.run("bookmark.list", &json!({})).unwrap();
+    assert_eq!(l["items"][0]["label"], json!("A"), "the vault's Obsidian list is read");
+
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    assert_eq!(s.run("bookmark.toggleFile", &json!({})).unwrap()["bookmarked"], json!(true));
+    s.run("bookmark.toggleFile", &json!({"path": "A.md", "heading": "Part"})).unwrap();
+    s.run("bookmark.addFolder", &json!({"path": "notes"})).unwrap();
+    s.run("bookmark.addSearch", &json!({"query": "tag:#x", "title": "Tagged"})).unwrap();
+    let l = s.run("bookmark.list", &json!({})).unwrap();
+    let labels: Vec<&str> = l["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap()).collect();
+    assert_eq!(labels, vec!["A", "B", "A#Part", "notes", "Tagged"]);
+    assert!(std::fs::read_to_string(dir.join(".pyrite/bookmarks.json")).unwrap().contains("\"subpath\": \"#Part\""));
+    assert!(!std::fs::read_to_string(dir.join(".obsidian/bookmarks.json")).unwrap().contains("B.md"), "never written");
+
+    s.run("bookmark.move", &json!({"from": 4, "to": 0})).unwrap();
+    s.run("bookmark.rename", &json!({"index": 0, "title": "X"})).unwrap();
+    s.run("bookmark.remove", &json!({"index": 1})).unwrap();
+    assert_eq!(s.run("bookmark.toggleFile", &json!({"path": "B.md"})).unwrap()["bookmarked"], json!(false));
+    let l = s.run("bookmark.list", &json!({})).unwrap();
+    let labels: Vec<&str> = l["items"].as_array().unwrap().iter().map(|i| i["label"].as_str().unwrap()).collect();
+    assert_eq!(labels, vec!["X", "A#Part", "notes"]);
+
+    let r = s.run("bookmark.open", &json!({"index": 1})).unwrap();
+    assert_eq!(r["opened"], json!("A.md"));
+    assert_eq!(s.tab.sel.focus.block, 1, "at the heading");
+    s.run("bookmark.open", &json!({"index": 0})).unwrap();
+    assert_eq!((s.workspace.left_view, s.search_query.as_str()), (crate::LeftView::Search, "tag:#x"));
+    assert!(s.run("bookmark.open", &json!({"index": 9})).is_err());
+
+    s.run("file.rename", &json!({"from": "A.md", "to": "notes/A2.md"})).unwrap();
+    let l = s.run("bookmark.list", &json!({})).unwrap();
+    assert_eq!(l["items"][1]["path"], json!("notes/A2.md"), "{l}");
+    // A new session reads the saved list.
+    let mut again = Session::new(Document::new());
+    again.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(again.run("bookmark.list", &json!({})).unwrap()["items"].as_array().map(Vec::len), Some(3));
+
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    let a = s.run("nav.openRandomNote", &json!({"seed": 7})).unwrap();
+    assert_ne!(a["opened"], json!("B.md"));
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    assert_eq!(s.run("nav.openRandomNote", &json!({"seed": 7})).unwrap()["opened"], a["opened"]);
+    s.run("workspace.showBookmarks", &json!({})).unwrap();
+    assert_eq!(s.workspace.left_view, crate::LeftView::Bookmarks);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Typing `[[`: the notes are suggested for what follows it, best match first; accepting one
+/// writes its shortest link and closes it, reusing a `]]` already there.
+#[test]
+fn typing_a_link_suggests_notes_and_completes_it() {
+    let (dir, mut s) = temp_vault("suggest");
+    std::fs::create_dir_all(dir.join("work")).unwrap();
+    for (f, t) in
+        [("Project plan.md", ""), ("work/Plan.md", ""), ("Old plans.md", ""), ("work/Notes.md", ""), ("Plan.md", "")]
+    {
+        std::fs::write(dir.join(f), t).unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.new", &json!({"name": "Draft"})).unwrap();
+    s.run("text.insert", &json!({"text": "see [[pla"})).unwrap();
+    let r = s.run("link.suggest", &json!({})).unwrap();
+    assert_eq!(r["typing"], json!(true));
+    assert_eq!(r["query"], json!("pla"));
+    let paths: Vec<&str> = r["notes"].as_array().unwrap().iter().map(|n| n["path"].as_str().unwrap()).collect();
+    assert_eq!(paths, ["Plan.md", "work/Plan.md", "Old plans.md", "Project plan.md"]);
+    assert_eq!(r["notes"][1]["link"], json!("work/Plan"), "a name shared by two notes: the path");
+
+    s.run("link.completeWikilink", &json!({"target": "work/Plan"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "see [[work/Plan]]");
+    assert_eq!(s.tab.sel.focus.off, "see [[work/Plan]]".len());
+    assert_eq!(s.run("link.suggest", &json!({})).unwrap()["typing"], json!(false));
+
+    // Inside brackets typed in pairs: the `]]` after the caret is reused.
+    s.run("text.insert", &json!({"text": " [[No]]"})).unwrap();
+    s.run("caret.left", &json!({})).unwrap();
+    s.run("caret.left", &json!({})).unwrap();
+    s.run("link.completeWikilink", &json!({"target": "Notes"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "see [[work/Plan]] [[Notes]]");
+    // After `#`: the note's headings; after `|`: its aliases.
+    std::fs::write(dir.join("Plan.md"), "---\naliases: [The plan, Roadmap]\n---\n# Goals\ntext\n## Next steps ##\n")
+        .unwrap();
+    s.run("text.insert", &json!({"text": " [[Plan#next"})).unwrap();
+    let r = s.run("link.suggest", &json!({})).unwrap();
+    assert_eq!((r["mode"].clone(), r["notes"][0]["link"].clone()), (json!("heading"), json!("Plan#Next steps")));
+    assert_eq!(r["notes"].as_array().unwrap().len(), 1);
+    s.run("link.completeWikilink", &json!({"target": "Plan#Next steps"})).unwrap();
+    assert!(s.tab.doc.plain_text().ends_with("[[Plan#Next steps]]"));
+    s.run("text.insert", &json!({"text": " [[Plan|road"})).unwrap();
+    let r = s.run("link.suggest", &json!({})).unwrap();
+    assert_eq!(r["notes"], json!([{"name": "Roadmap", "folder": "alias", "link": "Plan|Roadmap"}]));
+    // `[[#`: the open note's own headings.
+    s.run("text.insert", &json!({"text": "]] [[#"})).unwrap();
+    assert_eq!(s.run("link.suggest", &json!({})).unwrap()["notes"], json!([]));
+    s.run("text.insert", &json!({"text": "]]"})).unwrap();
+    assert!(matches!(s.run("link.completeWikilink", &json!({"target": "x"})), Err(crate::CmdError::Disabled(_))));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The outline lists the headings; search finds notes by words, phrases, exclusions, path and
+/// tags, with highlighted lines; the switcher ranks fuzzy matches; the tags pane counts nested tags.
+#[test]
+fn outline_search_switcher_and_tags() {
+    let (dir, mut s) = temp_vault("searchpane");
+    std::fs::write(
+        dir.join("notes/Weekly plan.md"),
+        "# Plan\nShip the search pane #work/pyrite\n## Later ##\nfix the draft",
+    )
+    .unwrap();
+    std::fs::write(dir.join("Groceries.md"), "plan: buy bread #home").unwrap();
+    std::fs::write(dir.join("Draft.md"), "a plan with a draft #work").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "notes/Weekly plan.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let o = s.run("document.outline", &json!({})).unwrap();
+    assert_eq!(
+        o["headings"],
+        json!([{"level": 1, "text": "Plan", "block": 0}, {"level": 2, "text": "Later", "block": 2}])
+    );
+    assert_eq!(o["current"], json!(1));
+    let r = s.run("search.global", &json!({"query": "plan -draft"})).unwrap();
+    assert_eq!(r["count"], json!(1));
+    assert_eq!(r["results"][0]["path"], json!("Groceries.md"));
+    assert_eq!(r["results"][0]["matches"][0]["ranges"], json!([[0, 4]]));
+    let r = s.run("search.global", &json!({"query": "tag:work"})).unwrap();
+    assert_eq!(r["count"], json!(2), "nested tags count");
+    let r = s.run("search.global", &json!({"query": "\"search pane\" path:notes"})).unwrap();
+    assert_eq!((r["count"].clone(), r["results"][0]["active"].clone()), (json!(1), json!(true)));
+    // Unsaved text of the open note is searched.
+    s.run("text.insert", &json!({"text": " zebra"})).unwrap();
+    assert_eq!(s.run("search.global", &json!({"query": "zebra"})).unwrap()["count"], json!(1));
+    assert!(s.run("search.global", &json!({"query": "-only"})).is_err());
+    // OR, groups, regular expressions, line scopes, properties.
+    let r = s.run("search.global", &json!({"query": "bread OR zebra"})).unwrap();
+    assert_eq!(r["count"], json!(2));
+    let r = s.run("search.global", &json!({"query": r"/dr\w+t/ -(tag:home)"})).unwrap();
+    assert_eq!(r["count"], json!(2), "Draft.md and the weekly plan");
+    let r = s.run("search.global", &json!({"query": "line:(ship draft)"})).unwrap();
+    assert_eq!(r["count"], json!(0), "never on one line");
+    assert!(s.run("search.global", &json!({"query": "/(/"})).is_err(), "an invalid regex says why");
+    std::fs::write(dir.join("Status.md"), "---\nstatus: done\n---\nbody").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    let r = s.run("search.global", &json!({"query": "[status:done]"})).unwrap();
+    assert_eq!(r["results"][0]["path"], json!("Status.md"));
+    let q = s.run("nav.quickSwitcher", &json!({"query": "wp"})).unwrap();
+    assert_eq!(q["notes"][0], json!("notes/Weekly plan.md"));
+    let t = s.run("search.tags", &json!({})).unwrap();
+    assert!(t["counts"].as_array().unwrap().contains(&json!({"tag": "work", "count": 2, "nested": false})));
+    // Panels: the views and the search query.
+    s.run("select.text", &json!({"text": "zebra"})).unwrap();
+    let r = s.run("workspace.showSearch", &json!({})).unwrap();
+    assert_eq!(r["query"], json!("zebra"));
+    assert_eq!(s.workspace.left_view, crate::LeftView::Search);
+    s.run("workspace.showOutline", &json!({})).unwrap();
+    assert_eq!(s.workspace.right_view, crate::RightView::Outline);
+    let _ = std::fs::remove_dir_all(&dir);
+}

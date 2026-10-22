@@ -115,7 +115,7 @@ path: never commit the owner's work in progress there.
 
 Keyboard, mouse and editing behaviour follow Obsidian 1.8.10's observed behaviour in
 [`docs/behavior-parity.md`](docs/behavior-parity.md), pinned by
-`crates/engine/src/tests_behavior.rs` (keys go through the same commands as the keyboard).
+`crates/engine/src/tests_behavior/` (by theme: editing, links, vault, views, workspace; keys go through the same commands as the keyboard).
 Change behaviour, doc and test together.
 
 Wikilinks `[[target]]`, frontmatter properties, tags, note splitting, and command palette

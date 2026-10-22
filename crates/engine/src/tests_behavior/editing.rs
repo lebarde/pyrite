@@ -1,0 +1,467 @@
+//! Editing a note: typing, Enter and Backspace, the caret and word moves, the selection,
+//! formatting (bold, headings, lists, tasks, code blocks, folds), find and replace, the
+//! clipboard, and lines a note renders (callouts, footnotes).
+
+use super::*;
+
+#[test]
+fn enter_at_the_end_of_a_heading_starts_a_normal_paragraph() {
+    let mut s = session("Title");
+    s.run("format.heading", &json!({"level": 1})).unwrap();
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(kinds(&s), vec![BlockKind::Heading1, BlockKind::Normal]);
+}
+
+#[test]
+fn enter_inside_a_heading_splits_it_into_two_headings() {
+    let mut s = session("Big Title");
+    s.run("format.heading", &json!({"level": 1})).unwrap();
+    s.run("select.text", &json!({"text": " Title"})).unwrap();
+    s.run("caret.left", &json!({})).unwrap();
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(kinds(&s), vec![BlockKind::Heading1, BlockKind::Heading1]);
+}
+
+#[test]
+fn backspace_at_the_start_of_a_paragraph_joins_it_to_the_previous_one() {
+    let mut s = session("one\ntwo");
+    s.run("caret.lineStart", &json!({})).unwrap();
+    s.run("text.backspace", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "onetwo");
+}
+
+#[test]
+fn typing_over_a_selection_replaces_it_and_undo_brings_it_back_selected() {
+    let mut s = session("hello world");
+    s.run("select.text", &json!({"text": "world"})).unwrap();
+    s.run("text.insert", &json!({"text": "there"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "hello there");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "hello world");
+    assert_eq!(s.selected_text(), "world");
+}
+
+#[test]
+fn left_with_a_selection_collapses_to_its_start() {
+    let mut s = session("abc");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("caret.left", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, s.tab.doc.start());
+}
+
+#[test]
+fn bold_wraps_the_selection_with_markdown_markers() {
+    let mut s = session("hello world");
+    s.run("select.text", &json!({"text": "world"})).unwrap();
+    s.run("format.bold", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "hello **world**");
+    // Obsidian keeps the selection on the content, its markers included.
+    assert_eq!(s.selected_text(), "**world**");
+}
+
+#[test]
+fn bold_again_removes_the_markers_and_keeps_the_selection() {
+    let mut s = session("hello world");
+    s.run("select.text", &json!({"text": "world"})).unwrap();
+    s.run("format.bold", &json!({})).unwrap();
+    s.run("format.bold", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "hello world");
+    assert_eq!(s.selected_text(), "world");
+}
+
+#[test]
+fn heading_with_select_all_changes_every_paragraph() {
+    let mut s = session("one\ntwo\nthree");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.heading", &json!({"level": 1})).unwrap();
+    assert_eq!(kinds(&s), vec![BlockKind::Heading1; 3]);
+}
+
+#[test]
+fn bullet_list_adds_the_markdown_prefix_and_keeps_the_selection() {
+    let mut s = session("one\ntwo\nthree");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.bulletList", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- one\n- two\n- three");
+    // Obsidian: Select All + Bulleted List keeps the entire list selected, prefixes included.
+    assert_eq!(s.selected_text(), "- one\n- two\n- three");
+}
+
+#[test]
+fn bullet_list_toggles_off_on_a_uniform_bulleted_list() {
+    let mut s = session("- one\n- two");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.bulletList", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "one\ntwo");
+    assert_eq!(s.selected_text(), "one\ntwo");
+}
+
+#[test]
+fn a_partial_selection_inside_a_list_item_prefixes_the_whole_paragraph() {
+    let mut s = session("hello world\nsecond line");
+    s.run("select.text", &json!({"text": "world"})).unwrap();
+    s.run("format.bulletList", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- hello world\nsecond line");
+    assert_eq!(s.selected_text(), "world");
+}
+
+#[test]
+fn numbered_list_and_blockquote_apply_to_every_paragraph_touched() {
+    let mut s = session("one\ntwo\nthree");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.numberedList", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "1. one\n1. two\n1. three");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.blockquote", &json!({})).unwrap();
+    // The Markdown prefix of the previous kind is replaced, not stacked.
+    assert_eq!(s.tab.doc.plain_text(), "> one\n> two\n> three");
+}
+
+#[test]
+fn task_list_creates_uncheked_items_and_toggle_flips_the_checkbox() {
+    let mut s = session("wash the dishes\nwater the plants");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.taskList", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- [ ] wash the dishes\n- [ ] water the plants");
+    s.run("select.all", &json!({})).unwrap();
+    s.run("format.toggleTask", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- [x] wash the dishes\n- [x] water the plants");
+    s.run("format.toggleTask", &json!({"value": false})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- [ ] wash the dishes\n- [ ] water the plants");
+}
+
+#[test]
+fn code_block_wraps_the_selection_in_a_markdown_fence() {
+    let mut s = session("intro\nfn main() {}");
+    s.run("select.text", &json!({"text": "fn main() {}"})).unwrap();
+    s.run("format.codeBlock", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "intro\n```\nfn main() {}\n```");
+    // The selection covers the code content; the fences are outside it.
+    assert_eq!(s.selected_text(), "fn main() {}");
+    // Toggle off removes the fences that delimit the range and returns to a plain paragraph.
+    s.run("format.codeBlock", &json!({"value": false})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "intro\nfn main() {}");
+}
+
+#[test]
+fn toggle_fold_and_fold_all_unfold_all() {
+    let mut s = session("# Heading 1\ncontent 1\n## Subheading\ncontent 2");
+
+    // Caret inside content 1 folds preceding heading (Heading 1)
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 2}})).unwrap();
+    s.run("format.toggleFold", &json!({})).unwrap();
+    assert!(s.tab.doc.block(0).unwrap().folded);
+    assert!(!s.tab.doc.block(2).unwrap().folded);
+
+    // Toggle again unfolds
+    s.run("format.toggleFold", &json!({})).unwrap();
+    assert!(!s.tab.doc.block(0).unwrap().folded);
+
+    // Fold all folds all headings
+    s.run("format.foldAll", &json!({})).unwrap();
+    assert!(s.tab.doc.block(0).unwrap().folded);
+    assert!(s.tab.doc.block(2).unwrap().folded);
+
+    // Unfold all unfolds all headings
+    s.run("format.unfoldAll", &json!({})).unwrap();
+    assert!(!s.tab.doc.block(0).unwrap().folded);
+    assert!(!s.tab.doc.block(2).unwrap().folded);
+}
+
+#[test]
+fn insert_markdown_link_wraps_or_inserts_markdown_link() {
+    let mut s = session("Check this reference today");
+    // Select "reference"
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 11}, "focus": {"block": 0, "off": 20}})).unwrap();
+    s.run("link.insertMarkdownLink", &json!({"url": "https://example.com"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "Check this [reference](https://example.com) today");
+
+    // With explicit text and no selection
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
+    s.run("link.insertMarkdownLink", &json!({"url": "https://rust-lang.org", "text": "Rust"})).unwrap();
+    assert_eq!(
+        s.tab.doc.plain_text(),
+        "[Rust](https://rust-lang.org)Check this [reference](https://example.com) today"
+    );
+}
+
+#[test]
+fn insert_embed_formats_as_transclusion_wikilink() {
+    let mut s = session("Embed here: ");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 12}})).unwrap();
+    s.run("link.insertEmbed", &json!({"target": "Diagram.png"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "Embed here: ![[Diagram.png]]");
+
+    // Embed heading
+    s.run("link.insertEmbed", &json!({"target": "Note A", "heading": "Section 1"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "Embed here: ![[Diagram.png]]![[Note A#Section 1]]");
+}
+
+#[test]
+fn frontmatter_property_and_tag_manipulation() {
+    let mut s = session("Note content");
+    assert!(s.tab.doc.frontmatter.is_empty());
+
+    // 1. Add property
+    s.run("props.addProperty", &json!({"key": "status", "value": "draft"})).unwrap();
+    assert_eq!(s.tab.doc.frontmatter.get("status").map(String::as_str), Some("draft"));
+
+    // 2. Edit property
+    s.run("props.editProperty", &json!({"key": "status", "value": "published"})).unwrap();
+    assert_eq!(s.tab.doc.frontmatter.get("status").map(String::as_str), Some("published"));
+
+    // 3. Add tag
+    s.run("props.addTag", &json!({"tag": "#research"})).unwrap();
+    assert_eq!(s.tab.doc.frontmatter.get("tags").map(String::as_str), Some("research"));
+    s.run("props.addTag", &json!({"tag": "project"})).unwrap();
+    assert_eq!(s.tab.doc.frontmatter.get("tags").map(String::as_str), Some("research, project"));
+
+    // 4. Remove property
+    s.run("props.removeProperty", &json!({"key": "status"})).unwrap();
+    assert!(!s.tab.doc.frontmatter.contains_key("status"));
+}
+
+#[test]
+fn search_and_replace_in_file_and_quick_switcher() {
+    let mut s = session("Alpha Beta Gamma\nAlpha Delta Epsilon");
+
+    // 1. Find in file
+    let res = s.run("find.find", &json!({"query": "Delta"})).unwrap();
+    assert_eq!(res.get("count").and_then(serde_json::Value::as_u64), Some(1));
+    assert_eq!(s.selected_text(), "Delta");
+
+    // 2. Replace single occurrence
+    let rep = s.run("find.replace", &json!({"find": "Alpha", "replace": "Omega", "all": false})).unwrap();
+    assert_eq!(rep.get("replaced").and_then(serde_json::Value::as_u64), Some(1));
+    assert_eq!(s.tab.doc.plain_text(), "Omega Beta Gamma\nAlpha Delta Epsilon");
+
+    // 3. Replace all occurrences
+    let rep_all = s.run("find.replace", &json!({"find": "Alpha", "replace": "Zeta", "all": true})).unwrap();
+    assert_eq!(rep_all.get("replaced").and_then(serde_json::Value::as_u64), Some(1));
+    assert_eq!(s.tab.doc.plain_text(), "Omega Beta Gamma\nZeta Delta Epsilon");
+
+    // 4. Search tags and Quick Switcher
+    s.graph.tags.entry("rust".into()).or_default().insert(pyrite_model::VaultPath::new("Rust Note.md").unwrap());
+    s.graph.outgoing.insert(pyrite_model::VaultPath::new("Rust Note.md").unwrap(), Vec::new());
+    s.graph.outgoing.insert(pyrite_model::VaultPath::new("Guide.md").unwrap(), Vec::new());
+
+    let tags = s.run("search.tags", &json!({"tag": "rust"})).unwrap();
+    assert_eq!(tags.get("count").and_then(serde_json::Value::as_u64), Some(1));
+
+    let qs = s.run("nav.quickSwitcher", &json!({"query": "rust"})).unwrap();
+    assert_eq!(qs.get("count").and_then(serde_json::Value::as_u64), Some(1));
+}
+
+#[test]
+fn typing_markdown_at_a_line_start_changes_its_kind() {
+    let mut s = session("");
+    s.run("text.insert", &json!({"text": "## Plan"})).unwrap();
+    assert_eq!(kinds(&s), vec![BlockKind::Heading2]);
+    s.run("caret.lineStart", &json!({})).unwrap();
+    s.run("text.delete", &json!({})).unwrap();
+    assert_eq!(kinds(&s), vec![BlockKind::Heading1]);
+}
+
+#[test]
+fn enter_in_a_list_item_continues_the_list() {
+    let mut s = session("  - one");
+    s.run("text.enter", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "two"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "  - one\n  - two");
+    let mut s = session("9. nine");
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "9. nine\n10. ");
+    let mut s = session("- [x] done");
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- [x] done\n- [ ] ");
+    assert_eq!(kinds(&s), vec![BlockKind::ListTask { checked: true }, BlockKind::ListTask { checked: false }]);
+}
+
+#[test]
+fn enter_on_an_empty_list_item_ends_the_list() {
+    let mut s = session("- one");
+    s.run("text.enter", &json!({})).unwrap();
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- one\n");
+    assert_eq!(kinds(&s), vec![BlockKind::ListBullet, BlockKind::Normal]);
+}
+
+/// Pyrite never alters what it was not asked to: edit one line, every other byte is kept.
+#[test]
+fn editing_one_line_keeps_every_other_byte_of_the_file() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-lossless-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("note.md");
+    let original =
+        "---\r\ntags:\r\n  - a # why\r\ntitle: 'Q'\r\n---\r\n* star\r\n    1) deep\r\n```\r\n# code\r\n```\r\nlast";
+    std::fs::write(&path, original).unwrap();
+
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    s.run("file.open", &json!({"path": path.to_str().unwrap()})).unwrap();
+    s.run("file.save", &json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), original);
+
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": " line"})).unwrap();
+    s.run("file.save", &json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), format!("{original} line"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn up_and_down_keep_the_column_and_stop_at_the_ends() {
+    let mut s = session("abcdef\nxy\n123456");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 4}})).unwrap();
+    s.run("caret.down", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(1, 2));
+    s.run("caret.down", &json!({"extend": true})).unwrap();
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(2, 2));
+    assert_eq!(s.selected_text(), "\n12");
+    s.run("caret.down", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, s.tab.doc.end());
+    s.run("caret.docStart", &json!({})).unwrap();
+    s.run("caret.up", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, s.tab.doc.start());
+}
+
+/// BUGS.md: Replace run without parameters (from the command palette) must not delete the
+/// selected text; it asks for `replace`.
+#[test]
+fn replace_without_a_replacement_changes_nothing() {
+    let mut s = session("keep this word");
+    s.run("select.text", &json!({"text": "word"})).unwrap();
+    assert!(matches!(s.run("find.replace", &json!({})), Err(crate::CmdError::Params(_))));
+    assert_eq!(s.tab.doc.plain_text(), "keep this word");
+    s.run("find.replace", &json!({"replace": "term"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "keep this term");
+}
+
+/// Clicking a checkbox: only the mark changes (`*` and the indent stay), the caret stays.
+#[test]
+fn toggling_a_task_by_block_changes_only_its_mark() {
+    let mut s = session("intro\n  * [ ] star item\n3. [x] numbered");
+    s.run("caret.docStart", &json!({})).unwrap();
+    s.run("format.toggleTask", &json!({"block": 1})).unwrap();
+    s.run("format.toggleTask", &json!({"block": 2})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "intro\n  * [x] star item\n3. [ ] numbered");
+    assert_eq!(s.tab.sel.focus, s.tab.doc.start());
+    assert!(s.run("format.toggleTask", &json!({"block": 0})).is_err());
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "intro\n  * [x] star item\n3. [x] numbered");
+}
+
+#[test]
+fn copy_cut_and_paste_use_the_session_clipboard() {
+    let mut s = session("one two");
+    s.run("select.text", &json!({"text": "two"})).unwrap();
+    assert_eq!(s.run("edit.copy", &json!({})).unwrap()["text"], json!("two"));
+    s.run("caret.lineStart", &json!({})).unwrap();
+    s.run("edit.paste", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "twoone two");
+    s.run("select.text", &json!({"text": "one "})).unwrap();
+    s.run("edit.cut", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "twotwo");
+    assert_eq!(s.clipboard, "one ");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "twoone two");
+}
+
+/// Mod+Left / Mod+Right move by word: spaces, then a word or a run of punctuation; at a
+/// paragraph's end, to the next paragraph. Mod+Shift extends.
+#[test]
+fn word_moves_skip_spaces_then_one_word_or_punctuation_run() {
+    let mut s = session("say hello, world_1\nnext");
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut stops = Vec::new();
+    for _ in 0..6 {
+        s.run("caret.wordRight", &json!({})).unwrap();
+        stops.push((s.tab.sel.focus.block, s.tab.sel.focus.off));
+    }
+    assert_eq!(stops, [(0, 3), (0, 9), (0, 10), (0, 18), (1, 0), (1, 4)]);
+    let mut back = Vec::new();
+    for _ in 0..3 {
+        s.run("caret.wordLeft", &json!({})).unwrap();
+        back.push((s.tab.sel.focus.block, s.tab.sel.focus.off));
+    }
+    assert_eq!(back, [(1, 0), (0, 18), (0, 11)]);
+    s.run("caret.wordLeft", &json!({"extend": true})).unwrap();
+    assert_eq!(s.selected_text(), ", ");
+    // Accents are word characters, and offsets stay on character boundaries.
+    let mut t = session("été déjà");
+    t.run("caret.docStart", &json!({})).unwrap();
+    t.run("caret.wordRight", &json!({})).unwrap();
+    assert_eq!(t.tab.sel.focus.off, "été".len());
+}
+
+/// Mod+Up / Mod+Down move to the previous / next paragraph's start, over blank lines.
+#[test]
+fn paragraph_moves_go_to_paragraph_starts_over_blank_lines() {
+    let mut s = session("# Title\n\nfirst para\nsecond\n\n\nlast");
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut down = Vec::new();
+    for _ in 0..4 {
+        s.run("caret.paragraphDown", &json!({})).unwrap();
+        down.push((s.tab.sel.focus.block, s.tab.sel.focus.off));
+    }
+    assert_eq!(down, [(2, 0), (3, 0), (6, 0), (6, 4)]);
+    let mut up = Vec::new();
+    for _ in 0..3 {
+        s.run("caret.paragraphUp", &json!({"extend": true})).unwrap();
+        up.push((s.tab.sel.focus.block, s.tab.sel.focus.off));
+    }
+    assert_eq!(up, [(6, 0), (3, 0), (2, 0)]);
+    assert_eq!(s.tab.sel.anchor, pyrite_model::Pos::new(6, 4));
+}
+
+/// Mod+Backspace / Mod+Delete delete a word; with a selection, the selection; undo restores.
+#[test]
+fn delete_word_backward_and_forward() {
+    let mut s = session("alpha beta  gamma");
+    s.run("text.deleteWordBackward", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "alpha beta  ");
+    s.run("text.deleteWordBackward", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "alpha ");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "alpha beta  ");
+    s.run("caret.docStart", &json!({})).unwrap();
+    s.run("text.deleteWordForward", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), " beta  ");
+    // At a paragraph's edge, the paragraphs join (like Backspace / Delete).
+    let mut t = session("a\nb");
+    t.run("select.set", &json!({"anchor": {"block": 1, "off": 0}})).unwrap();
+    t.run("text.deleteWordBackward", &json!({})).unwrap();
+    assert_eq!(t.tab.doc.plain_text(), "ab");
+    // Nothing to delete at the very start: no change, no error.
+    t.run("caret.docStart", &json!({})).unwrap();
+    assert_eq!(t.run("text.deleteWordBackward", &json!({})).unwrap()["changed"], json!(false));
+}
+
+/// A foldable callout's title toggles its fold in the view only: the note keeps `[!type]-`,
+/// nothing to save, nothing to undo (#18).
+#[test]
+fn clicking_a_callout_title_folds_it_without_editing_the_note() {
+    let mut s = session("> [!faq]- Why?\n> Because.\ntext");
+    let text = s.tab.doc.plain_text();
+    let folded = |s: &mut Session| {
+        s.run("document.render", &json!({"mode": "reading"})).unwrap()["callouts"][0]["folded"].clone()
+    };
+    assert_eq!(folded(&mut s), json!(true));
+    s.run("format.toggleCalloutFold", &json!({"block": 0})).unwrap();
+    assert_eq!(folded(&mut s), json!(false));
+    assert_eq!((s.tab.doc.plain_text(), s.tab.dirty, s.can_undo()), (text, false, false));
+    s.run("format.toggleCalloutFold", &json!({"block": 1})).unwrap();
+    assert_eq!(folded(&mut s), json!(true));
+}
+
+/// Reading view numbers footnotes in the order of their first reference and gathers the
+/// definitions at the end; Live Preview keeps labels and places (#18).
+#[test]
+fn reading_view_numbers_footnotes_by_first_reference() {
+    let mut s = session("[^b]: Bee.\nOne[^a] two[^b].\n[^a]: Ay.");
+    let r = s.run("document.render", &json!({"mode": "reading"})).unwrap();
+    assert_eq!(r["lines"][1]["shown"], json!("One1 two2."));
+    let order: Vec<_> = r["footnotes"].as_array().unwrap().iter().map(|f| f["def"].clone()).collect();
+    assert_eq!(order, vec![json!(2), json!(0)], "gathered in reference order");
+}

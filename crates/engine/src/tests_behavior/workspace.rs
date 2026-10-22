@@ -1,0 +1,398 @@
+//! The workspace: tabs and panes, the tabs a vault keeps, switching vaults, full screen and
+//! Focus Mode, the window's buttons and Help.
+
+use super::*;
+
+/// Tabs: `newTab` opens a note after the active tab; each tab keeps its note, caret and undo
+/// history; switching saves the note left (Obsidian saves as you type).
+#[test]
+fn tabs_keep_their_note_selection_and_history() {
+    let (dir, mut s) = temp_vault("tabs");
+    std::fs::write(dir.join("A.md"), "alpha").unwrap();
+    std::fs::write(dir.join("B.md"), "beta").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(tab_titles(&s), ["New tab"]);
+    assert!(s.tab_is_empty());
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "!"})).unwrap();
+    let r = s.run("file.open", &json!({"path": "B.md", "newTab": true})).unwrap();
+    assert_eq!(r["tab"], json!(1));
+    assert_eq!(tab_titles(&s), ["A", "B"]);
+    // A was saved when it was left.
+    assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "alpha!");
+    assert!(!s.can_undo(), "B has its own, empty history");
+    s.run("workspace.prevTab", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "alpha!");
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(0, 6));
+    assert!(s.can_undo() && !s.tab.dirty);
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "alpha");
+    // Next wraps around; Go to Tab by index or the last one.
+    s.run("workspace.nextTab", &json!({})).unwrap();
+    assert_eq!(s.active_tab(), 1);
+    s.run("workspace.nextTab", &json!({})).unwrap();
+    assert_eq!(s.active_tab(), 0);
+    s.run("workspace.goToTab", &json!({"last": true})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "beta");
+    assert!(s.run("workspace.goToTab", &json!({"index": 2})).is_err());
+    // A note open in another tab: opening it activates that tab, no second copy.
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    assert_eq!((s.active_tab(), s.tab_count()), (0, 2));
+    s.run("file.open", &json!({"path": "A.md", "newTab": true})).unwrap();
+    assert_eq!(s.tab_count(), 2);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Closing a tab saves its note and activates the tab on its right (else its left); the last
+/// tab becomes a new, empty one. Reopen Closed Tab brings the note back in a new tab.
+#[test]
+fn closing_tabs_saves_and_can_be_undone() {
+    let (dir, mut s) = temp_vault("closetabs");
+    for n in ["A", "B", "C"] {
+        std::fs::write(dir.join(format!("{n}.md")), n).unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "B.md", "newTab": true})).unwrap();
+    s.run("file.open", &json!({"path": "C.md", "newTab": true})).unwrap();
+    s.run("workspace.goToTab", &json!({"index": 1})).unwrap();
+    s.run("text.insert", &json!({"text": "b"})).unwrap();
+    s.run("workspace.closeTab", &json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join("B.md")).unwrap(), "bB");
+    assert_eq!(tab_titles(&s), ["A", "C"]);
+    assert_eq!(s.tab.doc.plain_text(), "C");
+    s.run("workspace.closeTab", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "A", "no tab on the right: the left one");
+    // A tab other than the active one, by index.
+    s.run("workspace.newTab", &json!({})).unwrap();
+    assert_eq!(tab_titles(&s), ["A", "New tab"]);
+    s.run("workspace.closeTab", &json!({"index": 0})).unwrap();
+    assert_eq!((tab_titles(&s), s.active_tab()), (vec!["New tab".to_string()], 0));
+    s.run("workspace.closeTab", &json!({})).unwrap();
+    assert!(s.tab_is_empty() && s.tab_count() == 1);
+    // Reopen: the most recently closed first (A, then C).
+    s.run("workspace.reopenClosedTab", &json!({})).unwrap();
+    s.run("workspace.reopenClosedTab", &json!({})).unwrap();
+    assert_eq!(tab_titles(&s), ["New tab", "A", "C"]);
+    s.run("workspace.closeOtherTabs", &json!({})).unwrap();
+    assert_eq!(tab_titles(&s), ["C"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A new note without a file is never lost by tabs: it waits, unsaved, in its tab, and closing
+/// it needs `discard`.
+#[test]
+fn an_unsaved_new_note_survives_tab_changes() {
+    let (dir, mut s) = temp_vault("unsavedtab");
+    std::fs::write(dir.join("A.md"), "a").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("text.insert", &json!({"text": "draft"})).unwrap();
+    s.run("file.open", &json!({"path": "A.md", "newTab": true})).unwrap();
+    assert!(s.run("workspace.closeTab", &json!({"index": 0})).is_err());
+    assert!(s.run("workspace.closeOtherTabs", &json!({})).is_err());
+    s.run("workspace.goToTab", &json!({"index": 0})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "draft");
+    assert!(s.tab.dirty && s.can_undo());
+    assert!(s.run("workspace.closeTab", &json!({})).is_err());
+    s.run("workspace.closeTab", &json!({"discard": true})).unwrap();
+    assert_eq!(tab_titles(&s), ["A"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Renaming or moving a note renames its tab; deleting it closes its tab.
+#[test]
+fn tabs_follow_renamed_and_deleted_notes() {
+    let (dir, mut s) = temp_vault("tabfiles");
+    std::fs::write(dir.join("notes/A.md"), "a").unwrap();
+    std::fs::write(dir.join("B.md"), "b").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "notes/A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "B.md", "newTab": true})).unwrap();
+    s.run("file.rename", &json!({"from": "notes", "to": "archive"})).unwrap();
+    s.run("file.rename", &json!({"from": "B.md", "to": "Beta.md"})).unwrap();
+    assert_eq!(tab_titles(&s), ["A", "Beta"]);
+    assert!(s.tabs()[0].path.as_deref().is_some_and(|p| p.ends_with("archive/A.md")));
+    s.run("workspace.prevTab", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "a");
+    // Deleting the active note closes its tab; deleting another tab's note closes that one.
+    s.run("file.delete", &json!({})).unwrap();
+    assert_eq!(tab_titles(&s), ["Beta"]);
+    assert!(!s.tab.dirty && s.tab.path.as_deref().is_some_and(|p| p.ends_with("Beta.md")));
+    s.run("workspace.newTab", &json!({})).unwrap();
+    s.run("file.delete", &json!({"path": "Beta.md"})).unwrap();
+    assert_eq!(tab_titles(&s), ["New tab"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Mod+click on a link (`newTab`) opens its note in a new tab, created if it doesn't exist.
+#[test]
+fn a_link_opens_in_a_new_tab() {
+    let (dir, mut s) = temp_vault("linktab");
+    s.run("text.insert", &json!({"text": "[[Next]]"})).unwrap();
+    s.run("file.save", &json!({"path": "Start.md"})).unwrap();
+    let r = s.run("link.followLink", &json!({"at": {"block": 0, "off": 3}, "newTab": true})).unwrap();
+    assert_eq!(r["created"], json!("Next.md"));
+    assert_eq!(tab_titles(&s), ["Start", "Next"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Close Other Tabs from a tab's menu keeps that tab, whichever is active.
+#[test]
+fn close_other_tabs_keeps_the_tab_asked_for() {
+    let (dir, mut s) = temp_vault("closeothers");
+    for n in ["A", "B", "C"] {
+        std::fs::write(dir.join(format!("{n}.md")), n).unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "B.md", "newTab": true})).unwrap();
+    s.run("file.open", &json!({"path": "C.md", "newTab": true})).unwrap();
+    s.run("workspace.closeOtherTabs", &json!({"index": 1})).unwrap();
+    assert_eq!(tab_titles(&s), ["B"]);
+    assert_eq!(s.tab.doc.plain_text(), "B");
+    assert!(s.run("workspace.closeOtherTabs", &json!({"index": 3})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md « Ouverture : onglets par défaut »: a session that keeps its tabs (the desktop
+/// app) saves them in `.pyrite/workspace.json` and reopens them with the vault, the active
+/// one active; the "Reopen tabs at startup" setting turns it off.
+#[test]
+fn the_tabs_come_back_when_the_vault_opens_again() {
+    let (dir, mut s) = temp_vault("restoretabs");
+    std::fs::write(dir.join("A.md"), "alpha").unwrap();
+    std::fs::write(dir.join("notes/B.md"), "beta").unwrap();
+    s.remember_workspace();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "notes/B.md", "newTab": true})).unwrap();
+    s.run("graph.openGlobal", &json!({"newTab": true})).unwrap();
+    s.run("workspace.goToTab", &json!({"index": 1})).unwrap();
+    assert!(dir.join(".pyrite/workspace.json").exists());
+    let reopen = || {
+        let mut t = Session::new(Document::new());
+        t.remember_workspace();
+        t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        t
+    };
+    let t = reopen();
+    assert_eq!(tab_titles(&t), ["A", "B", "Graph view"]);
+    assert_eq!(t.active_tab(), 1);
+    assert!(!t.tab.dirty && !t.can_undo(), "reopened notes are not edits");
+    assert_eq!(t.tab.doc.plain_text(), "beta");
+    // Each note's caret comes back when the window saved them on closing.
+    s.run("workspace.goToTab", &json!({"index": 0})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("workspace.goToTab", &json!({"index": 1})).unwrap();
+    s.run("select.text", &json!({"text": "et"})).unwrap();
+    s.save_workspace();
+    let mut t = reopen();
+    assert_eq!(t.active_tab(), 1);
+    assert_eq!(t.selected_text(), "et");
+    t.run("workspace.goToTab", &json!({"index": 0})).unwrap();
+    assert_eq!(t.tab.sel, crate::Selection::caret(t.tab.doc.end()));
+    // A note that is gone is skipped.
+    std::fs::remove_file(dir.join("A.md")).unwrap();
+    assert_eq!(tab_titles(&reopen()), ["B", "Graph view"]);
+    // An agent's session never reopens them by itself; asked for, they come back.
+    let mut agent = Session::new(Document::new());
+    agent.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(agent.tab_is_empty());
+    agent.run("workspace.restoreTabs", &json!({})).unwrap();
+    assert_eq!(tab_titles(&agent), ["B", "Graph view"]);
+    // Off: the vault opens on an empty tab.
+    s.run("workspace.setRestoreTabs", &json!({"value": false})).unwrap();
+    assert!(reopen().tab_is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md « Mode Plein Écran »: F11 toggles full screen; Settings › Full screen chooses the
+/// whole window or Focus Mode (dim the other paragraphs, deleting allowed or not, the line
+/// kept centred). Defaults: normal paragraphs, deleting allowed, not centred.
+#[test]
+fn full_screen_and_focus_mode_without_deleting() {
+    let (dir, mut s) = temp_vault("focus");
+    std::fs::write(dir.join("A.md"), "one two").unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    assert_eq!(s.registry().get("workspace.toggleFullscreen").map(|c| c.shortcut), Some("F11"));
+    let o = &s.options;
+    assert!(!o.focus_dim && o.focus_allow_delete && !o.focus_typewriter);
+    s.run("workspace.toggleFullscreen", &json!({})).unwrap();
+    assert!(s.workspace.fullscreen && !s.focus_mode(), "normal full screen by default");
+    s.run("workspace.setFullscreenMode", &json!({"mode": "focus"})).unwrap();
+    assert!(s.focus_mode());
+    // Deleting allowed: Backspace deletes.
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.backspace", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "one tw");
+    // Off: what is written stays.
+    s.run("focus.setAllowDelete", &json!({"value": false})).unwrap();
+    for id in ["text.backspace", "text.delete", "text.deleteWordBackward", "edit.undo"] {
+        assert!(matches!(s.run(id, &json!({})), Err(crate::CmdError::Disabled(_))), "{id}");
+    }
+    s.run("select.text", &json!({"text": "one"})).unwrap();
+    assert!(s.run("edit.cut", &json!({})).is_err());
+    s.run("text.insert", &json!({"text": "!"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "one! tw", "typing over a selection adds after it");
+    s.run("select.text", &json!({"text": "tw"})).unwrap();
+    s.run("edit.paste", &json!({"text": "o"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "one! two");
+    // Leaving full screen gives deleting back; the settings are the vault's.
+    s.run("workspace.toggleFullscreen", &json!({"value": false})).unwrap();
+    s.run("text.backspace", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "one! tw");
+    s.run("focus.setDimParagraphs", &json!({"value": true})).unwrap();
+    s.run("focus.setTypewriter", &json!({"value": true})).unwrap();
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let o = &t.options;
+    assert!(o.focus_dim && !o.focus_allow_delete && o.focus_typewriter);
+    assert_eq!(o.fullscreen_mode, crate::options::FullscreenMode::Focus);
+    assert!(!t.workspace.fullscreen, "full screen itself is not saved");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Panes (R1b): each pane has its own tabs; splitting adds a pane with a new tab beside (or
+/// under) the focused one, as many as wanted (16 at most); the active tab is the focused
+/// pane's; a new tab opens in the focused pane; Next Tab cycles in the pane; a pane whose last
+/// tab closes goes; Close Split puts every tab in one pane.
+#[test]
+fn panes_split_and_follow_the_active_tab() {
+    use crate::panes::PaneNode;
+    let (dir, mut s) = temp_vault("split");
+    for n in ["A", "B", "C", "D"] {
+        std::fs::write(dir.join(format!("{n}.md")), n).unwrap();
+    }
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let a = s.tab_id();
+    assert!(s.run("workspace.focusOtherPane", &json!({})).is_err(), "one pane");
+    s.run("workspace.splitVertical", &json!({})).unwrap();
+    assert!(matches!(&s.panes().root, PaneNode::Split { vertical: true, children, .. } if children.len() == 2));
+    assert!(s.tab_is_empty() && s.tab_id() != a);
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    let b = s.tab_id();
+    // The other pane shows A, parked.
+    assert_eq!(s.parked_view(a).map(|v| (v.0.plain_text(), v.2)), Some(("A".into(), None)));
+    s.run("workspace.focusOtherPane", &json!({})).unwrap();
+    assert_eq!(s.tab_id(), a);
+    // A new tab opens in the focused pane, after its tab.
+    s.run("file.open", &json!({"path": "C.md", "newTab": true})).unwrap();
+    let c = s.tab_id();
+    let panes = s.panes().panes();
+    assert_eq!(panes.iter().map(|p| p.tabs.clone()).collect::<Vec<_>>(), vec![vec![a, c], vec![b]]);
+    let titles: Vec<String> = s.tabs().into_iter().map(|t| t.title).collect();
+    assert_eq!(titles, ["A", "C", "B"], "pane after pane");
+    // Next Tab stays in the pane.
+    s.run("workspace.nextTab", &json!({})).unwrap();
+    assert_eq!(s.tab_id(), a);
+    s.run("workspace.nextTab", &json!({})).unwrap();
+    assert_eq!(s.tab_id(), c);
+    // A third pane, under the first: a tree.
+    s.run("workspace.splitHorizontal", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "D.md"})).unwrap();
+    let d = s.tab_id();
+    assert_eq!(s.panes().pane_count(), 3);
+    let r = s.run("workspace.tabs", &json!({})).unwrap();
+    assert_eq!(r["panes"]["root"]["kind"], json!("split"));
+    assert_eq!(r["panes"]["root"]["children"][0]["kind"], json!("split"), "{r}");
+    // Going to a tab of another pane focuses that pane.
+    let at_b = s.tab_index(b).unwrap();
+    s.run("workspace.goToTab", &json!({"index": at_b})).unwrap();
+    assert_eq!(s.panes().focused().map(|p| p.shown), Some(b));
+    // Closing a pane's last tab closes the pane; the pane before it gets the focus.
+    s.run("workspace.closeTab", &json!({})).unwrap();
+    assert_eq!(s.panes().pane_count(), 2);
+    assert_eq!(s.tab_id(), d);
+    s.run("workspace.unsplit", &json!({})).unwrap();
+    assert_eq!(s.panes().pane_count(), 1);
+    assert_eq!(s.panes().order(), vec![a, c, d]);
+    assert_eq!(s.tab_id(), d, "the active tab stays");
+    // Close other tabs: one tab, one pane.
+    s.run("workspace.splitVertical", &json!({})).unwrap();
+    s.run("workspace.closeOtherTabs", &json!({})).unwrap();
+    assert_eq!((s.panes().pane_count(), s.tab_count()), (1, 1));
+    for _ in 0..20 {
+        let _ = s.run("workspace.splitVertical", &json!({}));
+    }
+    assert_eq!(s.panes().pane_count(), crate::panes::MAX_PANES);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Bug "Barre supérieure fusionnée": the window's own buttons are commands; each leaves its
+/// request for the window. Help lists the main commands with their shortcuts.
+#[test]
+fn window_buttons_and_help_are_commands() {
+    let mut s = Session::new(Document::new());
+    assert_eq!(s.window_request, None);
+    for (id, r) in [
+        ("window.minimize", crate::window::Request::Minimize),
+        ("window.toggleMaximize", crate::window::Request::ToggleMaximize),
+        ("window.close", crate::window::Request::Close),
+    ] {
+        s.run(id, &json!({})).unwrap();
+        assert_eq!(s.window_request.take(), Some(r));
+    }
+    let help = s.run("workspace.openHelp", &json!({})).unwrap();
+    let palette = help["commands"].as_array().unwrap().iter().find(|c| c["id"] == "workspace.commandPalette").unwrap();
+    assert_eq!(palette["shortcut"], json!("Mod+Shift+P"));
+    assert!(help["commands"].as_array().unwrap().iter().any(|c| c["id"] == "tools.openDailyNote"));
+    let mut on = |id: &str| s.run(id, &json!({})).unwrap()["workspace"].clone();
+    assert_eq!(on("workspace.toggleLeftSidebar")["leftSidebar"], json!(false));
+    assert_eq!(on("workspace.toggleLeftSidebar")["leftSidebar"], json!(true));
+    assert_eq!(on("workspace.toggleRightSidebar")["rightSidebar"], json!(false));
+}
+
+/// Bug "changer de coffre" (2026-10-23): switching vaults showed the old vault's note, as if it
+/// belonged to the new one. Now the old vault's notes are saved and its tabs closed (kept in its
+/// own `.pyrite/workspace.json`); the new vault's tabs come back, else an empty tab. Going back
+/// brings the old tabs back.
+#[test]
+fn switching_vaults_closes_the_old_vaults_tabs() {
+    let (one, mut s) = temp_vault("switch-one");
+    let (two, _) = temp_vault("switch-two");
+    std::fs::write(one.join("A.md"), "alpha").unwrap();
+    std::fs::write(one.join("notes/B.md"), "beta").unwrap();
+    std::fs::write(two.join("C.md"), "gamma").unwrap();
+    s.remember_workspace();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "notes/B.md", "newTab": true})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "!"})).unwrap();
+    s.run("vault.open", &json!({"path": two.to_str().unwrap()})).unwrap();
+    // The edit was saved; nothing of the old vault is shown.
+    assert_eq!(std::fs::read_to_string(one.join("notes/B.md")).unwrap(), "beta!");
+    assert_eq!(s.tab_count(), 1);
+    assert!(s.tab_is_empty() && s.tab.path.is_none(), "{:?}", s.tab.path);
+    assert!(!s.has_closed_tab(), "Reopen Closed Tab can't bring a note of the old vault");
+    s.run("file.open", &json!({"path": "C.md"})).unwrap();
+    // Back in the first vault: its tabs come back; and the second's when going there again.
+    s.run("vault.open", &json!({"path": one.to_str().unwrap()})).unwrap();
+    assert_eq!(tab_titles(&s), ["A", "B"]);
+    assert_eq!(s.tab.doc.plain_text(), "beta!");
+    s.run("vault.open", &json!({"path": two.to_str().unwrap()})).unwrap();
+    assert_eq!(tab_titles(&s), ["C"]);
+    // Opening the open vault again changes nothing.
+    s.run("vault.open", &json!({"path": two.to_str().unwrap()})).unwrap();
+    assert_eq!(tab_titles(&s), ["C"]);
+    let _ = std::fs::remove_dir_all(&one);
+    let _ = std::fs::remove_dir_all(&two);
+}
+
+/// A new note with no file is never lost by a vault switch: the switch is refused, unless
+/// `discard` gives it up.
+#[test]
+fn switching_vaults_keeps_an_unsaved_note_without_a_file() {
+    let (one, mut s) = temp_vault("switch-unsaved-one");
+    let (two, _) = temp_vault("switch-unsaved-two");
+    s.tab.path = None;
+    s.run("text.insert", &json!({"text": "draft"})).unwrap();
+    assert!(s.tab.dirty && s.tab.path.is_none());
+    let err = s.run("vault.open", &json!({"path": two.to_str().unwrap()})).unwrap_err().to_string();
+    assert!(err.contains("discard"), "{err}");
+    assert_eq!(s.vault_root.as_deref(), Some(one.canonicalize().unwrap().as_path()));
+    assert_eq!(s.tab.doc.plain_text(), "draft");
+    s.run("vault.open", &json!({"path": two.to_str().unwrap(), "discard": true})).unwrap();
+    assert!(s.tab_is_empty());
+    let _ = std::fs::remove_dir_all(&one);
+    let _ = std::fs::remove_dir_all(&two);
+}

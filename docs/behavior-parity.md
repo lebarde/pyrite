@@ -3,7 +3,7 @@
 > **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-23 · **Change:** minor (the title bar, the ribbon, the left panel's foot, canvas media) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
-results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
+results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
 changes, change it here and in the tests together. A row without a test is a wish, not parity.
 
 ## Editing

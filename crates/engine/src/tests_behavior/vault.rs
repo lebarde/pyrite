@@ -1,0 +1,482 @@
+//! A vault and its notes: creating, deleting, renaming and moving notes, the daily note,
+//! templates, attachments, the vault's settings and appearance, PDF export.
+
+use super::*;
+
+#[test]
+fn vault_vertical_slice_create_link_save_and_reopen() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-vault-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+
+    // 1. Open vault
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+
+    // 2. Create folder
+    s.run("vault.newFolder", &json!({"path": "notes"})).unwrap();
+
+    // 3. Create target note and save as markdown
+    s.run("file.new", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "# Target Note\nTarget content"})).unwrap();
+    s.run("file.save", &json!({"path": "notes/target.md"})).unwrap();
+
+    // 4. Create index note with wikilink
+    s.run("file.new", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "# Index Note\nSee "})).unwrap();
+    s.run("link.insertWikilink", &json!({"target": "target", "alias": "My Target"})).unwrap();
+    s.run("file.save", &json!({"path": "notes/index.md"})).unwrap();
+
+    // 5. Verify on disk content
+    let index_file = dir.join("notes/index.md");
+    let content = std::fs::read_to_string(&index_file).unwrap();
+    assert!(content.contains("# Index Note"));
+    assert!(content.contains("[[target|My Target]]"));
+
+    // 6. Re-open index note
+    s.run("file.new", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "notes/index.md"})).unwrap();
+    assert_eq!(s.tab.doc.title, "index");
+    assert!(s.tab.doc.plain_text().contains("[[target|My Target]]"));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The appearance is saved in the vault (`.pyrite/`) and comes back when the vault opens.
+#[test]
+fn appearance_settings_are_saved_in_the_vault() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-appearance-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let open = |s: &mut Session| s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    open(&mut s);
+    let r = s.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
+    assert_eq!(r["settings"]["saved"], json!(true));
+    s.run("appearance.setTheme", &json!({"css": "h1 { color: #123456 }", "name": "my/theme"})).unwrap();
+    s.run("appearance.addSnippet", &json!({"name": "wide", "css": "editor { max-width: none }"})).unwrap();
+    s.run("workspace.setViewMode", &json!({"mode": "source"})).unwrap();
+    s.run("appearance.setAccentColor", &json!({"color": "#8a4fff"})).unwrap();
+    s.run("appearance.setFontSize", &json!({"size": 18})).unwrap();
+    s.run("appearance.setFont", &json!({"role": "monospace", "family": "Liberation Mono"})).unwrap();
+    assert!(dir.join(".pyrite/themes/my-theme.css").exists());
+    assert!(dir.join(".pyrite/snippets/wide.css").exists());
+
+    let mut t = Session::new(Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    let r = t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(r["appearance"]["loaded"], json!(true), "{r}");
+    let st = t.run("appearance.state", &json!({})).unwrap();
+    assert_eq!(
+        (st["scheme"].clone(), st["mode"].clone(), st["theme"].clone()),
+        (json!("dark"), json!("source"), json!("my-theme"))
+    );
+    assert_eq!(st["snippets"], json!(["wide"]));
+    let h1 = t.run("appearance.inspect", &json!({"path": "editor > h1"})).unwrap();
+    assert_eq!(h1["color"], json!("#123456"));
+    assert_eq!(
+        st["settings"],
+        json!({"accent": "#8a4fff", "fontSize": 18.0, "fonts": {"interface": null, "text": null, "monospace": "Liberation Mono"}})
+    );
+    // A hand-edited settings file is checked like a command's parameters.
+    let file = dir.join(".pyrite/appearance.json");
+    std::fs::write(
+        &file,
+        r#"{"accent": "nope", "fontSize": 900, "fontText": "a\"b", "fontInterface": "Liberation Sans"}"#,
+    )
+    .unwrap();
+    let r = t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(r["appearance"]["problems"].as_array().map(Vec::len), Some(2), "{r}");
+    let st = t.run("appearance.state", &json!({})).unwrap();
+    assert_eq!(
+        st["settings"],
+        json!({"accent": null, "fontSize": null, "fonts": {"interface": "Liberation Sans", "text": null, "monospace": null}})
+    );
+    // The settings folder is not part of the vault's notes.
+    assert!(!r["tree"].to_string().contains(".pyrite"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// An agent confined without write access still changes the appearance; it just isn't saved.
+#[test]
+fn appearance_changes_apply_even_when_they_cannot_be_saved() {
+    let mut s = session("x");
+    s.access = crate::FileAccess::deny_all();
+    s.vault_root = Some(std::env::temp_dir());
+    let r = s.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
+    assert_eq!(r["settings"]["saved"], json!(false));
+    assert_eq!(s.run("appearance.state", &json!({})).unwrap()["scheme"], json!("dark"));
+}
+
+/// With a vault, New Note creates `Untitled.md` (then `Untitled 1.md`) and opens it.
+#[test]
+fn new_note_creates_an_untitled_file_in_the_vault() {
+    let (dir, mut s) = temp_vault("newnote");
+    let r = s.run("file.new", &json!({})).unwrap();
+    assert_eq!(r["created"], json!("Untitled.md"));
+    s.run("text.insert", &json!({"text": "first"})).unwrap();
+    let r = s.run("file.new", &json!({"folder": "notes"})).unwrap();
+    assert_eq!(r["created"], json!("notes/Untitled.md"));
+    // The first note was saved when the second was created (as typed: no final newline added).
+    assert_eq!(std::fs::read_to_string(dir.join("Untitled.md")).unwrap(), "first");
+    s.run("file.new", &json!({"folder": "notes"})).unwrap();
+    assert!(dir.join("notes/Untitled 1.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Deleting a vault note moves it to `.trash/` (recoverable), outside the index.
+#[test]
+fn deleting_a_note_moves_it_to_the_vault_trash() {
+    let (dir, mut s) = temp_vault("trash");
+    std::fs::write(dir.join("Gone.md"), "bye").unwrap();
+    std::fs::write(dir.join("Keeper.md"), "[[Gone]]").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(s.run("link.showBacklinks", &json!({"path": "Gone.md"})).unwrap()["backlinks"], json!(["Keeper.md"]));
+    s.run("file.delete", &json!({"path": "Gone.md"})).unwrap();
+    assert!(!dir.join("Gone.md").exists());
+    assert_eq!(std::fs::read_to_string(dir.join(".trash/Gone.md")).unwrap(), "bye");
+    std::fs::write(dir.join("Gone.md"), "again").unwrap();
+    s.run("file.delete", &json!({"path": "Gone.md"})).unwrap();
+    assert!(dir.join(".trash/Gone 1.md").exists());
+    // Outside a vault, deleting for good must be asked for.
+    let mut t = session("x");
+    t.access = crate::FileAccess::Unrestricted;
+    let f = dir.join("outside.txt");
+    std::fs::write(&f, "x").unwrap();
+    assert!(t.run("file.delete", &json!({"path": f.to_str().unwrap()})).is_err());
+    assert!(f.exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_daily_note_is_created_once_then_opened() {
+    let (dir, mut s) = temp_vault("daily");
+    let r = s.run("tools.openDailyNote", &json!({"date": "2026-10-20"})).unwrap();
+    assert_eq!(r["created"], json!(true));
+    assert!(s.tab.path.as_ref().is_some_and(|p| p.ends_with("2026-10-20.md")));
+    let r = s.run("tools.openDailyNote", &json!({"date": "2026-10-20"})).unwrap();
+    assert_eq!(r["created"], json!(false));
+    assert!(s.run("tools.openDailyNote", &json!({"date": "20-10-2026"})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn browse_lists_folders_and_sidebars_toggle() {
+    let (dir, mut s) = temp_vault("browse");
+    std::fs::create_dir_all(dir.join(".hidden")).unwrap();
+    let r = s.run("vault.browse", &json!({})).unwrap();
+    let names: Vec<String> =
+        r["folders"].as_array().unwrap().iter().map(|f| f["name"].as_str().unwrap().to_string()).collect();
+    assert_eq!(names, vec!["notes"]);
+    s.run("workspace.toggleLeftSidebar", &json!({})).unwrap();
+    assert!(!s.workspace.left_sidebar && s.workspace.right_sidebar);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The themes compiled into Pyrite are chosen by name, switch to their scheme, and are saved
+/// in the vault by name only (no copy of their CSS).
+#[test]
+fn builtin_themes_are_chosen_by_name_and_saved_by_name() {
+    let (dir, mut s) = temp_vault("builtin-theme");
+    let list = s.run("appearance.listThemes", &json!({})).unwrap();
+    let names: Vec<&str> = list["builtin"].as_array().unwrap().iter().filter_map(|t| t["name"].as_str()).collect();
+    assert_eq!(names, vec!["nocturne", "ember"]);
+    let background =
+        |s: &mut Session| s.run("appearance.inspect", &json!({"path": "app"})).unwrap()["background"].clone();
+    let default_dark = {
+        s.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
+        let b = background(&mut s);
+        s.run("appearance.setScheme", &json!({"scheme": "light"})).unwrap();
+        b
+    };
+    let r = s.run("appearance.setTheme", &json!({"builtin": "Ember"})).unwrap();
+    assert_eq!(
+        (r["theme"].clone(), r["scheme"].clone(), r["settings"]["saved"].clone()),
+        (json!("ember"), json!("dark"), json!(true))
+    );
+    let ember = background(&mut s);
+    assert_ne!(ember, default_dark);
+    s.run("appearance.setTheme", &json!({"builtin": "nocturne"})).unwrap();
+    assert_ne!(background(&mut s), ember);
+    assert!(
+        !dir.join(".pyrite/themes").exists() || std::fs::read_dir(dir.join(".pyrite/themes")).unwrap().next().is_none()
+    );
+    assert!(s.run("appearance.setTheme", &json!({"builtin": "solarized"})).is_err());
+    assert!(s.run("appearance.setTheme", &json!({"builtin": "ember", "css": "p {}"})).is_err());
+
+    let mut t = Session::new(Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let st = t.run("appearance.state", &json!({})).unwrap();
+    assert_eq!(
+        (st["theme"].clone(), st["builtinTheme"].clone(), st["scheme"].clone()),
+        (json!("nocturne"), json!(true), json!("dark"))
+    );
+    assert_eq!(
+        t.run("appearance.listThemes", &json!({})).unwrap()["current"],
+        json!({"name": "nocturne", "builtin": true})
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The settings are data: every setting names a command, and every value it offers is
+/// accepted by that command; the formatting bar's setting is saved in the vault.
+#[test]
+fn every_setting_is_a_command_that_accepts_its_values() {
+    let (dir, mut s) = temp_vault("settings");
+    let desc = s.run("workspace.openSettings", &json!({})).unwrap();
+    let mut count = 0;
+    for sec in desc["sections"].as_array().unwrap() {
+        for set in sec["settings"].as_array().unwrap() {
+            let cmd = set["command"].as_str().unwrap();
+            assert!(s.registry().get(cmd).is_some(), "{cmd}");
+            let param = set["param"].as_str().unwrap_or("");
+            let tries: Vec<serde_json::Value> = match set["kind"].as_str().unwrap() {
+                "toggle" => vec![json!({ param: false }), json!({ param: true })],
+                "choice" => set["options"].as_array().unwrap().iter().map(|o| o["params"].clone()).collect(),
+                "color" => vec![json!({ param: "#aa3355" }), json!({})],
+                "number" if set["reset"] == json!(true) => {
+                    vec![json!({ param: set["max"] }), json!({ param: set["min"] }), json!({})]
+                }
+                "number" => vec![json!({ param: set["max"] }), json!({ param: set["min"] })],
+                "text" => vec![json!({ param: "Notes/Sub" }), json!({ param: "" })],
+                k => panic!("unknown kind {k}"),
+            };
+            for t in tries {
+                s.run(cmd, &t).unwrap_or_else(|e| panic!("{cmd} {t}: {e}"));
+                count += 1;
+            }
+        }
+    }
+    assert!(count >= 10);
+    // The formatting bar: off, saved, restored when the vault opens again.
+    s.run("appearance.toggleFormatBar", &json!({})).unwrap();
+    assert!(!s.appearance.format_bar);
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(!t.appearance.format_bar);
+    let desc = t.run("workspace.openSettings", &json!({})).unwrap();
+    let editor = desc["sections"].as_array().unwrap().iter().find(|s| s["id"] == "editor").unwrap();
+    assert_eq!(editor["settings"][1]["value"], json!(false));
+    // The options of files and templates too.
+    s.run("files.setNewNoteFolder", &json!({"folder": "/Inbox/"})).unwrap();
+    s.run("files.setUpdateLinks", &json!({"value": false})).unwrap();
+    s.run("templates.setDateFormat", &json!({"format": "DD/MM/YYYY"})).unwrap();
+    assert!(s.run("files.setNewNoteFolder", &json!({"folder": "../out"})).is_err());
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.options.new_note_folder, "Inbox");
+    assert_eq!(t.options.new_note_location, crate::options::NewNoteLocation::Folder);
+    assert!(!t.options.update_links);
+    assert_eq!(t.options.date_format, "DD/MM/YYYY");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// "Default location for new notes": New Note and links to missing notes create their note
+/// in the vault's root, the open note's folder, or a chosen folder (created if needed).
+#[test]
+fn new_notes_go_where_the_setting_says() {
+    let (dir, mut s) = temp_vault("newnotes-location");
+    std::fs::create_dir_all(dir.join("projects/deep")).unwrap();
+    std::fs::write(dir.join("projects/plan.md"), "see [[Missing]]\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "projects/plan.md"})).unwrap();
+
+    s.run("files.setNewNoteLocation", &json!({"location": "current"})).unwrap();
+    let r = s.run("file.new", &json!({})).unwrap();
+    assert_eq!(r["created"], json!("projects/Untitled.md"));
+
+    s.run("files.setNewNoteFolder", &json!({"folder": "Inbox"})).unwrap();
+    let r = s.run("file.new", &json!({})).unwrap();
+    assert_eq!(r["created"], json!("Inbox/Untitled.md"));
+    let r = s.run("file.new", &json!({"folder": ""})).unwrap();
+    assert_eq!(r["created"], json!("Untitled.md"), "an explicit folder wins");
+
+    s.run("file.open", &json!({"path": "projects/plan.md"})).unwrap();
+    s.run("link.followLink", &json!({"target": "Missing"})).unwrap();
+    assert!(dir.join("Inbox/Missing.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md « Renommer la note ouverte la marque modifiée » : renaming is no edit of the text
+/// (no modified mark, no undo step), and undoing an earlier edit keeps the new name.
+#[test]
+fn renaming_the_open_note_is_not_an_edit() {
+    let (dir, mut s) = temp_vault("rename-clean");
+    std::fs::write(dir.join("A.md"), "# A\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.rename", &json!({"to": "B.md"})).unwrap();
+    assert_eq!(s.tab.doc.title, "B");
+    assert!(!s.tab.dirty);
+    assert!(!s.can_undo(), "{:?}", s.undo_labels());
+    s.run("text.insert", &json!({"text": "x"})).unwrap();
+    s.run("file.rename", &json!({"to": "C.md"})).unwrap();
+    assert_eq!(s.undo_labels().len(), 1, "{:?}", s.undo_labels());
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.title, "C");
+    assert_eq!(s.tab.doc.plain_text(), "# A");
+    s.run("edit.redo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.title, "C");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Insert Template: the template folder's notes are listed; one is inserted at the caret with
+/// its placeholders filled, and its properties join the note's (the note's own win).
+#[test]
+fn a_template_is_inserted_with_its_placeholders_filled() {
+    let (dir, mut s) = temp_vault("template");
+    std::fs::create_dir_all(dir.join("Templates/work")).unwrap();
+    std::fs::write(
+        dir.join("Templates/Meeting.md"),
+        "---\ntags: meeting\nstatus: draft\n---\n# {{title}} — {{date:dddd D MMMM}}\nAt {{time}}, {{date}}. {{unknown}} {{\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("Templates/work/Weekly.md"), "week {{date:YYYY-[W]MM}}\n").unwrap();
+    std::fs::write(dir.join("Plan.md"), "---\nstatus: done\n---\nintro\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(matches!(s.run("tools.insertTemplate", &json!({})), Err(crate::CmdError::Disabled(_))));
+    s.run("templates.setFolder", &json!({"folder": "Templates"})).unwrap();
+    assert_eq!(s.run("tools.insertTemplate", &json!({})).unwrap()["templates"], json!(["Meeting", "work/Weekly"]));
+
+    s.run("file.open", &json!({"path": "Plan.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.enter", &json!({})).unwrap();
+    let r = s.run("tools.insertTemplate", &json!({"name": "Meeting", "now": "2026-10-21T09:05"})).unwrap();
+    assert_eq!(r["properties"], json!(["tags"]));
+    assert_eq!(s.tab.doc.plain_text(), "intro\n# Plan — Wednesday 21 October\nAt 09:05, 2026-10-21. {{unknown}} {{");
+    s.run("file.save", &json!({})).unwrap();
+    let saved = std::fs::read_to_string(dir.join("Plan.md")).unwrap();
+    assert!(saved.starts_with("---\nstatus: done\ntags: meeting\n---\n"), "{saved}");
+    // One undo step takes it all back.
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "intro\n");
+    assert!(s.run("tools.insertTemplate", &json!({"name": "../Plan"})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// BUGS.md « options sur les nœuds »: Copy path (three ways) and Move file to a folder.
+#[test]
+fn notes_paths_are_copied_and_notes_moved_into_folders() {
+    let (dir, mut s) = temp_vault("copypath");
+    std::fs::write(dir.join("notes/Été 2.md"), "x").unwrap();
+    std::fs::write(dir.join("A.md"), "[[Été 2]]").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let vault = dir.file_name().unwrap().to_str().unwrap().to_string();
+    let url = s.run("file.copyUrl", &json!({"path": "notes/Été 2.md"})).unwrap();
+    assert_eq!(url["text"], json!(format!("pyrite://open?vault={vault}&file=notes%2F%C3%89t%C3%A9%202")));
+    assert_eq!(s.clipboard, url["text"].as_str().unwrap());
+    assert_eq!(s.run("file.copyPath", &json!({"path": "notes/Été 2.md"})).unwrap()["text"], json!("notes/Été 2.md"));
+    let sys = s.run("file.copySystemPath", &json!({"path": "notes/Été 2.md"})).unwrap();
+    assert!(std::path::Path::new(sys["text"].as_str().unwrap()).is_absolute());
+    assert!(s.run("file.copyPath", &json!({})).is_err(), "no note open, no path");
+    assert_eq!(s.run("vault.folders", &json!({})).unwrap()["folders"], json!(["", "notes"]));
+    s.run("vault.moveFile", &json!({"from": "notes/Été 2.md", "folder": ""})).unwrap();
+    assert!(dir.join("Été 2.md").exists());
+    assert!(s.run("vault.moveFile", &json!({"from": "Été 2.md", "folder": ""})).is_err());
+    s.run("vault.moveFile", &json!({"from": "A.md", "folder": "notes"})).unwrap();
+    assert!(dir.join("notes/A.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Attachments: a file added goes to the attachments folder (Settings › Files and links) under
+/// a free name and is embedded at the caret; embeds resolve by path, from the note's folder, or
+/// by name anywhere in the vault.
+#[test]
+fn attachments_are_added_and_embeds_resolve() {
+    let (dir, mut s) = temp_vault("attach");
+    let outside = std::env::temp_dir().join(format!("pyrite-attach-src-{}", std::process::id()));
+    std::fs::create_dir_all(&outside).unwrap();
+    std::fs::write(outside.join("Photo one.png"), b"\x89PNG fake").unwrap();
+    std::fs::write(dir.join("notes/A.md"), "x").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "notes/A.md"})).unwrap();
+    s.run("files.setAttachmentFolder", &json!({"folder": "assets"})).unwrap();
+    let src = outside.join("Photo one.png");
+    let r = s.run("file.addAttachment", &json!({"source": src})).unwrap();
+    assert_eq!(r["embed"], json!("![[Photo one.png]]"));
+    assert!(dir.join("assets/Photo one.png").exists());
+    assert_eq!(s.tab.doc.plain_text(), "![[Photo one.png]]x");
+    // Again: a free name.
+    let r = s.run("file.addAttachment", &json!({"source": src, "insert": false})).unwrap();
+    assert_eq!(r["path"], json!("assets/Photo one 1.png"));
+    // Under the note's folder.
+    s.run("files.setAttachmentFolder", &json!({"folder": "./img"})).unwrap();
+    s.run("file.addAttachment", &json!({"source": src, "insert": false})).unwrap();
+    assert!(dir.join("notes/img/Photo one.png").exists());
+    let r = s.run("link.resolveEmbed", &json!({"target": "Photo one.png|300"})).unwrap();
+    assert_eq!(r, json!({"kind": "image", "path": "assets/Photo one.png", "width": 300.0}));
+    let r = s.run("link.resolveEmbed", &json!({"target": "img/Photo%20one.png"})).unwrap();
+    assert_eq!(r["path"], json!("notes/img/Photo one.png"), "from the note's folder");
+    assert_eq!(
+        s.run("link.resolveEmbed", &json!({"target": "A#Intro"})).unwrap(),
+        json!({"kind": "note", "path": "notes/A.md", "heading": "Intro"})
+    );
+    assert_eq!(
+        s.run("link.resolveEmbed", &json!({"target": "../../etc/passwd.png"})).unwrap()["kind"],
+        json!("missing")
+    );
+    assert!(s.run("files.setAttachmentFolder", &json!({"folder": "../out"})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&outside);
+}
+
+/// Export to PDF: next to the note by default, or where asked; the note is unchanged.
+#[test]
+fn notes_are_exported_to_pdf() {
+    let (dir, mut s) = temp_vault("pdf");
+    std::fs::write(dir.join("notes/Trip.md"), "# Trip\nSome **text**.").unwrap();
+    s.run("file.open", &json!({"path": "notes/Trip.md"})).unwrap();
+    let r = s.run("file.exportPdf", &json!({})).unwrap();
+    assert_eq!(r["pages"], json!(1));
+    let pdf = std::fs::read(dir.join("notes/Trip.pdf")).unwrap();
+    assert!(pdf.starts_with(b"%PDF-1.7") && pdf.ends_with(b"%%EOF\n"));
+    s.run("file.exportPdf", &json!({"path": "out/letter.pdf", "pageSize": "letter"})).unwrap();
+    assert!(
+        String::from_utf8_lossy(&std::fs::read(dir.join("out/letter.pdf")).unwrap())
+            .contains("/MediaBox [0 0 612.00 792.00]")
+    );
+    assert!(s.run("file.exportPdf", &json!({"pageSize": "a0"})).is_err());
+    assert!(!s.tab.dirty);
+
+    // #13: a picture embedded alone on its line is drawn (with its transparency); page numbers.
+    let mut png = Vec::new();
+    image::RgbaImage::from_fn(40, 20, |x, _| image::Rgba([200, 30, 30, if x < 20 { 255 } else { 0 }]))
+        .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+        .unwrap();
+    std::fs::write(dir.join("notes/red.png"), &png).unwrap();
+    std::fs::write(
+        dir.join("notes/Pics.md"),
+        "# Pics\n![[red.png|100]]\ntext ![[red.png]] inline\n![missing](nope.png)",
+    )
+    .unwrap();
+    s.run("file.open", &json!({"path": "notes/Pics.md"})).unwrap();
+    s.run("file.exportPdf", &json!({"pageNumbers": true})).unwrap();
+    let pdf = String::from_utf8_lossy(&std::fs::read(dir.join("notes/Pics.pdf")).unwrap()).into_owned();
+    assert_eq!(pdf.matches("/Subtype /Image").count(), 2, "the picture and its alpha");
+    assert!(pdf.contains("/Width 40 /Height 20 /ColorSpace /DeviceRGB") && pdf.contains("/SMask"));
+    assert!(pdf.contains("/XObject << /Im0"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A name can't hold `/ \ : * ? " < > |` (as in Obsidian): `file.rename` refuses it and leaves
+/// the note where it was; folders in `to` still move it.
+#[test]
+fn renaming_refuses_characters_a_name_cant_hold() {
+    let (dir, mut s) = temp_vault("bad-names");
+    std::fs::write(dir.join("A.md"), "# A\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    for bad in ["Plan: B.md", "Why?.md", "a|b.md", "notes/x*y.md"] {
+        let e = s.run("file.rename", &json!({"to": bad})).unwrap_err();
+        assert!(matches!(e, crate::CmdError::Params(_)), "{bad}: {e}");
+    }
+    assert!(dir.join("A.md").exists());
+    s.run("file.rename", &json!({"to": "notes/Plan B.md"})).unwrap();
+    assert!(dir.join("notes/Plan B.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}

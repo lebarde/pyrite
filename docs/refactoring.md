@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-22 · **Last updated:** 2026-10-22 · **Change:** minor (R3 done: typed parameters) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-22 · **Last updated:** 2026-10-23 · **Change:** minor (R4: the longest files split) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -75,7 +75,7 @@ pub struct Session { tabs: Vec<Tab>, active: usize, layout: PaneLayout, /* windo
 
 **How:** one mechanical commit that adds the accessors and moves every command to them, with
 behaviour unchanged and all tests green. Then a second commit that replaces the swap.
-`tests_behavior.rs` and the UI tests are the safety net. Add one test that runs every command
+The behaviour tests (`tests_behavior/`) and the UI tests are the safety net. Add one test that runs every command
 example while a graph tab and a canvas tab are open.
 
 ## R2 — Command traits as flags, not id prefixes
@@ -150,9 +150,27 @@ feeds:
 Unknown fields become an error. Migrate area by area; the `params` string stays as the human
 summary.
 
-## R4 — Split the long UI functions
+## R4 — Split the long files and functions
 
-**Ongoing, with the tickets that touch them; not a project of its own.**
+**Files split on 2026-10-23; the long functions remain, ongoing with the tickets that touch them.**
+
+The longest files were cut along the jobs (often the sections) they already had, code moved as
+is, the same functions and tests before and after, one commit each:
+
+| Was | Now |
+|---|---|
+| `ui/src/lib.rs` (3,598 lines) | `lib.rs` (`App`, its frame loop, `run`), `palette.rs`, `dialogs.rs`, `panes.rs`, `keys.rs`, `tests.rs` |
+| `render/src/math.rs` (2,757) | `math/`: `mod.rs` (API, `$$` blocks), `node.rs`, `symbols.rs`, `parse.rs`, `layout.rs`, `linear.rs`, `tests.rs` |
+| `engine/src/tests_behavior.rs` (2,033) | `tests_behavior/`: `editing`, `links`, `vault`, `views`, `workspace` |
+| `ui/src/editor.rs` (1,600) | `editor/`: `mod.rs` (`Editor`, `show_view`), `layout.rs`, `paint.rs`, `hit.rs` |
+| `engine/src/pdf.rs` (1,440) | `pdf/`: `mod.rs` (`export`), `theme.rs`, `fonts.rs`, `layout.rs`, `draw.rs`, `pictures.rs`, `tests.rs` |
+| `engine/src/graph_view.rs` (1,217) | `graph_view/`: `mod.rs` (data), `timelapse.rs`, `forces.rs`, `svg.rs`, `tests.rs` |
+| `render/src/code.rs` (1,087) | `code/`: `mod.rs` (the highlighter), `languages.rs` (the data), `tests.rs` |
+
+In a folder module, an item is `pub(super)` only when a sibling uses it, and the public items
+keep their paths (re-exported).
+
+The long functions:
 
 The egui front end has a few functions that are long because immediate-mode code reads top to
 bottom:
@@ -165,16 +183,13 @@ bottom:
 | `ui::App::ui` | ~200 |
 | `ui::graph::GraphPane::show` | ~170 |
 
-`crates/ui/src/lib.rs` (about 1,460 lines without its tests) holds the app, the palette, the
-keyboard and the dialogs. Rules:
+Two of them grew since: `ui::editor::Editor::show_view` is now about 420 lines and
+`engine::pdf::export` about 510. Rules:
 
-- When a ticket touches one of these, move the palette into `ui/palette.rs` and the keyboard
-  into `ui/keys.rs`.
 - Cut each long function into input / layout / paint steps.
 - Keep `App` as the dispatcher.
 
-Two other engine functions are long too. They are measured, not urgent: `engine::pdf::export`
-(~260 lines) and `engine::icons::for_command` (a 140-line table that could become data).
+Another engine function is long too, measured, not urgent: `engine::icons::for_command` (a 140-line table that could become data).
 
 ## Not debts
 
@@ -187,6 +202,7 @@ Two other engine functions are long too. They are measured, not urgent: `engine:
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-23 | minor | R4: the seven longest files split |
 | 2026-10-22 | minor | R3 done: typed parameters, their schema in commands, MCP, the palette and the hostile test |
 | 2026-10-21 | minor | R1 done: panes as a tree, a tab bar per pane |
 | 2026-10-21 | minor | R1 first half: tabs as values, whole-tab rollback |

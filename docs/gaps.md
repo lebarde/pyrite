@@ -17,7 +17,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 |---|---|---|---|---|---|---|
 | 1 | **Hand check of the alpha gate** | B | every row passes in automated tests and headless screenshots only; the owner starts testing on 2026-10-21 | no person has used the desktop app on a real vault | ~2 | [roadmap.md](roadmap.md#alpha-gate-core-workflows) |
 | 17 | **Refactoring R3** | — | R1 (tabs as values, the pane tree) and R2 done; left: free-text parameters (R3) ([refactoring.md](refactoring.md)) | extensions (#14) cost more until it's done | ~10 | [refactoring.md](refactoring.md) |
-| 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (types, titles, folded), code syntax highlighting (18 language families, `span.code-*`), footnotes (raised labels, definitions) done; `$math$` recognised but not rendered; no Mermaid, footnotes not renumbered or gathered at the end in Reading view, no callout icons or click to unfold; the PDF prints code without colours | notes written in Obsidian look wrong | ~18 | [target-app-parity.md](target-app-parity.md) |
+| 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (types, titles, icons, click to fold), code syntax highlighting (18 language families), footnotes (renumbered and gathered in Reading view) done; the PDF prints code in colour, callouts and footnotes; `$math$` not rendered and no Mermaid (both in review); Reading view still shows code fences' ``` lines; callouts back to back touch | notes written in Obsidian look wrong | ~10 | [target-app-parity.md](target-app-parity.md) |
 | 5 | **CSS theming and visual polish** | — | coherent CSS subset, vocabulary, variable tiers and accent/size/font settings done (T1–T4), fonts in the settings; two bundled font families, not yet compared side by side | first impression, comfort | ~8 | [theming.md](theming.md) |
 | 6 | **Search, the rest** | — | search pane with Obsidian's query language (words, phrases, `/regex/`, `OR`, groups, exclusions, `file:` `path:` `content:` `tag:` `line:` `block:` `section:` `task:` `match-case:`, `[property:value]`), fuzzy palette and switcher done; no search-and-replace across files, saved searches, embedded query blocks | power search | ~6 | [ui-parity.md](ui-parity.md) |
 | 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts; saved in `.pyrite/`); missing: CSS snippets list, hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
@@ -62,6 +62,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | #18 narrowed: callout icons and folding, footnotes in Reading view, PDF colours |
 | 2026-10-22 | minor | #19 narrowed: bookmarks, random note |
 | 2026-10-22 | minor | #19 narrowed: unlinked mentions, linked mentions with lines |
 | 2026-10-22 | minor | #19 narrowed: Markdown links are links (backlinks, graph, follow, rewritten on rename) |

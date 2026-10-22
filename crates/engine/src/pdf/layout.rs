@@ -1,0 +1,303 @@
+//! A note's lines as paragraphs of styled spans (as in Reading view), then broken into lines
+//! that fit the page's width.
+
+use pyrite_model::{Block, BlockKind, line};
+use pyrite_render::math::{self, MathLayout};
+use pyrite_render::{Display, Mode, code, footnote, render_code_line, render_line};
+
+use super::fonts::{FontKey, Fonts};
+use super::theme::Palette;
+use super::{CODE_BG, LINK, MATH_INLINE, MUTED, RULE, Rgb, TEXT};
+
+/// A piece of text with one look.
+#[derive(Clone, Debug)]
+pub(super) struct Span {
+    pub(super) text: String,
+    pub(super) font: FontKey,
+    pub(super) color: Rgb,
+    pub(super) strike: bool,
+    pub(super) mark: bool,
+    /// Raised and smaller (a footnote's number).
+    pub(super) rise: bool,
+    /// Inline math: drawn from its layout (the span's text is its linear form).
+    pub(super) math: Option<std::sync::Arc<MathLayout>>,
+}
+
+/// How a block is laid out.
+#[derive(Clone, Debug)]
+pub(super) struct Para {
+    pub(super) spans: Vec<Span>,
+    pub(super) size: f32,
+    /// Left indent, in points.
+    pub(super) indent: f32,
+    pub(super) space_before: f32,
+    pub(super) space_after: f32,
+    /// A bar on the left (quotes; a callout's in its colour).
+    pub(super) bar: Option<Rgb>,
+    /// A background behind each line (code blocks).
+    pub(super) background: Option<Rgb>,
+    /// A horizontal rule instead of text.
+    pub(super) rule: bool,
+    /// A Mermaid diagram instead of text.
+    pub(super) figure: Option<pyrite_render::mermaid::Geometry>,
+    /// A `$$` block's formula instead of text, centred.
+    pub(super) math: Option<MathLayout>,
+    /// A picture instead of text: its target, and the width asked for (pixels).
+    pub(super) picture: Option<(String, Option<f32>)>,
+}
+
+/// Characters a font may lack, as text it has.
+fn stand_in(c: char) -> Option<&'static str> {
+    match c {
+        '☐' => Some("[ ] "),
+        '☑' => Some("[x] "),
+        _ => None,
+    }
+}
+
+/// How a block is read: a plain line, a callout's (type, first line), a highlighted code
+/// line, a footnote gathered at the end.
+#[derive(Clone, Copy, Debug)]
+pub(super) enum Role {
+    Line,
+    Callout(pyrite_render::callout::CalloutType, bool),
+    Code(code::CodeLine),
+    Footnote,
+}
+
+/// A block as a paragraph.
+pub(super) fn para_of(
+    block: &Block,
+    base: f32,
+    role: Role,
+    notes: &footnote::Footnotes,
+    palette: &Palette,
+) -> Option<Para> {
+    let text = block.text.as_str();
+    let trimmed = text.trim();
+    let mut p = Para {
+        spans: Vec::new(),
+        size: base,
+        indent: 0.0,
+        space_before: 0.0,
+        space_after: base * 0.45,
+        bar: None,
+        background: None,
+        rule: false,
+        figure: None,
+        math: None,
+        picture: None,
+    };
+    if block.kind == BlockKind::Normal && matches!(trimmed, "---" | "***" | "___") {
+        p.rule = true;
+        p.space_before = base * 0.4;
+        p.space_after = base * 0.8;
+        return Some(p);
+    }
+    let mut rl = match role {
+        Role::Callout(kind, title) => pyrite_render::render_callout_line(block, kind, title, Mode::Reading, false),
+        Role::Code(c) => render_code_line(block, c),
+        Role::Footnote => footnote::render_footnote(block, notes),
+        Role::Line => render_line(block, Mode::Reading, false),
+    };
+    footnote::renumber(&mut rl, text, notes);
+    let heading = block.kind.heading_level();
+    let (mut bold_line, mut mono_line, mut color_line) = (false, false, TEXT);
+    if let Some(level) = heading {
+        p.size =
+            base * [2.0, 1.6, 1.35, 1.18, 1.05, 1.0].get(usize::from(level).saturating_sub(1)).copied().unwrap_or(1.0);
+        p.space_before = p.size * 0.7;
+        p.space_after = p.size * 0.35;
+        bold_line = true;
+    }
+    match rl.elem.tag {
+        "blockquote" => {
+            p.bar = Some(RULE);
+            p.indent = 14.0;
+            color_line = MUTED;
+            // A callout: its colour's bar and tint, its title bold in its colour.
+            let title = rl.elem.classes.contains(&"callout-title");
+            bold_line = title;
+            if let Some((c, tint)) = rl.elem.classes.iter().find_map(|c| palette.callout(c)) {
+                p.bar = Some(c);
+                p.background = Some(tint);
+                p.space_after = 0.0;
+                color_line = if title { c } else { TEXT };
+            }
+        }
+        "pre" => {
+            if rl.elem.classes.contains(&"fence") {
+                return None;
+            }
+            mono_line = true;
+            p.size = base * 0.88;
+            p.background = Some(CODE_BG);
+            p.indent = 6.0;
+            p.space_after = 0.0;
+        }
+        "li" => {
+            let info = line::classify(text);
+            let depth = text
+                .get(..info.indent)
+                .map_or(0, |s| s.chars().map(|c| if c == '\t' { 2 } else { 1 }).sum::<usize>() / 2);
+            p.indent = 14.0 * (depth.min(8) as f32 + 1.0);
+            p.space_after = base * 0.2;
+            if rl.elem.classes.contains(&"done") {
+                color_line = MUTED;
+            }
+        }
+        _ => {}
+    }
+    for r in &rl.runs {
+        // The icons the screen draws in code (a callout's, its chevron, a footnote's way back).
+        let icon = ["callout-icon", "callout-fold", "footnote-backref"];
+        if r.nodes.iter().any(|n| n.classes.first().is_some_and(|c| icon.contains(c))) {
+            continue;
+        }
+        let piece = match r.display {
+            Display::Hidden => continue,
+            Display::Text => text.get(r.range.clone()).unwrap_or("").to_string(),
+            Display::Replace(s) => {
+                s.chars().map(|c| stand_in(c).map_or_else(|| c.to_string(), str::to_string)).collect()
+            }
+            Display::Math => {
+                let tex = text.get(r.range.clone()).unwrap_or("");
+                let layout = math::layout(tex, math::display_inline(text, &r.range));
+                p.spans.push(Span {
+                    text: math::linear(tex),
+                    font: FontKey::Math,
+                    color: color_line,
+                    strike: false,
+                    mark: false,
+                    rise: false,
+                    math: Some(std::sync::Arc::new(layout)),
+                });
+                continue;
+            }
+        };
+        if piece.is_empty() {
+            continue;
+        }
+        let (mut bold, mut italic, mut mono, mut color, mut strike, mut mark, mut rise) =
+            (bold_line, false, mono_line, color_line, false, false, false);
+        for n in &r.nodes {
+            match n.tag {
+                "strong" => bold = true,
+                "em" => italic = true,
+                "code" => mono = true,
+                "del" => strike = true,
+                "mark" => mark = true,
+                "a" => color = LINK,
+                "span" if n.classes.contains(&"tag") => color = LINK,
+                "span" if n.classes.contains(&"comment") => continue,
+                "span" if n.classes.contains(&"footnote") => {
+                    color = LINK;
+                    rise = rl.elem.classes != ["footnote-def"];
+                }
+                "span" => {
+                    if let Some(c) = n.classes.first().and_then(|c| palette.code(c)) {
+                        color = c;
+                    }
+                    italic |= n.classes.contains(&"code-comment");
+                }
+                _ => {}
+            }
+        }
+        // Liberation Mono has no italic: a code comment stays upright there.
+        let italic = italic && !mono;
+        p.spans.push(Span {
+            text: piece,
+            font: FontKey::of(bold, italic, mono),
+            color,
+            strike,
+            mark,
+            rise,
+            math: None,
+        });
+    }
+    if p.spans.iter().all(|s| s.text.trim().is_empty()) && p.background.is_none() {
+        // An empty line: a little space.
+        p.spans.clear();
+        p.space_after = base * 0.5;
+    }
+    Some(p)
+}
+
+/// A span's text size (a raised footnote number is smaller).
+pub(super) fn span_size(p: &Para, s: &Span) -> f32 {
+    if s.rise { p.size * 0.7 } else { p.size }
+}
+
+/// One placed line of a paragraph: its pieces (x from the indent, span) and height.
+pub(super) struct PlacedLine {
+    pub(super) pieces: Vec<(f32, Span, f32)>,
+}
+
+/// Break a paragraph into lines no wider than `width` (words stay whole unless longer).
+pub(super) fn break_lines(fonts: &mut Fonts, p: &Para, width: f32) -> Vec<PlacedLine> {
+    let mut lines: Vec<PlacedLine> = Vec::new();
+    let mut cur: Vec<(f32, Span, f32)> = Vec::new();
+    let mut x = 0.0f32;
+    for span in &p.spans {
+        let size = span_size(p, span);
+        if let Some(m) = &span.math {
+            // A formula is one word.
+            let w = m.width * size * MATH_INLINE;
+            if x + w > width && x > 0.0 {
+                lines.push(PlacedLine { pieces: std::mem::take(&mut cur) });
+                x = 0.0;
+            }
+            cur.push((x, span.clone(), w));
+            x += w;
+            continue;
+        }
+        // Words with the spaces that follow them.
+        let mut word = String::new();
+        let mut words: Vec<String> = Vec::new();
+        for c in span.text.chars() {
+            word.push(c);
+            if c == ' ' {
+                words.push(std::mem::take(&mut word));
+            }
+        }
+        if !word.is_empty() {
+            words.push(word);
+        }
+        for w in words {
+            let ww = fonts.width(span.font, &w, size);
+            let visible = fonts.width(span.font, w.trim_end(), size);
+            if x + visible > width && x > 0.0 {
+                lines.push(PlacedLine { pieces: std::mem::take(&mut cur) });
+                x = 0.0;
+                if w.trim().is_empty() {
+                    continue;
+                }
+            }
+            if visible > width {
+                // A word longer than the line: cut it by characters.
+                let mut piece = String::new();
+                let mut pw = 0.0;
+                for c in w.chars() {
+                    let cw = fonts.glyph(span.font, c, size).1;
+                    if x + pw + cw > width && !piece.is_empty() {
+                        cur.push((x, Span { text: std::mem::take(&mut piece), ..span.clone() }, pw));
+                        lines.push(PlacedLine { pieces: std::mem::take(&mut cur) });
+                        x = 0.0;
+                        pw = 0.0;
+                    }
+                    piece.push(c);
+                    pw += cw;
+                }
+                cur.push((x, Span { text: piece, ..span.clone() }, pw));
+                x += pw;
+                continue;
+            }
+            cur.push((x, Span { text: w, ..span.clone() }, ww));
+            x += ww;
+        }
+    }
+    if !cur.is_empty() || lines.is_empty() {
+        lines.push(PlacedLine { pieces: cur });
+    }
+    lines
+}

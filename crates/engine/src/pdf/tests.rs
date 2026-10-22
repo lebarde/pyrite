@@ -1,0 +1,141 @@
+use super::*;
+
+fn read_xref(pdf: &[u8]) -> usize {
+    let tail = String::from_utf8_lossy(pdf.get(pdf.len().saturating_sub(40)..).unwrap_or(&[])).to_string();
+    tail.split("startxref").nth(1).and_then(|r| r.split_whitespace().next()).and_then(|n| n.parse().ok()).unwrap()
+}
+
+#[test]
+fn a_note_becomes_a_valid_pdf() {
+    let doc = Document::from_text(
+        "# Title\nSome **bold**, *italic*, `code`, ~~gone~~, ==marked== and [[link]]. Été ✓ 漢\n- [ ] task\n- item\n> quote\n---\n```\nlet x = 1;\n```",
+    )
+    .unwrap();
+    let (pdf, pages) = export(&doc, &Options { title: Some("My note".into()), ..Options::default() }).unwrap();
+    assert_eq!(pages, 1);
+    assert!(pdf.starts_with(b"%PDF-1.7"));
+    let xref = read_xref(&pdf);
+    assert_eq!(pdf.get(xref..xref + 4), Some(&b"xref"[..]));
+    let text = String::from_utf8_lossy(&pdf);
+    for needle in ["/Type /Catalog", "/Count 1", "/LiberationSans-Bold", "/LiberationMono", "/ToUnicode", "/Identity-H"]
+    {
+        assert!(text.contains(needle), "{needle}");
+    }
+    // Every object's offset in the table is where the object starts.
+    let table = text.split("xref\n").last().unwrap();
+    for (i, line) in table.lines().skip(2).take_while(|l| l.ends_with(" n ")).enumerate() {
+        let off: usize = line.get(..10).unwrap().parse().unwrap();
+        assert!(pdf[off..].starts_with(format!("{} 0 obj", i + 1).as_bytes()), "object {}", i + 1);
+    }
+}
+
+/// Every content stream of a PDF, inflated.
+fn contents(pdf: &[u8]) -> String {
+    let mut out = String::new();
+    let mut at = 0;
+    while let Some(i) = pdf[at..].windows(10).position(|w| w == b">>\nstream\n") {
+        let start = at + i + 10;
+        let Some(len) = pdf[start..].windows(10).position(|w| w == b"\nendstream") else { break };
+        if let Ok(d) = miniz_oxide::inflate::decompress_to_vec_zlib(&pdf[start..start + len]) {
+            out.push_str(&String::from_utf8_lossy(&d));
+        }
+        at = start + len;
+    }
+    out
+}
+
+/// #18: code blocks in the theme's `--code-*` colours, callouts in their colour (bar and
+/// title), footnotes numbered and gathered at the end as in Reading view.
+#[test]
+fn code_callouts_and_footnotes_are_printed_in_colour() {
+    let doc = Document::from_text(
+        "```rust\nfn main() { let x = 1; }\n```\n> [!warning] Careful\n> body\nClaim[^src].\n[^src]: Second\nend",
+    )
+    .unwrap();
+    let opts = Options::default();
+    let (pdf, _) = export(&doc, &opts).unwrap();
+    let c = contents(&pdf);
+    let pal = &opts.palette;
+    let keyword = pal.code("code-keyword").unwrap();
+    assert_ne!(keyword, TEXT);
+    assert!(c.contains(&color_op(keyword, false)), "keywords in --code-keyword");
+    assert!(c.contains(&color_op(pal.code("code-number").unwrap(), false)));
+    let (warning, _) = pal.callout("callout-warning").unwrap();
+    assert!(c.contains(&format!("{} {:.2}", color_op(warning, false), 56.0 + 2.0)), "the bar in its colour");
+    assert!(c.matches(&color_op(warning, false)).count() >= 2, "the bar and the title");
+    // The footnote's number is raised; its definition comes after the note's last line.
+    assert!(c.contains(&format!("{:.2} Ts", 11.0 * 0.35)));
+    let mut f = Fonts::new();
+    let (end, second) = (f.encode(FontKey::Sans, "end"), f.encode(FontKey::Sans, "Second"));
+    let (e, s) = (c.find(&format!("<{end}>")).unwrap(), c.find(&format!("<{second}>")).unwrap());
+    assert!(e < s, "gathered at the end");
+    // A dark theme prints its light colours.
+    let mut dark = crate::appearance::Appearance::default();
+    dark.scheme = pyrite_style::Scheme::Dark;
+    dark.rebuild();
+    assert_eq!(Palette::of(&dark), *pal);
+}
+
+/// #13: a picture alone on its line is drawn at the width asked for (a pixel is ¾ point),
+/// never wider than the text; an embed inside text stays text; page numbers at the foot.
+#[test]
+fn pictures_and_page_numbers() {
+    let doc = Document::from_text("![[a.png|200]]\nsee ![[a.png]] here\n![[big.png]]").unwrap();
+    let mut opts = Options { page_numbers: true, ..Options::default() };
+    let pic = |w: u32, h: u32| Picture { width: w, height: h, rgb: vec![9; (w * h * 3) as usize], alpha: None };
+    opts.pictures.insert("a.png|200".into(), pic(10, 5));
+    opts.pictures.insert("big.png".into(), pic(4000, 1000));
+    let (pdf, pages) = export(&doc, &opts).unwrap();
+    assert_eq!(pages, 1);
+    let c = contents(&pdf);
+    assert!(c.contains("q 150.00 0 0 75.00 56.00"), "200 px asked: 150 pt wide");
+    let width = A4.0 - 112.0;
+    assert!(c.contains(&format!("q {width:.2} 0 0 {:.2} 56.00", width / 4.0)), "too wide: the text's width");
+    assert_eq!(c.matches(" Do Q").count(), 2);
+    assert!(c.contains(" 28.00 Td"), "the page number at the foot");
+    assert!(!String::from_utf8_lossy(&pdf).contains("/SMask"));
+    for junk in ["![[", "![[]]", "![]()", "![a](b", "![[a]] ![[b]]", "![x](![y](z))"] {
+        let _ = picture_embed(junk);
+    }
+}
+
+/// Mermaid diagrams are drawn (paths and their labels); one that can't be drawn stays code.
+#[test]
+fn mermaid_diagrams_are_drawn() {
+    let doc =
+        Document::from_text("```mermaid\ngraph TD\nStart-->Finish\n```\n```mermaid\ngraph TD\nA[oops\n```").unwrap();
+    assert_eq!(figures(&doc, 11.0).len(), 1);
+    let mut fonts = Fonts::new();
+    let mut page = String::new();
+    let (_, g) = figures(&doc, 11.0).into_iter().next().unwrap();
+    draw_figure(&mut page, &mut fonts, &g, &Palette::default().mermaid, 56.0, 700.0, 1.0);
+    assert!(page.contains(" B") && page.contains(" Tj ET"), "{page}");
+    let (pdf, pages) = export(&doc, &Options::default()).unwrap();
+    assert_eq!(pages, 1);
+    assert!(pdf.starts_with(b"%PDF"));
+}
+
+/// Math (#18) is drawn from its layout in the embedded math font.
+#[test]
+fn math_is_drawn() {
+    let doc =
+        Document::from_text("Euler: $e^{i\\pi} + 1 = 0$\n$$\n\\sum_{k=1}^n k = \\frac{n(n+1)}{2}\n$$\nafter").unwrap();
+    let (pdf, pages) = export(&doc, &Options::default()).unwrap();
+    assert_eq!(pages, 1);
+    let text = String::from_utf8_lossy(&pdf);
+    for needle in ["/STIXTwoMath-Regular", "/CIDFontType0", "/FontFile3", "/Subtype /OpenType"] {
+        assert!(text.contains(needle), "{needle}");
+    }
+    assert!(text.contains("/F6 "), "the math font is a page resource");
+}
+
+#[test]
+fn long_notes_take_pages_and_long_words_are_cut() {
+    let text = format!("{}\n{}", "word ".repeat(4000), "x".repeat(3000));
+    let doc = Document::from_text(&text).unwrap();
+    let (_, pages) = export(&doc, &Options::default()).unwrap();
+    assert!(pages > 2, "{pages}");
+    assert!(export(&doc, &Options { page: (1.0, f32::NAN), ..Options::default() }).is_err());
+    let (_, pages) = export(&Document::new(), &Options::default()).unwrap();
+    assert_eq!(pages, 1);
+}

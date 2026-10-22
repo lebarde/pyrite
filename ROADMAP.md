@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; the owner's hand check starts on 2026-10-21; the bugs that blocked beta (large vaults, changes made outside Pyrite) are fixed
 
-> **Last reviewed:** 2026-10-22 · **Last updated:** 2026-10-22 · **Change:** minor (code highlighting, footnotes; the owner's icon, the system's folder dialog) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-22 · **Last updated:** 2026-10-22 · **Change:** minor (#18 done but details, R3 done; search, Markdown links, mentions, bookmarks, panes, PDF pictures) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -25,25 +25,23 @@ The catalog is covered; the work now goes into depth, safety and the code's shap
 order of [gaps.md](docs/gaps.md):
 
 1. **The owner's hand check** ([gap #1](docs/gaps.md)) and the bug reports it brings.
-2. **Markdown rendering** ([#18](docs/gaps.md)): math, Mermaid, footnotes gathered in Reading
-   view (callouts, code highlighting and footnotes landed on 2026-10-22). ~18 h.
-3. **Refactoring R3** (milestone R, [refactoring.md](docs/refactoring.md)): typed command
-   parameters, before extensions. ~10 h. (R1 and R2 landed on 2026-10-21.)
-4. Then the depth gaps: search, settings, properties, panes, navigation, editor (#6–#9, #19,
-   #20), and other platforms (#10).
+2. The depth gaps, in the order of [gaps.md](docs/gaps.md): theming polish (#5), search and
+   replace across files (#6), settings (#7), typed properties (#8), panes (#9), page preview
+   (#19), the editor (#20), the rest of Markdown rendering (#18, ~6 h).
+3. Other platforms (#10), then the extension prototype X0 (#14), now that R1–R3 are done.
 
-## Headline numbers (2026-10-22)
+## Headline numbers (2026-10-22, evening)
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 100% (81 / 81) | measured (`cargo xtask parity`); depth varies: see [gaps.md](docs/gaps.md) |
+| Catalog coverage | 100% (91 / 91) | measured (`cargo xtask parity`); depth varies: see [gaps.md](docs/gaps.md) |
 | Feature depth (weighted) | ~52% | estimated ([method](docs/target-app-parity.md#method)), ±10 points |
 | Ready for real work | ~70% (essentials), ~50% (mainstream) | estimated ([readiness](docs/target-app-parity.md#readiness-numbers)) |
-| Commands / tests / code | 186 commands, 289 tests, 33.7k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
+| Commands / tests / code | 202 commands, 357 tests, 46.7k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Opening a vault | 1,000 notes 0.12 s, 5,000 notes 0.49 s (was 5 min 43 s before S1) | measured once (2026-10-21, release, `pyrite-cli run --vault`, synthetic notes of 40 lines with links and tags); `indexing_thousands_of_notes_is_fast` bounds it in CI |
 | Remaining to alpha | ~2 h: a hand check of the gate | estimated |
-| Remaining to beta | ~2 h for the blocking gap ([gaps.md](docs/gaps.md) #1, the hand check); ~97 h with #17–#20 and #5–#9 | estimated (sum of the gaps' hours) |
+| Remaining to beta | ~2 h for the blocking gap ([gaps.md](docs/gaps.md) #1, the hand check); ~60 h with #18–#20 and #5–#9 | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -67,6 +65,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-10-22 | **Markdown rendering** (#18): LaTeX math (`render::math`, our own TeX-subset layout, STIX Two Math), Mermaid diagrams (`render::mermaid`: flowchart, sequence, pie, pure Rust, `document.exportMermaid`), callout icons and click to fold (`format.toggleCalloutFold`), footnotes gathered in Reading view, code without fences in Reading view; the PDF prints all of it, code in colour, pictures and page numbers (#13). **R3 done** (#17): every command's parameters typed (`params!`), schemas in the CLI, MCP and the palette form. **Search** (#6): the full query language (`/regex/`, `OR`, groups, `line:` `block:` `section:` `task:` `match-case:` `[property:value]`). **Navigation** (#19): Markdown links are links (backlinks, graph, follow, rewritten on rename), linked and unlinked mentions with Link, an Outgoing links pane, bookmarks (the vault's Obsidian list read), random note. Panes resized by dragging (#9); a canvas's text cards rendered (#12) |
 | 2026-10-22 | **Code syntax highlighting** (#18, `render::code`): a fence's language (Rust, C/C++, Java/Kotlin/C#, JavaScript/TypeScript, Go, Swift, Python, Ruby, Lua, shells, PowerShell, JSON, YAML, TOML, CSS, SQL, HTML/XML) cuts each line into keywords, strings, comments, numbers, literals, types, functions, variables and keys (`span.code-*`, `--code-*`), block comments and long strings carried from line to line; no dependency. **Footnotes**: `[^1]` shows its label raised (new CSS property `vertical-align`), `[^1]: …` shows "1. …" (`p.footnote-def`). Owner's bugs: the application icon is the owner's `assets/pyrite.svg` (drawn from the SVG by `ui::app_icon`); the vault picker opens the system's folder dialog first (`rfd`, the XDG portal on Linux); `pyrite --install-desktop` writes the desktop entry and icon that GNOME under Wayland needs to show the icon |
 | 2026-10-22 | **R1 done**: the panes are a tree (`engine::panes`), as many as wanted (16 at most), each with its own tab bar; Next/Previous Tab cycle in the pane, a pane whose last tab closes goes, Open Link in Split opens a pane. **Callouts** (#18): `> [!type]` with Obsidian's types and aliases, titles, folded ones, a colour per type (`--callout-color`), in the editor, `document.render` and the PDF. Owner's bugs: a note's name refuses `/ \ : * ? " < > \|` as it is typed (it lost the new name); the window's state is kept under Wayland (it was never saved: no window position there); `--verbose` (or `PYRITE_VERBOSE=1`) on `pyrite` and `pyrite-cli` prints each command, its time and result |
 | 2026-10-21 | R1 first half: a tab is one value (`tabs::Tab`), a failed command puts the whole tab and the layout back. bugs/Renommage.md: a Rename dialog (current name greyed, new name selected), the note's name on top as an editable H1 title (Settings › Show inline title), parameter forms instead of JSON for every command |
@@ -115,6 +114,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Math, Mermaid, R3, search, navigation, bookmarks, panes, PDF pictures; numbers |
 | 2026-10-22 | minor | Code highlighting, footnotes; the owner's icon, the system's folder dialog; numbers |
 | 2026-10-22 | minor | R1 done (pane tree), callouts, owner's bugs (names, Wayland window, --verbose); numbers re-measured |
 | 2026-10-21 | minor | Milestone S, R2, editor menu, state kept on closing, icon; bugs/ folder; numbers re-measured |

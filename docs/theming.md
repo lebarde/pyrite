@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (code tokens, footnotes, `vertical-align`) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callout icons, gathered footnotes) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -37,22 +37,31 @@ app (:root, .theme-light | .theme-dark)
     p (.footnote-def), h1…h6, blockquote (.callout .callout-title .callout-<type>), li (.ul .ol .task .done), pre (.fence),
     tr (.head .delimiter) > th | td                                 one per line
       strong, em, del, mark, code, a (.wikilink .external .embed)
-      span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
+      span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox
+            .callout-icon .callout-fold .footnote-backref)
       span (.code-keyword .code-string .code-comment .code-number .code-literal
             .code-type .code-function .code-variable .code-property)  a token in a code block
       ::selection
+    hr.footnotes                                                    Reading view: the rule above the gathered footnotes
     figure (.image .note .missing)                                  an embed: picture, note, missing
 ```
 
 - A callout's lines (`> [!type]`) are `blockquote.callout` with their type's class
   (`.callout-note`, `.callout-warning`…), the first also `.callout-title`; the built-in theme
   sets `--callout-color` per type class and draws the box from it.
+  Rendered, a title starts with its type's icon (`span.callout-icon`, drawn in code in the
+  span's colour, `--callout-color` in the built-in theme) and a foldable one (`[!type]-`,
+  `[!type]+`) ends with its chevron (`span.callout-fold`); a callout showing folded has
+  `.is-folded` on its title line.
 - A line of a fenced code block in a language Pyrite knows (Rust, C/C++, Java/Kotlin/C#,
   JavaScript/TypeScript, Go, Swift, Python, Ruby, Lua, shells, PowerShell, JSON, YAML, TOML,
   CSS, SQL, HTML/XML) is cut into tokens, each a `span.code-*` coloured by `--code-*`; other
   languages stay plain.
 - A footnote reference `[^1]` shows its label in a raised `span.footnote`
-  (`vertical-align: super`); a definition line `[^1]: …` is a `p.footnote-def`.
+  (`vertical-align: super`); a definition line `[^1]: …` is a `p.footnote-def`. Reading view
+  shows numbers in the order of first reference and gathers the definitions at the end,
+  under an `hr.footnotes` (its top border is the rule), each ending with a way back
+  (`span.footnote-backref`, an icon in the span's colour).
 - The graph view is drawn from `graph` (background; its colour, font and size are the labels'),
   `node` (a dot: `background` fills it, `border` rings it, `padding` is its radius, which
   grows with its links) and `link` (a line: its border's width and colour). Notes in a
@@ -238,6 +247,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Callout icons and chevrons (`span.callout-icon`, `.callout-fold`), gathered footnotes (`hr.footnotes`, `span.footnote-backref`) |
 | 2026-10-22 | minor | Code tokens (`span.code-*`, `--code-*`), footnotes (`p.footnote-def`), `vertical-align` |
 | 2026-10-22 | minor | Callout classes and `--callout-color` |
 | 2026-10-21 | minor | `canvas`, `card`, `arrow` |

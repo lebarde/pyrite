@@ -2334,18 +2334,80 @@ mod tests {
             h.state().editor.lines.iter().map(|l| (l.block, l.shown_text().to_string())).collect()
         };
         let lines = shown(&h);
-        assert!(lines.contains(&(1, "Remember".into())), "{lines:?}");
+        let (slot, after) = (pyrite_engine::render::ICON_SLOT, pyrite_engine::render::ICON_SLOT_AFTER);
+        assert!(lines.contains(&(1, format!("{slot}Remember"))), "{lines:?}");
         assert!(lines.contains(&(2, "the body".into())), "{lines:?}");
-        assert!(lines.contains(&(4, "Faq".into())), "{lines:?}");
+        assert!(lines.contains(&(4, format!("{slot}Faq{after}"))), "{lines:?}");
+        // Each title shows its type's icon; a foldable one its chevron (folded: right).
+        let names = |h: &Harness<'static, App>, b| -> Vec<&str> {
+            h.state().editor.icons_of(b).into_iter().map(|(n, _)| n).collect()
+        };
+        assert_eq!(names(&h, 1), vec!["callout-tip"]);
+        assert_eq!(names(&h, 4), vec!["callout-question", "chevron-right"]);
         assert!(!lines.iter().any(|(b, _)| *b == 5), "folded: {lines:?}");
         let tip = h.state().editor.lines.iter().find(|l| l.block == 1).map(|l| l.style().color);
         let body = h.state().editor.lines.iter().find(|l| l.block == 0).map(|l| l.style().color);
         assert_ne!(tip, body, "the title takes the type's colour");
         assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        // A click on the chevron unfolds it in the view; the note's text doesn't change.
+        let text = h.state().session.tab.doc.plain_text();
+        let chevron = h.state().editor.icons_of(4).get(1).map(|(_, p)| *p).unwrap();
+        click(&mut h, chevron);
+        h.run();
+        assert!(shown(&h).iter().any(|(b, t)| *b == 5 && t.contains("hidden answer")), "{:?}", shown(&h));
+        assert_eq!(names(&h, 4), vec!["callout-question", "chevron-down"]);
+        assert_eq!(h.state().session.tab.doc.plain_text(), text);
+        assert!(!h.state().session.tab.dirty);
+        // Reading view: a click anywhere on the title folds it again.
+        h.state_mut().run("workspace.setViewMode", json!({"mode": "reading"}));
+        h.run();
+        let title = h.state().editor.lines.iter().find(|l| l.block == 4).map(|l| l.screen_rect().center()).unwrap();
+        click(&mut h, title);
+        h.run();
+        assert!(!shown(&h).iter().any(|(b, _)| *b == 5), "{:?}", shown(&h));
+        h.state_mut().run("workspace.setViewMode", json!({"mode": "livePreview"}));
         // The caret in the folded callout opens it.
         h.state_mut().run("select.set", json!({"anchor": {"block": 4, "off": 0}, "focus": {"block": 4, "off": 0}}));
         h.run();
         assert!(shown(&h).iter().any(|(b, t)| *b == 5 && t.contains("hidden answer")));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Footnotes in Reading view (#18): numbered by first reference, their definitions gathered
+    /// at the end under a rule, each with a way back; a click on a number goes to its note and
+    /// back. Live Preview keeps labels and places.
+    #[test]
+    fn reading_view_gathers_footnotes() {
+        let (dir, mut s) = vault("footnotes");
+        std::fs::write(dir.join("F.md"), "[^b]: Bee.\nOne[^a] two[^b].\n[^a]: Ay.\n[^z]: Unused.\nend").unwrap();
+        s.run("vault.refresh", &json!({})).unwrap();
+        s.run("file.open", &json!({"path": "F.md"})).unwrap();
+        s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let shown = |h: &Harness<'static, App>| -> Vec<(usize, String)> {
+            h.state().editor.lines.iter().map(|l| (l.block, l.shown_text().to_string())).collect()
+        };
+        let after = pyrite_engine::render::ICON_SLOT_AFTER;
+        assert_eq!(
+            shown(&h),
+            vec![
+                (1, "One1 two2.".into()),
+                (4, "end".into()),
+                (2, format!("1. Ay.{after}")),
+                (0, format!("2. Bee.{after}")),
+            ]
+        );
+        assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+        // The way back goes to the reference's line.
+        let back = h.state().editor.icons_of(0).first().map(|(n, p)| (*n, *p)).unwrap();
+        assert_eq!(back.0, "footnote-back");
+        click(&mut h, back.1);
+        assert_eq!(h.state().editor.jumped_to(), Some(1));
+        // Live Preview: labels, in place.
+        h.state_mut().run("workspace.setViewMode", json!({"mode": "livePreview"}));
+        h.run();
+        assert_eq!(shown(&h).iter().map(|(b, _)| *b).collect::<Vec<_>>(), vec![0, 1, 2, 3, 4]);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

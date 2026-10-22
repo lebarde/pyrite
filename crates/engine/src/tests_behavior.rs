@@ -1880,3 +1880,31 @@ fn renaming_refuses_characters_a_name_cant_hold() {
     assert!(dir.join("notes/Plan B.md").exists());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A foldable callout's title toggles its fold in the view only: the note keeps `[!type]-`,
+/// nothing to save, nothing to undo (#18).
+#[test]
+fn clicking_a_callout_title_folds_it_without_editing_the_note() {
+    let mut s = session("> [!faq]- Why?\n> Because.\ntext");
+    let text = s.tab.doc.plain_text();
+    let folded = |s: &mut Session| {
+        s.run("document.render", &json!({"mode": "reading"})).unwrap()["callouts"][0]["folded"].clone()
+    };
+    assert_eq!(folded(&mut s), json!(true));
+    s.run("format.toggleCalloutFold", &json!({"block": 0})).unwrap();
+    assert_eq!(folded(&mut s), json!(false));
+    assert_eq!((s.tab.doc.plain_text(), s.tab.dirty, s.can_undo()), (text, false, false));
+    s.run("format.toggleCalloutFold", &json!({"block": 1})).unwrap();
+    assert_eq!(folded(&mut s), json!(true));
+}
+
+/// Reading view numbers footnotes in the order of their first reference and gathers the
+/// definitions at the end; Live Preview keeps labels and places (#18).
+#[test]
+fn reading_view_numbers_footnotes_by_first_reference() {
+    let mut s = session("[^b]: Bee.\nOne[^a] two[^b].\n[^a]: Ay.");
+    let r = s.run("document.render", &json!({"mode": "reading"})).unwrap();
+    assert_eq!(r["lines"][1]["shown"], json!("One1 two2."));
+    let order: Vec<_> = r["footnotes"].as_array().unwrap().iter().map(|f| f["def"].clone()).collect();
+    assert_eq!(order, vec![json!(2), json!(0)], "gathered in reference order");
+}

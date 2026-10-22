@@ -173,6 +173,13 @@ pub const NODES: &[NodeDef] = &[
     node("th", &[], &[], &["tr"], "a header cell"),
     node("td", &[], &[], &["tr"], "a cell"),
     node(
+        "hr",
+        &["footnotes"],
+        &[],
+        &["editor"],
+        "Reading view: the rule above the footnotes gathered at the end of the note (its top border)",
+    ),
+    node(
         "figure",
         &["image", "note", "missing"],
         &[],
@@ -203,6 +210,9 @@ pub const NODES: &[NodeDef] = &[
             "escape",
             "bullet",
             "checkbox",
+            "callout-icon",
+            "callout-fold",
+            "footnote-backref",
             "hint",
             "location",
             "code-keyword",
@@ -234,7 +244,7 @@ pub const NODES: &[NodeDef] = &[
             "sidebar",
             "editor",
         ],
-        "Markdown syntax (`.marker`), `#tag`, `$math$`, `%%comment%%`, `[^1]` (its label, raised), a bare URL, `\\*`, a list bullet or task box; in a code block's line a token (`.code-keyword`, `.code-string`…, coloured by `--code-*`); in panels and an empty tab a faint hint",
+        "Markdown syntax (`.marker`), `#tag`, `$math$`, `%%comment%%`, `[^1]` (its label, raised), a bare URL, `\\*`, a list bullet or task box; a callout title's icon (`.callout-icon`) and fold chevron (`.callout-fold`), drawn in its colour; a gathered footnote's way back (`.footnote-backref`); in a code block's line a token (`.code-keyword`, `.code-string`…, coloured by `--code-*`); in panels and an empty tab a faint hint",
     ),
     node(
         "::selection",

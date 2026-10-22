@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (search operators) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-22 · **Change:** minor (callout folding, footnotes in Reading view) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior.rs`. When behaviour
@@ -66,6 +66,8 @@ changes, change it here and in the tests together. A row without a test is a wis
 | `[[Note#` / `[[Note\|` | the note's headings / aliases are suggested (`[[#`: the open note's); Enter writes `Note#Heading` / `Note\|alias` | `typing_a_link_suggests_notes_and_completes_it` |
 | Outline, tags, properties panels | outline: headings by level, the caret's highlighted, a click goes there; tags: counts, nested under parents, a click searches `tag:#…`; properties: edit (Enter), × removes, Add property | `search_tags_outline_and_properties_panels` |
 | Embeds `![[picture.png]]`, Markdown images, `![[Note#Heading]]` | Live Preview and Reading show the picture (`\|300`: its width) or the note's section in a frame under the line, in its place when the line holds only embeds and the caret is elsewhere; Source mode shows the text; a missing name says so | `pictures_and_notes_are_embedded`, `attachments_are_added_and_embeds_resolve` |
+| Click a foldable callout's title (`> [!type]-` folded, `> [!type]+` open) | the callout folds or unfolds in the view; the note's text keeps its `-` / `+` (nothing to save or undo). Reading view: anywhere on the title; Live Preview: on its icon or chevron (elsewhere the click places the caret, which opens the callout and shows its source); a callout without `-` / `+` doesn't fold. `format.toggleCalloutFold` does the same headless (to confirm by observation) | `clicking_a_callout_title_folds_it_without_editing_the_note`, `callouts_show_their_title_and_fold` |
+| Footnotes in Reading view | references show numbers in the order of first reference (`[^note]` → 1, 2, 3…); the definitions are gathered at the end under a rule, in that order, each with a way back (↩, a click goes to the reference; a click on a number goes to its note); definitions nothing refers to are left out; Live Preview keeps the labels and the lines in place (to confirm by observation) | `reading_view_numbers_footnotes_by_first_reference`, `reading_view_gathers_footnotes` |
 | Drop a file on the window | copied into the attachments folder (Settings › Files and links: a folder, or `./` under the note's), under a free name, embedded at the caret | `attachments_are_added_and_embeds_resolve` |
 | Graph time-lapse (`graph.timelapse`, the graph's background menu or button) | the dots appear in the order the notes were made (`created`, else `date` in the frontmatter, else the file's date; equal dates grow out from the most linked note), each from the linked note born before it; its lines grow toward it; the bar shows the month and the notes so far; click or drag the bar to go there (pauses), Space plays or pauses, Escape or × stops, it ends by itself 3 s after the last note; pacing is half by rank, half by date | `the_time_lapse_replays_the_vault_growing`, `a_vault_without_dates_grows_from_its_hub`, `the_time_lapse_plays_pauses_and_ends` |
 | Export to PDF (`file.exportPdf`) | the note as in Reading view on A4 (or Letter) pages: its name as a title unless it starts with one, headings, emphasis, code, highlights, links, lists, tasks, quotes, code blocks, rules; text searchable; next to the note by default | `notes_are_exported_to_pdf`, `a_note_becomes_a_valid_pdf` |
@@ -82,15 +84,12 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
   active instead of showing the note twice. Each tab holds its own copy of the note, so two
   tabs on one file would overwrite each other's changes; Obsidian shares one buffer between
   them. Revisit when tabs share documents (splits).
-- **Footnotes keep their labels and their place.** A reference shows its label as written
-  (`[^src]` shows "src"), and a definition stays on its line; Obsidian's Reading view numbers
-  references in order and gathers the definitions at the end. A note is one element per
-  source line, so gathering lines elsewhere waits for a block-level Reading view (#18).
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-22 | minor | Callouts fold on a click (view only); Reading view numbers and gathers footnotes |
 | 2026-10-22 | minor | Markdown links are links, rewritten on rename and move |
 | 2026-10-22 | minor | Search: regex, OR, groups, line/block/section/task, case and property operators |
 | 2026-10-22 | minor | Footnotes: a known difference |

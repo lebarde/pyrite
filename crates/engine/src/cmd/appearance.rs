@@ -4,7 +4,9 @@
 
 use std::path::Path;
 
-use pyrite_render::{Mode, callout, code, render_callout_line, render_code_line, render_line, render_table_row, table};
+use pyrite_render::{
+    Mode, callout, code, footnote, render_callout_line, render_code_line, render_line, render_table_row, table,
+};
 use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
@@ -405,12 +407,14 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
     let tables = table::tables(&s.tab.doc);
     let callouts = callout::callouts(&s.tab.doc);
     let code_lines = code::lines(&s.tab.doc);
+    // Reading view numbers the footnotes (and gathers their definitions at the end).
+    let notes = (mode == Mode::Reading).then(|| footnote::footnotes(&s.tab.doc));
     let sel = s.tab.sel.ordered();
     let lines: Vec<Value> = range
         .filter_map(|i| s.tab.doc.block(i).map(|b| (i, b)))
         .map(|(i, b)| {
             let in_table = tables.iter().find(|t| t.blocks.contains(&i));
-            let r = match in_table.and_then(|t| t.role(i).map(|role| (t, role))) {
+            let mut r = match in_table.and_then(|t| t.role(i).map(|role| (t, role))) {
                 Some((t, role)) => {
                     // A table shows as source while the selection touches it.
                     let active = mode != Mode::Reading && t.blocks.start <= sel.1.block && sel.0.block < t.blocks.end;
@@ -424,6 +428,9 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
                     },
                 },
             };
+            if let Some(n) = &notes {
+                footnote::renumber(&mut r, &b.text, n);
+            }
             let (shown, _) = r.shown(&b.text);
             json!({"block": i, "elem": r.elem, "shown": shown, "runs": r.runs})
         })
@@ -432,9 +439,18 @@ fn render(s: &mut Session, v: &Value) -> CmdResult {
         tables.iter().map(|t| json!({"blocks": [t.blocks.start, t.blocks.end], "aligns": t.aligns})).collect();
     let callouts: Vec<Value> = callouts
         .iter()
-        .map(
-            |c| json!({"blocks": [c.blocks.start, c.blocks.end], "class": c.kind.class, "folded": c.fold == Some('-')}),
-        )
+        .map(|c| {
+            // Folded as the source says, unless the reader flipped it (`format.toggleCalloutFold`).
+            let flipped = s.tab.doc.block(c.blocks.start).is_some_and(|b| b.folded);
+            let folded = c.fold.is_some() && (c.fold == Some('-')) != flipped;
+            json!({"blocks": [c.blocks.start, c.blocks.end], "class": c.kind.class, "foldable": c.fold.is_some(), "folded": folded})
+        })
         .collect();
-    Ok(json!({"mode": mode_name(mode), "lines": lines, "tables": tables, "callouts": callouts}))
+    let mut out = json!({"mode": mode_name(mode), "lines": lines, "tables": tables, "callouts": callouts});
+    if let (Some(n), Some(o)) = (&notes, out.as_object_mut()) {
+        let list =
+            n.notes.iter().map(|f| json!({"label": f.label, "number": f.number, "def": f.def, "ref": f.first_ref.0}));
+        o.insert("footnotes".into(), list.collect());
+    }
+    Ok(out)
 }

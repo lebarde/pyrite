@@ -355,8 +355,37 @@ fn view_modes_and_rendered_lines() {
     // Callouts: listed with their type, their title line rendered (#18).
     let mut s = Session::new(pyrite_model::Document::from_text("> [!warning]- Careful\n> body").unwrap());
     let r = s.run("document.render", &json!({"mode": "reading"})).unwrap();
-    assert_eq!(r["callouts"][0], json!({"blocks": [0, 2], "class": "callout-warning", "folded": true}));
-    assert_eq!(r["lines"][0]["shown"], json!("Careful"));
+    assert_eq!(
+        r["callouts"][0],
+        json!({"blocks": [0, 2], "class": "callout-warning", "foldable": true, "folded": true})
+    );
+    // The icon's room before the title, the chevron's after it.
+    assert_eq!(
+        r["lines"][0]["shown"],
+        json!(format!("{}Careful{}", pyrite_render::ICON_SLOT, pyrite_render::ICON_SLOT_AFTER))
+    );
+    assert_eq!(r["lines"][0]["runs"][0]["nodes"][0]["classes"], json!(["callout-icon"]));
+    // A click on the title unfolds it in the view; the text doesn't change (#18).
+    let before = s.tab.doc.plain_text();
+    assert_eq!(s.run("format.toggleCalloutFold", &json!({"block": 1})).unwrap(), json!({"block": 0, "folded": false}));
+    let r = s.run("document.render", &json!({"mode": "reading"})).unwrap();
+    assert_eq!(r["callouts"][0]["folded"], json!(false));
+    assert_eq!((s.tab.doc.plain_text(), s.tab.dirty), (before, false));
+    s.tab.sel = crate::Selection::caret(model::Pos::new(1, 6));
+    s.run("text.insert", &json!({"text": "x"})).unwrap();
+    assert!(s.tab.doc.block(0).unwrap().folded, "editing keeps the reader's fold");
+    assert_eq!(s.run("format.toggleCalloutFold", &json!({"block": 0, "value": true})).unwrap()["folded"], json!(true));
+    assert!(!s.tab.doc.block(0).unwrap().folded);
+    let mut plain = Session::new(
+        pyrite_model::Document::from_text(
+            "> [!tip] Not foldable
+text",
+        )
+        .unwrap(),
+    );
+    assert!(matches!(plain.run("format.toggleCalloutFold", &json!({"block": 0})), Err(CmdError::Disabled(_))));
+    assert!(matches!(plain.run("format.toggleCalloutFold", &json!({"block": 1})), Err(CmdError::Disabled(_))));
+    assert!(matches!(plain.run("format.toggleCalloutFold", &json!({"block": 9})), Err(CmdError::Params(_))));
     assert_eq!(r["lines"][0]["elem"]["classes"], json!(["callout", "callout-title", "callout-warning"]));
     assert_eq!(r["lines"][1]["shown"], json!("body"));
 
@@ -378,6 +407,15 @@ A[^1]
     assert_eq!(r["lines"][3]["shown"], json!("A1"));
     assert_eq!(r["lines"][4]["shown"], json!("1. B"));
     assert_eq!(r["lines"][4]["elem"]["classes"], json!(["footnote-def"]));
+    // Reading view numbers footnotes in the order of their first reference (#18).
+    let mut s = Session::new(pyrite_model::Document::from_text("A[^z] B[^a]\n[^a]: first\n[^z]: second").unwrap());
+    let r = s.run("document.render", &json!({"mode": "reading"})).unwrap();
+    assert_eq!(r["lines"][0]["shown"], json!("A1 B2"));
+    assert_eq!(r["lines"][2]["shown"], json!("1. second"));
+    assert_eq!(r["footnotes"][0], json!({"label": "z", "number": 1, "def": 2, "ref": 0}));
+    s.tab.sel = crate::Selection::caret(model::Pos::new(2, 0));
+    let r = s.run("document.render", &json!({"mode": "livePreview"})).unwrap();
+    assert_eq!(r["lines"][0]["shown"], json!("Az Ba"), "Live Preview keeps the labels");
 }
 
 /// BUGS.md « Vault par défaut »: `vault.open` records the vault; `vault.openLast` reopens the

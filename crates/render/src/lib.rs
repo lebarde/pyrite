@@ -19,6 +19,7 @@
 
 pub mod callout;
 pub mod code;
+pub mod footnote;
 pub mod inline;
 pub mod table;
 
@@ -128,6 +129,14 @@ const FENCE: Elem = Elem::new("pre", &["fence"]);
 const MARKER: Elem = Elem::new("span", &["marker"]);
 const BULLET: Elem = Elem::new("span", &["bullet"]);
 const CHECKBOX: Elem = Elem::new("span", &["checkbox"]);
+/// Where a rendered callout's title shows its type's icon, and a foldable one its chevron.
+pub const CALLOUT_ICON: Elem = Elem::new("span", &["callout-icon"]);
+pub const CALLOUT_FOLD: Elem = Elem::new("span", &["callout-fold"]);
+/// The room an icon takes in a line's text (an em space and a space): the painter draws the
+/// icon there.
+pub const ICON_SLOT: &str = "\u{2003} ";
+/// The same room after text (a space, then an em space).
+pub const ICON_SLOT_AFTER: &str = " \u{2003}";
 
 /// What a bullet and a checkbox look like when their Markdown is hidden.
 pub const BULLET_GLYPH: &str = "•  ";
@@ -366,7 +375,19 @@ pub fn render_callout_line(
             runs.push(Run { range, nodes, display, cell: None });
         }
     };
-    push(0..h.marker.start, vec![MARKER], syntax);
+    // Rendered, the quote's `>` makes room for the type's icon (`span.callout-icon`).
+    if hide {
+        push(0..h.marker.start, vec![CALLOUT_ICON], Display::Replace(ICON_SLOT));
+    } else {
+        push(0..h.marker.start, vec![MARKER], syntax);
+    }
+    // A foldable callout's chevron (`span.callout-fold`) follows its title.
+    let chevron = (hide && h.fold.is_some()).then(|| Run {
+        range: text.len()..text.len(),
+        nodes: vec![CALLOUT_FOLD],
+        display: Display::Replace(ICON_SLOT_AFTER),
+        cell: None,
+    });
     if h.title.is_empty() && hide {
         // No title written: the type's name stands for it (as written when Pyrite doesn't
         // know the type).
@@ -374,11 +395,13 @@ pub fn render_callout_line(
         let name = if kind.title.is_empty() { Display::Text } else { Display::Replace(kind.title) };
         push(h.name.clone(), Vec::new(), name);
         push(h.name.end..text.len(), vec![MARKER], Display::Hidden);
+        runs.extend(chevron);
         return RenderLine { elem, runs, links: Vec::new() };
     }
     push(h.marker.start..h.title.start, vec![MARKER], syntax);
     let parsed = inline::parse(text, h.title.clone());
     inline_runs(text, h.title.clone(), &parsed.marks, mode, hide, &mut push);
+    runs.extend(chevron);
     RenderLine { elem, runs, links: parsed.links }
 }
 
@@ -507,13 +530,18 @@ mod tests {
             (rl.shown(&b.text).0, rl.elem)
         };
         let (text, elem) = render(0, Mode::LivePreview, false);
-        assert_eq!(text, "Mind the gap");
+        // The icon's room before the title, a foldable callout's chevron after it.
+        assert_eq!(text, format!("{ICON_SLOT}Mind the gap{ICON_SLOT_AFTER}"));
+        let b0 = doc.block(0).unwrap();
+        let rl = render_callout_line(b0, cs[0].kind, true, Mode::Reading, false);
+        assert_eq!(rl.runs.first().map(|r| (r.range.clone(), r.nodes.clone())), Some((0..2, vec![CALLOUT_ICON])));
+        assert_eq!(rl.runs.last().map(|r| (r.range.clone(), r.nodes.clone())), Some((30..30, vec![CALLOUT_FOLD])));
         assert_eq!(elem.classes, &["callout", "callout-title", "callout-warning"]);
         assert_eq!(render(0, Mode::LivePreview, true).0, "> [!warning]- Mind **the** gap");
         let (text, elem) = render(1, Mode::Reading, false);
         assert_eq!((text.as_str(), elem.classes), ("body Link", &["callout", "callout-warning"][..]));
-        assert_eq!(render(2, Mode::Reading, false).0, "Faq");
-        assert_eq!(render(3, Mode::Reading, false).0, "custom", "an unknown type shows as written");
+        assert_eq!(render(2, Mode::Reading, false).0, format!("{ICON_SLOT}Faq"), "not foldable: no chevron");
+        assert_eq!(render(3, Mode::Reading, false).0, format!("{ICON_SLOT}custom"), "an unknown type shows as written");
         assert_eq!(render(3, Mode::Source, false).0, "> [!custom]");
     }
 

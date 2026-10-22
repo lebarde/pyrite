@@ -63,6 +63,10 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("format.toggleFold", "Toggle Fold", "View › Folding", toggle_fold)
             .params(r#"{"value"?: bool (default: toggle), "block"?: usize}"#)
             .example(r#"{}"#),
+        CommandSpec::new("format.toggleCalloutFold", "Toggle Callout Fold", "View › Folding", toggle_callout_fold)
+            .params(r#"{"block"?: usize (a line of the callout; default: the caret's), "value"?: bool (folded; default: toggle)}"#)
+            .example(r#"{"block": 0}"#)
+            .pure(),
         CommandSpec::new("format.foldAll", "Fold All", "View › Folding", fold_all).params(r#"{}"#).example(r#"{}"#),
         CommandSpec::new("format.unfoldAll", "Unfold All", "View › Folding", unfold_all)
             .params(r#"{}"#)
@@ -545,6 +549,31 @@ fn toggle_fold(s: &mut Session, v: &Value) -> CmdResult {
     })?;
 
     Ok(json!({"block": target_block, "folded": new_val}))
+}
+
+/// Fold or unfold a foldable callout (`> [!type]-` folded, `> [!type]+` open) in the view, as a
+/// click on its title does: the note's text doesn't change (the first line's `folded` flag
+/// records that the reader flipped what the source asks for).
+fn toggle_callout_fold(s: &mut Session, v: &Value) -> CmdResult {
+    let n = s.tab.doc.blocks.len();
+    let at = match p::usize(v, "block") {
+        Some(b) if b >= n => return Err(CmdError::Params(format!("no block {b} (the document has {n})"))),
+        Some(b) => b,
+        None => s.tab.sel.focus.block,
+    };
+    let c = pyrite_render::callout::callouts(&s.tab.doc)
+        .into_iter()
+        .find(|c| c.blocks.contains(&at))
+        .ok_or_else(|| CmdError::Disabled(format!("line {at} is not in a callout")))?;
+    let Some(sign) = c.fold else {
+        return Err(CmdError::Disabled("this callout doesn't fold (write `[!type]-` or `[!type]+`)".into()));
+    };
+    let head = c.blocks.start;
+    let by_source = sign == '-';
+    let flipped = s.tab.doc.block(head).is_some_and(|b| b.folded);
+    let want = p::bool(v, "value").unwrap_or(by_source == flipped);
+    s.tab.doc.update_blocks(Pos::new(head, 0), Pos::new(head, 0), |b| b.folded = want != by_source)?;
+    Ok(json!({"block": head, "folded": want}))
 }
 
 fn fold_all(s: &mut Session, _: &Value) -> CmdResult {

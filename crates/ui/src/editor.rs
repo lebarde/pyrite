@@ -14,6 +14,7 @@ use egui::epaint::text::cursor::CCursor;
 use egui::epaint::text::{LayoutJob, TextWrapping};
 use egui::{Galley, Pos2, Rect, Sense, Stroke, Vec2, pos2, vec2};
 use pyrite_engine::model::{Block, Document, Pos};
+use pyrite_engine::render::footnote::{self, Footnotes};
 use pyrite_engine::render::inline::LinkSpan;
 use pyrite_engine::render::{
     Display, Elem, Mode, RenderLine, callout, code, render_callout_line, render_code_line, render_line,
@@ -43,12 +44,35 @@ struct Checkbox {
     style: Arc<ComputedStyle>,
 }
 
+/// An icon drawn in code over its room in the text (`render::ICON_SLOT`): a callout's type,
+/// its fold chevron, a footnote's way back.
+#[derive(Clone, Debug)]
+struct Icon {
+    /// The em space it sits on (a galley char index).
+    at: usize,
+    /// Its name in `pyrite_engine::icons`.
+    name: &'static str,
+    role: IconRole,
+    style: Arc<ComputedStyle>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum IconRole {
+    /// A callout's type (`span.callout-icon`).
+    Callout,
+    /// A foldable callout's chevron (`span.callout-fold`).
+    Fold,
+    /// After a footnote gathered at the end: back to its reference (`span.footnote-backref`).
+    Back,
+}
+
 /// A block's layout, independent of where it is placed: cached between frames.
 #[derive(Clone)]
 struct Layout {
     galley: Arc<Galley>,
     segs: Vec<Seg>,
     boxes: Vec<Checkbox>,
+    icons: Vec<Icon>,
     links: Vec<LinkSpan>,
     style: Arc<ComputedStyle>,
     /// The line's `::selection`.
@@ -75,6 +99,8 @@ struct LayoutKey {
     kind: Kind,
     /// The table's column grid ([`Columns::key`]), `0` outside rendered tables.
     cols: u64,
+    /// The footnotes' numbering ([`Footnotes::key`]) in Reading view, else `0`.
+    notes: u64,
 }
 
 /// Measured cell widths of a table row, by block (same rules as [`Cached`]).
@@ -101,6 +127,13 @@ pub struct Line {
     embeds: Vec<(Rect, crate::embeds::Shown)>,
     /// Only embeds, caret elsewhere: the embeds show in place of the text.
     hide_text: bool,
+}
+
+/// Where the view goes on a click: a footnote's reference and its gathered definition lead
+/// to each other.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Jump {
+    to: usize,
 }
 
 /// A document to paint: the active tab's, or another pane's.
@@ -239,6 +272,8 @@ pub struct Editor {
     title_notice: Option<String>,
     /// Where the inline title was placed last (tests click it).
     pub title_rect: Option<Rect>,
+    /// The last footnote jump (tests).
+    jumped: Option<Jump>,
 }
 
 /// The blocks hidden by folded headings.
@@ -278,8 +313,11 @@ fn line_node<'a>(elem: &Elem, classes: &'a [&'a str]) -> Node<'a> {
 enum Kind {
     Line,
     Row(table::Role),
-    Callout(callout::CalloutType, bool),
+    /// A callout's line: its type, whether it is the first line, whether it shows folded.
+    Callout(callout::CalloutType, bool, bool),
     Code(code::CodeLine),
+    /// A footnote's definition gathered at the end of the note (Reading view).
+    Footnote,
 }
 
 /// The column grid of a rendered table, from the start of a row's text: each column's x and
@@ -312,8 +350,19 @@ struct Piece {
     source: Range<usize>,
     display: Display,
     is_box: bool,
+    icon: Option<IconRole>,
     style: Arc<ComputedStyle>,
     cell: Option<usize>,
+}
+
+/// The icon a run's nodes ask for, if any.
+fn icon_role(nodes: &[Elem]) -> Option<IconRole> {
+    nodes.iter().find_map(|e| match e.classes.first().copied() {
+        Some("callout-icon") => Some(IconRole::Callout),
+        Some("callout-fold") => Some(IconRole::Fold),
+        Some("footnote-backref") => Some(IconRole::Back),
+        _ => None,
+    })
 }
 
 /// The line's render runs, styled: its pieces, the line's style, its `::selection` style and
@@ -324,13 +373,19 @@ fn pieces(
     kind: Kind,
     mode: Mode,
     active: bool,
+    notes: Option<&Footnotes>,
 ) -> (Vec<Piece>, Arc<ComputedStyle>, Arc<ComputedStyle>, RenderLine) {
-    let rl = match kind {
-        Kind::Line => render_line(block, mode, active),
-        Kind::Row(role) => render_table_row(block, role, mode, active),
-        Kind::Callout(kind, title) => render_callout_line(block, kind, title, mode, active),
-        Kind::Code(c) => render_code_line(block, c),
+    let mut rl = match (kind, notes) {
+        (Kind::Footnote, Some(n)) => footnote::render_footnote(block, n),
+        (Kind::Line | Kind::Footnote, _) => render_line(block, mode, active),
+        (Kind::Row(role), _) => render_table_row(block, role, mode, active),
+        (Kind::Callout(kind, title, _), _) => render_callout_line(block, kind, title, mode, active),
+        (Kind::Code(c), _) => render_code_line(block, c),
     };
+    // Reading view numbers the footnotes.
+    if let Some(n) = notes.filter(|_| mode == Mode::Reading && kind != Kind::Footnote) {
+        footnote::renumber(&mut rl, &block.text, n);
+    }
     let mut classes: Vec<&str> = rl.elem.classes.to_vec();
     if active {
         classes.push("is-active");
@@ -338,7 +393,9 @@ fn pieces(
     if active || mode == Mode::Source {
         classes.push("is-source");
     }
-    if block.folded {
+    // A folded heading; a callout's title while the callout shows folded.
+    let heading_fold = block.folded && block.kind.heading_level().is_some();
+    if heading_fold || matches!(kind, Kind::Callout(_, true, true)) {
         classes.push("is-folded");
     }
     let lnode = line_node(&rl.elem, &classes);
@@ -353,6 +410,7 @@ fn pieces(
         let display = if style.hidden { Display::Hidden } else { run.display };
         let is_box =
             run.nodes.iter().any(|e| e.classes.contains(&"checkbox")) && matches!(display, Display::Replace(_));
+        let icon = icon_role(&run.nodes).filter(|_| matches!(display, Display::Replace(_)));
         let text = match display {
             Display::Hidden => String::new(),
             Display::Text => block.text.get(run.range.clone()).unwrap_or("").to_string(),
@@ -365,9 +423,9 @@ fn pieces(
             // The line's box paints its background; text over it would paint it twice.
             format.background = egui::Color32::TRANSPARENT;
         }
-        out.push(Piece { text, format, source: run.range.clone(), display, is_box, style, cell: run.cell });
+        out.push(Piece { text, format, source: run.range.clone(), display, is_box, icon, style, cell: run.cell });
     }
-    if block.folded {
+    if heading_fold {
         let marker = look.style(&[EDITOR, lnode, Node::with("span", &["marker"])]);
         out.push(Piece {
             text: " …".into(),
@@ -375,6 +433,7 @@ fn pieces(
             source: block.text.len()..block.text.len(),
             display: Display::Replace("…"),
             is_box: false,
+            icon: None,
             style: marker,
             cell: None,
         });
@@ -410,8 +469,9 @@ fn layout_block(
     active: bool,
     wrap: f32,
     cols: Option<&Columns>,
+    notes: Option<&Footnotes>,
 ) -> Layout {
-    let (pieces, line_style, selection, rl) = pieces(look, block, kind, mode, active);
+    let (pieces, line_style, selection, rl) = pieces(look, block, kind, mode, active, notes);
     let (pad, border) = (line_style.padding, line_style.border_width);
     let inner = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
     let wrapping = if cols.is_some() { TextWrapping::no_max_width() } else { TextWrapping::wrap_at_width(inner) };
@@ -420,6 +480,7 @@ fn layout_block(
     let mut job = LayoutJob { wrap: wrapping, ..LayoutJob::default() };
     let mut segs = Vec::with_capacity(pieces.len());
     let mut boxes = Vec::new();
+    let mut icons = Vec::new();
     let mut chars = 0usize;
     let mut x = 0.0f32;
     let mut started: Option<usize> = None;
@@ -452,6 +513,18 @@ fn layout_block(
             let checked = rl.elem.classes.contains(&"done");
             boxes.push(Checkbox { shown: chars..chars.saturating_add(1), checked, style: Arc::clone(&p.style) });
         }
+        if let Some(role) = p.icon {
+            let name = match (role, kind) {
+                (IconRole::Callout, Kind::Callout(t, _, _)) => t.class,
+                (IconRole::Callout, _) => "callout-note",
+                (IconRole::Fold, Kind::Callout(_, _, true)) => "chevron-right",
+                (IconRole::Fold, _) => "chevron-down",
+                (IconRole::Back, _) => "footnote-back",
+            };
+            // The em space of the room.
+            let at = p.text.chars().position(|c| c == '\u{2003}').unwrap_or(0);
+            icons.push(Icon { at: chars.saturating_add(at), name, role, style: Arc::clone(&p.style) });
+        }
         segs.push(Seg {
             shown: chars..chars.saturating_add(n),
             source: p.source.clone(),
@@ -464,7 +537,7 @@ fn layout_block(
         job.append("", 0.0, look.text_format(&line_style));
     }
     let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
-    Layout { galley, segs, boxes, links: rl.links, style: line_style, selection }
+    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection }
 }
 
 impl Editor {
@@ -478,6 +551,17 @@ impl Editor {
         let b = line.layout.boxes.first()?;
         let r = line.galley().pos_from_cursor(CCursor::new(b.shown.start));
         Some(pos2(r.left() + b.style.font_size * 0.4, r.center().y) + line.origin.to_vec2())
+    }
+
+    /// Where line `block`'s icons are painted, with their names (tests click them).
+    pub fn icons_of(&self, block: usize) -> Vec<(&'static str, Pos2)> {
+        let Some(line) = self.lines.iter().find(|l| l.block == block) else { return Vec::new() };
+        line.layout.icons.iter().map(|ic| (ic.name, icon_rect(line, ic).center())).collect()
+    }
+
+    /// The line the last footnote click went to (tests).
+    pub fn jumped_to(&self) -> Option<usize> {
+        self.jumped.map(|j| j.to)
     }
 
     /// Where a source position is shown (tests click links).
@@ -498,8 +582,10 @@ impl Editor {
         active: bool,
         wrap: f32,
         cols: Option<&Columns>,
+        notes: Option<&Footnotes>,
     ) -> Arc<Layout> {
         let key = LayoutKey {
+            notes: notes.filter(|_| mode == Mode::Reading).map_or(0, Footnotes::key),
             active,
             mode,
             wrap: wrap.to_bits(),
@@ -517,7 +603,7 @@ impl Editor {
             return Arc::clone(&c.layout);
         }
         self.laid_out = self.laid_out.saturating_add(1);
-        let layout = Arc::new(layout_block(ui, look, block, kind, mode, active, wrap, cols));
+        let layout = Arc::new(layout_block(ui, look, block, kind, mode, active, wrap, cols, notes));
         self.cache.insert(addr, Cached { block: Arc::clone(block), key, layout: Arc::clone(&layout), used: true });
         layout
     }
@@ -540,7 +626,7 @@ impl Editor {
             m.used = true;
             return Arc::clone(&m.widths);
         }
-        let (p, _, _, _) = pieces(look, block, Kind::Row(role), mode, false);
+        let (p, _, _, _) = pieces(look, block, Kind::Row(role), mode, false, None);
         let widths = Arc::new(cell_widths(ui, &p));
         self.measured.insert(addr, Measured { block: Arc::clone(block), key, widths: Arc::clone(&widths), used: true });
         widths
@@ -656,15 +742,19 @@ impl Editor {
 
             // Code blocks of a known language: each line with what the previous one left open.
             // Callouts: each line knows its callout's type and whether it is the first.
-            // A folded one (`[!type]-`) shows only its title while the selection is outside it.
+            // A folded one (`[!type]-`, or one the reader folded: `format.toggleCalloutFold`)
+            // shows only its title while the selection is outside it.
             let mut kind_of: Vec<Option<Kind>> = code::lines(doc).into_iter().map(|c| c.map(Kind::Code)).collect();
             let mut folded_body = vec![false; doc.blocks.len()];
             for c in callout::callouts(doc) {
                 let touched = live && c.blocks.start <= sel_b.block && sel_a.block < c.blocks.end;
-                let fold = c.fold == Some('-') && mode != Mode::Source && !touched;
+                let flipped = doc.block(c.blocks.start).is_some_and(|b| b.folded);
+                let shows_folded = c.fold.is_some() && (c.fold == Some('-')) != flipped;
+                let fold = shows_folded && mode != Mode::Source && !touched;
                 for b in c.blocks.clone() {
                     if let Some(slot) = kind_of.get_mut(b) {
-                        *slot = Some(Kind::Callout(c.kind, b == c.blocks.start));
+                        let first = b == c.blocks.start;
+                        *slot = Some(Kind::Callout(c.kind, first, first && fold));
                     }
                     if let Some(f) = folded_body.get_mut(b) {
                         *f = fold && b != c.blocks.start;
@@ -672,11 +762,32 @@ impl Editor {
                 }
             }
 
-            for (i, block) in doc.blocks.iter().enumerate() {
-                if hidden.get(i).copied().unwrap_or(false) || folded_body.get(i).copied().unwrap_or(false) {
+            // Reading view: footnotes numbered, their definitions gathered at the end of the
+            // note under a rule, in the order of their first reference.
+            let notes = (mode == Mode::Reading).then(|| footnote::footnotes(doc)).filter(|n| !n.def_lines.is_empty());
+            let gathered: Vec<usize> = notes.as_ref().map_or(Vec::new(), |n| n.notes.iter().map(|f| f.def).collect());
+            let in_place: Vec<usize> =
+                (0..doc.blocks.len()).filter(|i| !notes.as_ref().is_some_and(|n| n.is_def(*i))).collect();
+            let rule_at = (!gathered.is_empty()).then_some(in_place.len());
+            let order = in_place.into_iter().map(|i| (i, false)).chain(gathered.into_iter().map(|i| (i, true)));
+            let mut rule = None;
+
+            for (k, (i, at_end)) in order.enumerate() {
+                let Some(block) = doc.blocks.get(i) else { continue };
+                if rule_at == Some(k) {
+                    let st = look.style(&[EDITOR, Node::with("hr", &["footnotes"])]);
+                    y += st.margin.top;
+                    let h = st.border_width.top + st.padding.top + st.padding.bottom + st.border_width.bottom;
+                    let r = Rect::from_min_size(pos2(left, y), vec2(wrap, h.max(1.0)));
+                    y = r.bottom() + st.margin.bottom;
+                    rule = Some((r, st));
+                }
+                let hidden_here =
+                    hidden.get(i).copied().unwrap_or(false) || folded_body.get(i).copied().unwrap_or(false);
+                if hidden_here && !at_end {
                     continue;
                 }
-                let row = row_of.get(i).copied().flatten();
+                let row = row_of.get(i).copied().flatten().filter(|_| !at_end);
                 let (kind, active, cols) = match row {
                     Some((ti, role)) => {
                         let (active, cols) = grids.get(ti).map_or((false, None), |(a, c)| (*a, c.as_ref()));
@@ -686,12 +797,13 @@ impl Editor {
                         }
                         (Kind::Row(role), active, cols)
                     }
+                    None if at_end => (Kind::Footnote, false, None),
                     None => {
                         let kind = kind_of.get(i).copied().flatten().unwrap_or(Kind::Line);
                         (kind, live && mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block, None)
                     }
                 };
-                let l = self.layout(ui, look, block, kind, mode, active, wrap, cols);
+                let l = self.layout(ui, look, block, kind, mode, active, wrap, cols, notes.as_ref());
                 let st = &l.style;
                 // A line the theme hides (`display: none`) still shows while it holds the
                 // caret or the selection: what is being edited never disappears.
@@ -752,6 +864,9 @@ impl Editor {
                 .clamp(0.05, 1.0);
             let mut faded = painter.clone();
             faded.multiply_opacity(fade);
+            if let Some((r, st)) = &rule {
+                paint_box(painter, *r, st);
+            }
             for line in lines.iter().filter(|l| l.frame.intersects(clip)) {
                 let ls = &line.layout.style;
                 let painter =
@@ -776,6 +891,9 @@ impl Editor {
                     painter.galley(line.origin, Arc::clone(line.galley()), color(ls.color));
                     for b in &line.layout.boxes {
                         paint_checkbox(painter, line, b);
+                    }
+                    for ic in &line.layout.icons {
+                        crate::icons::paint(ic.name, painter, icon_rect(line, ic), color(ic.style.color));
                     }
                 }
                 for (r, shown) in &line.embeds {
@@ -809,9 +927,11 @@ impl Editor {
             // What is under the pointer: a box, a link (on a rendered line, or with Mod), text.
             let mods = ui.input(|i| i.modifiers);
             if let Some(p) = resp.hover_pos() {
-                let target = target_at(&lines, doc, p, mods.command);
+                let target = target_at(&lines, doc, p, mods.command, mode, notes.as_ref());
                 ui.ctx().set_cursor_icon(match target {
-                    Some(Target::Box(_) | Target::Link(..)) => egui::CursorIcon::PointingHand,
+                    Some(Target::Box(_) | Target::Link(..) | Target::Fold(_) | Target::Jump(_)) => {
+                        egui::CursorIcon::PointingHand
+                    }
                     _ => egui::CursorIcon::Text,
                 });
             }
@@ -828,9 +948,20 @@ impl Editor {
             if let Some(p) = resp.interact_pointer_pos()
                 && let Some(at) = hit_lines(&lines, doc, p)
             {
-                let target = if resp.clicked() { target_at(&lines, doc, p, mods.command) } else { None };
+                let target =
+                    if resp.clicked() { target_at(&lines, doc, p, mods.command, mode, notes.as_ref()) } else { None };
                 asked = match target {
                     Some(Target::Box(block)) => Some(Action::ToggleTask(block)),
+                    Some(Target::Fold(block)) => {
+                        Some(Action::Run("format.toggleCalloutFold", serde_json::json!({"block": block})))
+                    }
+                    Some(Target::Jump(to)) => {
+                        if let Some(l) = lines.iter().find(|l| l.block == to) {
+                            ui.scroll_to_rect(l.frame.expand(24.0), Some(egui::Align::Center));
+                        }
+                        self.jumped = Some(Jump { to });
+                        None
+                    }
                     Some(Target::Link(pos, rendered)) => Some(Action::FollowLink(pos, rendered && mods.command)),
                     None if resp.drag_started() || (resp.clicked() && !resp.dragged()) => {
                         Some(Action::Select(if mods.shift {
@@ -977,14 +1108,61 @@ impl Editor {
 /// A clickable thing under the pointer.
 enum Target {
     Box(usize),
+    /// A foldable callout's title (its icon or chevron; in Reading view, the whole line).
+    Fold(usize),
+    /// A footnote's reference or its way back: the line to go to.
+    Jump(usize),
     /// A link, and whether its line is rendered (a plain click follows it there; Mod+click
     /// opens it in a new tab).
     Link(Pos, bool),
 }
 
-fn target_at(lines: &[Line], doc: &Document, p: Pos2, command: bool) -> Option<Target> {
+/// Where an icon is painted on screen: a square over its em space.
+fn icon_rect(line: &Line, ic: &Icon) -> Rect {
+    let g = line.galley();
+    let r0 = g.pos_from_cursor(CCursor::new(ic.at));
+    let r1 = g.pos_from_cursor(CCursor::new(ic.at.saturating_add(1)));
+    let em = ic.style.font_size.max(4.0);
+    let w = if (r1.top() - r0.top()).abs() < 0.5 && r1.left() > r0.left() { r1.left() - r0.left() } else { em };
+    let size = (em * 1.1).min(w.max(8.0) * 1.1);
+    Rect::from_center_size(pos2(r0.left() + w / 2.0, r0.center().y), Vec2::splat(size)).translate(line.origin.to_vec2())
+}
+
+fn target_at(
+    lines: &[Line],
+    doc: &Document,
+    p: Pos2,
+    command: bool,
+    mode: Mode,
+    notes: Option<&Footnotes>,
+) -> Option<Target> {
     let line = lines.iter().find(|l| l.frame.contains(p))?;
+    // A foldable callout's title: its icons, or (Reading view) the whole line.
+    let foldable = line.layout.icons.iter().any(|ic| ic.role == IconRole::Fold);
+    for ic in &line.layout.icons {
+        if !icon_rect(line, ic).expand(3.0).contains(p) {
+            continue;
+        }
+        match ic.role {
+            IconRole::Back => {
+                let note = notes.and_then(|n| n.defined_at(line.block));
+                return note.map(|n| Target::Jump(n.first_ref.0));
+            }
+            _ if foldable => return Some(Target::Fold(line.block)),
+            _ => {}
+        }
+    }
+    if foldable && mode == Mode::Reading {
+        return Some(Target::Fold(line.block));
+    }
     let c = line.galley().cursor_from_pos(p - line.origin).index.0;
+    // Reading view: a footnote's number leads to its definition at the end.
+    if let Some(n) = notes.filter(|_| mode == Mode::Reading) {
+        let text = doc.block(line.block).map_or("", |b| b.text.as_str());
+        if let Some(def) = n.ref_at(text, line.offset_of(text, c)) {
+            return Some(Target::Jump(def));
+        }
+    }
     // A box spans its placeholder: the click lands on either side of its first character.
     if line.layout.boxes.iter().any(|b| c >= b.shown.start && c <= b.shown.end) {
         return Some(Target::Box(line.block));

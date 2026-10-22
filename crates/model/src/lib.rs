@@ -112,6 +112,8 @@ pub struct Block {
     pub text: String,
     #[serde(default)]
     pub kind: BlockKind,
+    /// View state, never saved: a heading's section is folded; on a callout's first line (a
+    /// quote), the reader flipped the fold its source asks for (`[!type]-` / `[!type]+`).
     #[serde(default)]
     pub folded: bool,
 }
@@ -402,11 +404,13 @@ impl Document {
                     None => line::classify(&b.text).kind,
                 },
             };
-            if b.kind != kind || (b.folded && kind.heading_level().is_none()) {
+            let folds = kind.heading_level().is_some() || kind == BlockKind::Quote;
+            if b.kind != kind || (b.folded && !folds) {
                 let m = Arc::make_mut(b);
                 m.kind = kind;
-                // Only a heading folds: a line that stopped being one unfolds.
-                m.folded &= kind.heading_level().is_some();
+                // Only a heading folds (and a callout's first line, a quote, flips its fold):
+                // a line that stopped being one unfolds.
+                m.folded &= folds;
             }
         }
     }

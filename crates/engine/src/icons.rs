@@ -216,6 +216,46 @@ pub const ICONS: &[(&str, &str)] = &[
         "focus",
         "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
     ),
+    // Callouts (#18): one per type, named after its class (`render::callout`), drawn for
+    // Pyrite. A pad with its rings: a note.
+    ("callout-note", "M6 4h12v16H6z M9 4V2.5 M12 4V2.5 M15 4V2.5 M9 9h6 M9 12h6 M9 15h4"),
+    // Bars getting shorter: the gist.
+    ("callout-abstract", "M4 6h16 M4 10h12 M4 14h8 M4 18h4"),
+    // An `i` in a hexagon.
+    ("callout-info", "M12 2.5L20.2 7.25V16.75L12 21.5L3.8 16.75V7.25z M12 11v6 M12 7.5v1"),
+    // A box ticked past its edge.
+    ("callout-todo", "M4 6h12v14H4z M8 12l3 3 9-10"),
+    // A four-pointed star.
+    ("callout-tip", "M12 3L14 10L21 12L14 14L12 21L10 14L3 12L10 10z"),
+    // A shield with a tick.
+    ("callout-success", "M12 3L19 6v5C19 16 16 19.5 12 21C8 19.5 5 16 5 11V6z M9 12l2 2 4-4.5"),
+    // A question mark on its own.
+    ("callout-question", "M8 8.5C8 6 10 4 12 4C14.5 4 16 5.8 16 7.8C16 10.5 12 11 12 14.5 M12 18.5v1.5"),
+    // A `!` in a diamond, like a road sign.
+    ("callout-warning", "M12 2.5L21.5 12L12 21.5L2.5 12z M12 7.5v6 M12 16v1.5"),
+    // A crossed box.
+    ("callout-failure", "M4 4h16v16H4z M8.5 8.5l7 7 M15.5 8.5l-7 7"),
+    // A `!` in a burst.
+    (
+        "callout-danger",
+        "M12 2.5L14.6 5.7L18.7 5.3L18.3 9.4L21.5 12L18.3 14.6L18.7 18.7L14.6 18.3L12 21.5L9.4 18.3L5.3 18.7\
+         L5.7 14.6L2.5 12L5.7 9.4L5.3 5.3L9.4 5.7z M12 8v4.5 M12 15v1.2",
+    ),
+    // A beetle: body, head, feelers, six legs.
+    (
+        "callout-bug",
+        "M7.5 14a4.5 6 0 1 0 9 0a4.5 6 0 1 0 -9 0 M10 8a2 2 0 0 1 4 0 M10.5 6.5L8.5 3.5 M13.5 6.5l2-3 M12 8v12 \
+         M7.5 11H4 M7.5 15H3.5 M8.5 18.5l-3 2 M16.5 11H20 M16.5 15h4 M15.5 18.5l3 2",
+    ),
+    // A flask: trying something out.
+    ("callout-example", "M9.5 3h5 M10.5 3v6L5 19.5C4.6 20.3 5 21 6 21h12C19 21 19.4 20.3 19 19.5L13.5 9V3 M7.5 15h9"),
+    // A speech bubble with two ticks.
+    ("callout-quote", "M4 5h16v11H11l-4 4v-4H4z M9 8.5v3 M12.5 8.5v3"),
+    // A callout's fold: open (down) or folded (right).
+    ("chevron-down", "M6 9l6 6 6-6"),
+    ("chevron-right", "M9 6l6 6-6 6"),
+    // Back up to a footnote's reference.
+    ("footnote-back", "M19 5v6a3 3 0 0 1 -3 3H6 M10 10l-4 4 4 4"),
 ];
 
 /// An icon's SVG path, by name.
@@ -347,7 +387,7 @@ pub fn for_command(id: &str) -> &'static str {
         "format.bulletList" => "bullet-list",
         "format.numberedList" => "numbered-list",
         "format.taskList" | "format.toggleTask" => "task-list",
-        "format.toggleFold" => "fold",
+        "format.toggleFold" | "format.toggleCalloutFold" => "fold",
         "format.foldAll" => "fold-all",
         "format.unfoldAll" => "unfold-all",
         "graph.open" | "graph.openLocal" => "graph",

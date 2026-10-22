@@ -19,7 +19,8 @@
  *       tr (.head .delimiter) > th | td               one per line; .is-active on the caret's
  *                                                     lines, .is-source where syntax shows
  *         strong, em, del, mark, code, a (.wikilink .external .embed)
- *         span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox)
+ *         span (.marker .tag .math .comment .footnote .url .escape .bullet .checkbox
+ *               .callout-icon .callout-fold .footnote-backref)
  *         span (.code-keyword .code-string .code-comment .code-number .code-literal
  *               .code-type .code-function .code-variable .code-property)   in a `pre`
  *         ::selection
@@ -262,6 +263,8 @@ blockquote.callout {
   padding: 0 12px;
 }
 blockquote.callout-title { color: var(--callout-color); font-weight: bold; padding-top: 4px; }
+span.callout-icon, span.callout-fold { color: var(--callout-color); }
+span.callout-fold { color: color-mix(in srgb, var(--callout-color) 70%, transparent); }
 li.done { color: var(--text-muted); text-decoration: line-through; }
 pre { font-family: var(--font-monospace); font-size: 0.9em; background: var(--background-code); padding: 0 8px; }
 pre.fence { color: var(--text-faint); }
@@ -288,6 +291,8 @@ span.comment { color: var(--text-faint); }
 span.footnote { color: var(--accent); font-size: 0.75em; vertical-align: super; }
 p.footnote-def { color: var(--text-muted); font-size: 0.9em; }
 p.footnote-def span.footnote { font-size: 1em; vertical-align: baseline; }
+span.footnote-backref { color: var(--accent); }
+hr.footnotes { border-top: 1px solid var(--border); margin: 28px 0 10px; }
 span.code-keyword { color: var(--code-keyword); }
 span.code-string { color: var(--code-string); }
 span.code-comment { color: var(--code-comment); font-style: italic; }

@@ -1,0 +1,161 @@
+//! LaTeX math: `$…$` inline and `$$…$$` display (one line, or a block of lines like a code
+//! fence). A subset of TeX is parsed ([`parse`]) and laid out in boxes ([`layout`]): glyphs
+//! placed in em units, rules (fraction bars, overlines) and stroked paths (radical signs, tall
+//! delimiters, wide accents), with simplified TeX metrics. The desktop UI and the PDF export
+//! paint the same [`MathLayout`]; [`linear`] is a one-line Unicode form for agents and plain
+//! text (`x² + 1`, `(a+b)/c`, `√x`).
+//!
+//! Glyphs come from STIX Two Math ([`FONT`], SIL OFL 1.1): the bundled Liberation fonts lack
+//! most math symbols (∈ ⇒ ∀ ∪ ℝ…). Letters are written as Unicode math alphanumerics (𝑥, 𝐱,
+//! ℝ, 𝒜), so one font draws every style.
+//!
+//! The source is hostile: it is capped ([`MAX_SOURCE`]), nesting is bounded ([`MAX_DEPTH`]),
+//! the output too ([`MAX_ITEMS`]); an unknown command is laid out as its source, flagged as an
+//! error (the painter colours it), and nothing panics.
+
+mod layout;
+mod linear;
+mod node;
+mod parse;
+mod symbols;
+#[cfg(test)]
+mod tests;
+
+pub use layout::layout;
+pub use linear::linear;
+
+use std::ops::Range;
+
+use pyrite_model::{BlockKind, Document, line};
+use serde::Serialize;
+
+/// STIX Two Math 2.13 (SIL OFL 1.1, see ATTRIBUTION.md): the glyphs of rendered math.
+pub const FONT: &[u8] = include_bytes!("../../../../assets/fonts/STIXTwoMath-Regular.otf");
+
+/// The longest formula laid out, in bytes (a longer one shows as source, as an error).
+pub const MAX_SOURCE: usize = 4000;
+/// The deepest nesting of groups and commands.
+pub const MAX_DEPTH: usize = 24;
+/// The most items (glyphs, rules, paths) of one layout.
+pub const MAX_ITEMS: usize = 6000;
+/// The most lines of a `$$` block.
+pub const MAX_BLOCK_LINES: usize = 200;
+/// The most cells of an environment (`matrix`, `aligned`…).
+pub const MAX_CELLS: usize = 1000;
+
+/// One painted piece of a formula. Coordinates are in em of the formula's font size, from its
+/// origin: the left end of its baseline, `y` growing downwards.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+#[serde(tag = "kind", rename_all = "camelCase")]
+pub enum Item {
+    /// Text of the math font: its baseline starts at `(x, y)`; `size` is its font size in em.
+    /// `error`: source Pyrite can't lay out (an unknown command), to colour as an error.
+    Glyph { x: f32, y: f32, size: f32, text: String, error: bool },
+    /// A filled rectangle (fraction bar, overline): top-left corner and size.
+    Rule { x: f32, y: f32, w: f32, h: f32 },
+    /// A stroked polyline (radical sign, tall delimiter, wide accent) of `width`.
+    Path { points: Vec<(f32, f32)>, width: f32 },
+}
+
+impl Item {
+    fn shift(&mut self, dx: f32, dy: f32) {
+        match self {
+            Item::Glyph { x, y, .. } | Item::Rule { x, y, .. } => {
+                *x += dx;
+                *y += dy;
+            }
+            Item::Path { points, .. } => {
+                for p in points {
+                    p.0 += dx;
+                    p.1 += dy;
+                }
+            }
+        }
+    }
+}
+
+/// A laid-out formula, in em: its width, how far it rises above its baseline and falls below.
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+pub struct MathLayout {
+    pub width: f32,
+    pub ascent: f32,
+    pub descent: f32,
+    pub items: Vec<Item>,
+    /// Some of it couldn't be laid out (shown as source, in error glyphs).
+    pub error: bool,
+}
+
+/// A display formula written over lines: `$$` opens it on its line (text may follow), the line
+/// ending with `$$` closes it; or one line `$$…$$` alone.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct MathBlock {
+    pub blocks: Range<usize>,
+    /// The TeX between the `$$`s, lines joined by `\n`.
+    pub tex: String,
+}
+
+/// The `$$` blocks of a document (never inside a code block; only plain lines).
+pub fn blocks(doc: &Document) -> Vec<MathBlock> {
+    let mut out = Vec::new();
+    let plain = |i: usize| {
+        doc.blocks
+            .get(i)
+            .is_some_and(|b| b.kind == BlockKind::Normal && line::classify(&b.text).kind == BlockKind::Normal)
+    };
+    let mut i = 0usize;
+    let n = doc.blocks.len();
+    while i < n {
+        let Some(text) = doc.blocks.get(i).map(|b| b.text.trim()) else { break };
+        if !plain(i) || !text.starts_with("$$") {
+            i = i.saturating_add(1);
+            continue;
+        }
+        let after = text.get(2..).unwrap_or("");
+        // One line: `$$x$$` (and nothing else of the kind on it).
+        if let Some(inner) = after.strip_suffix("$$") {
+            if !inner.contains("$$") {
+                out.push(MathBlock { blocks: i..i.saturating_add(1), tex: inner.trim().to_string() });
+            }
+            i = i.saturating_add(1);
+            continue;
+        }
+        if after.contains("$$") {
+            i = i.saturating_add(1);
+            continue;
+        }
+        // Lines up to the one ending with `$$`.
+        let mut tex = after.to_string();
+        let mut closed = None;
+        let mut j = i.saturating_add(1);
+        while j < n && j.saturating_sub(i) < MAX_BLOCK_LINES && plain(j) {
+            let t = doc.blocks.get(j).map_or("", |b| b.text.trim());
+            if let Some(before) = t.strip_suffix("$$") {
+                if !before.contains("$$") {
+                    tex.push('\n');
+                    tex.push_str(before);
+                    closed = Some(j);
+                }
+                break;
+            }
+            if t.contains("$$") {
+                break;
+            }
+            tex.push('\n');
+            tex.push_str(t);
+            j = j.saturating_add(1);
+        }
+        match closed {
+            Some(end) => {
+                out.push(MathBlock { blocks: i..end.saturating_add(1), tex: tex.trim().to_string() });
+                i = end.saturating_add(1);
+            }
+            None => i = i.saturating_add(1),
+        }
+    }
+    out
+}
+
+/// Whether the inline math at `range` of `text` is written `$$…$$` (laid out in display style).
+pub fn display_inline(text: &str, range: &Range<usize>) -> bool {
+    text.get(..range.start).is_some_and(|t| t.ends_with("$$"))
+}

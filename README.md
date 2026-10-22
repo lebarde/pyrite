@@ -34,6 +34,11 @@ cargo run -p pyrite-cli -- run --sample --cmd document.inspect
 cargo run -p pyrite-cli -- convert notes.txt notes.pyrite
 ```
 
+On NixOS, the windowing libraries are opened at run time and a cargo build finds them only in a
+shell that provides them: `nix develop` gives that shell; `nix build` makes a Pyrite that finds
+them alone, for the applications menu (`result/bin/pyrite --install-desktop`, again after each
+build: the entry names that build).
+
 ## For agents
 
 ```sh

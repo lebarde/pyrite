@@ -550,8 +550,9 @@ impl GraphPane {
         };
         let view = r.expand(40.0);
 
-        // Lines, under the dots.
+        // Lines, under the dots: one mesh for all (a shape each made 170,000 shapes a frame).
         let width = |s: &ComputedStyle| (s.border_width.top * self.zoom.sqrt().clamp(0.5, 2.0)).max(0.5);
+        let mut lines = LineBatch::default();
         for (k, &(a, b)) in self.data.links.iter().enumerate() {
             let (a, b) = (a as usize, b as usize);
             let (Some(mut pa), Some(mut pb)) = (pos(a), pos(b)) else { continue };
@@ -579,8 +580,9 @@ impl GraphPane {
                 let plain = tint(st.link.border_color.top, &st.link);
                 c = lerp_color(plain, c, self.focus);
             }
-            painter.line_segment([pa, pb], Stroke::new(width(s), c));
+            lines.add(pa, pb, width(s), c);
         }
+        painter.add(lines.into_shape());
 
         // Dots, then labels on top.
         let mut labels: Vec<(Pos2, &str, f32, bool)> = Vec::new();
@@ -833,4 +835,32 @@ fn lerp_color(a: egui::Color32, b: egui::Color32, t: f32) -> egui::Color32 {
     let t = t.clamp(0.0, 1.0);
     let mix = |x: u8, y: u8| (f32::from(x) + (f32::from(y) - f32::from(x)) * t).round().clamp(0.0, 255.0) as u8;
     egui::Color32::from_rgba_premultiplied(mix(a.r(), b.r()), mix(a.g(), b.g()), mix(a.b(), b.b()), mix(a.a(), b.a()))
+}
+
+/// Many straight lines drawn as one mesh: each a quad of its width, or, under a pixel wide,
+/// a pixel-wide quad made fainter in proportion (as egui draws thin lines). No anti-aliased
+/// edges: at the widths a graph's links have, they don't show.
+#[derive(Default)]
+struct LineBatch(egui::Mesh);
+
+impl LineBatch {
+    fn add(&mut self, a: Pos2, b: Pos2, width: f32, c: egui::Color32) {
+        let d = b - a;
+        let len = d.length();
+        if !(len.is_finite() && len > 0.0) {
+            return;
+        }
+        let (w, c) = if width < 1.0 { (1.0, c.gamma_multiply(width.max(0.0))) } else { (width, c) };
+        let n = vec2(-d.y, d.x) * (w * 0.5 / len);
+        let Ok(i) = u32::try_from(self.0.vertices.len()) else { return };
+        for p in [a + n, a - n, b - n, b + n] {
+            self.0.colored_vertex(p, c);
+        }
+        self.0.add_triangle(i, i + 1, i + 2);
+        self.0.add_triangle(i, i + 2, i + 3);
+    }
+
+    fn into_shape(self) -> egui::Shape {
+        egui::Shape::mesh(self.0)
+    }
 }

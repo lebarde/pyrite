@@ -1,6 +1,6 @@
 # Pyrite architecture
 
-> **Last reviewed:** 2026-10-22 · **Last updated:** 2026-10-22 · **Change:** minor (typed parameters) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-10-23 · **Change:** minor (the editor lays out only what is in view; benchmarks) · **Target:** Obsidian 1.8.10
 
 How Pyrite is built today. Rules for working in the code are in [`AGENTS.md`](../AGENTS.md); the
 structural debts and the plan to pay them are in [`refactoring.md`](refactoring.md).
@@ -22,7 +22,7 @@ nothing below L6 depends on a UI toolkit; every crate is registered in `xtask/sr
 | L6 | `ui` | egui front end: the rendered editor, file explorer, backlinks panel, palette and Quick Switcher, all styled by the CSS theme |
 | apps | `pyrite` | the desktop app (eframe): `--vault DIR`, `--vault-here`, `--no-vault`, `--sample`, `--control PORT`, a file to open; without a vault or note named, the last vault opened (`vault.openLast`, list in the user's cache folder: `engine::recent`); saves on exit |
 | apps | `pyrite-cli` | `commands`, `run`, `convert`, `inspect`, `parity`, `mcp`, `serve` |
-| tooling | `xtask` | `ci` (fmt, clippy, tests, assets, layers, docs, parity, wasm), and each gate alone: `layers`, `assets`, `docs`, `parity`, `wasm`; `stats` |
+| tooling | `xtask` | `ci` (fmt, clippy, tests, assets, layers, docs, parity, wasm), and each gate alone: `layers`, `assets`, `docs`, `parity`, `wasm`; `stats` (`--comments`, `--functions`); `bench` (performance on colossal data, not a gate) |
 
 ## The document is its Markdown source
 
@@ -62,6 +62,12 @@ replaced), and table rows into cells; `crates/style` computes each run's style f
 path; `crates/ui` assembles runs into an egui galley per line, keeps a shown↔source map for the
 caret, selection and clicks, caches layouts per block (`Arc<Block>` identity, view, width,
 theme) and paints only visible lines. See [theming.md](theming.md) for the node vocabulary.
+
+A frame lays out only the lines in view and those around the caret, so a note of 200,000
+lines costs the same as a page: `editor::structure` says what each line is (code, table row,
+callout, formula, diagram, folded; kept while the note doesn't change, followed through edits
+of plain lines), `editor::heights` where each line sits (measured once laid out, estimated
+before, kept through edits by the blocks' identity) ([performance.md](performance.md)).
 
 ## Data flow
 
@@ -105,12 +111,16 @@ hostile test all come from the shape ([refactoring.md](refactoring.md), R3).
 - Property tests (`proptest`) on the model and the parsers (Markdown round trip, CSS, inline syntax, table rows).
 - UI tests with `egui_kittest` (clicks, keys, the palette, the explorer, autosave); headless
   screenshots from a throwaway harness for looking at the result (not in CI).
+- Benchmarks (`cargo xtask bench`): ignored tests `bench_*` in the engine (commands) and the
+  window (frames) on generated colossal data (`engine::synthetic`), timed in release
+  ([performance.md](performance.md)).
 - `cargo xtask ci` before every commit.
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-23 | minor | The editor lays out only what is in view (structure, heights); benchmarks |
 | 2026-10-22 | minor | Command parameters: typed, with their schema (R3) |
 | 2026-10-21 | minor | Session and tabs: the pane tree |
 | 2026-10-21 | minor | Vault index linear; outside changes (`disk`); snapshots (`recovery`) |

@@ -126,6 +126,11 @@ pub(super) struct Measured {
 #[derive(Clone)]
 pub struct Line {
     pub block: usize,
+    /// Its place among the note's shown lines (`Structure::entries`).
+    pub(super) seq: usize,
+    /// The run of lines placed together it belongs to: the view's, or the caret's when the
+    /// caret is out of view (two lines follow each other only within a run).
+    pub(super) run: usize,
     /// Shared with the cache: placing a line costs no copy.
     pub(super) layout: Arc<Layout>,
     /// Where the galley's top-left is on screen.

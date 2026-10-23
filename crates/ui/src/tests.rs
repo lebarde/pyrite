@@ -1555,3 +1555,61 @@ fn idle_frames_read_nothing_again() {
     assert_eq!(h.state().session.files_version, version, "an idle frame told the views to read the files again");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A long note lays out only what is in view, with the caret's surroundings; the caret still
+/// reaches its end, Page Down goes through it a page at a time, and the view follows.
+#[test]
+fn a_long_note_lays_out_only_what_is_in_view() {
+    let text: String = (0..5_000).map(|i| format!("Line {i} with **some** words\n")).collect();
+    let mut h = harness(Session::new(pyrite_engine::model::Document::from_text(&text).unwrap()));
+    h.run();
+    let placed = h.state().editor.lines.len();
+    assert!((1..400).contains(&placed), "{placed} lines placed for a view of 600 points");
+    assert_eq!(h.state().editor.lines.first().map(|l| l.block), Some(0));
+    // To the end: the last line is placed and shown.
+    h.state_mut().session.run("caret.docEnd", &json!({})).unwrap();
+    h.state_mut().editor.reveal = true;
+    h.run();
+    let last = h.state().session.tab.doc.blocks.len() - 1;
+    let line = h.state().editor.lines.iter().find(|l| l.block == last).map(|l| l.screen_rect()).expect("placed");
+    assert!(line.top() >= 0.0 && line.bottom() <= 600.0, "the last line is in view: {line:?}");
+    assert!(h.state().editor.lines.len() < 400);
+    // Back to the top, then Page Down a few times: each page moves the caret down by a view.
+    h.state_mut().session.run("caret.docStart", &json!({})).unwrap();
+    h.state_mut().editor.reveal = true;
+    h.run();
+    let mut before = 0;
+    for _ in 0..3 {
+        h.key_press(Key::PageDown);
+        h.run();
+        let now = h.state().session.tab.sel.focus.block;
+        assert!(now > before + 5, "Page Down went from line {before} to {now}");
+        before = now;
+    }
+}
+
+/// Typing in a plain line keeps the note's structure (it costs no new one); a line that
+/// changes it (a fence opened) makes it again: the lines below become code.
+#[test]
+fn typing_in_a_long_note_follows_its_structure() {
+    let text: String = (0..3_000).map(|i| format!("Line {i}\n")).collect();
+    let mut h = harness(Session::new(pyrite_engine::model::Document::from_text(&text).unwrap()));
+    h.run();
+    h.state_mut().session.run("select.set", &json!({"anchor": {"block": 3, "off": 0}})).unwrap();
+    h.state_mut().session.run("text.insert", &json!({"text": "plain "})).unwrap();
+    h.run();
+    let shown = |h: &Harness<'static, App>, b: usize| {
+        h.state().editor.lines.iter().find(|l| l.block == b).map(|l| l.shown_text().to_string())
+    };
+    assert_eq!(shown(&h, 3).as_deref(), Some("plain Line 3"));
+    // A fence opened on line 3 in Reading view: line 5 is code now (its text as is).
+    h.state_mut().session.run("select.set", &json!({"anchor": {"block": 3, "off": 0}})).unwrap();
+    h.state_mut().session.run("text.insert", &json!({"text": "```\n"})).unwrap();
+    h.state_mut().session.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    h.run();
+    assert_eq!(shown(&h, 3), None, "a fence line is hidden in Reading view");
+    assert_eq!(shown(&h, 5).as_deref(), Some("Line 4"));
+    let family =
+        |b: usize| h.state().editor.lines.iter().find(|l| l.block == b).map(|l| l.style().font_family.clone()).unwrap();
+    assert_ne!(family(5), family(1), "the lines after the fence are code");
+}

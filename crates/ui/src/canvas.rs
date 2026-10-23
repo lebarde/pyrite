@@ -222,9 +222,11 @@ impl CanvasPane {
         c.nodes.iter().rev().filter(|n| n.kind != "group").find(hit).or_else(|| c.nodes.iter().rev().find(hit))
     }
 
-    /// An arrow's curve on screen: start, two control points, end.
-    fn curve(&self, r: Rect, c: &Canvas, e: &Edge) -> Option<[Pos2; 4]> {
-        let (a, b) = (c.card(&e.from_node)?, c.card(&e.to_node)?);
+    /// An arrow's curve on screen: start, two control points, end. `cards` finds a card by
+    /// id (built once a frame: looking each arrow's ends up in the list made a board of
+    /// 10,000 cards and 5,000 arrows take 80 ms a frame).
+    fn curve(&self, r: Rect, cards: &HashMap<&str, &Card>, e: &Edge) -> Option<[Pos2; 4]> {
+        let (a, b) = (*cards.get(e.from_node.as_str())?, *cards.get(e.to_node.as_str())?);
         let (ra, rb) = (self.rect_of(a), self.rect_of(b));
         let sa = e.from_side.as_deref().unwrap_or_else(|| facing(ra, rb.center()));
         let sb = e.to_side.as_deref().unwrap_or_else(|| facing(rb, ra.center()));
@@ -263,11 +265,12 @@ impl CanvasPane {
             self.drag = None;
             self.live = None;
         }
-        let board = view.canvas.clone();
+        let board = &view.canvas;
+        let cards: HashMap<&str, &Card> = board.nodes.iter().map(|n| (n.id.as_str(), n)).collect();
         let r = ui.available_rect_before_wrap();
         self.rect = r;
         if !self.fitted {
-            self.fit(r, &board);
+            self.fit(r, board);
         }
         let resp = ui.allocate_rect(r, Sense::click_and_drag());
         let painter = ui.painter().with_clip_rect(r);
@@ -299,7 +302,7 @@ impl CanvasPane {
             .or(resp.hover_pos())
             .filter(|_| self.editing.is_none() || self.drag.is_some() || pressed_at.is_some());
         let at = pointer.map(|p| self.to_canvas(r, p));
-        let hovered = at.and_then(|p| self.card_at(&board, p)).map(|c| c.id.clone());
+        let hovered = at.and_then(|p| self.card_at(board, p)).map(|c| c.id.clone());
 
         // Handles of the card under the pointer (or the selected one): side dots, the corner.
         let handle_card = hovered.clone().or_else(|| match &self.selected {
@@ -380,7 +383,7 @@ impl CanvasPane {
                     let to = resp
                         .interact_pointer_pos()
                         .map(|p| self.to_canvas(r, p))
-                        .and_then(|p| self.card_at(&board, p).map(|c| (c.id.clone(), facing(card_rect(c), p))));
+                        .and_then(|p| self.card_at(board, p).map(|c| (c.id.clone(), facing(card_rect(c), p))));
                     if let Some((to, to_side)) = to.filter(|(t, _)| *t != from) {
                         ask = Some(CanvasAsk::Run(
                             "canvas.connect",
@@ -405,7 +408,7 @@ impl CanvasPane {
                     .edges
                     .iter()
                     .find(|e| {
-                        self.curve(r, &board, e).is_some_and(|pts| {
+                        self.curve(r, &cards, e).is_some_and(|pts| {
                             let curve =
                                 CubicBezierShape::from_points_stroke(pts, false, Color32::TRANSPARENT, Stroke::NONE);
                             curve.flatten(Some(0.5)).windows(2).any(|w| match w {
@@ -464,7 +467,12 @@ impl CanvasPane {
         let arrow = look.style(&[CANVAS, Node::new("arrow")]);
         let arrow_sel = look.style(&[CANVAS, Node::with("arrow", &["is-selected"])]);
         for e in &board.edges {
-            let Some(pts) = self.curve(r, &board, e) else { continue };
+            let Some(pts) = self.curve(r, &cards, e) else { continue };
+            // An arrow lies within its control points: off screen, nothing to draw.
+            let reach = Rect::from_points(&pts).expand(16.0);
+            if !reach.intersects(r) {
+                continue;
+            }
             let sel = self.selected == Some(Selected::Arrow(e.id.clone()));
             let st = if sel { &arrow_sel } else { &arrow };
             let c = tint(st.border_color.top, st);

@@ -89,12 +89,21 @@ fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
 
 /// The search pane: a query field (`search.global`'s language), then each matching note and
 /// its lines, the hits highlighted. Searched again when the query, the vault or the open note
-/// changes.
+/// changes, once typing pauses for [`SEARCH_PAUSE`] (a search reads the whole vault: 90 ms
+/// on 20,000 notes, too much for every keystroke).
+/// Seconds without a change before the search pane searches again.
+pub const SEARCH_PAUSE: f64 = 0.25;
+
+/// What search results depend on: the query, the vault's files and index, the open note.
+type SearchKey = (String, u64, u64, usize, bool);
+
 #[derive(Default)]
 pub struct SearchPane {
     query: String,
     /// What the results were computed for.
-    key: Option<(String, u64, u64, usize, bool)>,
+    key: Option<SearchKey>,
+    /// A change not searched yet, and when it was first seen.
+    waiting: Option<(SearchKey, f64)>,
     results: Vec<Value>,
     error: Option<String>,
     /// The session's query last seen (`workspace.showSearch {"query"}` sets it).
@@ -114,10 +123,13 @@ impl SearchPane {
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
+        // A query given from outside (`workspace.showSearch`) is searched at once.
+        let mut at_once = self.key.is_none();
         if s.search_query != self.seen {
             self.seen.clone_from(&s.search_query);
             self.query.clone_from(&s.search_query);
             self.focus = true;
+            at_once = true;
         }
         let edit = ui.add(
             egui::TextEdit::singleline(&mut self.query)
@@ -132,7 +144,27 @@ impl SearchPane {
             self.seen.clone_from(&self.query);
         }
         let key = (self.query.clone(), s.files_version, s.graph.version(), s.tab.doc.blocks.len(), s.tab.dirty);
-        if self.key.as_ref() != Some(&key) {
+        let now = ui.input(|i| i.time);
+        let due = if self.key.as_ref() == Some(&key) {
+            self.waiting = None;
+            false
+        } else if at_once {
+            true
+        } else {
+            // Wait until the key has stayed the same for a pause.
+            let since = match &self.waiting {
+                Some((k, t)) if *k == key => *t,
+                _ => now,
+            };
+            self.waiting = Some((key.clone(), since));
+            let waited = now - since;
+            if waited < SEARCH_PAUSE {
+                ui.ctx().request_repaint_after(std::time::Duration::from_secs_f64(SEARCH_PAUSE - waited));
+            }
+            waited >= SEARCH_PAUSE
+        };
+        if due {
+            self.waiting = None;
             self.key = Some(key);
             self.error = None;
             self.results = if self.query.trim().is_empty() {

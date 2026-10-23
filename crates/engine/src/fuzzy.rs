@@ -34,54 +34,78 @@ fn is_word_start(prev: Option<char>, c: char) -> bool {
     }
 }
 
-/// How well `text` matches `query`, or `None` when it doesn't. An empty query matches
-/// everything with score 0.
-pub fn score(query: &str, text: &str) -> Option<Match> {
-    let q: Vec<char> = query.chars().filter(|c| !c.is_whitespace()).take(MAX_QUERY).map(fold).collect();
-    if q.is_empty() {
-        return Some(Match { score: 0, chars: Vec::new() });
+/// A query prepared once for many candidates (the Quick Switcher scores every note of the
+/// vault per keystroke): its characters folded, whitespace dropped.
+#[derive(Clone, Debug)]
+pub struct Query(Vec<char>);
+
+impl Query {
+    pub fn new(query: &str) -> Query {
+        Query(query.chars().filter(|c| !c.is_whitespace()).take(MAX_QUERY).map(fold).collect())
     }
-    let mut chars = Vec::with_capacity(q.len());
-    let mut score = 0i32;
-    let mut qi = 0usize;
-    let mut prev: Option<char> = None;
-    let mut last_hit: Option<usize> = None;
-    for (i, c) in text.chars().enumerate() {
-        let Some(&want) = q.get(qi) else { break };
-        if fold(c) == want {
-            let mut s = 1;
-            if last_hit.is_some_and(|l| l.saturating_add(1) == i) {
-                s += 5;
-            }
-            if is_word_start(prev, c) {
-                s += 4;
-            }
-            if i == 0 {
-                s += 3;
-            }
-            score = score.saturating_add(s);
-            chars.push(i);
-            last_hit = Some(i);
-            qi += 1;
+
+    /// How well `text` matches, or `None` when it doesn't. An empty query matches everything
+    /// with score 0.
+    pub fn score(&self, text: &str) -> Option<Match> {
+        let q = &self.0;
+        if q.is_empty() {
+            return Some(Match { score: 0, chars: Vec::new() });
         }
-        prev = Some(c);
+        let mut chars = Vec::with_capacity(q.len());
+        let mut score = 0i32;
+        let mut qi = 0usize;
+        let mut prev: Option<char> = None;
+        let mut last_hit: Option<usize> = None;
+        let mut len = 0usize;
+        for (i, c) in text.chars().enumerate() {
+            len = i + 1;
+            let Some(&want) = q.get(qi) else { continue };
+            if fold(c) == want {
+                let mut s = 1;
+                if last_hit.is_some_and(|l| l.saturating_add(1) == i) {
+                    s += 5;
+                }
+                if is_word_start(prev, c) {
+                    s += 4;
+                }
+                if i == 0 {
+                    s += 3;
+                }
+                score = score.saturating_add(s);
+                chars.push(i);
+                last_hit = Some(i);
+                qi += 1;
+            }
+            prev = Some(c);
+        }
+        if qi < q.len() {
+            return None;
+        }
+        // Shorter candidates and earlier first matches win ties.
+        let first = chars.first().copied().unwrap_or(0);
+        score = score.saturating_sub(i32::try_from(first.min(50)).unwrap_or(50));
+        score = score.saturating_sub(i32::try_from(len.min(400) / 8).unwrap_or(50));
+        Some(Match { score, chars })
     }
-    if qi < q.len() {
-        return None;
+
+    /// The best of [`Query::score`] against a name and against a longer text (a path): the
+    /// name counts more.
+    pub fn score_named(&self, name: &str, full: &str) -> Option<i32> {
+        let a = self.score(name).map(|m| m.score.saturating_add(20));
+        let b = self.score(full).map(|m| m.score);
+        a.max(b)
     }
-    // Shorter candidates and earlier first matches win ties.
-    let first = chars.first().copied().unwrap_or(0);
-    let len = text.chars().count();
-    score = score.saturating_sub(i32::try_from(first.min(50)).unwrap_or(50));
-    score = score.saturating_sub(i32::try_from(len.min(400) / 8).unwrap_or(50));
-    Some(Match { score, chars })
 }
 
-/// The best of `score` against a name and against a longer text (a path): the name counts more.
+/// How well `text` matches `query` (see [`Query::score`]; prepare a [`Query`] to score many
+/// candidates).
+pub fn score(query: &str, text: &str) -> Option<Match> {
+    Query::new(query).score(text)
+}
+
+/// See [`Query::score_named`].
 pub fn score_named(query: &str, name: &str, full: &str) -> Option<i32> {
-    let a = score(query, name).map(|m| m.score.saturating_add(20));
-    let b = score(query, full).map(|m| m.score);
-    a.max(b)
+    Query::new(query).score_named(name, full)
 }
 
 #[cfg(test)]

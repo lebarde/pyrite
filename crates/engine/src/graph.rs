@@ -265,6 +265,16 @@ impl LinkGraph {
     }
 
     /// Get all notes carrying a given tag.
+    /// Whether the vault holds this note.
+    pub fn contains(&self, note: &VaultPath) -> bool {
+        self.notes.contains(note)
+    }
+
+    /// The tags of a note, sorted.
+    pub fn tags_of(&self, note: &VaultPath) -> Vec<String> {
+        self.note_tags.get(note).map_or(Vec::new(), |t| t.iter().cloned().collect())
+    }
+
     pub fn notes_with_tag(&self, tag: &str) -> Vec<VaultPath> {
         self.tags.get(tag).map(|s| s.iter().cloned().collect()).unwrap_or_default()
     }

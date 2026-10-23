@@ -53,6 +53,8 @@ pub const MAX_MENTION_NOTES: usize = 500;
 const MAX_LINES: usize = 20;
 /// Names shorter than this are not looked for as mentions (too many false hits).
 const MIN_NAME: usize = 2;
+/// Notes read at once when looking for unlinked mentions (shared out between the cores).
+const MENTION_BATCH: usize = 1024;
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
@@ -222,25 +224,38 @@ fn mentions(s: &mut Session, v: Mentions) -> CmdResult {
     if v.unlinked.unwrap_or(true) {
         let names = names_of(s, &target);
         let linking: std::collections::BTreeSet<VaultPath> = s.graph.backlinks(&target).into_iter().collect();
-        let notes: Vec<VaultPath> = s.graph.notes().cloned().collect();
-        for note in notes {
-            if note == target || linking.contains(&note) {
-                continue;
-            }
-            if unlinked.len() >= MAX_MENTION_NOTES {
-                truncated = true;
-                break;
-            }
-            let Some(doc) = load(s, &note) else { continue };
-            let found = mentions_in(&doc, &names);
+        let notes: Vec<&VaultPath> = s.graph.notes().filter(|n| **n != target && !linking.contains(*n)).collect();
+        // Every other note is read: in batches shared out between the cores, kept in the
+        // vault's order (the first notes found are the same as one by one), stopping once
+        // there are enough.
+        let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+        let (access, root, tab_doc) = (&s.access, s.vault_root.as_ref(), &s.tab.doc);
+        let examine = |note: &&VaultPath| -> Option<Value> {
+            let read;
+            let doc = if active.as_ref() == Some(*note) {
+                tab_doc
+            } else {
+                read = io::open_path(access, &root?.join(note.as_str())).ok()?.0;
+                &read
+            };
+            let found = mentions_in(doc, &names);
             if found.is_empty() {
-                continue;
+                return None;
             }
             let lines: Vec<Value> = found
                 .into_iter()
                 .map(|(block, off, len, text)| json!({"block": block, "off": off, "len": len, "text": text}))
                 .collect();
-            unlinked.push(json!({"path": note.as_str(), "lines": lines}));
+            Some(json!({"path": note.as_str(), "lines": lines}))
+        };
+        'batches: for batch in notes.chunks(MENTION_BATCH) {
+            for found in crate::parallel::map(batch, &examine).into_iter().flatten() {
+                if unlinked.len() >= MAX_MENTION_NOTES {
+                    truncated = true;
+                    break 'batches;
+                }
+                unlinked.push(found);
+            }
         }
     }
     Ok(json!({"target": target.as_str(), "linked": linked, "unlinked": unlinked, "truncated": truncated}))

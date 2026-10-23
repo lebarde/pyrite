@@ -86,24 +86,28 @@ pub fn specs() -> Vec<CommandSpec> {
 
 /// Most matching lines listed per note.
 const MAX_LINES_PER_NOTE: usize = 50;
+/// Notes read at once by `search.global` (shared out between the cores).
+const SEARCH_BATCH: usize = 1024;
 /// Longest line text answered (a longer line is cut around its first hit).
 const MAX_SNIPPET: usize = 240;
 
 /// Every note of the vault (by its files), or the indexed ones without a vault.
 fn vault_notes(s: &Session) -> Vec<VaultPath> {
-    let mut notes = Vec::new();
-    if let Some(root) = &s.vault_root
-        && let Ok(tree) = io::scan_vault(&s.access, root)
-    {
-        collect_notes(&tree, &mut notes);
+    // The index knows every note of the vault: Pyrite's own changes update it, outside ones
+    // reach it through `vault.refresh`. Asking it costs no walk of the disk, which the Quick
+    // Switcher would otherwise pay on every keystroke (20 ms on 20,000 notes, far more on a
+    // network drive). Without a vault: the notes the index was told about, and the ones they
+    // link from.
+    // Already sorted and unique; the notes only linked from are added after (rare).
+    let mut known: Vec<VaultPath> = s.graph.notes().cloned().collect();
+    let linked_from: Vec<VaultPath> = s.graph.outgoing.keys().filter(|k| !s.graph.contains(k)).cloned().collect();
+    if !linked_from.is_empty() {
+        known.extend(linked_from);
+        known.sort();
+        known.dedup();
     }
-    notes.retain(VaultPath::is_markdown);
-    if notes.is_empty() {
-        let mut known: std::collections::BTreeSet<VaultPath> = s.graph.notes().cloned().collect();
-        known.extend(s.graph.outgoing.keys().cloned());
-        notes.extend(known);
-    }
-    notes
+    known.retain(VaultPath::is_markdown);
+    known
 }
 
 /// A line's text for a result: at most [`MAX_SNIPPET`] bytes around its first hit, and its hits
@@ -146,12 +150,6 @@ fn search_global(s: &mut Session, v: Global) -> CmdResult {
         return Err(CmdError::Params("`query` has nothing to look for".into()));
     }
     let limit = v.limit.unwrap_or(200).clamp(1, MAX_SEARCH_RESULTS);
-    let mut tags_of: std::collections::HashMap<&VaultPath, Vec<String>> = std::collections::HashMap::new();
-    for (tag, notes) in &s.graph.tags {
-        for n in notes {
-            tags_of.entry(n).or_default().push(tag.clone());
-        }
-    }
     let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
     let mut notes = vault_notes(s);
     if notes.is_empty() && s.vault_root.is_none() {
@@ -163,33 +161,31 @@ fn search_global(s: &mut Session, v: Global) -> CmdResult {
     }
     let mut results: Vec<(i64, Value)> = Vec::new();
     let mut truncated = false;
-    let empty = Vec::new();
-    for note in &notes {
-        let is_active = active.as_ref() == Some(note) || s.vault_root.is_none();
+    // One note: read it (the open one as it is in the editor), match it, gather its lines.
+    let root = s.vault_root.clone();
+    let (access, tab_doc, no_vault, graph) = (&s.access, &s.tab.doc, s.vault_root.is_none(), &s.graph);
+    let examine = |note: &VaultPath| -> Option<(i64, Value)> {
+        let is_active = active.as_ref() == Some(note) || no_vault;
         let loaded;
         let doc = if is_active {
-            &s.tab.doc
+            tab_doc
         } else {
-            let Some(root) = &s.vault_root else { continue };
-            match io::open_path(&s.access, &root.join(note.as_str())) {
-                Ok((d, _)) => {
-                    loaded = d;
-                    &loaded
-                }
-                Err(_) => continue,
-            }
+            let (d, _) = io::open_path(access, &root.as_ref()?.join(note.as_str())).ok()?;
+            loaded = d;
+            &loaded
         };
         let text = doc.plain_text();
-        let tags = tags_of.get(note).unwrap_or(&empty);
+        let tags = graph.tags_of(note);
         let name = note.note_name();
-        let cand =
-            crate::query::Candidate { path: note.as_str(), name, text: &text, tags, properties: &doc.frontmatter };
+        let cand = crate::query::Candidate {
+            path: note.as_str(),
+            name,
+            text: &text,
+            tags: &tags,
+            properties: &doc.frontmatter,
+        };
         if !q.matches(&cand) {
-            continue;
-        }
-        if results.len() >= limit {
-            truncated = true;
-            break;
+            return None;
         }
         let mut lines = Vec::new();
         if q.has_content_terms() {
@@ -208,7 +204,19 @@ fn search_global(s: &mut Session, v: Global) -> CmdResult {
         // Notes whose name holds a searched word come first, then those with more hits.
         let named = q.names_match(name);
         let rank = i64::from(named) * 1_000_000 + i64::try_from(lines.len()).unwrap_or(0);
-        results.push((rank, json!({"path": note.as_str(), "name": name, "active": is_active, "matches": lines})));
+        Some((rank, json!({"path": note.as_str(), "name": name, "active": is_active, "matches": lines})))
+    };
+    // The notes are read in batches, each shared out between the cores, and kept in the
+    // vault's order: the first `limit` matching notes are the same as one by one, and the
+    // search stops reading once it has them.
+    'batches: for batch in notes.chunks(SEARCH_BATCH) {
+        for found in crate::parallel::map(batch, &examine).into_iter().flatten() {
+            if results.len() >= limit {
+                truncated = true;
+                break 'batches;
+            }
+            results.push(found);
+        }
     }
     results.sort_by_key(|a| std::cmp::Reverse(a.0));
     let matches: usize = results.iter().map(|(_, r)| r["matches"].as_array().map_or(0, Vec::len)).sum();
@@ -367,11 +375,12 @@ fn search_tags(s: &mut Session, v: Tags) -> CmdResult {
 fn quick_switcher(s: &mut Session, v: Switcher) -> CmdResult {
     let query = v.query.as_deref().unwrap_or("").trim().to_string();
     let notes = vault_notes(s);
+    let fuzzy = crate::fuzzy::Query::new(&query);
     let mut found: Vec<(i32, &VaultPath)> = notes
         .iter()
         .filter_map(|n| {
             let full = n.as_str().strip_suffix(".md").unwrap_or(n.as_str());
-            crate::fuzzy::score_named(&query, n.note_name(), full).map(|sc| (sc, n))
+            fuzzy.score_named(n.note_name(), full).map(|sc| (sc, n))
         })
         .collect();
     found.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.as_str().cmp(b.1.as_str())));

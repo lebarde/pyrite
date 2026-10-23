@@ -33,6 +33,7 @@ pub mod log;
 pub mod mermaid;
 pub mod options;
 pub mod panes;
+pub mod parallel;
 pub mod params;
 pub mod pdf;
 pub mod query;

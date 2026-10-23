@@ -173,10 +173,9 @@ impl Layout {
         }
         // Every dot repels every other (far groups count as one body).
         let tree = Quadtree::build(&self.x, &self.y);
-        let strength = -f.repel.clamp(0.0, 10_000.0);
-        for i in 0..n {
-            let (Some(&x), Some(&y)) = (self.x.get(i), self.y.get(i)) else { continue };
-            let (fx, fy) = tree.force(i, x, y, strength * alpha);
+        let k = -f.repel.clamp(0.0, 10_000.0) * alpha;
+        let pushes = repulsion(&tree, &self.x, &self.y, k);
+        for (i, (fx, fy)) in pushes.into_iter().enumerate() {
             add(&mut self.vx, i, fx);
             add(&mut self.vy, i, fy);
         }
@@ -232,6 +231,27 @@ impl Layout {
         }
         Some(b)
     }
+}
+
+/// Dots from which the repulsion is shared out between threads: below, starting them costs
+/// more than it saves.
+const PARALLEL_DOTS: usize = 2000;
+
+/// The push on every dot from all the others. Each dot's push depends only on the tree and its
+/// own position, so the dots are cut into one run per core (`crate::parallel`) and the result
+/// is the same, to the bit, whatever the number of threads.
+fn repulsion(tree: &Quadtree, xs: &[f32], ys: &[f32], k: f32) -> Vec<(f32, f32)> {
+    let mut out = vec![(0.0, 0.0); xs.len()];
+    crate::parallel::fill(&mut out, PARALLEL_DOTS, &|from: usize, part: &mut [(f32, f32)]| {
+        let mut stack = Vec::with_capacity(64);
+        for (j, push) in part.iter_mut().enumerate() {
+            let i = from + j;
+            if let (Some(&x), Some(&y)) = (xs.get(i), ys.get(i)) {
+                *push = tree.force(i, x, y, k, &mut stack);
+            }
+        }
+    });
+    out
 }
 
 pub(super) fn add(v: &mut [f32], i: usize, d: f32) {
@@ -348,9 +368,11 @@ impl Quadtree {
     }
 
     /// The push on dot `i` at `(x, y)` from every other dot; `k` < 0 repels.
-    fn force(&self, i: usize, x: f32, y: f32, k: f32) -> (f32, f32) {
+    /// `stack` is scratch space, kept between calls so a tick allocates once per thread.
+    fn force(&self, i: usize, x: f32, y: f32, k: f32, stack: &mut Vec<usize>) -> (f32, f32) {
         let (mut fx, mut fy) = (0.0f32, 0.0f32);
-        let mut stack: Vec<usize> = vec![0];
+        stack.clear();
+        stack.push(0);
         while let Some(at) = stack.pop() {
             let Some(c) = self.cells.get(at) else { continue };
             if c.mass == 0.0 {

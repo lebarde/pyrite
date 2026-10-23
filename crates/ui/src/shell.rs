@@ -57,12 +57,28 @@ impl Ask {
 /// the user collapsed.
 #[derive(Default)]
 pub struct Explorer {
-    tree: Option<VaultItem>,
+    /// Shared, so a frame reads it without copying 20,000 rows.
+    tree: Option<std::sync::Arc<VaultItem>>,
     /// `Session::files_version` the tree was read at.
     version: Option<u64>,
     collapsed: BTreeSet<String>,
+    /// The height a row of each kind ([`row_kind`]) took when last drawn, margins and spacing
+    /// included: what a row out of view is skipped by.
+    pitch: std::collections::HashMap<&'static str, f32>,
     /// The open note's vault path, for the file it was computed from.
     current: Option<(Option<std::path::PathBuf>, Option<String>)>,
+}
+
+/// A row's height before one of its kind was drawn (corrected at the first one drawn).
+const ESTIMATED_PITCH: f32 = 26.0;
+
+/// Rows of one kind share a height: they have the same style.
+fn row_kind(item: &VaultItem, current: Option<&str>) -> &'static str {
+    match item {
+        VaultItem::Folder { .. } => "folder",
+        VaultItem::Note { path, .. } if current == Some(path.as_str()) => "active note",
+        VaultItem::Note { .. } => "note",
+    }
 }
 
 /// The panels' root nodes: `sidebar.explorer`, `sidebar.backlinks`.
@@ -170,6 +186,7 @@ impl Explorer {
                 .ok()
                 .and_then(|v| v.get("tree").cloned())
                 .and_then(|t| serde_json::from_value(t).ok())
+                .map(std::sync::Arc::new)
         };
     }
 
@@ -203,16 +220,54 @@ impl Explorer {
                 ask = Some(Ask::NewFolder(String::new()));
             }
         });
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            if let VaultItem::Folder { children, .. } = &tree {
-                for child in children {
-                    self.item(ui, look, s, child, 0, current.as_deref(), &mut ask);
+        // Only the rows in view are drawn: the others are skipped over by their height, known
+        // from the rows of their kind drawn before (a vault of 20,000 notes, all folders open,
+        // drew every row each frame: 70 ms).
+        let mut rows = Vec::new();
+        if let VaultItem::Folder { children, .. } = &*tree {
+            self.visible_rows(children, 0, &mut rows);
+        }
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show_viewport(ui, |ui, view| {
+            let mut y = 0.0f32;
+            let mut skipped = 0.0f32;
+            for (depth, item) in rows {
+                let kind = row_kind(item, current.as_deref());
+                let pitch = self.pitch.get(kind).copied().unwrap_or(ESTIMATED_PITCH);
+                if y + pitch < view.min.y || y > view.max.y {
+                    y += pitch;
+                    skipped += pitch;
+                    continue;
                 }
+                if skipped > 0.0 {
+                    ui.add_space(skipped);
+                    skipped = 0.0;
+                }
+                let top = ui.cursor().min.y;
+                self.item(ui, look, s, item, depth, current.as_deref(), &mut ask);
+                let drawn = ui.cursor().min.y - top;
+                self.pitch.insert(kind, drawn);
+                y += drawn;
+            }
+            if skipped > 0.0 {
+                ui.add_space(skipped);
             }
         });
         ask
     }
 
+    /// The rows the tree shows (inside open folders), with their depth, in order.
+    fn visible_rows<'t>(&self, items: &'t [VaultItem], depth: usize, out: &mut Vec<(usize, &'t VaultItem)>) {
+        for item in items {
+            out.push((depth, item));
+            if let VaultItem::Folder { path, children, .. } = item
+                && !self.collapsed.contains(path.as_str())
+            {
+                self.visible_rows(children, depth.saturating_add(1), out);
+            }
+        }
+    }
+
+    /// One row: a folder (a click opens or closes it) or a note.
     #[allow(clippy::too_many_arguments)]
     fn item(
         &mut self,
@@ -226,7 +281,7 @@ impl Explorer {
     ) {
         let indent = 14.0 * depth.min(16) as f32;
         match item {
-            VaultItem::Folder { path, name, children } => {
+            VaultItem::Folder { path, name, .. } => {
                 let key = path.as_str().to_string();
                 let open = !self.collapsed.contains(&key);
                 let resp = row(ui, look, EXPLORER, &["folder"], indent, name, "", Some(open));
@@ -251,11 +306,6 @@ impl Explorer {
                         self.collapsed.insert(key);
                     } else {
                         self.collapsed.remove(&key);
-                    }
-                }
-                if open {
-                    for c in children {
-                        self.item(ui, look, s, c, depth.saturating_add(1), current, ask);
                     }
                 }
             }

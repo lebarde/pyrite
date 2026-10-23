@@ -103,6 +103,12 @@ parity, wasm). Commit after every arc of work that builds, with a task id in the
 (`M2.3: italic`, `G4: atomic save on Windows`). Never commit with a failing gate; never skip a
 gate in CI.
 
+**Performance** is measured, not guessed: `cargo xtask bench` (colossal generated data; the
+engine's commands and the window's frames, 16 ms a frame) before and after touching a hot
+path; the results and what to optimize next are in [`docs/performance.md`](docs/performance.md).
+A view never does work proportional to the vault or the note at every frame: it works on what
+is in view, and keeps the rest until it changes.
+
 ## Bugs
 
 The owner files bugs in `bugs/`, one Markdown file per bug ([`bugs/README.md`](bugs/README.md));

@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (#6: the full query language; #19: Markdown links) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-10-23 · **Change:** minor (#23: the code review of 2026-10-23, performance done) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: alpha now, then beta). Each says what's missing, the
@@ -28,13 +28,14 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs, time-lapse); no force sliders, search-query colour groups, local graph in the sidebar | visual links | ~8 | [ui-parity.md](ui-parity.md) |
 | 12 | **Canvas, the rest** | — | boards in the JSON Canvas format (text, note, picture, link and group cards; arrows with labels; colours; undo), drawn and edited in the app, every change a command, text cards rendered as in Reading view; no arrow editing beyond delete, no card colour picker in the window, no embedded web pages | visual thinking | ~8 | [ui-parity.md](ui-parity.md) |
 | 13 | **PDF export, the rest** | — | `file.exportPdf`: A4/Letter, typography of Reading view, fonts embedded, text searchable, code in colour, callouts, footnotes, math, Mermaid, pictures, page numbers; tables as text, no margins or landscape setting | sharing | ~2 | [file-format-parity.md](file-format-parity.md) |
+| 23 | **Code review of 2026-10-23, the rest** | — | measured (`cargo xtask bench`, `cargo xtask stats --comments --functions`) and performance done (R5: every frame within budget on 20,000 notes, 200,000 lines, 10,000 cards, 100 tabs; [performance.md](performance.md)); left: the quick wins (R6), the long functions and crate boundaries (R7), the explanations for whoever discovers the code (R8, with the owner) | the code's shape and its transmission | ~16 | [refactoring.md](refactoring.md) |
 | 22 | **Catalog breadth** | — | the catalog lists 79 features, all covered; Obsidian 1.8.10 has many more (the gaps #18–#21 among them). Extending it by black-box observation lowers the coverage percentage and the `PARITY_FLOOR` with it (expected, agreed by the owner) | the 100 % overstates parity | ~4 | [parity-checklist.md](parity-checklist.md) |
 | 14 | **Extensions and the Obsidian plugin bridge** | — | designed only ([extensions.md](extensions.md)); R2 and R3 done (#17) | the plugin ecosystem | ~465 | [extensions.md](extensions.md) |
 
 ## By kind
 
 - **Data safety and performance:** none open (#15, #16, #21 closed)
-- **Code health:** #17
+- **Code health:** #23 (#17 closed)
 - **Editor and Markdown:** #5, #18, #20
 - **Vault, links and navigation:** #1, #6, #9, #19
 - **Metadata and visualizations:** #8, #11, #12
@@ -55,12 +56,14 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | Large vaults (#15) | 2026-10-21 S1: incremental index, every note known before links resolve; 5,000 notes open in 0.49 s (were 5 min 43 s) |
 | Changes made outside Pyrite (#16) | 2026-10-21 S2: file stamps, a save never overwrites an outside change (`file.resolveConflict`: mine, disk, both), `vault.refresh` when the window gets the focus back |
 | File recovery (#21) | 2026-10-21 S3: snapshots on save in the user's cache folder, Open Local History, restore as an undoable edit |
+| Performance on colossal data (#23, R5) | 2026-10-23: every frame of the window within 16 ms on a vault of 20,000 notes, a note of 200,000 lines (was 70–100 ms, 5–7 s to open it), a canvas of 10,000 cards, 100 tabs; the file explorer no longer reads the vault at every frame |
 | Renaming a note updates its links | 2026-10-21: `file.rename` and `vault.moveFile` (notes and folders) rewrite the wikilinks and embeds to what moved (`engine::relink`); Markdown links left |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-23 | minor | #23 added: the code review of 2026-10-23 (R5 performance done; R6–R8 left) |
 | 2026-10-22 | minor | #17 closed: R3 done (typed command parameters) |
 | 2026-10-22 | minor | #13 narrowed: pictures, page numbers |
 | 2026-10-22 | minor | #18 narrowed: math, Mermaid, fences hidden in Reading view |

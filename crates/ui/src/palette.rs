@@ -191,10 +191,10 @@ impl App {
             }
             pal.found
                 .as_ref()
-                .map(|(_, f)| f.clone())
-                .unwrap_or_default()
-                .into_iter()
+                .map_or(&[][..], |(_, f)| f.as_slice())
+                .iter()
                 .map(|path| {
+                    let path = path.clone();
                     let (folder, name) = match path.rsplit_once('/') {
                         Some((f, n)) => (f.to_string(), n.to_string()),
                         None => (String::new(), path.clone()),
@@ -294,8 +294,27 @@ impl App {
                     pal.selected = 0;
                     pal.reveal = true;
                 }
-                egui::ScrollArea::vertical().max_height(360.0).show(ui, |ui| {
+                // Only the rows in view are drawn (the Quick Switcher lists every note: 20,000
+                // rows took 90 ms a frame); the others are skipped over by the height of the
+                // rows drawn, and the selected row is always drawn so it can be scrolled to.
+                let mut pitch: Option<f32> = None;
+                egui::ScrollArea::vertical().max_height(360.0).show_viewport(ui, |ui, view| {
+                    let mut skipped = 0.0f32;
+                    let mut y = 0.0f32;
                     for (idx, item) in items.iter().enumerate() {
+                        if let Some(p) = pitch
+                            && (y + p < view.min.y || y > view.max.y)
+                            && !(idx == pal.selected && pal.reveal)
+                        {
+                            y += p;
+                            skipped += p;
+                            continue;
+                        }
+                        if skipped > 0.0 {
+                            ui.add_space(skipped);
+                            skipped = 0.0;
+                        }
+                        let row_top = ui.cursor().min.y;
                         let w = ui.available_width();
                         let base = item_style(&mut self.look, idx == pal.selected, false, item.enabled);
                         if base.hidden {
@@ -350,6 +369,12 @@ impl App {
                         if resp.clicked() {
                             chosen = Some(idx);
                         }
+                        let drawn = ui.cursor().min.y - row_top;
+                        pitch.get_or_insert(drawn);
+                        y += drawn;
+                    }
+                    if skipped > 0.0 {
+                        ui.add_space(skipped);
                     }
                 });
             });

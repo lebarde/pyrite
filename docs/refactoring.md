@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-22 · **Last updated:** 2026-10-23 · **Change:** minor (R4: the longest files split) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-10-23 · **Change:** major (the review of 2026-10-23: R5 performance done; R6–R8 planned) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -152,7 +152,7 @@ summary.
 
 ## R4 — Split the long files and functions
 
-**Files split on 2026-10-23; the long functions remain, ongoing with the tickets that touch them.**
+**Files split on 2026-10-23; the long functions continue as [R7](#r7--long-functions-and-crate-boundaries).**
 
 The longest files were cut along the jobs (often the sections) they already had, code moved as
 is, the same functions and tests before and after, one commit each:
@@ -191,6 +191,106 @@ Two of them grew since: `ui::editor::Editor::show_view` is now about 420 lines a
 
 Another engine function is long too, measured, not urgent: `engine::icons::for_command` (a 140-line table that could become data).
 
+## The review of 2026-10-23
+
+The owner asked for a review of the whole code (`bugs/grande-revue-de-code.md`): technical
+debt, refactorings, the ratio of comments to code, performance on colossal data, and the
+general level, toward code that anyone discovering it can understand. Measured that day:
+about 34,100 lines of production code (tests left out), 379 tests, 9.5 % of the production
+lines are comments (`cargo xtask stats --comments`: `render` and `style` 7 %, `render::math`
+and `render::mermaid::sequence` 2–4 %). The verdict of 2026-10-21 holds: no spaghetti, the
+foundations are sound, the debts are local. The plan, in order:
+
+1. **Measure** (done): `cargo xtask bench` (colossal fixtures, the engine's commands and the
+   window's frames), `cargo xtask stats --comments --functions`.
+2. **Performance** (done): R5.
+3. **Quick wins**: R6.
+4. **Long functions and crate boundaries**: R7 (R4's second half).
+5. **Transmission**: R8, later, with the owner.
+
+## R5 — Performance on colossal data
+
+**Done (2026-10-23).** Measured with a vault of 20,000 notes and 200,000 links, a note of
+200,000 lines, a canvas of 10,000 cards, 100 tabs; every frame of the window was 70–100 ms
+(budget: 16), and the editor took 5–7 s to open the big note. All frames are within budget
+now; the results, what was fixed and what to optimize next are in
+[performance.md](performance.md). The fixes:
+
+- **A bug**: read-only `vault.*` and `file.*` commands were flagged as changing files (R2), so
+  the file explorer read the whole vault from disk at every frame, forever.
+- **The editor is virtualized**: `editor::structure` (what each line is, kept while the note
+  doesn't change, followed through plain edits) and `editor::heights` (each line's measured or
+  estimated height, kept through edits); a frame lays out only the lines in view and around
+  the caret. What each line is now lives apart from `show_view`, which still places, paints
+  and answers the mouse in one function (R7 cuts it).
+- The file explorer and the palette draw only the rows in view; the canvas indexes its cards
+  once a frame; the graph's links are one mesh; the search pane waits for typing to pause.
+- `engine::parallel` shares a job out between the cores, results in order: `search.global`,
+  unlinked mentions and the graph's repulsion use it. The notes and tags come from the index,
+  never from a walk of the disk.
+
+## R6 — Quick wins from the review
+
+**Planned.** Small, local, each its own commit:
+
+- **Lints in one place.** The production crates repeat the same
+  `#![deny(clippy::unwrap_used, …)]` block in 33 files; `[workspace.lints.clippy]` in
+  `Cargo.toml` holds it once (tests keep their exemptions through `clippy.toml`) and a new
+  crate can't forget it.
+- **Code fences found in one place.** Opening and closing ``` fences are recognized by
+  `model::line::fence_open` / `fence_closes`, but the scan that pairs them is written again
+  in `model` (`reclassify`), `render::code`, `render::mermaid`, `engine::cmd::format`,
+  `render` and the editor (`editor::structure`): one function giving each fence's range.
+- **`.pure()` says what it means.** It marks a command that leaves the *document* alone
+  (`mutates: false`), but `bookmark.open` and `nav.openRandomNote` are "pure" and change the
+  tab; and `Session::run`'s rollback covers the tab and the workspace only, not bookmarks,
+  options or the index. Rename it (`keeps_document()`) and write down what a failed command
+  is guaranteed to leave as it was.
+- **`find.find` without case gives wrong offsets** after a character whose lowercase is longer
+  (`İİİ abc`: `abc` reported at 10 instead of 7): it searches the lowercased line and reports
+  its offsets. Match character by character on the line itself (regression test).
+
+## R7 — Long functions and crate boundaries
+
+**Planned** (R4's second half). `cargo xtask stats --functions` lists the functions of 100 lines
+or more; the longest on 2026-10-23:
+
+| Function | Lines |
+|---|---|
+| `engine::pdf::export` | 509 |
+| `ui::editor::Editor::show_view` | 415 |
+| `render::mermaid::layered::layout` | 397 |
+| `render::mermaid::sequence::layout` | 320 |
+| `ui::canvas::CanvasPane::show` | 291 |
+| `ui::palette::App::palette_list` | 262 |
+| `render::code::highlight` | 233 |
+| `ui::App::ui` | 222 |
+| `render::math::parse::Parser::command` | 186 |
+| `render::inline::parse_into` | 179 |
+| `engine::icons::for_command` | 170 (a table: data) |
+
+Cut each along its steps (input / layout / paint for the window; measure / break / place /
+draw for the PDF and the diagrams), behaviour unchanged, one commit each.
+
+The crate boundaries: `engine` (14,000 lines) holds the session and the commands, and also
+the PDF writer (`engine::pdf`, its own typesetting) and the graph's layout
+(`engine::graph_view`); `render` holds the TeX layout (`render::math`) and the diagrams
+(`render::mermaid`). Each is a subject of its own with its own vocabulary: as crates
+(`pyrite-pdf`, `pyrite-graph`, `pyrite-math`, `pyrite-mermaid`) they would be read alone,
+compiled in parallel, and their layers checked by `cargo xtask layers`.
+
+## R8 — Transmission
+
+**Later, with the owner.** The goal: every module, every choice and every invariant understood
+by someone who discovers the code. Not more comments for their own sake, but three layers that
+are missing: a narrative `//!` per crate (its job, its central types, how data flows through
+it, its invariants, where to start reading: `cargo doc` becomes the book of the project); the
+invariants next to the code they constrain, each naming the test that guards it; the reasons
+for the choices (blocks shared by `Arc` rather than a rope, an immediate-mode UI, one MCP
+`execute` tool, the caps on tabs and panes) written where they can be found. `missing_docs`
+turned on crate by crate, the algorithmic code first (`render::math`, `render::mermaid`,
+`style`), from the bottom layer up.
+
 ## Not debts
 
 - **The vault index's quadratic open** was a bug, not a refactor; fixed locally in
@@ -202,6 +302,7 @@ Another engine function is long too, measured, not urgent: `engine::icons::for_c
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-23 | major | The review of 2026-10-23: R5 (performance) done; R6 (quick wins), R7 (long functions, crate boundaries), R8 (transmission) planned |
 | 2026-10-23 | minor | R4: the seven longest files split |
 | 2026-10-22 | minor | R3 done: typed parameters, their schema in commands, MCP, the palette and the hostile test |
 | 2026-10-21 | minor | R1 done: panes as a tree, a tab bar per pane |

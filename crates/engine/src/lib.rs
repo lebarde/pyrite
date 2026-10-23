@@ -251,7 +251,9 @@ impl CommandSpec {
         self.loads = true;
         self
     }
-    /// It changes the vault's files (`file.*`, `vault.*`).
+    /// It changes the vault's files (most of `file.*` and `vault.*`): the views read from
+    /// them (the file explorer, backlinks, embeds) read them again after it. Never on a
+    /// command that only reads: a view that runs it would then read again at every frame.
     pub fn files(mut self) -> Self {
         self.touches_files = true;
         self

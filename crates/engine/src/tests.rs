@@ -581,8 +581,23 @@ fn command_traits_are_flags_matching_their_areas() {
     let s = Session::new(model::Document::new());
     for spec in s.registry().all() {
         let id = spec.id;
-        // Checking for outside changes bumps the explorer only when it found some.
-        let files = (id.starts_with("file.") || id.starts_with("vault.")) && id != "vault.refresh";
+        // Only the commands that change files tell the window to read them again: checking for
+        // outside changes does when it found some, and the read-only ones never do (the file
+        // explorer reads the tree with `vault.tree`: flagged, it read the vault again every
+        // frame, forever).
+        let read_only = [
+            "vault.refresh",
+            "vault.tree",
+            "vault.folders",
+            "vault.browse",
+            "vault.recent",
+            "file.revealInNavigation",
+            "file.showInSystemExplorer",
+            "file.copyUrl",
+            "file.copyPath",
+            "file.copySystemPath",
+        ];
+        let files = (id.starts_with("file.") || id.starts_with("vault.")) && !read_only.contains(&id);
         assert_eq!(spec.touches_files, files, "{id}");
         assert_eq!(spec.moves_caret, id.starts_with("caret.") || id.starts_with("select."), "{id}");
         assert_eq!(spec.recordable, !id.starts_with("tools."), "{id}");

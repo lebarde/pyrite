@@ -1533,3 +1533,25 @@ fn the_canvas_adds_a_medium_of_the_vault() {
     assert_eq!(nodes[0].file.as_deref(), Some("photo.png"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Regression (review of 2026-10-23): `vault.tree` was flagged as changing files, so the file
+/// explorer, which reads the tree again when files change, read the whole vault from disk at
+/// every frame, forever (40 ms a frame on 20,000 notes). Idle frames change nothing now.
+#[test]
+fn idle_frames_read_nothing_again() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-idle-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("A.md"), "[[B]]").unwrap();
+    std::fs::write(dir.join("B.md"), "back").unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run_steps(3);
+    let version = h.state().session.files_version;
+    h.run_steps(5);
+    assert_eq!(h.state().session.files_version, version, "an idle frame told the views to read the files again");
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -1,13 +1,4 @@
 //! The panes' sizes.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use serde_json::json;
 
@@ -30,7 +21,7 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.resizeSplit", "Resize Split", "View › Panes", resize_split)
             .example(r#"{"split": [], "sizes": [2, 1]}"#)
             .when(|s| if s.panes().pane_count() > 1 { None } else { Some("the window has one pane") })
-            .pure(),
+            .keeps_document(),
     ]
 }
 

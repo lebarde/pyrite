@@ -3,7 +3,8 @@
 //! The rule engine works on a small model so it can be unit-tested; `from_metadata` builds that
 //! model from `cargo metadata`. A crate may depend only on crates of strictly lower layers
 //! (plus explicit intra-layer chains); nothing below L6 may use a UI toolkit; every workspace
-//! crate must be registered in `TABLE`.
+//! crate must be registered in `TABLE` and take the workspace's lints (`[lints] workspace =
+//! true`: the "never crash" denials).
 
 use serde_json::Value;
 
@@ -103,9 +104,24 @@ pub struct Crate {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Violation {
-    Unregistered { krate: String },
-    Upward { krate: String, dep: String, from: u8, to: u8 },
-    UiBelowMin { krate: String, dep: String, layer: u8 },
+    Unregistered {
+        krate: String,
+    },
+    Upward {
+        krate: String,
+        dep: String,
+        from: u8,
+        to: u8,
+    },
+    UiBelowMin {
+        krate: String,
+        dep: String,
+        layer: u8,
+    },
+    /// Its manifest doesn't take the workspace's lints.
+    NoLints {
+        krate: String,
+    },
 }
 
 impl std::fmt::Display for Violation {
@@ -116,6 +132,9 @@ impl std::fmt::Display for Violation {
             }
             Violation::Upward { krate, dep, from, to } => {
                 write!(f, "{krate} (L{from}) -> {dep} (L{to}): a crate may only depend on strictly lower layers")
+            }
+            Violation::NoLints { krate } => {
+                write!(f, "{krate}: its Cargo.toml lacks `[lints] workspace = true` (the never-crash lints)")
             }
             Violation::UiBelowMin { krate, dep, layer } => {
                 write!(
@@ -200,8 +219,36 @@ pub fn wasm_set(crates: &[Crate]) -> Vec<String> {
         .collect()
 }
 
+/// Whether a crate's manifest takes the workspace's lints (the "never crash" denials live
+/// there, once: `[workspace.lints.clippy]` in the root `Cargo.toml`).
+pub fn inherits_lints(manifest: &str) -> bool {
+    let mut in_lints = false;
+    for line in manifest.lines().map(str::trim) {
+        if line.starts_with('[') {
+            in_lints = line == "[lints]";
+        } else if in_lints && line.replace(' ', "") == "workspace=true" {
+            return true;
+        }
+    }
+    false
+}
+
+/// The workspace crates whose manifest doesn't take the workspace's lints.
+fn without_lints(meta: &Value) -> Vec<Violation> {
+    let packages = meta.get("packages").and_then(Value::as_array).cloned().unwrap_or_default();
+    packages
+        .iter()
+        .filter_map(|p| {
+            let name = p.get("name")?.as_str()?;
+            let manifest = std::fs::read_to_string(p.get("manifest_path")?.as_str()?).ok()?;
+            (!inherits_lints(&manifest)).then(|| Violation::NoLints { krate: name.to_string() })
+        })
+        .collect()
+}
+
 pub fn run() -> Result<(), String> {
-    let crates = from_metadata(&crate::metadata()?)?;
+    let meta = crate::metadata()?;
+    let crates = from_metadata(&meta)?;
     println!("{:<28} {:<8} workspace deps", "crate", "layer");
     for c in &crates {
         let layer = match classify(&c.name) {
@@ -212,7 +259,8 @@ pub fn run() -> Result<(), String> {
         let ws: Vec<&str> = c.deps.iter().filter(|d| d.workspace).map(|d| short_name(&d.name)).collect();
         println!("{:<28} {:<8} {}", c.name, layer, ws.join(", "));
     }
-    let violations = check(&crates);
+    let mut violations = check(&crates);
+    violations.extend(without_lints(&meta));
     if violations.is_empty() {
         println!("\nlayers: OK, {} crates, no violation", crates.len());
         Ok(())
@@ -234,6 +282,13 @@ mod tests {
             name: name.into(),
             deps: deps.iter().map(|(n, k, w)| Dep { name: (*n).into(), kind: *k, workspace: *w }).collect(),
         }
+    }
+
+    #[test]
+    fn lints_come_from_the_workspace() {
+        assert!(inherits_lints("[package]\nname = \"x\"\n\n[lints]\nworkspace = true\n"));
+        assert!(!inherits_lints("[package]\nname = \"x\"\n"));
+        assert!(!inherits_lints("[lints]\n[dependencies]\nworkspace = true\n"));
     }
 
     #[test]

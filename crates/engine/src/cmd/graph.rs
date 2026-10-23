@@ -1,15 +1,6 @@
 //! Graph view commands: open the global or local graph (the window draws it), and the same
 //! graph for agents and scripts as laid-out JSON (`graph.data`) or an SVG picture
 //! (`graph.exportSvg`).
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::path::PathBuf;
 
@@ -181,38 +172,38 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("graph.open", "Open Graph", "View › Graph", open)
             .note("the open note's local graph, else the whole vault's")
             .example(r#"{"global": true}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("graph.openGlobal", "Open Graph View", "View › Graph", open_global)
             .note("the filters stay until changed")
             .key("Mod+G")
             .example(r#"{"tags": true}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("graph.openLocal", "Open Local Graph", "View › Graph", open_local)
             .note("follows the active note")
             .example(r#"{"depth": 2}"#)
             .when(|s| if active_note(s).is_some() { None } else { Some("open a note of the vault first") })
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("graph.close", "Close Graph View", "View › Graph", close)
             .when(shown)
-            .pure(),
-        CommandSpec::new("graph.zoomIn", "Zoom In", "View › Graph", zoom_in).key("Mod+=").when(shown).pure(),
-        CommandSpec::new("graph.zoomOut", "Zoom Out", "View › Graph", zoom_out).key("Mod+-").when(shown).pure(),
-        CommandSpec::new("graph.zoomToFit", "Zoom to Fit", "View › Graph", zoom_fit).key("Mod+0").when(shown).pure(),
+            .keeps_document(),
+        CommandSpec::new("graph.zoomIn", "Zoom In", "View › Graph", zoom_in).key("Mod+=").when(shown).keeps_document(),
+        CommandSpec::new("graph.zoomOut", "Zoom Out", "View › Graph", zoom_out).key("Mod+-").when(shown).keeps_document(),
+        CommandSpec::new("graph.zoomToFit", "Zoom to Fit", "View › Graph", zoom_fit).key("Mod+0").when(shown).keeps_document(),
         CommandSpec::new("graph.timelapse", "Play Time-lapse", "View › Graph", timelapse)
             .note("the vault growing note after note, by each note's `created` or `date` property, else its file's date: the graph view plays it; the answer lists the dots in the order they appear")
             .example(r#"{}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("graph.setLocalDepth", "Local Graph Depth", "Settings › Graph", set_local_depth)
             .note("how far a local graph reaches when it opens")
             .example(r#"{"depth": 2}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("graph.data", "Graph Data", "View › Graph", data)
             .note("default: what the graph view shows")
             .example(r#"{"tags": true}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("graph.exportSvg", "Export Graph as SVG", "View › Graph", export_svg)
             .example(r#"{"width": 800}"#)
-            .pure(),
+            .keeps_document(),
     ]
 }
 

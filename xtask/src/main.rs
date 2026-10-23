@@ -2,7 +2,6 @@
 //!
 //! Pure Rust (std + serde_json). External tools (`cargo`, `git`) run through
 //! `std::process::Command`. Tooling may fail loudly, but through `Result`, never a panic.
-#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod assets;
 mod bench;

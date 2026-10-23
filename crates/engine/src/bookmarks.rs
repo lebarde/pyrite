@@ -3,15 +3,6 @@
 //! a vault may carry from Obsidian (`{"items": [{"type": "file", "path": …}, …]}`): when the
 //! vault has no Pyrite list yet, that one is read (never written), its groups flattened.
 //! Loaded on first use for each vault; moving a note or folder moves its bookmarks along.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::path::{Path, PathBuf};
 

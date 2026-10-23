@@ -30,9 +30,9 @@ ship a feature through a panic path, and fix a crash before building on top of i
 - **Prove it:** every crash fix lands with a regression test.
   `crates/engine/src/tests.rs::hostile_params_never_panic` (and `…_per_schema_…`) runs every
   command with junk params — keep it green.
-- Production crate roots carry
-  `#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable, clippy::indexing_slicing)]`;
-  new crates start with it. Tests may unwrap (`clippy.toml`).
+- The root `Cargo.toml` denies these for every crate (`[workspace.lints.clippy]`); each crate's
+  manifest takes them with `[lints] workspace = true` (`cargo xtask layers` checks). Tests may
+  unwrap (`clippy.toml`).
 
 ## Assets: nothing from Obsidian 1.8.10 or any proprietary product
 

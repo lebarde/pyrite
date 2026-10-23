@@ -140,6 +140,58 @@ pub fn fence_closes(line: &str, open: (u8, usize)) -> bool {
     n >= open.1 && line.get(indent.saturating_add(n)..).is_some_and(|rest| rest.trim().is_empty())
 }
 
+/// A fenced code block: its lines from the opening fence to the closing one included (to the
+/// end of the note when it is never closed).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Fence {
+    pub lines: std::ops::Range<usize>,
+    /// It has a closing fence (its last line).
+    pub closed: bool,
+}
+
+impl Fence {
+    /// The opening line.
+    pub fn open(&self) -> usize {
+        self.lines.start
+    }
+
+    /// The closing line, if any.
+    pub fn close(&self) -> Option<usize> {
+        self.closed.then(|| self.lines.end.saturating_sub(1))
+    }
+
+    /// The code: the lines between the fences.
+    pub fn body(&self) -> std::ops::Range<usize> {
+        let end = if self.closed { self.lines.end.saturating_sub(1) } else { self.lines.end };
+        self.lines.start.saturating_add(1)..end.max(self.lines.start.saturating_add(1))
+    }
+}
+
+/// The fenced code blocks of a note's lines, in order: the one place where an opening fence
+/// is paired with the line that closes it ([`fence_open`], [`fence_closes`]). Every line of
+/// a fence, both fences included, is a `CodeBlock` (`Document::reclassify`).
+pub fn fences<'a>(lines: impl IntoIterator<Item = &'a str>) -> Vec<Fence> {
+    let mut out = Vec::new();
+    let mut open: Option<(usize, (u8, usize))> = None;
+    let mut n = 0usize;
+    for (i, text) in lines.into_iter().enumerate() {
+        n = i.saturating_add(1);
+        match open {
+            Some((start, fence)) => {
+                if fence_closes(text, fence) {
+                    out.push(Fence { lines: start..n, closed: true });
+                    open = None;
+                }
+            }
+            None => open = fence_open(text).map(|f| (i, f)),
+        }
+    }
+    if let Some((start, _)) = open {
+        out.push(Fence { lines: start..n, closed: false });
+    }
+    out
+}
+
 /// The canonical prefix of `kind` (what a command writes when it changes a line's kind).
 /// `None` for a code block, which is delimited by fences instead.
 pub const fn canonical_prefix(kind: BlockKind) -> Option<&'static str> {
@@ -227,6 +279,11 @@ mod tests {
         assert!(!fence_closes("``", (b'`', 3)));
         assert!(!fence_closes("~~~", (b'`', 3)));
         assert!(!fence_closes("``` rust", (b'`', 3)));
+        let lines = ["a", "```rust", "x", "````", "b", "~~~", "```", "y"];
+        let f = super::fences(lines);
+        assert_eq!(f, vec![Fence { lines: 1..4, closed: true }, Fence { lines: 5..8, closed: false }]);
+        assert_eq!((f[0].open(), f[0].close(), f[0].body()), (1, Some(3), 2..3));
+        assert_eq!((f[1].close(), f[1].body()), (None, 6..8));
     }
 
     #[test]

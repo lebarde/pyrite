@@ -1,14 +1,5 @@
 //! L2: file formats. Readers take bytes (never a path: the engine owns file access) and return
 //! a validated [`Document`]; writers return bytes.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::collections::BTreeMap;
 use std::sync::Arc;

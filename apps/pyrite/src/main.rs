@@ -1,6 +1,5 @@
 //! The desktop app: the UI crate in an eframe window, plus the optional control channel
 //! (`--control PORT`) whose requests the window answers on its own thread.
-#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
 use std::process::ExitCode;
 use std::sync::Arc;

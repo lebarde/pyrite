@@ -3,15 +3,6 @@
 //! made elsewhere open here and the other way round. Unknown fields are kept as they were.
 //! A canvas lives in a tab like a note ([`CanvasView`], parked with its tab); every change is
 //! saved at once (atomically) and can be undone (`canvas.undo`).
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::path::{Path, PathBuf};
 

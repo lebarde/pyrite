@@ -13,7 +13,7 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.openSettings", "Open Settings", "View › Settings", open_settings)
             .key("Mod+,")
-            .pure(),
+            .keeps_document(),
     ]
 }
 

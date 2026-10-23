@@ -177,11 +177,11 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("file.save", "Save", "File", save).files()
             .key("Mod+S")
             .example(r#"{"path": "example.md"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("file.saveAs", "Save As", "File", save_as).files()
             .key("Mod+Shift+S")
             .example(r#"{"path": "example.txt"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("file.resolveConflict", "Resolve Conflict with Disk", "File", resolve_conflict).files()
             .note("the open note changed outside Pyrite while edited here: write mine over it, load the disk's, or keep both — mine goes to \"<name> (conflict <date>).md\"")
             .example(r#"{"keep": "both"}"#)
@@ -198,7 +198,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"path": "old.md"}"#),
         CommandSpec::new("file.revealInNavigation", "Reveal in Navigation", "File › Operations", reveal_in_navigation)
             .example(r#"{"path": "example.md"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new(
             "file.showInSystemExplorer",
             "Show in System Explorer",
@@ -206,49 +206,49 @@ pub fn specs() -> Vec<CommandSpec> {
             show_in_system_explorer,
         )
         .example(r#"{"path": "example.md"}"#)
-        .pure(),
+        .keeps_document(),
         CommandSpec::new("file.exportPdf", "Export to PDF", "File › Export", export_pdf).files()
             .note("pictures embedded alone on a line are drawn")
             .when(|s| if s.tab.path.is_some() || s.vault_root.is_some() { None } else { Some("save the note first (or run it with `path` from a vault)") })
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("file.copyUrl", "Copy Pyrite URL", "File › Copy Path", copy_url)
             .note(COPIED)
             .example(r#"{"path": "example.md"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("file.copyPath", "Copy Path from Vault Folder", "File › Copy Path", copy_path)
             .note(COPIED)
             .example(r#"{"path": "example.md"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("file.copySystemPath", "Copy Path from System Root", "File › Copy Path", copy_system_path)
             .note(COPIED)
             .example(r#"{"path": "example.md"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("file.addAttachment", "Add Attachment", "File › Attachments", add_attachment).files()
             .example(r#"{"source": "picture.png"}"#)
             .when(|s| if s.vault_root.is_some() { None } else { Some("open a vault first") }),
         CommandSpec::new("link.resolveEmbed", "Resolve Embed", "Links › Embeds", resolve_embed)
             .note("the file it shows: an image, a note, another file, or nothing")
             .example(r#"{"target": "picture.png|300"}"#)
-            .pure(),
-        CommandSpec::new("vault.tree", "Vault Files", "File › Vault", vault_tree).pure(),
+            .keeps_document(),
+        CommandSpec::new("vault.tree", "Vault Files", "File › Vault", vault_tree).keeps_document(),
         CommandSpec::new("vault.folders", "Vault Folders", "File › Vault", vault_folders)
             .note("every folder of the vault, \"\" for its root first: where Move File can move a note")
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("vault.browse", "Browse Folders", "File › Vault", vault_browse)
             .example(r#"{}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open).files()
             .example(r#"{"path": "my-vault"}"#),
         CommandSpec::new("vault.recent", "Recent Vaults", "File › Vault", vault_recent)
             .when(keeps_recent)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("vault.openLast", "Open Last Vault", "File › Vault", vault_open_last).files()
             .when(keeps_recent),
         CommandSpec::new("vault.forget", "Remove Vault from List", "File › Vault", vault_forget).files()
             .note("the folder stays: only the list of recent vaults changes")
             .when(keeps_recent)
             .example(r#"{"path": "my-vault"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("vault.newFolder", "New Folder", "File › Vault", vault_new_folder).files()
             .example(r#"{"path": "subfolder"}"#),
         CommandSpec::new("vault.moveFile", "Move File", "File › Vault", vault_move_file).files()

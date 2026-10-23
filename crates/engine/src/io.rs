@@ -2,15 +2,6 @@
 //! command modules from doing it on their own). Paths are checked against the session's
 //! [`FileAccess`]; saves are atomic (temporary sibling, sync, rename): a failed save never
 //! damages the previous file.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::fs::{self, OpenOptions};
 use std::io::Write;

@@ -7,15 +7,6 @@
 //! (`titlebar`), the ribbon and the formatting bar (`bars`), the panes and their tabs (`panes`,
 //! `tabs`), the side panels (`shell`, `panels`), the keyboard (`keys`), the command palette and
 //! Quick Switcher (`palette`), the dialogs (`dialogs`), the settings window (`settings`).
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 pub mod app_icon;
 pub mod bars;

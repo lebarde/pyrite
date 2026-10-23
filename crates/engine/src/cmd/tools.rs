@@ -69,8 +69,8 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("tools.agentControl", "Inspect Agent Control", "Tools › Agent", agent_control).unrecorded()
             .note("the channel agents reach this session on, how many requests they made, the last ones")
             .example(r#"{}"#)
-            .pure(),
-        CommandSpec::new("tools.wordCount", "Word Count", "Review › Proofing", word_count).unrecorded().pure(),
+            .keeps_document(),
+        CommandSpec::new("tools.wordCount", "Word Count", "Review › Proofing", word_count).unrecorded().keeps_document(),
         CommandSpec::new("tools.openDailyNote", "Open Today's Daily Note", "Tools › Notes", daily_note).unrecorded()
             .example(r#"{"date": "2026-10-20"}"#)
             .when(|s| if s.vault_root.is_some() { None } else { Some("no vault is open") })
@@ -89,7 +89,7 @@ pub fn specs() -> Vec<CommandSpec> {
             }),
         CommandSpec::new("tools.recordMacro", "Record Macro", "View › Macros", record).unrecorded()
             .example(r#"{"action": "start"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("tools.playMacro", "Play Macro", "View › Macros", play).unrecorded()
             .example(
                 r#"{"steps": [{"command": "caret.docEnd"}, {"command": "text.insert", "params": {"text": "!"}}]}"#,

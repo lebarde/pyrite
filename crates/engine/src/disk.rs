@@ -6,15 +6,6 @@
 //! - `vault.refresh` (the window runs it when it gets the focus back) reloads the open notes
 //!   that changed and have no unsaved edits, flags a conflict for one that has, and indexes again
 //!   the notes created, changed or deleted outside.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};

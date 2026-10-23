@@ -10,15 +10,6 @@
 //! - [`WikiLink`]: a bidirection link `[[target#heading|alias]]`.
 //! - [`NoteMeta`]: metadata (path, title, tags, frontmatter, links).
 //! - [`VaultItem`]: hierarchical folder/note tree representation.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -387,23 +378,12 @@ impl Document {
     /// kind is unchanged are not touched (undo snapshots keep sharing them). `Session::run` calls
     /// this after every command; formats call it after reading.
     pub fn reclassify(&mut self) {
-        let mut fence: Option<(u8, usize)> = None;
-        for b in &mut self.blocks {
-            let kind = match fence {
-                Some(open) => {
-                    if line::fence_closes(&b.text, open) {
-                        fence = None;
-                    }
-                    BlockKind::CodeBlock
-                }
-                None => match line::fence_open(&b.text) {
-                    Some(open) => {
-                        fence = Some(open);
-                        BlockKind::CodeBlock
-                    }
-                    None => line::classify(&b.text).kind,
-                },
-            };
+        let fences = self.fences();
+        let mut fence = fences.iter().peekable();
+        for (i, b) in self.blocks.iter_mut().enumerate() {
+            while fence.next_if(|f| f.lines.end <= i).is_some() {}
+            let in_code = fence.peek().is_some_and(|f| f.lines.contains(&i));
+            let kind = if in_code { BlockKind::CodeBlock } else { line::classify(&b.text).kind };
             let folds = kind.heading_level().is_some() || kind == BlockKind::Quote;
             if b.kind != kind || (b.folded && !folds) {
                 let m = Arc::make_mut(b);
@@ -413,6 +393,11 @@ impl Document {
                 m.folded &= folds;
             }
         }
+    }
+
+    /// The fenced code blocks ([`line::fences`]).
+    pub fn fences(&self) -> Vec<line::Fence> {
+        line::fences(self.blocks.iter().map(|b| b.text.as_str()))
     }
 
     pub fn block(&self, i: usize) -> Option<&Block> {

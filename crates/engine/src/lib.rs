@@ -4,15 +4,6 @@
 //! (`format.bold`, `file.save`), a label, its place in the UI, a default shortcut, a parameter
 //! description, an example and a `run` function. Menus, toolbars, shortcuts, the command
 //! palette, the CLI, the control channel and the MCP server all call [`Session::run`].
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 pub mod agents;
 pub mod appearance;
@@ -123,7 +114,8 @@ pub struct CommandSpec {
     /// Its icon's name in [`icons::ICONS`] (menus, the palette, toolbars). Built-in commands
     /// get theirs from [`icons::for_command`].
     pub icon: &'static str,
-    /// Changes the document (and so gets an undo step, dirty flag, rollback on failure).
+    /// Changes the document (and so gets an undo step, dirty flag, rollback on failure);
+    /// `false`: [`CommandSpec::keeps_document`].
     pub mutates: bool,
     /// Creates its own undo step (false for Undo and Redo themselves).
     pub history: bool,
@@ -237,8 +229,12 @@ impl CommandSpec {
         self.icon = name;
         self
     }
-    /// Doesn't change the document (navigation, view, queries, export).
-    pub fn pure(mut self) -> Self {
+    /// Leaves the document alone (navigation, view, queries, export): no undo step, no dirty
+    /// flag, and no rollback. Such a command may still change other things (the tab shown,
+    /// the panes, bookmarks, settings): it checks everything that can fail first and changes
+    /// things last, so a failure leaves them as they were (`Session::run` puts back only what
+    /// a command that changes the document touched: the active tab and the layout).
+    pub fn keeps_document(mut self) -> Self {
         self.mutates = false;
         self.history = false;
         self

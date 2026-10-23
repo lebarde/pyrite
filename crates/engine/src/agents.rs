@@ -2,15 +2,6 @@
 //! last requests they made, for `tools.agentControl` ("Inspect Agent Control"). The agent crate
 //! records each request; the app or the CLI says which channel it opened. Nothing leaves the
 //! machine: this is a local log, kept in memory, bounded.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::collections::VecDeque;
 

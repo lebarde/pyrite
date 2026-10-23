@@ -16,7 +16,7 @@ use std::ops::Range;
 use std::sync::Arc;
 
 use pyrite_engine::Selection;
-use pyrite_engine::model::{Block, BlockKind, Document, line};
+use pyrite_engine::model::{Block, BlockKind, Document};
 use pyrite_engine::render::footnote::{self, Footnotes};
 use pyrite_engine::render::{Mode, callout, code, math, mermaid, table};
 
@@ -373,27 +373,11 @@ fn plain(b: &Block) -> bool {
 /// Reading view: the ``` lines that open and close code blocks.
 fn code_fences(doc: &Document) -> Vec<bool> {
     let mut out = vec![false; doc.blocks.len()];
-    let mut open = None;
-    for (i, b) in doc.blocks.iter().enumerate() {
-        if b.kind != BlockKind::CodeBlock {
-            open = None;
-            continue;
-        }
-        let fence = match open {
-            None => {
-                open = line::fence_open(&b.text);
-                open.is_some()
+    for f in doc.fences() {
+        for i in std::iter::once(f.open()).chain(f.close()) {
+            if let Some(h) = out.get_mut(i) {
+                *h = true;
             }
-            Some(o) => {
-                let closes = line::fence_closes(&b.text, o);
-                if closes {
-                    open = None;
-                }
-                closes
-            }
-        };
-        if fence && let Some(h) = out.get_mut(i) {
-            *h = true;
         }
     }
     out

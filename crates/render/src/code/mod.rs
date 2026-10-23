@@ -15,7 +15,7 @@ mod tests;
 
 use std::ops::Range;
 
-use pyrite_model::{BlockKind, Document, line};
+use pyrite_model::Document;
 use serde::Serialize;
 
 use languages::{C_LIKE, Keys, SPECS, Spec};
@@ -115,32 +115,18 @@ pub struct CodeLine {
 /// language (the fences themselves are not).
 pub fn lines(doc: &Document) -> Vec<Option<CodeLine>> {
     let mut out = vec![None; doc.blocks.len()];
-    // The open fence, its language and what the last line left open.
-    let mut open: Option<((u8, usize), Option<Lang>, Carry)> = None;
-    for (i, b) in doc.blocks.iter().enumerate() {
-        if b.kind != BlockKind::CodeBlock {
-            open = None;
-            continue;
-        }
-        match open {
-            None => {
-                if let Some(fence) = line::fence_open(&b.text) {
-                    let info = b.text.trim_start().trim_start_matches(['`', '~']);
-                    open = Some((fence, Lang::named(info), Carry::Nothing));
-                }
+    for fence in doc.fences() {
+        let info = doc.block(fence.open()).map_or("", |b| b.text.trim_start().trim_start_matches(['`', '~']));
+        let Some(lang) = Lang::named(info) else { continue };
+        // What each line leaves open (a block comment, a long string) carries to the next.
+        let mut carry = Carry::Nothing;
+        for i in fence.body() {
+            let Some(b) = doc.block(i) else { break };
+            let line = CodeLine { lang, carry };
+            if let Some(slot) = out.get_mut(i) {
+                *slot = Some(line);
             }
-            Some((fence, lang, carry)) => {
-                if line::fence_closes(&b.text, fence) {
-                    open = None;
-                    continue;
-                }
-                if let Some(lang) = lang {
-                    if let Some(slot) = out.get_mut(i) {
-                        *slot = Some(CodeLine { lang, carry });
-                    }
-                    open = Some((fence, Some(lang), highlight(&b.text, CodeLine { lang, carry }).1));
-                }
-            }
+            carry = highlight(&b.text, line).1;
         }
     }
     out

@@ -221,6 +221,30 @@ fn frontmatter_property_and_tag_manipulation() {
     assert!(!s.tab.doc.frontmatter.contains_key("status"));
 }
 
+/// Regression (review of 2026-10-23): without case, `find.find` searched the lowercased line
+/// and reported its offsets, wrong after a character whose lowercase is longer (`İ`, 2 bytes,
+/// lowercases to 3): `abc` was found at 10 instead of 7, and the selection missed it.
+#[test]
+fn find_without_case_reports_offsets_in_the_line() {
+    let mut s = session("İİİ abc\nnothing\nX ÉTÉ x été");
+    let res = s.run("find.find", &json!({"query": "abc"})).unwrap();
+    assert_eq!(res["matches"][0]["off"], json!(7));
+    assert_eq!(res["matches"][0]["len"], json!(3));
+    assert_eq!(s.selected_text(), "abc");
+    // Accents and case: every way it is written, at its own offsets.
+    let res = s.run("find.find", &json!({"query": "été"})).unwrap();
+    let found: Vec<(u64, u64)> = res["matches"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|m| (m["off"].as_u64().unwrap(), m["len"].as_u64().unwrap()))
+        .collect();
+    assert_eq!(found, vec![(2, 5), (10, 5)]);
+    assert_eq!(s.selected_text(), "ÉTÉ");
+    let res = s.run("find.find", &json!({"query": "x", "caseSensitive": true})).unwrap();
+    assert_eq!(res["count"], json!(1));
+}
+
 #[test]
 fn search_and_replace_in_file_and_quick_switcher() {
     let mut s = session("Alpha Beta Gamma\nAlpha Delta Epsilon");

@@ -7,15 +7,6 @@
 //! The desktop editor paints runs with egui; an HTML export or an agent can walk the same runs.
 //! Styles come from `pyrite-style` (the nodes are its vocabulary); offsets are the block's
 //! source offsets, so a caret or a click maps straight back to the document.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 pub mod callout;
 pub mod code;

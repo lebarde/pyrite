@@ -20,7 +20,7 @@ mod svg;
 
 use std::ops::Range;
 
-use pyrite_model::{BlockKind, Document, line};
+use pyrite_model::Document;
 use serde::Serialize;
 
 pub use flowchart::Flowchart;
@@ -689,36 +689,11 @@ fn is_mermaid(open_line: &str) -> bool {
 
 /// The Mermaid fences of a document.
 pub fn fences(doc: &Document) -> Vec<Fence> {
-    let mut out = Vec::new();
-    let mut open: Option<(usize, (u8, usize), bool)> = None;
-    let n = doc.blocks.len();
-    for (i, b) in doc.blocks.iter().enumerate() {
-        if b.kind != BlockKind::CodeBlock {
-            if let Some((start, _, true)) = open.take() {
-                out.push(Fence { blocks: start..i, body: start.saturating_add(1)..i });
-            }
-            continue;
-        }
-        match open {
-            None => {
-                if let Some(f) = line::fence_open(&b.text) {
-                    open = Some((i, f, is_mermaid(&b.text)));
-                }
-            }
-            Some((start, f, mermaid)) => {
-                if line::fence_closes(&b.text, f) {
-                    if mermaid {
-                        out.push(Fence { blocks: start..i.saturating_add(1), body: start.saturating_add(1)..i });
-                    }
-                    open = None;
-                }
-            }
-        }
-    }
-    if let Some((start, _, true)) = open {
-        out.push(Fence { blocks: start..n, body: start.saturating_add(1)..n });
-    }
-    out
+    doc.fences()
+        .into_iter()
+        .filter(|f| doc.block(f.open()).is_some_and(|b| is_mermaid(&b.text)))
+        .map(|f| Fence { body: f.body(), blocks: f.lines })
+        .collect()
 }
 
 #[cfg(test)]

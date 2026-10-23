@@ -3,15 +3,6 @@
 //! (a conflict resolved). They live outside the vault, in the user's cache folder
 //! (`recovery/<hash of the file's path>/<unix millis>.md`), are kept a number of days, and any
 //! of them can be put back into the note as an edit that Undo takes back.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::path::{Path, PathBuf};
 

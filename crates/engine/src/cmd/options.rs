@@ -71,7 +71,7 @@ pub fn specs() -> Vec<CommandSpec> {
             set_update_links,
         )
         .example(r#"{"value": true}"#)
-        .pure(),
+        .keeps_document(),
         CommandSpec::new(
             "files.setNewNoteLocation",
             "Default Location for New Notes",
@@ -79,7 +79,7 @@ pub fn specs() -> Vec<CommandSpec> {
             set_new_note_location,
         )
         .example(r#"{"location": "current"}"#)
-        .pure(),
+        .keeps_document(),
         CommandSpec::new(
             "files.setNewNoteFolder",
             "Folder for New Notes",
@@ -87,7 +87,7 @@ pub fn specs() -> Vec<CommandSpec> {
             set_new_note_folder,
         )
         .example(r#"{"folder": "Inbox"}"#)
-        .pure(),
+        .keeps_document(),
         CommandSpec::new(
             "files.setAttachmentFolder",
             "Default Location for New Attachments",
@@ -95,7 +95,7 @@ pub fn specs() -> Vec<CommandSpec> {
             set_attachment_folder,
         )
         .example(r#"{"folder": "attachments"}"#)
-        .pure(),
+        .keeps_document(),
         CommandSpec::new(
             "templates.setFolder",
             "Template Folder Location",
@@ -103,13 +103,13 @@ pub fn specs() -> Vec<CommandSpec> {
             set_templates_folder,
         )
         .example(r#"{"folder": "Templates"}"#)
-        .pure(),
+        .keeps_document(),
         CommandSpec::new("templates.setDateFormat", "Template Date Format", "Settings › Templates", set_date_format)
             .example(r#"{"format": "DD/MM/YYYY"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("templates.setTimeFormat", "Template Time Format", "Settings › Templates", set_time_format)
             .example(r#"{"format": "HH:mm"}"#)
-            .pure(),
+            .keeps_document(),
     ]
 }
 

@@ -34,33 +34,48 @@ params! {
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("caret.left", "Move Left", "Keyboard", left).caret().key("Left").pure(),
-        CommandSpec::new("caret.right", "Move Right", "Keyboard", right).caret().key("Right").pure(),
-        CommandSpec::new("caret.up", "Move Up", "Keyboard", up).caret().key("Up").pure(),
-        CommandSpec::new("caret.down", "Move Down", "Keyboard", down).caret().key("Down").pure(),
-        CommandSpec::new("caret.wordLeft", "Previous Word", "Keyboard", word_left).caret().key("Mod+Left").pure(),
-        CommandSpec::new("caret.wordRight", "Next Word", "Keyboard", word_right).caret().key("Mod+Right").pure(),
+        CommandSpec::new("caret.left", "Move Left", "Keyboard", left).caret().key("Left").keeps_document(),
+        CommandSpec::new("caret.right", "Move Right", "Keyboard", right).caret().key("Right").keeps_document(),
+        CommandSpec::new("caret.up", "Move Up", "Keyboard", up).caret().key("Up").keeps_document(),
+        CommandSpec::new("caret.down", "Move Down", "Keyboard", down).caret().key("Down").keeps_document(),
+        CommandSpec::new("caret.wordLeft", "Previous Word", "Keyboard", word_left)
+            .caret()
+            .key("Mod+Left")
+            .keeps_document(),
+        CommandSpec::new("caret.wordRight", "Next Word", "Keyboard", word_right)
+            .caret()
+            .key("Mod+Right")
+            .keeps_document(),
         CommandSpec::new("caret.paragraphUp", "Previous Paragraph", "Keyboard", paragraph_up)
             .caret()
             .key("Mod+Up")
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("caret.paragraphDown", "Next Paragraph", "Keyboard", paragraph_down)
             .caret()
             .key("Mod+Down")
-            .pure(),
-        CommandSpec::new("caret.lineStart", "Start of Paragraph", "Keyboard", home).caret().key("Home").pure(),
-        CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end).caret().key("End").pure(),
-        CommandSpec::new("caret.docStart", "Start of Document", "Keyboard", doc_start).caret().key("Mod+Home").pure(),
-        CommandSpec::new("caret.docEnd", "End of Document", "Keyboard", doc_end).caret().key("Mod+End").pure(),
-        CommandSpec::new("select.all", "Select All", "Edit › Selection", all).caret().key("Mod+A").pure(),
+            .keeps_document(),
+        CommandSpec::new("caret.lineStart", "Start of Paragraph", "Keyboard", home)
+            .caret()
+            .key("Home")
+            .keeps_document(),
+        CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end).caret().key("End").keeps_document(),
+        CommandSpec::new("caret.docStart", "Start of Document", "Keyboard", doc_start)
+            .caret()
+            .key("Mod+Home")
+            .keeps_document(),
+        CommandSpec::new("caret.docEnd", "End of Document", "Keyboard", doc_end)
+            .caret()
+            .key("Mod+End")
+            .keeps_document(),
+        CommandSpec::new("select.all", "Select All", "Edit › Selection", all).caret().key("Mod+A").keeps_document(),
         CommandSpec::new("select.set", "Set Selection", "Agents", set)
             .caret()
             .example(r#"{"anchor": {"block": 1, "off": 0}, "focus": {"block": 1, "off": 4}}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("select.text", "Select Text", "Agents", select_text)
             .caret()
             .example(r#"{"text": "command"}"#)
-            .pure(),
+            .keeps_document(),
     ]
 }
 

@@ -1,13 +1,4 @@
 //! Workspace and UI layout commands.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use serde_json::{Value, json};
 
@@ -66,29 +57,30 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.commandPalette", "Open Command Palette", "View › Command Palette", command_palette)
             .key("Mod+Shift+P")
             .example(r#"{"query": ""}"#)
-            .pure(),
-        CommandSpec::new("workspace.toggleLeftSidebar", "Toggle Left Sidebar", "View › Sidebars", toggle_left).pure(),
+            .keeps_document(),
+        CommandSpec::new("workspace.toggleLeftSidebar", "Toggle Left Sidebar", "View › Sidebars", toggle_left)
+            .keeps_document(),
         CommandSpec::new("workspace.toggleRightSidebar", "Toggle Right Sidebar", "View › Sidebars", toggle_right)
-            .pure(),
-        CommandSpec::new("workspace.openHelp", "Open Help", "View › Help", open_help).pure(),
+            .keeps_document(),
+        CommandSpec::new("workspace.openHelp", "Open Help", "View › Help", open_help).keeps_document(),
         CommandSpec::new("window.minimize", "Minimize Window", "View › Window", |s, _: NoParams| {
             window(s, crate::window::Request::Minimize)
         })
-        .pure(),
+        .keeps_document(),
         CommandSpec::new("window.toggleMaximize", "Maximize or Restore Window", "View › Window", |s, _: NoParams| {
             window(s, crate::window::Request::ToggleMaximize)
         })
-        .pure(),
+        .keeps_document(),
         CommandSpec::new("window.close", "Close Window", "View › Window", |s, _: NoParams| {
             window(s, crate::window::Request::Close)
         })
         .note("the open note is saved first")
-        .pure(),
+        .keeps_document(),
         CommandSpec::new("workspace.toggleFullscreen", "Toggle Full Screen", "View › Full Screen", toggle_fullscreen)
             .key("F11")
             .note("Settings › Full screen: the whole window, or Focus Mode: only the note")
             .example(r#"{"value": false}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new(
             "workspace.setFullscreenMode",
             "Full Screen Mode",
@@ -96,7 +88,7 @@ pub fn specs() -> Vec<CommandSpec> {
             set_fullscreen_mode,
         )
         .example(r#"{"mode": "focus"}"#)
-        .pure(),
+        .keeps_document(),
         CommandSpec::new(
             "focus.setDimParagraphs",
             "Focus Mode: Dim Other Paragraphs",
@@ -104,7 +96,7 @@ pub fn specs() -> Vec<CommandSpec> {
             set_focus_dim,
         )
         .example(r#"{"value": true}"#)
-        .pure(),
+        .keeps_document(),
         CommandSpec::new(
             "focus.setAllowDelete",
             "Focus Mode: Allow Deleting",
@@ -113,7 +105,7 @@ pub fn specs() -> Vec<CommandSpec> {
         )
         .note("off: Backspace, Delete, Cut and Undo do nothing; typing over a selection adds after it")
         .example(r#"{"value": true}"#)
-        .pure(),
+        .keeps_document(),
         CommandSpec::new(
             "focus.setTypewriter",
             "Focus Mode: Keep the Line Centred",
@@ -121,53 +113,61 @@ pub fn specs() -> Vec<CommandSpec> {
             set_focus_typewriter,
         )
         .example(r#"{"value": true}"#)
-        .pure(),
-        CommandSpec::new("workspace.showFiles", "Show File Explorer", "View › Sidebars", show_files).pure(),
+        .keeps_document(),
+        CommandSpec::new("workspace.showFiles", "Show File Explorer", "View › Sidebars", show_files).keeps_document(),
         CommandSpec::new("workspace.showSearch", "Search in All Files", "View › Sidebars", show_search)
             .key("Mod+Shift+F")
             .example(r#"{"query": "tag:#project"}"#)
-            .pure(),
-        CommandSpec::new("workspace.showTags", "Show Tags", "View › Sidebars", show_tags).pure(),
-        CommandSpec::new("workspace.showBacklinks", "Show Backlinks", "View › Sidebars", show_backlinks).pure(),
-        CommandSpec::new("workspace.showOutline", "Show Outline", "View › Sidebars", show_outline).pure(),
-        CommandSpec::new("workspace.showProperties", "Show File Properties", "View › Sidebars", show_properties).pure(),
+            .keeps_document(),
+        CommandSpec::new("workspace.showTags", "Show Tags", "View › Sidebars", show_tags).keeps_document(),
+        CommandSpec::new("workspace.showBacklinks", "Show Backlinks", "View › Sidebars", show_backlinks)
+            .keeps_document(),
+        CommandSpec::new("workspace.showOutline", "Show Outline", "View › Sidebars", show_outline).keeps_document(),
+        CommandSpec::new("workspace.showProperties", "Show File Properties", "View › Sidebars", show_properties)
+            .keeps_document(),
         CommandSpec::new("workspace.splitVertical", "Split Vertically", "View › Panes", split_vertical)
             .note("a new pane beside the focused one, with a new tab; at most 16 panes")
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("workspace.splitHorizontal", "Split Horizontally", "View › Panes", split_horizontal)
             .note("a new pane under the focused one, with a new tab; at most 16 panes")
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("workspace.focusOtherPane", "Focus Next Pane", "View › Panes", focus_other_pane)
             .key("Mod+Alt+Right")
             .note("the pane after the focused one; after the last: the first")
             .when(split_open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("workspace.unsplit", "Close Split", "View › Panes", unsplit)
             .note("one pane again: every tab in it, the active tab shown")
             .when(split_open)
-            .pure(),
-        CommandSpec::new("workspace.newTab", "New Tab", "View › Tabs", new_tab).key("Mod+T").pure(),
-        CommandSpec::new("workspace.closeTab", "Close Active Tab", "View › Tabs", close_tab).key("Mod+W").pure(),
+            .keeps_document(),
+        CommandSpec::new("workspace.newTab", "New Tab", "View › Tabs", new_tab).key("Mod+T").keeps_document(),
+        CommandSpec::new("workspace.closeTab", "Close Active Tab", "View › Tabs", close_tab)
+            .key("Mod+W")
+            .keeps_document(),
         CommandSpec::new("workspace.closeOtherTabs", "Close Other Tabs", "View › Tabs", close_other_tabs)
             .note("`index`: the tab to keep (default: the active tab); `discard`: drop unsaved new notes in the others")
-            .pure(),
-        CommandSpec::new("workspace.nextTab", "Next Tab", "View › Tabs", next_tab).key("Mod+PageDown").pure(),
-        CommandSpec::new("workspace.prevTab", "Previous Tab", "View › Tabs", prev_tab).key("Mod+PageUp").pure(),
-        CommandSpec::new("workspace.goToTab", "Go to Tab", "View › Tabs", go_to_tab).example(r#"{"index": 0}"#).pure(),
+            .keeps_document(),
+        CommandSpec::new("workspace.nextTab", "Next Tab", "View › Tabs", next_tab).key("Mod+PageDown").keeps_document(),
+        CommandSpec::new("workspace.prevTab", "Previous Tab", "View › Tabs", prev_tab)
+            .key("Mod+PageUp")
+            .keeps_document(),
+        CommandSpec::new("workspace.goToTab", "Go to Tab", "View › Tabs", go_to_tab)
+            .example(r#"{"index": 0}"#)
+            .keeps_document(),
         CommandSpec::new("workspace.reopenClosedTab", "Reopen Closed Tab", "View › Tabs", reopen_closed_tab)
             .key("Mod+Shift+T")
             .when(|s| if s.has_closed_tab() { None } else { Some("no tab was closed") })
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("workspace.tabs", "List Tabs", "View › Tabs", list_tabs)
             .note("every tab, pane after pane; `panes`: the panes' tree, each pane's tab ids and the one it shows")
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("workspace.restoreTabs", "Reopen Saved Tabs", "View › Tabs", restore_tabs)
             .when(|s| if s.vault_root.is_some() { None } else { Some("open a vault first") })
             .note("the tabs open when the vault was last left, after the active one")
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("workspace.setRestoreTabs", "Reopen Tabs at Startup", "Settings › General", set_restore_tabs)
             .example(r#"{"value": true}"#)
-            .pure(),
+            .keeps_document(),
     ]
 }
 

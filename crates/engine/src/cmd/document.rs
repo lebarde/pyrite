@@ -22,11 +22,11 @@ params! {
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("document.getText", "Get Text", "Agents", get_text).pure(),
-        CommandSpec::new("document.inspect", "Inspect Document", "Agents", inspect).pure(),
+        CommandSpec::new("document.getText", "Get Text", "Agents", get_text).keeps_document(),
+        CommandSpec::new("document.inspect", "Inspect Document", "Agents", inspect).keeps_document(),
         CommandSpec::new("document.outline", "Outline", "View › Outline", outline)
             .note("the note's headings in order: level, text, block; `current`: the heading the caret is under")
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("document.setText", "Set Text", "Agents", set_text).example(r#"{"text": "One\nTwo"}"#),
         CommandSpec::new("document.setTitle", "Set Title", "File › Properties", set_title)
             .example(r#"{"title": "Notes"}"#),

@@ -1,13 +1,4 @@
 //! Wikilink and backlink commands.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use pyrite_formats::format_wikilink;
 use pyrite_model::{Pos, VaultPath, WikiLink};
@@ -110,18 +101,18 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"target": "My Note"}"#),
         CommandSpec::new("link.showBacklinks", "Show Backlinks", "Links › Navigation", show_backlinks)
             .example(r#"{"path": "My Note.md"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("link.followLink", "Follow Link", "Links › Navigation", follow_link)
             .key("Mod+Enter")
             .example(r#"{"target": "My Note"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("link.openInSplit", "Open Link in Split", "Links › Navigation", open_in_split)
             .key("Mod+Alt+Enter")
             .example(r#"{"target": "My Note"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("link.suggest", "Suggest Links", "Links › Creation", suggest)
             .example(r#"{"query": "note"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("link.completeWikilink", "Complete Link", "Links › Creation", complete_wikilink)
             .example(r#"{"target": "My Note"}"#)
             .when(|s| if typing_link(s).is_some() { None } else { Some("no link is being typed at the caret") }),

@@ -3,15 +3,6 @@
 //! Every number that reaches the model from outside (a file, a command parameter, a control
 //! request) goes through these helpers: parsed with an error, never assumed finite, clamped to a
 //! sane range.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 /// Points per inch (the internal unit is the typographic point).
 pub const PT_PER_INCH: f64 = 72.0;

@@ -27,7 +27,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .key("Mod+Y")
             .no_history()
             .when(|s| if s.can_redo() { None } else { Some("nothing to redo") }),
-        CommandSpec::new("edit.copy", "Copy", "Edit › Clipboard", copy).key("Mod+C").pure(),
+        CommandSpec::new("edit.copy", "Copy", "Edit › Clipboard", copy).key("Mod+C").keeps_document(),
         CommandSpec::new("edit.cut", "Cut", "Edit › Clipboard", cut).key("Mod+X").when(crate::cmd::text::deletes),
         CommandSpec::new("edit.paste", "Paste", "Edit › Clipboard", paste)
             .key("Mod+V")

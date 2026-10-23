@@ -1,15 +1,6 @@
 //! Canvas commands: make a board, open it in a tab, add text cards, notes, links and groups,
 //! move, resize, edit and remove them, join them with arrows, undo. Each change is saved to the
 //! `.canvas` file at once (`crate::canvas`). The window draws the board and runs these.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::path::Path;
 
@@ -196,73 +187,73 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("canvas.new", "New Canvas", "Canvas", new_canvas)
             .note("an empty .canvas file, opened")
             .when(vault)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.open", "Open Canvas", "Canvas", open_canvas)
             .example(r##"{"path": "board.canvas"}"##)
             .when(vault)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.addCard", "Add Card to Canvas", "Canvas", add_card)
             .example(r##"{"text": "An idea"}"##)
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.addNote", "Add Note to Canvas", "Canvas", add_note)
             .example(r##"{"file": "Notes/A.md"}"##)
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.addMedia", "Add Media from Vault to Canvas", "Canvas", add_media)
             .example(r##"{"file": "pictures/photo.png"}"##)
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.addLink", "Add Web Page to Canvas", "Canvas", add_link)
             .example(r##"{"url": "https://example.org"}"##)
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.addGroup", "Add Group to Canvas", "Canvas", add_group)
             .example(r##"{"label": "Ideas"}"##)
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.editCard", "Edit Card", "Canvas", edit_card)
             .example(r#"{"id": "card1", "text": "Changed"}"#)
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.moveCard", "Move Card", "Canvas", move_card)
             .example(r#"{"id": "card1", "x": 0, "y": 0}"#)
             .note("a group takes the cards inside it along")
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.resizeCard", "Resize Card", "Canvas", resize_card)
             .example(r#"{"id": "card1", "width": 300, "height": 200}"#)
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.removeCard", "Remove Card", "Canvas", remove_card)
             .example(r#"{"id": "card1"}"#)
             .note("its arrows go too")
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.connect", "Connect Cards", "Canvas", connect)
             .example(r#"{"from": "card1", "to": "card2"}"#)
             .note("an arrow")
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.disconnect", "Remove Arrow", "Canvas", disconnect)
             .example(r#"{"id": "arrow1"}"#)
             .when(open)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.undo", "Undo Canvas Change", "Canvas", undo)
             .when(|s| match &s.tab.canvas {
                 Some(c) if !c.undo.is_empty() => None,
                 Some(_) => Some("nothing to undo on this canvas"),
                 None => Some("no canvas is open"),
             })
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("canvas.redo", "Redo Canvas Change", "Canvas", redo)
             .when(|s| match &s.tab.canvas {
                 Some(c) if !c.redo.is_empty() => None,
                 Some(_) => Some("nothing to redo on this canvas"),
                 None => Some("no canvas is open"),
             })
-            .pure(),
-        CommandSpec::new("canvas.data", "Canvas Data", "Canvas", data).when(open).pure(),
+            .keeps_document(),
+        CommandSpec::new("canvas.data", "Canvas Data", "Canvas", data).when(open).keeps_document(),
     ]
 }
 

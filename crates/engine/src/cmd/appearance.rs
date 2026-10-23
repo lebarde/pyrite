@@ -159,46 +159,46 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("appearance.setScheme", "Use Light or Dark Mode", "Settings › Appearance", set_scheme)
             .example(r#"{"scheme": "dark"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("appearance.toggleScheme", "Toggle Light/Dark Mode", "Settings › Appearance", toggle_scheme)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("workspace.togglePreviewMode", "Toggle Reading View", "View › Modes", toggle_reading)
             .key("Mod+E")
-            .pure(),
+            .keeps_document(),
         CommandSpec::new(
             "workspace.toggleSourceMode",
             "Toggle Live Preview/Source Mode",
             "View › Modes",
             toggle_source,
         )
-        .pure(),
+        .keeps_document(),
         CommandSpec::new("workspace.setViewMode", "Set Editing View", "View › Modes", set_mode)
             .example(r#"{"mode": "source"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("appearance.setTheme", "Set Theme", "Settings › Appearance", set_theme)
             .note("none: back to the default theme")
             .example(r#"{"css": ":root { --accent: #8a4fff; }", "name": "violet"}"#)
-            .pure(),
-        CommandSpec::new("appearance.listThemes", "List Themes", "Settings › Appearance", list_themes).pure(),
+            .keeps_document(),
+        CommandSpec::new("appearance.listThemes", "List Themes", "Settings › Appearance", list_themes).keeps_document(),
         CommandSpec::new("appearance.addSnippet", "Add CSS Snippet", "Settings › Appearance", add_snippet)
             .note("same name: replaced")
             .example(r#"{"name": "big-headings", "css": "h1 { font-size: 2.4em; }"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("appearance.removeSnippet", "Remove CSS Snippet", "Settings › Appearance", remove_snippet)
             .example(r#"{"name": "big-headings"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("appearance.setAccentColor", "Set Accent Color", "Settings › Appearance", set_accent)
             .note("none: the theme's own")
             .example(r##"{"color": "#8a4fff"}"##)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("appearance.setFontSize", "Set Font Size", "Settings › Appearance", set_font_size)
             .note("none: the theme's own")
             .example(r#"{"size": 18}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("appearance.setFont", "Set Font", "Settings › Appearance", set_font)
             .note("no family: the theme's own")
             .example(r#"{"role": "text", "family": "Liberation Serif"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new(
             "appearance.toggleInlineTitle",
             "Show Inline Title",
@@ -207,23 +207,25 @@ pub fn specs() -> Vec<CommandSpec> {
         )
         .note("the note's name on top of it, editable: editing it renames the note")
         .example(r#"{"value": false}"#)
-        .pure(),
+        .keeps_document(),
         CommandSpec::new("appearance.toggleFormatBar", "Toggle Formatting Bar", "Settings › Editor", toggle_format_bar)
             .example(r#"{"value": false}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("appearance.vocabulary", "Theme Vocabulary", "Agents", vocabulary)
             .note("default: all")
             .example(r#"{"part": "variables"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("appearance.checkTheme", "Check Theme", "Agents", check_theme)
             .note("neither: the current theme and snippets")
             .example(r#"{"css": "h1 { colour: red }"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("appearance.inspect", "Inspect Style", "Agents", inspect)
             .example(r#"{"path": "editor > h1"}"#)
-            .pure(),
-        CommandSpec::new("appearance.state", "Appearance State", "Agents", state).pure(),
-        CommandSpec::new("document.render", "Render Lines", "Agents", render).example(r#"{"block": 0}"#).pure(),
+            .keeps_document(),
+        CommandSpec::new("appearance.state", "Appearance State", "Agents", state).keeps_document(),
+        CommandSpec::new("document.render", "Render Lines", "Agents", render)
+            .example(r#"{"block": 0}"#)
+            .keeps_document(),
     ]
 }
 

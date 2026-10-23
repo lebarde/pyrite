@@ -2,15 +2,6 @@
 //! query's characters must appear in order (case and accents of ASCII letters ignored); runs of
 //! consecutive characters, word starts and an early first match score higher. Original scoring,
 //! linear in the candidate's length.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 /// Longest query scored (the rest is ignored).
 pub const MAX_QUERY: usize = 128;

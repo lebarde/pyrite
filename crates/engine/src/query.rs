@@ -13,15 +13,6 @@
 //!
 //! Bare words look in the text. Case is ignored unless asked. The grammar follows the search
 //! syntax Obsidian 1.8.10 documents (feature names only); the code is ours.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::collections::BTreeMap;
 

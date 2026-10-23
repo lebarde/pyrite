@@ -9,15 +9,6 @@
 //! The notes look like real ones on purpose: frontmatter, headings, paragraphs with emphasis,
 //! links and tags, lists, tasks, quotes and callouts, fenced code, tables and math. A note made
 //! only of plain lines would leave most of the renderer's and the indexer's work unmeasured.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::fmt::Write;
 

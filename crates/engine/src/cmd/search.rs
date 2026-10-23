@@ -1,13 +1,4 @@
 //! Search and navigation commands: find in file, replace, tag search, and quick switcher.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use pyrite_model::{Pos, VaultItem, VaultPath};
 use serde_json::{Value, json};
@@ -66,21 +57,21 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("find.find", "Find in File", "Search › In File", find_in_file)
             .key("Mod+F")
             .example(r#"{"query": "Pyrite"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("find.replace", "Replace in File", "Search › In File", replace_in_file)
             .key("Mod+H")
             .example(r#"{"find": "Pyrite", "replace": "Pyrite App", "all": false}"#),
         CommandSpec::new("search.tags", "Search Tags", "Search › Tags", search_tags)
             .note("with a tag: its notes; without: every tag, and `counts`: each tag and nested-tag parent with its number of notes")
             .example(r#"{"tag": "project"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("nav.quickSwitcher", "Open Quick Switcher", "Search › Quick Switcher", quick_switcher)
             .key("Mod+O")
             .example(r#"{"query": "Note"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("search.global", "Search in Vault", "Search › Vault", search_global)
             .example(r#"{"query": "Pyrite"}"#)
-            .pure(),
+            .keeps_document(),
     ]
 }
 
@@ -229,6 +220,50 @@ fn search_global(s: &mut Session, v: Global) -> CmdResult {
     }))
 }
 
+/// Where `query` occurs in `text`, as byte ranges of `text`, not overlapping. Without case,
+/// the characters are compared lowercased one by one on the text itself: lowercasing the whole
+/// line first moves the offsets after a character whose lowercase is longer (`İ`).
+fn occurrences(text: &str, query: &str, case_sensitive: bool) -> Vec<(usize, usize)> {
+    if case_sensitive {
+        return text.match_indices(query).map(|(i, m)| (i, i + m.len())).collect();
+    }
+    let want: Vec<char> = query.chars().flat_map(char::to_lowercase).collect();
+    if want.is_empty() {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    let mut from = 0usize;
+    for (start, _) in text.char_indices() {
+        if start < from {
+            continue;
+        }
+        let mut got = 0usize;
+        let mut end = None;
+        for (j, c) in text.get(start..).unwrap_or("").char_indices() {
+            for lc in c.to_lowercase() {
+                if want.get(got) == Some(&lc) {
+                    got += 1;
+                } else {
+                    got = usize::MAX;
+                    break;
+                }
+            }
+            if got == usize::MAX || got > want.len() {
+                break;
+            }
+            if got == want.len() {
+                end = Some(start + j + c.len_utf8());
+                break;
+            }
+        }
+        if let Some(end) = end {
+            out.push((start, end));
+            from = end;
+        }
+    }
+    out
+}
+
 fn find_in_file(s: &mut Session, v: Find) -> CmdResult {
     let query = v.query.as_str();
     if query.is_empty() {
@@ -237,35 +272,18 @@ fn find_in_file(s: &mut Session, v: Find) -> CmdResult {
     let case_sensitive = v.case_sensitive.unwrap_or(false);
 
     let mut matches = Vec::new();
-    let query_cmp = if case_sensitive { query.to_string() } else { query.to_lowercase() };
-
-    for (blk_idx, blk) in s.tab.doc.blocks.iter().enumerate() {
+    'blocks: for (blk_idx, blk) in s.tab.doc.blocks.iter().enumerate() {
         let text = blk.text.as_str();
-        if case_sensitive {
-            for (off, _) in text.match_indices(query) {
-                if matches.len() >= MAX_SEARCH_RESULTS {
-                    break;
-                }
-                matches.push(json!({
-                    "block": blk_idx,
-                    "off": off,
-                    "len": query.len(),
-                    "text": text,
-                }));
+        for (off, end) in occurrences(text, query, case_sensitive) {
+            if matches.len() >= MAX_SEARCH_RESULTS {
+                break 'blocks;
             }
-        } else {
-            let lower_text = text.to_lowercase();
-            for (off, _) in lower_text.match_indices(&query_cmp) {
-                if matches.len() >= MAX_SEARCH_RESULTS {
-                    break;
-                }
-                matches.push(json!({
-                    "block": blk_idx,
-                    "off": off,
-                    "len": query.len(),
-                    "text": text,
-                }));
-            }
+            matches.push(json!({
+                "block": blk_idx,
+                "off": off,
+                "len": end - off,
+                "text": text,
+            }));
         }
     }
 

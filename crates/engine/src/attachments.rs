@@ -3,15 +3,6 @@
 //! path from the vault's root, from the note's folder, or a file name anywhere in the vault,
 //! the shortest path first); `file.addAttachment` copies a file into the attachments folder
 //! (Settings › Files and links) and embeds it.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use std::path::PathBuf;
 

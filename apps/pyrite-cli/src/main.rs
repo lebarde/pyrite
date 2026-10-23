@@ -1,5 +1,4 @@
 //! `pyrite-cli`: every engine command from the shell.
-#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
 use std::ffi::OsString;
 use std::path::PathBuf;

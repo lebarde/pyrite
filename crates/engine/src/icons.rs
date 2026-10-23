@@ -3,15 +3,6 @@
 //! ([`CommandSpec::icon`](crate::CommandSpec), filled from [`for_command`] for the built-in
 //! ones), so menus, the palette and toolbars show the same picture, and agents can read it from
 //! `commands`. Paths use `M L H V C Q A Z` (absolute and relative); circles are two arcs.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 /// Every icon by name.
 pub const ICONS: &[(&str, &str)] = &[

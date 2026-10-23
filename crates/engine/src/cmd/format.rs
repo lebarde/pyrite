@@ -99,10 +99,10 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("format.toggleFold", "Toggle Fold", "View › Folding", toggle_fold),
         CommandSpec::new("format.toggleCalloutFold", "Toggle Callout Fold", "View › Folding", toggle_callout_fold)
             .example(r#"{"block": 0}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("format.foldAll", "Fold All", "View › Folding", fold_all),
         CommandSpec::new("format.unfoldAll", "Unfold All", "View › Folding", unfold_all),
-        CommandSpec::new("format.state", "Formatting State", "Agents", state).pure(),
+        CommandSpec::new("format.state", "Formatting State", "Agents", state).keeps_document(),
     ]
 }
 

@@ -6,15 +6,6 @@
 //! The simulation follows the classic force-directed model (published by Fruchterman and
 //! Reingold, 1991; velocity Verlet with a cooling `alpha`): every pair of dots repels (Barnes–Hut
 //! quadtree, O(n log n)), links pull like springs, a weak gravity keeps islands on screen.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 mod forces;
 mod svg;

@@ -1,15 +1,6 @@
 //! Mentions: where a note is linked from (with the lines), where its name appears without a
 //! link (Obsidian's "unlinked mentions"), turning such a mention into a link, and a note's
 //! outgoing links.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use pyrite_model::{BlockKind, Document, Pos, VaultPath};
 use serde_json::{Value, json};
@@ -61,7 +52,7 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("link.mentions", "Show Mentions", "Links › Navigation", mentions)
             .note("answers {\"linked\": [{\"path\", \"lines\": [{\"block\", \"text\"}]}], \"unlinked\": [{\"path\", \"lines\": [{\"block\", \"off\", \"len\", \"text\"}]}]}")
             .example(r#"{"path": "My Note.md"}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("link.linkMention", "Link Mention", "Links › Creation", link_mention)
             .note("the mention becomes [[Target]], or [[Target|mention]] when written differently")
             .example(r#"{"path": "Other.md", "block": 3, "off": 10, "len": 7, "target": "My Note.md"}"#)
@@ -69,8 +60,8 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("link.outgoing", "Show Outgoing Links", "Links › Navigation", outgoing)
             .note("answers {\"links\": [{\"target\", \"resolved\": path | null}], \"mentions\": [{\"path\", \"block\", \"off\", \"len\"}]}: the mentions are other notes named in its text without a link")
             .example(r#"{"path": "My Note.md"}"#)
-            .pure(),
-        CommandSpec::new("workspace.showOutgoing", "Show Outgoing Links", "View › Sidebars", show_outgoing).pure(),
+            .keeps_document(),
+        CommandSpec::new("workspace.showOutgoing", "Show Outgoing Links", "View › Sidebars", show_outgoing).keeps_document(),
     ]
 }
 

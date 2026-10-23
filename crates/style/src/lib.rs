@@ -11,15 +11,6 @@
 //! The node vocabulary (what themes can select) is documented in `docs/theming.md` and in
 //! the built-in theme, [`DEFAULT_CSS`]. Nothing here touches a UI toolkit: the same theme
 //! answers the desktop, the CLI and agents.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 pub mod parse;
 pub mod props;

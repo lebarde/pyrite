@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-10-23 · **Change:** major (the review of 2026-10-23: R5 performance done; R6–R8 planned) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-10-23 · **Change:** minor (R6 done) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -94,7 +94,7 @@ plan as written.
 
 The UI does the same (`id.starts_with("text.")` for autosave, `"caret."` for shortcuts). An
 extension's command could never get these behaviours, and renaming an area would silently change
-them. These traits should be fields on `CommandSpec`, set by builder methods next to `.pure()`
+them. These traits should be fields on `CommandSpec`, set by builder methods next to `.pure()` (now `.keeps_document()`)
 and `.loads()`: `touches_files`, `moves_caret`, `recordable`, `joins_typing`. A test should check
 that the built-in commands keep the traits they have today.
 
@@ -204,7 +204,7 @@ foundations are sound, the debts are local. The plan, in order:
 1. **Measure** (done): `cargo xtask bench` (colossal fixtures, the engine's commands and the
    window's frames), `cargo xtask stats --comments --functions`.
 2. **Performance** (done): R5.
-3. **Quick wins**: R6.
+3. **Quick wins** (done): R6.
 4. **Long functions and crate boundaries**: R7 (R4's second half).
 5. **Transmission**: R8, later, with the owner.
 
@@ -231,24 +231,27 @@ now; the results, what was fixed and what to optimize next are in
 
 ## R6 — Quick wins from the review
 
-**Planned.** Small, local, each its own commit:
+**Done (2026-10-23).**
 
-- **Lints in one place.** The production crates repeat the same
-  `#![deny(clippy::unwrap_used, …)]` block in 33 files; `[workspace.lints.clippy]` in
-  `Cargo.toml` holds it once (tests keep their exemptions through `clippy.toml`) and a new
-  crate can't forget it.
-- **Code fences found in one place.** Opening and closing ``` fences are recognized by
-  `model::line::fence_open` / `fence_closes`, but the scan that pairs them is written again
-  in `model` (`reclassify`), `render::code`, `render::mermaid`, `engine::cmd::format`,
-  `render` and the editor (`editor::structure`): one function giving each fence's range.
-- **`.pure()` says what it means.** It marks a command that leaves the *document* alone
-  (`mutates: false`), but `bookmark.open` and `nav.openRandomNote` are "pure" and change the
-  tab; and `Session::run`'s rollback covers the tab and the workspace only, not bookmarks,
-  options or the index. Rename it (`keeps_document()`) and write down what a failed command
-  is guaranteed to leave as it was.
-- **`find.find` without case gives wrong offsets** after a character whose lowercase is longer
-  (`İİİ abc`: `abc` reported at 10 instead of 7): it searches the lowercased line and reports
-  its offsets. Match character by character on the line itself (regression test).
+- **Lints in one place.** The "never crash" denials (`unwrap_used`, `expect_used`, `panic`,
+  `unimplemented`, `todo`, `unreachable`, `indexing_slicing`) were repeated in 33 files; they
+  are in `[workspace.lints.clippy]` now, every crate takes them with `[lints] workspace = true`
+  and `cargo xtask layers` checks it. The tooling (`xtask`) is held to them too.
+- **Code fences paired in one place.** `model::line::fences` (and `Document::fences`) pairs
+  each opening fence with the line that closes it; `Document::reclassify`, the highlighter
+  (`render::code::lines`), the Mermaid fences and the editor's Reading view use it (four
+  copies of the same loop before).
+- **`.pure()` is `.keeps_document()`**, and says what it guarantees: no undo step, no dirty
+  flag, no rollback; such a command checks what can fail first and changes things last
+  (`Session::run` puts back only the active tab and the layout, for commands that change the
+  document).
+- **`find.find` without case gave wrong offsets** after a character whose lowercase is longer
+  (`İİİ abc`: `abc` at 10 instead of 7): it compares the characters lowercased one by one on
+  the line itself now (`find_without_case_reports_offsets_in_the_line`).
+
+What remains of the rollback question, for later: a command that keeps the document has no
+rollback at all, by design (a copy of the tab on every caret move would cost 1 ms on a note
+of 200,000 lines). The convention (check first, change last) is written, not enforced.
 
 ## R7 — Long functions and crate boundaries
 
@@ -302,6 +305,7 @@ turned on crate by crate, the algorithmic code first (`render::math`, `render::m
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-23 | minor | R6 done: lints in one place, fences paired in one place, `.keeps_document()`, `find.find` offsets |
 | 2026-10-23 | major | The review of 2026-10-23: R5 (performance) done; R6 (quick wins), R7 (long functions, crate boundaries), R8 (transmission) planned |
 | 2026-10-23 | minor | R4: the seven longest files split |
 | 2026-10-22 | minor | R3 done: typed parameters, their schema in commands, MCP, the palette and the hostile test |

@@ -1,13 +1,4 @@
 //! Bookmarks ([`crate::bookmarks`]) and the random note.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 use serde_json::json;
 
@@ -108,18 +99,18 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("answers {\"items\": [{\"index\", \"type\": \"file\" | \"folder\" | \"search\", \"path\"?, \"subpath\"?, \"query\"?, \"title\"?, \"label\"}]}")
             .example("{}")
             .when(need_vault)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("bookmark.open", "Open Bookmark", "Bookmarks › Navigation", open)
             .note("a note opens, at its heading for a heading; a search shows in the search pane; a folder in the file explorer")
             .example(r#"{"index": 0}"#)
             .when(need_vault)
-            .pure(),
-        CommandSpec::new("workspace.showBookmarks", "Show Bookmarks", "View › Sidebars", show).pure(),
+            .keeps_document(),
+        CommandSpec::new("workspace.showBookmarks", "Show Bookmarks", "View › Sidebars", show).keeps_document(),
         CommandSpec::new("nav.openRandomNote", "Open Random Note", "Navigation › Notes", random_note)
             .note("never the open note when there is another")
             .example("{}")
             .when(need_vault)
-            .pure(),
+            .keeps_document(),
     ]
 }
 

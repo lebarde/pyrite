@@ -51,11 +51,11 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("recovery.list", "Open Local History", "File › Recovery", list)
             .note("its snapshots, newest first: id, time, size")
             .when(keeps)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("recovery.show", "Show Snapshot", "File › Recovery", show)
             .example(r#"{"id": 1}"#)
             .when(keeps)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("recovery.restore", "Restore Snapshot", "File › Recovery", restore)
             .note("the open note's text becomes the snapshot's; Undo takes it back")
             .example(r#"{"id": 1}"#)
@@ -63,13 +63,13 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("recovery.snapshot", "Take Snapshot Now", "File › Recovery", snapshot)
             .note("of the open note, whatever the interval")
             .when(keeps)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("recovery.setInterval", "Snapshot Interval", "Settings › File recovery", set_interval)
             .example(r#"{"minutes": 5}"#)
-            .pure(),
+            .keeps_document(),
         CommandSpec::new("recovery.setKeepDays", "History Length", "Settings › File recovery", set_keep_days)
             .example(r#"{"days": 7}"#)
-            .pure(),
+            .keeps_document(),
     ]
 }
 

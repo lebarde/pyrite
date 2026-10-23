@@ -4,15 +4,6 @@
 //! The result is in the order of the input whatever the number of threads, so a job gives the
 //! same answer on one core and on sixteen. On wasm (no threads) and for small inputs, the work
 //! runs on the calling thread.
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable,
-    clippy::indexing_slicing
-)]
 
 /// Inputs below this run on the calling thread: starting threads would cost more.
 const MIN_PARALLEL: usize = 64;

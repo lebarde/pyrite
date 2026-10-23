@@ -46,6 +46,25 @@ pub(super) struct Para {
     pub(super) picture: Option<(String, Option<f32>)>,
 }
 
+impl Para {
+    /// A paragraph with nothing in it yet, of this size and room above and below.
+    pub(super) fn empty(size: f32, space_before: f32, space_after: f32) -> Para {
+        Para {
+            spans: Vec::new(),
+            size,
+            indent: 0.0,
+            space_before,
+            space_after,
+            bar: None,
+            background: None,
+            rule: false,
+            figure: None,
+            math: None,
+            picture: None,
+        }
+    }
+}
+
 /// Characters a font may lack, as text it has.
 fn stand_in(c: char) -> Option<&'static str> {
     match c {

@@ -103,42 +103,54 @@ fn pdf_text(s: &str) -> String {
 }
 
 /// The note as a PDF file, and its number of pages.
+///
+/// Four steps: the note becomes paragraphs ([`paragraphs`]: Reading view's order, pictures,
+/// formulas and diagrams in their place, footnotes at the end); the paragraphs are set on
+/// pages ([`Pager`]: each page a content stream); the page numbers are added; then the file is
+/// written ([`objects`], [`file`]): the fonts actually used, the pictures, the pages.
 pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdError> {
     let (pw, ph) = opts.page;
     if !(pw.is_finite() && ph.is_finite() && (100.0..=5000.0).contains(&pw) && (100.0..=5000.0).contains(&ph)) {
         return Err(CmdError::Params("the page size is 100 to 5000 points a side".into()));
     }
     let base = opts.font_size.clamp(6.0, 24.0);
-    let margin = 56.0f32;
-    let width = pw - 2.0 * margin;
     let mut fonts = Fonts::new();
+    let paras = paragraphs(doc, opts, base);
+    let mut pager = Pager::new(opts.page);
+    for p in &paras {
+        pager.place(p, &mut fonts, opts, base)?;
+    }
+    let (mut pages, pictures) = pager.finish();
+    if opts.page_numbers {
+        number(&mut pages, &mut fonts, opts.page, base);
+    }
+    let count = pages.len();
+    Ok((file(&objects(opts, &fonts, &pictures, &pages)), count))
+}
+
+/// Room around the text, in points.
+const MARGIN: f32 = 56.0;
+
+/// The note as paragraphs, in the order they print (Reading view's: footnote definitions
+/// gathered at the end under a rule), each `$$` block a formula, each Mermaid fence that can
+/// be drawn a figure, each picture embedded alone on its line a picture.
+fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
     let mut paras: Vec<Para> = Vec::new();
     if let Some(t) = opts.title.as_ref().filter(|t| !t.trim().is_empty()) {
         // The title, unless the note starts with a title of its own.
         let first = doc.blocks.iter().find(|b| !b.text.trim().is_empty());
         let same = first.is_some_and(|b| b.kind.heading_level() == Some(1));
         if !same {
-            paras.push(Para {
-                spans: vec![Span {
-                    text: t.clone(),
-                    font: FontKey::SansBold,
-                    color: TEXT,
-                    strike: false,
-                    mark: false,
-                    rise: false,
-                    math: None,
-                }],
-                size: base * 2.2,
-                indent: 0.0,
-                space_before: 0.0,
-                space_after: base * 1.2,
-                bar: None,
-                background: None,
-                rule: false,
-                figure: None,
+            let title = Span {
+                text: t.clone(),
+                font: FontKey::SansBold,
+                color: TEXT,
+                strike: false,
+                mark: false,
+                rise: false,
                 math: None,
-                picture: None,
-            });
+            };
+            paras.push(Para { spans: vec![title], ..Para::empty(base * 2.2, 0.0, base * 1.2) });
         }
     }
     let mut role_of: Vec<Role> = code::lines(doc).into_iter().map(|c| c.map_or(Role::Line, Role::Code)).collect();
@@ -149,8 +161,6 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
             }
         }
     }
-    // Footnotes as in Reading view: numbered, their definitions gathered at the end.
-    // Mermaid diagrams that can be drawn take their code block's place.
     let notes = footnote::footnotes(doc);
     let pal = &opts.palette;
     let role = |i: usize| role_of.get(i).copied().unwrap_or(Role::Line);
@@ -164,182 +174,182 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
             }
         }
     }
+    // Pictures, formulas and figures stand apart: room above and below.
+    let apart = || Para::empty(base, base * 0.4, base * 0.8);
     for (i, b) in doc.blocks.iter().enumerate().filter(|(i, _)| !notes.is_def(*i)) {
-        if let Some((target, size)) = picture_embed(&b.text).filter(|(t, _)| opts.pictures.contains_key(t)) {
-            paras.push(Para {
-                spans: Vec::new(),
-                size: base,
-                indent: 0.0,
-                space_before: base * 0.4,
-                space_after: base * 0.8,
-                bar: None,
-                background: None,
-                rule: false,
-                figure: None,
-                math: None,
-                picture: Some((target, size)),
-            });
+        if let Some(found) = picture_embed(&b.text).filter(|(t, _)| opts.pictures.contains_key(t)) {
+            paras.push(Para { picture: Some(found), ..apart() });
             continue;
         }
         match math_of.get(i).cloned().flatten() {
             Some(Some(tex)) => {
-                paras.push(Para {
-                    spans: Vec::new(),
-                    size: base,
-                    indent: 0.0,
-                    space_before: base * 0.4,
-                    space_after: base * 0.8,
-                    bar: None,
-                    background: None,
-                    rule: false,
-                    figure: None,
-                    math: Some(math::layout(&tex, true)),
-                    picture: None,
-                });
+                paras.push(Para { math: Some(math::layout(&tex, true)), ..apart() });
                 continue;
             }
             Some(None) => continue,
             None => {}
         }
         match figures.iter().find(|(blocks, _)| blocks.contains(&i)) {
-            Some((blocks, g)) if blocks.start == i => paras.push(Para {
-                spans: Vec::new(),
-                size: base,
-                indent: 0.0,
-                space_before: base * 0.4,
-                space_after: base * 0.8,
-                bar: None,
-                background: None,
-                rule: false,
-                figure: Some(g.clone()),
-                math: None,
-                picture: None,
-            }),
+            Some((blocks, g)) if blocks.start == i => paras.push(Para { figure: Some(g.clone()), ..apart() }),
             Some(_) => {}
             None => paras.extend(para_of(b, base, role(i), &notes, pal)),
         }
     }
     if !notes.notes.is_empty() {
-        paras.push(Para {
-            spans: Vec::new(),
-            size: base,
-            indent: 0.0,
-            space_before: base * 1.2,
-            space_after: base * 0.6,
-            bar: None,
-            background: None,
-            rule: true,
-            figure: None,
-            math: None,
-            picture: None,
-        });
+        paras.push(Para { rule: true, ..Para::empty(base, base * 1.2, base * 0.6) });
         let gathered = notes.notes.iter().filter_map(|n| doc.block(n.def));
         paras.extend(gathered.filter_map(|b| para_of(b, base * 0.9, Role::Footnote, &notes, pal)));
     }
+    paras
+}
 
-    // Lay out on pages: each page's content stream.
-    let mut pages: Vec<String> = Vec::new();
-    let mut page = String::new();
-    let top = ph - margin;
-    let mut y = top;
-    let mut after_block = false;
-    let mut used_pictures: Vec<String> = Vec::new();
-    for p in &paras {
+/// Paragraphs set on pages, top to bottom: each page's content stream, and where the next
+/// thing goes (`y`, from the page's bottom, as PDF counts).
+struct Pager {
+    page_size: (f32, f32),
+    pages: Vec<String>,
+    page: String,
+    y: f32,
+    /// The last paragraph had a background (a code block): room before the next one.
+    after_block: bool,
+    /// The pictures drawn, in the order of their first use (`/Im0`, `/Im1`…).
+    pictures: Vec<String>,
+}
+
+impl Pager {
+    fn new(page_size: (f32, f32)) -> Pager {
+        Pager {
+            page_size,
+            pages: Vec::new(),
+            page: String::new(),
+            y: page_size.1 - MARGIN,
+            after_block: false,
+            pictures: Vec::new(),
+        }
+    }
+
+    /// The top of a page's text.
+    fn top(&self) -> f32 {
+        self.page_size.1 - MARGIN
+    }
+
+    /// The text's width.
+    fn width(&self) -> f32 {
+        self.page_size.0 - 2.0 * MARGIN
+    }
+
+    /// A new page when `h` more points don't fit on this one.
+    fn room(&mut self, h: f32) -> Result<(), CmdError> {
+        if self.y - h < MARGIN {
+            self.pages.push(std::mem::take(&mut self.page));
+            if self.pages.len() >= MAX_PAGES {
+                return Err(CmdError::Failed(format!("the note makes more than {MAX_PAGES} pages")));
+            }
+            self.y = self.top();
+        }
+        Ok(())
+    }
+
+    /// Set one paragraph: a rule, a formula, a picture, a figure or lines of text.
+    fn place(&mut self, p: &Para, fonts: &mut Fonts, opts: &Options, base: f32) -> Result<(), CmdError> {
         // Room after a code block.
-        if after_block && p.background.is_none() {
-            y -= base * 0.6;
+        if self.after_block && p.background.is_none() {
+            self.y -= base * 0.6;
         }
-        after_block = p.background.is_some();
-        let line_h = p.size * 1.42;
+        self.after_block = p.background.is_some();
         if p.rule {
-            if y - p.space_before - 2.0 < margin {
-                pages.push(std::mem::take(&mut page));
-                y = top;
-            }
-            y -= p.space_before;
-            let _ = writeln!(page, "{} 0.8 w {margin:.2} {y:.2} m {:.2} {y:.2} l S", color_op(RULE, true), pw - margin);
-            y -= p.space_after;
-            continue;
-        }
-        if let Some(m) = &p.math {
-            let size = p.size * MATH_DISPLAY;
-            let h = (m.ascent + m.descent) * size;
-            if y - p.space_before - h < margin {
-                pages.push(std::mem::take(&mut page));
-                if pages.len() >= MAX_PAGES {
-                    return Err(CmdError::Failed(format!("the note makes more than {MAX_PAGES} pages")));
-                }
-                y = top;
-            }
-            y -= p.space_before;
-            let x = margin + ((width - m.width * size) / 2.0).max(0.0);
-            draw_math(&mut page, &mut fonts, m, x, y - m.ascent * size, size, TEXT);
-            y -= h + p.space_after;
-            continue;
-        }
-        if let Some((target, asked)) = &p.picture
+            self.rule(p)
+        } else if let Some(m) = &p.math {
+            self.formula(p, m, fonts)
+        } else if let Some((target, asked)) = &p.picture
             && let Some(pic) = opts.pictures.get(target)
         {
-            // Its own size (a pixel is ¾ of a point), or the width asked for; never wider than
-            // the text nor taller than a page.
-            let (px_w, px_h) = (pic.width.max(1) as f32, pic.height.max(1) as f32);
-            let mut w = asked.unwrap_or(px_w) * 0.75;
-            w = w.min(width);
-            let mut h = w * px_h / px_w;
-            if h > top - margin {
-                h = top - margin;
-                w = h * px_w / px_h;
-            }
-            if y - p.space_before - h < margin {
-                pages.push(std::mem::take(&mut page));
-                if pages.len() >= MAX_PAGES {
-                    return Err(CmdError::Failed(format!("the note makes more than {MAX_PAGES} pages")));
-                }
-                y = top;
-            }
-            y -= p.space_before;
-            let index = match used_pictures.iter().position(|t| t == target) {
-                Some(i) => i,
-                None => {
-                    used_pictures.push(target.clone());
-                    used_pictures.len() - 1
-                }
-            };
-            let _ = writeln!(page, "q {w:.2} 0 0 {h:.2} {margin:.2} {:.2} cm /Im{index} Do Q", y - h);
-            y -= h + p.space_after;
-            continue;
+            self.picture(p, target, *asked, pic)
+        } else if let Some(g) = &p.figure {
+            self.figure(p, g, fonts, opts)
+        } else if p.spans.is_empty() {
+            self.y -= p.space_after;
+            Ok(())
+        } else {
+            self.text(p, fonts)
         }
-        if let Some(g) = &p.figure {
-            // Scaled to the text's width, and to a page's height.
-            let scale = (width / g.width.max(1.0)).min((top - margin) / g.height.max(1.0)).min(1.0);
-            if y - p.space_before - g.height * scale < margin {
-                pages.push(std::mem::take(&mut page));
-                if pages.len() >= MAX_PAGES {
-                    return Err(CmdError::Failed(format!("the note makes more than {MAX_PAGES} pages")));
-                }
-                y = top;
-            }
-            y -= p.space_before;
-            let x0 = margin + (width - g.width * scale) / 2.0;
-            draw_figure(&mut page, &mut fonts, g, &opts.palette.mermaid, x0, y, scale);
-            y -= g.height * scale + p.space_after;
-            continue;
+    }
+
+    fn rule(&mut self, p: &Para) -> Result<(), CmdError> {
+        self.room(p.space_before + 2.0)?;
+        self.y -= p.space_before;
+        let (y, right) = (self.y, self.page_size.0 - MARGIN);
+        let _ = writeln!(self.page, "{} 0.8 w {MARGIN:.2} {y:.2} m {right:.2} {y:.2} l S", color_op(RULE, true));
+        self.y -= p.space_after;
+        Ok(())
+    }
+
+    /// A `$$` block's formula, centred.
+    fn formula(&mut self, p: &Para, m: &math::MathLayout, fonts: &mut Fonts) -> Result<(), CmdError> {
+        let size = p.size * MATH_DISPLAY;
+        let h = (m.ascent + m.descent) * size;
+        self.room(p.space_before + h)?;
+        self.y -= p.space_before;
+        let x = MARGIN + ((self.width() - m.width * size) / 2.0).max(0.0);
+        draw_math(&mut self.page, fonts, m, x, self.y - m.ascent * size, size, TEXT);
+        self.y -= h + p.space_after;
+        Ok(())
+    }
+
+    /// A picture at its own size (a pixel is ¾ of a point) or the width asked for; never wider
+    /// than the text nor taller than a page.
+    fn picture(&mut self, p: &Para, target: &str, asked: Option<f32>, pic: &Picture) -> Result<(), CmdError> {
+        let (px_w, px_h) = (pic.width.max(1) as f32, pic.height.max(1) as f32);
+        let mut w = asked.unwrap_or(px_w) * 0.75;
+        w = w.min(self.width());
+        let mut h = w * px_h / px_w;
+        let tallest = self.top() - MARGIN;
+        if h > tallest {
+            h = tallest;
+            w = h * px_w / px_h;
         }
-        if p.spans.is_empty() {
-            y -= p.space_after;
-            continue;
-        }
-        y -= p.space_before;
-        let lines = break_lines(&mut fonts, p, width - p.indent);
-        for l in &lines {
-            if y - line_h < margin {
-                pages.push(std::mem::take(&mut page));
-                if pages.len() >= MAX_PAGES {
-                    return Err(CmdError::Failed(format!("the note makes more than {MAX_PAGES} pages")));
-                }
-                y = top;
+        self.room(p.space_before + h)?;
+        self.y -= p.space_before;
+        let index = match self.pictures.iter().position(|t| t == target) {
+            Some(i) => i,
+            None => {
+                self.pictures.push(target.to_string());
+                self.pictures.len() - 1
             }
-            let x0 = margin + p.indent;
+        };
+        let _ = writeln!(self.page, "q {w:.2} 0 0 {h:.2} {MARGIN:.2} {:.2} cm /Im{index} Do Q", self.y - h);
+        self.y -= h + p.space_after;
+        Ok(())
+    }
+
+    /// A Mermaid diagram, scaled to the text's width and to a page's height.
+    fn figure(
+        &mut self,
+        p: &Para,
+        g: &pyrite_render::mermaid::Geometry,
+        fonts: &mut Fonts,
+        opts: &Options,
+    ) -> Result<(), CmdError> {
+        let width = self.width();
+        let scale = (width / g.width.max(1.0)).min((self.top() - MARGIN) / g.height.max(1.0)).min(1.0);
+        self.room(p.space_before + g.height * scale)?;
+        self.y -= p.space_before;
+        let x0 = MARGIN + (width - g.width * scale) / 2.0;
+        draw_figure(&mut self.page, fonts, g, &opts.palette.mermaid, x0, self.y, scale);
+        self.y -= g.height * scale + p.space_after;
+        Ok(())
+    }
+
+    /// Lines of text: broken to the width, each with its background or bar, then its spans
+    /// (highlight under, text, strikethrough over; inline formulas drawn).
+    fn text(&mut self, p: &Para, fonts: &mut Fonts) -> Result<(), CmdError> {
+        let width = self.width();
+        let line_h = p.size * 1.42;
+        self.y -= p.space_before;
+        for l in &break_lines(fonts, p, width - p.indent) {
+            self.room(line_h)?;
+            let (y, page) = (self.y, &mut self.page);
+            let x0 = MARGIN + p.indent;
             let baseline = y - p.size * 1.05;
             if let Some(bg) = p.background {
                 let _ = writeln!(
@@ -357,7 +367,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                     page,
                     "{} {:.2} {:.2} 2.5 {:.2} re f",
                     color_op(bar, false),
-                    margin + 2.0,
+                    MARGIN + 2.0,
                     y - line_h,
                     line_h
                 );
@@ -369,7 +379,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                 }
                 let x = x0 + x;
                 if let Some(m) = &span.math {
-                    draw_math(&mut page, &mut fonts, m, x, baseline, p.size * MATH_INLINE, span.color);
+                    draw_math(page, fonts, m, x, baseline, p.size * MATH_INLINE, span.color);
                     continue;
                 }
                 if span.mark {
@@ -400,200 +410,209 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
                     );
                 }
             }
-            y -= line_h;
+            self.y -= line_h;
         }
-        y -= p.space_after;
-    }
-    pages.push(page);
-    if opts.page_numbers {
-        let n = pages.len();
-        for (i, page) in pages.iter_mut().enumerate() {
-            let label = format!("{} / {n}", i + 1);
-            let size = (base * 0.8).max(6.0);
-            let w = fonts.width(FontKey::Sans, &label, size);
-            let hex = fonts.encode(FontKey::Sans, &label);
-            let _ = writeln!(
-                page,
-                "BT /F{} {size:.2} Tf {} 0 Ts {:.2} {:.2} Td <{hex}> Tj ET",
-                FontKey::Sans.resource(),
-                color_op(MUTED, false),
-                (pw - w) / 2.0,
-                margin / 2.0
-            );
-        }
+        self.y -= p.space_after;
+        Ok(())
     }
 
-    // The objects: 1 catalog, 2 page tree, 3 info, then fonts, then pages and their contents.
+    /// The pages' content streams, and the pictures they draw.
+    fn finish(mut self) -> (Vec<String>, Vec<String>) {
+        self.pages.push(self.page);
+        (self.pages, self.pictures)
+    }
+}
+
+/// "n / N" centred at the foot of each page.
+fn number(pages: &mut [String], fonts: &mut Fonts, (pw, _): (f32, f32), base: f32) {
+    let n = pages.len();
+    for (i, page) in pages.iter_mut().enumerate() {
+        let label = format!("{} / {n}", i + 1);
+        let size = (base * 0.8).max(6.0);
+        let w = fonts.width(FontKey::Sans, &label, size);
+        let hex = fonts.encode(FontKey::Sans, &label);
+        let _ = writeln!(
+            page,
+            "BT /F{} {size:.2} Tf {} 0 Ts {:.2} {:.2} Td <{hex}> Tj ET",
+            FontKey::Sans.resource(),
+            color_op(MUTED, false),
+            (pw - w) / 2.0,
+            MARGIN / 2.0
+        );
+    }
+}
+
+/// A stream object: `dict` (without its `/Length`) and the data deflated.
+fn stream(dict: &str, data: &[u8]) -> Vec<u8> {
+    let packed = deflate(data);
+    let mut obj = format!("<< /Length {} {dict}>>\nstream\n", packed.len()).into_bytes();
+    obj.extend_from_slice(&packed);
+    obj.extend_from_slice(b"\nendstream");
+    obj
+}
+
+/// The file's objects, numbered from 1 in order: 1 the catalog, 2 the page tree, 3 the
+/// document's information, then each font used (its file, descriptor, CID font, Unicode map
+/// and Type 0 font), each picture (its alpha as a soft mask), each page and its content.
+fn objects(opts: &Options, fonts: &Fonts, pictures: &[String], pages: &[String]) -> Vec<Vec<u8>> {
     let mut objects: Vec<Vec<u8>> = vec![Vec::new(), Vec::new(), Vec::new()];
     let title = opts.title.clone().unwrap_or_default();
     if let Some(info) = objects.get_mut(2) {
         *info = format!("<< /Title {} /Producer (Pyrite) /Creator (Pyrite) >>", pdf_text(&title)).into_bytes();
     }
-    let mut font_refs: Vec<(usize, usize)> = Vec::new();
-    for (key, font) in &fonts.fonts {
-        let face = &font.face;
-        let em = f32::from(face.units_per_em().max(1));
-        let scale = |v: f32| (v * 1000.0 / em).round() as i64;
-        let bbox = face.global_bounding_box();
-        let data = key.data();
-        let packed = deflate(data);
-        let file_id = objects.len() + 1;
-        let cff = *key == FontKey::Math;
-        let mut file = if cff {
-            format!("<< /Length {} /Subtype /OpenType /Filter /FlateDecode >>\nstream\n", packed.len())
-        } else {
-            format!("<< /Length {} /Length1 {} /Filter /FlateDecode >>\nstream\n", packed.len(), data.len())
-        }
-        .into_bytes();
-        file.extend_from_slice(&packed);
-        file.extend_from_slice(b"\nendstream");
-        objects.push(file);
-        let flags = match key {
-            FontKey::Mono | FontKey::MonoBold => 1 + 32,
-            FontKey::Math => 4,
-            _ => 32,
-        };
-        let file_key = if cff { "FontFile3" } else { "FontFile2" };
-        let italic = if matches!(key, FontKey::SansItalic | FontKey::SansBoldItalic) { -12 } else { 0 };
-        let desc_id = objects.len() + 1;
-        objects.push(
-            format!(
-                "<< /Type /FontDescriptor /FontName /{} /Flags {flags} /FontBBox [{} {} {} {}] /ItalicAngle {italic} /Ascent {} /Descent {} /CapHeight {} /StemV 80 /{file_key} {file_id} 0 R >>",
-                key.base_name(),
-                scale(f32::from(bbox.x_min)),
-                scale(f32::from(bbox.y_min)),
-                scale(f32::from(bbox.x_max)),
-                scale(f32::from(bbox.y_max)),
-                scale(f32::from(face.ascender())),
-                scale(f32::from(face.descender())),
-                scale(f32::from(face.capital_height().unwrap_or(face.ascender())))
-            )
-            .into_bytes(),
-        );
-        let mut widths = String::new();
-        for gid in font.used.keys() {
-            let adv = f32::from(face.glyph_hor_advance(GlyphId(*gid)).unwrap_or(0));
-            let _ = write!(widths, "{gid} [{}] ", scale(adv));
-        }
-        let cid_id = objects.len() + 1;
-        objects.push(
-            format!(
-                "<< /Type /Font /Subtype /{} /BaseFont /{} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor {desc_id} 0 R /DW 0 /W [{widths}]{} >>",
-                // A CFF font's glyphs are its CIDs; a TrueType one maps them.
-                if cff { "CIDFontType0" } else { "CIDFontType2" },
-                key.base_name(),
-                if cff { "" } else { " /CIDToGIDMap /Identity" }
-            )
-            .into_bytes(),
-        );
-        let mut cmap = String::from(
-            "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n",
-        );
-        let used: Vec<(&u16, &char)> = font.used.iter().collect();
-        for chunk in used.chunks(100) {
-            let _ = writeln!(cmap, "{} beginbfchar", chunk.len());
-            for (gid, c) in chunk {
-                let mut utf16 = String::new();
-                for u in c.encode_utf16(&mut [0u16; 2]) {
-                    let _ = write!(utf16, "{u:04X}");
-                }
-                let _ = writeln!(cmap, "<{gid:04X}> <{utf16}>");
-            }
-            cmap.push_str("endbfchar\n");
-        }
-        cmap.push_str("endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n");
-        let packed = deflate(cmap.as_bytes());
-        let cmap_id = objects.len() + 1;
-        let mut obj = format!("<< /Length {} /Filter /FlateDecode >>\nstream\n", packed.len()).into_bytes();
-        obj.extend_from_slice(&packed);
-        obj.extend_from_slice(b"\nendstream");
-        objects.push(obj);
-        let font_id = objects.len() + 1;
-        objects.push(
-            format!(
-                "<< /Type /Font /Subtype /Type0 /BaseFont /{} /Encoding /Identity-H /DescendantFonts [{cid_id} 0 R] /ToUnicode {cmap_id} 0 R >>",
-                key.base_name()
-            )
-            .into_bytes(),
-        );
-        font_refs.push((key.resource(), font_id));
-    }
+    let font_refs: Vec<(usize, usize)> =
+        fonts.fonts.iter().map(|(key, font)| (key.resource(), font_objects(&mut objects, *key, font))).collect();
     // The pictures: an RGB image each, its alpha as a soft mask.
     let mut picture_refs: Vec<(usize, usize)> = Vec::new();
-    for (i, target) in used_pictures.iter().enumerate() {
+    for (i, target) in pictures.iter().enumerate() {
         let Some(pic) = opts.pictures.get(target) else { continue };
+        let image = |space: &str, extra: &str| {
+            format!(
+                "/Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /{space} /BitsPerComponent 8 /Filter /FlateDecode{extra} ",
+                pic.width, pic.height
+            )
+        };
         let mut smask = String::new();
         if let Some(alpha) = &pic.alpha {
-            let packed = deflate(alpha);
-            let id = objects.len() + 1;
-            let mut obj = format!(
-                "<< /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length {} >>\nstream\n",
-                pic.width,
-                pic.height,
-                packed.len()
-            )
-            .into_bytes();
-            obj.extend_from_slice(&packed);
-            obj.extend_from_slice(b"\nendstream");
-            objects.push(obj);
-            smask = format!(" /SMask {id} 0 R");
+            objects.push(stream_last(&image("DeviceGray", ""), alpha));
+            smask = format!(" /SMask {} 0 R", objects.len());
         }
-        let packed = deflate(&pic.rgb);
-        let id = objects.len() + 1;
-        let mut obj = format!(
-            "<< /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode{smask} /Length {} >>\nstream\n",
-            pic.width,
-            pic.height,
-            packed.len()
-        )
-        .into_bytes();
-        obj.extend_from_slice(&packed);
-        obj.extend_from_slice(b"\nendstream");
-        objects.push(obj);
-        picture_refs.push((i, id));
+        objects.push(stream_last(&image("DeviceRGB", &smask), &pic.rgb));
+        picture_refs.push((i, objects.len()));
     }
-    let resources = {
-        let mut r = String::from("<< /Font << ");
-        for (res, id) in &font_refs {
-            let _ = write!(r, "/F{res} {id} 0 R ");
+    let mut resources = String::from("<< /Font << ");
+    for (res, id) in &font_refs {
+        let _ = write!(resources, "/F{res} {id} 0 R ");
+    }
+    resources.push_str(">> ");
+    if !picture_refs.is_empty() {
+        resources.push_str("/XObject << ");
+        for (i, id) in &picture_refs {
+            let _ = write!(resources, "/Im{i} {id} 0 R ");
         }
-        r.push_str(">> ");
-        if !picture_refs.is_empty() {
-            r.push_str("/XObject << ");
-            for (i, id) in &picture_refs {
-                let _ = write!(r, "/Im{i} {id} 0 R ");
-            }
-            r.push_str(">> ");
-        }
-        r.push_str(">>");
-        r
-    };
+        resources.push_str(">> ");
+    }
+    resources.push_str(">>");
+    let (pw, ph) = opts.page;
     let mut kids = Vec::new();
-    for content in &pages {
-        let packed = deflate(content.as_bytes());
-        let content_id = objects.len() + 1;
-        let mut obj = format!("<< /Length {} /Filter /FlateDecode >>\nstream\n", packed.len()).into_bytes();
-        obj.extend_from_slice(&packed);
-        obj.extend_from_slice(b"\nendstream");
-        objects.push(obj);
-        let page_id = objects.len() + 1;
+    for content in pages {
+        objects.push(stream("/Filter /FlateDecode ", content.as_bytes()));
+        let content_id = objects.len();
         objects.push(
             format!(
                 "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {pw:.2} {ph:.2}] /Resources {resources} /Contents {content_id} 0 R >>"
             )
             .into_bytes(),
         );
-        kids.push(page_id);
+        kids.push(format!("{} 0 R", objects.len()));
     }
-    let kid_list: Vec<String> = kids.iter().map(|k| format!("{k} 0 R")).collect();
     if let Some(catalog) = objects.get_mut(0) {
         *catalog = b"<< /Type /Catalog /Pages 2 0 R >>".to_vec();
     }
     if let Some(tree) = objects.get_mut(1) {
-        *tree = format!("<< /Type /Pages /Kids [{}] /Count {} >>", kid_list.join(" "), kids.len()).into_bytes();
+        *tree = format!("<< /Type /Pages /Kids [{}] /Count {} >>", kids.join(" "), kids.len()).into_bytes();
     }
+    objects
+}
 
-    // The file: header, objects, cross-reference table, trailer.
+/// A stream object whose `/Length` comes last in its dictionary (the pictures' order).
+fn stream_last(dict: &str, data: &[u8]) -> Vec<u8> {
+    let packed = deflate(data);
+    let mut obj = format!("<< {dict}/Length {} >>\nstream\n", packed.len()).into_bytes();
+    obj.extend_from_slice(&packed);
+    obj.extend_from_slice(b"\nendstream");
+    obj
+}
+
+/// One font's objects: the font file (embedded whole), its descriptor, the CID font with the
+/// widths of the glyphs used, the map back to Unicode (so text can be searched and copied),
+/// and the Type 0 font the pages name. Returns the Type 0 font's object number.
+fn font_objects(objects: &mut Vec<Vec<u8>>, key: FontKey, font: &fonts::Font) -> usize {
+    let face = &font.face;
+    let em = f32::from(face.units_per_em().max(1));
+    let scale = |v: f32| (v * 1000.0 / em).round() as i64;
+    let bbox = face.global_bounding_box();
+    let data = key.data();
+    let cff = key == FontKey::Math;
+    objects.push(if cff {
+        stream("/Subtype /OpenType /Filter /FlateDecode ", data)
+    } else {
+        stream(&format!("/Length1 {} /Filter /FlateDecode ", data.len()), data)
+    });
+    let file_id = objects.len();
+    let flags = match key {
+        FontKey::Mono | FontKey::MonoBold => 1 + 32,
+        FontKey::Math => 4,
+        _ => 32,
+    };
+    let file_key = if cff { "FontFile3" } else { "FontFile2" };
+    let italic = if matches!(key, FontKey::SansItalic | FontKey::SansBoldItalic) { -12 } else { 0 };
+    objects.push(
+        format!(
+            "<< /Type /FontDescriptor /FontName /{} /Flags {flags} /FontBBox [{} {} {} {}] /ItalicAngle {italic} /Ascent {} /Descent {} /CapHeight {} /StemV 80 /{file_key} {file_id} 0 R >>",
+            key.base_name(),
+            scale(f32::from(bbox.x_min)),
+            scale(f32::from(bbox.y_min)),
+            scale(f32::from(bbox.x_max)),
+            scale(f32::from(bbox.y_max)),
+            scale(f32::from(face.ascender())),
+            scale(f32::from(face.descender())),
+            scale(f32::from(face.capital_height().unwrap_or(face.ascender())))
+        )
+        .into_bytes(),
+    );
+    let desc_id = objects.len();
+    let mut widths = String::new();
+    for gid in font.used.keys() {
+        let adv = f32::from(face.glyph_hor_advance(GlyphId(*gid)).unwrap_or(0));
+        let _ = write!(widths, "{gid} [{}] ", scale(adv));
+    }
+    objects.push(
+        format!(
+            "<< /Type /Font /Subtype /{} /BaseFont /{} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor {desc_id} 0 R /DW 0 /W [{widths}]{} >>",
+            // A CFF font's glyphs are its CIDs; a TrueType one maps them.
+            if cff { "CIDFontType0" } else { "CIDFontType2" },
+            key.base_name(),
+            if cff { "" } else { " /CIDToGIDMap /Identity" }
+        )
+        .into_bytes(),
+    );
+    let cid_id = objects.len();
+    objects.push(stream("/Filter /FlateDecode ", to_unicode(font).as_bytes()));
+    let cmap_id = objects.len();
+    objects.push(
+        format!(
+            "<< /Type /Font /Subtype /Type0 /BaseFont /{} /Encoding /Identity-H /DescendantFonts [{cid_id} 0 R] /ToUnicode {cmap_id} 0 R >>",
+            key.base_name()
+        )
+        .into_bytes(),
+    );
+    objects.len()
+}
+
+/// A font's ToUnicode map: each glyph used, the character it stands for.
+fn to_unicode(font: &fonts::Font) -> String {
+    let mut cmap = String::from(
+        "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n",
+    );
+    let used: Vec<(&u16, &char)> = font.used.iter().collect();
+    for chunk in used.chunks(100) {
+        let _ = writeln!(cmap, "{} beginbfchar", chunk.len());
+        for (gid, c) in chunk {
+            let mut utf16 = String::new();
+            for u in c.encode_utf16(&mut [0u16; 2]) {
+                let _ = write!(utf16, "{u:04X}");
+            }
+            let _ = writeln!(cmap, "<{gid:04X}> <{utf16}>");
+        }
+        cmap.push_str("endbfchar\n");
+    }
+    cmap.push_str("endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n");
+    cmap
+}
+
+/// The file: header, the objects, the cross-reference table (each object's offset), trailer.
+fn file(objects: &[Vec<u8>]) -> Vec<u8> {
     let mut out: Vec<u8> = b"%PDF-1.7\n%\xE2\xE3\xCF\xD3\n".to_vec();
     let mut offsets = Vec::with_capacity(objects.len());
     for (i, obj) in objects.iter().enumerate() {
@@ -610,5 +629,5 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
     let _ =
         write!(table, "trailer\n<< /Size {} /Root 1 0 R /Info 3 0 R >>\nstartxref\n{xref}\n%%EOF\n", objects.len() + 1);
     out.extend_from_slice(table.as_bytes());
-    Ok((out, kids.len()))
+    out
 }

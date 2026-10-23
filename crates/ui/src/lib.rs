@@ -710,4 +710,6 @@ pub fn stroke(c: Color32) -> Stroke {
 }
 
 #[cfg(test)]
+mod bench;
+#[cfg(test)]
 mod tests;

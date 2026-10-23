@@ -41,6 +41,7 @@ pub mod recovery;
 pub mod relink;
 pub mod sample;
 mod session;
+pub mod synthetic;
 pub mod tabs;
 pub mod vault;
 pub mod window;
@@ -322,6 +323,8 @@ impl Registry {
     }
 }
 
+#[cfg(test)]
+mod bench;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

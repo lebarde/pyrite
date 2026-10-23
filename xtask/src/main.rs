@@ -5,6 +5,7 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod assets;
+mod bench;
 mod docs;
 mod layers;
 mod parity;
@@ -23,7 +24,11 @@ commands:
   docs              progress docs have a status line and a revision history; relative links resolve
   parity [--check]  regenerate docs/parity-checklist.md (--check: fail if it is stale)
   wasm              cargo check --target wasm32-unknown-unknown for the wasm-safe crates
-  stats             lines, tests and commands per crate
+  stats [--comments] [--functions]
+                    lines, tests and commands per crate; how much of the code is commented
+                    (per crate, then the least commented files); the longest functions
+  bench [FILTER]    the performance benchmarks in release (colossal vaults, notes, canvases,
+                    window frames): one table, medians over budget marked; not a CI gate
 ";
 
 fn main() -> ExitCode {
@@ -36,7 +41,8 @@ fn main() -> ExitCode {
         Some("docs") => docs::run(&root()),
         Some("parity") => parity::run(&root(), rest.contains(&"--check")),
         Some("wasm") => cmd_wasm(),
-        Some("stats") => stats::run(&root()),
+        Some("stats") => stats::run(&root(), &rest),
+        Some("bench") => bench::run(&rest),
         Some("-h" | "--help" | "help") | None => {
             print!("{USAGE}");
             Ok(())

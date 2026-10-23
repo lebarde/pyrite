@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-10-23 · **Change:** minor (R6 done) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-10-23 · **Change:** minor (R7 under way: five long functions cut) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -205,7 +205,7 @@ foundations are sound, the debts are local. The plan, in order:
    window's frames), `cargo xtask stats --comments --functions`.
 2. **Performance** (done): R5.
 3. **Quick wins** (done): R6.
-4. **Long functions and crate boundaries**: R7 (R4's second half).
+4. **Long functions and crate boundaries** (under way): R7 (R4's second half).
 5. **Transmission**: R8, later, with the owner.
 
 ## R5 — Performance on colossal data
@@ -255,8 +255,23 @@ of 200,000 lines). The convention (check first, change last) is written, not enf
 
 ## R7 — Long functions and crate boundaries
 
-**Planned** (R4's second half). `cargo xtask stats --functions` lists the functions of 100 lines
-or more; the longest on 2026-10-23:
+**Under way** (R4's second half). Done on 2026-10-23, behaviour unchanged and outputs compared
+before and after (PDFs to the byte, diagram geometry, highlighter tokens): `engine::pdf::export`
+(509 lines → `paragraphs`, `Pager`, `number`, `objects`, `file`), `ui::editor::Editor::show_view`
+(415 → `structure_of`, `measure`, `runs`, `place`, `place_line`, `paint`, `caret`, `mouse`),
+`render::mermaid::layered::layout` (397 → its six steps), `render::mermaid::sequence::layout`
+(320 → `columns`, `Board`), `render::code::highlight` (233 → `Scan` and its rules),
+`ui::canvas::CanvasPane::show` (297 → `point`, `mouse`, `drag`, `arrow_at`, `paint_arrows`,
+`paint_handles`, `write_in_card`; the cards found through the frame's index, never the list).
+
+**Next**, in this order: `ui::palette::App::palette_list` (287), `ui::App::ui` (222),
+`render::math::parse::Parser::command` (186), `render::inline::parse_into` (179),
+`engine::icons::for_command` (170, a table: make it data), `ui::graph::GraphPane::show` (169),
+then the crate boundaries below. Check each with `cargo xtask stats --functions`, and compare
+outputs before and after as above (a probe test writing the output to a file, run on both
+versions).
+
+The list as measured before the work started:
 
 | Function | Lines |
 |---|---|
@@ -305,6 +320,7 @@ turned on crate by crate, the algorithmic code first (`render::math`, `render::m
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-10-23 | minor | R7 under way: `pdf::export`, `show_view`, the two Mermaid layouts, the highlighter, the canvas pane cut; what is next |
 | 2026-10-23 | minor | R6 done: lints in one place, fences paired in one place, `.keeps_document()`, `find.find` offsets |
 | 2026-10-23 | major | The review of 2026-10-23: R5 (performance) done; R6 (quick wins), R7 (long functions, crate boundaries), R8 (transmission) planned |
 | 2026-10-23 | minor | R4: the seven longest files split |

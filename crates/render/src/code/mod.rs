@@ -196,236 +196,324 @@ fn is_key(text: &str, end: usize, keys: Keys, quoted: bool) -> bool {
 
 /// Cut a line of code into tokens; also what it leaves open for the next line. Lines longer
 /// than [`crate::inline::MAX_INLINE_BYTES`] are not highlighted.
+///
+/// A scan from left to right ([`Scan`]): what the previous line left open is finished first,
+/// then at each place the rules are tried in order (inside a tag, block comments, tags and
+/// entities, line comments, Rust characters, strings, numbers, `$` variables, `@` names,
+/// `#`/`!` keywords, names) and the first that applies takes its token.
 pub fn highlight(text: &str, code: CodeLine) -> (Vec<(Range<usize>, Token)>, Carry) {
-    let spec = code.lang.spec();
-    let mut out: Vec<(Range<usize>, Token)> = Vec::new();
+    let mut scan = Scan { text, spec: code.lang.spec(), out: Vec::new(), i: 0, in_tag: false };
     if text.len() > crate::inline::MAX_INLINE_BYTES {
-        return (out, Carry::Nothing);
+        return (scan.out, Carry::Nothing);
     }
-    let len = text.len();
-    let mut i = 0usize;
-    let mut in_tag = false;
-    // What the previous line left open.
-    match code.carry {
-        Carry::Nothing => {}
-        Carry::Tag => in_tag = true,
-        Carry::Comment => {
-            let close = spec.block_comment.map_or("", |(_, c)| c);
-            match text.find(close).filter(|_| !close.is_empty()) {
-                Some(e) => {
-                    i = e.saturating_add(close.len());
-                    out.push((0..i, Token::Comment));
-                }
-                None => {
-                    out.push((0..len, Token::Comment));
-                    return (out, Carry::Comment);
+    if let Some(carry) = scan.resume(code.carry) {
+        return (scan.out, carry);
+    }
+    while scan.i < text.len() {
+        let Some(c) = text.get(scan.i..).and_then(|r| r.chars().next()) else { break };
+        let flow = scan
+            .in_tag(c)
+            .or_else(|| scan.block_comment())
+            .or_else(|| scan.markup(c))
+            .or_else(|| scan.line_comment(c))
+            .or_else(|| scan.rust_char(c))
+            .or_else(|| scan.string())
+            .or_else(|| scan.number(c))
+            .or_else(|| scan.dollar(c))
+            .or_else(|| scan.at(c))
+            .or_else(|| scan.signed_keyword(c))
+            .or_else(|| scan.name(c));
+        match flow {
+            Some(Flow::Next) => {}
+            Some(Flow::Stop(carry)) => return (scan.out, carry),
+            None => scan.i = scan.i.saturating_add(c.len_utf8()),
+        }
+    }
+    let carry = if scan.in_tag { Carry::Tag } else { Carry::Nothing };
+    (scan.out, carry)
+}
+
+/// What a rule of [`Scan`] did where it applied: go on from the scan's new place, or stop
+/// (the rest of the line taken), leaving this open for the next line.
+enum Flow {
+    Next,
+    Stop(Carry),
+}
+
+/// A line being cut into tokens: the language's rules, the tokens so far, the place reached,
+/// and whether it is inside a markup tag.
+struct Scan<'a> {
+    text: &'a str,
+    spec: &'static languages::Spec,
+    out: Vec<(Range<usize>, Token)>,
+    i: usize,
+    in_tag: bool,
+}
+
+impl Scan<'_> {
+    /// A token from the scan's place to `end`, and the scan goes on from there.
+    fn take(&mut self, end: usize, kind: Token) -> Option<Flow> {
+        self.out.push((self.i..end, kind));
+        self.i = end;
+        Some(Flow::Next)
+    }
+
+    /// The rest of the line is one token, and it stays open.
+    fn rest_is(&mut self, kind: Token, carry: Carry) -> Option<Flow> {
+        self.out.push((self.i..self.text.len(), kind));
+        Some(Flow::Stop(carry))
+    }
+
+    /// The character after the one at the scan's place starts at.
+    fn step(&self, c: char) -> usize {
+        self.i.saturating_add(c.len_utf8())
+    }
+
+    /// Finish what the previous line left open; `Some`: it is still open at the line's end.
+    fn resume(&mut self, carry: Carry) -> Option<Carry> {
+        let (text, len) = (self.text, self.text.len());
+        match carry {
+            Carry::Nothing => {}
+            Carry::Tag => self.in_tag = true,
+            Carry::Comment => {
+                let close = self.spec.block_comment.map_or("", |(_, c)| c);
+                match text.find(close).filter(|_| !close.is_empty()) {
+                    Some(e) => {
+                        self.i = e.saturating_add(close.len());
+                        self.out.push((0..self.i, Token::Comment));
+                    }
+                    None => {
+                        self.out.push((0..len, Token::Comment));
+                        return Some(Carry::Comment);
+                    }
                 }
             }
+            Carry::Str(q) => match string_end(text, 0, q) {
+                Some(e) => {
+                    self.out.push((0..e, Token::String));
+                    self.i = e;
+                }
+                None => {
+                    self.out.push((0..len, Token::String));
+                    return Some(Carry::Str(q));
+                }
+            },
         }
-        Carry::Str(q) => match string_end(text, 0, q) {
-            Some(e) => {
-                out.push((0..e, Token::String));
-                i = e;
+        None
+    }
+
+    /// Inside a markup tag: attribute values are strings, attribute names properties; `>` or
+    /// `/>` ends the tag.
+    fn in_tag(&mut self, c: char) -> Option<Flow> {
+        if !(self.spec.markup && self.in_tag) {
+            return None;
+        }
+        let (text, step) = (self.text, self.step(c));
+        let rest = text.get(self.i..).unwrap_or("");
+        if rest.starts_with("/>") || c == '>' {
+            self.in_tag = false;
+        } else if c == '"' || c == '\'' {
+            let end = text
+                .get(step..)
+                .and_then(|r| r.find(c))
+                .map_or(text.len(), |e| step.saturating_add(e).saturating_add(1));
+            return self.take(end, Token::String);
+        } else if c.is_alphabetic() || c == '_' {
+            let mut end = name_end(text, self.i, true);
+            while matches!(char_at(text, end), Some(':' | '.')) {
+                end = name_end(text, end.saturating_add(1), true);
+            }
+            return self.take(end, Token::Property);
+        }
+        self.i = step;
+        Some(Flow::Next)
+    }
+
+    /// A block comment, to its end or (open) to the line's end.
+    fn block_comment(&mut self) -> Option<Flow> {
+        let (open, close) = self.spec.block_comment?;
+        if !self.text.get(self.i..)?.starts_with(open) {
+            return None;
+        }
+        let from = self.i.saturating_add(open.len());
+        match self.text.get(from..).and_then(|r| r.find(close)) {
+            Some(e) => self.take(from.saturating_add(e).saturating_add(close.len()), Token::Comment),
+            None => self.rest_is(Token::Comment, Carry::Comment),
+        }
+    }
+
+    /// Markup outside a tag: a tag's name opens it (a keyword), `&name;` is an entity (a
+    /// literal); everything else is text. Markup has no other rule.
+    fn markup(&mut self, c: char) -> Option<Flow> {
+        if !self.spec.markup {
+            return None;
+        }
+        let (text, step) = (self.text, self.step(c));
+        if c == '<' && char_at(text, step).is_some_and(|n| n.is_alphabetic() || matches!(n, '/' | '!' | '?')) {
+            let mut from = step;
+            if let Some(n @ ('/' | '!' | '?')) = char_at(text, from) {
+                from = from.saturating_add(n.len_utf8());
+            }
+            let end = name_end(text, from, true);
+            if end > from {
+                self.out.push((from..end, Token::Keyword));
+            }
+            self.in_tag = true;
+            self.i = end.max(step);
+            return Some(Flow::Next);
+        }
+        if c == '&' {
+            let end = name_end(text, step, false);
+            if char_at(text, end) == Some(';') {
+                return self.take(end.saturating_add(1), Token::Literal);
+            }
+        }
+        self.i = step;
+        Some(Flow::Next)
+    }
+
+    /// A line comment takes the rest of the line (`#` only at the start or after a space where
+    /// the language says so).
+    fn line_comment(&mut self, c: char) -> Option<Flow> {
+        let rest = self.text.get(self.i..)?;
+        let hash_ok = !self.spec.hash_after_space || prev_char(self.text, self.i).is_none_or(char::is_whitespace);
+        if self.spec.line_comments.iter().any(|lc| rest.starts_with(lc)) && (c != '#' || hash_ok) {
+            let carry = if self.in_tag { Carry::Tag } else { Carry::Nothing };
+            return self.rest_is(Token::Comment, carry);
+        }
+        None
+    }
+
+    /// Rust: `'a'` is a character, `'a` a lifetime (left as it is).
+    fn rust_char(&mut self, c: char) -> Option<Flow> {
+        if !(self.spec.rust_chars && c == '\'') {
+            return None;
+        }
+        let (text, step) = (self.text, self.step(c));
+        let end = match char_at(text, step) {
+            Some('\\') => {
+                text.get(step..).and_then(|r| r.get(1..)).and_then(|r| r.find('\'')).map(|e| step + 1 + e + 1)
+            }
+            Some(ch) if char_at(text, step.saturating_add(ch.len_utf8())) == Some('\'') => {
+                Some(step.saturating_add(ch.len_utf8()).saturating_add(1))
+            }
+            _ => None,
+        };
+        match end.filter(|e| *e <= text.len()) {
+            Some(e) => self.take(e, Token::String),
+            None => {
+                self.i = name_end(text, step, false).max(step);
+                Some(Flow::Next)
+            }
+        }
+    }
+
+    /// A string (a key when a key separator follows it); unclosed, it runs to the line's end
+    /// and, for the quotes that allow it, to the next line.
+    fn string(&mut self) -> Option<Flow> {
+        let rest = self.text.get(self.i..)?;
+        let q = self.spec.quotes.iter().find(|q| rest.starts_with(**q))?;
+        match string_end(self.text, self.i.saturating_add(q.len()), q) {
+            Some(end) => {
+                let kind = if is_key(self.text, end, self.spec.keys, true) { Token::Property } else { Token::String };
+                self.take(end, kind)
             }
             None => {
-                out.push((0..len, Token::String));
-                return (out, Carry::Str(q));
+                let carry = if self.spec.multiline.contains(q) { Carry::Str(q) } else { Carry::Nothing };
+                self.rest_is(Token::String, carry)
             }
-        },
+        }
     }
-    while i < len {
-        let Some(rest) = text.get(i..) else { break };
-        let Some(c) = rest.chars().next() else { break };
-        let step = i.saturating_add(c.len_utf8());
-        if spec.markup && in_tag {
-            if rest.starts_with("/>") || c == '>' {
-                in_tag = false;
-            } else if c == '"' || c == '\'' {
-                let end =
-                    text.get(step..).and_then(|r| r.find(c)).map_or(len, |e| step.saturating_add(e).saturating_add(1));
-                out.push((i..end, Token::String));
-                i = end;
-                continue;
-            } else if c.is_alphabetic() || c == '_' {
-                let mut end = name_end(text, i, true);
-                while matches!(char_at(text, end), Some(':' | '.')) {
-                    end = name_end(text, end.saturating_add(1), true);
-                }
-                out.push((i..end, Token::Property));
-                i = end;
-                continue;
-            }
-            i = step;
-            continue;
+
+    /// A number (not inside a name: names are taken whole), with its suffix or unit.
+    fn number(&mut self, c: char) -> Option<Flow> {
+        let step = self.step(c);
+        if !(c.is_ascii_digit() || (c == '.' && char_at(self.text, step).is_some_and(|n| n.is_ascii_digit()))) {
+            return None;
         }
-        // Block comments.
-        if let Some((open, close)) = spec.block_comment
-            && rest.starts_with(open)
-        {
-            let from = i.saturating_add(open.len());
-            match text.get(from..).and_then(|r| r.find(close)) {
-                Some(e) => {
-                    let end = from.saturating_add(e).saturating_add(close.len());
-                    out.push((i..end, Token::Comment));
-                    i = end;
-                    continue;
-                }
-                None => {
-                    out.push((i..len, Token::Comment));
-                    return (out, Carry::Comment);
-                }
+        let mut end = step;
+        while let Some(n) = char_at(self.text, end) {
+            if !(n.is_ascii_alphanumeric() || n == '_' || n == '.' || n == '%') {
+                break;
             }
+            end = end.saturating_add(1);
         }
-        if spec.markup {
-            if c == '<' && char_at(text, step).is_some_and(|n| n.is_alphabetic() || matches!(n, '/' | '!' | '?')) {
-                let mut from = step;
-                if let Some(n @ ('/' | '!' | '?')) = char_at(text, from) {
-                    from = from.saturating_add(n.len_utf8());
-                }
-                let end = name_end(text, from, true);
-                if end > from {
-                    out.push((from..end, Token::Keyword));
-                }
-                in_tag = true;
-                i = end.max(step);
-                continue;
-            }
-            if c == '&' {
-                let end = name_end(text, step, false);
-                if char_at(text, end) == Some(';') {
-                    out.push((i..end.saturating_add(1), Token::Literal));
-                    i = end.saturating_add(1);
-                    continue;
-                }
-            }
-            i = step;
-            continue;
-        }
-        // Line comments.
-        let hash_ok = !spec.hash_after_space || prev_char(text, i).is_none_or(char::is_whitespace);
-        if spec.line_comments.iter().any(|lc| rest.starts_with(lc)) && (c != '#' || hash_ok) {
-            out.push((i..len, Token::Comment));
-            break;
-        }
-        // Rust: `'a'` is a character, `'a` a lifetime.
-        if spec.rust_chars && c == '\'' {
-            let end = match char_at(text, step) {
-                Some('\\') => {
-                    text.get(step..).and_then(|r| r.get(1..)).and_then(|r| r.find('\'')).map(|e| step + 1 + e + 1)
-                }
-                Some(ch) if char_at(text, step.saturating_add(ch.len_utf8())) == Some('\'') => {
-                    Some(step.saturating_add(ch.len_utf8()).saturating_add(1))
-                }
-                _ => None,
-            };
-            match end.filter(|e| *e <= len) {
-                Some(e) => {
-                    out.push((i..e, Token::String));
-                    i = e;
-                }
-                None => i = name_end(text, step, false).max(step),
-            }
-            continue;
-        }
-        // Strings.
-        if let Some(q) = spec.quotes.iter().find(|q| rest.starts_with(**q)) {
-            let from = i.saturating_add(q.len());
-            match string_end(text, from, q) {
-                Some(end) => {
-                    let kind = if is_key(text, end, spec.keys, true) { Token::Property } else { Token::String };
-                    out.push((i..end, kind));
-                    i = end;
-                }
-                None => {
-                    out.push((i..len, Token::String));
-                    let carry = if spec.multiline.contains(q) { Carry::Str(q) } else { Carry::Nothing };
-                    return (out, carry);
-                }
-            }
-            continue;
-        }
-        // Numbers (not inside a name: names are taken whole below).
-        if c.is_ascii_digit() || (c == '.' && char_at(text, step).is_some_and(|n| n.is_ascii_digit())) {
-            let mut end = step;
-            while let Some(n) = char_at(text, end) {
-                if !(n.is_ascii_alphanumeric() || n == '_' || n == '.' || n == '%') {
-                    break;
-                }
-                end = end.saturating_add(1);
-            }
-            out.push((i..end, Token::Number));
-            i = end;
-            continue;
-        }
-        if spec.dollar && c == '$' {
-            let end = match char_at(text, step) {
-                Some('{') => text.get(step..).and_then(|r| r.find('}')).map_or(len, |e| step + e + 1),
-                Some(n) if n.is_alphabetic() || n == '_' => name_end(text, step, false),
-                Some(n) if n.is_ascii_digit() || matches!(n, '@' | '?' | '#' | '*' | '!' | '$' | '-') => {
-                    step.saturating_add(1)
-                }
-                _ => step,
-            };
-            if end > step {
-                let word = text.get(i..end).unwrap_or("");
-                let kind = if spec.literals.iter().any(|l| l.eq_ignore_ascii_case(word)) {
-                    Token::Literal
-                } else {
-                    Token::Variable
-                };
-                out.push((i..end, kind));
-                i = end;
-                continue;
-            }
-        }
-        if let Some(kind) = spec.at
-            && c == '@'
-        {
-            let end = name_end(text, step, true);
-            if end > step {
-                out.push((i..end, kind));
-                i = end;
-                continue;
-            }
-        }
-        // `#include`, `!important`: a keyword with its sign.
-        if (c == '#' || c == '!') && spec.keywords.iter().any(|k| k.starts_with(c)) {
-            let end = name_end(text, step, false);
-            let word = text.get(i..end).unwrap_or("");
-            if spec.keywords.contains(&word) {
-                out.push((i..end, Token::Keyword));
-                i = end;
-                continue;
-            }
-        }
-        // Names.
-        if c.is_alphabetic() || c == '_' {
-            let end = name_end(text, i, spec.dashes);
-            let word = text.get(i..end).unwrap_or("");
-            let is = |list: &[&str]| {
-                if spec.any_case { list.iter().any(|k| k.eq_ignore_ascii_case(word)) } else { list.contains(&word) }
-            };
-            let after_dot = prev_char(text, i) == Some('.');
-            let kind = if is_key(text, end, spec.keys, false) && !after_dot {
-                Some(Token::Property)
-            } else if is(spec.keywords) && !after_dot {
-                Some(Token::Keyword)
-            } else if is(spec.literals) {
-                Some(Token::Literal)
-            } else if spec.functions && next_visible(text, end).is_some_and(|(_, n)| n == '(') {
-                Some(Token::Function)
-            } else if spec.types && word.chars().next().is_some_and(char::is_uppercase) {
-                Some(Token::Type)
-            } else {
-                None
-            };
-            if let Some(k) = kind {
-                out.push((i..end, k));
-            }
-            i = end;
-            continue;
-        }
-        i = step;
+        self.take(end, Token::Number)
     }
-    (out, if in_tag { Carry::Tag } else { Carry::Nothing })
+
+    /// `$name`, `${name}`, `$1`, `$?`… (shells): a variable, or a literal for the names the
+    /// language lists (PowerShell's `$true`).
+    fn dollar(&mut self, c: char) -> Option<Flow> {
+        if !(self.spec.dollar && c == '$') {
+            return None;
+        }
+        let (text, step) = (self.text, self.step(c));
+        let end = match char_at(text, step) {
+            Some('{') => text.get(step..).and_then(|r| r.find('}')).map_or(text.len(), |e| step + e + 1),
+            Some(n) if n.is_alphabetic() || n == '_' => name_end(text, step, false),
+            Some(n) if n.is_ascii_digit() || matches!(n, '@' | '?' | '#' | '*' | '!' | '$' | '-') => {
+                step.saturating_add(1)
+            }
+            _ => step,
+        };
+        if end <= step {
+            return None;
+        }
+        let word = text.get(self.i..end).unwrap_or("");
+        let literal = self.spec.literals.iter().any(|l| l.eq_ignore_ascii_case(word));
+        self.take(end, if literal { Token::Literal } else { Token::Variable })
+    }
+
+    /// `@name`: a keyword (CSS at-rules) or a function (decorators), as the language says.
+    fn at(&mut self, c: char) -> Option<Flow> {
+        let kind = self.spec.at.filter(|_| c == '@')?;
+        let (text, step) = (self.text, self.step(c));
+        let end = name_end(text, step, true);
+        if end > step { self.take(end, kind) } else { None }
+    }
+
+    /// `#include`, `!important`: a keyword with its sign.
+    fn signed_keyword(&mut self, c: char) -> Option<Flow> {
+        if !((c == '#' || c == '!') && self.spec.keywords.iter().any(|k| k.starts_with(c))) {
+            return None;
+        }
+        let end = name_end(self.text, self.step(c), false);
+        let word = self.text.get(self.i..end).unwrap_or("");
+        if self.spec.keywords.contains(&word) { self.take(end, Token::Keyword) } else { None }
+    }
+
+    /// A name: a key (before a key separator), a keyword, a literal, a function (before `(`),
+    /// a type (capitalized), or nothing; after a `.`, never a keyword or a key.
+    fn name(&mut self, c: char) -> Option<Flow> {
+        if !(c.is_alphabetic() || c == '_') {
+            return None;
+        }
+        let (text, spec) = (self.text, self.spec);
+        let end = name_end(text, self.i, spec.dashes);
+        let word = text.get(self.i..end).unwrap_or("");
+        let is = |list: &[&str]| {
+            if spec.any_case { list.iter().any(|k| k.eq_ignore_ascii_case(word)) } else { list.contains(&word) }
+        };
+        let after_dot = prev_char(text, self.i) == Some('.');
+        let kind = if is_key(text, end, spec.keys, false) && !after_dot {
+            Some(Token::Property)
+        } else if is(spec.keywords) && !after_dot {
+            Some(Token::Keyword)
+        } else if is(spec.literals) {
+            Some(Token::Literal)
+        } else if spec.functions && next_visible(text, end).is_some_and(|(_, n)| n == '(') {
+            Some(Token::Function)
+        } else if spec.types && word.chars().next().is_some_and(char::is_uppercase) {
+            Some(Token::Type)
+        } else {
+            None
+        };
+        match kind {
+            Some(k) => self.take(end, k),
+            None => {
+                self.i = end;
+                Some(Flow::Next)
+            }
+        }
+    }
 }

@@ -36,6 +36,11 @@ pub struct LOut {
 /// Lay out `sizes` (width, height in the final orientation) joined by `edges`.
 /// `node_gap`: between neighbours of a layer; `rank_gap`: between layers; `edge_gap`: between
 /// dummies.
+///
+/// The work is done top-down whatever the direction (sizes along a layer `w`, across it `h`)
+/// and turned to `dir` at the end. The steps: [`break_cycles`], [`ranks`], [`add_dummies`],
+/// [`order_layers`], [`across`] (coordinates along the layers), then the layers' heights and
+/// the final orientation.
 pub fn layout(
     sizes: &[(f32, f32)],
     edges: &[LEdge],
@@ -46,24 +51,81 @@ pub fn layout(
 ) -> Result<LOut, String> {
     let n = sizes.len();
     let horizontal = matches!(dir, Dir::LeftRight | Dir::RightLeft);
-    // Work top-down: sizes along the layer (w) and across (h).
     let flip = |(w, h): (f32, f32)| if horizontal { (h, w) } else { (w, h) };
-    let mut w: Vec<f32> = Vec::with_capacity(n);
-    let mut h: Vec<f32> = Vec::with_capacity(n);
-    for s in sizes {
-        let (a, b) = flip(*s);
-        w.push(a);
-        h.push(b);
-    }
+    let (mut w, mut h): (Vec<f32>, Vec<f32>) = sizes.iter().map(|s| flip(*s)).unzip();
     let any_label = edges.iter().any(|e| e.label.is_some());
+    // A labelled edge's label takes a layer of its own: every edge spans two layers, half as
+    // far apart.
     let minlen: usize = if any_label { 2 } else { 1 };
     let rank_gap = if any_label { rank_gap / 2.0 } else { rank_gap };
-
-    // 1. Break cycles: edges going back to a node on the DFS stack are reversed.
     let real: Vec<usize> =
         (0..edges.len()).filter(|&k| edges.get(k).is_some_and(|e| e.a != e.b && e.a < n && e.b < n)).collect();
+    let reversed = break_cycles(edges, n, &real);
+    let oriented = |k: usize| -> (usize, usize) {
+        let (a, b) = edges.get(k).map_or((0, 0), |e| (e.a, e.b));
+        if reversed.get(k).copied().unwrap_or(false) { (b, a) } else { (a, b) }
+    };
+    let layer = ranks(n, &real, &oriented, minlen);
+    let layers_n = layer.iter().copied().max().map_or(0, |m| m.saturating_add(1));
+    let g = add_dummies(edges, &real, &oriented, layer, &flip, &mut w, &mut h)?;
+    let order = order_layers(n, layers_n, &g);
+    let gaps = Gaps { node: node_gap, edge: edge_gap };
+    let (x, width_tb) = across(&order, &g, &w, gaps, layers_n);
+
+    // The layers' heights and places (an empty layer, between label layers, keeps a smaller
+    // gap).
+    let mut layer_h = vec![0.0f32; layers_n];
+    for (l, hv) in g.lay.iter().zip(&h) {
+        if let Some(lh) = layer_h.get_mut(*l) {
+            *lh = lh.max(*hv);
+        }
+    }
+    let mut layer_y = Vec::with_capacity(layers_n);
+    let mut yy = 0.0f32;
+    for (l, lh) in layer_h.iter().enumerate() {
+        let empty = order.get(l).is_none_or(|o| {
+            o.iter().all(|v| g.is_dummy.get(*v).copied().unwrap_or(false) && w.get(*v).copied().unwrap_or(0.0) == 0.0)
+        });
+        layer_y.push(yy + lh / 2.0);
+        yy += lh + if empty { rank_gap * 0.6 } else { rank_gap };
+    }
+    let extent = (yy - rank_gap).max(0.0);
+
+    // Back to the final orientation.
+    let to_final = |px: f32, py: f32| -> Point {
+        match dir {
+            Dir::TopDown => pt(px, py),
+            Dir::BottomUp => pt(px, extent - py),
+            Dir::LeftRight => pt(py, px),
+            Dir::RightLeft => pt(extent - py, px),
+        }
+    };
+    let point = |v: usize| {
+        let px = x.get(v).copied().unwrap_or(0.0);
+        let py = g.lay.get(v).and_then(|l| layer_y.get(*l)).copied().unwrap_or(0.0);
+        to_final(px, py)
+    };
+    let centers = (0..n).map(point).collect();
+    let mut paths = Vec::with_capacity(edges.len());
+    let mut labels = Vec::with_capacity(edges.len());
+    for k in 0..edges.len() {
+        let c = g.chain.get(k).map(Vec::as_slice).unwrap_or(&[]);
+        let mut inner: Vec<Point> = c.iter().skip(1).take(c.len().saturating_sub(2)).map(|v| point(*v)).collect();
+        if reversed.get(k).copied().unwrap_or(false) {
+            inner.reverse();
+        }
+        paths.push(inner);
+        labels.push(g.label_node.get(k).copied().flatten().map(point));
+    }
+    let (width, height) = if horizontal { (extent, width_tb) } else { (width_tb, extent) };
+    Ok(LOut { width, height, centers, paths, labels })
+}
+
+/// Step 1: cycles broken. A depth-first search from each node in index order; an edge going
+/// back to a node still on the stack is reversed. Returns which edges are.
+fn break_cycles(edges: &[LEdge], n: usize, real: &[usize]) -> Vec<bool> {
     let mut out_of: Vec<Vec<usize>> = vec![Vec::new(); n];
-    for &k in &real {
+    for &k in real {
         if let Some(e) = edges.get(k)
             && let Some(o) = out_of.get_mut(e.a)
         {
@@ -71,6 +133,7 @@ pub fn layout(
         }
     }
     let mut reversed = vec![false; edges.len()];
+    // 0: not seen, 1: on the stack, 2: done.
     let mut state = vec![0u8; n];
     for root in 0..n {
         if state.get(root).copied() != Some(0) {
@@ -112,16 +175,16 @@ pub fn layout(
             }
         }
     }
-    let oriented = |k: usize| -> (usize, usize) {
-        let e = edges.get(k);
-        let (a, b) = e.map_or((0, 0), |e| (e.a, e.b));
-        if reversed.get(k).copied().unwrap_or(false) { (b, a) } else { (a, b) }
-    };
+    reversed
+}
 
-    // 2. Layers: longest path from the sources, in topological order (Kahn, by index).
+/// Step 2: each node's layer, the longest path from the sources (`minlen` layers an edge),
+/// in topological order (Kahn, by index); then each source sits just above the first thing
+/// it points at.
+fn ranks(n: usize, real: &[usize], oriented: &impl Fn(usize) -> (usize, usize), minlen: usize) -> Vec<usize> {
     let mut indeg = vec![0usize; n];
     let mut succ: Vec<Vec<usize>> = vec![Vec::new(); n];
-    for &k in &real {
+    for &k in real {
         let (a, b) = oriented(k);
         if let Some(d) = indeg.get_mut(b) {
             *d = d.saturating_add(1);
@@ -149,7 +212,6 @@ pub fn layout(
             }
         }
     }
-    // Sources sit just above the first thing they point at.
     for &v in topo.iter().rev() {
         if indeg.get(v) == Some(&0)
             && let Some(min) = succ.get(v).and_then(|s| s.iter().filter_map(|t| layer.get(*t).copied()).min())
@@ -158,14 +220,42 @@ pub fn layout(
             *l = (*l).max(min.saturating_sub(minlen));
         }
     }
-    let layers_n = layer.iter().copied().max().map_or(0, |m| m.saturating_add(1));
+    layer
+}
 
-    // 3. Dummies along long edges; a labelled edge's label is the middle one.
+/// The layered graph: every point (the nodes, then the dummies cutting long edges), its layer,
+/// and the segments between adjacent layers.
+struct Layered {
+    /// Each point's layer.
+    lay: Vec<usize>,
+    is_dummy: Vec<bool>,
+    /// Each edge's points from its (oriented) start to its end.
+    chain: Vec<Vec<usize>>,
+    /// The dummy that holds each labelled edge's label.
+    label_node: Vec<Option<usize>>,
+    /// Each point's neighbours in the layer above and below.
+    up: Vec<Vec<usize>>,
+    down: Vec<Vec<usize>>,
+}
+
+/// Step 3: a dummy point on every layer a long edge crosses, so every segment joins adjacent
+/// layers; a labelled edge's middle dummy is its label, with the label's size (`w`, `h` grow
+/// with the dummies). At most [`MAX_POINTS`] points.
+fn add_dummies(
+    edges: &[LEdge],
+    real: &[usize],
+    oriented: &impl Fn(usize) -> (usize, usize),
+    layer: Vec<usize>,
+    flip: &impl Fn((f32, f32)) -> (f32, f32),
+    w: &mut Vec<f32>,
+    h: &mut Vec<f32>,
+) -> Result<Layered, String> {
+    let n = layer.len();
     let mut lay: Vec<usize> = layer.clone();
     let mut chain: Vec<Vec<usize>> = vec![Vec::new(); edges.len()];
     let mut label_node: Vec<Option<usize>> = vec![None; edges.len()];
     let mut is_dummy = vec![false; n];
-    for &k in &real {
+    for &k in real {
         let (a, b) = oriented(k);
         let (la, lb) = (layer.get(a).copied().unwrap_or(0), layer.get(b).copied().unwrap_or(0));
         let mut c = vec![a];
@@ -200,7 +290,6 @@ pub fn layout(
         }
     }
     let total = lay.len();
-    // Segments between adjacent layers.
     let mut up: Vec<Vec<usize>> = vec![Vec::new(); total];
     let mut down: Vec<Vec<usize>> = vec![Vec::new(); total];
     for c in &chain {
@@ -214,12 +303,29 @@ pub fn layout(
             }
         }
     }
+    Ok(Layered { lay, is_dummy, chain, label_node, up, down })
+}
 
-    // 4. Order within layers: first seen first (nodes by index, dummies by edge), then
-    // barycentre sweeps; keep the order with the fewest crossings.
+/// Each point's place in its layer.
+fn positions(order: &[Vec<usize>], total: usize) -> Vec<usize> {
+    let mut pos = vec![0usize; total];
+    for o in order {
+        for (i, v) in o.iter().enumerate() {
+            if let Some(p) = pos.get_mut(*v) {
+                *p = i;
+            }
+        }
+    }
+    pos
+}
+
+/// Step 4: the order within each layer. First as seen depth-first from each node in index
+/// order (a readable start), then [`SWEEPS`] barycentre sweeps, down and up in turn; the order
+/// with the fewest crossings is kept.
+fn order_layers(n: usize, layers_n: usize, g: &Layered) -> Vec<Vec<usize>> {
+    let total = g.lay.len();
     let mut order: Vec<Vec<usize>> = vec![Vec::new(); layers_n];
     let mut seen = vec![false; total];
-    // Depth-first from each node in index order gives a readable start.
     for root in 0..n {
         let mut stack = vec![root];
         while let Some(v) = stack.pop() {
@@ -229,27 +335,17 @@ pub fn layout(
             if let Some(s) = seen.get_mut(v) {
                 *s = true;
             }
-            if let Some(o) = lay.get(v).and_then(|l| order.get_mut(*l)) {
+            if let Some(o) = g.lay.get(v).and_then(|l| order.get_mut(*l)) {
                 o.push(v);
             }
-            if let Some(d) = down.get(v) {
+            if let Some(d) = g.down.get(v) {
                 stack.extend(d.iter().rev().copied());
             }
         }
     }
-    let mut pos = vec![0usize; total];
-    let set_pos = |order: &[Vec<usize>], pos: &mut [usize]| {
-        for o in order {
-            for (i, v) in o.iter().enumerate() {
-                if let Some(p) = pos.get_mut(*v) {
-                    *p = i;
-                }
-            }
-        }
-    };
-    set_pos(&order, &mut pos);
+    let mut pos = positions(&order, total);
     let mut best = order.clone();
-    let mut best_x = crossings(&order, &down, &pos);
+    let mut best_x = crossings(&order, &g.down, &pos);
     for sweep in 0..SWEEPS {
         if best_x == 0 {
             break;
@@ -259,11 +355,12 @@ pub fn layout(
             if downward { (1..layers_n).collect() } else { (0..layers_n.saturating_sub(1)).rev().collect() };
         for l in ls {
             let Some(o) = order.get_mut(l) else { continue };
+            // Each point goes to the mean place of its neighbours in the layer swept from.
             let mut keyed: Vec<(f32, usize, usize)> = o
                 .iter()
                 .enumerate()
                 .map(|(i, v)| {
-                    let nb = if downward { up.get(*v) } else { down.get(*v) };
+                    let nb = if downward { g.up.get(*v) } else { g.down.get(*v) };
                     let nb = nb.map(Vec::as_slice).unwrap_or(&[]);
                     let key = if nb.is_empty() {
                         i as f32
@@ -281,41 +378,61 @@ pub fn layout(
                 }
             }
         }
-        let x = crossings(&order, &down, &pos);
+        let x = crossings(&order, &g.down, &pos);
         if x < best_x {
             best_x = x;
             best = order.clone();
         }
     }
-    let order = best;
-    set_pos(&order, &mut pos);
+    best
+}
 
-    // 5. Coordinates across the layers (x, top-down).
+/// The room between neighbours of a layer: two nodes, two dummies (edges), or one of each.
+#[derive(Clone, Copy)]
+struct Gaps {
+    node: f32,
+    edge: f32,
+}
+
+/// Step 5: each point's coordinate along its layer (from 0), and the drawing's width. Packed
+/// first, then [`PASSES`] passes down and up in turn where each layer moves toward the
+/// medians of its neighbours (dummies hold harder, so edges stay straight) under the minimum
+/// separations ([`isotonic`]); the last two passes look both ways.
+fn across(order: &[Vec<usize>], g: &Layered, w: &[f32], gaps: Gaps, layers_n: usize) -> (Vec<f32>, f32) {
+    let total = g.lay.len();
+    let dummy = |v: usize| g.is_dummy.get(v).copied().unwrap_or(false);
     let sep = |a: usize, b: usize| -> f32 {
         let wa = w.get(a).copied().unwrap_or(0.0);
         let wb = w.get(b).copied().unwrap_or(0.0);
-        let gap = match (is_dummy.get(a).copied().unwrap_or(false), is_dummy.get(b).copied().unwrap_or(false)) {
-            (false, false) => node_gap,
-            (true, true) => edge_gap,
-            _ => (node_gap + edge_gap) / 2.0,
+        let gap = match (dummy(a), dummy(b)) {
+            (false, false) => gaps.node,
+            (true, true) => gaps.edge,
+            _ => (gaps.node + gaps.edge) / 2.0,
         };
         (wa + wb) / 2.0 + gap
     };
-    let mut x = vec![0.0f32; total];
-    for o in &order {
-        let mut at = 0.0f32;
+    // Each point's offset from its layer's first, packed.
+    let packed = |o: &[usize]| {
+        let mut offs = Vec::with_capacity(o.len());
+        let mut acc = 0.0f32;
         for (i, v) in o.iter().enumerate() {
             if i > 0
                 && let Some(prev) = o.get(i.saturating_sub(1))
             {
-                at += sep(*prev, *v);
+                acc += sep(*prev, *v);
             }
+            offs.push(acc);
+        }
+        offs
+    };
+    let mut x = vec![0.0f32; total];
+    for o in order {
+        for (v, at) in o.iter().zip(packed(o)) {
             if let Some(xv) = x.get_mut(*v) {
                 *xv = at;
             }
         }
     }
-    // Wide layers first keep their packing; the others centre on them.
     for pass in 0..PASSES {
         let downward = pass % 2 == 0;
         let both = pass >= PASSES.saturating_sub(2);
@@ -330,10 +447,10 @@ pub fn layout(
             for v in o {
                 let mut nb: Vec<f32> = Vec::new();
                 if downward || both {
-                    nb.extend(up.get(*v).into_iter().flatten().filter_map(|u| x.get(*u).copied()));
+                    nb.extend(g.up.get(*v).into_iter().flatten().filter_map(|u| x.get(*u).copied()));
                 }
                 if !downward || both {
-                    nb.extend(down.get(*v).into_iter().flatten().filter_map(|u| x.get(*u).copied()));
+                    nb.extend(g.down.get(*v).into_iter().flatten().filter_map(|u| x.get(*u).copied()));
                 }
                 let cur = x.get(*v).copied().unwrap_or(0.0);
                 if nb.is_empty() {
@@ -348,19 +465,10 @@ pub fn layout(
                         (nb.get(m / 2 - 1).copied().unwrap_or(cur) + nb.get(m / 2).copied().unwrap_or(cur)) / 2.0
                     };
                     want.push(med);
-                    weight.push(if is_dummy.get(*v).copied().unwrap_or(false) { 8.0 } else { 1.0 + m as f32 * 0.5 });
+                    weight.push(if dummy(*v) { 8.0 } else { 1.0 + m as f32 * 0.5 });
                 }
             }
-            let mut offs = Vec::with_capacity(o.len());
-            let mut acc = 0.0f32;
-            for (i, v) in o.iter().enumerate() {
-                if i > 0
-                    && let Some(prev) = o.get(i.saturating_sub(1))
-                {
-                    acc += sep(*prev, *v);
-                }
-                offs.push(acc);
-            }
+            let offs = packed(o);
             let targets: Vec<f32> = want.iter().zip(&offs).map(|(d, f)| d - f).collect();
             let fitted = isotonic(&targets, &weight);
             for ((v, y), f) in o.iter().zip(fitted).zip(&offs) {
@@ -370,7 +478,7 @@ pub fn layout(
             }
         }
     }
-    // Normalize.
+    // From the leftmost edge.
     let min_x = (0..total)
         .map(|v| x.get(v).copied().unwrap_or(0.0) - w.get(v).copied().unwrap_or(0.0) / 2.0)
         .fold(f32::MAX, f32::min);
@@ -382,56 +490,7 @@ pub fn layout(
     for xv in &mut x {
         *xv -= min_x;
     }
-    // Layers' heights and positions.
-    let mut layer_h = vec![0.0f32; layers_n];
-    for v in 0..total {
-        if let (Some(l), Some(hv)) = (lay.get(v), h.get(v))
-            && let Some(lh) = layer_h.get_mut(*l)
-        {
-            *lh = lh.max(*hv);
-        }
-    }
-    let mut layer_y = Vec::with_capacity(layers_n);
-    let mut yy = 0.0f32;
-    for (l, lh) in layer_h.iter().enumerate() {
-        // An empty layer (between label layers) still keeps its gap smaller.
-        let empty = order.get(l).is_none_or(|o| {
-            o.iter().all(|v| is_dummy.get(*v).copied().unwrap_or(false) && w.get(*v).copied().unwrap_or(0.0) == 0.0)
-        });
-        layer_y.push(yy + lh / 2.0);
-        yy += lh + if empty { rank_gap * 0.6 } else { rank_gap };
-    }
-    let extent = (yy - rank_gap).max(0.0);
-    let width_tb = (max_x - min_x).max(0.0);
-
-    // 6. Back to the final orientation.
-    let to_final = |px: f32, py: f32| -> Point {
-        match dir {
-            Dir::TopDown => pt(px, py),
-            Dir::BottomUp => pt(px, extent - py),
-            Dir::LeftRight => pt(py, px),
-            Dir::RightLeft => pt(extent - py, px),
-        }
-    };
-    let point = |v: usize| {
-        let px = x.get(v).copied().unwrap_or(0.0);
-        let py = lay.get(v).and_then(|l| layer_y.get(*l)).copied().unwrap_or(0.0);
-        to_final(px, py)
-    };
-    let centers = (0..n).map(point).collect();
-    let mut paths = Vec::with_capacity(edges.len());
-    let mut labels = Vec::with_capacity(edges.len());
-    for k in 0..edges.len() {
-        let c = chain.get(k).map(Vec::as_slice).unwrap_or(&[]);
-        let mut inner: Vec<Point> = c.iter().skip(1).take(c.len().saturating_sub(2)).map(|v| point(*v)).collect();
-        if reversed.get(k).copied().unwrap_or(false) {
-            inner.reverse();
-        }
-        paths.push(inner);
-        labels.push(label_node.get(k).copied().flatten().map(point));
-    }
-    let (width, height) = if horizontal { (extent, width_tb) } else { (width_tb, extent) };
-    Ok(LOut { width, height, centers, paths, labels })
+    (x, (max_x - min_x).max(0.0))
 }
 
 /// Crossings between adjacent layers (inversions, counted with a Fenwick tree).

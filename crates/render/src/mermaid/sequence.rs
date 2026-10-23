@@ -299,6 +299,8 @@ fn tip_items(at: Point, dir: f32, tip: Tip, fs: f32, role: Role) -> Vec<Item> {
     }
 }
 
+/// A box (`loop`, `alt`…) still open: where it started, its sections, and the columns its
+/// content touches (it is drawn around them).
 struct OpenBox {
     kind: String,
     label: String,
@@ -307,12 +309,30 @@ struct OpenBox {
     cols: Option<(usize, usize)>,
 }
 
+/// One line of text (or several), at the font's size, not bold.
+fn text(at: Point, lines: Vec<String>, role: Role, anchor: Anchor) -> Item {
+    Item::Text(Text { at, lines, role, anchor, size: 1.0, bold: false, width: 0.0 })
+}
+
+/// A message's label, numbered when the diagram says `autonumber` (`k` from 0).
+fn numbered(seq: &Sequence, k: usize, label: &[String]) -> Vec<String> {
+    let mut l = label.to_vec();
+    if seq.autonumber
+        && let Some(first) = l.first_mut()
+    {
+        *first = format!("{}. {first}", k.saturating_add(1));
+    }
+    l
+}
+
+/// Laid out in columns, one per participant, and rows, one per event, top to bottom: the
+/// columns as far apart as the messages and notes between them need ([`columns`]), then the
+/// events placed in turn ([`Board`]), then the lifelines behind and the participants on top
+/// and at the bottom.
 pub fn layout(seq: &Sequence, m: &Metrics<'_>) -> Geometry {
-    let fs = m.fs();
-    let lh = m.line_h();
+    let (fs, lh) = (m.fs(), m.line_h());
     let n = seq.participants.len();
     let pad = fs * 0.9;
-    // Participants' boxes.
     let boxes: Vec<(f32, f32)> = seq
         .participants
         .iter()
@@ -325,26 +345,89 @@ pub fn layout(seq: &Sequence, m: &Metrics<'_>) -> Geometry {
             }
         })
         .collect();
+    let mut board = Board::new(columns(seq, m, &boxes), m);
+    if let Some(t) = &seq.title {
+        let at = pt(board.col(0) + (board.col(n.saturating_sub(1)) - board.col(0)) / 2.0, lh * 0.6);
+        let title = Text {
+            at,
+            lines: vec![t.clone()],
+            role: Role::Title,
+            anchor: Anchor::Middle,
+            size: 1.2,
+            bold: true,
+            width: 0.0,
+        };
+        board.over.push(Item::Text(title));
+        board.y += lh * 1.6;
+    }
+    let top_h = boxes.iter().map(|b| b.1).fold(0.0f32, f32::max);
+    let top_y = board.y;
+    board.y += top_h + fs * 1.2;
+    let mut msg_no = 0usize;
+    for e in &seq.events {
+        match e {
+            Event::Message { from, to, label, dotted, tip, both } => {
+                board.message(*from, *to, numbered(seq, msg_no, label), *dotted, *tip, *both);
+                msg_no = msg_no.saturating_add(1);
+            }
+            Event::Note { place, label } => board.note(*place, label),
+            Event::Open { kind, label } => {
+                board.stack.push(OpenBox {
+                    kind: kind.clone(),
+                    label: label.clone(),
+                    top: board.y,
+                    sections: Vec::new(),
+                    cols: None,
+                });
+                board.y += lh + fs * 0.8;
+            }
+            Event::Section { label } => {
+                let y = board.y;
+                if let Some(o) = board.stack.last_mut() {
+                    o.sections.push((y, label.clone()));
+                }
+                board.y += lh + fs * 0.6;
+            }
+            Event::Close => board.close(n),
+        }
+    }
+    let bottom_y = board.y + fs * 0.4;
+    // Lifelines, behind everything.
+    let mut out: Vec<Item> = (0..n)
+        .map(|k| {
+            let x = board.col(k);
+            Item::Line(Line { points: vec![pt(x, top_y + top_h), pt(x, bottom_y)], role: Role::Lifeline, dashed: true })
+        })
+        .collect();
+    out.extend(board.frames);
+    // Participants, on top and at the bottom.
+    for (k, p) in seq.participants.iter().enumerate() {
+        let (w, h) = boxes.get(k).copied().unwrap_or((fs * 5.0, fs * 2.0));
+        let x = board.xs.get(k).copied().unwrap_or(0.0);
+        for ty in [top_y + top_h - h, bottom_y] {
+            out.extend(participant(p, x, ty, w, h, m));
+        }
+    }
+    out.extend(board.items);
+    out.extend(board.over);
+    Geometry { items: out, ..Geometry::default() }
+}
+
+/// Each participant's column (x of its lifeline): neighbours `boxes` wide apart and a little
+/// more, then the gaps widened for what lies between them (messages' labels, notes beside a
+/// participant or over several), the narrowest spans first.
+fn columns(seq: &Sequence, m: &Metrics<'_>, boxes: &[(f32, f32)]) -> Vec<f32> {
+    let (fs, n) = (m.fs(), seq.participants.len());
+    let pad = fs * 0.9;
     let bw = |k: usize| boxes.get(k).map_or(fs * 5.0, |b| b.0);
-    // Gaps between neighbouring columns, widened for what lies between them.
     let mut gap: Vec<f32> =
         (0..n.saturating_sub(1)).map(|k| (bw(k) + bw(k.saturating_add(1))) / 2.0 + fs * 2.0).collect();
     let mut needs: Vec<(usize, usize, f32)> = Vec::new();
-    let numbered = |k: usize, label: &[String]| -> Vec<String> {
-        if !seq.autonumber {
-            return label.to_vec();
-        }
-        let mut l = label.to_vec();
-        if let Some(first) = l.first_mut() {
-            *first = format!("{}. {first}", k.saturating_add(1));
-        }
-        l
-    };
     let mut msg_no = 0usize;
     for e in &seq.events {
         match e {
             Event::Message { from, to, label, .. } => {
-                let (tw, _) = m.text_size(&numbered(msg_no, label), 1.0);
+                let (tw, _) = m.text_size(&numbered(seq, msg_no, label), 1.0);
                 msg_no = msg_no.saturating_add(1);
                 let (a, b) = ((*from).min(*to), (*from).max(*to));
                 if a == b {
@@ -385,247 +468,174 @@ pub fn layout(seq: &Sequence, m: &Metrics<'_>) -> Geometry {
         xs.push(x);
         x += gap.get(k).copied().unwrap_or(0.0);
     }
-    let col = |k: usize| xs.get(k).copied().unwrap_or(0.0);
+    xs
+}
 
-    let mut items: Vec<Item> = Vec::new();
-    let mut frames: Vec<Item> = Vec::new();
-    let mut over: Vec<Item> = Vec::new();
-    let mut y = 0.0f32;
-    if let Some(t) = &seq.title {
-        over.push(Item::Text(Text {
-            at: pt(col(0) + (col(n.saturating_sub(1)) - col(0)) / 2.0, lh * 0.6),
-            lines: vec![t.clone()],
-            role: Role::Title,
-            anchor: Anchor::Middle,
-            size: 1.2,
-            bold: true,
-            width: 0.0,
-        }));
-        y += lh * 1.6;
+/// The diagram being laid out, row after row: what is drawn under the participants (`items`:
+/// messages), the boxes' frames behind them, what goes over everything (labels, notes, tabs),
+/// the next row's top `y`, and the boxes still open.
+struct Board<'m, 'f> {
+    m: &'m Metrics<'f>,
+    xs: Vec<f32>,
+    y: f32,
+    items: Vec<Item>,
+    frames: Vec<Item>,
+    over: Vec<Item>,
+    stack: Vec<OpenBox>,
+}
+
+impl<'m, 'f> Board<'m, 'f> {
+    fn new(xs: Vec<f32>, m: &'m Metrics<'f>) -> Self {
+        Board { m, xs, y: 0.0, items: Vec::new(), frames: Vec::new(), over: Vec::new(), stack: Vec::new() }
     }
-    let top_h = boxes.iter().map(|b| b.1).fold(0.0f32, f32::max);
-    let top_y = y;
-    y += top_h + fs * 1.2;
 
-    let mut stack: Vec<OpenBox> = Vec::new();
-    let touch = |stack: &mut Vec<OpenBox>, a: usize, b: usize| {
-        for o in stack.iter_mut() {
+    fn col(&self, k: usize) -> f32 {
+        self.xs.get(k).copied().unwrap_or(0.0)
+    }
+
+    /// The open boxes reach columns `a` to `b`.
+    fn touch(&mut self, a: usize, b: usize) {
+        for o in &mut self.stack {
             o.cols = Some(match o.cols {
                 Some((x0, x1)) => (x0.min(a), x1.max(b)),
                 None => (a, b),
             });
         }
-    };
-    let mut msg_no = 0usize;
-    for e in &seq.events {
-        match e {
-            Event::Message { from, to, label, dotted, tip, both } => {
-                let label = numbered(msg_no, label);
-                msg_no = msg_no.saturating_add(1);
-                let role = if *dotted { Role::Dotted } else { Role::Edge };
-                let (_, th) = m.text_size(&label, 1.0);
-                let has_text = label.iter().any(|l| !l.is_empty());
-                let th = if has_text { th } else { 0.0 };
-                let (xa, xb) = (col(*from), col(*to));
-                touch(&mut stack, (*from).min(*to), (*from).max(*to));
-                if from == to {
-                    y += th + fs * 0.2;
-                    let (x0, x1) = (xa, xa + fs * 2.5);
-                    let pts = vec![pt(x0, y), pt(x1, y), pt(x1, y + fs * 1.4), pt(x0 + fs * 0.6, y + fs * 1.4)];
-                    if has_text {
-                        over.push(Item::Text(Text {
-                            at: pt(x0 + fs * 0.4, y - th / 2.0 - fs * 0.15),
-                            lines: label,
-                            role,
-                            anchor: Anchor::Start,
-                            size: 1.0,
-                            bold: false,
-                            width: 0.0,
-                        }));
-                    }
-                    items.push(Item::Line(Line { points: pts, role, dashed: *dotted }));
-                    items.extend(tip_items(pt(x0, y + fs * 1.4), -1.0, *tip, fs, role));
-                    y += fs * 1.4 + fs * 1.2;
-                } else {
-                    y += th + fs * 0.3;
-                    let dir = if xb > xa { 1.0 } else { -1.0 };
-                    let size = if matches!(tip, Tip::Arrow) { fs * 0.65 } else { 0.0 };
-                    let start = if *both { xa + dir * size } else { xa };
-                    items.push(Item::Line(Line {
-                        points: vec![pt(start, y), pt(xb - dir * size, y)],
-                        role,
-                        dashed: *dotted,
-                    }));
-                    items.extend(tip_items(pt(xb, y), dir, *tip, fs, role));
-                    if *both {
-                        items.extend(tip_items(pt(xa, y), -dir, *tip, fs, role));
-                    }
-                    if has_text {
-                        over.push(Item::Text(Text {
-                            at: pt((xa + xb) / 2.0, y - th / 2.0 - fs * 0.25),
-                            lines: label,
-                            role,
-                            anchor: Anchor::Middle,
-                            size: 1.0,
-                            bold: false,
-                            width: 0.0,
-                        }));
-                    }
-                    y += fs * 1.2;
-                }
+    }
+
+    /// A message: an arrow between two lifelines with its label above, or a loop back to the
+    /// same one (its label beside).
+    fn message(&mut self, from: usize, to: usize, label: Vec<String>, dotted: bool, tip: Tip, both: bool) {
+        let fs = self.m.fs();
+        let role = if dotted { Role::Dotted } else { Role::Edge };
+        let (_, th) = self.m.text_size(&label, 1.0);
+        let has_text = label.iter().any(|l| !l.is_empty());
+        let th = if has_text { th } else { 0.0 };
+        let (xa, xb) = (self.col(from), self.col(to));
+        self.touch(from.min(to), from.max(to));
+        if from == to {
+            self.y += th + fs * 0.2;
+            let y = self.y;
+            let (x0, x1) = (xa, xa + fs * 2.5);
+            let pts = vec![pt(x0, y), pt(x1, y), pt(x1, y + fs * 1.4), pt(x0 + fs * 0.6, y + fs * 1.4)];
+            if has_text {
+                self.over.push(text(pt(x0 + fs * 0.4, y - th / 2.0 - fs * 0.15), label, role, Anchor::Start));
             }
-            Event::Note { place, label } => {
-                let (tw, th) = m.text_size(label, 1.0);
-                let w = tw + 2.0 * pad;
-                let h = th + fs * 0.9;
-                let (x0, w) = match place {
-                    Place::Left(p) => (col(*p) - fs * 0.6 - w, w),
-                    Place::Right(p) => (col(*p) + fs * 0.6, w),
-                    Place::Over(a, b) => {
-                        let (l, r) = (col(*a), col(*b));
-                        let w = w.max(r - l + fs * 3.0);
-                        ((l + r) / 2.0 - w / 2.0, w)
-                    }
-                };
-                let cols = match place {
-                    Place::Left(p) | Place::Right(p) => (*p, *p),
-                    Place::Over(a, b) => (*a, *b),
-                };
-                touch(&mut stack, cols.0, cols.1);
-                y += fs * 0.3;
-                over.push(Item::Shape(Shape {
-                    x: x0,
-                    y,
-                    w,
-                    h,
-                    outline: Outline::Rect { round: 0.0 },
-                    role: Role::Note,
-                }));
-                over.push(Item::Text(Text {
-                    at: pt(x0 + w / 2.0, y + h / 2.0),
-                    lines: label.clone(),
-                    role: Role::Note,
-                    anchor: Anchor::Middle,
-                    size: 1.0,
-                    bold: false,
-                    width: 0.0,
-                }));
-                y += h + fs * 0.8;
+            self.items.push(Item::Line(Line { points: pts, role, dashed: dotted }));
+            self.items.extend(tip_items(pt(x0, y + fs * 1.4), -1.0, tip, fs, role));
+            self.y += fs * 1.4 + fs * 1.2;
+        } else {
+            self.y += th + fs * 0.3;
+            let y = self.y;
+            let dir = if xb > xa { 1.0 } else { -1.0 };
+            let size = if matches!(tip, Tip::Arrow) { fs * 0.65 } else { 0.0 };
+            let start = if both { xa + dir * size } else { xa };
+            self.items.push(Item::Line(Line {
+                points: vec![pt(start, y), pt(xb - dir * size, y)],
+                role,
+                dashed: dotted,
+            }));
+            self.items.extend(tip_items(pt(xb, y), dir, tip, fs, role));
+            if both {
+                self.items.extend(tip_items(pt(xa, y), -dir, tip, fs, role));
             }
-            Event::Open { kind, label } => {
-                stack.push(OpenBox {
-                    kind: kind.clone(),
-                    label: label.clone(),
-                    top: y,
-                    sections: Vec::new(),
-                    cols: None,
-                });
-                y += lh + fs * 0.8;
+            if has_text {
+                self.over.push(text(pt((xa + xb) / 2.0, y - th / 2.0 - fs * 0.25), label, role, Anchor::Middle));
             }
-            Event::Section { label } => {
-                if let Some(o) = stack.last_mut() {
-                    o.sections.push((y, label.clone()));
-                }
-                y += lh + fs * 0.6;
-            }
-            Event::Close => {
-                let depth = stack.len().saturating_sub(1);
-                let Some(o) = stack.pop() else { continue };
-                let (a, b) = o.cols.unwrap_or((0, n.saturating_sub(1)));
-                let inset = (depth as f32 * fs * 0.5).min(fs * 2.0);
-                let mut x0 = col(a) - fs * 2.6 + inset;
-                let mut x1 = col(b) + fs * 2.6 - inset;
-                // Wide enough for its labels.
-                let tab_w = m.text_size(std::slice::from_ref(&o.kind), 1.0).0 + fs * 1.4;
-                let label_w = m.text_size(&[format!("[{}]", o.label)], 1.0).0;
-                let need = tab_w + label_w + fs * 1.5;
-                if x1 - x0 < need {
-                    let grow = (need - (x1 - x0)) / 2.0;
-                    x0 -= grow;
-                    x1 += grow;
-                }
-                let bottom = y + fs * 0.2;
-                frames.push(Item::Shape(Shape {
-                    x: x0,
-                    y: o.top,
-                    w: x1 - x0,
-                    h: bottom - o.top,
-                    outline: Outline::Rect { round: 0.0 },
-                    role: Role::Frame,
-                }));
-                let tab_h = lh + fs * 0.2;
-                over.push(Item::Shape(Shape {
-                    x: x0,
-                    y: o.top,
-                    w: tab_w,
-                    h: tab_h,
-                    outline: Outline::Tab,
-                    role: Role::Tab,
-                }));
-                over.push(Item::Text(Text {
-                    at: pt(x0 + tab_w / 2.0 - fs * 0.15, o.top + tab_h / 2.0),
-                    lines: vec![o.kind.clone()],
-                    role: Role::Tab,
-                    anchor: Anchor::Middle,
-                    size: 1.0,
-                    bold: true,
-                    width: 0.0,
-                }));
-                if !o.label.is_empty() {
-                    over.push(Item::Text(Text {
-                        at: pt((x0 + tab_w + x1) / 2.0, o.top + tab_h / 2.0),
-                        lines: vec![format!("[{}]", o.label)],
-                        role: Role::Frame,
-                        anchor: Anchor::Middle,
-                        size: 1.0,
-                        bold: false,
-                        width: 0.0,
-                    }));
-                }
-                for (sy, label) in &o.sections {
-                    frames.push(Item::Line(Line {
-                        points: vec![pt(x0, *sy), pt(x1, *sy)],
-                        role: Role::Lifeline,
-                        dashed: true,
-                    }));
-                    if !label.is_empty() {
-                        over.push(Item::Text(Text {
-                            at: pt((x0 + x1) / 2.0, sy + lh / 2.0 + fs * 0.2),
-                            lines: vec![format!("[{label}]")],
-                            role: Role::Frame,
-                            anchor: Anchor::Middle,
-                            size: 1.0,
-                            bold: false,
-                            width: 0.0,
-                        }));
-                    }
-                }
-                y = bottom + fs * 0.8;
-            }
+            self.y += fs * 1.2;
         }
     }
-    let bottom_y = y + fs * 0.4;
-    // Lifelines, behind everything.
-    let mut out: Vec<Item> = Vec::new();
-    for k in 0..n {
-        let x = col(k);
-        out.push(Item::Line(Line {
-            points: vec![pt(x, top_y + top_h), pt(x, bottom_y)],
-            role: Role::Lifeline,
-            dashed: true,
+
+    /// A note beside a participant or over several.
+    fn note(&mut self, place: Place, label: &[String]) {
+        let fs = self.m.fs();
+        let (tw, th) = self.m.text_size(label, 1.0);
+        let pad = fs * 0.9;
+        let w = tw + 2.0 * pad;
+        let h = th + fs * 0.9;
+        let (x0, w) = match place {
+            Place::Left(p) => (self.col(p) - fs * 0.6 - w, w),
+            Place::Right(p) => (self.col(p) + fs * 0.6, w),
+            Place::Over(a, b) => {
+                let (l, r) = (self.col(a), self.col(b));
+                let w = w.max(r - l + fs * 3.0);
+                ((l + r) / 2.0 - w / 2.0, w)
+            }
+        };
+        let cols = match place {
+            Place::Left(p) | Place::Right(p) => (p, p),
+            Place::Over(a, b) => (a, b),
+        };
+        self.touch(cols.0, cols.1);
+        self.y += fs * 0.3;
+        let y = self.y;
+        self.over.push(Item::Shape(Shape { x: x0, y, w, h, outline: Outline::Rect { round: 0.0 }, role: Role::Note }));
+        self.over.push(text(pt(x0 + w / 2.0, y + h / 2.0), label.to_vec(), Role::Note, Anchor::Middle));
+        self.y += h + fs * 0.8;
+    }
+
+    /// The innermost open box closes: its frame around the columns it touched (inset by its
+    /// depth, wide enough for its tab and label), its tab, its sections' dashed lines.
+    fn close(&mut self, n: usize) {
+        let (fs, lh) = (self.m.fs(), self.m.line_h());
+        let depth = self.stack.len().saturating_sub(1);
+        let Some(o) = self.stack.pop() else { return };
+        let (a, b) = o.cols.unwrap_or((0, n.saturating_sub(1)));
+        let inset = (depth as f32 * fs * 0.5).min(fs * 2.0);
+        let mut x0 = self.col(a) - fs * 2.6 + inset;
+        let mut x1 = self.col(b) + fs * 2.6 - inset;
+        let tab_w = self.m.text_size(std::slice::from_ref(&o.kind), 1.0).0 + fs * 1.4;
+        let label_w = self.m.text_size(&[format!("[{}]", o.label)], 1.0).0;
+        let need = tab_w + label_w + fs * 1.5;
+        if x1 - x0 < need {
+            let grow = (need - (x1 - x0)) / 2.0;
+            x0 -= grow;
+            x1 += grow;
+        }
+        let bottom = self.y + fs * 0.2;
+        self.frames.push(Item::Shape(Shape {
+            x: x0,
+            y: o.top,
+            w: x1 - x0,
+            h: bottom - o.top,
+            outline: Outline::Rect { round: 0.0 },
+            role: Role::Frame,
         }));
-    }
-    out.extend(frames);
-    // Participants, on top and at the bottom.
-    for (k, p) in seq.participants.iter().enumerate() {
-        let (w, h) = boxes.get(k).copied().unwrap_or((fs * 5.0, fs * 2.0));
-        for ty in [top_y + top_h - h, bottom_y] {
-            out.extend(participant(p, col(k), ty, w, h, m));
+        let tab_h = lh + fs * 0.2;
+        self.over.push(Item::Shape(Shape {
+            x: x0,
+            y: o.top,
+            w: tab_w,
+            h: tab_h,
+            outline: Outline::Tab,
+            role: Role::Tab,
+        }));
+        self.over.push(Item::Text(Text {
+            at: pt(x0 + tab_w / 2.0 - fs * 0.15, o.top + tab_h / 2.0),
+            lines: vec![o.kind.clone()],
+            role: Role::Tab,
+            anchor: Anchor::Middle,
+            size: 1.0,
+            bold: true,
+            width: 0.0,
+        }));
+        if !o.label.is_empty() {
+            let at = pt((x0 + tab_w + x1) / 2.0, o.top + tab_h / 2.0);
+            self.over.push(text(at, vec![format!("[{}]", o.label)], Role::Frame, Anchor::Middle));
         }
+        for (sy, label) in &o.sections {
+            self.frames.push(Item::Line(Line {
+                points: vec![pt(x0, *sy), pt(x1, *sy)],
+                role: Role::Lifeline,
+                dashed: true,
+            }));
+            if !label.is_empty() {
+                let at = pt((x0 + x1) / 2.0, sy + lh / 2.0 + fs * 0.2);
+                self.over.push(text(at, vec![format!("[{label}]")], Role::Frame, Anchor::Middle));
+            }
+        }
+        self.y = bottom + fs * 0.8;
     }
-    out.extend(items);
-    out.extend(over);
-    Geometry { items: out, ..Geometry::default() }
 }
 
 /// A participant's box (or an actor's figure) with its name.

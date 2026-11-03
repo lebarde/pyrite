@@ -56,6 +56,9 @@ pub struct Options {
     pub pictures: std::collections::HashMap<String, Picture>,
     /// "n / N" at the foot of each page.
     pub page_numbers: bool,
+    /// A paragraph's lines join (Settings › Editor › Strict line breaks): see
+    /// [`pyrite_render::joins_next`]. Off: each line is a paragraph of its own.
+    pub strict_line_breaks: bool,
 }
 
 impl Default for Options {
@@ -67,6 +70,7 @@ impl Default for Options {
             palette: Palette::default(),
             pictures: std::collections::HashMap::new(),
             page_numbers: false,
+            strict_line_breaks: false,
         }
     }
 }
@@ -176,7 +180,10 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
     }
     // Pictures, formulas and figures stand apart: room above and below.
     let apart = || Para::empty(base, base * 0.4, base * 0.8);
+    // The block whose paragraph is the last one pushed, while it is a plain line.
+    let mut joined_last: Option<usize> = None;
     for (i, b) in doc.blocks.iter().enumerate().filter(|(i, _)| !notes.is_def(*i)) {
+        let after_line = joined_last.take();
         if let Some(found) = picture_embed(&b.text).filter(|(t, _)| opts.pictures.contains_key(t)) {
             paras.push(Para { picture: Some(found), ..apart() });
             continue;
@@ -192,7 +199,30 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
         match figures.iter().find(|(blocks, _)| blocks.contains(&i)) {
             Some((blocks, g)) if blocks.start == i => paras.push(Para { figure: Some(g.clone()), ..apart() }),
             Some(_) => {}
-            None => paras.extend(para_of(b, base, role(i), &notes, pal)),
+            None => {
+                let Some(p) = para_of(b, base, role(i), &notes, pal) else { continue };
+                // Strict line breaks: the line goes on with the paragraph above, after a space.
+                let prev = i.checked_sub(1).and_then(|k| doc.block(k));
+                let joins = opts.strict_line_breaks
+                    && matches!(role(i), Role::Line)
+                    && after_line == i.checked_sub(1)
+                    && prev.is_some_and(|a| pyrite_render::joins_next(a, b));
+                match paras.last_mut().filter(|_| joins) {
+                    Some(last) => {
+                        if let Some(first) = p.spans.first() {
+                            last.spans.push(layout::Span {
+                                text: " ".into(),
+                                math: None,
+                                rise: false,
+                                ..first.clone()
+                            });
+                        }
+                        last.spans.extend(p.spans);
+                    }
+                    None => paras.push(p),
+                }
+                joined_last = Some(i);
+            }
         }
     }
     if !notes.notes.is_empty() {

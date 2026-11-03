@@ -376,7 +376,8 @@ impl Editor {
                     rule_rect = Some(r);
                 }
                 let line_top = y;
-                match self.place_line(ui, look, s, st, view, at, &mut grids, entry, &mut y) {
+                let joined = self.joins(s, st, view, &lines, run, entry);
+                match self.place_line(ui, look, s, st, view, at, &mut grids, entry, joined, &mut y) {
                     Some(p) => {
                         // Plain one-row lines teach the guess for the lines not laid out yet.
                         let plain = p.kind == Kind::Line && p.embeds.is_empty();
@@ -385,7 +386,7 @@ impl Editor {
                             self.typical_row =
                                 if self.typical_row > 4.0 { self.typical_row * 0.9 + h * 0.1 } else { h };
                         }
-                        self.heights.measured(k, y - line_top);
+                        self.heights.measured(k, (y - line_top).max(0.0));
                         lines.push(Line {
                             block: entry.block,
                             seq: k,
@@ -405,6 +406,47 @@ impl Editor {
         (lines, rule_rect)
     }
 
+    /// Strict line breaks in Reading view: where line `entry` goes on with the paragraph of
+    /// the line placed just before it (Markdown joins a paragraph's lines): its first row
+    /// starts after that line's text, on its last row (`lead`, in the galley), at `top` on
+    /// screen; a lead too far right starts it on the next row. `None`: it starts a line.
+    fn joins(
+        &self,
+        s: &Session,
+        st: &Structure,
+        view: View<'_>,
+        lines: &[Line],
+        run: usize,
+        entry: structure::Entry,
+    ) -> Option<(f32, f32)> {
+        if !s.options.strict_line_breaks || s.appearance.mode != Mode::Reading || entry.at_end {
+            return None;
+        }
+        let prev = lines.last().filter(|l| l.run == run && l.block.checked_add(1) == Some(entry.block))?;
+        let joinable = |i: usize| st.line(view.doc, structure::Entry { block: i, at_end: false }, view.sel, false).kind;
+        if !prev.embeds.is_empty()
+            || prev.hide_text
+            || joinable(prev.block) != Kind::Line
+            || joinable(entry.block) != Kind::Line
+        {
+            return None;
+        }
+        let (a, b) = (view.doc.block(prev.block)?, view.doc.block(entry.block)?);
+        if !pyrite_engine::render::joins_next(a, b) {
+            return None;
+        }
+        let row = prev.galley().rows.last()?;
+        let space = prev.layout.style.font_size.max(4.0) * 0.3;
+        let lead = row.rect().max.x + space;
+        // The column's width, from the line's text start; a few em must be left on the row.
+        let room = prev.frame.right() - prev.origin.x;
+        Some(if lead + space * 10.0 < room {
+            (lead, prev.origin.y + row.rect().min.y)
+        } else {
+            (0.0, prev.origin.y + row.rect().max.y)
+        })
+    }
+
     /// One line laid out and placed at `y` (moved past it). `None`: the line doesn't show
     /// (hidden by the structure, a rendered table's delimiter row, or the theme's
     /// `display: none` away from the selection).
@@ -419,6 +461,7 @@ impl Editor {
         at: &Geometry,
         grids: &mut HashMap<usize, Option<Columns>>,
         entry: structure::Entry,
+        joined: Option<(f32, f32)>,
         y: &mut f32,
     ) -> Option<Placed> {
         let (doc, sel, live) = (view.doc, view.sel, view.active);
@@ -459,7 +502,8 @@ impl Editor {
             (a, b)
         });
         let tex = info.math.map_or("", |m| st.tex(m));
-        let l = self.layout(ui, look, block, kind, tex, mode, active, reveal, wrap, cols, st.notes.as_ref());
+        let lead = joined.map_or(0.0, |(lead, _)| lead);
+        let l = self.layout(ui, look, block, kind, tex, mode, active, reveal, lead, wrap, cols, st.notes.as_ref());
         let ls = &l.style;
         // A line the theme hides (`display: none`) still shows while it holds the caret or the
         // selection: what is being edited never disappears.
@@ -467,7 +511,12 @@ impl Editor {
             return None;
         }
         let (pad, border) = (ls.padding, ls.border_width);
-        *y += ls.margin.top;
+        // A line going on with the paragraph above sits on that paragraph's last row (or the
+        // row under it), without margins between them.
+        match joined {
+            Some((_, top)) => *y = top - border.top - pad.top,
+            None => *y += ls.margin.top,
+        }
         let origin = pos2(at.left + pad.left + border.left, *y + border.top + pad.top);
         // Embeds show under the line (Source mode shows only the text); a line of nothing but
         // embeds shows them in its place while the caret is elsewhere.

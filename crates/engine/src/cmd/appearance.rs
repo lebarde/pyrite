@@ -639,7 +639,16 @@ fn render(s: &mut Session, v: Render) -> CmdResult {
                 footnote::renumber(&mut r, &b.text, n);
             }
             let (shown, _) = r.shown(&b.text);
-            json!({"block": i, "elem": r.elem, "shown": shown, "runs": r.runs})
+            let mut line = json!({"block": i, "elem": r.elem, "shown": shown, "runs": r.runs});
+            // Strict line breaks: Reading view shows this line and the next as one paragraph.
+            let joins = mode == Mode::Reading
+                && s.options.strict_line_breaks
+                && in_table.is_none()
+                && s.tab.doc.block(i.saturating_add(1)).is_some_and(|n| pyrite_render::joins_next(b, n));
+            if joins && let Some(o) = line.as_object_mut() {
+                o.insert("joinsNext".into(), json!(true));
+            }
+            line
         })
         .collect();
     let tables: Vec<Value> =

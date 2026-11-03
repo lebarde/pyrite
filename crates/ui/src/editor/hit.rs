@@ -32,6 +32,17 @@ pub(super) fn icon_rect(line: &Line, ic: &Icon) -> Rect {
     Rect::from_center_size(pos2(r0.left() + w / 2.0, r0.center().y), Vec2::splat(size)).translate(line.origin.to_vec2())
 }
 
+/// The line under a screen point. A line that goes on with a paragraph (strict line breaks)
+/// shares its first row with the line before: it owns the row from where its text starts.
+pub(super) fn line_at(lines: &[Line], p: Pos2) -> Option<&Line> {
+    lines.iter().rev().find(|l| {
+        let first = l.galley().rows.first().map(|r| r.rect().translate(l.origin.to_vec2()));
+        let before_text =
+            l.layout.lead > 0.0 && first.is_some_and(|r| r.y_range().contains(p.y)) && p.x < l.origin.x + l.layout.lead;
+        l.frame.contains(p) && !before_text
+    })
+}
+
 pub(super) fn target_at(
     lines: &[Line],
     doc: &Document,
@@ -40,7 +51,7 @@ pub(super) fn target_at(
     mode: Mode,
     notes: Option<&Footnotes>,
 ) -> Option<Target> {
-    let line = lines.iter().find(|l| l.frame.contains(p))?;
+    let line = line_at(lines, p)?;
     // A foldable callout's title: its icons, or (Reading view) the whole line.
     let foldable = line.layout.icons.iter().any(|ic| ic.role == IconRole::Fold);
     for ic in &line.layout.icons {
@@ -85,18 +96,20 @@ pub(super) fn target_at(
 
 /// The source position under a screen point: the line whose box is nearest vertically.
 pub(super) fn hit_lines(lines: &[Line], doc: &Document, p: Pos2) -> Option<Pos> {
-    let line = lines.iter().min_by(|a, b| {
-        let d = |l: &Line| {
-            let r = l.rect();
-            if p.y < r.top() {
-                r.top() - p.y
-            } else if p.y > r.bottom() {
-                p.y - r.bottom()
-            } else {
-                0.0
-            }
-        };
-        d(a).total_cmp(&d(b))
+    let line = line_at(lines, p).or_else(|| {
+        lines.iter().min_by(|a, b| {
+            let d = |l: &Line| {
+                let r = l.rect();
+                if p.y < r.top() {
+                    r.top() - p.y
+                } else if p.y > r.bottom() {
+                    p.y - r.bottom()
+                } else {
+                    0.0
+                }
+            };
+            d(a).total_cmp(&d(b))
+        })
     })?;
     let text = doc.block(line.block).map_or("", |b| b.text.as_str());
     let off = line.hit(text, p);

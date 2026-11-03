@@ -1925,3 +1925,38 @@ fn the_status_bar_teaches_the_shortcuts() {
     h.run();
     assert!(h.query_by_label(&format!("{} Bold", crate::bars::key_label("Mod+B"))).is_none());
 }
+
+/// Strict line breaks in Reading view (owner's request, 2026-11-03): a paragraph's second
+/// line goes on after the first one's text, on its row; a click on its link follows it.
+#[test]
+fn strict_line_breaks_join_lines_in_reading_view() {
+    let (dir, mut s) = vault("strict");
+    std::fs::write(dir.join("A.md"), "one\ntwo [[B]]\n\nthree").unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let at = |h: &Harness<'static, App>, block, off| {
+        let doc = &h.state().session.tab.doc;
+        h.state().editor.point_of(doc, pyrite_engine::model::Pos::new(block, off)).expect("placed")
+    };
+    assert!(at(&h, 1, 0).y > at(&h, 0, 3).y + 4.0, "off: each line on its own row");
+    h.state_mut().run("editor.setStrictLineBreaks", json!({"value": true}));
+    h.run();
+    let (end, next) = (at(&h, 0, 3), at(&h, 1, 0));
+    assert!((next.y - end.y).abs() < 1.0 && next.x > end.x, "{end:?} {next:?}");
+    assert!(at(&h, 3, 0).y > next.y + 4.0, "a blank line starts a paragraph");
+    let link = at(&h, 1, 7);
+    for pressed in [true, false] {
+        h.input_mut().events.push(egui::Event::PointerButton {
+            pos: link,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::default(),
+        });
+        h.run();
+    }
+    let path = h.state().session.tab.path.clone();
+    assert!(path.as_ref().is_some_and(|p| p.ends_with("sub/B.md")), "{path:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

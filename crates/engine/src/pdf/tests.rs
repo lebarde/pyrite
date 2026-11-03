@@ -139,3 +139,20 @@ fn long_notes_take_pages_and_long_words_are_cut() {
     let (_, pages) = export(&Document::new(), &Options::default()).unwrap();
     assert_eq!(pages, 1);
 }
+
+/// Strict line breaks (owner's request, 2026-11-03): a paragraph's lines print as one
+/// paragraph; two spaces or a blank line break it; off, each line is a paragraph.
+#[test]
+fn strict_line_breaks_join_a_paragraphs_lines() {
+    let doc = Document::from_text("one\ntwo  \nthree\nfour\n\n- item\nfive").unwrap();
+    let texts = |strict: bool| -> Vec<String> {
+        let opts = Options { strict_line_breaks: strict, ..Options::default() };
+        paragraphs(&doc, &opts, 11.0)
+            .iter()
+            .map(|p| p.spans.iter().map(|s| s.text.as_str()).collect::<String>())
+            .filter(|t| !t.trim().is_empty())
+            .collect()
+    };
+    assert_eq!(texts(true), ["one two  ", "three four", "•  item", "five"]);
+    assert_eq!(texts(false).len(), 6);
+}

@@ -222,3 +222,18 @@ fn a_canvas_adds_a_medium_of_the_vault() {
     assert!(s.run("canvas.addMedia", &json!({"file": "nope.png"})).is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Strict line breaks (Settings › Editor): Reading view joins a paragraph's lines, which
+/// `document.render` tells agents (`joinsNext`); saved in the vault.
+#[test]
+fn strict_line_breaks_join_a_paragraphs_lines_in_reading_view() {
+    let mut s = session("one\ntwo  \nthree\n\nfour");
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let joins = |s: &mut Session| -> Vec<bool> {
+        let r = s.run("document.render", &json!({})).unwrap();
+        r["lines"].as_array().unwrap().iter().map(|l| l["joinsNext"] == json!(true)).collect()
+    };
+    assert_eq!(joins(&mut s), [false; 5]);
+    s.run("editor.setStrictLineBreaks", &json!({"value": true})).unwrap();
+    assert_eq!(joins(&mut s), [true, false, false, false, false]);
+}

@@ -97,6 +97,10 @@ pub struct Options {
     pub focus_allow_delete: bool,
     /// Focus Mode: the caret's line stays in the middle of the screen (typewriter scrolling).
     pub focus_typewriter: bool,
+    /// Strict line breaks (Obsidian's setting, owner's request 2026-11-03): Reading view and
+    /// the exports join a paragraph's lines, as Markdown does; a line ending with two spaces
+    /// (or `\\`) breaks, a blank line starts a new paragraph. Off: every line break shows.
+    pub strict_line_breaks: bool,
     /// File recovery: minutes between two snapshots of a note (0: at every save).
     pub snapshot_minutes: u32,
     /// File recovery: days a snapshot is kept.
@@ -120,6 +124,7 @@ impl Default for Options {
             focus_dim: false,
             focus_allow_delete: true,
             focus_typewriter: false,
+            strict_line_breaks: false,
             snapshot_minutes: 5,
             snapshot_days: 7,
         }

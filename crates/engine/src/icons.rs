@@ -345,6 +345,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
         "appearance.toggleHints" | "workspace.hints" => "keyboard",
         "graph.toggleScope" => "graph",
+        "editor.setStrictLineBreaks" => "enter",
         "appearance.toggleInlineTitle" => "heading",
         "appearance.vocabulary" => "read",
         "appearance.checkTheme" => "check-circle",

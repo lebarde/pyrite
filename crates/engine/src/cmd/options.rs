@@ -95,6 +95,15 @@ pub fn specs() -> Vec<CommandSpec> {
         )
         .example(r#"{"folder": "Inbox"}"#)
         .keeps_document(),
+        CommandSpec::new(
+            "editor.setStrictLineBreaks",
+            "Strict Line Breaks",
+            "Settings › Editor",
+            set_strict_line_breaks,
+        )
+        .note("Reading view and the exports join a paragraph's lines (two spaces at a line's end break it)")
+        .example(r#"{"value": true}"#)
+        .keeps_document(),
         CommandSpec::new("files.setNewNoteName", "Name of New Notes", "Settings › Files and links", set_new_note_name)
             .example(r#"{"name": "Note"}"#)
             .keeps_document(),
@@ -185,6 +194,11 @@ fn set_attachment_folder(s: &mut Session, v: AttachmentFolder) -> CmdResult {
     };
     s.options.attachment_folder = folder;
     done(s, json!({"folder": s.options.attachment_folder}))
+}
+
+fn set_strict_line_breaks(s: &mut Session, v: Toggle) -> CmdResult {
+    s.options.strict_line_breaks = v.value.unwrap_or(!s.options.strict_line_breaks);
+    done(s, json!({"strictLineBreaks": s.options.strict_line_breaks}))
 }
 
 fn set_new_note_name(s: &mut Session, v: NoteName) -> CmdResult {

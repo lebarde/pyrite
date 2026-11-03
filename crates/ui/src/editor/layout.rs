@@ -77,6 +77,9 @@ pub(super) struct Layout {
     pub(super) selection: Arc<ComputedStyle>,
     /// Its rendered formulas.
     pub(super) maths: Vec<Painted>,
+    /// Where its first row starts (strict line breaks: a line that goes on with the paragraph
+    /// starts after the previous line's text, on its last row).
+    pub(super) lead: f32,
 }
 
 /// A formula ready to paint: its glyphs' galleys, rules and strokes, from `origin` (the left
@@ -105,6 +108,7 @@ struct LayoutKey {
     pub(super) active: bool,
     /// The selection's part in an active line (Live Preview shows the syntax it touches).
     pub(super) reveal: Option<(usize, usize)>,
+    pub(super) lead: u32,
     pub(super) mode: Mode,
     pub(super) wrap: u32,
     pub(super) theme: u64,
@@ -464,6 +468,7 @@ fn layout_block(
     mode: Mode,
     active: bool,
     reveal: Option<(usize, usize)>,
+    lead: f32,
     wrap: f32,
     cols: Option<&Columns>,
     notes: Option<&Footnotes>,
@@ -557,6 +562,11 @@ fn layout_block(
         // An empty line still has the height of its font.
         job.append("", 0.0, look.text_format(&line_style));
     }
+    if lead > 0.0
+        && let Some(first) = job.sections.first_mut()
+    {
+        first.leading_space = lead;
+    }
     let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
     let mut maths = Vec::with_capacity(pending.len());
     for (c, m) in pending {
@@ -574,7 +584,7 @@ fn layout_block(
         p.origin = vec2(x, (galley.size().y - h) / 2.0 + m.layout.ascent * m.em);
         maths.push(p);
     }
-    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection, maths }
+    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection, maths, lead }
 }
 
 impl Editor {
@@ -589,6 +599,7 @@ impl Editor {
         mode: Mode,
         active: bool,
         reveal: Option<(usize, usize)>,
+        lead: f32,
         wrap: f32,
         cols: Option<&Columns>,
         notes: Option<&Footnotes>,
@@ -597,6 +608,7 @@ impl Editor {
             notes: notes.filter(|_| mode == Mode::Reading).map_or(0, Footnotes::key),
             active,
             reveal,
+            lead: lead.to_bits(),
             mode,
             wrap: wrap.to_bits(),
             theme: look.theme.version(),
@@ -613,7 +625,7 @@ impl Editor {
             return Arc::clone(&c.layout);
         }
         self.laid_out = self.laid_out.saturating_add(1);
-        let layout = Arc::new(layout_block(ui, look, block, kind, tex, mode, active, reveal, wrap, cols, notes));
+        let layout = Arc::new(layout_block(ui, look, block, kind, tex, mode, active, reveal, lead, wrap, cols, notes));
         self.cache.insert(addr, Cached { block: Arc::clone(block), key, layout: Arc::clone(&layout), used: true });
         layout
     }

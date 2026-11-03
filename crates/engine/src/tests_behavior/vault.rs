@@ -264,7 +264,8 @@ fn every_setting_is_a_command_that_accepts_its_values() {
     assert!(t.appearance.format_bar_bottom);
     let desc = t.run("workspace.openSettings", &json!({})).unwrap();
     let editor = desc["sections"].as_array().unwrap().iter().find(|s| s["id"] == "editor").unwrap();
-    assert_eq!(editor["settings"][1]["value"], json!("bottom"));
+    let bar = editor["settings"].as_array().unwrap().iter().find(|s| s["id"] == "formatBar").unwrap();
+    assert_eq!(bar["value"], json!("bottom"));
     t.run("appearance.setFormatBar", &json!({"position": "hidden"})).unwrap();
     assert!(!t.appearance.format_bar);
     let r = t.run("appearance.toggleFormatBar", &json!({})).unwrap();

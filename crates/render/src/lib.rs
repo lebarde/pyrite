@@ -263,6 +263,25 @@ pub fn render_line_at(block: &Block, mode: Mode, reveal: Option<Range<usize>>) -
     RenderLine { elem, runs, links: parsed.links, math: None }
 }
 
+/// Strict line breaks (Markdown's rule): whether line `a` and the next line `b` are one
+/// paragraph, shown joined by a space. Both are paragraph lines with text (not a heading, a
+/// list item, a quote, a table row, a fence, a `$$`, a rule, a footnote's definition or a
+/// line of embeds); `a` doesn't end with a hard break (two spaces, or `\`).
+pub fn joins_next(a: &Block, b: &Block) -> bool {
+    let prose = |x: &Block| {
+        let t = x.text.trim();
+        x.kind == BlockKind::Normal
+            && line::classify(&x.text).kind == BlockKind::Normal
+            && !t.is_empty()
+            && !t.starts_with(['|', '`', '~', '$'])
+            && !t.starts_with("![")
+            && !matches!(t, "---" | "***" | "___")
+            && footnote_def(&x.text).is_none()
+    };
+    let hard = a.text.ends_with("  ") || a.text.ends_with('\\');
+    prose(a) && prose(b) && !hard
+}
+
 /// A footnote's definition, `[^label]: `: the label's range and where the text starts.
 pub fn footnote_def(text: &str) -> Option<(Range<usize>, usize)> {
     let rest = text.strip_prefix("[^")?;
@@ -583,6 +602,20 @@ mod tests {
     fn at(text: &str, at: usize) -> String {
         let d = Document::from_text(text).unwrap_or_default();
         render_line_at(d.block(0).unwrap_or(&Block::default()), Mode::LivePreview, Some(at..at)).shown(text).0
+    }
+
+    /// Strict line breaks: a paragraph's lines join; two spaces, a blank line or another kind
+    /// of line break it.
+    #[test]
+    fn paragraph_lines_join_under_strict_line_breaks() {
+        let d =
+            Document::from_text("one\ntwo  \nthree\\\nfour\n\nfive\n- item\n# h\n| a |\nsix\n$$").unwrap_or_default();
+        let j = |i: usize| joins_next(d.block(i).unwrap(), d.block(i + 1).unwrap());
+        assert!(j(0), "one + two");
+        assert!(!j(1), "two spaces break");
+        assert!(!j(2), "a backslash breaks");
+        assert!(!j(3) && !j(4), "a blank line");
+        assert!(!j(5) && !j(6) && !j(7) && !j(8) && !j(9), "other kinds of lines");
     }
 
     /// Owner's request (2026-11-03): Live Preview shows the syntax of the element the caret

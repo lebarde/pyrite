@@ -108,6 +108,7 @@ pub fn describe(s: &Session) -> Value {
         ]},
         {"id": "editor", "label": "Editor", "settings": [
             choice("view", "Default view", "How notes show when they open: Live Preview hides the Markdown syntax except where the caret is", mode, "workspace.setViewMode", views),
+            {"id": "strictLineBreaks", "label": "Strict line breaks", "doc": "Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it", "kind": "toggle", "value": o.strict_line_breaks, "command": "editor.setStrictLineBreaks", "param": "value"},
             choice("formatBar", "Formatting bar", "The bar of Markdown buttons, in the note's frame", crate::cmd::appearance::format_bar_place(a), "appearance.setFormatBar", bar_places),
         ]},
         {"id": "fullscreen", "label": "Full screen", "settings": [

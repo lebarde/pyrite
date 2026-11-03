@@ -901,6 +901,7 @@ fn export_pdf(s: &mut Session, v: ExportPdf) -> CmdResult {
         palette: crate::pdf::Palette::of(&s.appearance),
         pictures: crate::pdf::load_pictures(s, &s.tab.doc),
         page_numbers: v.page_numbers == Some(true),
+        strict_line_breaks: s.options.strict_line_breaks,
     };
     let (bytes, pages) = crate::pdf::export(&s.tab.doc, &opts)?;
     let written = io::write_bytes(&s.access, &dest, &bytes)?;

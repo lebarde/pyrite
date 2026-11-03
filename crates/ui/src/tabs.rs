@@ -53,11 +53,12 @@ pub fn bar_height(look: &mut Look) -> f32 {
 }
 
 /// Paint `pane`'s tab bar across `ui`'s width; what the user asked for, if anything (tabs by
-/// their place in [`Session::tabs`]).
-pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> Option<TabAsk> {
+/// their place in [`Session::tabs`]), and where its tabs and New Tab button are (the rest of
+/// the bar is empty: in the title bar, it moves the window).
+pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> (Option<TabAsk>, Option<Rect>) {
     let bar = look.style(&[TABBAR]);
     if bar.hidden {
-        return None;
+        return (None, None);
     }
     let base = look.style(&[TABBAR, Node::new("tab")]);
     let (pad, bw) = (base.padding, base.border_width);
@@ -163,5 +164,5 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> Opti
         let shown = s.tab_index(pane.shown).filter(|_| pane.shown != s.tab_id());
         ask = Some(shown.map_or(TabAsk::New, |i| TabAsk::Then(i, "workspace.newTab")));
     }
-    ask
+    (ask, Some(Rect::from_x_y_ranges(left..=rect.right(), full.y_range())))
 }

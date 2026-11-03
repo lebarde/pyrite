@@ -185,7 +185,7 @@ impl App {
         merged: bool,
         asks: &mut PaneAsks,
     ) {
-        if !merged && let Some(a) = tabs::bar(ui, &mut self.look, &self.session, pane) {
+        if !merged && let (Some(a), _) = tabs::bar(ui, &mut self.look, &self.session, pane) {
             asks.tab = Some(a);
         }
         if pane.id == layout.focus {

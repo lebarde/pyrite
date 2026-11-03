@@ -114,6 +114,11 @@ pub struct App {
     /// The window has no system frame (the desktop app): the title bar draws the window's
     /// buttons, moves the window, and its edges resize it.
     pub frameless: bool,
+    /// The window was handed to the window manager to move or resize it, with the button
+    /// down: the release won't come (GNOME never sends it), so [`App::raw_input`] makes it.
+    grabbed: bool,
+    /// The title bar's buttons and tabs this frame (a press there doesn't move the window).
+    title_taken: Vec<egui::Rect>,
     /// The title bar's place this frame, when it shows, and its room for tabs (left and right
     /// edges).
     title_rect: Option<egui::Rect>,
@@ -166,6 +171,8 @@ impl App {
             focused: true,
             control: None,
             frameless: false,
+            grabbed: false,
+            title_taken: Vec::new(),
             title_rect: None,
             title_room: None,
             top_strips: Vec::new(),
@@ -360,6 +367,32 @@ impl App {
         for req in pending {
             let reply = handler(&mut self.session, &req.request);
             let _ = req.reply.send(reply);
+        }
+    }
+
+    /// The input of the next frame, before egui reads it (the desktop app's
+    /// `raw_input_hook`): after the window manager took the pointer to move or resize the
+    /// window, the button is released where the pointer is. Without it, egui believes the
+    /// button still down and reads each click after as the end of the one before (owner's bug,
+    /// 2026-11-03: a click on a tab acted on the tab clicked before).
+    pub fn raw_input(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
+        if !std::mem::take(&mut self.grabbed) {
+            return;
+        }
+        let (down, pos) = ctx.input(|i| (i.pointer.primary_down(), i.pointer.latest_pos()));
+        let released = raw.events.iter().any(|e| {
+            matches!(e, egui::Event::PointerButton { button: egui::PointerButton::Primary, pressed: false, .. })
+        });
+        if let (true, false, Some(pos)) = (down, released, pos) {
+            raw.events.insert(
+                0,
+                egui::Event::PointerButton {
+                    pos,
+                    button: egui::PointerButton::Primary,
+                    pressed: false,
+                    modifiers: ctx.input(|i| i.modifiers),
+                },
+            );
         }
     }
 

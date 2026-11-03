@@ -1613,3 +1613,131 @@ fn typing_in_a_long_note_follows_its_structure() {
         |b: usize| h.state().editor.lines.iter().find(|l| l.block == b).map(|l| l.style().font_family.clone()).unwrap();
     assert_ne!(family(5), family(1), "the lines after the fence are code");
 }
+
+/// A frame of the desktop app: its input goes through [`App::raw_input`] first.
+fn desktop_step(h: &mut Harness<'static, App>) {
+    let ctx = h.ctx.clone();
+    let mut raw = std::mem::take(h.input_mut());
+    h.state_mut().raw_input(&ctx, &mut raw);
+    *h.input_mut() = raw;
+    h.run();
+}
+
+fn pointer(h: &mut Harness<'static, App>, at: egui::Pos2, pressed: Option<bool>) {
+    h.input_mut().events.push(egui::Event::PointerMoved(at));
+    if let Some(pressed) = pressed {
+        let e = egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::default(),
+        };
+        h.input_mut().events.push(e);
+    }
+    desktop_step(h);
+}
+
+/// A real click: the press and the release in two frames, the pointer still in between.
+fn real_click(h: &mut Harness<'static, App>, at: egui::Pos2) {
+    pointer(h, at, None);
+    pointer(h, at, Some(true));
+    pointer(h, at, Some(false));
+}
+
+/// Owner's bug (2026-11-03): A open, Mod+T, B clicked in the explorer; clicking tab A then
+/// tab B, and their close buttons, act on the tab clicked.
+#[test]
+fn clicking_a_tab_shows_that_tab() {
+    let (dir, mut s) = vault("tabclick");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.state_mut().frameless = true;
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::T);
+    h.run();
+    let b = h.get_by_label("B").rect().center();
+    real_click(&mut h, b);
+    let s = &h.state().session;
+    assert_eq!(s.tabs().iter().map(|t| t.title.as_str()).collect::<Vec<_>>(), ["A", "B"]);
+    assert_eq!(s.tab.doc.plain_text(), "see [[A]]");
+    // The tabs are the last "A" and "B" (the explorer lists the notes first).
+    let a = h.get_all_by_label("A").last().expect("tab A").rect().center();
+    real_click(&mut h, a);
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha");
+    let b = h.get_all_by_label("B").last().expect("tab B").rect().center();
+    real_click(&mut h, b);
+    assert_eq!(h.state().session.tab.doc.plain_text(), "see [[A]]");
+    let a = h.get_all_by_label("A").last().expect("tab A").rect().center();
+    h.input_mut().events.push(egui::Event::PointerMoved(a));
+    h.run();
+    let close = h.get_by_label("Close A").rect().center();
+    real_click(&mut h, close);
+    let s = &h.state().session;
+    assert_eq!(s.tabs().iter().map(|t| t.title.as_str()).collect::<Vec<_>>(), ["B"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The cause of the bug above: moving the window by its title bar hands the pointer to the
+/// window manager, and GNOME never sends the button's release. The next clicks still reach
+/// the tab clicked (the app releases the button itself).
+#[test]
+fn clicks_after_moving_the_window_reach_their_tab() {
+    let (dir, mut s) = vault("tabgrab");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "sub/B.md", "newTab": true})).unwrap();
+    let mut h = harness(s);
+    h.state_mut().frameless = true;
+    h.run();
+    // Drag the title bar's empty part, right of the tabs; the release never comes.
+    let (_, hi) = h.state().title_room.expect("a title bar");
+    let y = h.state().title_rect.expect("a title bar").center().y;
+    let ground = egui::pos2(hi - 6.0, y);
+    pointer(&mut h, ground, None);
+    pointer(&mut h, ground, Some(true));
+    for dx in [10.0, 20.0, 30.0] {
+        pointer(&mut h, ground - egui::vec2(dx, 0.0), None);
+    }
+    assert!(h.ctx.input(|i| !i.pointer.primary_down()), "the app released the button itself");
+    let a = h.get_all_by_label("A").last().expect("tab A").rect().center();
+    real_click(&mut h, a);
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\nalpha");
+    let b = h.get_all_by_label("B").last().expect("tab B").rect().center();
+    real_click(&mut h, b);
+    assert_eq!(h.state().session.tab.doc.plain_text(), "see [[A]]");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Only the title bar's bare ground moves the window: a press on a tab that slips a little
+/// doesn't hand the pointer to the window manager.
+#[test]
+fn only_the_bare_title_bar_moves_the_window() {
+    let (dir, mut s) = vault("tabslip");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.state_mut().frameless = true;
+    h.run();
+    let drag = |h: &mut Harness<'static, App>, from: egui::Pos2| {
+        let e = |pressed| egui::Event::PointerButton {
+            pos: from,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::default(),
+        };
+        h.input_mut().events.extend([egui::Event::PointerMoved(from), e(true)]);
+        h.run();
+        for dx in [10.0, 20.0, 30.0] {
+            h.input_mut().events.push(egui::Event::PointerMoved(from + egui::vec2(dx, 0.0)));
+            h.run();
+        }
+        let grabbed = std::mem::take(&mut h.state_mut().grabbed);
+        h.input_mut().events.push(e(false));
+        h.run();
+        grabbed
+    };
+    let tab = h.get_all_by_label("A").last().expect("tab A").rect().center();
+    assert!(!drag(&mut h, tab), "a press on a tab");
+    let (_, hi) = h.state().title_room.expect("a title bar");
+    let y = h.state().title_rect.expect("a title bar").center().y;
+    assert!(drag(&mut h, egui::pos2(hi - 40.0, y)), "a press on the ground");
+    let _ = std::fs::remove_dir_all(&dir);
+}

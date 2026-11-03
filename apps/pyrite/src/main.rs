@@ -48,6 +48,9 @@ impl eframe::App for Desktop {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);
     }
+    fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+        self.app.raw_input(ctx, raw_input);
+    }
     /// Closing the window never loses work: the open note is saved (both versions kept if it
     /// changed outside meanwhile). The window's place is remembered for the next launch.
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {

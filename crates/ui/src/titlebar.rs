@@ -80,6 +80,7 @@ impl App {
         let (label, shortcut, why) = (spec.label, spec.shortcut, (spec.enabled)(&self.session));
         let icon = icon.unwrap_or(spec.icon);
         let resp = ui.interact(rect, ui.id().with(("title-button", id)), Sense::click());
+        self.title_taken.push(rect);
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, why.is_none(), label));
         let state = match (why.is_some(), resp.hovered()) {
             (true, _) => State::DISABLED,
@@ -109,14 +110,11 @@ impl App {
         // The bar's empty part: it moves the window, a double click maximizes it. Interacted
         // with first, so the buttons over it win.
         let ground = ui.interact(full, ui.id().with("titlebar-ground"), Sense::click_and_drag());
-        if self.frameless {
-            if ground.drag_started() {
-                ui.ctx().send_viewport_cmd(egui::ViewportCommand::StartDrag);
-            }
-            if ground.double_clicked() {
-                self.run("window.toggleMaximize", json!({}));
-            }
+        if self.frameless && ground.double_clicked() {
+            self.run("window.toggleMaximize", json!({}));
         }
+        // What is on the ground (buttons, tabs): a press there never moves the window.
+        self.title_taken.clear();
         let h = full.height();
         let mid = full.center().y;
         let ribbon = self.ribbon_width();
@@ -182,10 +180,13 @@ impl App {
             let Some(pane) = layout.panes().into_iter().find(|p| p.id == pane_id) else { continue };
             let rect = Rect::from_x_y_ranges(x0..=x1, full.y_range());
             ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt(("title-tabs", pane_id)), |ui| {
-                if let Some(a) = tabs::bar(ui, &mut self.look, &self.session, pane) {
-                    asked = Some(a);
-                }
+                let (a, used) = tabs::bar(ui, &mut self.look, &self.session, pane);
+                asked = a.or(asked);
+                self.title_taken.extend(used);
             });
+        }
+        if self.frameless && ground.drag_started() {
+            self.move_window(ui.ctx());
         }
         if let Some(a) = asked {
             self.tab_ask(a);
@@ -330,7 +331,21 @@ impl App {
 
     /// Without the system's frame, the window's edges resize it (not while maximized or full
     /// screen).
-    pub(crate) fn resize_edges(&self, ctx: &egui::Context) {
+    /// The title bar's ground is dragged: the window manager moves the window, if the press
+    /// was on the bare ground and the button is still down. Asked otherwise (a press on a tab,
+    /// or already released), GNOME keeps the move waiting and swallows the next click: each
+    /// click then acted on the tab clicked before (owner's bug, 2026-11-03).
+    fn move_window(&mut self, ctx: &egui::Context) {
+        let (origin, down) = ctx.input(|i| (i.pointer.press_origin(), i.pointer.primary_down()));
+        let on_ground = origin.is_some_and(|p| !self.title_taken.iter().any(|r| r.contains(p)));
+        if on_ground && down {
+            pyrite_engine::log::debug("window: moved by the title bar");
+            ctx.send_viewport_cmd(egui::ViewportCommand::StartDrag);
+            self.grabbed = true;
+        }
+    }
+
+    pub(crate) fn resize_edges(&mut self, ctx: &egui::Context) {
         use egui::viewport::ResizeDirection as D;
         if !self.frameless {
             return;
@@ -368,7 +383,9 @@ impl App {
             D::NorthEast | D::SouthWest => egui::CursorIcon::ResizeNeSw,
         });
         if pressed {
+            pyrite_engine::log::debug(&format!("window: resized by its {dir:?} edge"));
             ctx.send_viewport_cmd(egui::ViewportCommand::BeginResize(dir));
+            self.grabbed = true;
         }
     }
 }

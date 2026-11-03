@@ -80,6 +80,9 @@ pub(super) struct Layout {
     /// Where its first row starts (strict line breaks: a line that goes on with the paragraph
     /// starts after the previous line's text, on its last row).
     pub(super) lead: f32,
+    /// A rendered table row's cells: each one's x from the galley's left, its width, and its
+    /// `th` / `td` style (the borders between columns). Empty for other lines.
+    pub(super) cells: Vec<(f32, f32, Arc<ComputedStyle>)>,
 }
 
 /// A formula ready to paint: its glyphs' galleys, rules and strokes, from `origin` (the left
@@ -587,7 +590,16 @@ fn layout_block(
         p.origin = vec2(x, (galley.size().y - h) / 2.0 + m.layout.ascent * m.em);
         maths.push(p);
     }
-    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection, maths, lead }
+    let cells = match (cols, kind) {
+        (Some(c), Kind::Row(role)) => {
+            let head = role == table::Role::Header;
+            let tr = Node::with("tr", if head { &["head"] } else { &[] });
+            let style = look.style(&[EDITOR, tr, Node::new(if head { "th" } else { "td" })]);
+            c.x.iter().zip(&c.w).map(|(x, w)| (*x, *w, Arc::clone(&style))).collect()
+        }
+        _ => Vec::new(),
+    };
+    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection, maths, lead, cells }
 }
 
 impl Editor {

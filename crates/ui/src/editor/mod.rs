@@ -152,6 +152,19 @@ impl Editor {
         line.layout.icons.iter().map(|ic| (ic.name, icon_rect(line, ic).center())).collect()
     }
 
+    /// A rendered table row's cells on screen, and its frame (tests).
+    pub fn table_cells(&self, block: usize) -> Option<(Vec<Rect>, Rect)> {
+        let line = self.lines.iter().find(|l| l.block == block)?;
+        let (top, bottom) = (line.frame.top(), line.frame.bottom());
+        let cells = line
+            .layout
+            .cells
+            .iter()
+            .map(|(x, w, _)| Rect::from_min_max(pos2(line.origin.x + x, top), pos2(line.origin.x + x + w, bottom)))
+            .collect();
+        Some((cells, line.frame))
+    }
+
     /// The line the last footnote click went to (tests).
     pub fn jumped_to(&self) -> Option<usize> {
         self.jumped.map(|j| j.to)
@@ -555,9 +568,14 @@ impl Editor {
         }
         let text_h = if hide_text && !placed.is_empty() { 0.0 } else { l.galley.size().y };
         let embeds_h = if placed.is_empty() { 0.0 } else { ey - origin.y - text_h - 6.0 };
+        // A rendered table row is as wide as its columns (its borders close the table there).
+        let width = match l.cells.last() {
+            Some((x, w, _)) => (pad.left + border.left + x + w + pad.right + border.right).min(wrap),
+            None => wrap,
+        };
         let frame = Rect::from_min_size(
             pos2(at.left, *y),
-            vec2(wrap, text_h + embeds_h.max(0.0) + border.top + pad.top + pad.bottom + border.bottom),
+            vec2(width, text_h + embeds_h.max(0.0) + border.top + pad.top + pad.bottom + border.bottom),
         );
         *y = frame.bottom() + ls.margin.bottom;
         let hide_text = hide_text && !placed.is_empty();
@@ -585,6 +603,20 @@ impl Editor {
             let painter =
                 if self.dim && (line.block < sel_a.block || line.block > sel_b.block) { &faded } else { painter };
             paint_box(painter, line.frame, ls);
+            // A table row's cells: their background, and the border between each and the next
+            // (the last one's is the row's own).
+            let n = line.layout.cells.len();
+            for (k, (x, w, cs)) in line.layout.cells.iter().enumerate() {
+                let r = Rect::from_min_max(
+                    pos2(line.origin.x + x, line.frame.top()),
+                    pos2(line.origin.x + x + w, line.frame.bottom()),
+                );
+                if k + 1 < n {
+                    paint_box(painter, r, cs);
+                } else if cs.background.a > 0 {
+                    painter.rect_filled(r, 0.0, tint(cs.background, cs));
+                }
+            }
             let text = doc.block(line.block).map_or("", |b| b.text.as_str());
             // The selection, under the text.
             if !sel.is_collapsed() && line.block >= sel_a.block && line.block <= sel_b.block {

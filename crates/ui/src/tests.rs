@@ -2098,3 +2098,27 @@ fn a_tables_plus_buttons_and_menu_add_rows_and_columns() {
     assert_eq!(h.state().session.tab.doc.block(3).unwrap().text, "|  |  |  |");
     assert_eq!(h.state().session.tab.doc.block(4).unwrap().text, "| 1 | 2 |  |");
 }
+
+/// Every border of a table shows (owner's bug, 2026-11-03: the columns had none): each row is
+/// as wide as its columns, a border between each cell and the next, the row's own around.
+#[test]
+fn a_tables_columns_have_borders() {
+    let doc = pyrite_engine::model::Document::from_text("intro\n| A | Bee |\n| --- | --- |\n| 1 | 2 |").unwrap();
+    let mut s = Session::new(doc);
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let (cells, frame) = h.state().editor.table_cells(3).expect("a rendered row");
+    assert_eq!(cells.len(), 2);
+    assert!((cells[0].right() - cells[1].left()).abs() < 0.5, "the cells meet at a column border");
+    assert!(frame.right() < 600.0, "the row stops at its last column, not at the note's edge");
+    assert!((frame.right() - cells[1].right()).abs() < 2.0);
+    let (head, _) = h.state().editor.table_cells(1).expect("the header");
+    assert_eq!(head.iter().map(|r| r.left()).collect::<Vec<_>>(), cells.iter().map(|r| r.left()).collect::<Vec<_>>());
+    let td = h.state_mut().look.style(&[
+        pyrite_engine::style::Node::new("editor"),
+        pyrite_engine::style::Node::new("tr"),
+        pyrite_engine::style::Node::new("td"),
+    ]);
+    assert!(td.border_width.right > 0.0, "the default theme draws the column borders");
+}

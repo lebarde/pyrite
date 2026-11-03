@@ -1167,30 +1167,53 @@ fn notes_are_created_and_deleted_from_the_explorer() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// Without a vault, "Open a vault…" shows the folder picker; a folder opens as the vault.
+/// Without a vault, "Open a vault…" shows the folder picker. Its field takes a path: the
+/// folders completing it are listed, Tab goes into the one chosen, Enter opens it as the
+/// vault (owner's request, 2026-10: the picker works from the keyboard).
 #[test]
 fn the_vault_picker_opens_a_folder() {
     let (dir, _) = vault("picker");
+    std::fs::create_dir_all(dir.join("sub/deeper")).unwrap();
+    std::fs::create_dir_all(dir.join("other")).unwrap();
     let mut h = harness(Session::new(sample_document()));
     h.run();
     h.get_by_label("Open a vault…").click();
     h.run();
     assert!(h.state().picker.is_some());
-    // Browse a folder of our own: the system's temporary folder may hold any number of
-    // folders, and the one to click could be scrolled out of sight.
+    // A folder of our own: the home folder may hold anything.
     h.state_mut().browse(Some(dir.to_str().unwrap().to_string()));
     h.run();
-    h.get_by_label("sub").click();
+    h.get_by_label("other");
+    h.input_mut().events.push(egui::Event::Text("su".into()));
     h.run();
-    h.get_by_label("Open this folder").click();
+    assert!(h.query_by_label("other").is_none(), "only the folders holding \"su\"");
+    h.key_press(Key::Tab);
+    h.run();
+    let input = h.state().picker.as_ref().unwrap().input.clone();
+    assert!(input.ends_with(&format!("sub{}", std::path::MAIN_SEPARATOR)), "{input}");
+    h.get_by_label("deeper");
+    h.key_press(Key::Enter);
     h.run();
     assert!(h.state().picker.is_none());
     assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.join("sub").canonicalize().unwrap().as_path()));
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// With the system's folder dialog, the picker offers it first: the folder it gives opens as
-/// the vault; cancelling it leaves the picker open.
+/// A few frames, until the system's dialog (on its own thread) has answered.
+fn wait_for_dialog(h: &mut Harness<'static, App>) {
+    for _ in 0..100 {
+        h.step();
+        if h.state().picking.is_none() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    h.run();
+}
+
+/// With the system's folder dialog, the picker offers it: the folder it gives opens as the
+/// vault; cancelling it leaves the picker open. It runs on its own thread, so the window
+/// keeps answering meanwhile.
 #[test]
 fn the_vault_picker_offers_the_system_dialog() {
     let mut h = harness(Session::new(sample_document()));
@@ -1198,14 +1221,14 @@ fn the_vault_picker_offers_the_system_dialog() {
     h.state_mut().browse(None);
     h.run();
     h.get_by_label("Open folder as vault…").click();
-    h.run();
+    wait_for_dialog(&mut h);
     assert!(h.state().picker.is_some() && h.state().session.vault_root.is_none());
     h.state_mut().pick_folder = Some(|_| {
         let (dir, _) = vault("system-dialog");
         Some(dir)
     });
     h.get_by_label("Open folder as vault…").click();
-    h.run();
+    wait_for_dialog(&mut h);
     assert!(h.state().picker.is_none());
     let root = h.state().session.vault_root.clone().unwrap();
     assert!(root.to_string_lossy().contains("system-dialog"), "{root:?}");

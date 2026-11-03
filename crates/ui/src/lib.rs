@@ -86,8 +86,11 @@ pub struct App {
     confirm_delete: Option<String>,
     /// The Rename dialog, while it is open.
     rename: Option<Rename>,
-    /// The vault picker: the last `vault.browse` answer, or its error.
-    picker: Option<Result<Value, String>>,
+    /// The vault picker, while it is open.
+    picker: Option<dialogs::Picker>,
+    /// The system's folder dialog, while it is open (it runs on its own thread: the window
+    /// keeps answering the desktop meanwhile): the folder chosen comes back here.
+    picking: Option<std::sync::mpsc::Receiver<Option<std::path::PathBuf>>>,
     /// The system's folder dialog, when the window has one (the desktop app sets it): the
     /// picker offers it first, its own folder browser stays for the rest (web, tests).
     pub pick_folder: Option<FolderDialog>,
@@ -161,6 +164,7 @@ impl App {
             confirm_delete: None,
             rename: None,
             picker: None,
+            picking: None,
             recent: Vec::new(),
             copied: None,
             agent_window: false,

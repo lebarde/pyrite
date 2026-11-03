@@ -88,6 +88,48 @@ impl DialogFocus {
     }
 }
 
+/// The vault picker: the path typed, the folders that complete it.
+pub(crate) struct Picker {
+    pub(crate) input: String,
+    /// `vault.completeFolder`'s answer, and the input it was asked for.
+    answer: Option<(String, Value)>,
+    /// The folder chosen in the list (Up, Down).
+    selected: usize,
+    focused: bool,
+    /// Put the caret at the input's end (after a completion).
+    caret_to_end: bool,
+    error: Option<String>,
+}
+
+impl Picker {
+    /// The picker at `start` (its path, `~` for the home folder), else at the home folder.
+    pub(crate) fn new(start: Option<&std::path::Path>) -> Picker {
+        let home = pyrite_engine::io::home();
+        let sep = std::path::MAIN_SEPARATOR;
+        let input = match (start, home) {
+            (Some(s), Some(h)) if s.starts_with(&h) => {
+                let rest = s.strip_prefix(&h).map(|r| r.display().to_string()).unwrap_or_default();
+                if rest.is_empty() { format!("~{sep}") } else { format!("~{sep}{rest}{sep}") }
+            }
+            (Some(s), _) => format!("{}{sep}", s.display()).replace(&format!("{sep}{sep}"), &sep.to_string()),
+            (None, _) => format!("~{sep}"),
+        };
+        Picker { input, answer: None, selected: 0, focused: false, caret_to_end: true, error: None }
+    }
+
+    /// What Enter opens: the folder chosen in the list when a name is being typed after the
+    /// last separator, else the folder typed (when it exists).
+    fn target(&self, answer: &Value, matches: &[Value]) -> Option<String> {
+        let typing = answer["prefix"].as_str().is_some_and(|p| !p.is_empty());
+        if typing {
+            return matches.get(self.selected).and_then(|m| m["path"].as_str()).map(String::from);
+        }
+        (answer["dirExists"].as_bool() == Some(true))
+            .then(|| answer.get("dir").and_then(Value::as_str).map(String::from))
+            .flatten()
+    }
+}
+
 impl App {
     /// The open note changed on disk while it had unsaved edits: which version to keep.
     pub(crate) fn conflict(&mut self, ctx: &egui::Context) {
@@ -340,10 +382,12 @@ impl App {
         }
     }
 
-    /// Show the vault picker at `path` (default: the vault, else the home folder).
+    /// Show the vault picker at `path` (default: the folder holding the vault, else the home
+    /// folder).
     pub(crate) fn browse(&mut self, path: Option<String>) {
-        let params = path.map_or_else(|| json!({}), |p| json!({"path": p}));
-        self.picker = Some(self.session.run("vault.browse", &params).map_err(|e| e.to_string()));
+        let start =
+            path.map(std::path::PathBuf::from).or_else(|| self.session.vault_root.as_deref()?.parent().map(Into::into));
+        self.picker = Some(Picker::new(start.as_deref()));
         self.recent = self
             .session
             .run("vault.recent", &json!({}))
@@ -383,15 +427,61 @@ impl App {
         }
     }
 
-    /// Choose a folder and open it as the vault.
+    /// Choose a folder and open it as the vault: type its path, with the folders that complete
+    /// it listed under the field (`vault.completeFolder`). Up and Down choose one, Tab goes
+    /// into it, Enter opens it as the vault (or the folder typed, when nothing follows its last
+    /// separator), Escape closes; a click goes into a folder, a double click opens it. The
+    /// vaults opened lately come first; the system's dialog is offered when there is one.
     pub(crate) fn picker(&mut self, ctx: &egui::Context) {
-        let Some(state) = self.picker.clone() else { return };
-        let mut close = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
-        let mut go: Option<String> = None;
+        let Some(mut p) = self.picker.take() else { return };
+        // The keys the picker uses, before the field sees them.
+        let [close, enter, tab, up, down] = [Key::Escape, Key::Enter, Key::Tab, Key::ArrowUp, Key::ArrowDown]
+            .map(|k| ctx.input_mut(|i| i.consume_key(Modifiers::NONE, k)));
+        if p.answer.as_ref().is_none_or(|(asked, _)| *asked != p.input) {
+            let answer = self
+                .session
+                .run("vault.completeFolder", &json!({"input": p.input}))
+                .unwrap_or_else(|e| json!({"error": e.to_string()}));
+            p.answer = Some((p.input.clone(), answer));
+            p.selected = 0;
+        }
+        let answer = p.answer.as_ref().map(|(_, a)| a.clone()).unwrap_or_default();
+        let matches: Vec<Value> = answer.get("matches").and_then(Value::as_array).cloned().unwrap_or_default();
+        let moved = up || down;
+        if down {
+            p.selected = p.selected.saturating_add(1).min(matches.len().saturating_sub(1));
+        }
+        if up {
+            p.selected = p.selected.saturating_sub(1);
+        }
         let mut open: Option<String> = None;
+        if tab && let Some(m) = matches.get(p.selected) {
+            p.input = m["complete"].as_str().unwrap_or_default().to_string();
+            p.caret_to_end = true;
+        }
+        if enter {
+            open = p.target(&answer, &matches);
+            if open.is_none() {
+                p.error = Some("No such folder.".into());
+            }
+        }
+        // The system's dialog answered.
+        if let Some(rx) = &self.picking {
+            match rx.try_recv() {
+                Ok(chosen) => {
+                    self.picking = None;
+                    open = chosen.map(|d| d.display().to_string()).or(open);
+                }
+                Err(std::sync::mpsc::TryRecvError::Empty) => {
+                    ctx.request_repaint_after(std::time::Duration::from_millis(100))
+                }
+                Err(std::sync::mpsc::TryRecvError::Disconnected) => self.picking = None,
+            }
+        }
         let mut forget: Option<String> = None;
         let mut system = false;
         let recent = self.recent.clone();
+        let waiting = self.picking.is_some();
         egui::Window::new("Open a vault")
             .collapsible(false)
             .resizable(false)
@@ -422,76 +512,100 @@ impl App {
                     }
                     ui.separator();
                 }
-                if self.pick_folder.is_some() {
-                    if ui
-                        .button("Open folder as vault…")
-                        .on_hover_text("Choose the folder in the system's dialog")
-                        .clicked()
-                    {
-                        system = true;
-                    }
-                    ui.separator();
+                ui.strong("Folder");
+                let out = egui::TextEdit::singleline(&mut p.input)
+                    .hint_text("~/")
+                    .font(egui::TextStyle::Monospace)
+                    .desired_width(f32::INFINITY)
+                    .show(ui);
+                if !p.focused || p.caret_to_end || !out.response.has_focus() {
+                    p.focused = true;
+                    out.response.request_focus();
                 }
-                match &state {
-                    Err(e) => {
-                        ui.colored_label(ui.visuals().error_fg_color, e);
-                        if ui.button("Home folder").clicked() {
-                            go = Some(String::new());
+                if std::mem::take(&mut p.caret_to_end) {
+                    let mut state = out.state;
+                    let end = egui::text::CCursor::new(p.input.chars().count());
+                    state.cursor.set_char_range(Some(egui::text::CCursorRange::one(end)));
+                    state.store(ui.ctx(), out.response.id);
+                }
+                if out.response.changed() {
+                    p.error = None;
+                }
+                ui.label(
+                    egui::RichText::new(
+                        "Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close",
+                    )
+                    .small()
+                    .weak(),
+                );
+                if let Some(e) = answer.get("error").and_then(Value::as_str).or(p.error.as_deref()) {
+                    ui.colored_label(ui.visuals().error_fg_color, e);
+                }
+                egui::ScrollArea::vertical().max_height(280.0).show(ui, |ui| {
+                    for (i, m) in matches.iter().enumerate() {
+                        let name = m["name"].as_str().unwrap_or("");
+                        let label = if m["isVault"].as_bool() == Some(true) {
+                            format!("{name}   (vault)")
+                        } else {
+                            name.to_string()
+                        };
+                        let row = ui.selectable_label(i == p.selected, label);
+                        if moved && i == p.selected {
+                            row.scroll_to_me(None);
+                        }
+                        if row.double_clicked() {
+                            open = m["path"].as_str().map(String::from);
+                        } else if row.clicked() {
+                            p.input = m["complete"].as_str().unwrap_or_default().to_string();
+                            p.caret_to_end = true;
                         }
                     }
-                    Ok(v) => {
-                        let here = v["path"].as_str().unwrap_or("").to_string();
-                        ui.label(egui::RichText::new(&here).monospace());
-                        ui.horizontal(|ui| {
-                            if let Some(parent) = v["parent"].as_str()
-                                && ui.button("Up").clicked()
-                            {
-                                go = Some(parent.to_string());
-                            }
-                            if ui.button("Open this folder").clicked() {
-                                open = Some(here.clone());
-                            }
-                        });
-                        egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
-                            for f in v["folders"].as_array().into_iter().flatten() {
-                                let name = f["name"].as_str().unwrap_or("");
-                                let label = if f["isVault"].as_bool() == Some(true) {
-                                    format!("{name}   (vault)")
-                                } else {
-                                    name.to_string()
-                                };
-                                if ui.button(label).clicked()
-                                    && let Some(p) = f["path"].as_str()
-                                {
-                                    go = Some(p.to_string());
-                                }
-                            }
-                        });
+                    if let Some(more) = answer.get("more").and_then(Value::as_u64).filter(|n| *n > 0) {
+                        ui.label(egui::RichText::new(format!("and {more} more: type more of the name")).small().weak());
                     }
-                }
+                });
+                ui.separator();
+                ui.horizontal(|ui| {
+                    let target = p.target(&answer, &matches);
+                    let tip = target.clone().unwrap_or_else(|| "No such folder".into());
+                    if ui.add_enabled(target.is_some(), egui::Button::new("Open as vault")).on_hover_text(tip).clicked()
+                    {
+                        open = target;
+                    }
+                    if self.pick_folder.is_some() {
+                        let label =
+                            if waiting { "Waiting for the system's dialog…" } else { "Open folder as vault…" };
+                        if ui
+                            .add_enabled(!waiting, egui::Button::new(label))
+                            .on_hover_text("Choose the folder in the system's dialog")
+                            .clicked()
+                        {
+                            system = true;
+                        }
+                    }
+                });
             });
         if system && let Some(dialog) = self.pick_folder {
-            let start = state.as_ref().ok().and_then(|v| v["path"].as_str()).map(std::path::PathBuf::from);
-            // Cancelled: the picker stays.
-            open = dialog(start.as_deref()).map(|p| p.display().to_string()).or(open);
+            let start = answer.get("dir").and_then(Value::as_str).map(std::path::PathBuf::from);
+            let (tx, rx) = std::sync::mpsc::channel();
+            std::thread::spawn(move || {
+                let _ = tx.send(dialog(start.as_deref()));
+            });
+            self.picking = Some(rx);
+            ctx.request_repaint();
         }
-        if let Some(p) = forget {
-            let _ = self.session.run("vault.forget", &json!({"path": p}));
-            let here =
-                self.picker.as_ref().and_then(|r| r.as_ref().ok()).and_then(|v| v["path"].as_str().map(String::from));
-            self.browse(here);
-            return;
+        if let Some(path) = forget {
+            let _ = self.session.run("vault.forget", &json!({"path": path}));
+            self.recent.retain(|v| v["path"].as_str() != Some(path.as_str()));
         }
-        if let Some(p) = go {
-            self.browse(if p.is_empty() { None } else { Some(p) });
-            return;
+        if let Some(path) = open {
+            match self.session.run("vault.open", &json!({"path": path})) {
+                Ok(_) => return,
+                Err(e) => p.error = Some(e.to_string()),
+            }
         }
-        if let Some(p) = open {
-            let _ = self.session.run("vault.open", &json!({"path": p}));
-            close = true;
-        }
-        if close {
-            self.picker = None;
+        if !close {
+            self.picker = Some(p);
         }
     }
 }

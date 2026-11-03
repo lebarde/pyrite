@@ -371,7 +371,7 @@ pub fn for_command(id: &str) -> &'static str {
         "file.copyPath" => "copy",
         "file.copySystemPath" => "terminal",
         "vault.tree" => "folder-tree",
-        "vault.browse" | "vault.folders" => "folder",
+        "vault.browse" | "vault.folders" | "vault.completeFolder" => "folder",
         "vault.open" => "vault",
         "vault.recent" | "vault.openLast" => "history",
         "vault.forget" => "x",

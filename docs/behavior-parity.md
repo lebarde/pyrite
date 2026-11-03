@@ -53,6 +53,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Type `[[` | the vault's notes are listed under the caret for what follows (name starting with it first, then a word of it, then containing it, then the path; up to 10); typing narrows; Up / Down choose (wrapping), Enter or Tab writes the shortest link (the name, or the path when two notes share it) and `]]` (an existing `]]` after the caret is reused); Escape closes the list until another link is started; no list after `#` or `\|` (headings and aliases not suggested yet) | `typing_a_link_suggests_notes_and_completes_it`, `typing_a_link_offers_the_notes` |
 | Insert Template (palette: the template folder's notes to choose from) | the template's body replaces the selection, one undo step; `{{title}}` (the note's name), `{{date}}` / `{{time}}` (the Templates formats, `YYYY-MM-DD` and `HH:mm` by default, local time), `{{date:FORMAT}}` / `{{time:FORMAT}}` with Moment tokens (`YYYY MM DD dddd MMMM Do HH mm ss A`, `[text]`); other `{{…}}` stay; the template's properties join the note's, the note's own values win | `a_template_is_inserted_with_its_placeholders_filled`, `insert_template_offers_the_templates` |
 | New Note, or a link to a missing note, with "Default location for new notes" | vault folder (default), the open note's folder, or a chosen folder (created if needed); an explicit `folder` wins; a link naming folders creates its note there | `new_notes_go_where_the_setting_says` |
+| Open a vault (the picker) | Pyrite's own (Obsidian shows the system's dialog): a path field with the folders completing it (`vault.completeFolder`: those starting with the typed name first); Up/Down choose, Tab goes into the folder, Enter opens it as the vault, Escape closes; recent vaults first; "Open folder as vault…" opens the system's dialog (the XDG portal on Linux, on its own thread) | `folder_paths_complete_as_they_are_typed`, `the_vault_picker_opens_a_folder`, `the_vault_picker_offers_the_system_dialog` (crates/ui) |
 | Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
 | Insert Embed | formats as `![[target#heading]]` transclusion wikilink | `insert_embed_formats_as_transclusion_wikilink` |
 | Add, edit and remove frontmatter properties and tags | updates note metadata and YAML frontmatter properties | `frontmatter_property_and_tag_manipulation` |
@@ -107,6 +108,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-03 | minor | The vault picker completes typed paths (Tab, Enter) |
 | 2026-11-03 | minor | Reading view doesn't edit the note from the window; New Note in a new tab, its title selected; `Mod+P` |
 | 2026-10-23 | minor | Switching vaults closes the old vault's tabs |
 | 2026-10-23 | minor | The title bar, the ribbon, the left panel's foot; canvas media |

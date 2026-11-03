@@ -2416,6 +2416,7 @@ dependencies = [
  "pyrite-ui",
  "rfd",
  "serde_json",
+ "zbus",
 ]
 
 [[package]]

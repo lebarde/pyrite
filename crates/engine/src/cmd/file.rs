@@ -2,7 +2,7 @@
 //! under the session's `FileAccess`. Programmatic calls never open a dialog: the UI asks for
 //! a path and then runs the same command with it.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use pyrite_model::Document;
 use serde_json::{Value, json};
@@ -131,6 +131,14 @@ params! {
 }
 
 params! {
+    pub struct CompleteFolder {
+        /// A folder path being typed: `~/Notes/Pro` (`~` is the home folder; a relative path is
+        /// under the home folder).
+        input: String,
+    }
+}
+
+params! {
     pub struct Browse {
         /// Default: the vault, else the home folder.
         path: Option<FilePath>,
@@ -239,6 +247,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("vault.browse", "Browse Folders", "File › Vault", vault_browse)
             .example(r#"{}"#)
+            .keeps_document(),
+        CommandSpec::new("vault.completeFolder", "Complete Folder Path", "File › Vault", complete_folder)
+            .note("the folders that complete a typed path, each with the text Tab writes")
+            .example(r#"{"input": "~/"}"#)
             .keeps_document(),
         CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open).files()
             .example(r#"{"path": "my-vault"}"#),
@@ -676,6 +688,60 @@ fn vault_browse(s: &mut Session, v: Browse) -> CmdResult {
         "parent": canon.parent(),
         "isVault": io::is_vault(&canon),
         "folders": folders.iter().map(|(n, p)| json!({"name": n, "path": p, "isVault": io::is_vault(p)})).collect::<Vec<_>>(),
+    }))
+}
+
+/// The most folders [`complete_folder`] lists.
+const MAX_COMPLETIONS: usize = 200;
+
+/// Complete a folder path as it is typed (the vault picker's field): the folder the typed
+/// text names up to its last separator, and its subfolders whose name holds what follows,
+/// those that start with it first (case ignored). Each match carries the text Tab writes
+/// (the input, the name, a separator: the next level is then listed) and its full path.
+fn complete_folder(s: &mut Session, v: CompleteFolder) -> CmdResult {
+    let input = v.input.as_str();
+    let sep = |c: char| c == '/' || (cfg!(windows) && c == '\\');
+    let (head, prefix) = match input.rfind(sep) {
+        Some(i) => (input.get(..=i).unwrap_or(""), input.get(i + 1..).unwrap_or("")),
+        None if input == "~" => ("~/", ""),
+        None => ("", input),
+    };
+    let home = io::home();
+    let dir = match head.strip_prefix('~') {
+        Some(rest) => home.clone().map(|h| h.join(rest.trim_start_matches(sep))),
+        None if head.is_empty() => home.clone(),
+        None if Path::new(head).is_absolute() => Some(PathBuf::from(head)),
+        None => home.clone().map(|h| h.join(head)),
+    }
+    .ok_or_else(|| CmdError::Params("no home folder to start from: type an absolute path".into()))?;
+    let head = if input == "~" { "~/" } else { head };
+    let wanted = prefix.to_lowercase();
+    let mut matches: Vec<(bool, String, PathBuf)> = io::list_folders(&s.access, &dir)
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|(name, path)| {
+            let low = name.to_lowercase();
+            let starts = low.starts_with(&wanted);
+            (starts || low.contains(&wanted)).then_some((!starts, name, path))
+        })
+        .collect();
+    // Those that start with the typed text first, each group in name order (stable sort).
+    matches.sort_by_key(|(later, ..)| *later);
+    let total = matches.len();
+    let list: Vec<Value> = matches
+        .into_iter()
+        .take(MAX_COMPLETIONS)
+        .map(|(_, name, path)| {
+            let complete = format!("{head}{name}{}", std::path::MAIN_SEPARATOR);
+            json!({"name": name, "complete": complete, "path": path, "isVault": io::is_vault(&path)})
+        })
+        .collect();
+    Ok(json!({
+        "dir": dir,
+        "dirExists": io::is_folder(&s.access, &dir),
+        "prefix": prefix,
+        "matches": list,
+        "more": total.saturating_sub(MAX_COMPLETIONS),
     }))
 }
 

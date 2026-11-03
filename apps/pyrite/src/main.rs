@@ -40,6 +40,15 @@ impl Desktop {
     }
 }
 
+#[cfg(any(
+    target_os = "linux",
+    target_os = "freebsd",
+    target_os = "dragonfly",
+    target_os = "netbsd",
+    target_os = "openbsd"
+))]
+mod portal;
+
 impl eframe::App for Desktop {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.app.logic(ctx);
@@ -280,9 +289,20 @@ fn refresh_icon_cache(data: &std::path::Path) {
     }
 }
 
-/// The system's folder dialog (the XDG desktop portal on Linux, the native one on macOS and
-/// Windows), for the vault picker.
+/// The system's folder dialog (the XDG desktop portal on Linux and the BSDs, the native one
+/// on macOS and Windows), for the vault picker. It runs on its own thread.
 fn pick_folder(start: Option<&std::path::Path>) -> Option<std::path::PathBuf> {
+    #[cfg(any(
+        target_os = "linux",
+        target_os = "freebsd",
+        target_os = "dragonfly",
+        target_os = "netbsd",
+        target_os = "openbsd"
+    ))]
+    match portal::pick_folder("Open folder as vault", start) {
+        Ok(chosen) => return chosen,
+        Err(e) => pyrite_engine::log::debug(&format!("folder dialog: no desktop portal ({e}), trying rfd")),
+    }
     let mut dialog = rfd::FileDialog::new().set_title("Open folder as vault");
     if let Some(dir) = start {
         dialog = dialog.set_directory(dir);

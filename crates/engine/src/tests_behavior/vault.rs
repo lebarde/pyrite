@@ -508,3 +508,35 @@ fn new_notes_take_the_name_setting() {
     assert_eq!(t.options.new_note_name, "Untitled");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The vault picker's field: a typed path completes to the subfolders that hold what follows
+/// its last separator, those starting with it first; Tab writes `complete`, which lists the
+/// next level (owner's request, 2026-10).
+#[test]
+fn folder_paths_complete_as_they_are_typed() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-complete-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    for d in ["Notes", "notebook", "Projects/Pyrite", "My notes", ".hidden"] {
+        std::fs::create_dir_all(dir.join(d)).unwrap();
+    }
+    std::fs::create_dir_all(dir.join("Projects/Pyrite/.pyrite")).unwrap();
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    let root = format!("{}/", dir.display());
+    let names = |r: &serde_json::Value| -> Vec<String> {
+        r["matches"].as_array().unwrap().iter().map(|m| m["name"].as_str().unwrap().to_string()).collect()
+    };
+    let r = s.run("vault.completeFolder", &json!({"input": format!("{root}not")})).unwrap();
+    assert_eq!(names(&r), ["notebook", "Notes", "My notes"], "starting with it first, case ignored");
+    let sep = std::path::MAIN_SEPARATOR;
+    assert_eq!(r["matches"][0]["complete"], json!(format!("{root}notebook{sep}")));
+    let r = s.run("vault.completeFolder", &json!({"input": format!("{root}Projects/")})).unwrap();
+    assert_eq!(names(&r), ["Pyrite"]);
+    assert_eq!(r["matches"][0]["isVault"], json!(true));
+    let r = s.run("vault.completeFolder", &json!({"input": root})).unwrap();
+    assert_eq!(names(&r).len(), 4, "hidden folders are left out");
+    let r = s.run("vault.completeFolder", &json!({"input": format!("{root}missing/x")})).unwrap();
+    assert_eq!(r["dirExists"], json!(false));
+    assert!(names(&r).is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -598,6 +598,7 @@ fn command_traits_are_flags_matching_their_areas() {
             "vault.tree",
             "vault.folders",
             "vault.browse",
+            "vault.completeFolder",
             "vault.recent",
             "file.revealInNavigation",
             "file.showInSystemExplorer",

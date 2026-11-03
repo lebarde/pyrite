@@ -14,8 +14,10 @@
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
  *     menu > item (.title .danger :hover :disabled)   a context menu
+ *     menu > cell (.is-selected)                    the table picker's squares
  *     editor > item (.action :hover), span.hint      an empty tab: what to do
  *     editor
+ *       button.table-add (:hover)                   a table's + (a row under it, a column at its right)
  *       p (.footnote-def), h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
  *       tr (.head .delimiter) > th | td, div (.math-block)   one per line; .is-active on the caret's
  *                                                     lines, .is-source where syntax shows
@@ -222,6 +224,11 @@ menu item:disabled { color: var(--text-faint); }
 menu item.title { color: var(--text-muted); font-weight: bold; }
 menu item.danger { color: var(--text-error); }
 menu item.danger:hover { background: color-mix(in srgb, var(--text-error) 14%, transparent); }
+menu cell { border: 1px solid var(--border); border-radius: 2px; }
+menu cell.is-selected { background: var(--active); border-color: var(--accent); }
+
+editor button.table-add { color: var(--text-muted); background: var(--background-secondary); padding: 2px; }
+editor button.table-add:hover { color: var(--text); background: var(--background-hover); }
 
 palette { background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
 palette input { background: var(--background-secondary); border-radius: var(--radius); padding: 6px; }

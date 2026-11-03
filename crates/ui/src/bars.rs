@@ -1,6 +1,7 @@
 //! The two bars of buttons: the toolbar down the left side, the ribbon (notes, history, the
 //! graph, the Quick Switcher, the daily note, a canvas, the palette), and the formatting bar
-//! under the note (Markdown structure, hidden from Settings › Editor). Buttons are command ids,
+//! in the note's frame (Markdown structure, a table of the size chosen on a grid; placed or
+//! hidden from Settings › Editor). Buttons are command ids,
 //! never closures: everything they do, an agent can do. Their boxes are styled by
 //! `toolbar > button` and `formatbar > button`.
 
@@ -40,6 +41,7 @@ pub const FORMATBAR: &[&[&str]] = &[
         "format.numberedList",
         "format.taskList",
         "format.codeBlock",
+        "table.insert",
     ],
     &["link.insertWikilink"],
 ];
@@ -171,6 +173,12 @@ impl App {
                                     }
                                 }
                             });
+                        }
+                    } else if *id == "table.insert" {
+                        // The size is chosen on a grid, under the button.
+                        if resp.clicked() && on {
+                            let at = resp.rect.left_bottom() + egui::vec2(0.0, 4.0);
+                            self.table_picker = Some(crate::table_picker::TablePicker::new(Some(at)));
                         }
                     } else if resp.clicked() && on {
                         self.run(id, json!({}));

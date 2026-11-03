@@ -537,3 +537,82 @@ fn tables_are_edited_cell_by_cell() {
     assert_eq!(t.tab.doc.plain_text(), "text\n| Column 1 | Column 2 |\n| --- | --- |\n|  |  |");
     assert_eq!(t.selected_text(), "Column 1");
 }
+
+/// Backspace and Delete stay in their cell (owner's bug, 2026-11-03: deleting a cell's last
+/// character took its pipe too, with the next press): at a cell's start, or in an emptied
+/// cell, they delete nothing; a word at a time stops at the cell's edge.
+#[test]
+fn deleting_in_a_cell_keeps_the_pipes() {
+    let mut s = session("| ab | cd |\n| --- | --- |\n| x | y |");
+    let at = |s: &mut Session, block: usize, off: usize| {
+        s.run("select.set", &json!({"anchor": {"block": block, "off": off}, "focus": {"block": block, "off": off}}))
+            .unwrap();
+    };
+    at(&mut s, 2, 3);
+    for _ in 0..4 {
+        s.run("table.deleteBackward", &json!({})).unwrap();
+    }
+    assert_eq!(s.tab.doc.block(2).unwrap().text, "|  | y |", "x went, the pipes stay");
+    s.run("text.insert", &json!({"text": "z"})).unwrap();
+    assert_eq!(s.tab.doc.block(2).unwrap().text, "| z | y |", "typed back into the cell");
+    // Delete at a cell's end deletes nothing; inside, a character.
+    at(&mut s, 2, 7);
+    s.run("table.deleteForward", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.block(2).unwrap().text, "| z | y |");
+    at(&mut s, 2, 6);
+    for _ in 0..3 {
+        s.run("table.deleteForward", &json!({})).unwrap();
+    }
+    assert_eq!(s.tab.doc.block(2).unwrap().text, "| z |  |");
+    // A word at a time, within the cell.
+    at(&mut s, 0, 4);
+    s.run("table.deleteBackward", &json!({"word": true})).unwrap();
+    s.run("table.deleteBackward", &json!({"word": true})).unwrap();
+    assert_eq!(s.tab.doc.block(0).unwrap().text, "|  | cd |");
+    at(&mut s, 0, 5);
+    s.run("table.deleteForward", &json!({"word": true})).unwrap();
+    s.run("table.deleteForward", &json!({"word": true})).unwrap();
+    assert_eq!(s.tab.doc.block(0).unwrap().text, "|  |  |");
+}
+
+/// The table's menu (owner's request, 2026-11-03, after Obsidian, LibreOffice and Word):
+/// rows and columns move, a column is aligned, rows and columns are added at the end (the
+/// table's `+`), the table is deleted.
+#[test]
+fn tables_rows_and_columns_move_align_and_grow() {
+    let mut s = session("before\n| A | B |\n| --- | --- |\n| 1 | 2 |\n| 3 | 4 |\nafter");
+    let at = |s: &mut Session, block: usize, off: usize| {
+        s.run("select.set", &json!({"anchor": {"block": block, "off": off}, "focus": {"block": block, "off": off}}))
+            .unwrap();
+    };
+    at(&mut s, 3, 2);
+    assert!(s.run("table.moveRowUp", &json!({})).is_err(), "the header stays on top");
+    s.run("table.moveRowDown", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.block(3).unwrap().text, "| 3 | 4 |");
+    assert_eq!(s.tab.doc.block(4).unwrap().text, "| 1 | 2 |");
+    assert_eq!(s.tab.sel.focus.block, 4, "the caret goes with its row");
+    assert!(s.run("table.moveRowDown", &json!({})).is_err(), "the last row");
+    s.run("table.moveColumnRight", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "before\n| B | A |\n| --- | --- |\n| 4 | 3 |\n| 2 | 1 |\nafter");
+    s.run("table.alignColumn", &json!({"align": "center"})).unwrap();
+    assert_eq!(s.tab.doc.block(2).unwrap().text, "| --- | :---: |");
+    s.run("table.alignColumn", &json!({"align": "right"})).unwrap();
+    assert_eq!(s.tab.doc.block(2).unwrap().text, "| --- | ---: |");
+    // The `+` under the table and at its right: from any of its lines, the caret elsewhere.
+    at(&mut s, 0, 0);
+    s.run("table.addRow", &json!({"block": 1})).unwrap();
+    assert_eq!(s.tab.doc.block(5).unwrap().text, "|  |  |");
+    s.run("table.addColumn", &json!({"block": 1})).unwrap();
+    assert_eq!(s.tab.doc.block(1).unwrap().text, "| B | A |  |");
+    assert_eq!(s.tab.doc.block(2).unwrap().text, "| --- | ---: | --- |");
+    assert!(s.run("table.addRow", &json!({"block": 0})).is_err(), "not a table's line");
+    s.run("table.delete", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "before\nafter");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.block(1).unwrap().text, "| B | A |  |");
+    // The owner's sample table: no spaces around the pipes.
+    let mut t = session("| Test premier tableau|Test deuxième tableau |\n| --- | --- |\n|  |  |");
+    at(&mut t, 0, 21);
+    t.run("table.moveColumnRight", &json!({})).unwrap();
+    assert_eq!(t.tab.doc.block(0).unwrap().text, "| Test deuxième tableau | Test premier tableau |");
+}

@@ -239,6 +239,13 @@ impl Editor {
                     paint_box(ui.painter(), r, rs);
                 }
                 self.paint(ui, &lines, view, &editor_style);
+                // A table's `+` under it and at its right (Live Preview, the pointer over it).
+                if view.active
+                    && mode == Mode::LivePreview
+                    && let Some(a) = table_handles(ui, look, &st, &lines, view)
+                {
+                    asked = Some(a);
+                }
                 if mode != Mode::Reading && view.active {
                     self.caret(ui, &lines, view, content, &editor_style);
                 }
@@ -839,4 +846,47 @@ impl Editor {
         }
         hit_lines(&self.lines, doc, pos2(x, y))
     }
+}
+
+/// The `+` of each rendered table in view (owner's request, 2026-11-03): under its last row it
+/// adds a row, at its right a column (`table.addRow`, `table.addColumn`). They show while the
+/// pointer is over the table or them; their look is `editor button.table-add`.
+fn table_handles(ui: &mut egui::Ui, look: &mut Look, st: &Structure, lines: &[Line], view: View<'_>) -> Option<Action> {
+    // Each table's box on screen, with one of its lines.
+    let mut boxes: Vec<(usize, Rect, usize)> = Vec::new();
+    for line in lines {
+        let Some(&e) = st.entries.get(line.seq) else { continue };
+        let info = st.line(view.doc, e, view.sel, view.active);
+        let Some(t) = info.table.filter(|_| !info.active) else { continue };
+        match boxes.iter_mut().find(|b| b.0 == t) {
+            Some(b) => b.1 = b.1.union(line.frame),
+            None => boxes.push((t, line.frame, line.block)),
+        }
+    }
+    let pointer = ui.input(|i| i.pointer.hover_pos());
+    let mut asked = None;
+    for (t, rect, block) in boxes {
+        let side = 16.0;
+        let right =
+            Rect::from_min_max(pos2(rect.right() + 4.0, rect.top()), pos2(rect.right() + 4.0 + side, rect.bottom()));
+        let under =
+            Rect::from_min_max(pos2(rect.left(), rect.bottom() + 2.0), pos2(rect.right(), rect.bottom() + 2.0 + side));
+        let near = rect.union(right).union(under).expand(4.0);
+        if !pointer.is_some_and(|p| near.contains(p)) {
+            continue;
+        }
+        for (r, id, label) in [(under, "table.addRow", "Add row"), (right, "table.addColumn", "Add column")] {
+            let resp = ui.interact(r, ui.id().with(("table-add", t, id)), Sense::click());
+            resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
+            let state = if resp.hovered() { pyrite_engine::style::State::HOVER } else { 0 };
+            let style = look.style(&[EDITOR, Node::with("button", &["table-add"]).state(state)]);
+            paint_box(ui.painter(), r, &style);
+            let icon = Rect::from_center_size(r.center(), vec2(side - 4.0, side - 4.0));
+            crate::icons::paint("plus", ui.painter(), icon, tint(style.color, &style));
+            if resp.on_hover_text(label).clicked() {
+                asked = Some(Action::Run(id, serde_json::json!({"block": block})));
+            }
+        }
+    }
+    asked
 }

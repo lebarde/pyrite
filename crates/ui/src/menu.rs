@@ -107,8 +107,8 @@ pub fn submenu<R>(
     egui::containers::menu::SubMenu::new().show(ui, &resp, |ui| content(ui, look)).map(|r| r.inner)
 }
 
-/// The editor's context menu (a right click in the note), like Obsidian's: links, then the
-/// Format, Paragraph and Insert submenus, then the clipboard. The command chosen, with its
+/// The editor's context menu (a right click in the note), like Obsidian's: links, a table's
+/// rows and columns, then the Format, Paragraph and Insert submenus, then the clipboard. The command chosen, with its
 /// parameters.
 pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'static str, serde_json::Value)> {
     use serde_json::json;
@@ -125,6 +125,53 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
         ui.separator();
     }
     let mut sub: Option<(&'static str, serde_json::Value)> = None;
+    // In a table (a right click there puts the caret in the cell under the pointer): its rows,
+    // its columns, as in Obsidian and word processors.
+    let in_table = s.registry().get("table.nextCell").is_some_and(|c| (c.enabled)(s).is_none());
+    if in_table {
+        submenu(ui, look, "table", "Row", |ui, look| {
+            for (id, label) in [
+                ("table.insertRowAbove", "Insert row above"),
+                ("table.insertRowBelow", "Insert row below"),
+                ("table.moveRowUp", "Move row up"),
+                ("table.moveRowDown", "Move row down"),
+            ] {
+                if command(ui, look, s, id, Some(label)) {
+                    sub = Some((id, json!({})));
+                }
+            }
+            ui.separator();
+            if command_with(ui, look, s, "table.deleteRow", Some("Delete row"), &["danger"]) {
+                sub = Some(("table.deleteRow", json!({})));
+            }
+        });
+        submenu(ui, look, "table", "Column", |ui, look| {
+            for (id, label) in [
+                ("table.insertColumnLeft", "Insert column left"),
+                ("table.insertColumnRight", "Insert column right"),
+                ("table.moveColumnLeft", "Move column left"),
+                ("table.moveColumnRight", "Move column right"),
+            ] {
+                if command(ui, look, s, id, Some(label)) {
+                    sub = Some((id, json!({})));
+                }
+            }
+            ui.separator();
+            for (align, label) in [("left", "Align left"), ("center", "Align center"), ("right", "Align right")] {
+                if command(ui, look, s, "table.alignColumn", Some(label)) {
+                    sub = Some(("table.alignColumn", json!({"align": align})));
+                }
+            }
+            ui.separator();
+            if command_with(ui, look, s, "table.deleteColumn", Some("Delete column"), &["danger"]) {
+                sub = Some(("table.deleteColumn", json!({})));
+            }
+        });
+        if command_with(ui, look, s, "table.delete", Some("Delete table"), &["danger"]) {
+            sub = Some(("table.delete", json!({})));
+        }
+        ui.separator();
+    }
     submenu(ui, look, "type", "Format", |ui, look| {
         for (id, label) in [
             ("format.bold", "Bold"),
@@ -171,6 +218,9 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
             if command(ui, look, s, id, Some(label)) {
                 sub = Some((id, json!({})));
             }
+        }
+        if command(ui, look, s, "table.insert", Some("Table…")) {
+            sub = Some(("table.insert", json!({})));
         }
         if command(ui, look, s, "tools.insertTemplate", Some("Template…")) {
             sub = Some(("tools.insertTemplate", json!({})));

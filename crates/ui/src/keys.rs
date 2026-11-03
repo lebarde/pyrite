@@ -43,23 +43,30 @@ impl App {
         }
     }
 
-    /// The table command a key runs, when the caret is in a table shown as one.
-    fn table_key(&self, key: Key, m: Modifiers) -> Option<&'static str> {
+    /// The table command a key runs, with its parameters, when the caret is in a table shown
+    /// as one. Backspace and Delete (a word at a time with Mod) stay in the cell.
+    fn table_key(&self, key: Key, m: Modifiers) -> Option<(&'static str, Value)> {
         let s = &self.session;
-        if s.appearance.mode != Mode::LivePreview || m.command || m.alt {
+        if s.appearance.mode != Mode::LivePreview || m.alt {
             return None;
         }
         let collapsed = s.tab.sel.is_collapsed();
-        let id = match (key, m.shift) {
-            (Key::Tab, false) => "table.nextCell",
-            (Key::Tab, true) => "table.prevCell",
-            (Key::Enter, false) => "table.nextRow",
-            (Key::ArrowLeft, false) if collapsed => "table.caretLeft",
-            (Key::ArrowRight, false) if collapsed => "table.caretRight",
+        let deleting = matches!(key, Key::Backspace | Key::Delete) && collapsed && !m.shift;
+        if m.command && !deleting {
+            return None;
+        }
+        let (id, params) = match (key, m.shift) {
+            (Key::Tab, false) => ("table.nextCell", json!({})),
+            (Key::Tab, true) => ("table.prevCell", json!({})),
+            (Key::Enter, false) => ("table.nextRow", json!({})),
+            (Key::ArrowLeft, false) if collapsed => ("table.caretLeft", json!({})),
+            (Key::ArrowRight, false) if collapsed => ("table.caretRight", json!({})),
+            (Key::Backspace, _) if deleting => ("table.deleteBackward", json!({"word": m.command})),
+            (Key::Delete, _) if deleting => ("table.deleteForward", json!({"word": m.command})),
             _ => return None,
         };
         let spec = s.registry().get(id)?;
-        (spec.enabled)(s).is_none().then_some(id)
+        (spec.enabled)(s).is_none().then_some((id, params))
     }
 
     pub(crate) fn typed(&mut self, id: &str, params: Value) {
@@ -142,12 +149,12 @@ impl App {
         }
         // In a table (Live Preview shows it as one): Tab and Shift+Tab go from cell to cell,
         // Enter down the column, Left and Right step over the pipes.
-        if let Some(id) = self.table_key(key, modifiers) {
+        if let Some((id, params)) = self.table_key(key, modifiers) {
             // Tab is the table's: egui doesn't move the focus to another widget with it.
             ctx.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
             self.editor.reset_goal();
             self.editor.reveal = true;
-            self.run(id, json!({}));
+            self.run(id, params);
             return;
         }
         let vertical = matches!(key, Key::ArrowUp | Key::ArrowDown | Key::PageUp | Key::PageDown);

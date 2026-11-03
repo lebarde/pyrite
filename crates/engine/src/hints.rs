@@ -128,6 +128,8 @@ pub fn hints(s: &Session) -> Vec<Hint> {
             (Err("Tab"), "Next cell"),
             (Err("Shift+Tab"), "Previous cell"),
             (Err("Enter"), "Next row"),
+            (Ok("table.insertRowBelow"), "New row"),
+            (Ok("table.insertColumnRight"), "New column"),
             (Ok("workspace.commandPalette"), "Commands"),
         ],
         Context::OnLink => &[

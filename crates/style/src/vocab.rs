@@ -83,10 +83,10 @@ pub const NODES: &[NodeDef] = &[
     ),
     node(
         "button",
-        &["is-active", "close"],
+        &["is-active", "close", "table-add"],
         &["hover", "active", "disabled"],
-        &["titlebar", "toolbar", "formatbar", "tabbar", "tab", "sidebar"],
-        "a button: in the title bar (`.close`: the window's close button), the toolbar or the formatting bar, New Tab in the tab bar, a tab's close button, a side panel's view or footer (`.is-active`: the view shown, a side panel shown)",
+        &["titlebar", "toolbar", "formatbar", "tabbar", "tab", "sidebar", "editor"],
+        "a button: in the title bar (`.close`: the window's close button), the toolbar or the formatting bar, New Tab in the tab bar, a tab's close button, a side panel's view or footer (`.is-active`: the view shown, a side panel shown), a table's `+` in the note (`.table-add`: a row under it, a column at its right)",
     ),
     node(
         "formatbar",
@@ -113,6 +113,13 @@ pub const NODES: &[NodeDef] = &[
         "a row: a file or folder, a backlink, a command or a note in the palette, a suggested link, an action in an empty tab, a context menu's command (`.title`: its heading, `.danger`: what deletes, `.section`: a panel's section header such as Unlinked mentions)",
     ),
     node("menu", &[], &[], &["app"], "a context menu (its rows are `item`s with their command's icon)"),
+    node(
+        "cell",
+        &["is-selected"],
+        &[],
+        &["menu"],
+        "a square of the table picker (Insert Table…): `.is-selected` within the size chosen",
+    ),
     node("graph", &[], &[], &["app"], "the graph view: its background; its colour, font and size are the dots' labels"),
     node(
         "node",

@@ -31,6 +31,7 @@ mod dialogs;
 mod keys;
 mod palette;
 mod panes;
+pub mod table_picker;
 
 use dialogs::{History, Rename};
 pub use keys::shortcut_name;
@@ -137,6 +138,8 @@ pub struct App {
     vault_list: Option<(u64, Vec<Value>)>,
     /// The help window (`workspace.openHelp`'s answer), while it is open.
     help: Option<Value>,
+    /// The table picker (Insert Table…), while it is open.
+    pub table_picker: Option<table_picker::TablePicker>,
 }
 
 /// Asks the system to choose a folder, starting at the given one; `None` when cancelled.
@@ -186,6 +189,7 @@ impl App {
             icon: None,
             vault_list: None,
             help: None,
+            table_picker: None,
         };
         // The caret of a reopened note is brought into view.
         app.editor.reveal = true;
@@ -218,6 +222,16 @@ impl App {
             });
             if let Some(from) = from {
                 self.rename = Some(Rename::new(&from));
+            }
+            return;
+        }
+        // Insert Table without a size (its shortcut, the palette, a menu): the picker asks for
+        // it on a grid.
+        if id == "table.insert" && params.get("rows").is_none() && params.get("columns").is_none() {
+            if self.session.appearance.mode == Mode::Reading {
+                self.session.status = "Reading view: switch to editing (Mod+E) to change the note.".into();
+            } else if self.table_picker.is_none() {
+                self.table_picker = Some(table_picker::TablePicker::new(None));
             }
             return;
         }
@@ -459,6 +473,7 @@ impl App {
             && self.session.disk.conflict.is_none()
             && self.picker.is_none()
             && self.help.is_none()
+            && self.table_picker.is_none()
             && !field
         {
             self.keyboard(&ctx);
@@ -628,6 +643,7 @@ impl App {
         self.picker(&ctx);
         self.agent_control(&ctx);
         self.local_history(&ctx);
+        self.table_picker(&ctx);
         if let Some(text) = self.copied.take() {
             ctx.copy_text(text);
         }

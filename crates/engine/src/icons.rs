@@ -95,6 +95,7 @@ pub const ICONS: &[(&str, &str)] = &[
     ("sidebar-right", "M3 4h18v16H3z M15 4v16 M17 8h2 M17 11h2"),
     // A tab: a folder-like card.
     ("tab-plus", "M3 19V5h9l2 3h7v11z M12 11v6 M9 14h6"),
+    ("plus", "M12 5v14 M5 12h14"),
     ("tab-close", "M3 19V5h9l2 3h7v11z M9.5 11.5l5 5 M14.5 11.5l-5 5"),
     ("tab-next", "M3 19V5h9l2 3h7v11z M8 13.5h8 M13 10.5l3 3-3 3"),
     ("tab-prev", "M3 19V5h9l2 3h7v11z M16 13.5H8 M11 10.5l-3 3 3 3"),

@@ -1979,3 +1979,122 @@ fn tables_are_edited_as_tables() {
     h.run();
     assert_eq!(h.state().session.tab.doc.plain_text(), "| A | B |\n| --- | --- |\n| 1 | 2 |\n| a\\|b |  |");
 }
+
+/// Backspace in a table cell stays in it (owner's bug, 2026-11-03: emptying a cell took its
+/// pipe too, at the next press): at the cell's start nothing is deleted.
+#[test]
+fn backspace_in_a_cell_keeps_the_pipes() {
+    let doc = pyrite_engine::model::Document::from_text("| A | B |\n| --- | --- |\n| 1 | 2 |").unwrap();
+    let mut s = Session::new(doc);
+    s.run("select.set", &json!({"anchor": {"block": 2, "off": 3}, "focus": {"block": 2, "off": 3}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    for _ in 0..3 {
+        h.key_press(Key::Backspace);
+        h.run();
+    }
+    assert_eq!(h.state().session.tab.doc.block(2).unwrap().text, "|  | 2 |");
+    h.input_mut().events.push(egui::Event::Text("x".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.block(2).unwrap().text, "| x | 2 |");
+}
+
+/// Insert Table asks for the size on a grid (owner's request, 2026-11-03): from the formatting
+/// bar's button or the shortcut; the pointer or the arrows choose, a click or Enter inserts,
+/// Escape gives up.
+#[test]
+fn a_table_is_inserted_from_a_grid() {
+    let doc = pyrite_engine::model::Document::from_text("text").unwrap();
+    let mut s = Session::new(doc);
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 4}, "focus": {"block": 0, "off": 4}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Insert Table").click();
+    h.run();
+    assert!(h.state().table_picker.is_some(), "the button opens the grid");
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.state().table_picker.is_none(), "Escape gives up");
+    assert_eq!(h.state().session.tab.doc.plain_text(), "text");
+    // The shortcut opens it at the caret; the arrows choose: 4 columns, a header and 1 row.
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::ALT, Key::T);
+    h.run();
+    assert!(h.state().table_picker.is_some(), "Mod+Alt+T opens the grid");
+    h.key_press(Key::ArrowRight);
+    h.key_press(Key::ArrowUp);
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().table_picker.is_none());
+    assert_eq!(
+        h.state().session.tab.doc.plain_text(),
+        "text\n| Column 1 | Column 2 | Column 3 | Column 4 |\n| --- | --- | --- | --- |\n|  |  |  |  |"
+    );
+    // A click on the grid inserts the size under the pointer.
+    h.state_mut().run("select.set", json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}}));
+    h.state_mut().run("table.insert", json!({}));
+    h.run();
+    let grid = h.get_by_label("Table size").rect();
+    let step = grid.width() / crate::table_picker::GRID as f32;
+    let at = grid.min + egui::vec2(step * 1.5, step * 2.5);
+    h.hover_at(at);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+    assert_eq!(h.state().session.tab.doc.block(1).unwrap().text, "| Column 1 | Column 2 |", "2 columns");
+    assert_eq!(h.state().session.tab.doc.block(4).unwrap().text, "|  |  |", "a header and 2 rows");
+}
+
+/// A table's `+` (owner's request, 2026-11-03): under it a row, at its right a column; they
+/// show while the pointer is over the table. A right click in a cell offers its rows and
+/// columns.
+#[test]
+fn a_tables_plus_buttons_and_menu_add_rows_and_columns() {
+    let doc = pyrite_engine::model::Document::from_text("intro\n| A | B |\n| --- | --- |\n| 1 | 2 |\nend").unwrap();
+    let mut s = Session::new(doc);
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    assert!(h.query_by_label("Add row").is_none(), "hidden away from the table");
+    let row = h.state().editor.lines.iter().find(|l| l.block == 3).map(|l| l.screen_rect()).expect("row");
+    h.hover_at(row.center());
+    h.run();
+    h.get_by_label("Add column").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.block(1).unwrap().text, "| A | B |  |");
+    h.hover_at(row.center());
+    h.run();
+    h.get_by_label("Add row").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.block(4).unwrap().text, "|  |  |  |");
+    // The right click: the caret goes into the cell, the menu has the table's rows.
+    let first = h.state().editor.lines.iter().find(|l| l.block == 3).map(|l| l.screen_rect()).expect("row");
+    let p = egui::pos2(first.left() + 12.0, first.center().y);
+    h.hover_at(p);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Secondary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+    h.run();
+    h.get_by_label("Column");
+    h.get_by_label("Delete table");
+    h.get_by_label("Row").hover();
+    h.run();
+    h.get_all_by_label("Move row down").last().expect("the menu row").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.block(3).unwrap().text, "|  |  |  |");
+    assert_eq!(h.state().session.tab.doc.block(4).unwrap().text, "| 1 | 2 |  |");
+}

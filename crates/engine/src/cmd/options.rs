@@ -35,6 +35,13 @@ params! {
 }
 
 params! {
+    pub struct NoteName {
+        /// The name, without `.md` ("" for "Untitled").
+        name: String,
+    }
+}
+
+params! {
     pub struct AttachmentFolder {
         /// A vault folder, "" for its root, "./" or "./sub" under the open note's folder.
         folder: String,
@@ -88,6 +95,9 @@ pub fn specs() -> Vec<CommandSpec> {
         )
         .example(r#"{"folder": "Inbox"}"#)
         .keeps_document(),
+        CommandSpec::new("files.setNewNoteName", "Name of New Notes", "Settings › Files and links", set_new_note_name)
+            .example(r#"{"name": "Note"}"#)
+            .keeps_document(),
         CommandSpec::new(
             "files.setAttachmentFolder",
             "Default Location for New Attachments",
@@ -175,6 +185,22 @@ fn set_attachment_folder(s: &mut Session, v: AttachmentFolder) -> CmdResult {
     };
     s.options.attachment_folder = folder;
     done(s, json!({"folder": s.options.attachment_folder}))
+}
+
+fn set_new_note_name(s: &mut Session, v: NoteName) -> CmdResult {
+    let name = v.name.trim();
+    let name = name.strip_suffix(".md").unwrap_or(name).trim();
+    if name.len() > MAX_SETTING {
+        return Err(CmdError::Params(format!("`name` is at most {MAX_SETTING} bytes")));
+    }
+    if let Some(c) = pyrite_model::forbidden_name_char(name) {
+        return Err(CmdError::Params(format!("a note's name can't contain {c}")));
+    }
+    if name.starts_with('.') {
+        return Err(CmdError::Params("a note's name can't start with a dot (the file would be hidden)".into()));
+    }
+    s.options.new_note_name = if name.is_empty() { crate::options::DEFAULT_NOTE_NAME.into() } else { name.into() };
+    done(s, json!({"name": s.options.new_note_name}))
 }
 
 fn set_templates_folder(s: &mut Session, v: TemplatesFolder) -> CmdResult {

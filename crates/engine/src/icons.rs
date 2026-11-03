@@ -379,6 +379,7 @@ pub fn for_command(id: &str) -> &'static str {
         "vault.moveFile" => "folder-move",
         "files.setUpdateLinks" => "link",
         "files.setNewNoteLocation" | "files.setNewNoteFolder" => "folder",
+        "files.setNewNoteName" => "new",
         "templates.setFolder" => "template",
         "templates.setDateFormat" => "calendar",
         "templates.setTimeFormat" => "clock",

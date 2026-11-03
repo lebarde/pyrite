@@ -122,6 +122,9 @@ pub struct Editor {
     title: (u64, String),
     /// Why a character typed in the title was left out (shown under it while it has the focus).
     title_notice: Option<String>,
+    /// The inline title takes the focus at the next frame, its name selected (a new note:
+    /// typing replaces "Untitled").
+    pub edit_title: bool,
     /// Where the inline title was placed last (tests click it).
     pub title_rect: Option<Rect>,
     /// The last footnote jump (tests).
@@ -676,6 +679,14 @@ impl Editor {
         let editing = ui.memory(|m| m.has_focus(id));
         if !editing || self.title.0 != tab {
             self.title = (tab, name.to_string());
+        }
+        if std::mem::take(&mut self.edit_title) {
+            use egui::text::{CCursor, CCursorRange};
+            let mut state = egui::TextEdit::load_state(ui.ctx(), id).unwrap_or_default();
+            let all = CCursorRange::two(CCursor::new(0), CCursor::new(self.title.1.chars().count()));
+            state.cursor.set_char_range(Some(all));
+            state.store(ui.ctx(), id);
+            ui.memory_mut(|m| m.request_focus(id));
         }
         let edit = egui::TextEdit::singleline(&mut self.title.1)
             .id(id)

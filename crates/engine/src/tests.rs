@@ -55,13 +55,21 @@ fn every_command_has_an_icon() {
 #[test]
 fn shortcuts_are_unique() {
     let reg = cmd::registry();
-    let mut keys: Vec<String> =
-        reg.all().iter().filter(|s| !s.shortcut.is_empty()).map(|s| s.shortcut.to_ascii_lowercase()).collect();
+    let mut keys: Vec<String> = reg
+        .all()
+        .iter()
+        .flat_map(|s| [s.shortcut, s.also])
+        .filter(|k| !k.is_empty())
+        .map(|k| k.to_ascii_lowercase())
+        .collect();
     let n = keys.len();
     keys.sort();
     keys.dedup();
     assert_eq!(n, keys.len(), "two commands share a shortcut");
     assert_eq!(reg.by_shortcut("mod+b").map(|s| s.id), Some("format.bold"));
+    // The palette: Mod+P as in Obsidian, and Mod+Shift+P (owner's request, 2026-10).
+    assert_eq!(reg.by_shortcut("Mod+P").map(|s| s.id), Some("workspace.commandPalette"));
+    assert_eq!(reg.by_shortcut("Mod+Shift+P").map(|s| s.id), Some("workspace.commandPalette"));
 }
 
 /// The never-crash test: every command, junk parameters, never a panic.

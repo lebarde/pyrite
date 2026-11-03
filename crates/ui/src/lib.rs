@@ -214,10 +214,22 @@ impl App {
             }
             return;
         }
+        // Reading view shows the note: the window doesn't change its text there (keys, menus,
+        // the format bar), but a checkbox can still be ticked, as in Obsidian. Agents and the
+        // command line run every command (they don't go through here).
+        let edits = self.session.registry().get(id).is_some_and(|s| s.edits_note());
+        if edits && self.session.appearance.mode == Mode::Reading && id != "format.toggleTask" {
+            self.session.status = "Reading view: switch to editing (Mod+E) to change the note.".into();
+            return;
+        }
         let before = self.session.tab.dirty;
         let mutates = self.session.registry().get(id).is_some_and(|s| s.mutates);
         let result = self.session.run(id, &params);
         let ok = result.is_ok();
+        // A new note: its name is selected in the inline title, typing replaces it.
+        if ok && id == "file.new" && self.session.tab.path.is_some() {
+            self.editor.edit_title = true;
+        }
         // Each edit pushes the autosave back (it saves 2 s after the last one).
         if self.session.tab.dirty && (!before || mutates) {
             self.last_edit = Some(self.now);

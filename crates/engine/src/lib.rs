@@ -101,6 +101,9 @@ pub struct CommandSpec {
     pub location: &'static str,
     /// Default shortcut in portable form (`Mod+B`, `Mod+Shift+Z`, `F7`); `Mod` = Ctrl, ⌘ on macOS.
     pub shortcut: &'static str,
+    /// A second shortcut that runs it too, not shown (`Mod+Shift+P` for the palette, besides
+    /// Obsidian's `Mod+P`).
+    pub also: &'static str,
     /// Parameter summary for people and agents (`{"text": string}`), written from [`Self::shape`].
     pub params: String,
     /// The command's own remark about its parameters (after the summary).
@@ -172,6 +175,7 @@ impl CommandSpec {
             label,
             location,
             shortcut: "",
+            also: "",
             params: "{}".into(),
             note: "",
             shape: None,
@@ -191,6 +195,11 @@ impl CommandSpec {
     }
     pub fn key(mut self, s: &'static str) -> Self {
         self.shortcut = s;
+        self
+    }
+    /// A second shortcut ([`Self::also`]).
+    pub fn also_key(mut self, s: &'static str) -> Self {
+        self.also = s;
         self
     }
     /// The parameter summary of an untyped command ([`Self::raw`]).
@@ -238,6 +247,12 @@ impl CommandSpec {
         self.mutates = false;
         self.history = false;
         self
+    }
+    /// Whether the command changes the note's text (typing, deleting, formatting, Undo):
+    /// Reading view doesn't run those from the window. Opening another note, renaming a file
+    /// or changing the view aren't edits.
+    pub fn edits_note(&self) -> bool {
+        self.mutates && !self.loads && !self.touches_files && !self.moves_caret
     }
     /// Changes the document but manages the undo stacks itself (Undo, Redo).
     pub fn no_history(mut self) -> Self {
@@ -316,7 +331,8 @@ impl Registry {
     }
     /// The command bound to a shortcut (`Mod+B`), if any.
     pub fn by_shortcut(&self, key: &str) -> Option<&CommandSpec> {
-        self.specs.iter().find(|s| !s.shortcut.is_empty() && s.shortcut.eq_ignore_ascii_case(key))
+        let is = |k: &str| !k.is_empty() && k.eq_ignore_ascii_case(key);
+        self.specs.iter().find(|s| is(s.shortcut) || is(s.also))
     }
 }
 

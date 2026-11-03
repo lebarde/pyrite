@@ -14,10 +14,13 @@ params! {
     pub struct New {
         /// In the vault (default: the "location for new notes" setting).
         folder: Option<String>,
-        /// Default "Untitled".
+        /// Default: the "name of new notes" setting ("Untitled").
         name: Option<String>,
         /// Drop an unsaved new note.
         discard: Option<bool>,
+        /// Open it in a new tab (default: true, unless the active tab is empty: it takes the
+        /// note).
+        new_tab: Option<bool>,
     }
 }
 
@@ -327,28 +330,38 @@ fn resolve_path(s: &Session, p: &str) -> PathBuf {
 
 /// A new note. With a vault open, like Obsidian: a file `Untitled.md` (or `Untitled 1.md`…)
 /// in the vault or `folder`, created and opened. Without one: an empty document in memory.
+/// It opens in a new tab (owner's choice, 2026-11-03: Mod+N is Mod+T then Mod+N), unless the
+/// active tab is empty or `newTab` is false; at the most tabs, in the active one.
 fn new(s: &mut Session, v: New) -> CmdResult {
+    let new_tab = v.new_tab.unwrap_or(true) && !s.tab_is_empty() && s.tab_count() < crate::tabs::MAX_TABS;
     if let Some(root) = s.vault_root.clone() {
         let default = crate::cmd::links::new_note_folder(s);
         let folder = v.folder.as_deref().unwrap_or(&default).trim_matches('/');
         let dir =
             if folder.is_empty() { root.clone() } else { root.join(pyrite_model::VaultPath::new(folder)?.as_str()) };
-        let name = crate::appearance::file_name(v.name.as_deref().unwrap_or("Untitled"));
+        let name = crate::appearance::file_name(v.name.as_deref().unwrap_or(&s.options.new_note_name));
         let name = name.strip_suffix(".md").unwrap_or(&name).to_string();
         let path = io::free_name(&dir, &name, "md");
         // Check first that the current note can be left, then create.
-        if s.tab.dirty && s.tab.path.is_none() && v.discard != Some(true) {
+        if !new_tab && s.tab.dirty && s.tab.path.is_none() && v.discard != Some(true) {
             return Err(CmdError::Params(
                 "the current note has unsaved changes and no file: save it first, or pass \"discard\": true".into(),
             ));
         }
         io::ensure_folder(&s.access, &dir)?;
         io::create_file(&s.access, &path)?;
-        let opened = open(s, Open { path: FilePath(path.display().to_string()), new_tab: None, discard: v.discard })?;
+        let opened =
+            open(s, Open { path: FilePath(path.display().to_string()), new_tab: Some(new_tab), discard: v.discard })?;
         crate::vault::saved(s, &path);
         return Ok(
             json!({"created": crate::vault::note_path(s, &path).map(|n| n.as_str().to_string()), "opened": opened}),
         );
+    }
+    if new_tab {
+        crate::cmd::workspace::leave(s)?;
+        s.push_tab();
+        s.loaded = true;
+        return Ok(json!({"tab": s.active_tab()}));
     }
     if s.tab.dirty && s.tab.path.is_none() && v.discard != Some(true) {
         return Err(CmdError::Params(

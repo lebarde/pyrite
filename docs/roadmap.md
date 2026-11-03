@@ -37,7 +37,7 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 | Edit note with undo/redo and atomic save | yes | rendered editor, autosave (`notes_are_saved_after_a_pause_in_typing`), byte-exact save | — |
 | Insert, resolve and follow `[[wikilinks]]` | yes (typed with suggestions after `[[`, or by command) | `follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault`, `clicking_a_rendered_link_follows_it` | — |
 | Quick Switcher (`Ctrl+O`) to jump between notes | yes | `the_quick_switcher_opens_a_note` | — |
-| Command Palette (`Ctrl+P`) to run commands | yes (`Mod+Shift+P`) | `the_palette_moves_with_arrows_and_runs_with_enter` | — |
+| Command Palette (`Ctrl+P`) to run commands | yes (`Mod+P`, and `Mod+Shift+P`) | `the_palette_moves_with_arrows_and_runs_with_enter` | — |
 | Backlinks panel showing incoming links | yes | vault index, `the_explorer_opens_notes_and_the_backlinks_follow` | — |
 
 ## Milestones

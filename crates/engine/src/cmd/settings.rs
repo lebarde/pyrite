@@ -114,6 +114,7 @@ pub fn describe(s: &Session) -> Value {
         {"id": "files", "label": "Files and links", "settings": [
             choice("newNoteLocation", "Default location for new notes", "Where New Note and links to missing notes create notes", o.new_note_location.name(), "files.setNewNoteLocation", locations),
             text("newNoteFolder", "Folder to create new notes in", "Used when the location above is a folder", &o.new_note_folder, "files.setNewNoteFolder", "folder", "Vault folder"),
+            text("newNoteName", "Name of new notes", "New Note names its file so (then adds 1, 2… when taken)", &o.new_note_name, "files.setNewNoteName", "name", "Untitled"),
             text("attachmentFolder", "Default location for new attachments", "Where dropped or added files go: a folder of the vault, or ./ for the open note's folder", &o.attachment_folder, "files.setAttachmentFolder", "folder", "Vault folder"),
             {"id": "updateLinks", "label": "Automatically update internal links", "doc": "Renaming or moving a note rewrites the links to it", "kind": "toggle", "value": o.update_links, "command": "files.setUpdateLinks", "param": "value"},
         ]},

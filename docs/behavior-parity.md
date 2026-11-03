@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-23 · **Change:** minor (the title bar, the ribbon, the left panel's foot, canvas media) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-03 · **Change:** minor (Reading view doesn't edit the note) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
@@ -10,6 +10,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 
 | Input | Obsidian 1.8.10's result | Test |
 |---|---|---|
+| Typing, deleting, formatting, Undo in Reading view | nothing changes: Reading view doesn't edit the note (switch back with Mod+E); a task's checkbox can still be ticked. Agents and the command line still run every command | `reading_view_doesnt_edit_the_note` (crates/ui) |
 | Enter at the end of a heading | the new paragraph is Normal | `enter_at_the_end_of_a_heading_starts_a_normal_paragraph` |
 | Enter inside a heading | both halves stay headings | `enter_inside_a_heading_splits_it_into_two_headings` |
 | Enter in a list item or quote | the next line continues it: same indent and marker, next number, unchecked box (to confirm by observation) | `enter_in_a_list_item_continues_the_list` |
@@ -31,7 +32,8 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Click a to-do checkbox (`format.toggleTask` with `block`) | only the box's mark changes, list marker and caret stay | `toggling_a_task_by_block_changes_only_its_mark` |
 | Click a rendered link / `Mod+Enter` (`link.followLink`) | the link under the pointer (or caret) opens, resolved in the vault by path then note name; `#heading` kept as the anchor; web links open in the browser | `follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault` |
 | Change the appearance with a vault open | saved in the vault's settings folder (`.pyrite/`), restored when the vault opens; never blocks the change | `appearance_settings_are_saved_in_the_vault`, `appearance_changes_apply_even_when_they_cannot_be_saved` |
-| New Note (`Mod+N`) with a vault | creates `Untitled.md` (`Untitled 1.md`…) in the vault or folder and opens it; the previous note is saved | `new_note_creates_an_untitled_file_in_the_vault` |
+| New Note (`Mod+N`) with a vault | creates `Untitled.md` (`Untitled 1.md`…; the name is the "Name of new notes" setting) in the vault or folder and opens it in a new tab (an empty tab takes it; owner's choice); the inline title has the focus, its name selected: typing replaces it, Enter renames the file | `new_note_creates_an_untitled_file_in_the_vault`, `a_new_note_opens_in_a_new_tab`, `new_notes_take_the_name_setting`, `a_new_note_selects_its_title` (crates/ui) |
+| Command palette | `Mod+P` (as in Obsidian) and `Mod+Shift+P` | `shortcuts_are_unique` |
 | Delete a note | it moves to the vault's `.trash/` folder; outside a vault, deleting for good needs `permanent` | `deleting_a_note_moves_it_to_the_vault_trash` |
 | Copy, Cut, Paste | the selection goes to the clipboard; paste replaces the selection | `copy_cut_and_paste_use_the_session_clipboard` |
 | Open today's daily note | `YYYY-MM-DD.md` at the vault root, created if missing (today on the local clock; UTC on the web) | `the_daily_note_is_created_once_then_opened` |
@@ -105,6 +107,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-03 | minor | Reading view doesn't edit the note from the window; New Note in a new tab, its title selected; `Mod+P` |
 | 2026-10-23 | minor | Switching vaults closes the old vault's tabs |
 | 2026-10-23 | minor | The title bar, the ribbon, the left panel's foot; canvas media |
 | 2026-10-22 | minor | Math: a known difference |

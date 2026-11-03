@@ -35,8 +35,8 @@ fn vault_vertical_slice_create_link_save_and_reopen() {
     assert!(content.contains("# Index Note"));
     assert!(content.contains("[[target|My Target]]"));
 
-    // 6. Re-open index note
-    s.run("file.new", &json!({})).unwrap();
+    // 6. Re-open index note (its tab closed: it is read from the disk again)
+    s.run("workspace.closeTab", &json!({})).unwrap();
     s.run("file.open", &json!({"path": "notes/index.md"})).unwrap();
     assert_eq!(s.tab.doc.title, "index");
     assert!(s.tab.doc.plain_text().contains("[[target|My Target]]"));
@@ -243,6 +243,8 @@ fn every_setting_is_a_command_that_accepts_its_values() {
                     vec![json!({ param: set["max"] }), json!({ param: set["min"] }), json!({})]
                 }
                 "number" => vec![json!({ param: set["max"] }), json!({ param: set["min"] })],
+                // A folder takes a path; a note's name can't.
+                "text" if param == "name" => vec![json!({ param: "Idée" }), json!({ param: "" })],
                 "text" => vec![json!({ param: "Notes/Sub" }), json!({ param: "" })],
                 k => panic!("unknown kind {k}"),
             };
@@ -478,5 +480,31 @@ fn renaming_refuses_characters_a_name_cant_hold() {
     assert!(dir.join("A.md").exists());
     s.run("file.rename", &json!({"to": "notes/Plan B.md"})).unwrap();
     assert!(dir.join("notes/Plan B.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Settings › Files and links › Name of new notes: New Note names its file so (owner's
+/// request, 2026-10); a name a file can't take is refused; "" goes back to "Untitled".
+#[test]
+fn new_notes_take_the_name_setting() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-notename-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("files.setNewNoteName", &json!({"name": "Idée"})).unwrap();
+    s.run("file.new", &json!({})).unwrap();
+    s.run("file.new", &json!({})).unwrap();
+    assert!(dir.join("Idée.md").exists() && dir.join("Idée 1.md").exists());
+    assert!(s.run("files.setNewNoteName", &json!({"name": "a/b"})).is_err());
+    assert!(s.run("files.setNewNoteName", &json!({"name": ".hidden"})).is_err());
+    // Saved in the vault: it comes back.
+    let mut t = Session::new(Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.options.new_note_name, "Idée");
+    t.run("files.setNewNoteName", &json!({"name": ""})).unwrap();
+    assert_eq!(t.options.new_note_name, "Untitled");
     let _ = std::fs::remove_dir_all(&dir);
 }

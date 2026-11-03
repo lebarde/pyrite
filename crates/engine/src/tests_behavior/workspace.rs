@@ -334,7 +334,7 @@ fn window_buttons_and_help_are_commands() {
     }
     let help = s.run("workspace.openHelp", &json!({})).unwrap();
     let palette = help["commands"].as_array().unwrap().iter().find(|c| c["id"] == "workspace.commandPalette").unwrap();
-    assert_eq!(palette["shortcut"], json!("Mod+Shift+P"));
+    assert_eq!(palette["shortcut"], json!("Mod+P"));
     assert!(help["commands"].as_array().unwrap().iter().any(|c| c["id"] == "tools.openDailyNote"));
     let mut on = |id: &str| s.run(id, &json!({})).unwrap()["workspace"].clone();
     assert_eq!(on("workspace.toggleLeftSidebar")["leftSidebar"], json!(false));
@@ -395,4 +395,22 @@ fn switching_vaults_keeps_an_unsaved_note_without_a_file() {
     assert!(s.tab_is_empty());
     let _ = std::fs::remove_dir_all(&one);
     let _ = std::fs::remove_dir_all(&two);
+}
+
+/// New Note (Mod+N) opens the note in a new tab, as Mod+T then Mod+N did (owner's request,
+/// 2026-11-03); an empty tab takes it; `newTab: false` keeps the active tab.
+#[test]
+fn a_new_note_opens_in_a_new_tab() {
+    let (dir, mut s) = temp_vault("newnote-tab");
+    std::fs::write(dir.join("A.md"), "alpha").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.new", &json!({})).unwrap();
+    assert_eq!(tab_titles(&s), ["Untitled"], "the empty tab took it");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.new", &json!({})).unwrap();
+    assert_eq!(tab_titles(&s), ["A", "Untitled 1"]);
+    assert_eq!(s.active_tab(), 1);
+    s.run("file.new", &json!({"newTab": false})).unwrap();
+    assert_eq!(tab_titles(&s), ["A", "Untitled 2"]);
+    let _ = std::fs::remove_dir_all(&dir);
 }

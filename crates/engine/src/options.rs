@@ -63,6 +63,9 @@ impl FullscreenMode {
     }
 }
 
+/// The name of a new note until the user chooses another (Settings › Files and links).
+pub const DEFAULT_NOTE_NAME: &str = "Untitled";
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
@@ -71,6 +74,8 @@ pub struct Options {
     pub new_note_location: NewNoteLocation,
     /// The folder for new notes when the location is [`NewNoteLocation::Folder`] (vault path).
     pub new_note_folder: String,
+    /// The name New Note gives (then `… 1`, `… 2` when taken).
+    pub new_note_name: String,
     /// Where new attachments go: a vault folder (`""`: the root), or `./…` under the open
     /// note's folder.
     pub attachment_folder: String,
@@ -104,6 +109,7 @@ impl Default for Options {
             update_links: true,
             new_note_location: NewNoteLocation::Root,
             new_note_folder: String::new(),
+            new_note_name: DEFAULT_NOTE_NAME.into(),
             attachment_folder: String::new(),
             templates_folder: String::new(),
             date_format: "YYYY-MM-DD".into(),
@@ -152,6 +158,7 @@ impl Options {
         let d = Options::default();
         for (field, default) in [
             (&mut self.new_note_folder, d.new_note_folder),
+            (&mut self.new_note_name, d.new_note_name),
             (&mut self.attachment_folder, d.attachment_folder),
             (&mut self.templates_folder, d.templates_folder),
             (&mut self.date_format, d.date_format),
@@ -160,6 +167,11 @@ impl Options {
             if field.len() > MAX_SETTING {
                 *field = default;
             }
+        }
+        // A name the file system can't take, or none: the default.
+        let name = self.new_note_name.trim();
+        if name.is_empty() || pyrite_model::forbidden_name_char(name).is_some() || name.starts_with('.') {
+            self.new_note_name = DEFAULT_NOTE_NAME.into();
         }
         self.local_graph_depth = self.local_graph_depth.clamp(1, crate::graph_view::MAX_DEPTH);
         self.snapshot_minutes = self.snapshot_minutes.min(MAX_SNAPSHOT_MINUTES);

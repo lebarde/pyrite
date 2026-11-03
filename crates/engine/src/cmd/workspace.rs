@@ -55,7 +55,8 @@ params! {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.commandPalette", "Open Command Palette", "View › Command Palette", command_palette)
-            .key("Mod+Shift+P")
+            .key("Mod+P")
+            .also_key("Mod+Shift+P")
             .example(r#"{"query": ""}"#)
             .keeps_document(),
         CommandSpec::new("workspace.toggleLeftSidebar", "Toggle Left Sidebar", "View › Sidebars", toggle_left)
@@ -247,7 +248,7 @@ fn open_help(s: &mut Session, _: NoParams) -> CmdResult {
     Ok(json!({
         "version": env!("CARGO_PKG_VERSION"),
         "commands": commands,
-        "more": "Every command is in the command palette (Mod+Shift+P), with its shortcut.",
+        "more": "Every command is in the command palette (Mod+P), with its shortcut.",
     }))
 }
 

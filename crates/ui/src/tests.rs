@@ -1479,7 +1479,7 @@ fn the_left_panel_ends_with_the_vault_switcher_help_and_settings() {
     h.get_by_label("Open Help").click();
     h.run();
     assert!(h.state().help.is_some());
-    h.get_by_label("Mod+Shift+P");
+    h.get_by_label("Mod+P");
     h.get_all_by_label("Open Command Palette").last().unwrap().click();
     h.run();
     assert!(h.state().help.is_none());
@@ -1739,5 +1739,55 @@ fn only_the_bare_title_bar_moves_the_window() {
     let (_, hi) = h.state().title_room.expect("a title bar");
     let y = h.state().title_rect.expect("a title bar").center().y;
     assert!(drag(&mut h, egui::pos2(hi - 40.0, y)), "a press on the ground");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Owner's bug (2026-11-03): Reading view took Backspace, Delete, Enter, formatting and Undo
+/// from the keyboard. The window doesn't change the note there; the commands still run for
+/// agents and the command line.
+#[test]
+fn reading_view_doesnt_edit_the_note() {
+    let mut s = Session::new(sample_document());
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "x"})).unwrap();
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let before = s.tab.doc.plain_text();
+    let mut h = harness(s);
+    h.run();
+    for key in [Key::Backspace, Key::Delete, Key::Enter] {
+        h.key_press(key);
+        h.run();
+    }
+    h.key_press_modifiers(Modifiers::COMMAND, Key::B);
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Z);
+    h.run();
+    h.state_mut().run("format.bold", json!({}));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), before);
+    // The engine itself still edits in Reading view (CLI, agents).
+    h.state_mut().session.run("text.backspace", &json!({})).unwrap();
+    assert_ne!(h.state().session.tab.doc.plain_text(), before);
+}
+
+/// Owner's request (2026-10): New Note puts the caret in the inline title with its name
+/// selected; typing replaces "Untitled", Enter renames the file.
+#[test]
+fn a_new_note_selects_its_title() {
+    let (dir, s) = vault("newtitle");
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::N);
+    h.run();
+    h.run();
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("Untitled.md")));
+    h.input_mut().events.push(egui::Event::Text("Plan".into()));
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    h.run();
+    let s = &h.state().session;
+    assert!(s.tab.path.as_ref().is_some_and(|p| p.ends_with("Plan.md")), "{:?}", s.tab.path);
+    assert!(dir.join("Plan.md").exists() && !dir.join("Untitled.md").exists());
+    assert_eq!(s.tab.doc.plain_text(), "", "nothing was typed in the note");
     let _ = std::fs::remove_dir_all(&dir);
 }

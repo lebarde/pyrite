@@ -1,0 +1,2562 @@
+# Pyrite, mt (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: mt\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Daħħal tabella"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Ringiela"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Kolonna"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Format"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Paragrafu"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Intestatura {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Daħħal"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Waħħal"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Iftaħ f’tab ġdida"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Ikkopja l-mogħdija"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Waqfa (spazju)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Ħaddem (spazju)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Waqqaf il-wiri mgħaġġel"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Pożizzjoni fil-wiri mgħaġġel"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} nota"
+msgstr[1] "{n} noti"
+msgstr[2] "{n} nota"
+msgstr[3] "{n} nota"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Fajls"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Iftaħ kaxxaforti…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Kaxxaforti"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Nota ġdida"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Nota ġdida (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Folder ġdid"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Ibdel l-isem…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Links lura"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Iftaħ nota ta’ kaxxaforti"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Referenzi marbuta"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "L-ebda link lura"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Referenzi mhux marbuta"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "L-ebda referenza mhux marbuta"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Orbot"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Links ’il barra"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Links"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "L-ebda link"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (dan it-tip ta’ fajl għadu ma jintweriex)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "“{name}” mhuwiex fil-kaxxaforti"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Fittex: kliem, \"frażi\", -kelma, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Ċaqlaq ’il fuq"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Ċaqlaq ’l isfel"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Neħħi l-bookmark"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Neħħi l-proprjetà"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "isem"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "valur"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Żid proprjetà"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, linja {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Veduta tal-qari: aqleb għall-editjar (Mod+E) biex tibdel in-nota."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Sors"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Dehra minn qabel diretta"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Qari"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "L-isem ta’ nota ma jistax ikun fih {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} kelma"
+msgstr[1] "{n} kelmiet"
+msgstr[2] "{n} kelma"
+msgstr[3] "{n} kelma"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "L-ebda kaxxaforti"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Immaniġġja l-kaxxaforti…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Ibdel il-kaxxaforti"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Għajnuna"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Agħlaq"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "L-ebda fajl miftuħ"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Veduta tal-graff — ikklikkja biex tarah hawn"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Kanvas — ikklikkja biex tarah hawn"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Tab ġdida — ikklikkja biex tużaha"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Kmandi"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Ittajpja l-isem ta’ nota…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Ittajpja kmand…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Parametri tal-kmand"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter iħaddmu · Esc imur lura"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "“{file}” mhuwiex fil-kaxxaforti"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Daqs tat-tabella"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (intestatura u {n} ringiela)"
+msgstr[1] "{columns} × {rows} (intestatura u {n} ringieli)"
+msgstr[2] "{columns} × {rows} (intestatura u {n} ringiela)"
+msgstr[3] "{columns} × {rows} (intestatura u {n} ringiela)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Oħloq din in-nota"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Din in-nota"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Iffiltra skont il-mogħdija…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "fond"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Erġa’ ħaddem"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Erġa’ iftaħ il-graff"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (imqassar)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} tikek · {l} links{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "L-għarfien tiegħek, bħal sema mimli kwiekeb"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "In-nota nbidlet barra minn Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Programm ieħor biddel “{name}” waqt li kont qed teditjaha hawn."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Liema verżjoni trid iżżomm?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Żomm it-tnejn"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Tiegħek tmur f’nota ġdida bl-isem “(conflict …)”"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Żomm tiegħi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Ikteb il-verżjoni tiegħek fuq l-oħra"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Żomm l-oħra"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "It-tibdiliet mhux salvati jintremew"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Ibdel l-isem"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Isem attwali"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Isem ġdid"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Isem ma jistax ikun fih {c} (lanqas / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Ikkanċella"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Isem ma jistax ikun vojt."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Storja lokali · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr ""
+"Għad m’hemm l-ebda stampa ta’ din in-nota: tittieħed waħda meta tiġi salvata."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Irrestawra din il-verżjoni"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Ħassar l-azzjoni jreġġagħha lura"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Kontroll mill-aġenti"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " fuq 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Qed jisma’: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Fajl taċ-ċavetta: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "M’hemm l-ebda kanal tal-aġenti miftuħ f’din it-tieqa."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr "Ibda l-app b’--control PORT, jew uża `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} talbiet, {failed} fallew · {commands} kmandi disponibbli · tibdiliet iffirmati “{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Għad m’hemm l-ebda talba"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Ħassar kollox"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Ħassar in-nota"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Tħassar “{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Tmur fil-folder .trash tal-kaxxaforti, minn fejn tista’ tiġi rkuprata."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Ħassar"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "M’hemmx folder bħal dan."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Iftaħ kaxxaforti"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Kaxxaforti riċenti"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (miftuħa)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Neħħi mil-lista"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Folder"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: idħol fil-folder · Enter: iftaħ bħala kaxxaforti · ↑ ↓: agħżel · Esc: agħlaq"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (kaxxaforti)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "u {more} oħra: ittajpja aktar mill-isem"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "M’hemmx folder bħal dan"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Iftaħ bħala kaxxaforti"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Qed nistenna d-djalogu tas-sistema…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Iftaħ folder bħala kaxxaforti…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Agħżel il-folder fid-djalogu tas-sistema"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Settings"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Irrisettja"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Dak tat-tema"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Agħlaq {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Agħlaq l-oħrajn"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Aqsam lejn il-lemin"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Aqsam ’l isfel"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Tab ġdida"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Tab ġdida (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+klikk: il-kaxxaforti kollha f’tab ġdida"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "żball: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "l-argument {arg} mhuwiex Unicode validu"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} jeħtieġ valur"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "l-ebda kmand"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "għażla mhux magħrufa `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "l-ebda kmand jew qasam `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "nota: il-format tal-output jitlef parti mill-ifformattjar"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` mhuwiex port (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "kmand mhux magħruf `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: JSON ħażin: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "pass {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "żball: --vault jeħtieġ folder"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "żball: għażla mhux magħrufa `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Żid proprjetà"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Proprjetajiet › Metadejta"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Editja l-proprjetà"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Żid tikketta"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Proprjetajiet › Tikketti"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Eżamina l-kontroll mill-aġenti"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Għodod › Aġenti"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Għadd tal-kliem"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Irrevedi › Provi"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Iftaħ in-nota tal-lum"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Għodod › Noti"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Daħħal mudell"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Irrekordja makro"
+
+#: location
+msgid "View › Macros"
+msgstr "Uri › Makro"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Ħaddem makro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Aġġorna awtomatikament il-links interni"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Settings › Fajls u links"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Post default għal noti ġodda"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Folder għal noti ġodda"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Qtugħ tal-linji strett"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Settings › Editur"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Isem in-noti ġodda"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Post default għal annessi ġodda"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Post tal-folder tal-mudelli"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Settings › Mudelli"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Format tad-data tal-mudelli"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Format tal-ħin tal-mudelli"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Lingwa"
+
+#: location
+msgid "Settings › General"
+msgstr "Settings › Ġenerali"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Lingwa attwali"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Iftaħ il-paletta tal-kmandi"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Uri › Paletta tal-kmandi"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Ħjiel għall-shortcuts"
+
+#: location
+msgid "Agents"
+msgstr "Aġenti"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Uri/aħbi l-ispalla tax-xellug"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Uri › Spallejn"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Uri/aħbi l-ispalla tal-lemin"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Iftaħ l-għajnuna"
+
+#: location
+msgid "View › Help"
+msgstr "Uri › Għajnuna"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Imminimizza t-tieqa"
+
+#: location
+msgid "View › Window"
+msgstr "Uri › Tieqa"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Immassimizza jew irrestawra t-tieqa"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Agħlaq it-tieqa"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Skrin sħiħ"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Uri › Skrin sħiħ"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Modalità ta’ skrin sħiħ"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Settings › Skrin sħiħ"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Modalità ta’ fokus: dallam il-paragrafi l-oħra"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Modalità ta’ fokus: ippermetti t-tħassir"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Modalità ta’ fokus: żomm il-linja fin-nofs"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Uri l-esploratur tal-fajls"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Fittex fil-fajls kollha"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Uri t-tikketti"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Uri l-links lura"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Uri l-iskema"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Uri l-proprjetajiet tal-fajl"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Aqsam vertikalment"
+
+#: location
+msgid "View › Panes"
+msgstr "Uri › Pannelli"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Aqsam orizzontalment"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Mur fil-pannell li jmiss"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Agħlaq il-qasma"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Tab ġdida"
+
+#: location
+msgid "View › Tabs"
+msgstr "Uri › Tabs"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Agħlaq it-tab attiva"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Agħlaq it-tabs l-oħra"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Tab li jmiss"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Tab ta’ qabel"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Mur fit-tab"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Erġa’ iftaħ it-tab magħluqa"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Elenka t-tabs"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Erġa’ iftaħ it-tabs salvati"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Erġa’ iftaħ it-tabs mal-bidu"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Esporta d-dijagrammi Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Sib fil-fajl"
+
+#: location
+msgid "Search › In File"
+msgstr "Fittex › Fil-fajl"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Ibdel fil-fajl"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Fittex tikketti"
+
+#: location
+msgid "Search › Tags"
+msgstr "Fittex › Tikketti"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Iftaħ il-qalbien malajr"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Fittex › Qalbien malajr"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Fittex fil-kaxxaforti"
+
+#: location
+msgid "Search › Vault"
+msgstr "Fittex › Kaxxaforti"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Iftaħ l-istorja lokali"
+
+#: location
+msgid "File › Recovery"
+msgstr "Fajl › Irkupru"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Uri l-istampa"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Irrestawra l-istampa"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Ħu stampa issa"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Intervall bejn l-istampi"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Settings › Irkupru tal-fajls"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Tul tal-istorja"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Kanvas ġdid"
+
+#: location
+msgid "Canvas"
+msgstr "Kanvas"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Iftaħ kanvas"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Żid karta fuq il-kanvas"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Żid nota fuq il-kanvas"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Żid midja mill-kaxxaforti fuq il-kanvas"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Żid paġna web fuq il-kanvas"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Żid grupp fuq il-kanvas"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Editja l-karta"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Ċaqlaq il-karta"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Ibdel id-daqs tal-karta"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Neħħi l-karta"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Għaqqad il-karti"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Neħħi l-vleġġa"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Ħassar it-tibdila tal-kanvas"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Erġa’ agħmel it-tibdila tal-kanvas"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Data tal-kanvas"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Ittajpja test"
+
+#: location
+msgid "Keyboard"
+msgstr "Tastiera"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Paragrafu ġdid"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Ħassar lura"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Ħassar ’il quddiem"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Ħassar il-kelma ta’ qabel"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Ħassar il-kelma li jmiss"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Uri r-referenzi"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Links › Navigazzjoni"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Orbot ir-referenza"
+
+#: location
+msgid "Links › Creation"
+msgstr "Links › Ħolqien"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Uri l-links ’il barra"
+
+#: label file.new
+msgid "New Note"
+msgstr "Nota ġdida"
+
+#: location
+msgid "File"
+msgstr "Fajl"
+
+#: label file.open
+msgid "Open"
+msgstr "Iftaħ"
+
+#: label file.save
+msgid "Save"
+msgstr "Issejvja"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Issejvja bħala"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Solvi l-kunflitt mad-diska"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Iċċekkja għal tibdiliet minn barra"
+
+#: location
+msgid "File › Vault"
+msgstr "Fajl › Kaxxaforti"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Ibdel l-isem tal-fajl"
+
+#: location
+msgid "File › Operations"
+msgstr "Fajl › Operazzjonijiet"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Ħassar il-fajl"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Uri fl-esploratur"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Uri fil-maniġer tal-fajls tas-sistema"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Esporta għal PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Fajl › Esportazzjoni"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Ikkopja l-URL ta’ Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Fajl › Ikkopja l-mogħdija"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Ikkopja l-mogħdija mill-folder tal-kaxxaforti"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Ikkopja l-mogħdija mill-għerq tas-sistema"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Żid anness"
+
+#: location
+msgid "File › Attachments"
+msgstr "Fajl › Annessi"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Solvi l-inkorporazzjoni"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Links › Inkorporazzjonijiet"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Fajls tal-kaxxaforti"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Folders tal-kaxxaforti"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Ibbrawżja l-folders"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Ikkompleta l-mogħdija tal-folder"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Iftaħ kaxxaforti"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Kaxxaforti riċenti"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Iftaħ l-aħħar kaxxaforti"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Neħħi l-kaxxaforti mil-lista"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Folder ġdid"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Ċaqlaq il-fajl"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Iftaħ il-graff"
+
+#: location
+msgid "View › Graph"
+msgstr "Uri › Graff"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Iftaħ il-veduta tal-graff"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Iftaħ il-graff lokali"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Aqleb kaxxaforti / din in-nota"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Agħlaq il-veduta tal-graff"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Kabbar"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Ċekken"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Daħħal fit-tieqa"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Ħaddem il-wiri mgħaġġel"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Fond tal-graff lokali"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Settings › Graff"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Data tal-graff"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Esporta l-graff bħala SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Ċellula li jmiss"
+
+#: location
+msgid "Editor › Table"
+msgstr "Editur › Tabella"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Ċellula ta’ qabel"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Ringiela li jmiss"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Lejn ix-xellug fit-tabella"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Lejn il-lemin fit-tabella"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Ħassar lura fiċ-ċellula"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Ħassar ’il quddiem fiċ-ċellula"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Daħħal ringiela taħt"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Daħħal ringiela fuq"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Ħassar ir-ringiela"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Daħħal kolonna fuq il-lemin"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Daħħal kolonna fuq ix-xellug"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Ħassar il-kolonna"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Ċaqlaq ir-ringiela ’l fuq"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Ċaqlaq ir-ringiela ’l isfel"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Ċaqlaq il-kolonna lejn ix-xellug"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Ċaqlaq il-kolonna lejn il-lemin"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Allinja l-kolonna"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Żid ringiela fl-aħħar"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Żid kolonna fl-aħħar"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Ħassar it-tabella"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Immarka l-fajl attwali"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Bookmarks › Editjar"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Immarka folder"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Immarka tfittxija"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Neħħi l-bookmark"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Ibdel l-isem tal-bookmark"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Ċaqlaq il-bookmark"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Elenka l-bookmarks"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Bookmarks › Navigazzjoni"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Iftaħ bookmark"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Uri l-bookmarks"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Iftaħ nota bl-addoċċ"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Navigazzjoni › Noti"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Grassett"
+
+#: location
+msgid "Home › Font"
+msgstr "Dar › Font"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Korsiv"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Ingassat"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Enfasi"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Kodiċi fil-linja"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Intestatura"
+
+#: location
+msgid "Home › Styles"
+msgstr "Dar › Stili"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Kwotazzjoni"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Blokk tal-kodiċi"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Lista bil-punti"
+
+#: location
+msgid "Home › Insert"
+msgstr "Dar › Daħħal"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Lista nnumerata"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Lista ta’ x’għandek tagħmel"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Immarka/neħħi l-marka"
+
+#: location
+msgid "Home › Editing"
+msgstr "Dar › Editjar"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Itwi/iftaħ"
+
+#: location
+msgid "View › Folding"
+msgstr "Uri › Tiwi"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Itwi/iftaħ il-kaxxa ta’ enfasi"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Itwi kollox"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Iftaħ kollox"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Stat tal-ifformattjar"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Daħħal link intern"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Daħħal link Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Daħħal inkorporazzjoni"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Segwi l-link"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Iftaħ il-link maġenb"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Issuġġerixxi links"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Ikkompleta l-link"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Oħroġ l-għażla f’nota"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Links › Ristrutturar"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Lejn ix-xellug"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Lejn il-lemin"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Ċaqlaq ’il fuq"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Ċaqlaq ’l isfel"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Kelma ta’ qabel"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Kelma li jmiss"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Paragrafu ta’ qabel"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Paragrafu li jmiss"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Bidu tal-paragrafu"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Tmiem il-paragrafu"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Bidu tad-dokument"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Tmiem id-dokument"
+
+#: label select.all
+msgid "Select All"
+msgstr "Agħżel kollox"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Editja › Għażla"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Issettja l-għażla"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Agħżel test"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Ħassar l-azzjoni"
+
+#: location
+msgid "Quick Access"
+msgstr "Aċċess malajr"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Erġa’ agħmel"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Ikkopja"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Editja › Clipboard"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Aqta’"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Irrepeti"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Modalità ċara jew skura"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Settings › Dehra"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Aqleb ċar/skur"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Aqleb il-veduta tal-qari"
+
+#: location
+msgid "View › Modes"
+msgstr "Uri › Modalitajiet"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Aqleb dehra diretta/sors"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Agħżel il-veduta tal-editjar"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Agħżel tema"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Elenka t-temi"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Żid snippet CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Neħħi snippet CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Agħżel il-kulur tal-enfasi"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Agħżel id-daqs tat-test"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Agħżel font"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Uri t-titlu fin-nota"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Uri/aħbi l-bar tal-ifformattjar"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Uri/aħbi l-ħjiel għall-shortcuts"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Pożizzjoni tal-bar tal-ifformattjar"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Vokabularju tat-temi"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Iċċekkja tema"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Eżamina stil"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Stat tad-dehra"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Irrendi l-linji"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Ibdel id-daqs tal-qasma"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Iftaħ is-settings"
+
+#: location
+msgid "View › Settings"
+msgstr "Uri › Settings"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Aqra t-test"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Eżamina d-dokument"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Skema"
+
+#: location
+msgid "View › Outline"
+msgstr "Uri › Skema"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Ibdel it-test"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Ibdel it-titlu"
+
+#: location
+msgid "File › Properties"
+msgstr "Fajl › Proprjetajiet"
+
+#: hint
+msgid "Full screen"
+msgstr "Skrin sħiħ"
+
+#: hint
+msgid "Go to file"
+msgstr "Mur fil-fajl"
+
+#: hint
+msgid "Close tab"
+msgstr "Agħlaq it-tab"
+
+#: hint
+msgid "Graph view"
+msgstr "Veduta tal-graff"
+
+#: hint
+msgid "Back to the note"
+msgstr "Lura għan-nota"
+
+#: hint
+msgid "Whole vault"
+msgstr "Il-kaxxaforti kollha"
+
+#: hint
+msgid "Zoom in"
+msgstr "Kabbar"
+
+#: hint
+msgid "Zoom out"
+msgstr "Ċekken"
+
+#: hint
+msgid "Fit"
+msgstr "Daħħal"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Wiri mgħaġġel"
+
+#: hint
+msgid "New card"
+msgstr "Karta ġdida"
+
+#: hint
+msgid "Delete selected"
+msgstr "Ħassar l-għażla"
+
+#: hint
+msgid "Edit"
+msgstr "Editja"
+
+#: hint
+msgid "Find"
+msgstr "Sib"
+
+#: hint
+msgid "Next cell"
+msgstr "Ċellula li jmiss"
+
+#: hint
+msgid "Previous cell"
+msgstr "Ċellula ta’ qabel"
+
+#: hint
+msgid "Next row"
+msgstr "Ringiela li jmiss"
+
+#: hint
+msgid "New row"
+msgstr "Ringiela ġdida"
+
+#: hint
+msgid "New column"
+msgstr "Kolonna ġdida"
+
+#: hint
+msgid "Follow link"
+msgstr "Segwi l-link"
+
+#: hint
+msgid "Open beside"
+msgstr "Iftaħ maġenb"
+
+#: hint
+msgid "Tick"
+msgstr "Immarka"
+
+#: hint
+msgid "Next task"
+msgstr "Kompitu li jmiss"
+
+#: hint
+msgid "Reading view"
+msgstr "Veduta tal-qari"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Daħħal ringiela fuq"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Daħħal ringiela taħt"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Ċaqlaq ir-ringiela ’l fuq"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Ċaqlaq ir-ringiela ’l isfel"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Daħħal kolonna fuq ix-xellug"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Daħħal kolonna fuq il-lemin"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Ċaqlaq il-kolonna lejn ix-xellug"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Ċaqlaq il-kolonna lejn il-lemin"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Allinja lejn ix-xellug"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Iċċentra"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Allinja lejn il-lemin"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Kodiċi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Lista bil-punti"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Lista nnumerata"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Lista ta’ kompiti"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Link intern"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Inkorporazzjoni"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Blokk tal-kodiċi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Bħala URL ta’ Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Mill-folder tal-kaxxaforti"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Mill-għerq tas-sistema"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Intestatura 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Intestatura 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Intestatura 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Intestatura 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Intestatura 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Intestatura 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Test normali"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "iftaħ nota l-ewwel"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "aqleb għall-editjar l-ewwel (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Oħloq nota ġdida"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Tikketti"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Noti nieqsa"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Orfni"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Żid karta (ikklikkja darbtejn fuq il-kanvas)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Żid nota"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Żid midja mill-kaxxaforti"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Daħħal fit-tieqa"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Ħassar l-azzjoni (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Erġa’ agħmel (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Ċaqlaq f’folder…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Agħżel stampa, PDF, ħoss jew vidjo mill-kaxxaforti…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Ittajpja l-isem ta’ mudell…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Agħżel nota biex iżżid…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "l-ebda kaxxaforti miftuħa"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "agħżel folder tal-mudelli f’Settings › Mudelli"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "agħżel ftit test l-ewwel"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "l-ebda tab ma ngħalqet"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "iftaħ kaxxaforti l-ewwel"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "it-tieqa għandha pannell wieħed"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Il-kmandi kollha jinsabu fil-paletta tal-kmandi (Mod+P), flimkien mal-shortcuts tagħhom."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "din is-sessjoni ma żżommx stampi"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "xejn x’tħassar fuq dan il-kanvas"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "l-ebda kanvas miftuħ"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "xejn x’terġa’ tagħmel fuq dan il-kanvas"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "l-ebda kanvas miftuħ f’din it-tab"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "in-nota mhijiex f’kunflitt mal-fajl tagħha"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "issejvja n-nota l-ewwel (jew ħaddem b’`path` minn kaxxaforti)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "din is-sessjoni ma żżommx lista ta’ kaxxaforti riċenti"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "iftaħ nota tal-kaxxaforti l-ewwel"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "iftaħ il-veduta tal-graff fuq nota l-ewwel"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "il-veduta tal-graff mhijiex miftuħa"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "il-cursor mhuwiex f’tabella"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "l-ebda link mhu qed jiġi ttajpjat fil-cursor"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "xejn x’tħassar"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "xejn x’terġa’ tagħmel"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "xejn x’tirrepeti"
+
+#: settings section
+msgid "General"
+msgstr "Ġenerali"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"Il-lingwa tal-menus, is-settings u l-messaġġi. Awtomatika: dik tas-sistema"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Awtomatika (sistema)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Uri ħjiel għall-shortcuts"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Il-bar tal-istatus juri l-buttuni utli fejn int: Pyrite titgħallmu billi tużah"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Erġa’ iftaħ it-tabs mal-bidu"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Meta tiftaħ il-kaxxaforti jerġgħu jidhru n-noti u l-graffs li kienu miftuħa fit-tabs"
+
+#: settings section
+msgid "Editor"
+msgstr "Editur"
+
+#: setting
+msgid "Default view"
+msgstr "Veduta default"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Kif jidhru n-noti meta jinfetħu: id-dehra diretta taħbi s-sintassi Markdown ħlief fejn hemm il-cursor"
+
+#: option
+msgid "Source mode"
+msgstr "Modalità tas-sors"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Qtugħ tal-linji strett"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Mitfi: kull qtugħ tal-linja jidher kif ittajpjat. Mixgħul: il-veduta tal-qari u l-esportazzjonijiet jgħaqqdu l-linji ta’ paragrafu, bħal Markdown: linja vojta tibda paragrafu, żewġ spazji fl-aħħar ta’ linja jaqtgħuha"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Bar tal-ifformattjar"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Il-bar tal-buttuni Markdown, fil-qafas tan-nota"
+
+#: option
+msgid "Above the note"
+msgstr "Fuq in-nota"
+
+#: option
+msgid "Under the note"
+msgstr "Taħt in-nota"
+
+#: option
+msgid "Hidden"
+msgstr "Moħbi"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Modalità ta’ skrin sħiħ"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "X’juri F11: it-tieqa kollha, jew il-modalità ta’ fokus bin-nota biss"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normali: it-tieqa kollha"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Modalità ta’ fokus: in-nota biss"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Modalità ta’ fokus: dallam il-paragrafi l-oħra"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Il-paragrafu li qed jinkiteb biss jibqa’ jleqq"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Modalità ta’ fokus: ippermetti t-tħassir"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Mitfi: Backspace, Delete, Aqta’ u Ħassar l-azzjoni ma jagħmlu xejn, biex tkompli tikteb"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Modalità ta’ fokus: żomm il-linja fin-nofs"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Il-linja li qed tinkiteb tibqa’ f’nofs l-iskrin (scrolling ta’ typewriter)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Fajls u links"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Post default għal noti ġodda"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Fejn Nota ġdida u links lejn noti nieqsa joħolqu noti"
+
+#: option
+msgid "Vault folder"
+msgstr "Folder tal-kaxxaforti"
+
+#: option
+msgid "Same folder as current file"
+msgstr "L-istess folder tal-fajl attwali"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Fil-folder speċifikat hawn taħt"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Folder fejn jinħolqu n-noti ġodda"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Jintuża meta l-post ta’ fuq ikun folder"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Folder tal-kaxxaforti"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Isem in-noti ġodda"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "L-isem tal-fajl ta’ nota ġdida (b’1, 2… jekk ikun meħud)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Post default għal annessi ġodda"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Fejn imorru l-fajls imwaqqgħin jew miżjuda: folder tal-kaxxaforti, jew ./ għall-folder tan-nota miftuħa"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Aġġorna awtomatikament il-links interni"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Meta tibdel l-isem jew iċċaqlaq nota, il-links lejha jinkitbu mill-ġdid"
+
+#: settings section
+msgid "Templates"
+msgstr "Mudelli"
+
+#: setting
+msgid "Template folder location"
+msgstr "Post tal-folder tal-mudelli"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Daħħal mudell joffri n-noti ta’ dan il-folder"
+
+#: setting
+msgid "Date format"
+msgstr "Format tad-data"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} f’mudell: YYYY sena, MM xahar, DD jum, dddd jum il-ġimgħa, MMMM isem ix-xahar"
+
+#: setting
+msgid "Time format"
+msgstr "Format tal-ħin"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} f’mudell: HH sigħat, mm minuti, ss sekondi"
+
+#: settings section
+msgid "File recovery"
+msgstr "Irkupru tal-fajls"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Intervall bejn l-istampi"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minuti bejn żewġ stampi ta’ nota meta tiġi salvata (0: ma’ kull salvataġġ); Iftaħ l-istorja lokali telenkahom"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Tul tal-istorja"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Jiem li tinżamm stampa"
+
+#: unit
+msgid "days"
+msgstr "jiem"
+
+#: settings section
+msgid "Graph"
+msgstr "Graff"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Fond tal-graff lokali"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Kemm links ’il bogħod min-nota miftuħa jasal il-buttuna tal-graff"
+
+#: settings section
+msgid "Appearance"
+msgstr "Dehra"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Skema bażika tal-kuluri"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Ċar jew skur"
+
+#: option
+msgid "Light"
+msgstr "Ċar"
+
+#: option
+msgid "Dark"
+msgstr "Skur"
+
+#: setting
+msgid "Show inline title"
+msgstr "Uri t-titlu fin-nota"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"L-isem tan-nota fuq nett, bħala titlu; l-editjar tiegħu jibdel l-isem tan-nota"
+
+#: setting
+msgid "Theme"
+msgstr "Tema"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Tema magħmula għal skema waħda taqleb għaliha"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (default)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Kulur tal-enfasi"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Links, tikketti, il-cursor u l-għażliet"
+
+#: setting
+msgid "Text font"
+msgstr "Font tat-test"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Il-font tan-nota (inklużi: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Dak tat-tema"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (typewriter)"
+
+#: setting
+msgid "Interface font"
+msgstr "Font tal-interfaċċa"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Il-font tal-pannelli, il-bars u l-menus"
+
+#: setting
+msgid "Font size"
+msgstr "Daqs tat-test"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Id-daqs tat-test tan-nota, f’pixels"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Spazju"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Ikklikkja darbtejn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

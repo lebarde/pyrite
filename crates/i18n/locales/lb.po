@@ -1,0 +1,2560 @@
+# Pyrite, lb (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: lb\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Tabell asetzen"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Zeil"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Kolonn"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Format"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Paragraf"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Iwwerschrëft {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Asetzen"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Apechen"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "An engem neien Tab opmaachen"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Pad kopéieren"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Paus (Espace)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Ofspillen (Espace)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Zäitraffer stoppen"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Positioun am Zäitraffer"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} Notiz"
+msgstr[1] "{n} Notizen"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Fichieren"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Tresor opmaachen…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Tresor"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Nei Notiz"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Nei Notiz (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Neien Dossier"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Ëmbenennen…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Réckverweiser"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Maacht eng Notiz vun engem Tresor op"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Verlinkt Ernimmungen"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Keng Réckverweiser"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Net verlinkt Ernimmungen"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Keng net verlinkt Ernimmungen"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Verlinken"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Erausgoend Linken"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Linken"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Keng Linken"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (dës Fichiersaart gëtt nach net gewisen)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "„{name}“ ass net am Tresor"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Sichen: Wierder, \"Ausdrock\", -Wuert, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Erop réckelen"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Erof réckelen"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Lieszeechen ewechhuelen"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Eegeschaft ewechhuelen"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "Numm"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "Wäert"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Eegeschaft derbäisetzen"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, Zeil {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr ""
+"Liesusiicht: wiesselt op d’Beaarbechtung (Mod+E), fir d’Notiz z’änneren."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Quell"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Live-Virschau"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Liesen"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Den Numm vun enger Notiz däerf kee {c} enthalen."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} Wuert"
+msgstr[1] "{n} Wierder"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Keen Tresor"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Tresore verwalten…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Tresor wiesselen"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Hëllef"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Zoumaachen"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Kee Fichier op"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Grafusiicht — klickt, fir se hei ze weisen"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Leinwand — klickt, fir se hei ze weisen"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Neien Tab — klickt, fir en ze benotzen"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Befeeler"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Gitt den Numm vun enger Notiz an…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Gitt e Befeel an…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Parameter vum Befeel"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter féiert en aus · Esc geet zréck"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "„{file}“ ass net am Tresor"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Gréisst vun der Tabell"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (eng Kappzeil an {n} Zeil)"
+msgstr[1] "{columns} × {rows} (eng Kappzeil an {n} Zeilen)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Dës Notiz uleeën"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Dës Notiz"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "No Pad filteren…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "Déift"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Nach eng Kéier ofspillen"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "De Graf nach eng Kéier entfalen"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (gekierzt)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} Punkten · {l} Linken{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Äert Wëssen, wéi e Stärenhimmel"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Notiz ausserhalb vu Pyrite geännert"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr ""
+"En anere Programm huet „{name}“ geännert, während Dir se hei beaarbecht hutt."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Wéi eng Versioun wëllt Dir behalen?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Allebéid behalen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Är kënnt an eng nei Notiz mam Numm „(conflict …)“"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Meng behalen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Är Versioun iwwer déi aner schreiwen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Déi aner behalen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Är net gespäichert Ännerunge ginn verworf"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Ëmbenennen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Aktuellen Numm"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Neien Numm"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "En Numm däerf kee {c} enthalen (och net / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Ofbriechen"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "En Numm däerf net eidel sinn."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Lokal Geschicht · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr ""
+"Nach kee Schnappschoss vun dëser Notiz: beim Späicheren gëtt een erstallt."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Dës Versioun restauréieren"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Réckgängeg mécht et rëm zréck"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Steierung duerch Agenten"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " op 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Lauschtert: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Schlësselfichier: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "An dëser Fënster ass kee Kanal fir Agenten op."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Start d’App mat --control PORT oder benotzt `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} Ufroen, {failed} feelgeschloen · {commands} Befeeler disponibel · Ännerungen ënnerschriwwen „{author}“"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Nach keng Ufro"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Eidel maachen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Notiz läschen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "„{name}“ läschen?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr ""
+"Si kënnt an den Dossier .trash vum Tresor, vu wou si erëmgeholl ka ginn."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Läschen"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Esou en Dossier gëtt et net."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Tresor opmaachen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Lescht Tresoren"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (op)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Vun der Lëscht ewechhuelen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Dossier"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: an den Dossier goen · Enter: als Tresor opmaachen · ↑ ↓: auswielen · Esc: zoumaachen"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (Tresor)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "an nach {more}: gitt méi vum Numm an"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Esou en Dossier gëtt et net"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Als Tresor opmaachen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Waart op den Dialog vum System…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Dossier als Tresor opmaachen…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Den Dossier am Dialog vum System auswielen"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Astellungen"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Zrécksetzen"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Déi vum Theema"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "{name} zoumaachen"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Déi aner zoumaachen"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "No riets deelen"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "No ënnen deelen"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Neien Tab"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Neien Tab (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+Klick: de ganzen Tresor an engem neien Tab"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "Feeler: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "d’Argument {arg} ass kee gëltegen Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} brauch e Wäert"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "kee Befeel"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "onbekannt Optioun `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "kee Befeel a kee Beräich `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "Notiz: d’Ausgabeformat verléiert en Deel vun der Formatéierung"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` ass kee Port (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "onbekannte Befeel `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: falscht JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "Schrëtt {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "Feeler: --vault brauch en Dossier"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "Feeler: onbekannt Optioun `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Eegeschaft derbäisetzen"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Eegeschaften › Metadaten"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Eegeschaft beaarbechten"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Tag derbäisetzen"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Eegeschaften › Tags"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Steierung duerch Agenten ënnersichen"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Geschir › Agenten"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Zuel vu Wierder"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Iwwerpréiwen › Korrektur"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Déi haiteg Dagesnotiz opmaachen"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Geschir › Notizen"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Schabloun asetzen"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Makro ophuelen"
+
+#: location
+msgid "View › Macros"
+msgstr "Usiicht › Makroen"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Makro ofspillen"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Intern Linken automatesch aktualiséieren"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Astellungen › Fichieren a Linken"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Standardplaz fir nei Notizen"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Dossier fir nei Notizen"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Strikt Zeilenëmbréch"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Astellungen › Editeur"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Numm vun neien Notizen"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Standardplaz fir nei Unhäng"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Plaz vum Schablounendossier"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Astellungen › Schablounen"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Datumsformat vun de Schablounen"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Zäitformat vun de Schablounen"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Sprooch"
+
+#: location
+msgid "Settings › General"
+msgstr "Astellungen › Allgemeng"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Aktuell Sprooch"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Befeelspalett opmaachen"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Usiicht › Befeelspalett"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Tipps fir Tastekombinatiounen"
+
+#: location
+msgid "Agents"
+msgstr "Agenten"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Lénks Säiteleescht weisen/verstoppen"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Usiicht › Säiteleeschten"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Riets Säiteleescht weisen/verstoppen"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Hëllef opmaachen"
+
+#: location
+msgid "View › Help"
+msgstr "Usiicht › Hëllef"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Fënster miniméieren"
+
+#: location
+msgid "View › Window"
+msgstr "Usiicht › Fënster"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Fënster maximéieren oder restauréieren"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Fënster zoumaachen"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Vollbild"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Usiicht › Vollbild"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Vollbildmodus"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Astellungen › Vollbild"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Fokusmodus: aner Paragrafen ofdämpen"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Fokusmodus: Läschen erlaben"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Fokusmodus: Zeil an der Mëtt halen"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Fichiersexplorer weisen"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "An alle Fichieren sichen"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Tags weisen"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Réckverweiser weisen"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Gliederung weisen"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Eegeschafte vum Fichier weisen"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Vertikal deelen"
+
+#: location
+msgid "View › Panes"
+msgstr "Usiicht › Beräicher"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Horizontal deelen"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Op den nächste Beräich"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Deelung zoumaachen"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Neien Tab"
+
+#: location
+msgid "View › Tabs"
+msgstr "Usiicht › Tabs"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Aktiven Tab zoumaachen"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Aner Tabs zoumaachen"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Nächsten Tab"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Viregten Tab"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Op en Tab goen"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Zougemaachten Tab nees opmaachen"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Tabs oplëschten"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Gespäichert Tabs nees opmaachen"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Tabs beim Start nees opmaachen"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Mermaid-Diagrammer exportéieren"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Am Fichier fannen"
+
+#: location
+msgid "Search › In File"
+msgstr "Sichen › Am Fichier"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Am Fichier ersetzen"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Tags sichen"
+
+#: location
+msgid "Search › Tags"
+msgstr "Sichen › Tags"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Séier Auswiel opmaachen"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Sichen › Séier Auswiel"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Am Tresor sichen"
+
+#: location
+msgid "Search › Vault"
+msgstr "Sichen › Tresor"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Lokal Geschicht opmaachen"
+
+#: location
+msgid "File › Recovery"
+msgstr "Fichier › Restauratioun"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Schnappschoss weisen"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Schnappschoss restauréieren"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Elo e Schnappschoss maachen"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Intervall tëscht Schnappschëss"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Astellungen › Restauratioun vu Fichieren"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Dauer vun der Geschicht"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Nei Leinwand"
+
+#: location
+msgid "Canvas"
+msgstr "Leinwand"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Leinwand opmaachen"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Kaart op d’Leinwand setzen"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Notiz op d’Leinwand setzen"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Medien aus dem Tresor op d’Leinwand setzen"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Websäit op d’Leinwand setzen"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Grupp op d’Leinwand setzen"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Kaart beaarbechten"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Kaart réckelen"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Gréisst vun der Kaart änneren"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Kaart ewechhuelen"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Kaarte verbannen"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Feil ewechhuelen"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Ännerung vun der Leinwand réckgängeg maachen"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Ännerung vun der Leinwand widderhuelen"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Donnéeë vun der Leinwand"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Text aginn"
+
+#: location
+msgid "Keyboard"
+msgstr "Tastatur"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Neie Paragraf"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Réckwäerts läschen"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Viraus läschen"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Viregt Wuert läschen"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Nächst Wuert läschen"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Ernimmunge weisen"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Linken › Navigatioun"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Ernimmung verlinken"
+
+#: location
+msgid "Links › Creation"
+msgstr "Linken › Uleeën"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Erausgoend Linke weisen"
+
+#: label file.new
+msgid "New Note"
+msgstr "Nei Notiz"
+
+#: location
+msgid "File"
+msgstr "Fichier"
+
+#: label file.open
+msgid "Open"
+msgstr "Opmaachen"
+
+#: label file.save
+msgid "Save"
+msgstr "Späicheren"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Späicheren ënner"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Konflikt mat der Disk léisen"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "No Ännerunge vu bausse kucken"
+
+#: location
+msgid "File › Vault"
+msgstr "Fichier › Tresor"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Fichier ëmbenennen"
+
+#: location
+msgid "File › Operations"
+msgstr "Fichier › Operatiounen"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Fichier läschen"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Am Explorer weisen"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Am Fichiersmanager vum System weisen"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Als PDF exportéieren"
+
+#: location
+msgid "File › Export"
+msgstr "Fichier › Export"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Pyrite-URL kopéieren"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Fichier › Pad kopéieren"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Pad vum Tresorsdossier un kopéieren"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Pad vun der Systemwuerzel un kopéieren"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Unhang derbäisetzen"
+
+#: location
+msgid "File › Attachments"
+msgstr "Fichier › Unhäng"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Abettung opléisen"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Linken › Abettungen"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Fichiere vum Tresor"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Dossiere vum Tresor"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Dossieren duerchsichen"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Dossierspad vervollstännegen"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Tresor opmaachen"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Lescht Tresoren"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Leschten Tresor opmaachen"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Tresor vun der Lëscht ewechhuelen"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Neien Dossier"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Fichier réckelen"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Graf opmaachen"
+
+#: location
+msgid "View › Graph"
+msgstr "Usiicht › Graf"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Grafusiicht opmaachen"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Lokale Graf opmaachen"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Tresor / dës Notiz wiesselen"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Grafusiicht zoumaachen"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Vergréisseren"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Verklengeren"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Un d’Fënster upassen"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Zäitraffer ofspillen"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Déift vum lokale Graf"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Astellungen › Graf"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Donnéeë vum Graf"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Graf als SVG exportéieren"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Nächst Zell"
+
+#: location
+msgid "Editor › Table"
+msgstr "Editeur › Tabell"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Viregt Zell"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Nächst Zeil"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "An der Tabell no lénks"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "An der Tabell no riets"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "An der Zell réckwäerts läschen"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "An der Zell viraus läschen"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Zeil drënner asetzen"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Zeil driwwer asetzen"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Zeil läschen"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Kolonn riets asetzen"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Kolonn lénks asetzen"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Kolonn läschen"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Zeil erop réckelen"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Zeil erof réckelen"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Kolonn no lénks réckelen"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Kolonn no riets réckelen"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Kolonn ausriichten"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Zeil um Enn derbäisetzen"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Kolonn um Enn derbäisetzen"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Tabell läschen"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Aktuelle Fichier als Lieszeechen"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Lieszeechen › Beaarbechten"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Dossier als Lieszeechen"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Sich als Lieszeechen"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Lieszeechen ewechhuelen"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Lieszeechen ëmbenennen"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Lieszeechen réckelen"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Lieszeechen oplëschten"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Lieszeechen › Navigatioun"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Lieszeechen opmaachen"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Lieszeeche weisen"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Zoufälleg Notiz opmaachen"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Navigatioun › Notizen"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Fett"
+
+#: location
+msgid "Home › Font"
+msgstr "Start › Schrëft"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Kursiv"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Duerchgestrach"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Ervirgehuewen"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Code an der Zeil"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Iwwerschrëft"
+
+#: location
+msgid "Home › Styles"
+msgstr "Start › Stiler"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Zitat"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Codeblock"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Lëscht mat Punkten"
+
+#: location
+msgid "Home › Insert"
+msgstr "Start › Asetzen"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Nummeréiert Lëscht"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Lëscht vun Aufgaben"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Ofhaken/net ofhaken"
+
+#: location
+msgid "Home › Editing"
+msgstr "Start › Beaarbechten"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Zesummeklappen/opklappen"
+
+#: location
+msgid "View › Folding"
+msgstr "Usiicht › Zesummeklappen"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Hiweisblock zesummeklappen/opklappen"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Alles zesummeklappen"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Alles opklappen"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Zoustand vun der Formatéierung"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Interne Link asetzen"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Markdown-Link asetzen"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Abettung asetzen"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Dem Link nogoen"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Link dernieft opmaachen"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Linke virschloen"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Link vervollstännegen"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Auswiel an eng Notiz réckelen"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Linken › Ëmstrukturéieren"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "No lénks"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "No riets"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Erop réckelen"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Erof réckelen"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Viregt Wuert"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Nächst Wuert"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Viregte Paragraf"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Nächste Paragraf"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Ufank vum Paragraf"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Enn vum Paragraf"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Ufank vum Dokument"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Enn vum Dokument"
+
+#: label select.all
+msgid "Select All"
+msgstr "Alles auswielen"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Beaarbechten › Auswiel"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Auswiel festleeën"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Text auswielen"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Réckgängeg maachen"
+
+#: location
+msgid "Quick Access"
+msgstr "Séieren Accès"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Widderhuelen"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Kopéieren"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Beaarbechten › Tëschenoflag"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Ausschneiden"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Widderhuele vun der Aktioun"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Hellen oder donkele Modus"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Astellungen › Ausgesinn"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Hell/donkel wiesselen"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Liesusiicht wiesselen"
+
+#: location
+msgid "View › Modes"
+msgstr "Usiicht › Modi"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Live-Virschau/Quell wiesselen"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Beaarbechtungsusiicht auswielen"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Theema auswielen"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Theemen oplëschten"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "CSS-Snippet derbäisetzen"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "CSS-Snippet ewechhuelen"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Akzentfaarf auswielen"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Textgréisst auswielen"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Schrëft auswielen"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Titel an der Notiz weisen"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Formatéierungsleescht weisen/verstoppen"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Tipps fir Tastekombinatiounen weisen/verstoppen"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Positioun vun der Formatéierungsleescht"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Vokabulär vun den Theemen"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Theema iwwerpréiwen"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Stil ënnersichen"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Zoustand vum Ausgesinn"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Zeilen duerstellen"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Gréisst vun der Deelung änneren"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Astellungen opmaachen"
+
+#: location
+msgid "View › Settings"
+msgstr "Usiicht › Astellungen"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Text liesen"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Dokument ënnersichen"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Gliederung"
+
+#: location
+msgid "View › Outline"
+msgstr "Usiicht › Gliederung"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Text ersetzen"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Titel änneren"
+
+#: location
+msgid "File › Properties"
+msgstr "Fichier › Eegeschaften"
+
+#: hint
+msgid "Full screen"
+msgstr "Vollbild"
+
+#: hint
+msgid "Go to file"
+msgstr "Op de Fichier goen"
+
+#: hint
+msgid "Close tab"
+msgstr "Tab zoumaachen"
+
+#: hint
+msgid "Graph view"
+msgstr "Grafusiicht"
+
+#: hint
+msgid "Back to the note"
+msgstr "Zréck op d’Notiz"
+
+#: hint
+msgid "Whole vault"
+msgstr "De ganzen Tresor"
+
+#: hint
+msgid "Zoom in"
+msgstr "Vergréisseren"
+
+#: hint
+msgid "Zoom out"
+msgstr "Verklengeren"
+
+#: hint
+msgid "Fit"
+msgstr "Upassen"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Zäitraffer"
+
+#: hint
+msgid "New card"
+msgstr "Nei Kaart"
+
+#: hint
+msgid "Delete selected"
+msgstr "Ausgewielt läschen"
+
+#: hint
+msgid "Edit"
+msgstr "Beaarbechten"
+
+#: hint
+msgid "Find"
+msgstr "Fannen"
+
+#: hint
+msgid "Next cell"
+msgstr "Nächst Zell"
+
+#: hint
+msgid "Previous cell"
+msgstr "Viregt Zell"
+
+#: hint
+msgid "Next row"
+msgstr "Nächst Zeil"
+
+#: hint
+msgid "New row"
+msgstr "Nei Zeil"
+
+#: hint
+msgid "New column"
+msgstr "Nei Kolonn"
+
+#: hint
+msgid "Follow link"
+msgstr "Dem Link nogoen"
+
+#: hint
+msgid "Open beside"
+msgstr "Dernieft opmaachen"
+
+#: hint
+msgid "Tick"
+msgstr "Ofhaken"
+
+#: hint
+msgid "Next task"
+msgstr "Nächst Aufgab"
+
+#: hint
+msgid "Reading view"
+msgstr "Liesusiicht"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Zeil driwwer asetzen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Zeil drënner asetzen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Zeil erop réckelen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Zeil erof réckelen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Kolonn lénks asetzen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Kolonn riets asetzen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Kolonn no lénks réckelen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Kolonn no riets réckelen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Lénksbündeg"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Zentréiert"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Rietsbündeg"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Code"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Lëscht mat Punkten"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Nummeréiert Lëscht"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Lëscht vun Aufgaben"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Interne Link"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Abettung"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Codeblock"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Als Pyrite-URL"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Vum Tresorsdossier un"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Vun der Systemwuerzel un"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Iwwerschrëft 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Iwwerschrëft 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Iwwerschrëft 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Iwwerschrëft 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Iwwerschrëft 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Iwwerschrëft 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Normalen Text"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "maacht fir d’éischt eng Notiz op"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "wiesselt fir d’éischt op d’Beaarbechtung (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Nei Notiz uleeën"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Tags"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Feelend Notizen"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Weesen"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Kaart derbäisetzen (Duebelklick op d’Leinwand)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Notiz derbäisetzen"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Medien aus dem Tresor derbäisetzen"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Un d’Fënster upassen"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Réckgängeg maachen (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Widderhuelen (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "An en Dossier réckelen…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Wielt e Bild, e PDF, en Toun oder e Video aus dem Tresor…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Gitt den Numm vun enger Schabloun an…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Wielt eng Notiz, fir se derbäizesetzen…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "kee Tresor ass op"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "wielt e Schablounendossier ënner Astellungen › Schablounen"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "wielt fir d’éischt e bësse Text"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "keen Tab gouf zougemaach"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "maacht fir d’éischt en Tresor op"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "d’Fënster huet ee Beräich"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"All Befeeler sinn an der Befeelspalett (Mod+P), mat hirer Tastekombinatioun."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "dës Sessioun behält keng Schnappschëss"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "op dëser Leinwand ass näischt réckgängeg ze maachen"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "keng Leinwand ass op"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "op dëser Leinwand ass näischt ze widderhuelen"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "an dësem Tab ass keng Leinwand op"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "d’Notiz ass net a Konflikt mat hirem Fichier"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr ""
+"späichert fir d’éischt d’Notiz (oder féiert et mat `path` aus engem Tresor aus)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "dës Sessioun behält keng Lëscht vu leschten Tresoren"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "maacht fir d’éischt eng Notiz vum Tresor op"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "maacht fir d’éischt d’Grafusiicht iwwer enger Notiz op"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "d’Grafusiicht ass net op"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "de Cursor ass net an enger Tabell"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "beim Cursor gëtt kee Link agginn"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "näischt réckgängeg ze maachen"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "näischt ze widderhuelen"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "näischt ze widderhuelen"
+
+#: settings section
+msgid "General"
+msgstr "Allgemeng"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"D’Sprooch vun de Menüen, Astellungen a Messagen. Automatesch: déi vum System"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automatesch (System)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Tipps fir Tastekombinatiounen weisen"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"D’Statusleescht weist d’Tasten, déi do nëtzlech sinn, wou Dir sidd: Pyrite léiert een duerch d’Benotzen"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Tabs beim Start nees opmaachen"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Beim Opmaache vum Tresor kommen d’Notizen an d’Grafen zréck, déi an Tabs op waren"
+
+#: settings section
+msgid "Editor"
+msgstr "Editeur"
+
+#: setting
+msgid "Default view"
+msgstr "Standardusiicht"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Wéi Notize beim Opmaache gewise ginn: d’Live-Virschau verstoppt d’Markdown-Syntax, ausser do wou de Cursor ass"
+
+#: option
+msgid "Source mode"
+msgstr "Quellmodus"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Strikt Zeilenëmbréch"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Aus: all Zeilenëmbroch gëtt esou gewisen, wéi e getippt gouf. Un: d’Liesusiicht an d’Exporter verbannen d’Zeile vun engem Paragraf, wéi Markdown: eng eidel Zeil fänkt e Paragraf un, zwee Espacen um Enn vun enger Zeil briechen se ëm"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Formatéierungsleescht"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "D’Leescht mat de Markdown-Knäppercher am Rumm vun der Notiz"
+
+#: option
+msgid "Above the note"
+msgstr "Iwwer der Notiz"
+
+#: option
+msgid "Under the note"
+msgstr "Ënner der Notiz"
+
+#: option
+msgid "Hidden"
+msgstr "Verstoppt"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Vollbildmodus"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "Wat F11 weist: déi ganz Fënster oder de Fokusmodus mat just der Notiz"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normal: déi ganz Fënster"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Fokusmodus: just d’Notiz"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Fokusmodus: aner Paragrafen ofdämpen"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Just de Paragraf, deen ee schreift, bleift hell"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Fokusmodus: Läschen erlaben"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Aus: Backspace, Delete, Ausschneiden a Réckgängeg maachen näischt, fir weiderzeschreiwen"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Fokusmodus: Zeil an der Mëtt halen"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"D’Zeil, déi ee schreift, bleift an der Mëtt vum Bildschierm (Schreifmaschinn-Scrolling)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Fichieren a Linken"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Standardplaz fir nei Notizen"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Wou Nei Notiz a Linken op feelend Notizen Notizen uleeën"
+
+#: option
+msgid "Vault folder"
+msgstr "Tresorsdossier"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Selwechten Dossier wéi den aktuelle Fichier"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Am Dossier hei ënnendrënner"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Dossier, an deem nei Notizen ugeluecht ginn"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Gëtt benotzt, wann d’Plaz uewendriwwer en Dossier ass"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Tresorsdossier"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Numm vun neien Notizen"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Fichiersnumm vun enger neier Notiz (mat 1, 2…, wann e scho vergi gëtt)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Standardplaz fir nei Unhäng"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Wou ofgeluecht oder derbäigesate Fichiere landen: an engem Dossier vum Tresor oder ./ fir den Dossier vun der oppener Notiz"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Intern Linken automatesch aktualiséieren"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Eng Notiz ëmbenennen oder réckelen schreift d’Linken op si ëm"
+
+#: settings section
+msgid "Templates"
+msgstr "Schablounen"
+
+#: setting
+msgid "Template folder location"
+msgstr "Plaz vum Schablounendossier"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Schabloun asetze proposéiert d’Notizen aus dësem Dossier"
+
+#: setting
+msgid "Date format"
+msgstr "Datumsformat"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} an enger Schabloun: YYYY Joer, MM Mount, DD Dag, dddd Wochendag, MMMM Numm vum Mount"
+
+#: setting
+msgid "Time format"
+msgstr "Zäitformat"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} an enger Schabloun: HH Stonnen, mm Minutten, ss Sekonnen"
+
+#: settings section
+msgid "File recovery"
+msgstr "Restauratioun vu Fichieren"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Intervall tëscht Schnappschëss"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minutten tëscht zwee Schnappschëss vun enger Notiz beim Späicheren (0: bei all Späicheren); Lokal Geschicht opmaachen lëscht se op"
+
+#: unit
+msgid "min"
+msgstr "Min."
+
+#: setting
+msgid "History length"
+msgstr "Dauer vun der Geschicht"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Deeg, déi e Schnappschoss behale gëtt"
+
+#: unit
+msgid "days"
+msgstr "Deeg"
+
+#: settings section
+msgid "Graph"
+msgstr "Graf"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Déift vum lokale Graf"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Wéi vill Linken ewech vun der oppener Notiz de Grafknäppchen erreecht"
+
+#: settings section
+msgid "Appearance"
+msgstr "Ausgesinn"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Basis-Faarfschema"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Hell oder donkel"
+
+#: option
+msgid "Light"
+msgstr "Hell"
+
+#: option
+msgid "Dark"
+msgstr "Donkel"
+
+#: setting
+msgid "Show inline title"
+msgstr "Titel an der Notiz weisen"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Den Numm vun der Notiz uewen als Titel; e beaarbechten benennt d’Notiz ëm"
+
+#: setting
+msgid "Theme"
+msgstr "Theema"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "En Theema fir ee Schema wiesselt op dat"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (Standard)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Akzentfaarf"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Linken, Tags, de Cursor an d’Auswielen"
+
+#: setting
+msgid "Text font"
+msgstr "Schrëft vum Text"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "D’Schrëft vun der Notiz (dobäi: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Déi vum Theema"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (Schreifmaschinn)"
+
+#: setting
+msgid "Interface font"
+msgstr "Schrëft vun der Uewerfläch"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "D’Schrëft vu Beräicher, Leeschten a Menüen"
+
+#: setting
+msgid "Font size"
+msgstr "Textgréisst"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "D’Textgréisst vun der Notiz, a Pixelen"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Espace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Duebelklick"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

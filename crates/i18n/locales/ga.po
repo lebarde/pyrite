@@ -1,0 +1,2566 @@
+# Pyrite, ga (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: ga\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Cuir tábla isteach"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Ró"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Colún"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Formáid"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Alt"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Ceannteideal {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Cuir isteach"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Greamaigh"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Oscail i gcluaisín nua"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Cóipeáil an cosán"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Sos (spás)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Seinn (spás)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Stop an t-am-aistear"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Ionad san am-aistear"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} nóta"
+msgstr[1] "{n} nóta"
+msgstr[2] "{n} nóta"
+msgstr[3] "{n} nóta"
+msgstr[4] "{n} nóta"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Comhaid"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Oscail cruinneachán…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Cruinneachán"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Nóta nua"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Nóta nua (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Fillteán nua"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Athainmnigh…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Aisnascanna"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Oscail nóta de chruinneachán"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Tagairtí nasctha"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Gan aisnascanna"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Tagairtí gan nascadh"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Gan tagairtí gan nascadh"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Nasc"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Naisc amach"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Naisc"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Gan naisc"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (ní thaispeántar an cineál comhaid seo fós)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "Níl “{name}” sa chruinneachán"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Cuardaigh: focail, \"frása\", -focal, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Bog suas"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Bog síos"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Bain an leabharmharc"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Bain an t-airí"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "ainm"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "luach"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Cuir airí leis"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, líne {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr ""
+"Amharc léitheoireachta: athraigh go heagarthóireacht (Mod+E) chun an nóta a athrú."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Foinse"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Réamhamharc beo"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Léitheoireacht"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Ní féidir {c} a bheith in ainm nóta."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} focal"
+msgstr[1] "{n} fhocal"
+msgstr[2] "{n} fhocal"
+msgstr[3] "{n} bhfocal"
+msgstr[4] "{n} focal"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Gan cruinneachán"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Bainistigh cruinneacháin…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Athraigh cruinneachán"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Cabhair"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Dún"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Níl aon chomhad oscailte"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Amharc graif — cliceáil lena thaispeáint anseo"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Canbhás — cliceáil lena thaispeáint anseo"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Cluaisín nua — cliceáil lena úsáid"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Orduithe"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Clóscríobh ainm nóta…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Clóscríobh ordú…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Paraiméadair an ordaithe"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Ritheann Enter é · Téann Esc siar"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "Níl “{file}” sa chruinneachán"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Méid an tábla"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (ceanntásc agus {n} ró)"
+msgstr[1] "{columns} × {rows} (ceanntásc agus {n} ró)"
+msgstr[2] "{columns} × {rows} (ceanntásc agus {n} ró)"
+msgstr[3] "{columns} × {rows} (ceanntásc agus {n} ró)"
+msgstr[4] "{columns} × {rows} (ceanntásc agus {n} ró)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Cruthaigh an nóta seo"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "An nóta seo"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Scag de réir cosáin…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "doimhneacht"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Athsheinn"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Leath an graf arís"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (giorraithe)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} ponc · {l} nasc{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "D’eolas, mar spéir réaltach"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Athraíodh an nóta lasmuigh de Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "D’athraigh ríomhchlár eile “{name}” agus tú á chur in eagar anseo."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Cén leagan is mian leat a choinneáil?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Coinnigh an dá cheann"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Téann do cheann féin chuig nóta nua darb ainm “(conflict …)”"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Coinnigh mo cheann"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Scríobh do leagan thar an gceann eile"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Coinnigh an ceann eile"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Caitear amach na hathruithe nár sábháladh"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Athainmnigh"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Ainm reatha"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Ainm nua"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Ní féidir {c} a bheith in ainm (ná / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Cealaigh"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Ní féidir ainm a bheith folamh."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Stair áitiúil · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr ""
+"Níl aon ghrianghraf den nóta seo fós: glactar ceann nuair a shábháiltear é."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Athchóirigh an leagan seo"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Tugann Cealaigh ar ais é"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Rialú ag gníomhairí"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " ar 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Ag éisteacht: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Comhad eochrach: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Níl aon chainéal gníomhairí oscailte san fhuinneog seo."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr "Tosaigh an aip le --control PORT, nó úsáid `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"Iarratais: {count}, teipthe: {failed} · orduithe ar fáil: {commands} · athruithe sínithe “{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Gan iarratas fós"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Glan"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Scrios an nóta"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Scrios “{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr ""
+"Téann sé chuig fillteán .trash an chruinneacháin, áit ar féidir é a aisghabháil."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Scrios"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Níl a leithéid d’fhillteán ann."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Oscail cruinneachán"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Cruinneacháin le déanaí"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (oscailte)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Bain den liosta"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Fillteán"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: isteach san fhillteán · Enter: oscail mar chruinneachán · ↑ ↓: roghnaigh · Esc: dún"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (cruinneachán)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "agus {more} eile: clóscríobh níos mó den ainm"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Níl a leithéid d’fhillteán ann"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Oscail mar chruinneachán"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Ag fanacht le dialóg an chórais…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Oscail fillteán mar chruinneachán…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Roghnaigh an fillteán i ndialóg an chórais"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Socruithe"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Athshocraigh"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Ceann an téama"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Dún {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Dún na cinn eile"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Roinn ar dheis"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Roinn síos"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Cluaisín nua"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Cluaisín nua (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+cliceáil: an cruinneachán ar fad i gcluaisín nua"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "earráid: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "ní Unicode bailí í an argóint {arg}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "tá luach de dhíth ar {flag}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "gan ordú"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "rogha anaithnid `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "gan ordú ná réimse `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "nóta: cailltear cuid den fhormáidiú san fhormáid aschuir"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: ní port é `{value}` (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "ordú anaithnid `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: JSON mícheart: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "céim {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "earráid: tá fillteán de dhíth ar --vault"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "earráid: rogha anaithnid `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Cuir airí leis"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Airíonna › Meiteashonraí"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Cuir an t-airí in eagar"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Cuir clib leis"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Airíonna › Clibeanna"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Scrúdaigh an rialú ag gníomhairí"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Uirlisí › Gníomhairí"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Líon focal"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Athbhreithniú › Profú"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Oscail nóta laethúil an lae inniu"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Uirlisí › Nótaí"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Cuir teimpléad isteach"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Taifead macra"
+
+#: location
+msgid "View › Macros"
+msgstr "Amharc › Macraí"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Rith macra"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Nuashonraigh naisc inmheánacha go huathoibríoch"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Socruithe › Comhaid agus naisc"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Suíomh réamhshocraithe nótaí nua"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Fillteán do nótaí nua"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Briseadh líne docht"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Socruithe › Eagarthóir"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Ainm nótaí nua"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Suíomh réamhshocraithe ceangaltán nua"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Suíomh fhillteán na dteimpléad"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Socruithe › Teimpléid"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Formáid dáta na dteimpléad"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Formáid ama na dteimpléad"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Teanga"
+
+#: location
+msgid "Settings › General"
+msgstr "Socruithe › Ginearálta"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Teanga reatha"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Oscail an pailéad orduithe"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Amharc › Pailéad orduithe"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Leideanna aicearraí"
+
+#: location
+msgid "Agents"
+msgstr "Gníomhairí"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Taispeáin/folaigh an barra taoibh clé"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Amharc › Barraí taoibh"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Taispeáin/folaigh an barra taoibh deas"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Oscail cabhair"
+
+#: location
+msgid "View › Help"
+msgstr "Amharc › Cabhair"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Íoslaghdaigh an fhuinneog"
+
+#: location
+msgid "View › Window"
+msgstr "Amharc › Fuinneog"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Uasmhéadaigh nó athchóirigh an fhuinneog"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Dún an fhuinneog"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Lánscáileán"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Amharc › Lánscáileán"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Mód lánscáileáin"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Socruithe › Lánscáileán"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Mód fócais: maolaigh na hailt eile"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Mód fócais: ceadaigh scriosadh"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Mód fócais: coinnigh an líne sa lár"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Taispeáin taiscéalaí na gcomhad"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Cuardaigh i ngach comhad"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Taispeáin clibeanna"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Taispeáin aisnascanna"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Taispeáin imlíne"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Taispeáin airíonna an chomhaid"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Roinn go hingearach"
+
+#: location
+msgid "View › Panes"
+msgstr "Amharc › Painéil"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Roinn go cothrománach"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Téigh go dtí an chéad phainéal eile"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Dún an roinnt"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Cluaisín nua"
+
+#: location
+msgid "View › Tabs"
+msgstr "Amharc › Cluaisíní"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Dún an cluaisín gníomhach"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Dún na cluaisíní eile"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "An chéad chluaisín eile"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "An cluaisín roimhe"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Téigh go cluaisín"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Athoscail an cluaisín dúnta"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Liostaigh cluaisíní"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Athoscail cluaisíní sábháilte"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Athoscail cluaisíní ag tosú"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Easpórtáil léaráidí Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Aimsigh sa chomhad"
+
+#: location
+msgid "Search › In File"
+msgstr "Cuardach › Sa chomhad"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Ionadaigh sa chomhad"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Cuardaigh clibeanna"
+
+#: location
+msgid "Search › Tags"
+msgstr "Cuardach › Clibeanna"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Oscail an malartóir tapa"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Cuardach › Malartóir tapa"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Cuardaigh sa chruinneachán"
+
+#: location
+msgid "Search › Vault"
+msgstr "Cuardach › Cruinneachán"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Oscail an stair áitiúil"
+
+#: location
+msgid "File › Recovery"
+msgstr "Comhad › Aisghabháil"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Taispeáin grianghraf"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Athchóirigh grianghraf"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Glac grianghraf anois"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Eatramh idir grianghraif"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Socruithe › Aisghabháil comhad"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Fad na staire"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Canbhás nua"
+
+#: location
+msgid "Canvas"
+msgstr "Canbhás"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Oscail canbhás"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Cuir cárta ar an gcanbhás"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Cuir nóta ar an gcanbhás"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Cuir meáin ón gcruinneachán ar an gcanbhás"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Cuir leathanach gréasáin ar an gcanbhás"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Cuir grúpa ar an gcanbhás"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Cuir an cárta in eagar"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Bog an cárta"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Athraigh méid an chárta"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Bain an cárta"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Nasc cártaí"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Bain an tsaighead"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Cealaigh athrú ar an gcanbhás"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Athdhéan athrú ar an gcanbhás"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Sonraí an chanbháis"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Clóscríobh téacs"
+
+#: location
+msgid "Keyboard"
+msgstr "Méarchlár"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Alt nua"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Scrios siar"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Scrios ar aghaidh"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Scrios an focal roimhe"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Scrios an chéad fhocal eile"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Taispeáin tagairtí"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Naisc › Nascleanúint"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Nasc tagairt"
+
+#: location
+msgid "Links › Creation"
+msgstr "Naisc › Cruthú"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Taispeáin naisc amach"
+
+#: label file.new
+msgid "New Note"
+msgstr "Nóta nua"
+
+#: location
+msgid "File"
+msgstr "Comhad"
+
+#: label file.open
+msgid "Open"
+msgstr "Oscail"
+
+#: label file.save
+msgid "Save"
+msgstr "Sábháil"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Sábháil mar"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Réitigh coimhlint leis an diosca"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Seiceáil athruithe ón taobh amuigh"
+
+#: location
+msgid "File › Vault"
+msgstr "Comhad › Cruinneachán"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Athainmnigh an comhad"
+
+#: location
+msgid "File › Operations"
+msgstr "Comhad › Oibríochtaí"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Scrios an comhad"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Taispeáin sa taiscéalaí"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Taispeáin i mbainisteoir comhad an chórais"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Easpórtáil go PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Comhad › Easpórtáil"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Cóipeáil URL Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Comhad › Cóipeáil an cosán"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Cóipeáil an cosán ó fhillteán an chruinneacháin"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Cóipeáil an cosán ó fhréamh an chórais"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Cuir ceangaltán leis"
+
+#: location
+msgid "File › Attachments"
+msgstr "Comhad › Ceangaltáin"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Réitigh leabú"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Naisc › Leabuithe"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Comhaid an chruinneacháin"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Fillteáin an chruinneacháin"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Brabhsáil fillteáin"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Críochnaigh cosán fillteáin"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Oscail cruinneachán"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Cruinneacháin le déanaí"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Oscail an cruinneachán deireanach"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Bain an cruinneachán den liosta"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Fillteán nua"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Bog an comhad"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Oscail an graf"
+
+#: location
+msgid "View › Graph"
+msgstr "Amharc › Graf"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Oscail amharc an ghraif"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Oscail an graf áitiúil"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Scoránaigh cruinneachán / an nóta seo"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Dún amharc an ghraif"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Zúmáil isteach"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Zúmáil amach"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Oiriúnaigh don fhuinneog"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Seinn an t-am-aistear"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Doimhneacht an ghraif áitiúil"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Socruithe › Graf"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Sonraí an ghraif"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Easpórtáil an graf mar SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "An chéad chill eile"
+
+#: location
+msgid "Editor › Table"
+msgstr "Eagarthóir › Tábla"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "An chill roimhe"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "An chéad ró eile"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Ar chlé sa tábla"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Ar dheis sa tábla"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Scrios siar sa chill"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Scrios ar aghaidh sa chill"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Cuir ró isteach thíos"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Cuir ró isteach thuas"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Scrios an ró"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Cuir colún isteach ar dheis"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Cuir colún isteach ar chlé"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Scrios an colún"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Bog an ró suas"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Bog an ró síos"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Bog an colún ar chlé"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Bog an colún ar dheis"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Ailínigh an colún"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Cuir ró leis ag an deireadh"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Cuir colún leis ag an deireadh"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Scrios an tábla"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Leabharmharcáil an comhad reatha"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Leabharmharcanna › Eagarthóireacht"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Leabharmharcáil fillteán"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Leabharmharcáil cuardach"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Bain an leabharmharc"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Athainmnigh an leabharmharc"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Bog an leabharmharc"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Liostaigh leabharmharcanna"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Leabharmharcanna › Nascleanúint"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Oscail leabharmharc"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Taispeáin leabharmharcanna"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Oscail nóta randamach"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Nascleanúint › Nótaí"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Trom"
+
+#: location
+msgid "Home › Font"
+msgstr "Baile › Cló"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Iodálach"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Líne tríd"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Aibhsithe"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Cód inlíne"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Ceannteideal"
+
+#: location
+msgid "Home › Styles"
+msgstr "Baile › Stíleanna"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Athfhriotal"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Bloc cóid"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Liosta urchar"
+
+#: location
+msgid "Home › Insert"
+msgstr "Baile › Cuir isteach"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Liosta uimhrithe"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Liosta le déanamh"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Ticeáil/díthiceáil"
+
+#: location
+msgid "Home › Editing"
+msgstr "Baile › Eagarthóireacht"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Fill/leath"
+
+#: location
+msgid "View › Folding"
+msgstr "Amharc › Filleadh"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Fill/leath an bosca glaoite"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Fill gach rud"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Leath gach rud"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Staid an fhormáidithe"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Cuir nasc inmheánach isteach"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Cuir nasc Markdown isteach"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Cuir leabú isteach"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Lean an nasc"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Oscail an nasc taobh leis"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Mol naisc"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Críochnaigh an nasc"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Bog an roghnúchán go nóta"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Naisc › Athstruchtúrú"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Ar chlé"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Ar dheis"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Bog suas"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Bog síos"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "An focal roimhe"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "An chéad fhocal eile"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "An t-alt roimhe"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "An chéad alt eile"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Tús an ailt"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Deireadh an ailt"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Tús na cáipéise"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Deireadh na cáipéise"
+
+#: label select.all
+msgid "Select All"
+msgstr "Roghnaigh gach rud"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Eagar › Roghnúchán"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Socraigh an roghnúchán"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Roghnaigh téacs"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Cealaigh"
+
+#: location
+msgid "Quick Access"
+msgstr "Rochtain thapa"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Athdhéan"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Cóipeáil"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Eagar › Gearrthaisce"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Gearr"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Déan arís"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Mód geal nó dorcha"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Socruithe › Cuma"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Scoránaigh geal/dorcha"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Scoránaigh an t-amharc léitheoireachta"
+
+#: location
+msgid "View › Modes"
+msgstr "Amharc › Móid"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Scoránaigh réamhamharc beo/foinse"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Roghnaigh amharc eagarthóireachta"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Roghnaigh téama"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Liostaigh téamaí"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Cuir blúire CSS leis"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Bain blúire CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Roghnaigh dath béime"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Roghnaigh méid an téacs"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Roghnaigh cló"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Taispeáin an teideal sa nóta"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Taispeáin/folaigh an barra formáidithe"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Taispeáin/folaigh leideanna aicearraí"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Ionad an bharra formáidithe"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Foclóir téamaí"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Seiceáil téama"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Scrúdaigh stíl"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Staid na cuma"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Rindreáil línte"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Athraigh méid na roinnte"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Oscail na socruithe"
+
+#: location
+msgid "View › Settings"
+msgstr "Amharc › Socruithe"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Léigh an téacs"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Scrúdaigh an cháipéis"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Imlíne"
+
+#: location
+msgid "View › Outline"
+msgstr "Amharc › Imlíne"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Ionadaigh an téacs"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Athraigh an teideal"
+
+#: location
+msgid "File › Properties"
+msgstr "Comhad › Airíonna"
+
+#: hint
+msgid "Full screen"
+msgstr "Lánscáileán"
+
+#: hint
+msgid "Go to file"
+msgstr "Téigh go comhad"
+
+#: hint
+msgid "Close tab"
+msgstr "Dún an cluaisín"
+
+#: hint
+msgid "Graph view"
+msgstr "Amharc graif"
+
+#: hint
+msgid "Back to the note"
+msgstr "Ar ais go dtí an nóta"
+
+#: hint
+msgid "Whole vault"
+msgstr "An cruinneachán ar fad"
+
+#: hint
+msgid "Zoom in"
+msgstr "Zúmáil isteach"
+
+#: hint
+msgid "Zoom out"
+msgstr "Zúmáil amach"
+
+#: hint
+msgid "Fit"
+msgstr "Oiriúnaigh"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Am-aistear"
+
+#: hint
+msgid "New card"
+msgstr "Cárta nua"
+
+#: hint
+msgid "Delete selected"
+msgstr "Scrios an roghnúchán"
+
+#: hint
+msgid "Edit"
+msgstr "Cuir in eagar"
+
+#: hint
+msgid "Find"
+msgstr "Aimsigh"
+
+#: hint
+msgid "Next cell"
+msgstr "An chéad chill eile"
+
+#: hint
+msgid "Previous cell"
+msgstr "An chill roimhe"
+
+#: hint
+msgid "Next row"
+msgstr "An chéad ró eile"
+
+#: hint
+msgid "New row"
+msgstr "Ró nua"
+
+#: hint
+msgid "New column"
+msgstr "Colún nua"
+
+#: hint
+msgid "Follow link"
+msgstr "Lean an nasc"
+
+#: hint
+msgid "Open beside"
+msgstr "Oscail taobh leis"
+
+#: hint
+msgid "Tick"
+msgstr "Ticeáil"
+
+#: hint
+msgid "Next task"
+msgstr "An chéad tasc eile"
+
+#: hint
+msgid "Reading view"
+msgstr "Amharc léitheoireachta"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Cuir ró isteach thuas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Cuir ró isteach thíos"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Bog an ró suas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Bog an ró síos"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Cuir colún isteach ar chlé"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Cuir colún isteach ar dheis"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Bog an colún ar chlé"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Bog an colún ar dheis"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Ailínigh ar chlé"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Láraigh"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Ailínigh ar dheis"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Cód"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Liosta urchar"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Liosta uimhrithe"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Liosta tascanna"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Nasc inmheánach"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Leabú"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Bloc cóid"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Mar URL Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Ó fhillteán an chruinneacháin"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Ó fhréamh an chórais"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Ceannteideal 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Ceannteideal 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Ceannteideal 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Ceannteideal 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Ceannteideal 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Ceannteideal 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Gnáth-théacs"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "oscail nóta ar dtús"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "athraigh go heagarthóireacht ar dtús (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Cruthaigh nóta nua"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Clibeanna"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Nótaí ar iarraidh"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Dílleachtaí"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Cuir cárta leis (déchliceáil ar an gcanbhás)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Cuir nóta leis"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Cuir meáin ón gcruinneachán leis"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Oiriúnaigh don fhuinneog"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Cealaigh (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Athdhéan (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Bog go fillteán…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Roghnaigh pictiúr, PDF, fuaim nó físeán ón gcruinneachán…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Clóscríobh ainm teimpléid…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Roghnaigh nóta le cur leis…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "níl aon chruinneachán oscailte"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "roghnaigh fillteán teimpléad in Socruithe › Teimpléid"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "roghnaigh roinnt téacs ar dtús"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "níor dúnadh aon chluaisín"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "oscail cruinneachán ar dtús"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "tá painéal amháin san fhuinneog"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Tá gach ordú sa phailéad orduithe (Mod+P), lena aicearra."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "ní choinníonn an seisiún seo grianghraif"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "faic le cealú ar an gcanbhás seo"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "níl aon chanbhás oscailte"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "faic le hathdhéanamh ar an gcanbhás seo"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "níl aon chanbhás oscailte sa chluaisín seo"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "níl coimhlint idir an nóta agus a chomhad"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "sábháil an nóta ar dtús (nó rith le `path` ó chruinneachán)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "ní choinníonn an seisiún seo liosta de chruinneacháin le déanaí"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "oscail nóta den chruinneachán ar dtús"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "oscail amharc an ghraif thar nóta ar dtús"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "níl amharc an ghraif oscailte"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "níl an cúrsóir i dtábla"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "níl aon nasc á chlóscríobh ag an gcúrsóir"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "faic le cealú"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "faic le hathdhéanamh"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "faic le déanamh arís"
+
+#: settings section
+msgid "General"
+msgstr "Ginearálta"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"Teanga na roghchlár, na socruithe agus na dteachtaireachtaí. Uathoibríoch: teanga an chórais"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Uathoibríoch (córas)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Taispeáin leideanna aicearraí"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Taispeánann an barra stádais na heochracha atá úsáideach san áit a bhfuil tú: foghlaimítear Pyrite trína úsáid"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Athoscail cluaisíní ag tosú"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Nuair a osclaítear an cruinneachán, filleann na nótaí agus na graif a bhí oscailte i gcluaisíní"
+
+#: settings section
+msgid "Editor"
+msgstr "Eagarthóir"
+
+#: setting
+msgid "Default view"
+msgstr "Amharc réamhshocraithe"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Conas a thaispeántar nótaí nuair a osclaítear iad: folaíonn an réamhamharc beo comhréir Markdown ach amháin san áit a bhfuil an cúrsóir"
+
+#: option
+msgid "Source mode"
+msgstr "Mód foinse"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Briseadh líne docht"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"As: taispeántar gach briseadh líne mar a clóscríobhadh é. Ar siúl: ceanglaíonn an t-amharc léitheoireachta agus na heaspórtálacha línte ailt, mar a dhéanann Markdown: tosaíonn líne bhán alt, briseann dhá spás ag deireadh líne í"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Barra formáidithe"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Barra na gcnaipí Markdown, i bhfráma an nóta"
+
+#: option
+msgid "Above the note"
+msgstr "Os cionn an nóta"
+
+#: option
+msgid "Under the note"
+msgstr "Faoin nóta"
+
+#: option
+msgid "Hidden"
+msgstr "I bhfolach"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Mód lánscáileáin"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Cad a thaispeánann F11: an fhuinneog ar fad, nó an mód fócais leis an nóta amháin"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Gnáth: an fhuinneog ar fad"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Mód fócais: an nóta amháin"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Mód fócais: maolaigh na hailt eile"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Ní fhanann geal ach an t-alt atá á scríobh"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Mód fócais: ceadaigh scriosadh"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"As: ní dhéanann Backspace, Delete, Gearr ná Cealaigh faic, ionas go leanfaidh tú ort ag scríobh"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Mód fócais: coinnigh an líne sa lár"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Fanann an líne atá á scríobh i lár an scáileáin (scrollú clóscríobháin)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Comhaid agus naisc"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Suíomh réamhshocraithe nótaí nua"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Cá gcruthaíonn Nóta nua agus naisc chuig nótaí ar iarraidh nótaí"
+
+#: option
+msgid "Vault folder"
+msgstr "Fillteán an chruinneacháin"
+
+#: option
+msgid "Same folder as current file"
+msgstr "An fillteán céanna leis an gcomhad reatha"
+
+#: option
+msgid "In the folder specified below"
+msgstr "San fhillteán a shonraítear thíos"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Fillteán ina gcruthófar nótaí nua"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Úsáidtear é nuair is fillteán an suíomh thuas"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Fillteán an chruinneacháin"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Ainm nótaí nua"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Ainm comhaid nóta nua (le 1, 2… má tá sé tógtha)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Suíomh réamhshocraithe ceangaltán nua"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Cá dtéann comhaid a scaoiltear nó a chuirtear leis: fillteán den chruinneachán, nó ./ d’fhillteán an nóta oscailte"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Nuashonraigh naisc inmheánacha go huathoibríoch"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Athscríobhann athainmniú nó bogadh nóta na naisc chuige"
+
+#: settings section
+msgid "Templates"
+msgstr "Teimpléid"
+
+#: setting
+msgid "Template folder location"
+msgstr "Suíomh fhillteán na dteimpléad"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Tairgeann Cuir teimpléad isteach nótaí an fhillteáin seo"
+
+#: setting
+msgid "Date format"
+msgstr "Formáid dáta"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} i dteimpléad: YYYY bliain, MM mí, DD lá, dddd lá den tseachtain, MMMM ainm na míosa"
+
+#: setting
+msgid "Time format"
+msgstr "Formáid ama"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} i dteimpléad: HH uaireanta, mm nóiméid, ss soicindí"
+
+#: settings section
+msgid "File recovery"
+msgstr "Aisghabháil comhad"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Eatramh idir grianghraif"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Nóiméid idir dhá ghrianghraf de nóta agus é á shábháil (0: le gach sábháil); liostaíonn Oscail an stair áitiúil iad"
+
+#: unit
+msgid "min"
+msgstr "nóim"
+
+#: setting
+msgid "History length"
+msgstr "Fad na staire"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Laethanta a choinnítear grianghraf"
+
+#: unit
+msgid "days"
+msgstr "lá"
+
+#: settings section
+msgid "Graph"
+msgstr "Graf"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Doimhneacht an ghraif áitiúil"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Cé mhéad nasc ón nóta oscailte a shroicheann cnaipe an ghraif"
+
+#: settings section
+msgid "Appearance"
+msgstr "Cuma"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Scéim dathanna bhunúsach"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Geal nó dorcha"
+
+#: option
+msgid "Light"
+msgstr "Geal"
+
+#: option
+msgid "Dark"
+msgstr "Dorcha"
+
+#: setting
+msgid "Show inline title"
+msgstr "Taispeáin an teideal sa nóta"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Ainm an nóta ag a bharr, mar theideal; athainmníonn a chur in eagar an nóta"
+
+#: setting
+msgid "Theme"
+msgstr "Téama"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Athraíonn téama a rinneadh do scéim amháin chuici"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (réamhshocrú)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Dath béime"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Naisc, clibeanna, an cúrsóir agus roghnúcháin"
+
+#: setting
+msgid "Text font"
+msgstr "Cló an téacs"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Cló an nóta (san áireamh: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Ceann an téama"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (clóscríobhán)"
+
+#: setting
+msgid "Interface font"
+msgstr "Cló na comhéadaine"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Cló na bpainéal, na mbarraí agus na roghchlár"
+
+#: setting
+msgid "Font size"
+msgstr "Méid an téacs"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Méid théacs an nóta, i bpicteilíní"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Spás"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Déchliceáil"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

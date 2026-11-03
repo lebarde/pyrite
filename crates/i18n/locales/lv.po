@@ -1,0 +1,2556 @@
+# Pyrite, lv (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: lv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Ievietot tabulu"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Rinda"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Kolonna"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Formāts"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Rindkopa"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Virsraksts {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Ievietot"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Ielīmēt"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Atvērt jaunā cilnē"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Kopēt ceļu"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Pauze (atstarpe)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Atskaņot (atstarpe)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Apturēt paātrināto skatu"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Pozīcija paātrinātajā skatā"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} piezīmju"
+msgstr[1] "{n} piezīme"
+msgstr[2] "{n} piezīmes"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Faili"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Atvērt glabātuvi…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Glabātuve"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Jauna piezīme"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Jauna piezīme (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Jauna mape"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Pārdēvēt…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Atpakaļsaites"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Atveriet glabātuves piezīmi"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Saistītās pieminēšanas"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Nav atpakaļsaišu"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Nesaistītās pieminēšanas"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Nav nesaistītu pieminēšanu"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Saistīt"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Izejošās saites"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Saites"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Nav saišu"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (šis faila veids vēl netiek rādīts)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "“{name}” nav glabātuvē"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Meklēt: vārdi, \"frāze\", -vārds, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Pārvietot augšup"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Pārvietot lejup"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Noņemt grāmatzīmi"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Noņemt rekvizītu"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "nosaukums"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "vērtība"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Pievienot rekvizītu"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, rinda {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr ""
+"Lasīšanas skats: lai mainītu piezīmi, pārslēdzieties uz rediģēšanu (Mod+E)."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Avots"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Tiešais priekšskatījums"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Lasīšana"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Piezīmes nosaukumā nedrīkst būt {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} vārdu"
+msgstr[1] "{n} vārds"
+msgstr[2] "{n} vārdi"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Nav glabātuves"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Pārvaldīt glabātuves…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Mainīt glabātuvi"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Palīdzība"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Aizvērt"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Nav atvērta neviena faila"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Grafa skats — noklikšķiniet, lai to rādītu šeit"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Audekls — noklikšķiniet, lai to rādītu šeit"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Jauna cilne — noklikšķiniet, lai to izmantotu"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Komandas"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Ievadiet piezīmes nosaukumu…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Ievadiet komandu…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Komandas parametri"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter izpilda · Esc atgriežas"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "“{file}” nav glabātuvē"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Tabulas izmērs"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (galvene un {n} rindu)"
+msgstr[1] "{columns} × {rows} (galvene un {n} rinda)"
+msgstr[2] "{columns} × {rows} (galvene un {n} rindas)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Izveidot šo piezīmi"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Šī piezīme"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Filtrēt pēc ceļa…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "dziļums"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Atskaņot vēlreiz"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Vēlreiz izvērst grafu"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (saīsināts)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "Punkti: {n} · saites: {l}{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Jūsu zināšanas kā zvaigžņotas debesis"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Piezīme mainīta ārpus Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Cita programma mainīja “{name}”, kamēr jūs to šeit rediģējāt."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Kuru versiju vēlaties paturēt?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Paturēt abas"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Jūsējā nonāks jaunā piezīmē ar nosaukumu “(conflict …)”"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Paturēt manu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Ierakstīt savu versiju pāri otrai"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Paturēt otru"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Jūsu nesaglabātās izmaiņas tiek atmestas"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Pārdēvēt"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Pašreizējais nosaukums"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Jaunais nosaukums"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Nosaukumā nedrīkst būt {c} (ne arī / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Atcelt"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Nosaukums nedrīkst būt tukšs."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Vietējā vēsture · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Šai piezīmei vēl nav momentuzņēmuma: tas tiek veidots, saglabājot."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Atjaunot šo versiju"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Atsaukšana to atgriež"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Aģentu vadība"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " adresē 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Klausās: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Atslēgas fails: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Šajā logā nav atvērta neviena aģentu kanāla."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Palaidiet lietotni ar --control PORT vai izmantojiet `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"Pieprasījumi: {count}, neizdevušies: {failed} · pieejamās komandas: {commands} · izmaiņas parakstījis “{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Vēl nav pieprasījumu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Notīrīt"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Dzēst piezīmi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Dzēst “{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Tā nonāks glabātuves mapē .trash, no kurienes to var atgūt."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Dzēst"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Šādas mapes nav."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Atvērt glabātuvi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Nesenās glabātuves"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (atvērta)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Noņemt no saraksta"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Mape"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: ieiet mapē · Enter: atvērt kā glabātuvi · ↑ ↓: izvēlēties · Esc: aizvērt"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (glabātuve)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "un vēl {more}: ievadiet vairāk no nosaukuma"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Šādas mapes nav"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Atvērt kā glabātuvi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Gaida sistēmas dialogu…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Atvērt mapi kā glabātuvi…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Izvēlēties mapi sistēmas dialogā"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Iestatījumi"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Atiestatīt"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Motīva noklusējums"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Aizvērt {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Aizvērt pārējās"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Sadalīt pa labi"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Sadalīt uz leju"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Jauna cilne"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Jauna cilne (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+klikšķis: visa glabātuve jaunā cilnē"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "kļūda: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "arguments {arg} nav derīgs Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} vajag vērtību"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "nav komandas"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "nezināma opcija `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "nav komandas vai jomas `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "piezīme: izvades formāts zaudē daļu formatējuma"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` nav ports (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "nezināma komanda `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: nederīgs JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "solis {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "kļūda: --vault vajag mapi"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "kļūda: nezināma opcija `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Pievienot rekvizītu"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Rekvizīti › Metadati"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Rediģēt rekvizītu"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Pievienot birku"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Rekvizīti › Birkas"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Pārbaudīt aģentu vadību"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Rīki › Aģenti"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Vārdu skaits"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Pārskatīšana › Korektūra"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Atvērt šodienas dienas piezīmi"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Rīki › Piezīmes"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Ievietot veidni"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Ierakstīt makro"
+
+#: location
+msgid "View › Macros"
+msgstr "Skats › Makro"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Palaist makro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Automātiski atjaunināt iekšējās saites"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Iestatījumi › Faili un saites"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Noklusējuma vieta jaunām piezīmēm"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Mape jaunām piezīmēm"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Stingri rindu pārtraukumi"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Iestatījumi › Redaktors"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Jauno piezīmju nosaukums"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Noklusējuma vieta jauniem pielikumiem"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Veidņu mapes atrašanās vieta"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Iestatījumi › Veidnes"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Veidņu datuma formāts"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Veidņu laika formāts"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Valoda"
+
+#: location
+msgid "Settings › General"
+msgstr "Iestatījumi › Vispārīgi"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Pašreizējā valoda"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Atvērt komandu paleti"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Skats › Komandu palete"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Īsinājumtaustiņu padomi"
+
+#: location
+msgid "Agents"
+msgstr "Aģenti"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Rādīt/slēpt kreiso sānjoslu"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Skats › Sānjoslas"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Rādīt/slēpt labo sānjoslu"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Atvērt palīdzību"
+
+#: location
+msgid "View › Help"
+msgstr "Skats › Palīdzība"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Minimizēt logu"
+
+#: location
+msgid "View › Window"
+msgstr "Skats › Logs"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Maksimizēt vai atjaunot logu"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Aizvērt logu"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Pilnekrāns"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Skats › Pilnekrāns"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Pilnekrāna režīms"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Iestatījumi › Pilnekrāns"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Fokusa režīms: aptumšot citas rindkopas"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Fokusa režīms: atļaut dzēšanu"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Fokusa režīms: turēt rindu vidū"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Rādīt failu pārlūku"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Meklēt visos failos"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Rādīt birkas"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Rādīt atpakaļsaites"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Rādīt struktūru"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Rādīt faila rekvizītus"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Sadalīt vertikāli"
+
+#: location
+msgid "View › Panes"
+msgstr "Skats › Rūtis"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Sadalīt horizontāli"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Pāriet uz nākamo rūti"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Aizvērt sadalījumu"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Jauna cilne"
+
+#: location
+msgid "View › Tabs"
+msgstr "Skats › Cilnes"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Aizvērt aktīvo cilni"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Aizvērt pārējās cilnes"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Nākamā cilne"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Iepriekšējā cilne"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Pāriet uz cilni"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Atkārtoti atvērt aizvērto cilni"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Ciļņu saraksts"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Atkārtoti atvērt saglabātās cilnes"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Startējot atkārtoti atvērt cilnes"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Eksportēt Mermaid diagrammas"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Atrast failā"
+
+#: location
+msgid "Search › In File"
+msgstr "Meklēt › Failā"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Aizstāt failā"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Meklēt birkas"
+
+#: location
+msgid "Search › Tags"
+msgstr "Meklēt › Birkas"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Atvērt ātro pārslēdzēju"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Meklēt › Ātrais pārslēdzējs"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Meklēt glabātuvē"
+
+#: location
+msgid "Search › Vault"
+msgstr "Meklēt › Glabātuve"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Atvērt vietējo vēsturi"
+
+#: location
+msgid "File › Recovery"
+msgstr "Fails › Atkopšana"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Rādīt momentuzņēmumu"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Atjaunot momentuzņēmumu"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Uzņemt momentuzņēmumu tagad"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Momentuzņēmumu intervāls"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Iestatījumi › Failu atkopšana"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Vēstures ilgums"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Jauns audekls"
+
+#: location
+msgid "Canvas"
+msgstr "Audekls"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Atvērt audeklu"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Pievienot karti audeklam"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Pievienot piezīmi audeklam"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Pievienot multividi no glabātuves audeklam"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Pievienot tīmekļa lapu audeklam"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Pievienot grupu audeklam"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Rediģēt karti"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Pārvietot karti"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Mainīt kartes izmēru"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Noņemt karti"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Savienot kartes"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Noņemt bultu"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Atsaukt audekla izmaiņu"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Atcelt atsaukšanu audeklā"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Audekla dati"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Rakstīt tekstu"
+
+#: location
+msgid "Keyboard"
+msgstr "Tastatūra"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Jauna rindkopa"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Dzēst atpakaļ"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Dzēst uz priekšu"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Dzēst iepriekšējo vārdu"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Dzēst nākamo vārdu"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Rādīt pieminēšanas"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Saites › Navigācija"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Saistīt pieminēšanu"
+
+#: location
+msgid "Links › Creation"
+msgstr "Saites › Izveide"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Rādīt izejošās saites"
+
+#: label file.new
+msgid "New Note"
+msgstr "Jauna piezīme"
+
+#: location
+msgid "File"
+msgstr "Fails"
+
+#: label file.open
+msgid "Open"
+msgstr "Atvērt"
+
+#: label file.save
+msgid "Save"
+msgstr "Saglabāt"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Saglabāt kā"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Atrisināt konfliktu ar disku"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Pārbaudīt ārējās izmaiņas"
+
+#: location
+msgid "File › Vault"
+msgstr "Fails › Glabātuve"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Pārdēvēt failu"
+
+#: location
+msgid "File › Operations"
+msgstr "Fails › Darbības"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Dzēst failu"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Rādīt pārlūkā"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Rādīt sistēmas failu pārvaldniekā"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Eksportēt uz PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Fails › Eksports"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Kopēt Pyrite URL"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Fails › Kopēt ceļu"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Kopēt ceļu no glabātuves mapes"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Kopēt ceļu no sistēmas saknes"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Pievienot pielikumu"
+
+#: location
+msgid "File › Attachments"
+msgstr "Fails › Pielikumi"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Atrisināt iegulumu"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Saites › Iegulumi"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Glabātuves faili"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Glabātuves mapes"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Pārlūkot mapes"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Pabeigt mapes ceļu"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Atvērt glabātuvi"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Nesenās glabātuves"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Atvērt pēdējo glabātuvi"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Noņemt glabātuvi no saraksta"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Jauna mape"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Pārvietot failu"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Atvērt grafu"
+
+#: location
+msgid "View › Graph"
+msgstr "Skats › Grafs"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Atvērt grafa skatu"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Atvērt vietējo grafu"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Pārslēgt glabātuve / šī piezīme"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Aizvērt grafa skatu"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Tuvināt"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Tālināt"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Ietilpināt logā"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Atskaņot paātrināti"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Vietējā grafa dziļums"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Iestatījumi › Grafs"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Grafa dati"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Eksportēt grafu kā SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Nākamā šūna"
+
+#: location
+msgid "Editor › Table"
+msgstr "Redaktors › Tabula"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Iepriekšējā šūna"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Nākamā rinda"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Pa kreisi tabulā"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Pa labi tabulā"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Dzēst atpakaļ šūnā"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Dzēst uz priekšu šūnā"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Ievietot rindu zemāk"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Ievietot rindu augstāk"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Dzēst rindu"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Ievietot kolonnu pa labi"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Ievietot kolonnu pa kreisi"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Dzēst kolonnu"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Pārvietot rindu augšup"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Pārvietot rindu lejup"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Pārvietot kolonnu pa kreisi"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Pārvietot kolonnu pa labi"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Līdzināt kolonnu"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Pievienot rindu beigās"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Pievienot kolonnu beigās"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Dzēst tabulu"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Pievienot pašreizējo failu grāmatzīmēm"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Grāmatzīmes › Rediģēšana"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Pievienot mapi grāmatzīmēm"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Pievienot meklēšanu grāmatzīmēm"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Noņemt grāmatzīmi"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Pārdēvēt grāmatzīmi"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Pārvietot grāmatzīmi"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Grāmatzīmju saraksts"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Grāmatzīmes › Navigācija"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Atvērt grāmatzīmi"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Rādīt grāmatzīmes"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Atvērt nejaušu piezīmi"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Navigācija › Piezīmes"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Treknraksts"
+
+#: location
+msgid "Home › Font"
+msgstr "Sākums › Fonts"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Slīpraksts"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Pārsvītrots"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Izcelts"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Kods rindā"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Virsraksts"
+
+#: location
+msgid "Home › Styles"
+msgstr "Sākums › Stili"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Citāts"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Koda bloks"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Aizzīmēts saraksts"
+
+#: location
+msgid "Home › Insert"
+msgstr "Sākums › Ievietošana"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Numurēts saraksts"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Uzdevumu saraksts"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Atzīmēt/noņemt atzīmi"
+
+#: location
+msgid "Home › Editing"
+msgstr "Sākums › Rediģēšana"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Sakļaut/izvērst"
+
+#: location
+msgid "View › Folding"
+msgstr "Skats › Sakļaušana"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Sakļaut/izvērst izceltni"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Sakļaut visu"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Izvērst visu"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Formatējuma stāvoklis"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Ievietot iekšējo saiti"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Ievietot Markdown saiti"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Ievietot iegulumu"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Sekot saitei"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Atvērt saiti blakus"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Ieteikt saites"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Pabeigt saiti"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Pārvietot atlasi uz piezīmi"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Saites › Pārstrukturēšana"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Pa kreisi"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Pa labi"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Pārvietot augšup"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Pārvietot lejup"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Iepriekšējais vārds"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Nākamais vārds"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Iepriekšējā rindkopa"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Nākamā rindkopa"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Rindkopas sākums"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Rindkopas beigas"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Dokumenta sākums"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Dokumenta beigas"
+
+#: label select.all
+msgid "Select All"
+msgstr "Atlasīt visu"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Rediģēt › Atlase"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Iestatīt atlasi"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Atlasīt tekstu"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Atsaukt"
+
+#: location
+msgid "Quick Access"
+msgstr "Ātrā piekļuve"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Atcelt atsaukšanu"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Kopēt"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Rediģēt › Starpliktuve"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Izgriezt"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Atkārtot"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Gaišais vai tumšais režīms"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Iestatījumi › Izskats"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Pārslēgt gaišs/tumšs"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Pārslēgt lasīšanas skatu"
+
+#: location
+msgid "View › Modes"
+msgstr "Skats › Režīmi"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Pārslēgt tiešo priekšskatījumu/avotu"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Izvēlēties rediģēšanas skatu"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Izvēlēties motīvu"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Motīvu saraksts"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Pievienot CSS fragmentu"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Noņemt CSS fragmentu"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Izvēlēties akcenta krāsu"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Izvēlēties teksta izmēru"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Izvēlēties fontu"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Rādīt virsrakstu piezīmē"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Rādīt/slēpt formatēšanas joslu"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Rādīt/slēpt īsinājumtaustiņu padomus"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Formatēšanas joslas novietojums"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Motīvu vārdnīca"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Pārbaudīt motīvu"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Pārbaudīt stilu"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Izskata stāvoklis"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Renderēt rindas"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Mainīt sadalījuma izmēru"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Atvērt iestatījumus"
+
+#: location
+msgid "View › Settings"
+msgstr "Skats › Iestatījumi"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Nolasīt tekstu"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Pārbaudīt dokumentu"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Struktūra"
+
+#: location
+msgid "View › Outline"
+msgstr "Skats › Struktūra"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Aizstāt tekstu"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Mainīt virsrakstu"
+
+#: location
+msgid "File › Properties"
+msgstr "Fails › Rekvizīti"
+
+#: hint
+msgid "Full screen"
+msgstr "Pilnekrāns"
+
+#: hint
+msgid "Go to file"
+msgstr "Pāriet uz failu"
+
+#: hint
+msgid "Close tab"
+msgstr "Aizvērt cilni"
+
+#: hint
+msgid "Graph view"
+msgstr "Grafa skats"
+
+#: hint
+msgid "Back to the note"
+msgstr "Atpakaļ uz piezīmi"
+
+#: hint
+msgid "Whole vault"
+msgstr "Visa glabātuve"
+
+#: hint
+msgid "Zoom in"
+msgstr "Tuvināt"
+
+#: hint
+msgid "Zoom out"
+msgstr "Tālināt"
+
+#: hint
+msgid "Fit"
+msgstr "Ietilpināt"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Paātrināti"
+
+#: hint
+msgid "New card"
+msgstr "Jauna karte"
+
+#: hint
+msgid "Delete selected"
+msgstr "Dzēst atlasīto"
+
+#: hint
+msgid "Edit"
+msgstr "Rediģēt"
+
+#: hint
+msgid "Find"
+msgstr "Atrast"
+
+#: hint
+msgid "Next cell"
+msgstr "Nākamā šūna"
+
+#: hint
+msgid "Previous cell"
+msgstr "Iepriekšējā šūna"
+
+#: hint
+msgid "Next row"
+msgstr "Nākamā rinda"
+
+#: hint
+msgid "New row"
+msgstr "Jauna rinda"
+
+#: hint
+msgid "New column"
+msgstr "Jauna kolonna"
+
+#: hint
+msgid "Follow link"
+msgstr "Sekot saitei"
+
+#: hint
+msgid "Open beside"
+msgstr "Atvērt blakus"
+
+#: hint
+msgid "Tick"
+msgstr "Atzīmēt"
+
+#: hint
+msgid "Next task"
+msgstr "Nākamais uzdevums"
+
+#: hint
+msgid "Reading view"
+msgstr "Lasīšanas skats"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Ievietot rindu augstāk"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Ievietot rindu zemāk"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Pārvietot rindu augšup"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Pārvietot rindu lejup"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Ievietot kolonnu pa kreisi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Ievietot kolonnu pa labi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Pārvietot kolonnu pa kreisi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Pārvietot kolonnu pa labi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Līdzināt pa kreisi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Centrēt"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Līdzināt pa labi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Kods"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Aizzīmēts saraksts"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Numurēts saraksts"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Uzdevumu saraksts"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Iekšējā saite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Iegulums"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Koda bloks"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Kā Pyrite URL"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "No glabātuves mapes"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "No sistēmas saknes"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Virsraksts 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Virsraksts 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Virsraksts 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Virsraksts 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Virsraksts 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Virsraksts 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Parasts teksts"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "vispirms atveriet piezīmi"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "vispirms pārslēdzieties uz rediģēšanu (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Izveidot jaunu piezīmi"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Birkas"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Trūkstošās piezīmes"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Bāreņi"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Pievienot karti (dubultklikšķis uz audekla)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Pievienot piezīmi"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Pievienot multividi no glabātuves"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Ietilpināt logā"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Atsaukt (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Atcelt atsaukšanu (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Pārvietot uz mapi…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Izvēlieties attēlu, PDF, skaņu vai video no glabātuves…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Ievadiet veidnes nosaukumu…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Izvēlieties pievienojamo piezīmi…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "nav atvērta neviena glabātuve"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "izvēlieties veidņu mapi sadaļā Iestatījumi › Veidnes"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "vispirms atlasiet tekstu"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "neviena cilne nav aizvērta"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "vispirms atveriet glabātuvi"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "logā ir viena rūts"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Visas komandas ir komandu paletē (Mod+P) kopā ar īsinājumtaustiņiem."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "šī sesija neglabā momentuzņēmumus"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "šajā audeklā nav ko atsaukt"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "nav atvērta neviena audekla"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "šajā audeklā nav ko atcelt"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "šajā cilnē nav atvērta neviena audekla"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "piezīme nav konfliktā ar savu failu"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "vispirms saglabājiet piezīmi (vai palaidiet ar `path` no glabātuves)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "šī sesija neglabā neseno glabātuvju sarakstu"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "vispirms atveriet glabātuves piezīmi"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "vispirms atveriet grafa skatu virs piezīmes"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "grafa skats nav atvērts"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "kursors nav tabulā"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "pie kursora netiek rakstīta saite"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "nav ko atsaukt"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "nav ko atcelt"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "nav ko atkārtot"
+
+#: settings section
+msgid "General"
+msgstr "Vispārīgi"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Izvēlņu, iestatījumu un ziņojumu valoda. Automātiski: sistēmas valoda"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automātiski (sistēma)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Rādīt īsinājumtaustiņu padomus"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Statusa josla rāda taustiņus, kas noder tur, kur esat: Pyrite apgūst, to lietojot"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Startējot atkārtoti atvērt cilnes"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Atverot glabātuvi, atgriežas piezīmes un grafi, kas bija atvērti cilnēs"
+
+#: settings section
+msgid "Editor"
+msgstr "Redaktors"
+
+#: setting
+msgid "Default view"
+msgstr "Noklusējuma skats"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Kā piezīmes tiek rādītas atverot: tiešais priekšskatījums slēpj Markdown sintaksi, izņemot vietu, kur ir kursors"
+
+#: option
+msgid "Source mode"
+msgstr "Avota režīms"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Stingri rindu pārtraukumi"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Izslēgts: katrs rindas pārtraukums tiek rādīts, kā ievadīts. Ieslēgts: lasīšanas skats un eksports apvieno rindkopas rindas kā Markdown: tukša rinda sāk rindkopu, divas atstarpes rindas beigās to pārtrauc"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Formatēšanas josla"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Markdown pogu josla piezīmes rāmī"
+
+#: option
+msgid "Above the note"
+msgstr "Virs piezīmes"
+
+#: option
+msgid "Under the note"
+msgstr "Zem piezīmes"
+
+#: option
+msgid "Hidden"
+msgstr "Paslēpta"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Pilnekrāna režīms"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "Ko rāda F11: visu logu vai fokusa režīmu tikai ar piezīmi"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Parasts: viss logs"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Fokusa režīms: tikai piezīme"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Fokusa režīms: aptumšot citas rindkopas"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Gaiša paliek tikai rakstāmā rindkopa"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Fokusa režīms: atļaut dzēšanu"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Izslēgts: Backspace, Delete, Izgriezt un Atsaukt neko nedara, lai jūs rakstītu tālāk"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Fokusa režīms: turēt rindu vidū"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Rakstāmā rinda paliek ekrāna vidū (rakstāmmašīnas ritināšana)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Faili un saites"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Noklusējuma vieta jaunām piezīmēm"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Kur Jauna piezīme un saites uz trūkstošām piezīmēm izveido piezīmes"
+
+#: option
+msgid "Vault folder"
+msgstr "Glabātuves mape"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Tā pati mape, kurā ir pašreizējais fails"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Tālāk norādītajā mapē"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Mape, kurā veidot jaunas piezīmes"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Tiek lietota, ja vieta augstāk ir mape"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Glabātuves mape"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Jauno piezīmju nosaukums"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Jaunas piezīmes faila nosaukums (ar 1, 2…, ja aizņemts)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Noklusējuma vieta jauniem pielikumiem"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Kur nonāk ievilktie vai pievienotie faili: glabātuves mapē vai ./ atvērtās piezīmes mapei"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Automātiski atjaunināt iekšējās saites"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Piezīmes pārdēvēšana vai pārvietošana pārraksta uz to vedošās saites"
+
+#: settings section
+msgid "Templates"
+msgstr "Veidnes"
+
+#: setting
+msgid "Template folder location"
+msgstr "Veidņu mapes atrašanās vieta"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Ievietot veidni piedāvā šīs mapes piezīmes"
+
+#: setting
+msgid "Date format"
+msgstr "Datuma formāts"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} veidnē: YYYY gads, MM mēnesis, DD diena, dddd nedēļas diena, MMMM mēneša nosaukums"
+
+#: setting
+msgid "Time format"
+msgstr "Laika formāts"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} veidnē: HH stundas, mm minūtes, ss sekundes"
+
+#: settings section
+msgid "File recovery"
+msgstr "Failu atkopšana"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Momentuzņēmumu intervāls"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minūtes starp diviem piezīmes momentuzņēmumiem saglabājot (0: katrā saglabāšanā); Atvērt vietējo vēsturi tos uzskaita"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Vēstures ilgums"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Dienas, cik ilgi glabā momentuzņēmumu"
+
+#: unit
+msgid "days"
+msgstr "dienas"
+
+#: settings section
+msgid "Graph"
+msgstr "Grafs"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Vietējā grafa dziļums"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Cik saišu attālumā no atvērtās piezīmes sniedzas grafa poga"
+
+#: settings section
+msgid "Appearance"
+msgstr "Izskats"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Pamata krāsu shēma"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Gaiša vai tumša"
+
+#: option
+msgid "Light"
+msgstr "Gaiša"
+
+#: option
+msgid "Dark"
+msgstr "Tumša"
+
+#: setting
+msgid "Show inline title"
+msgstr "Rādīt virsrakstu piezīmē"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Piezīmes nosaukums augšā kā virsraksts; to rediģējot, piezīme tiek pārdēvēta"
+
+#: setting
+msgid "Theme"
+msgstr "Motīvs"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Motīvs, kas veidots vienai shēmai, pārslēdzas uz to"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (noklusējums)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Akcenta krāsa"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Saites, birkas, kursors un atlases"
+
+#: setting
+msgid "Text font"
+msgstr "Teksta fonts"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Piezīmes fonts (iekļauti: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Motīva noklusējums"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (rakstāmmašīna)"
+
+#: setting
+msgid "Interface font"
+msgstr "Saskarnes fonts"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Paneļu, joslu un izvēlņu fonts"
+
+#: setting
+msgid "Font size"
+msgstr "Teksta izmērs"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Piezīmes teksta izmērs pikseļos"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Atstarpe"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Dubultklikšķis"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

@@ -1,0 +1,2550 @@
+# Pyrite, ms (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: ms\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Sisipkan tabel"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Baris"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Kolom"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Format"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Paragraf"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Judul {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Sisipkan"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Tampal"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Buka di tab baru"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Salin jalur"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Jeda (Spasi)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Putar (Spasi)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Hentikan selang masa"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Posisi dalam selang masa"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} nota"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Fail"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Buka brankas…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Brankas"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Nota baru"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Nota baru (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Folder baru"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Namakan semula…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Pautan balik"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Buka nota dari sebuah brankas"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Sebutan terpaut"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Tiada pautan balik"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Sebutan tak terpaut"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Tiada sebutan tak terpaut"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Pautkan"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Pautan keluar"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Pautan"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Tiada pautan"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (jenis fail ini belum dipaparkan)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "“{name}” tiada di brankas"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Cari: kata, \"frasa\", -kata, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Pindah ke atas"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Pindah ke bawah"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Padam penanda"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Padam properti"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "nama"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "nilai"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Tambah properti"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, baris {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Paparan baca: beralih ke penyuntingan (Mod+E) untuk menukar nota."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Sumber"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Pratonton langsung"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Baca"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Nama nota tidak boleh berisi {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} kata"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Tiada brankas"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Kelola brankas…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Tukar brankas"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Bantuan"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Tutup"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Tiada fail yang terbuka"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Paparan graf — klik untuk memaparkannya di sini"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Kanvas — klik untuk memaparkannya di sini"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Tab baru — klik untuk menggunakannya"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Arahan"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Taip nama nota…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Taip arahan…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Parameter arahan"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter menjalankan · Esc kembali"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "“{file}” tiada di brankas"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Ukuran tabel"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (satu kepala dan {n} baris)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Buat nota ini"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Nota ini"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Saring menurut jalur…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "kedalaman"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Putar ulang"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Kembangkan graf lagi"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (dipotong)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} titik · {l} pautan{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Pengetahuan anda, bagai langit berbintang"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Nota diubah di luar Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "“{name}” diubah oleh program lain saat anda mengeditnya di sini."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Versi mana yang ingin anda simpan?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Simpan keduanya"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Milik anda masuk ke nota baru bernama “(conflict …)”"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Simpan milik saya"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Tulis versi anda di atas yang lain"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Simpan yang lain"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Perubahan anda yang belum disimpan akan dibuang"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Namakan semula"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Nama semasa"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Nama baru"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Nama tidak boleh berisi {c} (juga / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Batal"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Nama tidak boleh kosong."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Riwayat lokal · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Belum ada petikan nota ini: satu dibuat saat disimpan."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Pulihkan versi ini"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Buat asal mengembalikannya"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Kawalan ejen"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " di 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Mendengarkan: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Fail kunci: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Tiada saluran ejen yang terbuka di tetingkap ini."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Jalankan aplikasi dengan --control PORT, atau gunakan `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} permintaan, {failed} gagal · {commands} arahan tersedia · perubahan ditandatangani “{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Belum ada permintaan"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Bersihkan"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Padam nota"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Padam “{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Nota dipindah ke folder .trash brankas, tempat ia boleh dipulihkan."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Padam"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Folder itu tiada."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Buka brankas"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Brankas terkini"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (terbuka)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Padam dari senarai"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Folder"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: masuk ke folder · Enter: buka sebagai brankas · ↑ ↓: pilih · Esc: tutup"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (brankas)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "dan {more} lagi: taip lebih banyak dari nama"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Folder itu tiada"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Buka sebagai brankas"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Menunggu dialog sistem…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Buka folder sebagai brankas…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Pilih folder di dialog sistem"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Tetapan"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Atur ulang"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Lalai tema"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Tutup {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Tutup yang lain"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Bagi ke kanan"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Bagi ke bawah"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Tab baru"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Tab baru (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+klik: seluruh brankas di tab baru"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "ralat: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "argumen {arg} bukan Unicode yang valid"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} memerlukan nilai"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "tiada arahan"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "opsi tidak dikenal `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "tiada arahan atau area `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "nota: format keluaran kehilangan sebagian pemformatan"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` bukan porta (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "arahan tidak dikenal `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: JSON salah: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "langkah {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "ralat: --vault memerlukan folder"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "ralat: opsi tidak dikenal `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Tambah properti"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Properti › Metadata"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Edit properti"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Tambah tag"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Properti › Tag"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Semak kawalan ejen"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Alat › Ejen"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Bilangan perkataan"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Tinjau › Koreksi"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Buka nota harian hari ini"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Alat › Nota"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Sisipkan templat"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Rekam makro"
+
+#: location
+msgid "View › Macros"
+msgstr "Paparan › Makro"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Jalankan makro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Perbarui pautan internal secara otomatis"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Tetapan › Fail dan pautan"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Lokasi lalai nota baru"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Folder untuk nota baru"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Pemisah baris ketat"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Tetapan › Editor"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Nama nota baru"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Lokasi lalai lampiran baru"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Lokasi folder templat"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Tetapan › Templat"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Format tanggal templat"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Format masa templat"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Bahasa"
+
+#: location
+msgid "Settings › General"
+msgstr "Tetapan › Umum"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Bahasa semasa"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Buka palet arahan"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Paparan › Palet arahan"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Petunjuk pintasan"
+
+#: location
+msgid "Agents"
+msgstr "Ejen"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Paparkan/sembunyikan bar sisi kiri"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Paparan › Bar sisi"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Paparkan/sembunyikan bar sisi kanan"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Buka bantuan"
+
+#: location
+msgid "View › Help"
+msgstr "Paparan › Bantuan"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Perkecil tetingkap"
+
+#: location
+msgid "View › Window"
+msgstr "Paparan › Tetingkap"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Perbesar atau pulihkan tetingkap"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Tutup tetingkap"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Skrin penuh"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Paparan › Skrin penuh"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Mode skrin penuh"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Tetapan › Skrin penuh"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Mode fokus: redupkan paragraf lain"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Mode fokus: izinkan penghapusan"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Mode fokus: jaga baris di tengah"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Paparkan penjelajah fail"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Cari di semua fail"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Paparkan tag"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Paparkan pautan balik"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Paparkan rangka"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Paparkan properti fail"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Bagi secara vertikal"
+
+#: location
+msgid "View › Panes"
+msgstr "Paparan › Panel"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Bagi secara horizontal"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Ke panel berikutnya"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Tutup pembagian"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Tab baru"
+
+#: location
+msgid "View › Tabs"
+msgstr "Paparan › Tab"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Tutup tab aktif"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Tutup tab lain"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Tab berikutnya"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Tab sebelumnya"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Ke tab"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Buka lagi tab yang ditutup"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Senarai tab"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Buka lagi tab yang disimpan"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Buka lagi tab saat mulai"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Ekspor diagram Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Cari di fail"
+
+#: location
+msgid "Search › In File"
+msgstr "Cari › Di fail"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Tukar di fail"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Cari tag"
+
+#: location
+msgid "Search › Tags"
+msgstr "Cari › Tag"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Buka pengalih cepat"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Cari › Pengalih cepat"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Cari di brankas"
+
+#: location
+msgid "Search › Vault"
+msgstr "Cari › Brankas"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Buka riwayat lokal"
+
+#: location
+msgid "File › Recovery"
+msgstr "Fail › Pemulihan"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Paparkan petikan"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Pulihkan petikan"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Ambil petikan sekarang"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Selang antarcuplikan"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Tetapan › Pemulihan fail"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Lama riwayat"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Kanvas baru"
+
+#: location
+msgid "Canvas"
+msgstr "Kanvas"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Buka kanvas"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Tambah kartu ke kanvas"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Tambah nota ke kanvas"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Tambah media dari brankas ke kanvas"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Tambah halaman web ke kanvas"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Tambah grup ke kanvas"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Edit kartu"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Pindahkan kartu"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Tukar ukuran kartu"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Padam kartu"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Hubungkan kartu"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Padam panah"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Buat asal perubahan kanvas"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Buat semula perubahan kanvas"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Data kanvas"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Taip teks"
+
+#: location
+msgid "Keyboard"
+msgstr "Papan kekunci"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Paragraf baru"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Padam mundur"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Padam maju"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Padam kata sebelumnya"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Padam kata berikutnya"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Paparkan sebutan"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Pautan › Navigasi"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Pautkan sebutan"
+
+#: location
+msgid "Links › Creation"
+msgstr "Pautan › Pembuatan"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Paparkan pautan keluar"
+
+#: label file.new
+msgid "New Note"
+msgstr "Nota baru"
+
+#: location
+msgid "File"
+msgstr "Fail"
+
+#: label file.open
+msgid "Open"
+msgstr "Buka"
+
+#: label file.save
+msgid "Save"
+msgstr "Simpan"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Simpan sebagai"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Selesaikan konflik dengan disk"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Semak perubahan dari luar"
+
+#: location
+msgid "File › Vault"
+msgstr "Fail › Brankas"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Namakan semula fail"
+
+#: location
+msgid "File › Operations"
+msgstr "Fail › Operasi"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Padam fail"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Paparkan di penjelajah"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Paparkan di pengurus fail sistem"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Ekspor ke PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Fail › Ekspor"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Salin URL Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Fail › Salin jalur"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Salin jalur dari folder brankas"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Salin jalur dari akar sistem"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Tambah lampiran"
+
+#: location
+msgid "File › Attachments"
+msgstr "Fail › Lampiran"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Selesaikan benaman"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Pautan › Benaman"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Fail brankas"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Folder brankas"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Jelajahi folder"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Lengkapi jalur folder"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Buka brankas"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Brankas terkini"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Buka brankas terakhir"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Padam brankas dari senarai"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Folder baru"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Pindahkan fail"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Buka graf"
+
+#: location
+msgid "View › Graph"
+msgstr "Paparan › Graf"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Buka paparan graf"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Buka graf lokal"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Alihkan brankas / nota ini"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Tutup paparan graf"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Perbesar"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Perkecil"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Sesuaikan dengan tetingkap"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Putar selang masa"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Kedalaman graf lokal"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Tetapan › Graf"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Data graf"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Ekspor graf sebagai SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Sel berikutnya"
+
+#: location
+msgid "Editor › Table"
+msgstr "Editor › Tabel"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Sel sebelumnya"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Baris berikutnya"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Ke kiri di tabel"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Ke kanan di tabel"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Padam mundur di sel"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Padam maju di sel"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Sisipkan baris di bawah"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Sisipkan baris di atas"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Padam baris"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Sisipkan kolom di kanan"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Sisipkan kolom di kiri"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Padam kolom"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Pindah baris ke atas"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Pindah baris ke bawah"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Pindah kolom ke kiri"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Pindah kolom ke kanan"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Ratakan kolom"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Tambah baris di akhir"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Tambah kolom di akhir"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Padam tabel"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Tandakan fail semasa"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Penanda › Edit"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Tandakan folder"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Tandakan pencarian"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Padam penanda"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Namakan semula penanda"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Pindahkan penanda"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Senarai penanda"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Penanda › Navigasi"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Buka penanda"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Paparkan penanda"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Buka nota acak"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Navigasi › Nota"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Tebal"
+
+#: location
+msgid "Home › Font"
+msgstr "Beranda › Fon"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Condong"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Garis lorek"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Serlah"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Kode sebaris"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Judul"
+
+#: location
+msgid "Home › Styles"
+msgstr "Beranda › Gaya"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Kutipan"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Blok kode"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Senarai berbulet"
+
+#: location
+msgid "Home › Insert"
+msgstr "Beranda › Sisipkan"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Senarai bernombor"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Senarai tugas"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Centang/padam centang"
+
+#: location
+msgid "Home › Editing"
+msgstr "Beranda › Penyuntingan"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Lipat/bentangkan"
+
+#: location
+msgid "View › Folding"
+msgstr "Paparan › Pelipatan"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Lipat/bentangkan kotak keterangan"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Lipat semua"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Kembangkan semua"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Status pemformatan"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Sisipkan pautan internal"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Sisipkan pautan Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Sisipkan benaman"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Ikuti pautan"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Buka pautan di samping"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Sarankan pautan"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Lengkapi pautan"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Pindahkan pilihan ke nota"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Pautan › Penataan ulang"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Ke kiri"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Ke kanan"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Pindah ke atas"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Pindah ke bawah"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Kata sebelumnya"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Kata berikutnya"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Paragraf sebelumnya"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Paragraf berikutnya"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Awal paragraf"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Akhir paragraf"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Awal dokumen"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Akhir dokumen"
+
+#: label select.all
+msgid "Select All"
+msgstr "Pilih semua"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Edit › Pilihan"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Atur pilihan"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Pilih teks"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Buat asal"
+
+#: location
+msgid "Quick Access"
+msgstr "Akses cepat"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Buat semula"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Salin"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Edit › Papan klip"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Potong"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Buat semula tindakan"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Mode terang atau gelap"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Tetapan › Paparan"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Alihkan terang/gelap"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Alihkan paparan baca"
+
+#: location
+msgid "View › Modes"
+msgstr "Paparan › Mode"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Alihkan pratonton langsung/sumber"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Pilih paparan penyuntingan"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Pilih tema"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Senarai tema"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Tambah petikan CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Padam petikan CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Pilih warna aksen"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Pilih ukuran teks"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Pilih fon"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Paparkan judul di nota"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Paparkan/sembunyikan bar format"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Paparkan/sembunyikan petunjuk pintasan"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Posisi bar format"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Kosakata tema"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Semak tema"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Semak gaya"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Status paparan"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Render baris"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Tukar ukuran pembagian"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Buka tetapan"
+
+#: location
+msgid "View › Settings"
+msgstr "Paparan › Tetapan"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Baca teks"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Semak dokumen"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Rangka"
+
+#: location
+msgid "View › Outline"
+msgstr "Paparan › Rangka"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Tukar teks"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Tukar judul"
+
+#: location
+msgid "File › Properties"
+msgstr "Fail › Properti"
+
+#: hint
+msgid "Full screen"
+msgstr "Skrin penuh"
+
+#: hint
+msgid "Go to file"
+msgstr "Ke fail"
+
+#: hint
+msgid "Close tab"
+msgstr "Tutup tab"
+
+#: hint
+msgid "Graph view"
+msgstr "Paparan graf"
+
+#: hint
+msgid "Back to the note"
+msgstr "Kembali ke nota"
+
+#: hint
+msgid "Whole vault"
+msgstr "Seluruh brankas"
+
+#: hint
+msgid "Zoom in"
+msgstr "Perbesar"
+
+#: hint
+msgid "Zoom out"
+msgstr "Perkecil"
+
+#: hint
+msgid "Fit"
+msgstr "Sesuaikan"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Selang masa"
+
+#: hint
+msgid "New card"
+msgstr "Kartu baru"
+
+#: hint
+msgid "Delete selected"
+msgstr "Padam yang dipilih"
+
+#: hint
+msgid "Edit"
+msgstr "Edit"
+
+#: hint
+msgid "Find"
+msgstr "Cari"
+
+#: hint
+msgid "Next cell"
+msgstr "Sel berikutnya"
+
+#: hint
+msgid "Previous cell"
+msgstr "Sel sebelumnya"
+
+#: hint
+msgid "Next row"
+msgstr "Baris berikutnya"
+
+#: hint
+msgid "New row"
+msgstr "Baris baru"
+
+#: hint
+msgid "New column"
+msgstr "Kolom baru"
+
+#: hint
+msgid "Follow link"
+msgstr "Ikuti pautan"
+
+#: hint
+msgid "Open beside"
+msgstr "Buka di samping"
+
+#: hint
+msgid "Tick"
+msgstr "Centang"
+
+#: hint
+msgid "Next task"
+msgstr "Tugas berikutnya"
+
+#: hint
+msgid "Reading view"
+msgstr "Paparan baca"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Sisipkan baris di atas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Sisipkan baris di bawah"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Pindah baris ke atas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Pindah baris ke bawah"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Sisipkan kolom di kiri"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Sisipkan kolom di kanan"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Pindah kolom ke kiri"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Pindah kolom ke kanan"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Rata kiri"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Rata tengah"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Rata kanan"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Kode"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Senarai berbulet"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Senarai bernombor"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Senarai tugas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Pautan internal"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Benaman"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Blok kode"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Sebagai URL Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Dari folder brankas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Dari akar sistem"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Judul 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Judul 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Judul 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Judul 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Judul 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Judul 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Teks biasa"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "buka nota dahulu"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "beralih ke penyuntingan dahulu (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Buat nota baru"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Tag"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Nota yang hilang"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Yatim"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Tambah kartu (dwiklik pada kanvas)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Tambah nota"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Tambah media dari brankas"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Sesuaikan dengan tetingkap"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Buat asal (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Buat semula (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Pindahkan ke folder…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Pilih gambar, PDF, suara, atau video dari brankas…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Taip nama templat…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Pilih nota untuk ditambahkan…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "tiada brankas yang terbuka"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "pilih folder templat di Tetapan › Templat"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "pilih teks dahulu"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "belum ada tab yang ditutup"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "buka brankas dahulu"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "tetingkap hanya punya satu panel"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Semua arahan ada di palet arahan (Mod+P), beserta pintasannya."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "sesi ini tidak menyimpan petikan"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "tiada yang boleh dibuat asal di kanvas ini"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "tiada kanvas yang terbuka"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "tiada yang boleh diulangi di kanvas ini"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "tiada kanvas yang terbuka di tab ini"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "nota tidak berkonflik dengan failnya"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "simpan nota dahulu (atau jalankan dengan `path` dari sebuah brankas)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "sesi ini tidak menyimpan senarai brankas terkini"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "buka nota brankas dahulu"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "buka paparan graf di atas nota dahulu"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "paparan graf tidak terbuka"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "kursor tidak berada di tabel"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "tiada pautan yang sedang ditaip di kursor"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "tiada yang boleh dibuat asal"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "tiada yang boleh diulangi"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "tiada tindakan untuk diulangi"
+
+#: settings section
+msgid "General"
+msgstr "Umum"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Bahasa menu, tetapan, dan pesan. Otomatis: bahasa sistem"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Otomatis (sistem)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Paparkan petunjuk pintasan"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Bar status memaparkan kekunci yang berguna di tempat anda berada: Pyrite dipelajari sambil digunakan"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Buka lagi tab saat mulai"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr "Membuka brankas mengembalikan nota dan graf yang terbuka di tab"
+
+#: settings section
+msgid "Editor"
+msgstr "Editor"
+
+#: setting
+msgid "Default view"
+msgstr "Paparan lalai"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Cara nota dipaparkan saat dibuka: pratonton langsung menyembunyikan sintaks Markdown kecuali di tempat kursor"
+
+#: option
+msgid "Source mode"
+msgstr "Mode sumber"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Pemisah baris ketat"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Mati: setiap pemisah baris dipaparkan seperti ditaip. Hidup: paparan baca dan ekspor menggabungkan baris-baris paragraf, seperti Markdown: baris kosong memulai paragraf, dua spasi di akhir baris memutusnya"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Bar format"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Bar kekunci Markdown, di bingkai nota"
+
+#: option
+msgid "Above the note"
+msgstr "Di atas nota"
+
+#: option
+msgid "Under the note"
+msgstr "Di bawah nota"
+
+#: option
+msgid "Hidden"
+msgstr "Tersembunyi"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Mode skrin penuh"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Yang dipaparkan F11: seluruh tetingkap, atau mode fokus hanya dengan nota"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normal: seluruh tetingkap"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Mode fokus: hanya nota"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Mode fokus: redupkan paragraf lain"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Hanya paragraf yang sedang ditulis yang tetap terang"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Mode fokus: izinkan penghapusan"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Mati: Backspace, Delete, Potong, dan Buat asal tidak melakukan apa-apa, agar anda terus menulis"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Mode fokus: jaga baris di tengah"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Baris yang sedang ditulis tetap di tengah skrin (gulir mesin tik)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Fail dan pautan"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Lokasi lalai nota baru"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Tempat Nota baru dan pautan ke nota yang hilang membuat nota"
+
+#: option
+msgid "Vault folder"
+msgstr "Folder brankas"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Folder yang sama dengan fail semasa"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Di folder yang ditentukan di bawah"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Folder untuk membuat nota baru"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Digunakan bila lokasi di atas adalah folder"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Folder brankas"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Nama nota baru"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Nama fail nota baru (ditambah 1, 2… bila sudah digunakan)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Lokasi lalai lampiran baru"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Tempat fail yang dijatuhkan atau ditambahkan: folder brankas, atau ./ untuk folder nota yang terbuka"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Perbarui pautan internal secara otomatis"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Menamakan semula atau memindahkan nota menulis ulang pautan ke nota itu"
+
+#: settings section
+msgid "Templates"
+msgstr "Templat"
+
+#: setting
+msgid "Template folder location"
+msgstr "Lokasi folder templat"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Sisipkan templat menawarkan nota dari folder ini"
+
+#: setting
+msgid "Date format"
+msgstr "Format tanggal"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} dalam templat: YYYY tahun, MM bulan, DD hari, dddd hari dalam minggu, MMMM nama bulan"
+
+#: setting
+msgid "Time format"
+msgstr "Format masa"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} dalam templat: HH jam, mm menit, ss detik"
+
+#: settings section
+msgid "File recovery"
+msgstr "Pemulihan fail"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Selang antarcuplikan"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Menit di antara dua petikan nota saat disimpan (0: setiap kali disimpan); Buka riwayat lokal memaparkan daftarnya"
+
+#: unit
+msgid "min"
+msgstr "mnt"
+
+#: setting
+msgid "History length"
+msgstr "Lama riwayat"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Hari petikan disimpan"
+
+#: unit
+msgid "days"
+msgstr "hari"
+
+#: settings section
+msgid "Graph"
+msgstr "Graf"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Kedalaman graf lokal"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr ""
+"Seberapa jauh, dalam pautan, kekunci graf menjangkau dari nota yang terbuka"
+
+#: settings section
+msgid "Appearance"
+msgstr "Paparan"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Skema warna dasar"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Terang atau gelap"
+
+#: option
+msgid "Light"
+msgstr "Terang"
+
+#: option
+msgid "Dark"
+msgstr "Gelap"
+
+#: setting
+msgid "Show inline title"
+msgstr "Paparkan judul di nota"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "Nama nota di atasnya, sebagai judul; mengeditnya mengganti nama nota"
+
+#: setting
+msgid "Theme"
+msgstr "Tema"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Tema yang dibuat untuk satu skema akan beralih ke skema itu"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (lalai)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Warna aksen"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Pautan, tag, kursor, dan pilihan"
+
+#: setting
+msgid "Text font"
+msgstr "Fon teks"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Fon nota (disertakan: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Lalai tema"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (mesin tik)"
+
+#: setting
+msgid "Interface font"
+msgstr "Fon antarmuka"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Fon panel, bar, dan menu"
+
+#: setting
+msgid "Font size"
+msgstr "Ukuran teks"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Ukuran teks nota, dalam piksel"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Spasi"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Dwiklik"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

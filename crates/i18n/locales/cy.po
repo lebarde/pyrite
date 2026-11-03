@@ -1,0 +1,2566 @@
+# Pyrite, cy (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: cy\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Mewnosod tabl"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Rhes"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Colofn"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Fformat"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Paragraff"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Pennawd {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Mewnosod"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Gludo"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Agor mewn tab newydd"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Copïo’r llwybr"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Saib (bylchwr)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Chwarae (bylchwr)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Atal y treigl amser"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Safle yn y treigl amser"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} nodyn"
+msgstr[1] "{n} nodyn"
+msgstr[2] "{n} nodyn"
+msgstr[3] "{n} nodyn"
+msgstr[4] "{n} nodyn"
+msgstr[5] "{n} nodyn"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Ffeiliau"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Agor coffr…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Coffr"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Nodyn newydd"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Nodyn newydd (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Ffolder newydd"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Ailenwi…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Ôl-ddolenni"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Agorwch nodyn o coffr"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Crybwylliadau cysylltiedig"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Dim ôl-ddolenni"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Crybwylliadau heb eu cysylltu"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Dim crybwylliadau heb eu cysylltu"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Cysylltu"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Dolenni allan"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Dolenni"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Dim dolenni"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (nid yw’r math hwn o ffeil yn cael ei ddangos eto)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "Nid yw “{name}” yn y coffr"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Chwilio: geiriau, \"ymadrodd\", -gair, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Symud i fyny"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Symud i lawr"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Tynnu’r nod tudalen"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Tynnu’r briodwedd"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "enw"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "gwerth"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Ychwanegu priodwedd"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, llinell {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Golwg darllen: newidiwch i olygu (Mod+E) i newid y nodyn."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Ffynhonnell"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Rhagolwg byw"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Darllen"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Ni all enw nodyn gynnwys {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} gair"
+msgstr[1] "{n} gair"
+msgstr[2] "{n} air"
+msgstr[3] "{n} gair"
+msgstr[4] "{n} gair"
+msgstr[5] "{n} gair"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Dim coffr"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Rheoli coffrau…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Newid coffr"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Cymorth"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Cau"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Does dim ffeil ar agor"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Golwg graff — cliciwch i’w dangos yma"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Cynfas — cliciwch i’w ddangos yma"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Tab newydd — cliciwch i’w ddefnyddio"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Gorchmynion"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Teipiwch enw nodyn…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Teipiwch orchymyn…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Paramedrau’r gorchymyn"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Mae Enter yn ei redeg · Mae Esc yn mynd yn ôl"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "Nid yw “{file}” yn y coffr"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Maint y tabl"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (pennyn a {n} rhes)"
+msgstr[1] "{columns} × {rows} (pennyn a {n} rhes)"
+msgstr[2] "{columns} × {rows} (pennyn a {n} res)"
+msgstr[3] "{columns} × {rows} (pennyn a {n} rhes)"
+msgstr[4] "{columns} × {rows} (pennyn a {n} rhes)"
+msgstr[5] "{columns} × {rows} (pennyn a {n} rhes)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Creu’r nodyn hwn"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Y nodyn hwn"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Hidlo yn ôl llwybr…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "dyfnder"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Ailchwarae"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Agor y graff eto"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (wedi’i gwtogi)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} dot · {l} dolen{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Eich gwybodaeth, fel awyr serennog"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Newidiwyd y nodyn y tu allan i Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Newidiodd rhaglen arall “{name}” tra oeddech yn ei olygu yma."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Pa fersiwn ydych chi am ei chadw?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Cadw’r ddwy"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Mae eich un chi’n mynd i nodyn newydd o’r enw “(conflict …)”"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Cadw f’un i"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Ysgrifennu eich fersiwn dros y llall"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Cadw’r llall"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Mae’r newidiadau heb eu cadw’n cael eu taflu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Ailenwi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Enw cyfredol"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Enw newydd"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Ni all enw gynnwys {c} (na / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Diddymu"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Ni all enw fod yn wag."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Hanes lleol · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Dim ciplun o’r nodyn hwn eto: tynnir un wrth ei gadw."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Adfer y fersiwn hon"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Mae Dadwneud yn ei adfer"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Rheolaeth gan asiantau"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " ar 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Yn gwrando: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Ffeil allwedd: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Does dim sianel asiantau ar agor yn y ffenestr hon."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Dechreuwch yr ap gyda --control PORT, neu defnyddiwch `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} cais, {failed} wedi methu · {commands} gorchymyn ar gael · newidiadau wedi’u llofnodi “{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Dim cais eto"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Clirio"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Dileu’r nodyn"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Dileu “{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Mae’n mynd i ffolder .trash y coffr, lle gellir ei adfer."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Dileu"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Does dim ffolder o’r fath."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Agor coffr"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Coffrau diweddar"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (ar agor)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Tynnu o’r rhestr"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Ffolder"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: mynd i’r ffolder · Enter: ei agor fel coffr · ↑ ↓: dewis · Esc: cau"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (coffr)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "a {more} arall: teipiwch fwy o’r enw"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Does dim ffolder o’r fath"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Agor fel coffr"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Yn aros am ddeialog y system…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Agor ffolder fel coffr…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Dewis y ffolder yn neialog y system"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Gosodiadau"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Ailosod"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Un y thema"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Cau {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Cau’r lleill"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Hollti i’r dde"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Hollti i lawr"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Tab newydd"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Tab newydd (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+clic: y coffr cyfan mewn tab newydd"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "gwall: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "nid yw’r ymresymiad {arg} yn Unicode dilys"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "mae angen gwerth ar {flag}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "dim gorchymyn"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "dewis anhysbys `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "dim gorchymyn na maes `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "nodyn: mae’r fformat allbwn yn colli rhywfaint o’r fformatio"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: nid yw `{value}` yn borth (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "gorchymyn anhysbys `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: JSON gwallus: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "cam {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "gwall: mae angen ffolder ar --vault"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "gwall: dewis anhysbys `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Ychwanegu priodwedd"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Priodweddau › Metadata"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Golygu’r briodwedd"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Ychwanegu tag"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Priodweddau › Tagiau"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Archwilio’r rheolaeth gan asiantau"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Offer › Asiantau"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Cyfrif geiriau"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Adolygu › Prawfddarllen"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Agor nodyn dyddiol heddiw"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Offer › Nodiadau"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Mewnosod templed"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Recordio macro"
+
+#: location
+msgid "View › Macros"
+msgstr "Gweld › Macros"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Rhedeg macro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Diweddaru dolenni mewnol yn awtomatig"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Gosodiadau › Ffeiliau a dolenni"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Lleoliad rhagosodedig nodiadau newydd"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Ffolder nodiadau newydd"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Toriadau llinell caeth"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Gosodiadau › Golygydd"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Enw nodiadau newydd"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Lleoliad rhagosodedig atodiadau newydd"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Lleoliad ffolder y templedi"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Gosodiadau › Templedi"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Fformat dyddiad y templedi"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Fformat amser y templedi"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Iaith"
+
+#: location
+msgid "Settings › General"
+msgstr "Gosodiadau › Cyffredinol"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Iaith gyfredol"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Agor y palet gorchmynion"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Gweld › Palet gorchmynion"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Awgrymiadau llwybrau byr"
+
+#: location
+msgid "Agents"
+msgstr "Asiantau"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Dangos/cuddio’r bar ochr chwith"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Gweld › Barrau ochr"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Dangos/cuddio’r bar ochr de"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Agor cymorth"
+
+#: location
+msgid "View › Help"
+msgstr "Gweld › Cymorth"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Lleihau’r ffenestr"
+
+#: location
+msgid "View › Window"
+msgstr "Gweld › Ffenestr"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Mwyhau neu adfer y ffenestr"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Cau’r ffenestr"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Sgrin lawn"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Gweld › Sgrin lawn"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Modd sgrin lawn"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Gosodiadau › Sgrin lawn"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Modd canolbwyntio: pylu paragraffau eraill"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Modd canolbwyntio: caniatáu dileu"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Modd canolbwyntio: cadw’r llinell yn y canol"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Dangos y porwr ffeiliau"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Chwilio ym mhob ffeil"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Dangos tagiau"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Dangos ôl-ddolenni"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Dangos amlinelliad"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Dangos priodweddau’r ffeil"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Hollti’n fertigol"
+
+#: location
+msgid "View › Panes"
+msgstr "Gweld › Paenau"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Hollti’n llorweddol"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Mynd i’r paen nesaf"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Cau’r hollt"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Tab newydd"
+
+#: location
+msgid "View › Tabs"
+msgstr "Gweld › Tabiau"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Cau’r tab gweithredol"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Cau’r tabiau eraill"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Tab nesaf"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Tab blaenorol"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Mynd i dab"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Ailagor y tab a gaewyd"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Rhestru tabiau"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Ailagor tabiau wedi’u cadw"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Ailagor tabiau wrth gychwyn"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Allforio diagramau Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Canfod yn y ffeil"
+
+#: location
+msgid "Search › In File"
+msgstr "Chwilio › Yn y ffeil"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Amnewid yn y ffeil"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Chwilio tagiau"
+
+#: location
+msgid "Search › Tags"
+msgstr "Chwilio › Tagiau"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Agor y newidiwr cyflym"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Chwilio › Newidiwr cyflym"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Chwilio yn y coffr"
+
+#: location
+msgid "Search › Vault"
+msgstr "Chwilio › Coffr"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Agor yr hanes lleol"
+
+#: location
+msgid "File › Recovery"
+msgstr "Ffeil › Adfer"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Dangos ciplun"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Adfer ciplun"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Tynnu ciplun nawr"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Cyfwng rhwng cipluniau"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Gosodiadau › Adfer ffeiliau"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Hyd yr hanes"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Cynfas newydd"
+
+#: location
+msgid "Canvas"
+msgstr "Cynfas"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Agor cynfas"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Ychwanegu cerdyn i’r cynfas"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Ychwanegu nodyn i’r cynfas"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Ychwanegu cyfrwng o’r coffr i’r cynfas"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Ychwanegu tudalen we i’r cynfas"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Ychwanegu grŵp i’r cynfas"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Golygu’r cerdyn"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Symud y cerdyn"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Newid maint y cerdyn"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Tynnu’r cerdyn"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Cysylltu cardiau"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Tynnu’r saeth"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Dadwneud newid i’r cynfas"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Ailwneud newid i’r cynfas"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Data’r cynfas"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Teipio testun"
+
+#: location
+msgid "Keyboard"
+msgstr "Bysellfwrdd"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Paragraff newydd"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Dileu am yn ôl"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Dileu ymlaen"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Dileu’r gair blaenorol"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Dileu’r gair nesaf"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Dangos crybwylliadau"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Dolenni › Llywio"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Cysylltu crybwylliad"
+
+#: location
+msgid "Links › Creation"
+msgstr "Dolenni › Creu"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Dangos dolenni allan"
+
+#: label file.new
+msgid "New Note"
+msgstr "Nodyn newydd"
+
+#: location
+msgid "File"
+msgstr "Ffeil"
+
+#: label file.open
+msgid "Open"
+msgstr "Agor"
+
+#: label file.save
+msgid "Save"
+msgstr "Cadw"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Cadw fel"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Datrys gwrthdaro â’r ddisg"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Gwirio am newidiadau o’r tu allan"
+
+#: location
+msgid "File › Vault"
+msgstr "Ffeil › Coffr"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Ailenwi’r ffeil"
+
+#: location
+msgid "File › Operations"
+msgstr "Ffeil › Gweithrediadau"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Dileu’r ffeil"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Dangos yn y porwr"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Dangos yn rheolwr ffeiliau’r system"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Allforio i PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Ffeil › Allforio"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Copïo URL Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Ffeil › Copïo’r llwybr"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Copïo’r llwybr o ffolder y coffr"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Copïo’r llwybr o wraidd y system"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Ychwanegu atodiad"
+
+#: location
+msgid "File › Attachments"
+msgstr "Ffeil › Atodiadau"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Datrys mewnblaniad"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Dolenni › Mewnblaniadau"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Ffeiliau’r coffr"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Ffolderi’r coffr"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Pori ffolderi"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Cwblhau llwybr ffolder"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Agor coffr"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Coffrau diweddar"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Agor y coffr olaf"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Tynnu’r coffr o’r rhestr"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Ffolder newydd"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Symud y ffeil"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Agor y graff"
+
+#: location
+msgid "View › Graph"
+msgstr "Gweld › Graff"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Agor golwg y graff"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Agor graff lleol"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Toglo coffr / y nodyn hwn"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Cau golwg y graff"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Chwyddo i mewn"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Chwyddo allan"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Ffitio i’r ffenestr"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Chwarae’r treigl amser"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Dyfnder y graff lleol"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Gosodiadau › Graff"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Data’r graff"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Allforio’r graff fel SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Cell nesaf"
+
+#: location
+msgid "Editor › Table"
+msgstr "Golygydd › Tabl"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Cell flaenorol"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Rhes nesaf"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "I’r chwith yn y tabl"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "I’r dde yn y tabl"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Dileu am yn ôl yn y gell"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Dileu ymlaen yn y gell"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Mewnosod rhes islaw"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Mewnosod rhes uwchben"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Dileu’r rhes"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Mewnosod colofn i’r dde"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Mewnosod colofn i’r chwith"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Dileu’r golofn"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Symud y rhes i fyny"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Symud y rhes i lawr"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Symud y golofn i’r chwith"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Symud y golofn i’r dde"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Alinio’r golofn"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Ychwanegu rhes ar y diwedd"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Ychwanegu colofn ar y diwedd"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Dileu’r tabl"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Rhoi nod tudalen ar y ffeil gyfredol"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Nodau tudalen › Golygu"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Rhoi nod tudalen ar ffolder"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Rhoi nod tudalen ar chwiliad"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Tynnu’r nod tudalen"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Ailenwi’r nod tudalen"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Symud y nod tudalen"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Rhestru nodau tudalen"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Nodau tudalen › Llywio"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Agor nod tudalen"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Dangos nodau tudalen"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Agor nodyn ar hap"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Llywio › Nodiadau"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Trwm"
+
+#: location
+msgid "Home › Font"
+msgstr "Cartref › Ffont"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Italig"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Llinell drwodd"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Amlygu"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Cod mewn llinell"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Pennawd"
+
+#: location
+msgid "Home › Styles"
+msgstr "Cartref › Arddulliau"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Dyfyniad"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Bloc cod"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Rhestr fwled"
+
+#: location
+msgid "Home › Insert"
+msgstr "Cartref › Mewnosod"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Rhestr wedi’i rhifo"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Rhestr i’w gwneud"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Ticio/dad-dicio"
+
+#: location
+msgid "Home › Editing"
+msgstr "Cartref › Golygu"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Plygu/agor"
+
+#: location
+msgid "View › Folding"
+msgstr "Gweld › Plygu"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Plygu/agor y blwch amlygu"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Plygu’r cyfan"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Agor y cyfan"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Cyflwr y fformatio"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Mewnosod dolen fewnol"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Mewnosod dolen Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Mewnosod mewnblaniad"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Dilyn y ddolen"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Agor y ddolen ochr yn ochr"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Awgrymu dolenni"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Cwblhau’r ddolen"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Symud y dewis i nodyn"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Dolenni › Ailstrwythuro"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "I’r chwith"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "I’r dde"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Symud i fyny"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Symud i lawr"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Gair blaenorol"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Gair nesaf"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Paragraff blaenorol"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Paragraff nesaf"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Dechrau’r paragraff"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Diwedd y paragraff"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Dechrau’r ddogfen"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Diwedd y ddogfen"
+
+#: label select.all
+msgid "Select All"
+msgstr "Dewis y cyfan"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Golygu › Dewis"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Gosod y dewis"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Dewis testun"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Dadwneud"
+
+#: location
+msgid "Quick Access"
+msgstr "Mynediad cyflym"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Ailwneud"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Copïo"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Golygu › Clipfwrdd"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Torri"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Ailadrodd"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Modd golau neu dywyll"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Gosodiadau › Golwg"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Toglo golau/tywyll"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Toglo’r golwg darllen"
+
+#: location
+msgid "View › Modes"
+msgstr "Gweld › Moddau"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Toglo rhagolwg byw/ffynhonnell"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Dewis golwg golygu"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Dewis thema"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Rhestru themâu"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Ychwanegu pyt CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Tynnu pyt CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Dewis lliw acen"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Dewis maint y testun"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Dewis ffont"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Dangos y teitl yn y nodyn"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Dangos/cuddio’r bar fformatio"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Dangos/cuddio awgrymiadau llwybrau byr"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Safle’r bar fformatio"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Geirfa themâu"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Gwirio thema"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Archwilio arddull"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Cyflwr y golwg"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Rendro llinellau"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Newid maint yr hollt"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Agor y gosodiadau"
+
+#: location
+msgid "View › Settings"
+msgstr "Gweld › Gosodiadau"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Darllen y testun"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Archwilio’r ddogfen"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Amlinelliad"
+
+#: location
+msgid "View › Outline"
+msgstr "Gweld › Amlinelliad"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Amnewid y testun"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Newid y teitl"
+
+#: location
+msgid "File › Properties"
+msgstr "Ffeil › Priodweddau"
+
+#: hint
+msgid "Full screen"
+msgstr "Sgrin lawn"
+
+#: hint
+msgid "Go to file"
+msgstr "Mynd i ffeil"
+
+#: hint
+msgid "Close tab"
+msgstr "Cau’r tab"
+
+#: hint
+msgid "Graph view"
+msgstr "Golwg graff"
+
+#: hint
+msgid "Back to the note"
+msgstr "Yn ôl i’r nodyn"
+
+#: hint
+msgid "Whole vault"
+msgstr "Y coffr cyfan"
+
+#: hint
+msgid "Zoom in"
+msgstr "Chwyddo i mewn"
+
+#: hint
+msgid "Zoom out"
+msgstr "Chwyddo allan"
+
+#: hint
+msgid "Fit"
+msgstr "Ffitio"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Treigl amser"
+
+#: hint
+msgid "New card"
+msgstr "Cerdyn newydd"
+
+#: hint
+msgid "Delete selected"
+msgstr "Dileu’r dewis"
+
+#: hint
+msgid "Edit"
+msgstr "Golygu"
+
+#: hint
+msgid "Find"
+msgstr "Canfod"
+
+#: hint
+msgid "Next cell"
+msgstr "Cell nesaf"
+
+#: hint
+msgid "Previous cell"
+msgstr "Cell flaenorol"
+
+#: hint
+msgid "Next row"
+msgstr "Rhes nesaf"
+
+#: hint
+msgid "New row"
+msgstr "Rhes newydd"
+
+#: hint
+msgid "New column"
+msgstr "Colofn newydd"
+
+#: hint
+msgid "Follow link"
+msgstr "Dilyn y ddolen"
+
+#: hint
+msgid "Open beside"
+msgstr "Agor ochr yn ochr"
+
+#: hint
+msgid "Tick"
+msgstr "Ticio"
+
+#: hint
+msgid "Next task"
+msgstr "Tasg nesaf"
+
+#: hint
+msgid "Reading view"
+msgstr "Golwg darllen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Mewnosod rhes uwchben"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Mewnosod rhes islaw"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Symud y rhes i fyny"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Symud y rhes i lawr"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Mewnosod colofn i’r chwith"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Mewnosod colofn i’r dde"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Symud y golofn i’r chwith"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Symud y golofn i’r dde"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Alinio i’r chwith"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Canoli"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Alinio i’r dde"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Cod"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Rhestr fwled"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Rhestr wedi’i rhifo"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Rhestr dasgau"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Dolen fewnol"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Mewnblaniad"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Bloc cod"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Fel URL Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "O ffolder y coffr"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "O wraidd y system"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Pennawd 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Pennawd 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Pennawd 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Pennawd 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Pennawd 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Pennawd 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Testun arferol"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "agorwch nodyn yn gyntaf"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "newidiwch i olygu yn gyntaf (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Creu nodyn newydd"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Tagiau"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Nodiadau coll"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Amddifaid"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Ychwanegu cerdyn (clic dwbl ar y cynfas)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Ychwanegu nodyn"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Ychwanegu cyfrwng o’r coffr"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Ffitio i’r ffenestr"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Dadwneud (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Ailwneud (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Symud i ffolder…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Dewiswch lun, PDF, sain neu fideo o’r coffr…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Teipiwch enw templed…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Dewiswch nodyn i’w ychwanegu…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "does dim coffr ar agor"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "dewiswch ffolder templedi yn Gosodiadau › Templedi"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "dewiswch ychydig o destun yn gyntaf"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "does dim tab wedi’i gau"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "agorwch coffr yn gyntaf"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "mae gan y ffenestr un paen"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Mae pob gorchymyn yn y palet gorchmynion (Mod+P), gyda’i lwybr byr."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "nid yw’r sesiwn hon yn cadw cipluniau"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "dim i’w ddadwneud ar y cynfas hwn"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "does dim cynfas ar agor"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "dim i’w ailwneud ar y cynfas hwn"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "does dim cynfas ar agor yn y tab hwn"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "nid yw’r nodyn yn gwrthdaro â’i ffeil"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "cadwch y nodyn yn gyntaf (neu rhedwch gyda `path` o coffr)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "nid yw’r sesiwn hon yn cadw rhestr o gelloedd diweddar"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "agorwch nodyn o’r coffr yn gyntaf"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "agorwch golwg y graff dros nodyn yn gyntaf"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "nid yw golwg y graff ar agor"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "nid yw’r cyrchwr mewn tabl"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "does dim dolen yn cael ei theipio wrth y cyrchwr"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "dim i’w ddadwneud"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "dim i’w ailwneud"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "dim i’w ailadrodd"
+
+#: settings section
+msgid "General"
+msgstr "Cyffredinol"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"Iaith y dewislenni, y gosodiadau a’r negeseuon. Awtomatig: iaith y system"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Awtomatig (system)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Dangos awgrymiadau llwybrau byr"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Mae’r bar statws yn dangos y bysellau sy’n ddefnyddiol lle rydych chi: mae Pyrite yn cael ei ddysgu wrth ei ddefnyddio"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Ailagor tabiau wrth gychwyn"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Mae agor y coffr yn dod â’r nodiadau a’r graffiau a oedd ar agor mewn tabiau yn ôl"
+
+#: settings section
+msgid "Editor"
+msgstr "Golygydd"
+
+#: setting
+msgid "Default view"
+msgstr "Golwg rhagosodedig"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Sut mae nodiadau’n ymddangos wrth eu hagor: mae’r rhagolwg byw yn cuddio cystrawen Markdown ac eithrio lle mae’r cyrchwr"
+
+#: option
+msgid "Source mode"
+msgstr "Modd ffynhonnell"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Toriadau llinell caeth"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"I ffwrdd: mae pob toriad llinell yn ymddangos fel y’i teipiwyd. Ymlaen: mae’r golwg darllen a’r allforion yn uno llinellau paragraff, fel Markdown: mae llinell wag yn dechrau paragraff, mae dau fwlch ar ddiwedd llinell yn ei thorri"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Bar fformatio"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Bar botymau Markdown, yn ffrâm y nodyn"
+
+#: option
+msgid "Above the note"
+msgstr "Uwchben y nodyn"
+
+#: option
+msgid "Under the note"
+msgstr "O dan y nodyn"
+
+#: option
+msgid "Hidden"
+msgstr "Cudd"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Modd sgrin lawn"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Beth mae F11 yn ei ddangos: y ffenestr gyfan, neu’r modd canolbwyntio gyda’r nodyn yn unig"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Arferol: y ffenestr gyfan"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Modd canolbwyntio: y nodyn yn unig"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Modd canolbwyntio: pylu paragraffau eraill"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Dim ond y paragraff sy’n cael ei ysgrifennu sy’n aros yn olau"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Modd canolbwyntio: caniatáu dileu"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"I ffwrdd: nid yw Backspace, Delete, Torri na Dadwneud yn gwneud dim, er mwyn dal ati i ysgrifennu"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Modd canolbwyntio: cadw’r llinell yn y canol"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Mae’r llinell sy’n cael ei hysgrifennu’n aros yng nghanol y sgrin (sgrolio teipiadur)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Ffeiliau a dolenni"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Lleoliad rhagosodedig nodiadau newydd"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Ble mae Nodyn newydd a dolenni at nodiadau coll yn creu nodiadau"
+
+#: option
+msgid "Vault folder"
+msgstr "Ffolder y coffr"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Yr un ffolder â’r ffeil gyfredol"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Yn y ffolder a nodir isod"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Ffolder i greu nodiadau newydd ynddo"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Defnyddir pan fo’r lleoliad uchod yn ffolder"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Ffolder y coffr"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Enw nodiadau newydd"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Enw ffeil nodyn newydd (gydag 1, 2… os yw wedi’i gymryd)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Lleoliad rhagosodedig atodiadau newydd"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Ble mae ffeiliau a ollyngwyd neu a ychwanegwyd yn mynd: ffolder yn y coffr, neu ./ ar gyfer ffolder y nodyn agored"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Diweddaru dolenni mewnol yn awtomatig"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Mae ailenwi neu symud nodyn yn ailysgrifennu’r dolenni ato"
+
+#: settings section
+msgid "Templates"
+msgstr "Templedi"
+
+#: setting
+msgid "Template folder location"
+msgstr "Lleoliad ffolder y templedi"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Mae Mewnosod templed yn cynnig nodiadau’r ffolder hwn"
+
+#: setting
+msgid "Date format"
+msgstr "Fformat dyddiad"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} mewn templed: YYYY blwyddyn, MM mis, DD diwrnod, dddd diwrnod o’r wythnos, MMMM enw’r mis"
+
+#: setting
+msgid "Time format"
+msgstr "Fformat amser"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} mewn templed: HH oriau, mm munudau, ss eiliadau"
+
+#: settings section
+msgid "File recovery"
+msgstr "Adfer ffeiliau"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Cyfwng rhwng cipluniau"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Munudau rhwng dau giplun o nodyn wrth ei gadw (0: bob tro y’i cedwir); mae Agor yr hanes lleol yn eu rhestru"
+
+#: unit
+msgid "min"
+msgstr "mun"
+
+#: setting
+msgid "History length"
+msgstr "Hyd yr hanes"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Dyddiau y cedwir ciplun"
+
+#: unit
+msgid "days"
+msgstr "diwrnod"
+
+#: settings section
+msgid "Graph"
+msgstr "Graff"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Dyfnder y graff lleol"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Sawl dolen o’r nodyn agored y mae botwm y graff yn ei gyrraedd"
+
+#: settings section
+msgid "Appearance"
+msgstr "Golwg"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Cynllun lliwiau sylfaenol"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Golau neu dywyll"
+
+#: option
+msgid "Light"
+msgstr "Golau"
+
+#: option
+msgid "Dark"
+msgstr "Tywyll"
+
+#: setting
+msgid "Show inline title"
+msgstr "Dangos y teitl yn y nodyn"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "Enw’r nodyn ar ei ben, fel teitl; mae ei olygu’n ailenwi’r nodyn"
+
+#: setting
+msgid "Theme"
+msgstr "Thema"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Mae thema a wnaed ar gyfer un cynllun yn newid iddo"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (rhagosodedig)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Lliw acen"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Dolenni, tagiau, y cyrchwr a’r dewisiadau"
+
+#: setting
+msgid "Text font"
+msgstr "Ffont y testun"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Ffont y nodyn (wedi’u cynnwys: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Un y thema"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (teipiadur)"
+
+#: setting
+msgid "Interface font"
+msgstr "Ffont y rhyngwyneb"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Ffont y paneli, y barrau a’r dewislenni"
+
+#: setting
+msgid "Font size"
+msgstr "Maint y testun"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Maint testun y nodyn, mewn picseli"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Bylchwr"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Clic dwbl"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

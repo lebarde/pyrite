@@ -1,0 +1,2556 @@
+# Pyrite, sq (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: sq\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Fut tabelë"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Rresht"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Kolonë"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Formatim"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Paragraf"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Titull {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Fut"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Ngjit"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Hape në skedë të re"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Kopjo shtegun"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Pushim (hapësirë)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Luaj (hapësirë)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Ndal shfaqjen e përshpejtuar"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Pozicioni në shfaqjen e përshpejtuar"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} shënim"
+msgstr[1] "{n} shënime"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Skedarë"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Hap një kasafortë…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Kasafortë"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Shënim i ri"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Shënim i ri (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Dosje e re"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Riemërto…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Lidhje prapa"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Hapni një shënim të një kasaforte"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Përmendje të lidhura"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "S’ka lidhje prapa"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Përmendje të palidhura"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "S’ka përmendje të palidhura"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Lidh"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Lidhje dalëse"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Lidhje"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "S’ka lidhje"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (ky lloj skedari nuk shfaqet ende)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "“{name}” nuk është në kasafortë"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Kërko: fjalë, \"frazë\", -fjalë, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Lëviz lart"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Lëviz poshtë"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Hiq faqerojtësin"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Hiq vetinë"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "emër"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "vlerë"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Shto veti"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, rreshti {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Pamja e leximit: kalo te përpunimi (Mod+E) për ta ndryshuar shënimin."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Burim"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Paraparje e drejtpërdrejtë"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Lexim"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Emri i një shënimi nuk mund të përmbajë {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} fjalë"
+msgstr[1] "{n} fjalë"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "S’ka kasafortë"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Administro kasafortat…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Ndrysho kasafortën"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Ndihmë"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Mbyll"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "S’ka skedar të hapur"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Pamja e grafit — kliko për ta shfaqur këtu"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Kanavacë — kliko për ta shfaqur këtu"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Skedë e re — kliko për ta përdorur"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Urdhra"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Shkruaj emrin e një shënimi…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Shkruaj një urdhër…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Parametrat e urdhrit"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter e ekzekuton · Esc kthehet"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "“{file}” nuk është në kasafortë"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Madhësia e tabelës"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (krye dhe {n} rresht)"
+msgstr[1] "{columns} × {rows} (krye dhe {n} rreshta)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Krijo këtë shënim"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Ky shënim"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Filtro sipas shtegut…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "thellësi"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Luaj sërish"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Shpalos grafin sërish"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (i shkurtuar)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} pika · {l} lidhje{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Dija juaj, si një qiell me yje"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Shënimi u ndryshua jashtë Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Një program tjetër ndryshoi “{name}” ndërsa po e përpunonit këtu."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Cilin version doni të mbani?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Mbaji të dy"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "I juaji shkon në një shënim të ri me emrin “(conflict …)”"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Mbaj timin"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Shkruaj versionin tënd mbi tjetrin"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Mbaj tjetrin"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Ndryshimet e paruajtura hidhen poshtë"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Riemërto"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Emri i tanishëm"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Emri i ri"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Një emër nuk mund të përmbajë {c} (as / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Anulo"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Një emër s’mund të jetë bosh."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Historiku vendor · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "S’ka ende fotografim të këtij shënimi: bëhet një kur ruhet."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Rikthe këtë version"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Zhbëje e kthen mbrapsht"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Kontroll nga agjentët"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " në 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Po dëgjon: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Skedari i kyçit: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "S’ka kanal agjentësh të hapur në këtë dritare."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Nisni aplikacionin me --control PORT, ose përdorni `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} kërkesa, {failed} të dështuara · {commands} urdhra të disponueshëm · ndryshime të nënshkruara “{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "S’ka ende kërkesa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Pastro"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Fshi shënimin"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Të fshihet “{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Shkon në dosjen .trash të kasafortës, prej nga mund të rikthehet."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Fshi"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "S’ka dosje të tillë."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Hap një kasafortë"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Kasaforta së fundi"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (e hapur)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Hiqe nga lista"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Dosje"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: hyr në dosje · Enter: hape si kasafortë · ↑ ↓: zgjidh · Esc: mbyll"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (kasafortë)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "dhe {more} të tjera: shkruaj më shumë nga emri"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "S’ka dosje të tillë"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Hape si kasafortë"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Në pritje të dialogut të sistemit…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Hap dosjen si kasafortë…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Zgjidh dosjen në dialogun e sistemit"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Rregullime"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Rikthe parazgjedhjen"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "E temës"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Mbyll {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Mbyll të tjerat"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Ndaj djathtas"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Ndaj poshtë"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Skedë e re"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Skedë e re (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+klikim: krejt kasaforta në skedë të re"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "gabim: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "argumenti {arg} s’është Unicode i vlefshëm"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} do një vlerë"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "s’ka urdhër"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "mundësi e panjohur `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "s’ka urdhër a zonë `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "shënim: formati i daljes humbet një pjesë të formatimit"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` s’është portë (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "urdhër i panjohur `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: JSON i gabuar: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "hapi {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "gabim: --vault do një dosje"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "gabim: mundësi e panjohur `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Shto veti"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Veti › Tejtëdhëna"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Përpuno vetinë"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Shto etiketë"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Veti › Etiketa"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Shqyrto kontrollin nga agjentët"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Mjete › Agjentë"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Numri i fjalëve"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Rishikim › Korrektim"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Hap shënimin ditor të sotëm"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Mjete › Shënime"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Fut gjedhe"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Regjistro makro"
+
+#: location
+msgid "View › Macros"
+msgstr "Pamje › Makro"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Ekzekuto makro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Përditëso vetvetiu lidhjet e brendshme"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Rregullime › Skedarë dhe lidhje"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Vendndodhja parazgjedhje e shënimeve të reja"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Dosja e shënimeve të reja"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Ndërprerje të rrepta rreshtash"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Rregullime › Përpunues"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Emri i shënimeve të reja"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Vendndodhja parazgjedhje e bashkëngjitjeve të reja"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Vendndodhja e dosjes së gjedheve"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Rregullime › Gjedhe"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Formati i datës te gjedhet"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Formati i kohës te gjedhet"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Gjuha"
+
+#: location
+msgid "Settings › General"
+msgstr "Rregullime › Të përgjithshme"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Gjuha e tanishme"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Hap paletën e urdhrave"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Pamje › Paleta e urdhrave"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Ndihmëza për shkurtore"
+
+#: location
+msgid "Agents"
+msgstr "Agjentë"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Shfaq/fshih anështyllën e majtë"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Pamje › Anështylla"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Shfaq/fshih anështyllën e djathtë"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Hap ndihmën"
+
+#: location
+msgid "View › Help"
+msgstr "Pamje › Ndihmë"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Minimizo dritaren"
+
+#: location
+msgid "View › Window"
+msgstr "Pamje › Dritare"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Maksimizo ose rikthe dritaren"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Mbyll dritaren"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Sa krejt ekrani"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Pamje › Sa krejt ekrani"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Mënyra sa krejt ekrani"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Rregullime › Sa krejt ekrani"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Mënyra e përqendrimit: zbeh paragrafët e tjerë"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Mënyra e përqendrimit: lejo fshirjen"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Mënyra e përqendrimit: mbaj rreshtin në mes"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Shfaq shfletuesin e skedarëve"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Kërko në krejt skedarët"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Shfaq etiketat"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Shfaq lidhjet prapa"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Shfaq skicën"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Shfaq vetitë e skedarit"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Ndaj vertikalisht"
+
+#: location
+msgid "View › Panes"
+msgstr "Pamje › Panele"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Ndaj horizontalisht"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Kalo te paneli pasues"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Mbyll ndarjen"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Skedë e re"
+
+#: location
+msgid "View › Tabs"
+msgstr "Pamje › Skeda"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Mbyll skedën aktive"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Mbyll skedat e tjera"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Skeda pasuese"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Skeda e mëparshme"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Shko te skeda"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Rihap skedën e mbyllur"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Listo skedat"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Rihap skedat e ruajtura"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Rihap skedat në nisje"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Eksporto diagramet Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Gjej në skedar"
+
+#: location
+msgid "Search › In File"
+msgstr "Kërkim › Në skedar"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Zëvendëso në skedar"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Kërko etiketa"
+
+#: location
+msgid "Search › Tags"
+msgstr "Kërkim › Etiketa"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Hap ndërruesin e shpejtë"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Kërkim › Ndërrues i shpejtë"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Kërko në kasafortë"
+
+#: location
+msgid "Search › Vault"
+msgstr "Kërkim › Kasafortë"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Hap historikun vendor"
+
+#: location
+msgid "File › Recovery"
+msgstr "Skedar › Rimarrje"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Shfaq fotografimin"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Rikthe fotografimin"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Bëj një fotografim tani"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Intervali i fotografimeve"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Rregullime › Rimarrje skedarësh"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Kohëzgjatja e historikut"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Kanavacë e re"
+
+#: location
+msgid "Canvas"
+msgstr "Kanavacë"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Hap kanavacë"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Shto kartë në kanavacë"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Shto shënim në kanavacë"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Shto media nga kasaforta në kanavacë"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Shto faqe web në kanavacë"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Shto grup në kanavacë"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Përpuno kartën"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Lëviz kartën"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Ripërmaso kartën"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Hiq kartën"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Lidh kartat"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Hiq shigjetën"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Zhbëj ndryshimin e kanavacës"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Ribëj ndryshimin e kanavacës"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Të dhëna kanavace"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Shkruaj tekst"
+
+#: location
+msgid "Keyboard"
+msgstr "Tastierë"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Paragraf i ri"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Fshi pas"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Fshi para"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Fshi fjalën e mëparshme"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Fshi fjalën pasuese"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Shfaq përmendjet"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Lidhje › Lëvizje"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Lidh përmendjen"
+
+#: location
+msgid "Links › Creation"
+msgstr "Lidhje › Krijim"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Shfaq lidhjet dalëse"
+
+#: label file.new
+msgid "New Note"
+msgstr "Shënim i ri"
+
+#: location
+msgid "File"
+msgstr "Skedar"
+
+#: label file.open
+msgid "Open"
+msgstr "Hap"
+
+#: label file.save
+msgid "Save"
+msgstr "Ruaj"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Ruaje si"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Zgjidh përplasjen me diskun"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Kontrollo për ndryshime nga jashtë"
+
+#: location
+msgid "File › Vault"
+msgstr "Skedar › Kasafortë"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Riemërto skedarin"
+
+#: location
+msgid "File › Operations"
+msgstr "Skedar › Veprime"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Fshi skedarin"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Shfaqe në shfletues"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Shfaqe në përgjegjësin e skedarëve të sistemit"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Eksporto në PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Skedar › Eksportim"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Kopjo URL-në e Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Skedar › Kopjo shtegun"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Kopjo shtegun nga dosja e kasafortës"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Kopjo shtegun nga rrënja e sistemit"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Shto bashkëngjitje"
+
+#: location
+msgid "File › Attachments"
+msgstr "Skedar › Bashkëngjitje"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Zgjidh trupëzimin"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Lidhje › Trupëzime"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Skedarë të kasafortës"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Dosje të kasafortës"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Shfleto dosjet"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Plotëso shtegun e dosjes"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Hap kasafortë"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Kasaforta së fundi"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Hap kasafortën e fundit"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Hiqe kasafortën nga lista"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Dosje e re"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Lëviz skedarin"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Hap grafin"
+
+#: location
+msgid "View › Graph"
+msgstr "Pamje › Graf"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Hap pamjen e grafit"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Hap grafin vendor"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Këmbe kasafortë / ky shënim"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Mbyll pamjen e grafit"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Zmadho"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Zvogëlo"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Përshtate me dritaren"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Luaj shfaqjen e përshpejtuar"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Thellësia e grafit vendor"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Rregullime › Graf"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Të dhëna grafi"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Eksporto grafin si SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Kutia pasuese"
+
+#: location
+msgid "Editor › Table"
+msgstr "Përpunues › Tabelë"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Kutia e mëparshme"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Rreshti pasues"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Majtas në tabelë"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Djathtas në tabelë"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Fshi pas në kuti"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Fshi para në kuti"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Fut rresht poshtë"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Fut rresht sipër"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Fshi rreshtin"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Fut kolonë djathtas"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Fut kolonë majtas"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Fshi kolonën"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Lëviz rreshtin lart"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Lëviz rreshtin poshtë"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Lëviz kolonën majtas"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Lëviz kolonën djathtas"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Rreshto kolonën"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Shto rresht në fund"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Shto kolonë në fund"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Fshi tabelën"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Shto skedarin e tanishëm te faqerojtësit"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Faqerojtës › Përpunim"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Shto dosjen te faqerojtësit"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Shto kërkimin te faqerojtësit"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Hiq faqerojtësin"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Riemërto faqerojtësin"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Lëviz faqerojtësin"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Listo faqerojtësit"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Faqerojtës › Lëvizje"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Hap faqerojtësin"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Shfaq faqerojtësit"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Hap një shënim kuturu"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Lëvizje › Shënime"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Të trasha"
+
+#: location
+msgid "Home › Font"
+msgstr "Kreu › Shkronja"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Të pjerrëta"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Hequrvije"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Theksim"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Kod brenda rreshtit"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Titull"
+
+#: location
+msgid "Home › Styles"
+msgstr "Kreu › Stile"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Citim"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Bllok kodi"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Listë me toptha"
+
+#: location
+msgid "Home › Insert"
+msgstr "Kreu › Futje"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Listë e numërtuar"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Listë punësh"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "I vë/heq shenjë"
+
+#: location
+msgid "Home › Editing"
+msgstr "Kreu › Përpunim"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Palos/shpalos"
+
+#: location
+msgid "View › Folding"
+msgstr "Pamje › Palosje"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Palos/shpalos kutinë e theksuar"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Palosi të gjitha"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Shpalosi të gjitha"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Gjendja e formatimit"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Fut lidhje të brendshme"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Fut lidhje Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Fut trupëzim"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Ndiq lidhjen"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Hape lidhjen anash"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Sugjero lidhje"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Plotëso lidhjen"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Nxirre përzgjedhjen në një shënim"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Lidhje › Ristrukturim"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Majtas"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Djathtas"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Lëviz lart"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Lëviz poshtë"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Fjala e mëparshme"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Fjala pasuese"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Paragrafi i mëparshëm"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Paragrafi pasues"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Fillimi i paragrafit"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Fundi i paragrafit"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Fillimi i dokumentit"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Fundi i dokumentit"
+
+#: label select.all
+msgid "Select All"
+msgstr "Përzgjidhi të gjitha"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Përpunim › Përzgjedhje"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Cakto përzgjedhjen"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Përzgjidh tekst"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Zhbëje"
+
+#: location
+msgid "Quick Access"
+msgstr "Hyrje e shpejtë"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Ribëje"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Kopjo"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Përpunim › E papastër"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Prije"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Përsërite"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Mënyrë e çelët ose e errët"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Rregullime › Pamje"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Këmbe të çelët/të errët"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Këmbe pamjen e leximit"
+
+#: location
+msgid "View › Modes"
+msgstr "Pamje › Mënyra"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Këmbe paraparjen e drejtpërdrejtë/burimin"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Zgjidh pamjen e përpunimit"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Zgjidh temën"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Listo temat"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Shto copëz CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Hiq copëz CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Zgjidh ngjyrën e theksit"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Zgjidh madhësinë e tekstit"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Zgjidh shkronjat"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Shfaq titullin në shënim"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Shfaq/fshih shtyllën e formatimit"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Shfaq/fshih ndihmëzat për shkurtore"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Pozicioni i shtyllës së formatimit"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Fjalori i temave"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Kontrollo temën"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Shqyrto stilin"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Gjendja e pamjes"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Vizato rreshtat"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Ripërmaso ndarjen"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Hap rregullimet"
+
+#: location
+msgid "View › Settings"
+msgstr "Pamje › Rregullime"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Lexo tekstin"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Shqyrto dokumentin"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Skicë"
+
+#: location
+msgid "View › Outline"
+msgstr "Pamje › Skicë"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Zëvendëso tekstin"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Ndrysho titullin"
+
+#: location
+msgid "File › Properties"
+msgstr "Skedar › Veti"
+
+#: hint
+msgid "Full screen"
+msgstr "Sa krejt ekrani"
+
+#: hint
+msgid "Go to file"
+msgstr "Shko te skedari"
+
+#: hint
+msgid "Close tab"
+msgstr "Mbyll skedën"
+
+#: hint
+msgid "Graph view"
+msgstr "Pamja e grafit"
+
+#: hint
+msgid "Back to the note"
+msgstr "Kthehu te shënimi"
+
+#: hint
+msgid "Whole vault"
+msgstr "Krejt kasaforta"
+
+#: hint
+msgid "Zoom in"
+msgstr "Zmadho"
+
+#: hint
+msgid "Zoom out"
+msgstr "Zvogëlo"
+
+#: hint
+msgid "Fit"
+msgstr "Përshtat"
+
+#: hint
+msgid "Time-lapse"
+msgstr "E përshpejtuar"
+
+#: hint
+msgid "New card"
+msgstr "Kartë e re"
+
+#: hint
+msgid "Delete selected"
+msgstr "Fshi të përzgjedhurat"
+
+#: hint
+msgid "Edit"
+msgstr "Përpuno"
+
+#: hint
+msgid "Find"
+msgstr "Gjej"
+
+#: hint
+msgid "Next cell"
+msgstr "Kutia pasuese"
+
+#: hint
+msgid "Previous cell"
+msgstr "Kutia e mëparshme"
+
+#: hint
+msgid "Next row"
+msgstr "Rreshti pasues"
+
+#: hint
+msgid "New row"
+msgstr "Rresht i ri"
+
+#: hint
+msgid "New column"
+msgstr "Kolonë e re"
+
+#: hint
+msgid "Follow link"
+msgstr "Ndiq lidhjen"
+
+#: hint
+msgid "Open beside"
+msgstr "Hape anash"
+
+#: hint
+msgid "Tick"
+msgstr "Vëri shenjë"
+
+#: hint
+msgid "Next task"
+msgstr "Puna pasuese"
+
+#: hint
+msgid "Reading view"
+msgstr "Pamja e leximit"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Fut rresht sipër"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Fut rresht poshtë"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Lëviz rreshtin lart"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Lëviz rreshtin poshtë"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Fut kolonë majtas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Fut kolonë djathtas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Lëviz kolonën majtas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Lëviz kolonën djathtas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Rreshto majtas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Në qendër"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Rreshto djathtas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Kod"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Listë me toptha"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Listë e numërtuar"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Listë punësh"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Lidhje e brendshme"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Trupëzim"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Bllok kodi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Si URL e Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Nga dosja e kasafortës"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Nga rrënja e sistemit"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Titull 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Titull 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Titull 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Titull 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Titull 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Titull 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Tekst normal"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "hapni fillimisht një shënim"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "kaloni fillimisht te përpunimi (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Krijo shënim të ri"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Etiketa"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Shënime që mungojnë"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Jetimë"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Shto kartë (dyklikim mbi kanavacë)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Shto shënim"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Shto media nga kasaforta"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Përshtate me dritaren"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Zhbëje (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Ribëje (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Lëvize në një dosje…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Zgjidhni një figurë, PDF, tingull ose video nga kasaforta…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Shkruaj emrin e një gjedheje…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Zgjidhni një shënim për ta shtuar…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "s’ka kasafortë të hapur"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "zgjidhni një dosje gjedhesh te Rregullime › Gjedhe"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "përzgjidhni fillimisht ca tekst"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "s’është mbyllur ndonjë skedë"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "hapni fillimisht një kasafortë"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "dritarja ka një panel"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Krejt urdhrat gjenden te paleta e urdhrave (Mod+P), me shkurtoret e tyre."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "ky sesion nuk mban fotografime"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "s’ka gjë për zhbërë në këtë kanavacë"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "s’ka kanavacë të hapur"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "s’ka gjë për ribërë në këtë kanavacë"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "s’ka kanavacë të hapur në këtë skedë"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "shënimi s’është në përplasje me skedarin e vet"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr ""
+"ruajeni fillimisht shënimin (ose ekzekutojeni me `path` nga një kasafortë)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "ky sesion nuk mban listë kasafortash së fundi"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "hapni fillimisht një shënim të kasafortës"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "hapni fillimisht pamjen e grafit mbi një shënim"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "pamja e grafit s’është e hapur"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "kursori s’është në tabelë"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "s’po shkruhet lidhje te kursori"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "s’ka gjë për zhbërë"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "s’ka gjë për ribërë"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "s’ka gjë për përsëritur"
+
+#: settings section
+msgid "General"
+msgstr "Të përgjithshme"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Gjuha e menuve, rregullimeve dhe mesazheve. Vetvetiu: ajo e sistemit"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Vetvetiu (sistemi)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Shfaq ndihmëza për shkurtore"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Shtylla e gjendjes shfaq tastet e dobishme aty ku jeni: Pyrite mësohet duke e përdorur"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Rihap skedat në nisje"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr "Hapja e kasafortës rikthen shënimet dhe grafet që ishin hapur në skeda"
+
+#: settings section
+msgid "Editor"
+msgstr "Përpunues"
+
+#: setting
+msgid "Default view"
+msgstr "Pamja parazgjedhje"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Si shfaqen shënimet kur hapen: paraparja e drejtpërdrejtë fsheh sintaksën Markdown, veç aty ku është kursori"
+
+#: option
+msgid "Source mode"
+msgstr "Mënyra burim"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Ndërprerje të rrepta rreshtash"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Fikur: çdo ndërprerje rreshti shfaqet siç u shtyp. Ndezur: pamja e leximit dhe eksportimet bashkojnë rreshtat e një paragrafi, siç bën Markdown: një rresht i zbrazët nis paragraf, dy hapësira në fund të rreshtit e ndërpresin"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Shtylla e formatimit"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Shtylla e butonave Markdown, në kornizën e shënimit"
+
+#: option
+msgid "Above the note"
+msgstr "Sipër shënimit"
+
+#: option
+msgid "Under the note"
+msgstr "Poshtë shënimit"
+
+#: option
+msgid "Hidden"
+msgstr "E fshehur"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Mënyra sa krejt ekrani"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Ç’shfaq F11: krejt dritaren, ose mënyrën e përqendrimit vetëm me shënimin"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normale: krejt dritarja"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Mënyra e përqendrimit: vetëm shënimi"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Mënyra e përqendrimit: zbeh paragrafët e tjerë"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Vetëm paragrafi që shkruhet mbetet i ndritshëm"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Mënyra e përqendrimit: lejo fshirjen"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Fikur: Backspace, Delete, Prije dhe Zhbëje s’bëjnë gjë, që të vazhdoni të shkruani"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Mënyra e përqendrimit: mbaj rreshtin në mes"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Rreshti që shkruhet mbetet në mes të ekranit (rrëshqitje si në makinë shkrimi)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Skedarë dhe lidhje"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Vendndodhja parazgjedhje e shënimeve të reja"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr ""
+"Ku krijojnë shënime Shënim i ri dhe lidhjet drejt shënimeve që mungojnë"
+
+#: option
+msgid "Vault folder"
+msgstr "Dosja e kasafortës"
+
+#: option
+msgid "Same folder as current file"
+msgstr "E njëjta dosje si skedari i tanishëm"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Në dosjen e treguar më poshtë"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Dosja ku krijohen shënimet e reja"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Përdoret kur vendndodhja më sipër është dosje"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Dosja e kasafortës"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Emri i shënimeve të reja"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Emri i skedarit të një shënimi të ri (me 1, 2… nëse është i zënë)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Vendndodhja parazgjedhje e bashkëngjitjeve të reja"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Ku shkojnë skedarët e lënë ose të shtuar: një dosje e kasafortës, ose ./ për dosjen e shënimit të hapur"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Përditëso vetvetiu lidhjet e brendshme"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Riemërtimi ose lëvizja e një shënimi rishkruan lidhjet drejt tij"
+
+#: settings section
+msgid "Templates"
+msgstr "Gjedhe"
+
+#: setting
+msgid "Template folder location"
+msgstr "Vendndodhja e dosjes së gjedheve"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Fut gjedhe ofron shënimet e kësaj dosjeje"
+
+#: setting
+msgid "Date format"
+msgstr "Formati i datës"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} në gjedhe: YYYY viti, MM muaji, DD dita, dddd dita e javës, MMMM emri i muajit"
+
+#: setting
+msgid "Time format"
+msgstr "Formati i kohës"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} në gjedhe: HH orët, mm minutat, ss sekondat"
+
+#: settings section
+msgid "File recovery"
+msgstr "Rimarrje skedarësh"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Intervali i fotografimeve"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minuta mes dy fotografimesh të një shënimi kur ruhet (0: në çdo ruajtje); Hap historikun vendor i liston"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Kohëzgjatja e historikut"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Ditë që mbahet një fotografim"
+
+#: unit
+msgid "days"
+msgstr "ditë"
+
+#: settings section
+msgid "Graph"
+msgstr "Graf"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Thellësia e grafit vendor"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Sa lidhje larg shënimit të hapur arrin butoni i grafit"
+
+#: settings section
+msgid "Appearance"
+msgstr "Pamje"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Skema bazë e ngjyrave"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "E çelët ose e errët"
+
+#: option
+msgid "Light"
+msgstr "E çelët"
+
+#: option
+msgid "Dark"
+msgstr "E errët"
+
+#: setting
+msgid "Show inline title"
+msgstr "Shfaq titullin në shënim"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Emri i shënimit në krye, si titull; përpunimi i tij e riemërton shënimin"
+
+#: setting
+msgid "Theme"
+msgstr "Temë"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Një temë e bërë për një skemë kalon te ajo"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (parazgjedhje)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Ngjyra e theksit"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Lidhje, etiketa, kursori dhe përzgjedhjet"
+
+#: setting
+msgid "Text font"
+msgstr "Shkronjat e tekstit"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Shkronjat e shënimit (të përfshira: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "E temës"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (makinë shkrimi)"
+
+#: setting
+msgid "Interface font"
+msgstr "Shkronjat e ndërfaqes"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Shkronjat e paneleve, shtyllave dhe menuve"
+
+#: setting
+msgid "Font size"
+msgstr "Madhësia e tekstit"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Madhësia e tekstit të shënimit, në piksel"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Hapësirë"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Dyklikim"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

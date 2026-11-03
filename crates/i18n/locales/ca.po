@@ -1,0 +1,2559 @@
+# Pyrite, ca (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: ca\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Insereix una taula"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Fila"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Columna"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Format"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Paràgraf"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Encapçalament {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Insereix"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Enganxa"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Obre en una pestanya nova"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Copia el camí"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Pausa (espai)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Reprodueix (espai)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Atura la vista accelerada"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Posició a la vista accelerada"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} nota"
+msgstr[1] "{n} notes"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Fitxers"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Obre una caixa forta…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Caixa forta"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Nota nova"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Nota nova (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Carpeta nova"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Canvia el nom…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Retroenllaços"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Obre una nota d’una caixa forta"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Mencions enllaçades"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Cap retroenllaç"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Mencions no enllaçades"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Cap menció no enllaçada"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Enllaça"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Enllaços de sortida"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Enllaços"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Cap enllaç"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (aquest tipus de fitxer encara no es mostra)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "«{name}» no és a la caixa forta"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Cerca: paraules, \"frase\", -paraula, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Mou amunt"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Mou avall"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Suprimeix l’adreça d’interès"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Suprimeix la propietat"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "nom"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "valor"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Afegeix una propietat"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, línia {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Vista de lectura: canvia a l’edició (Mod+E) per modificar la nota."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Codi font"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Previsualització en directe"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Lectura"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "El nom d’una nota no pot contenir {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} paraula"
+msgstr[1] "{n} paraules"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Cap caixa forta"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Gestiona les caixes fortes…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Canvia de caixa forta"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Ajuda"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Tanca"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Cap fitxer obert"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Vista de graf — fes clic per mostrar-la aquí"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Llenç — fes clic per mostrar-lo aquí"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Pestanya nova — fes clic per fer-la servir"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Ordres"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Escriu el nom d’una nota…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Escriu una ordre…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Paràmetres de l’ordre"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Retorn l’executa · Esc torna enrere"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "«{file}» no és a la caixa forta"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Mida de la taula"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (una capçalera i {n} fila)"
+msgstr[1] "{columns} × {rows} (una capçalera i {n} files)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Crea aquesta nota"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Aquesta nota"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Filtra per camí…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "profunditat"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Torna a reproduir"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Torna a desplegar el graf"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (truncat)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} punts · {l} enllaços{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "El teu saber, com un cel estrellat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Nota modificada fora de Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Un altre programa ha modificat «{name}» mentre l’editaves aquí."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Quina versió vols conservar?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Conserva-les totes dues"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "La teva va a una nota nova anomenada «(conflict …)»"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Conserva la meva"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Escriu la teva versió sobre l’altra"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Conserva l’altra"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Es descarten els canvis que no has desat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Canvia el nom"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Nom actual"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Nom nou"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Un nom no pot contenir {c} (ni / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Cancel·la"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Un nom no pot estar buit."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Historial local · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr ""
+"Encara no hi ha cap instantània d’aquesta nota: se’n fa una en desar-la."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Restaura aquesta versió"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Desfés ho reverteix"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Control per agents"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " a 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Escoltant: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Fitxer de clau: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "No hi ha cap canal d’agents obert en aquesta finestra."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Inicia l’aplicació amb --control PORT, o fes servir `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} sol·licituds, {failed} fallides · {commands} ordres disponibles · canvis signats «{author}»"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Encara no hi ha cap sol·licitud"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Buida"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Suprimeix la nota"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Vols suprimir «{name}»?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Va a la carpeta .trash de la caixa forta, d’on es pot recuperar."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Suprimeix"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Aquesta carpeta no existeix."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Obre una caixa forta"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Caixes fortes recents"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (oberta)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Treu de la llista"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Carpeta"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: entra a la carpeta · Retorn: obre-la com a caixa forta · ↑ ↓: tria · Esc: tanca"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (caixa forta)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "i {more} més: escriu més del nom"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Aquesta carpeta no existeix"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Obre com a caixa forta"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "S’està esperant el diàleg del sistema…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Obre una carpeta com a caixa forta…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Tria la carpeta al diàleg del sistema"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Configuració"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Restableix"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "La del tema"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Tanca {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Tanca les altres"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Divideix a la dreta"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Divideix avall"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Pestanya nova"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Pestanya nova (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+clic: tota la caixa forta en una pestanya nova"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "error: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "l’argument {arg} no és Unicode vàlid"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} necessita un valor"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "cap ordre"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "opció desconeguda `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "cap ordre ni àrea `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "nota: el format de sortida perd part del format"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` no és un port (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "ordre desconeguda `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: JSON incorrecte: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "pas {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "error: --vault necessita una carpeta"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "error: opció desconeguda `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Afegeix una propietat"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Propietats › Metadades"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Edita la propietat"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Afegeix una etiqueta"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Propietats › Etiquetes"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Inspecciona el control per agents"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Eines › Agents"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Recompte de paraules"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Revisió › Correcció"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Obre la nota diària d’avui"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Eines › Notes"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Insereix una plantilla"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Enregistra una macro"
+
+#: location
+msgid "View › Macros"
+msgstr "Visualització › Macros"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Executa una macro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Actualitza automàticament els enllaços interns"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Configuració › Fitxers i enllaços"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Ubicació per defecte de les notes noves"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Carpeta de les notes noves"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Salts de línia estrictes"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Configuració › Editor"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Nom de les notes noves"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Ubicació per defecte dels adjunts nous"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Ubicació de la carpeta de plantilles"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Configuració › Plantilles"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Format de data de les plantilles"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Format d’hora de les plantilles"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Llengua"
+
+#: location
+msgid "Settings › General"
+msgstr "Configuració › General"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Llengua actual"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Obre la paleta d’ordres"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Visualització › Paleta d’ordres"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Consells de dreceres"
+
+#: location
+msgid "Agents"
+msgstr "Agents"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Mostra/amaga la barra lateral esquerra"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Visualització › Barres laterals"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Mostra/amaga la barra lateral dreta"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Obre l’ajuda"
+
+#: location
+msgid "View › Help"
+msgstr "Visualització › Ajuda"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Minimitza la finestra"
+
+#: location
+msgid "View › Window"
+msgstr "Visualització › Finestra"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Maximitza o restaura la finestra"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Tanca la finestra"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Pantalla completa"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Visualització › Pantalla completa"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Mode de pantalla completa"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Configuració › Pantalla completa"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Mode concentració: enfosqueix els altres paràgrafs"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Mode concentració: permet esborrar"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Mode concentració: mantén la línia al centre"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Mostra l’explorador de fitxers"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Cerca a tots els fitxers"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Mostra les etiquetes"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Mostra els retroenllaços"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Mostra l’esquema"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Mostra les propietats del fitxer"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Divideix verticalment"
+
+#: location
+msgid "View › Panes"
+msgstr "Visualització › Subfinestres"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Divideix horitzontalment"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Vés a la subfinestra següent"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Tanca la divisió"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Pestanya nova"
+
+#: location
+msgid "View › Tabs"
+msgstr "Visualització › Pestanyes"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Tanca la pestanya activa"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Tanca les altres pestanyes"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Pestanya següent"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Pestanya anterior"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Vés a la pestanya"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Torna a obrir la pestanya tancada"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Llista les pestanyes"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Torna a obrir les pestanyes desades"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Torna a obrir les pestanyes en iniciar"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Exporta els diagrames Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Cerca al fitxer"
+
+#: location
+msgid "Search › In File"
+msgstr "Cerca › Al fitxer"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Substitueix al fitxer"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Cerca etiquetes"
+
+#: location
+msgid "Search › Tags"
+msgstr "Cerca › Etiquetes"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Obre el selector ràpid"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Cerca › Selector ràpid"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Cerca a la caixa forta"
+
+#: location
+msgid "Search › Vault"
+msgstr "Cerca › Caixa forta"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Obre l’historial local"
+
+#: location
+msgid "File › Recovery"
+msgstr "Fitxer › Recuperació"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Mostra la instantània"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Restaura la instantània"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Fes una instantània ara"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Interval entre instantànies"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Configuració › Recuperació de fitxers"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Durada de l’historial"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Llenç nou"
+
+#: location
+msgid "Canvas"
+msgstr "Llenç"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Obre un llenç"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Afegeix una targeta al llenç"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Afegeix una nota al llenç"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Afegeix multimèdia de la caixa forta al llenç"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Afegeix una pàgina web al llenç"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Afegeix un grup al llenç"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Edita la targeta"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Mou la targeta"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Redimensiona la targeta"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Treu la targeta"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Connecta les targetes"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Treu la fletxa"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Desfés el canvi del llenç"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Refés el canvi del llenç"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Dades del llenç"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Escriu text"
+
+#: location
+msgid "Keyboard"
+msgstr "Teclat"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Paràgraf nou"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Esborra cap enrere"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Esborra cap endavant"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Esborra la paraula anterior"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Esborra la paraula següent"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Mostra les mencions"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Enllaços › Navegació"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Enllaça la menció"
+
+#: location
+msgid "Links › Creation"
+msgstr "Enllaços › Creació"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Mostra els enllaços de sortida"
+
+#: label file.new
+msgid "New Note"
+msgstr "Nota nova"
+
+#: location
+msgid "File"
+msgstr "Fitxer"
+
+#: label file.open
+msgid "Open"
+msgstr "Obre"
+
+#: label file.save
+msgid "Save"
+msgstr "Desa"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Anomena i desa"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Resol el conflicte amb el disc"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Comprova els canvis externs"
+
+#: location
+msgid "File › Vault"
+msgstr "Fitxer › Caixa forta"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Canvia el nom del fitxer"
+
+#: location
+msgid "File › Operations"
+msgstr "Fitxer › Operacions"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Suprimeix el fitxer"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Mostra a l’explorador"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Mostra al gestor de fitxers del sistema"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Exporta a PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Fitxer › Exportació"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Copia l’URL de Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Fitxer › Copia el camí"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Copia el camí des de la carpeta de la caixa forta"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Copia el camí des de l’arrel del sistema"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Afegeix un adjunt"
+
+#: location
+msgid "File › Attachments"
+msgstr "Fitxer › Adjunts"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Resol la incrustació"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Enllaços › Incrustacions"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Fitxers de la caixa forta"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Carpetes de la caixa forta"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Navega per les carpetes"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Completa el camí de la carpeta"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Obre una caixa forta"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Caixes fortes recents"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Obre l’última caixa forta"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Treu la caixa forta de la llista"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Carpeta nova"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Mou el fitxer"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Obre el graf"
+
+#: location
+msgid "View › Graph"
+msgstr "Visualització › Graf"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Obre la vista de graf"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Obre el graf local"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Alterna caixa forta / aquesta nota"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Tanca la vista de graf"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Amplia"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Redueix"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Ajusta a la finestra"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Reprodueix la vista accelerada"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Profunditat del graf local"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Configuració › Graf"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Dades del graf"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Exporta el graf com a SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Cel·la següent"
+
+#: location
+msgid "Editor › Table"
+msgstr "Editor › Taula"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Cel·la anterior"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Fila següent"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Cap a l’esquerra a la taula"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Cap a la dreta a la taula"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Esborra cap enrere a la cel·la"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Esborra cap endavant a la cel·la"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Insereix una fila a sota"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Insereix una fila a sobre"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Suprimeix la fila"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Insereix una columna a la dreta"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Insereix una columna a l’esquerra"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Suprimeix la columna"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Puja la fila"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Baixa la fila"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Mou la columna a l’esquerra"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Mou la columna a la dreta"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Alinea la columna"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Afegeix una fila al final"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Afegeix una columna al final"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Suprimeix la taula"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Afegeix el fitxer actual a les adreces d’interès"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Adreces d’interès › Edició"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Afegeix una carpeta a les adreces d’interès"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Afegeix una cerca a les adreces d’interès"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Suprimeix l’adreça d’interès"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Canvia el nom de l’adreça d’interès"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Mou l’adreça d’interès"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Llista les adreces d’interès"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Adreces d’interès › Navegació"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Obre l’adreça d’interès"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Mostra les adreces d’interès"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Obre una nota a l’atzar"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Navegació › Notes"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Negreta"
+
+#: location
+msgid "Home › Font"
+msgstr "Inici › Tipus de lletra"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Cursiva"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Ratllat"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Ressaltat"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Codi en línia"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Encapçalament"
+
+#: location
+msgid "Home › Styles"
+msgstr "Inici › Estils"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Cita"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Bloc de codi"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Llista de pics"
+
+#: location
+msgid "Home › Insert"
+msgstr "Inici › Inserció"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Llista numerada"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Llista de tasques"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Marca/desmarca"
+
+#: location
+msgid "Home › Editing"
+msgstr "Inici › Edició"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Plega/desplega"
+
+#: location
+msgid "View › Folding"
+msgstr "Visualització › Plegat"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Plega/desplega el requadre"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Plega-ho tot"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Desplega-ho tot"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Estat del format"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Insereix un enllaç intern"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Insereix un enllaç Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Insereix una incrustació"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Segueix l’enllaç"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Obre l’enllaç al costat"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Suggereix enllaços"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Completa l’enllaç"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Extreu la selecció a una nota"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Enllaços › Reestructuració"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Mou a l’esquerra"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Mou a la dreta"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Mou amunt"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Mou avall"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Paraula anterior"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Paraula següent"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Paràgraf anterior"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Paràgraf següent"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Inici del paràgraf"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Final del paràgraf"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Inici del document"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Final del document"
+
+#: label select.all
+msgid "Select All"
+msgstr "Selecciona-ho tot"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Edició › Selecció"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Estableix la selecció"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Selecciona text"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Desfés"
+
+#: location
+msgid "Quick Access"
+msgstr "Accés ràpid"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Refés"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Copia"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Edició › Porta-retalls"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Retalla"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Repeteix"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Mode clar o fosc"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Configuració › Aparença"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Alterna clar/fosc"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Alterna la vista de lectura"
+
+#: location
+msgid "View › Modes"
+msgstr "Visualització › Modes"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Alterna previsualització en directe/codi font"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Tria la vista d’edició"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Tria el tema"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Llista els temes"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Afegeix un fragment CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Treu un fragment CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Tria el color d’èmfasi"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Tria la mida del text"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Tria el tipus de lletra"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Mostra el títol a la nota"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Mostra/amaga la barra de format"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Mostra/amaga els consells de dreceres"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Posició de la barra de format"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Vocabulari dels temes"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Comprova un tema"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Inspecciona un estil"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Estat de l’aparença"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Representa les línies"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Redimensiona la divisió"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Obre la configuració"
+
+#: location
+msgid "View › Settings"
+msgstr "Visualització › Configuració"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Llegeix el text"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Inspecciona el document"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Esquema"
+
+#: location
+msgid "View › Outline"
+msgstr "Visualització › Esquema"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Substitueix el text"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Canvia el títol"
+
+#: location
+msgid "File › Properties"
+msgstr "Fitxer › Propietats"
+
+#: hint
+msgid "Full screen"
+msgstr "Pantalla completa"
+
+#: hint
+msgid "Go to file"
+msgstr "Vés al fitxer"
+
+#: hint
+msgid "Close tab"
+msgstr "Tanca la pestanya"
+
+#: hint
+msgid "Graph view"
+msgstr "Vista de graf"
+
+#: hint
+msgid "Back to the note"
+msgstr "Torna a la nota"
+
+#: hint
+msgid "Whole vault"
+msgstr "Tota la caixa forta"
+
+#: hint
+msgid "Zoom in"
+msgstr "Amplia"
+
+#: hint
+msgid "Zoom out"
+msgstr "Redueix"
+
+#: hint
+msgid "Fit"
+msgstr "Ajusta"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Vista accelerada"
+
+#: hint
+msgid "New card"
+msgstr "Targeta nova"
+
+#: hint
+msgid "Delete selected"
+msgstr "Suprimeix la selecció"
+
+#: hint
+msgid "Edit"
+msgstr "Edita"
+
+#: hint
+msgid "Find"
+msgstr "Cerca"
+
+#: hint
+msgid "Next cell"
+msgstr "Cel·la següent"
+
+#: hint
+msgid "Previous cell"
+msgstr "Cel·la anterior"
+
+#: hint
+msgid "Next row"
+msgstr "Fila següent"
+
+#: hint
+msgid "New row"
+msgstr "Fila nova"
+
+#: hint
+msgid "New column"
+msgstr "Columna nova"
+
+#: hint
+msgid "Follow link"
+msgstr "Segueix l’enllaç"
+
+#: hint
+msgid "Open beside"
+msgstr "Obre al costat"
+
+#: hint
+msgid "Tick"
+msgstr "Marca"
+
+#: hint
+msgid "Next task"
+msgstr "Tasca següent"
+
+#: hint
+msgid "Reading view"
+msgstr "Vista de lectura"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Insereix una fila a sobre"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Insereix una fila a sota"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Puja la fila"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Baixa la fila"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Insereix una columna a l’esquerra"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Insereix una columna a la dreta"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Mou la columna a l’esquerra"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Mou la columna a la dreta"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Alinea a l’esquerra"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Centra"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Alinea a la dreta"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Codi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Llista de pics"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Llista numerada"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Llista de tasques"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Enllaç intern"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Incrustació"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Bloc de codi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Com a URL de Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Des de la carpeta de la caixa forta"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Des de l’arrel del sistema"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Encapçalament 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Encapçalament 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Encapçalament 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Encapçalament 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Encapçalament 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Encapçalament 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Text normal"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "obre primer una nota"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "canvia primer a l’edició (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Crea una nota nova"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Etiquetes"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Notes que falten"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Òrfenes"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Afegeix una targeta (doble clic al llenç)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Afegeix una nota"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Afegeix multimèdia de la caixa forta"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Ajusta a la finestra"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Desfés (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Refés (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Mou a una carpeta…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Tria una imatge, un PDF, un so o un vídeo de la caixa forta…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Escriu el nom d’una plantilla…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Tria una nota per afegir…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "no hi ha cap caixa forta oberta"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "tria una carpeta de plantilles a Configuració › Plantilles"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "selecciona primer algun text"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "no s’ha tancat cap pestanya"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "obre primer una caixa forta"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "la finestra té una sola subfinestra"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Totes les ordres són a la paleta d’ordres (Mod+P), amb la seva drecera."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "aquesta sessió no conserva instantànies"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "res a desfer en aquest llenç"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "no hi ha cap llenç obert"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "res a refer en aquest llenç"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "no hi ha cap llenç obert en aquesta pestanya"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "la nota no està en conflicte amb el seu fitxer"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "desa primer la nota (o executa-ho amb `path` des d’una caixa forta)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "aquesta sessió no conserva una llista de caixes fortes recents"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "obre primer una nota de la caixa forta"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "obre primer la vista de graf sobre una nota"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "la vista de graf no està oberta"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "el cursor no és en una taula"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "no s’està escrivint cap enllaç al cursor"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "res a desfer"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "res a refer"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "res a repetir"
+
+#: settings section
+msgid "General"
+msgstr "General"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"La llengua dels menús, la configuració i els missatges. Automàtica: la del sistema"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automàtica (sistema)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Mostra consells de dreceres"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"La barra d’estat mostra les tecles útils allà on ets: Pyrite s’aprèn fent-lo servir"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Torna a obrir les pestanyes en iniciar"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"En obrir la caixa forta, tornen les notes i els grafs que eren oberts en pestanyes"
+
+#: settings section
+msgid "Editor"
+msgstr "Editor"
+
+#: setting
+msgid "Default view"
+msgstr "Vista per defecte"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Com es mostren les notes en obrir-les: la previsualització en directe amaga la sintaxi Markdown excepte on és el cursor"
+
+#: option
+msgid "Source mode"
+msgstr "Mode codi font"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Salts de línia estrictes"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Desactivat: cada salt de línia es mostra tal com s’ha escrit. Activat: la vista de lectura i les exportacions uneixen les línies d’un paràgraf, com fa Markdown: una línia en blanc comença un paràgraf, dos espais al final d’una línia la parteixen"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Barra de format"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "La barra de botons de Markdown, al marc de la nota"
+
+#: option
+msgid "Above the note"
+msgstr "Damunt de la nota"
+
+#: option
+msgid "Under the note"
+msgstr "Sota la nota"
+
+#: option
+msgid "Hidden"
+msgstr "Amagada"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Mode de pantalla completa"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Què mostra F11: tota la finestra, o el mode concentració només amb la nota"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normal: tota la finestra"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Mode concentració: només la nota"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Mode concentració: enfosqueix els altres paràgrafs"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Només el paràgraf que s’escriu queda brillant"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Mode concentració: permet esborrar"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Desactivat: Retrocés, Supr, Retalla i Desfés no fan res, per continuar escrivint"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Mode concentració: mantén la línia al centre"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"La línia que s’escriu es queda al mig de la pantalla (desplaçament de màquina d’escriure)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Fitxers i enllaços"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Ubicació per defecte de les notes noves"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "On creen notes «Nota nova» i els enllaços a notes que falten"
+
+#: option
+msgid "Vault folder"
+msgstr "Carpeta de la caixa forta"
+
+#: option
+msgid "Same folder as current file"
+msgstr "La mateixa carpeta que el fitxer actual"
+
+#: option
+msgid "In the folder specified below"
+msgstr "A la carpeta indicada a sota"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Carpeta on crear les notes noves"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "S’usa quan la ubicació de dalt és una carpeta"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Carpeta de la caixa forta"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Nom de les notes noves"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "El nom de fitxer d’una nota nova (seguit d’1, 2… si ja existeix)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Ubicació per defecte dels adjunts nous"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"On van els fitxers deixats anar o afegits: una carpeta de la caixa forta, o ./ per a la carpeta de la nota oberta"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Actualitza automàticament els enllaços interns"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Canviar el nom d’una nota o moure-la reescriu els enllaços que hi porten"
+
+#: settings section
+msgid "Templates"
+msgstr "Plantilles"
+
+#: setting
+msgid "Template folder location"
+msgstr "Ubicació de la carpeta de plantilles"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "«Insereix una plantilla» ofereix les notes d’aquesta carpeta"
+
+#: setting
+msgid "Date format"
+msgstr "Format de data"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} en una plantilla: YYYY any, MM mes, DD dia, dddd dia de la setmana, MMMM nom del mes"
+
+#: setting
+msgid "Time format"
+msgstr "Format d’hora"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} en una plantilla: HH hores, mm minuts, ss segons"
+
+#: settings section
+msgid "File recovery"
+msgstr "Recuperació de fitxers"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Interval entre instantànies"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minuts entre dues instantànies d’una nota en desar-la (0: a cada desada); «Obre l’historial local» les llista"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Durada de l’historial"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Dies que es conserva una instantània"
+
+#: unit
+msgid "days"
+msgstr "dies"
+
+#: settings section
+msgid "Graph"
+msgstr "Graf"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Profunditat del graf local"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Fins a quants enllaços de la nota oberta arriba el botó del graf"
+
+#: settings section
+msgid "Appearance"
+msgstr "Aparença"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Esquema de colors de base"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Clar o fosc"
+
+#: option
+msgid "Light"
+msgstr "Clar"
+
+#: option
+msgid "Dark"
+msgstr "Fosc"
+
+#: setting
+msgid "Show inline title"
+msgstr "Mostra el títol a la nota"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"El nom de la nota a dalt, com a títol; editar-lo canvia el nom de la nota"
+
+#: setting
+msgid "Theme"
+msgstr "Tema"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Un tema fet per a un esquema hi canvia"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (per defecte)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Color d’èmfasi"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Enllaços, etiquetes, el cursor i les seleccions"
+
+#: setting
+msgid "Text font"
+msgstr "Tipus de lletra del text"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr ""
+"El tipus de lletra de la nota (inclosos: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "El del tema"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (màquina d’escriure)"
+
+#: setting
+msgid "Interface font"
+msgstr "Tipus de lletra de la interfície"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "El tipus de lletra dels plafons, les barres i els menús"
+
+#: setting
+msgid "Font size"
+msgstr "Mida del text"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "La mida del text de la nota, en píxels"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Maj"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Retorn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Espai"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Retrocés"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Supr"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Inici"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "Fi"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "RePàg"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "AvPàg"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Doble clic"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

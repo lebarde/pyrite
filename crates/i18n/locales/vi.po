@@ -1,0 +1,2547 @@
+# Pyrite, vi (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Chèn bảng"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Hàng"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Cột"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Định dạng"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Đoạn văn"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Tiêu đề {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Chèn"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Dán"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Mở trong thẻ mới"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Sao chép đường dẫn"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Tạm dừng (Space)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Phát (Space)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Dừng tua nhanh"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Vị trí trong tua nhanh"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} ghi chú"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Tệp"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Mở kho…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Kho"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Ghi chú mới"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Ghi chú mới (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Thư mục mới"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Đổi tên…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Liên kết ngược"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Hãy mở một ghi chú của kho"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Nhắc đến có liên kết"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Không có liên kết ngược"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Nhắc đến chưa liên kết"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Không có nhắc đến chưa liên kết"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Liên kết"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Liên kết đi"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Liên kết"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Không có liên kết"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (loại tệp này chưa được hiển thị)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "“{name}” không có trong kho"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Tìm: từ, \"cụm từ\", -từ, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Chuyển lên"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Chuyển xuống"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Xóa dấu trang"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Xóa thuộc tính"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "tên"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "giá trị"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Thêm thuộc tính"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, dòng {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Chế độ đọc: chuyển sang chỉnh sửa (Mod+E) để thay đổi ghi chú."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Mã nguồn"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Xem trước trực tiếp"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Đọc"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Tên ghi chú không được chứa {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} từ"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Không có kho"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Quản lý kho…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Đổi kho"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Trợ giúp"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Đóng"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Không có tệp nào đang mở"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Chế độ xem đồ thị — nhấp để hiện ở đây"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Bảng vẽ — nhấp để hiện ở đây"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Thẻ mới — nhấp để dùng"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Lệnh"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Gõ tên ghi chú…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Gõ một lệnh…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Tham số của lệnh"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter để chạy · Esc để quay lại"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "“{file}” không có trong kho"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Kích thước bảng"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (một hàng tiêu đề và {n} hàng)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Tạo ghi chú này"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Ghi chú này"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Lọc theo đường dẫn…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "độ sâu"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Phát lại"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Mở rộng đồ thị lần nữa"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (đã rút gọn)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} điểm · {l} liên kết{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Tri thức của bạn, như bầu trời sao"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Ghi chú đã thay đổi bên ngoài Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr ""
+"“{name}” đã bị một chương trình khác thay đổi trong khi bạn đang chỉnh sửa ở đây."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Bạn muốn giữ phiên bản nào?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Giữ cả hai"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Bản của bạn sẽ vào một ghi chú mới tên “(conflict …)”"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Giữ bản của tôi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Ghi bản của bạn đè lên bản kia"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Giữ bản kia"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Các thay đổi chưa lưu của bạn sẽ bị bỏ"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Đổi tên"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Tên hiện tại"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Tên mới"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Tên không được chứa {c} (cũng như / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Hủy"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Tên không được để trống."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Lịch sử cục bộ · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Chưa có ảnh chụp nào của ghi chú này: một ảnh được tạo khi lưu."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Khôi phục phiên bản này"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Hoàn tác sẽ đưa trở lại"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Điều khiển bởi tác tử"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " trên 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Đang lắng nghe: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Tệp khóa: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Không có kênh tác tử nào mở trong cửa sổ này."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Khởi động ứng dụng với --control PORT, hoặc dùng `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} yêu cầu, {failed} thất bại · {commands} lệnh khả dụng · thay đổi được ký “{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Chưa có yêu cầu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Xóa sạch"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Xóa ghi chú"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Xóa “{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Ghi chú sẽ vào thư mục .trash của kho, nơi có thể khôi phục."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Xóa"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Không có thư mục này."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Mở một kho"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Kho gần đây"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (đang mở)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Xóa khỏi danh sách"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Thư mục"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr "Tab: vào thư mục · Enter: mở làm kho · ↑ ↓: chọn · Esc: đóng"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (kho)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "và {more} mục nữa: gõ thêm tên"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Không có thư mục này"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Mở làm kho"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Đang chờ hộp thoại của hệ thống…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Mở thư mục làm kho…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Chọn thư mục trong hộp thoại của hệ thống"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Đặt lại"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Theo chủ đề"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Đóng {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Đóng các thẻ khác"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Chia sang phải"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Chia xuống dưới"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Thẻ mới"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Thẻ mới (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+nhấp: toàn bộ kho trong thẻ mới"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "lỗi: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "đối số {arg} không phải Unicode hợp lệ"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} cần một giá trị"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "không có lệnh"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "tùy chọn không rõ `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "không có lệnh hay vùng `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "lưu ý: định dạng đầu ra mất một phần định dạng"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` không phải là cổng (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "lệnh không rõ `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: JSON sai: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "bước {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "lỗi: --vault cần một thư mục"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "lỗi: tùy chọn không rõ `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Thêm thuộc tính"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Thuộc tính › Siêu dữ liệu"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Sửa thuộc tính"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Thêm thẻ gắn"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Thuộc tính › Thẻ gắn"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Xem điều khiển bởi tác tử"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Công cụ › Tác tử"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Số từ"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Xem lại › Hiệu đính"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Mở ghi chú hằng ngày của hôm nay"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Công cụ › Ghi chú"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Chèn mẫu"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Ghi macro"
+
+#: location
+msgid "View › Macros"
+msgstr "Xem › Macro"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Chạy macro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Tự động cập nhật liên kết nội bộ"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Cài đặt › Tệp và liên kết"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Vị trí mặc định của ghi chú mới"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Thư mục cho ghi chú mới"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Ngắt dòng nghiêm ngặt"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Cài đặt › Trình soạn thảo"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Tên của ghi chú mới"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Vị trí mặc định của tệp đính kèm mới"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Vị trí thư mục mẫu"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Cài đặt › Mẫu"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Định dạng ngày của mẫu"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Định dạng giờ của mẫu"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#: location
+msgid "Settings › General"
+msgstr "Cài đặt › Chung"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Ngôn ngữ hiện tại"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Mở bảng lệnh"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Xem › Bảng lệnh"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Gợi ý phím tắt"
+
+#: location
+msgid "Agents"
+msgstr "Tác tử"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Hiện/ẩn thanh bên trái"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Xem › Thanh bên"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Hiện/ẩn thanh bên phải"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Mở trợ giúp"
+
+#: location
+msgid "View › Help"
+msgstr "Xem › Trợ giúp"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Thu nhỏ cửa sổ"
+
+#: location
+msgid "View › Window"
+msgstr "Xem › Cửa sổ"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Phóng to hoặc khôi phục cửa sổ"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Đóng cửa sổ"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Toàn màn hình"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Xem › Toàn màn hình"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Chế độ toàn màn hình"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Cài đặt › Toàn màn hình"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Chế độ tập trung: làm mờ các đoạn khác"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Chế độ tập trung: cho phép xóa"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Chế độ tập trung: giữ dòng ở giữa"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Hiện trình duyệt tệp"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Tìm trong mọi tệp"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Hiện thẻ gắn"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Hiện liên kết ngược"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Hiện dàn ý"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Hiện thuộc tính tệp"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Chia dọc"
+
+#: location
+msgid "View › Panes"
+msgstr "Xem › Khung"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Chia ngang"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Sang khung tiếp theo"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Đóng phần chia"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Thẻ mới"
+
+#: location
+msgid "View › Tabs"
+msgstr "Xem › Thẻ"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Đóng thẻ đang hoạt động"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Đóng các thẻ khác"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Thẻ tiếp theo"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Thẻ trước"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Đến thẻ"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Mở lại thẻ đã đóng"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Liệt kê các thẻ"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Mở lại các thẻ đã lưu"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Mở lại các thẻ khi khởi động"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Xuất sơ đồ Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Tìm trong tệp"
+
+#: location
+msgid "Search › In File"
+msgstr "Tìm › Trong tệp"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Thay thế trong tệp"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Tìm thẻ gắn"
+
+#: location
+msgid "Search › Tags"
+msgstr "Tìm › Thẻ gắn"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Mở bộ chuyển nhanh"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Tìm › Bộ chuyển nhanh"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Tìm trong kho"
+
+#: location
+msgid "Search › Vault"
+msgstr "Tìm › Kho"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Mở lịch sử cục bộ"
+
+#: location
+msgid "File › Recovery"
+msgstr "Tệp › Khôi phục"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Hiện ảnh chụp"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Khôi phục ảnh chụp"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Chụp ảnh ngay"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Khoảng cách giữa các ảnh chụp"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Cài đặt › Khôi phục tệp"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Thời gian lưu lịch sử"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Bảng vẽ mới"
+
+#: location
+msgid "Canvas"
+msgstr "Bảng vẽ"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Mở bảng vẽ"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Thêm thẻ vào bảng vẽ"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Thêm ghi chú vào bảng vẽ"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Thêm phương tiện từ kho vào bảng vẽ"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Thêm trang web vào bảng vẽ"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Thêm nhóm vào bảng vẽ"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Sửa thẻ"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Di chuyển thẻ"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Đổi kích thước thẻ"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Xóa thẻ"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Nối các thẻ"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Xóa mũi tên"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Hoàn tác thay đổi bảng vẽ"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Làm lại thay đổi bảng vẽ"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Dữ liệu bảng vẽ"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Gõ văn bản"
+
+#: location
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Đoạn mới"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Xóa lùi"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Xóa tới"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Xóa từ trước"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Xóa từ sau"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Hiện các nhắc đến"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Liên kết › Điều hướng"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Liên kết nhắc đến"
+
+#: location
+msgid "Links › Creation"
+msgstr "Liên kết › Tạo"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Hiện liên kết đi"
+
+#: label file.new
+msgid "New Note"
+msgstr "Ghi chú mới"
+
+#: location
+msgid "File"
+msgstr "Tệp"
+
+#: label file.open
+msgid "Open"
+msgstr "Mở"
+
+#: label file.save
+msgid "Save"
+msgstr "Lưu"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Lưu thành"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Giải quyết xung đột với đĩa"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Kiểm tra thay đổi từ bên ngoài"
+
+#: location
+msgid "File › Vault"
+msgstr "Tệp › Kho"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Đổi tên tệp"
+
+#: location
+msgid "File › Operations"
+msgstr "Tệp › Thao tác"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Xóa tệp"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Hiện trong trình duyệt tệp"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Hiện trong trình quản lý tệp của hệ thống"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Xuất ra PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Tệp › Xuất"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Sao chép URL Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Tệp › Sao chép đường dẫn"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Sao chép đường dẫn từ thư mục kho"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Sao chép đường dẫn từ gốc hệ thống"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Thêm tệp đính kèm"
+
+#: location
+msgid "File › Attachments"
+msgstr "Tệp › Tệp đính kèm"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Xác định nội dung nhúng"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Liên kết › Nội dung nhúng"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Các tệp của kho"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Các thư mục của kho"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Duyệt thư mục"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Hoàn thành đường dẫn thư mục"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Mở kho"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Kho gần đây"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Mở kho gần nhất"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Xóa kho khỏi danh sách"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Thư mục mới"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Di chuyển tệp"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Mở đồ thị"
+
+#: location
+msgid "View › Graph"
+msgstr "Xem › Đồ thị"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Mở chế độ xem đồ thị"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Mở đồ thị cục bộ"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Chuyển kho / ghi chú này"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Đóng chế độ xem đồ thị"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Phóng to"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Thu nhỏ"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Vừa cửa sổ"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Phát tua nhanh"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Độ sâu đồ thị cục bộ"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Cài đặt › Đồ thị"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Dữ liệu đồ thị"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Xuất đồ thị dạng SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Ô tiếp theo"
+
+#: location
+msgid "Editor › Table"
+msgstr "Trình soạn thảo › Bảng"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Ô trước"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Hàng tiếp theo"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Sang trái trong bảng"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Sang phải trong bảng"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Xóa lùi trong ô"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Xóa tới trong ô"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Chèn hàng bên dưới"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Chèn hàng bên trên"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Xóa hàng"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Chèn cột bên phải"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Chèn cột bên trái"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Xóa cột"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Chuyển hàng lên"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Chuyển hàng xuống"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Chuyển cột sang trái"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Chuyển cột sang phải"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Căn cột"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Thêm hàng ở cuối"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Thêm cột ở cuối"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Xóa bảng"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Đánh dấu tệp hiện tại"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Dấu trang › Chỉnh sửa"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Đánh dấu thư mục"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Đánh dấu tìm kiếm"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Xóa dấu trang"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Đổi tên dấu trang"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Di chuyển dấu trang"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Liệt kê dấu trang"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Dấu trang › Điều hướng"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Mở dấu trang"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Hiện dấu trang"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Mở một ghi chú ngẫu nhiên"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Điều hướng › Ghi chú"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Đậm"
+
+#: location
+msgid "Home › Font"
+msgstr "Trang chủ › Phông chữ"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Nghiêng"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Gạch ngang"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Tô sáng"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Mã trong dòng"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Tiêu đề"
+
+#: location
+msgid "Home › Styles"
+msgstr "Trang chủ › Kiểu"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Trích dẫn"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Khối mã"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Danh sách dấu đầu dòng"
+
+#: location
+msgid "Home › Insert"
+msgstr "Trang chủ › Chèn"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Danh sách đánh số"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Danh sách việc cần làm"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Đánh dấu/bỏ đánh dấu"
+
+#: location
+msgid "Home › Editing"
+msgstr "Trang chủ › Chỉnh sửa"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Thu gọn/mở rộng"
+
+#: location
+msgid "View › Folding"
+msgstr "Xem › Thu gọn"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Thu gọn/mở rộng chú thích"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Thu gọn tất cả"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Mở rộng tất cả"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Trạng thái định dạng"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Chèn liên kết nội bộ"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Chèn liên kết Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Chèn nội dung nhúng"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Theo liên kết"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Mở liên kết bên cạnh"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Gợi ý liên kết"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Hoàn thành liên kết"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Tách vùng chọn thành ghi chú"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Liên kết › Tái cấu trúc"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Sang trái"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Sang phải"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Chuyển lên"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Chuyển xuống"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Từ trước"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Từ sau"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Đoạn trước"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Đoạn sau"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Đầu đoạn"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Cuối đoạn"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Đầu tài liệu"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Cuối tài liệu"
+
+#: label select.all
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Sửa › Vùng chọn"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Đặt vùng chọn"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Chọn văn bản"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Hoàn tác"
+
+#: location
+msgid "Quick Access"
+msgstr "Truy cập nhanh"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Làm lại"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Sao chép"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Sửa › Bảng nhớ tạm"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Cắt"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Lặp lại"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Chế độ sáng hoặc tối"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Cài đặt › Giao diện"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Chuyển sáng/tối"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Chuyển chế độ đọc"
+
+#: location
+msgid "View › Modes"
+msgstr "Xem › Chế độ"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Chuyển xem trước trực tiếp/mã nguồn"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Chọn chế độ chỉnh sửa"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Chọn chủ đề"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Liệt kê chủ đề"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Thêm đoạn CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Xóa đoạn CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Chọn màu nhấn"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Chọn cỡ chữ"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Chọn phông chữ"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Hiện tiêu đề trong ghi chú"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Hiện/ẩn thanh định dạng"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Hiện/ẩn gợi ý phím tắt"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Vị trí thanh định dạng"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Từ vựng chủ đề"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Kiểm tra chủ đề"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Xem kiểu"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Trạng thái giao diện"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Hiển thị các dòng"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Đổi kích thước phần chia"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Mở cài đặt"
+
+#: location
+msgid "View › Settings"
+msgstr "Xem › Cài đặt"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Đọc văn bản"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Xem tài liệu"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Dàn ý"
+
+#: location
+msgid "View › Outline"
+msgstr "Xem › Dàn ý"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Thay văn bản"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Đổi tiêu đề"
+
+#: location
+msgid "File › Properties"
+msgstr "Tệp › Thuộc tính"
+
+#: hint
+msgid "Full screen"
+msgstr "Toàn màn hình"
+
+#: hint
+msgid "Go to file"
+msgstr "Đến tệp"
+
+#: hint
+msgid "Close tab"
+msgstr "Đóng thẻ"
+
+#: hint
+msgid "Graph view"
+msgstr "Chế độ xem đồ thị"
+
+#: hint
+msgid "Back to the note"
+msgstr "Quay lại ghi chú"
+
+#: hint
+msgid "Whole vault"
+msgstr "Toàn bộ kho"
+
+#: hint
+msgid "Zoom in"
+msgstr "Phóng to"
+
+#: hint
+msgid "Zoom out"
+msgstr "Thu nhỏ"
+
+#: hint
+msgid "Fit"
+msgstr "Vừa khít"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Tua nhanh"
+
+#: hint
+msgid "New card"
+msgstr "Thẻ mới"
+
+#: hint
+msgid "Delete selected"
+msgstr "Xóa mục đã chọn"
+
+#: hint
+msgid "Edit"
+msgstr "Sửa"
+
+#: hint
+msgid "Find"
+msgstr "Tìm"
+
+#: hint
+msgid "Next cell"
+msgstr "Ô tiếp theo"
+
+#: hint
+msgid "Previous cell"
+msgstr "Ô trước"
+
+#: hint
+msgid "Next row"
+msgstr "Hàng tiếp theo"
+
+#: hint
+msgid "New row"
+msgstr "Hàng mới"
+
+#: hint
+msgid "New column"
+msgstr "Cột mới"
+
+#: hint
+msgid "Follow link"
+msgstr "Theo liên kết"
+
+#: hint
+msgid "Open beside"
+msgstr "Mở bên cạnh"
+
+#: hint
+msgid "Tick"
+msgstr "Đánh dấu"
+
+#: hint
+msgid "Next task"
+msgstr "Việc tiếp theo"
+
+#: hint
+msgid "Reading view"
+msgstr "Chế độ đọc"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Chèn hàng bên trên"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Chèn hàng bên dưới"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Chuyển hàng lên"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Chuyển hàng xuống"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Chèn cột bên trái"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Chèn cột bên phải"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Chuyển cột sang trái"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Chuyển cột sang phải"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Căn trái"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Căn giữa"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Căn phải"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Mã"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Danh sách dấu đầu dòng"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Danh sách đánh số"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Danh sách việc"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Liên kết nội bộ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Nội dung nhúng"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Khối mã"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Dạng URL Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Từ thư mục kho"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Từ gốc hệ thống"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Tiêu đề 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Tiêu đề 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Tiêu đề 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Tiêu đề 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Tiêu đề 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Tiêu đề 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Văn bản thường"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "hãy mở một ghi chú trước"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "hãy chuyển sang chỉnh sửa trước (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Tạo ghi chú mới"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Thẻ gắn"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Ghi chú bị thiếu"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Ghi chú mồ côi"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Thêm thẻ (nhấp đúp vào bảng vẽ)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Thêm ghi chú"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Thêm phương tiện từ kho"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Vừa cửa sổ"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Hoàn tác (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Làm lại (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Chuyển vào thư mục…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Chọn một ảnh, PDF, âm thanh hoặc video của kho…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Gõ tên một mẫu…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Chọn ghi chú để thêm…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "không có kho nào đang mở"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "hãy chọn thư mục mẫu trong Cài đặt › Mẫu"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "hãy chọn một ít văn bản trước"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "chưa đóng thẻ nào"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "hãy mở một kho trước"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "cửa sổ chỉ có một khung"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Mọi lệnh đều có trong bảng lệnh (Mod+P), kèm phím tắt."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "phiên này không lưu ảnh chụp"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "không có gì để hoàn tác trên bảng vẽ này"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "không có bảng vẽ nào đang mở"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "không có gì để làm lại trên bảng vẽ này"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "không có bảng vẽ nào mở trong thẻ này"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "ghi chú không xung đột với tệp của nó"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "hãy lưu ghi chú trước (hoặc chạy với `path` từ một kho)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "phiên này không lưu danh sách kho gần đây"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "hãy mở một ghi chú của kho trước"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "hãy mở chế độ xem đồ thị trên một ghi chú trước"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "chế độ xem đồ thị chưa mở"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "con trỏ không ở trong bảng"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "không có liên kết nào đang được gõ tại con trỏ"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "không có gì để hoàn tác"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "không có gì để làm lại"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "không có gì để lặp lại"
+
+#: settings section
+msgid "General"
+msgstr "Chung"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Ngôn ngữ của menu, cài đặt và thông báo. Tự động: theo hệ thống"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Tự động (hệ thống)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Hiện gợi ý phím tắt"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Thanh trạng thái hiện các phím hữu ích ở chỗ bạn đang đứng: Pyrite tự dạy khi bạn dùng"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Mở lại các thẻ khi khởi động"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr "Mở kho sẽ đưa trở lại các ghi chú và đồ thị đang mở trong thẻ"
+
+#: settings section
+msgid "Editor"
+msgstr "Trình soạn thảo"
+
+#: setting
+msgid "Default view"
+msgstr "Chế độ xem mặc định"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Cách ghi chú hiện khi mở: xem trước trực tiếp ẩn cú pháp Markdown trừ chỗ có con trỏ"
+
+#: option
+msgid "Source mode"
+msgstr "Chế độ mã nguồn"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Ngắt dòng nghiêm ngặt"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Tắt: mỗi lần xuống dòng hiện đúng như đã gõ. Bật: chế độ đọc và các bản xuất nối các dòng của một đoạn, như Markdown: một dòng trống bắt đầu đoạn mới, hai dấu cách ở cuối dòng để ngắt dòng"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Thanh định dạng"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Thanh nút Markdown, trong khung của ghi chú"
+
+#: option
+msgid "Above the note"
+msgstr "Phía trên ghi chú"
+
+#: option
+msgid "Under the note"
+msgstr "Phía dưới ghi chú"
+
+#: option
+msgid "Hidden"
+msgstr "Ẩn"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Chế độ toàn màn hình"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "F11 hiện gì: toàn bộ cửa sổ, hoặc chế độ tập trung chỉ có ghi chú"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Bình thường: toàn bộ cửa sổ"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Chế độ tập trung: chỉ ghi chú"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Chế độ tập trung: làm mờ các đoạn khác"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Chỉ đoạn đang viết là sáng"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Chế độ tập trung: cho phép xóa"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Tắt: Backspace, Delete, Cắt và Hoàn tác không làm gì, để bạn tiếp tục viết"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Chế độ tập trung: giữ dòng ở giữa"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Dòng đang viết luôn ở giữa màn hình (cuộn kiểu máy đánh chữ)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Tệp và liên kết"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Vị trí mặc định của ghi chú mới"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Nơi Ghi chú mới và liên kết đến ghi chú bị thiếu tạo ghi chú"
+
+#: option
+msgid "Vault folder"
+msgstr "Thư mục kho"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Cùng thư mục với tệp hiện tại"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Trong thư mục chỉ định bên dưới"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Thư mục để tạo ghi chú mới"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Dùng khi vị trí ở trên là một thư mục"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Thư mục kho"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Tên của ghi chú mới"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Tên tệp của ghi chú mới (thêm 1, 2… nếu đã có)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Vị trí mặc định của tệp đính kèm mới"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Nơi các tệp được thả vào hoặc thêm vào: một thư mục của kho, hoặc ./ cho thư mục của ghi chú đang mở"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Tự động cập nhật liên kết nội bộ"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Đổi tên hoặc di chuyển ghi chú sẽ viết lại các liên kết đến nó"
+
+#: settings section
+msgid "Templates"
+msgstr "Mẫu"
+
+#: setting
+msgid "Template folder location"
+msgstr "Vị trí thư mục mẫu"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Chèn mẫu đề xuất các ghi chú của thư mục này"
+
+#: setting
+msgid "Date format"
+msgstr "Định dạng ngày"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} trong mẫu: YYYY năm, MM tháng, DD ngày, dddd thứ, MMMM tên tháng"
+
+#: setting
+msgid "Time format"
+msgstr "Định dạng giờ"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} trong mẫu: HH giờ, mm phút, ss giây"
+
+#: settings section
+msgid "File recovery"
+msgstr "Khôi phục tệp"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Khoảng cách giữa các ảnh chụp"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Số phút giữa hai ảnh chụp của một ghi chú khi lưu (0: mỗi lần lưu); Mở lịch sử cục bộ liệt kê chúng"
+
+#: unit
+msgid "min"
+msgstr "phút"
+
+#: setting
+msgid "History length"
+msgstr "Thời gian lưu lịch sử"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Số ngày giữ một ảnh chụp"
+
+#: unit
+msgid "days"
+msgstr "ngày"
+
+#: settings section
+msgid "Graph"
+msgstr "Đồ thị"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Độ sâu đồ thị cục bộ"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Nút đồ thị vươn xa bao nhiêu liên kết từ ghi chú đang mở"
+
+#: settings section
+msgid "Appearance"
+msgstr "Giao diện"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Bảng màu cơ bản"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Sáng hoặc tối"
+
+#: option
+msgid "Light"
+msgstr "Sáng"
+
+#: option
+msgid "Dark"
+msgstr "Tối"
+
+#: setting
+msgid "Show inline title"
+msgstr "Hiện tiêu đề trong ghi chú"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "Tên ghi chú ở trên cùng, làm tiêu đề; sửa nó sẽ đổi tên ghi chú"
+
+#: setting
+msgid "Theme"
+msgstr "Chủ đề"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Chủ đề làm cho một bảng màu sẽ chuyển sang bảng màu đó"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (mặc định)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Màu nhấn"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Liên kết, thẻ gắn, con trỏ và vùng chọn"
+
+#: setting
+msgid "Text font"
+msgstr "Phông chữ văn bản"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Phông chữ của ghi chú (kèm sẵn: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Theo chủ đề"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (máy đánh chữ)"
+
+#: setting
+msgid "Interface font"
+msgstr "Phông chữ giao diện"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Phông chữ của bảng, thanh và menu"
+
+#: setting
+msgid "Font size"
+msgstr "Cỡ chữ"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Cỡ chữ của ghi chú, tính bằng pixel"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Space"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Nhấp đúp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

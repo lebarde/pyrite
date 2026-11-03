@@ -1,0 +1,2560 @@
+# Pyrite, fil (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: fil\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Maglagay ng talahanayan"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Hilera"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Hanay"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Format"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Talata"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Heading {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Ilagay"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "I-paste"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Buksan sa bagong tab"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Kopyahin ang path"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "I-pause (Space)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "I-play (Space)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Ihinto ang time-lapse"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Posisyon sa time-lapse"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} tala"
+msgstr[1] "{n} na tala"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Mga file"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Magbukas ng vault…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Vault"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Bagong tala"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Bagong tala (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Bagong folder"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Palitan ang pangalan…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Mga backlink"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Magbukas ng tala mula sa isang vault"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Mga naka-link na banggit"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Walang backlink"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Mga hindi naka-link na banggit"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Walang hindi naka-link na banggit"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "I-link"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Mga palabas na link"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Mga link"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Walang link"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (hindi pa naipapakita ang ganitong uri ng file)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "Wala sa vault ang “{name}”"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Maghanap: mga salita, \"parirala\", -salita, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Iakyat"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Ibaba"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Alisin ang bookmark"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Alisin ang katangian"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "pangalan"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "halaga"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Magdagdag ng katangian"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, linya {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Reading view: lumipat sa pag-edit (Mod+E) para baguhin ang tala."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Source"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Live Preview"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Pagbasa"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Hindi puwedeng may {c} ang pangalan ng tala."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} salita"
+msgstr[1] "{n} na salita"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Walang vault"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Pamahalaan ang mga vault…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Lumipat ng vault"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Tulong"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Isara"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Walang nakabukas na file"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Graph view — i-click para ipakita rito"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Canvas — i-click para ipakita rito"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Bagong tab — i-click para gamitin"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Mga utos"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "I-type ang pangalan ng tala…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Mag-type ng utos…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Mga parameter ng utos"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Pinapatakbo ng Enter · Bumabalik ang Esc"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "Wala sa vault ang “{file}”"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Laki ng talahanayan"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (header at {n} hilera)"
+msgstr[1] "{columns} × {rows} (header at {n} na hilera)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Gawin ang talang ito"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Ang talang ito"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "I-filter ayon sa path…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "lalim"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "I-replay"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Ibuklad muli ang graph"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (pinaikli)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} tuldok · {l} link{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Ang iyong kaalaman, parang mabituing langit"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Nabago ang tala sa labas ng Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Binago ng ibang programa ang “{name}” habang ine-edit mo ito rito."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Aling bersiyon ang gusto mong panatilihin?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Panatilihin ang dalawa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Mapupunta ang iyo sa bagong tala na “(conflict …)”"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Panatilihin ang akin"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Isulat ang bersiyon mo sa ibabaw ng isa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Panatilihin ang isa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Itatapon ang mga hindi mo na-save na pagbabago"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Palitan ang pangalan"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Kasalukuyang pangalan"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Bagong pangalan"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Hindi puwedeng may {c} ang pangalan (pati / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Kanselahin"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Hindi puwedeng walang laman ang pangalan."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Lokal na kasaysayan · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Wala pang snapshot ng talang ito: may kinukuha kapag sine-save ito."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Ibalik ang bersiyong ito"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Ibinabalik ito ng Undo"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Kontrol ng mga agent"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " sa 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Nakikinig: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Key file: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Walang bukas na channel para sa mga agent sa window na ito."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Simulan ang app gamit ang --control PORT, o gamitin ang `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} kahilingan, {failed} pumalya · {commands} utos na magagamit · mga pagbabagong nilagdaan ni “{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Wala pang kahilingan"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "I-clear"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Burahin ang tala"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Burahin ang “{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr ""
+"Mapupunta ito sa folder na .trash ng vault, kung saan puwede itong mabawi."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Burahin"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Walang ganitong folder."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Magbukas ng vault"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Mga kamakailang vault"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (bukas)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Alisin sa listahan"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Folder"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: pumasok sa folder · Enter: buksan bilang vault · ↑ ↓: pumili · Esc: isara"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (vault)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "at {more} pa: mag-type pa ng bahagi ng pangalan"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Walang ganitong folder"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Buksan bilang vault"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Hinihintay ang dialog ng system…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Buksan ang folder bilang vault…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Piliin ang folder sa dialog ng system"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Mga setting"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "I-reset"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Ang sa tema"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Isara ang {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Isara ang iba"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Hatiin pakanan"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Hatiin pababa"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Bagong tab"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Bagong tab (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+click: ang buong vault sa bagong tab"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "error: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "hindi wastong Unicode ang argumentong {arg}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "kailangan ng {flag} ng halaga"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "walang utos"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "hindi kilalang opsiyon `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "walang utos o lugar na `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "paalala: nawawala ang ilang formatting sa format ng output"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: hindi port ang `{value}` (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "hindi kilalang utos `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: maling JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "hakbang {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "error: kailangan ng --vault ng folder"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "error: hindi kilalang opsiyon `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Magdagdag ng katangian"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Mga katangian › Metadata"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "I-edit ang katangian"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Magdagdag ng tag"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Mga katangian › Mga tag"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Siyasatin ang kontrol ng mga agent"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Mga kasangkapan › Mga agent"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Bilang ng salita"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Suriin › Pagwawasto"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Buksan ang pang-araw-araw na tala ngayon"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Mga kasangkapan › Mga tala"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Maglagay ng template"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Mag-record ng macro"
+
+#: location
+msgid "View › Macros"
+msgstr "View › Mga macro"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Patakbuhin ang macro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Awtomatikong i-update ang mga panloob na link"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Mga setting › Mga file at link"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Default na lokasyon ng mga bagong tala"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Folder ng mga bagong tala"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Mahigpit na line break"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Mga setting › Editor"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Pangalan ng mga bagong tala"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Default na lokasyon ng mga bagong attachment"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Lokasyon ng folder ng template"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Mga setting › Mga template"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Format ng petsa ng template"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Format ng oras ng template"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Wika"
+
+#: location
+msgid "Settings › General"
+msgstr "Mga setting › Pangkalahatan"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Kasalukuyang wika"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Buksan ang command palette"
+
+#: location
+msgid "View › Command Palette"
+msgstr "View › Command palette"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Mga tip sa shortcut"
+
+#: location
+msgid "Agents"
+msgstr "Mga agent"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Ipakita/itago ang kaliwang sidebar"
+
+#: location
+msgid "View › Sidebars"
+msgstr "View › Mga sidebar"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Ipakita/itago ang kanang sidebar"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Buksan ang tulong"
+
+#: location
+msgid "View › Help"
+msgstr "View › Tulong"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "I-minimize ang window"
+
+#: location
+msgid "View › Window"
+msgstr "View › Window"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "I-maximize o ibalik ang window"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Isara ang window"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Full screen"
+
+#: location
+msgid "View › Full Screen"
+msgstr "View › Full screen"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Full screen mode"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Mga setting › Full screen"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Focus mode: palabuin ang ibang talata"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Focus mode: payagan ang pagbura"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Focus mode: panatilihin sa gitna ang linya"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Ipakita ang file explorer"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Maghanap sa lahat ng file"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Ipakita ang mga tag"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Ipakita ang mga backlink"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Ipakita ang balangkas"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Ipakita ang mga katangian ng file"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Hatiin nang patayo"
+
+#: location
+msgid "View › Panes"
+msgstr "View › Mga pane"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Hatiin nang pahalang"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Lumipat sa susunod na pane"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Isara ang hati"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Bagong tab"
+
+#: location
+msgid "View › Tabs"
+msgstr "View › Mga tab"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Isara ang aktibong tab"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Isara ang ibang tab"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Susunod na tab"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Nakaraang tab"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Pumunta sa tab"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Muling buksan ang isinarang tab"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Ilista ang mga tab"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Muling buksan ang mga naka-save na tab"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Muling buksan ang mga tab sa pagsisimula"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "I-export ang mga Mermaid diagram"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Hanapin sa file"
+
+#: location
+msgid "Search › In File"
+msgstr "Paghahanap › Sa file"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Palitan sa file"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Maghanap ng tag"
+
+#: location
+msgid "Search › Tags"
+msgstr "Paghahanap › Mga tag"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Buksan ang quick switcher"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Paghahanap › Quick switcher"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Maghanap sa vault"
+
+#: location
+msgid "Search › Vault"
+msgstr "Paghahanap › Vault"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Buksan ang lokal na kasaysayan"
+
+#: location
+msgid "File › Recovery"
+msgstr "File › Pagbawi"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Ipakita ang snapshot"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Ibalik ang snapshot"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Kumuha ng snapshot ngayon"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Pagitan ng mga snapshot"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Mga setting › Pagbawi ng file"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Haba ng kasaysayan"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Bagong canvas"
+
+#: location
+msgid "Canvas"
+msgstr "Canvas"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Buksan ang canvas"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Magdagdag ng card sa canvas"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Magdagdag ng tala sa canvas"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Magdagdag ng media mula sa vault sa canvas"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Magdagdag ng web page sa canvas"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Magdagdag ng grupo sa canvas"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "I-edit ang card"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Ilipat ang card"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Baguhin ang laki ng card"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Alisin ang card"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Pagdugtungin ang mga card"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Alisin ang arrow"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "I-undo ang pagbabago sa canvas"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "I-redo ang pagbabago sa canvas"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Data ng canvas"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Mag-type ng teksto"
+
+#: location
+msgid "Keyboard"
+msgstr "Keyboard"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Bagong talata"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Burahin pabalik"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Burahin pasulong"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Burahin ang nakaraang salita"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Burahin ang susunod na salita"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Ipakita ang mga banggit"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Mga link › Nabigasyon"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "I-link ang banggit"
+
+#: location
+msgid "Links › Creation"
+msgstr "Mga link › Paggawa"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Ipakita ang mga palabas na link"
+
+#: label file.new
+msgid "New Note"
+msgstr "Bagong tala"
+
+#: location
+msgid "File"
+msgstr "File"
+
+#: label file.open
+msgid "Open"
+msgstr "Buksan"
+
+#: label file.save
+msgid "Save"
+msgstr "I-save"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "I-save bilang"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Lutasin ang salungatan sa disk"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Tingnan ang mga pagbabago mula sa labas"
+
+#: location
+msgid "File › Vault"
+msgstr "File › Vault"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Palitan ang pangalan ng file"
+
+#: location
+msgid "File › Operations"
+msgstr "File › Mga operasyon"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Burahin ang file"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Ipakita sa explorer"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Ipakita sa file manager ng system"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "I-export sa PDF"
+
+#: location
+msgid "File › Export"
+msgstr "File › I-export"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Kopyahin ang Pyrite URL"
+
+#: location
+msgid "File › Copy Path"
+msgstr "File › Kopyahin ang path"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Kopyahin ang path mula sa folder ng vault"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Kopyahin ang path mula sa root ng system"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Magdagdag ng attachment"
+
+#: location
+msgid "File › Attachments"
+msgstr "File › Mga attachment"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Lutasin ang embed"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Mga link › Mga embed"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Mga file ng vault"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Mga folder ng vault"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Mag-browse ng mga folder"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Kumpletuhin ang path ng folder"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Buksan ang vault"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Mga kamakailang vault"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Buksan ang huling vault"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Alisin ang vault sa listahan"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Bagong folder"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Ilipat ang file"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Buksan ang graph"
+
+#: location
+msgid "View › Graph"
+msgstr "View › Graph"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Buksan ang graph view"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Buksan ang lokal na graph"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Magpalit ng vault / ang talang ito"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Isara ang graph view"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Mag-zoom in"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Mag-zoom out"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Ikasya sa window"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "I-play ang time-lapse"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Lalim ng lokal na graph"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Mga setting › Graph"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Data ng graph"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "I-export ang graph bilang SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Susunod na cell"
+
+#: location
+msgid "Editor › Table"
+msgstr "Editor › Talahanayan"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Nakaraang cell"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Susunod na hilera"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Pakaliwa sa talahanayan"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Pakanan sa talahanayan"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Burahin pabalik sa cell"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Burahin pasulong sa cell"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Maglagay ng hilera sa ibaba"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Maglagay ng hilera sa itaas"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Burahin ang hilera"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Maglagay ng hanay sa kanan"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Maglagay ng hanay sa kaliwa"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Burahin ang hanay"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Iakyat ang hilera"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Ibaba ang hilera"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Ilipat pakaliwa ang hanay"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Ilipat pakanan ang hanay"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "I-align ang hanay"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Magdagdag ng hilera sa dulo"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Magdagdag ng hanay sa dulo"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Burahin ang talahanayan"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "I-bookmark ang kasalukuyang file"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Mga bookmark › Pag-edit"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "I-bookmark ang folder"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "I-bookmark ang paghahanap"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Alisin ang bookmark"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Palitan ang pangalan ng bookmark"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Ilipat ang bookmark"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Ilista ang mga bookmark"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Mga bookmark › Nabigasyon"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Buksan ang bookmark"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Ipakita ang mga bookmark"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Magbukas ng random na tala"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Nabigasyon › Mga tala"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Bold"
+
+#: location
+msgid "Home › Font"
+msgstr "Home › Font"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Italic"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Strikethrough"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Highlight"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Inline na code"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Heading"
+
+#: location
+msgid "Home › Styles"
+msgstr "Home › Mga istilo"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Sipi"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Code block"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Listang may bullet"
+
+#: location
+msgid "Home › Insert"
+msgstr "Home › Ilagay"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Listang may numero"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Listahan ng gagawin"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Lagyan/alisan ng tsek"
+
+#: location
+msgid "Home › Editing"
+msgstr "Home › Pag-edit"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Itiklop/ibuklad"
+
+#: location
+msgid "View › Folding"
+msgstr "View › Pagtiklop"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Itiklop/ibuklad ang callout"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Itiklop lahat"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Ibuklad lahat"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Estado ng formatting"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Maglagay ng panloob na link"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Maglagay ng Markdown link"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Maglagay ng embed"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Sundan ang link"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Buksan ang link sa tabi"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Magmungkahi ng mga link"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Kumpletuhin ang link"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Ilipat ang napili sa isang tala"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Mga link › Refactor"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Pakaliwa"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Pakanan"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Iakyat"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Ibaba"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Nakaraang salita"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Susunod na salita"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Nakaraang talata"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Susunod na talata"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Simula ng talata"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Dulo ng talata"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Simula ng dokumento"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Dulo ng dokumento"
+
+#: label select.all
+msgid "Select All"
+msgstr "Piliin lahat"
+
+#: location
+msgid "Edit › Selection"
+msgstr "I-edit › Pagpili"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Itakda ang pagpili"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Pumili ng teksto"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "I-undo"
+
+#: location
+msgid "Quick Access"
+msgstr "Mabilis na access"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "I-redo"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Kopyahin"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "I-edit › Clipboard"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "I-cut"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Ulitin"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Light o dark mode"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Mga setting › Hitsura"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Magpalit ng light/dark"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Magpalit ng reading view"
+
+#: location
+msgid "View › Modes"
+msgstr "View › Mga mode"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Magpalit ng live preview/source"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Piliin ang editing view"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Pumili ng tema"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Ilista ang mga tema"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Magdagdag ng CSS snippet"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Alisin ang CSS snippet"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Pumili ng accent color"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Pumili ng laki ng teksto"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Pumili ng font"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Ipakita ang pamagat sa tala"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Ipakita/itago ang formatting bar"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Ipakita/itago ang mga tip sa shortcut"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Posisyon ng formatting bar"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Bokabularyo ng tema"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Suriin ang tema"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Siyasatin ang istilo"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Estado ng hitsura"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "I-render ang mga linya"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Baguhin ang laki ng hati"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Buksan ang mga setting"
+
+#: location
+msgid "View › Settings"
+msgstr "View › Mga setting"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Basahin ang teksto"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Siyasatin ang dokumento"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Balangkas"
+
+#: location
+msgid "View › Outline"
+msgstr "View › Balangkas"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Palitan ang teksto"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Palitan ang pamagat"
+
+#: location
+msgid "File › Properties"
+msgstr "File › Mga katangian"
+
+#: hint
+msgid "Full screen"
+msgstr "Full screen"
+
+#: hint
+msgid "Go to file"
+msgstr "Pumunta sa file"
+
+#: hint
+msgid "Close tab"
+msgstr "Isara ang tab"
+
+#: hint
+msgid "Graph view"
+msgstr "Graph view"
+
+#: hint
+msgid "Back to the note"
+msgstr "Bumalik sa tala"
+
+#: hint
+msgid "Whole vault"
+msgstr "Buong vault"
+
+#: hint
+msgid "Zoom in"
+msgstr "Mag-zoom in"
+
+#: hint
+msgid "Zoom out"
+msgstr "Mag-zoom out"
+
+#: hint
+msgid "Fit"
+msgstr "Ikasya"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Time-lapse"
+
+#: hint
+msgid "New card"
+msgstr "Bagong card"
+
+#: hint
+msgid "Delete selected"
+msgstr "Burahin ang napili"
+
+#: hint
+msgid "Edit"
+msgstr "I-edit"
+
+#: hint
+msgid "Find"
+msgstr "Hanapin"
+
+#: hint
+msgid "Next cell"
+msgstr "Susunod na cell"
+
+#: hint
+msgid "Previous cell"
+msgstr "Nakaraang cell"
+
+#: hint
+msgid "Next row"
+msgstr "Susunod na hilera"
+
+#: hint
+msgid "New row"
+msgstr "Bagong hilera"
+
+#: hint
+msgid "New column"
+msgstr "Bagong hanay"
+
+#: hint
+msgid "Follow link"
+msgstr "Sundan ang link"
+
+#: hint
+msgid "Open beside"
+msgstr "Buksan sa tabi"
+
+#: hint
+msgid "Tick"
+msgstr "Lagyan ng tsek"
+
+#: hint
+msgid "Next task"
+msgstr "Susunod na gawain"
+
+#: hint
+msgid "Reading view"
+msgstr "Reading view"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Maglagay ng hilera sa itaas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Maglagay ng hilera sa ibaba"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Iakyat ang hilera"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Ibaba ang hilera"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Maglagay ng hanay sa kaliwa"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Maglagay ng hanay sa kanan"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Ilipat pakaliwa ang hanay"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Ilipat pakanan ang hanay"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "I-align pakaliwa"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "I-center"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "I-align pakanan"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Code"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Listang may bullet"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Listang may numero"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Listahan ng gawain"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Panloob na link"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Embed"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Code block"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Bilang Pyrite URL"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Mula sa folder ng vault"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Mula sa root ng system"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Heading 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Heading 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Heading 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Heading 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Heading 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Heading 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Karaniwang teksto"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "magbukas muna ng tala"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "lumipat muna sa pag-edit (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Gumawa ng bagong tala"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Mga tag"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Mga nawawalang tala"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Mga ulila"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Magdagdag ng card (i-double click ang canvas)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Magdagdag ng tala"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Magdagdag ng media mula sa vault"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Ikasya sa window"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "I-undo (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "I-redo (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Ilipat sa isang folder…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Pumili ng larawan, PDF, tunog o video mula sa vault…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "I-type ang pangalan ng template…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Pumili ng talang idaragdag…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "walang bukas na vault"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "pumili ng folder ng template sa Mga setting › Mga template"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "pumili muna ng teksto"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "walang isinarang tab"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "magbukas muna ng vault"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "iisa ang pane ng window"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Nasa command palette (Mod+P) ang lahat ng utos, kasama ang shortcut nila."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "hindi nagtatabi ng snapshot ang session na ito"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "walang maa-undo sa canvas na ito"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "walang bukas na canvas"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "walang maire-redo sa canvas na ito"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "walang bukas na canvas sa tab na ito"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "walang salungatan ang tala sa file nito"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr ""
+"i-save muna ang tala (o patakbuhin gamit ang `path` mula sa isang vault)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr ""
+"hindi nagtatabi ng listahan ng mga kamakailang vault ang session na ito"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "magbukas muna ng tala ng vault"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "buksan muna ang graph view sa ibabaw ng isang tala"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "hindi bukas ang graph view"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "wala sa talahanayan ang cursor"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "walang link na tina-type sa cursor"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "walang maa-undo"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "walang maire-redo"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "walang mauulit"
+
+#: settings section
+msgid "General"
+msgstr "Pangkalahatan"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Ang wika ng mga menu, setting at mensahe. Awtomatiko: ang sa system"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Awtomatiko (system)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Ipakita ang mga tip sa shortcut"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Ipinapakita ng status bar ang mga key na kapaki-pakinabang kung nasaan ka: natututuhan ang Pyrite habang ginagamit"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Muling buksan ang mga tab sa pagsisimula"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Ibinabalik ng pagbubukas ng vault ang mga tala at graph na nakabukas sa mga tab"
+
+#: settings section
+msgid "Editor"
+msgstr "Editor"
+
+#: setting
+msgid "Default view"
+msgstr "Default na view"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Paano ipinapakita ang mga tala kapag binuksan: itinatago ng live preview ang Markdown syntax maliban kung nasaan ang cursor"
+
+#: option
+msgid "Source mode"
+msgstr "Source mode"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Mahigpit na line break"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Off: ipinapakita ang bawat line break gaya ng pagkaka-type. On: pinagdurugtong ng reading view at ng mga export ang mga linya ng talata, gaya ng Markdown: nagsisimula ng talata ang blangkong linya, pinuputol ito ng dalawang espasyo sa dulo ng linya"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Formatting bar"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Ang bar ng mga Markdown button, sa frame ng tala"
+
+#: option
+msgid "Above the note"
+msgstr "Sa itaas ng tala"
+
+#: option
+msgid "Under the note"
+msgstr "Sa ibaba ng tala"
+
+#: option
+msgid "Hidden"
+msgstr "Nakatago"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Full screen mode"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "Ang ipinapakita ng F11: ang buong window, o focus mode na tala lang"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normal: ang buong window"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Focus mode: tala lang"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Focus mode: palabuin ang ibang talata"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Tanging ang talatang isinusulat ang nananatiling maliwanag"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Focus mode: payagan ang pagbura"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Off: walang ginagawa ang Backspace, Delete, Cut at Undo, para tuloy-tuloy ang pagsulat"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Focus mode: panatilihin sa gitna ang linya"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Nananatili sa gitna ng screen ang linyang isinusulat (typewriter scrolling)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Mga file at link"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Default na lokasyon ng mga bagong tala"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr ""
+"Kung saan gumagawa ng tala ang Bagong tala at ang mga link sa nawawalang tala"
+
+#: option
+msgid "Vault folder"
+msgstr "Folder ng vault"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Kaparehong folder ng kasalukuyang file"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Sa folder na tinukoy sa ibaba"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Folder na paggagawan ng mga bagong tala"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Ginagamit kapag folder ang lokasyon sa itaas"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Folder ng vault"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Pangalan ng mga bagong tala"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr ""
+"Ang pangalan ng file ng bagong tala (dinadagdagan ng 1, 2… kapag kinuha na)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Default na lokasyon ng mga bagong attachment"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Kung saan napupunta ang mga file na hinulog o idinagdag: isang folder ng vault, o ./ para sa folder ng bukas na tala"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Awtomatikong i-update ang mga panloob na link"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Isinusulat muli ang mga link papunta sa tala kapag pinalitan ang pangalan nito o inilipat"
+
+#: settings section
+msgid "Templates"
+msgstr "Mga template"
+
+#: setting
+msgid "Template folder location"
+msgstr "Lokasyon ng folder ng template"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Iniaalok ng Maglagay ng template ang mga tala sa folder na ito"
+
+#: setting
+msgid "Date format"
+msgstr "Format ng petsa"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} sa template: YYYY taon, MM buwan, DD araw, dddd araw ng linggo, MMMM pangalan ng buwan"
+
+#: setting
+msgid "Time format"
+msgstr "Format ng oras"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} sa template: HH oras, mm minuto, ss segundo"
+
+#: settings section
+msgid "File recovery"
+msgstr "Pagbawi ng file"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Pagitan ng mga snapshot"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minuto sa pagitan ng dalawang snapshot ng tala habang sine-save (0: sa bawat pag-save); inililista ng Buksan ang lokal na kasaysayan ang mga ito"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Haba ng kasaysayan"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Mga araw na itinatago ang snapshot"
+
+#: unit
+msgid "days"
+msgstr "araw"
+
+#: settings section
+msgid "Graph"
+msgstr "Graph"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Lalim ng lokal na graph"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Ilang link mula sa bukas na tala ang naaabot ng button ng graph"
+
+#: settings section
+msgid "Appearance"
+msgstr "Hitsura"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Batayang color scheme"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Light o dark"
+
+#: option
+msgid "Light"
+msgstr "Light"
+
+#: option
+msgid "Dark"
+msgstr "Dark"
+
+#: setting
+msgid "Show inline title"
+msgstr "Ipakita ang pamagat sa tala"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Ang pangalan ng tala sa itaas, bilang pamagat; binabago ang pangalan ng tala kapag in-edit ito"
+
+#: setting
+msgid "Theme"
+msgstr "Tema"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Lumilipat sa scheme na iyon ang temang ginawa para rito"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (default)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Accent color"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Mga link, tag, cursor at mga napili"
+
+#: setting
+msgid "Text font"
+msgstr "Font ng teksto"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Ang font ng tala (kasama: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Ang sa tema"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (typewriter)"
+
+#: setting
+msgid "Interface font"
+msgstr "Font ng interface"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Ang font ng mga panel, bar at menu"
+
+#: setting
+msgid "Font size"
+msgstr "Laki ng teksto"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Ang laki ng teksto ng tala, sa pixel"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Space"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Double-click"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

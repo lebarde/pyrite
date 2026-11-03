@@ -1,0 +1,2554 @@
+# Pyrite, kk (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: kk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Кесте кірістіру"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Жол"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Баған"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Пішім"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Азат жол"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "{level}-тақырып"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Кірістіру"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Қою"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Жаңа қойындыда ашу"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Жолды көшіру"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Кідірту (бос орын)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Ойнату (бос орын)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Жылдам көрсетуді тоқтату"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Жылдам көрсетудегі орын"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} жазба"
+msgstr[1] "{n} жазба"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Файлдар"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Қойма ашу…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Қойма"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Жаңа жазба"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Жаңа жазба (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Жаңа бума"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Атын өзгерту…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Кері сілтемелер"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Қоймадағы жазбаны ашыңыз"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Байланыстырылған аталымдар"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Кері сілтемелер жоқ"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Байланыстырылмаған аталымдар"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Байланыстырылмаған аталымдар жоқ"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Байланыстыру"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Шығыс сілтемелер"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Сілтемелер"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Сілтемелер жоқ"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (бұл файл түрі әлі көрсетілмейді)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "«{name}» қоймада жоқ"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Іздеу: сөздер, \"тіркес\", -сөз, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Жоғары жылжыту"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Төмен жылжыту"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Бетбелгіні өшіру"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Қасиетті өшіру"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "атауы"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "мәні"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Қасиет қосу"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, {line}-жол: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Оқу көрінісі: жазбаны өзгерту үшін өңдеуге ауысыңыз (Mod+E)."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Бастапқы код"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Тікелей алдын ала қарау"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Оқу"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Жазба атауында {c} болмауы керек."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} сөз"
+msgstr[1] "{n} сөз"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Қойма жоқ"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Қоймаларды басқару…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Қойманы ауыстыру"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Анықтама"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Жабу"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Ашық файл жоқ"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Граф көрінісі — осында көрсету үшін басыңыз"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Кенеп — осында көрсету үшін басыңыз"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Жаңа қойынды — пайдалану үшін басыңыз"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Командалар"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Жазба атауын теріңіз…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Команда теріңіз…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Команда параметрлері"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter орындайды · Esc артқа қайтарады"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "«{file}» қоймада жоқ"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Кесте өлшемі"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (тақырып жолы және {n} жол)"
+msgstr[1] "{columns} × {rows} (тақырып жолы және {n} жол)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Осы жазбаны жасау"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Осы жазба"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Жол бойынша сүзу…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "тереңдік"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Қайта ойнату"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Графты қайта жазу"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (қысқартылды)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} нүкте · {l} сілтеме{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Біліміңіз — жұлдызды аспан"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Жазба Pyrite-тан тыс өзгертілді"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Сіз мұнда өңдеп жатқанда басқа бағдарлама «{name}» жазбасын өзгертті."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Қай нұсқаны сақтағыңыз келеді?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Екеуін де сақтау"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Сіздікі «(conflict …)» деген жаңа жазбаға түседі"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Менікін сақтау"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Өз нұсқаңызды екіншісінің үстіне жазу"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Екіншісін сақтау"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Сақталмаған өзгерістеріңіз жойылады"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Атын өзгерту"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Ағымдағы атау"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Жаңа атау"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Атауда {c} болмауы керек (сондай-ақ / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Бас тарту"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Атау бос болмауы керек."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Жергілікті тарих · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Бұл жазбаның әлі суреті жоқ: сақтаған кезде түсіріледі."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Осы нұсқаны қалпына келтіру"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Болдырмау оны қайтарады"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Агенттер арқылы басқару"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " 127.0.0.1:{port} мекенжайында"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Тыңдап тұр: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Кілт файлы: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Бұл терезеде агенттерге арналған арна ашық емес."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Қолданбаны --control PORT арқылы іске қосыңыз немесе `pyrite-cli mcp` / `serve` пайдаланыңыз."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"Сұраулар: {count}, сәтсіз: {failed} · қолжетімді командалар: {commands} · өзгерістерге «{author}» қол қойды"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Әлі сұрау жоқ"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Тазарту"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Жазбаны жою"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "«{name}» жойылсын ба?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Ол қойманың .trash бумасына барады, одан қалпына келтіруге болады."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Жою"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Мұндай бума жоқ."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Қойма ашу"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Соңғы қоймалар"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (ашық)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Тізімнен алып тастау"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Бума"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr "Tab: бумаға кіру · Enter: қойма ретінде ашу · ↑ ↓: таңдау · Esc: жабу"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (қойма)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "және тағы {more}: атаудың көбірек бөлігін теріңіз"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Мұндай бума жоқ"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Қойма ретінде ашу"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Жүйе сұхбатын күту…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Буманы қойма ретінде ашу…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Буманы жүйе сұхбатында таңдау"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Баптаулар"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Ысыру"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Тема бойынша"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "{name} жабу"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Қалғандарын жабу"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Оңға бөлу"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Төмен бөлу"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Жаңа қойынды"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Жаңа қойынды (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+басу: бүкіл қойма жаңа қойындыда"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "қате: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "{arg} аргументі жарамды Unicode емес"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} үшін мән керек"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "команда жоқ"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "белгісіз опция `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "`{name}` деген команда немесе аймақ жоқ"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "ескерту: шығыс пішімі пішімдеудің бір бөлігін жоғалтады"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` порт емес (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "белгісіз команда `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: қате JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "{n}-қадам ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "қате: --vault үшін бума керек"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "қате: белгісіз опция `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Қасиет қосу"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Қасиеттер › Метадеректер"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Қасиетті өңдеу"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Тег қосу"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Қасиеттер › Тегтер"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Агенттер арқылы басқаруды қарау"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Құралдар › Агенттер"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Сөз саны"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Шолу › Түзету"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Бүгінгі күнделік жазбаны ашу"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Құралдар › Жазбалар"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Үлгі кірістіру"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Макрос жазу"
+
+#: location
+msgid "View › Macros"
+msgstr "Көрініс › Макростар"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Макросты орындау"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Ішкі сілтемелерді автоматты жаңарту"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Баптаулар › Файлдар мен сілтемелер"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Жаңа жазбалардың әдепкі орны"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Жаңа жазбаларға арналған бума"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Қатаң жол үзілімдері"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Баптаулар › Түзеткіш"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Жаңа жазбалардың атауы"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Жаңа тіркемелердің әдепкі орны"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Үлгілер бумасының орны"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Баптаулар › Үлгілер"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Үлгілердің күн пішімі"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Үлгілердің уақыт пішімі"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Тіл"
+
+#: location
+msgid "Settings › General"
+msgstr "Баптаулар › Жалпы"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Ағымдағы тіл"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Командалар палитрасын ашу"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Көрініс › Командалар палитрасы"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Жылдам пернелер кеңестері"
+
+#: location
+msgid "Agents"
+msgstr "Агенттер"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Сол жақ бүйір панельді көрсету/жасыру"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Көрініс › Бүйір панельдер"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Оң жақ бүйір панельді көрсету/жасыру"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Анықтаманы ашу"
+
+#: location
+msgid "View › Help"
+msgstr "Көрініс › Анықтама"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Терезені қайыру"
+
+#: location
+msgid "View › Window"
+msgstr "Көрініс › Терезе"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Терезені жазу немесе қалпына келтіру"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Терезені жабу"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Толық экран"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Көрініс › Толық экран"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Толық экран режимі"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Баптаулар › Толық экран"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Зейін режимі: басқа азат жолдарды күңгірттеу"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Зейін режимі: жоюға рұқсат ету"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Зейін режимі: жолды ортада ұстау"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Файл шолғышын көрсету"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Барлық файлдардан іздеу"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Тегтерді көрсету"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Кері сілтемелерді көрсету"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Құрылымды көрсету"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Файл қасиеттерін көрсету"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Тігінен бөлу"
+
+#: location
+msgid "View › Panes"
+msgstr "Көрініс › Аймақтар"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Көлденең бөлу"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Келесі аймаққа өту"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Бөлуді жабу"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Жаңа қойынды"
+
+#: location
+msgid "View › Tabs"
+msgstr "Көрініс › Қойындылар"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Белсенді қойындыны жабу"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Басқа қойындыларды жабу"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Келесі қойынды"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Алдыңғы қойынды"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Қойындыға өту"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Жабылған қойындыны қайта ашу"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Қойындылар тізімі"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Сақталған қойындыларды қайта ашу"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Іске қосқанда қойындыларды қайта ашу"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Mermaid диаграммаларын экспорттау"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Файлдан табу"
+
+#: location
+msgid "Search › In File"
+msgstr "Іздеу › Файлда"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Файлда алмастыру"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Тегтерді іздеу"
+
+#: location
+msgid "Search › Tags"
+msgstr "Іздеу › Тегтер"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Жылдам ауыстырғышты ашу"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Іздеу › Жылдам ауыстырғыш"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Қоймадан іздеу"
+
+#: location
+msgid "Search › Vault"
+msgstr "Іздеу › Қойма"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Жергілікті тарихты ашу"
+
+#: location
+msgid "File › Recovery"
+msgstr "Файл › Қалпына келтіру"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Суретті көрсету"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Суретті қалпына келтіру"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Қазір сурет түсіру"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Суреттер арасындағы аралық"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Баптаулар › Файлдарды қалпына келтіру"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Тарих ұзақтығы"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Жаңа кенеп"
+
+#: location
+msgid "Canvas"
+msgstr "Кенеп"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Кенепті ашу"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Кенепке карта қосу"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Кенепке жазба қосу"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Кенепке қоймадан медиа қосу"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Кенепке веб-бет қосу"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Кенепке топ қосу"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Картаны өңдеу"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Картаны жылжыту"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Карта өлшемін өзгерту"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Картаны алып тастау"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Карталарды қосу"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Нұсқарды алып тастау"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Кенеп өзгерісін болдырмау"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Кенеп өзгерісін қайталау"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Кенеп деректері"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Мәтін теру"
+
+#: location
+msgid "Keyboard"
+msgstr "Пернетақта"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Жаңа азат жол"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Артқа өшіру"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Алға өшіру"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Алдыңғы сөзді өшіру"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Келесі сөзді өшіру"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Аталымдарды көрсету"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Сілтемелер › Шарлау"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Аталымды байланыстыру"
+
+#: location
+msgid "Links › Creation"
+msgstr "Сілтемелер › Жасау"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Шығыс сілтемелерді көрсету"
+
+#: label file.new
+msgid "New Note"
+msgstr "Жаңа жазба"
+
+#: location
+msgid "File"
+msgstr "Файл"
+
+#: label file.open
+msgid "Open"
+msgstr "Ашу"
+
+#: label file.save
+msgid "Save"
+msgstr "Сақтау"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Басқаша сақтау"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Дискімен қайшылықты шешу"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Сырттан өзгерістерді тексеру"
+
+#: location
+msgid "File › Vault"
+msgstr "Файл › Қойма"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Файлдың атын өзгерту"
+
+#: location
+msgid "File › Operations"
+msgstr "Файл › Әрекеттер"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Файлды жою"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Шолғышта көрсету"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Жүйенің файл менеджерінде көрсету"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "PDF-ке экспорттау"
+
+#: location
+msgid "File › Export"
+msgstr "Файл › Экспорт"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Pyrite URL-ін көшіру"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Файл › Жолды көшіру"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Қойма бумасынан бастап жолды көшіру"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Жүйе түбірінен бастап жолды көшіру"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Тіркеме қосу"
+
+#: location
+msgid "File › Attachments"
+msgstr "Файл › Тіркемелер"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Ендіруді шешу"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Сілтемелер › Ендірулер"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Қойма файлдары"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Қойма бумалары"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Бумаларды шолу"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Бума жолын толықтыру"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Қойманы ашу"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Соңғы қоймалар"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Соңғы қойманы ашу"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Қойманы тізімнен алып тастау"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Жаңа бума"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Файлды жылжыту"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Графты ашу"
+
+#: location
+msgid "View › Graph"
+msgstr "Көрініс › Граф"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Граф көрінісін ашу"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Жергілікті графты ашу"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Қойма / осы жазба ауыстыру"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Граф көрінісін жабу"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Үлкейту"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Кішірейту"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Терезеге сыйғызу"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Жылдам көрсетуді ойнату"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Жергілікті граф тереңдігі"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Баптаулар › Граф"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Граф деректері"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Графты SVG ретінде экспорттау"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Келесі ұяшық"
+
+#: location
+msgid "Editor › Table"
+msgstr "Түзеткіш › Кесте"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Алдыңғы ұяшық"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Келесі жол"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Кестеде солға"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Кестеде оңға"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Ұяшықта артқа өшіру"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Ұяшықта алға өшіру"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Төменге жол кірістіру"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Жоғарыға жол кірістіру"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Жолды жою"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Оңға баған кірістіру"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Солға баған кірістіру"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Бағанды жою"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Жолды жоғары жылжыту"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Жолды төмен жылжыту"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Бағанды солға жылжыту"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Бағанды оңға жылжыту"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Бағанды туралау"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Соңына жол қосу"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Соңына баған қосу"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Кестені жою"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Ағымдағы файлды бетбелгіге қосу"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Бетбелгілер › Өңдеу"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Буманы бетбелгіге қосу"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Іздеуді бетбелгіге қосу"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Бетбелгіні өшіру"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Бетбелгінің атын өзгерту"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Бетбелгіні жылжыту"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Бетбелгілер тізімі"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Бетбелгілер › Шарлау"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Бетбелгіні ашу"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Бетбелгілерді көрсету"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Кездейсоқ жазбаны ашу"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Шарлау › Жазбалар"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Жуан"
+
+#: location
+msgid "Home › Font"
+msgstr "Басты › Қаріп"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Көлбеу"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Сызылған"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Бөлектелген"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Жолдағы код"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Тақырып"
+
+#: location
+msgid "Home › Styles"
+msgstr "Басты › Стильдер"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Дәйексөз"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Код блогы"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Таңбалауышты тізім"
+
+#: location
+msgid "Home › Insert"
+msgstr "Басты › Кірістіру"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Нөмірленген тізім"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Істер тізімі"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Белгілеу/белгіні алу"
+
+#: location
+msgid "Home › Editing"
+msgstr "Басты › Өңдеу"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Жию/жазу"
+
+#: location
+msgid "View › Folding"
+msgstr "Көрініс › Жию"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Ескерту блогын жию/жазу"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Барлығын жию"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Барлығын жазу"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Пішімдеу күйі"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Ішкі сілтеме кірістіру"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Markdown сілтемесін кірістіру"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Ендіру кірістіру"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Сілтемеге өту"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Сілтемені қатар ашу"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Сілтемелер ұсыну"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Сілтемені толықтыру"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Таңдалғанды жазбаға шығару"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Сілтемелер › Қайта құру"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Солға"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Оңға"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Жоғары жылжыту"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Төмен жылжыту"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Алдыңғы сөз"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Келесі сөз"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Алдыңғы азат жол"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Келесі азат жол"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Азат жолдың басы"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Азат жолдың соңы"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Құжаттың басы"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Құжаттың соңы"
+
+#: label select.all
+msgid "Select All"
+msgstr "Барлығын таңдау"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Өңдеу › Таңдау"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Таңдауды орнату"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Мәтінді таңдау"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Болдырмау"
+
+#: location
+msgid "Quick Access"
+msgstr "Жылдам қолжетімділік"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Қайталау"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Көшіру"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Өңдеу › Алмасу буфері"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Қиып алу"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Қайталау әрекеті"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Ашық немесе күңгірт режим"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Баптаулар › Сыртқы түрі"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Ашық/күңгірт ауыстыру"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Оқу көрінісін ауыстыру"
+
+#: location
+msgid "View › Modes"
+msgstr "Көрініс › Режимдер"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Тікелей алдын ала қарау/бастапқы кодты ауыстыру"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Өңдеу көрінісін таңдау"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Теманы таңдау"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Темалар тізімі"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "CSS үзіндісін қосу"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "CSS үзіндісін алып тастау"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Екпін түсін таңдау"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Мәтін өлшемін таңдау"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Қаріпті таңдау"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Тақырыпты жазбада көрсету"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Пішімдеу жолағын көрсету/жасыру"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Жылдам пернелер кеңестерін көрсету/жасыру"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Пішімдеу жолағының орны"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Темалар сөздігі"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Теманы тексеру"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Стильді қарау"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Сыртқы түр күйі"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Жолдарды бейнелеу"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Бөлу өлшемін өзгерту"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Баптауларды ашу"
+
+#: location
+msgid "View › Settings"
+msgstr "Көрініс › Баптаулар"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Мәтінді оқу"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Құжатты қарау"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Құрылым"
+
+#: location
+msgid "View › Outline"
+msgstr "Көрініс › Құрылым"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Мәтінді алмастыру"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Тақырыпты өзгерту"
+
+#: location
+msgid "File › Properties"
+msgstr "Файл › Қасиеттер"
+
+#: hint
+msgid "Full screen"
+msgstr "Толық экран"
+
+#: hint
+msgid "Go to file"
+msgstr "Файлға өту"
+
+#: hint
+msgid "Close tab"
+msgstr "Қойындыны жабу"
+
+#: hint
+msgid "Graph view"
+msgstr "Граф көрінісі"
+
+#: hint
+msgid "Back to the note"
+msgstr "Жазбаға қайту"
+
+#: hint
+msgid "Whole vault"
+msgstr "Бүкіл қойма"
+
+#: hint
+msgid "Zoom in"
+msgstr "Үлкейту"
+
+#: hint
+msgid "Zoom out"
+msgstr "Кішірейту"
+
+#: hint
+msgid "Fit"
+msgstr "Сыйғызу"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Жылдам көрсету"
+
+#: hint
+msgid "New card"
+msgstr "Жаңа карта"
+
+#: hint
+msgid "Delete selected"
+msgstr "Таңдалғанды жою"
+
+#: hint
+msgid "Edit"
+msgstr "Өңдеу"
+
+#: hint
+msgid "Find"
+msgstr "Табу"
+
+#: hint
+msgid "Next cell"
+msgstr "Келесі ұяшық"
+
+#: hint
+msgid "Previous cell"
+msgstr "Алдыңғы ұяшық"
+
+#: hint
+msgid "Next row"
+msgstr "Келесі жол"
+
+#: hint
+msgid "New row"
+msgstr "Жаңа жол"
+
+#: hint
+msgid "New column"
+msgstr "Жаңа баған"
+
+#: hint
+msgid "Follow link"
+msgstr "Сілтемеге өту"
+
+#: hint
+msgid "Open beside"
+msgstr "Қатар ашу"
+
+#: hint
+msgid "Tick"
+msgstr "Белгілеу"
+
+#: hint
+msgid "Next task"
+msgstr "Келесі тапсырма"
+
+#: hint
+msgid "Reading view"
+msgstr "Оқу көрінісі"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Жоғарыға жол кірістіру"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Төменге жол кірістіру"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Жолды жоғары жылжыту"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Жолды төмен жылжыту"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Солға баған кірістіру"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Оңға баған кірістіру"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Бағанды солға жылжыту"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Бағанды оңға жылжыту"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Солға туралау"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Ортаға туралау"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Оңға туралау"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Код"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Таңбалауышты тізім"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Нөмірленген тізім"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Тапсырмалар тізімі"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Ішкі сілтеме"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Ендіру"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Код блогы"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Pyrite URL ретінде"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Қойма бумасынан бастап"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Жүйе түбірінен бастап"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "1-тақырып"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "2-тақырып"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "3-тақырып"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "4-тақырып"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "5-тақырып"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "6-тақырып"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Қалыпты мәтін"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "алдымен жазбаны ашыңыз"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "алдымен өңдеуге ауысыңыз (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Жаңа жазба жасау"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Тегтер"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Жоқ жазбалар"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Жетімдер"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Карта қосу (кенепті екі рет басыңыз)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Жазба қосу"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Қоймадан медиа қосу"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Терезеге сыйғызу"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Болдырмау (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Қайталау (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Бумаға жылжыту…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Қоймадан сурет, PDF, дыбыс немесе бейне таңдаңыз…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Үлгі атауын теріңіз…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Қосылатын жазбаны таңдаңыз…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "ашық қойма жоқ"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "Баптаулар › Үлгілер бөлімінен үлгілер бумасын таңдаңыз"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "алдымен мәтін таңдаңыз"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "жабылған қойынды жоқ"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "алдымен қойма ашыңыз"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "терезеде бір аймақ бар"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Барлық командалар жылдам пернелерімен бірге командалар палитрасында (Mod+P)."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "бұл сеанс суреттерді сақтамайды"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "бұл кенепте болдырмайтын ештеңе жоқ"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "ашық кенеп жоқ"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "бұл кенепте қайталайтын ештеңе жоқ"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "бұл қойындыда ашық кенеп жоқ"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "жазба өз файлымен қайшылықта емес"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "алдымен жазбаны сақтаңыз (немесе қоймадан `path` арқылы іске қосыңыз)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "бұл сеанс соңғы қоймалар тізімін сақтамайды"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "алдымен қойманың жазбасын ашыңыз"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "алдымен жазба үстінен граф көрінісін ашыңыз"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "граф көрінісі ашық емес"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "курсор кестеде емес"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "курсорда терілетін сілтеме жоқ"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "болдырмайтын ештеңе жоқ"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "қайталайтын ештеңе жоқ"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "қайталанатын әрекет жоқ"
+
+#: settings section
+msgid "General"
+msgstr "Жалпы"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"Мәзірлердің, баптаулардың және хабарламалардың тілі. Автоматты: жүйе тілі"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Автоматты (жүйе)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Жылдам пернелер кеңестерін көрсету"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Күй жолағы сіз тұрған жерде пайдалы пернелерді көрсетеді: Pyrite қолдану арқылы үйретіледі"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Іске қосқанда қойындыларды қайта ашу"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr "Қойманы ашқанда қойындыларда ашық болған жазбалар мен графтар қайтады"
+
+#: settings section
+msgid "Editor"
+msgstr "Түзеткіш"
+
+#: setting
+msgid "Default view"
+msgstr "Әдепкі көрініс"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Жазбалар ашылғанда қалай көрсетіледі: тікелей алдын ала қарау курсор тұрған жерден басқа Markdown синтаксисін жасырады"
+
+#: option
+msgid "Source mode"
+msgstr "Бастапқы код режимі"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Қатаң жол үзілімдері"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Сөндірулі: әр жол үзілімі терілгендей көрсетіледі. Қосулы: оқу көрінісі мен экспорттар Markdown сияқты азат жолдың жолдарын біріктіреді: бос жол азат жолды бастайды, жол соңындағы екі бос орын оны үзеді"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Пішімдеу жолағы"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Жазба жақтауындағы Markdown түймелерінің жолағы"
+
+#: option
+msgid "Above the note"
+msgstr "Жазбаның үстінде"
+
+#: option
+msgid "Under the note"
+msgstr "Жазбаның астында"
+
+#: option
+msgid "Hidden"
+msgstr "Жасырын"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Толық экран режимі"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"F11 нені көрсетеді: бүкіл терезені немесе тек жазбасы бар зейін режимін"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Қалыпты: бүкіл терезе"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Зейін режимі: тек жазба"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Зейін режимі: басқа азат жолдарды күңгірттеу"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Тек жазылып жатқан азат жол жарық қалады"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Зейін режимі: жоюға рұқсат ету"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Сөндірулі: Backspace, Delete, Қиып алу және Болдырмау ештеңе істемейді, жазуды жалғастыру үшін"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Зейін режимі: жолды ортада ұстау"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Жазылып жатқан жол экранның ортасында қалады (жазу машинкасы айналымы)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Файлдар мен сілтемелер"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Жаңа жазбалардың әдепкі орны"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Жаңа жазба және жоқ жазбаларға сілтемелер жазбаларды қайда жасайды"
+
+#: option
+msgid "Vault folder"
+msgstr "Қойма бумасы"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Ағымдағы файлмен бірдей бума"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Төменде көрсетілген бумада"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Жаңа жазбалар жасалатын бума"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Жоғарыдағы орын бума болғанда қолданылады"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Қойма бумасы"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Жаңа жазбалардың атауы"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Жаңа жазбаның файл атауы (бос болмаса, 1, 2… қосылады)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Жаңа тіркемелердің әдепкі орны"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Тасталған немесе қосылған файлдар қайда барады: қойма бумасы немесе ашық жазбаның бумасы үшін ./"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Ішкі сілтемелерді автоматты жаңарту"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Жазбаның атын өзгерту немесе жылжыту оған апаратын сілтемелерді қайта жазады"
+
+#: settings section
+msgid "Templates"
+msgstr "Үлгілер"
+
+#: setting
+msgid "Template folder location"
+msgstr "Үлгілер бумасының орны"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Үлгі кірістіру осы буманың жазбаларын ұсынады"
+
+#: setting
+msgid "Date format"
+msgstr "Күн пішімі"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"Үлгідегі {{date}}: YYYY жыл, MM ай, DD күн, dddd апта күні, MMMM ай атауы"
+
+#: setting
+msgid "Time format"
+msgstr "Уақыт пішімі"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "Үлгідегі {{time}}: HH сағат, mm минут, ss секунд"
+
+#: settings section
+msgid "File recovery"
+msgstr "Файлдарды қалпына келтіру"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Суреттер арасындағы аралық"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Жазба сақталғанда екі сурет арасындағы минут (0: әр сақтауда); Жергілікті тарихты ашу оларды тізіп береді"
+
+#: unit
+msgid "min"
+msgstr "мин"
+
+#: setting
+msgid "History length"
+msgstr "Тарих ұзақтығы"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Сурет сақталатын күн саны"
+
+#: unit
+msgid "days"
+msgstr "күн"
+
+#: settings section
+msgid "Graph"
+msgstr "Граф"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Жергілікті граф тереңдігі"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Граф түймесі ашық жазбадан неше сілтемеге дейін жетеді"
+
+#: settings section
+msgid "Appearance"
+msgstr "Сыртқы түрі"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Негізгі түстер сұлбасы"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Ашық немесе күңгірт"
+
+#: option
+msgid "Light"
+msgstr "Ашық"
+
+#: option
+msgid "Dark"
+msgstr "Күңгірт"
+
+#: setting
+msgid "Show inline title"
+msgstr "Тақырыпты жазбада көрсету"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Жазба атауы жоғарыда тақырып ретінде; оны өңдеу жазбаның атын өзгертеді"
+
+#: setting
+msgid "Theme"
+msgstr "Тема"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Бір сұлбаға арналған тема соған ауысады"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (әдепкі)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Екпін түсі"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Сілтемелер, тегтер, курсор және таңдаулар"
+
+#: setting
+msgid "Text font"
+msgstr "Мәтін қарпі"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Жазба қарпі (жиынтықта: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Тема бойынша"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (жазу машинкасы)"
+
+#: setting
+msgid "Interface font"
+msgstr "Интерфейс қарпі"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Панельдердің, жолақтардың және мәзірлердің қарпі"
+
+#: setting
+msgid "Font size"
+msgstr "Мәтін өлшемі"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Жазба мәтінінің өлшемі, пиксельмен"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Бос орын"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Екі рет басу"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

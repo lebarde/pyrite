@@ -1,0 +1,2550 @@
+# Pyrite, nb (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: nb\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Sett inn tabell"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Rad"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Kolonne"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Formatering"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Avsnitt"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Overskrift {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Sett inn"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Lim inn"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Åpne i ny fane"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Kopier sti"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Pause (mellomrom)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Spill av (mellomrom)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Stopp tidsforløpet"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Posisjon i tidsforløpet"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} notat"
+msgstr[1] "{n} notater"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Filer"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Åpne et hvelv…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Hvelv"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Nytt notat"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Nytt notat (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Ny mappe"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Gi nytt navn…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Tilbakekoblinger"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Åpne et notat i et hvelv"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Koblede omtaler"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Ingen tilbakekoblinger"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Ukoblede omtaler"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Ingen ukoblede omtaler"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Koble"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Utgående lenker"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Lenker"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Ingen lenker"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (denne filtypen vises ikke ennå)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "«{name}» finnes ikke i hvelvet"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Søk: ord, \"frase\", -ord, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Flytt opp"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Flytt ned"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Fjern bokmerke"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Fjern egenskap"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "navn"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "verdi"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Legg til egenskap"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, linje {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Lesevisning: bytt til redigering (Mod+E) for å endre notatet."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Kilde"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Direkte forhåndsvisning"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Lesing"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Navnet på et notat kan ikke inneholde {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} ord"
+msgstr[1] "{n} ord"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Intet hvelv"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Administrer hvelv…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Bytt hvelv"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Hjelp"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Lukk"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Ingen fil er åpen"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Grafvisning — klikk for å vise den her"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Lerret — klikk for å vise det her"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Ny fane — klikk for å bruke den"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Kommandoer"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Skriv navnet på et notat…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Skriv en kommando…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Kommandoens parametere"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter kjører · Esc går tilbake"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "«{file}» finnes ikke i hvelvet"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Tabellstørrelse"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (en overskriftsrad og {n} rad)"
+msgstr[1] "{columns} × {rows} (en overskriftsrad og {n} rader)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Opprett dette notatet"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Dette notatet"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Filtrer etter sti…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "dybde"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Spill av igjen"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Brett ut grafen igjen"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (avkortet)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} punkter · {l} lenker{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Kunnskapen din som en stjernehimmel"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Notatet ble endret utenfor Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "«{name}» ble endret av et annet program mens du redigerte det her."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Hvilken versjon vil du beholde?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Behold begge"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Din havner i et nytt notat som heter «(conflict …)»"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Behold min"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Skriv din versjon over den andre"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Behold den andre"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Endringene dine som ikke er lagret, forkastes"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Gi nytt navn"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Nåværende navn"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Nytt navn"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Et navn kan ikke inneholde {c} (heller ikke / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Et navn kan ikke være tomt."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Lokal historikk · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Ingen øyeblikksbilder av notatet ennå: det tas et når det lagres."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Gjenopprett denne versjonen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Angre tar det tilbake"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Styring av agenter"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " på 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Lytter: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Nøkkelfil: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Ingen kanal for agenter er åpen i dette vinduet."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr "Start appen med --control PORT, eller bruk `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} forespørsler, {failed} mislyktes · {commands} kommandoer tilgjengelige · endringer signert «{author}»"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Ingen forespørsel ennå"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Tøm"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Slett notat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Slette «{name}»?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Det havner i hvelvets mappe .trash, der det kan gjenopprettes."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Slett"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Mappen finnes ikke."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Åpne et hvelv"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Nylige hvelv"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (åpent)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Fjern fra listen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Mappe"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr "Tab: gå inn i mappen · Enter: åpne som hvelv · ↑ ↓: velg · Esc: lukk"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (hvelv)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "og {more} til: skriv mer av navnet"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Mappen finnes ikke"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Åpne som hvelv"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Venter på systemets dialogboks…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Åpne mappe som hvelv…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Velg mappen i systemets dialogboks"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Innstillinger"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Tilbakestill"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Temaets egen"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Lukk {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Lukk de andre"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Del til høyre"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Del nedover"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Ny fane"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Ny fane (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+klikk: hele hvelvet i en ny fane"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "feil: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "argumentet {arg} er ikke gyldig Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} trenger en verdi"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "ingen kommando"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "ukjent valg `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "ingen kommando eller område `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "merk: utdataformatet mister noe formatering"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` er ikke en port (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "ukjent kommando `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: ugyldig JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "trinn {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "feil: --vault trenger en mappe"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "feil: ukjent valg `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Legg til egenskap"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Egenskaper › Metadata"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Rediger egenskap"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Legg til tagg"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Egenskaper › Tagger"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Undersøk styringen av agenter"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Verktøy › Agenter"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Antall ord"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Gjennomgå › Korrektur"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Åpne dagens dagsnotat"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Verktøy › Notater"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Sett inn mal"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Ta opp makro"
+
+#: location
+msgid "View › Macros"
+msgstr "Vis › Makroer"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Spill av makro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Oppdater interne lenker automatisk"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Innstillinger › Filer og lenker"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Standardplassering for nye notater"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Mappe for nye notater"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Strenge linjeskift"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Innstillinger › Redigering"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Navn på nye notater"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Standardplassering for nye vedlegg"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Plassering av malmappen"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Innstillinger › Maler"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Datoformat for maler"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Tidsformat for maler"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Språk"
+
+#: location
+msgid "Settings › General"
+msgstr "Innstillinger › Generelt"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Gjeldende språk"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Åpne kommandopaletten"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Vis › Kommandopalett"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Snarveistips"
+
+#: location
+msgid "Agents"
+msgstr "Agenter"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Vis/skjul venstre sidepanel"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Vis › Sidepaneler"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Vis/skjul høyre sidepanel"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Åpne hjelp"
+
+#: location
+msgid "View › Help"
+msgstr "Vis › Hjelp"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Minimer vinduet"
+
+#: location
+msgid "View › Window"
+msgstr "Vis › Vindu"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Maksimer eller gjenopprett vinduet"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Lukk vinduet"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Fullskjerm"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Vis › Fullskjerm"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Fullskjermmodus"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Innstillinger › Fullskjerm"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Fokusmodus: demp andre avsnitt"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Fokusmodus: tillat sletting"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Fokusmodus: hold linjen midtstilt"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Vis filutforskeren"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Søk i alle filer"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Vis tagger"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Vis tilbakekoblinger"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Vis disposisjon"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Vis filens egenskaper"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Del loddrett"
+
+#: location
+msgid "View › Panes"
+msgstr "Vis › Ruter"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Del vannrett"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Gå til neste rute"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Lukk delingen"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Ny fane"
+
+#: location
+msgid "View › Tabs"
+msgstr "Vis › Faner"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Lukk aktiv fane"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Lukk de andre fanene"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Neste fane"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Forrige fane"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Gå til fane"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Åpne lukket fane igjen"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "List opp faner"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Åpne lagrede faner igjen"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Åpne faner igjen ved oppstart"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Eksporter Mermaid-diagrammer"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Finn i filen"
+
+#: location
+msgid "Search › In File"
+msgstr "Søk › I filen"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Erstatt i filen"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Søk etter tagger"
+
+#: location
+msgid "Search › Tags"
+msgstr "Søk › Tagger"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Åpne hurtigvelgeren"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Søk › Hurtigvelger"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Søk i hvelvet"
+
+#: location
+msgid "Search › Vault"
+msgstr "Søk › Hvelv"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Åpne lokal historikk"
+
+#: location
+msgid "File › Recovery"
+msgstr "Fil › Gjenoppretting"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Vis øyeblikksbilde"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Gjenopprett øyeblikksbilde"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Ta et øyeblikksbilde nå"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Intervall mellom øyeblikksbilder"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Innstillinger › Filgjenoppretting"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Historikkens lengde"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Nytt lerret"
+
+#: location
+msgid "Canvas"
+msgstr "Lerret"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Åpne lerret"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Legg til kort på lerretet"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Legg til notat på lerretet"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Legg til medier fra hvelvet på lerretet"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Legg til nettside på lerretet"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Legg til gruppe på lerretet"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Rediger kort"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Flytt kort"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Endre størrelse på kort"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Fjern kort"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Koble sammen kort"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Fjern pil"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Angre endring på lerretet"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Gjør om endring på lerretet"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Lerretsdata"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Skriv tekst"
+
+#: location
+msgid "Keyboard"
+msgstr "Tastatur"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Nytt avsnitt"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Slett bakover"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Slett fremover"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Slett forrige ord"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Slett neste ord"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Vis omtaler"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Lenker › Navigering"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Koble omtale"
+
+#: location
+msgid "Links › Creation"
+msgstr "Lenker › Oppretting"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Vis utgående lenker"
+
+#: label file.new
+msgid "New Note"
+msgstr "Nytt notat"
+
+#: location
+msgid "File"
+msgstr "Fil"
+
+#: label file.open
+msgid "Open"
+msgstr "Åpne"
+
+#: label file.save
+msgid "Save"
+msgstr "Lagre"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Lagre som"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Løs konflikt med disken"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Se etter endringer utenfra"
+
+#: location
+msgid "File › Vault"
+msgstr "Fil › Hvelv"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Gi filen nytt navn"
+
+#: location
+msgid "File › Operations"
+msgstr "Fil › Handlinger"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Slett fil"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Vis i utforskeren"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Vis i systemets filbehandler"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Eksporter til PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Fil › Eksport"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Kopier Pyrite-URL"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Fil › Kopier sti"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Kopier sti fra hvelvmappen"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Kopier sti fra systemets rot"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Legg til vedlegg"
+
+#: location
+msgid "File › Attachments"
+msgstr "Fil › Vedlegg"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Løs innbygging"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Lenker › Innbygginger"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Hvelvets filer"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Hvelvets mapper"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Bla gjennom mapper"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Fullfør mappesti"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Åpne hvelv"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Nylige hvelv"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Åpne siste hvelv"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Fjern hvelvet fra listen"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Ny mappe"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Flytt fil"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Åpne grafen"
+
+#: location
+msgid "View › Graph"
+msgstr "Vis › Graf"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Åpne grafvisningen"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Åpne lokal graf"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Bytt hvelv / dette notatet"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Lukk grafvisningen"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Zoom inn"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Zoom ut"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Tilpass til vinduet"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Spill av tidsforløp"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Den lokale grafens dybde"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Innstillinger › Graf"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Grafdata"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Eksporter grafen som SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Neste celle"
+
+#: location
+msgid "Editor › Table"
+msgstr "Redigering › Tabell"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Forrige celle"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Neste rad"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Gå til venstre i tabellen"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Gå til høyre i tabellen"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Slett bakover i cellen"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Slett fremover i cellen"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Sett inn rad under"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Sett inn rad over"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Slett rad"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Sett inn kolonne til høyre"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Sett inn kolonne til venstre"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Slett kolonne"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Flytt rad opp"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Flytt rad ned"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Flytt kolonne til venstre"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Flytt kolonne til høyre"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Juster kolonne"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Legg til rad på slutten"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Legg til kolonne på slutten"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Slett tabell"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Bokmerk gjeldende fil"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Bokmerker › Rediger"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Bokmerk mappe"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Bokmerk søk"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Fjern bokmerke"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Gi bokmerke nytt navn"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Flytt bokmerke"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "List opp bokmerker"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Bokmerker › Navigering"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Åpne bokmerke"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Vis bokmerker"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Åpne et tilfeldig notat"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Navigering › Notater"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Fet"
+
+#: location
+msgid "Home › Font"
+msgstr "Hjem › Skrift"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Kursiv"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Gjennomstreking"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Utheving"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Kode i tekst"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Overskrift"
+
+#: location
+msgid "Home › Styles"
+msgstr "Hjem › Stiler"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Sitat"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Kodeblokk"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Punktliste"
+
+#: location
+msgid "Home › Insert"
+msgstr "Hjem › Sett inn"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Nummerert liste"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Gjøremålsliste"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Kryss av/fjern avkrysning"
+
+#: location
+msgid "Home › Editing"
+msgstr "Hjem › Redigering"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Brett sammen/ut"
+
+#: location
+msgid "View › Folding"
+msgstr "Vis › Bretting"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Brett sammen/ut infoboks"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Brett sammen alt"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Brett ut alt"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Formateringstilstand"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Sett inn intern lenke"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Sett inn Markdown-lenke"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Sett inn innbygging"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Følg lenken"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Åpne lenken ved siden av"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Foreslå lenker"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Fullfør lenke"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Flytt markeringen til et notat"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Lenker › Omstrukturering"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Flytt til venstre"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Flytt til høyre"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Flytt opp"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Flytt ned"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Forrige ord"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Neste ord"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Forrige avsnitt"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Neste avsnitt"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Avsnittets start"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Avsnittets slutt"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Dokumentets start"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Dokumentets slutt"
+
+#: label select.all
+msgid "Select All"
+msgstr "Merk alt"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Rediger › Markering"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Angi markering"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Merk tekst"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Angre"
+
+#: location
+msgid "Quick Access"
+msgstr "Hurtigtilgang"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Gjør om"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Kopier"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Rediger › Utklippstavle"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Klipp ut"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Gjenta"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Lys eller mørk modus"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Innstillinger › Utseende"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Bytt lys/mørk"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Bytt lesevisning"
+
+#: location
+msgid "View › Modes"
+msgstr "Vis › Moduser"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Bytt direkte forhåndsvisning/kilde"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Velg redigeringsvisning"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Velg tema"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "List opp temaer"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Legg til CSS-snutt"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Fjern CSS-snutt"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Velg aksentfarge"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Velg tekststørrelse"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Velg skrift"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Vis tittel i notatet"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Vis/skjul formateringslinjen"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Vis/skjul snarveistips"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Formateringslinjens plassering"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Temaordforråd"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Kontroller tema"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Undersøk stil"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Utseendets tilstand"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Gjengi linjer"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Endre størrelse på delingen"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Åpne innstillinger"
+
+#: location
+msgid "View › Settings"
+msgstr "Vis › Innstillinger"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Les teksten"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Undersøk dokumentet"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Disposisjon"
+
+#: location
+msgid "View › Outline"
+msgstr "Vis › Disposisjon"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Erstatt teksten"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Endre tittel"
+
+#: location
+msgid "File › Properties"
+msgstr "Fil › Egenskaper"
+
+#: hint
+msgid "Full screen"
+msgstr "Fullskjerm"
+
+#: hint
+msgid "Go to file"
+msgstr "Gå til fil"
+
+#: hint
+msgid "Close tab"
+msgstr "Lukk fane"
+
+#: hint
+msgid "Graph view"
+msgstr "Grafvisning"
+
+#: hint
+msgid "Back to the note"
+msgstr "Tilbake til notatet"
+
+#: hint
+msgid "Whole vault"
+msgstr "Hele hvelvet"
+
+#: hint
+msgid "Zoom in"
+msgstr "Zoom inn"
+
+#: hint
+msgid "Zoom out"
+msgstr "Zoom ut"
+
+#: hint
+msgid "Fit"
+msgstr "Tilpass"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Tidsforløp"
+
+#: hint
+msgid "New card"
+msgstr "Nytt kort"
+
+#: hint
+msgid "Delete selected"
+msgstr "Slett markerte"
+
+#: hint
+msgid "Edit"
+msgstr "Rediger"
+
+#: hint
+msgid "Find"
+msgstr "Finn"
+
+#: hint
+msgid "Next cell"
+msgstr "Neste celle"
+
+#: hint
+msgid "Previous cell"
+msgstr "Forrige celle"
+
+#: hint
+msgid "Next row"
+msgstr "Neste rad"
+
+#: hint
+msgid "New row"
+msgstr "Ny rad"
+
+#: hint
+msgid "New column"
+msgstr "Ny kolonne"
+
+#: hint
+msgid "Follow link"
+msgstr "Følg lenken"
+
+#: hint
+msgid "Open beside"
+msgstr "Åpne ved siden av"
+
+#: hint
+msgid "Tick"
+msgstr "Kryss av"
+
+#: hint
+msgid "Next task"
+msgstr "Neste oppgave"
+
+#: hint
+msgid "Reading view"
+msgstr "Lesevisning"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Sett inn rad over"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Sett inn rad under"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Flytt rad opp"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Flytt rad ned"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Sett inn kolonne til venstre"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Sett inn kolonne til høyre"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Flytt kolonne til venstre"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Flytt kolonne til høyre"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Venstrejuster"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Midtstill"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Høyrejuster"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Kode"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Punktliste"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Nummerert liste"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Oppgaveliste"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Intern lenke"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Innbygging"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Kodeblokk"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Som Pyrite-URL"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Fra hvelvmappen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Fra systemets rot"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Overskrift 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Overskrift 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Overskrift 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Overskrift 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Overskrift 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Overskrift 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Normal tekst"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "åpne et notat først"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "bytt til redigering først (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Opprett nytt notat"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Tagger"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Manglende notater"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Foreldreløse"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Legg til kort (dobbeltklikk på lerretet)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Legg til notat"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Legg til medier fra hvelvet"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Tilpass til vinduet"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Angre (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Gjør om (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Flytt til en mappe…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Velg et bilde, en PDF, en lyd eller en video i hvelvet…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Skriv navnet på en mal…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Velg et notat å legge til…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "ingen hvelv er åpne"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "velg en malmappe under Innstillinger › Maler"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "merk litt tekst først"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "ingen fane er lukket"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "åpne et hvelv først"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "vinduet har én rute"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Alle kommandoer finnes i kommandopaletten (Mod+P), med snarveien sin."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "denne økten tar ikke vare på øyeblikksbilder"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "ingenting å angre på dette lerretet"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "ingen lerret er åpne"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "ingenting å gjøre om på dette lerretet"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "ingen lerret er åpne i denne fanen"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "notatet er ikke i konflikt med filen sin"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "lagre notatet først (eller kjør det med `path` fra et hvelv)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "denne økten tar ikke vare på en liste over nylige hvelv"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "åpne et notat i hvelvet først"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "åpne grafvisningen over et notat først"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "grafvisningen er ikke åpen"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "markøren står ikke i en tabell"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "det skrives ingen lenke ved markøren"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "ingenting å angre"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "ingenting å gjøre om"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "ingenting å gjenta"
+
+#: settings section
+msgid "General"
+msgstr "Generelt"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Språket i menyer, innstillinger og meldinger. Automatisk: systemets"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automatisk (system)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Vis snarveistips"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Statuslinjen viser tastene som er nyttige der du er: Pyrite lærer man ved å bruke det"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Åpne faner igjen ved oppstart"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Når hvelvet åpnes, kommer notatene og grafene som var åpne i faner, tilbake"
+
+#: settings section
+msgid "Editor"
+msgstr "Redigering"
+
+#: setting
+msgid "Default view"
+msgstr "Standardvisning"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Hvordan notater vises når de åpnes: den direkte forhåndsvisningen skjuler Markdown-syntaksen unntatt der markøren står"
+
+#: option
+msgid "Source mode"
+msgstr "Kildemodus"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Strenge linjeskift"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Av: hvert linjeskift vises slik det ble skrevet. På: lesevisningen og eksportene slår sammen linjene i et avsnitt, slik Markdown gjør: en tom linje starter et avsnitt, to mellomrom på slutten av en linje bryter den"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Formateringslinje"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Linjen med Markdown-knapper, i notatets ramme"
+
+#: option
+msgid "Above the note"
+msgstr "Over notatet"
+
+#: option
+msgid "Under the note"
+msgstr "Under notatet"
+
+#: option
+msgid "Hidden"
+msgstr "Skjult"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Fullskjermmodus"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "Hva F11 viser: hele vinduet, eller fokusmodus med bare notatet"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normal: hele vinduet"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Fokusmodus: bare notatet"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Fokusmodus: demp andre avsnitt"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Bare avsnittet du skriver i, forblir lyst"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Fokusmodus: tillat sletting"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Av: Tilbake, Delete, Klipp ut og Angre gjør ingenting, slik at du fortsetter å skrive"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Fokusmodus: hold linjen midtstilt"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Linjen du skriver på, blir værende midt på skjermen (skrivemaskinrulling)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Filer og lenker"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Standardplassering for nye notater"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Hvor Nytt notat og lenker til manglende notater oppretter notater"
+
+#: option
+msgid "Vault folder"
+msgstr "Hvelvmappe"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Samme mappe som gjeldende fil"
+
+#: option
+msgid "In the folder specified below"
+msgstr "I mappen angitt nedenfor"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Mappe der nye notater opprettes"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Brukes når plasseringen over er en mappe"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Hvelvmappe"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Navn på nye notater"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Filnavnet til et nytt notat (etterfulgt av 1, 2… hvis det er tatt)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Standardplassering for nye vedlegg"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Hvor slupne eller tillagte filer havner: en mappe i hvelvet, eller ./ for mappen til det åpne notatet"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Oppdater interne lenker automatisk"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Å gi et notat nytt navn eller flytte det skriver om lenkene til det"
+
+#: settings section
+msgid "Templates"
+msgstr "Maler"
+
+#: setting
+msgid "Template folder location"
+msgstr "Plassering av malmappen"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Sett inn mal tilbyr notatene i denne mappen"
+
+#: setting
+msgid "Date format"
+msgstr "Datoformat"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} i en mal: YYYY år, MM måned, DD dag, dddd ukedag, MMMM månedsnavn"
+
+#: setting
+msgid "Time format"
+msgstr "Tidsformat"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} i en mal: HH timer, mm minutter, ss sekunder"
+
+#: settings section
+msgid "File recovery"
+msgstr "Filgjenoppretting"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Intervall mellom øyeblikksbilder"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minutter mellom to øyeblikksbilder av et notat når det lagres (0: ved hver lagring); Åpne lokal historikk viser dem"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Historikkens lengde"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Dager et øyeblikksbilde beholdes"
+
+#: unit
+msgid "days"
+msgstr "dager"
+
+#: settings section
+msgid "Graph"
+msgstr "Graf"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Den lokale grafens dybde"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Hvor mange lenker unna det åpne notatet grafknappen rekker"
+
+#: settings section
+msgid "Appearance"
+msgstr "Utseende"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Grunnleggende fargeskjema"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Lys eller mørk"
+
+#: option
+msgid "Light"
+msgstr "Lys"
+
+#: option
+msgid "Dark"
+msgstr "Mørk"
+
+#: setting
+msgid "Show inline title"
+msgstr "Vis tittel i notatet"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "Notatets navn øverst, som tittel; å redigere det gir notatet nytt navn"
+
+#: setting
+msgid "Theme"
+msgstr "Tema"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Et tema laget for ett skjema bytter til det"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (standard)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Aksentfarge"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Lenker, tagger, markøren og markeringer"
+
+#: setting
+msgid "Text font"
+msgstr "Tekstens skrift"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Notatets skrift (medfølger: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Temaets egen"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (skrivemaskin)"
+
+#: setting
+msgid "Interface font"
+msgstr "Grensesnittets skrift"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Skriften i paneler, linjer og menyer"
+
+#: setting
+msgid "Font size"
+msgstr "Tekststørrelse"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Notatets tekststørrelse, i piksler"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Skift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Mellomrom"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Tilbake"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Dobbeltklikk"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

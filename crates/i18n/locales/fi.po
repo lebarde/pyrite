@@ -1,0 +1,2559 @@
+# Pyrite, fi (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: fi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Lisää taulukko"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Rivi"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Sarake"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Muotoilu"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Kappale"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Otsikko {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Lisää"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Liitä"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Avaa uudessa välilehdessä"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Kopioi polku"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Tauko (välilyönti)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Toista (välilyönti)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Pysäytä aikavirta"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Kohta aikavirrassa"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} muistiinpano"
+msgstr[1] "{n} muistiinpanoa"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Tiedostot"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Avaa holvi…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Holvi"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Uusi muistiinpano"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Uusi muistiinpano (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Uusi kansio"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Nimeä uudelleen…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Takaisinlinkit"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Avaa holvin muistiinpano"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Linkitetyt maininnat"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Ei takaisinlinkkejä"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Linkittämättömät maininnat"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Ei linkittämättömiä mainintoja"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Linkitä"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Lähtevät linkit"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Linkit"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Ei linkkejä"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (tätä tiedostotyyppiä ei vielä näytetä)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "”{name}” ei ole holvissa"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Haku: sanat, \"lause\", -sana, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Siirrä ylös"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Siirrä alas"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Poista kirjanmerkki"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Poista ominaisuus"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "nimi"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "arvo"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Lisää ominaisuus"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, rivi {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Lukunäkymä: vaihda muokkaukseen (Mod+E) muuttaaksesi muistiinpanoa."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Lähdekoodi"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Live-esikatselu"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Luku"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Muistiinpanon nimessä ei voi olla merkkiä {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} sana"
+msgstr[1] "{n} sanaa"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Ei holvia"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Hallitse holveja…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Vaihda holvia"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Ohje"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Sulje"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Yhtään tiedostoa ei ole auki"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Graafinäkymä — näytä se tässä napsauttamalla"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Piirtoalusta — näytä se tässä napsauttamalla"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Uusi välilehti — käytä sitä napsauttamalla"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Komennot"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Kirjoita muistiinpanon nimi…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Kirjoita komento…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Komennon parametrit"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter suorittaa · Esc palaa"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "”{file}” ei ole holvissa"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Taulukon koko"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (otsikkorivi ja {n} rivi)"
+msgstr[1] "{columns} × {rows} (otsikkorivi ja {n} riviä)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Luo tämä muistiinpano"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Tämä muistiinpano"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Suodata polun mukaan…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "syvyys"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Toista uudelleen"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Levitä graafi uudelleen"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (katkaistu)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} pistettä · {l} linkkiä{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Tietosi tähtitaivaana"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Muistiinpanoa muutettiin Pyriten ulkopuolella"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr ""
+"Toinen ohjelma muutti muistiinpanoa ”{name}”, kun muokkasit sitä täällä."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Minkä version haluat säilyttää?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Säilytä molemmat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Omasi menee uuteen muistiinpanoon nimeltä ”(conflict …)”"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Säilytä omani"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Kirjoita oma versiosi toisen päälle"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Säilytä toinen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Tallentamattomat muutoksesi hylätään"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Nimeä uudelleen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Nykyinen nimi"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Uusi nimi"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Nimessä ei voi olla merkkiä {c} (eikä / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Nimi ei voi olla tyhjä."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Paikallinen historia · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr ""
+"Tästä muistiinpanosta ei ole vielä tilannekuvaa: sellainen otetaan tallennettaessa."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Palauta tämä versio"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Kumoa palauttaa sen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Agenttien ohjaus"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " osoitteessa 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Kuuntelee: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Avaintiedosto: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Tässä ikkunassa ei ole avoinna agenttikanavaa."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Käynnistä sovellus valinnalla --control PORT, tai käytä komentoa `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} pyyntöä, {failed} epäonnistui · {commands} komentoa käytettävissä · muutokset allekirjoittanut ”{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Ei vielä pyyntöjä"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Tyhjennä"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Poista muistiinpano"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Poistetaanko ”{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Se siirtyy holvin kansioon .trash, josta sen voi palauttaa."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Poista"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Kansiota ei ole."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Avaa holvi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Viimeisimmät holvit"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (auki)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Poista luettelosta"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Kansio"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Sarkain: siirry kansioon · Enter: avaa holvina · ↑ ↓: valitse · Esc: sulje"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (holvi)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "ja {more} muuta: kirjoita nimestä lisää"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Kansiota ei ole"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Avaa holvina"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Odotetaan järjestelmän valintaikkunaa…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Avaa kansio holvina…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Valitse kansio järjestelmän valintaikkunassa"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Asetukset"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Palauta"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Teeman oma"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Sulje {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Sulje muut"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Jaa oikealle"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Jaa alas"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Uusi välilehti"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Uusi välilehti (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+napsautus: koko holvi uudessa välilehdessä"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "virhe: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "argumentti {arg} ei ole kelvollista Unicodea"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} tarvitsee arvon"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "ei komentoa"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "tuntematon valinta `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "ei komentoa tai aluetta `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "huom.: tulostusmuoto menettää osan muotoilusta"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` ei ole portti (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "tuntematon komento `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: virheellinen JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "vaihe {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "virhe: --vault tarvitsee kansion"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "virhe: tuntematon valinta `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Lisää ominaisuus"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Ominaisuudet › Metatiedot"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Muokkaa ominaisuutta"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Lisää tunniste"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Ominaisuudet › Tunnisteet"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Tarkastele agenttien ohjausta"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Työkalut › Agentit"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Sanamäärä"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Tarkista › Oikoluku"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Avaa tämän päivän muistiinpano"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Työkalut › Muistiinpanot"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Lisää malli"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Tallenna makro"
+
+#: location
+msgid "View › Macros"
+msgstr "Näytä › Makrot"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Toista makro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Päivitä sisäiset linkit automaattisesti"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Asetukset › Tiedostot ja linkit"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Uusien muistiinpanojen oletussijainti"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Uusien muistiinpanojen kansio"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Tiukat rivinvaihdot"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Asetukset › Editori"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Uusien muistiinpanojen nimi"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Uusien liitteiden oletussijainti"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Mallikansion sijainti"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Asetukset › Mallit"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Mallien päivämäärämuoto"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Mallien aikamuoto"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Kieli"
+
+#: location
+msgid "Settings › General"
+msgstr "Asetukset › Yleiset"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Nykyinen kieli"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Avaa komentopaletti"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Näytä › Komentopaletti"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Pikanäppäinvihjeet"
+
+#: location
+msgid "Agents"
+msgstr "Agentit"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Näytä/piilota vasen sivupalkki"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Näytä › Sivupalkit"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Näytä/piilota oikea sivupalkki"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Avaa ohje"
+
+#: location
+msgid "View › Help"
+msgstr "Näytä › Ohje"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Pienennä ikkuna"
+
+#: location
+msgid "View › Window"
+msgstr "Näytä › Ikkuna"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Suurenna tai palauta ikkuna"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Sulje ikkuna"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Koko näyttö"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Näytä › Koko näyttö"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Koko näytön tila"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Asetukset › Koko näyttö"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Keskittymistila: himmennä muut kappaleet"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Keskittymistila: salli poistaminen"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Keskittymistila: pidä rivi keskellä"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Näytä tiedostoselain"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Hae kaikista tiedostoista"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Näytä tunnisteet"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Näytä takaisinlinkit"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Näytä jäsennys"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Näytä tiedoston ominaisuudet"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Jaa pystysuunnassa"
+
+#: location
+msgid "View › Panes"
+msgstr "Näytä › Ruudut"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Jaa vaakasuunnassa"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Siirry seuraavaan ruutuun"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Sulje jako"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Uusi välilehti"
+
+#: location
+msgid "View › Tabs"
+msgstr "Näytä › Välilehdet"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Sulje aktiivinen välilehti"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Sulje muut välilehdet"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Seuraava välilehti"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Edellinen välilehti"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Siirry välilehteen"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Avaa suljettu välilehti uudelleen"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Luettele välilehdet"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Avaa tallennetut välilehdet uudelleen"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Avaa välilehdet uudelleen käynnistettäessä"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Vie Mermaid-kaaviot"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Etsi tiedostosta"
+
+#: location
+msgid "Search › In File"
+msgstr "Haku › Tiedostosta"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Korvaa tiedostossa"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Hae tunnisteita"
+
+#: location
+msgid "Search › Tags"
+msgstr "Haku › Tunnisteet"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Avaa pikavalitsin"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Haku › Pikavalitsin"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Hae holvista"
+
+#: location
+msgid "Search › Vault"
+msgstr "Haku › Holvi"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Avaa paikallinen historia"
+
+#: location
+msgid "File › Recovery"
+msgstr "Tiedosto › Palautus"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Näytä tilannekuva"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Palauta tilannekuva"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Ota tilannekuva nyt"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Tilannekuvien väli"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Asetukset › Tiedostojen palautus"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Historian pituus"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Uusi piirtoalusta"
+
+#: location
+msgid "Canvas"
+msgstr "Piirtoalusta"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Avaa piirtoalusta"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Lisää kortti piirtoalustalle"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Lisää muistiinpano piirtoalustalle"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Lisää holvin media piirtoalustalle"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Lisää verkkosivu piirtoalustalle"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Lisää ryhmä piirtoalustalle"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Muokkaa korttia"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Siirrä korttia"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Muuta kortin kokoa"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Poista kortti"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Yhdistä kortit"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Poista nuoli"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Kumoa piirtoalustan muutos"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Tee piirtoalustan muutos uudelleen"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Piirtoalustan tiedot"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Kirjoita tekstiä"
+
+#: location
+msgid "Keyboard"
+msgstr "Näppäimistö"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Uusi kappale"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Poista taaksepäin"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Poista eteenpäin"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Poista edellinen sana"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Poista seuraava sana"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Näytä maininnat"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Linkit › Siirtyminen"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Linkitä maininta"
+
+#: location
+msgid "Links › Creation"
+msgstr "Linkit › Luonti"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Näytä lähtevät linkit"
+
+#: label file.new
+msgid "New Note"
+msgstr "Uusi muistiinpano"
+
+#: location
+msgid "File"
+msgstr "Tiedosto"
+
+#: label file.open
+msgid "Open"
+msgstr "Avaa"
+
+#: label file.save
+msgid "Save"
+msgstr "Tallenna"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Tallenna nimellä"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Ratkaise ristiriita levyn kanssa"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Tarkista ulkopuoliset muutokset"
+
+#: location
+msgid "File › Vault"
+msgstr "Tiedosto › Holvi"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Nimeä tiedosto uudelleen"
+
+#: location
+msgid "File › Operations"
+msgstr "Tiedosto › Toiminnot"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Poista tiedosto"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Näytä selaimessa"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Näytä järjestelmän tiedostonhallinnassa"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Vie PDF-muotoon"
+
+#: location
+msgid "File › Export"
+msgstr "Tiedosto › Vienti"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Kopioi Pyrite-URL"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Tiedosto › Kopioi polku"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Kopioi polku holvikansiosta"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Kopioi polku järjestelmän juuresta"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Lisää liite"
+
+#: location
+msgid "File › Attachments"
+msgstr "Tiedosto › Liitteet"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Ratkaise upotus"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Linkit › Upotukset"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Holvin tiedostot"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Holvin kansiot"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Selaa kansioita"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Täydennä kansion polku"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Avaa holvi"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Viimeisimmät holvit"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Avaa viimeisin holvi"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Poista holvi luettelosta"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Uusi kansio"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Siirrä tiedosto"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Avaa graafi"
+
+#: location
+msgid "View › Graph"
+msgstr "Näytä › Graafi"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Avaa graafinäkymä"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Avaa paikallinen graafi"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Vaihda holvi / tämä muistiinpano"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Sulje graafinäkymä"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Lähennä"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Loitonna"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Sovita ikkunaan"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Toista aikavirta"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Paikallisen graafin syvyys"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Asetukset › Graafi"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Graafin tiedot"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Vie graafi SVG-muodossa"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Seuraava solu"
+
+#: location
+msgid "Editor › Table"
+msgstr "Editori › Taulukko"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Edellinen solu"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Seuraava rivi"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Siirry vasemmalle taulukossa"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Siirry oikealle taulukossa"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Poista taaksepäin solussa"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Poista eteenpäin solussa"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Lisää rivi alle"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Lisää rivi yläpuolelle"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Poista rivi"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Lisää sarake oikealle"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Lisää sarake vasemmalle"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Poista sarake"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Siirrä riviä ylös"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Siirrä riviä alas"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Siirrä saraketta vasemmalle"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Siirrä saraketta oikealle"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Tasaa sarake"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Lisää rivi loppuun"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Lisää sarake loppuun"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Poista taulukko"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Lisää nykyinen tiedosto kirjanmerkkeihin"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Kirjanmerkit › Muokkaus"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Lisää kansio kirjanmerkkeihin"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Lisää haku kirjanmerkkeihin"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Poista kirjanmerkki"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Nimeä kirjanmerkki uudelleen"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Siirrä kirjanmerkkiä"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Luettele kirjanmerkit"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Kirjanmerkit › Siirtyminen"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Avaa kirjanmerkki"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Näytä kirjanmerkit"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Avaa satunnainen muistiinpano"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Siirtyminen › Muistiinpanot"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Lihavointi"
+
+#: location
+msgid "Home › Font"
+msgstr "Aloitus › Fontti"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Kursivointi"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Yliviivaus"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Korostus"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Koodi tekstissä"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Otsikko"
+
+#: location
+msgid "Home › Styles"
+msgstr "Aloitus › Tyylit"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Lainaus"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Koodilohko"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Luettelomerkit"
+
+#: location
+msgid "Home › Insert"
+msgstr "Aloitus › Lisää"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Numeroitu luettelo"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Tehtäväluettelo"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Valitse/poista valinta"
+
+#: location
+msgid "Home › Editing"
+msgstr "Aloitus › Muokkaus"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Kutista/laajenna"
+
+#: location
+msgid "View › Folding"
+msgstr "Näytä › Kutistus"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Kutista/laajenna huomautus"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Kutista kaikki"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Laajenna kaikki"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Muotoilun tila"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Lisää sisäinen linkki"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Lisää Markdown-linkki"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Lisää upotus"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Seuraa linkkiä"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Avaa linkki viereen"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Ehdota linkkejä"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Täydennä linkki"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Siirrä valinta muistiinpanoon"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Linkit › Uudelleenjärjestely"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Siirry vasemmalle"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Siirry oikealle"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Siirrä ylös"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Siirrä alas"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Edellinen sana"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Seuraava sana"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Edellinen kappale"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Seuraava kappale"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Kappaleen alku"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Kappaleen loppu"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Asiakirjan alku"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Asiakirjan loppu"
+
+#: label select.all
+msgid "Select All"
+msgstr "Valitse kaikki"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Muokkaa › Valinta"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Aseta valinta"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Valitse tekstiä"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Kumoa"
+
+#: location
+msgid "Quick Access"
+msgstr "Pikakäyttö"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Tee uudelleen"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Kopioi"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Muokkaa › Leikepöytä"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Leikkaa"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Toista"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Vaalea tai tumma tila"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Asetukset › Ulkoasu"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Vaihda vaalea/tumma"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Vaihda lukunäkymä"
+
+#: location
+msgid "View › Modes"
+msgstr "Näytä › Tilat"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Vaihda live-esikatselu/lähdekoodi"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Valitse muokkausnäkymä"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Valitse teema"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Luettele teemat"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Lisää CSS-katkelma"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Poista CSS-katkelma"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Valitse korostusväri"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Valitse tekstin koko"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Valitse fontti"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Näytä otsikko muistiinpanossa"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Näytä/piilota muotoilupalkki"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Näytä/piilota pikanäppäinvihjeet"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Muotoilupalkin sijainti"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Teemasanasto"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Tarkista teema"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Tarkastele tyyliä"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Ulkoasun tila"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Hahmonna rivit"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Muuta jaon kokoa"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Avaa asetukset"
+
+#: location
+msgid "View › Settings"
+msgstr "Näytä › Asetukset"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Lue teksti"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Tarkastele asiakirjaa"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Jäsennys"
+
+#: location
+msgid "View › Outline"
+msgstr "Näytä › Jäsennys"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Korvaa teksti"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Vaihda otsikko"
+
+#: location
+msgid "File › Properties"
+msgstr "Tiedosto › Ominaisuudet"
+
+#: hint
+msgid "Full screen"
+msgstr "Koko näyttö"
+
+#: hint
+msgid "Go to file"
+msgstr "Siirry tiedostoon"
+
+#: hint
+msgid "Close tab"
+msgstr "Sulje välilehti"
+
+#: hint
+msgid "Graph view"
+msgstr "Graafinäkymä"
+
+#: hint
+msgid "Back to the note"
+msgstr "Takaisin muistiinpanoon"
+
+#: hint
+msgid "Whole vault"
+msgstr "Koko holvi"
+
+#: hint
+msgid "Zoom in"
+msgstr "Lähennä"
+
+#: hint
+msgid "Zoom out"
+msgstr "Loitonna"
+
+#: hint
+msgid "Fit"
+msgstr "Sovita"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Aikavirta"
+
+#: hint
+msgid "New card"
+msgstr "Uusi kortti"
+
+#: hint
+msgid "Delete selected"
+msgstr "Poista valitut"
+
+#: hint
+msgid "Edit"
+msgstr "Muokkaa"
+
+#: hint
+msgid "Find"
+msgstr "Etsi"
+
+#: hint
+msgid "Next cell"
+msgstr "Seuraava solu"
+
+#: hint
+msgid "Previous cell"
+msgstr "Edellinen solu"
+
+#: hint
+msgid "Next row"
+msgstr "Seuraava rivi"
+
+#: hint
+msgid "New row"
+msgstr "Uusi rivi"
+
+#: hint
+msgid "New column"
+msgstr "Uusi sarake"
+
+#: hint
+msgid "Follow link"
+msgstr "Seuraa linkkiä"
+
+#: hint
+msgid "Open beside"
+msgstr "Avaa viereen"
+
+#: hint
+msgid "Tick"
+msgstr "Valitse"
+
+#: hint
+msgid "Next task"
+msgstr "Seuraava tehtävä"
+
+#: hint
+msgid "Reading view"
+msgstr "Lukunäkymä"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Lisää rivi yläpuolelle"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Lisää rivi alle"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Siirrä riviä ylös"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Siirrä riviä alas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Lisää sarake vasemmalle"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Lisää sarake oikealle"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Siirrä saraketta vasemmalle"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Siirrä saraketta oikealle"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Tasaa vasemmalle"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Keskitä"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Tasaa oikealle"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Koodi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Luettelomerkit"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Numeroitu luettelo"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Tehtäväluettelo"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Sisäinen linkki"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Upotus"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Koodilohko"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Pyrite-URL-osoitteena"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Holvikansiosta"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Järjestelmän juuresta"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Otsikko 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Otsikko 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Otsikko 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Otsikko 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Otsikko 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Otsikko 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Tavallinen teksti"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "avaa ensin muistiinpano"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "vaihda ensin muokkaukseen (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Luo uusi muistiinpano"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Tunnisteet"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Puuttuvat muistiinpanot"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Orvot"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Lisää kortti (kaksoisnapsauta piirtoalustaa)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Lisää muistiinpano"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Lisää holvin media"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Sovita ikkunaan"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Kumoa (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Tee uudelleen (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Siirrä kansioon…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Valitse holvista kuva, PDF, ääni tai video…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Kirjoita mallin nimi…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Valitse lisättävä muistiinpano…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "yhtään holvia ei ole auki"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "valitse mallikansio kohdassa Asetukset › Mallit"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "valitse ensin tekstiä"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "yhtään välilehteä ei ole suljettu"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "avaa ensin holvi"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "ikkunassa on yksi ruutu"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Kaikki komennot ovat komentopaletissa (Mod+P) pikanäppäimineen."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "tämä istunto ei säilytä tilannekuvia"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "tällä piirtoalustalla ei ole kumottavaa"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "yhtään piirtoalustaa ei ole auki"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "tällä piirtoalustalla ei ole uudelleen tehtävää"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "tässä välilehdessä ei ole auki piirtoalustaa"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "muistiinpano ei ole ristiriidassa tiedostonsa kanssa"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "tallenna ensin muistiinpano (tai suorita se `path`-arvolla holvista)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "tämä istunto ei pidä luetteloa viimeisimmistä holveista"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "avaa ensin holvin muistiinpano"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "avaa ensin graafinäkymä muistiinpanon päälle"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "graafinäkymä ei ole auki"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "kohdistin ei ole taulukossa"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "kohdistimessa ei kirjoiteta linkkiä"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "ei kumottavaa"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "ei uudelleen tehtävää"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "ei toistettavaa"
+
+#: settings section
+msgid "General"
+msgstr "Yleiset"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"Valikoiden, asetusten ja viestien kieli. Automaattinen: järjestelmän kieli"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automaattinen (järjestelmä)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Näytä pikanäppäinvihjeet"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Tilarivi näyttää näppäimet, joista on hyötyä siellä missä olet: Pyriten oppii käyttämällä"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Avaa välilehdet uudelleen käynnistettäessä"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Holvin avaaminen palauttaa muistiinpanot ja graafit, jotka olivat auki välilehdissä"
+
+#: settings section
+msgid "Editor"
+msgstr "Editori"
+
+#: setting
+msgid "Default view"
+msgstr "Oletusnäkymä"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Miten muistiinpanot näkyvät avattaessa: live-esikatselu piilottaa Markdown-syntaksin paitsi kohdistimen kohdalla"
+
+#: option
+msgid "Source mode"
+msgstr "Lähdekooditila"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Tiukat rivinvaihdot"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Pois: jokainen rivinvaihto näkyy kirjoitetun mukaisena. Päällä: lukunäkymä ja viennit yhdistävät kappaleen rivit kuten Markdown: tyhjä rivi aloittaa kappaleen, kaksi välilyöntiä rivin lopussa katkaisee sen"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Muotoilupalkki"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Markdown-painikkeiden palkki muistiinpanon kehyksessä"
+
+#: option
+msgid "Above the note"
+msgstr "Muistiinpanon yläpuolella"
+
+#: option
+msgid "Under the note"
+msgstr "Muistiinpanon alapuolella"
+
+#: option
+msgid "Hidden"
+msgstr "Piilotettu"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Koko näytön tila"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Mitä F11 näyttää: koko ikkunan tai keskittymistilan pelkällä muistiinpanolla"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normaali: koko ikkuna"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Keskittymistila: pelkkä muistiinpano"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Keskittymistila: himmennä muut kappaleet"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Vain kirjoitettava kappale pysyy kirkkaana"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Keskittymistila: salli poistaminen"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Pois: askelpalautin, Delete, Leikkaa ja Kumoa eivät tee mitään, jotta kirjoitat eteenpäin"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Keskittymistila: pidä rivi keskellä"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Kirjoitettava rivi pysyy keskellä näyttöä (kirjoituskonevieritys)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Tiedostot ja linkit"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Uusien muistiinpanojen oletussijainti"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr ""
+"Mihin Uusi muistiinpano ja puuttuviin muistiinpanoihin osoittavat linkit luovat muistiinpanoja"
+
+#: option
+msgid "Vault folder"
+msgstr "Holvikansio"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Sama kansio kuin nykyisellä tiedostolla"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Alla määritettyyn kansioon"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Kansio, johon uudet muistiinpanot luodaan"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Käytetään, kun yllä oleva sijainti on kansio"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Holvikansio"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Uusien muistiinpanojen nimi"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Uuden muistiinpanon tiedostonimi (perään 1, 2…, jos se on varattu)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Uusien liitteiden oletussijainti"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Mihin pudotetut tai lisätyt tiedostot menevät: holvin kansio, tai ./ avoimen muistiinpanon kansiolle"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Päivitä sisäiset linkit automaattisesti"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Muistiinpanon uudelleennimeäminen tai siirtäminen kirjoittaa siihen osoittavat linkit uudelleen"
+
+#: settings section
+msgid "Templates"
+msgstr "Mallit"
+
+#: setting
+msgid "Template folder location"
+msgstr "Mallikansion sijainti"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Lisää malli tarjoaa tämän kansion muistiinpanot"
+
+#: setting
+msgid "Date format"
+msgstr "Päivämäärämuoto"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} mallissa: YYYY vuosi, MM kuukausi, DD päivä, dddd viikonpäivä, MMMM kuukauden nimi"
+
+#: setting
+msgid "Time format"
+msgstr "Aikamuoto"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} mallissa: HH tunnit, mm minuutit, ss sekunnit"
+
+#: settings section
+msgid "File recovery"
+msgstr "Tiedostojen palautus"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Tilannekuvien väli"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minuutteja kahden muistiinpanon tilannekuvan välillä tallennettaessa (0: joka tallennuksella); Avaa paikallinen historia luettelee ne"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Historian pituus"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Päivät, jotka tilannekuvaa säilytetään"
+
+#: unit
+msgid "days"
+msgstr "päivää"
+
+#: settings section
+msgid "Graph"
+msgstr "Graafi"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Paikallisen graafin syvyys"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr ""
+"Kuinka monen linkin päähän avoimesta muistiinpanosta graafipainike ulottuu"
+
+#: settings section
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Perusvärimalli"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Vaalea tai tumma"
+
+#: option
+msgid "Light"
+msgstr "Vaalea"
+
+#: option
+msgid "Dark"
+msgstr "Tumma"
+
+#: setting
+msgid "Show inline title"
+msgstr "Näytä otsikko muistiinpanossa"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Muistiinpanon nimi yläreunassa otsikkona; sen muokkaaminen nimeää muistiinpanon uudelleen"
+
+#: setting
+msgid "Theme"
+msgstr "Teema"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Yhdelle värimallille tehty teema vaihtaa siihen"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (oletus)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Korostusväri"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Linkit, tunnisteet, kohdistin ja valinnat"
+
+#: setting
+msgid "Text font"
+msgstr "Tekstin fontti"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Muistiinpanon fontti (mukana: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Teeman oma"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (kirjoituskone)"
+
+#: setting
+msgid "Interface font"
+msgstr "Käyttöliittymän fontti"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Paneelien, palkkien ja valikoiden fontti"
+
+#: setting
+msgid "Font size"
+msgstr "Tekstin koko"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Muistiinpanon tekstin koko pikseleinä"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Vaihto"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Välilyönti"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Askelpalautin"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Kaksoisnapsautus"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

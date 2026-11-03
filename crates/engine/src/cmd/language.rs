@@ -20,22 +20,11 @@ use crate::{CmdError, CmdResult, CommandSpec, FileAccess, Session, io, params};
 pub const FILE: &str = "language.json";
 const MAX_BYTES: usize = 4 * 1024;
 
-crate::choice! {
-    pub enum LanguageName {
-        /// the system's language
-        Auto = "auto",
-        En = "en",
-        Fr = "fr",
-        Es = "es",
-        Pt = "pt",
-        De = "de",
-        It = "it",
-    }
-}
-
 params! {
     pub struct SetLanguage {
-        language: LanguageName,
+        /// `auto` (the system's), or a language's code: `en`, `fr`, `de`, `zh-Hans`… (see
+        /// app.language's `available`)
+        language: String,
     }
 }
 
@@ -115,7 +104,12 @@ impl Session {
 }
 
 fn set_language(s: &mut Session, v: SetLanguage) -> CmdResult {
-    let choice = v.language.as_str().to_string();
+    let choice = match v.language.as_str() {
+        "auto" => "auto".to_string(),
+        code => Lang::from_code(code)
+            .map(|l| l.code().to_string())
+            .ok_or_else(|| CmdError::Params(format!("unknown language `{code}`: auto or one of app.language's")))?,
+    };
     if let Some(file) = s.language_file.clone() {
         write(&file, &choice)?;
     }
@@ -143,7 +137,7 @@ mod tests {
         assert_eq!(resolve(Some("fr_FR.UTF-8"), "en", Some(Lang::En)), Lang::Fr);
         assert_eq!(resolve(None, "fr", Some(Lang::En)), Lang::Fr);
         assert_eq!(resolve(None, "auto", Some(Lang::Fr)), Lang::Fr);
-        assert_eq!(resolve(Some("ru"), "auto", None), Lang::En, "a language Pyrite doesn't speak: English");
+        assert_eq!(resolve(Some("ar"), "auto", None), Lang::En, "a language Pyrite doesn't speak: English");
         assert_eq!(resolve(Some("de_AT.UTF-8"), "auto", None), Lang::De);
     }
 

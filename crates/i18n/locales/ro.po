@@ -1,0 +1,2557 @@
+# Pyrite, ro (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: ro\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Inserează tabel"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Rând"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Coloană"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Formatare"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Paragraf"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Titlu {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Inserează"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Lipește"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Deschide într-o filă nouă"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Copiază calea"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Pauză (spațiu)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Redă (spațiu)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Oprește derularea accelerată"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Poziția în derularea accelerată"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} notă"
+msgstr[1] "{n} note"
+msgstr[2] "{n} de note"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Fișiere"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Deschide un seif…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Seif"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Notă nouă"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Notă nouă (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Dosar nou"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Redenumește…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Legături inverse"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Deschide o notă dintr-un seif"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Mențiuni legate"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Nicio legătură inversă"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Mențiuni nelegate"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Nicio mențiune nelegată"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Leagă"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Legături de ieșire"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Legături"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Nicio legătură"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (acest tip de fișier nu este încă afișat)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "„{name}” nu este în seif"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Caută: cuvinte, \"expresie\", -cuvânt, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Mută în sus"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Mută în jos"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Elimină marcajul"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Elimină proprietatea"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "nume"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "valoare"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Adaugă proprietate"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, rândul {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr ""
+"Vizualizare de citire: treci la editare (Mod+E) pentru a modifica nota."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Sursă"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Previzualizare live"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Citire"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Numele unei note nu poate conține {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} cuvânt"
+msgstr[1] "{n} cuvinte"
+msgstr[2] "{n} de cuvinte"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Niciun seif"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Gestionează seifurile…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Schimbă seiful"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Ajutor"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Închide"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Niciun fișier deschis"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Vizualizarea grafului — dă clic pentru a o afișa aici"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Pânză — dă clic pentru a o afișa aici"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Filă nouă — dă clic pentru a o folosi"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Comenzi"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Scrie numele unei note…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Scrie o comandă…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Parametrii comenzii"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter o execută · Esc revine"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "„{file}” nu este în seif"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Dimensiunea tabelului"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (un antet și {n} rând)"
+msgstr[1] "{columns} × {rows} (un antet și {n} rânduri)"
+msgstr[2] "{columns} × {rows} (un antet și {n} de rânduri)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Creează această notă"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Această notă"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Filtrează după cale…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "adâncime"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Redă din nou"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Desfășoară din nou graful"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (trunchiat)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} puncte · {l} legături{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Cunoașterea ta, ca un cer înstelat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Notă modificată în afara Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "„{name}” a fost modificată de alt program în timp ce o editai aici."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Ce versiune vrei să păstrezi?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Păstrează-le pe amândouă"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "A ta merge într-o notă nouă numită „(conflict …)”"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Păstrează-o pe a mea"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Scrie versiunea ta peste cealaltă"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Păstrează-o pe cealaltă"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Modificările tale nesalvate se renunță"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Redenumește"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Numele actual"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Numele nou"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Un nume nu poate conține {c} (nici / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Anulează"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Un nume nu poate fi gol."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Istoric local · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Încă nu există niciun instantaneu al notei: se face unul la salvare."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Restaurează această versiune"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Anulare o readuce"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Controlul prin agenți"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " pe 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Ascultă: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Fișierul cheii: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Nu este deschis niciun canal pentru agenți în această fereastră."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Pornește aplicația cu --control PORT sau folosește `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"Cereri: {count}, eșuate: {failed} · comenzi disponibile: {commands} · modificări semnate „{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Încă nicio cerere"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Golește"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Șterge nota"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Ștergi „{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Merge în dosarul .trash al seifului, de unde poate fi recuperată."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Șterge"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Dosarul nu există."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Deschide un seif"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Seifuri recente"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (deschis)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Elimină din listă"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Dosar"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: intră în dosar · Enter: deschide ca seif · ↑ ↓: alege · Esc: închide"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (seif)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "și încă {more}: scrie mai mult din nume"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Dosarul nu există"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Deschide ca seif"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Se așteaptă dialogul sistemului…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Deschide dosarul ca seif…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Alege dosarul în dialogul sistemului"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Setări"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Resetează"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Cea a temei"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Închide {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Închide-le pe celelalte"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Împarte la dreapta"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Împarte în jos"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Filă nouă"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Filă nouă (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+clic: tot seiful într-o filă nouă"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "eroare: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "argumentul {arg} nu este Unicode valid"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} necesită o valoare"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "nicio comandă"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "opțiune necunoscută `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "nicio comandă sau zonă `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "notă: formatul de ieșire pierde o parte din formatare"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` nu este un port (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "comandă necunoscută `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: JSON greșit: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "pasul {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "eroare: --vault necesită un dosar"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "eroare: opțiune necunoscută `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Adaugă proprietate"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Proprietăți › Metadate"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Editează proprietatea"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Adaugă etichetă"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Proprietăți › Etichete"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Inspectează controlul prin agenți"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Instrumente › Agenți"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Număr de cuvinte"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Revizuire › Corectură"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Deschide nota zilnică de azi"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Instrumente › Note"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Inserează șablon"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Înregistrează macro"
+
+#: location
+msgid "View › Macros"
+msgstr "Vizualizare › Macrocomenzi"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Rulează macro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Actualizează automat legăturile interne"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Setări › Fișiere și legături"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Locația implicită a notelor noi"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Dosarul notelor noi"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Rupturi de rând stricte"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Setări › Editor"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Numele notelor noi"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Locația implicită a atașamentelor noi"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Locația dosarului de șabloane"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Setări › Șabloane"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Formatul datei în șabloane"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Formatul orei în șabloane"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Limbă"
+
+#: location
+msgid "Settings › General"
+msgstr "Setări › Generale"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Limba curentă"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Deschide paleta de comenzi"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Vizualizare › Paleta de comenzi"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Sfaturi pentru taste rapide"
+
+#: location
+msgid "Agents"
+msgstr "Agenți"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Arată/ascunde bara laterală stângă"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Vizualizare › Bare laterale"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Arată/ascunde bara laterală dreaptă"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Deschide ajutorul"
+
+#: location
+msgid "View › Help"
+msgstr "Vizualizare › Ajutor"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Minimizează fereastra"
+
+#: location
+msgid "View › Window"
+msgstr "Vizualizare › Fereastră"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Maximizează sau restaurează fereastra"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Închide fereastra"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Ecran complet"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Vizualizare › Ecran complet"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Modul ecran complet"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Setări › Ecran complet"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Modul concentrare: estompează celelalte paragrafe"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Modul concentrare: permite ștergerea"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Modul concentrare: păstrează rândul la mijloc"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Arată exploratorul de fișiere"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Caută în toate fișierele"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Arată etichetele"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Arată legăturile inverse"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Arată schița"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Arată proprietățile fișierului"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Împarte vertical"
+
+#: location
+msgid "View › Panes"
+msgstr "Vizualizare › Panouri"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Împarte orizontal"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Treci la panoul următor"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Închide împărțirea"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Filă nouă"
+
+#: location
+msgid "View › Tabs"
+msgstr "Vizualizare › File"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Închide fila activă"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Închide celelalte file"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Fila următoare"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Fila anterioară"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Mergi la filă"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Redeschide fila închisă"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Listează filele"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Redeschide filele salvate"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Redeschide filele la pornire"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Exportă diagramele Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Găsește în fișier"
+
+#: location
+msgid "Search › In File"
+msgstr "Căutare › În fișier"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Înlocuiește în fișier"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Caută etichete"
+
+#: location
+msgid "Search › Tags"
+msgstr "Căutare › Etichete"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Deschide comutatorul rapid"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Căutare › Comutator rapid"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Caută în seif"
+
+#: location
+msgid "Search › Vault"
+msgstr "Căutare › Seif"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Deschide istoricul local"
+
+#: location
+msgid "File › Recovery"
+msgstr "Fișier › Recuperare"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Arată instantaneul"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Restaurează instantaneul"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Fă un instantaneu acum"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Intervalul dintre instantanee"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Setări › Recuperarea fișierelor"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Durata istoricului"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Pânză nouă"
+
+#: location
+msgid "Canvas"
+msgstr "Pânză"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Deschide pânza"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Adaugă card pe pânză"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Adaugă notă pe pânză"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Adaugă media din seif pe pânză"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Adaugă pagină web pe pânză"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Adaugă grup pe pânză"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Editează cardul"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Mută cardul"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Redimensionează cardul"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Elimină cardul"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Conectează cardurile"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Elimină săgeata"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Anulează modificarea pânzei"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Refă modificarea pânzei"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Datele pânzei"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Scrie text"
+
+#: location
+msgid "Keyboard"
+msgstr "Tastatură"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Paragraf nou"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Șterge înapoi"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Șterge înainte"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Șterge cuvântul anterior"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Șterge cuvântul următor"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Arată mențiunile"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Legături › Navigare"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Leagă mențiunea"
+
+#: location
+msgid "Links › Creation"
+msgstr "Legături › Creare"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Arată legăturile de ieșire"
+
+#: label file.new
+msgid "New Note"
+msgstr "Notă nouă"
+
+#: location
+msgid "File"
+msgstr "Fișier"
+
+#: label file.open
+msgid "Open"
+msgstr "Deschide"
+
+#: label file.save
+msgid "Save"
+msgstr "Salvează"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Salvează ca"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Rezolvă conflictul cu discul"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Verifică modificările din afară"
+
+#: location
+msgid "File › Vault"
+msgstr "Fișier › Seif"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Redenumește fișierul"
+
+#: location
+msgid "File › Operations"
+msgstr "Fișier › Operații"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Șterge fișierul"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Arată în explorator"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Arată în managerul de fișiere al sistemului"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Exportă în PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Fișier › Export"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Copiază URL-ul Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Fișier › Copiază calea"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Copiază calea din dosarul seifului"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Copiază calea din rădăcina sistemului"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Adaugă atașament"
+
+#: location
+msgid "File › Attachments"
+msgstr "Fișier › Atașamente"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Rezolvă încorporarea"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Legături › Încorporări"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Fișierele seifului"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Dosarele seifului"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Răsfoiește dosarele"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Completează calea dosarului"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Deschide seiful"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Seifuri recente"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Deschide ultimul seif"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Elimină seiful din listă"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Dosar nou"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Mută fișierul"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Deschide graful"
+
+#: location
+msgid "View › Graph"
+msgstr "Vizualizare › Graf"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Deschide vizualizarea grafului"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Deschide graful local"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Comută seif / această notă"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Închide vizualizarea grafului"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Mărește"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Micșorează"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Potrivește în fereastră"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Redă accelerat"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Adâncimea grafului local"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Setări › Graf"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Datele grafului"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Exportă graful ca SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Celula următoare"
+
+#: location
+msgid "Editor › Table"
+msgstr "Editor › Tabel"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Celula anterioară"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Rândul următor"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "La stânga în tabel"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "La dreapta în tabel"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Șterge înapoi în celulă"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Șterge înainte în celulă"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Inserează rând dedesubt"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Inserează rând deasupra"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Șterge rândul"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Inserează coloană la dreapta"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Inserează coloană la stânga"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Șterge coloana"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Mută rândul în sus"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Mută rândul în jos"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Mută coloana la stânga"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Mută coloana la dreapta"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Aliniază coloana"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Adaugă rând la sfârșit"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Adaugă coloană la sfârșit"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Șterge tabelul"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Marchează fișierul curent"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Marcaje › Editare"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Marchează dosarul"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Marchează căutarea"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Elimină marcajul"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Redenumește marcajul"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Mută marcajul"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Listează marcajele"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Marcaje › Navigare"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Deschide marcajul"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Arată marcajele"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Deschide o notă la întâmplare"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Navigare › Note"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Aldin"
+
+#: location
+msgid "Home › Font"
+msgstr "Pornire › Font"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Cursiv"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Tăiat"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Evidențiat"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Cod în linie"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Titlu"
+
+#: location
+msgid "Home › Styles"
+msgstr "Pornire › Stiluri"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Citat"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Bloc de cod"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Listă cu marcatori"
+
+#: location
+msgid "Home › Insert"
+msgstr "Pornire › Inserare"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Listă numerotată"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Listă de sarcini"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Bifează/debifează"
+
+#: location
+msgid "Home › Editing"
+msgstr "Pornire › Editare"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Pliază/depliază"
+
+#: location
+msgid "View › Folding"
+msgstr "Vizualizare › Pliere"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Pliază/depliază caseta"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Pliază tot"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Depliază tot"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Starea formatării"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Inserează legătură internă"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Inserează legătură Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Inserează încorporare"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Urmează legătura"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Deschide legătura alături"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Sugerează legături"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Completează legătura"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Mută selecția într-o notă"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Legături › Restructurare"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Mută la stânga"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Mută la dreapta"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Mută în sus"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Mută în jos"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Cuvântul anterior"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Cuvântul următor"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Paragraful anterior"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Paragraful următor"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Începutul paragrafului"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Sfârșitul paragrafului"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Începutul documentului"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Sfârșitul documentului"
+
+#: label select.all
+msgid "Select All"
+msgstr "Selectează tot"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Editare › Selecție"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Setează selecția"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Selectează text"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Anulează"
+
+#: location
+msgid "Quick Access"
+msgstr "Acces rapid"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Refă"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Copiază"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Editare › Clipboard"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Taie"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Repetă"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Mod luminos sau întunecat"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Setări › Aspect"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Comută luminos/întunecat"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Comută vizualizarea de citire"
+
+#: location
+msgid "View › Modes"
+msgstr "Vizualizare › Moduri"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Comută previzualizare live/sursă"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Alege vizualizarea de editare"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Alege tema"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Listează temele"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Adaugă fragment CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Elimină fragment CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Alege culoarea de accent"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Alege dimensiunea textului"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Alege fontul"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Arată titlul în notă"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Arată/ascunde bara de formatare"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Arată/ascunde sfaturile pentru taste rapide"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Poziția barei de formatare"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Vocabularul temelor"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Verifică tema"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Inspectează stilul"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Starea aspectului"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Randează rândurile"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Redimensionează împărțirea"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Deschide setările"
+
+#: location
+msgid "View › Settings"
+msgstr "Vizualizare › Setări"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Citește textul"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Inspectează documentul"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Schiță"
+
+#: location
+msgid "View › Outline"
+msgstr "Vizualizare › Schiță"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Înlocuiește textul"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Schimbă titlul"
+
+#: location
+msgid "File › Properties"
+msgstr "Fișier › Proprietăți"
+
+#: hint
+msgid "Full screen"
+msgstr "Ecran complet"
+
+#: hint
+msgid "Go to file"
+msgstr "Mergi la fișier"
+
+#: hint
+msgid "Close tab"
+msgstr "Închide fila"
+
+#: hint
+msgid "Graph view"
+msgstr "Vizualizarea grafului"
+
+#: hint
+msgid "Back to the note"
+msgstr "Înapoi la notă"
+
+#: hint
+msgid "Whole vault"
+msgstr "Tot seiful"
+
+#: hint
+msgid "Zoom in"
+msgstr "Mărește"
+
+#: hint
+msgid "Zoom out"
+msgstr "Micșorează"
+
+#: hint
+msgid "Fit"
+msgstr "Potrivește"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Accelerat"
+
+#: hint
+msgid "New card"
+msgstr "Card nou"
+
+#: hint
+msgid "Delete selected"
+msgstr "Șterge selecția"
+
+#: hint
+msgid "Edit"
+msgstr "Editează"
+
+#: hint
+msgid "Find"
+msgstr "Găsește"
+
+#: hint
+msgid "Next cell"
+msgstr "Celula următoare"
+
+#: hint
+msgid "Previous cell"
+msgstr "Celula anterioară"
+
+#: hint
+msgid "Next row"
+msgstr "Rândul următor"
+
+#: hint
+msgid "New row"
+msgstr "Rând nou"
+
+#: hint
+msgid "New column"
+msgstr "Coloană nouă"
+
+#: hint
+msgid "Follow link"
+msgstr "Urmează legătura"
+
+#: hint
+msgid "Open beside"
+msgstr "Deschide alături"
+
+#: hint
+msgid "Tick"
+msgstr "Bifează"
+
+#: hint
+msgid "Next task"
+msgstr "Sarcina următoare"
+
+#: hint
+msgid "Reading view"
+msgstr "Vizualizare de citire"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Inserează rând deasupra"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Inserează rând dedesubt"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Mută rândul în sus"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Mută rândul în jos"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Inserează coloană la stânga"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Inserează coloană la dreapta"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Mută coloana la stânga"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Mută coloana la dreapta"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Aliniază la stânga"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Centrează"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Aliniază la dreapta"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Cod"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Listă cu marcatori"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Listă numerotată"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Listă de sarcini"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Legătură internă"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Încorporare"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Bloc de cod"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Ca URL Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Din dosarul seifului"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Din rădăcina sistemului"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Titlu 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Titlu 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Titlu 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Titlu 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Titlu 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Titlu 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Text normal"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "deschide mai întâi o notă"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "treci mai întâi la editare (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Creează o notă nouă"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Etichete"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Note lipsă"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Orfane"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Adaugă card (dublu clic pe pânză)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Adaugă notă"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Adaugă media din seif"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Potrivește în fereastră"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Anulează (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Refă (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Mută într-un dosar…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Alege o imagine, un PDF, un sunet sau un videoclip din seif…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Scrie numele unui șablon…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Alege o notă de adăugat…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "niciun seif nu este deschis"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "alege un dosar de șabloane în Setări › Șabloane"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "selectează mai întâi niște text"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "nicio filă nu a fost închisă"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "deschide mai întâi un seif"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "fereastra are un singur panou"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Toate comenzile sunt în paleta de comenzi (Mod+P), cu tastele lor rapide."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "această sesiune nu păstrează instantanee"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "nimic de anulat pe această pânză"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "nicio pânză nu este deschisă"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "nimic de refăcut pe această pânză"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "nicio pânză nu este deschisă în această filă"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "nota nu este în conflict cu fișierul ei"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "salvează mai întâi nota (sau rulează cu `path` dintr-un seif)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "această sesiune nu păstrează o listă a seifurilor recente"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "deschide mai întâi o notă din seif"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "deschide mai întâi vizualizarea grafului peste o notă"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "vizualizarea grafului nu este deschisă"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "cursorul nu este într-un tabel"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "nu se scrie nicio legătură la cursor"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "nimic de anulat"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "nimic de refăcut"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "nimic de repetat"
+
+#: settings section
+msgid "General"
+msgstr "Generale"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Limba meniurilor, setărilor și mesajelor. Automat: cea a sistemului"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automat (sistem)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Arată sfaturi pentru taste rapide"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Bara de stare arată tastele utile acolo unde ești: Pyrite se învață folosindu-l"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Redeschide filele la pornire"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Deschiderea seifului readuce notele și grafurile care erau deschise în file"
+
+#: settings section
+msgid "Editor"
+msgstr "Editor"
+
+#: setting
+msgid "Default view"
+msgstr "Vizualizare implicită"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Cum apar notele la deschidere: previzualizarea live ascunde sintaxa Markdown, cu excepția locului cursorului"
+
+#: option
+msgid "Source mode"
+msgstr "Mod sursă"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Rupturi de rând stricte"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Dezactivat: fiecare rupere de rând apare cum a fost scrisă. Activat: vizualizarea de citire și exporturile unesc rândurile unui paragraf, ca Markdown: un rând gol începe un paragraf, două spații la sfârșitul unui rând îl rup"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Bara de formatare"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Bara de butoane Markdown, în cadrul notei"
+
+#: option
+msgid "Above the note"
+msgstr "Deasupra notei"
+
+#: option
+msgid "Under the note"
+msgstr "Sub notă"
+
+#: option
+msgid "Hidden"
+msgstr "Ascunsă"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Modul ecran complet"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "Ce arată F11: toată fereastra sau modul concentrare doar cu nota"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normal: toată fereastra"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Modul concentrare: doar nota"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Modul concentrare: estompează celelalte paragrafe"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Doar paragraful scris rămâne luminos"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Modul concentrare: permite ștergerea"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Dezactivat: Backspace, Delete, Taie și Anulează nu fac nimic, ca să scrii mai departe"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Modul concentrare: păstrează rândul la mijloc"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Rândul scris rămâne la mijlocul ecranului (derulare ca la mașina de scris)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Fișiere și legături"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Locația implicită a notelor noi"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Unde creează note Notă nouă și legăturile către note lipsă"
+
+#: option
+msgid "Vault folder"
+msgstr "Dosarul seifului"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Același dosar ca fișierul curent"
+
+#: option
+msgid "In the folder specified below"
+msgstr "În dosarul indicat mai jos"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Dosarul în care se creează notele noi"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Folosit când locația de mai sus este un dosar"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Dosarul seifului"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Numele notelor noi"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Numele fișierului unei note noi (urmat de 1, 2… dacă e ocupat)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Locația implicită a atașamentelor noi"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Unde ajung fișierele trase sau adăugate: un dosar al seifului sau ./ pentru dosarul notei deschise"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Actualizează automat legăturile interne"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Redenumirea sau mutarea unei note rescrie legăturile către ea"
+
+#: settings section
+msgid "Templates"
+msgstr "Șabloane"
+
+#: setting
+msgid "Template folder location"
+msgstr "Locația dosarului de șabloane"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Inserează șablon oferă notele din acest dosar"
+
+#: setting
+msgid "Date format"
+msgstr "Formatul datei"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} într-un șablon: YYYY an, MM lună, DD zi, dddd zi a săptămânii, MMMM numele lunii"
+
+#: setting
+msgid "Time format"
+msgstr "Formatul orei"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} într-un șablon: HH ore, mm minute, ss secunde"
+
+#: settings section
+msgid "File recovery"
+msgstr "Recuperarea fișierelor"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Intervalul dintre instantanee"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minute între două instantanee ale unei note la salvare (0: la fiecare salvare); Deschide istoricul local le listează"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Durata istoricului"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Zile în care se păstrează un instantaneu"
+
+#: unit
+msgid "days"
+msgstr "zile"
+
+#: settings section
+msgid "Graph"
+msgstr "Graf"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Adâncimea grafului local"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "La câte legături de nota deschisă ajunge butonul grafului"
+
+#: settings section
+msgid "Appearance"
+msgstr "Aspect"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Schema de culori de bază"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Luminos sau întunecat"
+
+#: option
+msgid "Light"
+msgstr "Luminos"
+
+#: option
+msgid "Dark"
+msgstr "Întunecat"
+
+#: setting
+msgid "Show inline title"
+msgstr "Arată titlul în notă"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "Numele notei sus, ca titlu; editarea lui redenumește nota"
+
+#: setting
+msgid "Theme"
+msgstr "Temă"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "O temă făcută pentru o schemă trece la ea"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (implicit)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Culoare de accent"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Legături, etichete, cursorul și selecțiile"
+
+#: setting
+msgid "Text font"
+msgstr "Fontul textului"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Fontul notei (incluse: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Cel al temei"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (mașină de scris)"
+
+#: setting
+msgid "Interface font"
+msgstr "Fontul interfeței"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Fontul panourilor, barelor și meniurilor"
+
+#: setting
+msgid "Font size"
+msgstr "Dimensiunea textului"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Dimensiunea textului notei, în pixeli"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Spațiu"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Dublu clic"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

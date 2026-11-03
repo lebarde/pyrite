@@ -24,6 +24,24 @@ const FONTS: &[(&str, &[u8])] = &[
 /// (symbols, emoji). The default proportional and monospace families use them too.
 pub fn install_fonts(ctx: &egui::Context) {
     let mut defs = FontDefinitions::default();
+    // The user's language may need a script the bundled fonts don't draw (Chinese, Japanese,
+    // Korean, Armenian, Georgian): the system's font for it comes after them in every family.
+    // Looked for once per process (a CJK collection is tens of megabytes).
+    static SCRIPT: std::sync::OnceLock<Option<pyrite_engine::io::SystemFont>> = std::sync::OnceLock::new();
+    let script = SCRIPT.get_or_init(|| pyrite_engine::io::script_font(pyrite_i18n::language()));
+    let mut extra: Vec<String> = Vec::new();
+    if let Some(f) = script {
+        let mut data = FontData::from_owned(f.bytes.clone());
+        data.index = f.index;
+        defs.font_data.insert("script".into(), Arc::new(data));
+        extra.push("script".into());
+        pyrite_engine::log::debug(&format!("fonts: {} (face {}) for the language's script", f.name, f.index));
+    }
+    for family in [FontFamily::Proportional, FontFamily::Monospace] {
+        if let Some(chain) = defs.families.get_mut(&family) {
+            chain.extend(extra.iter().cloned());
+        }
+    }
     let fallbacks: Vec<String> = defs.families.get(&FontFamily::Proportional).cloned().unwrap_or_default();
     for (name, bytes) in FONTS {
         defs.font_data.insert((*name).to_string(), Arc::new(FontData::from_static(bytes)));

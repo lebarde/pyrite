@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; the owner's hand check starts on 2026-10-21; the bugs that blocked beta (large vaults, changes made outside Pyrite) are fixed
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-03 · **Change:** minor (owner's bugs: tables; i18n steps 1 and 2) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-03 · **Change:** minor (owner's bugs: tables; i18n: 50 languages) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -65,6 +65,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-03 | **i18n, step 3: 50 languages** — every European language (the EU's 24, Norwegian, Icelandic, Russian, Ukrainian, Belarusian, Serbian, Bosnian, Macedonian, Albanian, Catalan, Basque, Galician, Welsh, Irish, Luxembourgish, Turkish, Azerbaijani, Armenian, Georgian) and Kazakh, Chinese (Simplified, Traditional), Japanese, Korean, Vietnamese, Indonesian, Malay, Filipino. CLDR plural rules (up to six forms), locale detection (`zh_TW` → Traditional, `no`/`nn` → Bokmål), the system's CJK, Armenian or Georgian font when the language needs one. Not yet: right-to-left and shaped scripts (Arabic, Hindi, Bengali, Thai…) |
 | 2026-11-03 | **i18n, step 2**: Spanish, Portuguese, German and Italian (`es.po`, `pt.po`, `de.po`, `it.po`, every entry of the French one; plural rules per language; key names `Strg`, `Umschalt`, `Mayús`, `Invio`…); Settings › General › Language offers them, `PYRITE_LANG` and the system's locale pick them |
 | 2026-11-03 | **i18n, step 1: French** (owner's request): `pyrite-i18n` (L0, no dependency) reads gettext catalogs (`crates/i18n/locales/fr.po`, keyed by the English text; plural forms, contexts); the window (menus, palette, settings, dialogs, panels, status bar and its hints, key names: `Maj`, `Entrée`) and the command line (help, messages, the `commands` table) speak French; JSON, MCP and the control channel stay English. Settings › General › Language (`app.setLanguage`, `app.language`; saved for the user), `PYRITE_LANG`, else the system's (`sys-locale`). `cargo xtask i18n` and `every_text_the_window_shows_is_translated` keep the catalog complete. Not yet: the engine's error messages built with values, the PDF's own words |
 | 2026-11-03 | Owner's bugs, tables: every border shows, the columns' too (a row stops at its last column) |
@@ -122,6 +123,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-03 | minor | i18n step 3: 50 languages |
 | 2026-11-03 | minor | i18n step 2: Spanish, Portuguese, German, Italian |
 | 2026-11-03 | minor | i18n step 1: French |
 | 2026-11-03 | minor | Owner's bugs: tables (grid picker, menu, `+`, Backspace in a cell) |

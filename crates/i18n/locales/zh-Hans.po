@@ -1,0 +1,2537 @@
+# Pyrite, zh-Hans (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: zh-Hans\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "插入表格"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "行"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "列"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "格式"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "段落"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "{level} 级标题"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "插入"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "粘贴"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "在新标签页中打开"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "复制路径"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "暂停（空格）"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "播放（空格）"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "停止延时回放"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "延时回放位置"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} 篇笔记"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "文件"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "打开仓库…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "仓库"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "新建笔记"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "新建笔记（Mod+N）"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "新建文件夹"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "重命名…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "反向链接"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "打开仓库中的笔记"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "已链接的提及"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "没有反向链接"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "未链接的提及"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "没有未链接的提及"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "链接"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "出链"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "链接"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "没有链接"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name}（暂不显示此类文件）"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "“{name}”不在仓库中"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "搜索：词语、\"短语\"、-词语、path:、tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "上移"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "下移"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "移除书签"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "移除属性"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "名称"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "值"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "添加属性"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid，第 {line} 行：{message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "阅读视图：切换到编辑（Mod+E）以修改笔记。"
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "源码"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "实时预览"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "阅读"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "笔记名称不能包含 {c}。"
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} 个字"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "无仓库"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "管理仓库…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "切换仓库"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "帮助"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "关闭"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "没有打开的文件"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "关系图 — 点击在此显示"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "画布 — 点击在此显示"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "新标签页 — 点击使用"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "命令"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "输入笔记名称…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "输入命令…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "命令参数"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter 运行 · Esc 返回"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "“{file}”不在仓库中"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "表格大小"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows}（表头和 {n} 行）"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "创建此笔记"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "此笔记"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "按路径筛选…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "深度"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "重放"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "重新展开关系图"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr "（已截断）"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} 个点 · {l} 条链接{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "你的知识，如同满天繁星"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "笔记在 Pyrite 之外被修改"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "你在这里编辑“{name}”时，另一个程序修改了它。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "要保留哪个版本？"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "两个都保留"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "你的版本将存入名为“(conflict …)”的新笔记"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "保留我的"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "用你的版本覆盖另一个"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "保留另一个"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "你未保存的修改将被丢弃"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "重命名"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "当前名称"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "新名称"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "名称不能包含 {c}（也不能包含 / \\ : * ? \" < > |）。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "取消"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "名称不能为空。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "本地历史 · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "此笔记还没有快照：保存时会生成一个。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "恢复此版本"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "撤销可以还原"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "智能体控制"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " 在 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "正在监听：{kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "密钥文件：{file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "此窗口没有打开智能体通道。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr "使用 --control PORT 启动应用，或使用 `pyrite-cli mcp` / `serve`。"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr "{count} 个请求，{failed} 个失败 · {commands} 个可用命令 · 修改署名“{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "还没有请求"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "清除"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "删除笔记"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "删除“{name}”？"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "它会进入仓库的 .trash 文件夹，可从中恢复。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "删除"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "没有这个文件夹。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "打开仓库"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "最近的仓库"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   （已打开）"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "从列表中移除"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "文件夹"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr "Tab：进入文件夹 · Enter：作为仓库打开 · ↑ ↓：选择 · Esc：关闭"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   （仓库）"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "还有 {more} 个：请输入更多名称"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "没有这个文件夹"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "作为仓库打开"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "正在等待系统对话框…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "将文件夹作为仓库打开…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "在系统对话框中选择文件夹"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "设置"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "重置"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "使用主题的"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "关闭 {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "关闭其他"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "向右拆分"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "向下拆分"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "新标签页"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "新标签页（Mod+T）"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+点击：在新标签页中显示整个仓库"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "错误：{message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "参数 {arg} 不是有效的 Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} 需要一个值"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "没有命令"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "未知选项 `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "没有命令或分区 `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "注意：输出格式会丢失部分格式"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control：`{value}` 不是端口（1-65535）"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "未知命令 `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}：JSON 错误：{error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "第 {n} 步（{id}）：{error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "错误：--vault 需要一个文件夹"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "错误：未知选项 `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "添加属性"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "属性 › 元数据"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "编辑属性"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "添加标签"
+
+#: location
+msgid "Properties › Tags"
+msgstr "属性 › 标签"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "查看智能体控制"
+
+#: location
+msgid "Tools › Agent"
+msgstr "工具 › 智能体"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "字数统计"
+
+#: location
+msgid "Review › Proofing"
+msgstr "审阅 › 校对"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "打开今天的日记"
+
+#: location
+msgid "Tools › Notes"
+msgstr "工具 › 笔记"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "插入模板"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "录制宏"
+
+#: location
+msgid "View › Macros"
+msgstr "视图 › 宏"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "运行宏"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "自动更新内部链接"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "设置 › 文件与链接"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "新笔记的默认位置"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "新笔记所在文件夹"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "严格换行"
+
+#: location
+msgid "Settings › Editor"
+msgstr "设置 › 编辑器"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "新笔记的名称"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "新附件的默认位置"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "模板文件夹位置"
+
+#: location
+msgid "Settings › Templates"
+msgstr "设置 › 模板"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "模板日期格式"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "模板时间格式"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "语言"
+
+#: location
+msgid "Settings › General"
+msgstr "设置 › 通用"
+
+#: label app.language
+msgid "Current Language"
+msgstr "当前语言"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "打开命令面板"
+
+#: location
+msgid "View › Command Palette"
+msgstr "视图 › 命令面板"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "快捷键提示"
+
+#: location
+msgid "Agents"
+msgstr "智能体"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "显示/隐藏左侧边栏"
+
+#: location
+msgid "View › Sidebars"
+msgstr "视图 › 侧边栏"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "显示/隐藏右侧边栏"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "打开帮助"
+
+#: location
+msgid "View › Help"
+msgstr "视图 › 帮助"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "最小化窗口"
+
+#: location
+msgid "View › Window"
+msgstr "视图 › 窗口"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "最大化或还原窗口"
+
+#: label window.close
+msgid "Close Window"
+msgstr "关闭窗口"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "全屏"
+
+#: location
+msgid "View › Full Screen"
+msgstr "视图 › 全屏"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "全屏模式"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "设置 › 全屏"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "专注模式：淡化其他段落"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "专注模式：允许删除"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "专注模式：保持当前行居中"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "显示文件列表"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "在所有文件中搜索"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "显示标签"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "显示反向链接"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "显示大纲"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "显示文件属性"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "垂直拆分"
+
+#: location
+msgid "View › Panes"
+msgstr "视图 › 窗格"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "水平拆分"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "切换到下一个窗格"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "关闭拆分"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "新标签页"
+
+#: location
+msgid "View › Tabs"
+msgstr "视图 › 标签页"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "关闭当前标签页"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "关闭其他标签页"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "下一个标签页"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "上一个标签页"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "转到标签页"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "重新打开已关闭的标签页"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "列出标签页"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "重新打开已保存的标签页"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "启动时重新打开标签页"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "导出 Mermaid 图表"
+
+#: label find.find
+msgid "Find in File"
+msgstr "在文件中查找"
+
+#: location
+msgid "Search › In File"
+msgstr "搜索 › 文件内"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "在文件中替换"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "搜索标签"
+
+#: location
+msgid "Search › Tags"
+msgstr "搜索 › 标签"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "打开快速切换"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "搜索 › 快速切换"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "在仓库中搜索"
+
+#: location
+msgid "Search › Vault"
+msgstr "搜索 › 仓库"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "打开本地历史"
+
+#: location
+msgid "File › Recovery"
+msgstr "文件 › 恢复"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "显示快照"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "恢复快照"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "立即拍摄快照"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "快照间隔"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "设置 › 文件恢复"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "历史保留时长"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "新建画布"
+
+#: location
+msgid "Canvas"
+msgstr "画布"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "打开画布"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "向画布添加卡片"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "向画布添加笔记"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "向画布添加仓库中的媒体"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "向画布添加网页"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "向画布添加分组"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "编辑卡片"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "移动卡片"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "调整卡片大小"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "移除卡片"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "连接卡片"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "移除箭头"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "撤销画布修改"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "重做画布修改"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "画布数据"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "输入文本"
+
+#: location
+msgid "Keyboard"
+msgstr "键盘"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "新段落"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "向后删除"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "向前删除"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "删除前一个词"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "删除后一个词"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "显示提及"
+
+#: location
+msgid "Links › Navigation"
+msgstr "链接 › 导航"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "链接提及"
+
+#: location
+msgid "Links › Creation"
+msgstr "链接 › 创建"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "显示出链"
+
+#: label file.new
+msgid "New Note"
+msgstr "新建笔记"
+
+#: location
+msgid "File"
+msgstr "文件"
+
+#: label file.open
+msgid "Open"
+msgstr "打开"
+
+#: label file.save
+msgid "Save"
+msgstr "保存"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "另存为"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "解决与磁盘的冲突"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "检查外部修改"
+
+#: location
+msgid "File › Vault"
+msgstr "文件 › 仓库"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "重命名文件"
+
+#: location
+msgid "File › Operations"
+msgstr "文件 › 操作"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "删除文件"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "在文件列表中显示"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "在系统文件管理器中显示"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "导出为 PDF"
+
+#: location
+msgid "File › Export"
+msgstr "文件 › 导出"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "复制 Pyrite URL"
+
+#: location
+msgid "File › Copy Path"
+msgstr "文件 › 复制路径"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "复制相对仓库文件夹的路径"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "复制相对系统根目录的路径"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "添加附件"
+
+#: location
+msgid "File › Attachments"
+msgstr "文件 › 附件"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "解析嵌入"
+
+#: location
+msgid "Links › Embeds"
+msgstr "链接 › 嵌入"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "仓库文件"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "仓库文件夹"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "浏览文件夹"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "补全文件夹路径"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "打开仓库"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "最近的仓库"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "打开上次的仓库"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "从列表中移除仓库"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "新建文件夹"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "移动文件"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "打开关系图"
+
+#: location
+msgid "View › Graph"
+msgstr "视图 › 关系图"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "打开关系图视图"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "打开局部关系图"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "切换 仓库 / 此笔记"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "关闭关系图视图"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "放大"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "缩小"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "适应窗口"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "播放延时回放"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "局部关系图深度"
+
+#: location
+msgid "Settings › Graph"
+msgstr "设置 › 关系图"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "关系图数据"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "将关系图导出为 SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "下一个单元格"
+
+#: location
+msgid "Editor › Table"
+msgstr "编辑器 › 表格"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "上一个单元格"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "下一行"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "在表格中左移"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "在表格中右移"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "在单元格中向后删除"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "在单元格中向前删除"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "在下方插入行"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "在上方插入行"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "删除行"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "在右侧插入列"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "在左侧插入列"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "删除列"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "上移行"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "下移行"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "左移列"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "右移列"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "对齐列"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "在末尾添加行"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "在末尾添加列"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "删除表格"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "为当前文件添加书签"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "书签 › 编辑"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "为文件夹添加书签"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "为搜索添加书签"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "移除书签"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "重命名书签"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "移动书签"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "列出书签"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "书签 › 导航"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "打开书签"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "显示书签"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "打开随机笔记"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "导航 › 笔记"
+
+#: label format.bold
+msgid "Bold"
+msgstr "粗体"
+
+#: location
+msgid "Home › Font"
+msgstr "开始 › 字体"
+
+#: label format.italic
+msgid "Italic"
+msgstr "斜体"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "删除线"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "高亮"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "行内代码"
+
+#: label format.heading
+msgid "Heading"
+msgstr "标题"
+
+#: location
+msgid "Home › Styles"
+msgstr "开始 › 样式"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "引用"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "代码块"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "无序列表"
+
+#: location
+msgid "Home › Insert"
+msgstr "开始 › 插入"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "有序列表"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "待办列表"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "勾选/取消勾选"
+
+#: location
+msgid "Home › Editing"
+msgstr "开始 › 编辑"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "折叠/展开"
+
+#: location
+msgid "View › Folding"
+msgstr "视图 › 折叠"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "折叠/展开标注"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "全部折叠"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "全部展开"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "格式状态"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "插入内部链接"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "插入 Markdown 链接"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "插入嵌入"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "跟随链接"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "在旁边打开链接"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "建议链接"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "补全链接"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "将所选内容提取为笔记"
+
+#: location
+msgid "Links › Refactor"
+msgstr "链接 › 重构"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "左移"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "右移"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "上移"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "下移"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "上一个词"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "下一个词"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "上一段"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "下一段"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "段首"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "段尾"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "文档开头"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "文档末尾"
+
+#: label select.all
+msgid "Select All"
+msgstr "全选"
+
+#: location
+msgid "Edit › Selection"
+msgstr "编辑 › 选择"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "设置选区"
+
+#: label select.text
+msgid "Select Text"
+msgstr "选择文本"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "撤销"
+
+#: location
+msgid "Quick Access"
+msgstr "快速访问"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "重做"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "复制"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "编辑 › 剪贴板"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "剪切"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "重复"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "浅色或深色模式"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "设置 › 外观"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "切换浅色/深色"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "切换阅读视图"
+
+#: location
+msgid "View › Modes"
+msgstr "视图 › 模式"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "切换实时预览/源码"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "选择编辑视图"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "选择主题"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "列出主题"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "添加 CSS 片段"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "移除 CSS 片段"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "选择强调色"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "选择文字大小"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "选择字体"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "在笔记中显示标题"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "显示/隐藏格式栏"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "显示/隐藏快捷键提示"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "格式栏位置"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "主题词汇"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "检查主题"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "查看样式"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "外观状态"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "渲染行"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "调整拆分大小"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "打开设置"
+
+#: location
+msgid "View › Settings"
+msgstr "视图 › 设置"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "读取文本"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "查看文档"
+
+#: label document.outline
+msgid "Outline"
+msgstr "大纲"
+
+#: location
+msgid "View › Outline"
+msgstr "视图 › 大纲"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "替换文本"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "修改标题"
+
+#: location
+msgid "File › Properties"
+msgstr "文件 › 属性"
+
+#: hint
+msgid "Full screen"
+msgstr "全屏"
+
+#: hint
+msgid "Go to file"
+msgstr "转到文件"
+
+#: hint
+msgid "Close tab"
+msgstr "关闭标签页"
+
+#: hint
+msgid "Graph view"
+msgstr "关系图"
+
+#: hint
+msgid "Back to the note"
+msgstr "返回笔记"
+
+#: hint
+msgid "Whole vault"
+msgstr "整个仓库"
+
+#: hint
+msgid "Zoom in"
+msgstr "放大"
+
+#: hint
+msgid "Zoom out"
+msgstr "缩小"
+
+#: hint
+msgid "Fit"
+msgstr "适应"
+
+#: hint
+msgid "Time-lapse"
+msgstr "延时回放"
+
+#: hint
+msgid "New card"
+msgstr "新卡片"
+
+#: hint
+msgid "Delete selected"
+msgstr "删除所选"
+
+#: hint
+msgid "Edit"
+msgstr "编辑"
+
+#: hint
+msgid "Find"
+msgstr "查找"
+
+#: hint
+msgid "Next cell"
+msgstr "下一个单元格"
+
+#: hint
+msgid "Previous cell"
+msgstr "上一个单元格"
+
+#: hint
+msgid "Next row"
+msgstr "下一行"
+
+#: hint
+msgid "New row"
+msgstr "新行"
+
+#: hint
+msgid "New column"
+msgstr "新列"
+
+#: hint
+msgid "Follow link"
+msgstr "跟随链接"
+
+#: hint
+msgid "Open beside"
+msgstr "在旁边打开"
+
+#: hint
+msgid "Tick"
+msgstr "勾选"
+
+#: hint
+msgid "Next task"
+msgstr "下一个任务"
+
+#: hint
+msgid "Reading view"
+msgstr "阅读视图"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "在上方插入行"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "在下方插入行"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "上移行"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "下移行"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "在左侧插入列"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "在右侧插入列"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "左移列"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "右移列"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "左对齐"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "居中"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "右对齐"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "代码"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "无序列表"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "有序列表"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "任务列表"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "内部链接"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "嵌入"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "代码块"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "作为 Pyrite URL"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "相对仓库文件夹"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "相对系统根目录"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "一级标题"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "二级标题"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "三级标题"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "四级标题"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "五级标题"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "六级标题"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "正文"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "请先打开一个笔记"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "请先切换到编辑（Mod+E）"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "新建笔记"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "标签"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "缺失的笔记"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "孤立笔记"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "添加卡片（双击画布）"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "添加笔记"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "添加仓库中的媒体"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "适应窗口"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "撤销（Mod+Z）"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "重做（Mod+Y）"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "移动到文件夹…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "选择仓库中的图片、PDF、音频或视频…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "输入模板名称…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "选择要添加的笔记…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "没有打开的仓库"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "请在 设置 › 模板 中选择模板文件夹"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "请先选择一些文本"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "没有已关闭的标签页"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "请先打开一个仓库"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "窗口只有一个窗格"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "所有命令都在命令面板（Mod+P）中，并附有快捷键。"
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "此会话不保存快照"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "此画布没有可撤销的操作"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "没有打开的画布"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "此画布没有可重做的操作"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "此标签页中没有打开的画布"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "笔记与其文件没有冲突"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "请先保存笔记（或在仓库中带 `path` 运行）"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "此会话不保存最近仓库列表"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "请先打开仓库中的笔记"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "请先在笔记上打开关系图视图"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "关系图视图未打开"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "光标不在表格中"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "光标处没有正在输入的链接"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "没有可撤销的操作"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "没有可重做的操作"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "没有可重复的操作"
+
+#: settings section
+msgid "General"
+msgstr "通用"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "菜单、设置和消息的语言。自动：跟随系统"
+
+#: option
+msgid "Automatic (system)"
+msgstr "自动（系统）"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "显示快捷键提示"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr "状态栏显示当前位置有用的按键：Pyrite 边用边学"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "启动时重新打开标签页"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr "打开仓库时，恢复之前在标签页中打开的笔记和关系图"
+
+#: settings section
+msgid "Editor"
+msgstr "编辑器"
+
+#: setting
+msgid "Default view"
+msgstr "默认视图"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr "笔记打开时的显示方式：实时预览会隐藏 Markdown 语法，光标所在处除外"
+
+#: option
+msgid "Source mode"
+msgstr "源码模式"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "严格换行"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr "关闭：每个换行都按输入显示。开启：阅读视图和导出会像 Markdown 一样合并段落中的行：空行开始新段落，行尾两个空格表示换行"
+
+#: setting
+msgid "Formatting bar"
+msgstr "格式栏"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "笔记框中的 Markdown 按钮栏"
+
+#: option
+msgid "Above the note"
+msgstr "笔记上方"
+
+#: option
+msgid "Under the note"
+msgstr "笔记下方"
+
+#: option
+msgid "Hidden"
+msgstr "隐藏"
+
+#: setting
+msgid "Full screen mode"
+msgstr "全屏模式"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "F11 显示的内容：整个窗口，或仅显示笔记的专注模式"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "普通：整个窗口"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "专注模式：仅笔记"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "专注模式：淡化其他段落"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "只有正在写的段落保持明亮"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "专注模式：允许删除"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr "关闭：退格、删除、剪切和撤销不起作用，让你一直往下写"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "专注模式：保持当前行居中"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "正在写的行保持在屏幕中间（打字机滚动）"
+
+#: settings section
+msgid "Files and links"
+msgstr "文件与链接"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "新笔记的默认位置"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "新建笔记以及指向缺失笔记的链接在何处创建笔记"
+
+#: option
+msgid "Vault folder"
+msgstr "仓库文件夹"
+
+#: option
+msgid "Same folder as current file"
+msgstr "与当前文件相同的文件夹"
+
+#: option
+msgid "In the folder specified below"
+msgstr "在下方指定的文件夹中"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "新笔记所在的文件夹"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "当上面的位置为文件夹时使用"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "仓库文件夹"
+
+#: setting
+msgid "Name of new notes"
+msgstr "新笔记的名称"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "新笔记的文件名（重名时追加 1、2…）"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "新附件的默认位置"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr "拖入或添加的文件存放位置：仓库中的文件夹，或用 ./ 表示当前笔记所在文件夹"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "自动更新内部链接"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "重命名或移动笔记时，会改写指向它的链接"
+
+#: settings section
+msgid "Templates"
+msgstr "模板"
+
+#: setting
+msgid "Template folder location"
+msgstr "模板文件夹位置"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "插入模板会列出此文件夹中的笔记"
+
+#: setting
+msgid "Date format"
+msgstr "日期格式"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr "模板中的 {{date}}：YYYY 年，MM 月，DD 日，dddd 星期，MMMM 月份名称"
+
+#: setting
+msgid "Time format"
+msgstr "时间格式"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "模板中的 {{time}}：HH 时，mm 分，ss 秒"
+
+#: settings section
+msgid "File recovery"
+msgstr "文件恢复"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "快照间隔"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr "保存笔记时两次快照之间的分钟数（0：每次保存）；打开本地历史可查看"
+
+#: unit
+msgid "min"
+msgstr "分钟"
+
+#: setting
+msgid "History length"
+msgstr "历史保留时长"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "快照保留天数"
+
+#: unit
+msgid "days"
+msgstr "天"
+
+#: settings section
+msgid "Graph"
+msgstr "关系图"
+
+#: setting
+msgid "Local graph depth"
+msgstr "局部关系图深度"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "关系图按钮从当前笔记出发能延伸多少层链接"
+
+#: settings section
+msgid "Appearance"
+msgstr "外观"
+
+#: setting
+msgid "Base color scheme"
+msgstr "基础配色"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "浅色或深色"
+
+#: option
+msgid "Light"
+msgstr "浅色"
+
+#: option
+msgid "Dark"
+msgstr "深色"
+
+#: setting
+msgid "Show inline title"
+msgstr "在笔记中显示标题"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "笔记名称作为标题显示在顶部；编辑它即可重命名笔记"
+
+#: setting
+msgid "Theme"
+msgstr "主题"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "为某一配色设计的主题会切换到该配色"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite（默认）"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "强调色"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "链接、标签、光标和选区"
+
+#: setting
+msgid "Text font"
+msgstr "正文字体"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "笔记字体（内置：Liberation Sans、Liberation Mono）"
+
+#: option
+msgid "Theme default"
+msgstr "使用主题的"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono（打字机）"
+
+#: setting
+msgid "Interface font"
+msgstr "界面字体"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "面板、栏和菜单的字体"
+
+#: setting
+msgid "Font size"
+msgstr "文字大小"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "笔记文字大小，单位为像素"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "空格"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "双击"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

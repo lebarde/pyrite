@@ -1,0 +1,2552 @@
+# Pyrite, ka (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: ka\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "ცხრილის ჩასმა"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "მწკრივი"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "სვეტი"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "ფორმატი"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "აბზაცი"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "სათაური {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "ჩასმა"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "ჩასმა ბუფერიდან"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "ახალ ჩანართში გახსნა"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "ბილიკის კოპირება"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "პაუზა (Space)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "დაკვრა (Space)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "დაჩქარებული ჩვენების შეჩერება"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "პოზიცია დაჩქარებულ ჩვენებაში"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} ჩანაწერი"
+msgstr[1] "{n} ჩანაწერი"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "ფაილები"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "საცავის გახსნა…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "საცავი"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "ახალი ჩანაწერი"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "ახალი ჩანაწერი (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "ახალი საქაღალდე"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "გადარქმევა…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "უკუბმულები"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "გახსენით საცავის ჩანაწერი"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "დაკავშირებული ხსენებები"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "უკუბმულები არ არის"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "დაუკავშირებელი ხსენებები"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "დაუკავშირებელი ხსენებები არ არის"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "დაკავშირება"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "გამავალი ბმულები"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "ბმულები"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "ბმულები არ არის"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (ამ ტიპის ფაილი ჯერ არ ჩანს)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "„{name}“ საცავში არ არის"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "ძიება: სიტყვები, \"ფრაზა\", -სიტყვა, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "ზემოთ გადატანა"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "ქვემოთ გადატანა"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "სანიშნის წაშლა"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "თვისების წაშლა"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "სახელი"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "მნიშვნელობა"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "თვისების დამატება"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, სტრიქონი {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "წაკითხვის ხედი: ჩანაწერის შესაცვლელად გადადით რედაქტირებაზე (Mod+E)."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "წყარო"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "ცოცხალი გადახედვა"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "წაკითხვა"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "ჩანაწერის სახელი არ შეიძლება შეიცავდეს {c}-ს."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} სიტყვა"
+msgstr[1] "{n} სიტყვა"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "საცავი არ არის"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "საცავების მართვა…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "საცავის შეცვლა"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "დახმარება"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "დახურვა"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "ღია ფაილი არ არის"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "გრაფის ხედი — დააწკაპუნეთ, რომ აქ გამოჩნდეს"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "ტილო — დააწკაპუნეთ, რომ აქ გამოჩნდეს"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "ახალი ჩანართი — დააწკაპუნეთ გამოსაყენებლად"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "ბრძანებები"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "აკრიფეთ ჩანაწერის სახელი…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "აკრიფეთ ბრძანება…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "ბრძანების პარამეტრები"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter ასრულებს · Esc აბრუნებს"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "„{file}“ საცავში არ არის"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "ცხრილის ზომა"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (სათაურის მწკრივი და {n} მწკრივი)"
+msgstr[1] "{columns} × {rows} (სათაურის მწკრივი და {n} მწკრივი)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "ამ ჩანაწერის შექმნა"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "ეს ჩანაწერი"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "ფილტრი ბილიკით…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "სიღრმე"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "თავიდან დაკვრა"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "გრაფის ხელახლა გაშლა"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (შემოკლებული)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} წერტილი · {l} ბმული{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "თქვენი ცოდნა, ვარსკვლავებით სავსე ცასავით"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "ჩანაწერი შეიცვალა Pyrite-ის გარეთ"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "სხვა პროგრამამ შეცვალა „{name}“, სანამ მას აქ არედაქტირებდით."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "რომელი ვერსია დავტოვოთ?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "ორივეს დატოვება"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "თქვენი გადავა ახალ ჩანაწერში სახელით „(conflict …)“"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "ჩემის დატოვება"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "თქვენი ვერსიის გადაწერა მეორეზე"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "მეორის დატოვება"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "შეუნახავი ცვლილებები გაუქმდება"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "გადარქმევა"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "მიმდინარე სახელი"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "ახალი სახელი"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "სახელი არ შეიძლება შეიცავდეს {c}-ს (არც / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "გაუქმება"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "სახელი არ შეიძლება იყოს ცარიელი."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "ლოკალური ისტორია · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "ამ ჩანაწერის სურათი ჯერ არ არის: ის შენახვისას იქმნება."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "ამ ვერსიის აღდგენა"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "დაბრუნება მას უკან აბრუნებს"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "აგენტებით მართვა"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " 127.0.0.1:{port}-ზე"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "უსმენს: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "გასაღების ფაილი: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "ამ ფანჯარაში აგენტების არხი არ არის გახსნილი."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"გაუშვით აპი --control PORT-ით ან გამოიყენეთ `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"მოთხოვნები: {count}, წარუმატებელი: {failed} · ხელმისაწვდომი ბრძანებები: {commands} · ცვლილებებს აწერს „{author}“"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "მოთხოვნები ჯერ არ არის"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "გასუფთავება"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "ჩანაწერის წაშლა"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "წაიშალოს „{name}“?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "ის გადავა საცავის .trash საქაღალდეში, საიდანაც შეიძლება აღდგენა."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "წაშლა"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "ასეთი საქაღალდე არ არის."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "საცავის გახსნა"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "ბოლო საცავები"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (ღია)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "სიიდან ამოღება"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "საქაღალდე"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: საქაღალდეში შესვლა · Enter: საცავად გახსნა · ↑ ↓: არჩევა · Esc: დახურვა"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (საცავი)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "და კიდევ {more}: აკრიფეთ სახელის მეტი ნაწილი"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "ასეთი საქაღალდე არ არის"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "საცავად გახსნა"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "სისტემის დიალოგის მოლოდინი…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "საქაღალდის საცავად გახსნა…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "საქაღალდის არჩევა სისტემის დიალოგში"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "პარამეტრები"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "ჩამოყრა"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "თემის ნაგულისხმევი"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "{name}-ის დახურვა"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "სხვების დახურვა"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "მარჯვნივ გაყოფა"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "ქვემოთ გაყოფა"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "ახალი ჩანართი"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "ახალი ჩანართი (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+დაწკაპუნება: მთელი საცავი ახალ ჩანართში"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "შეცდომა: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "არგუმენტი {arg} არ არის სწორი Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag}-ს სჭირდება მნიშვნელობა"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "ბრძანება არ არის"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "უცნობი პარამეტრი `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "ბრძანება ან არე `{name}` არ არის"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "შენიშვნა: გამოტანის ფორმატი კარგავს დაფორმატების ნაწილს"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` არ არის პორტი (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "უცნობი ბრძანება `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: არასწორი JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "ნაბიჯი {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "შეცდომა: --vault-ს სჭირდება საქაღალდე"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "შეცდომა: უცნობი პარამეტრი `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "თვისების დამატება"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "თვისებები › მეტამონაცემები"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "თვისების რედაქტირება"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "ჭდის დამატება"
+
+#: location
+msgid "Properties › Tags"
+msgstr "თვისებები › ჭდეები"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "აგენტებით მართვის ნახვა"
+
+#: location
+msgid "Tools › Agent"
+msgstr "ხელსაწყოები › აგენტები"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "სიტყვების რაოდენობა"
+
+#: location
+msgid "Review › Proofing"
+msgstr "განხილვა › კორექტურა"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "დღევანდელი დღიური ჩანაწერის გახსნა"
+
+#: location
+msgid "Tools › Notes"
+msgstr "ხელსაწყოები › ჩანაწერები"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "შაბლონის ჩასმა"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "მაკროს ჩაწერა"
+
+#: location
+msgid "View › Macros"
+msgstr "ხედი › მაკროები"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "მაკროს გაშვება"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "შიდა ბმულების ავტომატური განახლება"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "პარამეტრები › ფაილები და ბმულები"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "ახალი ჩანაწერების ნაგულისხმევი ადგილი"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "ახალი ჩანაწერების საქაღალდე"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "მკაცრი სტრიქონის გადატანები"
+
+#: location
+msgid "Settings › Editor"
+msgstr "პარამეტრები › რედაქტორი"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "ახალი ჩანაწერების სახელი"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "ახალი დანართების ნაგულისხმევი ადგილი"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "შაბლონების საქაღალდის მდებარეობა"
+
+#: location
+msgid "Settings › Templates"
+msgstr "პარამეტრები › შაბლონები"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "შაბლონების თარიღის ფორმატი"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "შაბლონების დროის ფორმატი"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "ენა"
+
+#: location
+msgid "Settings › General"
+msgstr "პარამეტრები › ზოგადი"
+
+#: label app.language
+msgid "Current Language"
+msgstr "მიმდინარე ენა"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "ბრძანებების პალიტრის გახსნა"
+
+#: location
+msgid "View › Command Palette"
+msgstr "ხედი › ბრძანებების პალიტრა"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "მალსახმობების მინიშნებები"
+
+#: location
+msgid "Agents"
+msgstr "აგენტები"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "მარცხენა გვერდითი ზოლის ჩვენება/დამალვა"
+
+#: location
+msgid "View › Sidebars"
+msgstr "ხედი › გვერდითი ზოლები"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "მარჯვენა გვერდითი ზოლის ჩვენება/დამალვა"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "დახმარების გახსნა"
+
+#: location
+msgid "View › Help"
+msgstr "ხედი › დახმარება"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "ფანჯრის ჩაკეცვა"
+
+#: location
+msgid "View › Window"
+msgstr "ხედი › ფანჯარა"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "ფანჯრის გაშლა ან აღდგენა"
+
+#: label window.close
+msgid "Close Window"
+msgstr "ფანჯრის დახურვა"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "სრული ეკრანი"
+
+#: location
+msgid "View › Full Screen"
+msgstr "ხედი › სრული ეკრანი"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "სრული ეკრანის რეჟიმი"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "პარამეტრები › სრული ეკრანი"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "ფოკუსის რეჟიმი: სხვა აბზაცების ჩაბნელება"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "ფოკუსის რეჟიმი: წაშლის დაშვება"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "ფოკუსის რეჟიმი: სტრიქონის შუაში დატოვება"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "ფაილების მთვალიერებლის ჩვენება"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "ძიება ყველა ფაილში"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "ჭდეების ჩვენება"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "უკუბმულების ჩვენება"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "სტრუქტურის ჩვენება"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "ფაილის თვისებების ჩვენება"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "ვერტიკალური გაყოფა"
+
+#: location
+msgid "View › Panes"
+msgstr "ხედი › პანელები"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "ჰორიზონტალური გაყოფა"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "შემდეგ პანელზე გადასვლა"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "გაყოფის დახურვა"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "ახალი ჩანართი"
+
+#: location
+msgid "View › Tabs"
+msgstr "ხედი › ჩანართები"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "აქტიური ჩანართის დახურვა"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "სხვა ჩანართების დახურვა"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "შემდეგი ჩანართი"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "წინა ჩანართი"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "ჩანართზე გადასვლა"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "დახურული ჩანართის ხელახლა გახსნა"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "ჩანართების სია"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "შენახული ჩანართების ხელახლა გახსნა"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "ჩანართების ხელახლა გახსნა გაშვებისას"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Mermaid დიაგრამების ექსპორტი"
+
+#: label find.find
+msgid "Find in File"
+msgstr "ფაილში პოვნა"
+
+#: location
+msgid "Search › In File"
+msgstr "ძიება › ფაილში"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "ფაილში ჩანაცვლება"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "ჭდეების ძიება"
+
+#: location
+msgid "Search › Tags"
+msgstr "ძიება › ჭდეები"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "სწრაფი გადამრთველის გახსნა"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "ძიება › სწრაფი გადამრთველი"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "საცავში ძიება"
+
+#: location
+msgid "Search › Vault"
+msgstr "ძიება › საცავი"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "ლოკალური ისტორიის გახსნა"
+
+#: location
+msgid "File › Recovery"
+msgstr "ფაილი › აღდგენა"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "სურათის ჩვენება"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "სურათის აღდგენა"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "სურათის გადაღება ახლა"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "სურათებს შორის ინტერვალი"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "პარამეტრები › ფაილების აღდგენა"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "ისტორიის ხანგრძლივობა"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "ახალი ტილო"
+
+#: location
+msgid "Canvas"
+msgstr "ტილო"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "ტილოს გახსნა"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "ტილოზე ბარათის დამატება"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "ტილოზე ჩანაწერის დამატება"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "ტილოზე საცავიდან მედიის დამატება"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "ტილოზე ვებგვერდის დამატება"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "ტილოზე ჯგუფის დამატება"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "ბარათის რედაქტირება"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "ბარათის გადატანა"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "ბარათის ზომის შეცვლა"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "ბარათის ამოღება"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "ბარათების დაკავშირება"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "ისრის ამოღება"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "ტილოს ცვლილების დაბრუნება"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "ტილოს ცვლილების გამეორება"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "ტილოს მონაცემები"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "ტექსტის აკრეფა"
+
+#: location
+msgid "Keyboard"
+msgstr "კლავიატურა"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "ახალი აბზაცი"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "უკან წაშლა"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "წინ წაშლა"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "წინა სიტყვის წაშლა"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "შემდეგი სიტყვის წაშლა"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "ხსენებების ჩვენება"
+
+#: location
+msgid "Links › Navigation"
+msgstr "ბმულები › ნავიგაცია"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "ხსენების დაკავშირება"
+
+#: location
+msgid "Links › Creation"
+msgstr "ბმულები › შექმნა"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "გამავალი ბმულების ჩვენება"
+
+#: label file.new
+msgid "New Note"
+msgstr "ახალი ჩანაწერი"
+
+#: location
+msgid "File"
+msgstr "ფაილი"
+
+#: label file.open
+msgid "Open"
+msgstr "გახსნა"
+
+#: label file.save
+msgid "Save"
+msgstr "შენახვა"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "შენახვა როგორც"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "დისკთან კონფლიქტის მოგვარება"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "გარე ცვლილებების შემოწმება"
+
+#: location
+msgid "File › Vault"
+msgstr "ფაილი › საცავი"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "ფაილის გადარქმევა"
+
+#: location
+msgid "File › Operations"
+msgstr "ფაილი › ოპერაციები"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "ფაილის წაშლა"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "მთვალიერებელში ჩვენება"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "სისტემის ფაილმენეჯერში ჩვენება"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "PDF-ად ექსპორტი"
+
+#: location
+msgid "File › Export"
+msgstr "ფაილი › ექსპორტი"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Pyrite URL-ის კოპირება"
+
+#: location
+msgid "File › Copy Path"
+msgstr "ფაილი › ბილიკის კოპირება"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "ბილიკის კოპირება საცავის საქაღალდიდან"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "ბილიკის კოპირება სისტემის ფესვიდან"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "დანართის დამატება"
+
+#: location
+msgid "File › Attachments"
+msgstr "ფაილი › დანართები"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "ჩაშენების გარჩევა"
+
+#: location
+msgid "Links › Embeds"
+msgstr "ბმულები › ჩაშენებები"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "საცავის ფაილები"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "საცავის საქაღალდეები"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "საქაღალდეების დათვალიერება"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "საქაღალდის ბილიკის დასრულება"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "საცავის გახსნა"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "ბოლო საცავები"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "ბოლო საცავის გახსნა"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "საცავის სიიდან ამოღება"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "ახალი საქაღალდე"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "ფაილის გადატანა"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "გრაფის გახსნა"
+
+#: location
+msgid "View › Graph"
+msgstr "ხედი › გრაფი"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "გრაფის ხედის გახსნა"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "ლოკალური გრაფის გახსნა"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "გადართვა: საცავი / ეს ჩანაწერი"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "გრაფის ხედის დახურვა"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "გადიდება"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "დაპატარავება"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "ფანჯარაში მორგება"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "დაჩქარებული ჩვენების დაკვრა"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "ლოკალური გრაფის სიღრმე"
+
+#: location
+msgid "Settings › Graph"
+msgstr "პარამეტრები › გრაფი"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "გრაფის მონაცემები"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "გრაფის SVG-ად ექსპორტი"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "შემდეგი უჯრა"
+
+#: location
+msgid "Editor › Table"
+msgstr "რედაქტორი › ცხრილი"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "წინა უჯრა"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "შემდეგი მწკრივი"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "მარცხნივ ცხრილში"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "მარჯვნივ ცხრილში"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "უკან წაშლა უჯრაში"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "წინ წაშლა უჯრაში"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "მწკრივის ჩასმა ქვემოთ"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "მწკრივის ჩასმა ზემოთ"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "მწკრივის წაშლა"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "სვეტის ჩასმა მარჯვნივ"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "სვეტის ჩასმა მარცხნივ"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "სვეტის წაშლა"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "მწკრივის ზემოთ გადატანა"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "მწკრივის ქვემოთ გადატანა"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "სვეტის მარცხნივ გადატანა"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "სვეტის მარჯვნივ გადატანა"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "სვეტის სწორება"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "ბოლოში მწკრივის დამატება"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "ბოლოში სვეტის დამატება"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "ცხრილის წაშლა"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "მიმდინარე ფაილის სანიშნებში დამატება"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "სანიშნები › რედაქტირება"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "საქაღალდის სანიშნებში დამატება"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "ძიების სანიშნებში დამატება"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "სანიშნის წაშლა"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "სანიშნის გადარქმევა"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "სანიშნის გადატანა"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "სანიშნების სია"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "სანიშნები › ნავიგაცია"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "სანიშნის გახსნა"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "სანიშნების ჩვენება"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "შემთხვევითი ჩანაწერის გახსნა"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "ნავიგაცია › ჩანაწერები"
+
+#: label format.bold
+msgid "Bold"
+msgstr "მუქი"
+
+#: location
+msgid "Home › Font"
+msgstr "მთავარი › შრიფტი"
+
+#: label format.italic
+msgid "Italic"
+msgstr "დახრილი"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "გადახაზული"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "მონიშნული"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "სტრიქონშიდა კოდი"
+
+#: label format.heading
+msgid "Heading"
+msgstr "სათაური"
+
+#: location
+msgid "Home › Styles"
+msgstr "მთავარი › სტილები"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "ციტატა"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "კოდის ბლოკი"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "მარკირებული სია"
+
+#: location
+msgid "Home › Insert"
+msgstr "მთავარი › ჩასმა"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "დანომრილი სია"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "გასაკეთებლების სია"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "მონიშვნა/მოხსნა"
+
+#: location
+msgid "Home › Editing"
+msgstr "მთავარი › რედაქტირება"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "აკეცვა/გაშლა"
+
+#: location
+msgid "View › Folding"
+msgstr "ხედი › აკეცვა"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "გამოკვეთილი ბლოკის აკეცვა/გაშლა"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "ყველაფრის აკეცვა"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "ყველაფრის გაშლა"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "დაფორმატების მდგომარეობა"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "შიდა ბმულის ჩასმა"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Markdown ბმულის ჩასმა"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "ჩაშენების ჩასმა"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "ბმულზე გადასვლა"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "ბმულის გვერდით გახსნა"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "ბმულების შეთავაზება"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "ბმულის დასრულება"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "მონიშნულის ჩანაწერში გატანა"
+
+#: location
+msgid "Links › Refactor"
+msgstr "ბმულები › რესტრუქტურიზაცია"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "მარცხნივ"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "მარჯვნივ"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "ზემოთ გადატანა"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "ქვემოთ გადატანა"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "წინა სიტყვა"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "შემდეგი სიტყვა"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "წინა აბზაცი"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "შემდეგი აბზაცი"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "აბზაცის დასაწყისი"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "აბზაცის დასასრული"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "დოკუმენტის დასაწყისი"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "დოკუმენტის დასასრული"
+
+#: label select.all
+msgid "Select All"
+msgstr "ყველაფრის მონიშვნა"
+
+#: location
+msgid "Edit › Selection"
+msgstr "რედაქტირება › მონიშვნა"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "მონიშვნის დაყენება"
+
+#: label select.text
+msgid "Select Text"
+msgstr "ტექსტის მონიშვნა"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "დაბრუნება"
+
+#: location
+msgid "Quick Access"
+msgstr "სწრაფი წვდომა"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "გამეორება"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "კოპირება"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "რედაქტირება › ბუფერი"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "ამოჭრა"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "მოქმედების გამეორება"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "ღია ან მუქი რეჟიმი"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "პარამეტრები › იერსახე"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "ღია/მუქის გადართვა"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "წაკითხვის ხედის გადართვა"
+
+#: location
+msgid "View › Modes"
+msgstr "ხედი › რეჟიმები"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "ცოცხალი გადახედვის/წყაროს გადართვა"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "რედაქტირების ხედის არჩევა"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "თემის არჩევა"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "თემების სია"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "CSS ფრაგმენტის დამატება"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "CSS ფრაგმენტის ამოღება"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "აქცენტის ფერის არჩევა"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "ტექსტის ზომის არჩევა"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "შრიფტის არჩევა"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "სათაურის ჩვენება ჩანაწერში"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "დაფორმატების ზოლის ჩვენება/დამალვა"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "მალსახმობების მინიშნებების ჩვენება/დამალვა"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "დაფორმატების ზოლის მდებარეობა"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "თემების ლექსიკონი"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "თემის შემოწმება"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "სტილის ნახვა"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "იერსახის მდგომარეობა"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "სტრიქონების დახატვა"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "გაყოფის ზომის შეცვლა"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "პარამეტრების გახსნა"
+
+#: location
+msgid "View › Settings"
+msgstr "ხედი › პარამეტრები"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "ტექსტის წაკითხვა"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "დოკუმენტის ნახვა"
+
+#: label document.outline
+msgid "Outline"
+msgstr "სტრუქტურა"
+
+#: location
+msgid "View › Outline"
+msgstr "ხედი › სტრუქტურა"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "ტექსტის ჩანაცვლება"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "სათაურის შეცვლა"
+
+#: location
+msgid "File › Properties"
+msgstr "ფაილი › თვისებები"
+
+#: hint
+msgid "Full screen"
+msgstr "სრული ეკრანი"
+
+#: hint
+msgid "Go to file"
+msgstr "ფაილზე გადასვლა"
+
+#: hint
+msgid "Close tab"
+msgstr "ჩანართის დახურვა"
+
+#: hint
+msgid "Graph view"
+msgstr "გრაფის ხედი"
+
+#: hint
+msgid "Back to the note"
+msgstr "ჩანაწერზე დაბრუნება"
+
+#: hint
+msgid "Whole vault"
+msgstr "მთელი საცავი"
+
+#: hint
+msgid "Zoom in"
+msgstr "გადიდება"
+
+#: hint
+msgid "Zoom out"
+msgstr "დაპატარავება"
+
+#: hint
+msgid "Fit"
+msgstr "მორგება"
+
+#: hint
+msgid "Time-lapse"
+msgstr "დაჩქარებული ჩვენება"
+
+#: hint
+msgid "New card"
+msgstr "ახალი ბარათი"
+
+#: hint
+msgid "Delete selected"
+msgstr "მონიშნულის წაშლა"
+
+#: hint
+msgid "Edit"
+msgstr "რედაქტირება"
+
+#: hint
+msgid "Find"
+msgstr "პოვნა"
+
+#: hint
+msgid "Next cell"
+msgstr "შემდეგი უჯრა"
+
+#: hint
+msgid "Previous cell"
+msgstr "წინა უჯრა"
+
+#: hint
+msgid "Next row"
+msgstr "შემდეგი მწკრივი"
+
+#: hint
+msgid "New row"
+msgstr "ახალი მწკრივი"
+
+#: hint
+msgid "New column"
+msgstr "ახალი სვეტი"
+
+#: hint
+msgid "Follow link"
+msgstr "ბმულზე გადასვლა"
+
+#: hint
+msgid "Open beside"
+msgstr "გვერდით გახსნა"
+
+#: hint
+msgid "Tick"
+msgstr "მონიშვნა"
+
+#: hint
+msgid "Next task"
+msgstr "შემდეგი ამოცანა"
+
+#: hint
+msgid "Reading view"
+msgstr "წაკითხვის ხედი"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "მწკრივის ჩასმა ზემოთ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "მწკრივის ჩასმა ქვემოთ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "მწკრივის ზემოთ გადატანა"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "მწკრივის ქვემოთ გადატანა"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "სვეტის ჩასმა მარცხნივ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "სვეტის ჩასმა მარჯვნივ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "სვეტის მარცხნივ გადატანა"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "სვეტის მარჯვნივ გადატანა"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "მარცხნივ სწორება"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "ცენტრში სწორება"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "მარჯვნივ სწორება"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "კოდი"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "მარკირებული სია"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "დანომრილი სია"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "ამოცანების სია"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "შიდა ბმული"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "ჩაშენება"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "კოდის ბლოკი"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "როგორც Pyrite URL"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "საცავის საქაღალდიდან"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "სისტემის ფესვიდან"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "სათაური 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "სათაური 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "სათაური 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "სათაური 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "სათაური 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "სათაური 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "ჩვეულებრივი ტექსტი"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "ჯერ გახსენით ჩანაწერი"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "ჯერ გადადით რედაქტირებაზე (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "ახალი ჩანაწერის შექმნა"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "ჭდეები"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "გამოტოვებული ჩანაწერები"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "ობლები"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "ბარათის დამატება (ორმაგი დაწკაპუნება ტილოზე)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "ჩანაწერის დამატება"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "საცავიდან მედიის დამატება"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "ფანჯარაში მორგება"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "დაბრუნება (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "გამეორება (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "საქაღალდეში გადატანა…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "აირჩიეთ სურათი, PDF, ხმა ან ვიდეო საცავიდან…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "აკრიფეთ შაბლონის სახელი…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "აირჩიეთ დასამატებელი ჩანაწერი…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "ღია საცავი არ არის"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "აირჩიეთ შაბლონების საქაღალდე: პარამეტრები › შაბლონები"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "ჯერ მონიშნეთ ტექსტი"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "არცერთი ჩანართი არ დახურულა"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "ჯერ გახსენით საცავი"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "ფანჯარას ერთი პანელი აქვს"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "ყველა ბრძანება ბრძანებების პალიტრაშია (Mod+P), მათი მალსახმობებით."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "ეს სესია სურათებს არ ინახავს"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "ამ ტილოზე დასაბრუნებელი არაფერია"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "ღია ტილო არ არის"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "ამ ტილოზე გასამეორებელი არაფერია"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "ამ ჩანართში ღია ტილო არ არის"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "ჩანაწერი თავის ფაილთან კონფლიქტში არ არის"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "ჯერ შეინახეთ ჩანაწერი (ან გაუშვით `path`-ით საცავიდან)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "ეს სესია ბოლო საცავების სიას არ ინახავს"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "ჯერ გახსენით საცავის ჩანაწერი"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "ჯერ გახსენით გრაფის ხედი ჩანაწერზე"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "გრაფის ხედი ღია არ არის"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "კურსორი ცხრილში არ არის"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "კურსორთან ბმული არ იკრიფება"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "დასაბრუნებელი არაფერია"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "გასამეორებელი არაფერია"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "გასამეორებელი მოქმედება არ არის"
+
+#: settings section
+msgid "General"
+msgstr "ზოგადი"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"მენიუების, პარამეტრებისა და შეტყობინებების ენა. ავტომატური: სისტემის ენა"
+
+#: option
+msgid "Automatic (system)"
+msgstr "ავტომატური (სისტემა)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "მალსახმობების მინიშნებების ჩვენება"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"მდგომარეობის ზოლი აჩვენებს ღილაკებს, რომლებიც სასარგებლოა იქ, სადაც ხართ: Pyrite-ს გამოყენებისას სწავლობთ"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "ჩანართების ხელახლა გახსნა გაშვებისას"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr "საცავის გახსნისას ბრუნდება ჩანართებში ღია ჩანაწერები და გრაფები"
+
+#: settings section
+msgid "Editor"
+msgstr "რედაქტორი"
+
+#: setting
+msgid "Default view"
+msgstr "ნაგულისხმევი ხედი"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"როგორ ჩანს ჩანაწერები გახსნისას: ცოცხალი გადახედვა მალავს Markdown სინტაქსს, გარდა კურსორის ადგილისა"
+
+#: option
+msgid "Source mode"
+msgstr "წყაროს რეჟიმი"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "მკაცრი სტრიქონის გადატანები"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"გამორთული: სტრიქონის ყოველი გადატანა ჩანს ისე, როგორც აიკრიფა. ჩართული: წაკითხვის ხედი და ექსპორტი აერთიანებს აბზაცის სტრიქონებს, როგორც Markdown: ცარიელი სტრიქონი იწყებს აბზაცს, სტრიქონის ბოლოს ორი ჰარი მას წყვეტს"
+
+#: setting
+msgid "Formatting bar"
+msgstr "დაფორმატების ზოლი"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Markdown ღილაკების ზოლი ჩანაწერის ჩარჩოში"
+
+#: option
+msgid "Above the note"
+msgstr "ჩანაწერის ზემოთ"
+
+#: option
+msgid "Under the note"
+msgstr "ჩანაწერის ქვემოთ"
+
+#: option
+msgid "Hidden"
+msgstr "დამალული"
+
+#: setting
+msgid "Full screen mode"
+msgstr "სრული ეკრანის რეჟიმი"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "რას აჩვენებს F11: მთელ ფანჯარას ან ფოკუსის რეჟიმს მხოლოდ ჩანაწერით"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "ჩვეულებრივი: მთელი ფანჯარა"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "ფოკუსის რეჟიმი: მხოლოდ ჩანაწერი"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "ფოკუსის რეჟიმი: სხვა აბზაცების ჩაბნელება"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "ნათელი რჩება მხოლოდ აკრეფილი აბზაცი"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "ფოკუსის რეჟიმი: წაშლის დაშვება"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"გამორთული: Backspace, Delete, ამოჭრა და დაბრუნება არაფერს აკეთებს, რომ წერა გააგრძელოთ"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "ფოკუსის რეჟიმი: სტრიქონის შუაში დატოვება"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "აკრეფილი სტრიქონი ეკრანის შუაში რჩება (საბეჭდი მანქანის გადახვევა)"
+
+#: settings section
+msgid "Files and links"
+msgstr "ფაილები და ბმულები"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "ახალი ჩანაწერების ნაგულისხმევი ადგილი"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "სად ქმნის ჩანაწერებს ახალი ჩანაწერი და გამოტოვებულ ჩანაწერებზე ბმულები"
+
+#: option
+msgid "Vault folder"
+msgstr "საცავის საქაღალდე"
+
+#: option
+msgid "Same folder as current file"
+msgstr "იგივე საქაღალდე, რაც მიმდინარე ფაილს აქვს"
+
+#: option
+msgid "In the folder specified below"
+msgstr "ქვემოთ მითითებულ საქაღალდეში"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "ახალი ჩანაწერების შესაქმნელი საქაღალდე"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "გამოიყენება, როცა ზემოთ მითითებული ადგილი საქაღალდეა"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "საცავის საქაღალდე"
+
+#: setting
+msgid "Name of new notes"
+msgstr "ახალი ჩანაწერების სახელი"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "ახალი ჩანაწერის ფაილის სახელი (დაკავების შემთხვევაში ემატება 1, 2…)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "ახალი დანართების ნაგულისხმევი ადგილი"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"სად მიდის ჩაგდებული ან დამატებული ფაილები: საცავის საქაღალდე, ან ./ ღია ჩანაწერის საქაღალდისთვის"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "შიდა ბმულების ავტომატური განახლება"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "ჩანაწერის გადარქმევა ან გადატანა ხელახლა წერს მასზე მიმავალ ბმულებს"
+
+#: settings section
+msgid "Templates"
+msgstr "შაბლონები"
+
+#: setting
+msgid "Template folder location"
+msgstr "შაბლონების საქაღალდის მდებარეობა"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "შაბლონის ჩასმა გთავაზობთ ამ საქაღალდის ჩანაწერებს"
+
+#: setting
+msgid "Date format"
+msgstr "თარიღის ფორმატი"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} შაბლონში: YYYY წელი, MM თვე, DD დღე, dddd კვირის დღე, MMMM თვის სახელი"
+
+#: setting
+msgid "Time format"
+msgstr "დროის ფორმატი"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} შაბლონში: HH საათი, mm წუთი, ss წამი"
+
+#: settings section
+msgid "File recovery"
+msgstr "ფაილების აღდგენა"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "სურათებს შორის ინტერვალი"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"წუთები ჩანაწერის ორ სურათს შორის შენახვისას (0: ყოველი შენახვისას); ლოკალური ისტორიის გახსნა მათ ჩამოთვლის"
+
+#: unit
+msgid "min"
+msgstr "წთ"
+
+#: setting
+msgid "History length"
+msgstr "ისტორიის ხანგრძლივობა"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "დღეები, რამდენ ხანს ინახება სურათი"
+
+#: unit
+msgid "days"
+msgstr "დღე"
+
+#: settings section
+msgid "Graph"
+msgstr "გრაფი"
+
+#: setting
+msgid "Local graph depth"
+msgstr "ლოკალური გრაფის სიღრმე"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "რამდენ ბმულამდე აღწევს გრაფის ღილაკი ღია ჩანაწერიდან"
+
+#: settings section
+msgid "Appearance"
+msgstr "იერსახე"
+
+#: setting
+msgid "Base color scheme"
+msgstr "ძირითადი ფერთა სქემა"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "ღია ან მუქი"
+
+#: option
+msgid "Light"
+msgstr "ღია"
+
+#: option
+msgid "Dark"
+msgstr "მუქი"
+
+#: setting
+msgid "Show inline title"
+msgstr "სათაურის ჩვენება ჩანაწერში"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"ჩანაწერის სახელი ზემოთ, სათაურად; მისი რედაქტირება ჩანაწერს გადაარქმევს"
+
+#: setting
+msgid "Theme"
+msgstr "თემა"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "ერთი სქემისთვის შექმნილი თემა მასზე გადაერთვება"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (ნაგულისხმევი)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "აქცენტის ფერი"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "ბმულები, ჭდეები, კურსორი და მონიშვნები"
+
+#: setting
+msgid "Text font"
+msgstr "ტექსტის შრიფტი"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "ჩანაწერის შრიფტი (თან ახლავს: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "თემის ნაგულისხმევი"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (საბეჭდი მანქანა)"
+
+#: setting
+msgid "Interface font"
+msgstr "ინტერფეისის შრიფტი"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "პანელების, ზოლებისა და მენიუების შრიფტი"
+
+#: setting
+msgid "Font size"
+msgstr "ტექსტის ზომა"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "ჩანაწერის ტექსტის ზომა, პიქსელებში"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Space"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "ორმაგი დაწკაპუნება"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

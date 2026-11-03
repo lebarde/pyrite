@@ -514,3 +514,148 @@ mod tests {
         let _ = fs::remove_dir_all(&root);
     }
 }
+
+/// A font of the system's, for a script Pyrite's bundled fonts don't draw: its file's name,
+/// its bytes, and the face to use in a collection (`.ttc`).
+#[derive(Clone, Debug)]
+pub struct SystemFont {
+    pub name: String,
+    pub bytes: Vec<u8>,
+    pub index: u32,
+}
+
+/// Biggest font file read (a CJK collection is 20–60 MB).
+const MAX_FONT_BYTES: usize = 96 * 1024 * 1024;
+/// Most directory entries looked at while searching the font folders.
+const MAX_FONT_ENTRIES: usize = 50_000;
+
+/// The folders where the system keeps fonts, then `PYRITE_FONT_DIRS` (a path list).
+fn font_dirs() -> Vec<PathBuf> {
+    let mut dirs: Vec<PathBuf> =
+        std::env::var_os("PYRITE_FONT_DIRS").map(|v| std::env::split_paths(&v).collect()).unwrap_or_default();
+    let home = home();
+    if cfg!(target_os = "windows") {
+        if let Some(w) = std::env::var_os("WINDIR") {
+            dirs.push(PathBuf::from(w).join("Fonts"));
+        }
+        if let Some(l) = std::env::var_os("LOCALAPPDATA") {
+            dirs.push(PathBuf::from(l).join("Microsoft/Windows/Fonts"));
+        }
+    } else if cfg!(target_os = "macos") {
+        dirs.extend(["/System/Library/Fonts", "/Library/Fonts"].map(PathBuf::from));
+        if let Some(h) = &home {
+            dirs.push(h.join("Library/Fonts"));
+        }
+    } else {
+        dirs.extend(
+            ["/usr/share/fonts", "/usr/local/share/fonts", "/run/current-system/sw/share/X11/fonts"].map(PathBuf::from),
+        );
+        if let Some(d) = std::env::var_os("XDG_DATA_HOME").filter(|d| !d.is_empty()) {
+            dirs.push(PathBuf::from(d).join("fonts"));
+        }
+        if let Some(h) = &home {
+            dirs.extend([h.join(".local/share/fonts"), h.join(".fonts"), h.join(".nix-profile/share/fonts")]);
+        }
+    }
+    dirs
+}
+
+/// Every font file under the font folders, by lower-case file name (the first found wins).
+fn font_files() -> Vec<(String, PathBuf)> {
+    let mut out = Vec::new();
+    let mut seen = 0usize;
+    let mut stack: Vec<(PathBuf, u32)> = font_dirs().into_iter().map(|d| (d, 0)).collect();
+    stack.reverse();
+    while let Some((dir, depth)) = stack.pop() {
+        let Ok(rd) = fs::read_dir(&dir) else { continue };
+        for e in rd.flatten() {
+            seen = seen.saturating_add(1);
+            if seen > MAX_FONT_ENTRIES {
+                return out;
+            }
+            let p = e.path();
+            if p.is_dir() {
+                if depth < 6 {
+                    stack.push((p, depth + 1));
+                }
+                continue;
+            }
+            let name = p.file_name().map(|n| n.to_string_lossy().to_lowercase()).unwrap_or_default();
+            if [".ttf", ".otf", ".ttc"].iter().any(|x| name.ends_with(x)) {
+                out.push((name, p));
+            }
+        }
+    }
+    out
+}
+
+/// The system's font for a language Pyrite's bundled fonts don't draw (Chinese, Japanese,
+/// Korean, Armenian, Georgian), if one is installed: the first of the language's usual fonts
+/// found (Noto, Source Han, the Windows and macOS defaults, DejaVu for Armenian and Georgian).
+/// `None` on the web and when none is there (the text then shows as boxes).
+pub fn script_font(lang: pyrite_i18n::Lang) -> Option<SystemFont> {
+    use pyrite_i18n::Lang;
+    if cfg!(target_arch = "wasm32") || lang.bundled_fonts() {
+        return None;
+    }
+    // (a file name's start, the face in Noto's CJK collection: JP 0, KR 1, SC 2, TC 3).
+    let noto = match lang {
+        Lang::Ja => 0,
+        Lang::Ko => 1,
+        Lang::ZhHant => 3,
+        _ => 2,
+    };
+    let wanted: &[(&str, u32)] = match lang {
+        Lang::Ja => &[
+            ("notosanscjkjp-regular", 0),
+            ("notosansjp-regular", 0),
+            ("sourcehansansjp-regular", 0),
+            ("yugothr.ttc", 0),
+            ("meiryo.ttc", 0),
+            ("msgothic.ttc", 0),
+            ("ヒラギノ角ゴシック w3", 0),
+            ("hiraginosans-w3", 0),
+        ],
+        Lang::Ko => &[
+            ("notosanscjkkr-regular", 0),
+            ("notosanskr-regular", 0),
+            ("sourcehansanskr-regular", 0),
+            ("malgun.ttf", 0),
+            ("applesdgothicneo.ttc", 0),
+            ("nanumgothic.ttf", 0),
+        ],
+        Lang::ZhHant => &[
+            ("notosanscjktc-regular", 0),
+            ("notosanstc-regular", 0),
+            ("sourcehansanstc-regular", 0),
+            ("msjh.ttc", 0),
+            ("pingfang.ttc", 0),
+        ],
+        Lang::ZhHans => &[
+            ("notosanscjksc-regular", 0),
+            ("notosanssc-regular", 0),
+            ("sourcehansanssc-regular", 0),
+            ("msyh.ttc", 0),
+            ("pingfang.ttc", 0),
+            ("hiragino sans gb", 0),
+            ("wqy-microhei", 0),
+            ("wqy-zenhei", 0),
+            ("droidsansfallbackfull", 0),
+        ],
+        Lang::Hy => &[("notosansarmenian-regular", 0), ("sylfaen.ttf", 0), ("mshtakan", 0), ("dejavusans.ttf", 0)],
+        Lang::Ka => &[("notosansgeorgian-regular", 0), ("sylfaen.ttf", 0), ("dejavusans.ttf", 0)],
+        _ => &[],
+    };
+    let cjk = matches!(lang, Lang::Ja | Lang::Ko | Lang::ZhHans | Lang::ZhHant);
+    let files = font_files();
+    let pick = wanted
+        .iter()
+        .find_map(|(start, i)| files.iter().find(|(n, _)| n.starts_with(start)).map(|(n, p)| (n, p, *i)))
+        // Noto's collection of every CJK language: the language's face.
+        .or_else(|| {
+            cjk.then(|| files.iter().find(|(n, _)| n.starts_with("notosanscjk-regular")).map(|(n, p)| (n, p, noto)))
+                .flatten()
+        })?;
+    let bytes = read_bytes(&FileAccess::Unrestricted, pick.1, MAX_FONT_BYTES).ok()?;
+    Some(SystemFont { name: pick.0.clone(), bytes, index: pick.2 })
+}

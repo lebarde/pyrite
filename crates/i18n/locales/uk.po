@@ -1,0 +1,2555 @@
+# Pyrite, uk (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Вставити таблицю"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Рядок"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Стовпець"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Формат"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Абзац"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Заголовок {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Вставити"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Вставити з буфера"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Відкрити в новій вкладці"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Копіювати шлях"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Пауза (пробіл)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Відтворити (пробіл)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Зупинити таймлапс"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Позиція в таймлапсі"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} нотатка"
+msgstr[1] "{n} нотатки"
+msgstr[2] "{n} нотаток"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Файли"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Відкрити сховище…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Сховище"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Нова нотатка"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Нова нотатка (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Нова тека"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Перейменувати…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Зворотні посилання"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Відкрийте нотатку зі сховища"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Пов’язані згадки"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Немає зворотних посилань"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Непов’язані згадки"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Немає непов’язаних згадок"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Пов’язати"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Вихідні посилання"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Посилання"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Немає посилань"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (цей тип файлів поки не показується)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "«{name}» немає у сховищі"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Пошук: слова, \"фраза\", -слово, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Перемістити вгору"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Перемістити вниз"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Видалити закладку"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Видалити властивість"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "назва"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "значення"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Додати властивість"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, рядок {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Режим читання: щоб змінити нотатку, перейдіть до редагування (Mod+E)."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Вихідний код"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Живий перегляд"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Читання"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Назва нотатки не може містити {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} слово"
+msgstr[1] "{n} слова"
+msgstr[2] "{n} слів"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Немає сховища"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Керувати сховищами…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Змінити сховище"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Довідка"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Закрити"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Жоден файл не відкрито"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Граф — натисніть, щоб показати його тут"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Полотно — натисніть, щоб показати його тут"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Нова вкладка — натисніть, щоб скористатися нею"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Команди"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Введіть назву нотатки…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Введіть команду…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Параметри команди"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter виконує · Esc повертає"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "«{file}» немає у сховищі"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Розмір таблиці"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (заголовок і {n} рядок)"
+msgstr[1] "{columns} × {rows} (заголовок і {n} рядки)"
+msgstr[2] "{columns} × {rows} (заголовок і {n} рядків)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Створити цю нотатку"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Ця нотатка"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Фільтр за шляхом…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "глибина"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Повторити"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Розгорнути граф знову"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (скорочено)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} точок · {l} посилань{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Ваші знання — як зоряне небо"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Нотатку змінено поза Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Інша програма змінила «{name}», поки ви редагували її тут."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Яку версію залишити?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Залишити обидві"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Ваша потрапить у нову нотатку з назвою «(conflict …)»"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Залишити мою"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Записати вашу версію поверх іншої"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Залишити іншу"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Ваші незбережені зміни буде відкинуто"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Перейменувати"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Поточна назва"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Нова назва"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Назва не може містити {c} (а також / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Назва не може бути порожньою."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Локальна історія · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Знімків цієї нотатки ще немає: знімок робиться під час збереження."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Відновити цю версію"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Скасування поверне все назад"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Керування агентами"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " на 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Слухає: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Файл ключа: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "У цьому вікні не відкрито каналу для агентів."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Запустіть застосунок із --control PORT або скористайтеся `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"Запитів: {count}, помилок: {failed} · доступно команд: {commands} · зміни підписано «{author}»"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Запитів ще немає"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Очистити"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Видалити нотатку"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Видалити «{name}»?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Вона потрапить у теку .trash сховища, звідки її можна відновити."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Видалити"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Такої теки немає."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Відкрити сховище"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Нещодавні сховища"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (відкрито)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Прибрати зі списку"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Тека"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: увійти до теки · Enter: відкрити як сховище · ↑ ↓: вибрати · Esc: закрити"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (сховище)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "і ще {more}: введіть більше літер назви"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Такої теки немає"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Відкрити як сховище"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Очікування системного діалогу…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Відкрити теку як сховище…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Вибрати теку в системному діалозі"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Налаштування"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Скинути"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Як у темі"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Закрити {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Закрити інші"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Розділити праворуч"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Розділити донизу"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Нова вкладка"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Нова вкладка (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+клацання: усе сховище в новій вкладці"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "помилка: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "аргумент {arg} — неприпустимий Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} потребує значення"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "немає команди"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "невідомий параметр `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "немає команди чи розділу `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "увага: формат виводу втрачає частину оформлення"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` не є портом (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "невідома команда `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: хибний JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "крок {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "помилка: --vault потребує теку"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "помилка: невідомий параметр `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Додати властивість"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Властивості › Метадані"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Змінити властивість"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Додати тег"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Властивості › Теги"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Перевірити керування агентами"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Інструменти › Агенти"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Кількість слів"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Рецензування › Правопис"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Відкрити нотатку на сьогодні"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Інструменти › Нотатки"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Вставити шаблон"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Записати макрос"
+
+#: location
+msgid "View › Macros"
+msgstr "Вигляд › Макроси"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Виконати макрос"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Автоматично оновлювати внутрішні посилання"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Налаштування › Файли й посилання"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Типове місце для нових нотаток"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Тека для нових нотаток"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Суворі розриви рядків"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Налаштування › Редактор"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Назва нових нотаток"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Типове місце для нових вкладень"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Розташування теки шаблонів"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Налаштування › Шаблони"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Формат дати в шаблонах"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Формат часу в шаблонах"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Мова"
+
+#: location
+msgid "Settings › General"
+msgstr "Налаштування › Загальні"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Поточна мова"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Відкрити палітру команд"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Вигляд › Палітра команд"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Підказки клавіш"
+
+#: location
+msgid "Agents"
+msgstr "Агенти"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Показати/сховати ліву панель"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Вигляд › Бічні панелі"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Показати/сховати праву панель"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Відкрити довідку"
+
+#: location
+msgid "View › Help"
+msgstr "Вигляд › Довідка"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Згорнути вікно"
+
+#: location
+msgid "View › Window"
+msgstr "Вигляд › Вікно"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Розгорнути або відновити вікно"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Закрити вікно"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Повноекранний режим"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Вигляд › Повний екран"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Режим повного екрана"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Налаштування › Повний екран"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Режим фокусу: приглушувати інші абзаци"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Режим фокусу: дозволити видалення"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Режим фокусу: тримати рядок по центру"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Показати провідник файлів"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Шукати в усіх файлах"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Показати теги"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Показати зворотні посилання"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Показати структуру"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Показати властивості файлу"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Розділити вертикально"
+
+#: location
+msgid "View › Panes"
+msgstr "Вигляд › Панелі"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Розділити горизонтально"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Перейти до наступної панелі"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Закрити розділення"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Нова вкладка"
+
+#: location
+msgid "View › Tabs"
+msgstr "Вигляд › Вкладки"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Закрити активну вкладку"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Закрити інші вкладки"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Наступна вкладка"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Попередня вкладка"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Перейти до вкладки"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Знову відкрити закриту вкладку"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Список вкладок"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Знову відкрити збережені вкладки"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Відкривати вкладки знову під час запуску"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Експортувати діаграми Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Знайти у файлі"
+
+#: location
+msgid "Search › In File"
+msgstr "Пошук › У файлі"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Замінити у файлі"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Шукати теги"
+
+#: location
+msgid "Search › Tags"
+msgstr "Пошук › Теги"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Відкрити швидкий перехід"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Пошук › Швидкий перехід"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Шукати у сховищі"
+
+#: location
+msgid "Search › Vault"
+msgstr "Пошук › Сховище"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Відкрити локальну історію"
+
+#: location
+msgid "File › Recovery"
+msgstr "Файл › Відновлення"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Показати знімок"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Відновити знімок"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Зробити знімок зараз"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Інтервал знімків"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Налаштування › Відновлення файлів"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Тривалість історії"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Нове полотно"
+
+#: location
+msgid "Canvas"
+msgstr "Полотно"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Відкрити полотно"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Додати картку на полотно"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Додати нотатку на полотно"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Додати медіа зі сховища на полотно"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Додати вебсторінку на полотно"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Додати групу на полотно"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Змінити картку"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Перемістити картку"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Змінити розмір картки"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Видалити картку"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "З’єднати картки"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Видалити стрілку"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Скасувати зміну полотна"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Повторити зміну полотна"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Дані полотна"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Ввести текст"
+
+#: location
+msgid "Keyboard"
+msgstr "Клавіатура"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Новий абзац"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Видалити назад"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Видалити вперед"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Видалити попереднє слово"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Видалити наступне слово"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Показати згадки"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Посилання › Навігація"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Пов’язати згадку"
+
+#: location
+msgid "Links › Creation"
+msgstr "Посилання › Створення"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Показати вихідні посилання"
+
+#: label file.new
+msgid "New Note"
+msgstr "Нова нотатка"
+
+#: location
+msgid "File"
+msgstr "Файл"
+
+#: label file.open
+msgid "Open"
+msgstr "Відкрити"
+
+#: label file.save
+msgid "Save"
+msgstr "Зберегти"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Зберегти як"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Розв’язати конфлікт із диском"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Перевірити зовнішні зміни"
+
+#: location
+msgid "File › Vault"
+msgstr "Файл › Сховище"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Перейменувати файл"
+
+#: location
+msgid "File › Operations"
+msgstr "Файл › Операції"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Видалити файл"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Показати в провіднику"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Показати у файловому менеджері системи"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Експортувати в PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Файл › Експорт"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Копіювати URL Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Файл › Копіювати шлях"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Копіювати шлях від теки сховища"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Копіювати шлях від кореня системи"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Додати вкладення"
+
+#: location
+msgid "File › Attachments"
+msgstr "Файл › Вкладення"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Розв’язати вбудовування"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Посилання › Вбудовування"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Файли сховища"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Теки сховища"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Огляд тек"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Доповнити шлях до теки"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Відкрити сховище"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Нещодавні сховища"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Відкрити останнє сховище"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Прибрати сховище зі списку"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Нова тека"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Перемістити файл"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Відкрити граф"
+
+#: location
+msgid "View › Graph"
+msgstr "Вигляд › Граф"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Відкрити подання графа"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Відкрити локальний граф"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Перемкнути сховище / ця нотатка"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Закрити подання графа"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Збільшити"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Зменшити"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Умістити у вікно"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Відтворити таймлапс"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Глибина локального графа"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Налаштування › Граф"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Дані графа"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Експортувати граф у SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Наступна клітинка"
+
+#: location
+msgid "Editor › Table"
+msgstr "Редактор › Таблиця"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Попередня клітинка"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Наступний рядок"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Ліворуч у таблиці"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Праворуч у таблиці"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Видалити назад у клітинці"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Видалити вперед у клітинці"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Вставити рядок нижче"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Вставити рядок вище"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Видалити рядок"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Вставити стовпець праворуч"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Вставити стовпець ліворуч"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Видалити стовпець"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Перемістити рядок угору"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Перемістити рядок униз"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Перемістити стовпець ліворуч"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Перемістити стовпець праворуч"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Вирівняти стовпець"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Додати рядок у кінець"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Додати стовпець у кінець"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Видалити таблицю"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Додати поточний файл до закладок"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Закладки › Редагування"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Додати теку до закладок"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Додати пошук до закладок"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Видалити закладку"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Перейменувати закладку"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Перемістити закладку"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Список закладок"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Закладки › Навігація"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Відкрити закладку"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Показати закладки"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Відкрити випадкову нотатку"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Навігація › Нотатки"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Жирний"
+
+#: location
+msgid "Home › Font"
+msgstr "Основне › Шрифт"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Курсив"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Закреслений"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Виділення кольором"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Код у рядку"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Заголовок"
+
+#: location
+msgid "Home › Styles"
+msgstr "Основне › Стилі"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Цитата"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Блок коду"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Маркований список"
+
+#: location
+msgid "Home › Insert"
+msgstr "Основне › Вставлення"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Нумерований список"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Список завдань"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Позначити/зняти позначку"
+
+#: location
+msgid "Home › Editing"
+msgstr "Основне › Редагування"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Згорнути/розгорнути"
+
+#: location
+msgid "View › Folding"
+msgstr "Вигляд › Згортання"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Згорнути/розгорнути виноску"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Згорнути все"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Розгорнути все"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Стан форматування"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Вставити внутрішнє посилання"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Вставити посилання Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Вставити вбудовування"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Перейти за посиланням"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Відкрити посилання поруч"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Пропонувати посилання"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Доповнити посилання"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Винести виділення в нотатку"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Посилання › Рефакторинг"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Ліворуч"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Праворуч"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Перемістити вгору"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Перемістити вниз"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Попереднє слово"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Наступне слово"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Попередній абзац"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Наступний абзац"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Початок абзацу"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Кінець абзацу"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Початок документа"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Кінець документа"
+
+#: label select.all
+msgid "Select All"
+msgstr "Виділити все"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Редагування › Виділення"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Задати виділення"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Виділити текст"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Скасувати"
+
+#: location
+msgid "Quick Access"
+msgstr "Швидкий доступ"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Повернути"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Копіювати"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Редагування › Буфер обміну"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Вирізати"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Повторити дію"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Світлий або темний режим"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Налаштування › Оформлення"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Перемкнути світлий/темний"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Перемкнути режим читання"
+
+#: location
+msgid "View › Modes"
+msgstr "Вигляд › Режими"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Перемкнути живий перегляд/вихідний код"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Вибрати вигляд редагування"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Вибрати тему"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Список тем"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Додати фрагмент CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Видалити фрагмент CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Вибрати акцентний колір"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Вибрати розмір тексту"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Вибрати шрифт"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Показувати заголовок у нотатці"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Показати/сховати панель форматування"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Показати/сховати підказки клавіш"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Розташування панелі форматування"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Словник тем"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Перевірити тему"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Дослідити стиль"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Стан оформлення"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Відмалювати рядки"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Змінити розмір розділення"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Відкрити налаштування"
+
+#: location
+msgid "View › Settings"
+msgstr "Вигляд › Налаштування"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Отримати текст"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Дослідити документ"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Структура"
+
+#: location
+msgid "View › Outline"
+msgstr "Вигляд › Структура"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Замінити текст"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Змінити заголовок"
+
+#: location
+msgid "File › Properties"
+msgstr "Файл › Властивості"
+
+#: hint
+msgid "Full screen"
+msgstr "Повний екран"
+
+#: hint
+msgid "Go to file"
+msgstr "Перейти до файлу"
+
+#: hint
+msgid "Close tab"
+msgstr "Закрити вкладку"
+
+#: hint
+msgid "Graph view"
+msgstr "Граф"
+
+#: hint
+msgid "Back to the note"
+msgstr "Назад до нотатки"
+
+#: hint
+msgid "Whole vault"
+msgstr "Усе сховище"
+
+#: hint
+msgid "Zoom in"
+msgstr "Збільшити"
+
+#: hint
+msgid "Zoom out"
+msgstr "Зменшити"
+
+#: hint
+msgid "Fit"
+msgstr "Умістити"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Таймлапс"
+
+#: hint
+msgid "New card"
+msgstr "Нова картка"
+
+#: hint
+msgid "Delete selected"
+msgstr "Видалити вибране"
+
+#: hint
+msgid "Edit"
+msgstr "Змінити"
+
+#: hint
+msgid "Find"
+msgstr "Знайти"
+
+#: hint
+msgid "Next cell"
+msgstr "Наступна клітинка"
+
+#: hint
+msgid "Previous cell"
+msgstr "Попередня клітинка"
+
+#: hint
+msgid "Next row"
+msgstr "Наступний рядок"
+
+#: hint
+msgid "New row"
+msgstr "Новий рядок"
+
+#: hint
+msgid "New column"
+msgstr "Новий стовпець"
+
+#: hint
+msgid "Follow link"
+msgstr "Перейти за посиланням"
+
+#: hint
+msgid "Open beside"
+msgstr "Відкрити поруч"
+
+#: hint
+msgid "Tick"
+msgstr "Позначити"
+
+#: hint
+msgid "Next task"
+msgstr "Наступне завдання"
+
+#: hint
+msgid "Reading view"
+msgstr "Режим читання"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Вставити рядок вище"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Вставити рядок нижче"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Перемістити рядок угору"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Перемістити рядок униз"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Вставити стовпець ліворуч"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Вставити стовпець праворуч"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Перемістити стовпець ліворуч"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Перемістити стовпець праворуч"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Ліворуч"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "По центру"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Праворуч"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Код"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Маркований список"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Нумерований список"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Список завдань"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Внутрішнє посилання"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Вбудовування"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Блок коду"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Як URL Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Від теки сховища"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Від кореня системи"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Заголовок 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Заголовок 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Заголовок 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Заголовок 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Заголовок 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Заголовок 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Звичайний текст"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "спершу відкрийте нотатку"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "спершу перейдіть до редагування (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Створити нотатку"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Теги"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Відсутні нотатки"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Сироти"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Додати картку (подвійне клацання по полотну)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Додати нотатку"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Додати медіа зі сховища"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Умістити у вікно"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Скасувати (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Повернути (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Перемістити до теки…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Виберіть зображення, PDF, звук або відео зі сховища…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Введіть назву шаблону…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Виберіть нотатку для додавання…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "сховище не відкрито"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "виберіть теку шаблонів у Налаштування › Шаблони"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "спершу виділіть текст"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "жодну вкладку не закрито"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "спершу відкрийте сховище"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "у вікні одна панель"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Усі команди є в палітрі команд (Mod+P) разом зі сполученнями клавіш."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "цей сеанс не зберігає знімків"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "на цьому полотні нічого скасовувати"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "полотно не відкрито"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "на цьому полотні нічого повторювати"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "у цій вкладці не відкрито полотна"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "нотатка не конфліктує зі своїм файлом"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "спершу збережіть нотатку (або запустіть із `path` зі сховища)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "цей сеанс не зберігає списку нещодавніх сховищ"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "спершу відкрийте нотатку зі сховища"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "спершу відкрийте граф над нотаткою"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "граф не відкрито"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "курсор не в таблиці"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "біля курсора не вводиться посилання"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "нічого скасовувати"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "нічого повертати"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "нічого повторювати"
+
+#: settings section
+msgid "General"
+msgstr "Загальні"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Мова меню, налаштувань і повідомлень. Автоматично: мова системи"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Автоматично (система)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Показувати підказки клавіш"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Рядок стану показує клавіші, корисні там, де ви є: Pyrite опановується в роботі"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Відкривати вкладки знову під час запуску"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Під час відкриття сховища повертаються нотатки й графи, відкриті у вкладках"
+
+#: settings section
+msgid "Editor"
+msgstr "Редактор"
+
+#: setting
+msgid "Default view"
+msgstr "Типовий вигляд"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Як показуються нотатки під час відкриття: живий перегляд приховує синтаксис Markdown, крім місця курсора"
+
+#: option
+msgid "Source mode"
+msgstr "Режим вихідного коду"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Суворі розриви рядків"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Вимк.: кожен розрив рядка видно так, як набрано. Увімк.: режим читання й експорт поєднують рядки абзацу, як Markdown: порожній рядок починає абзац, два пробіли в кінці рядка розривають його"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Панель форматування"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Панель кнопок Markdown у рамці нотатки"
+
+#: option
+msgid "Above the note"
+msgstr "Над нотаткою"
+
+#: option
+msgid "Under the note"
+msgstr "Під нотаткою"
+
+#: option
+msgid "Hidden"
+msgstr "Прихована"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Режим повного екрана"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "Що показує F11: усе вікно або режим фокусу лише з нотаткою"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Звичайний: усе вікно"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Режим фокусу: лише нотатка"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Режим фокусу: приглушувати інші абзаци"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Яскравим лишається тільки абзац, що набирається"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Режим фокусу: дозволити видалення"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Вимк.: Backspace, Delete, Вирізати й Скасувати нічого не роблять, щоб писати далі"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Режим фокусу: тримати рядок по центру"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Рядок, що набирається, лишається посередині екрана (прокручування як у друкарській машинці)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Файли й посилання"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Типове місце для нових нотаток"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Де «Нова нотатка» та посилання на відсутні нотатки створюють нотатки"
+
+#: option
+msgid "Vault folder"
+msgstr "Тека сховища"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Та сама тека, що й у поточного файлу"
+
+#: option
+msgid "In the folder specified below"
+msgstr "У теці, вказаній нижче"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Тека для створення нових нотаток"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Використовується, якщо місце вище — тека"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Тека сховища"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Назва нових нотаток"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Назва файлу нової нотатки (з 1, 2…, якщо її зайнято)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Типове місце для нових вкладень"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Куди потрапляють перетягнуті або додані файли: тека сховища або ./ для теки відкритої нотатки"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Автоматично оновлювати внутрішні посилання"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Перейменування або переміщення нотатки переписує посилання на неї"
+
+#: settings section
+msgid "Templates"
+msgstr "Шаблони"
+
+#: setting
+msgid "Template folder location"
+msgstr "Розташування теки шаблонів"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "«Вставити шаблон» пропонує нотатки з цієї теки"
+
+#: setting
+msgid "Date format"
+msgstr "Формат дати"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} у шаблоні: YYYY рік, MM місяць, DD день, dddd день тижня, MMMM назва місяця"
+
+#: setting
+msgid "Time format"
+msgstr "Формат часу"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} у шаблоні: HH години, mm хвилини, ss секунди"
+
+#: settings section
+msgid "File recovery"
+msgstr "Відновлення файлів"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Інтервал знімків"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Хвилини між двома знімками нотатки під час збереження (0: за кожного збереження); «Відкрити локальну історію» показує їх"
+
+#: unit
+msgid "min"
+msgstr "хв"
+
+#: setting
+msgid "History length"
+msgstr "Тривалість історії"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Скільки днів зберігається знімок"
+
+#: unit
+msgid "days"
+msgstr "дн."
+
+#: settings section
+msgid "Graph"
+msgstr "Граф"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Глибина локального графа"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "На скільки посилань від відкритої нотатки сягає кнопка графа"
+
+#: settings section
+msgid "Appearance"
+msgstr "Оформлення"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Базова колірна схема"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Світла або темна"
+
+#: option
+msgid "Light"
+msgstr "Світла"
+
+#: option
+msgid "Dark"
+msgstr "Темна"
+
+#: setting
+msgid "Show inline title"
+msgstr "Показувати заголовок у нотатці"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "Назва нотатки вгорі як заголовок; її зміна перейменовує нотатку"
+
+#: setting
+msgid "Theme"
+msgstr "Тема"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Тема, створена для однієї схеми, перемикається на неї"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (типова)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Акцентний колір"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Посилання, теги, курсор і виділення"
+
+#: setting
+msgid "Text font"
+msgstr "Шрифт тексту"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Шрифт нотатки (у комплекті: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Як у темі"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (друкарська машинка)"
+
+#: setting
+msgid "Interface font"
+msgstr "Шрифт інтерфейсу"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Шрифт панелей, смуг і меню"
+
+#: setting
+msgid "Font size"
+msgstr "Розмір тексту"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Розмір тексту нотатки в пікселях"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Пробіл"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Подвійне клацання"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

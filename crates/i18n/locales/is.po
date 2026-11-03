@@ -1,0 +1,2557 @@
+# Pyrite, is (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: is\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Setja inn töflu"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Röð"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Dálkur"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Snið"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Efnisgrein"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Fyrirsögn {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Setja inn"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Líma"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Opna í nýjum flipa"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Afrita slóð"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Hlé (bilslá)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Spila (bilslá)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Stöðva hraðspilun"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Staða í hraðspilun"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} minnispunktur"
+msgstr[1] "{n} minnispunktar"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Skrár"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Opna hvelfingu…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Hvelfing"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Nýr minnispunktur"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Nýr minnispunktur (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Ný mappa"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Endurnefna…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Bakvísanir"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Opnaðu minnispunkt úr hvelfingu"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Tengdar tilvísanir"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Engar bakvísanir"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Ótengdar tilvísanir"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Engar ótengdar tilvísanir"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Tengja"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Útvísanir"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Tenglar"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Engir tenglar"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (þessi skráartegund er ekki enn sýnd)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "„{name}“ er ekki í hvelfingunni"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Leita: orð, \"orðasamband\", -orð, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Færa upp"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Færa niður"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Fjarlægja bókamerki"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Fjarlægja eiginleika"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "nafn"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "gildi"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Bæta við eiginleika"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, lína {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Lesham: skiptu yfir í breytingu (Mod+E) til að breyta minnispunktinum."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Frumkóði"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Bein forskoðun"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Lestur"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Nafn minnispunkts má ekki innihalda {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} orð"
+msgstr[1] "{n} orð"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Engin hvelfing"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Stjórna hvelfingum…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Skipta um hvelfingu"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Hjálp"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Loka"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Engin skrá er opin"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Grafsýn — smelltu til að sýna hana hér"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Strigi — smelltu til að sýna hann hér"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Nýr flipi — smelltu til að nota hann"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Skipanir"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Sláðu inn nafn minnispunkts…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Sláðu inn skipun…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Færibreytur skipunar"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter keyrir · Esc fer til baka"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "„{file}“ er ekki í hvelfingunni"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Stærð töflu"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (haus og {n} röð)"
+msgstr[1] "{columns} × {rows} (haus og {n} raðir)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Búa til þennan minnispunkt"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Þessi minnispunktur"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Sía eftir slóð…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "dýpt"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Spila aftur"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Breiða grafið út aftur"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (stytt)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} punktar · {l} tenglar{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Þekking þín, eins og stjörnubjartur himinn"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Minnispunkti breytt utan Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Annað forrit breytti „{name}“ á meðan þú varst að breyta honum hér."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Hvaða útgáfu viltu halda?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Halda báðum"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Þín fer í nýjan minnispunkt sem heitir „(conflict …)“"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Halda minni"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Skrifa þína útgáfu yfir hina"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Halda hinni"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Óvistuðum breytingum þínum er hent"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Endurnefna"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Núverandi nafn"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Nýtt nafn"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Nafn má ekki innihalda {c} (né / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Hætta við"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Nafn má ekki vera autt."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Staðbundin saga · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Engin skyndimynd af þessum minnispunkti enn: hún er tekin við vistun."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Endurheimta þessa útgáfu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Afturkalla tekur það til baka"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Stjórnun umboðsmanna"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " á 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Hlustar: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Lykilskrá: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Engin rás fyrir umboðsmenn er opin í þessum glugga."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Ræstu forritið með --control PORT, eða notaðu `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} beiðnir, {failed} mistókust · {commands} skipanir tiltækar · breytingar undirritaðar „{author}“"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Engin beiðni enn"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Hreinsa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Eyða minnispunkti"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Eyða „{name}“?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr ""
+"Hann fer í möppuna .trash í hvelfingunni, þar sem hægt er að endurheimta hann."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Eyða"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Engin slík mappa."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Opna hvelfingu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Nýlegar hvelfingar"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (opin)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Fjarlægja af lista"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Mappa"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: fara í möppuna · Enter: opna sem hvelfingu · ↑ ↓: velja · Esc: loka"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (hvelfing)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "og {more} í viðbót: sláðu inn meira af nafninu"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Engin slík mappa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Opna sem hvelfingu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Bíð eftir glugga kerfisins…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Opna möppu sem hvelfingu…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Velja möppuna í glugga kerfisins"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Stillingar"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Endurstilla"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Þema sjálfgefið"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Loka {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Loka hinum"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Skipta til hægri"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Skipta niður"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Nýr flipi"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Nýr flipi (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+smellur: öll hvelfingin í nýjum flipa"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "villa: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "viðfangið {arg} er ekki gilt Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} þarf gildi"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "engin skipun"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "óþekktur valkostur `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "engin skipun eða svæði `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "athugið: úttakssniðið glatar hluta sniðsins"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` er ekki gátt (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "óþekkt skipun `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: ógilt JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "skref {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "villa: --vault þarf möppu"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "villa: óþekktur valkostur `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Bæta við eiginleika"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Eiginleikar › Lýsigögn"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Breyta eiginleika"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Bæta við merki"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Eiginleikar › Merki"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Skoða stjórnun umboðsmanna"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Verkfæri › Umboðsmenn"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Orðafjöldi"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Yfirlestur › Prófarkalestur"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Opna dagbókarfærslu dagsins"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Verkfæri › Minnispunktar"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Setja inn sniðmát"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Taka upp fjölva"
+
+#: location
+msgid "View › Macros"
+msgstr "Skoða › Fjölvar"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Keyra fjölva"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Uppfæra innri tengla sjálfvirkt"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Stillingar › Skrár og tenglar"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Sjálfgefin staðsetning nýrra minnispunkta"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Mappa fyrir nýja minnispunkta"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Strangar línuskiptingar"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Stillingar › Ritill"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Nafn nýrra minnispunkta"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Sjálfgefin staðsetning nýrra viðhengja"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Staðsetning sniðmátsmöppu"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Stillingar › Sniðmát"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Dagsetningarsnið sniðmáta"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Tímasnið sniðmáta"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Tungumál"
+
+#: location
+msgid "Settings › General"
+msgstr "Stillingar › Almennt"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Núverandi tungumál"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Opna skipanaspjald"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Skoða › Skipanaspjald"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Ábendingar um flýtilykla"
+
+#: location
+msgid "Agents"
+msgstr "Umboðsmenn"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Sýna/fela vinstri hliðarstiku"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Skoða › Hliðarstikur"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Sýna/fela hægri hliðarstiku"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Opna hjálp"
+
+#: location
+msgid "View › Help"
+msgstr "Skoða › Hjálp"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Lágmarka glugga"
+
+#: location
+msgid "View › Window"
+msgstr "Skoða › Gluggi"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Hámarka eða endurheimta glugga"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Loka glugga"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Allur skjárinn"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Skoða › Allur skjárinn"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Skjáfyllingarhamur"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Stillingar › Allur skjárinn"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Einbeitingarhamur: dempa aðrar efnisgreinar"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Einbeitingarhamur: leyfa eyðingu"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Einbeitingarhamur: halda línunni í miðjunni"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Sýna skráavafra"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Leita í öllum skrám"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Sýna merki"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Sýna bakvísanir"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Sýna yfirlit"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Sýna eiginleika skrár"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Skipta lóðrétt"
+
+#: location
+msgid "View › Panes"
+msgstr "Skoða › Rúður"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Skipta lárétt"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Fara í næstu rúðu"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Loka skiptingu"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Nýr flipi"
+
+#: location
+msgid "View › Tabs"
+msgstr "Skoða › Flipar"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Loka virkum flipa"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Loka öðrum flipum"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Næsti flipi"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Fyrri flipi"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Fara í flipa"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Opna lokaðan flipa aftur"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Listi yfir flipa"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Opna vistaða flipa aftur"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Opna flipa aftur við ræsingu"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Flytja út Mermaid-skýringarmyndir"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Finna í skrá"
+
+#: location
+msgid "Search › In File"
+msgstr "Leit › Í skrá"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Skipta út í skrá"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Leita að merkjum"
+
+#: location
+msgid "Search › Tags"
+msgstr "Leit › Merki"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Opna hraðskipti"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Leit › Hraðskipti"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Leita í hvelfingu"
+
+#: location
+msgid "Search › Vault"
+msgstr "Leit › Hvelfing"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Opna staðbundna sögu"
+
+#: location
+msgid "File › Recovery"
+msgstr "Skrá › Endurheimt"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Sýna skyndimynd"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Endurheimta skyndimynd"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Taka skyndimynd núna"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Bil milli skyndimynda"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Stillingar › Endurheimt skráa"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Lengd sögu"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Nýr strigi"
+
+#: location
+msgid "Canvas"
+msgstr "Strigi"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Opna striga"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Bæta spjaldi á striga"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Bæta minnispunkti á striga"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Bæta miðli úr hvelfingu á striga"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Bæta vefsíðu á striga"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Bæta hópi á striga"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Breyta spjaldi"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Færa spjald"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Breyta stærð spjalds"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Fjarlægja spjald"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Tengja spjöld"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Fjarlægja ör"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Afturkalla breytingu á striga"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Endurgera breytingu á striga"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Gögn striga"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Slá inn texta"
+
+#: location
+msgid "Keyboard"
+msgstr "Lyklaborð"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Ný efnisgrein"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Eyða afturábak"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Eyða áfram"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Eyða fyrra orði"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Eyða næsta orði"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Sýna tilvísanir"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Tenglar › Leiðsögn"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Tengja tilvísun"
+
+#: location
+msgid "Links › Creation"
+msgstr "Tenglar › Gerð"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Sýna útvísanir"
+
+#: label file.new
+msgid "New Note"
+msgstr "Nýr minnispunktur"
+
+#: location
+msgid "File"
+msgstr "Skrá"
+
+#: label file.open
+msgid "Open"
+msgstr "Opna"
+
+#: label file.save
+msgid "Save"
+msgstr "Vista"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Vista sem"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Leysa árekstur við disk"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Athuga utanaðkomandi breytingar"
+
+#: location
+msgid "File › Vault"
+msgstr "Skrá › Hvelfing"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Endurnefna skrá"
+
+#: location
+msgid "File › Operations"
+msgstr "Skrá › Aðgerðir"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Eyða skrá"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Sýna í vafra"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Sýna í skráastjóra kerfisins"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Flytja út í PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Skrá › Útflutningur"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Afrita Pyrite-slóð"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Skrá › Afrita slóð"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Afrita slóð frá hvelfingarmöppu"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Afrita slóð frá rót kerfisins"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Bæta við viðhengi"
+
+#: location
+msgid "File › Attachments"
+msgstr "Skrá › Viðhengi"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Leysa ívafningu"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Tenglar › Ívafningar"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Skrár hvelfingar"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Möppur hvelfingar"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Skoða möppur"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Ljúka slóð möppu"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Opna hvelfingu"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Nýlegar hvelfingar"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Opna síðustu hvelfingu"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Fjarlægja hvelfingu af lista"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Ný mappa"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Færa skrá"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Opna graf"
+
+#: location
+msgid "View › Graph"
+msgstr "Skoða › Graf"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Opna grafsýn"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Opna staðbundið graf"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Víxla hvelfing / þessi minnispunktur"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Loka grafsýn"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Stækka"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Minnka"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Laga að glugga"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Spila hraðspilun"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Dýpt staðbundins grafs"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Stillingar › Graf"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Gögn grafs"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Flytja graf út sem SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Næsti reitur"
+
+#: location
+msgid "Editor › Table"
+msgstr "Ritill › Tafla"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Fyrri reitur"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Næsta röð"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Til vinstri í töflu"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Til hægri í töflu"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Eyða afturábak í reit"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Eyða áfram í reit"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Setja inn röð fyrir neðan"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Setja inn röð fyrir ofan"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Eyða röð"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Setja inn dálk til hægri"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Setja inn dálk til vinstri"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Eyða dálki"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Færa röð upp"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Færa röð niður"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Færa dálk til vinstri"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Færa dálk til hægri"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Jafna dálk"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Bæta röð við í lokin"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Bæta dálki við í lokin"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Eyða töflu"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Setja bókamerki á núverandi skrá"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Bókamerki › Breyting"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Setja bókamerki á möppu"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Setja bókamerki á leit"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Fjarlægja bókamerki"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Endurnefna bókamerki"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Færa bókamerki"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Listi yfir bókamerki"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Bókamerki › Leiðsögn"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Opna bókamerki"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Sýna bókamerki"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Opna handahófskenndan minnispunkt"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Leiðsögn › Minnispunktar"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Feitletrað"
+
+#: location
+msgid "Home › Font"
+msgstr "Heim › Leturgerð"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Skáletrað"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Yfirstrikað"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Áherslulitur"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Kóði í línu"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Fyrirsögn"
+
+#: location
+msgid "Home › Styles"
+msgstr "Heim › Stílar"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Tilvitnun"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Kóðabálkur"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Punktalisti"
+
+#: location
+msgid "Home › Insert"
+msgstr "Heim › Setja inn"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Númeraður listi"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Verkefnalisti"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Haka við/afhaka"
+
+#: location
+msgid "Home › Editing"
+msgstr "Heim › Breyting"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Fella saman/breiða út"
+
+#: location
+msgid "View › Folding"
+msgstr "Skoða › Samfelling"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Fella saman/breiða út áherslureit"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Fella allt saman"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Breiða allt út"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Staða sniðs"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Setja inn innri tengil"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Setja inn Markdown-tengil"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Setja inn ívafningu"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Fylgja tengli"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Opna tengil við hliðina"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Stinga upp á tenglum"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Ljúka tengli"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Færa val í minnispunkt"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Tenglar › Endurskipulagning"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Til vinstri"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Til hægri"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Færa upp"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Færa niður"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Fyrra orð"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Næsta orð"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Fyrri efnisgrein"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Næsta efnisgrein"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Upphaf efnisgreinar"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Lok efnisgreinar"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Upphaf skjals"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Lok skjals"
+
+#: label select.all
+msgid "Select All"
+msgstr "Velja allt"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Breyta › Val"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Stilla val"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Velja texta"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Afturkalla"
+
+#: location
+msgid "Quick Access"
+msgstr "Flýtiaðgangur"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Endurgera"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Afrita"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Breyta › Klippispjald"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Klippa"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Endurtaka"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Ljós eða dökkur hamur"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Stillingar › Útlit"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Víxla ljóst/dökkt"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Víxla lesham"
+
+#: location
+msgid "View › Modes"
+msgstr "Skoða › Hamir"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Víxla beinni forskoðun/frumkóða"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Velja breytingasýn"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Velja þema"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Listi yfir þemu"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Bæta við CSS-búti"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Fjarlægja CSS-búta"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Velja áherslulit"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Velja textastærð"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Velja leturgerð"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Sýna titil í minnispunkti"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Sýna/fela sniðstiku"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Sýna/fela ábendingar um flýtilykla"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Staðsetning sniðstiku"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Orðaforði þema"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Athuga þema"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Skoða stíl"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Staða útlits"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Teikna línur"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Breyta stærð skiptingar"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Opna stillingar"
+
+#: location
+msgid "View › Settings"
+msgstr "Skoða › Stillingar"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Lesa texta"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Skoða skjal"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Yfirlit"
+
+#: location
+msgid "View › Outline"
+msgstr "Skoða › Yfirlit"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Skipta út texta"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Breyta titli"
+
+#: location
+msgid "File › Properties"
+msgstr "Skrá › Eiginleikar"
+
+#: hint
+msgid "Full screen"
+msgstr "Allur skjárinn"
+
+#: hint
+msgid "Go to file"
+msgstr "Fara í skrá"
+
+#: hint
+msgid "Close tab"
+msgstr "Loka flipa"
+
+#: hint
+msgid "Graph view"
+msgstr "Grafsýn"
+
+#: hint
+msgid "Back to the note"
+msgstr "Aftur í minnispunkt"
+
+#: hint
+msgid "Whole vault"
+msgstr "Öll hvelfingin"
+
+#: hint
+msgid "Zoom in"
+msgstr "Stækka"
+
+#: hint
+msgid "Zoom out"
+msgstr "Minnka"
+
+#: hint
+msgid "Fit"
+msgstr "Laga að"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Hraðspilun"
+
+#: hint
+msgid "New card"
+msgstr "Nýtt spjald"
+
+#: hint
+msgid "Delete selected"
+msgstr "Eyða völdu"
+
+#: hint
+msgid "Edit"
+msgstr "Breyta"
+
+#: hint
+msgid "Find"
+msgstr "Finna"
+
+#: hint
+msgid "Next cell"
+msgstr "Næsti reitur"
+
+#: hint
+msgid "Previous cell"
+msgstr "Fyrri reitur"
+
+#: hint
+msgid "Next row"
+msgstr "Næsta röð"
+
+#: hint
+msgid "New row"
+msgstr "Ný röð"
+
+#: hint
+msgid "New column"
+msgstr "Nýr dálkur"
+
+#: hint
+msgid "Follow link"
+msgstr "Fylgja tengli"
+
+#: hint
+msgid "Open beside"
+msgstr "Opna við hliðina"
+
+#: hint
+msgid "Tick"
+msgstr "Haka við"
+
+#: hint
+msgid "Next task"
+msgstr "Næsta verkefni"
+
+#: hint
+msgid "Reading view"
+msgstr "Lesham"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Setja inn röð fyrir ofan"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Setja inn röð fyrir neðan"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Færa röð upp"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Færa röð niður"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Setja inn dálk til vinstri"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Setja inn dálk til hægri"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Færa dálk til vinstri"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Færa dálk til hægri"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Vinstrijafna"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Miðja"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Hægrijafna"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Kóði"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Punktalisti"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Númeraður listi"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Verkefnalisti"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Innri tengill"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Ívafning"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Kóðabálkur"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Sem Pyrite-slóð"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Frá hvelfingarmöppu"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Frá rót kerfisins"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Fyrirsögn 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Fyrirsögn 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Fyrirsögn 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Fyrirsögn 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Fyrirsögn 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Fyrirsögn 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Venjulegur texti"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "opnaðu fyrst minnispunkt"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "skiptu fyrst yfir í breytingu (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Búa til nýjan minnispunkt"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Merki"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Minnispunktar sem vantar"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Munaðarlausir"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Bæta við spjaldi (tvísmelltu á strigann)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Bæta við minnispunkti"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Bæta við miðli úr hvelfingu"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Laga að glugga"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Afturkalla (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Endurgera (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Færa í möppu…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Veldu mynd, PDF, hljóð eða myndskeið úr hvelfingunni…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Sláðu inn nafn sniðmáts…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Veldu minnispunkt til að bæta við…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "engin hvelfing er opin"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "veldu sniðmátsmöppu í Stillingar › Sniðmát"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "veldu fyrst einhvern texta"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "engum flipa hefur verið lokað"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "opnaðu fyrst hvelfingu"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "glugginn hefur eina rúðu"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Allar skipanir eru í skipanaspjaldinu (Mod+P), ásamt flýtilyklum."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "þessi seta geymir ekki skyndimyndir"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "ekkert til að afturkalla á þessum striga"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "enginn strigi er opinn"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "ekkert til að endurgera á þessum striga"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "enginn strigi er opinn í þessum flipa"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "minnispunkturinn stangast ekki á við skrána sína"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "vistaðu fyrst minnispunktinn (eða keyrðu með `path` úr hvelfingu)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "þessi seta geymir ekki lista yfir nýlegar hvelfingar"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "opnaðu fyrst minnispunkt úr hvelfingunni"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "opnaðu fyrst grafsýn yfir minnispunkti"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "grafsýnin er ekki opin"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "bendillinn er ekki í töflu"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "enginn tengill er sleginn inn við bendilinn"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "ekkert til að afturkalla"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "ekkert til að endurgera"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "ekkert til að endurtaka"
+
+#: settings section
+msgid "General"
+msgstr "Almennt"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"Tungumál valmynda, stillinga og skilaboða. Sjálfvirkt: tungumál kerfisins"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Sjálfvirkt (kerfi)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Sýna ábendingar um flýtilykla"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Stöðustikan sýnir lyklana sem gagnast þar sem þú ert: Pyrite lærist við notkun"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Opna flipa aftur við ræsingu"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Þegar hvelfingin er opnuð koma aftur minnispunktar og gröf sem voru opin í flipum"
+
+#: settings section
+msgid "Editor"
+msgstr "Ritill"
+
+#: setting
+msgid "Default view"
+msgstr "Sjálfgefin sýn"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Hvernig minnispunktar birtast þegar þeir eru opnaðir: bein forskoðun felur Markdown-málskipan nema þar sem bendillinn er"
+
+#: option
+msgid "Source mode"
+msgstr "Frumkóðahamur"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Strangar línuskiptingar"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Slökkt: hver línuskipting birtist eins og hún var slegin inn. Kveikt: lesham og útflutningur sameina línur efnisgreinar, eins og Markdown: auð lína byrjar efnisgrein, tvö bil í lok línu brjóta hana"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Sniðstika"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Stika Markdown-hnappa í ramma minnispunktsins"
+
+#: option
+msgid "Above the note"
+msgstr "Fyrir ofan minnispunktinn"
+
+#: option
+msgid "Under the note"
+msgstr "Fyrir neðan minnispunktinn"
+
+#: option
+msgid "Hidden"
+msgstr "Falin"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Skjáfyllingarhamur"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Hvað F11 sýnir: allan gluggann eða einbeitingarham með minnispunktinum einum"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Venjulegt: allur glugginn"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Einbeitingarhamur: aðeins minnispunkturinn"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Einbeitingarhamur: dempa aðrar efnisgreinar"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Aðeins efnisgreinin sem skrifuð er helst björt"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Einbeitingarhamur: leyfa eyðingu"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Slökkt: Backspace, Delete, Klippa og Afturkalla gera ekkert, svo þú haldir áfram að skrifa"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Einbeitingarhamur: halda línunni í miðjunni"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Línan sem skrifuð er helst í miðjum skjánum (ritvélarskrun)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Skrár og tenglar"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Sjálfgefin staðsetning nýrra minnispunkta"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr ""
+"Hvar Nýr minnispunktur og tenglar í minnispunkta sem vantar búa til minnispunkta"
+
+#: option
+msgid "Vault folder"
+msgstr "Hvelfingarmappa"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Sama mappa og núverandi skrá"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Í möppunni sem tilgreind er hér fyrir neðan"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Mappa til að búa til nýja minnispunkta í"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Notuð þegar staðsetningin hér að ofan er mappa"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Hvelfingarmappa"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Nafn nýrra minnispunkta"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Skráarheiti nýs minnispunkts (með 1, 2… ef það er tekið)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Sjálfgefin staðsetning nýrra viðhengja"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Hvert skrár sem dregnar eru inn eða bætt við fara: mappa í hvelfingunni, eða ./ fyrir möppu opna minnispunktsins"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Uppfæra innri tengla sjálfvirkt"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Að endurnefna eða færa minnispunkt endurskrifar tenglana í hann"
+
+#: settings section
+msgid "Templates"
+msgstr "Sniðmát"
+
+#: setting
+msgid "Template folder location"
+msgstr "Staðsetning sniðmátsmöppu"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Setja inn sniðmát býður minnispunkta úr þessari möppu"
+
+#: setting
+msgid "Date format"
+msgstr "Dagsetningarsnið"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} í sniðmáti: YYYY ár, MM mánuður, DD dagur, dddd vikudagur, MMMM heiti mánaðar"
+
+#: setting
+msgid "Time format"
+msgstr "Tímasnið"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} í sniðmáti: HH klukkustundir, mm mínútur, ss sekúndur"
+
+#: settings section
+msgid "File recovery"
+msgstr "Endurheimt skráa"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Bil milli skyndimynda"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Mínútur milli tveggja skyndimynda af minnispunkti við vistun (0: við hverja vistun); Opna staðbundna sögu listar þær"
+
+#: unit
+msgid "min"
+msgstr "mín."
+
+#: setting
+msgid "History length"
+msgstr "Lengd sögu"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Dagar sem skyndimynd er geymd"
+
+#: unit
+msgid "days"
+msgstr "dagar"
+
+#: settings section
+msgid "Graph"
+msgstr "Graf"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Dýpt staðbundins grafs"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Hversu marga tengla frá opna minnispunktinum grafhnappurinn nær"
+
+#: settings section
+msgid "Appearance"
+msgstr "Útlit"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Grunnlitasamsetning"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Ljóst eða dökkt"
+
+#: option
+msgid "Light"
+msgstr "Ljóst"
+
+#: option
+msgid "Dark"
+msgstr "Dökkt"
+
+#: setting
+msgid "Show inline title"
+msgstr "Sýna titil í minnispunkti"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Nafn minnispunktsins efst sem titill; ef því er breytt er minnispunkturinn endurnefndur"
+
+#: setting
+msgid "Theme"
+msgstr "Þema"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Þema sem gert er fyrir eina samsetningu skiptir yfir í hana"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (sjálfgefið)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Áherslulitur"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Tenglar, merki, bendillinn og val"
+
+#: setting
+msgid "Text font"
+msgstr "Leturgerð texta"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr ""
+"Leturgerð minnispunktsins (fylgja með: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Þema sjálfgefið"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (ritvél)"
+
+#: setting
+msgid "Interface font"
+msgstr "Leturgerð viðmóts"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Leturgerð spjalda, stika og valmynda"
+
+#: setting
+msgid "Font size"
+msgstr "Textastærð"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Textastærð minnispunktsins, í dílum"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Bilslá"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Tvísmellur"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

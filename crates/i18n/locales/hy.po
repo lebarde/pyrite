@@ -1,0 +1,2556 @@
+# Pyrite, hy (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: hy\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Տեղադրել աղյուսակ"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Տող"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Սյունակ"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Ձևաչափ"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Պարբերություն"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Վերնագիր {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Տեղադրել"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Փակցնել"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Բացել նոր ներդիրում"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Պատճենել ուղին"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Դադար (բացատ)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Նվագարկել (բացատ)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Կանգնեցնել արագացված ցուցադրումը"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Դիրքը արագացված ցուցադրման մեջ"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} նշում"
+msgstr[1] "{n} նշում"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Ֆայլեր"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Բացել պահոց…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Պահոց"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Նոր նշում"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Նոր նշում (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Նոր թղթապանակ"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Վերանվանել…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Հետադարձ հղումներ"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Բացեք պահոցի նշումներից մեկը"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Կապված հիշատակումներ"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Հետադարձ հղումներ չկան"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Չկապված հիշատակումներ"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Չկապված հիշատակումներ չկան"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Կապել"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Ելքային հղումներ"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Հղումներ"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Հղումներ չկան"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (այս տեսակի ֆայլը դեռ չի ցուցադրվում)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "«{name}»-ը պահոցում չէ"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Որոնում՝ բառեր, \"արտահայտություն\", -բառ, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Տեղափոխել վեր"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Տեղափոխել վար"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Հեռացնել էջանիշը"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Հեռացնել հատկությունը"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "անուն"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "արժեք"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Ավելացնել հատկություն"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, տող {line}՝ {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Ընթերցման տեսք՝ նշումը փոխելու համար անցեք խմբագրման (Mod+E)։"
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Աղբյուր"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Ուղիղ նախադիտում"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Ընթերցում"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Նշման անունը չի կարող պարունակել {c}։"
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} բառ"
+msgstr[1] "{n} բառ"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Պահոց չկա"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Կառավարել պահոցները…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Փոխել պահոցը"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Օգնություն"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Փակել"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Բաց ֆայլ չկա"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Գրաֆի տեսք — սեղմեք՝ այստեղ ցուցադրելու համար"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Կտավ — սեղմեք՝ այստեղ ցուցադրելու համար"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Նոր ներդիր — սեղմեք՝ օգտագործելու համար"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Հրամաններ"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Մուտքագրեք նշման անունը…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Մուտքագրեք հրաման…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Հրամանի պարամետրերը"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter-ը կատարում է · Esc-ը հետ է գնում"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "«{file}»-ը պահոցում չէ"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Աղյուսակի չափը"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (վերնագրային տող և {n} տող)"
+msgstr[1] "{columns} × {rows} (վերնագրային տող և {n} տող)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Ստեղծել այս նշումը"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Այս նշումը"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Զտել ըստ ուղու…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "խորություն"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Կրկին նվագարկել"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Կրկին բացել գրաֆը"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (կրճատված)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} կետ · {l} հղում{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Ձեր գիտելիքը՝ որպես աստղազարդ երկինք"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Նշումը փոխվել է Pyrite-ից դուրս"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Մեկ այլ ծրագիր փոխեց «{name}»-ը, մինչ դուք այն խմբագրում էիք այստեղ։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Ո՞ր տարբերակը պահել"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Պահել երկուսն էլ"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Ձերը կգնա «(conflict …)» անունով նոր նշման մեջ"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Պահել իմը"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Գրել ձեր տարբերակը մյուսի վրա"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Պահել մյուսը"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Չպահված փոփոխությունները կչեղարկվեն"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Վերանվանել"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Ընթացիկ անուն"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Նոր անուն"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Անունը չի կարող պարունակել {c} (ոչ էլ / \\ : * ? \" < > |)։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Անունը չի կարող դատարկ լինել։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Տեղային պատմություն · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Այս նշման պատկերաքաշ դեռ չկա. այն ստեղծվում է պահելիս։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Վերականգնել այս տարբերակը"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Հետարկումը վերադարձնում է այն"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Գործակալների կառավարում"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " 127.0.0.1:{port} հասցեում"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Լսում է՝ {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Բանալու ֆայլ՝ {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Այս պատուհանում գործակալների ալիք բաց չէ։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Գործարկեք հավելվածը --control PORT-ով կամ օգտագործեք `pyrite-cli mcp` / `serve`։"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"Հարցումներ՝ {count}, ձախողված՝ {failed} · հասանելի հրամաններ՝ {commands} · փոփոխությունները ստորագրել է «{author}»-ը"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Դեռ հարցում չկա"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Մաքրել"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Ջնջել նշումը"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Ջնջե՞լ «{name}»-ը"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Այն կգնա պահոցի .trash թղթապանակ, որտեղից կարելի է վերականգնել։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Ջնջել"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Այդպիսի թղթապանակ չկա։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Բացել պահոց"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Վերջին պահոցները"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (բաց)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Հեռացնել ցանկից"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Թղթապանակ"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab՝ մտնել թղթապանակ · Enter՝ բացել որպես պահոց · ↑ ↓՝ ընտրել · Esc՝ փակել"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (պահոց)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "և ևս {more}՝ մուտքագրեք անվան ավելի մեծ մասը"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Այդպիսի թղթապանակ չկա"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Բացել որպես պահոց"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Սպասում է համակարգի երկխոսությանը…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Բացել թղթապանակը որպես պահոց…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Ընտրել թղթապանակը համակարգի երկխոսությունում"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Կարգավորումներ"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Վերակայել"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Թեմայինը"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Փակել {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Փակել մյուսները"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Բաժանել աջ"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Բաժանել ներքև"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Նոր ներդիր"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Նոր ներդիր (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+սեղմում՝ ամբողջ պահոցը նոր ներդիրում"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "սխալ՝ {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "{arg} արգումենտը վավեր Unicode չէ"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag}-ին արժեք է պետք"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "հրաման չկա"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "անհայտ ընտրանք `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "`{name}` հրաման կամ տիրույթ չկա"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "նշում՝ ելքային ձևաչափը կորցնում է ձևավորման մի մասը"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control՝ `{value}`-ը պորտ չէ (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "անհայտ հրաման `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}՝ սխալ JSON՝ {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "քայլ {n} ({id})՝ {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "սխալ՝ --vault-ին թղթապանակ է պետք"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "սխալ՝ անհայտ ընտրանք `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Ավելացնել հատկություն"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Հատկություններ › Մետատվյալներ"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Խմբագրել հատկությունը"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Ավելացնել պիտակ"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Հատկություններ › Պիտակներ"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Դիտել գործակալների կառավարումը"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Գործիքներ › Գործակալներ"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Բառերի քանակ"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Ստուգում › Սրբագրում"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Բացել այսօրվա օրագրային նշումը"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Գործիքներ › Նշումներ"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Տեղադրել ձևանմուշ"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Ձայնագրել մակրո"
+
+#: location
+msgid "View › Macros"
+msgstr "Տեսք › Մակրոներ"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Գործարկել մակրո"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Ավտոմատ թարմացնել ներքին հղումները"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Կարգավորումներ › Ֆայլեր և հղումներ"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Նոր նշումների լռելյայն տեղը"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Նոր նշումների թղթապանակ"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Խիստ տողադարձեր"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Կարգավորումներ › Խմբագրիչ"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Նոր նշումների անունը"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Նոր կցորդների լռելյայն տեղը"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Ձևանմուշների թղթապանակի տեղը"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Կարգավորումներ › Ձևանմուշներ"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Ձևանմուշների ամսաթվի ձևաչափ"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Ձևանմուշների ժամի ձևաչափ"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Լեզու"
+
+#: location
+msgid "Settings › General"
+msgstr "Կարգավորումներ › Ընդհանուր"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Ընթացիկ լեզու"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Բացել հրամանների ներկապնակը"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Տեսք › Հրամանների ներկապնակ"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Արագ ստեղների հուշումներ"
+
+#: location
+msgid "Agents"
+msgstr "Գործակալներ"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Ցույց տալ/թաքցնել ձախ կողագոտին"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Տեսք › Կողագոտիներ"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Ցույց տալ/թաքցնել աջ կողագոտին"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Բացել օգնությունը"
+
+#: location
+msgid "View › Help"
+msgstr "Տեսք › Օգնություն"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Փոքրացնել պատուհանը"
+
+#: location
+msgid "View › Window"
+msgstr "Տեսք › Պատուհան"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Մեծացնել կամ վերականգնել պատուհանը"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Փակել պատուհանը"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Լիաէկրան"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Տեսք › Լիաէկրան"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Լիաէկրան ռեժիմ"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Կարգավորումներ › Լիաէկրան"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Կենտրոնացման ռեժիմ՝ մգացնել մյուս պարբերությունները"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Կենտրոնացման ռեժիմ՝ թույլատրել ջնջումը"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Կենտրոնացման ռեժիմ՝ պահել տողը մեջտեղում"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Ցույց տալ ֆայլերի զննիչը"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Որոնել բոլոր ֆայլերում"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Ցույց տալ պիտակները"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Ցույց տալ հետադարձ հղումները"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Ցույց տալ կառուցվածքը"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Ցույց տալ ֆայլի հատկությունները"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Բաժանել ուղղահայաց"
+
+#: location
+msgid "View › Panes"
+msgstr "Տեսք › Վահանակներ"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Բաժանել հորիզոնական"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Անցնել հաջորդ վահանակին"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Փակել բաժանումը"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Նոր ներդիր"
+
+#: location
+msgid "View › Tabs"
+msgstr "Տեսք › Ներդիրներ"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Փակել ակտիվ ներդիրը"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Փակել մյուս ներդիրները"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Հաջորդ ներդիր"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Նախորդ ներդիր"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Անցնել ներդիրին"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Կրկին բացել փակված ներդիրը"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Ներդիրների ցանկ"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Կրկին բացել պահված ներդիրները"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Գործարկելիս կրկին բացել ներդիրները"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Արտահանել Mermaid գծապատկերները"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Գտնել ֆայլում"
+
+#: location
+msgid "Search › In File"
+msgstr "Որոնում › Ֆայլում"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Փոխարինել ֆայլում"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Որոնել պիտակներ"
+
+#: location
+msgid "Search › Tags"
+msgstr "Որոնում › Պիտակներ"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Բացել արագ փոխարկիչը"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Որոնում › Արագ փոխարկիչ"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Որոնել պահոցում"
+
+#: location
+msgid "Search › Vault"
+msgstr "Որոնում › Պահոց"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Բացել տեղային պատմությունը"
+
+#: location
+msgid "File › Recovery"
+msgstr "Ֆայլ › Վերականգնում"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Ցույց տալ պատկերաքաշը"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Վերականգնել պատկերաքաշը"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Ստեղծել պատկերաքաշ հիմա"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Պատկերաքաշերի միջակայք"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Կարգավորումներ › Ֆայլերի վերականգնում"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Պատմության տևողություն"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Նոր կտավ"
+
+#: location
+msgid "Canvas"
+msgstr "Կտավ"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Բացել կտավը"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Ավելացնել քարտ կտավին"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Ավելացնել նշում կտավին"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Ավելացնել մեդիա պահոցից կտավին"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Ավելացնել վեբ էջ կտավին"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Ավելացնել խումբ կտավին"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Խմբագրել քարտը"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Տեղափոխել քարտը"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Փոխել քարտի չափը"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Հեռացնել քարտը"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Միացնել քարտերը"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Հեռացնել սլաքը"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Հետարկել կտավի փոփոխությունը"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Վերարկել կտավի փոփոխությունը"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Կտավի տվյալներ"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Մուտքագրել տեքստ"
+
+#: location
+msgid "Keyboard"
+msgstr "Ստեղնաշար"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Նոր պարբերություն"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Ջնջել ետ"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Ջնջել առաջ"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Ջնջել նախորդ բառը"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Ջնջել հաջորդ բառը"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Ցույց տալ հիշատակումները"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Հղումներ › Նավարկում"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Կապել հիշատակումը"
+
+#: location
+msgid "Links › Creation"
+msgstr "Հղումներ › Ստեղծում"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Ցույց տալ ելքային հղումները"
+
+#: label file.new
+msgid "New Note"
+msgstr "Նոր նշում"
+
+#: location
+msgid "File"
+msgstr "Ֆայլ"
+
+#: label file.open
+msgid "Open"
+msgstr "Բացել"
+
+#: label file.save
+msgid "Save"
+msgstr "Պահել"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Պահել որպես"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Լուծել հակասությունը սկավառակի հետ"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Ստուգել արտաքին փոփոխությունները"
+
+#: location
+msgid "File › Vault"
+msgstr "Ֆայլ › Պահոց"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Վերանվանել ֆայլը"
+
+#: location
+msgid "File › Operations"
+msgstr "Ֆայլ › Գործողություններ"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Ջնջել ֆայլը"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Ցույց տալ զննիչում"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Ցույց տալ համակարգի ֆայլերի կառավարիչում"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Արտահանել PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Ֆայլ › Արտահանում"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Պատճենել Pyrite URL-ը"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Ֆայլ › Պատճենել ուղին"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Պատճենել ուղին պահոցի թղթապանակից"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Պատճենել ուղին համակարգի արմատից"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Ավելացնել կցորդ"
+
+#: location
+msgid "File › Attachments"
+msgstr "Ֆայլ › Կցորդներ"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Լուծել ներդրումը"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Հղումներ › Ներդրումներ"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Պահոցի ֆայլերը"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Պահոցի թղթապանակները"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Զննել թղթապանակները"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Լրացնել թղթապանակի ուղին"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Բացել պահոցը"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Վերջին պահոցները"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Բացել վերջին պահոցը"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Հեռացնել պահոցը ցանկից"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Նոր թղթապանակ"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Տեղափոխել ֆայլը"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Բացել գրաֆը"
+
+#: location
+msgid "View › Graph"
+msgstr "Տեսք › Գրաֆ"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Բացել գրաֆի տեսքը"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Բացել տեղային գրաֆը"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Փոխարկել պահոց / այս նշումը"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Փակել գրաֆի տեսքը"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Մեծացնել"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Փոքրացնել"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Տեղավորել պատուհանում"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Նվագարկել արագացված"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Տեղային գրաֆի խորությունը"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Կարգավորումներ › Գրաֆ"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Գրաֆի տվյալներ"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Արտահանել գրաֆը որպես SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Հաջորդ վանդակ"
+
+#: location
+msgid "Editor › Table"
+msgstr "Խմբագրիչ › Աղյուսակ"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Նախորդ վանդակ"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Հաջորդ տող"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Ձախ աղյուսակում"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Աջ աղյուսակում"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Ջնջել ետ վանդակում"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Ջնջել առաջ վանդակում"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Տեղադրել տող ներքևում"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Տեղադրել տող վերևում"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Ջնջել տողը"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Տեղադրել սյունակ աջից"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Տեղադրել սյունակ ձախից"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Ջնջել սյունակը"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Տեղափոխել տողը վեր"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Տեղափոխել տողը վար"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Տեղափոխել սյունակը ձախ"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Տեղափոխել սյունակը աջ"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Հավասարեցնել սյունակը"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Ավելացնել տող վերջում"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Ավելացնել սյունակ վերջում"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Ջնջել աղյուսակը"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Էջանշել ընթացիկ ֆայլը"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Էջանիշներ › Խմբագրում"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Էջանշել թղթապանակը"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Էջանշել որոնումը"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Հեռացնել էջանիշը"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Վերանվանել էջանիշը"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Տեղափոխել էջանիշը"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Էջանիշների ցանկ"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Էջանիշներ › Նավարկում"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Բացել էջանիշը"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Ցույց տալ էջանիշները"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Բացել պատահական նշում"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Նավարկում › Նշումներ"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Թավ"
+
+#: location
+msgid "Home › Font"
+msgstr "Գլխավոր › Տառատեսակ"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Շեղ"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Վրագծված"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Ընդգծում գույնով"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Ներտողային կոդ"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Վերնագիր"
+
+#: location
+msgid "Home › Styles"
+msgstr "Գլխավոր › Ոճեր"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Մեջբերում"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Կոդի բլոկ"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Կետավոր ցանկ"
+
+#: location
+msgid "Home › Insert"
+msgstr "Գլխավոր › Տեղադրում"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Համարակալված ցանկ"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Անելիքների ցանկ"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Նշել/հանել նշումը"
+
+#: location
+msgid "Home › Editing"
+msgstr "Գլխավոր › Խմբագրում"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Ծալել/բացել"
+
+#: location
+msgid "View › Folding"
+msgstr "Տեսք › Ծալում"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Ծալել/բացել ընդգծման բլոկը"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Ծալել բոլորը"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Բացել բոլորը"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Ձևավորման վիճակ"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Տեղադրել ներքին հղում"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Տեղադրել Markdown հղում"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Տեղադրել ներդրում"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Անցնել հղումով"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Բացել հղումը կողքին"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Առաջարկել հղումներ"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Լրացնել հղումը"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Ընտրվածը տեղափոխել նշման մեջ"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Հղումներ › Վերակառուցում"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Ձախ"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Աջ"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Տեղափոխել վեր"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Տեղափոխել վար"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Նախորդ բառ"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Հաջորդ բառ"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Նախորդ պարբերություն"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Հաջորդ պարբերություն"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Պարբերության սկիզբ"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Պարբերության վերջ"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Փաստաթղթի սկիզբ"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Փաստաթղթի վերջ"
+
+#: label select.all
+msgid "Select All"
+msgstr "Ընտրել բոլորը"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Խմբագրել › Ընտրություն"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Սահմանել ընտրությունը"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Ընտրել տեքստ"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Հետարկել"
+
+#: location
+msgid "Quick Access"
+msgstr "Արագ մուտք"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Վերարկել"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Պատճենել"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Խմբագրել › Սեղմատախտակ"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Կտրել"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Կրկնել"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Բաց կամ մուգ ռեժիմ"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Կարգավորումներ › Արտաքին տեսք"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Փոխարկել բաց/մուգ"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Փոխարկել ընթերցման տեսքը"
+
+#: location
+msgid "View › Modes"
+msgstr "Տեսք › Ռեժիմներ"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Փոխարկել ուղիղ նախադիտում/աղբյուր"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Ընտրել խմբագրման տեսքը"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Ընտրել թեմա"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Թեմաների ցանկ"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Ավելացնել CSS հատված"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Հեռացնել CSS հատված"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Ընտրել շեշտի գույնը"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Ընտրել տեքստի չափը"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Ընտրել տառատեսակ"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Ցույց տալ վերնագիրը նշման մեջ"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Ցույց տալ/թաքցնել ձևավորման գոտին"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Ցույց տալ/թաքցնել արագ ստեղների հուշումները"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Ձևավորման գոտու դիրքը"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Թեմաների բառապաշար"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Ստուգել թեման"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Դիտել ոճը"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Արտաքին տեսքի վիճակ"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Արտապատկերել տողերը"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Փոխել բաժանման չափը"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Բացել կարգավորումները"
+
+#: location
+msgid "View › Settings"
+msgstr "Տեսք › Կարգավորումներ"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Կարդալ տեքստը"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Դիտել փաստաթուղթը"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Կառուցվածք"
+
+#: location
+msgid "View › Outline"
+msgstr "Տեսք › Կառուցվածք"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Փոխարինել տեքստը"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Փոխել վերնագիրը"
+
+#: location
+msgid "File › Properties"
+msgstr "Ֆայլ › Հատկություններ"
+
+#: hint
+msgid "Full screen"
+msgstr "Լիաէկրան"
+
+#: hint
+msgid "Go to file"
+msgstr "Անցնել ֆայլին"
+
+#: hint
+msgid "Close tab"
+msgstr "Փակել ներդիրը"
+
+#: hint
+msgid "Graph view"
+msgstr "Գրաֆի տեսք"
+
+#: hint
+msgid "Back to the note"
+msgstr "Վերադառնալ նշմանը"
+
+#: hint
+msgid "Whole vault"
+msgstr "Ամբողջ պահոցը"
+
+#: hint
+msgid "Zoom in"
+msgstr "Մեծացնել"
+
+#: hint
+msgid "Zoom out"
+msgstr "Փոքրացնել"
+
+#: hint
+msgid "Fit"
+msgstr "Տեղավորել"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Արագացված"
+
+#: hint
+msgid "New card"
+msgstr "Նոր քարտ"
+
+#: hint
+msgid "Delete selected"
+msgstr "Ջնջել ընտրվածը"
+
+#: hint
+msgid "Edit"
+msgstr "Խմբագրել"
+
+#: hint
+msgid "Find"
+msgstr "Գտնել"
+
+#: hint
+msgid "Next cell"
+msgstr "Հաջորդ վանդակ"
+
+#: hint
+msgid "Previous cell"
+msgstr "Նախորդ վանդակ"
+
+#: hint
+msgid "Next row"
+msgstr "Հաջորդ տող"
+
+#: hint
+msgid "New row"
+msgstr "Նոր տող"
+
+#: hint
+msgid "New column"
+msgstr "Նոր սյունակ"
+
+#: hint
+msgid "Follow link"
+msgstr "Անցնել հղումով"
+
+#: hint
+msgid "Open beside"
+msgstr "Բացել կողքին"
+
+#: hint
+msgid "Tick"
+msgstr "Նշել"
+
+#: hint
+msgid "Next task"
+msgstr "Հաջորդ առաջադրանք"
+
+#: hint
+msgid "Reading view"
+msgstr "Ընթերցման տեսք"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Տեղադրել տող վերևում"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Տեղադրել տող ներքևում"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Տեղափոխել տողը վեր"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Տեղափոխել տողը վար"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Տեղադրել սյունակ ձախից"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Տեղադրել սյունակ աջից"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Տեղափոխել սյունակը ձախ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Տեղափոխել սյունակը աջ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Հավասարեցնել ձախ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Կենտրոնացնել"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Հավասարեցնել աջ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Կոդ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Կետավոր ցանկ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Համարակալված ցանկ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Առաջադրանքների ցանկ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Ներքին հղում"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Ներդրում"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Կոդի բլոկ"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Որպես Pyrite URL"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Պահոցի թղթապանակից"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Համակարգի արմատից"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Վերնագիր 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Վերնագիր 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Վերնագիր 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Վերնագիր 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Վերնագիր 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Վերնագիր 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Սովորական տեքստ"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "նախ բացեք նշում"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "նախ անցեք խմբագրման (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Ստեղծել նոր նշում"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Պիտակներ"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Բացակայող նշումներ"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Որբեր"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Ավելացնել քարտ (կրկնակի սեղմեք կտավին)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Ավելացնել նշում"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Ավելացնել մեդիա պահոցից"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Տեղավորել պատուհանում"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Հետարկել (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Վերարկել (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Տեղափոխել թղթապանակ…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Ընտրեք նկար, PDF, ձայն կամ տեսանյութ պահոցից…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Մուտքագրեք ձևանմուշի անունը…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Ընտրեք ավելացվող նշումը…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "բաց պահոց չկա"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "ընտրեք ձևանմուշների թղթապանակ «Կարգավորումներ › Ձևանմուշներ» բաժնում"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "նախ ընտրեք որոշ տեքստ"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "ոչ մի ներդիր չի փակվել"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "նախ բացեք պահոց"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "պատուհանն ունի մեկ վահանակ"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Բոլոր հրամանները հրամանների ներկապնակում են (Mod+P)՝ իրենց արագ ստեղներով։"
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "այս աշխատաշրջանը պատկերաքաշեր չի պահում"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "այս կտավում հետարկելու բան չկա"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "բաց կտավ չկա"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "այս կտավում վերարկելու բան չկա"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "այս ներդիրում բաց կտավ չկա"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "նշումը հակասության մեջ չէ իր ֆայլի հետ"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "նախ պահեք նշումը (կամ գործարկեք `path`-ով պահոցից)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "այս աշխատաշրջանը վերջին պահոցների ցանկ չի պահում"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "նախ բացեք պահոցի նշումներից մեկը"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "նախ բացեք գրաֆի տեսքը նշման վրա"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "գրաֆի տեսքը բաց չէ"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "կուրսորը աղյուսակում չէ"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "կուրսորի մոտ հղում չի մուտքագրվում"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "հետարկելու բան չկա"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "վերարկելու բան չկա"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "կրկնելու բան չկա"
+
+#: settings section
+msgid "General"
+msgstr "Ընդհանուր"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"Ընտրացանկերի, կարգավորումների և հաղորդագրությունների լեզուն։ Ավտոմատ՝ համակարգինը"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Ավտոմատ (համակարգ)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Ցույց տալ արագ ստեղների հուշումները"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Վիճակի գոտին ցույց է տալիս այն ստեղները, որոնք օգտակար են այնտեղ, որտեղ գտնվում եք. Pyrite-ը սովորվում է օգտագործելիս"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Գործարկելիս կրկին բացել ներդիրները"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Պահոցը բացելիս վերադառնում են ներդիրներում բաց եղած նշումներն ու գրաֆները"
+
+#: settings section
+msgid "Editor"
+msgstr "Խմբագրիչ"
+
+#: setting
+msgid "Default view"
+msgstr "Լռելյայն տեսք"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Ինչպես են նշումները ցուցադրվում բացելիս. ուղիղ նախադիտումը թաքցնում է Markdown շարահյուսությունը, բացի կուրսորի տեղից"
+
+#: option
+msgid "Source mode"
+msgstr "Աղբյուրի ռեժիմ"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Խիստ տողադարձեր"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Անջատված՝ յուրաքանչյուր տողադարձ ցուցադրվում է այնպես, ինչպես մուտքագրվել է։ Միացված՝ ընթերցման տեսքը և արտահանումները միացնում են պարբերության տողերը, ինչպես Markdown-ը. դատարկ տողը սկսում է պարբերություն, տողի վերջում երկու բացատը կոտրում է այն"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Ձևավորման գոտի"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Markdown կոճակների գոտին՝ նշման շրջանակում"
+
+#: option
+msgid "Above the note"
+msgstr "Նշման վերևում"
+
+#: option
+msgid "Under the note"
+msgstr "Նշման ներքևում"
+
+#: option
+msgid "Hidden"
+msgstr "Թաքցված"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Լիաէկրան ռեժիմ"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Ինչ է ցույց տալիս F11-ը՝ ամբողջ պատուհանը կամ կենտրոնացման ռեժիմը միայն նշումով"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Սովորական՝ ամբողջ պատուհանը"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Կենտրոնացման ռեժիմ՝ միայն նշումը"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Կենտրոնացման ռեժիմ՝ մգացնել մյուս պարբերությունները"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Վառ է մնում միայն գրվող պարբերությունը"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Կենտրոնացման ռեժիմ՝ թույլատրել ջնջումը"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Անջատված՝ Backspace, Delete, Կտրել և Հետարկել ոչինչ չեն անում, որպեսզի շարունակեք գրել"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Կենտրոնացման ռեժիմ՝ պահել տողը մեջտեղում"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Գրվող տողը մնում է էկրանի մեջտեղում (գրամեքենայի ոլորում)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Ֆայլեր և հղումներ"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Նոր նշումների լռելյայն տեղը"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Որտեղ են Նոր նշումը և բացակայող նշումների հղումները ստեղծում նշումներ"
+
+#: option
+msgid "Vault folder"
+msgstr "Պահոցի թղթապանակ"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Նույն թղթապանակը, ինչ ընթացիկ ֆայլը"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Ստորև նշված թղթապանակում"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Նոր նշումներ ստեղծելու թղթապանակ"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Օգտագործվում է, երբ վերևի տեղը թղթապանակ է"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Պահոցի թղթապանակ"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Նոր նշումների անունը"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Նոր նշման ֆայլի անունը (զբաղված լինելու դեպքում՝ 1, 2… հավելումով)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Նոր կցորդների լռելյայն տեղը"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Որտեղ են գնում քաշված կամ ավելացված ֆայլերը՝ պահոցի թղթապանակ, կամ ./ բաց նշման թղթապանակի համար"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Ավտոմատ թարմացնել ներքին հղումները"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Նշման վերանվանումը կամ տեղափոխումը վերագրում է դեպի այն տանող հղումները"
+
+#: settings section
+msgid "Templates"
+msgstr "Ձևանմուշներ"
+
+#: setting
+msgid "Template folder location"
+msgstr "Ձևանմուշների թղթապանակի տեղը"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Տեղադրել ձևանմուշը առաջարկում է այս թղթապանակի նշումները"
+
+#: setting
+msgid "Date format"
+msgstr "Ամսաթվի ձևաչափ"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} ձևանմուշում՝ YYYY տարի, MM ամիս, DD օր, dddd շաբաթվա օր, MMMM ամսվա անուն"
+
+#: setting
+msgid "Time format"
+msgstr "Ժամի ձևաչափ"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} ձևանմուշում՝ HH ժամ, mm րոպե, ss վայրկյան"
+
+#: settings section
+msgid "File recovery"
+msgstr "Ֆայլերի վերականգնում"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Պատկերաքաշերի միջակայք"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Րոպեներ նշման երկու պատկերաքաշերի միջև պահելիս (0՝ ամեն պահելիս). «Բացել տեղային պատմությունը»-ը ցուցակագրում է դրանք"
+
+#: unit
+msgid "min"
+msgstr "րոպե"
+
+#: setting
+msgid "History length"
+msgstr "Պատմության տևողություն"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Պատկերաքաշը պահվող օրերի քանակ"
+
+#: unit
+msgid "days"
+msgstr "օր"
+
+#: settings section
+msgid "Graph"
+msgstr "Գրաֆ"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Տեղային գրաֆի խորությունը"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Գրաֆի կոճակը բաց նշումից քանի հղում հեռու է հասնում"
+
+#: settings section
+msgid "Appearance"
+msgstr "Արտաքին տեսք"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Հիմնական գունային սխեմա"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Բաց կամ մուգ"
+
+#: option
+msgid "Light"
+msgstr "Բաց"
+
+#: option
+msgid "Dark"
+msgstr "Մուգ"
+
+#: setting
+msgid "Show inline title"
+msgstr "Ցույց տալ վերնագիրը նշման մեջ"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Նշման անունը վերևում՝ որպես վերնագիր. այն խմբագրելը վերանվանում է նշումը"
+
+#: setting
+msgid "Theme"
+msgstr "Թեմա"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Մեկ սխեմայի համար ստեղծված թեման անցնում է դրան"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (լռելյայն)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Շեշտի գույն"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Հղումներ, պիտակներ, կուրսորը և ընտրությունները"
+
+#: setting
+msgid "Text font"
+msgstr "Տեքստի տառատեսակ"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Նշման տառատեսակը (ներառված՝ Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Թեմայինը"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (գրամեքենա)"
+
+#: setting
+msgid "Interface font"
+msgstr "Միջերեսի տառատեսակ"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Վահանակների, գոտիների և ընտրացանկերի տառատեսակը"
+
+#: setting
+msgid "Font size"
+msgstr "Տեքստի չափը"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Նշման տեքստի չափը՝ պիքսելներով"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Բացատ"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Կրկնակի սեղմում"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

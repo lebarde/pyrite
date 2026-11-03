@@ -1,0 +1,2539 @@
+# Pyrite, ja (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "表を挿入"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "行"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "列"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "書式"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "段落"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "見出し {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "挿入"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "貼り付け"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "新しいタブで開く"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "パスをコピー"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "一時停止（Space）"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "再生（Space）"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "タイムラプスを停止"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "タイムラプスの位置"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "ノート {n} 件"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "ファイル"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "保管庫を開く…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "保管庫"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "新規ノート"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "新規ノート（Mod+N）"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "新規フォルダー"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "名前を変更…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "バックリンク"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "保管庫のノートを開いてください"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "リンクされた言及"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "バックリンクはありません"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "リンクされていない言及"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "リンクされていない言及はありません"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "リンク"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "発リンク"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "リンク"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "リンクはありません"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name}（この種類のファイルはまだ表示できません）"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "「{name}」は保管庫にありません"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "検索：単語、\"フレーズ\"、-単語、path:、tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "上へ移動"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "下へ移動"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "ブックマークを削除"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "プロパティを削除"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "名前"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "値"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "プロパティを追加"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid、{line} 行目：{message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "閲覧ビュー：ノートを変更するには編集に切り替えてください（Mod+E）。"
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "ソース"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "ライブプレビュー"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "閲覧"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "ノート名に {c} は使えません。"
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} 語"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "保管庫なし"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "保管庫を管理…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "保管庫を切り替え"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "ヘルプ"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "閉じる"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "開いているファイルはありません"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "グラフビュー — クリックしてここに表示"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "キャンバス — クリックしてここに表示"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "新しいタブ — クリックして使用"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "コマンド"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "ノート名を入力…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "コマンドを入力…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "コマンドのパラメーター"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter で実行 · Esc で戻る"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "「{file}」は保管庫にありません"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "表のサイズ"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows}（見出し行と {n} 行）"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "このノートを作成"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "このノート"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "パスで絞り込み…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "深さ"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "もう一度再生"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "グラフをもう一度展開"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr "（省略）"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "点 {n} 個 · リンク {l} 本{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "あなたの知識を、星空のように"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Pyrite の外でノートが変更されました"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "ここで編集している間に、別のプログラムが「{name}」を変更しました。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "どちらの版を残しますか？"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "両方残す"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "あなたの版は「(conflict …)」という名前の新しいノートに入ります"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "自分の版を残す"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "自分の版で上書きする"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "もう一方を残す"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "保存していない変更は破棄されます"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "名前を変更"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "現在の名前"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "新しい名前"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "名前に {c} は使えません（/ \\ : * ? \" < > | も不可）。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "名前を空にはできません。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "ローカル履歴 · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "このノートのスナップショットはまだありません：保存時に作成されます。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "この版を復元"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "元に戻すで取り消せます"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "エージェント制御"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " 127.0.0.1:{port} で"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "待ち受け中：{kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "鍵ファイル：{file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "このウィンドウではエージェント用チャネルが開いていません。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr "--control PORT 付きでアプリを起動するか、`pyrite-cli mcp` / `serve` を使ってください。"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"リクエスト {count} 件、失敗 {failed} 件 · 利用可能なコマンド {commands} 個 · 変更の署名「{author}」"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "まだリクエストはありません"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "消去"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "ノートを削除"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "「{name}」を削除しますか？"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "保管庫の .trash フォルダーに移動し、そこから復元できます。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "削除"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "そのフォルダーはありません。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "保管庫を開く"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "最近の保管庫"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   （開いています）"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "一覧から削除"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "フォルダー"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr "Tab：フォルダーに入る · Enter：保管庫として開く · ↑ ↓：選択 · Esc：閉じる"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   （保管庫）"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "ほかに {more} 件：名前をもう少し入力してください"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "そのフォルダーはありません"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "保管庫として開く"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "システムのダイアログを待っています…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "フォルダーを保管庫として開く…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "システムのダイアログでフォルダーを選ぶ"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "設定"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "リセット"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "テーマの設定"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "{name} を閉じる"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "ほかを閉じる"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "右に分割"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "下に分割"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "新しいタブ"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "新しいタブ（Mod+T）"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+クリック：保管庫全体を新しいタブで"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "エラー：{message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "引数 {arg} は有効な Unicode ではありません"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} には値が必要です"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "コマンドがありません"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "不明なオプション `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "`{name}` というコマンドも領域もありません"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "注意：出力形式では書式の一部が失われます"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control：`{value}` はポートではありません（1-65535）"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "不明なコマンド `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}：JSON が不正です：{error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "ステップ {n}（{id}）：{error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "エラー：--vault にはフォルダーが必要です"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "エラー：不明なオプション `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "プロパティを追加"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "プロパティ › メタデータ"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "プロパティを編集"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "タグを追加"
+
+#: location
+msgid "Properties › Tags"
+msgstr "プロパティ › タグ"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "エージェント制御を確認"
+
+#: location
+msgid "Tools › Agent"
+msgstr "ツール › エージェント"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "文字数"
+
+#: location
+msgid "Review › Proofing"
+msgstr "校閲 › 文章校正"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "今日のデイリーノートを開く"
+
+#: location
+msgid "Tools › Notes"
+msgstr "ツール › ノート"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "テンプレートを挿入"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "マクロを記録"
+
+#: location
+msgid "View › Macros"
+msgstr "表示 › マクロ"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "マクロを実行"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "内部リンクを自動で更新"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "設定 › ファイルとリンク"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "新規ノートの既定の場所"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "新規ノートのフォルダー"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "厳密な改行"
+
+#: location
+msgid "Settings › Editor"
+msgstr "設定 › エディター"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "新規ノートの名前"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "新規添付ファイルの既定の場所"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "テンプレートフォルダーの場所"
+
+#: location
+msgid "Settings › Templates"
+msgstr "設定 › テンプレート"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "テンプレートの日付形式"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "テンプレートの時刻形式"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "言語"
+
+#: location
+msgid "Settings › General"
+msgstr "設定 › 一般"
+
+#: label app.language
+msgid "Current Language"
+msgstr "現在の言語"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "コマンドパレットを開く"
+
+#: location
+msgid "View › Command Palette"
+msgstr "表示 › コマンドパレット"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "ショートカットのヒント"
+
+#: location
+msgid "Agents"
+msgstr "エージェント"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "左サイドバーの表示/非表示"
+
+#: location
+msgid "View › Sidebars"
+msgstr "表示 › サイドバー"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "右サイドバーの表示/非表示"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "ヘルプを開く"
+
+#: location
+msgid "View › Help"
+msgstr "表示 › ヘルプ"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "ウィンドウを最小化"
+
+#: location
+msgid "View › Window"
+msgstr "表示 › ウィンドウ"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "ウィンドウを最大化/元に戻す"
+
+#: label window.close
+msgid "Close Window"
+msgstr "ウィンドウを閉じる"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "全画面表示"
+
+#: location
+msgid "View › Full Screen"
+msgstr "表示 › 全画面"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "全画面モード"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "設定 › 全画面"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "集中モード：ほかの段落を暗くする"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "集中モード：削除を許可する"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "集中モード：行を中央に保つ"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "ファイルエクスプローラーを表示"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "すべてのファイルを検索"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "タグを表示"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "バックリンクを表示"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "アウトラインを表示"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "ファイルのプロパティを表示"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "左右に分割"
+
+#: location
+msgid "View › Panes"
+msgstr "表示 › ペイン"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "上下に分割"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "次のペインへ"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "分割を閉じる"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "新しいタブ"
+
+#: location
+msgid "View › Tabs"
+msgstr "表示 › タブ"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "アクティブなタブを閉じる"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "ほかのタブを閉じる"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "次のタブ"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "前のタブ"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "タブへ移動"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "閉じたタブを開き直す"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "タブの一覧"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "保存したタブを開き直す"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "起動時にタブを開き直す"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Mermaid 図をエクスポート"
+
+#: label find.find
+msgid "Find in File"
+msgstr "ファイル内を検索"
+
+#: location
+msgid "Search › In File"
+msgstr "検索 › ファイル内"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "ファイル内で置換"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "タグを検索"
+
+#: location
+msgid "Search › Tags"
+msgstr "検索 › タグ"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "クイックスイッチャーを開く"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "検索 › クイックスイッチャー"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "保管庫内を検索"
+
+#: location
+msgid "Search › Vault"
+msgstr "検索 › 保管庫"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "ローカル履歴を開く"
+
+#: location
+msgid "File › Recovery"
+msgstr "ファイル › 復元"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "スナップショットを表示"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "スナップショットを復元"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "今すぐスナップショットを作成"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "スナップショットの間隔"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "設定 › ファイルの復元"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "履歴の保存期間"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "新規キャンバス"
+
+#: location
+msgid "Canvas"
+msgstr "キャンバス"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "キャンバスを開く"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "キャンバスにカードを追加"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "キャンバスにノートを追加"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "キャンバスに保管庫のメディアを追加"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "キャンバスにウェブページを追加"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "キャンバスにグループを追加"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "カードを編集"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "カードを移動"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "カードのサイズを変更"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "カードを削除"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "カードをつなぐ"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "矢印を削除"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "キャンバスの変更を元に戻す"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "キャンバスの変更をやり直す"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "キャンバスのデータ"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "テキストを入力"
+
+#: location
+msgid "Keyboard"
+msgstr "キーボード"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "新しい段落"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "後方へ削除"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "前方へ削除"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "前の単語を削除"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "次の単語を削除"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "言及を表示"
+
+#: location
+msgid "Links › Navigation"
+msgstr "リンク › ナビゲーション"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "言及をリンク"
+
+#: location
+msgid "Links › Creation"
+msgstr "リンク › 作成"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "発リンクを表示"
+
+#: label file.new
+msgid "New Note"
+msgstr "新規ノート"
+
+#: location
+msgid "File"
+msgstr "ファイル"
+
+#: label file.open
+msgid "Open"
+msgstr "開く"
+
+#: label file.save
+msgid "Save"
+msgstr "保存"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "名前を付けて保存"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "ディスクとの競合を解決"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "外部の変更を確認"
+
+#: location
+msgid "File › Vault"
+msgstr "ファイル › 保管庫"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "ファイル名を変更"
+
+#: location
+msgid "File › Operations"
+msgstr "ファイル › 操作"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "ファイルを削除"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "エクスプローラーで表示"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "システムのファイルマネージャーで表示"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "PDF にエクスポート"
+
+#: location
+msgid "File › Export"
+msgstr "ファイル › エクスポート"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Pyrite の URL をコピー"
+
+#: location
+msgid "File › Copy Path"
+msgstr "ファイル › パスをコピー"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "保管庫フォルダーからのパスをコピー"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "システムのルートからのパスをコピー"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "添付ファイルを追加"
+
+#: location
+msgid "File › Attachments"
+msgstr "ファイル › 添付ファイル"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "埋め込みを解決"
+
+#: location
+msgid "Links › Embeds"
+msgstr "リンク › 埋め込み"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "保管庫のファイル"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "保管庫のフォルダー"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "フォルダーを参照"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "フォルダーのパスを補完"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "保管庫を開く"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "最近の保管庫"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "前回の保管庫を開く"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "保管庫を一覧から削除"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "新規フォルダー"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "ファイルを移動"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "グラフを開く"
+
+#: location
+msgid "View › Graph"
+msgstr "表示 › グラフ"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "グラフビューを開く"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "ローカルグラフを開く"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "保管庫 / このノートを切り替え"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "グラフビューを閉じる"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "拡大"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "縮小"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "ウィンドウに合わせる"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "タイムラプスを再生"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "ローカルグラフの深さ"
+
+#: location
+msgid "Settings › Graph"
+msgstr "設定 › グラフ"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "グラフのデータ"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "グラフを SVG でエクスポート"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "次のセル"
+
+#: location
+msgid "Editor › Table"
+msgstr "エディター › 表"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "前のセル"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "次の行"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "表内で左へ"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "表内で右へ"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "セル内で後方へ削除"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "セル内で前方へ削除"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "下に行を挿入"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "上に行を挿入"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "行を削除"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "右に列を挿入"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "左に列を挿入"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "列を削除"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "行を上へ移動"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "行を下へ移動"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "列を左へ移動"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "列を右へ移動"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "列を揃える"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "末尾に行を追加"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "末尾に列を追加"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "表を削除"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "現在のファイルをブックマーク"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "ブックマーク › 編集"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "フォルダーをブックマーク"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "検索をブックマーク"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "ブックマークを削除"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "ブックマークの名前を変更"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "ブックマークを移動"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "ブックマークの一覧"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "ブックマーク › ナビゲーション"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "ブックマークを開く"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "ブックマークを表示"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "ランダムなノートを開く"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "ナビゲーション › ノート"
+
+#: label format.bold
+msgid "Bold"
+msgstr "太字"
+
+#: location
+msgid "Home › Font"
+msgstr "ホーム › フォント"
+
+#: label format.italic
+msgid "Italic"
+msgstr "斜体"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "取り消し線"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "ハイライト"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "インラインコード"
+
+#: label format.heading
+msgid "Heading"
+msgstr "見出し"
+
+#: location
+msgid "Home › Styles"
+msgstr "ホーム › スタイル"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "引用"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "コードブロック"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "箇条書き"
+
+#: location
+msgid "Home › Insert"
+msgstr "ホーム › 挿入"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "番号付きリスト"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "ToDo リスト"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "チェックの切り替え"
+
+#: location
+msgid "Home › Editing"
+msgstr "ホーム › 編集"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "折りたたみの切り替え"
+
+#: location
+msgid "View › Folding"
+msgstr "表示 › 折りたたみ"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "コールアウトの折りたたみの切り替え"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "すべて折りたたむ"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "すべて展開"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "書式の状態"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "内部リンクを挿入"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Markdown リンクを挿入"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "埋め込みを挿入"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "リンク先へ移動"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "リンクを横に開く"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "リンクを提案"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "リンクを補完"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "選択範囲をノートに切り出す"
+
+#: location
+msgid "Links › Refactor"
+msgstr "リンク › リファクタリング"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "左へ移動"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "右へ移動"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "上へ移動"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "下へ移動"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "前の単語"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "次の単語"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "前の段落"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "次の段落"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "段落の先頭"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "段落の末尾"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "文書の先頭"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "文書の末尾"
+
+#: label select.all
+msgid "Select All"
+msgstr "すべて選択"
+
+#: location
+msgid "Edit › Selection"
+msgstr "編集 › 選択"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "選択範囲を設定"
+
+#: label select.text
+msgid "Select Text"
+msgstr "テキストを選択"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "元に戻す"
+
+#: location
+msgid "Quick Access"
+msgstr "クイックアクセス"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "やり直す"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "コピー"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "編集 › クリップボード"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "切り取り"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "繰り返す"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "ライトまたはダークモード"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "設定 › 外観"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "ライト/ダークを切り替え"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "閲覧ビューを切り替え"
+
+#: location
+msgid "View › Modes"
+msgstr "表示 › モード"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "ライブプレビュー/ソースを切り替え"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "編集ビューを選択"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "テーマを選択"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "テーマの一覧"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "CSS スニペットを追加"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "CSS スニペットを削除"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "アクセントカラーを選択"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "文字サイズを選択"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "フォントを選択"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "ノートにタイトルを表示"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "書式バーの表示/非表示"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "ショートカットのヒントの表示/非表示"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "書式バーの位置"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "テーマの語彙"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "テーマを検査"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "スタイルを確認"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "外観の状態"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "行を描画"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "分割のサイズを変更"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "設定を開く"
+
+#: location
+msgid "View › Settings"
+msgstr "表示 › 設定"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "テキストを取得"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "文書を確認"
+
+#: label document.outline
+msgid "Outline"
+msgstr "アウトライン"
+
+#: location
+msgid "View › Outline"
+msgstr "表示 › アウトライン"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "テキストを置き換え"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "タイトルを変更"
+
+#: location
+msgid "File › Properties"
+msgstr "ファイル › プロパティ"
+
+#: hint
+msgid "Full screen"
+msgstr "全画面"
+
+#: hint
+msgid "Go to file"
+msgstr "ファイルへ移動"
+
+#: hint
+msgid "Close tab"
+msgstr "タブを閉じる"
+
+#: hint
+msgid "Graph view"
+msgstr "グラフビュー"
+
+#: hint
+msgid "Back to the note"
+msgstr "ノートに戻る"
+
+#: hint
+msgid "Whole vault"
+msgstr "保管庫全体"
+
+#: hint
+msgid "Zoom in"
+msgstr "拡大"
+
+#: hint
+msgid "Zoom out"
+msgstr "縮小"
+
+#: hint
+msgid "Fit"
+msgstr "合わせる"
+
+#: hint
+msgid "Time-lapse"
+msgstr "タイムラプス"
+
+#: hint
+msgid "New card"
+msgstr "新しいカード"
+
+#: hint
+msgid "Delete selected"
+msgstr "選択したものを削除"
+
+#: hint
+msgid "Edit"
+msgstr "編集"
+
+#: hint
+msgid "Find"
+msgstr "検索"
+
+#: hint
+msgid "Next cell"
+msgstr "次のセル"
+
+#: hint
+msgid "Previous cell"
+msgstr "前のセル"
+
+#: hint
+msgid "Next row"
+msgstr "次の行"
+
+#: hint
+msgid "New row"
+msgstr "新しい行"
+
+#: hint
+msgid "New column"
+msgstr "新しい列"
+
+#: hint
+msgid "Follow link"
+msgstr "リンク先へ移動"
+
+#: hint
+msgid "Open beside"
+msgstr "横に開く"
+
+#: hint
+msgid "Tick"
+msgstr "チェック"
+
+#: hint
+msgid "Next task"
+msgstr "次のタスク"
+
+#: hint
+msgid "Reading view"
+msgstr "閲覧ビュー"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "上に行を挿入"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "下に行を挿入"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "行を上へ移動"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "行を下へ移動"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "左に列を挿入"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "右に列を挿入"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "列を左へ移動"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "列を右へ移動"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "左揃え"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "中央揃え"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "右揃え"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "コード"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "箇条書き"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "番号付きリスト"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "タスクリスト"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "内部リンク"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "埋め込み"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "コードブロック"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Pyrite の URL として"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "保管庫フォルダーから"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "システムのルートから"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "見出し 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "見出し 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "見出し 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "見出し 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "見出し 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "見出し 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "標準テキスト"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "先にノートを開いてください"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "先に編集に切り替えてください（Mod+E）"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "新しいノートを作成"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "タグ"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "存在しないノート"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "孤立したノート"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "カードを追加（キャンバスをダブルクリック）"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "ノートを追加"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "保管庫のメディアを追加"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "ウィンドウに合わせる"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "元に戻す（Mod+Z）"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "やり直す（Mod+Y）"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "フォルダーへ移動…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "保管庫の画像、PDF、音声、動画を選んでください…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "テンプレート名を入力…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "追加するノートを選んでください…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "保管庫が開かれていません"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "設定 › テンプレート でテンプレートフォルダーを選んでください"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "先にテキストを選択してください"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "閉じたタブはありません"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "先に保管庫を開いてください"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "ウィンドウのペインは 1 つです"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "すべてのコマンドはショートカット付きでコマンドパレット（Mod+P）にあります。"
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "このセッションはスナップショットを保存しません"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "このキャンバスには元に戻す操作がありません"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "キャンバスが開かれていません"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "このキャンバスにはやり直す操作がありません"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "このタブではキャンバスが開かれていません"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "ノートとファイルの間に競合はありません"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "先にノートを保存してください（または保管庫から `path` 付きで実行）"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "このセッションは最近の保管庫の一覧を保存しません"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "先に保管庫のノートを開いてください"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "先にノートの上でグラフビューを開いてください"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "グラフビューは開かれていません"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "カーソルが表の中にありません"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "カーソル位置で入力中のリンクはありません"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "元に戻す操作はありません"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "やり直す操作はありません"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "繰り返す操作はありません"
+
+#: settings section
+msgid "General"
+msgstr "一般"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "メニュー、設定、メッセージの言語。自動：システムの言語"
+
+#: option
+msgid "Automatic (system)"
+msgstr "自動（システム）"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "ショートカットのヒントを表示"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr "ステータスバーに、今いる場所で役立つキーを表示します：Pyrite は使いながら覚えられます"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "起動時にタブを開き直す"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr "保管庫を開くと、タブで開いていたノートとグラフが戻ります"
+
+#: settings section
+msgid "Editor"
+msgstr "エディター"
+
+#: setting
+msgid "Default view"
+msgstr "既定のビュー"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr "ノートを開いたときの表示：ライブプレビューでは、カーソルのある場所を除いて Markdown の記法を隠します"
+
+#: option
+msgid "Source mode"
+msgstr "ソースモード"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "厳密な改行"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"オフ：改行は入力どおりに表示されます。オン：閲覧ビューとエクスポートでは、Markdown と同じく段落の行をつなげます：空行で段落が始まり、行末の 2 つのスペースで改行します"
+
+#: setting
+msgid "Formatting bar"
+msgstr "書式バー"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "ノートの枠内にある Markdown ボタンのバー"
+
+#: option
+msgid "Above the note"
+msgstr "ノートの上"
+
+#: option
+msgid "Under the note"
+msgstr "ノートの下"
+
+#: option
+msgid "Hidden"
+msgstr "非表示"
+
+#: setting
+msgid "Full screen mode"
+msgstr "全画面モード"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "F11 の表示内容：ウィンドウ全体、またはノートだけの集中モード"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "通常：ウィンドウ全体"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "集中モード：ノートのみ"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "集中モード：ほかの段落を暗くする"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "書いている段落だけを明るく保ちます"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "集中モード：削除を許可する"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr "オフ：Backspace、Delete、切り取り、元に戻すが働かず、書き進められます"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "集中モード：行を中央に保つ"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "書いている行が画面の中央にとどまります（タイプライタースクロール）"
+
+#: settings section
+msgid "Files and links"
+msgstr "ファイルとリンク"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "新規ノートの既定の場所"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "「新規ノート」と存在しないノートへのリンクがノートを作成する場所"
+
+#: option
+msgid "Vault folder"
+msgstr "保管庫フォルダー"
+
+#: option
+msgid "Same folder as current file"
+msgstr "現在のファイルと同じフォルダー"
+
+#: option
+msgid "In the folder specified below"
+msgstr "下で指定したフォルダー"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "新しいノートを作成するフォルダー"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "上の場所がフォルダーのときに使われます"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "保管庫フォルダー"
+
+#: setting
+msgid "Name of new notes"
+msgstr "新規ノートの名前"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "新しいノートのファイル名（使用中なら 1、2… を付加）"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "新規添付ファイルの既定の場所"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr "ドロップまたは追加したファイルの行き先：保管庫のフォルダー、または開いているノートのフォルダーを表す ./"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "内部リンクを自動で更新"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "ノートの名前変更や移動で、そのノートへのリンクを書き換えます"
+
+#: settings section
+msgid "Templates"
+msgstr "テンプレート"
+
+#: setting
+msgid "Template folder location"
+msgstr "テンプレートフォルダーの場所"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "「テンプレートを挿入」でこのフォルダーのノートが候補になります"
+
+#: setting
+msgid "Date format"
+msgstr "日付形式"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr "テンプレート内の {{date}}：YYYY 年、MM 月、DD 日、dddd 曜日、MMMM 月名"
+
+#: setting
+msgid "Time format"
+msgstr "時刻形式"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "テンプレート内の {{time}}：HH 時、mm 分、ss 秒"
+
+#: settings section
+msgid "File recovery"
+msgstr "ファイルの復元"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "スナップショットの間隔"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr "保存時に取るノートのスナップショットの間隔（分、0：保存のたび）。「ローカル履歴を開く」で一覧できます"
+
+#: unit
+msgid "min"
+msgstr "分"
+
+#: setting
+msgid "History length"
+msgstr "履歴の保存期間"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "スナップショットを保存する日数"
+
+#: unit
+msgid "days"
+msgstr "日"
+
+#: settings section
+msgid "Graph"
+msgstr "グラフ"
+
+#: setting
+msgid "Local graph depth"
+msgstr "ローカルグラフの深さ"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "グラフボタンが開いているノートから何リンク先まで届くか"
+
+#: settings section
+msgid "Appearance"
+msgstr "外観"
+
+#: setting
+msgid "Base color scheme"
+msgstr "基本の配色"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "ライトまたはダーク"
+
+#: option
+msgid "Light"
+msgstr "ライト"
+
+#: option
+msgid "Dark"
+msgstr "ダーク"
+
+#: setting
+msgid "Show inline title"
+msgstr "ノートにタイトルを表示"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "ノート名を上部にタイトルとして表示。編集するとノート名が変わります"
+
+#: setting
+msgid "Theme"
+msgstr "テーマ"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "1 つの配色向けのテーマはその配色に切り替えます"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite（既定）"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "リンク、タグ、カーソル、選択範囲"
+
+#: setting
+msgid "Text font"
+msgstr "本文のフォント"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "ノートのフォント（同梱：Liberation Sans、Liberation Mono）"
+
+#: option
+msgid "Theme default"
+msgstr "テーマの設定"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono（タイプライター）"
+
+#: setting
+msgid "Interface font"
+msgstr "インターフェースのフォント"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "パネル、バー、メニューのフォント"
+
+#: setting
+msgid "Font size"
+msgstr "文字サイズ"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "ノートの文字サイズ（ピクセル）"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Space"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "ダブルクリック"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

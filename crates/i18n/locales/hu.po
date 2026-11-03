@@ -1,0 +1,2557 @@
+# Pyrite, hu (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Táblázat beszúrása"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Sor"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Oszlop"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Formázás"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Bekezdés"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "{level}. címsor"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Beszúrás"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Beillesztés"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Megnyitás új lapon"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Útvonal másolása"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Szünet (szóköz)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Lejátszás (szóköz)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Gyorsított lejátszás leállítása"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Pozíció a gyorsított lejátszásban"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} jegyzet"
+msgstr[1] "{n} jegyzet"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Fájlok"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Széf megnyitása…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Széf"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Új jegyzet"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Új jegyzet (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Új mappa"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Átnevezés…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Visszahivatkozások"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Nyiss meg egy jegyzetet egy széfből"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Hivatkozott említések"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Nincsenek visszahivatkozások"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Nem hivatkozott említések"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Nincsenek nem hivatkozott említések"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Hivatkozás"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Kimenő hivatkozások"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Hivatkozások"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Nincsenek hivatkozások"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (ez a fájltípus még nem jelenik meg)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "„{name}” nincs a széfben"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Keresés: szavak, \"kifejezés\", -szó, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Feljebb"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Lejjebb"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Könyvjelző eltávolítása"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Tulajdonság eltávolítása"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "név"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "érték"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Tulajdonság hozzáadása"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, {line}. sor: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Olvasó nézet: a jegyzet módosításához válts szerkesztésre (Mod+E)."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Forrás"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Élő előnézet"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Olvasás"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Egy jegyzet neve nem tartalmazhat {c} karaktert."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} szó"
+msgstr[1] "{n} szó"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Nincs széf"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Széfek kezelése…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Széfváltás"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Súgó"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Bezárás"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Nincs megnyitott fájl"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Gráfnézet — kattints, hogy itt jelenjen meg"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Vászon — kattints, hogy itt jelenjen meg"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Új lap — kattints a használatához"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Parancsok"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Írd be egy jegyzet nevét…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Írj be egy parancsot…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "A parancs paraméterei"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Az Enter futtatja · az Esc visszalép"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "„{file}” nincs a széfben"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Táblázat mérete"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (fejléc és {n} sor)"
+msgstr[1] "{columns} × {rows} (fejléc és {n} sor)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Jegyzet létrehozása"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Ez a jegyzet"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Szűrés útvonal szerint…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "mélység"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Újrajátszás"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "A gráf újbóli kibontása"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (csonkítva)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} pont · {l} hivatkozás{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Tudásod, mint a csillagos ég"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "A jegyzet a Pyrite-on kívül módosult"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr ""
+"Egy másik program módosította ezt: „{name}”, miközben itt szerkesztetted."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Melyik változatot szeretnéd megtartani?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Mindkettő megtartása"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "A tiéd egy új jegyzetbe kerül „(conflict …)” néven"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Az enyém megtartása"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "A te változatod felülírja a másikat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "A másik megtartása"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "A nem mentett módosításaid elvesznek"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Átnevezés"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Jelenlegi név"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Új név"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr ""
+"A név nem tartalmazhat {c} karaktert (és ezeket sem: / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Mégse"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "A név nem lehet üres."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Helyi előzmények · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Erről a jegyzetről még nincs pillanatkép: mentéskor készül egy."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Ennek a változatnak a visszaállítása"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "A visszavonás visszahozza"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Ügynöki vezérlés"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " ezen: 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Figyel: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Kulcsfájl: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Ebben az ablakban nincs nyitott ügynöki csatorna."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Indítsd az alkalmazást a --control PORT kapcsolóval, vagy használd ezt: `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} kérés, {failed} sikertelen · {commands} elérhető parancs · a módosításokat aláírta: „{author}”"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Még nincs kérés"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Törlés"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Jegyzet törlése"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Törlöd ezt: „{name}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "A széf .trash mappájába kerül, ahonnan visszaállítható."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Törlés"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Nincs ilyen mappa."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Széf megnyitása"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Legutóbbi széfek"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (megnyitva)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Eltávolítás a listáról"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Mappa"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: belépés a mappába · Enter: megnyitás széfként · ↑ ↓: választás · Esc: bezárás"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (széf)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "és még {more}: írj be többet a névből"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Nincs ilyen mappa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Megnyitás széfként"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Várakozás a rendszer párbeszédablakára…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Mappa megnyitása széfként…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Mappa kiválasztása a rendszer párbeszédablakában"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Beállítások"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Visszaállítás"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "A témáé"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "{name} bezárása"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "A többi bezárása"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Felosztás jobbra"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Felosztás lefelé"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Új lap"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Új lap (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+kattintás: az egész széf új lapon"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "hiba: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "a(z) {arg} argumentum nem érvényes Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "a(z) {flag} értéket igényel"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "nincs parancs"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "ismeretlen kapcsoló: `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "nincs ilyen parancs vagy terület: `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "megjegyzés: a kimeneti formátum elveszti a formázás egy részét"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` nem port (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "ismeretlen parancs: `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: hibás JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "{n}. lépés ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "hiba: a --vault mappát igényel"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "hiba: ismeretlen kapcsoló: `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Tulajdonság hozzáadása"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Tulajdonságok › Metaadatok"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Tulajdonság szerkesztése"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Címke hozzáadása"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Tulajdonságok › Címkék"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Ügynöki vezérlés vizsgálata"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Eszközök › Ügynökök"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Szavak száma"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Véleményezés › Nyelvi ellenőrzés"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "A mai napi jegyzet megnyitása"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Eszközök › Jegyzetek"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Sablon beszúrása"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Makró rögzítése"
+
+#: location
+msgid "View › Macros"
+msgstr "Nézet › Makrók"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Makró lejátszása"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Belső hivatkozások automatikus frissítése"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Beállítások › Fájlok és hivatkozások"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Új jegyzetek alapértelmezett helye"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Új jegyzetek mappája"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Szigorú sortörések"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Beállítások › Szerkesztő"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Új jegyzetek neve"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Új mellékletek alapértelmezett helye"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "A sablonmappa helye"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Beállítások › Sablonok"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Sablonok dátumformátuma"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Sablonok időformátuma"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Nyelv"
+
+#: location
+msgid "Settings › General"
+msgstr "Beállítások › Általános"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Jelenlegi nyelv"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Parancspaletta megnyitása"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Nézet › Parancspaletta"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Billentyűparancs-tippek"
+
+#: location
+msgid "Agents"
+msgstr "Ügynökök"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Bal oldalsáv megjelenítése/elrejtése"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Nézet › Oldalsávok"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Jobb oldalsáv megjelenítése/elrejtése"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Súgó megnyitása"
+
+#: location
+msgid "View › Help"
+msgstr "Nézet › Súgó"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Ablak kis méretre"
+
+#: location
+msgid "View › Window"
+msgstr "Nézet › Ablak"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Ablak teljes méretre vagy visszaállítás"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Ablak bezárása"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Teljes képernyő"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Nézet › Teljes képernyő"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Teljes képernyős mód"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Beállítások › Teljes képernyő"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Fókusz mód: a többi bekezdés halványítása"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Fókusz mód: törlés engedélyezése"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Fókusz mód: a sor középen tartása"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Fájlkezelő megjelenítése"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Keresés az összes fájlban"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Címkék megjelenítése"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Visszahivatkozások megjelenítése"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Vázlat megjelenítése"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Fájl tulajdonságainak megjelenítése"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Függőleges felosztás"
+
+#: location
+msgid "View › Panes"
+msgstr "Nézet › Panelek"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Vízszintes felosztás"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Ugrás a következő panelre"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Felosztás bezárása"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Új lap"
+
+#: location
+msgid "View › Tabs"
+msgstr "Nézet › Lapok"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Aktív lap bezárása"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "A többi lap bezárása"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Következő lap"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Előző lap"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Ugrás laphoz"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Bezárt lap újranyitása"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Lapok listázása"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Mentett lapok újranyitása"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Lapok újranyitása indításkor"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Mermaid-diagramok exportálása"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Keresés a fájlban"
+
+#: location
+msgid "Search › In File"
+msgstr "Keresés › A fájlban"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Csere a fájlban"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Címkék keresése"
+
+#: location
+msgid "Search › Tags"
+msgstr "Keresés › Címkék"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Gyorsváltó megnyitása"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Keresés › Gyorsváltó"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Keresés a széfben"
+
+#: location
+msgid "Search › Vault"
+msgstr "Keresés › Széf"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Helyi előzmények megnyitása"
+
+#: location
+msgid "File › Recovery"
+msgstr "Fájl › Helyreállítás"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Pillanatkép megjelenítése"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Pillanatkép visszaállítása"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Pillanatkép készítése most"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Pillanatképek gyakorisága"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Beállítások › Fájlhelyreállítás"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Előzmények hossza"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Új vászon"
+
+#: location
+msgid "Canvas"
+msgstr "Vászon"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Vászon megnyitása"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Kártya hozzáadása a vászonhoz"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Jegyzet hozzáadása a vászonhoz"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Média hozzáadása a széfből a vászonhoz"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Weboldal hozzáadása a vászonhoz"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Csoport hozzáadása a vászonhoz"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Kártya szerkesztése"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Kártya áthelyezése"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Kártya átméretezése"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Kártya eltávolítása"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Kártyák összekötése"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Nyíl eltávolítása"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Vászonmódosítás visszavonása"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Vászonmódosítás újra"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Vászon adatai"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Szöveg beírása"
+
+#: location
+msgid "Keyboard"
+msgstr "Billentyűzet"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Új bekezdés"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Törlés visszafelé"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Törlés előre"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Előző szó törlése"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Következő szó törlése"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Említések megjelenítése"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Hivatkozások › Navigáció"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Említés hivatkozása"
+
+#: location
+msgid "Links › Creation"
+msgstr "Hivatkozások › Létrehozás"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Kimenő hivatkozások megjelenítése"
+
+#: label file.new
+msgid "New Note"
+msgstr "Új jegyzet"
+
+#: location
+msgid "File"
+msgstr "Fájl"
+
+#: label file.open
+msgid "Open"
+msgstr "Megnyitás"
+
+#: label file.save
+msgid "Save"
+msgstr "Mentés"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Mentés másként"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Ütközés feloldása a lemezzel"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Külső módosítások ellenőrzése"
+
+#: location
+msgid "File › Vault"
+msgstr "Fájl › Széf"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Fájl átnevezése"
+
+#: location
+msgid "File › Operations"
+msgstr "Fájl › Műveletek"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Fájl törlése"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Megjelenítés a fájlkezelőben"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Megjelenítés a rendszer fájlkezelőjében"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Exportálás PDF-be"
+
+#: location
+msgid "File › Export"
+msgstr "Fájl › Exportálás"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Pyrite-URL másolása"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Fájl › Útvonal másolása"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Útvonal másolása a széf mappájától"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Útvonal másolása a rendszer gyökerétől"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Melléklet hozzáadása"
+
+#: location
+msgid "File › Attachments"
+msgstr "Fájl › Mellékletek"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Beágyazás feloldása"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Hivatkozások › Beágyazások"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "A széf fájljai"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "A széf mappái"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Mappák böngészése"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Mappaútvonal kiegészítése"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Széf megnyitása"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Legutóbbi széfek"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Legutóbbi széf megnyitása"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Széf eltávolítása a listáról"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Új mappa"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Fájl áthelyezése"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Gráf megnyitása"
+
+#: location
+msgid "View › Graph"
+msgstr "Nézet › Gráf"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Gráfnézet megnyitása"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Helyi gráf megnyitása"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Váltás: széf / ez a jegyzet"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Gráfnézet bezárása"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Nagyítás"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Kicsinyítés"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Igazítás az ablakhoz"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Gyorsított lejátszás"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "A helyi gráf mélysége"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Beállítások › Gráf"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Gráfadatok"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Gráf exportálása SVG-ként"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Következő cella"
+
+#: location
+msgid "Editor › Table"
+msgstr "Szerkesztő › Táblázat"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Előző cella"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Következő sor"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Balra a táblázatban"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Jobbra a táblázatban"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Törlés visszafelé a cellában"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Törlés előre a cellában"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Sor beszúrása alá"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Sor beszúrása fölé"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Sor törlése"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Oszlop beszúrása jobbra"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Oszlop beszúrása balra"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Oszlop törlése"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Sor feljebb"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Sor lejjebb"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Oszlop balra"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Oszlop jobbra"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Oszlop igazítása"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Sor hozzáadása a végére"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Oszlop hozzáadása a végére"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Táblázat törlése"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Aktuális fájl könyvjelzőzése"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Könyvjelzők › Szerkesztés"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Mappa könyvjelzőzése"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Keresés könyvjelzőzése"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Könyvjelző eltávolítása"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Könyvjelző átnevezése"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Könyvjelző áthelyezése"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Könyvjelzők listázása"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Könyvjelzők › Navigáció"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Könyvjelző megnyitása"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Könyvjelzők megjelenítése"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Véletlen jegyzet megnyitása"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Navigáció › Jegyzetek"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Félkövér"
+
+#: location
+msgid "Home › Font"
+msgstr "Kezdőlap › Betűtípus"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Dőlt"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Áthúzott"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Kiemelés"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Kód a szövegben"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Címsor"
+
+#: location
+msgid "Home › Styles"
+msgstr "Kezdőlap › Stílusok"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Idézet"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Kódblokk"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Felsorolás"
+
+#: location
+msgid "Home › Insert"
+msgstr "Kezdőlap › Beszúrás"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Számozott lista"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Teendőlista"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Bejelölés/jelölés törlése"
+
+#: location
+msgid "Home › Editing"
+msgstr "Kezdőlap › Szerkesztés"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Összecsukás/kibontás"
+
+#: location
+msgid "View › Folding"
+msgstr "Nézet › Összecsukás"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Kiemelt doboz összecsukása/kibontása"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Minden összecsukása"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Minden kibontása"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Formázás állapota"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Belső hivatkozás beszúrása"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Markdown-hivatkozás beszúrása"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Beágyazás beszúrása"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Hivatkozás követése"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Hivatkozás megnyitása mellette"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Hivatkozások javaslása"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Hivatkozás kiegészítése"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Kijelölés áthelyezése jegyzetbe"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Hivatkozások › Átszervezés"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Balra"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Jobbra"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Feljebb"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Lejjebb"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Előző szó"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Következő szó"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Előző bekezdés"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Következő bekezdés"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Bekezdés eleje"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Bekezdés vége"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Dokumentum eleje"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Dokumentum vége"
+
+#: label select.all
+msgid "Select All"
+msgstr "Az összes kijelölése"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Szerkesztés › Kijelölés"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Kijelölés beállítása"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Szöveg kijelölése"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Visszavonás"
+
+#: location
+msgid "Quick Access"
+msgstr "Gyorselérés"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Újra"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Másolás"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Szerkesztés › Vágólap"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Kivágás"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Ismétlés"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Világos vagy sötét mód"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Beállítások › Megjelenés"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Váltás világos/sötét"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Olvasó nézet váltása"
+
+#: location
+msgid "View › Modes"
+msgstr "Nézet › Módok"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Váltás élő előnézet/forrás"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Szerkesztési nézet választása"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Téma választása"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Témák listázása"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "CSS-kódrészlet hozzáadása"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "CSS-kódrészlet eltávolítása"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Kiemelőszín választása"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Szövegméret választása"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Betűtípus választása"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Cím megjelenítése a jegyzetben"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Formázósáv megjelenítése/elrejtése"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Billentyűparancs-tippek megjelenítése/elrejtése"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "A formázósáv helye"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Témaszókincs"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Téma ellenőrzése"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Stílus vizsgálata"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Megjelenés állapota"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Sorok megjelenítése"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Felosztás átméretezése"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Beállítások megnyitása"
+
+#: location
+msgid "View › Settings"
+msgstr "Nézet › Beállítások"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Szöveg kiolvasása"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Dokumentum vizsgálata"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Vázlat"
+
+#: location
+msgid "View › Outline"
+msgstr "Nézet › Vázlat"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Szöveg cseréje"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Cím módosítása"
+
+#: location
+msgid "File › Properties"
+msgstr "Fájl › Tulajdonságok"
+
+#: hint
+msgid "Full screen"
+msgstr "Teljes képernyő"
+
+#: hint
+msgid "Go to file"
+msgstr "Ugrás fájlhoz"
+
+#: hint
+msgid "Close tab"
+msgstr "Lap bezárása"
+
+#: hint
+msgid "Graph view"
+msgstr "Gráfnézet"
+
+#: hint
+msgid "Back to the note"
+msgstr "Vissza a jegyzethez"
+
+#: hint
+msgid "Whole vault"
+msgstr "Az egész széf"
+
+#: hint
+msgid "Zoom in"
+msgstr "Nagyítás"
+
+#: hint
+msgid "Zoom out"
+msgstr "Kicsinyítés"
+
+#: hint
+msgid "Fit"
+msgstr "Igazítás"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Gyorsított"
+
+#: hint
+msgid "New card"
+msgstr "Új kártya"
+
+#: hint
+msgid "Delete selected"
+msgstr "Kijelöltek törlése"
+
+#: hint
+msgid "Edit"
+msgstr "Szerkesztés"
+
+#: hint
+msgid "Find"
+msgstr "Keresés"
+
+#: hint
+msgid "Next cell"
+msgstr "Következő cella"
+
+#: hint
+msgid "Previous cell"
+msgstr "Előző cella"
+
+#: hint
+msgid "Next row"
+msgstr "Következő sor"
+
+#: hint
+msgid "New row"
+msgstr "Új sor"
+
+#: hint
+msgid "New column"
+msgstr "Új oszlop"
+
+#: hint
+msgid "Follow link"
+msgstr "Hivatkozás követése"
+
+#: hint
+msgid "Open beside"
+msgstr "Megnyitás mellette"
+
+#: hint
+msgid "Tick"
+msgstr "Bejelölés"
+
+#: hint
+msgid "Next task"
+msgstr "Következő feladat"
+
+#: hint
+msgid "Reading view"
+msgstr "Olvasó nézet"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Sor beszúrása fölé"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Sor beszúrása alá"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Sor feljebb"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Sor lejjebb"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Oszlop beszúrása balra"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Oszlop beszúrása jobbra"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Oszlop balra"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Oszlop jobbra"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Balra igazítás"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Középre igazítás"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Jobbra igazítás"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Kód"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Felsorolás"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Számozott lista"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Feladatlista"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Belső hivatkozás"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Beágyazás"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Kódblokk"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Pyrite-URL-ként"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "A széf mappájától"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "A rendszer gyökerétől"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "1. címsor"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "2. címsor"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "3. címsor"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "4. címsor"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "5. címsor"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "6. címsor"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Normál szöveg"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "előbb nyiss meg egy jegyzetet"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "előbb válts szerkesztésre (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Új jegyzet létrehozása"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Címkék"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Hiányzó jegyzetek"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Árvák"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Kártya hozzáadása (dupla kattintás a vásznon)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Jegyzet hozzáadása"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Média hozzáadása a széfből"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Igazítás az ablakhoz"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Visszavonás (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Újra (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Áthelyezés mappába…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Válassz képet, PDF-et, hangot vagy videót a széfből…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Írd be egy sablon nevét…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Válaszd ki a hozzáadandó jegyzetet…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "nincs megnyitott széf"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "válassz sablonmappát itt: Beállítások › Sablonok"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "előbb jelölj ki szöveget"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "nem zártál be lapot"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "előbb nyiss meg egy széfet"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "az ablaknak egy panelje van"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Minden parancs megtalálható a parancspalettán (Mod+P), a billentyűparancsával együtt."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "ez a munkamenet nem őriz pillanatképeket"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "ezen a vásznon nincs mit visszavonni"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "nincs megnyitott vászon"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "ezen a vásznon nincs mit újra végrehajtani"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "ezen a lapon nincs megnyitott vászon"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "a jegyzet nem ütközik a fájljával"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "előbb mentsd a jegyzetet (vagy futtasd `path` megadásával egy széfből)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "ez a munkamenet nem őriz listát a legutóbbi széfekről"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "előbb nyiss meg egy jegyzetet a széfből"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "előbb nyisd meg a gráfnézetet egy jegyzet fölött"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "a gráfnézet nincs megnyitva"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "a kurzor nincs táblázatban"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "a kurzornál nem készül hivatkozás"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "nincs mit visszavonni"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "nincs mit újra végrehajtani"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "nincs mit megismételni"
+
+#: settings section
+msgid "General"
+msgstr "Általános"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "A menük, beállítások és üzenetek nyelve. Automatikus: a rendszeré"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automatikus (rendszer)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Billentyűparancs-tippek megjelenítése"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Az állapotsor azokat a billentyűket mutatja, amelyek ott hasznosak, ahol éppen vagy: a Pyrite-ot használat közben tanulod meg"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Lapok újranyitása indításkor"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"A széf megnyitása visszahozza a lapokon nyitva volt jegyzeteket és gráfokat"
+
+#: settings section
+msgid "Editor"
+msgstr "Szerkesztő"
+
+#: setting
+msgid "Default view"
+msgstr "Alapértelmezett nézet"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Hogyan jelennek meg a jegyzetek megnyitáskor: az élő előnézet elrejti a Markdown-szintaxist, kivéve a kurzor helyén"
+
+#: option
+msgid "Source mode"
+msgstr "Forrás mód"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Szigorú sortörések"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Ki: minden sortörés úgy látszik, ahogy beírtad. Be: az olvasó nézet és az exportok összevonják a bekezdés sorait, mint a Markdown: üres sor új bekezdést kezd, a sor végi két szóköz megtöri"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Formázósáv"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "A Markdown-gombok sávja a jegyzet keretében"
+
+#: option
+msgid "Above the note"
+msgstr "A jegyzet fölött"
+
+#: option
+msgid "Under the note"
+msgstr "A jegyzet alatt"
+
+#: option
+msgid "Hidden"
+msgstr "Rejtett"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Teljes képernyős mód"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Mit mutat az F11: az egész ablakot vagy a fókusz módot csak a jegyzettel"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normál: az egész ablak"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Fókusz mód: csak a jegyzet"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Fókusz mód: a többi bekezdés halványítása"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Csak az éppen írt bekezdés marad világos"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Fókusz mód: törlés engedélyezése"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Ki: a Backspace, Delete, Kivágás és Visszavonás nem csinál semmit, hogy tovább írj"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Fókusz mód: a sor középen tartása"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Az éppen írt sor a képernyő közepén marad (írógépes görgetés)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Fájlok és hivatkozások"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Új jegyzetek alapértelmezett helye"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr ""
+"Hol hoz létre jegyzetet az Új jegyzet és a hiányzó jegyzetekre mutató hivatkozás"
+
+#: option
+msgid "Vault folder"
+msgstr "A széf mappája"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Ugyanaz a mappa, mint az aktuális fájlé"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Az alább megadott mappában"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "A mappa, ahol az új jegyzetek létrejönnek"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Akkor használatos, ha a fenti hely egy mappa"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "A széf mappája"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Új jegyzetek neve"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Egy új jegyzet fájlneve (utána 1, 2…, ha foglalt)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Új mellékletek alapértelmezett helye"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Hová kerülnek a behúzott vagy hozzáadott fájlok: a széf egy mappájába, vagy ./ a megnyitott jegyzet mappájához"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Belső hivatkozások automatikus frissítése"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Egy jegyzet átnevezése vagy áthelyezése átírja a rá mutató hivatkozásokat"
+
+#: settings section
+msgid "Templates"
+msgstr "Sablonok"
+
+#: setting
+msgid "Template folder location"
+msgstr "A sablonmappa helye"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "A Sablon beszúrása ennek a mappának a jegyzeteit kínálja"
+
+#: setting
+msgid "Date format"
+msgstr "Dátumformátum"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} egy sablonban: YYYY év, MM hónap, DD nap, dddd a hét napja, MMMM a hónap neve"
+
+#: setting
+msgid "Time format"
+msgstr "Időformátum"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} egy sablonban: HH óra, mm perc, ss másodperc"
+
+#: settings section
+msgid "File recovery"
+msgstr "Fájlhelyreállítás"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Pillanatképek gyakorisága"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Percek két pillanatkép között egy jegyzet mentésekor (0: minden mentéskor); a Helyi előzmények megnyitása listázza őket"
+
+#: unit
+msgid "min"
+msgstr "perc"
+
+#: setting
+msgid "History length"
+msgstr "Előzmények hossza"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Hány napig őrződik meg egy pillanatkép"
+
+#: unit
+msgid "days"
+msgstr "nap"
+
+#: settings section
+msgid "Graph"
+msgstr "Gráf"
+
+#: setting
+msgid "Local graph depth"
+msgstr "A helyi gráf mélysége"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Hány hivatkozásnyira ér el a gráf gomb a megnyitott jegyzettől"
+
+#: settings section
+msgid "Appearance"
+msgstr "Megjelenés"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Alap színséma"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Világos vagy sötét"
+
+#: option
+msgid "Light"
+msgstr "Világos"
+
+#: option
+msgid "Dark"
+msgstr "Sötét"
+
+#: setting
+msgid "Show inline title"
+msgstr "Cím megjelenítése a jegyzetben"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "A jegyzet neve felül, címként; szerkesztése átnevezi a jegyzetet"
+
+#: setting
+msgid "Theme"
+msgstr "Téma"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Egy sémára készült téma átvált arra"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (alapértelmezett)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Kiemelőszín"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Hivatkozások, címkék, a kurzor és a kijelölések"
+
+#: setting
+msgid "Text font"
+msgstr "A szöveg betűtípusa"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "A jegyzet betűtípusa (mellékelve: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "A témáé"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (írógép)"
+
+#: setting
+msgid "Interface font"
+msgstr "A felület betűtípusa"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "A panelek, sávok és menük betűtípusa"
+
+#: setting
+msgid "Font size"
+msgstr "Szövegméret"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "A jegyzet szövegmérete pixelben"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Szóköz"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Dupla kattintás"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

@@ -1,0 +1,2557 @@
+# Pyrite, mk (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: mk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Вметни табела"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Ред"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Колона"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Формат"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Пасус"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Наслов {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Вметни"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Залепи"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Отвори во ново јазиче"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Копирај патека"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Пауза (празно место)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Пушти (празно место)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Запри го забрзаното"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Позиција во забрзаното"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} белешка"
+msgstr[1] "{n} белешки"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Датотеки"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Отвори трезор…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Трезор"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Нова белешка"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Нова белешка (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Нова папка"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Преименувај…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Повратни врски"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Отворете белешка од трезор"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Поврзани спомнувања"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Нема повратни врски"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Неповрзани спомнувања"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Нема неповрзани спомнувања"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Поврзи"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Излезни врски"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Врски"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Нема врски"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (овој вид датотека сè уште не се прикажува)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "„{name}“ не е во трезорот"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Барај: зборови, \"фраза\", -збор, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Помести нагоре"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Помести надолу"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Отстрани обележувач"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Отстрани својство"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "име"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "вредност"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Додај својство"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, ред {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr ""
+"Приказ за читање: преминете на уредување (Mod+E) за да ја измените белешката."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Извор"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Преглед во живо"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Читање"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Името на белешка не смее да содржи {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} збор"
+msgstr[1] "{n} зборови"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Нема трезор"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Управувај со трезори…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Промени трезор"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Помош"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Затвори"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Нема отворена датотека"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Приказ на графот — кликнете за да го прикажете тука"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Платно — кликнете за да го прикажете тука"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Ново јазиче — кликнете за да го користите"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Команди"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Внесете име на белешка…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Внесете команда…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Параметри на командата"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter извршува · Esc враќа"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "„{file}“ не е во трезорот"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Големина на табелата"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (заглавие и {n} ред)"
+msgstr[1] "{columns} × {rows} (заглавие и {n} редови)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Создај ја оваа белешка"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Оваа белешка"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Филтрирај по патека…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "длабочина"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Повтори"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Повторно развиј го графот"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (скратено)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} точки · {l} врски{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Вашето знаење како ѕвездено небо"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Белешката е изменета надвор од Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Друга програма ја измени „{name}“ додека ја уредувавте тука."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Која верзија сакате да ја задржите?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Задржи ги двете"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Вашата оди во нова белешка со име „(conflict …)“"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Задржи ја мојата"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Запиши ја вашата верзија врз другата"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Задржи ја другата"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Вашите незачувани измени се отфрлаат"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Преименувај"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Тековно име"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Ново име"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Името не смее да содржи {c} (ниту / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Откажи"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Името не смее да биде празно."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Локална историја · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Сè уште нема снимка од белешката: се прави при зачувување."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Врати ја оваа верзија"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Врати назад го враќа тоа"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Управување од агенти"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " на 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Слуша: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Датотека со клуч: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Во овој прозорец нема отворен канал за агенти."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Стартувајте ја апликацијата со --control PORT или користете `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"Барања: {count}, неуспешни: {failed} · достапни команди: {commands} · измени потпишани „{author}“"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Сè уште нема барања"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Исчисти"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Избриши белешка"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Да се избрише „{name}“?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Оди во папката .trash на трезорот, од каде што може да се врати."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Избриши"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Таква папка не постои."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Отвори трезор"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Неодамнешни трезори"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (отворен)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Отстрани од списокот"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Папка"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: влези во папката · Enter: отвори како трезор · ↑ ↓: избери · Esc: затвори"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (трезор)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "и уште {more}: внесете повеќе од името"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Таква папка не постои"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Отвори како трезор"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Се чека системскиот дијалог…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Отвори папка како трезор…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Избери ја папката во системскиот дијалог"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Поставки"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Ресетирај"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Таа од темата"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Затвори {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Затвори ги другите"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Подели надесно"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Подели надолу"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Ново јазиче"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Ново јазиче (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+клик: целиот трезор во ново јазиче"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "грешка: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "аргументот {arg} не е валиден Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} бара вредност"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "нема команда"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "непозната опција `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "нема команда ниту област `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "забелешка: излезниот формат губи дел од форматирањето"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` не е порта (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "непозната команда `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: неисправен JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "чекор {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "грешка: --vault бара папка"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "грешка: непозната опција `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Додај својство"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Својства › Метаподатоци"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Уреди својство"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Додај ознака"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Својства › Ознаки"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Прегледај го управувањето од агенти"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Алатки › Агенти"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Број зборови"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Преглед › Лектура"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Отвори ја денешната дневна белешка"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Алатки › Белешки"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Вметни шаблон"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Сними макро"
+
+#: location
+msgid "View › Macros"
+msgstr "Приказ › Макроа"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Пушти макро"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Автоматски ажурирај внатрешни врски"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Поставки › Датотеки и врски"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Стандардно место за нови белешки"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Папка за нови белешки"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Строги преломи на редови"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Поставки › Уредувач"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Име на новите белешки"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Стандардно место за нови прилози"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Место на папката со шаблони"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Поставки › Шаблони"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Формат на датум во шаблоните"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Формат на време во шаблоните"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Јазик"
+
+#: location
+msgid "Settings › General"
+msgstr "Поставки › Општо"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Тековен јазик"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Отвори палета со команди"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Приказ › Палета со команди"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Совети за кратенки"
+
+#: location
+msgid "Agents"
+msgstr "Агенти"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Прикажи/скриј лева странична лента"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Приказ › Странични ленти"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Прикажи/скриј десна странична лента"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Отвори помош"
+
+#: location
+msgid "View › Help"
+msgstr "Приказ › Помош"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Минимизирај прозорец"
+
+#: location
+msgid "View › Window"
+msgstr "Приказ › Прозорец"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Максимизирај или врати прозорец"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Затвори прозорец"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Цел екран"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Приказ › Цел екран"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Режим на цел екран"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Поставки › Цел екран"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Режим на фокус: затемни ги другите пасуси"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Режим на фокус: дозволи бришење"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Режим на фокус: држи го редот во средина"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Прикажи прегледувач на датотеки"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Барај во сите датотеки"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Прикажи ознаки"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Прикажи повратни врски"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Прикажи структура"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Прикажи својства на датотеката"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Подели вертикално"
+
+#: location
+msgid "View › Panes"
+msgstr "Приказ › Окна"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Подели хоризонтално"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Оди во следното окно"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Затвори ја поделбата"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Ново јазиче"
+
+#: location
+msgid "View › Tabs"
+msgstr "Приказ › Јазичиња"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Затвори го активното јазиче"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Затвори ги другите јазичиња"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Следно јазиче"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Претходно јазиче"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Оди во јазиче"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Повторно отвори затворено јазиче"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Список на јазичиња"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Повторно отвори зачувани јазичиња"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Повторно отворај јазичиња при стартување"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Извези Mermaid дијаграми"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Најди во датотеката"
+
+#: location
+msgid "Search › In File"
+msgstr "Барај › Во датотеката"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Замени во датотеката"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Барај ознаки"
+
+#: location
+msgid "Search › Tags"
+msgstr "Барај › Ознаки"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Отвори брз избор"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Барај › Брз избор"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Барај во трезорот"
+
+#: location
+msgid "Search › Vault"
+msgstr "Барај › Трезор"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Отвори локална историја"
+
+#: location
+msgid "File › Recovery"
+msgstr "Датотека › Враќање"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Прикажи снимка"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Врати снимка"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Сними сега"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Интервал меѓу снимките"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Поставки › Враќање на датотеки"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Должина на историјата"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Ново платно"
+
+#: location
+msgid "Canvas"
+msgstr "Платно"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Отвори платно"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Додај картичка на платното"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Додај белешка на платното"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Додај медиуми од трезорот на платното"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Додај веб-страница на платното"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Додај група на платното"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Уреди картичка"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Помести картичка"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Промени големина на картичка"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Отстрани картичка"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Поврзи картички"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Отстрани стрелка"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Врати назад измена на платното"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Повтори измена на платното"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Податоци на платното"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Внеси текст"
+
+#: location
+msgid "Keyboard"
+msgstr "Тастатура"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Нов пасус"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Бриши наназад"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Бриши нанапред"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Бриши претходен збор"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Бриши следен збор"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Прикажи спомнувања"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Врски › Навигација"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Поврзи спомнување"
+
+#: location
+msgid "Links › Creation"
+msgstr "Врски › Создавање"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Прикажи излезни врски"
+
+#: label file.new
+msgid "New Note"
+msgstr "Нова белешка"
+
+#: location
+msgid "File"
+msgstr "Датотека"
+
+#: label file.open
+msgid "Open"
+msgstr "Отвори"
+
+#: label file.save
+msgid "Save"
+msgstr "Зачувај"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Зачувај како"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Реши судир со дискот"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Провери за надворешни измени"
+
+#: location
+msgid "File › Vault"
+msgstr "Датотека › Трезор"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Преименувај датотека"
+
+#: location
+msgid "File › Operations"
+msgstr "Датотека › Дејства"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Избриши датотека"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Прикажи во прегледувачот"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Прикажи во управувачот со датотеки на системот"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Извези во PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Датотека › Извоз"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Копирај Pyrite URL"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Датотека › Копирај патека"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Копирај патека од папката на трезорот"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Копирај патека од коренот на системот"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Додај прилог"
+
+#: location
+msgid "File › Attachments"
+msgstr "Датотека › Прилози"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Разреши вградување"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Врски › Вградувања"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Датотеки на трезорот"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Папки на трезорот"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Прелистај папки"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Дополни патека до папка"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Отвори трезор"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Неодамнешни трезори"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Отвори последен трезор"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Отстрани го трезорот од списокот"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Нова папка"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Помести датотека"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Отвори граф"
+
+#: location
+msgid "View › Graph"
+msgstr "Приказ › Граф"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Отвори приказ на графот"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Отвори локален граф"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Префрли трезор / оваа белешка"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Затвори приказ на графот"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Зголеми"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Намали"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Собери во прозорецот"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Пушти забрзано"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Длабочина на локалниот граф"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Поставки › Граф"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Податоци на графот"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Извези граф како SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Следна ќелија"
+
+#: location
+msgid "Editor › Table"
+msgstr "Уредувач › Табела"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Претходна ќелија"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Следен ред"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Лево во табелата"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Десно во табелата"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Бриши наназад во ќелијата"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Бриши нанапред во ќелијата"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Вметни ред под"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Вметни ред над"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Избриши ред"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Вметни колона десно"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Вметни колона лево"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Избриши колона"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Помести ред нагоре"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Помести ред надолу"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Помести колона лево"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Помести колона десно"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Порамни колона"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Додај ред на крајот"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Додај колона на крајот"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Избриши табела"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Обележи ја тековната датотека"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Обележувачи › Уредување"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Обележи папка"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Обележи пребарување"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Отстрани обележувач"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Преименувај обележувач"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Помести обележувач"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Список на обележувачи"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Обележувачи › Навигација"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Отвори обележувач"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Прикажи обележувачи"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Отвори случајна белешка"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Навигација › Белешки"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Задебелено"
+
+#: location
+msgid "Home › Font"
+msgstr "Почетна › Фонт"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Курзив"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Прецртано"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Истакнато"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Код во ред"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Наслов"
+
+#: location
+msgid "Home › Styles"
+msgstr "Почетна › Стилови"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Цитат"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Блок со код"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Список со точки"
+
+#: location
+msgid "Home › Insert"
+msgstr "Почетна › Вметнување"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Нумериран список"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Список со задачи"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Штиклирај/отштиклирај"
+
+#: location
+msgid "Home › Editing"
+msgstr "Почетна › Уредување"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Собери/рашири"
+
+#: location
+msgid "View › Folding"
+msgstr "Приказ › Собирање"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Собери/рашири облаче"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Собери сè"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Рашири сè"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Состојба на форматирањето"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Вметни внатрешна врска"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Вметни Markdown врска"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Вметни вградување"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Следи ја врската"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Отвори ја врската до"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Предлагај врски"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Дополни врска"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Помести го изборот во белешка"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Врски › Преструктуирање"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Лево"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Десно"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Помести нагоре"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Помести надолу"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Претходен збор"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Следен збор"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Претходен пасус"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Следен пасус"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Почеток на пасусот"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Крај на пасусот"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Почеток на документот"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Крај на документот"
+
+#: label select.all
+msgid "Select All"
+msgstr "Избери сè"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Уредување › Избор"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Постави избор"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Избери текст"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Врати назад"
+
+#: location
+msgid "Quick Access"
+msgstr "Брз пристап"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Повтори"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Копирај"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Уредување › Табла со исечоци"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Исечи"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Повтори дејство"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Светол или темен режим"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Поставки › Изглед"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Префрли светло/темно"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Префрли приказ за читање"
+
+#: location
+msgid "View › Modes"
+msgstr "Приказ › Режими"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Префрли преглед во живо/извор"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Избери приказ за уредување"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Избери тема"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Список на теми"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Додај CSS исечок"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Отстрани CSS исечок"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Избери боја на акцент"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Избери големина на текстот"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Избери фонт"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Прикажи наслов во белешката"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Прикажи/скриј лента за форматирање"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Прикажи/скриј совети за кратенки"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Положба на лентата за форматирање"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Речник на темите"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Провери тема"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Прегледај стил"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Состојба на изгледот"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Исцртај редови"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Промени големина на поделбата"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Отвори поставки"
+
+#: location
+msgid "View › Settings"
+msgstr "Приказ › Поставки"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Прочитај текст"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Прегледај документ"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Структура"
+
+#: location
+msgid "View › Outline"
+msgstr "Приказ › Структура"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Замени текст"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Промени наслов"
+
+#: location
+msgid "File › Properties"
+msgstr "Датотека › Својства"
+
+#: hint
+msgid "Full screen"
+msgstr "Цел екран"
+
+#: hint
+msgid "Go to file"
+msgstr "Оди во датотека"
+
+#: hint
+msgid "Close tab"
+msgstr "Затвори јазиче"
+
+#: hint
+msgid "Graph view"
+msgstr "Приказ на графот"
+
+#: hint
+msgid "Back to the note"
+msgstr "Назад кон белешката"
+
+#: hint
+msgid "Whole vault"
+msgstr "Целиот трезор"
+
+#: hint
+msgid "Zoom in"
+msgstr "Зголеми"
+
+#: hint
+msgid "Zoom out"
+msgstr "Намали"
+
+#: hint
+msgid "Fit"
+msgstr "Собери"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Забрзано"
+
+#: hint
+msgid "New card"
+msgstr "Нова картичка"
+
+#: hint
+msgid "Delete selected"
+msgstr "Избриши избрано"
+
+#: hint
+msgid "Edit"
+msgstr "Уреди"
+
+#: hint
+msgid "Find"
+msgstr "Најди"
+
+#: hint
+msgid "Next cell"
+msgstr "Следна ќелија"
+
+#: hint
+msgid "Previous cell"
+msgstr "Претходна ќелија"
+
+#: hint
+msgid "Next row"
+msgstr "Следен ред"
+
+#: hint
+msgid "New row"
+msgstr "Нов ред"
+
+#: hint
+msgid "New column"
+msgstr "Нова колона"
+
+#: hint
+msgid "Follow link"
+msgstr "Следи ја врската"
+
+#: hint
+msgid "Open beside"
+msgstr "Отвори до"
+
+#: hint
+msgid "Tick"
+msgstr "Штиклирај"
+
+#: hint
+msgid "Next task"
+msgstr "Следна задача"
+
+#: hint
+msgid "Reading view"
+msgstr "Приказ за читање"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Вметни ред над"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Вметни ред под"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Помести ред нагоре"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Помести ред надолу"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Вметни колона лево"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Вметни колона десно"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Помести колона лево"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Помести колона десно"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Порамни лево"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Центрирај"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Порамни десно"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Код"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Список со точки"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Нумериран список"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Список со задачи"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Внатрешна врска"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Вградување"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Блок со код"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Како Pyrite URL"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Од папката на трезорот"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Од коренот на системот"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Наслов 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Наслов 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Наслов 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Наслов 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Наслов 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Наслов 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Обичен текст"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "прво отворете белешка"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "прво преминете на уредување (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Создај нова белешка"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Ознаки"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Белешки што недостасуваат"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Сирачиња"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Додај картичка (двоен клик на платното)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Додај белешка"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Додај медиуми од трезорот"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Собери во прозорецот"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Врати назад (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Повтори (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Помести во папка…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Изберете слика, PDF, звук или видео од трезорот…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Внесете име на шаблон…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Изберете белешка за додавање…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "нема отворен трезор"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "изберете папка со шаблони во Поставки › Шаблони"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "прво изберете текст"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "не е затворено ниедно јазиче"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "прво отворете трезор"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "прозорецот има едно окно"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Сите команди се во палетата со команди (Mod+P), со кратенките."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "оваа сесија не чува снимки"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "на ова платно нема што да се врати назад"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "нема отворено платно"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "на ова платно нема што да се повтори"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "во ова јазиче нема отворено платно"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "белешката не е во судир со својата датотека"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "прво зачувајте ја белешката (или стартувајте со `path` од трезор)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "оваа сесија не чува список на неодамнешни трезори"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "прво отворете белешка од трезорот"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "прво отворете приказ на графот над белешка"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "приказот на графот не е отворен"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "курсорот не е во табела"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "кај курсорот не се внесува врска"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "нема што да се врати назад"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "нема што да се повтори"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "нема што да се повторува"
+
+#: settings section
+msgid "General"
+msgstr "Општо"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"Јазикот на менијата, поставките и пораките. Автоматски: јазикот на системот"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Автоматски (систем)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Прикажувај совети за кратенки"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Статусната лента ги прикажува копчињата корисни таму каде што сте: Pyrite се учи со користење"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Повторно отворај јазичиња при стартување"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Отворањето на трезорот ги враќа белешките и графовите што беа отворени во јазичиња"
+
+#: settings section
+msgid "Editor"
+msgstr "Уредувач"
+
+#: setting
+msgid "Default view"
+msgstr "Стандарден приказ"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Како се прикажуваат белешките при отворање: прегледот во живо ја крие синтаксата на Markdown освен таму каде што е курсорот"
+
+#: option
+msgid "Source mode"
+msgstr "Режим на извор"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Строги преломи на редови"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Исклучено: секој прелом на ред се прикажува како што е внесен. Вклучено: приказот за читање и извозите ги спојуваат редовите на пасусот, како Markdown: празен ред започнува пасус, две празни места на крајот на редот го прекршуваат"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Лента за форматирање"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Лентата со копчиња за Markdown во рамката на белешката"
+
+#: option
+msgid "Above the note"
+msgstr "Над белешката"
+
+#: option
+msgid "Under the note"
+msgstr "Под белешката"
+
+#: option
+msgid "Hidden"
+msgstr "Скриено"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Режим на цел екран"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Што прикажува F11: целиот прозорец или режимот на фокус само со белешката"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Нормално: целиот прозорец"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Режим на фокус: само белешката"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Режим на фокус: затемни ги другите пасуси"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Светол останува само пасусот што го пишувате"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Режим на фокус: дозволи бришење"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Исклучено: Backspace, Delete, Исечи и Врати назад не прават ништо, за да продолжите да пишувате"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Режим на фокус: држи го редот во средина"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Редот што го пишувате останува во средината на екранот (лизгање како на машина за пишување)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Датотеки и врски"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Стандардно место за нови белешки"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr ""
+"Каде Нова белешка и врските кон белешки што недостасуваат создаваат белешки"
+
+#: option
+msgid "Vault folder"
+msgstr "Папка на трезорот"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Истата папка како тековната датотека"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Во папката наведена подолу"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Папка за создавање нови белешки"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Се користи кога местото погоре е папка"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Папка на трезорот"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Име на новите белешки"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Името на датотеката на нова белешка (со 1, 2… ако е зафатено)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Стандардно место за нови прилози"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Каде одат пуштените или додадените датотеки: папка на трезорот или ./ за папката на отворената белешка"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Автоматски ажурирај внатрешни врски"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Преименувањето или преместувањето на белешка ги препишува врските кон неа"
+
+#: settings section
+msgid "Templates"
+msgstr "Шаблони"
+
+#: setting
+msgid "Template folder location"
+msgstr "Место на папката со шаблони"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Вметни шаблон ги нуди белешките од оваа папка"
+
+#: setting
+msgid "Date format"
+msgstr "Формат на датум"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} во шаблон: YYYY година, MM месец, DD ден, dddd ден во неделата, MMMM име на месецот"
+
+#: setting
+msgid "Time format"
+msgstr "Формат на време"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} во шаблон: HH часови, mm минути, ss секунди"
+
+#: settings section
+msgid "File recovery"
+msgstr "Враќање на датотеки"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Интервал меѓу снимките"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Минути меѓу две снимки на белешката при зачувување (0: при секое зачувување); Отвори локална историја ги наведува"
+
+#: unit
+msgid "min"
+msgstr "мин"
+
+#: setting
+msgid "History length"
+msgstr "Должина на историјата"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Денови колку се чува снимката"
+
+#: unit
+msgid "days"
+msgstr "дена"
+
+#: settings section
+msgid "Graph"
+msgstr "Граф"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Длабочина на локалниот граф"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "До колку врски од отворената белешка стига копчето на графот"
+
+#: settings section
+msgid "Appearance"
+msgstr "Изглед"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Основна шема на бои"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Светла или темна"
+
+#: option
+msgid "Light"
+msgstr "Светла"
+
+#: option
+msgid "Dark"
+msgstr "Темна"
+
+#: setting
+msgid "Show inline title"
+msgstr "Прикажи наслов во белешката"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "Името на белешката горе како наслов; уредувањето го преименува"
+
+#: setting
+msgid "Theme"
+msgstr "Тема"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Тема направена за една шема се префрла на неа"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (стандардно)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Боја на акцент"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Врски, ознаки, курсорот и изборите"
+
+#: setting
+msgid "Text font"
+msgstr "Фонт на текстот"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Фонтот на белешката (вклучени: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Оној од темата"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (машина за пишување)"
+
+#: setting
+msgid "Interface font"
+msgstr "Фонт на интерфејсот"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Фонтот на панелите, лентите и менијата"
+
+#: setting
+msgid "Font size"
+msgstr "Големина на текстот"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Големината на текстот на белешката во пиксели"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Празно место"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Двоен клик"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

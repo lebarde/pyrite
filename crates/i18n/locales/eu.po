@@ -1,0 +1,2558 @@
+# Pyrite, eu (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: eu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Txertatu taula"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Errenkada"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Zutabea"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Formatua"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Paragrafoa"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "{level}. izenburua"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Txertatu"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Itsatsi"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Ireki fitxa berrian"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Kopiatu bidea"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Pausatu (zuriunea)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Erreproduzitu (zuriunea)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Gelditu ikuspegi bizkortua"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Kokapena ikuspegi bizkortuan"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} ohar"
+msgstr[1] "{n} ohar"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Fitxategiak"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Ireki kutxa gotor bat…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Kutxa gotorra"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Ohar berria"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Ohar berria (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Karpeta berria"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Aldatu izena…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Atzerako estekak"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Ireki kutxa gotor bateko ohar bat"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Estekatutako aipamenak"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Ez dago atzerako estekarik"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Estekatu gabeko aipamenak"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Ez dago estekatu gabeko aipamenik"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Estekatu"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Irteerako estekak"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Estekak"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Ez dago estekarik"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (fitxategi mota hau ez da oraindik erakusten)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "«{name}» ez dago kutxa gotorrean"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Bilatu: hitzak, \"esaldia\", -hitza, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Eraman gora"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Eraman behera"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Kendu laster-marka"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Kendu propietatea"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "izena"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "balioa"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Gehitu propietatea"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, {line}. lerroa: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Irakurketa-ikuspegia: oharra aldatzeko, aldatu edizioera (Mod+E)."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Iturburua"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Zuzeneko aurrebista"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Irakurketa"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Ohar baten izenak ezin du {c} izan."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} hitz"
+msgstr[1] "{n} hitz"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Kutxa gotorrik ez"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Kudeatu kutxa gotorrak…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Aldatu kutxa gotorra"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Laguntza"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Itxi"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Ez dago fitxategirik irekita"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Grafoaren ikuspegia — egin klik hemen erakusteko"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Mihisea — egin klik hemen erakusteko"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Fitxa berria — egin klik erabiltzeko"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Aginduak"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Idatzi ohar baten izena…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Idatzi agindu bat…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Aginduaren parametroak"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Sartu-k exekutatzen du · Esc-k atzera egiten du"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "«{file}» ez dago kutxa gotorrean"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Taularen tamaina"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (goiburu bat eta {n} errenkada)"
+msgstr[1] "{columns} × {rows} (goiburu bat eta {n} errenkada)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Sortu ohar hau"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Ohar hau"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Iragazi bidearen arabera…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "sakonera"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Erreproduzitu berriro"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Zabaldu grafoa berriro"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (moztuta)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} puntu · {l} esteka{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Zure jakintza, izarrez betetako zerua bezala"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Oharra Pyritetik kanpo aldatu da"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr ""
+"Beste programa batek «{name}» aldatu du hemen editatzen ari zinen bitartean."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Zein bertsio gorde nahi duzu?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Gorde biak"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Zurea «(conflict …)» izeneko ohar berri batera doa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Gorde nirea"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Idatzi zure bertsioa bestearen gainean"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Gorde bestea"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Gorde gabeko aldaketak baztertu egiten dira"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Aldatu izena"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Uneko izena"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Izen berria"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Izen batek ezin du {c} izan (ezta / \\ : * ? \" < > | ere)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Utzi"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Izenak ezin du hutsik egon."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Tokiko historia · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Ohar honen argazkirik ez dago oraindik: gordetzean ateratzen da bat."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Leheneratu bertsio hau"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Desegin-ek atzera ekartzen du"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Agenteen bidezko kontrola"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " 127.0.0.1:{port} helbidean"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Entzuten: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Gako-fitxategia: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Leiho honetan ez dago agenteentzako kanalik irekita."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Abiarazi aplikazioa --control PORT erabiliz, edo erabili `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} eskaera, {failed} huts · {commands} agindu erabilgarri · aldaketen sinadura: «{author}»"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Eskaerarik ez oraindik"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Garbitu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Ezabatu oharra"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "«{name}» ezabatu?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Kutxa gotorreko .trash karpetara doa; handik berreskura daiteke."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Ezabatu"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Karpeta hori ez dago."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Ireki kutxa gotor bat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Azken kutxa gotorrak"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (irekita)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Kendu zerrendatik"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Karpeta"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: sartu karpetan · Sartu: ireki kutxa gotor gisa · ↑ ↓: aukeratu · Esc: itxi"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (kutxa gotorra)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "eta beste {more}: idatzi izenaren zati gehiago"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Karpeta hori ez dago"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Ireki kutxa gotor gisa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Sistemaren elkarrizketa-koadroaren zain…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Ireki karpeta kutxa gotor gisa…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Aukeratu karpeta sistemaren elkarrizketa-koadroan"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Ezarpenak"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Berrezarri"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Gaiarena"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Itxi {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Itxi besteak"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Zatitu eskuinera"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Zatitu behera"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Fitxa berria"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Fitxa berria (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+klik: kutxa gotor osoa fitxa berrian"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "errorea: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "{arg} argumentua ez da baliozko Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} aukerak balio bat behar du"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "ez dago agindurik"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "aukera ezezaguna `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "ez dago `{name}` agindurik edo eremurik"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "oharra: irteerako formatuak formatuaren zati bat galtzen du"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` ez da ataka bat (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "agindu ezezaguna `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: JSON okerra: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "{n}. urratsa ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "errorea: --vault aukerak karpeta bat behar du"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "errorea: aukera ezezaguna `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Gehitu propietatea"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Propietateak › Metadatuak"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Editatu propietatea"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Gehitu etiketa"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Propietateak › Etiketak"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Ikuskatu agenteen bidezko kontrola"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Tresnak › Agenteak"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Hitz kopurua"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Berrikusi › Zuzenketa"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Ireki gaurko eguneroko oharra"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Tresnak › Oharrak"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Txertatu txantiloia"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Grabatu makroa"
+
+#: location
+msgid "View › Macros"
+msgstr "Ikusi › Makroak"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Exekutatu makroa"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Eguneratu barneko estekak automatikoki"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Ezarpenak › Fitxategiak eta estekak"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Ohar berrien kokapen lehenetsia"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Ohar berrien karpeta"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Lerro-jauzi zorrotzak"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Ezarpenak › Editorea"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Ohar berrien izena"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Eranskin berrien kokapen lehenetsia"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Txantiloien karpetaren kokapena"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Ezarpenak › Txantiloiak"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Txantiloien data-formatua"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Txantiloien ordu-formatua"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Hizkuntza"
+
+#: location
+msgid "Settings › General"
+msgstr "Ezarpenak › Orokorra"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Uneko hizkuntza"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Ireki aginduen paleta"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Ikusi › Aginduen paleta"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Lasterbideen aholkuak"
+
+#: location
+msgid "Agents"
+msgstr "Agenteak"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Erakutsi/ezkutatu ezkerreko alboko barra"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Ikusi › Alboko barrak"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Erakutsi/ezkutatu eskuineko alboko barra"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Ireki laguntza"
+
+#: location
+msgid "View › Help"
+msgstr "Ikusi › Laguntza"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Minimizatu leihoa"
+
+#: location
+msgid "View › Window"
+msgstr "Ikusi › Leihoa"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Maximizatu edo leheneratu leihoa"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Itxi leihoa"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Pantaila osoa"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Ikusi › Pantaila osoa"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Pantaila osoko modua"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Ezarpenak › Pantaila osoa"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Kontzentrazio modua: ilundu beste paragrafoak"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Kontzentrazio modua: baimendu ezabatzea"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Kontzentrazio modua: mantendu lerroa erdian"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Erakutsi fitxategi-arakatzailea"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Bilatu fitxategi guztietan"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Erakutsi etiketak"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Erakutsi atzerako estekak"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Erakutsi eskema"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Erakutsi fitxategiaren propietateak"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Zatitu bertikalki"
+
+#: location
+msgid "View › Panes"
+msgstr "Ikusi › Panelak"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Zatitu horizontalki"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Joan hurrengo panelera"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Itxi zatiketa"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Fitxa berria"
+
+#: location
+msgid "View › Tabs"
+msgstr "Ikusi › Fitxak"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Itxi fitxa aktiboa"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Itxi beste fitxak"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Hurrengo fitxa"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Aurreko fitxa"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Joan fitxara"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Ireki berriro itxitako fitxa"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Zerrendatu fitxak"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Ireki berriro gordetako fitxak"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Ireki berriro fitxak abiaraztean"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Esportatu Mermaid diagramak"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Bilatu fitxategian"
+
+#: location
+msgid "Search › In File"
+msgstr "Bilaketa › Fitxategian"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Ordeztu fitxategian"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Bilatu etiketak"
+
+#: location
+msgid "Search › Tags"
+msgstr "Bilaketa › Etiketak"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Ireki aldatzaile azkarra"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Bilaketa › Aldatzaile azkarra"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Bilatu kutxa gotorrean"
+
+#: location
+msgid "Search › Vault"
+msgstr "Bilaketa › Kutxa gotorra"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Ireki tokiko historia"
+
+#: location
+msgid "File › Recovery"
+msgstr "Fitxategia › Berreskuratzea"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Erakutsi argazkia"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Leheneratu argazkia"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Atera argazki bat orain"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Argazkien arteko tartea"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Ezarpenak › Fitxategien berreskuratzea"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Historiaren iraupena"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Mihise berria"
+
+#: location
+msgid "Canvas"
+msgstr "Mihisea"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Ireki mihisea"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Gehitu txartela mihisera"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Gehitu oharra mihisera"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Gehitu kutxa gotorreko multimedia mihisera"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Gehitu web-orria mihisera"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Gehitu taldea mihisera"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Editatu txartela"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Mugitu txartela"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Aldatu txartelaren tamaina"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Kendu txartela"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Lotu txartelak"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Kendu gezia"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Desegin mihisearen aldaketa"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Berregin mihisearen aldaketa"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Mihisearen datuak"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Idatzi testua"
+
+#: location
+msgid "Keyboard"
+msgstr "Teklatua"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Paragrafo berria"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Ezabatu atzerantz"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Ezabatu aurrerantz"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Ezabatu aurreko hitza"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Ezabatu hurrengo hitza"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Erakutsi aipamenak"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Estekak › Nabigazioa"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Estekatu aipamena"
+
+#: location
+msgid "Links › Creation"
+msgstr "Estekak › Sorrera"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Erakutsi irteerako estekak"
+
+#: label file.new
+msgid "New Note"
+msgstr "Ohar berria"
+
+#: location
+msgid "File"
+msgstr "Fitxategia"
+
+#: label file.open
+msgid "Open"
+msgstr "Ireki"
+
+#: label file.save
+msgid "Save"
+msgstr "Gorde"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Gorde honela"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Konpondu diskoarekiko gatazka"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Begiratu kanpoko aldaketak"
+
+#: location
+msgid "File › Vault"
+msgstr "Fitxategia › Kutxa gotorra"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Aldatu fitxategiaren izena"
+
+#: location
+msgid "File › Operations"
+msgstr "Fitxategia › Eragiketak"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Ezabatu fitxategia"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Erakutsi arakatzailean"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Erakutsi sistemaren fitxategi-kudeatzailean"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Esportatu PDFra"
+
+#: location
+msgid "File › Export"
+msgstr "Fitxategia › Esportazioa"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Kopiatu Pyriteren URLa"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Fitxategia › Kopiatu bidea"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Kopiatu bidea kutxa gotorraren karpetatik"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Kopiatu bidea sistemaren errotik"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Gehitu eranskina"
+
+#: location
+msgid "File › Attachments"
+msgstr "Fitxategia › Eranskinak"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Ebatzi txertaketa"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Estekak › Txertaketak"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Kutxa gotorreko fitxategiak"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Kutxa gotorreko karpetak"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Arakatu karpetak"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Osatu karpetaren bidea"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Ireki kutxa gotorra"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Azken kutxa gotorrak"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Ireki azken kutxa gotorra"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Kendu kutxa gotorra zerrendatik"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Karpeta berria"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Mugitu fitxategia"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Ireki grafoa"
+
+#: location
+msgid "View › Graph"
+msgstr "Ikusi › Grafoa"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Ireki grafoaren ikuspegia"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Ireki tokiko grafoa"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Txandakatu kutxa gotorra / ohar hau"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Itxi grafoaren ikuspegia"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Handiagotu"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Txikiagotu"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Doitu leihora"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Erreproduzitu bizkortuta"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Tokiko grafoaren sakonera"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Ezarpenak › Grafoa"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Grafoaren datuak"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Esportatu grafoa SVG gisa"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Hurrengo gelaxka"
+
+#: location
+msgid "Editor › Table"
+msgstr "Editorea › Taula"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Aurreko gelaxka"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Hurrengo errenkada"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Ezkerrera taulan"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Eskuinera taulan"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Ezabatu atzerantz gelaxkan"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Ezabatu aurrerantz gelaxkan"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Txertatu errenkada azpian"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Txertatu errenkada gainean"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Ezabatu errenkada"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Txertatu zutabea eskuinean"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Txertatu zutabea ezkerrean"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Ezabatu zutabea"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Eraman errenkada gora"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Eraman errenkada behera"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Eraman zutabea ezkerrera"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Eraman zutabea eskuinera"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Lerrokatu zutabea"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Gehitu errenkada amaieran"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Gehitu zutabea amaieran"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Ezabatu taula"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Gehitu uneko fitxategia laster-marketara"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Laster-markak › Edizioa"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Gehitu karpeta laster-marketara"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Gehitu bilaketa laster-marketara"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Kendu laster-marka"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Aldatu laster-markaren izena"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Mugitu laster-marka"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Zerrendatu laster-markak"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Laster-markak › Nabigazioa"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Ireki laster-marka"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Erakutsi laster-markak"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Ireki ausazko ohar bat"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Nabigazioa › Oharrak"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Lodia"
+
+#: location
+msgid "Home › Font"
+msgstr "Hasiera › Letra-tipoa"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Etzana"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Marratua"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Nabarmendua"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Lerroko kodea"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Izenburua"
+
+#: location
+msgid "Home › Styles"
+msgstr "Hasiera › Estiloak"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Aipua"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Kode-blokea"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Buletdun zerrenda"
+
+#: location
+msgid "Home › Insert"
+msgstr "Hasiera › Txertatu"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Zerrenda zenbakiduna"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Egitekoen zerrenda"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Markatu/desmarkatu"
+
+#: location
+msgid "Home › Editing"
+msgstr "Hasiera › Edizioa"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Tolestu/zabaldu"
+
+#: location
+msgid "View › Folding"
+msgstr "Ikusi › Tolestea"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Tolestu/zabaldu oharpen-koadroa"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Tolestu dena"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Zabaldu dena"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Formatuaren egoera"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Txertatu barneko esteka"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Txertatu Markdown esteka"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Txertatu txertaketa"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Jarraitu estekari"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Ireki esteka ondoan"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Iradoki estekak"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Osatu esteka"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Atera hautapena ohar batera"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Estekak › Berregituratzea"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Ezkerrera"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Eskuinera"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Eraman gora"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Eraman behera"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Aurreko hitza"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Hurrengo hitza"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Aurreko paragrafoa"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Hurrengo paragrafoa"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Paragrafoaren hasiera"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Paragrafoaren amaiera"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Dokumentuaren hasiera"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Dokumentuaren amaiera"
+
+#: label select.all
+msgid "Select All"
+msgstr "Hautatu dena"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Editatu › Hautapena"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Ezarri hautapena"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Hautatu testua"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Desegin"
+
+#: location
+msgid "Quick Access"
+msgstr "Sarbide azkarra"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Berregin"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Kopiatu"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Editatu › Arbela"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Ebaki"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Errepikatu"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Modu argia edo iluna"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Ezarpenak › Itxura"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Txandakatu argia/iluna"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Txandakatu irakurketa-ikuspegia"
+
+#: location
+msgid "View › Modes"
+msgstr "Ikusi › Moduak"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Txandakatu zuzeneko aurrebista/iturburua"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Aukeratu edizio-ikuspegia"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Aukeratu gaia"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Zerrendatu gaiak"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Gehitu CSS zatia"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Kendu CSS zatia"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Aukeratu nabarmentze-kolorea"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Aukeratu testuaren tamaina"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Aukeratu letra-tipoa"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Erakutsi izenburua oharrean"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Erakutsi/ezkutatu formatu-barra"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Erakutsi/ezkutatu lasterbideen aholkuak"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Formatu-barraren kokapena"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Gaien hiztegia"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Egiaztatu gaia"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Ikuskatu estiloa"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Itxuraren egoera"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Errendatu lerroak"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Aldatu zatiketaren tamaina"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Ireki ezarpenak"
+
+#: location
+msgid "View › Settings"
+msgstr "Ikusi › Ezarpenak"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Irakurri testua"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Ikuskatu dokumentua"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Eskema"
+
+#: location
+msgid "View › Outline"
+msgstr "Ikusi › Eskema"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Ordeztu testua"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Aldatu izenburua"
+
+#: location
+msgid "File › Properties"
+msgstr "Fitxategia › Propietateak"
+
+#: hint
+msgid "Full screen"
+msgstr "Pantaila osoa"
+
+#: hint
+msgid "Go to file"
+msgstr "Joan fitxategira"
+
+#: hint
+msgid "Close tab"
+msgstr "Itxi fitxa"
+
+#: hint
+msgid "Graph view"
+msgstr "Grafoaren ikuspegia"
+
+#: hint
+msgid "Back to the note"
+msgstr "Itzuli oharrera"
+
+#: hint
+msgid "Whole vault"
+msgstr "Kutxa gotor osoa"
+
+#: hint
+msgid "Zoom in"
+msgstr "Handiagotu"
+
+#: hint
+msgid "Zoom out"
+msgstr "Txikiagotu"
+
+#: hint
+msgid "Fit"
+msgstr "Doitu"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Bizkortua"
+
+#: hint
+msgid "New card"
+msgstr "Txartel berria"
+
+#: hint
+msgid "Delete selected"
+msgstr "Ezabatu hautatua"
+
+#: hint
+msgid "Edit"
+msgstr "Editatu"
+
+#: hint
+msgid "Find"
+msgstr "Bilatu"
+
+#: hint
+msgid "Next cell"
+msgstr "Hurrengo gelaxka"
+
+#: hint
+msgid "Previous cell"
+msgstr "Aurreko gelaxka"
+
+#: hint
+msgid "Next row"
+msgstr "Hurrengo errenkada"
+
+#: hint
+msgid "New row"
+msgstr "Errenkada berria"
+
+#: hint
+msgid "New column"
+msgstr "Zutabe berria"
+
+#: hint
+msgid "Follow link"
+msgstr "Jarraitu estekari"
+
+#: hint
+msgid "Open beside"
+msgstr "Ireki ondoan"
+
+#: hint
+msgid "Tick"
+msgstr "Markatu"
+
+#: hint
+msgid "Next task"
+msgstr "Hurrengo zeregina"
+
+#: hint
+msgid "Reading view"
+msgstr "Irakurketa-ikuspegia"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Txertatu errenkada gainean"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Txertatu errenkada azpian"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Eraman errenkada gora"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Eraman errenkada behera"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Txertatu zutabea ezkerrean"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Txertatu zutabea eskuinean"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Eraman zutabea ezkerrera"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Eraman zutabea eskuinera"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Lerrokatu ezkerrean"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Zentratu"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Lerrokatu eskuinean"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Kodea"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Buletdun zerrenda"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Zerrenda zenbakiduna"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Zereginen zerrenda"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Barneko esteka"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Txertaketa"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Kode-blokea"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Pyriteren URL gisa"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Kutxa gotorraren karpetatik"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Sistemaren errotik"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "1. izenburua"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "2. izenburua"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "3. izenburua"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "4. izenburua"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "5. izenburua"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "6. izenburua"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Testu arrunta"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "ireki lehenik ohar bat"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "aldatu lehenik edizioera (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Sortu ohar berria"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Etiketak"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Falta diren oharrak"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Umezurtzak"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Gehitu txartela (egin klik bikoitza mihisean)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Gehitu oharra"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Gehitu kutxa gotorreko multimedia"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Doitu leihora"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Desegin (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Berregin (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Eraman karpeta batera…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Aukeratu kutxa gotorreko irudi, PDF, soinu edo bideo bat…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Idatzi txantiloi baten izena…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Aukeratu gehitzeko oharra…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "ez dago kutxa gotorrik irekita"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "aukeratu txantiloien karpeta bat Ezarpenak › Txantiloiak atalean"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "hautatu lehenik testu pixka bat"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "ez da fitxarik itxi"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "ireki lehenik kutxa gotor bat"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "leihoak panel bakarra du"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Agindu guztiak aginduen paletan daude (Mod+P), beren lasterbideekin."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "saio honek ez ditu argazkiak gordetzen"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "ez dago ezer desegiteko mihise honetan"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "ez dago mihiserik irekita"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "ez dago ezer berregiteko mihise honetan"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "fitxa honetan ez dago mihiserik irekita"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "oharra ez dago gatazkan bere fitxategiarekin"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr ""
+"gorde lehenik oharra (edo exekutatu `path` erabiliz kutxa gotor batetik)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "saio honek ez du azken kutxa gotorren zerrendarik gordetzen"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "ireki lehenik kutxa gotorreko ohar bat"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "ireki lehenik grafoaren ikuspegia ohar baten gainean"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "grafoaren ikuspegia ez dago irekita"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "kurtsorea ez dago taula batean"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "kurtsorean ez da estekarik idazten ari"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "ez dago ezer desegiteko"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "ez dago ezer berregiteko"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "ez dago ezer errepikatzeko"
+
+#: settings section
+msgid "General"
+msgstr "Orokorra"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Menuen, ezarpenen eta mezuen hizkuntza. Automatikoa: sistemarena"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automatikoa (sistema)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Erakutsi lasterbideen aholkuak"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Egoera-barrak zauden tokian erabilgarriak diren teklak erakusten ditu: Pyrite erabiliz ikasten da"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Ireki berriro fitxak abiaraztean"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Kutxa gotorra irekitzean fitxetan irekita zeuden oharrak eta grafoak itzultzen dira"
+
+#: settings section
+msgid "Editor"
+msgstr "Editorea"
+
+#: setting
+msgid "Default view"
+msgstr "Ikuspegi lehenetsia"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Nola erakusten diren oharrak irekitzean: zuzeneko aurrebistak Markdown sintaxia ezkutatzen du, kurtsorea dagoen tokian izan ezik"
+
+#: option
+msgid "Source mode"
+msgstr "Iturburu modua"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Lerro-jauzi zorrotzak"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Desaktibatuta: lerro-jauzi bakoitza idatzi bezala erakusten da. Aktibatuta: irakurketa-ikuspegiak eta esportazioek paragrafo baten lerroak batzen dituzte, Markdownek bezala: lerro huts batek paragrafoa hasten du, lerro-amaierako bi zuriunek lerroa jauzten dute"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Formatu-barra"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Markdown botoien barra, oharraren markoan"
+
+#: option
+msgid "Above the note"
+msgstr "Oharraren gainean"
+
+#: option
+msgid "Under the note"
+msgstr "Oharraren azpian"
+
+#: option
+msgid "Hidden"
+msgstr "Ezkutatuta"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Pantaila osoko modua"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"F11-k zer erakusten duen: leiho osoa, edo oharra bakarrik duen kontzentrazio modua"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normala: leiho osoa"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Kontzentrazio modua: oharra bakarrik"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Kontzentrazio modua: ilundu beste paragrafoak"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Idazten ari den paragrafoa bakarrik geratzen da argi"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Kontzentrazio modua: baimendu ezabatzea"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Desaktibatuta: Atzera, Ezabatu, Ebaki eta Desegin ez dute ezer egiten, idazten jarraitzeko"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Kontzentrazio modua: mantendu lerroa erdian"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Idazten ari den lerroa pantailaren erdian geratzen da (idazmakina-korritzea)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Fitxategiak eta estekak"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Ohar berrien kokapen lehenetsia"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr ""
+"Non sortzen dituzten oharrak Ohar berriak eta falta diren oharretarako estekek"
+
+#: option
+msgid "Vault folder"
+msgstr "Kutxa gotorraren karpeta"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Uneko fitxategiaren karpeta bera"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Behean adierazitako karpetan"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Ohar berriak sortzeko karpeta"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Goiko kokapena karpeta bat denean erabiltzen da"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Kutxa gotorraren karpeta"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Ohar berrien izena"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Ohar berri baten fitxategi-izena (hartuta badago, 1, 2… gehituta)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Eranskin berrien kokapen lehenetsia"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Nora doazen jaregindako edo gehitutako fitxategiak: kutxa gotorreko karpeta bat, edo ./ irekitako oharraren karpetarako"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Eguneratu barneko estekak automatikoki"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Ohar baten izena aldatzeak edo hura mugitzeak hartara daramaten estekak berridazten ditu"
+
+#: settings section
+msgid "Templates"
+msgstr "Txantiloiak"
+
+#: setting
+msgid "Template folder location"
+msgstr "Txantiloien karpetaren kokapena"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Txertatu txantiloia aukerak karpeta honetako oharrak eskaintzen ditu"
+
+#: setting
+msgid "Date format"
+msgstr "Data-formatua"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} txantiloi batean: YYYY urtea, MM hilabetea, DD eguna, dddd asteko eguna, MMMM hilabetearen izena"
+
+#: setting
+msgid "Time format"
+msgstr "Ordu-formatua"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} txantiloi batean: HH orduak, mm minutuak, ss segundoak"
+
+#: settings section
+msgid "File recovery"
+msgstr "Fitxategien berreskuratzea"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Argazkien arteko tartea"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Ohar baten bi argazkiren arteko minutuak gordetzean (0: gordetze bakoitzean); Ireki tokiko historia aukerak zerrendatzen ditu"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Historiaren iraupena"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Argazki bat gordetzen den egunak"
+
+#: unit
+msgid "days"
+msgstr "egun"
+
+#: settings section
+msgid "Graph"
+msgstr "Grafoa"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Tokiko grafoaren sakonera"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Zenbat estekatara iristen den grafoaren botoia irekitako oharretik"
+
+#: settings section
+msgid "Appearance"
+msgstr "Itxura"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Oinarrizko kolore-eskema"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Argia edo iluna"
+
+#: option
+msgid "Light"
+msgstr "Argia"
+
+#: option
+msgid "Dark"
+msgstr "Iluna"
+
+#: setting
+msgid "Show inline title"
+msgstr "Erakutsi izenburua oharrean"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Oharraren izena goian, izenburu gisa; editatzeak oharraren izena aldatzen du"
+
+#: setting
+msgid "Theme"
+msgstr "Gaia"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Eskema baterako egindako gaia eskema horretara aldatzen da"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (lehenetsia)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Nabarmentze-kolorea"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Estekak, etiketak, kurtsorea eta hautapenak"
+
+#: setting
+msgid "Text font"
+msgstr "Testuaren letra-tipoa"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Oharraren letra-tipoa (barnean: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Gaiarena"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (idazmakina)"
+
+#: setting
+msgid "Interface font"
+msgstr "Interfazearen letra-tipoa"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Panelen, barren eta menuen letra-tipoa"
+
+#: setting
+msgid "Font size"
+msgstr "Testuaren tamaina"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Oharraren testuaren tamaina, pixeletan"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Maius"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Sartu"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Zuriunea"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Atzera"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Ezabatu"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Hasiera"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "Amaiera"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "OrGo"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "OrBe"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Txertatu"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Klik bikoitza"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ktrl"

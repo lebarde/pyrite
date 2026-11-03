@@ -1,0 +1,2557 @@
+# Pyrite, lt (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: lt\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Įterpti lentelę"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Eilutė"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Stulpelis"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Formatas"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Pastraipa"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Antraštė {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Įterpti"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Įklijuoti"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Atverti naujoje kortelėje"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Kopijuoti kelią"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Pristabdyti (tarpas)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Leisti (tarpas)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Sustabdyti pagreitintą rodymą"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Vieta pagreitintame rodyme"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} pastaba"
+msgstr[1] "{n} pastabos"
+msgstr[2] "{n} pastabų"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Failai"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Atverti saugyklą…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Saugykla"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Nauja pastaba"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Nauja pastaba (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Naujas aplankas"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Pervadinti…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Atgalinės nuorodos"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Atverkite saugyklos pastabą"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Susieti paminėjimai"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Atgalinių nuorodų nėra"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Nesusieti paminėjimai"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Nesusietų paminėjimų nėra"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Susieti"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Išeinančios nuorodos"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Nuorodos"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Nuorodų nėra"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (šio tipo failas dar nerodomas)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "„{name}“ nėra saugykloje"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Paieška: žodžiai, \"frazė\", -žodis, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Perkelti aukštyn"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Perkelti žemyn"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Pašalinti žymelę"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Pašalinti savybę"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "pavadinimas"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "reikšmė"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Pridėti savybę"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, eilutė {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr ""
+"Skaitymo rodinys: norėdami keisti pastabą, perjunkite į redagavimą (Mod+E)."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Šaltinis"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Tiesioginė peržiūra"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Skaitymas"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Pastabos pavadinime negali būti {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} žodis"
+msgstr[1] "{n} žodžiai"
+msgstr[2] "{n} žodžių"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Saugyklos nėra"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Tvarkyti saugyklas…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Keisti saugyklą"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Pagalba"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Užverti"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Neatvertas joks failas"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Grafo rodinys — spustelėkite, kad būtų rodomas čia"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Drobė — spustelėkite, kad būtų rodoma čia"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Nauja kortelė — spustelėkite, kad naudotumėte"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Komandos"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Įveskite pastabos pavadinimą…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Įveskite komandą…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Komandos parametrai"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter vykdo · Esc grįžta"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "„{file}“ nėra saugykloje"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Lentelės dydis"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (antraštė ir {n} eilutė)"
+msgstr[1] "{columns} × {rows} (antraštė ir {n} eilutės)"
+msgstr[2] "{columns} × {rows} (antraštė ir {n} eilučių)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Sukurti šią pastabą"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Ši pastaba"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Filtruoti pagal kelią…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "gylis"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Leisti iš naujo"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Vėl išskleisti grafą"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (sutrumpinta)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "Taškų: {n} · nuorodų: {l}{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Jūsų žinios, tarsi žvaigždėtas dangus"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Pastaba pakeista ne Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Kita programa pakeitė „{name}“, kol ją čia redagavote."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Kurią versiją norite palikti?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Palikti abi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Jūsiškė pateks į naują pastabą „(conflict …)“"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Palikti mano"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Įrašyti savo versiją ant kitos"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Palikti kitą"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Neišsaugoti pakeitimai atmetami"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Pervadinti"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Dabartinis pavadinimas"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Naujas pavadinimas"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Pavadinime negali būti {c} (nei / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Atšaukti"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Pavadinimas negali būti tuščias."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Vietinė istorija · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Šios pastabos momentinės kopijos dar nėra: ji daroma išsaugant."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Atkurti šią versiją"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Anuliavimas tai grąžina"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Agentų valdymas"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " adresu 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Klausomasi: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Rakto failas: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Šiame lange neatvertas joks agentų kanalas."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Paleiskite programą su --control PORT arba naudokite `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"Užklausų: {count}, nepavykusių: {failed} · prieinamų komandų: {commands} · pakeitimus pasirašė „{author}“"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Užklausų dar nėra"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Išvalyti"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Ištrinti pastabą"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Ištrinti „{name}“?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Ji pateks į saugyklos aplanką .trash, iš kur ją galima atkurti."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Ištrinti"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Tokio aplanko nėra."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Atverti saugyklą"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Naujausios saugyklos"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (atverta)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Pašalinti iš sąrašo"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Aplankas"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: į aplanką · Enter: atverti kaip saugyklą · ↑ ↓: pasirinkti · Esc: užverti"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (saugykla)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "ir dar {more}: įveskite daugiau pavadinimo"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Tokio aplanko nėra"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Atverti kaip saugyklą"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Laukiama sistemos dialogo…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Atverti aplanką kaip saugyklą…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Pasirinkti aplanką sistemos dialoge"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Nustatymai"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Atstatyti"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Temos numatytoji"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Užverti {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Užverti kitas"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Skaidyti į dešinę"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Skaidyti žemyn"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Nauja kortelė"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Nauja kortelė (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+spustelėjimas: visa saugykla naujoje kortelėje"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "klaida: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "argumentas {arg} nėra galiojantis Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} reikia reikšmės"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "nėra komandos"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "nežinoma parinktis `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "nėra komandos ar srities `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "pastaba: išvesties formatas praranda dalį formatavimo"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` nėra prievadas (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "nežinoma komanda `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: klaidingas JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "žingsnis {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "klaida: --vault reikia aplanko"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "klaida: nežinoma parinktis `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Pridėti savybę"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Savybės › Metaduomenys"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Redaguoti savybę"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Pridėti žymą"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Savybės › Žymos"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Peržiūrėti agentų valdymą"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Įrankiai › Agentai"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Žodžių skaičius"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Peržiūra › Korektūra"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Atverti šiandienos dienos pastabą"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Įrankiai › Pastabos"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Įterpti šabloną"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Įrašyti makrokomandą"
+
+#: location
+msgid "View › Macros"
+msgstr "Rodinys › Makrokomandos"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Vykdyti makrokomandą"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Automatiškai atnaujinti vidines nuorodas"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Nustatymai › Failai ir nuorodos"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Numatytoji naujų pastabų vieta"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Naujų pastabų aplankas"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Griežti eilučių lūžiai"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Nustatymai › Redaktorius"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Naujų pastabų pavadinimas"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Numatytoji naujų priedų vieta"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Šablonų aplanko vieta"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Nustatymai › Šablonai"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Šablonų datos formatas"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Šablonų laiko formatas"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Kalba"
+
+#: location
+msgid "Settings › General"
+msgstr "Nustatymai › Bendrieji"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Dabartinė kalba"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Atverti komandų paletę"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Rodinys › Komandų paletė"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Sparčiųjų klavišų patarimai"
+
+#: location
+msgid "Agents"
+msgstr "Agentai"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Rodyti/slėpti kairę šoninę juostą"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Rodinys › Šoninės juostos"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Rodyti/slėpti dešinę šoninę juostą"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Atverti pagalbą"
+
+#: location
+msgid "View › Help"
+msgstr "Rodinys › Pagalba"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Sumažinti langą"
+
+#: location
+msgid "View › Window"
+msgstr "Rodinys › Langas"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Išdidinti arba atkurti langą"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Užverti langą"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Visas ekranas"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Rodinys › Visas ekranas"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Viso ekrano režimas"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Nustatymai › Visas ekranas"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Susikaupimo režimas: pritemdyti kitas pastraipas"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Susikaupimo režimas: leisti trinti"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Susikaupimo režimas: laikyti eilutę viduryje"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Rodyti failų naršyklę"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Ieškoti visuose failuose"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Rodyti žymas"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Rodyti atgalines nuorodas"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Rodyti struktūrą"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Rodyti failo savybes"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Skaidyti vertikaliai"
+
+#: location
+msgid "View › Panes"
+msgstr "Rodinys › Polangiai"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Skaidyti horizontaliai"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Pereiti į kitą polangį"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Užverti skaidymą"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Nauja kortelė"
+
+#: location
+msgid "View › Tabs"
+msgstr "Rodinys › Kortelės"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Užverti aktyvią kortelę"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Užverti kitas korteles"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Kita kortelė"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Ankstesnė kortelė"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Eiti į kortelę"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Vėl atverti užvertą kortelę"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Kortelių sąrašas"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Vėl atverti išsaugotas korteles"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Paleidžiant vėl atverti korteles"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Eksportuoti Mermaid diagramas"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Rasti faile"
+
+#: location
+msgid "Search › In File"
+msgstr "Paieška › Faile"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Pakeisti faile"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Ieškoti žymų"
+
+#: location
+msgid "Search › Tags"
+msgstr "Paieška › Žymos"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Atverti greitąjį perjungiklį"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Paieška › Greitasis perjungiklis"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Ieškoti saugykloje"
+
+#: location
+msgid "Search › Vault"
+msgstr "Paieška › Saugykla"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Atverti vietinę istoriją"
+
+#: location
+msgid "File › Recovery"
+msgstr "Failas › Atkūrimas"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Rodyti momentinę kopiją"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Atkurti momentinę kopiją"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Daryti momentinę kopiją dabar"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Momentinių kopijų intervalas"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Nustatymai › Failų atkūrimas"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Istorijos trukmė"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Nauja drobė"
+
+#: location
+msgid "Canvas"
+msgstr "Drobė"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Atverti drobę"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Pridėti kortelę į drobę"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Pridėti pastabą į drobę"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Pridėti mediją iš saugyklos į drobę"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Pridėti tinklalapį į drobę"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Pridėti grupę į drobę"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Redaguoti kortelę"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Perkelti kortelę"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Keisti kortelės dydį"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Pašalinti kortelę"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Sujungti korteles"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Pašalinti rodyklę"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Anuliuoti drobės pakeitimą"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Grąžinti drobės pakeitimą"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Drobės duomenys"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Rašyti tekstą"
+
+#: location
+msgid "Keyboard"
+msgstr "Klaviatūra"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Nauja pastraipa"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Trinti atgal"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Trinti pirmyn"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Trinti ankstesnį žodį"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Trinti kitą žodį"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Rodyti paminėjimus"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Nuorodos › Naršymas"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Susieti paminėjimą"
+
+#: location
+msgid "Links › Creation"
+msgstr "Nuorodos › Kūrimas"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Rodyti išeinančias nuorodas"
+
+#: label file.new
+msgid "New Note"
+msgstr "Nauja pastaba"
+
+#: location
+msgid "File"
+msgstr "Failas"
+
+#: label file.open
+msgid "Open"
+msgstr "Atverti"
+
+#: label file.save
+msgid "Save"
+msgstr "Įrašyti"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Įrašyti kaip"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Išspręsti konfliktą su disku"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Tikrinti išorinius pakeitimus"
+
+#: location
+msgid "File › Vault"
+msgstr "Failas › Saugykla"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Pervadinti failą"
+
+#: location
+msgid "File › Operations"
+msgstr "Failas › Veiksmai"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Ištrinti failą"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Rodyti naršyklėje"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Rodyti sistemos failų tvarkytuvėje"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Eksportuoti į PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Failas › Eksportas"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Kopijuoti Pyrite URL"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Failas › Kopijuoti kelią"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Kopijuoti kelią nuo saugyklos aplanko"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Kopijuoti kelią nuo sistemos šaknies"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Pridėti priedą"
+
+#: location
+msgid "File › Attachments"
+msgstr "Failas › Priedai"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Išspręsti įterptį"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Nuorodos › Įterptys"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Saugyklos failai"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Saugyklos aplankai"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Naršyti aplankus"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Užbaigti aplanko kelią"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Atverti saugyklą"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Naujausios saugyklos"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Atverti paskutinę saugyklą"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Pašalinti saugyklą iš sąrašo"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Naujas aplankas"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Perkelti failą"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Atverti grafą"
+
+#: location
+msgid "View › Graph"
+msgstr "Rodinys › Grafas"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Atverti grafo rodinį"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Atverti vietinį grafą"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Perjungti saugykla / ši pastaba"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Užverti grafo rodinį"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Didinti"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Mažinti"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Pritaikyti langui"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Leisti pagreitintai"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Vietinio grafo gylis"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Nustatymai › Grafas"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Grafo duomenys"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Eksportuoti grafą kaip SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Kitas langelis"
+
+#: location
+msgid "Editor › Table"
+msgstr "Redaktorius › Lentelė"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Ankstesnis langelis"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Kita eilutė"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Kairėn lentelėje"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Dešinėn lentelėje"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Trinti atgal langelyje"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Trinti pirmyn langelyje"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Įterpti eilutę žemiau"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Įterpti eilutę aukščiau"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Ištrinti eilutę"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Įterpti stulpelį dešinėje"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Įterpti stulpelį kairėje"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Ištrinti stulpelį"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Perkelti eilutę aukštyn"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Perkelti eilutę žemyn"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Perkelti stulpelį kairėn"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Perkelti stulpelį dešinėn"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Lygiuoti stulpelį"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Pridėti eilutę pabaigoje"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Pridėti stulpelį pabaigoje"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Ištrinti lentelę"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Pažymėti dabartinį failą"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Žymelės › Redagavimas"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Pažymėti aplanką"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Pažymėti paiešką"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Pašalinti žymelę"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Pervadinti žymelę"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Perkelti žymelę"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Žymelių sąrašas"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Žymelės › Naršymas"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Atverti žymelę"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Rodyti žymeles"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Atverti atsitiktinę pastabą"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Naršymas › Pastabos"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Pusjuodis"
+
+#: location
+msgid "Home › Font"
+msgstr "Pagrindinis › Šriftas"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Kursyvas"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Perbrauktas"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Paryškinimas"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Kodas eilutėje"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Antraštė"
+
+#: location
+msgid "Home › Styles"
+msgstr "Pagrindinis › Stiliai"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Citata"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Kodo blokas"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Sąrašas su ženkleliais"
+
+#: location
+msgid "Home › Insert"
+msgstr "Pagrindinis › Įterpimas"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Numeruotas sąrašas"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Užduočių sąrašas"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Pažymėti/nužymėti"
+
+#: location
+msgid "Home › Editing"
+msgstr "Pagrindinis › Redagavimas"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Suskleisti/išskleisti"
+
+#: location
+msgid "View › Folding"
+msgstr "Rodinys › Suskleidimas"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Suskleisti/išskleisti pastabos bloką"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Suskleisti viską"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Išskleisti viską"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Formatavimo būsena"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Įterpti vidinę nuorodą"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Įterpti Markdown nuorodą"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Įterpti įterptį"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Eiti nuoroda"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Atverti nuorodą šalia"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Siūlyti nuorodas"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Užbaigti nuorodą"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Iškelti žymėjimą į pastabą"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Nuorodos › Pertvarkymas"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Kairėn"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Dešinėn"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Perkelti aukštyn"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Perkelti žemyn"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Ankstesnis žodis"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Kitas žodis"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Ankstesnė pastraipa"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Kita pastraipa"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Pastraipos pradžia"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Pastraipos pabaiga"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Dokumento pradžia"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Dokumento pabaiga"
+
+#: label select.all
+msgid "Select All"
+msgstr "Žymėti viską"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Redagavimas › Žymėjimas"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Nustatyti žymėjimą"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Žymėti tekstą"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Anuliuoti"
+
+#: location
+msgid "Quick Access"
+msgstr "Spartusis pasiekimas"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Grąžinti"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Kopijuoti"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Redagavimas › Iškarpinė"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Iškirpti"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Kartoti"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Šviesus arba tamsus režimas"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Nustatymai › Išvaizda"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Perjungti šviesų/tamsų"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Perjungti skaitymo rodinį"
+
+#: location
+msgid "View › Modes"
+msgstr "Rodinys › Režimai"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Perjungti tiesioginę peržiūrą/šaltinį"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Pasirinkti redagavimo rodinį"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Pasirinkti temą"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Temų sąrašas"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Pridėti CSS fragmentą"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Pašalinti CSS fragmentą"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Pasirinkti akcento spalvą"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Pasirinkti teksto dydį"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Pasirinkti šriftą"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Rodyti pavadinimą pastaboje"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Rodyti/slėpti formatavimo juostą"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Rodyti/slėpti sparčiųjų klavišų patarimus"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Formatavimo juostos padėtis"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Temų žodynas"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Tikrinti temą"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Peržiūrėti stilių"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Išvaizdos būsena"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Atvaizduoti eilutes"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Keisti skaidymo dydį"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Atverti nustatymus"
+
+#: location
+msgid "View › Settings"
+msgstr "Rodinys › Nustatymai"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Gauti tekstą"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Peržiūrėti dokumentą"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Struktūra"
+
+#: location
+msgid "View › Outline"
+msgstr "Rodinys › Struktūra"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Pakeisti tekstą"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Keisti pavadinimą"
+
+#: location
+msgid "File › Properties"
+msgstr "Failas › Savybės"
+
+#: hint
+msgid "Full screen"
+msgstr "Visas ekranas"
+
+#: hint
+msgid "Go to file"
+msgstr "Eiti į failą"
+
+#: hint
+msgid "Close tab"
+msgstr "Užverti kortelę"
+
+#: hint
+msgid "Graph view"
+msgstr "Grafo rodinys"
+
+#: hint
+msgid "Back to the note"
+msgstr "Atgal į pastabą"
+
+#: hint
+msgid "Whole vault"
+msgstr "Visa saugykla"
+
+#: hint
+msgid "Zoom in"
+msgstr "Didinti"
+
+#: hint
+msgid "Zoom out"
+msgstr "Mažinti"
+
+#: hint
+msgid "Fit"
+msgstr "Pritaikyti"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Pagreitintai"
+
+#: hint
+msgid "New card"
+msgstr "Nauja kortelė"
+
+#: hint
+msgid "Delete selected"
+msgstr "Ištrinti pažymėtus"
+
+#: hint
+msgid "Edit"
+msgstr "Redaguoti"
+
+#: hint
+msgid "Find"
+msgstr "Rasti"
+
+#: hint
+msgid "Next cell"
+msgstr "Kitas langelis"
+
+#: hint
+msgid "Previous cell"
+msgstr "Ankstesnis langelis"
+
+#: hint
+msgid "Next row"
+msgstr "Kita eilutė"
+
+#: hint
+msgid "New row"
+msgstr "Nauja eilutė"
+
+#: hint
+msgid "New column"
+msgstr "Naujas stulpelis"
+
+#: hint
+msgid "Follow link"
+msgstr "Eiti nuoroda"
+
+#: hint
+msgid "Open beside"
+msgstr "Atverti šalia"
+
+#: hint
+msgid "Tick"
+msgstr "Pažymėti"
+
+#: hint
+msgid "Next task"
+msgstr "Kita užduotis"
+
+#: hint
+msgid "Reading view"
+msgstr "Skaitymo rodinys"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Įterpti eilutę aukščiau"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Įterpti eilutę žemiau"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Perkelti eilutę aukštyn"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Perkelti eilutę žemyn"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Įterpti stulpelį kairėje"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Įterpti stulpelį dešinėje"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Perkelti stulpelį kairėn"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Perkelti stulpelį dešinėn"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Lygiuoti kairėje"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Centruoti"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Lygiuoti dešinėje"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Kodas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Sąrašas su ženkleliais"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Numeruotas sąrašas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Užduočių sąrašas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Vidinė nuoroda"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Įterptis"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Kodo blokas"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Kaip Pyrite URL"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Nuo saugyklos aplanko"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Nuo sistemos šaknies"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Antraštė 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Antraštė 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Antraštė 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Antraštė 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Antraštė 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Antraštė 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Įprastas tekstas"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "pirmiausia atverkite pastabą"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "pirmiausia perjunkite į redagavimą (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Sukurti naują pastabą"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Žymos"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Trūkstamos pastabos"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Našlaitės"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Pridėti kortelę (dukart spustelėkite drobę)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Pridėti pastabą"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Pridėti mediją iš saugyklos"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Pritaikyti langui"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Anuliuoti (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Grąžinti (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Perkelti į aplanką…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Pasirinkite paveikslėlį, PDF, garsą ar vaizdo įrašą iš saugyklos…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Įveskite šablono pavadinimą…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Pasirinkite pastabą pridėti…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "neatverta jokia saugykla"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "pasirinkite šablonų aplanką skiltyje Nustatymai › Šablonai"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "pirmiausia pažymėkite tekstą"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "neužverta jokia kortelė"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "pirmiausia atverkite saugyklą"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "lange yra vienas polangis"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Visos komandos yra komandų paletėje (Mod+P) su sparčiaisiais klavišais."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "šis seansas nesaugo momentinių kopijų"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "šioje drobėje nėra ko anuliuoti"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "neatverta jokia drobė"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "šioje drobėje nėra ko grąžinti"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "šioje kortelėje neatverta jokia drobė"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "pastaba nekonfliktuoja su savo failu"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr ""
+"pirmiausia išsaugokite pastabą (arba paleiskite su `path` iš saugyklos)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "šis seansas nesaugo naujausių saugyklų sąrašo"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "pirmiausia atverkite saugyklos pastabą"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "pirmiausia atverkite grafo rodinį virš pastabos"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "grafo rodinys neatvertas"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "žymeklis ne lentelėje"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "ties žymekliu nerašoma jokia nuoroda"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "nėra ko anuliuoti"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "nėra ko grąžinti"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "nėra ko kartoti"
+
+#: settings section
+msgid "General"
+msgstr "Bendrieji"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Meniu, nustatymų ir pranešimų kalba. Automatiškai: sistemos kalba"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automatiškai (sistema)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Rodyti sparčiųjų klavišų patarimus"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Būsenos juosta rodo klavišus, naudingus ten, kur esate: Pyrite išmokstama naudojantis"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Paleidžiant vėl atverti korteles"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr "Atvėrus saugyklą sugrįžta pastabos ir grafai, buvę atverti kortelėse"
+
+#: settings section
+msgid "Editor"
+msgstr "Redaktorius"
+
+#: setting
+msgid "Default view"
+msgstr "Numatytasis rodinys"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Kaip pastabos rodomos atveriant: tiesioginė peržiūra slepia Markdown sintaksę, išskyrus ten, kur yra žymeklis"
+
+#: option
+msgid "Source mode"
+msgstr "Šaltinio režimas"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Griežti eilučių lūžiai"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Išjungta: kiekvienas eilutės lūžis rodomas kaip įvestas. Įjungta: skaitymo rodinys ir eksportas sujungia pastraipos eilutes kaip Markdown: tuščia eilutė pradeda pastraipą, du tarpai eilutės gale ją laužia"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Formatavimo juosta"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Markdown mygtukų juosta pastabos rėmelyje"
+
+#: option
+msgid "Above the note"
+msgstr "Virš pastabos"
+
+#: option
+msgid "Under the note"
+msgstr "Po pastaba"
+
+#: option
+msgid "Hidden"
+msgstr "Paslėpta"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Viso ekrano režimas"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "Ką rodo F11: visą langą arba susikaupimo režimą tik su pastaba"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Įprastas: visas langas"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Susikaupimo režimas: tik pastaba"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Susikaupimo režimas: pritemdyti kitas pastraipas"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Šviesi lieka tik rašoma pastraipa"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Susikaupimo režimas: leisti trinti"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Išjungta: Backspace, Delete, Iškirpti ir Anuliuoti nieko nedaro, kad rašytumėte toliau"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Susikaupimo režimas: laikyti eilutę viduryje"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Rašoma eilutė lieka ekrano viduryje (rašomosios mašinėlės slinkimas)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Failai ir nuorodos"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Numatytoji naujų pastabų vieta"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Kur Nauja pastaba ir nuorodos į trūkstamas pastabas kuria pastabas"
+
+#: option
+msgid "Vault folder"
+msgstr "Saugyklos aplankas"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Tas pats aplankas kaip dabartinio failo"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Toliau nurodytame aplanke"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Aplankas naujoms pastaboms kurti"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Naudojamas, kai vieta aukščiau yra aplankas"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Saugyklos aplankas"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Naujų pastabų pavadinimas"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Naujos pastabos failo pavadinimas (su 1, 2…, jei užimtas)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Numatytoji naujų priedų vieta"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Kur patenka nutempti ar pridėti failai: saugyklos aplankas arba ./ atvertos pastabos aplankui"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Automatiškai atnaujinti vidines nuorodas"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Pastabos pervadinimas ar perkėlimas perrašo į ją vedančias nuorodas"
+
+#: settings section
+msgid "Templates"
+msgstr "Šablonai"
+
+#: setting
+msgid "Template folder location"
+msgstr "Šablonų aplanko vieta"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Įterpti šabloną siūlo šio aplanko pastabas"
+
+#: setting
+msgid "Date format"
+msgstr "Datos formatas"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} šablone: YYYY metai, MM mėnuo, DD diena, dddd savaitės diena, MMMM mėnesio pavadinimas"
+
+#: setting
+msgid "Time format"
+msgstr "Laiko formatas"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} šablone: HH valandos, mm minutės, ss sekundės"
+
+#: settings section
+msgid "File recovery"
+msgstr "Failų atkūrimas"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Momentinių kopijų intervalas"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minutės tarp dviejų pastabos momentinių kopijų išsaugant (0: kaskart išsaugant); Atverti vietinę istoriją jas išvardija"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Istorijos trukmė"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Kiek dienų saugoma momentinė kopija"
+
+#: unit
+msgid "days"
+msgstr "d."
+
+#: settings section
+msgid "Graph"
+msgstr "Grafas"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Vietinio grafo gylis"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Kiek nuorodų nuo atvertos pastabos siekia grafo mygtukas"
+
+#: settings section
+msgid "Appearance"
+msgstr "Išvaizda"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Pagrindinė spalvų schema"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Šviesi arba tamsi"
+
+#: option
+msgid "Light"
+msgstr "Šviesi"
+
+#: option
+msgid "Dark"
+msgstr "Tamsi"
+
+#: setting
+msgid "Show inline title"
+msgstr "Rodyti pavadinimą pastaboje"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Pastabos pavadinimas viršuje kaip antraštė; jį redaguojant pastaba pervadinama"
+
+#: setting
+msgid "Theme"
+msgstr "Tema"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Temai, sukurtai vienai schemai, perjungiama į ją"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (numatytoji)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Akcento spalva"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Nuorodos, žymos, žymeklis ir žymėjimai"
+
+#: setting
+msgid "Text font"
+msgstr "Teksto šriftas"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Pastabos šriftas (pridėti: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Temos numatytasis"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (rašomoji mašinėlė)"
+
+#: setting
+msgid "Interface font"
+msgstr "Sąsajos šriftas"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Skydelių, juostų ir meniu šriftas"
+
+#: setting
+msgid "Font size"
+msgstr "Teksto dydis"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Pastabos teksto dydis pikseliais"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Tarpas"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Dvigubas spustelėjimas"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

@@ -1,0 +1,2554 @@
+# Pyrite, cs (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Vložit tabulku"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Řádek"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Sloupec"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Formát"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Odstavec"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Nadpis {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Vložit"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Vložit ze schránky"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Otevřít na nové kartě"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Kopírovat cestu"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Pozastavit (mezerník)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Přehrát (mezerník)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Zastavit časosběr"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Pozice v časosběru"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} poznámka"
+msgstr[1] "{n} poznámky"
+msgstr[2] "{n} poznámek"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Soubory"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Otevřít trezor…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Trezor"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Nová poznámka"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Nová poznámka (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Nová složka"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Přejmenovat…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Zpětné odkazy"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Otevřete poznámku z trezoru"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Propojené zmínky"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Žádné zpětné odkazy"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Nepropojené zmínky"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Žádné nepropojené zmínky"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Propojit"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Odchozí odkazy"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Odkazy"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Žádné odkazy"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (tento typ souboru se zatím nezobrazuje)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "„{name}“ není v trezoru"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Hledat: slova, \"fráze\", -slovo, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Posunout nahoru"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Posunout dolů"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Odebrat záložku"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Odebrat vlastnost"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "název"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "hodnota"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Přidat vlastnost"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, řádek {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Režim čtení: pro změnu poznámky přepněte na úpravy (Mod+E)."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Zdroj"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Živý náhled"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Čtení"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Název poznámky nesmí obsahovat {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} slovo"
+msgstr[1] "{n} slova"
+msgstr[2] "{n} slov"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Žádný trezor"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Spravovat trezory…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Přepnout trezor"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Nápověda"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Zavřít"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Není otevřen žádný soubor"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Zobrazení grafu — kliknutím jej zobrazíte zde"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Plátno — kliknutím jej zobrazíte zde"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Nová karta — kliknutím ji použijete"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Příkazy"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Napište název poznámky…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Napište příkaz…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Parametry příkazu"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter spustí · Esc se vrátí"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "„{file}“ není v trezoru"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Velikost tabulky"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (záhlaví a {n} řádek)"
+msgstr[1] "{columns} × {rows} (záhlaví a {n} řádky)"
+msgstr[2] "{columns} × {rows} (záhlaví a {n} řádků)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Vytvořit tuto poznámku"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Tato poznámka"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Filtrovat podle cesty…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "hloubka"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Přehrát znovu"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Znovu rozvinout graf"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (zkráceno)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} bodů · {l} odkazů{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Vaše znalosti jako hvězdná obloha"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Poznámka změněna mimo Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "„{name}“ změnil jiný program, zatímco jste ji zde upravovali."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Kterou verzi chcete ponechat?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Ponechat obě"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Vaše se uloží do nové poznámky s názvem „(conflict …)“"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Ponechat moji"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Zapsat vaši verzi přes tu druhou"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Ponechat druhou"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Vaše neuložené úpravy se zahodí"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Přejmenovat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Současný název"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Nový název"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Název nesmí obsahovat {c} (ani / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Název nesmí být prázdný."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Místní historie · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "Zatím žádný snímek této poznámky: pořídí se při uložení."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Obnovit tuto verzi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Zpět to vrátí"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Ovládání agenty"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " na 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Naslouchá: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Soubor s klíčem: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "V tomto okně není otevřen žádný kanál pro agenty."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Spusťte aplikaci s --control PORT, nebo použijte `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"Požadavky: {count}, neúspěšné: {failed} · dostupné příkazy: {commands} · úpravy podepsané „{author}“"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Zatím žádný požadavek"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Vymazat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Smazat poznámku"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Smazat „{name}“?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "Přesune se do složky .trash trezoru, odkud ji lze obnovit."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Smazat"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Taková složka neexistuje."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Otevřít trezor"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Nedávné trezory"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (otevřený)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Odebrat ze seznamu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Složka"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: do složky · Enter: otevřít jako trezor · ↑ ↓: vybrat · Esc: zavřít"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (trezor)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "a dalších {more}: napište víc z názvu"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Taková složka neexistuje"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Otevřít jako trezor"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Čeká se na dialog systému…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Otevřít složku jako trezor…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Vybrat složku v dialogu systému"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Nastavení"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Obnovit"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Výchozí z motivu"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Zavřít {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Zavřít ostatní"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Rozdělit vpravo"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Rozdělit dolů"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Nová karta"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Nová karta (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+klik: celý trezor na nové kartě"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "chyba: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "argument {arg} není platný Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} vyžaduje hodnotu"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "žádný příkaz"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "neznámá volba `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "žádný příkaz ani oblast `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "pozor: výstupní formát ztrácí část formátování"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` není port (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "neznámý příkaz `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: chybný JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "krok {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "chyba: --vault vyžaduje složku"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "chyba: neznámá volba `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Přidat vlastnost"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Vlastnosti › Metadata"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Upravit vlastnost"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Přidat štítek"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Vlastnosti › Štítky"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Prozkoumat ovládání agenty"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Nástroje › Agenti"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Počet slov"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Revize › Korektura"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Otevřít dnešní denní poznámku"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Nástroje › Poznámky"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Vložit šablonu"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Nahrát makro"
+
+#: location
+msgid "View › Macros"
+msgstr "Zobrazení › Makra"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Přehrát makro"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Automaticky aktualizovat interní odkazy"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Nastavení › Soubory a odkazy"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Výchozí umístění nových poznámek"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Složka nových poznámek"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Striktní zalomení řádků"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Nastavení › Editor"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Název nových poznámek"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Výchozí umístění nových příloh"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Umístění složky šablon"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Nastavení › Šablony"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Formát data šablon"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Formát času šablon"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Jazyk"
+
+#: location
+msgid "Settings › General"
+msgstr "Nastavení › Obecné"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Aktuální jazyk"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Otevřít paletu příkazů"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Zobrazení › Paleta příkazů"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Tipy ke zkratkám"
+
+#: location
+msgid "Agents"
+msgstr "Agenti"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Zobrazit/skrýt levý panel"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Zobrazení › Postranní panely"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Zobrazit/skrýt pravý panel"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Otevřít nápovědu"
+
+#: location
+msgid "View › Help"
+msgstr "Zobrazení › Nápověda"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Minimalizovat okno"
+
+#: location
+msgid "View › Window"
+msgstr "Zobrazení › Okno"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Maximalizovat nebo obnovit okno"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Zavřít okno"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Celá obrazovka"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Zobrazení › Celá obrazovka"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Režim celé obrazovky"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Nastavení › Celá obrazovka"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Režim soustředění: ztlumit ostatní odstavce"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Režim soustředění: povolit mazání"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Režim soustředění: držet řádek uprostřed"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Zobrazit průzkumník souborů"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Hledat ve všech souborech"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Zobrazit štítky"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Zobrazit zpětné odkazy"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Zobrazit osnovu"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Zobrazit vlastnosti souboru"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Rozdělit svisle"
+
+#: location
+msgid "View › Panes"
+msgstr "Zobrazení › Podokna"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Rozdělit vodorovně"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Přejít na další podokno"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Zavřít rozdělení"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Nová karta"
+
+#: location
+msgid "View › Tabs"
+msgstr "Zobrazení › Karty"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Zavřít aktivní kartu"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Zavřít ostatní karty"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Další karta"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Předchozí karta"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Přejít na kartu"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Znovu otevřít zavřenou kartu"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Seznam karet"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Znovu otevřít uložené karty"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Znovu otevírat karty při spuštění"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Exportovat diagramy Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Najít v souboru"
+
+#: location
+msgid "Search › In File"
+msgstr "Hledat › V souboru"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Nahradit v souboru"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Hledat štítky"
+
+#: location
+msgid "Search › Tags"
+msgstr "Hledat › Štítky"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Otevřít rychlý přepínač"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Hledat › Rychlý přepínač"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Hledat v trezoru"
+
+#: location
+msgid "Search › Vault"
+msgstr "Hledat › Trezor"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Otevřít místní historii"
+
+#: location
+msgid "File › Recovery"
+msgstr "Soubor › Obnova"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Zobrazit snímek"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Obnovit snímek"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Pořídit snímek nyní"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Interval snímků"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Nastavení › Obnova souborů"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Délka historie"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Nové plátno"
+
+#: location
+msgid "Canvas"
+msgstr "Plátno"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Otevřít plátno"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Přidat kartu na plátno"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Přidat poznámku na plátno"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Přidat média z trezoru na plátno"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Přidat webovou stránku na plátno"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Přidat skupinu na plátno"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Upravit kartu"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Přesunout kartu"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Změnit velikost karty"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Odebrat kartu"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Propojit karty"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Odebrat šipku"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Vrátit změnu plátna"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Zopakovat změnu plátna"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Data plátna"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Psát text"
+
+#: location
+msgid "Keyboard"
+msgstr "Klávesnice"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Nový odstavec"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Smazat dozadu"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Smazat dopředu"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Smazat předchozí slovo"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Smazat další slovo"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Zobrazit zmínky"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Odkazy › Navigace"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Propojit zmínku"
+
+#: location
+msgid "Links › Creation"
+msgstr "Odkazy › Vytváření"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Zobrazit odchozí odkazy"
+
+#: label file.new
+msgid "New Note"
+msgstr "Nová poznámka"
+
+#: location
+msgid "File"
+msgstr "Soubor"
+
+#: label file.open
+msgid "Open"
+msgstr "Otevřít"
+
+#: label file.save
+msgid "Save"
+msgstr "Uložit"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Uložit jako"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Vyřešit konflikt s diskem"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Zkontrolovat změny zvenčí"
+
+#: location
+msgid "File › Vault"
+msgstr "Soubor › Trezor"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Přejmenovat soubor"
+
+#: location
+msgid "File › Operations"
+msgstr "Soubor › Operace"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Smazat soubor"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Ukázat v průzkumníku"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Ukázat ve správci souborů systému"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Exportovat do PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Soubor › Export"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Kopírovat URL Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Soubor › Kopírovat cestu"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Kopírovat cestu od složky trezoru"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Kopírovat cestu od kořene systému"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Přidat přílohu"
+
+#: location
+msgid "File › Attachments"
+msgstr "Soubor › Přílohy"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Vyřešit vložení"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Odkazy › Vložení"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Soubory trezoru"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Složky trezoru"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Procházet složky"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Doplnit cestu ke složce"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Otevřít trezor"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Nedávné trezory"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Otevřít poslední trezor"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Odebrat trezor ze seznamu"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Nová složka"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Přesunout soubor"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Otevřít graf"
+
+#: location
+msgid "View › Graph"
+msgstr "Zobrazení › Graf"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Otevřít zobrazení grafu"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Otevřít místní graf"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Přepnout trezor / tato poznámka"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Zavřít zobrazení grafu"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Přiblížit"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Oddálit"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Přizpůsobit oknu"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Přehrát časosběr"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Hloubka místního grafu"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Nastavení › Graf"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Data grafu"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Exportovat graf jako SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Další buňka"
+
+#: location
+msgid "Editor › Table"
+msgstr "Editor › Tabulka"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Předchozí buňka"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Další řádek"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Doleva v tabulce"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Doprava v tabulce"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Smazat dozadu v buňce"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Smazat dopředu v buňce"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Vložit řádek pod"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Vložit řádek nad"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Smazat řádek"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Vložit sloupec vpravo"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Vložit sloupec vlevo"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Smazat sloupec"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Posunout řádek nahoru"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Posunout řádek dolů"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Posunout sloupec doleva"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Posunout sloupec doprava"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Zarovnat sloupec"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Přidat řádek na konec"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Přidat sloupec na konec"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Smazat tabulku"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Přidat aktuální soubor do záložek"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Záložky › Úpravy"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Přidat složku do záložek"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Přidat hledání do záložek"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Odebrat záložku"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Přejmenovat záložku"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Přesunout záložku"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Seznam záložek"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Záložky › Navigace"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Otevřít záložku"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Zobrazit záložky"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Otevřít náhodnou poznámku"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Navigace › Poznámky"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Tučné"
+
+#: location
+msgid "Home › Font"
+msgstr "Domů › Písmo"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Kurzíva"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Přeškrtnuté"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Zvýraznění"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Kód v textu"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Nadpis"
+
+#: location
+msgid "Home › Styles"
+msgstr "Domů › Styly"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Citace"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Blok kódu"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Odrážkový seznam"
+
+#: location
+msgid "Home › Insert"
+msgstr "Domů › Vložit"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Číslovaný seznam"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Seznam úkolů"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Zaškrtnout/odškrtnout"
+
+#: location
+msgid "Home › Editing"
+msgstr "Domů › Úpravy"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Sbalit/rozbalit"
+
+#: location
+msgid "View › Folding"
+msgstr "Zobrazení › Sbalování"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Sbalit/rozbalit popisek"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Sbalit vše"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Rozbalit vše"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Stav formátování"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Vložit interní odkaz"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Vložit odkaz Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Vložit vložení"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Přejít na odkaz"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Otevřít odkaz vedle"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Navrhovat odkazy"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Doplnit odkaz"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Přesunout výběr do poznámky"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Odkazy › Refaktoring"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Doleva"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Doprava"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Posunout nahoru"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Posunout dolů"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Předchozí slovo"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Další slovo"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Předchozí odstavec"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Další odstavec"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Začátek odstavce"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Konec odstavce"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Začátek dokumentu"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Konec dokumentu"
+
+#: label select.all
+msgid "Select All"
+msgstr "Vybrat vše"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Úpravy › Výběr"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Nastavit výběr"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Vybrat text"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Zpět"
+
+#: location
+msgid "Quick Access"
+msgstr "Rychlý přístup"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Znovu"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Kopírovat"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Úpravy › Schránka"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Vyjmout"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Opakovat"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Světlý nebo tmavý režim"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Nastavení › Vzhled"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Přepnout světlý/tmavý"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Přepnout režim čtení"
+
+#: location
+msgid "View › Modes"
+msgstr "Zobrazení › Režimy"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Přepnout živý náhled/zdroj"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Zvolit zobrazení úprav"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Zvolit motiv"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Seznam motivů"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Přidat úryvek CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Odebrat úryvek CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Zvolit barvu zvýraznění"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Zvolit velikost textu"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Zvolit písmo"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Zobrazit název v poznámce"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Zobrazit/skrýt panel formátování"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Zobrazit/skrýt tipy ke zkratkám"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Umístění panelu formátování"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Slovník motivů"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Zkontrolovat motiv"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Prozkoumat styl"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Stav vzhledu"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Vykreslit řádky"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Změnit velikost rozdělení"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Otevřít nastavení"
+
+#: location
+msgid "View › Settings"
+msgstr "Zobrazení › Nastavení"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Přečíst text"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Prozkoumat dokument"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Osnova"
+
+#: location
+msgid "View › Outline"
+msgstr "Zobrazení › Osnova"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Nahradit text"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Změnit název"
+
+#: location
+msgid "File › Properties"
+msgstr "Soubor › Vlastnosti"
+
+#: hint
+msgid "Full screen"
+msgstr "Celá obrazovka"
+
+#: hint
+msgid "Go to file"
+msgstr "Přejít na soubor"
+
+#: hint
+msgid "Close tab"
+msgstr "Zavřít kartu"
+
+#: hint
+msgid "Graph view"
+msgstr "Zobrazení grafu"
+
+#: hint
+msgid "Back to the note"
+msgstr "Zpět k poznámce"
+
+#: hint
+msgid "Whole vault"
+msgstr "Celý trezor"
+
+#: hint
+msgid "Zoom in"
+msgstr "Přiblížit"
+
+#: hint
+msgid "Zoom out"
+msgstr "Oddálit"
+
+#: hint
+msgid "Fit"
+msgstr "Přizpůsobit"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Časosběr"
+
+#: hint
+msgid "New card"
+msgstr "Nová karta"
+
+#: hint
+msgid "Delete selected"
+msgstr "Smazat vybrané"
+
+#: hint
+msgid "Edit"
+msgstr "Upravit"
+
+#: hint
+msgid "Find"
+msgstr "Najít"
+
+#: hint
+msgid "Next cell"
+msgstr "Další buňka"
+
+#: hint
+msgid "Previous cell"
+msgstr "Předchozí buňka"
+
+#: hint
+msgid "Next row"
+msgstr "Další řádek"
+
+#: hint
+msgid "New row"
+msgstr "Nový řádek"
+
+#: hint
+msgid "New column"
+msgstr "Nový sloupec"
+
+#: hint
+msgid "Follow link"
+msgstr "Přejít na odkaz"
+
+#: hint
+msgid "Open beside"
+msgstr "Otevřít vedle"
+
+#: hint
+msgid "Tick"
+msgstr "Zaškrtnout"
+
+#: hint
+msgid "Next task"
+msgstr "Další úkol"
+
+#: hint
+msgid "Reading view"
+msgstr "Režim čtení"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Vložit řádek nad"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Vložit řádek pod"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Posunout řádek nahoru"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Posunout řádek dolů"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Vložit sloupec vlevo"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Vložit sloupec vpravo"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Posunout sloupec doleva"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Posunout sloupec doprava"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Zarovnat vlevo"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Na střed"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Zarovnat vpravo"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Kód"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Odrážkový seznam"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Číslovaný seznam"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Seznam úkolů"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Interní odkaz"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Vložení"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Blok kódu"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Jako URL Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Od složky trezoru"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Od kořene systému"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Nadpis 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Nadpis 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Nadpis 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Nadpis 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Nadpis 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Nadpis 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Normální text"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "nejprve otevřete poznámku"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "nejprve přepněte na úpravy (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Vytvořit novou poznámku"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Štítky"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Chybějící poznámky"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Osiřelé"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Přidat kartu (dvojklik na plátno)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Přidat poznámku"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Přidat média z trezoru"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Přizpůsobit oknu"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Zpět (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Znovu (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Přesunout do složky…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Vyberte obrázek, PDF, zvuk nebo video z trezoru…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Napište název šablony…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Vyberte poznámku k přidání…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "není otevřen žádný trezor"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "zvolte složku šablon v Nastavení › Šablony"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "nejprve vyberte text"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "žádná karta nebyla zavřena"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "nejprve otevřete trezor"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "okno má jedno podokno"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "Všechny příkazy jsou v paletě příkazů (Mod+P) i se zkratkami."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "tato relace neuchovává snímky"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "na tomto plátně není co vrátit"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "není otevřeno žádné plátno"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "na tomto plátně není co zopakovat"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "na této kartě není otevřeno žádné plátno"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "poznámka není v konfliktu se svým souborem"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "nejprve poznámku uložte (nebo to spusťte s `path` z trezoru)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "tato relace neuchovává seznam nedávných trezorů"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "nejprve otevřete poznámku z trezoru"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "nejprve otevřete zobrazení grafu nad poznámkou"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "zobrazení grafu není otevřené"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "kurzor není v tabulce"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "u kurzoru se nepíše žádný odkaz"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "není co vrátit"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "není co zopakovat"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "není co opakovat"
+
+#: settings section
+msgid "General"
+msgstr "Obecné"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "Jazyk nabídek, nastavení a zpráv. Automaticky: jazyk systému"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automaticky (systém)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Zobrazovat tipy ke zkratkám"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Stavový řádek ukazuje klávesy užitečné tam, kde jste: Pyrite se naučíte používáním"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Znovu otevírat karty při spuštění"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Otevření trezoru vrátí poznámky a grafy, které byly otevřené na kartách"
+
+#: settings section
+msgid "Editor"
+msgstr "Editor"
+
+#: setting
+msgid "Default view"
+msgstr "Výchozí zobrazení"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Jak se poznámky zobrazí při otevření: živý náhled skryje syntaxi Markdown kromě místa kurzoru"
+
+#: option
+msgid "Source mode"
+msgstr "Režim zdroje"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Striktní zalomení řádků"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Vypnuto: každé zalomení řádku se zobrazí tak, jak bylo napsáno. Zapnuto: režim čtení a exporty spojují řádky odstavce jako Markdown: prázdný řádek začíná odstavec, dvě mezery na konci řádku jej zalomí"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Panel formátování"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Panel tlačítek Markdown v rámečku poznámky"
+
+#: option
+msgid "Above the note"
+msgstr "Nad poznámkou"
+
+#: option
+msgid "Under the note"
+msgstr "Pod poznámkou"
+
+#: option
+msgid "Hidden"
+msgstr "Skrytý"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Režim celé obrazovky"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "Co ukáže F11: celé okno, nebo režim soustředění jen s poznámkou"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normální: celé okno"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Režim soustředění: jen poznámka"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Režim soustředění: ztlumit ostatní odstavce"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Jasný zůstává jen psaný odstavec"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Režim soustředění: povolit mazání"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Vypnuto: Backspace, Delete, Vyjmout a Zpět nic nedělají, abyste psali dál"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Režim soustředění: držet řádek uprostřed"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Psaný řádek zůstává uprostřed obrazovky (posun jako u psacího stroje)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Soubory a odkazy"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Výchozí umístění nových poznámek"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Kde Nová poznámka a odkazy na chybějící poznámky vytvářejí poznámky"
+
+#: option
+msgid "Vault folder"
+msgstr "Složka trezoru"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Stejná složka jako aktuální soubor"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Ve složce uvedené níže"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Složka, kde se vytvářejí nové poznámky"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Použije se, když je umístění výše složka"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Složka trezoru"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Název nových poznámek"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Název souboru nové poznámky (s 1, 2…, pokud je obsazený)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Výchozí umístění nových příloh"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Kam jdou přetažené nebo přidané soubory: složka trezoru, nebo ./ pro složku otevřené poznámky"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Automaticky aktualizovat interní odkazy"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Přejmenování nebo přesun poznámky přepíše odkazy na ni"
+
+#: settings section
+msgid "Templates"
+msgstr "Šablony"
+
+#: setting
+msgid "Template folder location"
+msgstr "Umístění složky šablon"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Vložit šablonu nabízí poznámky z této složky"
+
+#: setting
+msgid "Date format"
+msgstr "Formát data"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} v šabloně: YYYY rok, MM měsíc, DD den, dddd den v týdnu, MMMM název měsíce"
+
+#: setting
+msgid "Time format"
+msgstr "Formát času"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} v šabloně: HH hodiny, mm minuty, ss sekundy"
+
+#: settings section
+msgid "File recovery"
+msgstr "Obnova souborů"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Interval snímků"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minuty mezi dvěma snímky poznámky při ukládání (0: při každém uložení); Otevřít místní historii je vypíše"
+
+#: unit
+msgid "min"
+msgstr "min"
+
+#: setting
+msgid "History length"
+msgstr "Délka historie"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Dny uchování snímku"
+
+#: unit
+msgid "days"
+msgstr "dní"
+
+#: settings section
+msgid "Graph"
+msgstr "Graf"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Hloubka místního grafu"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "Kolik odkazů od otevřené poznámky sahá tlačítko grafu"
+
+#: settings section
+msgid "Appearance"
+msgstr "Vzhled"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Základní barevné schéma"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Světlé nebo tmavé"
+
+#: option
+msgid "Light"
+msgstr "Světlé"
+
+#: option
+msgid "Dark"
+msgstr "Tmavé"
+
+#: setting
+msgid "Show inline title"
+msgstr "Zobrazit název v poznámce"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "Název poznámky nahoře jako nadpis; jeho úprava poznámku přejmenuje"
+
+#: setting
+msgid "Theme"
+msgstr "Motiv"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Motiv vytvořený pro jedno schéma se na něj přepne"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (výchozí)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Barva zvýraznění"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Odkazy, štítky, kurzor a výběry"
+
+#: setting
+msgid "Text font"
+msgstr "Písmo textu"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Písmo poznámky (přiložená: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Výchozí z motivu"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (psací stroj)"
+
+#: setting
+msgid "Interface font"
+msgstr "Písmo rozhraní"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Písmo panelů, lišt a nabídek"
+
+#: setting
+msgid "Font size"
+msgstr "Velikost textu"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Velikost textu poznámky v pixelech"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Mezerník"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Dvojklik"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

@@ -1,0 +1,2563 @@
+# Pyrite, el (i18n, step 3).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: el\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Εισαγωγή πίνακα"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Γραμμή"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Στήλη"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Μορφοποίηση"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Παράγραφος"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Επικεφαλίδα {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Εισαγωγή"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Επικόλληση"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "Άνοιγμα σε νέα καρτέλα"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Αντιγραφή διαδρομής"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Παύση (διάστημα)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Αναπαραγωγή (διάστημα)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Διακοπή επιταχυμένης προβολής"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Θέση στην επιταχυμένη προβολή"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} σημείωση"
+msgstr[1] "{n} σημειώσεις"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Αρχεία"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Άνοιγμα θησαυροφυλακίου…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Θησαυροφυλάκιο"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Νέα σημείωση"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Νέα σημείωση (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Νέος φάκελος"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Μετονομασία…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Αντίστροφοι σύνδεσμοι"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Ανοίξτε μια σημείωση ενός θησαυροφυλακίου"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Συνδεδεμένες αναφορές"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Κανένας αντίστροφος σύνδεσμος"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Μη συνδεδεμένες αναφορές"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Καμία μη συνδεδεμένη αναφορά"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Σύνδεση"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Εξερχόμενοι σύνδεσμοι"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Σύνδεσμοι"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Κανένας σύνδεσμος"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (αυτός ο τύπος αρχείου δεν εμφανίζεται ακόμη)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "Το «{name}» δεν βρίσκεται στο θησαυροφυλάκιο"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Αναζήτηση: λέξεις, \"φράση\", -λέξη, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Μετακίνηση πάνω"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Μετακίνηση κάτω"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Αφαίρεση σελιδοδείκτη"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Αφαίρεση ιδιότητας"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "όνομα"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "τιμή"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Προσθήκη ιδιότητας"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, γραμμή {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr ""
+"Προβολή ανάγνωσης: μεταβείτε σε επεξεργασία (Mod+E) για να αλλάξετε τη σημείωση."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Πηγή"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Ζωντανή προεπισκόπηση"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Ανάγνωση"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Το όνομα μιας σημείωσης δεν μπορεί να περιέχει {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} λέξη"
+msgstr[1] "{n} λέξεις"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Κανένα θησαυροφυλάκιο"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Διαχείριση θησαυροφυλακίων…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Αλλαγή θησαυροφυλακίου"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Βοήθεια"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Κανένα ανοιχτό αρχείο"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Προβολή γράφου — κάντε κλικ για να εμφανιστεί εδώ"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Καμβάς — κάντε κλικ για να εμφανιστεί εδώ"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Νέα καρτέλα — κάντε κλικ για να τη χρησιμοποιήσετε"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Εντολές"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Πληκτρολογήστε το όνομα μιας σημείωσης…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Πληκτρολογήστε μια εντολή…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Παράμετροι εντολής"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Το Enter την εκτελεί · το Esc επιστρέφει"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "Το «{file}» δεν βρίσκεται στο θησαυροφυλάκιο"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Μέγεθος πίνακα"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (κεφαλίδα και {n} γραμμή)"
+msgstr[1] "{columns} × {rows} (κεφαλίδα και {n} γραμμές)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Δημιουργία αυτής της σημείωσης"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Αυτή η σημείωση"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Φιλτράρισμα κατά διαδρομή…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "βάθος"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Επανάληψη"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Ξετύλιγμα του γράφου ξανά"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (περικομμένο)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} σημεία · {l} σύνδεσμοι{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Η γνώση σας, σαν έναστρος ουρανός"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Η σημείωση άλλαξε εκτός Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "Ένα άλλο πρόγραμμα άλλαξε το «{name}» ενώ το επεξεργαζόσασταν εδώ."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Ποια έκδοση θέλετε να κρατήσετε;"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Διατήρηση και των δύο"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Η δική σας πηγαίνει σε νέα σημείωση με όνομα «(conflict …)»"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Διατήρηση της δικής μου"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Εγγραφή της δικής σας έκδοσης πάνω στην άλλη"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Διατήρηση της άλλης"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Οι μη αποθηκευμένες αλλαγές σας απορρίπτονται"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Μετονομασία"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Τρέχον όνομα"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Νέο όνομα"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Ένα όνομα δεν μπορεί να περιέχει {c} (ούτε / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Ένα όνομα δεν μπορεί να είναι κενό."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Τοπικό ιστορικό · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr ""
+"Δεν υπάρχει ακόμη στιγμιότυπο αυτής της σημείωσης: λαμβάνεται ένα κατά την αποθήκευση."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Επαναφορά αυτής της έκδοσης"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Η αναίρεση το επαναφέρει"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Έλεγχος από πράκτορες"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " στο 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Ακρόαση: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Αρχείο κλειδιού: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "Δεν υπάρχει ανοιχτό κανάλι πρακτόρων σε αυτό το παράθυρο."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Ξεκινήστε την εφαρμογή με --control PORT ή χρησιμοποιήστε `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} αιτήματα, {failed} απέτυχαν · {commands} διαθέσιμες εντολές · αλλαγές υπογεγραμμένες «{author}»"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Κανένα αίτημα ακόμη"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Εκκαθάριση"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Διαγραφή σημείωσης"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "Διαγραφή του «{name}»;"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr ""
+"Πηγαίνει στον φάκελο .trash του θησαυροφυλακίου, από όπου μπορεί να ανακτηθεί."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Δεν υπάρχει τέτοιος φάκελος."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Άνοιγμα θησαυροφυλακίου"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Πρόσφατα θησαυροφυλάκια"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (ανοιχτό)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Αφαίρεση από τη λίστα"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Φάκελος"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: είσοδος στον φάκελο · Enter: άνοιγμα ως θησαυροφυλάκιο · ↑ ↓: επιλογή · Esc: κλείσιμο"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (θησαυροφυλάκιο)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "και {more} ακόμη: πληκτρολογήστε περισσότερο από το όνομα"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Δεν υπάρχει τέτοιος φάκελος"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Άνοιγμα ως θησαυροφυλάκιο"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Αναμονή για το παράθυρο διαλόγου του συστήματος…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Άνοιγμα φακέλου ως θησαυροφυλάκιο…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Επιλογή του φακέλου στο παράθυρο διαλόγου του συστήματος"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Επαναφορά"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Του θέματος"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "Κλείσιμο {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Κλείσιμο των άλλων"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Διαίρεση δεξιά"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Διαίρεση κάτω"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Νέα καρτέλα"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Νέα καρτέλα (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+κλικ: όλο το θησαυροφυλάκιο σε νέα καρτέλα"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "σφάλμα: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "το όρισμα {arg} δεν είναι έγκυρο Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "το {flag} χρειάζεται τιμή"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "καμία εντολή"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "άγνωστη επιλογή `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "καμία εντολή ή περιοχή `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "σημείωση: η μορφή εξόδου χάνει μέρος της μορφοποίησης"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: το `{value}` δεν είναι θύρα (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "άγνωστη εντολή `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: λανθασμένο JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "βήμα {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "σφάλμα: το --vault χρειάζεται φάκελο"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "σφάλμα: άγνωστη επιλογή `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Προσθήκη ιδιότητας"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Ιδιότητες › Μεταδεδομένα"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Επεξεργασία ιδιότητας"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Προσθήκη ετικέτας"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Ιδιότητες › Ετικέτες"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Εξέταση του ελέγχου από πράκτορες"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Εργαλεία › Πράκτορες"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Πλήθος λέξεων"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Αναθεώρηση › Διόρθωση"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Άνοιγμα της σημερινής ημερήσιας σημείωσης"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Εργαλεία › Σημειώσεις"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Εισαγωγή προτύπου"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Εγγραφή μακροεντολής"
+
+#: location
+msgid "View › Macros"
+msgstr "Προβολή › Μακροεντολές"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Εκτέλεση μακροεντολής"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Αυτόματη ενημέρωση εσωτερικών συνδέσμων"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Ρυθμίσεις › Αρχεία και σύνδεσμοι"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Προεπιλεγμένη θέση νέων σημειώσεων"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Φάκελος νέων σημειώσεων"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Αυστηρές αλλαγές γραμμής"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Ρυθμίσεις › Επεξεργαστής"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Όνομα νέων σημειώσεων"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Προεπιλεγμένη θέση νέων συνημμένων"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Θέση του φακέλου προτύπων"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Ρυθμίσεις › Πρότυπα"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Μορφή ημερομηνίας προτύπων"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Μορφή ώρας προτύπων"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Γλώσσα"
+
+#: location
+msgid "Settings › General"
+msgstr "Ρυθμίσεις › Γενικά"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Τρέχουσα γλώσσα"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Άνοιγμα παλέτας εντολών"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Προβολή › Παλέτα εντολών"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Συμβουλές συντομεύσεων"
+
+#: location
+msgid "Agents"
+msgstr "Πράκτορες"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Εμφάνιση/απόκρυψη αριστερής πλαϊνής στήλης"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Προβολή › Πλαϊνές στήλες"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Εμφάνιση/απόκρυψη δεξιάς πλαϊνής στήλης"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Άνοιγμα βοήθειας"
+
+#: location
+msgid "View › Help"
+msgstr "Προβολή › Βοήθεια"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Ελαχιστοποίηση παραθύρου"
+
+#: location
+msgid "View › Window"
+msgstr "Προβολή › Παράθυρο"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Μεγιστοποίηση ή επαναφορά παραθύρου"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Κλείσιμο παραθύρου"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Πλήρης οθόνη"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Προβολή › Πλήρης οθόνη"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Λειτουργία πλήρους οθόνης"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Ρυθμίσεις › Πλήρης οθόνη"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Λειτουργία εστίασης: χαμήλωμα άλλων παραγράφων"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Λειτουργία εστίασης: να επιτρέπεται η διαγραφή"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Λειτουργία εστίασης: η γραμμή στο κέντρο"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Εμφάνιση εξερεύνησης αρχείων"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "Αναζήτηση σε όλα τα αρχεία"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Εμφάνιση ετικετών"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Εμφάνιση αντίστροφων συνδέσμων"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Εμφάνιση διάρθρωσης"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Εμφάνιση ιδιοτήτων αρχείου"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Κάθετη διαίρεση"
+
+#: location
+msgid "View › Panes"
+msgstr "Προβολή › Πλαίσια"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Οριζόντια διαίρεση"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Μετάβαση στο επόμενο πλαίσιο"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Κλείσιμο διαίρεσης"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Νέα καρτέλα"
+
+#: location
+msgid "View › Tabs"
+msgstr "Προβολή › Καρτέλες"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Κλείσιμο ενεργής καρτέλας"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Κλείσιμο των άλλων καρτελών"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Επόμενη καρτέλα"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Προηγούμενη καρτέλα"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Μετάβαση σε καρτέλα"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Επανάνοιγμα κλειστής καρτέλας"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Λίστα καρτελών"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Επανάνοιγμα αποθηκευμένων καρτελών"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Επανάνοιγμα καρτελών κατά την εκκίνηση"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Εξαγωγή διαγραμμάτων Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "Εύρεση στο αρχείο"
+
+#: location
+msgid "Search › In File"
+msgstr "Αναζήτηση › Στο αρχείο"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "Αντικατάσταση στο αρχείο"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Αναζήτηση ετικετών"
+
+#: location
+msgid "Search › Tags"
+msgstr "Αναζήτηση › Ετικέτες"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Άνοιγμα γρήγορης εναλλαγής"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Αναζήτηση › Γρήγορη εναλλαγή"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Αναζήτηση στο θησαυροφυλάκιο"
+
+#: location
+msgid "Search › Vault"
+msgstr "Αναζήτηση › Θησαυροφυλάκιο"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Άνοιγμα τοπικού ιστορικού"
+
+#: location
+msgid "File › Recovery"
+msgstr "Αρχείο › Ανάκτηση"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Εμφάνιση στιγμιότυπου"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Επαναφορά στιγμιότυπου"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Λήψη στιγμιότυπου τώρα"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Διάστημα στιγμιότυπων"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Ρυθμίσεις › Ανάκτηση αρχείων"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Διάρκεια ιστορικού"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Νέος καμβάς"
+
+#: location
+msgid "Canvas"
+msgstr "Καμβάς"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Άνοιγμα καμβά"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Προσθήκη κάρτας στον καμβά"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Προσθήκη σημείωσης στον καμβά"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Προσθήκη πολυμέσων από το θησαυροφυλάκιο στον καμβά"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Προσθήκη ιστοσελίδας στον καμβά"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Προσθήκη ομάδας στον καμβά"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Επεξεργασία κάρτας"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Μετακίνηση κάρτας"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Αλλαγή μεγέθους κάρτας"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Αφαίρεση κάρτας"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Σύνδεση καρτών"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Αφαίρεση βέλους"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Αναίρεση αλλαγής καμβά"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Επανάληψη αλλαγής καμβά"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Δεδομένα καμβά"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Πληκτρολόγηση κειμένου"
+
+#: location
+msgid "Keyboard"
+msgstr "Πληκτρολόγιο"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Νέα παράγραφος"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Διαγραφή προς τα πίσω"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Διαγραφή προς τα εμπρός"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Διαγραφή προηγούμενης λέξης"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Διαγραφή επόμενης λέξης"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Εμφάνιση αναφορών"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Σύνδεσμοι › Πλοήγηση"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Σύνδεση αναφοράς"
+
+#: location
+msgid "Links › Creation"
+msgstr "Σύνδεσμοι › Δημιουργία"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Εμφάνιση εξερχόμενων συνδέσμων"
+
+#: label file.new
+msgid "New Note"
+msgstr "Νέα σημείωση"
+
+#: location
+msgid "File"
+msgstr "Αρχείο"
+
+#: label file.open
+msgid "Open"
+msgstr "Άνοιγμα"
+
+#: label file.save
+msgid "Save"
+msgstr "Αποθήκευση"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Αποθήκευση ως"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Επίλυση διένεξης με τον δίσκο"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Έλεγχος για εξωτερικές αλλαγές"
+
+#: location
+msgid "File › Vault"
+msgstr "Αρχείο › Θησαυροφυλάκιο"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Μετονομασία αρχείου"
+
+#: location
+msgid "File › Operations"
+msgstr "Αρχείο › Ενέργειες"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Διαγραφή αρχείου"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Εμφάνιση στην εξερεύνηση"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Εμφάνιση στη διαχείριση αρχείων του συστήματος"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Εξαγωγή σε PDF"
+
+#: location
+msgid "File › Export"
+msgstr "Αρχείο › Εξαγωγή"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Αντιγραφή URL Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Αρχείο › Αντιγραφή διαδρομής"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Αντιγραφή διαδρομής από τον φάκελο του θησαυροφυλακίου"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Αντιγραφή διαδρομής από τη ρίζα του συστήματος"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Προσθήκη συνημμένου"
+
+#: location
+msgid "File › Attachments"
+msgstr "Αρχείο › Συνημμένα"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Επίλυση ενσωμάτωσης"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Σύνδεσμοι › Ενσωματώσεις"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Αρχεία θησαυροφυλακίου"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Φάκελοι θησαυροφυλακίου"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Περιήγηση φακέλων"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Συμπλήρωση διαδρομής φακέλου"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Άνοιγμα θησαυροφυλακίου"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Πρόσφατα θησαυροφυλάκια"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Άνοιγμα τελευταίου θησαυροφυλακίου"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Αφαίρεση θησαυροφυλακίου από τη λίστα"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Νέος φάκελος"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Μετακίνηση αρχείου"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Άνοιγμα γράφου"
+
+#: location
+msgid "View › Graph"
+msgstr "Προβολή › Γράφος"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Άνοιγμα προβολής γράφου"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Άνοιγμα τοπικού γράφου"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Εναλλαγή θησαυροφυλάκιο / αυτή η σημείωση"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Κλείσιμο προβολής γράφου"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Μεγέθυνση"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Σμίκρυνση"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "Προσαρμογή στο παράθυρο"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Αναπαραγωγή επιταχυμένης προβολής"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Βάθος τοπικού γράφου"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Ρυθμίσεις › Γράφος"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Δεδομένα γράφου"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Εξαγωγή γράφου ως SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Επόμενο κελί"
+
+#: location
+msgid "Editor › Table"
+msgstr "Επεξεργαστής › Πίνακας"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Προηγούμενο κελί"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Επόμενη γραμμή"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "Αριστερά στον πίνακα"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "Δεξιά στον πίνακα"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "Διαγραφή προς τα πίσω στο κελί"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "Διαγραφή προς τα εμπρός στο κελί"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Εισαγωγή γραμμής από κάτω"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Εισαγωγή γραμμής από πάνω"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Διαγραφή γραμμής"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Εισαγωγή στήλης δεξιά"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Εισαγωγή στήλης αριστερά"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Διαγραφή στήλης"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Μετακίνηση γραμμής πάνω"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Μετακίνηση γραμμής κάτω"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Μετακίνηση στήλης αριστερά"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Μετακίνηση στήλης δεξιά"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Στοίχιση στήλης"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Προσθήκη γραμμής στο τέλος"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Προσθήκη στήλης στο τέλος"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Διαγραφή πίνακα"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Σελιδοδείκτης στο τρέχον αρχείο"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Σελιδοδείκτες › Επεξεργασία"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Σελιδοδείκτης σε φάκελο"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Σελιδοδείκτης σε αναζήτηση"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Αφαίρεση σελιδοδείκτη"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Μετονομασία σελιδοδείκτη"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Μετακίνηση σελιδοδείκτη"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Λίστα σελιδοδεικτών"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Σελιδοδείκτες › Πλοήγηση"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Άνοιγμα σελιδοδείκτη"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Εμφάνιση σελιδοδεικτών"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Άνοιγμα τυχαίας σημείωσης"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Πλοήγηση › Σημειώσεις"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Έντονα"
+
+#: location
+msgid "Home › Font"
+msgstr "Αρχική › Γραμματοσειρά"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Πλάγια"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Διακριτή διαγραφή"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Επισήμανση"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Κώδικας στη γραμμή"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Επικεφαλίδα"
+
+#: location
+msgid "Home › Styles"
+msgstr "Αρχική › Στυλ"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Παράθεμα"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Μπλοκ κώδικα"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Λίστα με κουκκίδες"
+
+#: location
+msgid "Home › Insert"
+msgstr "Αρχική › Εισαγωγή"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Αριθμημένη λίστα"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Λίστα εργασιών"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Επιλογή/αποεπιλογή"
+
+#: location
+msgid "Home › Editing"
+msgstr "Αρχική › Επεξεργασία"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Δίπλωμα/ξεδίπλωμα"
+
+#: location
+msgid "View › Folding"
+msgstr "Προβολή › Δίπλωμα"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Δίπλωμα/ξεδίπλωμα πλαισίου"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Δίπλωμα όλων"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Ξεδίπλωμα όλων"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Κατάσταση μορφοποίησης"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Εισαγωγή εσωτερικού συνδέσμου"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Εισαγωγή συνδέσμου Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Εισαγωγή ενσωμάτωσης"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Ακολούθηση συνδέσμου"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Άνοιγμα συνδέσμου δίπλα"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Πρόταση συνδέσμων"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Συμπλήρωση συνδέσμου"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Μεταφορά της επιλογής σε σημείωση"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Σύνδεσμοι › Αναδιάρθρωση"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Αριστερά"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Δεξιά"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Μετακίνηση πάνω"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Μετακίνηση κάτω"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Προηγούμενη λέξη"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Επόμενη λέξη"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Προηγούμενη παράγραφος"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Επόμενη παράγραφος"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Αρχή παραγράφου"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Τέλος παραγράφου"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Αρχή εγγράφου"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Τέλος εγγράφου"
+
+#: label select.all
+msgid "Select All"
+msgstr "Επιλογή όλων"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Επεξεργασία › Επιλογή"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Ορισμός επιλογής"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Επιλογή κειμένου"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Αναίρεση"
+
+#: location
+msgid "Quick Access"
+msgstr "Γρήγορη πρόσβαση"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Επανάληψη"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Επεξεργασία › Πρόχειρο"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Αποκοπή"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Επανάληψη ενέργειας"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Φωτεινή ή σκοτεινή λειτουργία"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Ρυθμίσεις › Εμφάνιση"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Εναλλαγή φωτεινό/σκοτεινό"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Εναλλαγή προβολής ανάγνωσης"
+
+#: location
+msgid "View › Modes"
+msgstr "Προβολή › Λειτουργίες"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Εναλλαγή ζωντανή προεπισκόπηση/πηγή"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Επιλογή προβολής επεξεργασίας"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Επιλογή θέματος"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Λίστα θεμάτων"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "Προσθήκη αποσπάσματος CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "Αφαίρεση αποσπάσματος CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Επιλογή χρώματος έμφασης"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Επιλογή μεγέθους κειμένου"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Επιλογή γραμματοσειράς"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Εμφάνιση τίτλου στη σημείωση"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Εμφάνιση/απόκρυψη γραμμής μορφοποίησης"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Εμφάνιση/απόκρυψη συμβουλών συντομεύσεων"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Θέση γραμμής μορφοποίησης"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Λεξιλόγιο θεμάτων"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Έλεγχος θέματος"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Εξέταση στυλ"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Κατάσταση εμφάνισης"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Απόδοση γραμμών"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Αλλαγή μεγέθους διαίρεσης"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Άνοιγμα ρυθμίσεων"
+
+#: location
+msgid "View › Settings"
+msgstr "Προβολή › Ρυθμίσεις"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Ανάγνωση κειμένου"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Εξέταση εγγράφου"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Διάρθρωση"
+
+#: location
+msgid "View › Outline"
+msgstr "Προβολή › Διάρθρωση"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Αντικατάσταση κειμένου"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Αλλαγή τίτλου"
+
+#: location
+msgid "File › Properties"
+msgstr "Αρχείο › Ιδιότητες"
+
+#: hint
+msgid "Full screen"
+msgstr "Πλήρης οθόνη"
+
+#: hint
+msgid "Go to file"
+msgstr "Μετάβαση σε αρχείο"
+
+#: hint
+msgid "Close tab"
+msgstr "Κλείσιμο καρτέλας"
+
+#: hint
+msgid "Graph view"
+msgstr "Προβολή γράφου"
+
+#: hint
+msgid "Back to the note"
+msgstr "Πίσω στη σημείωση"
+
+#: hint
+msgid "Whole vault"
+msgstr "Όλο το θησαυροφυλάκιο"
+
+#: hint
+msgid "Zoom in"
+msgstr "Μεγέθυνση"
+
+#: hint
+msgid "Zoom out"
+msgstr "Σμίκρυνση"
+
+#: hint
+msgid "Fit"
+msgstr "Προσαρμογή"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Επιταχυμένη προβολή"
+
+#: hint
+msgid "New card"
+msgstr "Νέα κάρτα"
+
+#: hint
+msgid "Delete selected"
+msgstr "Διαγραφή επιλεγμένων"
+
+#: hint
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+#: hint
+msgid "Find"
+msgstr "Εύρεση"
+
+#: hint
+msgid "Next cell"
+msgstr "Επόμενο κελί"
+
+#: hint
+msgid "Previous cell"
+msgstr "Προηγούμενο κελί"
+
+#: hint
+msgid "Next row"
+msgstr "Επόμενη γραμμή"
+
+#: hint
+msgid "New row"
+msgstr "Νέα γραμμή"
+
+#: hint
+msgid "New column"
+msgstr "Νέα στήλη"
+
+#: hint
+msgid "Follow link"
+msgstr "Ακολούθηση συνδέσμου"
+
+#: hint
+msgid "Open beside"
+msgstr "Άνοιγμα δίπλα"
+
+#: hint
+msgid "Tick"
+msgstr "Επιλογή"
+
+#: hint
+msgid "Next task"
+msgstr "Επόμενη εργασία"
+
+#: hint
+msgid "Reading view"
+msgstr "Προβολή ανάγνωσης"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Εισαγωγή γραμμής από πάνω"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Εισαγωγή γραμμής από κάτω"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Μετακίνηση γραμμής πάνω"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Μετακίνηση γραμμής κάτω"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Εισαγωγή στήλης αριστερά"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Εισαγωγή στήλης δεξιά"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Μετακίνηση στήλης αριστερά"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Μετακίνηση στήλης δεξιά"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Στοίχιση αριστερά"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Στοίχιση στο κέντρο"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Στοίχιση δεξιά"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Κώδικας"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Λίστα με κουκκίδες"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Αριθμημένη λίστα"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Λίστα εργασιών"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Εσωτερικός σύνδεσμος"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Ενσωμάτωση"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Μπλοκ κώδικα"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Ως URL Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Από τον φάκελο του θησαυροφυλακίου"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Από τη ρίζα του συστήματος"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Επικεφαλίδα 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Επικεφαλίδα 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Επικεφαλίδα 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Επικεφαλίδα 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Επικεφαλίδα 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Επικεφαλίδα 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Κανονικό κείμενο"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "ανοίξτε πρώτα μια σημείωση"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "μεταβείτε πρώτα σε επεξεργασία (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Δημιουργία νέας σημείωσης"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Ετικέτες"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Σημειώσεις που λείπουν"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Ορφανές"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Προσθήκη κάρτας (διπλό κλικ στον καμβά)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Προσθήκη σημείωσης"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Προσθήκη πολυμέσων από το θησαυροφυλάκιο"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "Προσαρμογή στο παράθυρο"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Αναίρεση (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Επανάληψη (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "Μετακίνηση σε φάκελο…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Επιλέξτε εικόνα, PDF, ήχο ή βίντεο από το θησαυροφυλάκιο…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Πληκτρολογήστε το όνομα ενός προτύπου…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Επιλέξτε σημείωση για προσθήκη…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "κανένα θησαυροφυλάκιο δεν είναι ανοιχτό"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "επιλέξτε φάκελο προτύπων στις Ρυθμίσεις › Πρότυπα"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "επιλέξτε πρώτα κάποιο κείμενο"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "δεν έκλεισε καμία καρτέλα"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "ανοίξτε πρώτα ένα θησαυροφυλάκιο"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "το παράθυρο έχει ένα πλαίσιο"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Όλες οι εντολές βρίσκονται στην παλέτα εντολών (Mod+P), με τη συντόμευσή τους."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "αυτή η συνεδρία δεν κρατά στιγμιότυπα"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "τίποτα για αναίρεση σε αυτόν τον καμβά"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "κανένας καμβάς δεν είναι ανοιχτός"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "τίποτα για επανάληψη σε αυτόν τον καμβά"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "κανένας καμβάς δεν είναι ανοιχτός σε αυτή την καρτέλα"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "η σημείωση δεν είναι σε διένεξη με το αρχείο της"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr ""
+"αποθηκεύστε πρώτα τη σημείωση (ή εκτελέστε με `path` από θησαυροφυλάκιο)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "αυτή η συνεδρία δεν κρατά λίστα πρόσφατων θησαυροφυλακίων"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "ανοίξτε πρώτα μια σημείωση του θησαυροφυλακίου"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "ανοίξτε πρώτα την προβολή γράφου πάνω από μια σημείωση"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "η προβολή γράφου δεν είναι ανοιχτή"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "ο δρομέας δεν βρίσκεται σε πίνακα"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "δεν πληκτρολογείται σύνδεσμος στον δρομέα"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "τίποτα για αναίρεση"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "τίποτα για επανάληψη"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "τίποτα για επανάληψη ενέργειας"
+
+#: settings section
+msgid "General"
+msgstr "Γενικά"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"Η γλώσσα των μενού, των ρυθμίσεων και των μηνυμάτων. Αυτόματα: του συστήματος"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Αυτόματα (σύστημα)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Εμφάνιση συμβουλών συντομεύσεων"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Η γραμμή κατάστασης δείχνει τα πλήκτρα που είναι χρήσιμα εκεί που βρίσκεστε: το Pyrite μαθαίνεται με τη χρήση"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Επανάνοιγμα καρτελών κατά την εκκίνηση"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Το άνοιγμα του θησαυροφυλακίου επαναφέρει τις σημειώσεις και τους γράφους που ήταν ανοιχτοί σε καρτέλες"
+
+#: settings section
+msgid "Editor"
+msgstr "Επεξεργαστής"
+
+#: setting
+msgid "Default view"
+msgstr "Προεπιλεγμένη προβολή"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Πώς εμφανίζονται οι σημειώσεις όταν ανοίγουν: η ζωντανή προεπισκόπηση κρύβει τη σύνταξη Markdown εκτός από εκεί όπου βρίσκεται ο δρομέας"
+
+#: option
+msgid "Source mode"
+msgstr "Λειτουργία πηγής"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Αυστηρές αλλαγές γραμμής"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Ανενεργό: κάθε αλλαγή γραμμής εμφανίζεται όπως πληκτρολογήθηκε. Ενεργό: η προβολή ανάγνωσης και οι εξαγωγές ενώνουν τις γραμμές μιας παραγράφου, όπως το Markdown: μια κενή γραμμή ξεκινά παράγραφο, δύο κενά στο τέλος μιας γραμμής την αλλάζουν"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Γραμμή μορφοποίησης"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Η γραμμή με τα κουμπιά Markdown, στο πλαίσιο της σημείωσης"
+
+#: option
+msgid "Above the note"
+msgstr "Πάνω από τη σημείωση"
+
+#: option
+msgid "Under the note"
+msgstr "Κάτω από τη σημείωση"
+
+#: option
+msgid "Hidden"
+msgstr "Κρυφή"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Λειτουργία πλήρους οθόνης"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr ""
+"Τι δείχνει το F11: όλο το παράθυρο ή τη λειτουργία εστίασης μόνο με τη σημείωση"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Κανονική: όλο το παράθυρο"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Λειτουργία εστίασης: μόνο η σημείωση"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Λειτουργία εστίασης: χαμήλωμα άλλων παραγράφων"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Φωτεινή μένει μόνο η παράγραφος που γράφεται"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Λειτουργία εστίασης: να επιτρέπεται η διαγραφή"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Ανενεργό: τα Backspace, Delete, Αποκοπή και Αναίρεση δεν κάνουν τίποτα, για να συνεχίζετε να γράφετε"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Λειτουργία εστίασης: η γραμμή στο κέντρο"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "Η γραμμή που γράφεται μένει στη μέση της οθόνης (κύλιση γραφομηχανής)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Αρχεία και σύνδεσμοι"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Προεπιλεγμένη θέση νέων σημειώσεων"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr ""
+"Πού δημιουργούν σημειώσεις η Νέα σημείωση και οι σύνδεσμοι προς σημειώσεις που λείπουν"
+
+#: option
+msgid "Vault folder"
+msgstr "Φάκελος θησαυροφυλακίου"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Ίδιος φάκελος με το τρέχον αρχείο"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Στον φάκελο που ορίζεται παρακάτω"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Φάκελος δημιουργίας νέων σημειώσεων"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Χρησιμοποιείται όταν η θέση παραπάνω είναι φάκελος"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Φάκελος θησαυροφυλακίου"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Όνομα νέων σημειώσεων"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Το όνομα αρχείου μιας νέας σημείωσης (με 1, 2… αν είναι κατειλημμένο)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Προεπιλεγμένη θέση νέων συνημμένων"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Πού πηγαίνουν τα αρχεία που αποθέτετε ή προσθέτετε: ένας φάκελος του θησαυροφυλακίου ή ./ για τον φάκελο της ανοιχτής σημείωσης"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Αυτόματη ενημέρωση εσωτερικών συνδέσμων"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr ""
+"Η μετονομασία ή μετακίνηση μιας σημείωσης ξαναγράφει τους συνδέσμους προς αυτή"
+
+#: settings section
+msgid "Templates"
+msgstr "Πρότυπα"
+
+#: setting
+msgid "Template folder location"
+msgstr "Θέση του φακέλου προτύπων"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "Η Εισαγωγή προτύπου προσφέρει τις σημειώσεις αυτού του φακέλου"
+
+#: setting
+msgid "Date format"
+msgstr "Μορφή ημερομηνίας"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} σε πρότυπο: YYYY έτος, MM μήνας, DD ημέρα, dddd ημέρα της εβδομάδας, MMMM όνομα μήνα"
+
+#: setting
+msgid "Time format"
+msgstr "Μορφή ώρας"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} σε πρότυπο: HH ώρες, mm λεπτά, ss δευτερόλεπτα"
+
+#: settings section
+msgid "File recovery"
+msgstr "Ανάκτηση αρχείων"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Διάστημα στιγμιότυπων"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Λεπτά ανάμεσα σε δύο στιγμιότυπα μιας σημείωσης κατά την αποθήκευση (0: σε κάθε αποθήκευση)· το Άνοιγμα τοπικού ιστορικού τα παραθέτει"
+
+#: unit
+msgid "min"
+msgstr "λεπτά"
+
+#: setting
+msgid "History length"
+msgstr "Διάρκεια ιστορικού"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Ημέρες διατήρησης ενός στιγμιότυπου"
+
+#: unit
+msgid "days"
+msgstr "ημέρες"
+
+#: settings section
+msgid "Graph"
+msgstr "Γράφος"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Βάθος τοπικού γράφου"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr ""
+"Πόσους συνδέσμους μακριά από την ανοιχτή σημείωση φτάνει το κουμπί του γράφου"
+
+#: settings section
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Βασικός συνδυασμός χρωμάτων"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Φωτεινός ή σκοτεινός"
+
+#: option
+msgid "Light"
+msgstr "Φωτεινός"
+
+#: option
+msgid "Dark"
+msgstr "Σκοτεινός"
+
+#: setting
+msgid "Show inline title"
+msgstr "Εμφάνιση τίτλου στη σημείωση"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Το όνομα της σημείωσης στην κορυφή, ως τίτλος· η επεξεργασία του μετονομάζει τη σημείωση"
+
+#: setting
+msgid "Theme"
+msgstr "Θέμα"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Ένα θέμα φτιαγμένο για έναν συνδυασμό μεταβαίνει σε αυτόν"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (προεπιλογή)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Χρώμα έμφασης"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Σύνδεσμοι, ετικέτες, ο δρομέας και οι επιλογές"
+
+#: setting
+msgid "Text font"
+msgstr "Γραμματοσειρά κειμένου"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr ""
+"Η γραμματοσειρά της σημείωσης (περιλαμβάνονται: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Του θέματος"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (γραφομηχανή)"
+
+#: setting
+msgid "Interface font"
+msgstr "Γραμματοσειρά διεπαφής"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Η γραμματοσειρά των πλαισίων, των γραμμών και των μενού"
+
+#: setting
+msgid "Font size"
+msgstr "Μέγεθος κειμένου"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Το μέγεθος κειμένου της σημείωσης, σε pixel"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Διάστημα"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Διπλό κλικ"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"

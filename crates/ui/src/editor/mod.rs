@@ -452,8 +452,14 @@ impl Editor {
             return None;
         }
         let active = info.active;
+        // Live Preview shows the syntax of what the selection touches in the line.
+        let reveal = (active && mode == Mode::LivePreview && kind == Kind::Line).then(|| {
+            let a = if sel_a.block == i { sel_a.off } else { 0 };
+            let b = if sel_b.block == i { sel_b.off } else { block.text.len() };
+            (a, b)
+        });
         let tex = info.math.map_or("", |m| st.tex(m));
-        let l = self.layout(ui, look, block, kind, tex, mode, active, wrap, cols, st.notes.as_ref());
+        let l = self.layout(ui, look, block, kind, tex, mode, active, reveal, wrap, cols, st.notes.as_ref());
         let ls = &l.style;
         // A line the theme hides (`display: none`) still shows while it holds the caret or the
         // selection: what is being edited never disappears.

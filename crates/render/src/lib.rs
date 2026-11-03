@@ -173,10 +173,30 @@ fn elem_of(kind: Kind) -> Elem {
     }
 }
 
-/// Render one block. `active`: the caret is on this line (Live Preview shows its syntax).
+/// Render one block. `active`: Live Preview shows all the line's syntax (see
+/// [`render_line_at`] for the syntax of what the caret touches only).
 pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
+    render_line_at(block, mode, active.then_some(ALL))
+}
+
+/// What Live Preview shows of a line's syntax: [`ALL`] of it, or that of the elements a caret or
+/// a selection touches (`reveal`: its part in this line, source offsets).
+pub const ALL: Range<usize> = 0..usize::MAX;
+
+/// Whether the caret or selection `reveal` touches `element` (an element whose syntax shows
+/// while the caret is in it or at either end: `**bold**`, `[[link]]`, `$x$`).
+fn touches(reveal: Option<&Range<usize>>, element: &Range<usize>) -> bool {
+    reveal.is_some_and(|r| r.start <= element.end && r.end >= element.start)
+}
+
+/// Render one block, Live Preview showing the syntax of the elements `reveal` touches only
+/// (owner's request, 2026-11-03): the `**` of the bold word the caret is in, not those of the
+/// whole line; a list's `- `, a heading's `#`, a quote's `>` while the caret is inside them
+/// (`X- item`, `-X item`), the bullet as soon as it is past them (`- Xitem`).
+pub fn render_line_at(block: &Block, mode: Mode, reveal: Option<Range<usize>>) -> RenderLine {
     let text = block.text.as_str();
-    let hide = mode == Mode::Reading || (mode == Mode::LivePreview && !active);
+    let reveal = reveal.filter(|_| mode == Mode::LivePreview);
+    let hide = mode != Mode::Source;
     let mut runs = Vec::new();
     let mut push = |range: Range<usize>, nodes: Vec<Elem>, display: Display| {
         if range.end > range.start {
@@ -201,11 +221,13 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
         k => k.heading_level().and_then(|l| H.get(usize::from(l).saturating_sub(1)).copied()).unwrap_or(P),
     };
 
-    // The prefix: indent, then the marker.
+    // The prefix: indent, then the marker; its syntax shows while the caret is in it.
     let indent = info.indent;
-    let prefix = info.prefix_len;
-    let shown = |d: Display| if hide { d } else { Display::Text };
-    let mut prefix = prefix;
+    let mut prefix = info.prefix_len;
+    let def = if info.kind == BlockKind::Normal { footnote_def(text).map(|(_, end)| end) } else { None };
+    let prefix_end = def.unwrap_or(prefix);
+    let hide_prefix = hide && !reveal.as_ref().is_some_and(|r| r.start < prefix_end && prefix_end > indent);
+    let shown = |d: Display| if hide_prefix { d } else { Display::Text };
     match info.kind {
         BlockKind::Normal => {
             // A footnote's definition, `[^label]: text`: the label shows, then ". ".
@@ -219,8 +241,7 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
         }
         BlockKind::ListBullet => {
             push(0..indent, Vec::new(), Display::Text);
-            let glyph = if hide { Display::Replace(BULLET_GLYPH) } else { Display::Text };
-            push(indent..prefix, vec![BULLET], glyph);
+            push(indent..prefix, vec![BULLET], shown(Display::Replace(BULLET_GLYPH)));
         }
         BlockKind::ListNumbered => {
             push(0..indent, Vec::new(), Display::Text);
@@ -238,7 +259,7 @@ pub fn render_line(block: &Block, mode: Mode, active: bool) -> RenderLine {
     }
 
     let parsed = inline::parse(text, prefix..text.len());
-    inline_runs(text, prefix..text.len(), &parsed.marks, mode, hide, &mut push);
+    inline_runs(text, prefix..text.len(), &parsed.marks, mode, hide, reveal.as_ref(), &mut push);
     RenderLine { elem, runs, links: parsed.links, math: None }
 }
 
@@ -392,6 +413,7 @@ pub fn render_callout_line(
         rl.elem = elem;
         return rl;
     };
+    let reveal = active.then_some(ALL);
     let text = block.text.as_str();
     let hide = mode == Mode::Reading || (mode == Mode::LivePreview && !active);
     let syntax = if hide { Display::Hidden } else { Display::Text };
@@ -426,7 +448,7 @@ pub fn render_callout_line(
     }
     push(h.marker.start..h.title.start, vec![MARKER], syntax);
     let parsed = inline::parse(text, h.title.clone());
-    inline_runs(text, h.title.clone(), &parsed.marks, mode, hide, &mut push);
+    inline_runs(text, h.title.clone(), &parsed.marks, mode, hide, reveal.as_ref(), &mut push);
     runs.extend(chevron);
     RenderLine { elem, runs, links: parsed.links, math: None }
 }
@@ -467,7 +489,7 @@ pub fn render_table_row(block: &Block, role: table::Role, mode: Mode, active: bo
                 runs.push(Run { range, nodes: path, display, cell: Some(k) });
             }
         };
-        inline_runs(text, cell.clone(), &parsed.marks, mode, hide, &mut push);
+        inline_runs(text, cell.clone(), &parsed.marks, mode, hide, None, &mut push);
         if runs.len() == before {
             // An empty cell still has a place in its row.
             runs.push(Run {
@@ -488,14 +510,27 @@ pub fn render_table_row(block: &Block, role: table::Role, mode: Mode, active: bo
 
 /// Split `text[from..]` at every mark boundary; each piece gets the nodes of the marks that
 /// cover it, wrappers outermost.
+/// `hide`: the syntax is hidden, except that of the elements `reveal` touches.
 fn inline_runs(
     text: &str,
     span: Range<usize>,
     marks: &[inline::Mark],
     mode: Mode,
     hide: bool,
+    reveal: Option<&Range<usize>>,
     push: &mut impl FnMut(Range<usize>, Vec<Elem>, Display),
 ) {
+    // The elements whose syntax shows: those the caret or the selection touches.
+    let open: Vec<&Range<usize>> = marks
+        .iter()
+        .filter(|m| !matches!(m.kind, Kind::Marker | Kind::Url) && touches(reveal, &m.range))
+        .map(|m| &m.range)
+        .collect();
+    // A piece of syntax shows when the caret touches it, or it belongs to an open element
+    // (inside it, or right against it: `$` around a formula whose mark is its TeX only).
+    let revealed = |a: usize, b: usize| {
+        touches(reveal, &(a..b)) || open.iter().any(|r| (r.start <= a && b <= r.end) || a == r.end || b == r.start)
+    };
     let (from, to) = (span.start, span.end.min(text.len()));
     let mut cuts: Vec<usize> = vec![from, to];
     for m in marks {
@@ -514,9 +549,10 @@ fn inline_runs(
         // A link's destination is syntax too: Live Preview shows only the link text.
         let marker = covering.contains(&Kind::Marker) || covering.contains(&Kind::Url);
         let in_comment = covering.contains(&Kind::Comment) || is_comment_marker(marks, a, b);
+        let shut = hide && !revealed(a, b);
         let display =
-            if (marker && hide) || (in_comment && mode == Mode::Reading) { Display::Hidden } else { Display::Text };
-        let math = hide && display == Display::Text && covering.contains(&Kind::Math);
+            if (marker && shut) || (in_comment && mode == Mode::Reading) { Display::Hidden } else { Display::Text };
+        let math = shut && display == Display::Text && covering.contains(&Kind::Math);
         let nodes =
             covering.into_iter().map(|k| if math && k == Kind::Math { MATH_INLINE } else { elem_of(k) }).collect();
         push(a..b, nodes, if math { Display::Math } else { display });
@@ -541,6 +577,43 @@ mod tests {
 
     fn shown(text: &str, mode: Mode, active: bool) -> String {
         line(text, mode, active).shown(text).0
+    }
+
+    /// Live Preview with the caret at `at`.
+    fn at(text: &str, at: usize) -> String {
+        let d = Document::from_text(text).unwrap_or_default();
+        render_line_at(d.block(0).unwrap_or(&Block::default()), Mode::LivePreview, Some(at..at)).shown(text).0
+    }
+
+    /// Owner's request (2026-11-03): Live Preview shows the syntax of the element the caret
+    /// touches, not the whole line's.
+    #[test]
+    fn live_preview_shows_the_syntax_the_caret_touches() {
+        let t = "a **b** c [[x]] $y$";
+        assert_eq!(at(t, 1), "a b c x y", "the caret touches nothing");
+        assert_eq!(at(t, 4), "a **b** c x y", "inside the bold word");
+        assert_eq!(at(t, 2), "a **b** c x y", "against its asterisks");
+        assert_eq!(at(t, 7), "a **b** c x y", "right after them");
+        assert_eq!(at(t, 12), "a b c [[x]] y", "in the link");
+        assert_eq!(at(t, 18), "a b c x $y$", "in the formula");
+        // A list item: the bullet as soon as the caret is past `- `.
+        let bullet = format!("{BULLET_GLYPH}Ma liste");
+        assert_eq!(at("- Ma liste", 2), bullet);
+        assert_eq!(at("- Ma liste", 0), "- Ma liste");
+        assert_eq!(at("- Ma liste", 1), "- Ma liste");
+        assert_eq!(at("- **Ma** liste", 9), format!("{BULLET_GLYPH}Ma liste"), "the bold word is elsewhere");
+        assert_eq!(at("# Title", 3), "Title");
+        assert_eq!(at("# Title", 1), "# Title");
+        assert_eq!(at("> quote", 3), "quote");
+        assert_eq!(at("- [ ] task", 7), format!("{BOX_EMPTY}task"));
+        assert_eq!(at("- [ ] task", 3), "- [ ] task");
+        // A selection shows the syntax of every element it touches.
+        let d = Document::from_text(t).unwrap_or_default();
+        let b = d.block(0).unwrap_or(&Block::default()).clone();
+        assert_eq!(render_line_at(&b, Mode::LivePreview, Some(3..12)).shown(t).0, "a **b** c [[x]] y");
+        // Reading view and Source mode don't move with the caret.
+        assert_eq!(render_line_at(&b, Mode::Reading, Some(4..4)).shown(t).0, "a b c x y");
+        assert_eq!(render_line_at(&b, Mode::Source, None).shown(t).0, t);
     }
 
     /// Callouts (#18): the first line shows its title (or the type's name), the body renders

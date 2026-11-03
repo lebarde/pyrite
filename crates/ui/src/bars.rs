@@ -209,17 +209,33 @@ impl App {
         let kbd = self.look.style(&[Node::new("statusbar"), Node::new("kbd")]);
         let what = self.look.style(&[Node::new("statusbar"), Node::with("span", &["hint"])]);
         let mut run = None;
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            for h in hints.iter().rev() {
-                ui.add_space(10.0);
-                // One widget per hint: the keys in their box, then what they do.
+        // Laid out first: only the hints that fit are shown, the most useful ones (the first).
+        let pad = kbd.padding;
+        let (gap, space) = (6.0, 10.0);
+        let laid: Vec<_> = hints
+            .iter()
+            .map(|h| {
                 let text = key_label(&h.keys);
                 let keys = ui.painter().layout_no_wrap(text.clone(), self.look.font(&kbd), color(kbd.color));
                 let does = ui.painter().layout_no_wrap(h.label.to_string(), self.look.font(&what), color(what.color));
-                let pad = kbd.padding;
                 let boxed = keys.size() + egui::vec2(pad.left + pad.right, pad.top + pad.bottom);
-                let gap = 6.0;
                 let size = egui::vec2(boxed.x + gap + does.size().x, boxed.y.max(does.size().y));
+                (h, text, keys, does, boxed, size)
+            })
+            .collect();
+        let room = ui.available_width() - 16.0;
+        let mut used = 0.0;
+        let fit = laid
+            .iter()
+            .take_while(|l| {
+                used += l.5.x + space;
+                used <= room
+            })
+            .count();
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            for (h, text, keys, does, boxed, size) in laid.into_iter().take(fit).rev() {
+                ui.add_space(space);
+                // One widget per hint: the keys in their box, then what they do.
                 let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click());
                 let key_rect =
                     egui::Rect::from_min_size(egui::pos2(rect.left(), rect.center().y - boxed.y / 2.0), boxed);

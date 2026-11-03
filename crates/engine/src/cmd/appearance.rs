@@ -5,8 +5,8 @@
 use std::path::Path;
 
 use pyrite_render::{
-    Mode, callout, code, footnote, math, render_callout_line, render_code_line, render_line, render_math_line,
-    render_table_row, table,
+    Mode, callout, code, footnote, math, render_callout_line, render_code_line, render_math_line, render_table_row,
+    table,
 };
 use pyrite_style::Scheme;
 use serde_json::{Value, json};
@@ -624,7 +624,13 @@ fn render(s: &mut Session, v: Render) -> CmdResult {
                                 render_math_line(b, i == m.blocks.start, &m.tex, mode, active)
                             }
                             (None, Some(c)) => render_code_line(b, c),
-                            (None, None) => render_line(b, mode, i == caret),
+                            // The syntax of what the selection touches in the line shows.
+                            (None, None) => {
+                                let touched = sel.0.block <= i && i <= sel.1.block;
+                                let a = if sel.0.block == i { sel.0.off } else { 0 };
+                                let z = if sel.1.block == i { sel.1.off } else { b.text.len() };
+                                pyrite_render::render_line_at(b, mode, touched.then_some(a..z))
+                            }
                         }
                     }
                 },

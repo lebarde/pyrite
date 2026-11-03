@@ -14,7 +14,7 @@ use pyrite_engine::render::footnote::{self, Footnotes};
 use pyrite_engine::render::inline::LinkSpan;
 use pyrite_engine::render::math;
 use pyrite_engine::render::{
-    Display, Elem, Mode, RenderLine, callout, code, render_callout_line, render_code_line, render_line,
+    Display, Elem, Mode, RenderLine, callout, code, render_callout_line, render_code_line, render_line, render_line_at,
     render_math_line, render_table_row, table,
 };
 use pyrite_engine::style::{ComputedStyle, Node};
@@ -103,6 +103,8 @@ pub(super) struct Cached {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct LayoutKey {
     pub(super) active: bool,
+    /// The selection's part in an active line (Live Preview shows the syntax it touches).
+    pub(super) reveal: Option<(usize, usize)>,
     pub(super) mode: Mode,
     pub(super) wrap: u32,
     pub(super) theme: u64,
@@ -337,10 +339,15 @@ pub(super) fn pieces(
     tex: &str,
     mode: Mode,
     active: bool,
+    reveal: Option<(usize, usize)>,
     notes: Option<&Footnotes>,
 ) -> (Vec<Piece>, Arc<ComputedStyle>, Arc<ComputedStyle>, RenderLine) {
     let mut rl = match (kind, notes) {
         (Kind::Footnote, Some(n)) => footnote::render_footnote(block, n),
+        // An active line shows the syntax of what the selection touches, not all of it.
+        (Kind::Line, _) if active => {
+            render_line_at(block, mode, Some(reveal.map_or(pyrite_engine::render::ALL, |(a, b)| a..b)))
+        }
         (Kind::Line | Kind::Footnote, _) => render_line(block, mode, active),
         (Kind::Row(role), _) => render_table_row(block, role, mode, active),
         (Kind::Callout(kind, title, _), _) => render_callout_line(block, kind, title, mode, active),
@@ -456,11 +463,12 @@ fn layout_block(
     tex: &str,
     mode: Mode,
     active: bool,
+    reveal: Option<(usize, usize)>,
     wrap: f32,
     cols: Option<&Columns>,
     notes: Option<&Footnotes>,
 ) -> Layout {
-    let (pieces, line_style, selection, rl) = pieces(look, block, kind, tex, mode, active, notes);
+    let (pieces, line_style, selection, rl) = pieces(look, block, kind, tex, mode, active, reveal, notes);
     let (pad, border) = (line_style.padding, line_style.border_width);
     let inner = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
     let wrapping = if cols.is_some() { TextWrapping::no_max_width() } else { TextWrapping::wrap_at_width(inner) };
@@ -580,6 +588,7 @@ impl Editor {
         tex: &str,
         mode: Mode,
         active: bool,
+        reveal: Option<(usize, usize)>,
         wrap: f32,
         cols: Option<&Columns>,
         notes: Option<&Footnotes>,
@@ -587,6 +596,7 @@ impl Editor {
         let key = LayoutKey {
             notes: notes.filter(|_| mode == Mode::Reading).map_or(0, Footnotes::key),
             active,
+            reveal,
             mode,
             wrap: wrap.to_bits(),
             theme: look.theme.version(),
@@ -603,7 +613,7 @@ impl Editor {
             return Arc::clone(&c.layout);
         }
         self.laid_out = self.laid_out.saturating_add(1);
-        let layout = Arc::new(layout_block(ui, look, block, kind, tex, mode, active, wrap, cols, notes));
+        let layout = Arc::new(layout_block(ui, look, block, kind, tex, mode, active, reveal, wrap, cols, notes));
         self.cache.insert(addr, Cached { block: Arc::clone(block), key, layout: Arc::clone(&layout), used: true });
         layout
     }
@@ -626,7 +636,7 @@ impl Editor {
             m.used = true;
             return Arc::clone(&m.widths);
         }
-        let (p, _, _, _) = pieces(look, block, Kind::Row(role), "", mode, false, None);
+        let (p, _, _, _) = pieces(look, block, Kind::Row(role), "", mode, false, None, None);
         let widths = Arc::new(cell_widths(ui, &p));
         self.measured.insert(addr, Measured { block: Arc::clone(block), key, widths: Arc::clone(&widths), used: true });
         widths

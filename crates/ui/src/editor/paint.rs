@@ -156,7 +156,7 @@ pub fn markdown_job(look: &mut Look, text: &str, wrap: f32, scale: f32) -> Layou
     let code_lines = code::lines(&doc);
     for (i, block) in doc.blocks.iter().enumerate() {
         let kind = code_lines.get(i).copied().flatten().map_or(Kind::Line, Kind::Code);
-        let (pieces, line_style, _, rl) = pieces(look, block, kind, "", Mode::Reading, false, None);
+        let (pieces, line_style, _, rl) = pieces(look, block, kind, "", Mode::Reading, false, None, None);
         let done = rl.elem.classes.contains(&"done");
         if i > 0 {
             let mut f = look.text_format(&line_style);

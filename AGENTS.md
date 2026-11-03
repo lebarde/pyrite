@@ -115,11 +115,7 @@ Pyrite, like Obsidian, shows each line break as a new line (owner's rule, 2026-1
 
 ## Bugs
 
-The owner files bugs in `bugs/`, one Markdown file per bug ([`bugs/README.md`](bugs/README.md));
-the folder may be open as a vault in Pyrite (its `.pyrite/` is ignored). Fix a bug with a
-regression test, delete its file in the same commit, and put the cause and the test in the
-commit message. Entries kept for later or waiting for the owner's choice stay. Stage files by
-path: never commit the owner's work in progress there.
+The owner files bugs in `bugs/`, preferably one Markdown file per bug, following [`bugs/README.md`](bugs/README.md) (the rules are there; read them). The folder may be open as a vault in Pyrite (its `.pyrite/` and `.trash/` are ignored). The owner's text is precious: never change or delete it, and never delete a bug file. An agent only adds: the **État :** line at the top of the file, and, once a bug is fixed (with a regression test, the cause and the test in the commit message), `git mv` to a `CORRIGÉ_` prefix and a `# CORRIGÉ` section at the end with that commit's message copied in, all in the fix's commit. A file holding several bugs is renamed only once all are fixed; until then its **État :** line says which are. Stage files by path: never commit the owner's work in progress there.
 
 ## Behaviour follows Obsidian 1.8.10
 

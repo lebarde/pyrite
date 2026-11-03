@@ -13,7 +13,7 @@ agent control. This page is the summary; the assessment is
 ## Bugs
 
 Reported in **[bugs/](bugs/)**, one file per bug ([how](bugs/README.md)); a fixed bug's file
-leaves in the commit that fixes it (cause and regression test in its message). Open on
+is renamed `CORRIGÉ_…` in the commit that fixes it (cause and regression test in its message, copied at the end of the file). Open on
 2026-10-22: the mobile apps and the semantic graph ideas (kept for later). The application icon
 (the owner's `assets/pyrite.svg`), the system's folder dialog and the window kept maximized
 under Wayland (confirmed by the owner) are done. No known bug blocks beta.

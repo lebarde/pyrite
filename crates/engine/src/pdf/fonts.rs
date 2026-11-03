@@ -1,5 +1,8 @@
-//! The bundled Liberation fonts: embedded whole, measured with their own advances, and the
-//! glyphs a page uses recorded for the font's width and ToUnicode tables.
+//! The bundled fonts: Libertinus Serif for the text and Libertinus Sans for the headings by
+//! default (a book's look, after Linux Libertine and Biolinum: owner's request, 2026-11-03),
+//! Liberation Sans when asked, Liberation Mono for code, STIX Two Math for formulas. Embedded
+//! whole, measured with their own advances, and the glyphs a page uses recorded for the font's
+//! width and ToUnicode tables.
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
@@ -11,6 +14,11 @@ const SANS: &[u8] = include_bytes!("../../../../assets/fonts/LiberationSans-Regu
 const SANS_BOLD: &[u8] = include_bytes!("../../../../assets/fonts/LiberationSans-Bold.ttf");
 const SANS_ITALIC: &[u8] = include_bytes!("../../../../assets/fonts/LiberationSans-Italic.ttf");
 const SANS_BOLD_ITALIC: &[u8] = include_bytes!("../../../../assets/fonts/LiberationSans-BoldItalic.ttf");
+const SERIF: &[u8] = include_bytes!("../../../../assets/fonts/LibertinusSerif-Regular.otf");
+const SERIF_BOLD: &[u8] = include_bytes!("../../../../assets/fonts/LibertinusSerif-Bold.otf");
+const SERIF_ITALIC: &[u8] = include_bytes!("../../../../assets/fonts/LibertinusSerif-Italic.otf");
+const SERIF_BOLD_ITALIC: &[u8] = include_bytes!("../../../../assets/fonts/LibertinusSerif-BoldItalic.otf");
+const HEADING: &[u8] = include_bytes!("../../../../assets/fonts/LibertinusSans-Bold.otf");
 const MONO: &[u8] = include_bytes!("../../../../assets/fonts/LiberationMono-Regular.ttf");
 const MONO_BOLD: &[u8] = include_bytes!("../../../../assets/fonts/LiberationMono-Bold.ttf");
 
@@ -23,18 +31,43 @@ pub(super) enum FontKey {
     Mono,
     MonoBold,
     Math,
+    Serif,
+    SerifBold,
+    SerifItalic,
+    SerifBoldItalic,
+    /// The headings of a serif page (Libertinus Sans Bold).
+    Heading,
 }
 
 impl FontKey {
-    pub(super) fn of(bold: bool, italic: bool, mono: bool) -> FontKey {
-        match (mono, bold, italic) {
-            (true, true, _) => FontKey::MonoBold,
-            (true, false, _) => FontKey::Mono,
-            (false, true, true) => FontKey::SansBoldItalic,
-            (false, true, false) => FontKey::SansBold,
-            (false, false, true) => FontKey::SansItalic,
-            (false, false, false) => FontKey::Sans,
+    pub(super) fn of(bold: bool, italic: bool, mono: bool, serif: bool) -> FontKey {
+        match (mono, serif, bold, italic) {
+            (true, _, true, _) => FontKey::MonoBold,
+            (true, _, false, _) => FontKey::Mono,
+            (false, true, true, true) => FontKey::SerifBoldItalic,
+            (false, true, true, false) => FontKey::SerifBold,
+            (false, true, false, true) => FontKey::SerifItalic,
+            (false, true, false, false) => FontKey::Serif,
+            (false, false, true, true) => FontKey::SansBoldItalic,
+            (false, false, true, false) => FontKey::SansBold,
+            (false, false, false, true) => FontKey::SansItalic,
+            (false, false, false, false) => FontKey::Sans,
         }
+    }
+    /// The body text's face.
+    pub(super) fn text(serif: bool) -> FontKey {
+        if serif { FontKey::Serif } else { FontKey::Sans }
+    }
+    /// A title's or a heading's face.
+    pub(super) fn heading(serif: bool) -> FontKey {
+        if serif { FontKey::Heading } else { FontKey::SansBold }
+    }
+    /// Whether the font's outlines are CFF (OpenType `OTTO`), embedded as `FontFile3`.
+    pub(super) fn cff(self) -> bool {
+        self.data().starts_with(b"OTTO")
+    }
+    pub(super) fn italic(self) -> bool {
+        matches!(self, FontKey::SansItalic | FontKey::SansBoldItalic | FontKey::SerifItalic | FontKey::SerifBoldItalic)
     }
     pub(super) fn data(self) -> &'static [u8] {
         match self {
@@ -45,6 +78,11 @@ impl FontKey {
             FontKey::Mono => MONO,
             FontKey::MonoBold => MONO_BOLD,
             FontKey::Math => math::FONT,
+            FontKey::Serif => SERIF,
+            FontKey::SerifBold => SERIF_BOLD,
+            FontKey::SerifItalic => SERIF_ITALIC,
+            FontKey::SerifBoldItalic => SERIF_BOLD_ITALIC,
+            FontKey::Heading => HEADING,
         }
     }
     pub(super) fn base_name(self) -> &'static str {
@@ -56,6 +94,11 @@ impl FontKey {
             FontKey::Mono => "LiberationMono",
             FontKey::MonoBold => "LiberationMono-Bold",
             FontKey::Math => "STIXTwoMath-Regular",
+            FontKey::Serif => "LibertinusSerif-Regular",
+            FontKey::SerifBold => "LibertinusSerif-Bold",
+            FontKey::SerifItalic => "LibertinusSerif-Italic",
+            FontKey::SerifBoldItalic => "LibertinusSerif-BoldItalic",
+            FontKey::Heading => "LibertinusSans-Bold",
         }
     }
     pub(super) fn resource(self) -> usize {

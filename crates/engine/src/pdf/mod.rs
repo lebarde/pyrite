@@ -56,6 +56,9 @@ pub struct Options {
     pub pictures: std::collections::HashMap<String, Picture>,
     /// "n / N" at the foot of each page.
     pub page_numbers: bool,
+    /// Libertinus Serif for the text, Libertinus Sans for the headings (the default); else
+    /// Liberation Sans throughout.
+    pub serif: bool,
     /// A paragraph's lines join (Settings › Editor › Strict line breaks): see
     /// [`pyrite_render::joins_next`]. Off: each line is a paragraph of its own.
     pub strict_line_breaks: bool,
@@ -71,6 +74,7 @@ impl Default for Options {
             pictures: std::collections::HashMap::new(),
             page_numbers: false,
             strict_line_breaks: false,
+            serif: true,
         }
     }
 }
@@ -126,7 +130,7 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
     }
     let (mut pages, pictures) = pager.finish();
     if opts.page_numbers {
-        number(&mut pages, &mut fonts, opts.page, base);
+        number(&mut pages, &mut fonts, opts.page, base, opts.serif);
     }
     let count = pages.len();
     Ok((file(&objects(opts, &fonts, &pictures, &pages)), count))
@@ -147,7 +151,7 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
         if !same {
             let title = Span {
                 text: t.clone(),
-                font: FontKey::SansBold,
+                font: FontKey::heading(opts.serif),
                 color: TEXT,
                 strike: false,
                 mark: false,
@@ -200,7 +204,7 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
             Some((blocks, g)) if blocks.start == i => paras.push(Para { figure: Some(g.clone()), ..apart() }),
             Some(_) => {}
             None => {
-                let Some(p) = para_of(b, base, role(i), &notes, pal) else { continue };
+                let Some(p) = para_of(b, base, role(i), &notes, pal, opts.serif) else { continue };
                 // Strict line breaks: the line goes on with the paragraph above, after a space.
                 let prev = i.checked_sub(1).and_then(|k| doc.block(k));
                 let joins = opts.strict_line_breaks
@@ -228,7 +232,7 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
     if !notes.notes.is_empty() {
         paras.push(Para { rule: true, ..Para::empty(base, base * 1.2, base * 0.6) });
         let gathered = notes.notes.iter().filter_map(|n| doc.block(n.def));
-        paras.extend(gathered.filter_map(|b| para_of(b, base * 0.9, Role::Footnote, &notes, pal)));
+        paras.extend(gathered.filter_map(|b| para_of(b, base * 0.9, Role::Footnote, &notes, pal, opts.serif)));
     }
     paras
 }
@@ -454,17 +458,18 @@ impl Pager {
 }
 
 /// "n / N" centred at the foot of each page.
-fn number(pages: &mut [String], fonts: &mut Fonts, (pw, _): (f32, f32), base: f32) {
+fn number(pages: &mut [String], fonts: &mut Fonts, (pw, _): (f32, f32), base: f32, serif: bool) {
     let n = pages.len();
+    let face = FontKey::text(serif);
     for (i, page) in pages.iter_mut().enumerate() {
         let label = format!("{} / {n}", i + 1);
         let size = (base * 0.8).max(6.0);
-        let w = fonts.width(FontKey::Sans, &label, size);
-        let hex = fonts.encode(FontKey::Sans, &label);
+        let w = fonts.width(face, &label, size);
+        let hex = fonts.encode(face, &label);
         let _ = writeln!(
             page,
             "BT /F{} {size:.2} Tf {} 0 Ts {:.2} {:.2} Td <{hex}> Tj ET",
-            FontKey::Sans.resource(),
+            face.resource(),
             color_op(MUTED, false),
             (pw - w) / 2.0,
             MARGIN / 2.0
@@ -563,20 +568,22 @@ fn font_objects(objects: &mut Vec<Vec<u8>>, key: FontKey, font: &fonts::Font) ->
     let scale = |v: f32| (v * 1000.0 / em).round() as i64;
     let bbox = face.global_bounding_box();
     let data = key.data();
-    let cff = key == FontKey::Math;
+    let cff = key.cff();
     objects.push(if cff {
         stream("/Subtype /OpenType /Filter /FlateDecode ", data)
     } else {
         stream(&format!("/Length1 {} /Filter /FlateDecode ", data.len()), data)
     });
     let file_id = objects.len();
+    // FixedPitch 1, Serif 2, Symbolic 4, Nonsymbolic 32, Italic 64.
     let flags = match key {
         FontKey::Mono | FontKey::MonoBold => 1 + 32,
         FontKey::Math => 4,
+        FontKey::Serif | FontKey::SerifBold | FontKey::SerifItalic | FontKey::SerifBoldItalic => 2 + 32,
         _ => 32,
-    };
+    } + if key.italic() { 64 } else { 0 };
     let file_key = if cff { "FontFile3" } else { "FontFile2" };
-    let italic = if matches!(key, FontKey::SansItalic | FontKey::SansBoldItalic) { -12 } else { 0 };
+    let italic = if key.italic() { -12 } else { 0 };
     objects.push(
         format!(
             "<< /Type /FontDescriptor /FontName /{} /Flags {flags} /FontBBox [{} {} {} {}] /ItalicAngle {italic} /Ascent {} /Descent {} /CapHeight {} /StemV 80 /{file_key} {file_id} 0 R >>",

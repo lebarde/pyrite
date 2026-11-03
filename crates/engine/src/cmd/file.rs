@@ -111,6 +111,15 @@ params! {
         title: Option<bool> = true,
         /// "n / N" at the foot of each page.
         page_numbers: Option<bool> = false,
+        /// Serif (Libertinus: text in serif, headings in sans), or Liberation Sans throughout.
+        typeface: Option<Typeface> = "serif",
+    }
+}
+
+crate::choice! {
+    pub enum Typeface {
+        Serif = "serif",
+        Sans = "sans",
     }
 }
 
@@ -902,6 +911,7 @@ fn export_pdf(s: &mut Session, v: ExportPdf) -> CmdResult {
         pictures: crate::pdf::load_pictures(s, &s.tab.doc),
         page_numbers: v.page_numbers == Some(true),
         strict_line_breaks: s.options.strict_line_breaks,
+        serif: v.typeface != Some(Typeface::Sans),
     };
     let (bytes, pages) = crate::pdf::export(&s.tab.doc, &opts)?;
     let written = io::write_bytes(&s.access, &dest, &bytes)?;

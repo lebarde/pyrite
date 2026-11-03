@@ -44,6 +44,8 @@ pub(super) struct Para {
     pub(super) math: Option<MathLayout>,
     /// A picture instead of text: its target, and the width asked for (pixels).
     pub(super) picture: Option<(String, Option<f32>)>,
+    /// Its lines fill the measure (prose; the last line stays ragged): see [`justify`].
+    pub(super) justify: bool,
 }
 
 impl Para {
@@ -58,6 +60,7 @@ impl Para {
             bar: None,
             background: None,
             rule: false,
+            justify: false,
             figure: None,
             math: None,
             picture: None,
@@ -91,6 +94,7 @@ pub(super) fn para_of(
     role: Role,
     notes: &footnote::Footnotes,
     palette: &Palette,
+    serif: bool,
 ) -> Option<Para> {
     let text = block.text.as_str();
     let trimmed = text.trim();
@@ -106,6 +110,7 @@ pub(super) fn para_of(
         figure: None,
         math: None,
         picture: None,
+        justify: false,
     };
     if block.kind == BlockKind::Normal && matches!(trimmed, "---" | "***" | "___") {
         p.rule = true;
@@ -167,6 +172,9 @@ pub(super) fn para_of(
         }
         _ => {}
     }
+    // Prose fills the measure, as in a book: paragraphs, list items, quotes; not headings or
+    // code.
+    p.justify = heading.is_none() && matches!(rl.elem.tag, "p" | "li" | "blockquote");
     for r in &rl.runs {
         // The icons the screen draws in code (a callout's, its chevron, a footnote's way back).
         let icon = ["callout-icon", "callout-fold", "footnote-backref"];
@@ -224,15 +232,12 @@ pub(super) fn para_of(
         }
         // Liberation Mono has no italic: a code comment stays upright there.
         let italic = italic && !mono;
-        p.spans.push(Span {
-            text: piece,
-            font: FontKey::of(bold, italic, mono),
-            color,
-            strike,
-            mark,
-            rise,
-            math: None,
-        });
+        // Prose takes the typographic apostrophe (`l'été` → `l’été`); code stays as typed.
+        let piece = if mono { piece } else { apostrophes(&piece) };
+        // A serif page's headings are in its sans (Libertinus Sans Bold).
+        let font =
+            if heading.is_some() && serif && !mono { FontKey::Heading } else { FontKey::of(bold, italic, mono, serif) };
+        p.spans.push(Span { text: piece, font, color, strike, mark, rise, math: None });
     }
     if p.spans.iter().all(|s| s.text.trim().is_empty()) && p.background.is_none() {
         // An empty line: a little space.
@@ -244,7 +249,54 @@ pub(super) fn para_of(
 
 /// A span's text size (a raised footnote number is smaller).
 pub(super) fn span_size(p: &Para, s: &Span) -> f32 {
-    if s.rise { p.size * 0.7 } else { p.size }
+    // Code inside prose: monospace looks larger than text at the same size.
+    let inline_code = matches!(s.font, FontKey::Mono | FontKey::MonoBold) && p.background.is_none();
+    if s.rise {
+        p.size * 0.7
+    } else if inline_code {
+        p.size * 0.88
+    } else {
+        p.size
+    }
+}
+
+/// `'` between letters becomes the typographic apostrophe `’`.
+pub(super) fn apostrophes(text: &str) -> String {
+    let chars: Vec<char> = text.chars().collect();
+    chars
+        .iter()
+        .enumerate()
+        .map(|(i, &c)| {
+            let between = |k: Option<usize>| k.and_then(|k| chars.get(k)).is_some_and(|c| c.is_alphanumeric());
+            if c == '\'' && between(i.checked_sub(1)) && between(i.checked_add(1)) { '’' } else { c }
+        })
+        .collect()
+}
+
+/// The most a gap between words grows when a line is justified, in ems: a line with too few
+/// words for that stays ragged rather than torn apart.
+const MAX_STRETCH: f32 = 0.6;
+
+/// Spread a line's words over `width`: each gap between words (a piece ending with a space)
+/// grows by the same amount, unless that would pass [`MAX_STRETCH`].
+pub(super) fn justify(line: &mut PlacedLine, fonts: &mut Fonts, p: &Para, width: f32) {
+    let Some((x, last, _)) = line.pieces.last() else { return };
+    let end = x + fonts.width(last.font, last.text.trim_end(), span_size(p, last));
+    let gaps = line.pieces.iter().rev().skip(1).filter(|(_, s, _)| s.text.ends_with(' ')).count();
+    if gaps == 0 || end >= width {
+        return;
+    }
+    let extra = (width - end) / gaps as f32;
+    if extra > p.size * MAX_STRETCH {
+        return;
+    }
+    let mut shift = 0.0;
+    for (x, s, _) in &mut line.pieces {
+        *x += shift;
+        if s.text.ends_with(' ') {
+            shift += extra;
+        }
+    }
 }
 
 /// One placed line of a paragraph: its pieces (x from the indent, span) and height.
@@ -317,6 +369,13 @@ pub(super) fn break_lines(fonts: &mut Fonts, p: &Para, width: f32) -> Vec<Placed
     }
     if !cur.is_empty() || lines.is_empty() {
         lines.push(PlacedLine { pieces: cur });
+    }
+    // Every line but the paragraph's last fills the measure.
+    if p.justify {
+        let n = lines.len();
+        for l in lines.iter_mut().take(n.saturating_sub(1)) {
+            justify(l, fonts, p, width);
+        }
     }
     lines
 }

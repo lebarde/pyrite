@@ -17,10 +17,23 @@ fn a_note_becomes_a_valid_pdf() {
     let xref = read_xref(&pdf);
     assert_eq!(pdf.get(xref..xref + 4), Some(&b"xref"[..]));
     let text = String::from_utf8_lossy(&pdf);
-    for needle in ["/Type /Catalog", "/Count 1", "/LiberationSans-Bold", "/LiberationMono", "/ToUnicode", "/Identity-H"]
-    {
+    for needle in [
+        "/Type /Catalog",
+        "/Count 1",
+        "/LibertinusSerif-Regular",
+        "/LibertinusSerif-Bold",
+        "/LibertinusSans-Bold",
+        "/LiberationMono",
+        "/ToUnicode",
+        "/Identity-H",
+    ] {
         assert!(text.contains(needle), "{needle}");
     }
+    assert!(!text.contains("/LiberationSans"), "serif by default");
+    // Sans throughout when asked.
+    let (pdf, _) = export(&doc, &Options { serif: false, ..Options::default() }).unwrap();
+    let text = String::from_utf8_lossy(&pdf);
+    assert!(text.contains("/LiberationSans-Bold") && !text.contains("/LibertinusSerif"));
     // Every object's offset in the table is where the object starts.
     let table = text.split("xref\n").last().unwrap();
     for (i, line) in table.lines().skip(2).take_while(|l| l.ends_with(" n ")).enumerate() {
@@ -66,7 +79,7 @@ fn code_callouts_and_footnotes_are_printed_in_colour() {
     // The footnote's number is raised; its definition comes after the note's last line.
     assert!(c.contains(&format!("{:.2} Ts", 11.0 * 0.35)));
     let mut f = Fonts::new();
-    let (end, second) = (f.encode(FontKey::Sans, "end"), f.encode(FontKey::Sans, "Second"));
+    let (end, second) = (f.encode(FontKey::Serif, "end"), f.encode(FontKey::Serif, "Second"));
     let (e, s) = (c.find(&format!("<{end}>")).unwrap(), c.find(&format!("<{second}>")).unwrap());
     assert!(e < s, "gathered at the end");
     // A dark theme prints its light colours.
@@ -155,4 +168,30 @@ fn strict_line_breaks_join_a_paragraphs_lines() {
     };
     assert_eq!(texts(true), ["one two  ", "three four", "•  item", "five"]);
     assert_eq!(texts(false).len(), 6);
+}
+
+/// A book's look (owner's request, 2026-11-03): prose lines fill the measure except a
+/// paragraph's last; headings and code don't; apostrophes are typographic outside code.
+#[test]
+fn prose_is_justified_with_typographic_apostrophes() {
+    let long = "l'été arrive ".repeat(30);
+    let doc = Document::from_text(&format!("# A heading\n{long}\n`it's`")).unwrap();
+    let opts = Options::default();
+    let paras = paragraphs(&doc, &opts, 11.0);
+    let mut fonts = Fonts::new();
+    let body = paras.iter().find(|p| p.justify).expect("the paragraph");
+    assert!(body.spans.iter().any(|s| s.text.contains("l’été")));
+    let width = 400.0;
+    let lines = layout::break_lines(&mut fonts, body, width);
+    assert!(lines.len() > 2);
+    let end = |l: &layout::PlacedLine, fonts: &mut Fonts| {
+        let (x, s, _) = l.pieces.last().unwrap();
+        x + fonts.width(s.font, s.text.trim_end(), layout::span_size(body, s))
+    };
+    for l in &lines[..lines.len() - 1] {
+        assert!((end(l, &mut fonts) - width).abs() < 0.5, "a full line");
+    }
+    assert!(end(lines.last().unwrap(), &mut fonts) < width - 1.0, "the last one ragged");
+    assert!(paras.iter().filter(|p| !p.justify).any(|p| p.spans.iter().any(|s| s.text == "A heading")));
+    assert!(paras.iter().any(|p| p.spans.iter().any(|s| s.text.contains("it's"))), "code as typed");
 }

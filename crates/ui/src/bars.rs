@@ -199,7 +199,7 @@ pub(crate) fn key_label(keys: &str) -> String {
     keys.split('+')
         .map(|k| match k {
             "Mod" if mac => "⌘",
-            "Mod" => "Ctrl",
+            "Mod" => trc("key", "Ctrl"),
             "Alt" if mac => "⌥",
             "Shift" if mac => "⇧",
             "PageDown" => trc("key", "PgDn"),

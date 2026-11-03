@@ -1,4 +1,5 @@
-//! The user's language (owner's request, 2026-11-03: i18n step 1, French): Settings › General
+//! The user's language (owner's request, 2026-11-03: i18n step 1, French; step 2, Spanish,
+//! Portuguese, German, Italian): Settings › General
 //! › Language. "auto" follows the system's language (the window and the command line read it
 //! at startup); `PYRITE_LANG` (`fr`, `en`) overrides both. The choice is the user's, not a
 //! vault's: it is kept in the cache folder ([`crate::io::cache_dir`]), in `language.json`, when
@@ -25,6 +26,10 @@ crate::choice! {
         Auto = "auto",
         En = "en",
         Fr = "fr",
+        Es = "es",
+        Pt = "pt",
+        De = "de",
+        It = "it",
     }
 }
 
@@ -138,7 +143,8 @@ mod tests {
         assert_eq!(resolve(Some("fr_FR.UTF-8"), "en", Some(Lang::En)), Lang::Fr);
         assert_eq!(resolve(None, "fr", Some(Lang::En)), Lang::Fr);
         assert_eq!(resolve(None, "auto", Some(Lang::Fr)), Lang::Fr);
-        assert_eq!(resolve(Some("de"), "auto", None), Lang::En, "a language Pyrite doesn't speak: English");
+        assert_eq!(resolve(Some("ru"), "auto", None), Lang::En, "a language Pyrite doesn't speak: English");
+        assert_eq!(resolve(Some("de_AT.UTF-8"), "auto", None), Lang::De);
     }
 
     #[test]

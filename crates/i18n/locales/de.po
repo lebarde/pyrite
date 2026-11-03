@@ -1,0 +1,2648 @@
+# Pyrite, Deutsch (i18n, step 2).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "Tabelle einfügen"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "Zeile"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "Spalte"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "Format"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "Absatz"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "Überschrift {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "Einfügen"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "Einfügen"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "In neuem Tab öffnen"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "Pfad kopieren"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "Pause (Leertaste)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "Abspielen (Leertaste)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "Zeitraffer anhalten"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "Position im Zeitraffer"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} Notiz"
+msgstr[1] "{n} Notizen"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "Dateien"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "Tresor öffnen…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "Tresor"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "Neue Notiz"
+
+#: crates/ui/src/shell.rs
+msgid "New Note (Mod+N)"
+msgstr "Neue Notiz (Mod+N)"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "Neuer Ordner"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "Umbenennen…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "Rückverweise"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "Öffne eine Notiz eines Tresors"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "Verknüpfte Erwähnungen"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "Keine Rückverweise"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "Unverknüpfte Erwähnungen"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "Keine unverknüpften Erwähnungen"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "Verknüpfen"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "Ausgehende Links"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "Links"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "Keine Links"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (diese Dateiart wird noch nicht angezeigt)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "„{name}“ ist nicht im Tresor"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "Suchen: Wörter, \"Phrase\", -Wort, path:, tag:"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "Nach oben"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "Nach unten"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "Lesezeichen entfernen"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "Eigenschaft entfernen"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "Name"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "Wert"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "Eigenschaft hinzufügen"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid, Zeile {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "Leseansicht: zum Bearbeiten wechseln (Mod+E), um die Notiz zu ändern."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "Quelltext"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "Live-Vorschau"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "Lesen"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "Der Name einer Notiz darf {c} nicht enthalten."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} Wort"
+msgstr[1] "{n} Wörter"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "Kein Tresor"
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "Tresore verwalten…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "Tresor wechseln"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "Hilfe"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "Schließen"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "Keine Datei geöffnet"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "Graphansicht — zum Anzeigen hier klicken"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "Leinwand — zum Anzeigen hier klicken"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "Neuer Tab — zum Verwenden klicken"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "Befehle"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "Namen einer Notiz eingeben…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "Befehl eingeben…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "Parameter des Befehls"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Eingabe führt aus · Esc geht zurück"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "„{file}“ ist nicht im Tresor"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "Tabellengröße"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (eine Kopfzeile und {n} Zeile)"
+msgstr[1] "{columns} × {rows} (eine Kopfzeile und {n} Zeilen)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "Diese Notiz anlegen"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "Diese Notiz"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "Nach Pfad filtern…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "Tiefe"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "Wiederholen"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "Graph erneut entfalten"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (gekürzt)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} Punkte · {l} Links{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "Dein Wissen als Sternenhimmel"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "Notiz außerhalb von Pyrite geändert"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr ""
+"„{name}“ wurde von einem anderen Programm geändert, während du sie hier bearbeitet hast."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "Welche Version möchtest du behalten?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "Beide behalten"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "Deine kommt in eine neue Notiz namens „(conflict …)“"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "Meine behalten"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "Deine Version über die andere schreiben"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "Die andere behalten"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "Deine ungespeicherten Änderungen werden verworfen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "Umbenennen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "Aktueller Name"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "Neuer Name"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "Ein Name darf {c} nicht enthalten (auch nicht / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "Ein Name darf nicht leer sein."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "Lokaler Verlauf · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr ""
+"Noch kein Schnappschuss dieser Notiz: Beim Speichern wird einer erstellt."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "Diese Version wiederherstellen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "Rückgängig macht es ungeschehen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "Steuerung durch Agenten"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " auf 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "Lauscht: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "Schlüsseldatei: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "In diesem Fenster ist kein Agentenkanal geöffnet."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr ""
+"Starte die App mit --control PORT oder nutze `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr ""
+"{count} Anfragen, {failed} fehlgeschlagen · {commands} Befehle verfügbar · Änderungen signiert „{author}“"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "Noch keine Anfrage"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "Leeren"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "Notiz löschen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "„{name}“ löschen?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr ""
+"Sie kommt in den Ordner .trash des Tresors, wo sie wiederhergestellt werden kann."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "Löschen"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "Diesen Ordner gibt es nicht."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "Tresor öffnen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "Zuletzt geöffnete Tresore"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (geöffnet)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "Aus der Liste entfernen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "Ordner"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr ""
+"Tab: in den Ordner · Eingabe: als Tresor öffnen · ↑ ↓: wählen · Esc: schließen"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (Tresor)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "und {more} weitere: mehr vom Namen eingeben"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "Diesen Ordner gibt es nicht"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "Als Tresor öffnen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "Warte auf den Dialog des Systems…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "Ordner als Tresor öffnen…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "Ordner im Dialog des Systems wählen"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "Die des Themes"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "{name} schließen"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "Andere schließen"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "Rechts teilen"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "Unten teilen"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "Neuer Tab"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "Neuer Tab (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+Klick: der ganze Tresor in einem neuen Tab"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "Fehler: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "das Argument {arg} ist kein gültiges Unicode"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} braucht einen Wert"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "kein Befehl"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "unbekannte Option `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "kein Befehl und kein Bereich `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "Hinweis: Das Ausgabeformat verliert einen Teil der Formatierung"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "--control: `{value}` ist kein Port (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "unbekannter Befehl `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "--cmd {id}: fehlerhaftes JSON: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "Schritt {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "Fehler: --vault braucht einen Ordner"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "Fehler: unbekannte Option `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "Eigenschaft hinzufügen"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "Eigenschaften › Metadaten"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "Eigenschaft bearbeiten"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "Tag hinzufügen"
+
+#: location
+msgid "Properties › Tags"
+msgstr "Eigenschaften › Tags"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "Agentensteuerung untersuchen"
+
+#: location
+msgid "Tools › Agent"
+msgstr "Werkzeuge › Agenten"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "Wortanzahl"
+
+#: location
+msgid "Review › Proofing"
+msgstr "Überprüfen › Korrektur"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "Heutige Tagesnotiz öffnen"
+
+#: location
+msgid "Tools › Notes"
+msgstr "Werkzeuge › Notizen"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "Vorlage einfügen"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "Makro aufzeichnen"
+
+#: location
+msgid "View › Macros"
+msgstr "Ansicht › Makros"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "Makro abspielen"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "Interne Links automatisch aktualisieren"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "Einstellungen › Dateien und Links"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "Standardort für neue Notizen"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "Ordner für neue Notizen"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "Strikte Zeilenumbrüche"
+
+#: location
+msgid "Settings › Editor"
+msgstr "Einstellungen › Editor"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "Name neuer Notizen"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "Standardort für neue Anhänge"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "Ort des Vorlagenordners"
+
+#: location
+msgid "Settings › Templates"
+msgstr "Einstellungen › Vorlagen"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "Datumsformat der Vorlagen"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "Zeitformat der Vorlagen"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "Sprache"
+
+#: location
+msgid "Settings › General"
+msgstr "Einstellungen › Allgemein"
+
+#: label app.language
+msgid "Current Language"
+msgstr "Aktuelle Sprache"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "Befehlspalette öffnen"
+
+#: location
+msgid "View › Command Palette"
+msgstr "Ansicht › Befehlspalette"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "Tastenkürzel-Hinweise"
+
+#: location
+msgid "Agents"
+msgstr "Agenten"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "Linke Seitenleiste ein-/ausblenden"
+
+#: location
+msgid "View › Sidebars"
+msgstr "Ansicht › Seitenleisten"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "Rechte Seitenleiste ein-/ausblenden"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "Hilfe öffnen"
+
+#: location
+msgid "View › Help"
+msgstr "Ansicht › Hilfe"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "Fenster minimieren"
+
+#: location
+msgid "View › Window"
+msgstr "Ansicht › Fenster"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "Fenster maximieren oder wiederherstellen"
+
+#: label window.close
+msgid "Close Window"
+msgstr "Fenster schließen"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "Vollbild"
+
+#: location
+msgid "View › Full Screen"
+msgstr "Ansicht › Vollbild"
+
+#: label workspace.setFullscreenMode
+msgid "Full Screen Mode"
+msgstr "Vollbildmodus"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "Einstellungen › Vollbild"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "Fokusmodus: andere Absätze abdunkeln"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "Fokusmodus: Löschen erlauben"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "Fokusmodus: Zeile mittig halten"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "Datei-Explorer anzeigen"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "In allen Dateien suchen"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "Tags anzeigen"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "Rückverweise anzeigen"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "Gliederung anzeigen"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "Dateieigenschaften anzeigen"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "Vertikal teilen"
+
+#: location
+msgid "View › Panes"
+msgstr "Ansicht › Bereiche"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "Horizontal teilen"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "Zum nächsten Bereich"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "Teilung schließen"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "Neuer Tab"
+
+#: location
+msgid "View › Tabs"
+msgstr "Ansicht › Tabs"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "Aktiven Tab schließen"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "Andere Tabs schließen"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "Nächster Tab"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "Vorheriger Tab"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "Zum Tab wechseln"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "Geschlossenen Tab wieder öffnen"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "Tabs auflisten"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "Gespeicherte Tabs wieder öffnen"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "Tabs beim Start wieder öffnen"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "Mermaid-Diagramme exportieren"
+
+#: label find.find
+msgid "Find in File"
+msgstr "In Datei suchen"
+
+#: location
+msgid "Search › In File"
+msgstr "Suche › In der Datei"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "In Datei ersetzen"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "Tags suchen"
+
+#: location
+msgid "Search › Tags"
+msgstr "Suche › Tags"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "Schnellauswahl öffnen"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "Suche › Schnellauswahl"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "Im Tresor suchen"
+
+#: location
+msgid "Search › Vault"
+msgstr "Suche › Tresor"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "Lokalen Verlauf öffnen"
+
+#: location
+msgid "File › Recovery"
+msgstr "Datei › Wiederherstellung"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "Schnappschuss anzeigen"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "Schnappschuss wiederherstellen"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "Jetzt Schnappschuss erstellen"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "Schnappschuss-Intervall"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "Einstellungen › Dateiwiederherstellung"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "Länge des Verlaufs"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "Neue Leinwand"
+
+#: location
+msgid "Canvas"
+msgstr "Leinwand"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "Leinwand öffnen"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "Karte zur Leinwand hinzufügen"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "Notiz zur Leinwand hinzufügen"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "Medien aus dem Tresor zur Leinwand hinzufügen"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "Webseite zur Leinwand hinzufügen"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "Gruppe zur Leinwand hinzufügen"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "Karte bearbeiten"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "Karte verschieben"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "Kartengröße ändern"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "Karte entfernen"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "Karten verbinden"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "Pfeil entfernen"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "Leinwandänderung rückgängig machen"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "Leinwandänderung wiederholen"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "Leinwanddaten"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "Text eingeben"
+
+#: location
+msgid "Keyboard"
+msgstr "Tastatur"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "Neuer Absatz"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "Rückwärts löschen"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "Vorwärts löschen"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "Vorheriges Wort löschen"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "Nächstes Wort löschen"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "Erwähnungen anzeigen"
+
+#: location
+msgid "Links › Navigation"
+msgstr "Links › Navigation"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "Erwähnung verknüpfen"
+
+#: location
+msgid "Links › Creation"
+msgstr "Links › Erstellen"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "Ausgehende Links anzeigen"
+
+#: label file.new
+msgid "New Note"
+msgstr "Neue Notiz"
+
+#: location
+msgid "File"
+msgstr "Datei"
+
+#: label file.open
+msgid "Open"
+msgstr "Öffnen"
+
+#: label file.save
+msgid "Save"
+msgstr "Speichern"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "Speichern unter"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "Konflikt mit der Festplatte lösen"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "Auf Änderungen von außen prüfen"
+
+#: location
+msgid "File › Vault"
+msgstr "Datei › Tresor"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "Datei umbenennen"
+
+#: location
+msgid "File › Operations"
+msgstr "Datei › Vorgänge"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "Datei löschen"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "Im Explorer zeigen"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "Im Dateimanager des Systems zeigen"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "Als PDF exportieren"
+
+#: location
+msgid "File › Export"
+msgstr "Datei › Export"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "Pyrite-URL kopieren"
+
+#: location
+msgid "File › Copy Path"
+msgstr "Datei › Pfad kopieren"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "Pfad ab dem Tresorordner kopieren"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "Pfad ab dem Systemstamm kopieren"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "Anhang hinzufügen"
+
+#: location
+msgid "File › Attachments"
+msgstr "Datei › Anhänge"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "Einbettung auflösen"
+
+#: location
+msgid "Links › Embeds"
+msgstr "Links › Einbettungen"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "Dateien des Tresors"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "Ordner des Tresors"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "Ordner durchsuchen"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "Ordnerpfad vervollständigen"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "Tresor öffnen"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "Zuletzt geöffnete Tresore"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "Letzten Tresor öffnen"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "Tresor aus der Liste entfernen"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "Neuer Ordner"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "Datei verschieben"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "Graph öffnen"
+
+#: location
+msgid "View › Graph"
+msgstr "Ansicht › Graph"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "Graphansicht öffnen"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "Lokalen Graph öffnen"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "Tresor / diese Notiz umschalten"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "Graphansicht schließen"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "Vergrößern"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "Verkleinern"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "An Fenster anpassen"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "Zeitraffer abspielen"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "Tiefe des lokalen Graphen"
+
+#: location
+msgid "Settings › Graph"
+msgstr "Einstellungen › Graph"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "Graphdaten"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "Graph als SVG exportieren"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "Nächste Zelle"
+
+#: location
+msgid "Editor › Table"
+msgstr "Editor › Tabelle"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "Vorherige Zelle"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "Nächste Zeile"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "In der Tabelle nach links"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "In der Tabelle nach rechts"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "In der Zelle rückwärts löschen"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "In der Zelle vorwärts löschen"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "Zeile darunter einfügen"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "Zeile darüber einfügen"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "Zeile löschen"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "Spalte rechts einfügen"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "Spalte links einfügen"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "Spalte löschen"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "Zeile nach oben"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "Zeile nach unten"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "Spalte nach links"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "Spalte nach rechts"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "Spalte ausrichten"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "Zeile am Ende hinzufügen"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "Spalte am Ende hinzufügen"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "Tabelle löschen"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "Datei als Lesezeichen speichern"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "Lesezeichen › Bearbeiten"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "Ordner als Lesezeichen speichern"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "Suche als Lesezeichen speichern"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "Lesezeichen entfernen"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "Lesezeichen umbenennen"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "Lesezeichen verschieben"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "Lesezeichen auflisten"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "Lesezeichen › Navigation"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "Lesezeichen öffnen"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "Lesezeichen anzeigen"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "Zufällige Notiz öffnen"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "Navigation › Notizen"
+
+#: label format.bold
+msgid "Bold"
+msgstr "Fett"
+
+#: location
+msgid "Home › Font"
+msgstr "Start › Schriftart"
+
+#: label format.italic
+msgid "Italic"
+msgstr "Kursiv"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "Durchgestrichen"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "Hervorgehoben"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "Inline-Code"
+
+#: label format.heading
+msgid "Heading"
+msgstr "Überschrift"
+
+#: location
+msgid "Home › Styles"
+msgstr "Start › Formatvorlagen"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "Zitat"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "Codeblock"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "Aufzählung"
+
+#: location
+msgid "Home › Insert"
+msgstr "Start › Einfügen"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "Nummerierte Liste"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "Aufgabenliste"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "Abhaken oder zurücknehmen"
+
+#: location
+msgid "Home › Editing"
+msgstr "Start › Bearbeiten"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "Ein- oder ausklappen"
+
+#: location
+msgid "View › Folding"
+msgstr "Ansicht › Einklappen"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "Hinweisblock ein- oder ausklappen"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "Alles einklappen"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "Alles ausklappen"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "Formatierungszustand"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "Internen Link einfügen"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "Markdown-Link einfügen"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "Einbettung einfügen"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "Link folgen"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "Link daneben öffnen"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "Links vorschlagen"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "Link vervollständigen"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "Auswahl in eine Notiz auslagern"
+
+#: location
+msgid "Links › Refactor"
+msgstr "Links › Umstrukturieren"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "Nach links"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "Nach rechts"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "Nach oben"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "Nach unten"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "Vorheriges Wort"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "Nächstes Wort"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "Vorheriger Absatz"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "Nächster Absatz"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "Absatzanfang"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "Absatzende"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "Dokumentanfang"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "Dokumentende"
+
+#: label select.all
+msgid "Select All"
+msgstr "Alles auswählen"
+
+#: location
+msgid "Edit › Selection"
+msgstr "Bearbeiten › Auswahl"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "Auswahl festlegen"
+
+#: label select.text
+msgid "Select Text"
+msgstr "Text auswählen"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "Rückgängig"
+
+#: location
+msgid "Quick Access"
+msgstr "Schnellzugriff"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "Wiederholen"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "Kopieren"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "Bearbeiten › Zwischenablage"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "Ausschneiden"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "Wiederholen"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "Heller oder dunkler Modus"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "Einstellungen › Darstellung"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "Hell / dunkel umschalten"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "Leseansicht umschalten"
+
+#: location
+msgid "View › Modes"
+msgstr "Ansicht › Modi"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "Live-Vorschau / Quelltext umschalten"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "Bearbeitungsansicht wählen"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "Theme wählen"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "Themes auflisten"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "CSS-Snippet hinzufügen"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "CSS-Snippet entfernen"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "Akzentfarbe wählen"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "Schriftgröße wählen"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "Schriftart wählen"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "Titel in der Notiz anzeigen"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "Formatierungsleiste ein-/ausblenden"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "Tastenkürzel-Hinweise ein-/ausblenden"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "Position der Formatierungsleiste"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "Theme-Vokabular"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "Theme prüfen"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "Stil untersuchen"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "Darstellungszustand"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "Zeilen rendern"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "Teilung anpassen"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "Einstellungen öffnen"
+
+#: location
+msgid "View › Settings"
+msgstr "Ansicht › Einstellungen"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "Text lesen"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "Dokument untersuchen"
+
+#: label document.outline
+msgid "Outline"
+msgstr "Gliederung"
+
+#: location
+msgid "View › Outline"
+msgstr "Ansicht › Gliederung"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "Text ersetzen"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "Titel ändern"
+
+#: location
+msgid "File › Properties"
+msgstr "Datei › Eigenschaften"
+
+#: hint
+msgid "Full screen"
+msgstr "Vollbild"
+
+#: hint
+msgid "Go to file"
+msgstr "Zur Datei"
+
+#: hint
+msgid "Close tab"
+msgstr "Tab schließen"
+
+#: hint
+msgid "Graph view"
+msgstr "Graphansicht"
+
+#: hint
+msgid "Back to the note"
+msgstr "Zurück zur Notiz"
+
+#: hint
+msgid "Whole vault"
+msgstr "Ganzer Tresor"
+
+#: hint
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+#: hint
+msgid "Zoom out"
+msgstr "Verkleinern"
+
+#: hint
+msgid "Fit"
+msgstr "Einpassen"
+
+#: hint
+msgid "Time-lapse"
+msgstr "Zeitraffer"
+
+#: hint
+msgid "New card"
+msgstr "Neue Karte"
+
+#: hint
+msgid "Delete selected"
+msgstr "Auswahl löschen"
+
+#: hint
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: hint
+msgid "Find"
+msgstr "Suchen"
+
+#: hint
+msgid "Next cell"
+msgstr "Nächste Zelle"
+
+#: hint
+msgid "Previous cell"
+msgstr "Vorherige Zelle"
+
+#: hint
+msgid "Next row"
+msgstr "Nächste Zeile"
+
+#: hint
+msgid "New row"
+msgstr "Neue Zeile"
+
+#: hint
+msgid "New column"
+msgstr "Neue Spalte"
+
+#: hint
+msgid "Follow link"
+msgstr "Link folgen"
+
+#: hint
+msgid "Open beside"
+msgstr "Daneben öffnen"
+
+#: hint
+msgid "Tick"
+msgstr "Abhaken"
+
+#: hint
+msgid "Next task"
+msgstr "Nächste Aufgabe"
+
+#: hint
+msgid "Reading view"
+msgstr "Leseansicht"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "Zeile darüber einfügen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "Zeile darunter einfügen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "Zeile nach oben"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "Zeile nach unten"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "Spalte links einfügen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "Spalte rechts einfügen"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "Spalte nach links"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "Spalte nach rechts"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "Linksbündig"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "Zentriert"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "Rechtsbündig"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "Code"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "Aufzählung"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "Nummerierte Liste"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "Aufgabenliste"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "Interner Link"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "Einbettung"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "Codeblock"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "Als Pyrite-URL"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "Ab dem Tresorordner"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "Ab dem Systemstamm"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "Überschrift 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "Überschrift 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "Überschrift 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "Überschrift 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "Überschrift 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "Überschrift 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "Normaler Text"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "öffne zuerst eine Notiz"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "wechsle zuerst zum Bearbeiten (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "Neue Notiz anlegen"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "Tags"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "Fehlende Notizen"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "Verwaiste"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "Karte hinzufügen (Doppelklick auf die Leinwand)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "Notiz hinzufügen"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "Medien aus dem Tresor hinzufügen"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "An Fenster anpassen"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "Rückgängig (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "Wiederholen (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "In einen Ordner verschieben…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "Wähle ein Bild, ein PDF, einen Ton oder ein Video aus dem Tresor…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "Namen einer Vorlage eingeben…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "Wähle eine Notiz zum Hinzufügen…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "kein Tresor ist geöffnet"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "wähle einen Vorlagenordner unter Einstellungen › Vorlagen"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "wähle zuerst Text aus"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "es wurde kein Tab geschlossen"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "öffne zuerst einen Tresor"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "das Fenster hat nur einen Bereich"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr ""
+"Alle Befehle stehen in der Befehlspalette (Mod+P), mit ihrem Tastenkürzel."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "diese Sitzung speichert keine Schnappschüsse"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "auf dieser Leinwand gibt es nichts rückgängig zu machen"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "keine Leinwand ist geöffnet"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "auf dieser Leinwand gibt es nichts zu wiederholen"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "in diesem Tab ist keine Leinwand geöffnet"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "die Notiz steht nicht im Konflikt mit ihrer Datei"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr ""
+"speichere zuerst die Notiz (oder führe es mit `path` aus einem Tresor aus)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "diese Sitzung führt keine Liste zuletzt geöffneter Tresore"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "öffne zuerst eine Notiz des Tresors"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "öffne zuerst die Graphansicht über einer Notiz"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "die Graphansicht ist nicht geöffnet"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "die Einfügemarke steht nicht in einer Tabelle"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "an der Einfügemarke wird kein Link eingegeben"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "nichts rückgängig zu machen"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "nichts zu wiederholen"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "nichts zu wiederholen"
+
+#: settings section
+msgid "General"
+msgstr "Allgemein"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr ""
+"Die Sprache der Menüs, Einstellungen und Meldungen. Automatisch: die des Systems"
+
+#: option
+msgid "Automatic (system)"
+msgstr "Automatisch (System)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "Tastenkürzel-Hinweise anzeigen"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr ""
+"Die Statusleiste zeigt die Tasten, die dort nützlich sind, wo du bist: Pyrite lernt man beim Benutzen"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "Tabs beim Start wieder öffnen"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr ""
+"Beim Öffnen des Tresors kehren die Notizen und Graphen zurück, die in Tabs offen waren"
+
+#: settings section
+msgid "Editor"
+msgstr "Editor"
+
+#: setting
+msgid "Default view"
+msgstr "Standardansicht"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr ""
+"Wie Notizen beim Öffnen erscheinen: Die Live-Vorschau blendet die Markdown-Syntax aus, außer an der Einfügemarke"
+
+#: option
+msgid "Source mode"
+msgstr "Quelltextmodus"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "Strikte Zeilenumbrüche"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr ""
+"Aus: Jeder Zeilenumbruch erscheint wie eingegeben. Ein: Leseansicht und Exporte verbinden die Zeilen eines Absatzes wie Markdown: Eine Leerzeile beginnt einen Absatz, zwei Leerzeichen am Zeilenende brechen ihn um"
+
+#: setting
+msgid "Formatting bar"
+msgstr "Formatierungsleiste"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "Die Leiste der Markdown-Schaltflächen im Rahmen der Notiz"
+
+#: option
+msgid "Above the note"
+msgstr "Über der Notiz"
+
+#: option
+msgid "Under the note"
+msgstr "Unter der Notiz"
+
+#: option
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+#: setting
+msgid "Full screen mode"
+msgstr "Vollbildmodus"
+
+#: setting doc
+msgid "What F11 shows: the whole window, or Focus Mode with only the note"
+msgstr "Was F11 zeigt: das ganze Fenster oder den Fokusmodus nur mit der Notiz"
+
+#: option
+msgid "Normal: the whole window"
+msgstr "Normal: das ganze Fenster"
+
+#: option
+msgid "Focus Mode: only the note"
+msgstr "Fokusmodus: nur die Notiz"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "Fokusmodus: andere Absätze abdunkeln"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "Nur der Absatz, an dem du schreibst, bleibt hell"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "Fokusmodus: Löschen erlauben"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr ""
+"Aus: Rücktaste, Entf, Ausschneiden und Rückgängig tun nichts, damit du weiterschreibst"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "Fokusmodus: Zeile mittig halten"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr ""
+"Die Zeile, an der du schreibst, bleibt in der Bildschirmmitte (Schreibmaschinen-Bildlauf)"
+
+#: settings section
+msgid "Files and links"
+msgstr "Dateien und Links"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "Standardort für neue Notizen"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "Wo „Neue Notiz“ und Links auf fehlende Notizen die Notizen anlegen"
+
+#: option
+msgid "Vault folder"
+msgstr "Tresorordner"
+
+#: option
+msgid "Same folder as current file"
+msgstr "Derselbe Ordner wie die aktuelle Datei"
+
+#: option
+msgid "In the folder specified below"
+msgstr "Im unten angegebenen Ordner"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "Ordner für neue Notizen"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "Gilt, wenn der Ort oben ein Ordner ist"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "Tresorordner"
+
+#: setting
+msgid "Name of new notes"
+msgstr "Name neuer Notizen"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "Dateiname einer neuen Notiz (gefolgt von 1, 2…, wenn er vergeben ist)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "Standardort für neue Anhänge"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr ""
+"Wohin abgelegte oder hinzugefügte Dateien kommen: ein Ordner des Tresors oder ./ für den Ordner der offenen Notiz"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "Interne Links automatisch aktualisieren"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "Umbenennen oder Verschieben einer Notiz schreibt die Links auf sie um"
+
+#: settings section
+msgid "Templates"
+msgstr "Vorlagen"
+
+#: setting
+msgid "Template folder location"
+msgstr "Ort des Vorlagenordners"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "„Vorlage einfügen“ bietet die Notizen dieses Ordners an"
+
+#: setting
+msgid "Date format"
+msgstr "Datumsformat"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr ""
+"{{date}} in einer Vorlage: YYYY Jahr, MM Monat, DD Tag, dddd Wochentag, MMMM Monatsname"
+
+#: setting
+msgid "Time format"
+msgstr "Zeitformat"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} in einer Vorlage: HH Stunden, mm Minuten, ss Sekunden"
+
+#: settings section
+msgid "File recovery"
+msgstr "Dateiwiederherstellung"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "Schnappschuss-Intervall"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr ""
+"Minuten zwischen zwei Schnappschüssen einer Notiz beim Speichern (0: bei jedem Speichern); „Lokalen Verlauf öffnen“ listet sie auf"
+
+#: unit
+msgid "min"
+msgstr "Min."
+
+#: setting
+msgid "History length"
+msgstr "Länge des Verlaufs"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "Tage, die ein Schnappschuss aufbewahrt wird"
+
+#: unit
+msgid "days"
+msgstr "Tage"
+
+#: settings section
+msgid "Graph"
+msgstr "Graph"
+
+#: setting
+msgid "Local graph depth"
+msgstr "Tiefe des lokalen Graphen"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr ""
+"Wie viele Links von der offenen Notiz aus die Graph-Schaltfläche reicht"
+
+#: settings section
+msgid "Appearance"
+msgstr "Darstellung"
+
+#: setting
+msgid "Base color scheme"
+msgstr "Grundfarbschema"
+
+#: setting doc
+msgid "Light or dark"
+msgstr "Hell oder dunkel"
+
+#: option
+msgid "Light"
+msgstr "Hell"
+
+#: option
+msgid "Dark"
+msgstr "Dunkel"
+
+#: setting
+msgid "Show inline title"
+msgstr "Titel in der Notiz anzeigen"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr ""
+"Der Name der Notiz oben als Titel; ihn zu bearbeiten benennt die Notiz um"
+
+#: setting
+msgid "Theme"
+msgstr "Theme"
+
+#: setting doc
+msgid "A theme made for one scheme switches to it"
+msgstr "Ein Theme für ein Farbschema wechselt zu diesem"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (Standard)"
+
+#: option
+msgid "nocturne"
+msgstr "nocturne"
+
+#: option
+msgid "ember"
+msgstr "ember"
+
+#: setting
+msgid "Accent color"
+msgstr "Akzentfarbe"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "Links, Tags, Einfügemarke und Auswahl"
+
+#: setting
+msgid "Text font"
+msgstr "Textschrift"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
+msgstr "Die Schrift der Notiz (mitgeliefert: Liberation Sans, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "Die des Themes"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (Schreibmaschine)"
+
+#: setting
+msgid "Interface font"
+msgstr "Schrift der Oberfläche"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "Die Schrift der Seitenleisten, Leisten und Menüs"
+
+#: setting
+msgid "Font size"
+msgstr "Schriftgröße"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "Die Textgröße der Notiz in Pixeln"
+
+#: unit
+msgid "px"
+msgstr "px"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Umschalt"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Eingabe"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "Leertaste"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Rücktaste"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Entf"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "←"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "→"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Pos1"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "Ende"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "Bild↑"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "Bild↓"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Einfg"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "Doppelklick"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Strg"
+
+#: apps/pyrite-cli/src/main.rs (USAGE)
+msgid ""
+"usage: pyrite-cli <command> [options]\n"
+"\n"
+"  commands [ID | AREA] [--summary | --json]\n"
+"                                 list the commands, one per line: id, label, shortcut; one\n"
+"                                 command, or an area's (`file`); --summary: id and parameters;\n"
+"                                 --json: each in full, with its parameters' JSON Schema\n"
+"  run [--file F | --sample] [VAULT] [--cmd ID[=JSON]]... [--save OUT] [--print] [--author NAME]\n"
+"                                 run commands in order; stops at the first error\n"
+"  convert IN OUT                 convert by extension\n"
+"  inspect FILE                   document structure (JSON)\n"
+"  parity [--markdown]            catalog coverage against Obsidian 1.8.10\n"
+"  mcp [--read-root D] [--write-root D] [--author NAME] [VAULT]\n"
+"                                 MCP server on stdio (confined to the roots if given)\n"
+"  serve --control PORT [VAULT]   headless control channel on 127.0.0.1:PORT\n"
+"  --version\n"
+"\n"
+"  --verbose (anywhere)           print diagnostics on standard error: each command run, its\n"
+"                                 time and result (or set PYRITE_VERBOSE=1)\n"
+"\n"
+"  VAULT is one of:\n"
+"    --vault DIR                  open DIR as the vault\n"
+"    --vault-here                 open the current folder as the vault\n"
+"    --no-vault                   open none\n"
+"  By default `run` (without --file or --sample), `mcp` (without roots) and `serve` open the\n"
+"  last vault opened, which every vault opened is remembered as (PYRITE_CACHE_DIR moves the list).\n"
+msgstr ""
+"Aufruf: pyrite-cli <Befehl> [Optionen]\n"
+"\n"
+"  commands [ID | BEREICH] [--summary | --json]\n"
+"                                 listet die Befehle auf, einer pro Zeile: ID, Bezeichnung,\n"
+"                                 Tastenkürzel; ein Befehl oder die eines Bereichs (`file`);\n"
+"                                 --summary: ID und Parameter; --json: jeder vollständig, mit dem\n"
+"                                 JSON Schema seiner Parameter\n"
+"  run [--file F | --sample] [TRESOR] [--cmd ID[=JSON]]... [--save AUSGABE] [--print] [--author NAME]\n"
+"                                 führt die Befehle der Reihe nach aus; hält beim ersten Fehler an\n"
+"  convert EINGABE AUSGABE        wandelt nach der Dateiendung um\n"
+"  inspect DATEI                  Aufbau des Dokuments (JSON)\n"
+"  parity [--markdown]            Abdeckung des Katalogs gegenüber Obsidian 1.8.10\n"
+"  mcp [--read-root D] [--write-root D] [--author NAME] [TRESOR]\n"
+"                                 MCP-Server auf stdio (auf die Wurzeln beschränkt, falls angegeben)\n"
+"  serve --control PORT [TRESOR]  Steuerkanal ohne Fenster auf 127.0.0.1:PORT\n"
+"  --version\n"
+"\n"
+"  --verbose (überall)            Diagnose auf der Fehlerausgabe: jeder ausgeführte Befehl, seine\n"
+"                                 Dauer und sein Ergebnis (oder PYRITE_VERBOSE=1)\n"
+"\n"
+"  TRESOR ist eines von:\n"
+"    --vault ORDNER               öffnet ORDNER als Tresor\n"
+"    --vault-here                 öffnet den aktuellen Ordner als Tresor\n"
+"    --no-vault                   öffnet keinen\n"
+"  Standardmäßig öffnen `run` (ohne --file oder --sample), `mcp` (ohne Wurzeln) und `serve`\n"
+"  den zuletzt geöffneten Tresor; jeder geöffnete Tresor wird gemerkt (PYRITE_CACHE_DIR\n"
+"  verschiebt die Liste).\n"
+"  Die Sprache: PYRITE_LANG (de, en…), sonst die Einstellung des Fensters, sonst die des Systems.\n"
+
+#: apps/pyrite/src/main.rs (USAGE)
+msgid ""
+"usage: pyrite [options] [NOTE]...\n"
+"\n"
+"  --vault DIR      open DIR as the vault\n"
+"  --vault-here     open the current folder as the vault\n"
+"  --no-vault       open no vault (by default: the last vault opened)\n"
+"  --sample         the sample document\n"
+"  --control PORT   control channel on 127.0.0.1:PORT\n"
+"  --install-desktop\n"
+"                   Linux: add Pyrite to the applications menu with its icon (the icon\n"
+"                   Wayland desktops show, e.g. GNOME's Alt-Tab), then quit\n"
+"  --verbose        print diagnostics on standard error: each command (time, result), the\n"
+"                   window's state (or set PYRITE_VERBOSE=1)\n"
+"  --version\n"
+msgstr ""
+"Aufruf: pyrite [Optionen] [NOTIZ]...\n"
+"\n"
+"  --vault ORDNER   öffnet ORDNER als Tresor\n"
+"  --vault-here     öffnet den aktuellen Ordner als Tresor\n"
+"  --no-vault       öffnet keinen Tresor (standardmäßig: den zuletzt geöffneten)\n"
+"  --sample         das Beispieldokument\n"
+"  --control PORT   Steuerkanal auf 127.0.0.1:PORT\n"
+"  --install-desktop\n"
+"                   Linux: fügt Pyrite mit seinem Symbol dem Anwendungsmenü hinzu (dem Symbol,\n"
+"                   das Wayland-Desktops zeigen, z. B. Alt-Tab von GNOME), dann beenden\n"
+"  --verbose        Diagnose auf der Fehlerausgabe: jeder Befehl (Dauer, Ergebnis), der Zustand\n"
+"                   des Fensters (oder PYRITE_VERBOSE=1)\n"
+"  --version\n"

@@ -25,17 +25,25 @@ pub enum Lang {
     #[default]
     En,
     Fr,
+    Es,
+    Pt,
+    De,
+    It,
 }
 
 impl Lang {
     /// Every language, English first.
-    pub const ALL: &'static [Lang] = &[Lang::En, Lang::Fr];
+    pub const ALL: &'static [Lang] = &[Lang::En, Lang::Fr, Lang::Es, Lang::Pt, Lang::De, Lang::It];
 
     /// Its code (ISO 639-1): `en`, `fr`.
     pub fn code(self) -> &'static str {
         match self {
             Lang::En => "en",
             Lang::Fr => "fr",
+            Lang::Es => "es",
+            Lang::Pt => "pt",
+            Lang::De => "de",
+            Lang::It => "it",
         }
     }
 
@@ -44,6 +52,10 @@ impl Lang {
         match self {
             Lang::En => "English",
             Lang::Fr => "Français",
+            Lang::Es => "Español",
+            Lang::Pt => "Português",
+            Lang::De => "Deutsch",
+            Lang::It => "Italiano",
         }
     }
 
@@ -55,9 +67,10 @@ impl Lang {
     /// The plural form of a count (an index into a catalog entry's forms).
     fn plural(self, n: u64) -> usize {
         match self {
-            // 0 and 1 are singular in French.
-            Lang::Fr => usize::from(n > 1),
-            Lang::En => usize::from(n != 1),
+            // 0 and 1 are singular in French and Portuguese (CLDR's `pt`, Brazil's; Portugal's
+            // own rule differs only for 0).
+            Lang::Fr | Lang::Pt => usize::from(n > 1),
+            Lang::En | Lang::Es | Lang::De | Lang::It => usize::from(n != 1),
         }
     }
 
@@ -65,6 +78,10 @@ impl Lang {
         match self {
             Lang::En => None,
             Lang::Fr => Some(include_str!("../locales/fr.po")),
+            Lang::Es => Some(include_str!("../locales/es.po")),
+            Lang::Pt => Some(include_str!("../locales/pt.po")),
+            Lang::De => Some(include_str!("../locales/de.po")),
+            Lang::It => Some(include_str!("../locales/it.po")),
         }
     }
 }
@@ -251,9 +268,17 @@ fn push(slot: &mut Option<String>, text: String, continued: bool) {
 /// A language's catalog, parsed once; `None` for English (the code's own text).
 pub fn catalog(l: Lang) -> Option<&'static Catalog> {
     static FR: OnceLock<Catalog> = OnceLock::new();
+    static ES: OnceLock<Catalog> = OnceLock::new();
+    static PT: OnceLock<Catalog> = OnceLock::new();
+    static DE: OnceLock<Catalog> = OnceLock::new();
+    static IT: OnceLock<Catalog> = OnceLock::new();
     let cell = match l {
         Lang::En => return None,
         Lang::Fr => &FR,
+        Lang::Es => &ES,
+        Lang::Pt => &PT,
+        Lang::De => &DE,
+        Lang::It => &IT,
     };
     Some(cell.get_or_init(|| l.source().map(Catalog::parse).unwrap_or_default()))
 }
@@ -391,7 +416,7 @@ msgstr "Supprimer {name} ?"
         assert_eq!(detect("fr-CA"), Some(Lang::Fr));
         assert_eq!(detect("en-US"), Some(Lang::En));
         assert_eq!(detect("C.UTF-8"), Some(Lang::En));
-        assert_eq!(detect("de-DE"), None);
+        assert_eq!(detect("ru-RU"), None, "not yet: step 3");
         assert_eq!(detect(""), None);
     }
 
@@ -402,11 +427,38 @@ msgstr "Supprimer {name} ?"
     }
 
     #[test]
-    fn the_french_catalog_is_well_formed() {
-        let fr = catalog(Lang::Fr).unwrap();
+    fn plural_forms_follow_each_language() {
+        assert_eq!((Lang::Pt.plural(0), Lang::Pt.plural(1), Lang::Pt.plural(2)), (0, 0, 1));
+        assert_eq!((Lang::De.plural(0), Lang::De.plural(1), Lang::De.plural(2)), (1, 0, 1));
+        assert_eq!(detect("de_DE.UTF-8"), Some(Lang::De));
+        assert_eq!(detect("pt-BR"), Some(Lang::Pt));
+        assert_eq!(detect("es_MX"), Some(Lang::Es));
+        assert_eq!(detect("it-IT"), Some(Lang::It));
+    }
+
+    #[test]
+    fn every_catalog_has_the_french_ones_entries() {
+        // French is the reference: every other catalog translates the same texts.
+        let fr: std::collections::BTreeSet<&str> = catalog(Lang::Fr).unwrap().keys().collect();
+        for l in [Lang::Es, Lang::Pt, Lang::De, Lang::It] {
+            let c: std::collections::BTreeSet<&str> = catalog(l).unwrap().keys().collect();
+            let missing: Vec<_> = fr.difference(&c).collect();
+            assert!(missing.is_empty(), "{}: {} missing, such as {:?}", l.code(), missing.len(), missing.first());
+        }
+    }
+
+    #[test]
+    fn the_catalogs_are_well_formed() {
+        for l in Lang::ALL.iter().copied().filter(|l| *l != Lang::En) {
+            well_formed(l);
+        }
+    }
+
+    fn well_formed(l: Lang) {
+        let fr = catalog(l).unwrap();
         assert!(fr.len() > 100);
-        // Every placeholder of an English text is in its French one.
-        let po = Lang::Fr.source().unwrap();
+        // Every placeholder of an English text is in its translation.
+        let po = l.source().unwrap();
         let mut id = String::new();
         for line in po.lines() {
             if let Some(r) = line.strip_prefix("msgid ") {

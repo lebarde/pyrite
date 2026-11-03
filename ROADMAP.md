@@ -2,7 +2,7 @@
 
 **Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; the owner's hand check starts on 2026-10-21; the bugs that blocked beta (large vaults, changes made outside Pyrite) are fixed
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-03 · **Change:** minor (owner's bugs: tables; i18n step 1, French) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-03 · **Change:** minor (owner's bugs: tables; i18n steps 1 and 2) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -65,6 +65,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-03 | **i18n, step 2**: Spanish, Portuguese, German and Italian (`es.po`, `pt.po`, `de.po`, `it.po`, every entry of the French one; plural rules per language; key names `Strg`, `Umschalt`, `Mayús`, `Invio`…); Settings › General › Language offers them, `PYRITE_LANG` and the system's locale pick them |
 | 2026-11-03 | **i18n, step 1: French** (owner's request): `pyrite-i18n` (L0, no dependency) reads gettext catalogs (`crates/i18n/locales/fr.po`, keyed by the English text; plural forms, contexts); the window (menus, palette, settings, dialogs, panels, status bar and its hints, key names: `Maj`, `Entrée`) and the command line (help, messages, the `commands` table) speak French; JSON, MCP and the control channel stay English. Settings › General › Language (`app.setLanguage`, `app.language`; saved for the user), `PYRITE_LANG`, else the system's (`sys-locale`). `cargo xtask i18n` and `every_text_the_window_shows_is_translated` keep the catalog complete. Not yet: the engine's error messages built with values, the PDF's own words |
 | 2026-11-03 | Owner's bugs, tables: every border shows, the columns' too (a row stops at its last column) |
 | 2026-11-03 | Owner's bugs, tables: Insert Table picks its size on a grid (formatting bar, editor menu, `Mod+Alt+T`); Backspace and Delete stay in their cell (an emptied cell lost its pipe); a right click in a table offers its rows and columns (insert, move, align, delete) and Delete table; a `+` under a table adds a row, at its right a column; `Alt+Enter` a row, `Alt+Shift+Enter` a column, shown in the status bar |
@@ -121,6 +122,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-03 | minor | i18n step 2: Spanish, Portuguese, German, Italian |
 | 2026-11-03 | minor | i18n step 1: French |
 | 2026-11-03 | minor | Owner's bugs: tables (grid picker, menu, `+`, Backspace in a cell) |
 | 2026-10-23 | minor | Owner's bugs: title bar, ribbon, CLI listing |

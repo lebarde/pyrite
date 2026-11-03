@@ -2554,6 +2554,11 @@ msgctxt "key"
 msgid "Double-click"
 msgstr "Double-clic"
 
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
 #: apps/pyrite-cli/src/main.rs (USAGE)
 msgid ""
 "usage: pyrite-cli <command> [options]\n"

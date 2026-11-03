@@ -1960,3 +1960,22 @@ fn strict_line_breaks_join_lines_in_reading_view() {
     assert!(path.as_ref().is_some_and(|p| p.ends_with("sub/B.md")), "{path:?}");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Tables edited as tables in Live Preview (owner's request, 2026-11-03): the caret in a cell
+/// keeps the table rendered; Tab goes to the next cell (a new row at the end), a typed `|`
+/// is text in the cell; the status bar says so.
+#[test]
+fn tables_are_edited_as_tables() {
+    let doc = pyrite_engine::model::Document::from_text("| A | B |\n| --- | --- |\n| 1 | 2 |").unwrap();
+    let mut s = Session::new(doc);
+    s.run("select.set", &json!({"anchor": {"block": 2, "off": 7}, "focus": {"block": 2, "off": 7}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    assert!(h.state().editor.lines.iter().all(|l| l.block != 1), "the delimiter row stays hidden");
+    h.get_by_label("Tab Next cell");
+    h.key_press(Key::Tab);
+    h.run();
+    h.input_mut().events.push(egui::Event::Text("a|b".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "| A | B |\n| --- | --- |\n| 1 | 2 |\n| a\\|b |  |");
+}

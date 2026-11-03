@@ -342,7 +342,8 @@ impl Structure {
         let table = self.row_of.get(i).copied().flatten().filter(|_| !e.at_end);
         let in_sel = live && mode != Mode::Reading && i >= sel_a.block && i <= sel_b.block;
         let (kind, active) = match table {
-            Some((t, role)) => (Kind::Row(role), self.table_active(t as usize, sel, live)),
+            // Live Preview keeps a table rendered while it is edited, as a table.
+            Some((t, role)) => (Kind::Row(role), mode != Mode::LivePreview && self.table_active(t as usize, sel, live)),
             None if e.at_end => (Kind::Footnote, false),
             None if diagram.is_some() => (Kind::Diagram(false), false),
             None => (kind, math_active.unwrap_or(in_sel)),

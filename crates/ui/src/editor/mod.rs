@@ -496,7 +496,9 @@ impl Editor {
         }
         let active = info.active;
         // Live Preview shows the syntax of what the selection touches in the line.
-        let reveal = (active && mode == Mode::LivePreview && kind == Kind::Line).then(|| {
+        let in_sel = live && i >= sel_a.block && i <= sel_b.block;
+        let edited = (active && kind == Kind::Line) || (in_sel && matches!(kind, Kind::Row(_)));
+        let reveal = (edited && mode == Mode::LivePreview).then(|| {
             let a = if sel_a.block == i { sel_a.off } else { 0 };
             let b = if sel_b.block == i { sel_b.off } else { block.text.len() };
             (a, b)

@@ -489,3 +489,51 @@ fn reading_view_numbers_footnotes_by_first_reference() {
     let order: Vec<_> = r["footnotes"].as_array().unwrap().iter().map(|f| f["def"].clone()).collect();
     assert_eq!(order, vec![json!(2), json!(0)], "gathered in reference order");
 }
+
+/// Tables edited as tables (owner's request, 2026-11-03): Tab and Shift+Tab go from cell to
+/// cell, a new row at the end; Enter goes down a column; Left and Right step over the pipes;
+/// rows and columns are added and removed; undo puts each back.
+#[test]
+fn tables_are_edited_cell_by_cell() {
+    let mut s = session("| A | B |\n| --- | --- |\n| 1 | 2 |");
+    let caret = |s: &Session| (s.tab.sel.focus.block, s.tab.sel.focus.off);
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 3}, "focus": {"block": 0, "off": 3}})).unwrap();
+    s.run("table.nextCell", &json!({})).unwrap();
+    assert_eq!(caret(&s), (0, 7), "B's end");
+    s.run("table.nextCell", &json!({})).unwrap();
+    assert_eq!(caret(&s), (2, 3), "the delimiter is skipped");
+    s.run("table.nextCell", &json!({})).unwrap();
+    s.run("table.nextCell", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "| A | B |\n| --- | --- |\n| 1 | 2 |\n|  |  |", "a new row");
+    assert_eq!(caret(&s), (3, 2));
+    s.run("text.insert", &json!({"text": "x"})).unwrap();
+    assert_eq!(s.tab.doc.block(3).unwrap().text, "| x |  |");
+    s.run("table.prevCell", &json!({})).unwrap();
+    assert_eq!(caret(&s), (2, 7));
+    s.run("table.nextRow", &json!({})).unwrap();
+    assert_eq!(caret(&s), (3, 6), "the empty cell, after its space");
+    // Right at a cell's end goes to the next cell's start; Left at its start, back.
+    s.run("select.set", &json!({"anchor": {"block": 2, "off": 3}, "focus": {"block": 2, "off": 3}})).unwrap();
+    s.run("table.caretRight", &json!({})).unwrap();
+    assert_eq!(caret(&s), (2, 6));
+    s.run("table.caretLeft", &json!({})).unwrap();
+    assert_eq!(caret(&s), (2, 3));
+    // Columns: every row, the delimiter too.
+    s.run("table.insertColumnRight", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "| A |  | B |\n| --- | --- | --- |\n| 1 |  | 2 |\n| x |  |  |");
+    s.run("table.deleteColumn", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.block(0).unwrap().text, "| A | B |");
+    s.run("table.deleteRow", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "| A | B |\n| --- | --- |\n| x |  |");
+    assert!(s.run("table.deleteRow", &json!({})).is_ok());
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 2}, "focus": {"block": 0, "off": 2}})).unwrap();
+    assert!(s.run("table.deleteRow", &json!({})).is_err(), "the header stays");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "| A | B |\n| --- | --- |\n| x |  |");
+    // Outside a table the commands say why.
+    let mut t = session("text");
+    assert!(matches!(t.run("table.nextCell", &json!({})), Err(crate::CmdError::Disabled(_))));
+    t.run("table.insert", &json!({"rows": 1, "columns": 2})).unwrap();
+    assert_eq!(t.tab.doc.plain_text(), "text\n| Column 1 | Column 2 |\n| --- | --- |\n|  |  |");
+    assert_eq!(t.selected_text(), "Column 1");
+}

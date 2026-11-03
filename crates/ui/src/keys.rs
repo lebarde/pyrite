@@ -43,6 +43,25 @@ impl App {
         }
     }
 
+    /// The table command a key runs, when the caret is in a table shown as one.
+    fn table_key(&self, key: Key, m: Modifiers) -> Option<&'static str> {
+        let s = &self.session;
+        if s.appearance.mode != Mode::LivePreview || m.command || m.alt {
+            return None;
+        }
+        let collapsed = s.tab.sel.is_collapsed();
+        let id = match (key, m.shift) {
+            (Key::Tab, false) => "table.nextCell",
+            (Key::Tab, true) => "table.prevCell",
+            (Key::Enter, false) => "table.nextRow",
+            (Key::ArrowLeft, false) if collapsed => "table.caretLeft",
+            (Key::ArrowRight, false) if collapsed => "table.caretRight",
+            _ => return None,
+        };
+        let spec = s.registry().get(id)?;
+        (spec.enabled)(s).is_none().then_some(id)
+    }
+
     pub(crate) fn typed(&mut self, id: &str, params: Value) {
         // Reading view shows the note; it doesn't take typing (switch back with Mod+E). An
         // empty tab has no note to type in.
@@ -55,6 +74,19 @@ impl App {
         }
         self.editor.reset_goal();
         self.editor.reveal = true;
+        let mut params = params;
+        // In a table shown as one, what is typed goes into a cell, and a `|` is text there.
+        if self.session.appearance.mode == Mode::LivePreview && self.session.tab.sel.is_collapsed() {
+            let focus = self.session.tab.sel.focus;
+            if let Some(p) = pyrite_engine::cmd::table::snap(&self.session, focus) {
+                if p != focus {
+                    self.run("select.set", json!({"anchor": p, "focus": p}));
+                }
+                if let Some(t) = params.get("text").and_then(Value::as_str).filter(|t| t.contains('|')) {
+                    params = json!({"text": t.replace('|', "\\|")});
+                }
+            }
+        }
         self.run(id, params);
     }
 
@@ -106,6 +138,16 @@ impl App {
             if let Some(id) = id {
                 self.run(id, json!({}));
             }
+            return;
+        }
+        // In a table (Live Preview shows it as one): Tab and Shift+Tab go from cell to cell,
+        // Enter down the column, Left and Right step over the pipes.
+        if let Some(id) = self.table_key(key, modifiers) {
+            // Tab is the table's: egui doesn't move the focus to another widget with it.
+            ctx.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
+            self.editor.reset_goal();
+            self.editor.reveal = true;
+            self.run(id, json!({}));
             return;
         }
         let vertical = matches!(key, Key::ArrowUp | Key::ArrowDown | Key::PageUp | Key::PageDown);

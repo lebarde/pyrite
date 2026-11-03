@@ -727,7 +727,14 @@ impl App {
             }
             // Only a pane without the focus asks for it (see `pane`).
             Action::Focus => {}
-            Action::Select(sel) => self.run("select.set", json!({"anchor": sel.anchor, "focus": sel.focus})),
+            Action::Select(sel) => {
+                // A click on the syntax between a table's cells lands in a cell.
+                let snapped = (sel.is_collapsed() && self.session.appearance.mode == Mode::LivePreview)
+                    .then(|| pyrite_engine::cmd::table::snap(&self.session, sel.focus))
+                    .flatten();
+                let (anchor, focus) = snapped.map_or((sel.anchor, sel.focus), |p| (p, p));
+                self.run("select.set", json!({"anchor": anchor, "focus": focus}));
+            }
             Action::ToggleTask(block) => self.run("format.toggleTask", json!({"block": block})),
             Action::FollowLink(at, new_tab) => {
                 if let Ok(r) = self.session.run("link.followLink", &json!({"at": at, "newTab": new_tab}))

@@ -353,6 +353,9 @@ pub(super) fn pieces(
             render_line_at(block, mode, Some(reveal.map_or(pyrite_engine::render::ALL, |(a, b)| a..b)))
         }
         (Kind::Line | Kind::Footnote, _) => render_line(block, mode, active),
+        (Kind::Row(role), _) if mode == Mode::LivePreview => {
+            pyrite_engine::render::render_table_row_at(block, role, mode, reveal.map(|(a, b)| a..b))
+        }
         (Kind::Row(role), _) => render_table_row(block, role, mode, active),
         (Kind::Callout(kind, title, _), _) => render_callout_line(block, kind, title, mode, active),
         (Kind::Code(c), _) => render_code_line(block, c),

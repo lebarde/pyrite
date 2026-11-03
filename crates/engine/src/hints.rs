@@ -42,6 +42,8 @@ pub enum Context {
     Canvas,
     /// A note in Reading view.
     Reading,
+    /// A note being edited in Live Preview, the caret in a table.
+    InTable,
     /// A note being edited, the caret on a link.
     OnLink,
     /// A note being edited, text selected.
@@ -69,6 +71,10 @@ pub fn context(s: &Session) -> Context {
     }
     if !tab.sel.is_collapsed() {
         return Context::Selection;
+    }
+    let in_table = s.registry().get("table.nextCell").is_some_and(|c| (c.enabled)(s).is_none());
+    if in_table && s.appearance.mode == Mode::LivePreview {
+        return Context::InTable;
     }
     if crate::cmd::links::link_at(s, tab.sel.focus).is_some() {
         return Context::OnLink;
@@ -116,6 +122,12 @@ pub fn hints(s: &Session) -> Vec<Hint> {
             (Ok("find.find"), "Find"),
             (Ok("nav.quickSwitcher"), "Go to file"),
             (Ok("graph.openGlobal"), "Graph view"),
+            (Ok("workspace.commandPalette"), "Commands"),
+        ],
+        Context::InTable => &[
+            (Err("Tab"), "Next cell"),
+            (Err("Shift+Tab"), "Previous cell"),
+            (Err("Enter"), "Next row"),
             (Ok("workspace.commandPalette"), "Commands"),
         ],
         Context::OnLink => &[

@@ -477,8 +477,22 @@ pub fn render_callout_line(
 /// content is parsed like a line's and sits in a `th` (header) or `td` node. A delimiter row
 /// is all syntax.
 pub fn render_table_row(block: &Block, role: table::Role, mode: Mode, active: bool) -> RenderLine {
+    if active && mode == Mode::LivePreview {
+        return table_row(block, role, Mode::Source, None);
+    }
+    table_row(block, role, mode, None)
+}
+
+/// A table row as Live Preview shows it while it is edited (owner's request, 2026-11-03: a
+/// table is always rendered, used as a table): the pipes stay hidden, each cell shows the
+/// syntax of the elements `reveal` (the selection's part in the row) touches.
+pub fn render_table_row_at(block: &Block, role: table::Role, mode: Mode, reveal: Option<Range<usize>>) -> RenderLine {
+    table_row(block, role, mode, reveal.filter(|_| mode == Mode::LivePreview))
+}
+
+fn table_row(block: &Block, role: table::Role, mode: Mode, reveal: Option<Range<usize>>) -> RenderLine {
     let text = block.text.as_str();
-    let hide = mode == Mode::Reading || (mode == Mode::LivePreview && !active);
+    let hide = mode != Mode::Source;
     let elem = match role {
         table::Role::Header => Elem::new("tr", &["head"]),
         table::Role::Delimiter => Elem::new("tr", &["delimiter"]),
@@ -508,7 +522,7 @@ pub fn render_table_row(block: &Block, role: table::Role, mode: Mode, active: bo
                 runs.push(Run { range, nodes: path, display, cell: Some(k) });
             }
         };
-        inline_runs(text, cell.clone(), &parsed.marks, mode, hide, None, &mut push);
+        inline_runs(text, cell.clone(), &parsed.marks, mode, hide, reveal.as_ref(), &mut push);
         if runs.len() == before {
             // An empty cell still has a place in its row.
             runs.push(Run {

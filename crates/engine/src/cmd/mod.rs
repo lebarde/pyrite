@@ -19,6 +19,7 @@ pub mod props;
 pub mod recovery;
 pub mod search;
 pub mod settings;
+pub mod table;
 pub mod text;
 pub mod tools;
 pub mod workspace;
@@ -32,6 +33,7 @@ pub fn registry() -> Registry {
     v.extend(caret::specs());
     v.extend(edit::specs());
     v.extend(format::specs());
+    v.extend(table::specs());
     v.extend(links::specs());
     v.extend(mentions::specs());
     v.extend(bookmarks::specs());

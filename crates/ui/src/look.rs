@@ -40,6 +40,10 @@ pub fn install_fonts(ctx: &egui::Context) {
     ctx.set_fonts(defs);
 }
 
+/// How far from a resizable edge (a side panel's, the line between two panes) the pointer
+/// catches it, each side, in points.
+pub const GRAB: f32 = 6.0;
+
 pub fn color(c: Rgba) -> Color32 {
     Color32::from_rgba_unmultiplied(c.r, c.g, c.b, c.a)
 }
@@ -181,6 +185,10 @@ pub struct Look {
     visuals_for: u64,
     /// The bundled font families can be used (they are loaded one frame after installing).
     pub fonts_ready: bool,
+    /// How many times egui rebuilt its glyph atlas (see [`Look::watch_atlas`]).
+    atlas_epoch: u64,
+    /// The atlas' fill ratio at the last frame, and the scale it was drawn at.
+    atlas_seen: (f32, f32),
     /// Nodes asked for that are not in the style tree's vocabulary (tests check it stays
     /// empty: a theme must be able to reach every node the UI paints).
     #[cfg(test)]
@@ -194,6 +202,8 @@ impl Look {
             cache: StyleCache::new(),
             visuals_for: 0,
             fonts_ready: false,
+            atlas_epoch: 0,
+            atlas_seen: (0.0, 0.0),
             #[cfg(test)]
             unknown: Default::default(),
         }
@@ -204,6 +214,32 @@ impl Look {
         if theme.version() != self.theme.version() {
             self.theme = Arc::clone(theme);
         }
+    }
+
+    /// Notice when egui rebuilt its glyph atlas (it does when the atlas is 80 % full, or the
+    /// scale changes): every galley laid out before points into the old atlas and paints
+    /// wrong glyphs (owner's bug, 2026-11-03: a vault's notes in "Sumerian" after switching
+    /// vaults, its new text having filled the atlas). Call at the start of each frame; the
+    /// caches keyed by [`Look::fonts_key`] then lay their text out again.
+    pub fn watch_atlas(&mut self, ctx: &egui::Context) {
+        let seen = (ctx.fonts(|f| f.font_atlas_fill_ratio()), ctx.pixels_per_point());
+        self.note_atlas(seen);
+    }
+
+    /// [`Look::watch_atlas`] with the atlas' fill ratio and the scale: a fill that went down
+    /// (the atlas only grows, until rebuilt) or a new scale is a new atlas.
+    pub fn note_atlas(&mut self, (fill, scale): (f32, f32)) {
+        let (was_fill, was_scale) = self.atlas_seen;
+        if fill < was_fill || (was_scale != 0.0 && scale != was_scale) {
+            self.atlas_epoch = self.atlas_epoch.wrapping_add(1);
+        }
+        self.atlas_seen = (fill, scale);
+    }
+
+    /// What laid-out text depends on besides the theme: the fonts being ready, and the glyph
+    /// atlas it points into. A cache of galleys keys on it.
+    pub fn fonts_key(&self) -> u64 {
+        self.atlas_epoch.wrapping_mul(2).wrapping_add(u64::from(self.fonts_ready))
     }
 
     pub fn font(&self, s: &ComputedStyle) -> FontId {
@@ -237,6 +273,9 @@ impl Look {
             return;
         }
         self.visuals_for = self.theme.version();
+        // The side panels' edges are easy to catch (owner's bug, 2026-11-03: egui's 3 points
+        // each side needed aiming).
+        ctx.all_styles_mut(|s| s.interaction.resize_grab_radius_side = GRAB);
         let app = self.style(&[]);
         let button = self.style(&[Node::new("toolbar"), Node::new("button")]);
         let hover = self.style(&[Node::new("toolbar"), Node::new("button").state(pyrite_engine::style::State::HOVER)]);

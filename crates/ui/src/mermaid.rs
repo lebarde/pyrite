@@ -176,7 +176,7 @@ impl Diagrams {
         let mut h = std::collections::hash_map::DefaultHasher::new();
         src.hash(&mut h);
         look.theme.version().hash(&mut h);
-        look.fonts_ready.hash(&mut h);
+        look.fonts_key().hash(&mut h);
         // The error box wraps at the width.
         (width.round() as i64).hash(&mut h);
         let key = h.finish();

@@ -117,6 +117,8 @@ pub struct App {
     /// The window was handed to the window manager to move or resize it, with the button
     /// down: the release won't come (GNOME never sends it), so [`App::raw_input`] makes it.
     grabbed: bool,
+    /// Which dialog's default button got the focus.
+    dialog_focus: dialogs::DialogFocus,
     /// The title bar's buttons and tabs this frame (a press there doesn't move the window).
     title_taken: Vec<egui::Rect>,
     /// The title bar's place this frame, when it shows, and its room for tabs (left and right
@@ -172,6 +174,7 @@ impl App {
             control: None,
             frameless: false,
             grabbed: false,
+            dialog_focus: dialogs::DialogFocus::default(),
             title_taken: Vec::new(),
             title_rect: None,
             title_room: None,
@@ -418,6 +421,7 @@ impl App {
             self.fonts_installed = true;
             ctx.request_repaint();
         }
+        self.look.watch_atlas(&ctx);
         self.now = ctx.input(|i| i.time);
         self.check_outside_changes(&ctx);
         self.autosave(&ctx);

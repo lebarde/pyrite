@@ -286,7 +286,7 @@ impl Editor {
         let key = {
             use std::hash::{Hash, Hasher};
             let mut h = std::collections::hash_map::DefaultHasher::new();
-            (mode as u8, wrap.to_bits(), look.theme.version(), look.fonts_ready).hash(&mut h);
+            (mode as u8, wrap.to_bits(), look.theme.version(), look.fonts_key()).hash(&mut h);
             h.finish()
         };
         // Before any plain line was measured: the editor's font and line height, and a little

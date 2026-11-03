@@ -1791,3 +1791,69 @@ fn a_new_note_selects_its_title() {
     assert_eq!(s.tab.doc.plain_text(), "", "nothing was typed in the note");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Owner's bug (2026-11-03): after switching vaults the notes painted garbage glyphs. egui
+/// rebuilds its glyph atlas when it is 80 % full (a new vault's text fills it) or the scale
+/// changes; the editor kept galleys pointing into the old atlas. A rebuilt atlas now lays
+/// the lines out again.
+#[test]
+fn a_rebuilt_glyph_atlas_lays_the_text_out_again() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.run();
+    assert_eq!(h.state().editor.laid_out, 0, "the layouts are cached");
+    // The atlas was fuller at the last frame than now: egui rebuilt it.
+    let scale = h.ctx.pixels_per_point();
+    h.state_mut().look.note_atlas((1.0, scale));
+    h.step();
+    assert!(h.state().editor.laid_out > 0, "the lines were laid out again");
+    h.step();
+    assert_eq!(h.state().editor.laid_out, 0, "and cached again");
+    // A new scale is a new atlas too.
+    h.state_mut().look.note_atlas((0.0, scale * 2.0));
+    h.step();
+    assert!(h.state().editor.laid_out > 0);
+}
+
+/// Owner's request (2026-11-03): a confirmation opens with its default button focused, so
+/// Enter confirms; Tab then Enter takes the other button (Pyrite works with the keyboard alone).
+#[test]
+fn confirmations_have_their_default_button_focused() {
+    let (dir, s) = vault("confirmfocus");
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().confirm_delete = Some("A.md".into());
+    h.run();
+    h.key_press(Key::Tab);
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().confirm_delete.is_none() && dir.join("A.md").exists(), "Tab, Enter: Cancel");
+    h.state_mut().confirm_delete = Some("A.md".into());
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().confirm_delete.is_none());
+    assert!(!dir.join("A.md").exists(), "Enter: Delete");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Owner's bug (2026-11-03): the side panels' edges needed aiming. The pointer catches the
+/// left panel's edge across 12 points.
+#[test]
+fn the_side_panels_edge_is_easy_to_catch() {
+    let (dir, s) = vault("grab");
+    let mut h = harness(s);
+    h.run();
+    let mut caught = Vec::new();
+    for x in 150..450 {
+        let at = egui::pos2(x as f32, 300.0);
+        h.input_mut().events.push(egui::Event::PointerMoved(at));
+        h.step();
+        if h.output().platform_output.cursor_icon == egui::CursorIcon::ResizeHorizontal {
+            caught.push(x);
+        }
+    }
+    assert!(caught.len() >= 11, "{caught:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -106,7 +106,7 @@ struct LayoutKey {
     pub(super) mode: Mode,
     pub(super) wrap: u32,
     pub(super) theme: u64,
-    pub(super) fonts: bool,
+    pub(super) fonts: u64,
     pub(super) kind: Kind,
     /// The table's column grid ([`Columns::key`]), `0` outside rendered tables.
     pub(super) cols: u64,
@@ -117,7 +117,7 @@ struct LayoutKey {
 /// Measured cell widths of a table row, by block (same rules as [`Cached`]).
 pub(super) struct Measured {
     pub(super) block: Arc<Block>,
-    pub(super) key: (Mode, u64, bool, Kind),
+    pub(super) key: (Mode, u64, u64, Kind),
     pub(super) widths: Arc<Vec<f32>>,
     pub(super) used: bool,
 }
@@ -590,7 +590,7 @@ impl Editor {
             mode,
             wrap: wrap.to_bits(),
             theme: look.theme.version(),
-            fonts: look.fonts_ready,
+            fonts: look.fonts_key(),
             kind,
             cols: cols.map_or(0, Columns::key),
         };
@@ -617,7 +617,7 @@ impl Editor {
         role: table::Role,
         mode: Mode,
     ) -> Arc<Vec<f32>> {
-        let key = (mode, look.theme.version(), look.fonts_ready, Kind::Row(role));
+        let key = (mode, look.theme.version(), look.fonts_key(), Kind::Row(role));
         let addr = Arc::as_ptr(block) as usize;
         if let Some(m) = self.measured.get_mut(&addr)
             && Arc::ptr_eq(&m.block, block)

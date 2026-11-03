@@ -124,6 +124,10 @@ Keyboard, mouse and editing behaviour follow Obsidian 1.8.10's observed behaviou
 `crates/engine/src/tests_behavior/` (by theme: editing, links, vault, views, workspace; keys go through the same commands as the keyboard).
 Change behaviour, doc and test together.
 
+**Keyboard alone:** Pyrite can be used without the mouse (owner's rule). Every dialog opens
+with its default button focused (Enter takes it, Tab moves, Escape cancels); every panel and
+view is reachable by a command with a shortcut or from the palette.
+
 Wikilinks `[[target]]`, frontmatter properties, tags, note splitting, and command palette
 behave predictably and match Obsidian conventions.
 

@@ -66,6 +66,28 @@ impl History {
         }
     }
 }
+/// The dialog whose default button was given the focus when it opened (once: Tab may move
+/// it after). Pyrite can be used with the keyboard alone (owner's rule, 2026-11-03).
+#[derive(Default)]
+pub(crate) struct DialogFocus(Option<&'static str>);
+
+impl DialogFocus {
+    /// `button` is `dialog`'s default: it gets the focus the first frame the dialog shows.
+    pub(crate) fn default_button(&mut self, dialog: &'static str, button: &egui::Response) {
+        if self.0 != Some(dialog) {
+            self.0 = Some(dialog);
+            button.request_focus();
+        }
+    }
+
+    /// `dialog` closed: it gives its default the focus again next time.
+    pub(crate) fn closed(&mut self, dialog: &'static str) {
+        if self.0 == Some(dialog) {
+            self.0 = None;
+        }
+    }
+}
+
 impl App {
     /// The open note changed on disk while it had unsaved edits: which version to keep.
     pub(crate) fn conflict(&mut self, ctx: &egui::Context) {
@@ -80,8 +102,10 @@ impl App {
                 ui.label(format!("“{name}” was changed by another program while you were editing it here."));
                 ui.label("Which version do you want to keep?");
                 ui.horizontal(|ui| {
-                    if ui.button("Keep both").on_hover_text("Yours goes to a new note named “(conflict …)”").clicked()
-                    {
+                    // The safe choice has the focus: Enter takes it, Tab goes to the others.
+                    let both = ui.button("Keep both").on_hover_text("Yours goes to a new note named “(conflict …)”");
+                    self.dialog_focus.default_button("conflict", &both);
+                    if both.clicked() {
                         keep = Some("both");
                     }
                     if ui.button("Keep mine").on_hover_text("Write your version over the other one").clicked() {
@@ -93,6 +117,7 @@ impl App {
                 });
             });
         if let Some(keep) = keep {
+            self.dialog_focus.closed("conflict");
             self.run("file.resolveConflict", json!({"keep": keep}));
             self.last_edit = None;
         }
@@ -340,7 +365,10 @@ impl App {
                 ui.label(format!("Delete “{}”?", path.strip_suffix(".md").unwrap_or(&path)));
                 ui.label("It goes to the vault's .trash folder, where it can be recovered.");
                 ui.horizontal(|ui| {
-                    if ui.button("Delete").clicked() {
+                    // Delete has the focus: Enter confirms, Tab goes to Cancel, Escape cancels.
+                    let delete = ui.button("Delete");
+                    self.dialog_focus.default_button("delete", &delete);
+                    if delete.clicked() {
                         let _ = self.session.run("file.delete", &json!({"path": path}));
                         done = true;
                     }
@@ -350,6 +378,7 @@ impl App {
                 });
             });
         if done {
+            self.dialog_focus.closed("delete");
             self.confirm_delete = None;
         }
     }

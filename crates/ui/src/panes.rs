@@ -135,9 +135,9 @@ impl App {
                         ui.painter().line_segment(edge, stroke);
                         // Dragging the line between two panes moves it.
                         let grip = egui::Rect::from_two_pos(edge[0], edge[1]).expand2(if *vertical {
-                            egui::vec2(3.0, 0.0)
+                            egui::vec2(look::GRAB, 0.0)
                         } else {
-                            egui::vec2(0.0, 3.0)
+                            egui::vec2(0.0, look::GRAB)
                         });
                         let resp = ui.interact(grip, ui.id().with(("grip", path, i)), Sense::drag());
                         if resp.hovered() || resp.dragged() {

@@ -47,6 +47,7 @@ use serde_json::Value;
 pub use graph::LinkGraph;
 pub use io::FileAccess;
 pub use pyrite_formats as formats;
+pub use pyrite_i18n as i18n;
 pub use pyrite_model as model;
 pub use pyrite_render as render;
 pub use pyrite_style as style;

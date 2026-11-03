@@ -37,6 +37,7 @@ use dialogs::{History, Rename};
 pub use keys::shortcut_name;
 use palette::{Choices, Palette, media_list};
 use panes::PaneAsks;
+use pyrite_i18n::{fill, tr, trn};
 
 use std::sync::mpsc::{Receiver, Sender};
 
@@ -229,7 +230,7 @@ impl App {
         // it on a grid.
         if id == "table.insert" && params.get("rows").is_none() && params.get("columns").is_none() {
             if self.session.appearance.mode == Mode::Reading {
-                self.session.status = "Reading view: switch to editing (Mod+E) to change the note.".into();
+                self.session.status = tr("Reading view: switch to editing (Mod+E) to change the note.").into();
             } else if self.table_picker.is_none() {
                 self.table_picker = Some(table_picker::TablePicker::new(None));
             }
@@ -240,7 +241,7 @@ impl App {
         // command line run every command (they don't go through here).
         let edits = self.session.registry().get(id).is_some_and(|s| s.edits_note());
         if edits && self.session.appearance.mode == Mode::Reading && id != "format.toggleTask" {
-            self.session.status = "Reading view: switch to editing (Mod+E) to change the note.".into();
+            self.session.status = tr("Reading view: switch to editing (Mod+E) to change the note.").into();
             return;
         }
         let before = self.session.tab.dirty;
@@ -355,7 +356,8 @@ impl App {
             Ask::OpenVault => self.browse(None),
             Ask::NewNote(folder) => self.run("file.new", json!({"folder": folder})),
             Ask::NewFolder(parent) => {
-                let path = if parent.is_empty() { "New folder".to_string() } else { format!("{parent}/New folder") };
+                let name = tr("New folder");
+                let path = if parent.is_empty() { name.to_string() } else { format!("{parent}/{name}") };
                 self.ask_params("vault.newFolder", &json!({"path": path}).to_string());
             }
             Ask::Rename(path) => self.rename = Some(Rename::new(&path)),
@@ -513,17 +515,19 @@ impl App {
                     ui.horizontal(|ui| {
                         let words = self.session.tab.doc.word_count();
                         let mode = match self.session.appearance.mode {
-                            Mode::Source => "Source",
-                            Mode::LivePreview => "Live Preview",
-                            Mode::Reading => "Reading",
+                            Mode::Source => tr("Source"),
+                            Mode::LivePreview => tr("Live Preview"),
+                            Mode::Reading => tr("Reading"),
                         };
                         let c = color(status.color);
                         let f = self.look.font(&status);
-                        ui.label(egui::RichText::new(format!("{words} words")).color(c).font(f.clone()));
+                        let count = fill(trn("{n} word", "{n} words", words as u64), &[("n", &words)]);
+                        ui.label(egui::RichText::new(count).color(c).font(f.clone()));
                         ui.separator();
                         ui.label(egui::RichText::new(mode).color(c).font(f.clone()));
                         ui.separator();
-                        ui.label(egui::RichText::new(&self.session.status).color(c).font(f));
+                        // The engine's fixed messages in the user's language (the others stay as they are).
+                        ui.label(egui::RichText::new(tr(&self.session.status)).color(c).font(f));
                         if self.session.appearance.hints {
                             self.hints(ui);
                         }
@@ -735,7 +739,7 @@ impl App {
             Action::Run(id, params) => self.run(id, params),
             Action::Rename(name) => {
                 if let Some(c) = pyrite_engine::model::forbidden_name_char(&name) {
-                    self.session.status = format!("A note's name can't contain {c}.");
+                    self.session.status = fill(tr("A note's name can't contain {c}."), &[("c", &c)]);
                 } else if let Some(path) = self.session.tab.path.clone() {
                     let to = path.with_file_name(format!("{name}.md"));
                     self.run("file.rename", json!({"to": to}));

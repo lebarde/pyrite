@@ -5,6 +5,7 @@
 
 use egui::{Key, Modifiers, Pos2, Sense, vec2};
 use pyrite_engine::style::Node;
+use pyrite_i18n::{fill, tr, trn};
 use serde_json::json;
 
 use crate::App;
@@ -76,7 +77,7 @@ impl App {
                 egui::Frame::popup(ui.style()).show(ui, |ui| {
                     let side = GRID as f32 * (SQUARE + GAP) - GAP;
                     let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
-                    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, "Table size"));
+                    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("Table size")));
                     if let Some(pos) = resp.hover_pos() {
                         let c = ((pos.x - rect.left()) / (SQUARE + GAP)).floor().max(0.0) as usize + 1;
                         let r = ((pos.y - rect.top()) / (SQUARE + GAP)).floor().max(0.0) as usize + 1;
@@ -95,11 +96,13 @@ impl App {
                         }
                     }
                     let body = p.rows.saturating_sub(1);
-                    let what = format!(
-                        "{} × {} (a header and {body} row{})",
-                        p.columns,
-                        p.rows,
-                        if body == 1 { "" } else { "s" }
+                    let what = fill(
+                        trn(
+                            "{columns} × {rows} (a header and {n} row)",
+                            "{columns} × {rows} (a header and {n} rows)",
+                            body as u64,
+                        ),
+                        &[("columns", &p.columns), ("rows", &p.rows), ("n", &body)],
                     );
                     ui.label(egui::RichText::new(what).font(font).color(color(label.color)));
                 });

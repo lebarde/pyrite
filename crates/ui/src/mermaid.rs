@@ -4,6 +4,7 @@
 //! theme, and paints the geometry's shapes, lines, heads and texts in the colours of their
 //! style nodes (`div.mermaid > shape.node`, `edge.dotted`…).
 
+use pyrite_i18n::tr;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -224,7 +225,10 @@ impl Diagrams {
             Ok(g) => Drawn { geometry: Some(g), paints, font, bold, error: None, width: f32::INFINITY },
             Err(e) => {
                 let st = frame_style(look, true);
-                let text = format!("Mermaid: line {}: {}", e.line, e.message);
+                let text = pyrite_i18n::fill(
+                    tr("Mermaid: line {line}: {message}"),
+                    &[("line", &e.line), ("message", &e.message)],
+                );
                 let mut job = egui::text::LayoutJob::single_section(
                     text,
                     egui::TextFormat { font_id: look.font(&st), color: tint(st.color, &st), ..Default::default() },

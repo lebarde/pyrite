@@ -4,6 +4,7 @@
 
 use egui::{Align2, Color32, FontId, Key, Modifiers, Sense, vec2};
 use pyrite_engine::style::{Node, State};
+use pyrite_i18n::tr;
 use serde_json::{Value, json};
 
 use crate::look::{Look, color};
@@ -219,8 +220,13 @@ impl App {
                 .all()
                 .iter()
                 .filter_map(|spec| {
-                    let label = pyrite_engine::fuzzy::score(&q, spec.label).map(|m| m.score.saturating_add(10));
-                    label.max(pyrite_engine::fuzzy::score(&q, spec.id).map(|m| m.score)).map(|sc| (sc, spec))
+                    // The label in the user's language first, then the English one and the id.
+                    let label = pyrite_engine::fuzzy::score(&q, tr(spec.label)).map(|m| m.score.saturating_add(10));
+                    let english = pyrite_engine::fuzzy::score(&q, spec.label).map(|m| m.score.saturating_add(5));
+                    label
+                        .max(english)
+                        .max(pyrite_engine::fuzzy::score(&q, spec.id).map(|m| m.score))
+                        .map(|sc| (sc, spec))
                 })
                 .collect();
             if !q.is_empty() {
@@ -231,8 +237,8 @@ impl App {
                 .map(|(_, spec)| Item {
                     icon: spec.icon,
                     pick: Pick::Command(spec.id),
-                    label: spec.label.to_string(),
-                    location: spec.location.to_string(),
+                    label: tr(spec.label).to_string(),
+                    location: tr(spec.location).to_string(),
                     shortcut: spec.shortcut,
                     example: spec.example,
                     params: params::needs_params(spec.shape.as_ref()),
@@ -272,7 +278,7 @@ impl App {
         let kbd = self.look.style(&[Node::new("palette"), Node::new("item"), Node::new("kbd")]);
         let loc = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
 
-        egui::Window::new("Commands")
+        egui::Window::new(tr("Commands"))
             .title_bar(false)
             .collapsible(false)
             .resizable(false)
@@ -283,9 +289,9 @@ impl App {
                 let edit = ui.add(
                     egui::TextEdit::singleline(&mut pal.query)
                         .hint_text(match &pal.choices {
-                            Some(c) => c.hint,
-                            None if pal.notes => "Type a note name…",
-                            None => "Type a command…",
+                            Some(c) => tr(c.hint),
+                            None if pal.notes => tr("Type a note name…"),
+                            None => tr("Type a command…"),
                         })
                         .desired_width(f32::INFINITY),
                 );
@@ -358,7 +364,7 @@ impl App {
                             ui.painter().text(
                                 inner.right_center(),
                                 Align2::RIGHT_CENTER,
-                                item.shortcut,
+                                crate::bars::key_label(item.shortcut),
                                 self.look.font(&kbd),
                                 color(kbd.color),
                             );
@@ -428,7 +434,7 @@ impl App {
         let (label, doc) = self.session.registry().get(id).map_or(("", ""), |s| (s.label, s.params.as_str()));
         let faint = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
         let mut run = enter;
-        egui::Window::new("Command parameters")
+        egui::Window::new(tr("Command parameters"))
             .title_bar(false)
             .collapsible(false)
             .resizable(false)
@@ -505,7 +511,7 @@ impl App {
                     if ui.button(label).clicked() {
                         run = true;
                     }
-                    ui.label(faint_text("Enter runs it · Escape goes back"));
+                    ui.label(faint_text(tr("Enter runs it · Escape goes back")));
                 });
             });
         if !run {

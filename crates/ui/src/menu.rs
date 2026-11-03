@@ -5,6 +5,7 @@
 use egui::{Align2, Sense, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::style::{Node, State};
+use pyrite_i18n::tr;
 
 use crate::look::{Look, color, paint_box, tint};
 
@@ -87,10 +88,12 @@ pub fn command_with(
 ) -> bool {
     let Some(spec) = s.registry().get(id) else { return false };
     let why = (spec.enabled)(s);
-    let resp = item(ui, look, spec.icon, label.unwrap_or(spec.label), spec.shortcut, classes, why.is_none());
+    // A command's row: its label (or the caller's) in the user's language.
+    let keys = if spec.shortcut.is_empty() { String::new() } else { crate::bars::key_label(spec.shortcut) };
+    let resp = item(ui, look, spec.icon, tr(label.unwrap_or(spec.label)), &keys, classes, why.is_none());
     let clicked = resp.clicked();
     if let Some(why) = why {
-        resp.on_hover_text(why);
+        resp.on_hover_text(tr(why));
     }
     clicked
 }
@@ -129,7 +132,7 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
     // its columns, as in Obsidian and word processors.
     let in_table = s.registry().get("table.nextCell").is_some_and(|c| (c.enabled)(s).is_none());
     if in_table {
-        submenu(ui, look, "table", "Row", |ui, look| {
+        submenu(ui, look, "table", tr("Row"), |ui, look| {
             for (id, label) in [
                 ("table.insertRowAbove", "Insert row above"),
                 ("table.insertRowBelow", "Insert row below"),
@@ -145,7 +148,7 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
                 sub = Some(("table.deleteRow", json!({})));
             }
         });
-        submenu(ui, look, "table", "Column", |ui, look| {
+        submenu(ui, look, "table", tr("Column"), |ui, look| {
             for (id, label) in [
                 ("table.insertColumnLeft", "Insert column left"),
                 ("table.insertColumnRight", "Insert column right"),
@@ -172,7 +175,7 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
         }
         ui.separator();
     }
-    submenu(ui, look, "type", "Format", |ui, look| {
+    submenu(ui, look, "type", tr("Format"), |ui, look| {
         for (id, label) in [
             ("format.bold", "Bold"),
             ("format.italic", "Italic"),
@@ -185,7 +188,7 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
             }
         }
     });
-    submenu(ui, look, "heading", "Paragraph", |ui, look| {
+    submenu(ui, look, "heading", tr("Paragraph"), |ui, look| {
         for (id, label) in [
             ("format.bulletList", "Bullet list"),
             ("format.numberedList", "Numbered list"),
@@ -197,7 +200,13 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
         }
         ui.separator();
         for level in 1..=6u8 {
-            if command(ui, look, s, "format.heading", Some(&format!("Heading {level}"))) {
+            if command(
+                ui,
+                look,
+                s,
+                "format.heading",
+                Some(&pyrite_i18n::fill(tr("Heading {level}"), &[("level", &level)])),
+            ) {
                 sub = Some(("format.heading", json!({"level": level})));
             }
         }
@@ -209,7 +218,7 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
             sub = Some(("format.blockquote", json!({})));
         }
     });
-    submenu(ui, look, "new", "Insert", |ui, look| {
+    submenu(ui, look, "new", tr("Insert"), |ui, look| {
         for (id, label) in [
             ("link.insertWikilink", "Internal link"),
             ("link.insertEmbed", "Embed"),
@@ -237,7 +246,7 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
         row(ui, look, "edit.copy", "Copy");
     }
     // Paste is always offered: it reads the system clipboard, which the session can't see.
-    let paste = item(ui, look, "paste", "Paste", "Mod+V", &[], true).clicked();
+    let paste = item(ui, look, "paste", tr("Paste"), &crate::bars::key_label("Mod+V"), &[], true).clicked();
     row(ui, look, "select.all", "Select all");
     let ask = sub.or(ask).or(paste.then(|| ("edit.paste", json!({}))));
     if ask.is_some() {
@@ -269,7 +278,7 @@ pub fn note(ui: &mut egui::Ui, look: &mut Look, s: &Session, title_text: &str) -
     let mut ask = None;
     title(ui, look, "file-text", title_text);
     ui.separator();
-    if item(ui, look, "tab-plus", "Open in new tab", "", &[], true).clicked() {
+    if item(ui, look, "tab-plus", tr("Open in new tab"), "", &[], true).clicked() {
         ask = Some(NoteAsk::OpenInNewTab);
     }
     if command(ui, look, s, "file.rename", Some("Rename…")) {
@@ -278,7 +287,7 @@ pub fn note(ui: &mut egui::Ui, look: &mut Look, s: &Session, title_text: &str) -
     if command(ui, look, s, "vault.moveFile", Some("Move file to…")) {
         ask = Some(NoteAsk::Move);
     }
-    let copy = submenu(ui, look, "copy", "Copy path", |ui, look| {
+    let copy = submenu(ui, look, "copy", tr("Copy path"), |ui, look| {
         let mut asked = None;
         for (id, label) in [
             ("file.copyUrl", "As Pyrite URL"),

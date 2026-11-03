@@ -6,6 +6,7 @@ license.workspace = true
 description = "Pyrite L4: session, undo, command registry, appearance, feature catalog, file I/O"
 
 [dependencies]
+pyrite-i18n = { workspace = true }
 pyrite-model = { workspace = true }
 pyrite-formats = { workspace = true }
 pyrite-style = { workspace = true }

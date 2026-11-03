@@ -6,6 +6,7 @@ license.workspace = true
 description = "Pyrite L6: the egui front end (thin: reads the Session, runs commands)"
 
 [dependencies]
+pyrite-i18n = { workspace = true }
 pyrite-engine = { workspace = true }
 egui = "0.36"
 serde_json = { workspace = true }

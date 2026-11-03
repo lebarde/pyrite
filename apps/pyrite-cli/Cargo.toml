@@ -13,6 +13,9 @@ path = "src/main.rs"
 pyrite-engine = { workspace = true }
 pyrite-agent = { workspace = true }
 serde_json = { workspace = true }
+# The system's language at startup (i18n): 1Password's, MIT OR Apache-2.0, no dependency on
+# Linux, Windows or macOS.
+sys-locale = "0.3"
 
 [lints]
 workspace = true

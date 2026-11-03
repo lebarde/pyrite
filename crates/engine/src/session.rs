@@ -138,6 +138,12 @@ pub struct Session {
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
     /// keeps it: `vault.open` records each vault there. `None` (the default): no list.
     pub recent_vaults: Option<PathBuf>,
+    /// The user's language choice's file (`cmd::language`), when the binary keeps it.
+    pub language_file: Option<PathBuf>,
+    /// `auto` or a language's code (`fr`).
+    pub language_choice: String,
+    /// The system's language, when Pyrite speaks it.
+    pub system_language: Option<pyrite_i18n::Lang>,
     /// Where this session keeps the notes' snapshots (`recovery/` in the user's cache folder,
     /// [`crate::recovery`]), when it does. `None` (the default): none.
     pub snapshots: Option<PathBuf>,
@@ -188,6 +194,9 @@ impl Session {
             options: crate::options::Options::default(),
             bookmarks: crate::bookmarks::Bookmarks::default(),
             recent_vaults: None,
+            language_file: None,
+            language_choice: "auto".into(),
+            system_language: None,
             snapshots: None,
             files_version: 0,
             disk: crate::disk::Disk::default(),

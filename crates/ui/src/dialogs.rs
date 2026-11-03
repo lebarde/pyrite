@@ -3,6 +3,7 @@
 //! its field of [`App`] is set and runs commands; none holds document logic.
 
 use egui::{Align2, Key, Modifiers};
+use pyrite_i18n::{fill, tr};
 use serde_json::{Value, json};
 
 use crate::App;
@@ -134,26 +135,30 @@ impl App {
     /// The open note changed on disk while it had unsaved edits: which version to keep.
     pub(crate) fn conflict(&mut self, ctx: &egui::Context) {
         let Some(path) = self.session.disk.conflict.clone() else { return };
-        let name = path.file_stem().and_then(|n| n.to_str()).unwrap_or("This note").to_string();
+        let name = path.file_stem().and_then(|n| n.to_str()).unwrap_or(tr("This note")).to_string();
         let mut keep = None;
-        egui::Window::new("Note changed outside Pyrite")
+        egui::Window::new(tr("Note changed outside Pyrite"))
             .collapsible(false)
             .resizable(false)
             .anchor(Align2::CENTER_TOP, [0.0, 80.0])
             .show(ctx, |ui| {
-                ui.label(format!("“{name}” was changed by another program while you were editing it here."));
-                ui.label("Which version do you want to keep?");
+                ui.label(fill(
+                    tr("“{name}” was changed by another program while you were editing it here."),
+                    &[("name", &name)],
+                ));
+                ui.label(tr("Which version do you want to keep?"));
                 ui.horizontal(|ui| {
                     // The safe choice has the focus: Enter takes it, Tab goes to the others.
-                    let both = ui.button("Keep both").on_hover_text("Yours goes to a new note named “(conflict …)”");
+                    let both =
+                        ui.button(tr("Keep both")).on_hover_text(tr("Yours goes to a new note named “(conflict …)”"));
                     self.dialog_focus.default_button("conflict", &both);
                     if both.clicked() {
                         keep = Some("both");
                     }
-                    if ui.button("Keep mine").on_hover_text("Write your version over the other one").clicked() {
+                    if ui.button(tr("Keep mine")).on_hover_text(tr("Write your version over the other one")).clicked() {
                         keep = Some("mine");
                     }
-                    if ui.button("Keep the other").on_hover_text("Your unsaved edits are dropped").clicked() {
+                    if ui.button(tr("Keep the other")).on_hover_text(tr("Your unsaved edits are dropped")).clicked() {
                         keep = Some("disk");
                     }
                 });
@@ -173,15 +178,17 @@ impl App {
         let Some(mut r) = self.rename.take() else { return };
         let mut close = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
         let mut go = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
-        egui::Window::new("Rename").collapsible(false).resizable(false).anchor(Align2::CENTER_TOP, [0.0, 80.0]).show(
-            ctx,
-            |ui| {
+        egui::Window::new(tr("Rename"))
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::CENTER_TOP, [0.0, 80.0])
+            .show(ctx, |ui| {
                 egui::Grid::new("rename").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
-                    ui.label("Current name");
+                    ui.label(tr("Current name"));
                     let mut current = r.name.clone();
                     ui.add_enabled(false, egui::TextEdit::singleline(&mut current).desired_width(300.0));
                     ui.end_row();
-                    ui.label("New name");
+                    ui.label(tr("New name"));
                     let out = egui::TextEdit::singleline(&mut r.new_name).desired_width(300.0).show(ui);
                     // A character a name can't hold never enters the field.
                     if out.response.changed()
@@ -189,7 +196,7 @@ impl App {
                     {
                         r.new_name
                             .retain(|c| !pyrite_engine::model::FORBIDDEN_NAME_CHARS.contains(&c) && !c.is_control());
-                        r.error = Some(format!("A name can't contain {c} (nor / \\ : * ? \" < > |)."));
+                        r.error = Some(fill(tr("A name can't contain {c} (nor / \\ : * ? \" < > |)."), &[("c", &c)]));
                     }
                     if !r.focused {
                         r.focused = true;
@@ -207,19 +214,18 @@ impl App {
                     ui.colored_label(ui.visuals().error_fg_color, e);
                 }
                 ui.horizontal(|ui| {
-                    if ui.button("Rename").clicked() {
+                    if ui.button(tr("Rename")).clicked() {
                         go = true;
                     }
-                    if ui.button("Cancel").clicked() {
+                    if ui.button(tr("Cancel")).clicked() {
                         close = true;
                     }
                 });
-            },
-        );
+            });
         if go {
             let name = r.new_name.trim();
             if name.is_empty() {
-                r.error = Some("A name can't be empty.".into());
+                r.error = Some(tr("A name can't be empty.").into());
             } else if name == r.name {
                 close = true;
             } else {
@@ -252,14 +258,14 @@ impl App {
         }
         let mut restore = None;
         let name = std::path::Path::new(&h.path).file_stem().and_then(|n| n.to_str()).unwrap_or("").to_string();
-        egui::Window::new(format!("Local history · {name}"))
+        egui::Window::new(fill(tr("Local history · {name}"), &[("name", &name)]))
             .open(&mut open)
             .collapsible(false)
             .default_size([680.0, 420.0])
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
                 if h.snapshots.is_empty() {
-                    ui.label("No snapshot of this note yet: one is taken when it is saved.");
+                    ui.label(tr("No snapshot of this note yet: one is taken when it is saved."));
                     return;
                 }
                 ui.horizontal_top(|ui| {
@@ -278,7 +284,7 @@ impl App {
                             ui.add(egui::Label::new(egui::RichText::new(text).monospace()).wrap());
                         });
                         ui.separator();
-                        if ui.button("Restore this version").on_hover_text("Undo takes it back").clicked() {
+                        if ui.button(tr("Restore this version")).on_hover_text(tr("Undo takes it back")).clicked() {
                             restore = h.selected;
                         }
                     });
@@ -307,7 +313,7 @@ impl App {
         let at = |k: &str| info.get(k).cloned().unwrap_or(Value::Null);
         let mut open = !ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
         let mut clear = false;
-        egui::Window::new("Agent control")
+        egui::Window::new(tr("Agent control"))
             .open(&mut open)
             .collapsible(false)
             .default_width(460.0)
@@ -319,35 +325,37 @@ impl App {
                         let port = c
                             .get("port")
                             .and_then(Value::as_u64)
-                            .map(|p| format!(" on 127.0.0.1:{p}"))
+                            .map(|p| fill(tr(" on 127.0.0.1:{port}"), &[("port", &p)]))
                             .unwrap_or_default();
-                        ui.label(format!("Listening: {kind}{port}"));
+                        ui.label(fill(tr("Listening: {kind}{port}"), &[("kind", &kind), ("port", &port)]));
                         if let Some(k) = c.get("keyFile").and_then(Value::as_str) {
-                            ui.label(egui::RichText::new(format!("Key file: {k}")).small().weak());
+                            ui.label(egui::RichText::new(fill(tr("Key file: {file}"), &[("file", &k)])).small().weak());
                         }
                     }
                     None => {
-                        ui.label("No agent channel is open in this window.");
+                        ui.label(tr("No agent channel is open in this window."));
                         ui.label(
-                            egui::RichText::new(
+                            egui::RichText::new(tr(
                                 "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`.",
-                            )
+                            ))
                             .small()
                             .weak(),
                         );
                     }
                 }
-                ui.label(format!(
-                    "{} requests, {} failed · {} commands available · edits signed “{}”",
-                    at("count"),
-                    at("failed"),
-                    at("commands"),
-                    at("author").as_str().unwrap_or("")
+                ui.label(fill(
+                    tr("{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"),
+                    &[
+                        ("count", &at("count")),
+                        ("failed", &at("failed")),
+                        ("commands", &at("commands")),
+                        ("author", &at("author").as_str().unwrap_or("")),
+                    ],
                 ));
                 ui.separator();
                 let recent = at("recent").as_array().cloned().unwrap_or_default();
                 if recent.is_empty() {
-                    ui.label(egui::RichText::new("No request yet").weak());
+                    ui.label(egui::RichText::new(tr("No request yet")).weak());
                 }
                 egui::ScrollArea::vertical().max_height(280.0).show(ui, |ui| {
                     for r in recent.iter().rev() {
@@ -370,7 +378,7 @@ impl App {
                         });
                     }
                 });
-                if ui.button("Clear").clicked() {
+                if ui.button(tr("Clear")).clicked() {
                     clear = true;
                 }
             });
@@ -400,23 +408,23 @@ impl App {
     pub(crate) fn confirm_delete(&mut self, ctx: &egui::Context) {
         let Some(path) = self.confirm_delete.clone() else { return };
         let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
-        egui::Window::new("Delete note")
+        egui::Window::new(tr("Delete note"))
             .collapsible(false)
             .resizable(false)
             .anchor(Align2::CENTER_TOP, [0.0, 80.0])
             .show(ctx, |ui| {
                 // A note's name, without `.md` (implicit everywhere).
-                ui.label(format!("Delete “{}”?", path.strip_suffix(".md").unwrap_or(&path)));
-                ui.label("It goes to the vault's .trash folder, where it can be recovered.");
+                ui.label(fill(tr("Delete “{name}”?"), &[("name", &path.strip_suffix(".md").unwrap_or(&path))]));
+                ui.label(tr("It goes to the vault's .trash folder, where it can be recovered."));
                 ui.horizontal(|ui| {
                     // Delete has the focus: Enter confirms, Tab goes to Cancel, Escape cancels.
-                    let delete = ui.button("Delete");
+                    let delete = ui.button(tr("Delete"));
                     self.dialog_focus.default_button("delete", &delete);
                     if delete.clicked() {
                         let _ = self.session.run("file.delete", &json!({"path": path}));
                         done = true;
                     }
-                    if ui.button("Cancel").clicked() {
+                    if ui.button(tr("Cancel")).clicked() {
                         done = true;
                     }
                 });
@@ -462,7 +470,7 @@ impl App {
         if enter {
             open = p.target(&answer, &matches);
             if open.is_none() {
-                p.error = Some("No such folder.".into());
+                p.error = Some(tr("No such folder.").into());
             }
         }
         // The system's dialog answered.
@@ -482,14 +490,14 @@ impl App {
         let mut system = false;
         let recent = self.recent.clone();
         let waiting = self.picking.is_some();
-        egui::Window::new("Open a vault")
+        egui::Window::new(tr("Open a vault"))
             .collapsible(false)
             .resizable(false)
             .default_width(520.0)
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
                 if !recent.is_empty() {
-                    ui.strong("Recent vaults");
+                    ui.strong(tr("Recent vaults"));
                     for v in &recent {
                         let (Some(path), name) = (v["path"].as_str(), v["name"].as_str().unwrap_or("")) else {
                             continue;
@@ -497,7 +505,7 @@ impl App {
                         ui.horizontal(|ui| {
                             let exists = v["exists"].as_bool() == Some(true);
                             let label = if v["open"].as_bool() == Some(true) {
-                                format!("{name}   (open)")
+                                fill(tr("{name}   (open)"), &[("name", &name)])
                             } else {
                                 name.to_string()
                             };
@@ -505,14 +513,14 @@ impl App {
                                 open = Some(path.to_string());
                             }
                             ui.label(egui::RichText::new(path).small().weak());
-                            if ui.small_button("Remove from list").clicked() {
+                            if ui.small_button(tr("Remove from list")).clicked() {
                                 forget = Some(path.to_string());
                             }
                         });
                     }
                     ui.separator();
                 }
-                ui.strong("Folder");
+                ui.strong(tr("Folder"));
                 let out = egui::TextEdit::singleline(&mut p.input)
                     .hint_text("~/")
                     .font(egui::TextStyle::Monospace)
@@ -532,9 +540,9 @@ impl App {
                     p.error = None;
                 }
                 ui.label(
-                    egui::RichText::new(
+                    egui::RichText::new(tr(
                         "Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close",
-                    )
+                    ))
                     .small()
                     .weak(),
                 );
@@ -545,7 +553,7 @@ impl App {
                     for (i, m) in matches.iter().enumerate() {
                         let name = m["name"].as_str().unwrap_or("");
                         let label = if m["isVault"].as_bool() == Some(true) {
-                            format!("{name}   (vault)")
+                            fill(tr("{name}   (vault)"), &[("name", &name)])
                         } else {
                             name.to_string()
                         };
@@ -561,23 +569,33 @@ impl App {
                         }
                     }
                     if let Some(more) = answer.get("more").and_then(Value::as_u64).filter(|n| *n > 0) {
-                        ui.label(egui::RichText::new(format!("and {more} more: type more of the name")).small().weak());
+                        ui.label(
+                            egui::RichText::new(fill(tr("and {more} more: type more of the name"), &[("more", &more)]))
+                                .small()
+                                .weak(),
+                        );
                     }
                 });
                 ui.separator();
                 ui.horizontal(|ui| {
                     let target = p.target(&answer, &matches);
-                    let tip = target.clone().unwrap_or_else(|| "No such folder".into());
-                    if ui.add_enabled(target.is_some(), egui::Button::new("Open as vault")).on_hover_text(tip).clicked()
+                    let tip = target.clone().unwrap_or_else(|| tr("No such folder").into());
+                    if ui
+                        .add_enabled(target.is_some(), egui::Button::new(tr("Open as vault")))
+                        .on_hover_text(tip)
+                        .clicked()
                     {
                         open = target;
                     }
                     if self.pick_folder.is_some() {
-                        let label =
-                            if waiting { "Waiting for the system's dialog…" } else { "Open folder as vault…" };
+                        let label = if waiting {
+                            tr("Waiting for the system's dialog…")
+                        } else {
+                            tr("Open folder as vault…")
+                        };
                         if ui
                             .add_enabled(!waiting, egui::Button::new(label))
-                            .on_hover_text("Choose the folder in the system's dialog")
+                            .on_hover_text(tr("Choose the folder in the system's dialog"))
                             .clicked()
                         {
                             system = true;

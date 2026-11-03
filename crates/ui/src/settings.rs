@@ -4,6 +4,7 @@
 
 use egui::{Align2, Key, Modifiers};
 use pyrite_engine::style::value::parse_color;
+use pyrite_i18n::{tr, trc};
 use serde_json::{Value, json};
 
 use crate::App;
@@ -39,7 +40,7 @@ impl App {
         // The theme's own accent, shown when no accent is set.
         let accent = self.look.style(&[]).var("--accent").and_then(|c| rgb(&c)).unwrap_or([128, 128, 128]);
         let mut runs: Vec<(String, Value)> = Vec::new();
-        egui::Window::new("Settings")
+        egui::Window::new(tr("Settings"))
             .open(&mut open)
             .collapsible(false)
             .resizable(false)
@@ -50,7 +51,7 @@ impl App {
                     ui.vertical(|ui| {
                         ui.set_width(130.0);
                         for (i, sec) in sections.iter().enumerate() {
-                            let label = at(sec, "label").as_str().unwrap_or("");
+                            let label = tr(at(sec, "label").as_str().unwrap_or(""));
                             if ui.selectable_label(i == dialog.section, label).clicked() {
                                 dialog.section = i;
                                 dialog.dragging = None;
@@ -86,7 +87,7 @@ fn setting(ui: &mut egui::Ui, set: &Value, accent: [u8; 3], dialog: &mut Dialog,
     ui.horizontal(|ui| {
         ui.vertical(|ui| {
             ui.set_width(250.0);
-            let label = at(set, "label").as_str().unwrap_or("");
+            let label = tr(at(set, "label").as_str().unwrap_or(""));
             if at(set, "kind").as_str() == Some("toggle") {
                 // A switch: its name is its label (a click on either toggles it).
                 let mut on = value.as_bool().unwrap_or(false);
@@ -96,7 +97,7 @@ fn setting(ui: &mut egui::Ui, set: &Value, accent: [u8; 3], dialog: &mut Dialog,
             } else {
                 ui.strong(label);
             }
-            ui.weak(at(set, "doc").as_str().unwrap_or(""));
+            ui.weak(tr(at(set, "doc").as_str().unwrap_or("")));
         });
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| match at(set, "kind").as_str() {
             Some("choice") => {
@@ -106,12 +107,13 @@ fn setting(ui: &mut egui::Ui, set: &Value, accent: [u8; 3], dialog: &mut Dialog,
                     .iter()
                     .find(|o| at(o, "value").as_str() == Some(current))
                     .and_then(|o| at(o, "label").as_str())
+                    .map(tr)
                     .unwrap_or(current)
                     .to_string();
                 egui::ComboBox::from_id_salt(("setting", &id)).selected_text(shown).width(180.0).show_ui(ui, |ui| {
                     for o in &options {
                         let selected = at(o, "value").as_str() == Some(current);
-                        let label = at(o, "label").as_str().unwrap_or("");
+                        let label = tr(at(o, "label").as_str().unwrap_or(""));
                         // An option without parameters can't be chosen again (a custom theme).
                         if ui.selectable_label(selected, label).clicked() && !selected && at(o, "params").is_object() {
                             runs.push((command.clone(), at(o, "params").clone()));
@@ -120,7 +122,7 @@ fn setting(ui: &mut egui::Ui, set: &Value, accent: [u8; 3], dialog: &mut Dialog,
                 });
             }
             Some("color") => {
-                if !value.is_null() && ui.small_button("Reset").on_hover_text("The theme's own").clicked() {
+                if !value.is_null() && ui.small_button(tr("Reset")).on_hover_text(tr("The theme's own")).clicked() {
                     runs.push((command.clone(), json!({})));
                 }
                 let mut c = value.as_str().and_then(rgb).unwrap_or(accent);
@@ -134,7 +136,9 @@ fn setting(ui: &mut egui::Ui, set: &Value, accent: [u8; 3], dialog: &mut Dialog,
                     Some((d, t)) if *d == id => t.clone(),
                     _ => value.as_str().unwrap_or("").to_string(),
                 };
-                let hint = at(set, "placeholder").as_str().unwrap_or("");
+                // A placeholder may be a default value (a folder's name): only those meant as
+                // words are translated.
+                let hint = trc("placeholder", at(set, "placeholder").as_str().unwrap_or(""));
                 let resp = ui.add(egui::TextEdit::singleline(&mut text).hint_text(hint).desired_width(180.0));
                 if resp.lost_focus() {
                     dialog.editing = None;
@@ -147,11 +151,14 @@ fn setting(ui: &mut egui::Ui, set: &Value, accent: [u8; 3], dialog: &mut Dialog,
             }
             Some("number") => {
                 let resets = at(set, "reset").as_bool() == Some(true);
-                if resets && !value.is_null() && ui.small_button("Reset").on_hover_text("The theme's own").clicked() {
+                if resets
+                    && !value.is_null()
+                    && ui.small_button(tr("Reset")).on_hover_text(tr("The theme's own")).clicked()
+                {
                     runs.push((command.clone(), json!({})));
                     dialog.dragging = None;
                 }
-                let unit = at(set, "unit").as_str().map(|u| format!(" {u}")).unwrap_or_default();
+                let unit = at(set, "unit").as_str().map(|u| format!(" {}", tr(u))).unwrap_or_default();
                 let (min, max) = (at(set, "min").as_f64().unwrap_or(0.0), at(set, "max").as_f64().unwrap_or(100.0));
                 let mut v = match &dialog.dragging {
                     Some((d, v)) if *d == id => *v,

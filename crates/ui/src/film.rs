@@ -9,6 +9,7 @@ use pyrite_engine::Session;
 use pyrite_engine::clock::{self, DateTime};
 use pyrite_engine::graph_view::{self, GraphData, Layout, NodeKind, Timeline};
 use pyrite_engine::style::{Node, State};
+use pyrite_i18n::tr;
 
 use crate::look::{Look, color, paint_box, tint};
 
@@ -177,7 +178,7 @@ pub fn overlay(ui: &mut egui::Ui, look: &mut Look, r: Rect, film: &Film) -> Opti
             let (notes, date) = film.shown();
             ui.horizontal(|ui| {
                 let icon = if film.playing { "pause" } else { "play" };
-                let tip = if film.playing { "Pause (Space)" } else { "Play (Space)" };
+                let tip = if film.playing { tr("Pause (Space)") } else { tr("Play (Space)") };
                 if icon_button(ui, look, icon, tip).clicked() {
                     ask = Some(FilmAsk::Toggle);
                 }
@@ -186,10 +187,11 @@ pub fn overlay(ui: &mut egui::Ui, look: &mut Look, r: Rect, film: &Film) -> Opti
                 let when = date.map_or_else(String::new, |d| clock::format("MMMM YYYY", &DateTime::from_unix(d)));
                 ui.label(egui::RichText::new(when).font(big).color(text));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if icon_button(ui, look, "x", "Stop the time-lapse").clicked() {
+                    if icon_button(ui, look, "x", tr("Stop the time-lapse")).clicked() {
                         ask = Some(FilmAsk::Close);
                     }
-                    let label = if notes == 1 { "1 note".to_string() } else { format!("{notes} notes") };
+                    let label =
+                        pyrite_i18n::fill(pyrite_i18n::trn("{n} note", "{n} notes", notes as u64), &[("n", &notes)]);
                     ui.label(egui::RichText::new(label).font(look.font(&hint)).color(color(hint.color)));
                 });
             });
@@ -206,7 +208,7 @@ pub fn overlay(ui: &mut egui::Ui, look: &mut Look, r: Rect, film: &Film) -> Opti
             {
                 ask = Some(FilmAsk::Seek(((p.x - track.left()) / track.width().max(1.0)).clamp(0.0, 1.0)));
             }
-            resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Slider, true, "Time-lapse position"));
+            resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Slider, true, tr("Time-lapse position")));
         });
         crate::look::paint_borders(ui.painter(), shown.response.rect, &frame_style);
     });

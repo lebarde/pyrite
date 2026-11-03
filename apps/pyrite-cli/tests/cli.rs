@@ -15,6 +15,8 @@ fn cli() -> Command {
 fn with_cache(cache: &std::path::Path) -> Command {
     let mut c = Command::new(env!("CARGO_BIN_EXE_pyrite-cli"));
     c.env("PYRITE_CACHE_DIR", cache);
+    // The tests read English output, whatever the machine's language.
+    c.env("PYRITE_LANG", "en");
     c
 }
 

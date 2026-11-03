@@ -1,0 +1,11 @@
+[package]
+name = "pyrite-i18n"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L0: the user's language: catalogs (gettext .po files) and lookups, no dependency"
+
+[dependencies]
+
+[lints]
+workspace = true

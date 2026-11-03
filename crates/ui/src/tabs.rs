@@ -8,6 +8,7 @@ use egui::{Rect, Sense, pos2, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::panes::Pane;
 use pyrite_engine::style::{Node, State};
+use pyrite_i18n::tr;
 
 use crate::look::{Look, paint_box, tint};
 
@@ -122,7 +123,11 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> (Opt
         }
         resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, shown, &t.title));
         close.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::WidgetType::Button, show_close, format!("Close {}", t.title))
+            egui::WidgetInfo::labeled(
+                egui::WidgetType::Button,
+                show_close,
+                pyrite_i18n::fill(tr("Close {name}"), &[("name", &t.title)]),
+            )
         });
 
         if resp.middle_clicked() || close.middle_clicked() || (show_close && close.clicked()) {
@@ -134,16 +139,17 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> (Opt
         resp.on_hover_text(t.path.as_ref().map_or(title.clone(), |p| p.display().to_string())).context_menu(|ui| {
             crate::menu::title(ui, look, if t.graph.is_some() { "graph" } else { "file-text" }, &title);
             ui.separator();
-            if crate::menu::command(ui, look, s, "workspace.closeTab", Some("Close")) {
+            if crate::menu::command(ui, look, s, "workspace.closeTab", Some(tr("Close"))) {
                 ask = Some(TabAsk::Close(i));
                 ui.close();
             }
-            if crate::menu::command(ui, look, s, "workspace.closeOtherTabs", Some("Close others")) {
+            if crate::menu::command(ui, look, s, "workspace.closeOtherTabs", Some(tr("Close others"))) {
                 ask = Some(TabAsk::CloseOthers(i));
                 ui.close();
             }
             ui.separator();
-            for (id, label) in [("workspace.splitVertical", "Split right"), ("workspace.splitHorizontal", "Split down")]
+            for (id, label) in
+                [("workspace.splitVertical", tr("Split right")), ("workspace.splitHorizontal", tr("Split down"))]
             {
                 if crate::menu::command(ui, look, s, id, Some(label)) {
                     ask = Some(TabAsk::Then(i, id));
@@ -158,8 +164,8 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> (Opt
     let b = look.style(&[TABBAR, Node::new("button").state(if resp.hovered() { State::HOVER } else { 0 })]);
     paint_box(&painter, rect, &b);
     plus(&painter, rect.shrink((b.padding.top + 4.0).min(tab_h / 3.0)), tint(b.color, &b));
-    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, "New tab"));
-    if resp.on_hover_text("New Tab (Mod+T)").clicked() {
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("New tab")));
+    if resp.on_hover_text(tr("New Tab (Mod+T)")).clicked() {
         // In this pane: it gets the focus first.
         let shown = s.tab_index(pane.shown).filter(|_| pane.shown != s.tab_id());
         ask = Some(shown.map_or(TabAsk::New, |i| TabAsk::Then(i, "workspace.newTab")));

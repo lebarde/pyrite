@@ -800,7 +800,10 @@ impl Editor {
             && let Some(c) = pyrite_engine::model::forbidden_name_char(&self.title.1)
         {
             self.title.1.retain(|c| !pyrite_engine::model::FORBIDDEN_NAME_CHARS.contains(&c) && !c.is_control());
-            self.title_notice = Some(format!("A name can't contain {c} (nor / \\ : * ? \" < > |)."));
+            self.title_notice = Some(pyrite_i18n::fill(
+                pyrite_i18n::tr("A name can't contain {c} (nor / \\ : * ? \" < > |)."),
+                &[("c", &c)],
+            ));
         }
         if let Some(notice) = self.title_notice.as_ref().filter(|_| resp.has_focus()) {
             egui::Area::new(id.with("notice")).order(egui::Order::Tooltip).fixed_pos(rect.left_bottom()).show(
@@ -915,7 +918,7 @@ fn table_handles(ui: &mut egui::Ui, look: &mut Look, st: &Structure, lines: &[Li
             paint_box(ui.painter(), r, &style);
             let icon = Rect::from_center_size(r.center(), vec2(side - 4.0, side - 4.0));
             crate::icons::paint("plus", ui.painter(), icon, tint(style.color, &style));
-            if resp.on_hover_text(label).clicked() {
+            if resp.on_hover_text(pyrite_i18n::tr(label)).clicked() {
                 asked = Some(Action::Run(id, serde_json::json!({"block": block})));
             }
         }

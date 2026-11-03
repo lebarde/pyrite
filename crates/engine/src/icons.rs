@@ -349,6 +349,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.toggleHints" | "workspace.hints" => "keyboard",
         "graph.toggleScope" => "graph",
         id if id.starts_with("table.") => "table",
+        "app.setLanguage" | "app.language" => "globe",
         "editor.setStrictLineBreaks" => "enter",
         "appearance.toggleInlineTitle" => "heading",
         "appearance.vocabulary" => "read",

@@ -5,6 +5,7 @@
 //! (the `image` crate) into textures, cached by target until the vault's files change. Frames
 //! are styled by `editor > figure` (`.image`, `.note`, `.missing`).
 
+use pyrite_i18n::tr;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -121,11 +122,11 @@ impl Embeds {
                     Ok((doc, _)) => Loaded::Note(note_text(&doc, heading.as_deref())),
                     Err(e) => Loaded::Missing(e.to_string()),
                 },
-                Some(Embedded::File(p)) => Loaded::Missing(format!(
-                    "{} (this kind of file isn't shown yet)",
-                    p.file_name().map(|n| n.to_string_lossy()).unwrap_or_default()
+                Some(Embedded::File(p)) => Loaded::Missing(pyrite_i18n::fill(
+                    tr("{name} (this kind of file isn't shown yet)"),
+                    &[("name", &p.file_name().map(|n| n.to_string_lossy()).unwrap_or_default())],
                 )),
-                None => Loaded::Missing(format!("“{name}” is not in the vault")),
+                None => Loaded::Missing(pyrite_i18n::fill(tr("“{name}” is not in the vault"), &[("name", &name)])),
             };
             self.cache.insert(key.clone(), loaded);
         }

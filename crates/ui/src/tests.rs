@@ -1504,7 +1504,7 @@ fn the_left_panel_ends_with_the_vault_switcher_help_and_settings() {
     h.get_by_label("Open Help").click();
     h.run();
     assert!(h.state().help.is_some());
-    h.get_by_label("Mod+P");
+    h.get_by_label(&crate::bars::key_label("Mod+P"));
     h.get_all_by_label("Open Command Palette").last().unwrap().click();
     h.run();
     assert!(h.state().help.is_none());

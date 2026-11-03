@@ -2,6 +2,7 @@
 //! they read the session (`vault.tree`, `link.mentions`) and ask for commands
 //! (`file.open`); every colour and spacing comes from the theme's `sidebar` nodes.
 
+use pyrite_i18n::tr;
 use std::collections::BTreeSet;
 
 use egui::{Align2, Sense, vec2};
@@ -199,8 +200,8 @@ impl Explorer {
         self.sync(s);
         let mut ask = None;
         let Some(tree) = self.tree.clone() else {
-            heading(ui, look, EXPLORER, "Files");
-            if row(ui, look, EXPLORER, &["action"], 0.0, "Open a vault…", "", None).clicked() {
+            heading(ui, look, EXPLORER, tr("Files"));
+            if row(ui, look, EXPLORER, &["action"], 0.0, tr("Open a vault…"), "", None).clicked() {
                 ask = Some(Ask::OpenVault);
             }
             return ask;
@@ -210,13 +211,13 @@ impl Explorer {
             .vault_root
             .as_ref()
             .and_then(|r| r.file_name())
-            .map_or("Vault".into(), |n| n.to_string_lossy().into_owned());
+            .map_or(tr("Vault").into(), |n| n.to_string_lossy().into_owned());
         heading(ui, look, EXPLORER, &name);
         ui.horizontal(|ui| {
-            if ui.small_button("New note").on_hover_text("New Note (Mod+N)").clicked() {
+            if ui.small_button(tr("New note")).on_hover_text(tr("New Note (Mod+N)")).clicked() {
                 ask = Some(Ask::NewNote(String::new()));
             }
-            if ui.small_button("New folder").clicked() {
+            if ui.small_button(tr("New folder")).clicked() {
                 ask = Some(Ask::NewFolder(String::new()));
             }
         });
@@ -288,15 +289,15 @@ impl Explorer {
                 resp.context_menu(|ui| {
                     crate::menu::title(ui, look, "folder", name);
                     ui.separator();
-                    if crate::menu::command(ui, look, s, "file.new", Some("New note")) {
+                    if crate::menu::command(ui, look, s, "file.new", Some(tr("New note"))) {
                         *ask = Some(Ask::NewNote(key.clone()));
                         ui.close();
                     }
-                    if crate::menu::command(ui, look, s, "vault.newFolder", Some("New folder")) {
+                    if crate::menu::command(ui, look, s, "vault.newFolder", Some(tr("New folder"))) {
                         *ask = Some(Ask::NewFolder(key.clone()));
                         ui.close();
                     }
-                    if crate::menu::command(ui, look, s, "file.rename", Some("Rename…")) {
+                    if crate::menu::command(ui, look, s, "file.rename", Some(tr("Rename…"))) {
                         *ask = Some(Ask::Rename(key.clone()));
                         ui.close();
                     }
@@ -353,7 +354,7 @@ fn split_name(path: &str) -> (String, String) {
 
 impl Backlinks {
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session, current: Option<&str>) -> Option<Ask> {
-        heading(ui, look, BACKLINKS, "Backlinks");
+        heading(ui, look, BACKLINKS, tr("Backlinks"));
         let key = (current.map(str::to_string), s.files_version);
         if self.key.as_ref() != Some(&key) {
             self.linked = current.map(|p| mention_list(s, p, false, "linked")).unwrap_or_default();
@@ -362,7 +363,9 @@ impl Backlinks {
         }
         let faint = look.style(&[BACKLINKS, Node::with("span", &["hint"])]);
         let Some(current) = current else {
-            ui.label(egui::RichText::new("Open a note of a vault").color(color(faint.color)).font(look.font(&faint)));
+            ui.label(
+                egui::RichText::new(tr("Open a note of a vault")).color(color(faint.color)).font(look.font(&faint)),
+            );
             return None;
         };
         if self.show_unlinked && self.unlinked.is_none() {
@@ -373,9 +376,9 @@ impl Backlinks {
         let mut ask = None;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             let n = self.linked.len();
-            row(ui, look, BACKLINKS, &["section"], 0.0, "Linked mentions", &n.to_string(), None);
+            row(ui, look, BACKLINKS, &["section"], 0.0, tr("Linked mentions"), &n.to_string(), None);
             if self.linked.is_empty() {
-                ui.label(egui::RichText::new("No backlinks").color(color(faint.color)).font(look.font(&faint)));
+                ui.label(egui::RichText::new(tr("No backlinks")).color(color(faint.color)).font(look.font(&faint)));
             }
             for note in &self.linked {
                 let path = note.get("path").and_then(|p| p.as_str()).unwrap_or("").to_string();
@@ -394,7 +397,7 @@ impl Backlinks {
             }
             let count = self.unlinked.as_ref().map_or(String::new(), |u| u.len().to_string());
             let toggle =
-                row(ui, look, BACKLINKS, &["section"], 0.0, "Unlinked mentions", &count, Some(self.show_unlinked));
+                row(ui, look, BACKLINKS, &["section"], 0.0, tr("Unlinked mentions"), &count, Some(self.show_unlinked));
             if toggle.clicked() {
                 self.show_unlinked = !self.show_unlinked;
             }
@@ -403,7 +406,9 @@ impl Backlinks {
             }
             let list = self.unlinked.clone().unwrap_or_default();
             if list.is_empty() {
-                ui.label(egui::RichText::new("No unlinked mentions").color(color(faint.color)).font(look.font(&faint)));
+                ui.label(
+                    egui::RichText::new(tr("No unlinked mentions")).color(color(faint.color)).font(look.font(&faint)),
+                );
             }
             for note in &list {
                 let path = note.get("path").and_then(|p| p.as_str()).unwrap_or("").to_string();
@@ -420,7 +425,7 @@ impl Backlinks {
                     if crate::panels::snippet_row(ui, look, &item, &mark, text, &hit).clicked() {
                         ask = Some(Ask::Find(path.clone(), block));
                     }
-                    if row(ui, look, BACKLINKS, &["action"], 12.0, "Link", "", None).clicked() {
+                    if row(ui, look, BACKLINKS, &["action"], 12.0, tr("Link"), "", None).clicked() {
                         let params = json!({"path": path, "block": block, "off": off, "len": len, "target": current});
                         ask = Some(Ask::Run("link.linkMention", params));
                     }
@@ -446,10 +451,12 @@ pub struct Outgoing {
 
 impl Outgoing {
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session, current: Option<&str>) -> Option<Ask> {
-        heading(ui, look, BACKLINKS, "Outgoing links");
+        heading(ui, look, BACKLINKS, tr("Outgoing links"));
         let faint = look.style(&[BACKLINKS, Node::with("span", &["hint"])]);
         let Some(current) = current else {
-            ui.label(egui::RichText::new("Open a note of a vault").color(color(faint.color)).font(look.font(&faint)));
+            ui.label(
+                egui::RichText::new(tr("Open a note of a vault")).color(color(faint.color)).font(look.font(&faint)),
+            );
             return None;
         };
         let key = (Some(current.to_string()), s.graph.version());
@@ -461,9 +468,9 @@ impl Outgoing {
         let (links, mentions) = (list("links"), list("mentions"));
         let mut ask = None;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            row(ui, look, BACKLINKS, &["section"], 0.0, "Links", &links.len().to_string(), None);
+            row(ui, look, BACKLINKS, &["section"], 0.0, tr("Links"), &links.len().to_string(), None);
             if links.is_empty() {
-                ui.label(egui::RichText::new("No links").color(color(faint.color)).font(look.font(&faint)));
+                ui.label(egui::RichText::new(tr("No links")).color(color(faint.color)).font(look.font(&faint)));
             }
             for l in &links {
                 let target = l.get("target").and_then(|t| t.as_str()).unwrap_or("");
@@ -483,7 +490,7 @@ impl Outgoing {
                     }
                 }
             }
-            row(ui, look, BACKLINKS, &["section"], 0.0, "Unlinked mentions", &mentions.len().to_string(), None);
+            row(ui, look, BACKLINKS, &["section"], 0.0, tr("Unlinked mentions"), &mentions.len().to_string(), None);
             for m in &mentions {
                 let path = m.get("path").and_then(|p| p.as_str()).unwrap_or("").to_string();
                 let num = |k: &str| m.get(k).and_then(serde_json::Value::as_u64).unwrap_or(0) as usize;
@@ -492,7 +499,7 @@ impl Outgoing {
                 if let Some(a) = open_ask(ui, &resp, path.clone()) {
                     ask = Some(a);
                 }
-                if row(ui, look, BACKLINKS, &["action"], 12.0, "Link", "", None).clicked() {
+                if row(ui, look, BACKLINKS, &["action"], 12.0, tr("Link"), "", None).clicked() {
                     let params = json!({"path": current, "block": num("block"), "off": num("off"), "len": num("len"), "target": path});
                     ask = Some(Ask::Run("link.linkMention", params));
                 }

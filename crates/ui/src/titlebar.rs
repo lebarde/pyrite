@@ -11,6 +11,7 @@ use egui::{Align2, Rect, Sense, Vec2, pos2, vec2};
 use pyrite_engine::render::Mode;
 use pyrite_engine::style::{Node, State};
 use pyrite_engine::window::Request;
+use pyrite_i18n::tr;
 use serde_json::{Value, json};
 
 use crate::look;
@@ -77,7 +78,7 @@ impl App {
         classes: &'static [&'static str],
     ) -> bool {
         let Some(spec) = self.session.registry().get(id) else { return false };
-        let (label, shortcut, why) = (spec.label, spec.shortcut, (spec.enabled)(&self.session));
+        let (label, shortcut, why) = (tr(spec.label), spec.shortcut, (spec.enabled)(&self.session).map(tr));
         let icon = icon.unwrap_or(spec.icon);
         let resp = ui.interact(rect, ui.id().with(("title-button", id)), Sense::click());
         self.title_taken.push(rect);
@@ -99,7 +100,7 @@ impl App {
         let tip = match why {
             Some(reason) => format!("{label} — {reason}"),
             None if shortcut.is_empty() => label.to_string(),
-            None => format!("{label} ({shortcut})"),
+            None => format!("{label} ({})", crate::bars::key_label(shortcut)),
         };
         resp.on_hover_text(tip).clicked() && why.is_none()
     }
@@ -225,7 +226,7 @@ impl App {
             .vault_root
             .as_ref()
             .and_then(|r| r.file_name())
-            .map_or("No vault".to_string(), |n| n.to_string_lossy().into_owned());
+            .map_or(tr("No vault").to_string(), |n| n.to_string_lossy().into_owned());
         ui.horizontal(|ui| {
             let spacing = ui.spacing().item_spacing.x;
             let room = (ui.available_width() - 2.0 * (crate::bars::BUTTON + spacing)).max(40.0);
@@ -252,14 +253,14 @@ impl App {
                     if !vaults.is_empty() {
                         ui.separator();
                     }
-                    if ui.button("Manage vaults…").clicked() {
+                    if ui.button(tr("Manage vaults…")).clicked() {
                         ask = Some(Footer::ManageVaults);
                         ui.close();
                     }
                 })
                 .response
-                .on_hover_text("Switch vault");
-            combo.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, true, "Switch vault"));
+                .on_hover_text(tr("Switch vault"));
+            combo.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, true, tr("Switch vault")));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 for id in ["workspace.openSettings", "workspace.openHelp"] {
                     if let Some((resp, on)) = self.button(ui, "sidebar", id, None, None)
@@ -283,7 +284,7 @@ impl App {
         let Some(help) = self.help.clone() else { return };
         let mut close = ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
         let mut run = None;
-        egui::Window::new("Help")
+        egui::Window::new(tr("Help"))
             .collapsible(false)
             .resizable(false)
             .anchor(Align2::LEFT_BOTTOM, [self.ribbon_width() + 12.0, -48.0])
@@ -294,16 +295,20 @@ impl App {
                 egui::Grid::new("help-commands").num_columns(2).spacing([16.0, 4.0]).show(ui, |ui| {
                     for c in at(&help, "commands").as_array().into_iter().flatten() {
                         let (Some(id), Some(label)) = (at(c, "id").as_str(), at(c, "label").as_str()) else { continue };
-                        if ui.link(label).clicked() {
+                        if ui.link(tr(label)).clicked() {
                             run = self.session.registry().get(id).map(|s| s.id);
                         }
-                        ui.label(egui::RichText::new(at(c, "shortcut").as_str().unwrap_or("")).weak().monospace());
+                        ui.label(
+                            egui::RichText::new(crate::bars::key_label(at(c, "shortcut").as_str().unwrap_or("")))
+                                .weak()
+                                .monospace(),
+                        );
                         ui.end_row();
                     }
                 });
                 ui.add_space(4.0);
-                ui.label(at(&help, "more").as_str().unwrap_or(""));
-                if ui.button("Close").clicked() {
+                ui.label(tr(at(&help, "more").as_str().unwrap_or("")));
+                if ui.button(tr("Close")).clicked() {
                     close = true;
                 }
             });

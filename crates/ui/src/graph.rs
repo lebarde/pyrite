@@ -14,6 +14,7 @@
 //! Without a vault, the view shows what it will be: a constellation drawn in code, and a
 //! button to open a vault.
 
+use pyrite_i18n::tr;
 use std::sync::Arc;
 
 use egui::{Align2, Pos2, Rect, Sense, Stroke, Vec2, pos2, vec2};
@@ -491,7 +492,7 @@ impl GraphPane {
                 crate::menu::title(ui, look, icon, &n.label);
                 if n.kind == NodeKind::Unresolved {
                     ui.separator();
-                    if crate::menu::item(ui, look, "new", "Create this note", "", &[], true).clicked() {
+                    if crate::menu::item(ui, look, "new", tr("Create this note"), "", &[], true).clicked() {
                         ui.close();
                         return Some(GraphAsk::Follow(n.id.clone()));
                     }
@@ -648,16 +649,16 @@ impl GraphPane {
             let shown = crate::look::frame(&frame_style).show(ui, |ui| {
                 ui.set_width(w - frame_style.padding.left - frame_style.padding.right);
                 ui.horizontal(|ui| {
-                    if ui.selectable_label(!local, "Vault").clicked() && local {
+                    if ui.selectable_label(!local, tr("Vault")).clicked() && local {
                         ask = Some(GraphAsk::Run("graph.openGlobal", json!({})));
                     }
                     let can_local = pyrite_engine::cmd::graph::active_note(s).is_some();
-                    let resp = ui.add_enabled(can_local, egui::Button::selectable(local, "This note"));
+                    let resp = ui.add_enabled(can_local, egui::Button::selectable(local, tr("This note")));
                     if resp.clicked() && !local {
                         ask = Some(GraphAsk::Run("graph.openLocal", json!({})));
                     }
                 });
-                let edit = egui::TextEdit::singleline(&mut self.search).hint_text("Filter by path…");
+                let edit = egui::TextEdit::singleline(&mut self.search).hint_text(tr("Filter by path…"));
                 if ui.add(edit).changed() {
                     ask = Some(GraphAsk::Run(id, json!({"search": self.search})));
                 }
@@ -667,19 +668,19 @@ impl GraphPane {
                     ("Orphans", "orphans", q.orphans),
                 ] {
                     let mut v = on;
-                    if ui.checkbox(&mut v, label).changed() {
+                    if ui.checkbox(&mut v, tr(label)).changed() {
                         ask = Some(GraphAsk::Run(id, json!({ key: v })));
                     }
                 }
                 if local {
                     let mut depth = q.depth;
-                    let slider = egui::Slider::new(&mut depth, 1..=graph_view::MAX_DEPTH).text("depth");
+                    let slider = egui::Slider::new(&mut depth, 1..=graph_view::MAX_DEPTH).text(tr("depth"));
                     if ui.add(slider).changed() {
                         ask = Some(GraphAsk::Run(id, json!({"depth": depth})));
                     }
                 }
                 ui.horizontal(|ui| {
-                    if ui.button("Replay").on_hover_text("Unfold the graph again").clicked() {
+                    if ui.button(tr("Replay")).on_hover_text(tr("Unfold the graph again")).clicked() {
                         self.replay();
                     }
                     for id in ["graph.timelapse", "graph.zoomOut", "graph.zoomIn", "graph.zoomToFit"] {
@@ -689,11 +690,14 @@ impl GraphPane {
                     }
                 });
                 let (n, l) = (self.data.nodes.len(), self.data.links.len());
-                let more = if self.data.truncated { " (truncated)" } else { "" };
+                let more = if self.data.truncated { tr(" (truncated)") } else { "" };
                 ui.label(
-                    egui::RichText::new(format!("{n} dots · {l} links{more}"))
-                        .font(look.font(&hint))
-                        .color(color(hint.color)),
+                    egui::RichText::new(pyrite_i18n::fill(
+                        tr("{n} dots · {l} links{more}"),
+                        &[("n", &n), ("l", &l), ("more", &more)],
+                    ))
+                    .font(look.font(&hint))
+                    .color(color(hint.color)),
                 );
             });
             crate::look::paint_borders(ui.painter(), shown.response.rect, &frame_style);
@@ -711,9 +715,13 @@ fn icon_button(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str) -> egu
     let style = look.style(&[Node::new("toolbar"), Node::new("button").state(state)]);
     paint_box(ui.painter(), rect, &style);
     crate::icons::paint(spec.icon, ui.painter(), rect.shrink(4.0), tint(style.color, &style));
-    let (label, key) = (spec.label, spec.shortcut);
+    let (label, key) = (tr(spec.label), spec.shortcut);
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
-    resp.on_hover_text(if key.is_empty() { label.to_string() } else { format!("{label} ({key})") })
+    resp.on_hover_text(if key.is_empty() {
+        label.to_string()
+    } else {
+        format!("{label} ({})", crate::bars::key_label(key))
+    })
 }
 
 /// The graph view without a vault: what it will show, drawn in code (a constellation, not
@@ -807,7 +815,7 @@ fn no_vault(ui: &mut egui::Ui, look: &mut Look) -> Option<GraphAsk> {
             let app = look.style(&[]);
             let mut big = look.font(&app);
             big.size *= 1.45;
-            ui.label(egui::RichText::new("Your knowledge, as a sky of stars").font(big).color(look_text(look)));
+            ui.label(egui::RichText::new(tr("Your knowledge, as a sky of stars")).font(big).color(look_text(look)));
             ui.add_space(6.0);
             ui.label(
                 egui::RichText::new(
@@ -817,7 +825,7 @@ fn no_vault(ui: &mut egui::Ui, look: &mut Look) -> Option<GraphAsk> {
                 .color(text),
             );
             ui.add_space(12.0);
-            if ui.button("Open a vault…").clicked() {
+            if ui.button(tr("Open a vault…")).clicked() {
                 ask = Some(GraphAsk::OpenVault);
             }
         },

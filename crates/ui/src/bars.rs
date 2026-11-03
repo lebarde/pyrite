@@ -8,6 +8,7 @@
 use egui::{Sense, Vec2};
 use pyrite_engine::render::Mode;
 use pyrite_engine::style::{Node, State};
+use pyrite_i18n::{tr, trc};
 use serde_json::json;
 
 use crate::App;
@@ -75,7 +76,8 @@ impl App {
         let spec = self.session.registry().get(id)?;
         let icon = icon.unwrap_or(spec.icon);
         let why = (spec.enabled)(&self.session).or(off);
-        let (label, shortcut) = (spec.label, spec.shortcut);
+        let (label, shortcut) = (tr(spec.label), spec.shortcut);
+        let why = why.map(tr);
         let (rect, resp) = ui.allocate_exact_size(Vec2::splat(BUTTON), Sense::click());
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, why.is_none(), label));
         let state = match (why.is_some(), resp.hovered()) {
@@ -93,7 +95,7 @@ impl App {
         let tip = match why {
             Some(reason) => format!("{label} — {reason}"),
             None if shortcut.is_empty() => label.to_string(),
-            None => format!("{label} ({shortcut})"),
+            None => format!("{label} ({})", key_label(shortcut)),
         };
         Some((resp.on_hover_text(tip), why.is_none()))
     }
@@ -136,7 +138,7 @@ impl App {
         let showing = self.session.tab.graph_view.is_some();
         let id = if showing { "graph.close" } else { "graph.open" };
         let Some((resp, on)) = self.button(ui, "toolbar", id, Some("graph"), None) else { return };
-        let resp = resp.on_hover_text("Mod+click: the whole vault in a new tab");
+        let resp = resp.on_hover_text(tr("Mod+click: the whole vault in a new tab"));
         if resp.clicked() && on {
             if ui.input(|i| i.modifiers.command) {
                 self.run("graph.open", json!({"global": true, "newTab": true}));
@@ -167,7 +169,7 @@ impl App {
                         if on {
                             egui::Popup::menu(&resp).show(|ui| {
                                 for (label, level) in HEADINGS {
-                                    if ui.button(*label).clicked() {
+                                    if ui.button(tr(label)).clicked() {
                                         self.run(id, json!({"level": level}));
                                         self.editor.reveal = true;
                                     }
@@ -190,7 +192,8 @@ impl App {
     }
 }
 
-/// A shortcut as the keyboard names it here: `Mod` is Ctrl (⌘ on macOS), `Alt` is ⌥ there.
+/// A shortcut as the keyboard names it here: `Mod` is Ctrl (⌘ on macOS), `Alt` is ⌥ there;
+/// the keys' names in the user's language (`Maj`, `Entrée` in French).
 pub(crate) fn key_label(keys: &str) -> String {
     let mac = cfg!(target_os = "macos");
     keys.split('+')
@@ -199,10 +202,10 @@ pub(crate) fn key_label(keys: &str) -> String {
             "Mod" => "Ctrl",
             "Alt" if mac => "⌥",
             "Shift" if mac => "⇧",
-            "PageDown" => "PgDn",
-            "PageUp" => "PgUp",
-            "Escape" => "Esc",
-            other => other,
+            "PageDown" => trc("key", "PgDn"),
+            "PageUp" => trc("key", "PgUp"),
+            "Escape" => trc("key", "Esc"),
+            other => trc("key", other),
         })
         .collect::<Vec<_>>()
         .join(if mac { "" } else { "+" })
@@ -225,7 +228,8 @@ impl App {
             .map(|h| {
                 let text = key_label(&h.keys);
                 let keys = ui.painter().layout_no_wrap(text.clone(), self.look.font(&kbd), color(kbd.color));
-                let does = ui.painter().layout_no_wrap(h.label.to_string(), self.look.font(&what), color(what.color));
+                let does =
+                    ui.painter().layout_no_wrap(tr(h.label).to_string(), self.look.font(&what), color(what.color));
                 let boxed = keys.size() + egui::vec2(pad.left + pad.right, pad.top + pad.bottom);
                 let size = egui::vec2(boxed.x + gap + does.size().x, boxed.y.max(does.size().y));
                 (h, text, keys, does, boxed, size)
@@ -251,7 +255,7 @@ impl App {
                 ui.painter().galley(key_rect.center() - keys.size() / 2.0, keys, color(kbd.color));
                 let at = egui::pos2(key_rect.right() + gap, rect.center().y - does.size().y / 2.0);
                 ui.painter().galley(at, does, color(what.color));
-                let name = format!("{text} {}", h.label);
+                let name = format!("{text} {}", tr(h.label));
                 resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &name));
                 let tip = h.command.map_or_else(|| name.clone(), |id| format!("{name} ({id})"));
                 if resp.on_hover_text(tip).clicked()

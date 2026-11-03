@@ -4,6 +4,7 @@
 
 use egui::{Align2, Sense, Stroke, vec2};
 use pyrite_engine::style::Node;
+use pyrite_i18n::tr;
 
 use crate::editor::Action;
 use crate::look::color;
@@ -40,14 +41,14 @@ impl App {
         let mut asked = None;
         ui.scope_builder(egui::UiBuilder::new().max_rect(col), |ui| {
             ui.add_space(hint.margin.top);
-            ui.label(egui::RichText::new("No file is open").font(self.look.font(&hint)).color(color(hint.color)));
+            ui.label(egui::RichText::new(tr("No file is open")).font(self.look.font(&hint)).color(color(hint.color)));
             ui.add_space(hint.margin.bottom);
             for (label, key, id) in [
                 ("Create new note", "Mod+N", "file.new"),
                 ("Go to file", "Mod+O", "nav.quickSwitcher"),
                 ("Close", "Mod+W", "workspace.closeTab"),
             ] {
-                if shell::row(ui, &mut self.look, editor::EDITOR, &["action"], 0.0, label, key, None).clicked() {
+                if shell::row(ui, &mut self.look, editor::EDITOR, &["action"], 0.0, tr(label), key, None).clicked() {
                     asked = Some(id);
                 }
             }
@@ -228,9 +229,9 @@ impl App {
             let resp = ui.allocate_rect(r, Sense::click());
             let hint = self.look.style(&[editor::EDITOR, Node::with("span", &["hint"])]);
             let text = match kind {
-                "graph" => "Graph view — click to show it here",
-                "canvas" => "Canvas — click to show it here",
-                _ => "New tab — click to use it",
+                "graph" => tr("Graph view — click to show it here"),
+                "canvas" => tr("Canvas — click to show it here"),
+                _ => tr("New tab — click to use it"),
             };
             ui.painter().text(r.center(), Align2::CENTER_CENTER, text, self.look.font(&hint), color(hint.color));
             return resp.clicked();

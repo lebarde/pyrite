@@ -660,3 +660,50 @@ fn every_example_runs_on_graph_and_canvas_tabs() {
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// i18n (owner's request, 2026-11-03, step 1: French): every text the window shows from the
+/// engine's data — each command's label and location, the status bar's hints, the settings'
+/// sections, names, descriptions and options — has its French entry. The texts of the code
+/// (`tr("…")`) are checked by `cargo xtask i18n`.
+#[test]
+fn every_text_the_window_shows_is_translated() {
+    use pyrite_i18n::{Lang, tr_in};
+    let s = Session::new(sample_document());
+    let mut missing = Vec::new();
+    let mut check = |t: &str, what: &str| {
+        if !t.is_empty() && tr_in(Lang::Fr, None, t).is_none() {
+            missing.push(format!("{what}: {t:?}"));
+        }
+    };
+    for c in s.registry().all() {
+        check(c.label, c.id);
+        check(c.location, c.id);
+    }
+    // Every context's hints: a sample of sessions in each.
+    let mut contexts = vec![Session::new(sample_document())];
+    let mut graph = Session::new(sample_document());
+    let _ = graph.run("graph.openGlobal", &serde_json::json!({}));
+    contexts.push(graph);
+    for s in &contexts {
+        for h in crate::hints::hints(s) {
+            check(h.label, "hint");
+        }
+    }
+    let names = ["Liberation Mono", "English", "Français"];
+    let desc = crate::cmd::settings::describe(&s);
+    for sec in desc["sections"].as_array().into_iter().flatten() {
+        check(sec["label"].as_str().unwrap_or(""), "section");
+        for set in sec["settings"].as_array().into_iter().flatten() {
+            check(set["label"].as_str().unwrap_or(""), "setting");
+            check(set["doc"].as_str().unwrap_or(""), "setting's doc");
+            check(set["unit"].as_str().unwrap_or(""), "unit");
+            for o in set["options"].as_array().into_iter().flatten() {
+                let label = o["label"].as_str().unwrap_or("");
+                if !names.contains(&label) {
+                    check(label, "option");
+                }
+            }
+        }
+    }
+    assert!(missing.is_empty(), "{} texts have no French:\n{}", missing.len(), missing.join("\n"));
+}

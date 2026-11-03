@@ -101,8 +101,15 @@ pub fn describe(s: &Session) -> Value {
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
         .collect();
     let text = |id: &str, label: &str, doc: &str, value: &str, command: &str, param: &str, placeholder: &str| json!({"id": id, "label": label, "doc": doc, "kind": "text", "value": value, "command": command, "param": param, "placeholder": placeholder});
+    let mut languages = vec![("auto".to_string(), "Automatic (system)".to_string(), json!({"language": "auto"}))];
+    languages.extend(
+        pyrite_i18n::Lang::ALL
+            .iter()
+            .map(|l| (l.code().to_string(), l.name().to_string(), json!({"language": l.code()}))),
+    );
     json!({"sections": [
         {"id": "general", "label": "General", "settings": [
+            choice("language", "Language", "The language of the menus, settings and messages. Automatic: the system's", &s.language_choice, "app.setLanguage", languages),
             {"id": "hints", "label": "Show shortcut hints", "doc": "The status bar shows the keys useful where you are: Pyrite teaches itself as you use it", "kind": "toggle", "value": a.hints, "command": "appearance.toggleHints", "param": "value"},
             {"id": "restoreTabs", "label": "Reopen tabs at startup", "doc": "Opening the vault brings back the notes and graphs that were open in tabs", "kind": "toggle", "value": o.restore_tabs, "command": "workspace.setRestoreTabs", "param": "value"},
         ]},

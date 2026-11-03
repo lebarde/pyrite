@@ -6,6 +6,7 @@
 mod assets;
 mod bench;
 mod docs;
+mod i18n;
 mod layers;
 mod parity;
 mod stats;
@@ -17,10 +18,11 @@ const USAGE: &str = "\
 usage: cargo xtask <command>
 
 commands:
-  ci [--skip a,b]   fmt, clippy, test, assets, layers, docs, parity, wasm (stops at the first failure)
+  ci [--skip a,b]   fmt, clippy, test, assets, layers, docs, i18n, parity, wasm (stops at the first failure)
   layers            enforce the crate layering (xtask/src/layers.rs)
   assets            every asset file is attributed in ATTRIBUTION.md
   docs              progress docs have a status line and a revision history; relative links resolve
+  i18n              every text the code translates (tr, trc, trn) is in each catalog
   parity [--check]  regenerate docs/parity-checklist.md (--check: fail if it is stale)
   wasm              cargo check --target wasm32-unknown-unknown for the wasm-safe crates
   stats [--comments] [--functions]
@@ -38,6 +40,7 @@ fn main() -> ExitCode {
         Some("layers") => layers::run(),
         Some("assets") => assets::run(&root()),
         Some("docs") => docs::run(&root()),
+        Some("i18n") => i18n::run(&root()),
         Some("parity") => parity::run(&root(), rest.contains(&"--check")),
         Some("wasm") => cmd_wasm(),
         Some("stats") => stats::run(&root(), &rest),
@@ -122,7 +125,7 @@ fn cmd_ci(rest: &[&str]) -> Result<(), String> {
         .map(|s| s.split(',').map(str::to_string).collect())
         .unwrap_or_default();
     type Step = (&'static str, fn() -> Result<(), String>);
-    let steps: [Step; 8] = [
+    let steps: [Step; 9] = [
         ("fmt", || {
             let mut c = cargo();
             c.args(["fmt", "--all", "--", "--check"]);
@@ -141,6 +144,7 @@ fn cmd_ci(rest: &[&str]) -> Result<(), String> {
         ("assets", || assets::run(&root())),
         ("layers", layers::run),
         ("docs", || docs::run(&root())),
+        ("i18n", || i18n::run(&root())),
         ("parity", || parity::run(&root(), true)),
         ("wasm", cmd_wasm),
     ];

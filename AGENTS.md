@@ -61,7 +61,7 @@ ship a feature through a panic path, and fix a crash before building on top of i
 
 | Layer | Crate | Job |
 |---|---|---|
-| L0 | `geom` | units, measurements, pure helpers |
+| L0 | `geom`, `i18n` | units, measurements, pure helpers; the user's language (catalogs, lookups) |
 | L1 | `model` | document (blocks = Markdown source lines), positions, vault paths, edit primitives, line classification |
 | L2 | `formats`, `style` | Markdown (CommonMark/GFM), wikilinks `[[...]]`, YAML frontmatter; CSS themes on a style tree |
 | L3 | `render` | Markdown lines to styled runs (inline syntax, Live Preview); later export back ends |
@@ -99,7 +99,7 @@ ship a feature through a panic path, and fix a crash before building on top of i
 ## Quality gates
 
 Before every commit: `cargo xtask ci` (fmt, clippy -D warnings, tests, assets, layers, docs,
-parity, wasm). Commit after every arc of work that builds, with a task id in the message
+i18n, parity, wasm). Commit after every arc of work that builds, with a task id in the message
 (`M2.3: italic`, `G4: atomic save on Windows`). Never commit with a failing gate; never skip a
 gate in CI.
 
@@ -112,6 +112,10 @@ is in view, and keeps the rest until it changes.
 ## Writing Markdown
 
 Pyrite, like Obsidian, shows each line break as a new line (owner's rule, 2026-11-03). In the Markdown you write (docs, notes, bug files; commit messages aside), never wrap a paragraph across lines: write it on one line, however long, and separate paragraphs with a blank line. Lists, tables and code keep their lines. Older files are still wrapped; rewrap a paragraph when you change it.
+
+## Text in the user's language (i18n)
+
+Pyrite speaks English and French (owner's request, 2026-11-03: French is step 1; Spanish, Portuguese, German and Italian come next, then more). The code's text is English; each other language is a gettext catalog, `crates/i18n/locales/<code>.po`, keyed by that English text. Every text a person reads in the window or the command line goes through `pyrite_i18n` at the place it is shown: `tr("…")`, `trc("context", "…")` when one English word has two meanings, `trn("{n} row", "{n} rows", n)` for a count, then `fill(…, &[("name", &value)])` for its `{placeholders}` (never `format!` a sentence to translate). A note's name, a path, a vault's text are never translated. Command ids, JSON results, MCP and the control channel stay English: agents read stable text (the language is per thread; theirs is English). Add each new text's French entry to `fr.po` in the same commit, in French typography (a no-break space before `:` `?` `!` `;`, « guillemets »); `cargo xtask i18n` (part of `ci`) and the engine's `every_text_the_window_shows_is_translated` check it. The language: Settings › General › Language (`app.setLanguage`, saved for the user in the cache folder), `PYRITE_LANG`, else the system's.
 
 ## Bugs
 

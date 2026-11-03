@@ -5,6 +5,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::sync::{Arc, Mutex};
 
+use pyrite_engine::i18n::{fill, tr};
 use pyrite_engine::model::Document;
 use pyrite_engine::{FileAccess, Session, catalog, sample};
 use serde_json::{Value, json};
@@ -84,14 +85,17 @@ fn main() -> ExitCode {
     let verbose = pyrite_engine::log::verbose_from_env() || args.iter().any(|a| a == "--verbose" || a == "-v");
     args.retain(|a| a != "--verbose");
     pyrite_engine::log::set_verbose(verbose);
+    // The help and messages in the user's language (PYRITE_LANG, the choice made in the
+    // window, else the system's); JSON output stays as it is.
+    pyrite_engine::cmd::language::startup(sys_locale::get_locale().as_deref());
     match run(&args) {
         Ok(()) => ExitCode::SUCCESS,
         Err(Failure::Usage(e)) => {
-            eprintln!("error: {e}\n\n{USAGE}");
+            eprintln!("{}\n\n{}", fill(tr("error: {message}"), &[("message", &e)]), tr(USAGE));
             ExitCode::from(2)
         }
         Err(Failure::Run(e)) => {
-            eprintln!("error: {e}");
+            eprintln!("{}", fill(tr("error: {message}"), &[("message", &e)]));
             ExitCode::FAILURE
         }
     }
@@ -99,12 +103,13 @@ fn main() -> ExitCode {
 
 /// A UTF-8 argument (options and command ids); paths stay `OsString`.
 fn utf8(a: &OsString) -> Result<&str, Failure> {
-    a.to_str().ok_or_else(|| Failure::Usage(format!("argument {a:?} is not valid Unicode")))
+    a.to_str()
+        .ok_or_else(|| Failure::Usage(fill(tr("argument {arg} is not valid Unicode"), &[("arg", &format!("{a:?}"))])))
 }
 
 fn value_of<'a>(args: &'a [OsString], i: &mut usize, flag: &str) -> Result<&'a OsString, Failure> {
     *i += 1;
-    args.get(*i).ok_or_else(|| Failure::Usage(format!("{flag} needs a value")))
+    args.get(*i).ok_or_else(|| Failure::Usage(fill(tr("{flag} needs a value"), &[("flag", &flag)])))
 }
 
 fn print(v: &Value) {
@@ -115,10 +120,10 @@ fn print(v: &Value) {
 /// so `grep`, `cut` and `awk` read it).
 fn table(specs: &[&pyrite_engine::CommandSpec]) -> String {
     let id_w = specs.iter().map(|c| c.id.chars().count()).max().unwrap_or(0);
-    let label_w = specs.iter().map(|c| c.label.chars().count()).max().unwrap_or(0);
+    let label_w = specs.iter().map(|c| tr(c.label).chars().count()).max().unwrap_or(0);
     let mut out = String::new();
     for c in specs {
-        let line = format!("{:id_w$}  {:label_w$}  {}", c.id, c.label, c.shortcut);
+        let line = format!("{:id_w$}  {:label_w$}  {}", c.id, tr(c.label), c.shortcut);
         out.push_str(line.trim_end());
         out.push('\n');
     }
@@ -133,14 +138,14 @@ fn open(path: &OsString) -> Result<Session, Failure> {
 }
 
 fn run(args: &[OsString]) -> Result<(), Failure> {
-    let Some(first) = args.first() else { return Err(Failure::Usage("no command".into())) };
+    let Some(first) = args.first() else { return Err(Failure::Usage(tr("no command").into())) };
     match utf8(first)? {
         "--version" | "-V" => {
             println!("pyrite-cli {}", env!("CARGO_PKG_VERSION"));
             Ok(())
         }
         "-h" | "--help" | "help" => {
-            print!("{USAGE}");
+            print!("{}", tr(USAGE));
             Ok(())
         }
         "commands" => {
@@ -148,7 +153,7 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
             let summary = rest.contains(&"--summary");
             let as_json = rest.contains(&"--json");
             if let Some(bad) = rest.iter().find(|a| a.starts_with("--") && !matches!(**a, "--summary" | "--json")) {
-                return Err(Failure::Usage(format!("unknown option `{bad}`")));
+                return Err(Failure::Usage(fill(tr("unknown option `{name}`"), &[("name", &bad)])));
             }
             let only = rest.iter().find(|a| !a.starts_with("--")).copied();
             let s = Session::new(Document::new());
@@ -159,7 +164,7 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
                 .filter(|c| only.is_none_or(|o| c.id == o || c.id.split('.').next() == Some(o)))
                 .collect();
             if specs.is_empty() {
-                return Err(Failure::Usage(format!("no command or area `{}`", only.unwrap_or(""))));
+                return Err(Failure::Usage(fill(tr("no command or area `{name}`"), &[("name", &only.unwrap_or(""))])));
             }
             if summary {
                 for c in specs {
@@ -201,7 +206,7 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
                 .run("file.saveAs", &json!({"path": output.to_string_lossy()}))
                 .map_err(|e| Failure::Run(e.to_string()))?;
             if r.get("lossy") == Some(&Value::Bool(true)) {
-                eprintln!("note: the output format loses some formatting");
+                eprintln!("{}", tr("note: the output format loses some formatting"));
             }
             Ok(())
         }
@@ -219,14 +224,13 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
                 match args.get(i).map(utf8).transpose()? {
                     Some("--control") => {
                         let v = utf8(value_of(args, &mut i, "--control")?)?;
-                        port = Some(
-                            v.parse::<u16>()
-                                .ok()
-                                .filter(|p| *p > 0)
-                                .ok_or_else(|| Failure::Usage(format!("--control: `{v}` is not a port (1-65535)")))?,
-                        );
+                        port = Some(v.parse::<u16>().ok().filter(|p| *p > 0).ok_or_else(|| {
+                            Failure::Usage(fill(tr("--control: `{value}` is not a port (1-65535)"), &[("value", &v)]))
+                        })?);
                     }
-                    Some(other) => return Err(Failure::Usage(format!("unknown option `{other}`"))),
+                    Some(other) => {
+                        return Err(Failure::Usage(fill(tr("unknown option `{name}`"), &[("name", &other)])));
+                    }
                     None => {}
                 }
                 i += 1;
@@ -242,7 +246,7 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
             let session = Arc::new(Mutex::new(session));
             pyrite_agent::control::serve(pyrite_agent::control::session_handler(session), port).map_err(Failure::Run)
         }
-        other => Err(Failure::Usage(format!("unknown command `{other}`"))),
+        other => Err(Failure::Usage(fill(tr("unknown command `{name}`"), &[("name", &other)]))),
     }
 }
 
@@ -283,19 +287,23 @@ fn cmd_run(args: &[OsString]) -> Result<(), Failure> {
                 let (id, params) = match spec.split_once('=') {
                     Some((id, json)) => (
                         id,
-                        serde_json::from_str(json).map_err(|e| Failure::Usage(format!("--cmd {id}: bad JSON: {e}")))?,
+                        serde_json::from_str(json).map_err(|e| {
+                            Failure::Usage(fill(tr("--cmd {id}: bad JSON: {error}"), &[("id", &id), ("error", &e)]))
+                        })?,
                     ),
                     None => (spec, json!({})),
                 };
                 steps.push((id.to_string(), params));
             }
-            other => return Err(Failure::Usage(format!("unknown option `{other}`"))),
+            other => return Err(Failure::Usage(fill(tr("unknown option `{name}`"), &[("name", &other)]))),
         }
         i += 1;
     }
     vault.open(&mut s)?;
     for (n, (id, params)) in steps.iter().enumerate() {
-        let r = s.run(id, params).map_err(|e| Failure::Run(format!("step {} ({id}): {e}", n + 1)))?;
+        let r = s.run(id, params).map_err(|e| {
+            Failure::Run(fill(tr("step {n} ({id}): {error}"), &[("n", &(n + 1)), ("id", &id), ("error", &e)]))
+        })?;
         if !r.as_object().is_some_and(|o| o.is_empty()) {
             print(&r);
         }
@@ -322,7 +330,7 @@ fn cmd_mcp(args: &[OsString]) -> Result<(), Failure> {
             "--read-root" => read = Some(PathBuf::from(value_of(args, &mut i, "--read-root")?)),
             "--write-root" => write = Some(PathBuf::from(value_of(args, &mut i, "--write-root")?)),
             "--author" => author = Some(utf8(value_of(args, &mut i, "--author")?)?.to_string()),
-            other => return Err(Failure::Usage(format!("unknown option `{other}`"))),
+            other => return Err(Failure::Usage(fill(tr("unknown option `{name}`"), &[("name", &other)]))),
         }
         i += 1;
     }

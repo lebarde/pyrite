@@ -100,6 +100,8 @@ fn main() -> ExitCode {
     session.remember_vaults();
     session.keep_snapshots();
     session.remember_workspace();
+    // The window's language: the user's choice, PYRITE_LANG, else the system's.
+    session.remember_language(sys_locale::get_locale().as_deref());
     let mut control = None;
     // Without a vault, a note or the sample named: the last vault opened.
     let mut default_vault = true;
@@ -114,7 +116,11 @@ fn main() -> ExitCode {
                 let dir = if a == "--vault" {
                     i += 1;
                     let Some(dir) = args.get(i) else {
-                        eprintln!("error: --vault needs a folder\n\n{USAGE}");
+                        eprintln!(
+                            "{}\n\n{}",
+                            pyrite_engine::i18n::tr("error: --vault needs a folder"),
+                            pyrite_engine::i18n::tr(USAGE)
+                        );
                         return ExitCode::from(2);
                     };
                     dir.clone()
@@ -128,7 +134,7 @@ fn main() -> ExitCode {
             }
             "--no-vault" => default_vault = false,
             "-h" | "--help" => {
-                print!("{USAGE}");
+                print!("{}", pyrite_engine::i18n::tr(USAGE));
                 return ExitCode::SUCCESS;
             }
             "--control" => {
@@ -147,7 +153,14 @@ fn main() -> ExitCode {
             }
             "--install-desktop" => return install_desktop(),
             flag if flag.starts_with("--") => {
-                eprintln!("error: unknown option `{flag}`\n\n{USAGE}");
+                eprintln!(
+                    "{}\n\n{}",
+                    pyrite_engine::i18n::fill(
+                        pyrite_engine::i18n::tr("error: unknown option `{name}`"),
+                        &[("name", &flag)]
+                    ),
+                    pyrite_engine::i18n::tr(USAGE)
+                );
                 return ExitCode::from(2);
             }
             path => {

@@ -12,6 +12,9 @@ pyrite-ui = { path = "../../crates/ui" }
 eframe = { version = "0.36", default-features = false, features = ["default_fonts", "glow", "accesskit", "wayland", "x11"] }
 egui = "0.36"
 serde_json = { workspace = true }
+# The system's language at startup (i18n): 1Password's, MIT OR Apache-2.0, no dependency on
+# Linux, Windows or macOS.
+sys-locale = "0.3"
 # The system's file dialogs on macOS and Windows (and the fallback elsewhere). MIT.
 rfd = "0.17"
 

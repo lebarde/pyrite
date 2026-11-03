@@ -6,6 +6,7 @@
 //! keeps the undo steps); while dragging, only the picture moves. Themed by `canvas`, `card`
 //! (`.text .file .link .group .is-selected .color-1`…`.color-6`, `:hover`) and `arrow`.
 
+use pyrite_i18n::tr;
 use std::collections::HashMap;
 
 use egui::epaint::CubicBezierShape;
@@ -264,7 +265,7 @@ impl CanvasPane {
             .as_ref()
             .and_then(|root| pyrite_engine::io::open_path(&s.access, &root.join(file)).ok())
             .map(|(doc, _)| doc.blocks.iter().take(40).map(|b| b.content().to_string()).collect::<Vec<_>>().join("\n"))
-            .unwrap_or_else(|| format!("“{file}” is not in the vault"));
+            .unwrap_or_else(|| pyrite_i18n::fill(tr("“{file}” is not in the vault"), &[("file", &file)]));
         self.previews.insert(file.to_string(), text.clone());
         text
     }
@@ -770,7 +771,7 @@ impl CanvasPane {
                             4 => s.tab.canvas.as_ref().is_some_and(|c| !c.redo.is_empty()),
                             _ => true,
                         };
-                        if icon_button(ui, look, icon, tip, enabled, side).clicked() && enabled {
+                        if icon_button(ui, look, icon, tr(tip), enabled, side).clicked() && enabled {
                             ask = match what {
                                 0 => Some(CanvasAsk::AddAndEdit(cx - 125, cy - 30)),
                                 1 => Some(CanvasAsk::PickNote(cx - 200, cy - 200)),

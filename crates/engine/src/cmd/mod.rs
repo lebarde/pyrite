@@ -10,6 +10,7 @@ pub mod edit;
 pub mod file;
 pub mod format;
 pub mod graph;
+pub mod language;
 pub mod layout;
 pub mod links;
 pub mod mentions;
@@ -46,6 +47,7 @@ pub fn registry() -> Registry {
     v.extend(workspace::specs());
     v.extend(appearance::specs());
     v.extend(settings::specs());
+    v.extend(language::specs());
     v.extend(options::specs());
     v.extend(graph::specs());
     v.extend(canvas::specs());

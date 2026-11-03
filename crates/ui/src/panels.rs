@@ -7,6 +7,7 @@ use egui::epaint::text::{LayoutJob, TextWrapping};
 use egui::{Sense, vec2};
 use pyrite_engine::style::{Node, State};
 use pyrite_engine::{LeftView, RightView, Session};
+use pyrite_i18n::tr;
 use serde_json::{Value, json};
 
 use crate::look::{Look, color, paint_box, tint};
@@ -31,9 +32,10 @@ pub fn switcher(
             let style = look.style(&[panel, Node::with("button", classes).state(state)]);
             paint_box(ui.painter(), rect, &style);
             crate::icons::paint(spec.icon, ui.painter(), rect.shrink(5.0), tint(style.color, &style));
-            let (label, key) = (spec.label, spec.shortcut);
+            let (label, key) = (tr(spec.label), spec.shortcut);
             resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, on, label));
-            let tip = if key.is_empty() { label.to_string() } else { format!("{label} ({key})") };
+            let tip =
+                if key.is_empty() { label.to_string() } else { format!("{label} ({})", crate::bars::key_label(key)) };
             if resp.on_hover_text(tip).clicked() && !on {
                 ask = Some(Ask::Run(id, json!({})));
             }
@@ -84,7 +86,7 @@ fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
 
 fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
     let faint = look.style(&[panel, Node::with("span", &["hint"])]);
-    ui.label(egui::RichText::new(text).color(color(faint.color)).font(look.font(&faint)));
+    ui.label(egui::RichText::new(tr(text)).color(color(faint.color)).font(look.font(&faint)));
 }
 
 /// The search pane: a query field (`search.global`'s language), then each matching note and
@@ -133,7 +135,7 @@ impl SearchPane {
         }
         let edit = ui.add(
             egui::TextEdit::singleline(&mut self.query)
-                .hint_text("Search: words, \"phrase\", -word, path:, tag:")
+                .hint_text(tr("Search: words, \"phrase\", -word, path:, tag:"))
                 .desired_width(f32::INFINITY),
         );
         if std::mem::take(&mut self.focus) {
@@ -356,13 +358,13 @@ pub fn bookmarks(ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<
             resp.context_menu(|ui| {
                 crate::menu::title(ui, look, "bookmark", label);
                 ui.separator();
-                if i > 0 && crate::menu::item(ui, look, "undo", "Move up", "", &[], true).clicked() {
+                if i > 0 && crate::menu::item(ui, look, "undo", tr("Move up"), "", &[], true).clicked() {
                     ask = Some(Ask::Run("bookmark.move", json!({"from": i, "to": i - 1})));
                 }
-                if i < last && crate::menu::item(ui, look, "redo", "Move down", "", &[], true).clicked() {
+                if i < last && crate::menu::item(ui, look, "redo", tr("Move down"), "", &[], true).clicked() {
                     ask = Some(Ask::Run("bookmark.move", json!({"from": i, "to": i + 1})));
                 }
-                if crate::menu::command_with(ui, look, s, "bookmark.remove", Some("Remove bookmark"), &["danger"]) {
+                if crate::menu::command_with(ui, look, s, "bookmark.remove", Some(tr("Remove bookmark")), &["danger"]) {
                     ask = Some(Ask::Run("bookmark.remove", json!({"index": i})));
                 }
                 if ask.is_some() {
@@ -450,7 +452,7 @@ impl PropertiesPane {
                     }
                     self.editing = None;
                 }
-                if ui.small_button("×").on_hover_text("Remove Property").clicked() {
+                if ui.small_button("×").on_hover_text(tr("Remove Property")).clicked() {
                     ask = Some(Ask::Run("props.removeProperty", json!({"key": k})));
                 }
             });
@@ -458,8 +460,8 @@ impl PropertiesPane {
         if let Some((mut name, mut value)) = self.adding.take() {
             let mut keep = true;
             ui.horizontal(|ui| {
-                let a = ui.add(egui::TextEdit::singleline(&mut name).hint_text("name").desired_width(name_w - 6.0));
-                let b = ui.add(egui::TextEdit::singleline(&mut value).hint_text("value").desired_width(value_w));
+                let a = ui.add(egui::TextEdit::singleline(&mut name).hint_text(tr("name")).desired_width(name_w - 6.0));
+                let b = ui.add(egui::TextEdit::singleline(&mut value).hint_text(tr("value")).desired_width(value_w));
                 let enter = ui.input(|i| i.key_pressed(egui::Key::Enter)) && (a.lost_focus() || b.lost_focus());
                 if ui.small_button("✓").clicked() || enter {
                     if !name.trim().is_empty() {
@@ -472,7 +474,7 @@ impl PropertiesPane {
                 self.adding = Some((name, value));
             }
         }
-        if self.adding.is_none() && row(ui, look, BACKLINKS, &["action"], 0.0, "Add property", "", None).clicked() {
+        if self.adding.is_none() && row(ui, look, BACKLINKS, &["action"], 0.0, tr("Add property"), "", None).clicked() {
             self.adding = Some((String::new(), String::new()));
         }
         ask

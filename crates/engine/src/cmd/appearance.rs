@@ -227,6 +227,10 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("appearance.toggleFormatBar", "Toggle Formatting Bar", "Settings › Editor", toggle_format_bar)
             .example(r#"{"value": false}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.toggleHints", "Toggle Shortcut Hints", "Settings › General", toggle_hints)
+            .note("the status bar shows the shortcuts useful where you are")
+            .example(r#"{"value": false}"#)
+            .keeps_document(),
         CommandSpec::new("appearance.setFormatBar", "Formatting Bar Position", "Settings › Editor", set_format_bar)
             .note("in the note's frame: above it (default), under it, or hidden")
             .example(r#"{"position": "bottom"}"#)
@@ -292,6 +296,11 @@ fn toggle_scheme(s: &mut Session, _: NoParams) -> CmdResult {
 
 /// The bar of Markdown formatting buttons under the note (the window shows it; saved in the
 /// vault like the appearance).
+fn toggle_hints(s: &mut Session, v: Toggle) -> CmdResult {
+    s.appearance.hints = v.value.unwrap_or(!s.appearance.hints);
+    done(s, json!({"hints": s.appearance.hints}))
+}
+
 fn toggle_inline_title(s: &mut Session, v: Toggle) -> CmdResult {
     s.appearance.inline_title = v.value.unwrap_or(!s.appearance.inline_title);
     done(s, json!({"inlineTitle": s.appearance.inline_title}))

@@ -509,6 +509,9 @@ impl App {
                         ui.label(egui::RichText::new(mode).color(c).font(f.clone()));
                         ui.separator();
                         ui.label(egui::RichText::new(&self.session.status).color(c).font(f));
+                        if self.session.appearance.hints {
+                            self.hints(ui);
+                        }
                     });
                 });
             borders(&ctx, &r.response, &status);

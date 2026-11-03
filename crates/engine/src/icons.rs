@@ -134,6 +134,11 @@ pub const ICONS: &[(&str, &str)] = &[
     ("text-size", "M3 19L8.5 5L14 19 M5 14h7 M15 19l3-8 3 8 M16 16.5h4"),
     // A bar of buttons under lines of text.
     ("formatbar", "M3 14h18v6H3z M6.5 17h2 M11 17h2 M15.5 17h2 M5 5h14 M5 9h10"),
+    // A keyboard: three rows of keys, the space bar.
+    (
+        "keyboard",
+        "M3 6h18v12H3z M6 9.5h1 M9.5 9.5h1 M13 9.5h1 M16.5 9.5h1 M6 12.5h1 M9.5 12.5h1 M13 12.5h1 M16.5 12.5h1 M8 15.5h8",
+    ),
     ("check-circle", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M8 12.5l3 3 5-6"),
     ("enter", "M20 4v7a4 4 0 0 1 -4 4H5 M9 11l-4 4 4 4"),
     ("delete-left", "M8 5h13v14H8l-6-7z M11 9l6 6 M17 9l-6 6"),
@@ -338,6 +343,8 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setAccentColor" => "droplet",
         "appearance.setFontSize" => "text-size",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
+        "appearance.toggleHints" | "workspace.hints" => "keyboard",
+        "graph.toggleScope" => "graph",
         "appearance.toggleInlineTitle" => "heading",
         "appearance.vocabulary" => "read",
         "appearance.checkTheme" => "check-circle",

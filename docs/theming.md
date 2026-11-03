@@ -26,7 +26,7 @@ app (:root, .theme-light | .theme-dark)
   tabbar > tab (.is-active :hover) > button, tabbar > button       the tabs, a tab's ×, New Tab
   sidebar (.explorer | .backlinks) > h2, button (.is-active :hover),
                                     item (.folder .note .action .section .is-active :hover) > span.hint
-  statusbar
+  statusbar > kbd, span.hint                                      shortcut hints: their keys, what they do
   canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
                                                                   a canvas board
   graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)

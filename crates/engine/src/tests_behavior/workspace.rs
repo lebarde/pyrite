@@ -414,3 +414,53 @@ fn a_new_note_opens_in_a_new_tab() {
     assert_eq!(tab_titles(&s), ["A", "Untitled 2"]);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Shortcut hints (owner's request, 2026-11-03): the keys useful where the user is, each the
+/// shortcut of its command; the graph toggles between the vault and the note.
+#[test]
+fn shortcut_hints_follow_the_context() {
+    let (dir, mut s) = temp_vault("hints");
+    std::fs::write(dir.join("A.md"), "alpha [[B]]\n- [ ] task").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let ctx = |s: &mut Session| s.run("workspace.hints", &json!({})).unwrap();
+    let keys = |r: &serde_json::Value| -> Vec<String> {
+        r["hints"].as_array().unwrap().iter().map(|h| h["keys"].as_str().unwrap().to_string()).collect()
+    };
+    let r = ctx(&mut s);
+    assert_eq!(r["context"], json!("emptyTab"));
+    assert!(keys(&r).contains(&"Mod+N".to_string()));
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let r = ctx(&mut s);
+    assert_eq!(r["context"], json!("editing"));
+    assert_eq!(keys(&r).first().map(String::as_str), Some("Mod+P"), "the palette first");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 8}, "focus": {"block": 0, "off": 8}})).unwrap();
+    let r = ctx(&mut s);
+    assert_eq!(r["context"], json!("onLink"));
+    assert!(keys(&r).contains(&"Mod+Enter".to_string()));
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 5}})).unwrap();
+    assert!(keys(&ctx(&mut s)).contains(&"Mod+B".to_string()));
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 7}, "focus": {"block": 1, "off": 7}})).unwrap();
+    assert_eq!(ctx(&mut s)["context"], json!("onTask"));
+    // Every hint naming a command gives its shortcut.
+    for h in ctx(&mut s)["hints"].as_array().unwrap() {
+        if let Some(id) = h["command"].as_str() {
+            assert_eq!(s.registry().get(id).unwrap().shortcut, h["keys"].as_str().unwrap());
+        }
+    }
+    s.run("graph.openGlobal", &json!({})).unwrap();
+    assert_eq!(ctx(&mut s)["context"], json!({"graph": {"local": false}}));
+    s.run("graph.toggleScope", &json!({})).unwrap();
+    assert!(s.tab.graph_view.as_ref().is_some_and(|g| g.local), "this note's graph");
+    s.run("graph.toggleScope", &json!({})).unwrap();
+    assert!(s.tab.graph_view.as_ref().is_some_and(|g| !g.local), "the vault's again");
+    s.run("graph.close", &json!({})).unwrap();
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    assert_eq!(keys(&ctx(&mut s)).first().map(String::as_str), Some("Mod+E"));
+    // The setting: saved in the vault.
+    s.run("appearance.toggleHints", &json!({"value": false})).unwrap();
+    let mut t = Session::new(pyrite_model::Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(!t.appearance.hints);
+    let _ = std::fs::remove_dir_all(&dir);
+}

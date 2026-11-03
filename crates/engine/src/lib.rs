@@ -18,6 +18,7 @@ pub mod disk;
 pub mod fuzzy;
 pub mod graph;
 pub mod graph_view;
+pub mod hints;
 pub mod icons;
 pub mod io;
 pub mod log;

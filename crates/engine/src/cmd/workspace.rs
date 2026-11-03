@@ -59,6 +59,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .also_key("Mod+Shift+P")
             .example(r#"{"query": ""}"#)
             .keeps_document(),
+        CommandSpec::new("workspace.hints", "Shortcut Hints", "Agents", hints)
+            .note("the shortcuts useful where the user is (the status bar shows them), and that place")
+            .example("{}")
+            .keeps_document(),
         CommandSpec::new("workspace.toggleLeftSidebar", "Toggle Left Sidebar", "View › Sidebars", toggle_left)
             .keeps_document(),
         CommandSpec::new("workspace.toggleRightSidebar", "Toggle Right Sidebar", "View › Sidebars", toggle_right)
@@ -270,6 +274,10 @@ pub(crate) fn leave(s: &mut Session) -> Result<bool, CmdError> {
 
 fn tabs_json(s: &Session) -> Value {
     json!({"tabs": s.tabs(), "active": s.active_tab(), "panes": s.panes()})
+}
+
+fn hints(s: &mut Session, _: NoParams) -> CmdResult {
+    Ok(json!({"context": crate::hints::context(s), "hints": crate::hints::hints(s)}))
 }
 
 fn new_tab(s: &mut Session, _: NoParams) -> CmdResult {

@@ -12,6 +12,7 @@ use serde_json::json;
 use crate::App;
 use crate::icons;
 use crate::look;
+use crate::look::{color, paint_box};
 
 /// The ribbon's buttons, top to bottom (each shows its command's icon), under the left panel's
 /// toggle in the title bar.
@@ -178,5 +179,66 @@ impl App {
                 }
             }
         });
+    }
+}
+
+/// A shortcut as the keyboard names it here: `Mod` is Ctrl (⌘ on macOS), `Alt` is ⌥ there.
+pub(crate) fn key_label(keys: &str) -> String {
+    let mac = cfg!(target_os = "macos");
+    keys.split('+')
+        .map(|k| match k {
+            "Mod" if mac => "⌘",
+            "Mod" => "Ctrl",
+            "Alt" if mac => "⌥",
+            "Shift" if mac => "⇧",
+            "PageDown" => "PgDn",
+            "PageUp" => "PgUp",
+            "Escape" => "Esc",
+            other => other,
+        })
+        .collect::<Vec<_>>()
+        .join(if mac { "" } else { "+" })
+}
+
+impl App {
+    /// The shortcut hints at the status bar's right end ([`pyrite_engine::hints`]): each key
+    /// in its box, what it does after it. A click on one runs its command, which teaches the
+    /// key too.
+    pub(crate) fn hints(&mut self, ui: &mut egui::Ui) {
+        let hints = pyrite_engine::hints::hints(&self.session);
+        let kbd = self.look.style(&[Node::new("statusbar"), Node::new("kbd")]);
+        let what = self.look.style(&[Node::new("statusbar"), Node::with("span", &["hint"])]);
+        let mut run = None;
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            for h in hints.iter().rev() {
+                ui.add_space(10.0);
+                // One widget per hint: the keys in their box, then what they do.
+                let text = key_label(&h.keys);
+                let keys = ui.painter().layout_no_wrap(text.clone(), self.look.font(&kbd), color(kbd.color));
+                let does = ui.painter().layout_no_wrap(h.label.to_string(), self.look.font(&what), color(what.color));
+                let pad = kbd.padding;
+                let boxed = keys.size() + egui::vec2(pad.left + pad.right, pad.top + pad.bottom);
+                let gap = 6.0;
+                let size = egui::vec2(boxed.x + gap + does.size().x, boxed.y.max(does.size().y));
+                let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click());
+                let key_rect =
+                    egui::Rect::from_min_size(egui::pos2(rect.left(), rect.center().y - boxed.y / 2.0), boxed);
+                paint_box(ui.painter(), key_rect, &kbd);
+                ui.painter().galley(key_rect.center() - keys.size() / 2.0, keys, color(kbd.color));
+                let at = egui::pos2(key_rect.right() + gap, rect.center().y - does.size().y / 2.0);
+                ui.painter().galley(at, does, color(what.color));
+                let name = format!("{text} {}", h.label);
+                resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &name));
+                let tip = h.command.map_or_else(|| name.clone(), |id| format!("{name} ({id})"));
+                if resp.on_hover_text(tip).clicked()
+                    && let Some(id) = h.command
+                {
+                    run = Some(id);
+                }
+            }
+        });
+        if let Some(id) = run {
+            self.run(id, serde_json::json!({}));
+        }
     }
 }

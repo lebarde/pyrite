@@ -165,6 +165,8 @@ pub const NODES: &[NodeDef] = &[
     ),
     node("input", &[], &[], &["palette"], "the palette's search field"),
     node("kbd", &[], &[], &["item"], "a command's shortcut"),
+    node("kbd", &[], &[], &["statusbar"], "a shortcut hint's keys, in the status bar"),
+    node("span", &["hint"], &[], &["statusbar"], "what a shortcut hint's keys do"),
     node("editor", &[], &[], &["app"], "the note"),
     node("p", P, &[], &["editor"], "a paragraph line (`.footnote-def`: a footnote's definition, `[^1]: …`)"),
     node("h1", LINE, &[], &["editor"], "a heading line, `#`"),

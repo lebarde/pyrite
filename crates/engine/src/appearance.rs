@@ -178,6 +178,8 @@ pub struct Appearance {
     pub format_bar_bottom: bool,
     /// The note's name shows on top of it, as its title, editable (Settings › Appearance).
     pub inline_title: bool,
+    /// The status bar shows the shortcuts useful where the user is ([`crate::hints`]).
+    pub hints: bool,
     built: Arc<Theme>,
 }
 
@@ -192,6 +194,7 @@ impl Default for Appearance {
             format_bar: true,
             format_bar_bottom: false,
             inline_title: true,
+            hints: true,
             built: Arc::new(Theme::default()),
         };
         a.rebuild();
@@ -315,6 +318,8 @@ pub struct Settings {
     pub format_bar_bottom: Option<bool>,
     /// Whether the inline title shows (`None`: it does).
     pub inline_title: Option<bool>,
+    /// Whether the status bar shows shortcut hints (`None`: it does).
+    pub hints: Option<bool>,
 }
 
 /// A name usable as a file name: letters, digits, space, `-`, `_`, `.`, not starting with a
@@ -352,6 +357,7 @@ impl Appearance {
             format_bar: Some(self.format_bar),
             format_bar_bottom: Some(self.format_bar_bottom),
             inline_title: Some(self.inline_title),
+            hints: Some(self.hints),
         }
     }
 
@@ -397,6 +403,7 @@ impl Appearance {
         self.format_bar = settings.format_bar.unwrap_or(true);
         self.format_bar_bottom = settings.format_bar_bottom.unwrap_or(false);
         self.inline_title = settings.inline_title.unwrap_or(true);
+        self.hints = settings.hints.unwrap_or(true);
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {
             let path = sheet_path(root, folder, name);
             match io::read_text(access, &path, pyrite_style::parse::MAX_CSS_BYTES) {

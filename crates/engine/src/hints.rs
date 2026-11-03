@@ -1,0 +1,161 @@
+//! Shortcut hints: the few keys worth knowing where the user is, shown in the status bar so
+//! that Pyrite teaches itself as it is used (owner's request, 2026-11-03, after Zellij's
+//! bar). The context is read from the session: the active tab's view (note, graph, canvas,
+//! an empty tab), the view mode, the selection, what the caret is on (a link, a task). The
+//! keys are the registry's shortcuts, so a hint never names a key that does something else;
+//! a few keys the window handles itself in a view (Escape over the graph) are named as such.
+//!
+//! The window shows [`hints`] when Settings › General › Show shortcut hints is on
+//! (`appearance.toggleHints`); agents read them with `workspace.hints`.
+
+use serde::Serialize;
+
+use crate::Session;
+use crate::render::Mode;
+
+/// One hint: the keys to press, what they do.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Hint {
+    /// Portable form: `Mod+P`, `Escape` (`Mod` is Ctrl, ⌘ on macOS).
+    pub keys: String,
+    /// What they do, in a few words.
+    pub label: &'static str,
+    /// The command the keys run, when they run one.
+    pub command: Option<&'static str>,
+}
+
+/// The most hints shown at once: a status bar has room for a few.
+pub const MAX_HINTS: usize = 6;
+
+/// Where the user is, as far as the hints are concerned.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Context {
+    /// No vault is open.
+    NoVault,
+    /// A new tab, nothing open in it.
+    EmptyTab,
+    /// The graph view (the whole vault's, or the active note's).
+    Graph {
+        local: bool,
+    },
+    Canvas,
+    /// A note in Reading view.
+    Reading,
+    /// A note being edited, the caret on a link.
+    OnLink,
+    /// A note being edited, text selected.
+    Selection,
+    /// A note being edited, the caret on a task.
+    OnTask,
+    /// A note being edited.
+    Editing,
+}
+
+/// What the user is doing now.
+pub fn context(s: &Session) -> Context {
+    let tab = &s.tab;
+    if let Some(g) = &tab.graph_view {
+        return Context::Graph { local: g.local };
+    }
+    if tab.canvas.is_some() {
+        return Context::Canvas;
+    }
+    if s.tab_is_empty() {
+        return if s.vault_root.is_some() { Context::EmptyTab } else { Context::NoVault };
+    }
+    if s.appearance.mode == Mode::Reading {
+        return Context::Reading;
+    }
+    if !tab.sel.is_collapsed() {
+        return Context::Selection;
+    }
+    if crate::cmd::links::link_at(s, tab.sel.focus).is_some() {
+        return Context::OnLink;
+    }
+    let kind = tab.doc.block(tab.sel.focus.block).map(|b| b.kind);
+    if matches!(kind, Some(pyrite_model::BlockKind::ListTask { .. })) {
+        return Context::OnTask;
+    }
+    Context::Editing
+}
+
+/// The hints for where the user is, most useful first, at most [`MAX_HINTS`].
+pub fn hints(s: &Session) -> Vec<Hint> {
+    // (command, label): the command's shortcut is the key; `None` names a key the window
+    // handles itself in that view.
+    let wanted: &[(Result<&'static str, &'static str>, &'static str)] = match context(s) {
+        Context::NoVault => &[
+            (Ok("workspace.commandPalette"), "Commands"),
+            (Ok("workspace.openSettings"), "Settings"),
+            (Ok("workspace.toggleFullscreen"), "Full screen"),
+        ],
+        Context::EmptyTab => &[
+            (Ok("file.new"), "New note"),
+            (Ok("nav.quickSwitcher"), "Go to file"),
+            (Ok("workspace.closeTab"), "Close tab"),
+            (Ok("graph.openGlobal"), "Graph view"),
+            (Ok("workspace.commandPalette"), "Commands"),
+        ],
+        Context::Graph { local } => &[
+            (Err("Escape"), "Back to the note"),
+            (Ok("graph.toggleScope"), if local { "Whole vault" } else { "This note" }),
+            (Ok("graph.zoomIn"), "Zoom in"),
+            (Ok("graph.zoomOut"), "Zoom out"),
+            (Ok("graph.zoomToFit"), "Fit"),
+            (Err("Space"), "Time-lapse"),
+        ],
+        Context::Canvas => &[
+            (Err("Double-click"), "New card"),
+            (Err("Delete"), "Delete selected"),
+            (Ok("edit.undo"), "Undo"),
+            (Ok("workspace.commandPalette"), "Commands"),
+        ],
+        Context::Reading => &[
+            (Ok("workspace.togglePreviewMode"), "Edit"),
+            (Ok("find.find"), "Find"),
+            (Ok("nav.quickSwitcher"), "Go to file"),
+            (Ok("graph.openGlobal"), "Graph view"),
+            (Ok("workspace.commandPalette"), "Commands"),
+        ],
+        Context::OnLink => &[
+            (Ok("link.followLink"), "Follow link"),
+            (Ok("link.openInSplit"), "Open beside"),
+            (Ok("graph.openGlobal"), "Graph view"),
+            (Ok("workspace.commandPalette"), "Commands"),
+        ],
+        Context::Selection => &[
+            (Ok("format.bold"), "Bold"),
+            (Ok("format.italic"), "Italic"),
+            (Ok("link.insertWikilink"), "Link"),
+            (Ok("edit.copy"), "Copy"),
+            (Ok("edit.cut"), "Cut"),
+            (Ok("workspace.commandPalette"), "Commands"),
+        ],
+        Context::OnTask => &[
+            (Ok("format.toggleTask"), "Tick"),
+            (Ok("text.enter"), "Next task"),
+            (Ok("workspace.commandPalette"), "Commands"),
+        ],
+        Context::Editing => &[
+            (Ok("workspace.commandPalette"), "Commands"),
+            (Ok("nav.quickSwitcher"), "Go to file"),
+            (Ok("graph.openGlobal"), "Graph view"),
+            (Ok("workspace.togglePreviewMode"), "Reading view"),
+            (Ok("link.insertWikilink"), "Link"),
+            (Ok("file.new"), "New note"),
+        ],
+    };
+    let reg = s.registry();
+    wanted
+        .iter()
+        .filter_map(|(key, label)| match key {
+            Ok(id) => {
+                let spec = reg.get(id).filter(|c| !c.shortcut.is_empty())?;
+                Some(Hint { keys: spec.shortcut.to_string(), label, command: Some(spec.id) })
+            }
+            Err(keys) => Some(Hint { keys: (*keys).to_string(), label, command: None }),
+        })
+        .take(MAX_HINTS)
+        .collect()
+}

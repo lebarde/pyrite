@@ -9,7 +9,7 @@
  *     formatbar (.top .bottom) > button (:hover :active :disabled)
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, button (.is-active :hover), item (.folder .note .action .is-active :hover) > span.hint
- *     statusbar
+ *     statusbar > kbd, span.hint (shortcut hints)
  *     canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
@@ -229,6 +229,8 @@ palette item { padding: 4px 8px; border-radius: var(--radius); }
 palette item:hover { background: var(--background-hover); }
 palette item.is-selected { background: var(--active); }
 palette item:disabled { color: var(--text-faint); }
+statusbar kbd { color: var(--text); font-family: var(--font-monospace); font-size: 0.85em; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 4px; }
+statusbar span.hint { color: var(--text-muted); font-size: 0.9em; }
 palette kbd { color: var(--text-muted); font-family: var(--font-monospace); font-size: 0.85em; }
 palette span.location { color: var(--text-faint); font-size: 0.85em; }
 

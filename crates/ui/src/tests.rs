@@ -1905,3 +1905,23 @@ fn the_formatting_bar_sits_in_the_notes_frame() {
     h.run();
     assert!(h.query_by_label("Bold").is_none());
 }
+
+/// The status bar shows the shortcuts useful where the user is (owner's request,
+/// 2026-11-03); a click on one runs it; the setting hides them.
+#[test]
+fn the_status_bar_teaches_the_shortcuts() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    let palette = format!("{} Commands", crate::bars::key_label("Mod+P"));
+    h.get_by_label(&palette).click();
+    h.run();
+    assert!(h.state().palette.is_some(), "the hint ran its command");
+    h.key_press(Key::Escape);
+    h.run();
+    h.state_mut().run("select.all", json!({}));
+    h.run();
+    h.get_by_label(&format!("{} Bold", crate::bars::key_label("Mod+B")));
+    h.state_mut().run("appearance.toggleHints", json!({"value": false}));
+    h.run();
+    assert!(h.query_by_label(&format!("{} Bold", crate::bars::key_label("Mod+B"))).is_none());
+}

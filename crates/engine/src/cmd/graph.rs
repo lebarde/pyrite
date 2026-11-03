@@ -183,6 +183,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"depth": 2}"#)
             .when(|s| if active_note(s).is_some() { None } else { Some("open a note of the vault first") })
             .keeps_document(),
+        CommandSpec::new("graph.toggleScope", "Toggle Vault / This Note", "View › Graph", toggle_scope)
+            .note("the graph shown: the whole vault's, or the active note's local graph")
+            .key("Mod+Shift+G")
+            .when(|s| if s.tab.graph_view.is_some() && active_note(s).is_some() { None } else { Some("open the graph view over a note first") })
+            .keeps_document(),
         CommandSpec::new("graph.close", "Close Graph View", "View › Graph", close)
             .when(shown)
             .keeps_document(),
@@ -272,6 +277,12 @@ fn open_global(s: &mut Session, v: OpenGlobal) -> CmdResult {
     }
     s.graph_filters = query.clone();
     opened(s, GraphView { local: false, query, ..GraphView::default() })
+}
+
+/// Over the graph view: the whole vault's graph becomes the note's local graph, and back.
+fn toggle_scope(s: &mut Session, _: NoParams) -> CmdResult {
+    let local = s.tab.graph_view.as_ref().is_some_and(|g| g.local);
+    s.run(if local { "graph.openGlobal" } else { "graph.openLocal" }, &json!({}))
 }
 
 fn open_local(s: &mut Session, v: OpenLocal) -> CmdResult {

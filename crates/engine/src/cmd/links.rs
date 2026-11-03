@@ -446,7 +446,7 @@ fn show_backlinks(s: &mut Session, v: NotePath) -> CmdResult {
 
 /// The link at a position of the document (any kind: wikilink, embed, Markdown link, URL),
 /// as the renderer finds it: its target and whether it points outside the vault.
-fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
+pub(crate) fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
     let b = s.tab.doc.block(at.block)?;
     if b.kind == pyrite_model::BlockKind::CodeBlock {
         return None;

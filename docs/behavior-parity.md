@@ -34,6 +34,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Change the appearance with a vault open | saved in the vault's settings folder (`.pyrite/`), restored when the vault opens; never blocks the change | `appearance_settings_are_saved_in_the_vault`, `appearance_changes_apply_even_when_they_cannot_be_saved` |
 | New Note (`Mod+N`) with a vault | creates `Untitled.md` (`Untitled 1.md`…; the name is the "Name of new notes" setting) in the vault or folder and opens it in a new tab (an empty tab takes it; owner's choice); the inline title has the focus, its name selected: typing replaces it, Enter renames the file | `new_note_creates_an_untitled_file_in_the_vault`, `a_new_note_opens_in_a_new_tab`, `new_notes_take_the_name_setting`, `a_new_note_selects_its_title` (crates/ui) |
 | Command palette | `Mod+P` (as in Obsidian) and `Mod+Shift+P` | `shortcuts_are_unique` |
+| The formatting bar (Pyrite's own; Obsidian has none) | in the focused pane's frame, over a note: above it by default, under it or hidden (Settings › Editor, `appearance.setFormatBar`), saved in the vault | `the_formatting_bar_sits_in_the_notes_frame` (crates/ui), `every_setting_is_a_command_that_accepts_its_values` |
 | Delete a note | it moves to the vault's `.trash/` folder; outside a vault, deleting for good needs `permanent` | `deleting_a_note_moves_it_to_the_vault_trash` |
 | Copy, Cut, Paste | the selection goes to the clipboard; paste replaces the selection | `copy_cut_and_paste_use_the_session_clipboard` |
 | Open today's daily note | `YYYY-MM-DD.md` at the vault root, created if missing (today on the local clock; UTC on the web) | `the_daily_note_is_created_once_then_opened` |
@@ -108,6 +109,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-03 | minor | The formatting bar in the note's frame, above it by default |
 | 2026-11-03 | minor | The vault picker completes typed paths (Tab, Enter) |
 | 2026-11-03 | minor | Reading view doesn't edit the note from the window; New Note in a new tab, its title selected; `Mod+P` |
 | 2026-10-23 | minor | Switching vaults closes the old vault's tabs |

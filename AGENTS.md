@@ -109,6 +109,10 @@ path; the results and what to optimize next are in [`docs/performance.md`](docs/
 A view never does work proportional to the vault or the note at every frame: it works on what
 is in view, and keeps the rest until it changes.
 
+## Writing Markdown
+
+Pyrite, like Obsidian, shows each line break as a new line (owner's rule, 2026-11-03). In the Markdown you write (docs, notes, bug files; commit messages aside), never wrap a paragraph across lines: write it on one line, however long, and separate paragraphs with a blank line. Lists, tables and code keep their lines. Older files are still wrapped; rewrap a paragraph when you change it.
+
 ## Bugs
 
 The owner files bugs in `bugs/`, one Markdown file per bug ([`bugs/README.md`](bugs/README.md));

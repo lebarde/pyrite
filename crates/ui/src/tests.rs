@@ -974,13 +974,15 @@ fn the_formatting_bar_is_hidden_from_the_settings() {
     h.get_by_label("Italic").click();
     h.run();
     assert!(h.state().session.tab.doc.block(1).is_some_and(|b| b.text.contains("*command*")));
-    // Mod+, opens the settings (a command); the Editor section's checkbox hides the bar.
+    // Mod+, opens the settings (a command); the Editor section's choice hides the bar.
     h.key_press_modifiers(Modifiers::COMMAND, Key::Comma);
     h.run();
     assert!(h.state().settings.is_some());
     h.get_by_label("Editor").click();
     h.run();
-    h.get_by_label("Show formatting bar").click();
+    h.get_by_value("Above the note").click();
+    h.run();
+    h.get_by_label("Hidden").click();
     h.run();
     assert!(!h.state().session.appearance.format_bar);
     assert!(h.query_by_label("Italic").is_none());
@@ -1879,4 +1881,27 @@ fn the_side_panels_edge_is_easy_to_catch() {
     }
     assert!(caught.len() >= 11, "{caught:?}");
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Owner's request (2026-11-03): the formatting bar belongs to the note's frame, above it by
+/// default (as in a word processor); Settings › Editor puts it under the note or hides it.
+#[test]
+fn the_formatting_bar_sits_in_the_notes_frame() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    let first_line =
+        |h: &Harness<'static, App>| h.state().editor.lines.first().map(|l| l.screen_rect().top()).expect("a line");
+    let bold = h.get_by_label("Bold").rect();
+    assert!(bold.bottom() <= first_line(&h), "above the note");
+    let tabs = h.get_all_by_label("New tab").next().expect("New Tab").rect();
+    assert!(bold.top() >= tabs.bottom(), "under the tabs, in the pane");
+    h.state_mut().run("appearance.setFormatBar", json!({"position": "bottom"}));
+    h.run();
+    let bold = h.get_by_label("Bold").rect();
+    assert!(bold.top() >= first_line(&h), "under the note");
+    let status = h.get_by_label("Live Preview").rect();
+    assert!(bold.bottom() <= status.top());
+    h.state_mut().run("appearance.setFormatBar", json!({"position": "hidden"}));
+    h.run();
+    assert!(h.query_by_label("Bold").is_none());
 }

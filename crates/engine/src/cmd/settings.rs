@@ -92,6 +92,10 @@ pub fn describe(s: &Session) -> Value {
     .into_iter()
     .map(|(v, l)| (v.to_string(), l.to_string(), json!({"location": v})))
     .collect();
+    let bar_places = [("top", "Above the note"), ("bottom", "Under the note"), ("hidden", "Hidden")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"position": v})))
+        .collect();
     let modes = [("normal", "Normal: the whole window"), ("focus", "Focus Mode: only the note")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
@@ -103,7 +107,7 @@ pub fn describe(s: &Session) -> Value {
         ]},
         {"id": "editor", "label": "Editor", "settings": [
             choice("view", "Default view", "How notes show when they open: Live Preview hides the Markdown syntax except where the caret is", mode, "workspace.setViewMode", views),
-            {"id": "formatBar", "label": "Show formatting bar", "doc": "The bar of Markdown buttons under the note", "kind": "toggle", "value": a.format_bar, "command": "appearance.toggleFormatBar", "param": "value"},
+            choice("formatBar", "Formatting bar", "The bar of Markdown buttons, in the note's frame", crate::cmd::appearance::format_bar_place(a), "appearance.setFormatBar", bar_places),
         ]},
         {"id": "fullscreen", "label": "Full screen", "settings": [
             choice("fullscreenMode", "Full screen mode", "What F11 shows: the whole window, or Focus Mode with only the note", o.fullscreen_mode.name(), "workspace.setFullscreenMode", modes),

@@ -189,6 +189,7 @@ impl App {
             asks.tab = Some(a);
         }
         if pane.id == layout.focus {
+            self.pane_formatbar(ui, pane.id);
             let (g, e) = self.active_pane(ui, ctx);
             if g.is_some() {
                 asks.graph = g;
@@ -197,6 +198,25 @@ impl App {
         } else if self.other_pane(ui, pane.id, pane.shown) {
             asks.focus = Some(pane.shown);
         }
+    }
+
+    /// The formatting bar, in the focused pane's frame (the eye finds it by the note): above
+    /// the note, or under it (Settings › Editor › Formatting bar), over a note only.
+    pub(crate) fn pane_formatbar(&mut self, ui: &mut egui::Ui, pane: u64) {
+        let a = &self.session.appearance;
+        let note = self.session.tab.graph_view.is_none() && self.session.tab.canvas.is_none();
+        if !a.format_bar || !note || self.shows_empty_tab() {
+            return;
+        }
+        let bottom = a.format_bar_bottom;
+        let style = self.look.style(&[Node::with("formatbar", if bottom { &["bottom"] } else { &["top"] })]);
+        if style.hidden {
+            return;
+        }
+        let id = egui::Id::new(("formatbar", pane));
+        let panel = if bottom { egui::Panel::bottom(id) } else { egui::Panel::top(id) };
+        let r = panel.show_separator_line(false).frame(look::frame(&style)).show(ui, |ui| self.formatbar(ui));
+        look::paint_borders(&ui.ctx().layer_painter(r.response.layer_id), r.response.rect, &style);
     }
 
     /// A pane without the focus: tab `id`'s note, read only (a graph, a canvas or an empty

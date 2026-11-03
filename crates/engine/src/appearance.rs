@@ -171,8 +171,11 @@ pub struct Appearance {
     pub snippets: Vec<Sheet>,
     /// Accent colour, fonts, text size: layered last.
     pub settings: ThemeSettings,
-    /// The formatting bar shows under the note (Settings › Editor).
+    /// The formatting bar shows in the note's frame (Settings › Editor).
     pub format_bar: bool,
+    /// It shows under the note rather than above it (above by default, like a word
+    /// processor's: owner's choice, 2026-11-03).
+    pub format_bar_bottom: bool,
     /// The note's name shows on top of it, as its title, editable (Settings › Appearance).
     pub inline_title: bool,
     built: Arc<Theme>,
@@ -187,6 +190,7 @@ impl Default for Appearance {
             snippets: Vec::new(),
             settings: ThemeSettings::default(),
             format_bar: true,
+            format_bar_bottom: false,
             inline_title: true,
             built: Arc::new(Theme::default()),
         };
@@ -307,6 +311,8 @@ pub struct Settings {
     pub font_monospace: Option<String>,
     /// Whether the formatting bar shows (`None`: it does).
     pub format_bar: Option<bool>,
+    /// Whether it shows under the note (`None`: above it).
+    pub format_bar_bottom: Option<bool>,
     /// Whether the inline title shows (`None`: it does).
     pub inline_title: Option<bool>,
 }
@@ -344,6 +350,7 @@ impl Appearance {
             font_text: self.settings.font_text.clone(),
             font_monospace: self.settings.font_monospace.clone(),
             format_bar: Some(self.format_bar),
+            format_bar_bottom: Some(self.format_bar_bottom),
             inline_title: Some(self.inline_title),
         }
     }
@@ -388,6 +395,7 @@ impl Appearance {
             self.mode = m;
         }
         self.format_bar = settings.format_bar.unwrap_or(true);
+        self.format_bar_bottom = settings.format_bar_bottom.unwrap_or(false);
         self.inline_title = settings.inline_title.unwrap_or(true);
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {
             let path = sheet_path(root, folder, name);

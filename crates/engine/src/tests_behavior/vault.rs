@@ -255,15 +255,20 @@ fn every_setting_is_a_command_that_accepts_its_values() {
         }
     }
     assert!(count >= 10);
-    // The formatting bar: off, saved, restored when the vault opens again.
-    s.run("appearance.toggleFormatBar", &json!({})).unwrap();
-    assert!(!s.appearance.format_bar);
+    // The formatting bar: under the note, saved, restored when the vault opens again; hidden
+    // and shown again, it stays under the note.
+    s.run("appearance.setFormatBar", &json!({"position": "bottom"})).unwrap();
+    assert!(s.appearance.format_bar && s.appearance.format_bar_bottom);
     let mut t = Session::new(Document::new());
     t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
-    assert!(!t.appearance.format_bar);
+    assert!(t.appearance.format_bar_bottom);
     let desc = t.run("workspace.openSettings", &json!({})).unwrap();
     let editor = desc["sections"].as_array().unwrap().iter().find(|s| s["id"] == "editor").unwrap();
-    assert_eq!(editor["settings"][1]["value"], json!(false));
+    assert_eq!(editor["settings"][1]["value"], json!("bottom"));
+    t.run("appearance.setFormatBar", &json!({"position": "hidden"})).unwrap();
+    assert!(!t.appearance.format_bar);
+    let r = t.run("appearance.toggleFormatBar", &json!({})).unwrap();
+    assert!(t.appearance.format_bar && t.appearance.format_bar_bottom, "{r}");
     // The options of files and templates too.
     s.run("files.setNewNoteFolder", &json!({"folder": "/Inbox/"})).unwrap();
     s.run("files.setUpdateLinks", &json!({"value": false})).unwrap();

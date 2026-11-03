@@ -469,7 +469,6 @@ impl App {
         let titlebar = self.look.style(&[titlebar::TITLEBAR]);
         let toolbar = self.look.style(&[Node::new("toolbar")]);
         let status = self.look.style(&[Node::new("statusbar")]);
-        let formatbar = self.look.style(&[Node::new("formatbar")]);
         let app = self.look.style(&[]);
         // Panels: background, padding and radius from their node; their borders are painted
         // over the panel once it is placed. `display: none` removes the panel.
@@ -513,14 +512,6 @@ impl App {
                     });
                 });
             borders(&ctx, &r.response, &status);
-        }
-        // Above the status bar, under the note and its side panels.
-        if self.session.appearance.format_bar && !formatbar.hidden && !focus {
-            let r = egui::Panel::bottom("formatbar")
-                .show_separator_line(false)
-                .frame(look::frame(&formatbar))
-                .show(ui, |ui| self.formatbar(ui));
-            borders(&ctx, &r.response, &formatbar);
         }
         let explorer = self.look.style(&[shell::EXPLORER]);
         let backlinks = self.look.style(&[shell::BACKLINKS]);

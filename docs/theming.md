@@ -22,7 +22,7 @@ summary:
 app (:root, .theme-light | .theme-dark)
   titlebar > button (.is-active .close :hover :active :disabled)  the window's top bar
   toolbar > button (:hover :active :disabled)                     the ribbon, at the left
-  formatbar > button (:hover :active :disabled)                   Markdown buttons under the note
+  formatbar (.top .bottom) > button (:hover :active :disabled)    Markdown buttons in the note's frame
   tabbar > tab (.is-active :hover) > button, tabbar > button       the tabs, a tab's ×, New Tab
   sidebar (.explorer | .backlinks) > h2, button (.is-active :hover),
                                     item (.folder .note .action .section .is-active :hover) > span.hint

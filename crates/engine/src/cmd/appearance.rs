@@ -29,6 +29,22 @@ params! {
 }
 
 crate::choice! {
+    pub enum BarPlace {
+        /// above the note
+        Top = "top",
+        /// under the note
+        Bottom = "bottom",
+        Hidden = "hidden",
+    }
+}
+
+params! {
+    pub struct SetFormatBar {
+        position: BarPlace,
+    }
+}
+
+crate::choice! {
     pub enum ModeName {
         Source = "source",
         LivePreview = "livePreview",
@@ -211,6 +227,10 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("appearance.toggleFormatBar", "Toggle Formatting Bar", "Settings › Editor", toggle_format_bar)
             .example(r#"{"value": false}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.setFormatBar", "Formatting Bar Position", "Settings › Editor", set_format_bar)
+            .note("in the note's frame: above it (default), under it, or hidden")
+            .example(r#"{"position": "bottom"}"#)
+            .keeps_document(),
         CommandSpec::new("appearance.vocabulary", "Theme Vocabulary", "Agents", vocabulary)
             .note("default: all")
             .example(r#"{"part": "variables"}"#)
@@ -275,6 +295,25 @@ fn toggle_scheme(s: &mut Session, _: NoParams) -> CmdResult {
 fn toggle_inline_title(s: &mut Session, v: Toggle) -> CmdResult {
     s.appearance.inline_title = v.value.unwrap_or(!s.appearance.inline_title);
     done(s, json!({"inlineTitle": s.appearance.inline_title}))
+}
+
+fn set_format_bar(s: &mut Session, v: SetFormatBar) -> CmdResult {
+    let a = &mut s.appearance;
+    a.format_bar = v.position != BarPlace::Hidden;
+    if v.position != BarPlace::Hidden {
+        a.format_bar_bottom = v.position == BarPlace::Bottom;
+    }
+    let position = format_bar_place(a);
+    done(s, json!({"position": position}))
+}
+
+/// Where the formatting bar is: `top`, `bottom` or `hidden`.
+pub(crate) fn format_bar_place(a: &crate::appearance::Appearance) -> &'static str {
+    match (a.format_bar, a.format_bar_bottom) {
+        (false, _) => "hidden",
+        (true, true) => "bottom",
+        (true, false) => "top",
+    }
 }
 
 fn toggle_format_bar(s: &mut Session, v: Toggle) -> CmdResult {

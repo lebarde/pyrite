@@ -1550,6 +1550,14 @@ fn the_left_panel_ends_with_the_vault_switcher_help_and_settings() {
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
     let mut h = harness(s);
     h.run();
+    // The switcher is as tall as Help and Settings, on the same line (owner's bug).
+    let (switch, help, settings) = (
+        h.get_by_label("Switch vault").rect(),
+        h.get_by_label("Open Help").rect(),
+        h.get_by_label("Open Settings").rect(),
+    );
+    assert!((switch.height() - help.height()).abs() < 0.5, "{switch:?} {help:?}");
+    assert!((switch.center().y - help.center().y).abs() < 0.5 && (help.top() - settings.top()).abs() < 0.5);
     h.get_by_label("Switch vault").click();
     h.run();
     let other_name = other.file_name().unwrap().to_string_lossy().into_owned();

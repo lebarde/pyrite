@@ -234,6 +234,12 @@ impl App {
             let spacing = ui.spacing().item_spacing.x;
             let room = (ui.available_width() - 2.0 * (crate::bars::BUTTON + spacing)).max(40.0);
             let shown = current.clone();
+            // As tall as Help and Settings, its text centred (egui puts it at the top of a
+            // taller box: the padding centres it).
+            let text_h = ui.text_style_height(&egui::TextStyle::Button);
+            let sp = ui.spacing_mut();
+            sp.interact_size.y = crate::bars::BUTTON;
+            sp.button_padding.y = ((crate::bars::BUTTON - text_h) / 2.0).max(sp.button_padding.y);
             let combo = egui::ComboBox::from_id_salt("vault-switcher")
                 .selected_text(current)
                 .width(room)

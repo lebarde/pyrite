@@ -329,7 +329,8 @@ pub fn render_code_line(block: &Block, code: code::CodeLine) -> RenderLine {
     RenderLine { elem: PRE, runs, links: Vec::new(), math: None }
 }
 
-/// A line of a `$$` block (see [`math::blocks`]), a `div.math-block`. Rendered (Reading
+/// A line of a `$$` block (see [`math::blocks`]), a `div.math-block` (in a quote, the quote's
+/// `blockquote`). Rendered (Reading
 /// view, Live Preview with the selection outside the block), every line is hidden and the
 /// first carries the block's TeX in [`RenderLine::math`]; otherwise the source shows as
 /// `span.math`.
@@ -342,7 +343,15 @@ pub fn render_math_line(block: &Block, first: bool, tex: &str, mode: Mode, activ
         runs.push(Run { range: 0..text.len(), nodes: vec![MATH], display, cell: None });
     }
     let math = (hide && first).then(|| tex.to_string());
-    RenderLine { elem: MATH_BLOCK, runs, links: Vec::new(), math }
+    // In a quote, the formula is the quote's (a callout's: see [`callout_elem`]).
+    let elem = if block.kind == BlockKind::Quote { QUOTE } else { MATH_BLOCK };
+    RenderLine { elem, runs, links: Vec::new(), math }
+}
+
+/// A callout's line's element: its title line's, or its body's.
+pub fn callout_elem(kind: callout::CalloutType, title: bool) -> Elem {
+    let found = CALLOUT_ELEMS.iter().find(|(c, _, _)| *c == kind.class).or(CALLOUT_ELEMS.first());
+    found.map_or(QUOTE, |(_, t, b)| if title { *t } else { *b })
 }
 
 /// Each callout class: its title line's element and its body lines'.
@@ -424,8 +433,7 @@ pub fn render_callout_line(
     mode: Mode,
     active: bool,
 ) -> RenderLine {
-    let found = CALLOUT_ELEMS.iter().find(|(c, _, _)| *c == kind.class).or(CALLOUT_ELEMS.first());
-    let elem = found.map_or(QUOTE, |(_, t, b)| if title { *t } else { *b });
+    let elem = callout_elem(kind, title);
     let header = if title { callout::header(&block.text) } else { None };
     let Some(h) = header else {
         let mut rl = render_line(block, mode, active);

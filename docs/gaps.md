@@ -15,7 +15,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
-| 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (icons, folding), code highlighting, footnotes (gathered in Reading view), LaTeX math (inline and `$$`, our own layout, STIX Two Math), Mermaid (flowchart, sequence, pie), code without fences in Reading view, and all of it in the PDF done; left: other Mermaid diagram types, `$$` inside quotes and lists, tall inline math crowding its lines, a formula previewed under its source while edited | notes written in Obsidian look wrong | ~6 | [target-app-parity.md](target-app-parity.md) |
+| 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (icons, folding), code highlighting, footnotes (gathered in Reading view), LaTeX math (inline and `$$`, also in quotes and callouts; our own layout, STIX Two Math), Mermaid (flowchart, sequence, pie), code without fences in Reading view, and all of it in the PDF done; left: other Mermaid diagram types, `$$` inside lists, tall inline math crowding its lines, a formula previewed under its source while edited | notes written in Obsidian look wrong | ~6 | [target-app-parity.md](target-app-parity.md) |
 | 5 | **CSS theming and visual polish** | — | coherent CSS subset, vocabulary, variable tiers and accent/size/font settings done (T1–T4), fonts in the settings; two bundled font families, not yet compared side by side | first impression, comfort | ~8 | [theming.md](theming.md) |
 | 6 | **Search, the rest** | — | search pane with Obsidian's query language (words, phrases, `/regex/`, `OR`, groups, exclusions, `file:` `path:` `content:` `tag:` `line:` `block:` `section:` `task:` `match-case:`, `[property:value]`), fuzzy palette and switcher done; no search-and-replace across files, saved searches, embedded query blocks | power search | ~5 | [ui-parity.md](ui-parity.md) |
 | 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts; saved in `.pyrite/`); missing: CSS snippets list, hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
@@ -63,7 +63,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
-| 2026-11-04 | minor | #1 closed: alpha (the owner's call) |
+| 2026-11-04 | minor | #1 closed: alpha (the owner's call); #18: `$$` in quotes and callouts |
 | 2026-10-23 | minor | #23 added: the code review of 2026-10-23 (R5 performance done; R6–R8 left) |
 | 2026-10-22 | minor | #17 closed: R3 done (typed command parameters) |
 | 2026-10-22 | minor | #13 narrowed: pictures, page numbers |

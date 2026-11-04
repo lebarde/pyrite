@@ -612,20 +612,27 @@ fn render(s: &mut Session, v: Render) -> CmdResult {
                     let active = mode != Mode::Reading && t.blocks.start <= sel.1.block && sel.0.block < t.blocks.end;
                     render_table_row(b, role, mode, active)
                 }
-                None => match callouts.iter().find(|c| c.blocks.contains(&i)) {
-                    Some(c) => render_callout_line(b, c.kind, i == c.blocks.start, mode, i == caret),
-                    None => {
-                        match (maths.iter().find(|m| m.blocks.contains(&i)), code_lines.get(i).copied().flatten()) {
-                            // A `$$` block shows as source while the selection touches it.
-                            (Some(m), _) => {
-                                let active = mode != Mode::Reading
-                                    && m.blocks.start <= sel.1.block
-                                    && sel.0.block < m.blocks.end;
-                                render_math_line(b, i == m.blocks.start, &m.tex, mode, active)
-                            }
-                            (None, Some(c)) => render_code_line(b, c),
+                None => match (
+                    callouts.iter().find(|c| c.blocks.contains(&i)),
+                    maths.iter().find(|m| m.blocks.contains(&i)),
+                ) {
+                    // A `$$` block shows as source while the selection touches it; in a callout,
+                    // the formula is in the callout's box.
+                    (c, Some(m)) => {
+                        let active =
+                            mode != Mode::Reading && m.blocks.start <= sel.1.block && sel.0.block < m.blocks.end;
+                        let mut r = render_math_line(b, i == m.blocks.start, &m.tex, mode, active);
+                        if let Some(c) = c {
+                            r.elem = pyrite_render::callout_elem(c.kind, false);
+                        }
+                        r
+                    }
+                    (Some(c), None) => render_callout_line(b, c.kind, i == c.blocks.start, mode, i == caret),
+                    (None, None) => {
+                        match code_lines.get(i).copied().flatten() {
+                            Some(c) => render_code_line(b, c),
                             // The syntax of what the selection touches in the line shows.
-                            (None, None) => {
+                            None => {
                                 let touched = sel.0.block <= i && i <= sel.1.block;
                                 let a = if sel.0.block == i { sel.0.off } else { 0 };
                                 let z = if sel.1.block == i { sel.1.off } else { b.text.len() };
@@ -664,7 +671,9 @@ fn render(s: &mut Session, v: Render) -> CmdResult {
         .collect();
     let maths: Vec<Value> = maths
         .iter()
-        .map(|m| json!({"blocks": [m.blocks.start, m.blocks.end], "tex": m.tex, "linear": math::linear(&m.tex)}))
+        .map(|m| {
+            json!({"blocks": [m.blocks.start, m.blocks.end], "tex": m.tex, "linear": math::linear(&m.tex), "quote": m.quote})
+        })
         .collect();
     let mut out =
         json!({"mode": mode_name(mode), "lines": lines, "tables": tables, "callouts": callouts, "math": maths});

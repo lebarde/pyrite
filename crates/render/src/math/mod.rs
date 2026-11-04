@@ -86,35 +86,60 @@ pub struct MathLayout {
 }
 
 /// A display formula written over lines: `$$` opens it on its line (text may follow), the line
-/// ending with `$$` closes it; or one line `$$…$$` alone.
+/// ending with `$$` closes it; or one line `$$…$$` alone. In a quote or a callout too: its
+/// lines then all start with the same number of `>`, which aren't part of the TeX.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct MathBlock {
     pub blocks: Range<usize>,
     /// The TeX between the `$$`s, lines joined by `\n`.
     pub tex: String,
+    /// How deep in quotes it is (`0`: not in one; `1`: `> $$`…).
+    pub quote: usize,
 }
 
-/// The `$$` blocks of a document (never inside a code block; only plain lines).
+/// The most quotes a line is looked into.
+const MAX_QUOTE_DEPTH: usize = 16;
+
+/// A line's quote markers (`>`, each with an optional space after it, the first after up to
+/// three spaces) and the text after them.
+pub fn unquote(text: &str) -> (usize, &str) {
+    let mut depth = 0usize;
+    let mut rest = text;
+    while depth < MAX_QUOTE_DEPTH {
+        let lead = rest.len().saturating_sub(rest.trim_start_matches(' ').len());
+        let Some(after) = rest.get(lead..).and_then(|r| r.strip_prefix('>')).filter(|_| lead <= 3) else { break };
+        rest = after.strip_prefix(' ').unwrap_or(after);
+        depth = depth.saturating_add(1);
+    }
+    (depth, rest)
+}
+
+/// The `$$` blocks of a document (never inside a code block; only plain lines, or plain lines
+/// in a quote).
 pub fn blocks(doc: &Document) -> Vec<MathBlock> {
     let mut out = Vec::new();
-    let plain = |i: usize| {
-        doc.blocks
-            .get(i)
-            .is_some_and(|b| b.kind == BlockKind::Normal && line::classify(&b.text).kind == BlockKind::Normal)
+    // A line's quote depth and text, when it can hold a formula's line.
+    let plain = |i: usize| -> Option<(usize, &str)> {
+        let b = doc.blocks.get(i)?;
+        let (depth, body) = unquote(&b.text);
+        let fits = match depth {
+            0 => b.kind == BlockKind::Normal,
+            _ => b.kind == BlockKind::Quote,
+        };
+        (fits && line::classify(body).kind == BlockKind::Normal).then(|| (depth, body.trim()))
     };
     let mut i = 0usize;
     let n = doc.blocks.len();
     while i < n {
-        let Some(text) = doc.blocks.get(i).map(|b| b.text.trim()) else { break };
-        if !plain(i) || !text.starts_with("$$") {
+        let Some((depth, text)) = plain(i).filter(|(_, t)| t.starts_with("$$")) else {
             i = i.saturating_add(1);
             continue;
-        }
+        };
         let after = text.get(2..).unwrap_or("");
         // One line: `$$x$$` (and nothing else of the kind on it).
         if let Some(inner) = after.strip_suffix("$$") {
             if !inner.contains("$$") {
-                out.push(MathBlock { blocks: i..i.saturating_add(1), tex: inner.trim().to_string() });
+                out.push(MathBlock { blocks: i..i.saturating_add(1), tex: inner.trim().to_string(), quote: depth });
             }
             i = i.saturating_add(1);
             continue;
@@ -123,12 +148,12 @@ pub fn blocks(doc: &Document) -> Vec<MathBlock> {
             i = i.saturating_add(1);
             continue;
         }
-        // Lines up to the one ending with `$$`.
+        // Lines up to the one ending with `$$`, at the same depth.
         let mut tex = after.to_string();
         let mut closed = None;
         let mut j = i.saturating_add(1);
-        while j < n && j.saturating_sub(i) < MAX_BLOCK_LINES && plain(j) {
-            let t = doc.blocks.get(j).map_or("", |b| b.text.trim());
+        while j < n && j.saturating_sub(i) < MAX_BLOCK_LINES {
+            let Some(t) = plain(j).filter(|(d, _)| *d == depth).map(|(_, t)| t) else { break };
             if let Some(before) = t.strip_suffix("$$") {
                 if !before.contains("$$") {
                     tex.push('\n');
@@ -146,7 +171,7 @@ pub fn blocks(doc: &Document) -> Vec<MathBlock> {
         }
         match closed {
             Some(end) => {
-                out.push(MathBlock { blocks: i..end.saturating_add(1), tex: tex.trim().to_string() });
+                out.push(MathBlock { blocks: i..end.saturating_add(1), tex: tex.trim().to_string(), quote: depth });
                 i = end.saturating_add(1);
             }
             None => i = i.saturating_add(1),

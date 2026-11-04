@@ -167,9 +167,37 @@ fn hostile_input_never_panics() {
 fn blocks_span_lines_like_fences() {
     let doc = Document::from_text("a\n$$\nx^2\n$$\n$$y$$\n```\n$$\n```\n$$ open\nnever closed").unwrap();
     let b = blocks(&doc);
-    assert_eq!(b, vec![MathBlock { blocks: 1..4, tex: "x^2".into() }, MathBlock { blocks: 4..5, tex: "y".into() }]);
+    assert_eq!(
+        b,
+        vec![
+            MathBlock { blocks: 1..4, tex: "x^2".into(), quote: 0 },
+            MathBlock { blocks: 4..5, tex: "y".into(), quote: 0 }
+        ]
+    );
     let doc = Document::from_text("$$\\begin{aligned}\na &= b \\\\\nc &= d\n\\end{aligned}$$").unwrap();
     assert_eq!(blocks(&doc).first().map(|b| b.blocks.clone()), Some(0..4));
+}
+
+/// `$$` in a quote or a callout (gap #18): its lines start with the same `>`s, which aren't
+/// TeX; a line at another depth, or out of the quote, ends it unclosed.
+#[test]
+fn blocks_are_found_in_quotes_and_callouts() {
+    let doc = Document::from_text("> [!note] Title\n> $$\n> x^2 +\n>y\n> $$\n> $$z$$\n>> $$w$$").unwrap();
+    assert_eq!(
+        blocks(&doc),
+        vec![
+            MathBlock { blocks: 1..5, tex: "x^2 +\ny".into(), quote: 1 },
+            MathBlock { blocks: 5..6, tex: "z".into(), quote: 1 },
+            MathBlock { blocks: 6..7, tex: "w".into(), quote: 2 },
+        ]
+    );
+    // Depths that change, or a quote that ends, leave the `$$` unclosed.
+    for text in ["> $$\n>> x\n> $$", "> $$\nx\n$$", "$$\n> x\n$$"] {
+        let doc = Document::from_text(text).unwrap();
+        assert_eq!(blocks(&doc), vec![], "{text:?}");
+    }
+    assert_eq!(unquote("  > > a"), (2, "a"));
+    assert_eq!(unquote("    > a"), (0, "    > a"));
 }
 
 proptest::proptest! {

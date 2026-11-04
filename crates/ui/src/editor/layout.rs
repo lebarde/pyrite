@@ -282,11 +282,12 @@ pub(super) enum Kind {
     /// The first line of a Mermaid fence shown as its diagram (`true`: it can't be drawn).
     Diagram(bool),
     /// A line of a `$$` block: the first one?, the selection touches the block?, the hash of
-    /// its TeX (passed beside: a kind is a cache key).
+    /// its TeX (passed beside: a kind is a cache key), the callout it is in.
     Math {
         first: bool,
         active: bool,
         hash: u64,
+        callout: Option<callout::CalloutType>,
     },
 }
 
@@ -362,7 +363,14 @@ pub(super) fn pieces(
         (Kind::Row(role), _) => render_table_row(block, role, mode, active),
         (Kind::Callout(kind, title, _), _) => render_callout_line(block, kind, title, mode, active),
         (Kind::Code(c), _) => render_code_line(block, c),
-        (Kind::Math { first, active, .. }, _) => render_math_line(block, first, tex, mode, active),
+        (Kind::Math { first, active, callout, .. }, _) => {
+            let mut rl = render_math_line(block, first, tex, mode, active);
+            // In a callout, the formula is in its box.
+            if let Some(c) = callout {
+                rl.elem = pyrite_engine::render::callout_elem(c, false);
+            }
+            rl
+        }
         // The diagram is painted in place of the fence's text, in a `div.mermaid` box.
         (Kind::Diagram(error), _) => RenderLine {
             elem: Elem::new("div", if error { &["mermaid", "error"] } else { &["mermaid"] }),
@@ -560,6 +568,8 @@ fn layout_block(
         let h = ((m.layout.ascent + m.layout.descent) * m.em).ceil().max(line_style.font_size);
         let mut format = look.text_format(&line_style);
         format.line_height = Some(h);
+        // The line paints its own background (a callout's): the placeholder adds none over it.
+        format.background = egui::Color32::TRANSPARENT;
         job.append("\u{200b}", 0.0, format);
         segs.push(Seg { shown: chars..chars.saturating_add(1), source: 0..block.text.len(), verbatim: false });
         m

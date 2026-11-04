@@ -296,6 +296,7 @@ impl Structure {
         let mut body_hidden = false;
         let mut math_active = None;
         let mut math = None;
+        let mut in_callout = None;
         // A callout knows its type and whether a line is its first. A folded one (`[!type]-`,
         // or one the reader folded: `format.toggleCalloutFold`) shows only its title while the
         // selection is outside it.
@@ -306,6 +307,7 @@ impl Structure {
             let fold = shows_folded && mode != Mode::Source && !touched;
             let first = i == c.blocks.start;
             kind = Kind::Callout(c.kind, first, first && fold);
+            in_callout = Some(c.kind);
             body_hidden = fold && !first;
         }
         // A `$$` block shows as source while the selection touches it; rendered, its first
@@ -315,8 +317,9 @@ impl Structure {
             if let Some((m, hash)) = self.maths.get(k) {
                 let touched = live && mode != Mode::Reading && Self::touched(&m.blocks, sel);
                 let first = i == m.blocks.start;
-                kind = Kind::Math { first, active: touched, hash: *hash };
-                body_hidden = mode != Mode::Source && !touched && !first;
+                kind = Kind::Math { first, active: touched, hash: *hash, callout: in_callout };
+                // (A folded callout keeps its formula hidden.)
+                body_hidden |= mode != Mode::Source && !touched && !first;
                 math_active = Some(touched);
                 math = Some(k);
             }

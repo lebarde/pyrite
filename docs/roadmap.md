@@ -1,6 +1,6 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-22 · **Change:** minor (code highlighting, footnotes) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (alpha) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
@@ -11,9 +11,7 @@ The catalog is covered (79 / 79, 2026-10-21). The review that followed found two
 beta and a few structural debts; the focus moves from breadth to safety, depth and the code's
 shape.
 
-1. **Alpha:** every row of the gate below passes in automated tests; the owner checks it by
-   hand on the desktop app from 2026-10-21 (`cargo run -p pyrite -- --vault DIR`), files what
-   breaks in [bugs/](../bugs/) (one file per bug), then calls it alpha.
+1. **Alpha: reached on 2026-11-04** (the owner's call): every row of the gate below passes in automated tests and in the owner's hand use of the desktop app since 2026-10-21; what breaks is filed in [bugs/](../bugs/).
 2. **S: data safety and speed** — done on 2026-10-21 (S1 linear index, S2 outside changes, S3
    file recovery).
 3. **R: refactoring** ([refactoring.md](refactoring.md)): R3 typed parameters (before
@@ -27,7 +25,7 @@ shape.
 ## Alpha gate (core workflows)
 
 What a typical Obsidian 1.8.10 user does every day, checked end to end on the main platform,
-including save and reopen. Alpha when every row passes (partial = rough but completes).
+including save and reopen. Alpha when every row passes (partial = rough but completes). Passed: alpha on 2026-11-04.
 
 | Core workflow | Works end to end? | Evidence | Hours to pass |
 |---|---|---|---|
@@ -61,6 +59,7 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | Alpha reached (the owner's call) |
 | 2026-10-22 | minor | M2: code highlighting and footnotes |
 | 2026-10-21 | minor | R1 done (pane tree); M5 narrowed |
 | 2026-10-21 | minor | Milestone S complete; R2 done; bugs filed in bugs/ |

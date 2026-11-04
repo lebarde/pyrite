@@ -2,7 +2,7 @@
 
 **A fast, open-source, clean-room application in pure Rust, with the workflow of Obsidian 1.8.10.**
 
-> Stage: **pre-alpha**, the alpha gate's workflows pass in tests · [Roadmap](ROADMAP.md) ·
+> Stage: **alpha** (the owner's call, 2026-11-04), on the way to beta · [Roadmap](ROADMAP.md) ·
 > [Where we fall short](docs/gaps.md) · [Feature checklist](docs/parity-checklist.md)
 
 ## Why Pyrite

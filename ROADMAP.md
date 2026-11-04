@@ -1,8 +1,8 @@
 # Pyrite roadmap
 
-**Stage: pre-alpha** · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests; the owner's hand check starts on 2026-10-21; the bugs that blocked beta (large vaults, changes made outside Pyrite) are fixed
+**Stage: alpha** (the owner's call, 2026-11-04) · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests and in the owner's hand use since 2026-10-21; the work goes towards beta
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-03 · **Change:** minor (owner's bugs: tables; i18n: 50 languages) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-04 · **Change:** minor (alpha) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -24,8 +24,8 @@ under Wayland (confirmed by the owner) are done. No known bug blocks beta.
 The catalog is covered; the work now goes into depth, safety and the code's shape. In the
 order of [gaps.md](docs/gaps.md):
 
-1. **The owner's hand check** ([gap #1](docs/gaps.md)) and the bug reports it brings.
-2. The depth gaps, in the order of [gaps.md](docs/gaps.md): theming polish (#5), search and
+1. The owner's bug reports ([bugs/](bugs/)).
+2. Towards beta, the depth gaps, in the order of [gaps.md](docs/gaps.md): theming polish (#5), search and
    replace across files (#6), settings (#7), typed properties (#8), panes (#9), page preview
    (#19), the editor (#20), the rest of Markdown rendering (#18, ~6 h).
 3. Other platforms (#10), then the extension prototype X0 (#14), now that R1–R3 are done.
@@ -40,8 +40,8 @@ order of [gaps.md](docs/gaps.md):
 | Commands / tests / code | 202 commands, 357 tests, 46.7k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Opening a vault | 1,000 notes 0.12 s, 5,000 notes 0.49 s (was 5 min 43 s before S1) | measured once (2026-10-21, release, `pyrite-cli run --vault`, synthetic notes of 40 lines with links and tags); `indexing_thousands_of_notes_is_fast` bounds it in CI |
-| Remaining to alpha | ~2 h: a hand check of the gate | estimated |
-| Remaining to beta | ~2 h for the blocking gap ([gaps.md](docs/gaps.md) #1, the hand check); ~60 h with #18–#20 and #5–#9 | estimated (sum of the gaps' hours) |
+| Alpha | reached on 2026-11-04 (the owner's call, after two weeks of hand use) | — |
+| Remaining to beta | ~60 h: #18–#20 and #5–#9 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -65,6 +65,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-04 | **Alpha** (the owner's call): the alpha gate passes in tests and in the owner's hand use since 2026-10-21; version 0.4.0. The work goes towards beta |
 | 2026-11-03 | **i18n, step 3: 50 languages** — every European language (the EU's 24, Norwegian, Icelandic, Russian, Ukrainian, Belarusian, Serbian, Bosnian, Macedonian, Albanian, Catalan, Basque, Galician, Welsh, Irish, Luxembourgish, Turkish, Azerbaijani, Armenian, Georgian) and Kazakh, Chinese (Simplified, Traditional), Japanese, Korean, Vietnamese, Indonesian, Malay, Filipino. CLDR plural rules (up to six forms), locale detection (`zh_TW` → Traditional, `no`/`nn` → Bokmål), the system's CJK, Armenian or Georgian font when the language needs one. Not yet: right-to-left and shaped scripts (Arabic, Hindi, Bengali, Thai…) |
 | 2026-11-03 | **i18n, step 2**: Spanish, Portuguese, German and Italian (`es.po`, `pt.po`, `de.po`, `it.po`, every entry of the French one; plural rules per language; key names `Strg`, `Umschalt`, `Mayús`, `Invio`…); Settings › General › Language offers them, `PYRITE_LANG` and the system's locale pick them |
 | 2026-11-03 | **i18n, step 1: French** (owner's request): `pyrite-i18n` (L0, no dependency) reads gettext catalogs (`crates/i18n/locales/fr.po`, keyed by the English text; plural forms, contexts); the window (menus, palette, settings, dialogs, panels, status bar and its hints, key names: `Maj`, `Entrée`) and the command line (help, messages, the `commands` table) speak French; JSON, MCP and the control channel stay English. Settings › General › Language (`app.setLanguage`, `app.language`; saved for the user), `PYRITE_LANG`, else the system's (`sys-locale`). `cargo xtask i18n` and `every_text_the_window_shows_is_translated` keep the catalog complete. Not yet: the engine's error messages built with values, the PDF's own words |
@@ -123,6 +124,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | Alpha |
 | 2026-11-03 | minor | i18n step 3: 50 languages |
 | 2026-11-03 | minor | i18n step 2: Spanish, Portuguese, German, Italian |
 | 2026-11-03 | minor | i18n step 1: French |

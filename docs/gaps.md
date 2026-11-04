@@ -1,9 +1,9 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-10-23 · **Change:** minor (#23: the code review of 2026-10-23, performance done) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-04 · **Change:** minor (#1 closed: alpha) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
-switching (**B** = blocks the next stage: alpha now, then beta). Each says what's missing, the
+switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
 evidence, who it hurts, an agent wall-clock estimate, and which parity document tracks it.
 Agents: pick from the top, check open PRs first, and update this file and the parity doc when a
 gap closes.
@@ -11,11 +11,10 @@ gap closes.
 ## Ranked
 
 The order is the work order. Numbers are stable ids, not ranks: closed gaps keep their number
-(#2, #3, #4 are closed) and new ones take the next free number.
+(#1, #2, #3, #4 are closed) and new ones take the next free number.
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
-| 1 | **Hand check of the alpha gate** | B | every row passes in automated tests and headless screenshots only; the owner starts testing on 2026-10-21 | no person has used the desktop app on a real vault | ~2 | [roadmap.md](roadmap.md#alpha-gate-core-workflows) |
 | 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (icons, folding), code highlighting, footnotes (gathered in Reading view), LaTeX math (inline and `$$`, our own layout, STIX Two Math), Mermaid (flowchart, sequence, pie), code without fences in Reading view, and all of it in the PDF done; left: other Mermaid diagram types, `$$` inside quotes and lists, tall inline math crowding its lines, a formula previewed under its source while edited | notes written in Obsidian look wrong | ~6 | [target-app-parity.md](target-app-parity.md) |
 | 5 | **CSS theming and visual polish** | — | coherent CSS subset, vocabulary, variable tiers and accent/size/font settings done (T1–T4), fonts in the settings; two bundled font families, not yet compared side by side | first impression, comfort | ~8 | [theming.md](theming.md) |
 | 6 | **Search, the rest** | — | search pane with Obsidian's query language (words, phrases, `/regex/`, `OR`, groups, exclusions, `file:` `path:` `content:` `tag:` `line:` `block:` `section:` `task:` `match-case:`, `[property:value]`), fuzzy palette and switcher done; no search-and-replace across files, saved searches, embedded query blocks | power search | ~5 | [ui-parity.md](ui-parity.md) |
@@ -37,7 +36,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 - **Data safety and performance:** none open (#15, #16, #21 closed)
 - **Code health:** #23 (#17 closed)
 - **Editor and Markdown:** #5, #18, #20
-- **Vault, links and navigation:** #1, #6, #9, #19
+- **Vault, links and navigation:** #6, #9, #19
 - **Metadata and visualizations:** #8, #11, #12
 - **Platform and ecosystem:** #7, #10, #13, #14, #22
 
@@ -45,6 +44,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Gap | Closed by |
 |---|---|
+| Hand check of the alpha gate (#1) | 2026-11-04: the owner's hand use since 2026-10-21, its bugs fixed (`bugs/CORRIGÉ_*`); alpha |
 | Local vault storage and index | M1, G5.1 (index kept current), G5.2 (vault picker) |
 | Wikilinks and backlinks engine | M1.4–M1.5, G4.4 (follow at the position), G5.1 (hashed resolution, backlinks panel) |
 | Quick Switcher and command palette | M3.1, G4.3 (palette fixes), G5.1 (switcher in the desktop app) |
@@ -63,6 +63,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | #1 closed: alpha (the owner's call) |
 | 2026-10-23 | minor | #23 added: the code review of 2026-10-23 (R5 performance done; R6–R8 left) |
 | 2026-10-22 | minor | #17 closed: R3 done (typed command parameters) |
 | 2026-10-22 | minor | #13 narrowed: pictures, page numbers |

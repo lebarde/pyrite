@@ -317,7 +317,8 @@ impl Structure {
             if let Some((m, hash)) = self.maths.get(k) {
                 let touched = live && mode != Mode::Reading && Self::touched(&m.blocks, sel);
                 let first = i == m.blocks.start;
-                kind = Kind::Math { first, active: touched, hash: *hash, callout: in_callout };
+                let preview = touched && mode == Mode::LivePreview && i.saturating_add(1) == m.blocks.end;
+                kind = Kind::Math { first, active: touched, hash: *hash, callout: in_callout, preview };
                 // (A folded callout keeps its formula hidden.)
                 body_hidden |= mode != Mode::Source && !touched && !first;
                 math_active = Some(touched);

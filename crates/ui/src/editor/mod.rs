@@ -552,7 +552,9 @@ impl Editor {
             diagram.is_some() || (rendered && !found.is_empty() && crate::embeds::only_embeds(&block.text, &l.links));
         let inner_w = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
         let mut placed = Vec::new();
-        let mut ey = if hide_text { origin.y } else { origin.y + l.galley.size().y + 4.0 };
+        // A formula previewed under the text is part of it (see `Layout::preview`).
+        let text_h = l.galley.size().y + l.preview.as_ref().map_or(0.0, |p| p.height);
+        let mut ey = if hide_text { origin.y } else { origin.y + text_h + 4.0 };
         if let Some(d) = diagram {
             let shown = crate::embeds::Shown::Diagram(d, inner_w);
             let size = shown.size();
@@ -566,7 +568,7 @@ impl Editor {
                 ey += size.y + 6.0;
             }
         }
-        let text_h = if hide_text && !placed.is_empty() { 0.0 } else { l.galley.size().y };
+        let text_h = if hide_text && !placed.is_empty() { 0.0 } else { text_h };
         let embeds_h = if placed.is_empty() { 0.0 } else { ey - origin.y - text_h - 6.0 };
         // A rendered table row is as wide as its columns (its borders close the table there).
         let width = match l.cells.last() {
@@ -633,7 +635,7 @@ impl Editor {
                 for ic in &line.layout.icons {
                     crate::icons::paint(ic.name, painter, icon_rect(line, ic), color(ic.style.color));
                 }
-                for m in &line.layout.maths {
+                for m in line.layout.maths.iter().chain(line.layout.preview.as_ref().map(|p| &p.formula)) {
                     paint_math(painter, line.origin + m.origin, m);
                 }
             }

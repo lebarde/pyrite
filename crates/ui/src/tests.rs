@@ -2215,3 +2215,33 @@ fn a_tall_inline_formula_makes_room_for_itself() {
     // (An exponent's line was already a little taller.)
     assert!(small - plain < 3.0 && (last - plain).abs() < 0.5, "{heights:?}");
 }
+
+/// #18: in Live Preview, a `$$` block being edited shows its formula under its last line, where
+/// it will show once the caret leaves; not in Source mode, nor once the caret is elsewhere.
+#[test]
+fn an_edited_formula_is_previewed_under_its_source() {
+    let doc = pyrite_engine::model::Document::from_text("Before.\n$$\n\\frac{a}{b}\n$$\nAfter.").unwrap();
+    let mut s = Session::new(doc);
+    s.run("select.set", &json!({"anchor": {"block": 2, "off": 1}, "focus": {"block": 2, "off": 1}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    assert_eq!(h.state().editor.previewed(), vec![3]);
+    // The line after the block comes under the preview, the height of a fraction lower.
+    let gap = |h: &Harness<'static, App>| {
+        let rect = |b: usize| h.state().editor.lines.iter().find(|l| l.block == b).map(|l| l.rect()).unwrap();
+        rect(4).top() - rect(3).bottom()
+    };
+    let (font, previewed) = (h.state().editor.lines[0].rect().height(), gap(&h));
+    assert!(previewed > 1.5 * font, "{previewed} {font}");
+    h.state_mut().session.run("workspace.setViewMode", &json!({"mode": "source"})).unwrap();
+    h.run();
+    assert_eq!(h.state().editor.previewed(), Vec::<usize>::new());
+    assert!(gap(&h) < font, "{}", gap(&h));
+    h.state_mut().session.run("workspace.setViewMode", &json!({"mode": "livePreview"})).unwrap();
+    h.state_mut()
+        .session
+        .run("select.set", &json!({"anchor": {"block": 4, "off": 0}, "focus": {"block": 4, "off": 0}}))
+        .unwrap();
+    h.run();
+    assert_eq!(h.state().editor.previewed(), Vec::<usize>::new());
+}

@@ -77,6 +77,8 @@ pub(super) struct Layout {
     pub(super) selection: Arc<ComputedStyle>,
     /// Its rendered formulas.
     pub(super) maths: Vec<Painted>,
+    /// A `$$` block's formula previewed under its source while it is edited (Live Preview).
+    pub(super) preview: Option<Preview>,
     /// Where its first row starts (strict line breaks: a line that goes on with the paragraph
     /// starts after the previous line's text, on its last row).
     pub(super) lead: f32,
@@ -84,6 +86,17 @@ pub(super) struct Layout {
     /// `th` / `td` style (the borders between columns). Empty for other lines.
     pub(super) cells: Vec<(f32, f32, Arc<ComputedStyle>)>,
 }
+
+/// A formula shown under the line's text: painted from its `origin` (relative to the line's
+/// galley, like the line's own formulas), and the height it adds to the line.
+#[derive(Clone)]
+pub(super) struct Preview {
+    pub(super) formula: Painted,
+    pub(super) height: f32,
+}
+
+/// The room above and below a previewed formula.
+const PREVIEW_GAP: f32 = 6.0;
 
 /// A formula ready to paint: its glyphs' galleys, rules and strokes, from `origin` (the left
 /// end of its baseline, relative to the line's galley).
@@ -267,6 +280,35 @@ fn line_node<'a>(elem: &Elem, classes: &'a [&'a str]) -> Node<'a> {
     Node::with(elem.tag, classes)
 }
 
+/// A `$$` block's formula, in the style of its line's element rendered (a preview under the
+/// source looks as the formula will, not as the source).
+fn block_math_look(look: &mut Look, elem: &Elem, tex: &str) -> MathLook {
+    let node = line_node(elem, elem.classes);
+    let style = look.style(&[EDITOR, node]);
+    let err = look.style(&[EDITOR, node, Node::with("span", &["math-error"])]);
+    MathLook {
+        layout: Arc::new(math::layout(tex, true)),
+        em: style.font_size,
+        color: tint(style.color, &style),
+        error: tint(err.color, &err),
+    }
+}
+
+/// Where a `$$` block's formula `w` wide starts in a line `inner` wide: centred, and under a
+/// list item (`  $$`) centred in the item, past its indent.
+fn block_math_x(ui: &egui::Ui, look: &Look, block: &Block, line_style: &ComputedStyle, inner: f32, w: f32) -> f32 {
+    let cols = if block.kind == BlockKind::Normal { math::indent_columns(&block.text) } else { 0 };
+    let indent = if cols == 0 {
+        0.0
+    } else {
+        let font = look.text_format(line_style).font_id;
+        let spaces = " ".repeat(cols.min(MAX_MATH_INDENT));
+        ui.ctx().fonts_mut(|f| f.layout_no_wrap(spaces, font, egui::Color32::WHITE).size().x)
+    };
+    let indent = indent.min((inner - w).max(0.0));
+    indent + ((inner - indent - w) / 2.0).max(0.0)
+}
+
 /// A font's ascent (its baseline under the row's top) and its row height.
 fn font_metrics(ui: &egui::Ui, format: &egui::TextFormat) -> (f32, f32) {
     let galley = ui.ctx().fonts_mut(|f| f.layout_job(LayoutJob::single_section("x".into(), format.clone())));
@@ -312,12 +354,14 @@ pub(super) enum Kind {
     /// The first line of a Mermaid fence shown as its diagram (`true`: it can't be drawn).
     Diagram(bool),
     /// A line of a `$$` block: the first one?, the selection touches the block?, the hash of
-    /// its TeX (passed beside: a kind is a cache key), the callout it is in.
+    /// its TeX (passed beside: a kind is a cache key), the callout it is in, and whether its
+    /// formula shows under it (the last line, edited in Live Preview).
     Math {
         first: bool,
         active: bool,
         hash: u64,
         callout: Option<callout::CalloutType>,
+        preview: bool,
     },
 }
 
@@ -599,13 +643,7 @@ fn layout_block(
     }
     // A rendered `$$` block: one placeholder as tall as the formula, which is centred on it.
     let block_math = rl.math.as_deref().map(|tex| {
-        let err = look.style(&[EDITOR, line_node(&rl.elem, rl.elem.classes), Node::with("span", &["math-error"])]);
-        let m = MathLook {
-            layout: Arc::new(math::layout(tex, true)),
-            em: line_style.font_size,
-            color: tint(line_style.color, &line_style),
-            error: tint(err.color, &err),
-        };
+        let m = block_math_look(look, &rl.elem, tex);
         let h = ((m.layout.ascent + m.layout.descent) * m.em).ceil().max(line_style.font_size);
         let mut format = look.text_format(&line_style);
         format.line_height = Some(h);
@@ -637,22 +675,20 @@ fn layout_block(
     }
     if let Some(m) = block_math {
         let mut p = prepare_math(ui, look.fonts_ready, &m);
-        let w = m.layout.width * m.em;
         let h = (m.layout.ascent + m.layout.descent) * m.em;
-        // Under a list item (`  $$`), centred in the item: past its indent.
-        let cols = if block.kind == BlockKind::Normal { math::indent_columns(&block.text) } else { 0 };
-        let indent = if cols == 0 {
-            0.0
-        } else {
-            let font = look.text_format(&line_style).font_id;
-            let spaces = " ".repeat(cols.min(MAX_MATH_INDENT));
-            ui.ctx().fonts_mut(|f| f.layout_no_wrap(spaces, font, egui::Color32::WHITE).size().x)
-        };
-        let indent = indent.min((inner - w).max(0.0));
-        let x = indent + ((inner - indent - w) / 2.0).max(0.0);
+        let x = block_math_x(ui, look, block, &line_style, inner, m.layout.width * m.em);
         p.origin = vec2(x, (galley.size().y - h) / 2.0 + m.layout.ascent * m.em);
         maths.push(p);
     }
+    // The last line of a `$$` block being edited: its formula under it, where it will show.
+    let preview = matches!(kind, Kind::Math { preview: true, .. }).then(|| {
+        let m = block_math_look(look, &rl.elem, tex);
+        let mut formula = prepare_math(ui, look.fonts_ready, &m);
+        let h = (m.layout.ascent + m.layout.descent) * m.em;
+        let x = block_math_x(ui, look, block, &line_style, inner, m.layout.width * m.em);
+        formula.origin = vec2(x, galley.size().y + PREVIEW_GAP + m.layout.ascent * m.em);
+        Preview { formula, height: h + 2.0 * PREVIEW_GAP }
+    });
     let cells = match (cols, kind) {
         (Some(c), Kind::Row(role)) => {
             let head = role == table::Role::Header;
@@ -662,7 +698,7 @@ fn layout_block(
         }
         _ => Vec::new(),
     };
-    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection, maths, lead, cells }
+    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection, maths, preview, lead, cells }
 }
 
 impl Editor {
@@ -761,6 +797,11 @@ impl Editor {
         }
         let w = w.into_iter().map(|cw| cw.max(2.0 * pad + 8.0)).collect();
         Columns { x, w, pad, aligns: t.aligns.clone() }
+    }
+
+    /// The lines, as last placed, that show a formula's preview under them (tests).
+    pub fn previewed(&self) -> Vec<usize> {
+        self.lines.iter().filter(|l| l.layout.preview.is_some()).map(|l| l.block).collect()
     }
 
     /// What line `block` embeds, as last placed: `image`, `note` or `missing`, with its size;

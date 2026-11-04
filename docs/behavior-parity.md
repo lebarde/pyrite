@@ -101,19 +101,13 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
   (layered layout for flowcharts) and coloured by the theme: the same graph may be placed
   differently than Mermaid.js places it, `classDef`/`style`/`click` are ignored, and the
   diagram types beyond flowchart, sequence and pie are not drawn yet.
-- **Math is laid out by Pyrite, not MathJax.** `$…$` and `$$…$$` (one line, or a block of
-  lines up to the line ending with `$$`) render a TeX subset — Greek, symbols, scripts,
-  `\frac`, `\sqrt`, big operators with limits, `\left…\right`, font commands, accents,
-  `matrix`/`pmatrix`/`bmatrix`/`cases`/`aligned`… — in STIX Two Math with simplified TeX
-  metrics, so spacing differs slightly from Obsidian's MathJax. A command outside the subset
-  shows as its source in the error colour (MathJax shows it in red too). Live Preview shows a
-  block's source while the selection touches it (Obsidian also previews the formula under
-  the source); a `$$` inside a quote or a list item stays text (#18).
+- **Math is laid out by Pyrite, not MathJax.** `$…$` and `$$…$$` (one line, or a block of lines up to the line ending with `$$`, also in a quote, a callout or under a list item) render a TeX subset — Greek, symbols, scripts, `\frac`, `\sqrt`, big operators with limits, `\left…\right`, font commands, accents, `matrix`/`pmatrix`/`bmatrix`/`cases`/`aligned`… — in STIX Two Math with simplified TeX metrics, so spacing differs slightly from Obsidian's MathJax. A command outside the subset shows as its source in the error colour (MathJax shows it in red too). Live Preview shows a block's source while the selection touches it, with the formula previewed under it, as Obsidian does. A tall inline formula makes its line taller by the same room above and below (a browser adds only the room each side needs).
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | Math: `$$` in quotes, callouts and list items; previewed under its source while edited; tall inline formulas |
 | 2026-11-04 | minor | Temporary vaults, `pyrite DIR` |
 | 2026-11-03 | minor | Tables: grid picker, menu, `+`, Backspace and Delete in a cell |
 | 2026-11-03 | minor | Tables edited as tables in Live Preview; `table.*` commands |

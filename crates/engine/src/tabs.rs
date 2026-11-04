@@ -412,13 +412,11 @@ impl Session {
 /// keep it ([`Session::remember_workspace`]: the desktop app) and reopened by `vault.open`
 /// (the "Reopen tabs" setting) or `workspace.restoreTabs`.
 pub mod saved {
-    use std::path::Path;
 
     use serde::{Deserialize, Serialize};
     use serde_json::{Value, json};
 
     use super::MAX_TABS;
-    use crate::appearance::SETTINGS_DIR;
     use crate::{CmdError, Selection, Session, io};
 
     const FILE: &str = "workspace.json";
@@ -464,8 +462,9 @@ pub mod saved {
         out
     }
 
-    fn file(root: &Path) -> std::path::PathBuf {
-        root.join(SETTINGS_DIR).join(FILE)
+    /// The vault's saved tabs' file, in its settings folder (a temporary vault has none).
+    fn file(s: &Session) -> Option<std::path::PathBuf> {
+        s.settings_dir().map(|d| d.join(FILE))
     }
 
     /// Save the tabs if they changed since the last save (after every command, in the sessions
@@ -477,30 +476,32 @@ pub mod saved {
         if s.saved_tabs.as_ref() == Some(&key) {
             return;
         }
-        write(s, &root, key);
+        write(s, key);
     }
 
     /// Save the tabs with their carets now (the window closes).
     pub fn save(s: &mut Session) {
         let Some(root) = s.vault_root.clone() else { return };
         let key = (root.clone(), current(s, false));
-        write(s, &root, key);
+        write(s, key);
     }
 
-    fn write(s: &mut Session, root: &Path, key: (std::path::PathBuf, SavedTabs)) {
+    fn write(s: &mut Session, key: (std::path::PathBuf, SavedTabs)) {
+        let Some(f) = file(s) else { return };
         let text = serde_json::to_string_pretty(&current(s, true)).unwrap_or_default();
-        if io::write_text(&s.access, &file(root), &text).is_ok() {
+        if io::write_text(&s.access, &f, &text).is_ok() {
             s.saved_tabs = Some(key);
         }
     }
 
     /// The vault's saved tabs (none when there is no file or it can't be read).
     pub fn read(s: &Session) -> Result<SavedTabs, CmdError> {
-        let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
-        let f = file(&root);
-        if !io::exists(&s.access, &f) {
-            return Ok(SavedTabs::default());
+        if s.vault_root.is_none() {
+            return Err(CmdError::Disabled("no vault is open".into()));
         }
+        let Some(f) = file(s).filter(|f| io::exists(&s.access, f)) else {
+            return Ok(SavedTabs::default());
+        };
         let text = io::read_text(&s.access, &f, MAX_BYTES)?;
         let mut saved: SavedTabs =
             serde_json::from_str(&text).map_err(|e| CmdError::Failed(format!("{}: {e}", f.display())))?;

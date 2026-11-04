@@ -296,6 +296,13 @@ pub fn is_vault(dir: &Path) -> bool {
     dir.join(".pyrite").is_dir() || dir.join(".obsidian").is_dir()
 }
 
+/// The vault a folder belongs to: the folder itself or the nearest of its parents that is a
+/// vault ([`is_vault`]); `None` when none is.
+pub fn enclosing_vault(access: &FileAccess, dir: &Path) -> Result<Option<PathBuf>, CmdError> {
+    let resolved = access.check_read(dir)?;
+    Ok(resolved.ancestors().find(|a| is_vault(a)).map(Path::to_path_buf))
+}
+
 /// Create a folder (and its parents) if it doesn't exist yet.
 pub fn ensure_folder(access: &FileAccess, dir: &Path) -> Result<(), CmdError> {
     if dir.is_dir() {
@@ -356,6 +363,45 @@ pub fn rename_file(access: &FileAccess, from: &Path, to: &Path) -> Result<PathBu
     fs::rename(&from_canon, &to_path)
         .map_err(|e| CmdError::Failed(format!("couldn't rename {} to {}: {e}", from.display(), to.display())))?;
     Ok(to_path)
+}
+
+/// Move a file or a folder, to another disk too (a rename where it can, else a copy, then the
+/// original removed once the copy is whole).
+pub fn move_path(access: &FileAccess, from: &Path, to: &Path) -> Result<PathBuf, CmdError> {
+    let from_canon = access.check_write(from)?;
+    let to_path = access.check_write(to)?;
+    match fs::rename(&from_canon, &to_path) {
+        Ok(()) => return Ok(to_path),
+        Err(e) if e.kind() != std::io::ErrorKind::CrossesDevices => {
+            return Err(CmdError::Failed(format!("couldn't move {} to {}: {e}", from.display(), to.display())));
+        }
+        Err(_) => {}
+    }
+    let failed =
+        |e: std::io::Error| CmdError::Failed(format!("couldn't move {} to {}: {e}", from.display(), to.display()));
+    copy_tree(&from_canon, &to_path, 0).map_err(failed)?;
+    if from_canon.is_dir() { fs::remove_dir_all(&from_canon) } else { fs::remove_file(&from_canon) }.map_err(failed)?;
+    Ok(to_path)
+}
+
+/// Copy a file, or a folder and what it holds (links are not followed).
+fn copy_tree(from: &Path, to: &Path, depth: usize) -> std::io::Result<()> {
+    if depth > MAX_FOLDER_DEPTH {
+        return Err(std::io::Error::other(format!("folders nested deeper than {MAX_FOLDER_DEPTH}")));
+    }
+    let meta = fs::symlink_metadata(from)?;
+    if meta.is_dir() {
+        fs::create_dir(to)?;
+        for entry in fs::read_dir(from)? {
+            let entry = entry?;
+            copy_tree(&entry.path(), &to.join(entry.file_name()), depth + 1)?;
+        }
+        Ok(())
+    } else if meta.file_type().is_symlink() {
+        Err(std::io::Error::other(format!("{}: a link", from.display())))
+    } else {
+        fs::copy(from, to).map(|_| ())
+    }
 }
 
 /// Scan a directory and return a hierarchical [`VaultItem`] tree.

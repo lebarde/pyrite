@@ -415,7 +415,10 @@ impl App {
             .show(ctx, |ui| {
                 // A note's name, without `.md` (implicit everywhere).
                 ui.label(fill(tr("Delete “{name}”?"), &[("name", &path.strip_suffix(".md").unwrap_or(&path))]));
-                ui.label(tr("It goes to the vault's .trash folder, where it can be recovered."));
+                // A temporary vault has no `.trash` (its deleted notes go to the cache folder).
+                if !self.session.vault_temporary {
+                    ui.label(tr("It goes to the vault's .trash folder, where it can be recovered."));
+                }
                 ui.horizontal(|ui| {
                     // Delete has the focus: Enter confirms, Tab goes to Cancel, Escape cancels.
                     let delete = ui.button(tr("Delete"));

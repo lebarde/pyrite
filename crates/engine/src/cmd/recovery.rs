@@ -131,12 +131,12 @@ fn number(n: u64, k: &str, max: u32) -> Result<u32, CmdError> {
 
 fn set_interval(s: &mut Session, v: Minutes) -> CmdResult {
     s.options.snapshot_minutes = number(v.minutes, "minutes", MAX_SNAPSHOT_MINUTES)?;
-    let report = s.options.save(&s.access, s.vault_root.as_deref());
+    let report = s.options.save(&s.access, s.settings_dir().as_deref());
     Ok(json!({"minutes": s.options.snapshot_minutes, "settings": report}))
 }
 
 fn set_keep_days(s: &mut Session, v: Days) -> CmdResult {
     s.options.snapshot_days = number(v.days, "days", MAX_SNAPSHOT_DAYS)?.max(1);
-    let report = s.options.save(&s.access, s.vault_root.as_deref());
+    let report = s.options.save(&s.access, s.settings_dir().as_deref());
     Ok(json!({"days": s.options.snapshot_days, "settings": report}))
 }

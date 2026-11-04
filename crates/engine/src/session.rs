@@ -108,6 +108,10 @@ pub struct Session {
     pub tab: crate::tabs::Tab,
     /// The root folder of the active vault.
     pub vault_root: Option<PathBuf>,
+    /// Whether the vault is a temporary one (`vault.open {"temporary": true}`, `pyrite DIR`
+    /// on a folder that is no vault): Pyrite writes nothing in it but the notes the user edits;
+    /// its settings, tabs and bookmarks live in memory ([`Session::settings_dir`]).
+    pub vault_temporary: bool,
     /// The vault link and backlink graph.
     pub graph: LinkGraph,
     /// The last message for the status bar (errors included).
@@ -147,6 +151,10 @@ pub struct Session {
     /// Where this session keeps the notes' snapshots (`recovery/` in the user's cache folder,
     /// [`crate::recovery`]), when it does. `None` (the default): none.
     pub snapshots: Option<PathBuf>,
+    /// Where a temporary vault's deleted files go (`trash/` in the user's cache folder), when
+    /// this session keeps them ([`Session::keep_snapshots`]). `None` (the default): they can
+    /// only be deleted for good.
+    pub trash: Option<PathBuf>,
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
@@ -186,6 +194,7 @@ impl Session {
         Session {
             tab: crate::tabs::Tab { doc, ..crate::tabs::Tab::default() },
             vault_root: None,
+            vault_temporary: false,
             graph: LinkGraph::new(),
             status: String::new(),
             author: "Pyrite User".into(),
@@ -198,6 +207,7 @@ impl Session {
             language_choice: "auto".into(),
             system_language: None,
             snapshots: None,
+            trash: None,
             files_version: 0,
             disk: crate::disk::Disk::default(),
             clipboard: String::new(),
@@ -217,14 +227,22 @@ impl Session {
         }
     }
 
+    /// The folder of the vault's own settings (`<vault>/.pyrite`): none without a vault, or
+    /// for a temporary vault, whose settings are never written.
+    pub fn settings_dir(&self) -> Option<PathBuf> {
+        self.vault_root.as_ref().filter(|_| !self.vault_temporary).map(|r| r.join(crate::appearance::SETTINGS_DIR))
+    }
+
     /// Keep the user's list of recent vaults (the app and the CLI do; see [`crate::recent`]).
     pub fn remember_vaults(&mut self) {
         self.recent_vaults = crate::io::cache_dir().map(|d| d.join(crate::recent::FILE));
     }
 
-    /// Keep snapshots of the notes as they are saved (File recovery; the app and the CLI do).
+    /// Keep snapshots of the notes as they are saved (File recovery), and a temporary vault's
+    /// deleted files, in the user's cache folder (the app and the CLI do).
     pub fn keep_snapshots(&mut self) {
         self.snapshots = crate::io::cache_dir().map(|d| d.join(crate::recovery::DIR));
+        self.trash = crate::io::cache_dir().map(|d| d.join(crate::cmd::file::TEMPORARY_TRASH));
     }
 
     /// Save the vault's open tabs as they change, and reopen them when the vault opens (the

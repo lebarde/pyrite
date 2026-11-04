@@ -8,7 +8,7 @@ use std::path::Path;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use crate::appearance::SETTINGS_DIR;
+use crate::appearance::NOT_SAVED;
 use crate::{FileAccess, io};
 
 const FILE: &str = "options.json";
@@ -132,20 +132,21 @@ impl Default for Options {
 }
 
 impl Options {
-    /// Save into the vault. Best effort: the change is made either way; the report says
-    /// whether it was saved.
-    pub fn save(&self, access: &FileAccess, root: Option<&Path>) -> Value {
-        let Some(root) = root else { return json!({"saved": false, "reason": "no vault is open"}) };
+    /// Save into the vault's settings folder ([`crate::Session::settings_dir`]). Best effort:
+    /// the change is made either way; the report says whether it was saved.
+    pub fn save(&self, access: &FileAccess, settings: Option<&Path>) -> Value {
+        let Some(root) = settings else { return json!({"saved": false, "reason": NOT_SAVED}) };
         let text = serde_json::to_string_pretty(self).unwrap_or_default();
-        match io::write_text(access, &root.join(SETTINGS_DIR).join(FILE), &text) {
+        match io::write_text(access, &root.join(FILE), &text) {
             Ok(_) => json!({"saved": true}),
             Err(e) => json!({"saved": false, "reason": e.to_string()}),
         }
     }
 
-    /// The vault's options (the defaults when it has none, or for what can't be read).
+    /// The vault's options, from its settings folder (the defaults when it has none, or for
+    /// what can't be read).
     pub fn load(access: &FileAccess, root: &Path) -> (Options, Value) {
-        let file = root.join(SETTINGS_DIR).join(FILE);
+        let file = root.join(FILE);
         if !io::exists(access, &file) {
             return (Options::default(), json!({"loaded": false}));
         }

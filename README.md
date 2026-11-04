@@ -28,6 +28,7 @@
 ```sh
 cargo run -p pyrite -- --vault ~/Notes        # the desktop app on a folder of notes
 cargo run -p pyrite                           # then: the last vault opened (--vault-here: this folder)
+cargo run -p pyrite -- .                      # the vault this folder is in, else this folder as a temporary vault
 cargo run -p pyrite -- --sample               # or on the sample note
 cargo run -p pyrite -- --install-desktop      # Linux: menu entry and icon (GNOME/Wayland shows it then)
 cargo run -p pyrite-cli -- run --sample --cmd document.inspect

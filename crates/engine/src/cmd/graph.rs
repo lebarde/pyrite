@@ -331,7 +331,7 @@ fn set_local_depth(s: &mut Session, v: Depth) -> CmdResult {
         .filter(|d| (1..=MAX_DEPTH).contains(d))
         .ok_or_else(|| CmdError::Params(format!("`depth` is 1 to {MAX_DEPTH}")))?;
     s.options.local_graph_depth = depth;
-    let report = s.options.save(&s.access, s.vault_root.as_deref());
+    let report = s.options.save(&s.access, s.settings_dir().as_deref());
     Ok(json!({"depth": depth, "settings": report}))
 }
 

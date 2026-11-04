@@ -160,6 +160,10 @@ params! {
         path: FilePath,
         /// Give up new notes with unsaved changes and no file (another vault's notes close).
         discard: Option<bool>,
+        /// A temporary vault: Pyrite writes nothing in the folder but the notes edited (no
+        /// `.pyrite/`, no `.trash/`); its settings, tabs and bookmarks live in memory, and it
+        /// isn't added to the recent vaults.
+        temporary: Option<bool>,
     }
 }
 
@@ -279,6 +283,9 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"from": "note.md", "to": "archive/note.md"}"#),
     ]
 }
+
+/// Where a temporary vault's deleted files go, in the user's cache folder ([`Session::trash`]).
+pub const TEMPORARY_TRASH: &str = "trash";
 
 const COPIED: &str = "the text is answered and kept for `edit.paste`; the window also puts it on the system clipboard";
 
@@ -538,21 +545,31 @@ fn delete(s: &mut Session, v: Delete) -> CmdResult {
 
     s.access.check_write(&target)?;
     // In a vault, a deleted file goes to `<vault>/.trash/` (recoverable, like Obsidian's
-    // option); elsewhere it is removed only when asked for explicitly.
+    // option), a temporary vault's to `trash/` in the user's cache folder (nothing is written
+    // in its folder); elsewhere it is removed only when asked for explicitly.
     let in_vault = s.vault_root.as_ref().and_then(|root| io::vault_relative(root, &target).map(|_| root.clone()));
-    let trashed = match in_vault {
-        Some(root) => {
+    let trash = match &in_vault {
+        Some(_) if s.vault_temporary => s.trash.clone(),
+        Some(root) => Some(root.join(".trash")),
+        None => None,
+    };
+    let trashed = match trash {
+        Some(trash) => {
             let name = target.file_name().and_then(|n| n.to_str()).unwrap_or("deleted");
             let (stem, ext) = name.rsplit_once('.').unwrap_or((name, ""));
-            let trash = root.join(".trash");
             io::ensure_folder(&s.access, &trash)?;
             let to = io::free_name(&trash, stem, ext);
             crate::vault::removed(s, &target);
-            Some(io::rename_file(&s.access, &target, &to)?)
+            Some(io::move_path(&s.access, &target, &to)?)
         }
         None if v.permanent == Some(true) => {
             io::delete_file(&s.access, &target)?;
             None
+        }
+        None if in_vault.is_some() => {
+            return Err(CmdError::Params(
+                "this session keeps no trash for a temporary vault: the file would be deleted for good: pass \"permanent\": true".into(),
+            ));
         }
         None => {
             return Err(CmdError::Params(
@@ -603,13 +620,24 @@ fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
         leave_vault(s, v.discard == Some(true))?;
     }
     s.vault_root = Some(resolved.clone());
+    let temporary = v.temporary == Some(true);
+    s.vault_temporary = temporary;
     let index = crate::vault::reindex(s);
-    // The vault's appearance (`.pyrite/appearance.json`, themes, snippets) applies.
-    let appearance = s.appearance.load(&s.access, &resolved);
-    let (options, options_report) = crate::options::Options::load(&s.access, &resolved);
+    // The vault's appearance (`.pyrite/appearance.json`, themes, snippets) and options apply;
+    // a temporary vault has none (it starts from the defaults).
+    let (appearance, options, options_report) = match s.settings_dir() {
+        Some(dir) => {
+            let appearance = s.appearance.load(&s.access, &dir);
+            let (options, report) = crate::options::Options::load(&s.access, &dir);
+            (appearance, options, report)
+        }
+        None => (json!({"loaded": false}), crate::options::Options::default(), json!({"loaded": false})),
+    };
     s.options = options;
-    // Best effort: a list that can't be saved never keeps the vault from opening.
-    let remembered = s.recent_vaults.as_deref().map(|f| crate::recent::record(f, &resolved).is_ok());
+    // Best effort: a list that can't be saved never keeps the vault from opening. A temporary
+    // vault isn't listed (opened again from the list, it would be an ordinary vault).
+    let remembered =
+        if temporary { None } else { s.recent_vaults.as_deref().map(|f| crate::recent::record(f, &resolved).is_ok()) };
     // The tabs left open in this vault come back, in a window that shows nothing yet.
     let mut tabs = Value::Null;
     if s.keep_tabs && s.options.restore_tabs && s.tab_count() == 1 && s.tab_is_empty() && !s.tab.dirty {
@@ -621,7 +649,7 @@ fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
         }
     }
     Ok(
-        json!({"vault": resolved, "tree": tree, "index": index, "appearance": appearance, "options": options_report, "remembered": remembered, "tabs": tabs}),
+        json!({"vault": resolved, "temporary": temporary, "tree": tree, "index": index, "appearance": appearance, "options": options_report, "remembered": remembered, "tabs": tabs}),
     )
 }
 
@@ -672,7 +700,7 @@ fn vault_open_last(s: &mut Session, _: NoParams) -> CmdResult {
     let Some(last) = vaults.iter().find(|v| io::exists(&s.access, v)) else {
         return Err(CmdError::Disabled("no recent vault still exists".into()));
     };
-    vault_open(s, OpenVault { path: FilePath(last.display().to_string()), discard: None })
+    vault_open(s, OpenVault { path: FilePath(last.display().to_string()), discard: None, temporary: None })
 }
 
 fn vault_forget(s: &mut Session, v: Folder) -> CmdResult {

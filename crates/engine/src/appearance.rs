@@ -292,6 +292,8 @@ pub fn scheme_name(s: Scheme) -> &'static str {
 
 /// The vault's settings folder (hidden: the vault scan skips it).
 pub const SETTINGS_DIR: &str = ".pyrite";
+/// Why a vault's settings aren't saved: no vault, or a temporary one.
+pub const NOT_SAVED: &str = "no vault is open, or it is a temporary one";
 const SETTINGS_FILE: &str = "appearance.json";
 const MAX_SETTINGS_BYTES: usize = 64 * 1024;
 
@@ -337,8 +339,9 @@ pub fn file_name(name: &str) -> String {
     if out.is_empty() { "untitled".into() } else { out }
 }
 
-fn sheet_path(root: &Path, folder: &str, name: &str) -> PathBuf {
-    root.join(SETTINGS_DIR).join(folder).join(format!("{}.css", file_name(name)))
+/// A theme's or snippet's file in a vault's settings folder.
+fn sheet_path(settings: &Path, folder: &str, name: &str) -> PathBuf {
+    settings.join(folder).join(format!("{}.css", file_name(name)))
 }
 
 impl Appearance {
@@ -361,10 +364,11 @@ impl Appearance {
         }
     }
 
-    /// Save the settings and the CSS of the theme and snippets into the vault. Best effort:
-    /// the change is made either way; the report says whether it was saved.
-    pub fn save(&self, access: &FileAccess, root: Option<&Path>) -> Value {
-        let Some(root) = root else { return json!({"saved": false, "reason": "no vault is open"}) };
+    /// Save the settings and the CSS of the theme and snippets into the vault's settings folder
+    /// ([`crate::Session::settings_dir`]). Best effort: the change is made either way; the
+    /// report says whether it was saved.
+    pub fn save(&self, access: &FileAccess, settings: Option<&Path>) -> Value {
+        let Some(root) = settings else { return json!({"saved": false, "reason": NOT_SAVED}) };
         let mut files: Vec<(PathBuf, String)> = Vec::new();
         if let Some(t) = self.theme.as_ref().filter(|t| !t.builtin) {
             files.push((sheet_path(root, "themes", &t.name), t.css.clone()));
@@ -373,7 +377,7 @@ impl Appearance {
             files.push((sheet_path(root, "snippets", &sn.name), sn.css.clone()));
         }
         let json = serde_json::to_string_pretty(&self.settings()).unwrap_or_default();
-        files.push((root.join(SETTINGS_DIR).join(SETTINGS_FILE), json));
+        files.push((root.join(SETTINGS_FILE), json));
         for (path, text) in &files {
             if let Err(e) = io::write_text(access, path, text) {
                 return json!({"saved": false, "reason": e.to_string()});
@@ -382,10 +386,10 @@ impl Appearance {
         json!({"saved": true})
     }
 
-    /// Load the vault's settings, if it has any. Missing or unreadable pieces are skipped and
-    /// reported; what loads applies.
+    /// Load the vault's settings from its settings folder, if it has any. Missing or
+    /// unreadable pieces are skipped and reported; what loads applies.
     pub fn load(&mut self, access: &FileAccess, root: &Path) -> Value {
-        let file = root.join(SETTINGS_DIR).join(SETTINGS_FILE);
+        let file = root.join(SETTINGS_FILE);
         if !io::exists(access, &file) {
             return json!({"loaded": false});
         }

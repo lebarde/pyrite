@@ -134,7 +134,7 @@ pub fn specs() -> Vec<CommandSpec> {
 
 /// The command's result, with whether the vault's options were saved.
 fn done(s: &Session, mut v: Value) -> CmdResult {
-    let report = s.options.save(&s.access, s.vault_root.as_deref());
+    let report = s.options.save(&s.access, s.settings_dir().as_deref());
     if let Some(o) = v.as_object_mut() {
         o.insert("settings".into(), report);
     }

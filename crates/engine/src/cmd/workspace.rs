@@ -398,7 +398,7 @@ fn restore_tabs(s: &mut Session, _: NoParams) -> CmdResult {
 
 fn set_restore_tabs(s: &mut Session, v: Toggle) -> CmdResult {
     s.options.restore_tabs = v.value.unwrap_or(!s.options.restore_tabs);
-    let report = s.options.save(&s.access, s.vault_root.as_deref());
+    let report = s.options.save(&s.access, s.settings_dir().as_deref());
     Ok(json!({"restoreTabs": s.options.restore_tabs, "settings": report}))
 }
 
@@ -409,7 +409,7 @@ fn toggle_fullscreen(s: &mut Session, v: Toggle) -> CmdResult {
 
 /// Save the vault's options; the command's answer with the report.
 fn option_set(s: &Session, mut v: Value) -> CmdResult {
-    let report = s.options.save(&s.access, s.vault_root.as_deref());
+    let report = s.options.save(&s.access, s.settings_dir().as_deref());
     if let Some(o) = v.as_object_mut() {
         o.insert("settings".into(), report);
     }

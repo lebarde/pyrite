@@ -152,6 +152,89 @@ fn deleting_a_note_moves_it_to_the_vault_trash() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Owner's bug (2026-11-04, « Vault temporaire »): a folder opened as a temporary vault gets
+/// nothing written in it but the notes edited: no `.pyrite/` (settings, options, bookmarks,
+/// tabs), no `.trash/` (deleted notes go to the session's trash, in the user's cache folder),
+/// and it isn't added to the recent vaults.
+#[test]
+fn a_temporary_vault_gets_nothing_written_in_it_but_the_notes() {
+    let base = std::env::temp_dir().join(format!("pyrite-behavior-temporary-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let (dir, cache) = (base.join("folder"), base.join("cache"));
+    std::fs::create_dir_all(dir.join("sub")).unwrap();
+    std::fs::create_dir_all(&cache).unwrap();
+    std::fs::write(dir.join("Note.md"), "# Note\n[[Gone]]").unwrap();
+    std::fs::write(dir.join("Gone.md"), "bye").unwrap();
+    std::fs::write(dir.join("sub/Old.md"), "old").unwrap();
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    s.recent_vaults = Some(cache.join("vaults.json"));
+    s.trash = Some(cache.join("trash"));
+    s.remember_workspace();
+    let r = s.run("vault.open", &json!({"path": dir.to_str().unwrap(), "temporary": true})).unwrap();
+    assert_eq!(r["temporary"], json!(true));
+    assert_eq!(r["remembered"], json!(null));
+    assert!(!cache.join("vaults.json").exists());
+    // Settings, options and bookmarks apply, in memory.
+    let r = s.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
+    assert_eq!(r["settings"]["saved"], json!(false));
+    s.run("appearance.addSnippet", &json!({"name": "wide", "css": "editor { max-width: none }"})).unwrap();
+    s.run("files.setNewNoteName", &json!({"name": "Idea"})).unwrap();
+    assert_eq!(s.options.new_note_name, "Idea");
+    s.run("bookmark.addFolder", &json!({"path": "sub"})).unwrap();
+    assert_eq!(s.run("bookmark.list", &json!({})).unwrap()["items"].as_array().map(Vec::len), Some(1));
+    // The notes are edited and saved, tabs open and close; deleted notes leave the folder.
+    s.run("file.open", &json!({"path": "Note.md"})).unwrap();
+    s.run("text.insert", &json!({"text": "more "})).unwrap();
+    s.run("file.save", &json!({})).unwrap();
+    s.run("workspace.newTab", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "Gone.md"})).unwrap();
+    s.run("file.delete", &json!({"path": "Gone.md"})).unwrap();
+    s.run("file.delete", &json!({"path": "sub"})).unwrap();
+    s.save_workspace();
+    assert_eq!(std::fs::read_to_string(cache.join("trash/Gone.md")).unwrap(), "bye");
+    assert_eq!(std::fs::read_to_string(cache.join("trash/sub/Old.md")).unwrap(), "old");
+    let mut names: Vec<String> =
+        std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
+    names.sort();
+    assert_eq!(names, ["Note.md"]);
+    assert!(std::fs::read_to_string(dir.join("Note.md")).unwrap().contains("more "));
+    // Opened as an ordinary vault, it starts from its own (default) settings.
+    let mut t = Session::new(Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_ne!(t.options.new_note_name, "Idea");
+    // A session that keeps no trash deletes a temporary vault's notes only when asked for good.
+    let mut u = Session::new(Document::new());
+    u.access = crate::FileAccess::Unrestricted;
+    u.run("vault.open", &json!({"path": dir.to_str().unwrap(), "temporary": true})).unwrap();
+    assert!(u.run("file.delete", &json!({"path": "Note.md"})).is_err());
+    assert!(dir.join("Note.md").exists());
+    u.run("file.delete", &json!({"path": "Note.md", "permanent": true})).unwrap();
+    assert!(!dir.join("Note.md").exists() && !dir.join(".trash").exists());
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+/// `pyrite DIR` opens the vault DIR is in: DIR or its nearest parent with `.pyrite/` or
+/// `.obsidian/`; none, and DIR opens as a temporary vault.
+#[test]
+fn a_folder_belongs_to_the_nearest_vault_above_it() {
+    let base = std::env::temp_dir().join(format!("pyrite-behavior-enclosing-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    std::fs::create_dir_all(base.join("plain/deep")).unwrap();
+    std::fs::create_dir_all(base.join("vault/.obsidian")).unwrap();
+    std::fs::create_dir_all(base.join("vault/a/b")).unwrap();
+    std::fs::create_dir_all(base.join("vault/a/inner/.pyrite")).unwrap();
+    let access = crate::FileAccess::Unrestricted;
+    let found = |p: &str| crate::io::enclosing_vault(&access, &base.join(p)).unwrap();
+    let canon = |p: &str| std::fs::canonicalize(base.join(p)).unwrap();
+    assert_eq!(found("vault"), Some(canon("vault")));
+    assert_eq!(found("vault/a/b"), Some(canon("vault")));
+    assert_eq!(found("vault/a/inner"), Some(canon("vault/a/inner")));
+    assert_eq!(found("plain/deep"), None);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 #[test]
 fn the_daily_note_is_created_once_then_opened() {
     let (dir, mut s) = temp_vault("daily");

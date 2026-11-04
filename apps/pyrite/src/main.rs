@@ -75,8 +75,11 @@ impl eframe::App for Desktop {
 }
 
 const USAGE: &str = "\
-usage: pyrite [options] [NOTE]...
+usage: pyrite [options] [NOTE | FOLDER]...
 
+  FOLDER           open the vault it is in (it, or a parent, holds .pyrite or .obsidian);
+                   else open it as a temporary vault, where Pyrite writes nothing but
+                   the notes you edit: `pyrite .` for the current folder
   --vault DIR      open DIR as the vault
   --vault-here     open the current folder as the vault
   --no-vault       open no vault (by default: the last vault opened)
@@ -163,6 +166,13 @@ fn main() -> ExitCode {
                 );
                 return ExitCode::from(2);
             }
+            // A folder: the vault it belongs to, else the folder as a temporary vault.
+            dir if pyrite_engine::io::is_folder(&session.access, std::path::Path::new(dir)) => {
+                if let Err(e) = open_folder(&mut session, dir) {
+                    eprintln!("error: {e}");
+                }
+                default_vault = false;
+            }
             path => {
                 if let Err(e) = session.run("file.open", &json!({"path": path})) {
                     eprintln!("error: {e}");
@@ -239,6 +249,15 @@ fn main() -> ExitCode {
             eprintln!("error: {e}");
             ExitCode::FAILURE
         }
+    }
+}
+
+/// `pyrite DIR`: the vault DIR is in (DIR or one of its parents has `.pyrite/` or
+/// `.obsidian/`), else DIR as a temporary vault, where Pyrite writes nothing but the notes.
+fn open_folder(session: &mut Session, dir: &str) -> Result<Value, pyrite_engine::CmdError> {
+    match pyrite_engine::io::enclosing_vault(&session.access, std::path::Path::new(dir))? {
+        Some(vault) => session.run("vault.open", &json!({"path": vault})),
+        None => session.run("vault.open", &json!({"path": dir, "temporary": true})),
     }
 }
 

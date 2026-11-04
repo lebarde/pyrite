@@ -9,7 +9,6 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use crate::appearance::SETTINGS_DIR;
 use crate::{CmdError, FileAccess, Session, io};
 
 const FILE: &str = "bookmarks.json";
@@ -78,6 +77,9 @@ pub struct Bookmarks {
     pub items: Vec<Item>,
     /// The vault they were loaded for.
     root: Option<PathBuf>,
+    /// Where they are saved: the vault's settings folder; none for a temporary vault (they
+    /// live in memory).
+    settings: Option<PathBuf>,
 }
 
 #[derive(Serialize)]
@@ -108,10 +110,11 @@ fn read_items(v: &Value, depth: usize, out: &mut Vec<Item>) {
 }
 
 impl Bookmarks {
-    /// The list of `root` (empty when it has none or it can't be read).
-    pub fn load(access: &FileAccess, root: &Path) -> Bookmarks {
-        let ours = root.join(SETTINGS_DIR).join(FILE);
-        let file = if io::exists(access, &ours) { ours } else { root.join(OBSIDIAN_FILE) };
+    /// The list of `root` (empty when it has none or it can't be read), saved in `settings`,
+    /// its settings folder (a temporary vault has none).
+    pub fn load(access: &FileAccess, root: &Path, settings: Option<PathBuf>) -> Bookmarks {
+        let ours = settings.as_ref().map(|d| d.join(FILE)).filter(|f| io::exists(access, f));
+        let file = ours.unwrap_or_else(|| root.join(OBSIDIAN_FILE));
         let mut items = Vec::new();
         if io::exists(access, &file)
             && let Ok(text) = io::read_text(access, &file, MAX_BYTES)
@@ -119,14 +122,18 @@ impl Bookmarks {
         {
             read_items(&v, 0, &mut items);
         }
-        Bookmarks { items, root: Some(root.to_path_buf()) }
+        Bookmarks { items, root: Some(root.to_path_buf()), settings }
     }
 
     fn save(&self, access: &FileAccess) -> Result<(), CmdError> {
-        let Some(root) = &self.root else { return Err(CmdError::Failed("no vault is open".into())) };
+        if self.root.is_none() {
+            return Err(CmdError::Failed("no vault is open".into()));
+        }
+        // A temporary vault's bookmarks stay in memory.
+        let Some(dir) = &self.settings else { return Ok(()) };
         let text = serde_json::to_string_pretty(&FileOut { items: &self.items })
             .map_err(|e| CmdError::Failed(e.to_string()))?;
-        io::write_text(access, &root.join(SETTINGS_DIR).join(FILE), &text).map(|_| ())
+        io::write_text(access, &dir.join(FILE), &text).map(|_| ())
     }
 
     pub fn to_json(&self) -> Value {
@@ -170,7 +177,8 @@ impl Bookmarks {
 pub fn of(s: &mut Session) -> Result<&mut Bookmarks, CmdError> {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Failed("no vault is open".into()))?;
     if s.bookmarks.root.as_deref() != Some(root.as_path()) {
-        s.bookmarks = Bookmarks::load(&s.access, &root);
+        let settings = s.settings_dir();
+        s.bookmarks = Bookmarks::load(&s.access, &root, settings);
     }
     Ok(&mut s.bookmarks)
 }
@@ -234,7 +242,7 @@ mod tests {
         read_items(&v, 0, &mut items);
         let labels: Vec<String> = items.iter().map(Item::label).collect();
         assert_eq!(labels, vec!["A", "dir", "tag:x", "B#Part"]);
-        let mut b = Bookmarks { items, root: None };
+        let mut b = Bookmarks { items, root: None, settings: None };
         assert!(b.moved("dir", "new/dir"));
         assert!(b.moved("A.md", "x/A.md"));
         assert!(!b.moved("di", "z"));

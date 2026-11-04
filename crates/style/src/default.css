@@ -294,7 +294,8 @@ blockquote.callout {
   background: color-mix(in srgb, var(--callout-color) 10%, transparent);
   padding: 0 12px;
 }
-blockquote.callout-title { color: var(--callout-color); font-weight: bold; padding-top: 4px; }
+blockquote.callout-title { color: var(--callout-color); font-weight: bold; padding-top: 6px; }
+blockquote.callout.is-last { padding-bottom: 6px; }
 span.callout-icon, span.callout-fold { color: var(--callout-color); }
 span.callout-fold { color: color-mix(in srgb, var(--callout-color) 70%, transparent); }
 li.done { color: var(--text-muted); text-decoration: line-through; }
@@ -302,7 +303,7 @@ pre { font-family: var(--font-monospace); font-size: 0.9em; background: var(--ba
 pre.fence { color: var(--text-faint); }
 
 tr { border: 1px solid var(--border); border-top-width: 0; }
-tr.head { border-top-width: 1px; border-bottom-width: 2px; }
+tr.head { border-top-width: 1px; }
 tr.is-source { border-width: 0; }
 th, td { padding: 0 10px; border-right: 1px solid var(--border); }
 th { font-weight: bold; }

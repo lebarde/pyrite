@@ -2291,10 +2291,33 @@ fn inline_code_sits_on_the_baseline_in_its_own_box() {
     let first = baselines.first().copied().unwrap();
     assert!(baselines.iter().all(|b| (b - first).abs() < 0.5), "{baselines:?}");
     for b in &boxes {
-        // Around the glyphs: the baseline inside it, the row's leading below it left out.
-        assert!(b.top() >= line.top() && b.bottom() < line.bottom() - 2.0, "{b:?} in {line:?}");
+        // Around the glyphs, inside the line: the row's leading is left out of it.
+        assert!(b.top() >= line.top() + 2.0 && b.bottom() <= line.bottom(), "{b:?} in {line:?}");
         assert!(b.top() < first && b.bottom() > first, "{b:?} baseline {first}");
     }
+}
+
+/// A line's leading is shared above and below its text, as in CSS: a table's cell and a
+/// callout's box hold their text in the middle (owner's review, 2026-11-04: egui put it all
+/// under the text). The last line of a callout has room under it, as its title above it.
+#[test]
+fn text_sits_in_the_middle_of_its_line() {
+    let doc = pyrite_engine::model::Document::from_text(
+        "A paragraph\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n> [!note] Title\n> One\n> Two",
+    )
+    .unwrap();
+    let mut s = Session::new(doc);
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    for block in [0, 2, 4, 6, 7, 8] {
+        let (room, top, bottom) = h.state().editor.text_band_of(block).unwrap();
+        let (above, below) = (top - room.top(), room.bottom() - bottom);
+        assert!(above > 1.0 && (above - below).abs() <= 1.5, "line {block}: {above} above, {below} below");
+    }
+    let pad = |b: usize| h.state().editor.lines.iter().find(|l| l.block == b).unwrap().style().padding;
+    assert!(pad(6).top > 0.0 && pad(6).bottom == 0.0 && pad(7).bottom == 0.0, "{:?} {:?}", pad(6), pad(7));
+    assert_eq!(pad(8).bottom, pad(6).top, "the callout's last line");
 }
 
 /// #18: in Live Preview, a `$$` block being edited shows its formula under its last line, where

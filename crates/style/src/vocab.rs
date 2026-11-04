@@ -47,6 +47,7 @@ const QUOTE: &[&str] = &[
     "is-active",
     "is-source",
     "is-folded",
+    "is-last",
     "callout",
     "callout-title",
     "callout-note",
@@ -195,7 +196,7 @@ pub const NODES: &[NodeDef] = &[
         QUOTE,
         &[],
         &["editor"],
-        "a quote line, `>`; a callout's line (`> [!type]`): `.callout` and its type, `.callout-note`, `.callout-warning`… (aliases share their type's class), the first line also `.callout-title`; `--callout-color` colours it",
+        "a quote line, `>`; a callout's line (`> [!type]`): `.callout` and its type, `.callout-note`, `.callout-warning`… (aliases share their type's class), the first line also `.callout-title`, the last one shown `.is-last`; `--callout-color` colours it",
     ),
     node(
         "li",

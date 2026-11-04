@@ -306,7 +306,9 @@ impl Structure {
             let shows_folded = c.fold.is_some() && (c.fold == Some('-')) != flipped;
             let fold = shows_folded && mode != Mode::Source && !touched;
             let first = i == c.blocks.start;
-            kind = Kind::Callout(c.kind, first, first && fold);
+            // The last line shown: the title of a folded one.
+            let last = if fold { first } else { i.saturating_add(1) == c.blocks.end };
+            kind = Kind::Callout { kind: c.kind, title: first, last, folded: first && fold };
             in_callout = Some(c.kind);
             body_hidden = fold && !first;
         }

@@ -461,9 +461,10 @@ impl Editor {
         // The column's width, from the line's text start; a few em must be left on the row.
         let room = prev.frame.right() - prev.origin.x;
         Some(if lead + space * 10.0 < room {
-            (lead, prev.origin.y + row.rect().min.y)
+            // (Its rows' places count its half leading above; the line's own is added again.)
+            (lead, prev.origin.y + row.rect().min.y - prev.layout.above)
         } else {
-            (0.0, prev.origin.y + row.rect().max.y)
+            (0.0, prev.origin.y + row.rect().max.y - prev.layout.above)
         })
     }
 

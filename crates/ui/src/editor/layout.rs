@@ -82,6 +82,8 @@ pub(super) struct Layout {
     /// Where its first row starts (strict line breaks: a line that goes on with the paragraph
     /// starts after the previous line's text, on its last row).
     pub(super) lead: f32,
+    /// How far its rows were moved down: half its leading (see [`half_leading`]).
+    pub(super) above: f32,
     /// Inline boxes (code, highlights): each one's rectangle on a row, from the galley's
     /// origin, around its glyphs and its padding; painted under the text with their style
     /// (its radius, its border), rather than egui's background over the whole row height.
@@ -320,6 +322,29 @@ fn font_metrics(ui: &egui::Ui, format: &egui::TextFormat) -> (f32, f32) {
     (ascent, galley.size().y)
 }
 
+/// The leading of a line in `format`: its line height less its font's own height.
+fn line_leading(ui: &egui::Ui, format: &egui::TextFormat) -> f32 {
+    let natural = egui::TextFormat { line_height: None, ..format.clone() };
+    let (_, own) = font_metrics(ui, &natural);
+    format.line_height.map_or(0.0, |h| (h - own).max(0.0))
+}
+
+/// The rows moved down by `half` (a whole number of points): egui puts a row's leading under its
+/// text, CSS half above and half below, which centres the text in its line (in a table's
+/// cell, a callout's box). The galley keeps its size: the last row's lower half of leading
+/// is what goes past it.
+fn half_leading(mut galley: Arc<Galley>, half: f32) -> Arc<Galley> {
+    if half <= 0.0 {
+        return galley;
+    }
+    let g = Arc::make_mut(&mut galley);
+    for row in &mut g.rows {
+        row.pos.y += half;
+    }
+    g.mesh_bounds = g.mesh_bounds.translate(vec2(0.0, half));
+    galley
+}
+
 /// A piece drawn in a box of its own (code, a highlight: a background the line doesn't
 /// have): its left and right padding.
 fn boxed(p: &Piece) -> Option<(f32, f32)> {
@@ -390,8 +415,14 @@ const MAX_MATH_INDENT: usize = 64;
 pub(super) enum Kind {
     Line,
     Row(table::Role),
-    /// A callout's line: its type, whether it is the first line, whether it shows folded.
-    Callout(callout::CalloutType, bool, bool),
+    /// A callout's line: its type; whether it is its title (first) line, its last shown line
+    /// (`.is-last`: the room under the callout), and whether it shows folded.
+    Callout {
+        kind: callout::CalloutType,
+        title: bool,
+        last: bool,
+        folded: bool,
+    },
     Code(code::CodeLine),
     /// A footnote's definition gathered at the end of the note (Reading view).
     Footnote,
@@ -479,7 +510,7 @@ pub(super) fn pieces(
             pyrite_engine::render::render_table_row_at(block, role, mode, reveal.map(|(a, b)| a..b))
         }
         (Kind::Row(role), _) => render_table_row(block, role, mode, active),
-        (Kind::Callout(kind, title, _), _) => render_callout_line(block, kind, title, mode, active),
+        (Kind::Callout { kind, title, .. }, _) => render_callout_line(block, kind, title, mode, active),
         (Kind::Code(c), _) => render_code_line(block, c),
         (Kind::Math { first, active, callout, .. }, _) => {
             let mut rl = render_math_line(block, first, tex, mode, active);
@@ -515,8 +546,11 @@ pub(super) fn pieces(
     }
     // A folded heading; a callout's title while the callout shows folded.
     let heading_fold = block.folded && block.kind.heading_level().is_some();
-    if heading_fold || matches!(kind, Kind::Callout(_, true, true)) {
+    if heading_fold || matches!(kind, Kind::Callout { title: true, folded: true, .. }) {
         classes.push("is-folded");
+    }
+    if matches!(kind, Kind::Callout { last: true, .. }) {
+        classes.push("is-last");
     }
     let lnode = line_node(&rl.elem, &classes);
     let line_style = look.style(&[EDITOR, lnode]);
@@ -696,9 +730,9 @@ fn layout_block(
         }
         if let Some(role) = p.icon {
             let name = match (role, kind) {
-                (IconRole::Callout, Kind::Callout(t, _, _)) => t.class,
+                (IconRole::Callout, Kind::Callout { kind: t, .. }) => t.class,
                 (IconRole::Callout, _) => "callout-note",
-                (IconRole::Fold, Kind::Callout(_, _, true)) => "chevron-right",
+                (IconRole::Fold, Kind::Callout { folded: true, .. }) => "chevron-right",
                 (IconRole::Fold, _) => "chevron-down",
                 (IconRole::Back, _) => "footnote-back",
             };
@@ -735,6 +769,9 @@ fn layout_block(
         first.leading_space = lead;
     }
     let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
+    let above = if block_math.is_none() { (line_leading(ui, &line_format) / 2.0).round() } else { 0.0 };
+    let above = if above >= 1.0 && above.is_finite() { above } else { 0.0 };
+    let galley = half_leading(galley, above);
     let mut maths = Vec::with_capacity(pending.len());
     for (c, m) in pending {
         let mut p = prepare_math(ui, look.fonts_ready, &m);
@@ -782,6 +819,7 @@ fn layout_block(
         maths,
         preview,
         lead,
+        above,
         backs,
         cells,
     }
@@ -898,6 +936,19 @@ impl Editor {
         let rows = galley.rows.iter();
         let baselines = rows.flat_map(|r| r.row.glyphs.iter().map(|g| line.origin.y + r.pos.y + g.pos.y)).collect();
         (boxes, baselines)
+    }
+
+    /// Line `block`'s text room on screen (its box less its padding and borders), and the top
+    /// and bottom of its first row's glyphs (the fonts' ascent and descent) (tests).
+    pub fn text_band_of(&self, block: usize) -> Option<(Rect, f32, f32)> {
+        let line = self.lines.iter().find(|l| l.block == block)?;
+        let row = line.galley().rows.first()?;
+        let y = line.origin.y + row.pos.y;
+        let top = row.row.glyphs.iter().map(|g| g.pos.y - g.font_face_ascent).fold(f32::INFINITY, f32::min);
+        let bottom =
+            row.row.glyphs.iter().map(|g| g.pos.y - g.font_face_ascent + g.font_face_height).fold(f32::MIN, f32::max);
+        let room = line.frame - crate::look::inset(&line.layout.style);
+        Some((room, y + top, y + bottom))
     }
 
     /// What line `block` embeds, as last placed: `image`, `note` or `missing`, with its size;

@@ -113,15 +113,24 @@ pub fn paint_borders(painter: &Painter, r: Rect, s: &ComputedStyle) {
         painter.rect_stroke(r, radius(s), Stroke::new(w.top, tint(c.top, s)), StrokeKind::Inside);
         return;
     }
-    let side = |width: f32, col: Rgba, a: egui::Pos2, z: egui::Pos2| {
+    // Each side a filled band on whole pixels: lines meet at the corners without the
+    // anti-aliased ends of strokes reaching past them.
+    let ppp = painter.pixels_per_point().max(0.1);
+    // A band starts on a pixel and is at least one pixel thick.
+    let snap = |v: f32| (v * ppp).round() / ppp;
+    let thick = |v: f32| (v * ppp).round().max(1.0) / ppp;
+    let side = |width: f32, col: Rgba, band: Rect| {
         if width > 0.0 {
-            painter.line_segment([a, z], Stroke::new(width, tint(col, s)));
+            let min = pos2(snap(band.left()), snap(band.top()));
+            let size = egui::vec2(thick(band.width()), thick(band.height()));
+            painter.rect_filled(Rect::from_min_size(min, size), 0.0, tint(col, s));
         }
     };
-    side(w.left, c.left, pos2(r.left() + w.left / 2.0, r.top()), pos2(r.left() + w.left / 2.0, r.bottom()));
-    side(w.right, c.right, pos2(r.right() - w.right / 2.0, r.top()), pos2(r.right() - w.right / 2.0, r.bottom()));
-    side(w.top, c.top, pos2(r.left(), r.top() + w.top / 2.0), pos2(r.right(), r.top() + w.top / 2.0));
-    side(w.bottom, c.bottom, pos2(r.left(), r.bottom() - w.bottom / 2.0), pos2(r.right(), r.bottom() - w.bottom / 2.0));
+    let (l, t, rt, b) = (r.left(), r.top(), r.right(), r.bottom());
+    side(w.left, c.left, Rect::from_min_max(pos2(l, t), pos2(l + w.left, b)));
+    side(w.right, c.right, Rect::from_min_max(pos2(rt - w.right, t), pos2(rt, b)));
+    side(w.top, c.top, Rect::from_min_max(pos2(l, t), pos2(rt, t + w.top)));
+    side(w.bottom, c.bottom, Rect::from_min_max(pos2(l, b - w.bottom), pos2(rt, b)));
 }
 
 /// What is inside a node's borders: its padding plus its border widths.

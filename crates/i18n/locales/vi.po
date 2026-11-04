@@ -1622,6 +1622,10 @@ msgstr "Lặp lại"
 msgid "Use Light or Dark Mode"
 msgstr "Chế độ sáng hoặc tối"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Đặt bảng màu của hệ thống"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Cài đặt › Giao diện"
@@ -2381,8 +2385,8 @@ msgid "Base color scheme"
 msgstr "Bảng màu cơ bản"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Sáng hoặc tối"
+msgid "Light, dark, or as the system is"
+msgstr "Sáng, tối hoặc theo hệ thống"
 
 #: option
 msgid "Light"
@@ -2391,6 +2395,10 @@ msgstr "Sáng"
 #: option
 msgid "Dark"
 msgstr "Tối"
+
+#: option
+msgid "Adapt to system"
+msgstr "Theo hệ thống"
 
 #: setting
 msgid "Show inline title"
@@ -2402,24 +2410,32 @@ msgid ""
 msgstr "Tên ghi chú ở trên cùng, làm tiêu đề; sửa nó sẽ đổi tên ghi chú"
 
 #: setting
-msgid "Theme"
-msgstr "Chủ đề"
+msgid "Light theme"
+msgstr "Chủ đề sáng"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Chủ đề làm cho một bảng màu sẽ chuyển sang bảng màu đó"
+msgid "The theme of the light scheme"
+msgstr "Chủ đề của chế độ sáng"
+
+#: setting
+msgid "Dark theme"
+msgstr "Chủ đề tối"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Chủ đề của chế độ tối"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (mặc định)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

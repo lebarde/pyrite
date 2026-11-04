@@ -1619,6 +1619,10 @@ msgstr "重複"
 msgid "Use Light or Dark Mode"
 msgstr "淺色或深色模式"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "設定系統配色"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "設定 › 外觀"
@@ -2371,8 +2375,8 @@ msgid "Base color scheme"
 msgstr "基礎配色"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "淺色或深色"
+msgid "Light, dark, or as the system is"
+msgstr "淺色、深色或跟隨系統"
 
 #: option
 msgid "Light"
@@ -2381,6 +2385,10 @@ msgstr "淺色"
 #: option
 msgid "Dark"
 msgstr "深色"
+
+#: option
+msgid "Adapt to system"
+msgstr "跟隨系統"
 
 #: setting
 msgid "Show inline title"
@@ -2392,24 +2400,32 @@ msgid ""
 msgstr "筆記名稱作為標題顯示在頂部；編輯它即可重新命名筆記"
 
 #: setting
-msgid "Theme"
-msgstr "主題"
+msgid "Light theme"
+msgstr "淺色主題"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "為某一配色設計的主題會切換到該配色"
+msgid "The theme of the light scheme"
+msgstr "淺色模式的主題"
+
+#: setting
+msgid "Dark theme"
+msgstr "深色主題"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "深色模式的主題"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite（預設）"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

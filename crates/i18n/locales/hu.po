@@ -1627,6 +1627,10 @@ msgstr "Ismétlés"
 msgid "Use Light or Dark Mode"
 msgstr "Világos vagy sötét mód"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "A rendszer színsémájának beállítása"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Beállítások › Megjelenés"
@@ -2391,8 +2395,8 @@ msgid "Base color scheme"
 msgstr "Alap színséma"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Világos vagy sötét"
+msgid "Light, dark, or as the system is"
+msgstr "Világos, sötét vagy a rendszer szerint"
 
 #: option
 msgid "Light"
@@ -2401,6 +2405,10 @@ msgstr "Világos"
 #: option
 msgid "Dark"
 msgstr "Sötét"
+
+#: option
+msgid "Adapt to system"
+msgstr "Igazodás a rendszerhez"
 
 #: setting
 msgid "Show inline title"
@@ -2412,24 +2420,32 @@ msgid ""
 msgstr "A jegyzet neve felül, címként; szerkesztése átnevezi a jegyzetet"
 
 #: setting
-msgid "Theme"
-msgstr "Téma"
+msgid "Light theme"
+msgstr "Világos téma"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Egy sémára készült téma átvált arra"
+msgid "The theme of the light scheme"
+msgstr "A világos mód témája"
+
+#: setting
+msgid "Dark theme"
+msgstr "Sötét téma"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "A sötét mód témája"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (alapértelmezett)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

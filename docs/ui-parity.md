@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-10-23 · **Change:** minor (one title bar with the tabs; the ribbon; vault switcher, Help, Settings at the left panel's foot) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (a light theme and a dark theme in the settings) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -31,7 +31,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Tags, outline | tag pane with counts and nesting; outline of headings | tags pane (counts, nested, a click searches the tag), outline (by level, the caret's heading highlighted, a click goes there) | 🟡 |
 | Properties view | a typed editor over the frontmatter | right panel view: each property's value edited in place, × removes, Add property; values are text (no dates, checkboxes or chips yet) | 🟡 |
 | Embeds and attachments | pictures and notes shown in place; drop or paste files | pictures (png, jpeg, gif, webp, bmp; `\|width`), embedded notes and sections in a frame, missing names; drop a file to copy it into the attachments folder and embed it; no paste of clipboard images, no PDF or audio embeds yet | 🟡 |
-| Settings | a settings window | a settings window (`Mod+,`, gear button) drawn from `workspace.openSettings`: General, Editor, Full screen, Files and links (new notes, attachments folder, links on rename), Templates, Graph, Appearance (scheme, theme, accent colour, font size, fonts); each control runs the setting's command; saved in `.pyrite/`; no CSS snippets list or hotkeys yet ([gaps.md](gaps.md) #7) | 🟡 |
+| Settings | a settings window | a settings window (`Mod+,`, gear button) drawn from `workspace.openSettings`: General, Editor, Full screen, Files and links (new notes, attachments folder, links on rename), Templates, Graph, Appearance (scheme: light, dark or the system's; a light theme and a dark theme; accent colour, font size, fonts); each control runs the setting's command; saved in `.pyrite/`; no CSS snippets list or hotkeys yet ([gaps.md](gaps.md) #7) | 🟡 |
 | Graph view | global and local graph, filters, groups, forces, animation | global and local graph in the note's place (`Mod+G`, toolbar button), animated force layout (Barnes–Hut), drag dots, pan, zoom around the pointer, hover lights the neighbourhood, click opens (Mod+click: new tab; a missing note is created), filters (path, tags, missing notes, orphans, depth), colour per top-level folder, Replay, zoom buttons and commands, a note's context menu, a graph in its own tab, a time-lapse of the vault's growth with a scrubbable bar (`graph.timelapse`; animated SVG export); `graph.data` and `graph.exportSvg` for agents; no force sliders, query groups or local graph in the sidebar yet | 🟡 |
 | Bookmarks, page preview, outgoing links, random note | bookmarks pane; a note shown on hovering its link; outgoing links pane; open a random note | none ([gaps.md](gaps.md) #19) | ❌ |
 | Slash commands, multiple cursors, moving lines | `/` lists commands in the note; Alt+click adds a cursor; Alt+Up/Down moves a line | none ([gaps.md](gaps.md) #20) | ❌ |
@@ -47,6 +47,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | Settings › Appearance: scheme with the system's, a light theme and a dark theme |
 | 2026-10-23 | minor | One title bar (tabs, panel toggles, window buttons); the ribbon; the left panel's foot |
 | 2026-10-22 | minor | Code highlighting, footnotes |
 | 2026-10-22 | minor | Callouts rendered |

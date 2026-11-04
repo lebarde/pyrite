@@ -1629,6 +1629,10 @@ msgstr "Ponovi radnju"
 msgid "Use Light or Dark Mode"
 msgstr "Svijetli ili tamni način"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Postavi shemu boja sistema"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Postavke › Izgled"
@@ -2391,8 +2395,8 @@ msgid "Base color scheme"
 msgstr "Osnovna shema boja"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Svijetla ili tamna"
+msgid "Light, dark, or as the system is"
+msgstr "Svijetla, tamna ili kao u sistemu"
 
 #: option
 msgid "Light"
@@ -2401,6 +2405,10 @@ msgstr "Svijetla"
 #: option
 msgid "Dark"
 msgstr "Tamna"
+
+#: option
+msgid "Adapt to system"
+msgstr "Prilagodi sistemu"
 
 #: setting
 msgid "Show inline title"
@@ -2412,24 +2420,32 @@ msgid ""
 msgstr "Naziv bilješke na vrhu kao naslov; uređivanje ga preimenuje"
 
 #: setting
-msgid "Theme"
-msgstr "Tema"
+msgid "Light theme"
+msgstr "Svijetla tema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Tema izrađena za jednu shemu prebacuje se na nju"
+msgid "The theme of the light scheme"
+msgstr "Tema svijetlog načina"
+
+#: setting
+msgid "Dark theme"
+msgstr "Tamna tema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Tema tamnog načina"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (zadano)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

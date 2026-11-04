@@ -1629,6 +1629,10 @@ msgstr "Widderhuele vun der Aktioun"
 msgid "Use Light or Dark Mode"
 msgstr "Hellen oder donkele Modus"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Faarfschema vum System festleeën"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Astellungen › Ausgesinn"
@@ -2393,8 +2397,8 @@ msgid "Base color scheme"
 msgstr "Basis-Faarfschema"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Hell oder donkel"
+msgid "Light, dark, or as the system is"
+msgstr "Hell, donkel oder wéi de System"
 
 #: option
 msgid "Light"
@@ -2403,6 +2407,10 @@ msgstr "Hell"
 #: option
 msgid "Dark"
 msgstr "Donkel"
+
+#: option
+msgid "Adapt to system"
+msgstr "Dem System upassen"
 
 #: setting
 msgid "Show inline title"
@@ -2415,24 +2423,32 @@ msgstr ""
 "Den Numm vun der Notiz uewen als Titel; e beaarbechten benennt d’Notiz ëm"
 
 #: setting
-msgid "Theme"
-msgstr "Theema"
+msgid "Light theme"
+msgstr "Hellt Theema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "En Theema fir ee Schema wiesselt op dat"
+msgid "The theme of the light scheme"
+msgstr "D’Theema vum helle Modus"
+
+#: setting
+msgid "Dark theme"
+msgstr "Donkelt Theema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "D’Theema vum donkele Modus"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (Standard)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

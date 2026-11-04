@@ -1629,6 +1629,10 @@ msgstr "Atkārtot"
 msgid "Use Light or Dark Mode"
 msgstr "Gaišais vai tumšais režīms"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Iestatīt sistēmas krāsu shēmu"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Iestatījumi › Izskats"
@@ -2389,8 +2393,8 @@ msgid "Base color scheme"
 msgstr "Pamata krāsu shēma"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Gaiša vai tumša"
+msgid "Light, dark, or as the system is"
+msgstr "Gaiša, tumša vai kā sistēmā"
 
 #: option
 msgid "Light"
@@ -2399,6 +2403,10 @@ msgstr "Gaiša"
 #: option
 msgid "Dark"
 msgstr "Tumša"
+
+#: option
+msgid "Adapt to system"
+msgstr "Pielāgoties sistēmai"
 
 #: setting
 msgid "Show inline title"
@@ -2411,24 +2419,32 @@ msgstr ""
 "Piezīmes nosaukums augšā kā virsraksts; to rediģējot, piezīme tiek pārdēvēta"
 
 #: setting
-msgid "Theme"
-msgstr "Motīvs"
+msgid "Light theme"
+msgstr "Gaišais motīvs"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Motīvs, kas veidots vienai shēmai, pārslēdzas uz to"
+msgid "The theme of the light scheme"
+msgstr "Gaišā režīma motīvs"
+
+#: setting
+msgid "Dark theme"
+msgstr "Tumšais motīvs"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Tumšā režīma motīvs"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (noklusējums)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

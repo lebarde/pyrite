@@ -1626,6 +1626,10 @@ msgstr "Herhalen"
 msgid "Use Light or Dark Mode"
 msgstr "Lichte of donkere modus"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Kleurenschema van het systeem instellen"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Instellingen › Weergave"
@@ -2391,8 +2395,8 @@ msgid "Base color scheme"
 msgstr "Basiskleurenschema"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Licht of donker"
+msgid "Light, dark, or as the system is"
+msgstr "Licht, donker of zoals het systeem"
 
 #: option
 msgid "Light"
@@ -2401,6 +2405,10 @@ msgstr "Licht"
 #: option
 msgid "Dark"
 msgstr "Donker"
+
+#: option
+msgid "Adapt to system"
+msgstr "Aanpassen aan systeem"
 
 #: setting
 msgid "Show inline title"
@@ -2413,24 +2421,32 @@ msgstr ""
 "De naam van de notitie bovenaan, als titel; bewerken hernoemt de notitie"
 
 #: setting
-msgid "Theme"
-msgstr "Thema"
+msgid "Light theme"
+msgstr "Licht thema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Een thema voor één schema schakelt daarnaar over"
+msgid "The theme of the light scheme"
+msgstr "Het thema van de lichte modus"
+
+#: setting
+msgid "Dark theme"
+msgstr "Donker thema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Het thema van de donkere modus"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (standaard)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

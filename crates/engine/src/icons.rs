@@ -340,7 +340,7 @@ pub fn for_command(id: &str) -> &'static str {
         "document.inspect" | "appearance.inspect" | "appearance.state" | "format.state" => "info",
         "document.setText" => "edit",
         "document.setTitle" | "appearance.setFont" => "type",
-        "appearance.setScheme" | "appearance.toggleScheme" => "contrast",
+        "appearance.setScheme" | "appearance.toggleScheme" | "appearance.setSystemScheme" => "contrast",
         "appearance.setTheme" | "appearance.listThemes" => "palette",
         "appearance.addSnippet" | "appearance.removeSnippet" | "graph.data" => "braces",
         "appearance.setAccentColor" => "droplet",

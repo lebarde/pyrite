@@ -1625,6 +1625,10 @@ msgstr "Tekrarla"
 msgid "Use Light or Dark Mode"
 msgstr "Açık ya da koyu mod"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Sistem renk düzenini ayarla"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Ayarlar › Görünüş"
@@ -2386,8 +2390,8 @@ msgid "Base color scheme"
 msgstr "Temel renk düzeni"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Açık ya da koyu"
+msgid "Light, dark, or as the system is"
+msgstr "Açık, koyu ya da sistemdeki gibi"
 
 #: option
 msgid "Light"
@@ -2396,6 +2400,10 @@ msgstr "Açık"
 #: option
 msgid "Dark"
 msgstr "Koyu"
+
+#: option
+msgid "Adapt to system"
+msgstr "Sisteme uyum sağla"
 
 #: setting
 msgid "Show inline title"
@@ -2407,24 +2415,32 @@ msgid ""
 msgstr "Notun adı üstte, başlık olarak; düzenlemek notu yeniden adlandırır"
 
 #: setting
-msgid "Theme"
-msgstr "Tema"
+msgid "Light theme"
+msgstr "Açık tema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Tek bir düzen için yapılmış tema ona geçer"
+msgid "The theme of the light scheme"
+msgstr "Açık modun teması"
+
+#: setting
+msgid "Dark theme"
+msgstr "Koyu tema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Koyu modun teması"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (varsayılan)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

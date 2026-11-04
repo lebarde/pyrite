@@ -1628,6 +1628,10 @@ msgstr "Повторити дію"
 msgid "Use Light or Dark Mode"
 msgstr "Світлий або темний режим"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Задати колірну схему системи"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Налаштування › Оформлення"
@@ -2389,8 +2393,8 @@ msgid "Base color scheme"
 msgstr "Базова колірна схема"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Світла або темна"
+msgid "Light, dark, or as the system is"
+msgstr "Світла, темна або як у системі"
 
 #: option
 msgid "Light"
@@ -2399,6 +2403,10 @@ msgstr "Світла"
 #: option
 msgid "Dark"
 msgstr "Темна"
+
+#: option
+msgid "Adapt to system"
+msgstr "Як у системі"
 
 #: setting
 msgid "Show inline title"
@@ -2410,24 +2418,32 @@ msgid ""
 msgstr "Назва нотатки вгорі як заголовок; її зміна перейменовує нотатку"
 
 #: setting
-msgid "Theme"
-msgstr "Тема"
+msgid "Light theme"
+msgstr "Світла тема"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Тема, створена для однієї схеми, перемикається на неї"
+msgid "The theme of the light scheme"
+msgstr "Тема світлого режиму"
+
+#: setting
+msgid "Dark theme"
+msgstr "Темна тема"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Тема темного режиму"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (типова)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

@@ -1624,6 +1624,10 @@ msgstr "Korda"
 msgid "Use Light or Dark Mode"
 msgstr "Hele või tume režiim"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Määra süsteemi värviskeem"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Sätted › Välimus"
@@ -2385,8 +2389,8 @@ msgid "Base color scheme"
 msgstr "Põhivärviskeem"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Hele või tume"
+msgid "Light, dark, or as the system is"
+msgstr "Hele, tume või nagu süsteemis"
 
 #: option
 msgid "Light"
@@ -2395,6 +2399,10 @@ msgstr "Hele"
 #: option
 msgid "Dark"
 msgstr "Tume"
+
+#: option
+msgid "Adapt to system"
+msgstr "Järgi süsteemi"
 
 #: setting
 msgid "Show inline title"
@@ -2406,24 +2414,32 @@ msgid ""
 msgstr "Märkme nimi ülal pealkirjana; selle muutmine nimetab märkme ümber"
 
 #: setting
-msgid "Theme"
-msgstr "Teema"
+msgid "Light theme"
+msgstr "Hele teema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Ühe skeemi jaoks tehtud teema lülitub sellele"
+msgid "The theme of the light scheme"
+msgstr "Heleda režiimi teema"
+
+#: setting
+msgid "Dark theme"
+msgstr "Tume teema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Tumeda režiimi teema"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (vaikimisi)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

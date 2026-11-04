@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 
 use crate::{FileAccess, io};
 use pyrite_style::{
-    ComputedStyle, DEFAULT_CSS, Diagnostic, Node, Rgba, Scheme, State, Stylesheet, Theme, parse, parse_linted,
+    ComputedStyle, DEFAULT_CSS, Diagnostic, Node, Rgba, Scheme, State, Stylesheet, Theme, Variants, parse, parse_linted,
 };
 
 /// Most CSS snippets a session keeps.
@@ -32,19 +32,95 @@ pub struct Sheet {
     /// One of the themes compiled into Pyrite (`pyrite_style::BUILTIN_THEMES`): saved by name,
     /// never copied into the vault.
     pub builtin: bool,
+    /// The schemes it is made for, as a theme ([`Stylesheet::variants`]; a built-in theme's
+    /// own).
+    pub variants: Variants,
 }
 
 impl Sheet {
     pub fn new(name: impl Into<String>, css: impl Into<String>) -> Sheet {
         let css = css.into();
         let parsed = Arc::new(parse_linted(&css));
-        Sheet { name: name.into(), css, parsed, builtin: false }
+        let variants = parsed.variants();
+        Sheet { name: name.into(), css, parsed, builtin: false, variants }
     }
 
     /// A theme compiled into Pyrite, by name.
     pub fn builtin(name: &str) -> Option<Sheet> {
         let t = pyrite_style::builtin_theme(name)?;
-        Some(Sheet { builtin: true, ..Sheet::new(t.name, t.css) })
+        let variants = Variants { light: t.scheme == Scheme::Light, dark: t.scheme == Scheme::Dark };
+        Some(Sheet { builtin: true, variants, ..Sheet::new(t.name, t.css) })
+    }
+}
+
+/// How the colour scheme is chosen: always light, always dark, or as the system is (Zed's
+/// model: a scheme, and a theme for each).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SchemeMode {
+    #[default]
+    Light,
+    Dark,
+    System,
+}
+
+impl SchemeMode {
+    pub const fn name(self) -> &'static str {
+        match self {
+            SchemeMode::Light => "light",
+            SchemeMode::Dark => "dark",
+            SchemeMode::System => "system",
+        }
+    }
+
+    pub fn parse(name: &str) -> Option<SchemeMode> {
+        [SchemeMode::Light, SchemeMode::Dark, SchemeMode::System].into_iter().find(|m| m.name() == name)
+    }
+
+    /// Always this scheme.
+    pub const fn fixed(scheme: Scheme) -> SchemeMode {
+        match scheme {
+            Scheme::Light => SchemeMode::Light,
+            Scheme::Dark => SchemeMode::Dark,
+        }
+    }
+
+    /// The scheme it shows while the system uses `system`.
+    pub const fn resolve(self, system: Scheme) -> Scheme {
+        match self {
+            SchemeMode::Light => Scheme::Light,
+            SchemeMode::Dark => Scheme::Dark,
+            SchemeMode::System => system,
+        }
+    }
+}
+
+/// The user's theme for each scheme (`None`: the built-in one). One theme made for both may be
+/// in both.
+#[derive(Clone, Debug, Default)]
+pub struct Themes {
+    pub light: Option<Sheet>,
+    pub dark: Option<Sheet>,
+}
+
+impl Themes {
+    pub fn get(&self, scheme: Scheme) -> Option<&Sheet> {
+        match scheme {
+            Scheme::Light => self.light.as_ref(),
+            Scheme::Dark => self.dark.as_ref(),
+        }
+    }
+
+    pub fn set(&mut self, scheme: Scheme, theme: Option<Sheet>) {
+        match scheme {
+            Scheme::Light => self.light = theme,
+            Scheme::Dark => self.dark = theme,
+        }
+    }
+
+    /// Each theme once (the same theme in both schemes counts once).
+    pub fn distinct(&self) -> impl Iterator<Item = &Sheet> {
+        let same = matches!((&self.light, &self.dark), (Some(l), Some(d)) if l.name == d.name && l.css == d.css);
+        self.light.iter().chain(self.dark.iter().filter(move |_| !same))
     }
 }
 
@@ -163,10 +239,15 @@ impl ThemeSettings {
 
 #[derive(Clone, Debug)]
 pub struct Appearance {
-    pub scheme: Scheme,
+    /// How the scheme is chosen (Settings › Appearance).
+    pub scheme_mode: SchemeMode,
+    /// The scheme the system uses, as the window last told it (`appearance.setSystemScheme`).
+    pub system_scheme: Scheme,
+    /// The scheme shown: `scheme_mode` resolved against `system_scheme` by [`Self::rebuild`].
+    scheme: Scheme,
     pub mode: Mode,
-    /// The user's theme, layered over the built-in one (`None`: built-in only).
-    pub theme: Option<Sheet>,
+    /// The user's theme for each scheme, layered over the built-in one.
+    pub themes: Themes,
     /// Snippets, layered over the theme, in order.
     pub snippets: Vec<Sheet>,
     /// Accent colour, fonts, text size: layered last.
@@ -186,9 +267,11 @@ pub struct Appearance {
 impl Default for Appearance {
     fn default() -> Self {
         let mut a = Appearance {
+            scheme_mode: SchemeMode::Light,
+            system_scheme: Scheme::Light,
             scheme: Scheme::Light,
             mode: Mode::LivePreview,
-            theme: None,
+            themes: Themes::default(),
             snippets: Vec::new(),
             settings: ThemeSettings::default(),
             format_bar: true,
@@ -208,10 +291,21 @@ impl Appearance {
         &self.built
     }
 
+    /// The scheme shown.
+    pub fn scheme(&self) -> Scheme {
+        self.scheme
+    }
+
+    /// The theme shown: the one of the scheme shown (`None`: the built-in one).
+    pub fn current_theme(&self) -> Option<&Sheet> {
+        self.themes.get(self.scheme)
+    }
+
     /// Rebuild the cascade after a change (a new theme version: caches drop their styles).
     pub fn rebuild(&mut self) {
+        self.scheme = self.scheme_mode.resolve(self.system_scheme);
         let mut sheets = vec![("default".to_string(), builtin())];
-        if let Some(t) = &self.theme {
+        if let Some(t) = self.current_theme() {
             sheets.push((format!("theme:{}", t.name), Arc::clone(&t.parsed)));
         }
         for s in &self.snippets {
@@ -226,8 +320,8 @@ impl Appearance {
 
     /// Diagnostics of the user's stylesheets, labelled with their name.
     pub fn diagnostics(&self) -> Vec<(String, Diagnostic)> {
-        self.theme
-            .iter()
+        self.themes
+            .distinct()
             .chain(&self.snippets)
             .flat_map(|s| s.parsed.diagnostics.iter().map(move |d| (s.name.clone(), d.clone())))
             .collect()
@@ -283,13 +377,6 @@ impl Appearance {
     }
 }
 
-pub fn scheme_name(s: Scheme) -> &'static str {
-    match s {
-        Scheme::Light => "light",
-        Scheme::Dark => "dark",
-    }
-}
-
 /// The vault's settings folder (hidden: the vault scan skips it).
 pub const SETTINGS_DIR: &str = ".pyrite";
 /// Why a vault's settings aren't saved: no vault, or a temporary one.
@@ -297,15 +384,30 @@ pub const NOT_SAVED: &str = "no vault is open, or it is a temporary one";
 const SETTINGS_FILE: &str = "appearance.json";
 const MAX_SETTINGS_BYTES: usize = 64 * 1024;
 
-/// What `appearance.json` holds: the names of the theme and snippets, whose CSS lives in
+/// A theme as `appearance.json` names it: its file in `.pyrite/themes/`, or a theme compiled
+/// into Pyrite.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct ThemeName {
+    pub name: String,
+    pub builtin: bool,
+}
+
+/// What `appearance.json` holds: the names of the themes and snippets, whose CSS lives in
 /// `.pyrite/themes/<name>.css` and `.pyrite/snippets/<name>.css`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Settings {
+    /// `light`, `dark` or `system` ([`SchemeMode`]).
     pub scheme: Option<String>,
     pub mode: Option<Mode>,
+    pub light_theme: Option<ThemeName>,
+    pub dark_theme: Option<ThemeName>,
+    /// Before 2026-11-04, one theme for both schemes: read, never written (see
+    /// [`Appearance::load`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub theme: Option<String>,
-    /// `theme` names a theme compiled into Pyrite, not a file of `.pyrite/themes/`.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub builtin_theme: bool,
     pub snippets: Vec<String>,
     /// `#rrggbb(aa)`.
@@ -346,11 +448,14 @@ fn sheet_path(settings: &Path, folder: &str, name: &str) -> PathBuf {
 
 impl Appearance {
     fn settings(&self) -> Settings {
+        let name = |t: &Option<Sheet>| t.as_ref().map(|t| ThemeName { name: file_name(&t.name), builtin: t.builtin });
         Settings {
-            scheme: Some(scheme_name(self.scheme).to_string()),
+            scheme: Some(self.scheme_mode.name().to_string()),
             mode: Some(self.mode),
-            theme: self.theme.as_ref().map(|t| file_name(&t.name)),
-            builtin_theme: self.theme.as_ref().is_some_and(|t| t.builtin),
+            light_theme: name(&self.themes.light),
+            dark_theme: name(&self.themes.dark),
+            theme: None,
+            builtin_theme: false,
             snippets: self.snippets.iter().map(|s| file_name(&s.name)).collect(),
             accent: self.settings.accent.map(|c| c.hex()),
             font_size: self.settings.font_size,
@@ -370,7 +475,7 @@ impl Appearance {
     pub fn save(&self, access: &FileAccess, settings: Option<&Path>) -> Value {
         let Some(root) = settings else { return json!({"saved": false, "reason": NOT_SAVED}) };
         let mut files: Vec<(PathBuf, String)> = Vec::new();
-        if let Some(t) = self.theme.as_ref().filter(|t| !t.builtin) {
+        for t in self.themes.distinct().filter(|t| !t.builtin) {
             files.push((sheet_path(root, "themes", &t.name), t.css.clone()));
         }
         for sn in &self.snippets {
@@ -400,7 +505,7 @@ impl Appearance {
             Err(e) => return json!({"loaded": false, "problems": [e.to_string()]}),
         };
         let mut problems: Vec<String> = Vec::new();
-        self.scheme = if settings.scheme.as_deref() == Some("dark") { Scheme::Dark } else { Scheme::Light };
+        self.scheme_mode = settings.scheme.as_deref().and_then(SchemeMode::parse).unwrap_or_default();
         if let Some(m) = settings.mode {
             self.mode = m;
         }
@@ -418,18 +523,29 @@ impl Appearance {
                 }
             }
         };
-        let mut unknown_builtin = None;
-        self.theme = match settings.theme.as_deref() {
-            Some(n) if settings.builtin_theme => {
-                let t = Sheet::builtin(n);
-                if t.is_none() {
-                    unknown_builtin =
-                        Some(format!("no built-in theme named `{}`", n.chars().take(40).collect::<String>()));
-                }
-                t
+        let mut unknown_builtin = Vec::new();
+        let mut theme = |t: &ThemeName| -> Option<Sheet> {
+            if !t.builtin {
+                return read("themes", &t.name);
             }
-            Some(n) => read("themes", n),
-            None => None,
+            let found = Sheet::builtin(&t.name);
+            if found.is_none() {
+                unknown_builtin
+                    .push(format!("no built-in theme named `{}`", t.name.chars().take(40).collect::<String>()));
+            }
+            found
+        };
+        self.themes = match (&settings.light_theme, &settings.dark_theme, &settings.theme) {
+            // One theme for both schemes (files from before 2026-11-04): in each scheme it is
+            // made for.
+            (None, None, Some(old)) => {
+                let sheet = theme(&ThemeName { name: old.clone(), builtin: settings.builtin_theme });
+                let made_for = |s: Scheme| sheet.clone().filter(|t| t.variants.has(s));
+                Themes { light: made_for(Scheme::Light), dark: made_for(Scheme::Dark) }
+            }
+            (light, dark, _) => {
+                Themes { light: light.as_ref().and_then(&mut theme), dark: dark.as_ref().and_then(&mut theme) }
+            }
         };
         self.snippets = settings.snippets.iter().take(MAX_SNIPPETS).filter_map(|n| read("snippets", n)).collect();
         problems.extend(unknown_builtin);

@@ -1626,6 +1626,10 @@ msgstr "Repeteix"
 msgid "Use Light or Dark Mode"
 msgstr "Mode clar o fosc"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Defineix l’esquema de colors del sistema"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Configuració › Aparença"
@@ -2391,8 +2395,8 @@ msgid "Base color scheme"
 msgstr "Esquema de colors de base"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Clar o fosc"
+msgid "Light, dark, or as the system is"
+msgstr "Clar, fosc o com el sistema"
 
 #: option
 msgid "Light"
@@ -2401,6 +2405,10 @@ msgstr "Clar"
 #: option
 msgid "Dark"
 msgstr "Fosc"
+
+#: option
+msgid "Adapt to system"
+msgstr "Adapta’t al sistema"
 
 #: setting
 msgid "Show inline title"
@@ -2413,24 +2421,32 @@ msgstr ""
 "El nom de la nota a dalt, com a títol; editar-lo canvia el nom de la nota"
 
 #: setting
-msgid "Theme"
-msgstr "Tema"
+msgid "Light theme"
+msgstr "Tema clar"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Un tema fet per a un esquema hi canvia"
+msgid "The theme of the light scheme"
+msgstr "El tema del mode clar"
+
+#: setting
+msgid "Dark theme"
+msgstr "Tema fosc"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "El tema del mode fosc"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (per defecte)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

@@ -1619,6 +1619,10 @@ msgstr "반복"
 msgid "Use Light or Dark Mode"
 msgstr "라이트 또는 다크 모드"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "시스템 색 구성 설정"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "설정 › 모양"
@@ -2372,8 +2376,8 @@ msgid "Base color scheme"
 msgstr "기본 색 구성"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "라이트 또는 다크"
+msgid "Light, dark, or as the system is"
+msgstr "라이트, 다크 또는 시스템 설정에 따름"
 
 #: option
 msgid "Light"
@@ -2382,6 +2386,10 @@ msgstr "라이트"
 #: option
 msgid "Dark"
 msgstr "다크"
+
+#: option
+msgid "Adapt to system"
+msgstr "시스템에 맞춤"
 
 #: setting
 msgid "Show inline title"
@@ -2393,24 +2401,32 @@ msgid ""
 msgstr "노트 이름을 위쪽에 제목으로 표시. 편집하면 노트 이름이 바뀝니다"
 
 #: setting
-msgid "Theme"
-msgstr "테마"
+msgid "Light theme"
+msgstr "라이트 테마"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "한 색 구성용 테마는 그 구성으로 바뀝니다"
+msgid "The theme of the light scheme"
+msgstr "라이트 모드의 테마"
+
+#: setting
+msgid "Dark theme"
+msgstr "다크 테마"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "다크 모드의 테마"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite(기본)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

@@ -1624,6 +1624,10 @@ msgstr "Қайталау әрекеті"
 msgid "Use Light or Dark Mode"
 msgstr "Ашық немесе күңгірт режим"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Жүйенің түстер сұлбасын орнату"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Баптаулар › Сыртқы түрі"
@@ -2387,8 +2391,8 @@ msgid "Base color scheme"
 msgstr "Негізгі түстер сұлбасы"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Ашық немесе күңгірт"
+msgid "Light, dark, or as the system is"
+msgstr "Ашық, күңгірт немесе жүйедегідей"
 
 #: option
 msgid "Light"
@@ -2397,6 +2401,10 @@ msgstr "Ашық"
 #: option
 msgid "Dark"
 msgstr "Күңгірт"
+
+#: option
+msgid "Adapt to system"
+msgstr "Жүйеге бейімделу"
 
 #: setting
 msgid "Show inline title"
@@ -2409,24 +2417,32 @@ msgstr ""
 "Жазба атауы жоғарыда тақырып ретінде; оны өңдеу жазбаның атын өзгертеді"
 
 #: setting
-msgid "Theme"
-msgstr "Тема"
+msgid "Light theme"
+msgstr "Ашық тема"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Бір сұлбаға арналған тема соған ауысады"
+msgid "The theme of the light scheme"
+msgstr "Ашық режимнің темасы"
+
+#: setting
+msgid "Dark theme"
+msgstr "Күңгірт тема"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Күңгірт режимнің темасы"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (әдепкі)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

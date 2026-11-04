@@ -1631,6 +1631,10 @@ msgstr "Irrepeti"
 msgid "Use Light or Dark Mode"
 msgstr "Modalità ċara jew skura"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Issettja l-iskema tal-kuluri tas-sistema"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Settings › Dehra"
@@ -2395,8 +2399,8 @@ msgid "Base color scheme"
 msgstr "Skema bażika tal-kuluri"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Ċar jew skur"
+msgid "Light, dark, or as the system is"
+msgstr "Ċar, skur jew bħas-sistema"
 
 #: option
 msgid "Light"
@@ -2405,6 +2409,10 @@ msgstr "Ċar"
 #: option
 msgid "Dark"
 msgstr "Skur"
+
+#: option
+msgid "Adapt to system"
+msgstr "Adatta għas-sistema"
 
 #: setting
 msgid "Show inline title"
@@ -2417,24 +2425,32 @@ msgstr ""
 "L-isem tan-nota fuq nett, bħala titlu; l-editjar tiegħu jibdel l-isem tan-nota"
 
 #: setting
-msgid "Theme"
-msgstr "Tema"
+msgid "Light theme"
+msgstr "Tema ċara"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Tema magħmula għal skema waħda taqleb għaliha"
+msgid "The theme of the light scheme"
+msgstr "It-tema tal-modalità ċara"
+
+#: setting
+msgid "Dark theme"
+msgstr "Tema skura"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "It-tema tal-modalità skura"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (default)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

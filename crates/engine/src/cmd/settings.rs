@@ -5,9 +5,10 @@
 
 use serde_json::{Value, json};
 
-use crate::appearance::{FONT_SIZES, scheme_name};
+use crate::appearance::{FONT_SIZES, Sheet};
 use crate::params::NoParams;
 use crate::{CmdResult, CommandSpec, Session};
+use pyrite_style::Scheme;
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
@@ -51,26 +52,12 @@ pub fn describe(s: &Session) -> Value {
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
         .collect();
-    let schemes = [("light", "Light"), ("dark", "Dark")]
+    let schemes = [("light", "Light"), ("dark", "Dark"), ("system", "Adapt to system")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"scheme": v})))
         .collect();
-    let mut themes = vec![("default".to_string(), "Pyrite (default)".to_string(), json!({}))];
-    themes.extend(
-        pyrite_style::BUILTIN_THEMES
-            .iter()
-            .map(|t| (t.name.to_string(), t.name.to_string(), json!({"builtin": t.name}))),
-    );
-    let theme = match &a.theme {
-        None => "default".to_string(),
-        Some(t) => {
-            if !t.builtin {
-                // A theme from a file or CSS: shown, but chosen again with its CSS only.
-                themes.push((t.name.clone(), format!("{} (custom)", t.name), Value::Null));
-            }
-            t.name.clone()
-        }
-    };
+    let (light_theme, light_themes) = theme_choice(a.themes.light.as_ref(), Scheme::Light);
+    let (dark_theme, dark_themes) = theme_choice(a.themes.dark.as_ref(), Scheme::Dark);
     // The bundled families a font role can use; "default": the theme's own.
     let fonts = |role: &str| -> Vec<(String, String, Value)> {
         vec![
@@ -144,15 +131,33 @@ pub fn describe(s: &Session) -> Value {
             {"id": "localGraphDepth", "label": "Local graph depth", "doc": "How many links away from the open note the graph button reaches", "kind": "number", "value": o.local_graph_depth, "min": 1, "max": crate::graph_view::MAX_DEPTH, "command": "graph.setLocalDepth", "param": "depth"},
         ]},
         {"id": "appearance", "label": "Appearance", "settings": [
-            choice("scheme", "Base color scheme", "Light or dark", scheme_name(a.scheme), "appearance.setScheme", schemes),
+            choice("scheme", "Base color scheme", "Light, dark, or as the system is", a.scheme_mode.name(), "appearance.setScheme", schemes),
+            choice("lightTheme", "Light theme", "The theme of the light scheme", &light_theme, "appearance.setTheme", light_themes),
+            choice("darkTheme", "Dark theme", "The theme of the dark scheme", &dark_theme, "appearance.setTheme", dark_themes),
             {"id": "inlineTitle", "label": "Show inline title", "doc": "The note's name on top of it, as its title; editing it renames the note", "kind": "toggle", "value": a.inline_title, "command": "appearance.toggleInlineTitle", "param": "value"},
-            choice("theme", "Theme", "A theme made for one scheme switches to it", &theme, "appearance.setTheme", themes),
             {"id": "accent", "label": "Accent color", "doc": "Links, tags, the caret and selections", "kind": "color", "value": a.settings.accent.map(|c| c.hex()), "command": "appearance.setAccentColor", "param": "color"},
             choice("textFont", "Text font", "The note's font (bundled: Liberation Sans, Liberation Mono)", a.settings.font_text.as_deref().unwrap_or("default"), "appearance.setFont", fonts("text")),
             choice("interfaceFont", "Interface font", "The panels', bars' and menus' font", a.settings.font_interface.as_deref().unwrap_or("default"), "appearance.setFont", fonts("interface")),
             {"id": "fontSize", "label": "Font size", "doc": "The note's text size, in pixels", "kind": "number", "value": a.settings.font_size, "min": FONT_SIZES.start(), "max": FONT_SIZES.end(), "unit": "px", "reset": true, "command": "appearance.setFontSize", "param": "size"},
         ]},
     ]})
+}
+
+/// A scheme's theme setting: its value, and the themes made for the scheme (the default, the
+/// built-in ones, and the scheme's theme from a file, which is chosen again with its CSS only).
+fn theme_choice(current: Option<&Sheet>, scheme: Scheme) -> (String, Vec<(String, String, Value)>) {
+    let name = scheme.name();
+    let mut options = vec![("default".to_string(), "Pyrite (default)".to_string(), json!({"scheme": name}))];
+    options.extend(
+        pyrite_style::BUILTIN_THEMES
+            .iter()
+            .filter(|t| t.scheme == scheme)
+            .map(|t| (t.name.to_string(), t.label.to_string(), json!({"builtin": t.name, "scheme": name}))),
+    );
+    if let Some(t) = current.filter(|t| !t.builtin) {
+        options.push((t.name.clone(), format!("{} (custom)", t.name), Value::Null));
+    }
+    (current.map_or_else(|| "default".to_string(), |t| t.name.clone()), options)
 }
 
 fn open_settings(s: &mut Session, _: NoParams) -> CmdResult {

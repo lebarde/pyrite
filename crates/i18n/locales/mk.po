@@ -1626,6 +1626,10 @@ msgstr "Повтори дејство"
 msgid "Use Light or Dark Mode"
 msgstr "Светол или темен режим"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Постави ја шемата на бои на системот"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Поставки › Изглед"
@@ -2391,8 +2395,8 @@ msgid "Base color scheme"
 msgstr "Основна шема на бои"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Светла или темна"
+msgid "Light, dark, or as the system is"
+msgstr "Светла, темна или како во системот"
 
 #: option
 msgid "Light"
@@ -2401,6 +2405,10 @@ msgstr "Светла"
 #: option
 msgid "Dark"
 msgstr "Темна"
+
+#: option
+msgid "Adapt to system"
+msgstr "Прилагоди се на системот"
 
 #: setting
 msgid "Show inline title"
@@ -2412,24 +2420,32 @@ msgid ""
 msgstr "Името на белешката горе како наслов; уредувањето го преименува"
 
 #: setting
-msgid "Theme"
-msgstr "Тема"
+msgid "Light theme"
+msgstr "Светла тема"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Тема направена за една шема се префрла на неа"
+msgid "The theme of the light scheme"
+msgstr "Темата на светлиот режим"
+
+#: setting
+msgid "Dark theme"
+msgstr "Темна тема"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Темата на темниот режим"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (стандардно)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

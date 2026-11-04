@@ -24,7 +24,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use serde::Serialize;
 
 use parse::{Combinator, Compound, Declaration, FilterKind, Selector};
-pub use parse::{Diagnostic, Level, Scheme, Stylesheet, parse};
+pub use parse::{Diagnostic, Level, Scheme, Stylesheet, Variants, parse};
 pub use value::Rgba;
 use value::substitute;
 
@@ -37,7 +37,7 @@ pub const DEFAULT_CSS: &str = include_str!("default.css");
 pub struct BuiltinTheme {
     pub name: &'static str,
     pub label: &'static str,
-    /// The scheme it is made for: choosing it switches to it.
+    /// The scheme it is made for: it is a light theme or a dark one.
     #[serde(serialize_with = "scheme_name")]
     pub scheme: Scheme,
     pub doc: &'static str,
@@ -46,10 +46,7 @@ pub struct BuiltinTheme {
 }
 
 fn scheme_name<S: serde::Serializer>(s: &Scheme, ser: S) -> Result<S::Ok, S::Error> {
-    ser.serialize_str(match s {
-        Scheme::Light => "light",
-        Scheme::Dark => "dark",
-    })
+    ser.serialize_str(s.name())
 }
 
 /// The themes shipped inside the binary (original work, like [`DEFAULT_CSS`]). Each layers over
@@ -395,10 +392,7 @@ impl Theme {
 
     /// The class the root node carries for the scheme (`theme-light`, `theme-dark`).
     pub fn scheme_class(&self) -> &'static str {
-        match self.scheme {
-            Scheme::Light => "theme-light",
-            Scheme::Dark => "theme-dark",
-        }
+        self.scheme.class()
     }
 
     /// The style of the last node of `path`, computed from scratch (see [`StyleCache`]).
@@ -714,6 +708,25 @@ mod tests {
         assert_eq!(*a, t.compute(&path));
     }
 
+    /// A theme is for light, dark or both, as its rules say: `.theme-dark` (or
+    /// `.theme-light`) on every selector, or `@media (prefers-color-scheme: …)`; anything else
+    /// is for both.
+    #[test]
+    fn a_theme_knows_the_schemes_it_is_made_for() {
+        let v = |css: &str| parse(css).variants();
+        let (light, dark) = (Variants { light: true, dark: false }, Variants { light: false, dark: true });
+        assert_eq!(v(".theme-dark { --accent: red } .theme-dark editor h1 { color: blue }"), dark);
+        assert_eq!(v("@media (prefers-color-scheme: light) { :root { --accent: red } }"), light);
+        assert_eq!(v(".theme-light p { color: red } .theme-dark p { color: blue }"), Variants::BOTH);
+        assert_eq!(v(":root { --accent: red }"), Variants::BOTH);
+        // A rule for both (a selector without the class) makes the theme for both.
+        assert_eq!(v(".theme-dark p, editor p { color: red }"), Variants::BOTH);
+        assert_eq!(v(""), Variants::BOTH);
+        assert_eq!(dark.only(), Some(Scheme::Dark));
+        assert_eq!(Variants::BOTH.only(), None);
+        assert_eq!(Scheme::parse("dark").map(Scheme::other), Some(Scheme::Light));
+    }
+
     /// The shipped themes read without a single diagnostic, only set documented variables,
     /// and keep to their scheme (Light Mode stays the built-in light theme).
     #[test]
@@ -722,6 +735,7 @@ mod tests {
         for t in BUILTIN_THEMES {
             let sheet = parse_linted(t.css);
             assert_eq!(sheet.diagnostics, vec![], "{}", t.name);
+            assert_eq!(sheet.variants().only(), Some(t.scheme), "{}: made for the scheme it says", t.name);
             for r in &sheet.rules {
                 for d in r.declarations.iter().filter(|d| d.name.starts_with("--")) {
                     assert!(known.contains(&d.name.as_str()), "{}: {} is not a documented variable", t.name, d.name);

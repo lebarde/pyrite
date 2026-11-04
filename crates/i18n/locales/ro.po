@@ -1629,6 +1629,10 @@ msgstr "Repetă"
 msgid "Use Light or Dark Mode"
 msgstr "Mod luminos sau întunecat"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Setează schema de culori a sistemului"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Setări › Aspect"
@@ -2391,8 +2395,8 @@ msgid "Base color scheme"
 msgstr "Schema de culori de bază"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Luminos sau întunecat"
+msgid "Light, dark, or as the system is"
+msgstr "Luminos, întunecat sau ca sistemul"
 
 #: option
 msgid "Light"
@@ -2401,6 +2405,10 @@ msgstr "Luminos"
 #: option
 msgid "Dark"
 msgstr "Întunecat"
+
+#: option
+msgid "Adapt to system"
+msgstr "Adaptează la sistem"
 
 #: setting
 msgid "Show inline title"
@@ -2412,24 +2420,32 @@ msgid ""
 msgstr "Numele notei sus, ca titlu; editarea lui redenumește nota"
 
 #: setting
-msgid "Theme"
-msgstr "Temă"
+msgid "Light theme"
+msgstr "Temă luminoasă"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "O temă făcută pentru o schemă trece la ea"
+msgid "The theme of the light scheme"
+msgstr "Tema modului luminos"
+
+#: setting
+msgid "Dark theme"
+msgstr "Temă întunecată"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Tema modului întunecat"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (implicit)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

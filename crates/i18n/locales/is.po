@@ -1626,6 +1626,10 @@ msgstr "Endurtaka"
 msgid "Use Light or Dark Mode"
 msgstr "Ljós eða dökkur hamur"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Stilla litasamsetningu kerfisins"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Stillingar › Útlit"
@@ -2389,8 +2393,8 @@ msgid "Base color scheme"
 msgstr "Grunnlitasamsetning"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Ljóst eða dökkt"
+msgid "Light, dark, or as the system is"
+msgstr "Ljóst, dökkt eða eins og kerfið"
 
 #: option
 msgid "Light"
@@ -2399,6 +2403,10 @@ msgstr "Ljóst"
 #: option
 msgid "Dark"
 msgstr "Dökkt"
+
+#: option
+msgid "Adapt to system"
+msgstr "Fylgja kerfinu"
 
 #: setting
 msgid "Show inline title"
@@ -2411,24 +2419,32 @@ msgstr ""
 "Nafn minnispunktsins efst sem titill; ef því er breytt er minnispunkturinn endurnefndur"
 
 #: setting
-msgid "Theme"
-msgstr "Þema"
+msgid "Light theme"
+msgstr "Ljóst þema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Þema sem gert er fyrir eina samsetningu skiptir yfir í hana"
+msgid "The theme of the light scheme"
+msgstr "Þema ljósa hamsins"
+
+#: setting
+msgid "Dark theme"
+msgstr "Dökkt þema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Þema dökka hamsins"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (sjálfgefið)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

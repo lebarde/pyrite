@@ -1620,6 +1620,10 @@ msgstr "繰り返す"
 msgid "Use Light or Dark Mode"
 msgstr "ライトまたはダークモード"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "システムの配色を設定"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "設定 › 外観"
@@ -2373,8 +2377,8 @@ msgid "Base color scheme"
 msgstr "基本の配色"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "ライトまたはダーク"
+msgid "Light, dark, or as the system is"
+msgstr "ライト、ダーク、またはシステムに合わせる"
 
 #: option
 msgid "Light"
@@ -2383,6 +2387,10 @@ msgstr "ライト"
 #: option
 msgid "Dark"
 msgstr "ダーク"
+
+#: option
+msgid "Adapt to system"
+msgstr "システムに合わせる"
 
 #: setting
 msgid "Show inline title"
@@ -2394,24 +2402,32 @@ msgid ""
 msgstr "ノート名を上部にタイトルとして表示。編集するとノート名が変わります"
 
 #: setting
-msgid "Theme"
-msgstr "テーマ"
+msgid "Light theme"
+msgstr "ライトテーマ"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "1 つの配色向けのテーマはその配色に切り替えます"
+msgid "The theme of the light scheme"
+msgstr "ライトモードのテーマ"
+
+#: setting
+msgid "Dark theme"
+msgstr "ダークテーマ"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "ダークモードのテーマ"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite（既定）"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

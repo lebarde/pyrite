@@ -1628,6 +1628,10 @@ msgstr "Επανάληψη ενέργειας"
 msgid "Use Light or Dark Mode"
 msgstr "Φωτεινή ή σκοτεινή λειτουργία"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Ορισμός συνδυασμού χρωμάτων συστήματος"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Ρυθμίσεις › Εμφάνιση"
@@ -2395,8 +2399,8 @@ msgid "Base color scheme"
 msgstr "Βασικός συνδυασμός χρωμάτων"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Φωτεινός ή σκοτεινός"
+msgid "Light, dark, or as the system is"
+msgstr "Φωτεινός, σκοτεινός ή όπως το σύστημα"
 
 #: option
 msgid "Light"
@@ -2405,6 +2409,10 @@ msgstr "Φωτεινός"
 #: option
 msgid "Dark"
 msgstr "Σκοτεινός"
+
+#: option
+msgid "Adapt to system"
+msgstr "Προσαρμογή στο σύστημα"
 
 #: setting
 msgid "Show inline title"
@@ -2417,24 +2425,32 @@ msgstr ""
 "Το όνομα της σημείωσης στην κορυφή, ως τίτλος· η επεξεργασία του μετονομάζει τη σημείωση"
 
 #: setting
-msgid "Theme"
-msgstr "Θέμα"
+msgid "Light theme"
+msgstr "Φωτεινό θέμα"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Ένα θέμα φτιαγμένο για έναν συνδυασμό μεταβαίνει σε αυτόν"
+msgid "The theme of the light scheme"
+msgstr "Το θέμα της φωτεινής λειτουργίας"
+
+#: setting
+msgid "Dark theme"
+msgstr "Σκοτεινό θέμα"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Το θέμα της σκοτεινής λειτουργίας"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (προεπιλογή)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

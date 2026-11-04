@@ -1637,6 +1637,10 @@ msgstr "Ailadrodd"
 msgid "Use Light or Dark Mode"
 msgstr "Modd golau neu dywyll"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Gosod cynllun lliwiau’r system"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Gosodiadau › Golwg"
@@ -2400,8 +2404,8 @@ msgid "Base color scheme"
 msgstr "Cynllun lliwiau sylfaenol"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Golau neu dywyll"
+msgid "Light, dark, or as the system is"
+msgstr "Golau, tywyll, neu fel y system"
 
 #: option
 msgid "Light"
@@ -2410,6 +2414,10 @@ msgstr "Golau"
 #: option
 msgid "Dark"
 msgstr "Tywyll"
+
+#: option
+msgid "Adapt to system"
+msgstr "Dilyn y system"
 
 #: setting
 msgid "Show inline title"
@@ -2421,24 +2429,32 @@ msgid ""
 msgstr "Enw’r nodyn ar ei ben, fel teitl; mae ei olygu’n ailenwi’r nodyn"
 
 #: setting
-msgid "Theme"
-msgstr "Thema"
+msgid "Light theme"
+msgstr "Thema olau"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Mae thema a wnaed ar gyfer un cynllun yn newid iddo"
+msgid "The theme of the light scheme"
+msgstr "Thema’r modd golau"
+
+#: setting
+msgid "Dark theme"
+msgstr "Thema dywyll"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Thema’r modd tywyll"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (rhagosodedig)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

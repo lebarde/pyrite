@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-10-23 · **Change:** minor (`titlebar`; `toolbar` is the ribbon) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-04 · **Change:** major (a theme for each scheme; the system's scheme) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -130,22 +130,24 @@ and the links with it.
 .theme-dark { --background: #15161a; }
 ```
 
+## A scheme, and a theme for each
+
+The colour scheme is light, dark, or the system's (`appearance.setScheme {"scheme": "system"}`: the window tells the session what the system uses, `appearance.setSystemScheme`, and the scheme follows it as it changes). Each scheme has its own theme, as in Zed (owner's choice, 2026-11-04): Settings › Appearance has a *Light theme* and a *Dark theme*, so switching scheme always shows something made for it, and a theme never has to be written for both.
+
+A theme says which schemes it is made for by its rules (`Stylesheet::variants`): a rule is for one scheme when it is in `@media (prefers-color-scheme: …)` or when every selector asks for the scheme's class (`.theme-dark …`); any other rule (`:root { … }`, `editor h1 { … }`) is for both. So a theme written for Obsidian's two schemes (`.theme-light` and `.theme-dark`, or `:root` and `.theme-dark`) is one theme for both, and a theme of `.theme-dark` rules only is a dark theme.
+
+`appearance.setTheme` puts a theme in each scheme it is made for, or in the one `scheme` asks (refused when the theme has nothing for it). A theme for the other scheme than the one shown shows at once: a fixed scheme switches to it; following the system, it shows when the system does. `appearance.toggleScheme` shows the other scheme from then on (it leaves the system's). The PDF always prints with the light theme.
+
 ## Themes shipped with Pyrite
 
-Two dark themes are compiled into the binary, next to the default theme (original work, like
-it): `appearance.listThemes` lists them, `appearance.setTheme {"builtin": "nocturne"}` picks
-one.
+Two dark themes are compiled into the binary, next to the default theme (original work, like it): `appearance.listThemes` lists them with their scheme, `appearance.setTheme {"builtin": "nocturne"}` picks one.
 
 | Theme | Look |
 |---|---|
 | `nocturne` | a clear night: deep indigo, moonlit headings, amber accent, periwinkle links |
 | `ember` | embers in a hearth: warm charcoal, peach headings, coral accent, honey code, airier lines |
 
-Each layers over the default theme like a user's theme, sets only documented variables plus a
-few rules, and keeps everything under `.theme-dark`: choosing one switches to Dark Mode, and
-Light Mode stays the default light theme (a test checks all three). The accent, size and font
-settings apply over them too. In the vault they are saved by name (`"builtinTheme": true`),
-never copied into `.pyrite/themes/`. Sources: `crates/style/src/themes/`.
+Each layers over the default theme like a user's theme, sets only documented variables plus a few rules, and keeps everything under `.theme-dark`: it is a dark theme, and the light scheme keeps its own (a test checks all three). The accent, size and font settings apply over them too. In the vault they are saved by name (`"builtin": true`), never copied into `.pyrite/themes/`. Sources: `crates/style/src/themes/`.
 
 ## What CSS is supported
 
@@ -207,18 +209,16 @@ property `unset`, as CSS does.
 
 ## Order of the cascade
 
-The built-in theme, then the user's theme, then snippets in the order they were added, then the
-**settings** (accent colour, text size, fonts) as `!important` variables on the root.
-`.theme-dark` on the root and `@media (prefers-color-scheme: dark)` both follow
-`appearance.setScheme`.
+The built-in theme, then the user's theme of the scheme shown, then snippets in the order they were added, then the **settings** (accent colour, text size, fonts) as `!important` variables on the root. `.theme-dark` on the root and `@media (prefers-color-scheme: dark)` both follow the scheme shown.
 
 ## Commands (desktop, CLI, control channel, MCP)
 
 | Command | What it does |
 |---|---|
-| `appearance.setScheme` / `appearance.toggleScheme` | light or dark |
-| `appearance.setTheme` | a shipped theme by name (`builtin`), or a theme from `css` or a `.css` file `path`; no parameter: the default theme only |
-| `appearance.listThemes` | the shipped themes and the one in use |
+| `appearance.setScheme` / `appearance.toggleScheme` | light, dark or `system`; the other scheme than the one shown |
+| `appearance.setSystemScheme` | what the system uses (the window says it; `system` follows it); not saved |
+| `appearance.setTheme` | a shipped theme by name (`builtin`), or a theme from `css` or a `.css` file `path`, in each scheme it is made for or the one `scheme` asks; no theme: the default one (for `scheme`, or both) |
+| `appearance.listThemes` | the shipped themes (with their scheme) and each scheme's theme |
 | `appearance.addSnippet` / `appearance.removeSnippet` | named snippets layered on top |
 | `appearance.setAccentColor` | the accent colour over any theme (`{}`: the theme's own) |
 | `appearance.setFontSize` | the note's text size, 8–48 px (`{}`: the theme's own) |
@@ -226,7 +226,7 @@ The built-in theme, then the user's theme, then snippets in the order they were 
 | `appearance.checkTheme` | errors (skipped) and warnings (never match) of a stylesheet, with lines, without applying it |
 | `appearance.inspect` | the computed style of a path, e.g. `editor > h1 > strong` or `editor p::selection`; `"vars": true` adds the variables in scope |
 | `appearance.vocabulary` | the style tree's nodes, the variables, the properties and selectors of the subset |
-| `appearance.state` | scheme, view mode, theme, snippets, settings |
+| `appearance.state` | scheme (as set and as shown), view mode, the theme shown and each scheme's, snippets, settings |
 | `workspace.togglePreviewMode` (`Mod+E`), `workspace.toggleSourceMode`, `workspace.setViewMode` | Reading view, Source mode, Live Preview |
 | `document.render` | how lines render: element, runs, style nodes, what shows |
 
@@ -244,7 +244,9 @@ With a vault open, `appearance.setScheme`, `setTheme`, `addSnippet`, `removeSnip
 hidden settings folder, and `vault.open` loads it:
 
 ```
-<vault>/.pyrite/appearance.json      {"scheme": "dark", "mode": "livePreview", "theme": "violet",
+<vault>/.pyrite/appearance.json      {"scheme": "system", "mode": "livePreview",
+                                      "lightTheme": {"name": "violet", "builtin": false},
+                                      "darkTheme": {"name": "nocturne", "builtin": true},
                                       "snippets": ["wide"], "accent": "#8a4fff", "fontSize": 18.0,
                                       "fontText": "Liberation Serif", …}
 <vault>/.pyrite/themes/violet.css
@@ -255,7 +257,7 @@ Saving is best effort: a session that may not write there (a confined agent) sti
 the appearance, and the command's result says `"settings": {"saved": false, "reason": …}`.
 A hand-edited file is checked like a command's parameters: a bad accent, size or font name is
 dropped and reported in `vault.open`'s `appearance.problems`. The one-off toggles (`Mod+E`,
-Source mode) are not saved. Names become file names (other characters turn into `-`).
+Source mode) are not saved. Names become file names (other characters turn into `-`). A file from before 2026-11-04 names one theme (`"theme"`, `"builtinTheme"`): it goes to each scheme it is made for, and the file is written in the new form at the next change.
 
 ## Not yet
 
@@ -270,6 +272,7 @@ names (an alias layer may come with the plugin bridge, [extensions.md](extension
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | major | #5: a scheme (light, dark, the system's) and a theme for each, as in Zed; `appearance.setSystemScheme`; a theme's schemes from its rules |
 | 2026-10-23 | minor | `titlebar > button` (`.close`, `.is-active`); `toolbar` is the ribbon at the left |
 | 2026-10-22 | minor | Math: `span.math-inline`, `span.math-error`, `div.math-block`, `--math-color` |
 | 2026-10-22 | minor | Mermaid diagrams: `div.mermaid`, `shape`, `edge`, `--mermaid-*` variables |

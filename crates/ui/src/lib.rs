@@ -147,6 +147,19 @@ pub struct App {
 pub type FolderDialog = fn(Option<&std::path::Path>) -> Option<std::path::PathBuf>;
 
 impl App {
+    /// Tell the session the system's light or dark, which the "Adapt to system" scheme
+    /// follows (the system says it at start and whenever it changes).
+    fn follow_system_scheme(&mut self, ctx: &egui::Context) {
+        let Some(theme) = ctx.input(|i| i.raw.system_theme) else { return };
+        let system = match theme {
+            egui::Theme::Dark => pyrite_engine::style::Scheme::Dark,
+            egui::Theme::Light => pyrite_engine::style::Scheme::Light,
+        };
+        if system != self.session.appearance.system_scheme {
+            self.run("appearance.setSystemScheme", json!({"scheme": system.name()}));
+        }
+    }
+
     pub fn new(session: Session) -> Self {
         let look = Look::new(std::sync::Arc::clone(session.appearance.theme()));
         let mut app = App {
@@ -455,6 +468,7 @@ impl App {
                 self.editor.reveal = true;
             }
         }
+        self.follow_system_scheme(&ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(&ctx);
         // Full screen follows the session (F11, `workspace.toggleFullscreen`); Focus Mode shows

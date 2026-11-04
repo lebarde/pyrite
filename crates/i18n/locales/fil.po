@@ -1626,6 +1626,10 @@ msgstr "Ulitin"
 msgid "Use Light or Dark Mode"
 msgstr "Light o dark mode"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Itakda ang color scheme ng system"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Mga setting › Hitsura"
@@ -2393,8 +2397,8 @@ msgid "Base color scheme"
 msgstr "Batayang color scheme"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Light o dark"
+msgid "Light, dark, or as the system is"
+msgstr "Light, dark, o kung ano ang sa system"
 
 #: option
 msgid "Light"
@@ -2403,6 +2407,10 @@ msgstr "Light"
 #: option
 msgid "Dark"
 msgstr "Dark"
+
+#: option
+msgid "Adapt to system"
+msgstr "Sundan ang system"
 
 #: setting
 msgid "Show inline title"
@@ -2415,24 +2423,32 @@ msgstr ""
 "Ang pangalan ng tala sa itaas, bilang pamagat; binabago ang pangalan ng tala kapag in-edit ito"
 
 #: setting
-msgid "Theme"
-msgstr "Tema"
+msgid "Light theme"
+msgstr "Light na tema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Lumilipat sa scheme na iyon ang temang ginawa para rito"
+msgid "The theme of the light scheme"
+msgstr "Ang tema ng light mode"
+
+#: setting
+msgid "Dark theme"
+msgstr "Dark na tema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Ang tema ng dark mode"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (default)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

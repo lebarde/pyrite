@@ -299,9 +299,11 @@ fn builtin_themes_are_chosen_by_name_and_saved_by_name() {
         (st["theme"].clone(), st["builtinTheme"].clone(), st["scheme"].clone()),
         (json!("nocturne"), json!(true), json!("dark"))
     );
+    // A dark theme is the dark scheme's: the light one stays the default.
+    let list = t.run("appearance.listThemes", &json!({})).unwrap();
     assert_eq!(
-        t.run("appearance.listThemes", &json!({})).unwrap()["current"],
-        json!({"name": "nocturne", "builtin": true})
+        (list["dark"].clone(), list["light"].clone()),
+        (json!({"name": "nocturne", "builtin": true}), json!({"name": "default", "builtin": true}))
     );
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -628,4 +630,86 @@ fn folder_paths_complete_as_they_are_typed() {
     assert_eq!(r["dirExists"], json!(false));
     assert!(names(&r).is_empty());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// #5, the owner's choice (Zed's model): a scheme (light, dark or the system's) and a theme
+/// for each. A theme goes to the schemes it is made for; a dark one chosen in light switches
+/// to dark; switching back shows the light theme, untouched.
+#[test]
+fn each_scheme_has_its_theme() {
+    let (dir, mut s) = temp_vault("scheme-themes");
+    let state = |s: &mut Session| s.run("appearance.state", &json!({})).unwrap();
+    let r = s.run("appearance.setTheme", &json!({"builtin": "nocturne"})).unwrap();
+    assert_eq!((r["schemes"].clone(), r["scheme"].clone()), (json!(["dark"]), json!("dark")));
+    s.run("appearance.setScheme", &json!({"scheme": "light"})).unwrap();
+    let st = state(&mut s);
+    assert_eq!((st["theme"].clone(), st["darkTheme"]["name"].clone()), (json!("default"), json!("nocturne")));
+    // A theme for both schemes goes to both; asked for one, to that one only.
+    let both = ":root { --accent: #ff0000 } .theme-dark { --background: #101010 }";
+    let r = s.run("appearance.setTheme", &json!({"css": both, "name": "red"})).unwrap();
+    assert_eq!(r["schemes"], json!(["light", "dark"]));
+    s.run("appearance.setTheme", &json!({"builtin": "ember", "scheme": "dark"})).unwrap();
+    let st = state(&mut s);
+    assert_eq!((st["lightTheme"]["name"].clone(), st["darkTheme"]["name"].clone()), (json!("red"), json!("ember")));
+    // Nothing for a scheme: refused. The default theme, for one scheme.
+    assert!(s.run("appearance.setTheme", &json!({"builtin": "ember", "scheme": "light"})).is_err());
+    s.run("appearance.setTheme", &json!({"scheme": "light"})).unwrap();
+    assert_eq!(state(&mut s)["lightTheme"]["name"], json!("default"));
+    // As the system is: the system's scheme, and its theme.
+    s.run("appearance.setScheme", &json!({"scheme": "system"})).unwrap();
+    let r = s.run("appearance.setSystemScheme", &json!({"scheme": "dark"})).unwrap();
+    assert_eq!((r["scheme"].clone(), r["shows"].clone()), (json!("system"), json!("dark")));
+    assert_eq!(state(&mut s)["theme"], json!("ember"));
+    s.run("appearance.setSystemScheme", &json!({"scheme": "light"})).unwrap();
+    assert_eq!(state(&mut s)["shows"], json!("light"));
+    // Following the system, a dark theme waits for the system to be dark.
+    s.run("appearance.setTheme", &json!({"builtin": "nocturne"})).unwrap();
+    assert_eq!((state(&mut s)["scheme"].clone(), state(&mut s)["shows"].clone()), (json!("system"), json!("light")));
+    // Toggling leaves the system: the other scheme than the one shown.
+    let r = s.run("appearance.toggleScheme", &json!({})).unwrap();
+    assert_eq!((r["scheme"].clone(), r["shows"].clone()), (json!("dark"), json!("dark")));
+
+    // All of it is the vault's.
+    let mut t = Session::new(Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let st = state(&mut t);
+    assert_eq!(
+        (st["scheme"].clone(), st["lightTheme"].clone(), st["darkTheme"].clone()),
+        (json!("dark"), json!({"name": "default", "builtin": true}), json!({"name": "nocturne", "builtin": true}))
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A vault's settings from before #5 name one theme: it goes to each scheme it is made for.
+#[test]
+fn a_single_theme_from_older_settings_goes_to_its_schemes() {
+    for (theme, builtin, css, light, dark) in [
+        ("nocturne", true, None, "default", "nocturne"),
+        ("red", false, Some(":root { --accent: #ff0000 }"), "red", "red"),
+    ] {
+        let (dir, _) = temp_vault(&format!("old-theme-{theme}"));
+        let settings = dir.join(".pyrite");
+        std::fs::create_dir_all(settings.join("themes")).unwrap();
+        if let Some(css) = css {
+            std::fs::write(settings.join("themes").join(format!("{theme}.css")), css).unwrap();
+        }
+        let old = json!({"scheme": "dark", "theme": theme, "builtinTheme": builtin});
+        std::fs::write(settings.join("appearance.json"), old.to_string()).unwrap();
+        let mut s = Session::new(Document::new());
+        s.access = crate::FileAccess::Unrestricted;
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        let st = s.run("appearance.state", &json!({})).unwrap();
+        assert_eq!(
+            (st["scheme"].clone(), st["lightTheme"]["name"].clone(), st["darkTheme"]["name"].clone()),
+            (json!("dark"), json!(light), json!(dark)),
+            "{theme}"
+        );
+        // Saved again in the new form only.
+        s.run("appearance.setScheme", &json!({"scheme": "light"})).unwrap();
+        let saved: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(settings.join("appearance.json")).unwrap()).unwrap();
+        assert!(saved.get("theme").is_none() && saved["darkTheme"]["name"] == json!(dark), "{saved}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

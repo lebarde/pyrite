@@ -1629,6 +1629,10 @@ msgstr "Wiederholen"
 msgid "Use Light or Dark Mode"
 msgstr "Heller oder dunkler Modus"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Farbschema des Systems festlegen"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Einstellungen › Darstellung"
@@ -2394,8 +2398,8 @@ msgid "Base color scheme"
 msgstr "Grundfarbschema"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Hell oder dunkel"
+msgid "Light, dark, or as the system is"
+msgstr "Hell, dunkel oder wie das System"
 
 #: option
 msgid "Light"
@@ -2404,6 +2408,10 @@ msgstr "Hell"
 #: option
 msgid "Dark"
 msgstr "Dunkel"
+
+#: option
+msgid "Adapt to system"
+msgstr "An das System anpassen"
 
 #: setting
 msgid "Show inline title"
@@ -2416,24 +2424,32 @@ msgstr ""
 "Der Name der Notiz oben als Titel; ihn zu bearbeiten benennt die Notiz um"
 
 #: setting
-msgid "Theme"
-msgstr "Theme"
+msgid "Light theme"
+msgstr "Helles Theme"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Ein Theme für ein Farbschema wechselt zu diesem"
+msgid "The theme of the light scheme"
+msgstr "Das Theme des hellen Modus"
+
+#: setting
+msgid "Dark theme"
+msgstr "Dunkles Theme"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Das Theme des dunklen Modus"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (Standard)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

@@ -65,6 +65,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-04 | **Theming (#5): a scheme and a theme for each**, as in Zed (owner's choice): light, dark or *Adapt to system* (the window tells the session the system's scheme as it changes), a light theme and a dark theme in Settings › Appearance, a theme going to the schemes its rules are for; older vault settings carried over |
 | 2026-11-04 | Markdown rendering (#18): in Live Preview, a `$$` block being edited shows its formula under its source, as it will show (also in quotes, callouts and list items) |
 | 2026-11-04 | Markdown rendering (#18): a tall inline formula (a matrix, `$$…$$` in a sentence) makes its line taller, as much above as below, so it no longer runs into the lines around it (screen and PDF); the vault switcher is as tall as Help and Settings (owner's request) |
 | 2026-11-04 | Markdown rendering (#18): `$$` under a list item (`  $$`…), centred in the item in Live Preview, Reading view and the PDF (`math[].indent`); in the PDF, a formula in a quote or a callout is drawn in its frame |

@@ -1626,6 +1626,10 @@ msgstr "Errepikatu"
 msgid "Use Light or Dark Mode"
 msgstr "Modu argia edo iluna"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Ezarri sistemaren kolore-eskema"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Ezarpenak › Itxura"
@@ -2391,8 +2395,8 @@ msgid "Base color scheme"
 msgstr "Oinarrizko kolore-eskema"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Argia edo iluna"
+msgid "Light, dark, or as the system is"
+msgstr "Argia, iluna edo sistemak duen bezala"
 
 #: option
 msgid "Light"
@@ -2401,6 +2405,10 @@ msgstr "Argia"
 #: option
 msgid "Dark"
 msgstr "Iluna"
+
+#: option
+msgid "Adapt to system"
+msgstr "Egokitu sistemari"
 
 #: setting
 msgid "Show inline title"
@@ -2413,24 +2421,32 @@ msgstr ""
 "Oharraren izena goian, izenburu gisa; editatzeak oharraren izena aldatzen du"
 
 #: setting
-msgid "Theme"
-msgstr "Gaia"
+msgid "Light theme"
+msgstr "Gai argia"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Eskema baterako egindako gaia eskema horretara aldatzen da"
+msgid "The theme of the light scheme"
+msgstr "Modu argiaren gaia"
+
+#: setting
+msgid "Dark theme"
+msgstr "Gai iluna"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Modu ilunaren gaia"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (lehenetsia)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

@@ -1627,6 +1627,10 @@ msgstr "Toista"
 msgid "Use Light or Dark Mode"
 msgstr "Vaalea tai tumma tila"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Aseta järjestelmän värimalli"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Asetukset › Ulkoasu"
@@ -2392,8 +2396,8 @@ msgid "Base color scheme"
 msgstr "Perusvärimalli"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Vaalea tai tumma"
+msgid "Light, dark, or as the system is"
+msgstr "Vaalea, tumma tai järjestelmän mukaan"
 
 #: option
 msgid "Light"
@@ -2402,6 +2406,10 @@ msgstr "Vaalea"
 #: option
 msgid "Dark"
 msgstr "Tumma"
+
+#: option
+msgid "Adapt to system"
+msgstr "Järjestelmän mukaan"
 
 #: setting
 msgid "Show inline title"
@@ -2414,24 +2422,32 @@ msgstr ""
 "Muistiinpanon nimi yläreunassa otsikkona; sen muokkaaminen nimeää muistiinpanon uudelleen"
 
 #: setting
-msgid "Theme"
-msgstr "Teema"
+msgid "Light theme"
+msgstr "Vaalea teema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Yhdelle värimallille tehty teema vaihtaa siihen"
+msgid "The theme of the light scheme"
+msgstr "Vaalean tilan teema"
+
+#: setting
+msgid "Dark theme"
+msgstr "Tumma teema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Tumman tilan teema"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (oletus)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

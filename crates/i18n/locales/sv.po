@@ -1624,6 +1624,10 @@ msgstr "Upprepa"
 msgid "Use Light or Dark Mode"
 msgstr "Ljust eller mörkt läge"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Ange systemets färgschema"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Inställningar › Utseende"
@@ -2388,8 +2392,8 @@ msgid "Base color scheme"
 msgstr "Grundfärgschema"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Ljust eller mörkt"
+msgid "Light, dark, or as the system is"
+msgstr "Ljust, mörkt eller som systemet"
 
 #: option
 msgid "Light"
@@ -2398,6 +2402,10 @@ msgstr "Ljust"
 #: option
 msgid "Dark"
 msgstr "Mörkt"
+
+#: option
+msgid "Adapt to system"
+msgstr "Anpassa till systemet"
 
 #: setting
 msgid "Show inline title"
@@ -2410,24 +2418,32 @@ msgstr ""
 "Anteckningens namn överst, som titel; att redigera det byter namn på anteckningen"
 
 #: setting
-msgid "Theme"
-msgstr "Tema"
+msgid "Light theme"
+msgstr "Ljust tema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Ett tema gjort för ett schema växlar till det"
+msgid "The theme of the light scheme"
+msgstr "Temat i ljust läge"
+
+#: setting
+msgid "Dark theme"
+msgstr "Mörkt tema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Temat i mörkt läge"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (standard)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

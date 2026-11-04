@@ -1626,6 +1626,10 @@ msgstr "Ripeti"
 msgid "Use Light or Dark Mode"
 msgstr "Modalità chiara o scura"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Imposta lo schema di colori del sistema"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Impostazioni › Aspetto"
@@ -2390,8 +2394,8 @@ msgid "Base color scheme"
 msgstr "Schema di colori di base"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Chiaro o scuro"
+msgid "Light, dark, or as the system is"
+msgstr "Chiaro, scuro o come il sistema"
 
 #: option
 msgid "Light"
@@ -2400,6 +2404,10 @@ msgstr "Chiaro"
 #: option
 msgid "Dark"
 msgstr "Scuro"
+
+#: option
+msgid "Adapt to system"
+msgstr "Adatta al sistema"
 
 #: setting
 msgid "Show inline title"
@@ -2411,24 +2419,32 @@ msgid ""
 msgstr "Il nome della nota in alto, come titolo; modificarlo rinomina la nota"
 
 #: setting
-msgid "Theme"
-msgstr "Tema"
+msgid "Light theme"
+msgstr "Tema chiaro"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Un tema fatto per uno schema passa a quello"
+msgid "The theme of the light scheme"
+msgstr "Il tema della modalità chiara"
+
+#: setting
+msgid "Dark theme"
+msgstr "Tema scuro"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Il tema della modalità scura"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (predefinito)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

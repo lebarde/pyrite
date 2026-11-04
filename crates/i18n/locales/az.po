@@ -1624,6 +1624,10 @@ msgstr "Təkrarla"
 msgid "Use Light or Dark Mode"
 msgstr "İşıqlı və ya qaranlıq rejim"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Sistemin rəng sxemini təyin et"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Parametrlər › Görünüş"
@@ -2384,8 +2388,8 @@ msgid "Base color scheme"
 msgstr "Əsas rəng sxemi"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "İşıqlı və ya qaranlıq"
+msgid "Light, dark, or as the system is"
+msgstr "İşıqlı, qaranlıq və ya sistemdəki kimi"
 
 #: option
 msgid "Light"
@@ -2394,6 +2398,10 @@ msgstr "İşıqlı"
 #: option
 msgid "Dark"
 msgstr "Qaranlıq"
+
+#: option
+msgid "Adapt to system"
+msgstr "Sistemə uyğunlaş"
 
 #: setting
 msgid "Show inline title"
@@ -2406,24 +2414,32 @@ msgstr ""
 "Qeydin adı yuxarıda, başlıq kimi; onu redaktə etmək qeydin adını dəyişir"
 
 #: setting
-msgid "Theme"
-msgstr "Mövzu"
+msgid "Light theme"
+msgstr "İşıqlı mövzu"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Bir sxem üçün hazırlanmış mövzu ona keçir"
+msgid "The theme of the light scheme"
+msgstr "İşıqlı rejimin mövzusu"
+
+#: setting
+msgid "Dark theme"
+msgstr "Qaranlıq mövzu"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Qaranlıq rejimin mövzusu"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (standart)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

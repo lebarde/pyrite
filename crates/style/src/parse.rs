@@ -46,6 +46,65 @@ pub enum Scheme {
     Dark,
 }
 
+impl Scheme {
+    pub const ALL: [Scheme; 2] = [Scheme::Light, Scheme::Dark];
+
+    /// `light` or `dark`, as settings and commands write it.
+    pub const fn name(self) -> &'static str {
+        match self {
+            Scheme::Light => "light",
+            Scheme::Dark => "dark",
+        }
+    }
+
+    pub fn parse(name: &str) -> Option<Scheme> {
+        Scheme::ALL.into_iter().find(|s| s.name() == name)
+    }
+
+    /// The class the root node carries in this scheme (`theme-light`, `theme-dark`).
+    pub const fn class(self) -> &'static str {
+        match self {
+            Scheme::Light => "theme-light",
+            Scheme::Dark => "theme-dark",
+        }
+    }
+
+    pub const fn other(self) -> Scheme {
+        match self {
+            Scheme::Light => Scheme::Dark,
+            Scheme::Dark => Scheme::Light,
+        }
+    }
+}
+
+/// The schemes a stylesheet has something for ([`Stylesheet::variants`]): a theme may be made
+/// for light, for dark, or for both.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Variants {
+    pub light: bool,
+    pub dark: bool,
+}
+
+impl Variants {
+    pub const BOTH: Variants = Variants { light: true, dark: true };
+
+    pub const fn has(self, scheme: Scheme) -> bool {
+        match scheme {
+            Scheme::Light => self.light,
+            Scheme::Dark => self.dark,
+        }
+    }
+
+    /// The one scheme it has, when it has only one.
+    pub const fn only(self) -> Option<Scheme> {
+        match (self.light, self.dark) {
+            (true, false) => Some(Scheme::Light),
+            (false, true) => Some(Scheme::Dark),
+            _ => None,
+        }
+    }
+}
+
 /// How a compound selector relates to the one on its left.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Combinator {
@@ -138,6 +197,46 @@ pub struct Rule {
 pub struct Stylesheet {
     pub rules: Vec<Rule>,
     pub diagnostics: Vec<Diagnostic>,
+}
+
+impl Stylesheet {
+    /// The schemes the sheet styles. A rule is for one scheme when it is in
+    /// `@media (prefers-color-scheme: …)` or when each of its selectors asks for the scheme's
+    /// class (`.theme-dark …`); any other rule is for both. A sheet with no rules is for both
+    /// (it changes nothing in either).
+    pub fn variants(&self) -> Variants {
+        let mut v = Variants { light: false, dark: false };
+        for rule in &self.rules {
+            match rule.scheme.or_else(|| rule.selectors_scheme()) {
+                Some(Scheme::Light) => v.light = true,
+                Some(Scheme::Dark) => v.dark = true,
+                None => return Variants::BOTH,
+            }
+        }
+        if v.light || v.dark { v } else { Variants::BOTH }
+    }
+}
+
+impl Rule {
+    /// The scheme every selector of the rule asks for with its class, if they agree.
+    fn selectors_scheme(&self) -> Option<Scheme> {
+        let mut found = None;
+        for sel in &self.selectors {
+            let s = sel.scheme()?;
+            if found.is_some_and(|f| f != s) {
+                return None;
+            }
+            found = Some(s);
+        }
+        found
+    }
+}
+
+impl Selector {
+    /// The scheme the selector asks for: one of its compounds has the scheme's class.
+    fn scheme(&self) -> Option<Scheme> {
+        Scheme::ALL.into_iter().find(|s| self.parts.iter().any(|(c, _)| c.classes.iter().any(|k| k == s.class())))
+    }
 }
 
 /// Comments become spaces (newlines kept, so line numbers stay right).

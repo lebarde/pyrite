@@ -1625,6 +1625,10 @@ msgstr "Përsërite"
 msgid "Use Light or Dark Mode"
 msgstr "Mënyrë e çelët ose e errët"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Cakto skemën e ngjyrave të sistemit"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Rregullime › Pamje"
@@ -2389,8 +2393,8 @@ msgid "Base color scheme"
 msgstr "Skema bazë e ngjyrave"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "E çelët ose e errët"
+msgid "Light, dark, or as the system is"
+msgstr "E çelët, e errët ose si sistemi"
 
 #: option
 msgid "Light"
@@ -2399,6 +2403,10 @@ msgstr "E çelët"
 #: option
 msgid "Dark"
 msgstr "E errët"
+
+#: option
+msgid "Adapt to system"
+msgstr "Përshtatu me sistemin"
 
 #: setting
 msgid "Show inline title"
@@ -2411,24 +2419,32 @@ msgstr ""
 "Emri i shënimit në krye, si titull; përpunimi i tij e riemërton shënimin"
 
 #: setting
-msgid "Theme"
-msgstr "Temë"
+msgid "Light theme"
+msgstr "Temë e çelët"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Një temë e bërë për një skemë kalon te ajo"
+msgid "The theme of the light scheme"
+msgstr "Tema e mënyrës së çelët"
+
+#: setting
+msgid "Dark theme"
+msgstr "Temë e errët"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Tema e mënyrës së errët"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (parazgjedhje)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

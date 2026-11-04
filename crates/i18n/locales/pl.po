@@ -1628,6 +1628,10 @@ msgstr "Powtórz"
 msgid "Use Light or Dark Mode"
 msgstr "Tryb jasny lub ciemny"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Ustaw schemat kolorów systemu"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Ustawienia › Wygląd"
@@ -2389,8 +2393,8 @@ msgid "Base color scheme"
 msgstr "Podstawowy schemat kolorów"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Jasny lub ciemny"
+msgid "Light, dark, or as the system is"
+msgstr "Jasny, ciemny lub jak w systemie"
 
 #: option
 msgid "Light"
@@ -2399,6 +2403,10 @@ msgstr "Jasny"
 #: option
 msgid "Dark"
 msgstr "Ciemny"
+
+#: option
+msgid "Adapt to system"
+msgstr "Dostosuj do systemu"
 
 #: setting
 msgid "Show inline title"
@@ -2410,24 +2418,32 @@ msgid ""
 msgstr "Nazwa notatki u góry, jako tytuł; jej edycja zmienia nazwę notatki"
 
 #: setting
-msgid "Theme"
-msgstr "Motyw"
+msgid "Light theme"
+msgstr "Jasny motyw"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Motyw stworzony dla jednego schematu przełącza się na niego"
+msgid "The theme of the light scheme"
+msgstr "Motyw trybu jasnego"
+
+#: setting
+msgid "Dark theme"
+msgstr "Ciemny motyw"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Motyw trybu ciemnego"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (domyślny)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

@@ -1386,7 +1386,7 @@ fn the_palette_moves_with_arrows_and_runs_with_enter() {
     h.key_press(Key::Enter);
     h.run();
     assert!(h.state().palette.is_none());
-    assert_eq!(h.state().session.appearance.scheme, pyrite_engine::style::Scheme::Dark);
+    assert_eq!(h.state().session.appearance.scheme(), pyrite_engine::style::Scheme::Dark);
 }
 
 /// A command with required parameters asks for them instead of running with none.
@@ -2244,4 +2244,49 @@ fn an_edited_formula_is_previewed_under_its_source() {
         .unwrap();
     h.run();
     assert_eq!(h.state().editor.previewed(), Vec::<usize>::new());
+}
+
+/// #5: Settings › Appearance has a theme for each scheme; choosing the dark one's sets the
+/// dark scheme's theme only.
+#[test]
+fn the_settings_choose_a_theme_for_each_scheme() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Comma);
+    h.run();
+    h.get_by_label("Appearance").click();
+    h.run();
+    assert!(h.query_by_label("Light theme").is_some() && h.query_by_label("Dark theme").is_some());
+    // The dark theme's choice (the light one's comes first), then a dark theme.
+    h.get_all_by_value("Pyrite (default)").nth(1).unwrap().click();
+    h.run();
+    assert!(h.query_by_label("Nocturne").is_some() && h.query_by_label("Ember").is_some());
+    h.get_by_label("Nocturne").click();
+    h.run();
+    let a = &h.state().session.appearance;
+    assert_eq!(a.themes.dark.as_ref().map(|t| t.name.as_str()), Some("nocturne"));
+    assert!(a.themes.light.is_none());
+    assert_eq!(a.scheme(), pyrite_engine::style::Scheme::Dark, "a dark theme shows at once");
+}
+
+/// #5: "Adapt to system" follows the system's light or dark, as the window hears it, and egui's
+/// own widgets follow the theme.
+#[test]
+fn the_scheme_follows_the_system() {
+    let mut s = Session::new(sample_document());
+    s.run("appearance.setScheme", &json!({"scheme": "system"})).unwrap();
+    let mut h = harness(s);
+    h.input_mut().system_theme = Some(egui::Theme::Dark);
+    h.run();
+    assert_eq!(h.state().session.appearance.scheme(), pyrite_engine::style::Scheme::Dark);
+    assert_eq!(h.ctx.theme(), egui::Theme::Dark);
+    h.input_mut().system_theme = Some(egui::Theme::Light);
+    h.run();
+    assert_eq!(h.state().session.appearance.scheme(), pyrite_engine::style::Scheme::Light);
+    assert_eq!(h.ctx.theme(), egui::Theme::Light);
+    // A fixed scheme stays as it is.
+    h.state_mut().session.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
+    h.input_mut().system_theme = Some(egui::Theme::Light);
+    h.run();
+    assert_eq!(h.state().session.appearance.scheme(), pyrite_engine::style::Scheme::Dark);
 }

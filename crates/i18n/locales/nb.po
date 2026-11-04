@@ -1623,6 +1623,10 @@ msgstr "Gjenta"
 msgid "Use Light or Dark Mode"
 msgstr "Lys eller mørk modus"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Angi systemets fargeskjema"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Innstillinger › Utseende"
@@ -2384,8 +2388,8 @@ msgid "Base color scheme"
 msgstr "Grunnleggende fargeskjema"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Lys eller mørk"
+msgid "Light, dark, or as the system is"
+msgstr "Lys, mørk eller som systemet"
 
 #: option
 msgid "Light"
@@ -2394,6 +2398,10 @@ msgstr "Lys"
 #: option
 msgid "Dark"
 msgstr "Mørk"
+
+#: option
+msgid "Adapt to system"
+msgstr "Følg systemet"
 
 #: setting
 msgid "Show inline title"
@@ -2405,24 +2413,32 @@ msgid ""
 msgstr "Notatets navn øverst, som tittel; å redigere det gir notatet nytt navn"
 
 #: setting
-msgid "Theme"
-msgstr "Tema"
+msgid "Light theme"
+msgstr "Lyst tema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Et tema laget for ett skjema bytter til det"
+msgid "The theme of the light scheme"
+msgstr "Temaet i lys modus"
+
+#: setting
+msgid "Dark theme"
+msgstr "Mørkt tema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Temaet i mørk modus"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (standard)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-04 · **Change:** minor (temporary vaults, `pyrite DIR`) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-04 · **Change:** minor (a theme for each scheme; math in quotes, callouts and lists) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
@@ -31,6 +31,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Task list and toggle task (`Mod+Shift+Enter`) | prefixes with `- [ ] `, toggle flips checkbox to `- [x] ` | `task_list_creates_uncheked_items_and_toggle_flips_the_checkbox` |
 | Click a to-do checkbox (`format.toggleTask` with `block`) | only the box's mark changes, list marker and caret stay | `toggling_a_task_by_block_changes_only_its_mark` |
 | Click a rendered link / `Mod+Enter` (`link.followLink`) | the link under the pointer (or caret) opens, resolved in the vault by path then note name; `#heading` kept as the anchor; web links open in the browser | `follow_link_uses_the_link_at_the_position_and_resolves_in_the_vault` |
+| Settings › Appearance › Base color scheme and themes (Pyrite follows Zed here, not Obsidian) | light, dark or *Adapt to system* (follows the system as it changes); a *Light theme* and a *Dark theme*, each listing the themes made for its scheme; a theme goes to the schemes its rules are for (`.theme-dark` only: dark; `:root` or both classes: both); a theme for the other scheme than the one shown shows at once; saved in the vault (an older single theme goes to its schemes) | `a_theme_knows_the_schemes_it_is_made_for` (crates/style), `each_scheme_has_its_theme`, `a_single_theme_from_older_settings_goes_to_its_schemes`, `the_settings_choose_a_theme_for_each_scheme`, `the_scheme_follows_the_system` (crates/ui) |
 | Change the appearance with a vault open | saved in the vault's settings folder (`.pyrite/`), restored when the vault opens; never blocks the change | `appearance_settings_are_saved_in_the_vault`, `appearance_changes_apply_even_when_they_cannot_be_saved` |
 | New Note (`Mod+N`) with a vault | creates `Untitled.md` (`Untitled 1.md`…; the name is the "Name of new notes" setting) in the vault or folder and opens it in a new tab (an empty tab takes it; owner's choice); the inline title has the focus, its name selected: typing replaces it, Enter renames the file | `new_note_creates_an_untitled_file_in_the_vault`, `a_new_note_opens_in_a_new_tab`, `new_notes_take_the_name_setting`, `a_new_note_selects_its_title` (crates/ui) |
 | Command palette | `Mod+P` (as in Obsidian) and `Mod+Shift+P` | `shortcuts_are_unique` |
@@ -93,6 +94,8 @@ changes, change it here and in the tests together. A row without a test is a wis
 
 Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
+- **A theme for each scheme (owner's choice, 2026-11-04, after Zed).** Obsidian has one theme, which should style both schemes; most themes style one, and the other looks wrong or falls back. Pyrite keeps a light theme and a dark theme, so switching scheme always shows a theme made for it. A theme written for Obsidian's two schemes is one theme for both.
+
 - **A note is open in one tab at most.** Opening a note that another tab shows makes that tab
   active instead of showing the note twice. Each tab holds its own copy of the note, so two
   tabs on one file would overwrite each other's changes; Obsidian shares one buffer between
@@ -107,6 +110,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | A theme for each scheme, the system's scheme (#5) |
 | 2026-11-04 | minor | Math: `$$` in quotes, callouts and list items; previewed under its source while edited; tall inline formulas |
 | 2026-11-04 | minor | Temporary vaults, `pyrite DIR` |
 | 2026-11-03 | minor | Tables: grid picker, menu, `+`, Backspace and Delete in a cell |

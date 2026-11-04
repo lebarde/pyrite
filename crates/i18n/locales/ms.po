@@ -1622,6 +1622,10 @@ msgstr "Buat semula tindakan"
 msgid "Use Light or Dark Mode"
 msgstr "Mode terang atau gelap"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Tetapkan skema warna sistem"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Tetapan › Paparan"
@@ -2384,8 +2388,8 @@ msgid "Base color scheme"
 msgstr "Skema warna dasar"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Terang atau gelap"
+msgid "Light, dark, or as the system is"
+msgstr "Terang, gelap atau mengikut sistem"
 
 #: option
 msgid "Light"
@@ -2394,6 +2398,10 @@ msgstr "Terang"
 #: option
 msgid "Dark"
 msgstr "Gelap"
+
+#: option
+msgid "Adapt to system"
+msgstr "Ikut sistem"
 
 #: setting
 msgid "Show inline title"
@@ -2405,24 +2413,32 @@ msgid ""
 msgstr "Nama nota di atasnya, sebagai judul; mengeditnya mengganti nama nota"
 
 #: setting
-msgid "Theme"
-msgstr "Tema"
+msgid "Light theme"
+msgstr "Tema terang"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Tema yang dibuat untuk satu skema akan beralih ke skema itu"
+msgid "The theme of the light scheme"
+msgstr "Tema mod terang"
+
+#: setting
+msgid "Dark theme"
+msgstr "Tema gelap"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Tema mod gelap"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (lalai)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

@@ -11,7 +11,7 @@ use pyrite_render::{
 use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
-use crate::appearance::{FONT_SIZES, FontRole, MAX_SNIPPETS, Sheet, font_name, scheme_name};
+use crate::appearance::{FONT_SIZES, FontRole, MAX_SNIPPETS, SchemeMode, Sheet, font_name};
 use crate::params::{FilePath, NoParams, Schema, Toggle};
 use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
 
@@ -19,12 +19,37 @@ crate::choice! {
     pub enum SchemeName {
         Light = "light",
         Dark = "dark",
+        /// as the system is
+        System = "system",
     }
 }
 
 params! {
     pub struct SetScheme {
         scheme: SchemeName,
+    }
+}
+
+// Light or dark: a scheme a theme is for, or the system's.
+crate::choice! {
+    pub enum LightDark {
+        Light = "light",
+        Dark = "dark",
+    }
+}
+
+impl LightDark {
+    fn scheme(self) -> Scheme {
+        match self {
+            LightDark::Light => Scheme::Light,
+            LightDark::Dark => Scheme::Dark,
+        }
+    }
+}
+
+params! {
+    pub struct SetSystemScheme {
+        scheme: LightDark,
     }
 }
 
@@ -66,6 +91,8 @@ params! {
         /// A .css file.
         path: Option<FilePath>,
         name: Option<String>,
+        /// Default: each scheme the theme is made for.
+        scheme: Option<LightDark>,
     }
 }
 
@@ -174,8 +201,18 @@ const MAX_CSS: usize = pyrite_style::parse::MAX_CSS_BYTES;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("appearance.setScheme", "Use Light or Dark Mode", "Settings › Appearance", set_scheme)
+            .note("system: light or dark as the system is")
             .example(r#"{"scheme": "dark"}"#)
             .keeps_document(),
+        CommandSpec::new(
+            "appearance.setSystemScheme",
+            "Set System Color Scheme",
+            "Settings › Appearance",
+            set_system_scheme,
+        )
+        .note("what the system uses: the window tells it; followed when the scheme is system")
+        .example(r#"{"scheme": "dark"}"#)
+        .keeps_document(),
         CommandSpec::new("appearance.toggleScheme", "Toggle Light/Dark Mode", "Settings › Appearance", toggle_scheme)
             .keeps_document(),
         CommandSpec::new("workspace.togglePreviewMode", "Toggle Reading View", "View › Modes", toggle_reading)
@@ -192,7 +229,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"mode": "source"}"#)
             .keeps_document(),
         CommandSpec::new("appearance.setTheme", "Set Theme", "Settings › Appearance", set_theme)
-            .note("none: back to the default theme")
+            .note("a theme for each scheme; none: back to the default theme")
             .example(r#"{"css": ":root { --accent: #8a4fff; }", "name": "violet"}"#)
             .keeps_document(),
         CommandSpec::new("appearance.listThemes", "List Themes", "Settings › Appearance", list_themes).keeps_document(),
@@ -279,19 +316,33 @@ fn mode_name(m: Mode) -> &'static str {
     }
 }
 
-fn set_scheme(s: &mut Session, v: SetScheme) -> CmdResult {
-    let scheme = match v.scheme {
-        SchemeName::Light => Scheme::Light,
-        SchemeName::Dark => Scheme::Dark,
-    };
-    s.appearance.scheme = scheme;
-    s.appearance.rebuild();
-    done(s, json!({"scheme": scheme_name(scheme)}))
+/// The scheme as set, and as shown (`system`: the system's).
+fn scheme_report(a: &crate::appearance::Appearance) -> Value {
+    json!({"scheme": a.scheme_mode.name(), "shows": a.scheme().name()})
 }
 
+fn set_scheme(s: &mut Session, v: SetScheme) -> CmdResult {
+    s.appearance.scheme_mode = match v.scheme {
+        SchemeName::Light => SchemeMode::Light,
+        SchemeName::Dark => SchemeMode::Dark,
+        SchemeName::System => SchemeMode::System,
+    };
+    s.appearance.rebuild();
+    done(s, scheme_report(&s.appearance))
+}
+
+/// The other scheme than the one shown, from then on (no longer the system's).
 fn toggle_scheme(s: &mut Session, _: NoParams) -> CmdResult {
-    let next = if s.appearance.scheme == Scheme::Dark { SchemeName::Light } else { SchemeName::Dark };
-    set_scheme(s, SetScheme { scheme: next })
+    s.appearance.scheme_mode = SchemeMode::fixed(s.appearance.scheme().other());
+    s.appearance.rebuild();
+    done(s, scheme_report(&s.appearance))
+}
+
+/// Not a setting (nothing saved): what the system uses, which `system` follows.
+fn set_system_scheme(s: &mut Session, v: SetSystemScheme) -> CmdResult {
+    s.appearance.system_scheme = v.scheme.scheme();
+    s.appearance.rebuild();
+    Ok(scheme_report(&s.appearance))
 }
 
 /// The bar of Markdown formatting buttons under the note (the window shows it; saved in the
@@ -376,11 +427,40 @@ fn errors(d: &[pyrite_style::Diagnostic]) -> usize {
 }
 
 fn set_theme(s: &mut Session, v: SetTheme) -> CmdResult {
+    let (sheet, mut report) = theme_param(s, &v)?;
+    // The schemes it goes to: the one asked, or each it is made for (the default theme: both).
+    let made_for = sheet.as_ref().map_or(pyrite_style::Variants::BOTH, |t| t.variants);
+    let schemes: Vec<Scheme> = match v.scheme.map(LightDark::scheme) {
+        Some(asked) if !made_for.has(asked) => {
+            return Err(CmdError::Params(format!("this theme has nothing for the {} scheme", asked.name())));
+        }
+        Some(asked) => vec![asked],
+        None => Scheme::ALL.into_iter().filter(|sc| made_for.has(*sc)).collect(),
+    };
+    let a = &mut s.appearance;
+    for sc in &schemes {
+        a.themes.set(*sc, sheet.clone());
+    }
+    // A theme for the other scheme than the one shown shows at once (a fixed scheme switches to
+    // it; following the system, it shows when the system does).
+    if let Some(only) = made_for.only().filter(|o| *o != a.scheme() && a.scheme_mode != SchemeMode::System) {
+        a.scheme_mode = SchemeMode::fixed(only);
+    }
+    a.rebuild();
+    if let Some(o) = report.as_object_mut() {
+        o.insert("schemes".into(), json!(schemes.iter().map(|sc| sc.name()).collect::<Vec<_>>()));
+        o.extend(scheme_report(a).as_object().cloned().unwrap_or_default());
+    }
+    done(s, report)
+}
+
+/// The theme `appearance.setTheme` names (`None`: the default one), and what to report of it.
+fn theme_param(s: &Session, v: &SetTheme) -> Result<(Option<Sheet>, Value), CmdError> {
     if let Some(name) = v.builtin.as_deref() {
         if v.css.is_some() || v.path.is_some() {
             return Err(CmdError::Params("give `builtin`, `css` or `path`, not several".into()));
         }
-        let t = pyrite_style::builtin_theme(name).ok_or_else(|| {
+        let t = Sheet::builtin(name).ok_or_else(|| {
             let names: Vec<&str> = pyrite_style::BUILTIN_THEMES.iter().map(|t| t.name).collect();
             CmdError::Params(format!(
                 "no built-in theme `{}` (there are: {})",
@@ -388,29 +468,36 @@ fn set_theme(s: &mut Session, v: SetTheme) -> CmdResult {
                 names.join(", ")
             ))
         })?;
-        // A theme made for one scheme switches to it: that is where its colours are.
-        s.appearance.scheme = t.scheme;
-        s.appearance.theme = Sheet::builtin(t.name);
-        s.appearance.rebuild();
-        return done(s, json!({"theme": t.name, "builtin": true, "scheme": scheme_name(t.scheme)}));
+        let report = json!({"theme": t.name, "builtin": true});
+        return Ok((Some(t), report));
     }
     let Some((default_name, css)) = css_param(s, v.css.as_deref(), v.path.as_deref())? else {
-        s.appearance.theme = None;
-        s.appearance.rebuild();
-        return done(s, json!({"theme": "default"}));
+        return Ok((None, json!({"theme": "default"})));
     };
     let name: String = v.name.as_deref().unwrap_or(&default_name).chars().take(80).collect();
     let sheet = Sheet::new(name.clone(), css);
     let report = json!({"theme": name, "rules": sheet.parsed.rules.len(), "diagnostics": diagnostics_json(&sheet.parsed.diagnostics)});
-    s.appearance.theme = Some(sheet);
-    s.appearance.rebuild();
-    done(s, report)
+    Ok((Some(sheet), report))
 }
 
-/// The themes Pyrite ships and the one in use.
+/// A scheme's theme, as commands report it.
+fn theme_json(t: Option<&Sheet>) -> Value {
+    t.map_or_else(|| json!({"name": "default", "builtin": true}), |t| json!({"name": t.name, "builtin": t.builtin}))
+}
+
+/// The themes Pyrite ships and the one in use for each scheme.
 fn list_themes(s: &mut Session, _: NoParams) -> CmdResult {
-    let current = s.appearance.theme.as_ref().map(|t| json!({"name": t.name, "builtin": t.builtin}));
-    Ok(json!({"default": "default", "builtin": pyrite_style::BUILTIN_THEMES, "current": current}))
+    let a = &s.appearance;
+    let mut out = json!({
+        "default": "default",
+        "builtin": pyrite_style::BUILTIN_THEMES,
+        "light": theme_json(a.themes.light.as_ref()),
+        "dark": theme_json(a.themes.dark.as_ref()),
+    });
+    if let Some(o) = out.as_object_mut() {
+        o.extend(scheme_report(a).as_object().cloned().unwrap_or_default());
+    }
+    Ok(out)
 }
 
 fn add_snippet(s: &mut Session, v: AddSnippet) -> CmdResult {
@@ -506,10 +593,14 @@ fn resolved(v: String) -> Value {
 fn state(s: &mut Session, _: NoParams) -> CmdResult {
     let a = &s.appearance;
     Ok(json!({
-        "scheme": scheme_name(a.scheme),
+        "scheme": a.scheme_mode.name(),
+        "shows": a.scheme().name(),
         "mode": mode_name(a.mode),
-        "theme": a.theme.as_ref().map_or("default", |t| t.name.as_str()),
-        "builtinTheme": a.theme.as_ref().is_none_or(|t| t.builtin),
+        // The theme shown, and each scheme's.
+        "theme": a.current_theme().map_or("default", |t| t.name.as_str()),
+        "builtinTheme": a.current_theme().is_none_or(|t| t.builtin),
+        "lightTheme": theme_json(a.themes.light.as_ref()),
+        "darkTheme": theme_json(a.themes.dark.as_ref()),
         "snippets": a.snippets.iter().map(|x| x.name.as_str()).collect::<Vec<_>>(),
         "settings": a.settings.to_json(),
         "diagnostics": a.diagnostics().len(),

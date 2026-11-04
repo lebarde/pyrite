@@ -1628,6 +1628,10 @@ msgstr "Opakovat"
 msgid "Use Light or Dark Mode"
 msgstr "Světlý nebo tmavý režim"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Nastavit barevné schéma systému"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Nastavení › Vzhled"
@@ -2388,8 +2392,8 @@ msgid "Base color scheme"
 msgstr "Základní barevné schéma"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Světlé nebo tmavé"
+msgid "Light, dark, or as the system is"
+msgstr "Světlé, tmavé, nebo podle systému"
 
 #: option
 msgid "Light"
@@ -2398,6 +2402,10 @@ msgstr "Světlé"
 #: option
 msgid "Dark"
 msgstr "Tmavé"
+
+#: option
+msgid "Adapt to system"
+msgstr "Podle systému"
 
 #: setting
 msgid "Show inline title"
@@ -2409,24 +2417,32 @@ msgid ""
 msgstr "Název poznámky nahoře jako nadpis; jeho úprava poznámku přejmenuje"
 
 #: setting
-msgid "Theme"
-msgstr "Motiv"
+msgid "Light theme"
+msgstr "Světlý motiv"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Motiv vytvořený pro jedno schéma se na něj přepne"
+msgid "The theme of the light scheme"
+msgstr "Motiv světlého režimu"
+
+#: setting
+msgid "Dark theme"
+msgstr "Tmavý motiv"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Motiv tmavého režimu"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (výchozí)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

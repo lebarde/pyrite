@@ -35,10 +35,10 @@ fn on_paper(c: pyrite_style::Rgba) -> Rgb {
 }
 
 impl Palette {
-    /// The colours of `a`'s theme, in its light scheme.
+    /// The colours of `a`'s light theme (paper is light).
     pub fn of(a: &crate::appearance::Appearance) -> Palette {
         let mut light = a.clone();
-        light.scheme = pyrite_style::Scheme::Light;
+        light.scheme_mode = crate::appearance::SchemeMode::Light;
         light.rebuild();
         let color = |path: &str| light.inspect(path).ok().map(|st| on_paper(st.color));
         let code = CODE_CLASSES

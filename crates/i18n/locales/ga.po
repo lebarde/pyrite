@@ -1636,6 +1636,10 @@ msgstr "Déan arís"
 msgid "Use Light or Dark Mode"
 msgstr "Mód geal nó dorcha"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Socraigh scéim dathanna an chórais"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Socruithe › Cuma"
@@ -2399,8 +2403,8 @@ msgid "Base color scheme"
 msgstr "Scéim dathanna bhunúsach"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Geal nó dorcha"
+msgid "Light, dark, or as the system is"
+msgstr "Geal, dorcha, nó mar atá an córas"
 
 #: option
 msgid "Light"
@@ -2409,6 +2413,10 @@ msgstr "Geal"
 #: option
 msgid "Dark"
 msgstr "Dorcha"
+
+#: option
+msgid "Adapt to system"
+msgstr "Lean an córas"
 
 #: setting
 msgid "Show inline title"
@@ -2421,24 +2429,32 @@ msgstr ""
 "Ainm an nóta ag a bharr, mar theideal; athainmníonn a chur in eagar an nóta"
 
 #: setting
-msgid "Theme"
-msgstr "Téama"
+msgid "Light theme"
+msgstr "Téama geal"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Athraíonn téama a rinneadh do scéim amháin chuici"
+msgid "The theme of the light scheme"
+msgstr "Téama an mhóid gheal"
+
+#: setting
+msgid "Dark theme"
+msgstr "Téama dorcha"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Téama an mhóid dhorcha"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (réamhshocrú)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

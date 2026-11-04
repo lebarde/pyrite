@@ -1625,6 +1625,10 @@ msgstr "Կրկնել"
 msgid "Use Light or Dark Mode"
 msgstr "Բաց կամ մուգ ռեժիմ"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Սահմանել համակարգի գունային սխեման"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Կարգավորումներ › Արտաքին տեսք"
@@ -2389,8 +2393,8 @@ msgid "Base color scheme"
 msgstr "Հիմնական գունային սխեմա"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Բաց կամ մուգ"
+msgid "Light, dark, or as the system is"
+msgstr "Բաց, մուգ կամ ինչպես համակարգում"
 
 #: option
 msgid "Light"
@@ -2399,6 +2403,10 @@ msgstr "Բաց"
 #: option
 msgid "Dark"
 msgstr "Մուգ"
+
+#: option
+msgid "Adapt to system"
+msgstr "Հարմարվել համակարգին"
 
 #: setting
 msgid "Show inline title"
@@ -2411,24 +2419,32 @@ msgstr ""
 "Նշման անունը վերևում՝ որպես վերնագիր. այն խմբագրելը վերանվանում է նշումը"
 
 #: setting
-msgid "Theme"
-msgstr "Թեմա"
+msgid "Light theme"
+msgstr "Բաց թեմա"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Մեկ սխեմայի համար ստեղծված թեման անցնում է դրան"
+msgid "The theme of the light scheme"
+msgstr "Բաց ռեժիմի թեման"
+
+#: setting
+msgid "Dark theme"
+msgstr "Մուգ թեմա"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Մուգ ռեժիմի թեման"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (լռելյայն)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

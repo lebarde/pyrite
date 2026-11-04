@@ -331,6 +331,10 @@ impl Look {
         }
         // Separators (in the bars) are drawn like the status bar's top border.
         v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, color(status.border_color.top));
+        // egui follows the theme's scheme, not the system's on its own (it would swap these
+        // visuals for its default ones when the system changes): the session follows the system
+        // (`appearance.setSystemScheme`), and the theme with it.
+        ctx.set_theme(if dark { egui::Theme::Dark } else { egui::Theme::Light });
         ctx.set_visuals(v);
     }
 }

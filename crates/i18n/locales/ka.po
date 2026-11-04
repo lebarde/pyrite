@@ -1625,6 +1625,10 @@ msgstr "მოქმედების გამეორება"
 msgid "Use Light or Dark Mode"
 msgstr "ღია ან მუქი რეჟიმი"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "სისტემის ფერთა სქემის დაყენება"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "პარამეტრები › იერსახე"
@@ -2385,8 +2389,8 @@ msgid "Base color scheme"
 msgstr "ძირითადი ფერთა სქემა"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "ღია ან მუქი"
+msgid "Light, dark, or as the system is"
+msgstr "ღია, მუქი ან როგორც სისტემაშია"
 
 #: option
 msgid "Light"
@@ -2395,6 +2399,10 @@ msgstr "ღია"
 #: option
 msgid "Dark"
 msgstr "მუქი"
+
+#: option
+msgid "Adapt to system"
+msgstr "სისტემასთან მორგება"
 
 #: setting
 msgid "Show inline title"
@@ -2407,24 +2415,32 @@ msgstr ""
 "ჩანაწერის სახელი ზემოთ, სათაურად; მისი რედაქტირება ჩანაწერს გადაარქმევს"
 
 #: setting
-msgid "Theme"
-msgstr "თემა"
+msgid "Light theme"
+msgstr "ღია თემა"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "ერთი სქემისთვის შექმნილი თემა მასზე გადაერთვება"
+msgid "The theme of the light scheme"
+msgstr "ღია რეჟიმის თემა"
+
+#: setting
+msgid "Dark theme"
+msgstr "მუქი თემა"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "მუქი რეჟიმის თემა"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (ნაგულისხმევი)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

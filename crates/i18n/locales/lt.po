@@ -1629,6 +1629,10 @@ msgstr "Kartoti"
 msgid "Use Light or Dark Mode"
 msgstr "Šviesus arba tamsus režimas"
 
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "Nustatyti sistemos spalvų schemą"
+
 #: location
 msgid "Settings › Appearance"
 msgstr "Nustatymai › Išvaizda"
@@ -2390,8 +2394,8 @@ msgid "Base color scheme"
 msgstr "Pagrindinė spalvų schema"
 
 #: setting doc
-msgid "Light or dark"
-msgstr "Šviesi arba tamsi"
+msgid "Light, dark, or as the system is"
+msgstr "Šviesi, tamsi arba kaip sistemoje"
 
 #: option
 msgid "Light"
@@ -2400,6 +2404,10 @@ msgstr "Šviesi"
 #: option
 msgid "Dark"
 msgstr "Tamsi"
+
+#: option
+msgid "Adapt to system"
+msgstr "Pagal sistemą"
 
 #: setting
 msgid "Show inline title"
@@ -2412,24 +2420,32 @@ msgstr ""
 "Pastabos pavadinimas viršuje kaip antraštė; jį redaguojant pastaba pervadinama"
 
 #: setting
-msgid "Theme"
-msgstr "Tema"
+msgid "Light theme"
+msgstr "Šviesi tema"
 
 #: setting doc
-msgid "A theme made for one scheme switches to it"
-msgstr "Temai, sukurtai vienai schemai, perjungiama į ją"
+msgid "The theme of the light scheme"
+msgstr "Šviesaus režimo tema"
+
+#: setting
+msgid "Dark theme"
+msgstr "Tamsi tema"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "Tamsaus režimo tema"
 
 #: option
 msgid "Pyrite (default)"
 msgstr "Pyrite (numatytoji)"
 
 #: option
-msgid "nocturne"
-msgstr "nocturne"
+msgid "Nocturne"
+msgstr "Nocturne"
 
 #: option
-msgid "ember"
-msgstr "ember"
+msgid "Ember"
+msgstr "Ember"
 
 #: setting
 msgid "Accent color"

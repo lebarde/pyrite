@@ -84,7 +84,7 @@ fn code_callouts_and_footnotes_are_printed_in_colour() {
     assert!(e < s, "gathered at the end");
     // A dark theme prints its light colours.
     let mut dark = crate::appearance::Appearance::default();
-    dark.scheme = pyrite_style::Scheme::Dark;
+    dark.scheme_mode = crate::appearance::SchemeMode::Dark;
     dark.rebuild();
     assert_eq!(Palette::of(&dark), *pal);
 }

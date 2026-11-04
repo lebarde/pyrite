@@ -24,7 +24,7 @@ app (:root, .theme-light | .theme-dark)
   toolbar > button (:hover :active :disabled)                     the ribbon, at the left
   formatbar (.top .bottom) > button (:hover :active :disabled)    Markdown buttons in the note's frame
   tabbar > tab (.is-active :hover) > button, tabbar > button       the tabs, a tab's ×, New Tab
-  sidebar (.explorer | .backlinks) > h2, button (.is-active :hover),
+  sidebar (.explorer | .backlinks) > h2, input (:focus), button (.is-active :hover),
                                     item (.folder .note .action .section .is-active :hover) > span.hint
   statusbar > kbd, span.hint                                      shortcut hints: their keys, what they do
   canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
@@ -267,6 +267,7 @@ Source mode) are not saved. Names become file names (other characters turn into 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | `sidebar input` (`:focus`): the search panel's field |
 | 2026-11-04 | minor | Code blocks: `pre.is-first`, `pre.is-last` while their fences are hidden, `span.code-language` |
 | 2026-11-04 | minor | A line's leading shared above and below its text; a callout's last line `.is-last`; inline boxes (`code`, `mark`) around their glyphs, with padding and radius; borders on whole pixels |
 | 2026-11-04 | minor | `switch` (`.is-enabled`): settings and the graph's filters are switches, visible when off |

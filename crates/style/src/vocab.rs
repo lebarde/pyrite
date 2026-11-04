@@ -107,6 +107,13 @@ pub const NODES: &[NodeDef] = &[
     ),
     node("h2", &[], &[], &["sidebar"], "a panel's heading"),
     node(
+        "input",
+        &[],
+        &["focus"],
+        &["sidebar"],
+        "a panel's search field: its box (a magnifier is drawn in its left padding, in `--text-faint`)",
+    ),
+    node(
         "item",
         &["folder", "note", "action", "section", "is-active", "is-selected", "title", "danger"],
         &["hover", "disabled"],

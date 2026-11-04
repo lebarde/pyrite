@@ -61,6 +61,38 @@ pub fn icon_button(
     resp.on_hover_text(tip)
 }
 
+/// A panel's search field, drawn from the theme's `sidebar input` (`:focus` while typing in
+/// it): its box, a magnifier in its left padding, the text in its font.
+pub fn search_field(ui: &mut egui::Ui, look: &mut Look, text: &mut String, hint: &str) -> egui::Response {
+    let id = ui.make_persistent_id("panel-search");
+    let focused = ui.memory(|m| m.has_focus(id));
+    let st = look.style(&[EXPLORER, Node::new("input").state(if focused { State::FOCUS } else { 0 })]);
+    let font = look.font(&st);
+    let row = ui.fonts_mut(|f| f.row_height(&font));
+    let room = crate::look::inset(&st);
+    let h = row + f32::from(room.top) + f32::from(room.bottom);
+    let rect = egui::Rect::from_min_size(ui.cursor().min, vec2(ui.available_width(), h));
+    paint_box(ui.painter(), rect, &st);
+    let faint = look.style(&[EXPLORER, Node::new("item"), Node::with("span", &["hint"])]);
+    let side = (st.font_size * 1.1).min(f32::from(room.left) - 6.0).max(8.0);
+    let icon = egui::Rect::from_center_size(
+        egui::pos2(rect.left() + st.border_width.left + 6.0 + side / 2.0, rect.center().y),
+        vec2(side, side),
+    );
+    crate::icons::paint("search", ui.painter(), icon, tint(faint.color, &faint));
+    let edit = egui::TextEdit::singleline(text)
+        .id(id)
+        // The box is painted above; the text keeps to its padding.
+        .frame(egui::Frame::NONE.inner_margin(room))
+        .font(font)
+        .text_color(color(st.color))
+        .hint_text(hint)
+        .desired_width(f32::INFINITY);
+    let resp = ui.put(rect, edit);
+    ui.add_space(4.0);
+    resp
+}
+
 /// The left panel's buttons.
 pub fn left_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
     let v = s.workspace.left_view;
@@ -149,11 +181,7 @@ impl SearchPane {
             self.focus = true;
             at_once = true;
         }
-        let edit = ui.add(
-            egui::TextEdit::singleline(&mut self.query)
-                .hint_text(tr("Search: words, \"phrase\", -word, path:, tag:"))
-                .desired_width(f32::INFINITY),
-        );
+        let edit = search_field(ui, look, &mut self.query, tr("Search: words, \"phrase\", -word, path:, tag:"));
         if std::mem::take(&mut self.focus) {
             edit.request_focus();
         }

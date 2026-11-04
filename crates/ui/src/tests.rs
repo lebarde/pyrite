@@ -1227,6 +1227,27 @@ fn the_explorer_folds_every_folder_from_its_header() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The search panel's field is a box of the theme's (`sidebar input`, `:focus` while typing)
+/// with a magnifier, where it was a bare line of grey text (owner's review, 2026-11-04).
+#[test]
+fn the_search_field_is_a_box() {
+    let (dir, mut s) = vault("search-field");
+    s.run("workspace.showSearch", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.get_by_role(egui::accesskit::Role::TextInput).click();
+    h.run();
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("alpha");
+    h.run();
+    assert_eq!(h.state().session.search_query, "alpha");
+    let look = &mut h.state_mut().look;
+    let rest = look.style(&[crate::shell::EXPLORER, Node::new("input")]);
+    let focus = look.style(&[crate::shell::EXPLORER, Node::new("input").state(pyrite_engine::style::State::FOCUS)]);
+    assert!(rest.has_border() && rest.padding.left > rest.padding.right, "room for the magnifier");
+    assert_ne!(rest.border_color.top, focus.border_color.top);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A text setting runs its command when typing ends (Enter), not at each key.
 #[test]
 fn a_text_setting_runs_its_command_on_enter() {

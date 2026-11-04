@@ -82,6 +82,10 @@ pub(super) struct Layout {
     /// Where its first row starts (strict line breaks: a line that goes on with the paragraph
     /// starts after the previous line's text, on its last row).
     pub(super) lead: f32,
+    /// Inline boxes (code, highlights): each one's rectangle on a row, from the galley's
+    /// origin, around its glyphs and its padding; painted under the text with their style
+    /// (its radius, its border), rather than egui's background over the whole row height.
+    pub(super) backs: Vec<(Rect, Arc<ComputedStyle>)>,
     /// A rendered table row's cells: each one's x from the galley's left, its width, and its
     /// `th` / `td` style (the borders between columns). Empty for other lines.
     pub(super) cells: Vec<(f32, f32, Arc<ComputedStyle>)>,
@@ -316,6 +320,46 @@ fn font_metrics(ui: &egui::Ui, format: &egui::TextFormat) -> (f32, f32) {
     (ascent, galley.size().y)
 }
 
+/// A piece drawn in a box of its own (code, a highlight: a background the line doesn't
+/// have): its left and right padding.
+fn boxed(p: &Piece) -> Option<(f32, f32)> {
+    let visible = p.format.background != egui::Color32::TRANSPARENT && !p.text.is_empty();
+    (visible && p.math.is_none() && !p.is_box).then(|| (p.style.padding.left.max(0.0), p.style.padding.right.max(0.0)))
+}
+
+/// The rectangles of inline boxes, row by row: around their glyphs (the font's ascent and
+/// descent, not the row's leading), widened by their padding.
+fn inline_boxes(
+    galley: &Galley,
+    wanted: &[(std::ops::Range<usize>, Arc<ComputedStyle>)],
+) -> Vec<(Rect, Arc<ComputedStyle>)> {
+    let mut out = Vec::new();
+    for (range, style) in wanted {
+        let pad = style.padding;
+        let mut at = 0usize;
+        for row in &galley.rows {
+            let glyphs = &row.row.glyphs;
+            let first = range.start.saturating_sub(at);
+            let last = range.end.saturating_sub(at).min(glyphs.len());
+            if let (Some(a), Some(b)) = (glyphs.get(first), last.checked_sub(1).and_then(|l| glyphs.get(l)))
+                && first < last
+            {
+                let top = a.pos.y - a.font_face_ascent;
+                let r = Rect::from_min_max(
+                    row.pos + vec2(a.pos.x - pad.left, top - pad.top),
+                    row.pos + vec2(b.pos.x + b.advance_width + pad.right, top + a.font_face_height + pad.bottom),
+                );
+                out.push((r, Arc::clone(style)));
+            }
+            at = at.saturating_add(row.char_count_including_newline().0);
+            if at >= range.end {
+                break;
+            }
+        }
+    }
+    out
+}
+
 /// How much room the line's inline formulas need above and below its text (the same on both
 /// sides), so that a tall one (a fraction, a sum) doesn't run into the lines around it.
 fn math_room(ui: &egui::Ui, pieces: &[Piece]) -> f32 {
@@ -535,7 +579,8 @@ fn cell_widths(ui: &egui::Ui, pieces: &[Piece]) -> Vec<f32> {
         .map(|k| {
             let mut job = LayoutJob { wrap: TextWrapping::no_max_width(), ..LayoutJob::default() };
             for p in pieces.iter().filter(|p| p.cell == Some(k) && p.display != Display::Hidden) {
-                job.append(&p.text, p.math.as_ref().map_or(0.0, |m| m.layout.width * m.em), p.format.clone());
+                let pad = boxed(p).map_or(0.0, |(l, r)| l + r);
+                job.append(&p.text, pad + p.math.as_ref().map_or(0.0, |m| m.layout.width * m.em), p.format.clone());
             }
             if job.text.is_empty() {
                 return 0.0;
@@ -576,6 +621,11 @@ fn layout_block(
     let mut started: Option<usize> = None;
     let mut pending: Vec<(usize, MathLook)> = Vec::new();
     let room = math_room(ui, &pieces);
+    let line_format = look.text_format(&line_style);
+    let (line_ascent, _) = font_metrics(ui, &line_format);
+    let mut backs: Vec<(std::ops::Range<usize>, Arc<ComputedStyle>)> = Vec::new();
+    // The right padding of the inline box just laid out: room before what follows it.
+    let mut carry = 0.0f32;
     for p in &pieces {
         if p.display == Display::Hidden {
             segs.push(Seg { shown: chars..chars, source: p.source.clone(), verbatim: false });
@@ -608,6 +658,13 @@ fn layout_block(
             pending.push((chars, m.clone()));
         }
         let mut format = p.format.clone();
+        lead += std::mem::take(&mut carry);
+        if let Some((left, right)) = boxed(p) {
+            format.background = egui::Color32::TRANSPARENT;
+            lead += left;
+            carry = right;
+            backs.push((chars..chars.saturating_add(n), Arc::clone(&p.style)));
+        }
         // A tall formula: its row grows as much above as below, the text centred in it, so the
         // formula's baseline stays the text's.
         if room > 0.0 {
@@ -615,6 +672,21 @@ fn layout_block(
             if p.math.is_some() {
                 let (_, row) = font_metrics(ui, &p.format);
                 format.line_height = Some(row + 2.0 * room);
+            }
+        }
+        // A run in another font (code, a smaller marker) sits on the line's baseline: egui
+        // aligns the bottoms of the runs' line boxes, so its box is made as much shorter as
+        // its font's ascent is.
+        if p.math.is_none()
+            && format.font_id != line_format.font_id
+            && format.valign != egui::Align::TOP
+            && let (Some(own), Some(line)) = (format.line_height, line_format.line_height)
+        {
+            let (ascent, _) = font_metrics(ui, &format);
+            let factor = if format.valign == egui::Align::Center { 2.0 } else { 1.0 };
+            let h = line + factor * (ascent - line_ascent);
+            if h.is_finite() && h > 1.0 && (h - own).abs() > 0.01 {
+                format.line_height = Some(h);
             }
         }
         job.append(&p.text, lead, format);
@@ -698,7 +770,21 @@ fn layout_block(
         }
         _ => Vec::new(),
     };
-    Layout { galley, segs, boxes, icons, links: rl.links, style: line_style, selection, maths, preview, lead, cells }
+    let backs = inline_boxes(&galley, &backs);
+    Layout {
+        galley,
+        segs,
+        boxes,
+        icons,
+        links: rl.links,
+        style: line_style,
+        selection,
+        maths,
+        preview,
+        lead,
+        backs,
+        cells,
+    }
 }
 
 impl Editor {
@@ -802,6 +888,16 @@ impl Editor {
     /// The lines, as last placed, that show a formula's preview under them (tests).
     pub fn previewed(&self) -> Vec<usize> {
         self.lines.iter().filter(|l| l.layout.preview.is_some()).map(|l| l.block).collect()
+    }
+
+    /// Line `block`'s inline boxes on screen, and the baselines of its glyphs (tests).
+    pub fn inline_boxes_of(&self, block: usize) -> (Vec<Rect>, Vec<f32>) {
+        let Some(line) = self.lines.iter().find(|l| l.block == block) else { return (Vec::new(), Vec::new()) };
+        let boxes = line.layout.backs.iter().map(|(r, _)| r.translate(line.origin.to_vec2())).collect();
+        let galley = line.galley();
+        let rows = galley.rows.iter();
+        let baselines = rows.flat_map(|r| r.row.glyphs.iter().map(|g| line.origin.y + r.pos.y + g.pos.y)).collect();
+        (boxes, baselines)
     }
 
     /// What line `block` embeds, as last placed: `image`, `note` or `missing`, with its size;

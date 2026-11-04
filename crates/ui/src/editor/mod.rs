@@ -619,6 +619,12 @@ impl Editor {
                     painter.rect_filled(r, 0.0, tint(cs.background, cs));
                 }
             }
+            // Inline boxes (code, highlights), under the selection and the text.
+            if !line.hide_text {
+                for (r, st) in &line.layout.backs {
+                    paint_box(painter, r.translate(line.origin.to_vec2()), st);
+                }
+            }
             let text = doc.block(line.block).map_or("", |b| b.text.as_str());
             // The selection, under the text.
             if !sel.is_collapsed() && line.block >= sel_a.block && line.block <= sel_b.block {

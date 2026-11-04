@@ -311,7 +311,7 @@ strong { font-weight: bold; }
 em { font-style: italic; }
 del { text-decoration: line-through; }
 mark { background: var(--highlight); }
-code { font-family: var(--font-monospace); font-size: 0.9em; background: var(--background-code); border-radius: 3px; }
+code { font-family: var(--font-monospace); font-size: 0.9em; background: var(--background-code); border-radius: 3px; padding: 1px 3px; }
 a { color: var(--link); }
 a.embed { font-style: italic; }
 

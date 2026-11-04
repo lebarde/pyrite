@@ -2253,6 +2253,27 @@ fn a_tall_inline_formula_makes_room_for_itself() {
     assert!(small - plain < 3.0 && (last - plain).abs() < 0.5, "{heights:?}");
 }
 
+/// Inline code sits on the line's baseline, in a box around its glyphs (owner's review,
+/// 2026-11-04: its background ran under the line, its text lower than the rest).
+#[test]
+fn inline_code_sits_on_the_baseline_in_its_own_box() {
+    let doc = pyrite_engine::model::Document::from_text("plain\nA list with `some code` and ==marked== words").unwrap();
+    let mut s = Session::new(doc);
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let (boxes, baselines) = h.state().editor.inline_boxes_of(1);
+    assert_eq!(boxes.len(), 2, "the code and the highlight");
+    let line = h.state().editor.lines.iter().find(|l| l.block == 1).map(|l| l.rect()).unwrap();
+    let first = baselines.first().copied().unwrap();
+    assert!(baselines.iter().all(|b| (b - first).abs() < 0.5), "{baselines:?}");
+    for b in &boxes {
+        // Around the glyphs: the baseline inside it, the row's leading below it left out.
+        assert!(b.top() >= line.top() && b.bottom() < line.bottom() - 2.0, "{b:?} in {line:?}");
+        assert!(b.top() < first && b.bottom() > first, "{b:?} baseline {first}");
+    }
+}
+
 /// #18: in Live Preview, a `$$` block being edited shows its formula under its last line, where
 /// it will show once the caret leaves; not in Source mode, nor once the caret is elsewhere.
 #[test]

@@ -107,6 +107,24 @@ impl App {
     }
 }
 
+/// The room a setting's control takes at the right: a list or a text field (180), a slider
+/// with its value and Reset, a colour with Reset, a switch.
+fn control_width(kind: Option<&str>, ui: &egui::Ui) -> f32 {
+    let sp = &ui.style().spacing;
+    match kind {
+        Some("choice" | "text") => 180.0 + 2.0 * sp.button_padding.x,
+        Some("number") => sp.slider_width + 3.0 * sp.interact_size.x + 2.0 * sp.item_spacing.x,
+        Some("color") => 2.0 * sp.interact_size.x + 2.0 * sp.item_spacing.x,
+        Some("toggle") => 2.0 * sp.interact_size.y,
+        _ => 0.0,
+    }
+}
+
+/// The gap between a setting's description and its control.
+const CONTROL_GAP: f32 = 24.0;
+/// A setting's description is never narrower than this.
+const MIN_TEXT_WIDTH: f32 = 200.0;
+
 /// One setting: its name and description, then its control.
 fn setting(
     ui: &mut egui::Ui,
@@ -123,8 +141,9 @@ fn setting(
     let label = tr(at(set, "label").as_str().unwrap_or(""));
     ui.horizontal(|ui| {
         ui.vertical(|ui| {
-            // The name and its description take a little over half the width, the control the rest.
-            ui.set_width((ui.available_width() * 0.55).max(200.0));
+            // The name and its description take what the control leaves (its width and a gap).
+            let control = control_width(at(set, "kind").as_str(), ui);
+            ui.set_width((ui.available_width() - control - CONTROL_GAP).max(MIN_TEXT_WIDTH));
             // A switch's name toggles it too.
             let name = ui.add(egui::Label::new(egui::RichText::new(label).strong()).sense(egui::Sense::click()));
             if at(set, "kind").as_str() == Some("toggle") && name.clicked() {

@@ -1264,6 +1264,23 @@ fn the_graph_has_a_legend_of_its_colours() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// What egui fills with its widgets' `bg_fill` (a slider's rail: Settings › Font size) shows
+/// on the panels, in both schemes; buttons keep the theme's background (none by default).
+#[test]
+fn sliders_show_their_rail() {
+    for scheme in ["light", "dark"] {
+        let mut s = Session::new(sample_document());
+        s.run("appearance.setScheme", &json!({ "scheme": scheme })).unwrap();
+        let mut h = harness(s);
+        h.run();
+        let theme = if scheme == "dark" { egui::Theme::Dark } else { egui::Theme::Light };
+        let style = h.ctx.style_of(theme);
+        let (w, panel) = (style.visuals.widgets.inactive, style.visuals.panel_fill);
+        assert!(w.bg_fill.a() > 0 && w.bg_fill != panel, "{scheme}: {:?}", w.bg_fill);
+        assert_eq!(w.weak_bg_fill, egui::Color32::TRANSPARENT, "{scheme}: buttons");
+    }
+}
+
 /// A text setting runs its command when typing ends (Enter), not at each key.
 #[test]
 fn a_text_setting_runs_its_command_on_enter() {

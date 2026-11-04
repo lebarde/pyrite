@@ -208,6 +208,14 @@ msgid "No vault"
 msgstr "Tidak ada brankas"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (sementara)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Brankas sementara: Pyrite tidak menulis apa pun di folder ini selain catatan yang Anda sunting, dan melupakan pengaturan, tab, serta penandanya saat ditutup."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Kelola brankas…"
 

@@ -211,6 +211,14 @@ msgid "No vault"
 msgstr "Κανένα θησαυροφυλάκιο"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (προσωρινό)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Προσωρινό θησαυροφυλάκιο: το Pyrite δεν γράφει τίποτα σε αυτόν τον φάκελο εκτός από τις σημειώσεις που επεξεργάζεστε και ξεχνά τις ρυθμίσεις, τις καρτέλες και τους σελιδοδείκτες του όταν κλείνει."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Διαχείριση θησαυροφυλακίων…"
 

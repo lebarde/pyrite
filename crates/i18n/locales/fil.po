@@ -210,6 +210,14 @@ msgid "No vault"
 msgstr "Walang vault"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (pansamantala)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Pansamantalang vault: walang isinusulat ang Pyrite sa folder na ito maliban sa mga talang ine-edit mo, at kinakalimutan nito ang mga setting, tab at bookmark nito kapag isinara."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Pamahalaan ang mga vault…"
 

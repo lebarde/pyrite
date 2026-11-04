@@ -2,7 +2,7 @@
 //! they read the session (`vault.tree`, `link.mentions`) and ask for commands
 //! (`file.open`); every colour and spacing comes from the theme's `sidebar` nodes.
 
-use pyrite_i18n::tr;
+use pyrite_i18n::{fill, tr};
 use std::collections::BTreeSet;
 
 use egui::{Align2, Sense, vec2};
@@ -212,6 +212,8 @@ impl Explorer {
             .as_ref()
             .and_then(|r| r.file_name())
             .map_or(tr("Vault").into(), |n| n.to_string_lossy().into_owned());
+        // A temporary vault says so (the vault switcher explains it on hover).
+        let name = if s.vault_temporary { fill(tr("{name} (temporary)"), &[("name", &name)]) } else { name };
         heading(ui, look, EXPLORER, &name);
         ui.horizontal(|ui| {
             if ui.small_button(tr("New note")).on_hover_text(tr("New Note (Mod+N)")).clicked() {

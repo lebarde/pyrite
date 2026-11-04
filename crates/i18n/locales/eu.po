@@ -210,6 +210,14 @@ msgid "No vault"
 msgstr "Kutxa gotorrik ez"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (behin-behinekoa)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Behin-behineko kutxa gotorra: Pyrite-k ez du ezer idazten karpeta honetan editatzen dituzun oharrak izan ezik, eta ixtean ahaztu egiten ditu bere ezarpenak, fitxak eta laster-markak."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Kudeatu kutxa gotorrak…"
 

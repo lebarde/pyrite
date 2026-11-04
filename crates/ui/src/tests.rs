@@ -1517,6 +1517,27 @@ fn the_ribbon_opens_the_daily_note_and_a_new_canvas() {
 
 /// The left panel's foot: the vault switcher lists the vaults opened, then Manage vaults…
 /// (the vault picker); Help opens its window, which runs a command it names.
+/// Owner's request (2026-11-04): the vault switcher says a vault is temporary, and what it
+/// means.
+#[test]
+fn the_vault_switcher_says_a_vault_is_temporary() {
+    let (dir, mut s) = vault("temporary");
+    let name = dir.file_name().unwrap().to_string_lossy().into_owned();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap(), "temporary": true})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    // The switcher (its value) and the file explorer's heading.
+    let shown = format!("{name} (temporary)");
+    assert!(h.query_all_by_value(&shown).count() > 0);
+    assert!(h.query_all_by_label(&shown).count() > 0);
+    // Opened as an ordinary vault, its name alone.
+    h.state_mut().session.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    h.run();
+    assert_eq!(h.query_all_by_value(&shown).count() + h.query_all_by_label(&shown).count(), 0);
+    assert!(h.query_all_by_value(&name).count() > 0);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn the_left_panel_ends_with_the_vault_switcher_help_and_settings() {
     let (dir, mut s) = vault("footer");

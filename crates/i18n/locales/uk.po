@@ -212,6 +212,14 @@ msgid "No vault"
 msgstr "Немає сховища"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (тимчасове)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Тимчасове сховище: Pyrite нічого не записує в цю теку, крім нотаток, які ви редагуєте, а під час закриття забуває його налаштування, вкладки й закладки."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Керувати сховищами…"
 

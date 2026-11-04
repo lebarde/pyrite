@@ -211,6 +211,14 @@ msgid "No vault"
 msgstr "Ninguna bóveda"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (temporal)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Bóveda temporal: Pyrite no escribe nada en esta carpeta salvo las notas que edites, y olvida sus ajustes, pestañas y marcadores al cerrarla."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Gestionar bóvedas…"
 

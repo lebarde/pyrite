@@ -210,6 +210,14 @@ msgid "No vault"
 msgstr "Geen kluis"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (tijdelijk)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Tijdelijke kluis: Pyrite schrijft niets in deze map behalve de notities die je bewerkt, en vergeet bij het sluiten de instellingen, tabbladen en bladwijzers ervan."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Kluizen beheren…"
 

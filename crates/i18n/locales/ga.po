@@ -217,6 +217,14 @@ msgid "No vault"
 msgstr "Gan cruinneachán"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (sealadach)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Cruinneachán sealadach: ní scríobhann Pyrite aon rud san fhillteán seo ach na nótaí a chuireann tú in eagar, agus déanann sé dearmad ar a shocruithe, a chluaisíní agus a leabharmharcanna nuair a dhúntar é."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Bainistigh cruinneacháin…"
 

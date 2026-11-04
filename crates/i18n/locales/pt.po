@@ -211,6 +211,14 @@ msgid "No vault"
 msgstr "Nenhum cofre"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (temporário)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Cofre temporário: o Pyrite não escreve nada nesta pasta além das notas que você editar, e esquece suas configurações, abas e favoritos ao fechá-lo."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Gerenciar cofres…"
 

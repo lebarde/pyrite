@@ -212,6 +212,14 @@ msgid "No vault"
 msgstr "Brak sejfu"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (tymczasowy)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Tymczasowy sejf: Pyrite nie zapisuje w tym folderze niczego poza edytowanymi notatkami, a po zamknięciu zapomina jego ustawienia, karty i zakładki."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Zarządzaj sejfami…"
 

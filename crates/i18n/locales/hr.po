@@ -213,6 +213,14 @@ msgid "No vault"
 msgstr "Nema trezora"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (privremeni)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Privremeni trezor: Pyrite u ovu mapu ne zapisuje ništa osim bilješki koje uređujete, a pri zatvaranju zaboravlja njegove postavke, kartice i oznake."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Upravljaj trezorima…"
 

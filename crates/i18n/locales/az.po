@@ -210,6 +210,14 @@ msgid "No vault"
 msgstr "Anbar yoxdur"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (müvəqqəti)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Müvəqqəti anbar: Pyrite bu qovluğa redaktə etdiyiniz qeydlərdən başqa heç nə yazmır, bağlananda isə onun ayarlarını, tablarını və əlfəcinlərini unudur."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Anbarları idarə et…"
 

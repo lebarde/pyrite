@@ -213,6 +213,14 @@ msgid "No vault"
 msgstr "Saugyklos nėra"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (laikina)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Laikina saugykla: Pyrite į šį aplanką nerašo nieko, išskyrus jūsų redaguojamus užrašus, o uždarius pamiršta jos nustatymus, korteles ir žymes."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Tvarkyti saugyklas…"
 

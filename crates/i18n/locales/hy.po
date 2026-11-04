@@ -210,6 +210,14 @@ msgid "No vault"
 msgstr "Պահոց չկա"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (ժամանակավոր)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Ժամանակավոր պահոց. Pyrite-ը այս թղթապանակում ոչինչ չի գրում, բացի ձեր խմբագրած նշումներից, և փակելիս մոռանում է դրա կարգավորումները, ներդիրներն ու էջանիշները։"
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Կառավարել պահոցները…"
 

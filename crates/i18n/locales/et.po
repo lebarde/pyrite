@@ -210,6 +210,14 @@ msgid "No vault"
 msgstr "Hoidla puudub"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (ajutine)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Ajutine hoidla: Pyrite ei kirjuta sellesse kausta midagi peale märkmete, mida muudad, ning unustab sulgemisel selle sätted, kaardid ja järjehoidjad."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Halda hoidlaid…"
 

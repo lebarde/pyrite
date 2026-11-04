@@ -210,6 +210,14 @@ msgid "No vault"
 msgstr "Cap caixa forta"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (temporal)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Caixa forta temporal: Pyrite no escriu res en aquesta carpeta tret de les notes que editis, i n’oblida la configuració, les pestanyes i els marcadors en tancar-la."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Gestiona les caixes fortes…"
 

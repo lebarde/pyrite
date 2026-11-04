@@ -11,7 +11,7 @@ use egui::{Align2, Rect, Sense, Vec2, pos2, vec2};
 use pyrite_engine::render::Mode;
 use pyrite_engine::style::{Node, State};
 use pyrite_engine::window::Request;
-use pyrite_i18n::tr;
+use pyrite_i18n::{fill, tr};
 use serde_json::{Value, json};
 
 use crate::look;
@@ -227,9 +227,13 @@ impl App {
             .as_ref()
             .and_then(|r| r.file_name())
             .map_or(tr("No vault").to_string(), |n| n.to_string_lossy().into_owned());
+        // A temporary vault says so, and what it means (`pyrite DIR` on a folder that is no vault).
+        let temporary = self.session.vault_temporary && self.session.vault_root.is_some();
+        let current = if temporary { fill(tr("{name} (temporary)"), &[("name", &current)]) } else { current };
         ui.horizontal(|ui| {
             let spacing = ui.spacing().item_spacing.x;
             let room = (ui.available_width() - 2.0 * (crate::bars::BUTTON + spacing)).max(40.0);
+            let shown = current.clone();
             let combo = egui::ComboBox::from_id_salt("vault-switcher")
                 .selected_text(current)
                 .width(room)
@@ -259,8 +263,13 @@ impl App {
                     }
                 })
                 .response
-                .on_hover_text(tr("Switch vault"));
-            combo.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, true, tr("Switch vault")));
+                .on_hover_text(if temporary { tr("A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes.") } else { tr("Switch vault") });
+            // Read aloud: what it does, and the vault open (temporary or not).
+            combo.widget_info(|| {
+                let mut info = egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, true, tr("Switch vault"));
+                info.current_text_value = Some(shown.clone());
+                info
+            });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 for id in ["workspace.openSettings", "workspace.openHelp"] {
                     if let Some((resp, on)) = self.button(ui, "sidebar", id, None, None)

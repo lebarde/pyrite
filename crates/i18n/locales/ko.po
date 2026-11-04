@@ -208,6 +208,14 @@ msgid "No vault"
 msgstr "보관함 없음"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (임시)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "임시 보관함: Pyrite는 이 폴더에 편집한 노트 외에는 아무것도 쓰지 않으며, 닫으면 설정, 탭, 북마크를 잊습니다."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "보관함 관리…"
 

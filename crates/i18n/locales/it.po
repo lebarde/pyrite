@@ -211,6 +211,14 @@ msgid "No vault"
 msgstr "Nessuna cassaforte"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (temporanea)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Cassaforte temporanea: Pyrite non scrive nulla in questa cartella tranne le note che modifichi, e ne dimentica impostazioni, schede e segnalibri alla chiusura."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Gestisci casseforti…"
 

@@ -213,6 +213,14 @@ msgid "No vault"
 msgstr "Nav glabātuves"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (pagaidu)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Pagaidu glabātuve: Pyrite šajā mapē neraksta neko, izņemot jūsu rediģētās piezīmes, un aizverot aizmirst tās iestatījumus, cilnes un grāmatzīmes."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Pārvaldīt glabātuves…"
 

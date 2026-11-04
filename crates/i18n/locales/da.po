@@ -210,6 +210,14 @@ msgid "No vault"
 msgstr "Ingen boks"
 
 #: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (midlertidig)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "Midlertidig boks: Pyrite skriver intet i denne mappe ud over de noter, du redigerer, og glemmer dens indstillinger, faner og bogmærker, når den lukkes."
+
+#: crates/ui/src/titlebar.rs
 msgid "Manage vaults…"
 msgstr "Administrer bokse…"
 

@@ -63,6 +63,7 @@ pub fn describe(s: &Session) -> Value {
         vec![
             ("default".into(), "Theme default".into(), json!({"role": role})),
             ("Liberation Sans".into(), "Liberation Sans".into(), json!({"role": role, "family": "Liberation Sans"})),
+            ("Libertinus Serif".into(), "Libertinus Serif".into(), json!({"role": role, "family": "Libertinus Serif"})),
             (
                 "Liberation Mono".into(),
                 "Liberation Mono (typewriter)".into(),
@@ -136,7 +137,7 @@ pub fn describe(s: &Session) -> Value {
             choice("darkTheme", "Dark theme", "The theme of the dark scheme", &dark_theme, "appearance.setTheme", dark_themes),
             {"id": "inlineTitle", "label": "Show inline title", "doc": "The note's name on top of it, as its title; editing it renames the note", "kind": "toggle", "value": a.inline_title, "command": "appearance.toggleInlineTitle", "param": "value"},
             {"id": "accent", "label": "Accent color", "doc": "Links, tags, the caret and selections", "kind": "color", "value": a.settings.accent.map(|c| c.hex()), "command": "appearance.setAccentColor", "param": "color"},
-            choice("textFont", "Text font", "The note's font (bundled: Liberation Sans, Liberation Mono)", a.settings.font_text.as_deref().unwrap_or("default"), "appearance.setFont", fonts("text")),
+            choice("textFont", "Text font", "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)", a.settings.font_text.as_deref().unwrap_or("default"), "appearance.setFont", fonts("text")),
             choice("interfaceFont", "Interface font", "The panels', bars' and menus' font", a.settings.font_interface.as_deref().unwrap_or("default"), "appearance.setFont", fonts("interface")),
             {"id": "fontSize", "label": "Font size", "doc": "The note's text size, in pixels", "kind": "number", "value": a.settings.font_size, "min": FONT_SIZES.start(), "max": FONT_SIZES.end(), "unit": "px", "reset": true, "command": "appearance.setFontSize", "param": "size"},
         ]},

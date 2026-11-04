@@ -2290,3 +2290,26 @@ fn the_scheme_follows_the_system() {
     h.run();
     assert_eq!(h.state().session.appearance.scheme(), pyrite_engine::style::Scheme::Dark);
 }
+
+/// #5: the window paints a serif text font in a serif (Libertinus Serif, bundled), and
+/// `sans-serif` stays sans.
+#[test]
+fn a_serif_text_font_is_painted_in_serif() {
+    let mut s = Session::new(sample_document());
+    let family = |s: &Session, path: &str| {
+        let st = s.appearance.inspect(path).unwrap();
+        crate::look::family(&st, true)
+    };
+    let named = |n: &str| egui::FontFamily::Name(n.into());
+    assert_eq!(family(&s, "editor > p"), named("sans"));
+    s.run("appearance.setFont", &json!({"role": "text", "family": "Libertinus Serif"})).unwrap();
+    assert_eq!(family(&s, "editor > p"), named("serif"));
+    assert_eq!(family(&s, "editor > p > strong"), named("serif-bold"));
+    assert_eq!(family(&s, "editor > p > em"), named("serif-italic"));
+    // The interface keeps its own font.
+    assert_eq!(family(&s, "statusbar"), named("sans"));
+    // A serif theme font without a bundled name still finds the serif.
+    s.run("appearance.setTheme", &json!({"css": ":root { --font-text: Georgia, serif }"})).unwrap();
+    s.run("appearance.setFont", &json!({"role": "text"})).unwrap();
+    assert_eq!(family(&s, "editor > p"), named("serif"));
+}

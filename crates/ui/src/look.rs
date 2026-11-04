@@ -9,16 +9,25 @@ use egui::{
 };
 use pyrite_engine::style::{ComputedStyle, Node, Rgba, StyleCache, Theme};
 
-/// The bundled fonts (Liberation 2.1.5 and STIX Two Math 2.13, SIL OFL 1.1, see ATTRIBUTION.md).
-const FONTS: &[(&str, &[u8])] = &[
-    ("math", pyrite_engine::render::math::FONT),
-    ("sans", include_bytes!("../../../assets/fonts/LiberationSans-Regular.ttf")),
-    ("sans-bold", include_bytes!("../../../assets/fonts/LiberationSans-Bold.ttf")),
-    ("sans-italic", include_bytes!("../../../assets/fonts/LiberationSans-Italic.ttf")),
-    ("sans-bold-italic", include_bytes!("../../../assets/fonts/LiberationSans-BoldItalic.ttf")),
-    ("mono", include_bytes!("../../../assets/fonts/LiberationMono-Regular.ttf")),
-    ("mono-bold", include_bytes!("../../../assets/fonts/LiberationMono-Bold.ttf")),
-];
+/// The bundled fonts ([`pyrite_engine::render::fonts`]), one egui family per face. Read when
+/// the fonts are installed, not copied into a table of this crate: a table built at compile time
+/// would hold its own copy of every font (megabytes) in the binary.
+fn bundled_fonts() -> [(&'static str, &'static [u8]); 11] {
+    use pyrite_engine::render::fonts as f;
+    [
+        ("math", pyrite_engine::render::math::FONT),
+        ("sans", f::SANS),
+        ("sans-bold", f::SANS_BOLD),
+        ("sans-italic", f::SANS_ITALIC),
+        ("sans-bold-italic", f::SANS_BOLD_ITALIC),
+        ("serif", f::SERIF),
+        ("serif-bold", f::SERIF_BOLD),
+        ("serif-italic", f::SERIF_ITALIC),
+        ("serif-bold-italic", f::SERIF_BOLD_ITALIC),
+        ("mono", f::MONO),
+        ("mono-bold", f::MONO_BOLD),
+    ]
+}
 
 /// Register the bundled fonts: one egui family per face, egui's own fonts as fallbacks
 /// (symbols, emoji). The default proportional and monospace families use them too.
@@ -43,11 +52,11 @@ pub fn install_fonts(ctx: &egui::Context) {
         }
     }
     let fallbacks: Vec<String> = defs.families.get(&FontFamily::Proportional).cloned().unwrap_or_default();
-    for (name, bytes) in FONTS {
-        defs.font_data.insert((*name).to_string(), Arc::new(FontData::from_static(bytes)));
-        let mut chain = vec![(*name).to_string()];
+    for (name, bytes) in bundled_fonts() {
+        defs.font_data.insert(name.to_string(), Arc::new(FontData::from_static(bytes)));
+        let mut chain = vec![name.to_string()];
         chain.extend(fallbacks.iter().cloned());
-        defs.families.insert(FontFamily::Name((*name).into()), chain);
+        defs.families.insert(FontFamily::Name(name.into()), chain);
     }
     if let Some(p) = defs.families.get_mut(&FontFamily::Proportional) {
         p.insert(0, "sans".into());
@@ -132,34 +141,51 @@ pub fn frame(s: &ComputedStyle) -> egui::Frame {
     egui::Frame::NONE.fill(tint(s.background, s)).corner_radius(radius(s)).inner_margin(inset(s))
 }
 
-/// The egui family of a computed style: monospace or sans, with its weight and slant. Without
-/// the bundled fonts (`named: false`, before they are loaded) egui's default families.
+/// The kind of face a CSS family name asks for.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Face {
+    Sans,
+    Serif,
+    Mono,
+}
+
+/// What a family name of `font-family` is, if Pyrite can tell: `sans-serif` and the names with
+/// "sans" are sans (before "serif": `sans-serif` has both), the mono ones mono, the other serif
+/// ones (`serif`, Libertinus Serif) serif; a bundled family by its own name (Liberation Sans).
+fn face_of(name: &str) -> Option<Face> {
+    let f = name.to_ascii_lowercase();
+    if f.contains("mono") || f.contains("courier") {
+        Some(Face::Mono)
+    } else if f.contains("sans") || f.contains("liberation") {
+        Some(Face::Sans)
+    } else if f.contains("serif") || f.contains("libertinus") {
+        Some(Face::Serif)
+    } else {
+        None
+    }
+}
+
+/// The egui family of a computed style: the first family of `font-family` Pyrite knows (sans,
+/// serif or monospace), with its weight and slant. Without the bundled fonts (`named: false`,
+/// before they are loaded) egui's default families.
 pub fn family(s: &ComputedStyle, named: bool) -> FontFamily {
-    let mono = s
-        .font_family
-        .iter()
-        .find_map(|f| {
-            let f = f.to_ascii_lowercase();
-            if f.contains("mono") || f == "monospace" || f.contains("courier") {
-                Some(true)
-            } else if f.contains("sans") || f.contains("serif") || f.contains("liberation") {
-                Some(false)
-            } else {
-                None
-            }
-        })
-        .unwrap_or(false);
+    let face = s.font_family.iter().find_map(|f| face_of(f)).unwrap_or(Face::Sans);
     if !named {
-        return if mono { FontFamily::Monospace } else { FontFamily::Proportional };
+        return if face == Face::Mono { FontFamily::Monospace } else { FontFamily::Proportional };
     }
     let bold = s.font_weight >= 600;
-    let name = match (mono, bold, s.italic) {
-        (true, true, _) => "mono-bold",
-        (true, false, _) => "mono",
-        (false, true, true) => "sans-bold-italic",
-        (false, true, false) => "sans-bold",
-        (false, false, true) => "sans-italic",
-        (false, false, false) => "sans",
+    let name = match (face, bold, s.italic) {
+        // Liberation Mono has no italic.
+        (Face::Mono, true, _) => "mono-bold",
+        (Face::Mono, false, _) => "mono",
+        (Face::Sans, true, true) => "sans-bold-italic",
+        (Face::Sans, true, false) => "sans-bold",
+        (Face::Sans, false, true) => "sans-italic",
+        (Face::Sans, false, false) => "sans",
+        (Face::Serif, true, true) => "serif-bold-italic",
+        (Face::Serif, true, false) => "serif-bold",
+        (Face::Serif, false, true) => "serif-italic",
+        (Face::Serif, false, false) => "serif",
     };
     FontFamily::Name(name.into())
 }

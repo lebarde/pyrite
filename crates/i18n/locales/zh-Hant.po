@@ -2440,8 +2440,8 @@ msgid "Text font"
 msgstr "正文字型"
 
 #: setting doc
-msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
-msgstr "筆記字型（內建：Liberation Sans、Liberation Mono）"
+msgid "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "筆記字型（內建：Liberation Sans、Libertinus Serif、Liberation Mono）"
 
 #: option
 msgid "Theme default"
@@ -2450,6 +2450,10 @@ msgstr "使用主題的"
 #: option
 msgid "Liberation Sans"
 msgstr "Liberation Sans"
+
+#: option
+msgid "Libertinus Serif"
+msgstr "Libertinus Serif"
 
 #: option
 msgid "Liberation Mono (typewriter)"

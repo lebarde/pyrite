@@ -30,7 +30,7 @@ use pyrite_model::{BlockKind, Document, line};
 use serde::Serialize;
 
 /// STIX Two Math 2.13 (SIL OFL 1.1, see ATTRIBUTION.md): the glyphs of rendered math.
-pub const FONT: &[u8] = include_bytes!("../../../../assets/fonts/STIXTwoMath-Regular.otf");
+pub static FONT: &[u8] = include_bytes!("../../../../assets/fonts/STIXTwoMath-Regular.otf");
 
 /// The longest formula laid out, in bytes (a longer one shows as source, as an error).
 pub const MAX_SOURCE: usize = 4000;

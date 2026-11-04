@@ -10,6 +10,7 @@
 
 pub mod callout;
 pub mod code;
+pub mod fonts;
 pub mod footnote;
 pub mod inline;
 pub mod math;

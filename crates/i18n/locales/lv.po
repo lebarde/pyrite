@@ -2459,8 +2459,8 @@ msgid "Text font"
 msgstr "Teksta fonts"
 
 #: setting doc
-msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
-msgstr "Piezīmes fonts (iekļauti: Liberation Sans, Liberation Mono)"
+msgid "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Piezīmes fonts (iekļauti: Liberation Sans, Libertinus Serif, Liberation Mono)"
 
 #: option
 msgid "Theme default"
@@ -2469,6 +2469,10 @@ msgstr "Motīva noklusējums"
 #: option
 msgid "Liberation Sans"
 msgstr "Liberation Sans"
+
+#: option
+msgid "Libertinus Serif"
+msgstr "Libertinus Serif"
 
 #: option
 msgid "Liberation Mono (typewriter)"

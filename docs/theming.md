@@ -204,8 +204,7 @@ property `unset`, as CSS does.
 - **`::selection`** paints the selection's background; the selected text keeps its colour.
 - A line hidden with `display: none` still shows while it holds the caret or the selection:
   what is being edited never disappears.
-- Fonts are the bundled families and the generic ones; an unknown family falls back to
-  `sans-serif` (or `monospace` for a monospaced one).
+- Fonts are the bundled families (Liberation Sans, Libertinus Serif, Liberation Mono) and the generic ones; the first family of `font-family` that is one of them, or that says `sans`, `serif` or `mono` in its name, is used; otherwise `sans-serif`.
 
 ## Order of the cascade
 
@@ -261,17 +260,13 @@ Source mode) are not saved. Names become file names (other characters turn into 
 
 ## Not yet
 
-`text-decoration: underline` is drawn at the bottom of the line box, so with a tall
-`line-height` it sits low under the text; the built-in theme colours links instead. The fonts
-are the bundled Liberation Sans and Mono; a font picker and more bundled families come with
-the settings UI. Compatibility with themes written for the reference application's DOM is a
-non-goal: their selectors target its HTML structure, and Pyrite's variables have their own
-names (an alias layer may come with the plugin bridge, [extensions.md](extensions.md)).
+`text-decoration: underline` is drawn at the bottom of the line box, so with a tall `line-height` it sits low under the text; the built-in theme colours links instead. The fonts are the bundled ones (`crates/render/src/fonts.rs`): Liberation Sans, Libertinus Serif and Liberation Mono, chosen in Settings › Appearance or by name in `font-family`; a name Pyrite doesn't bundle falls back by its kind (`serif`, `sans-serif`, `monospace`, or a name with one of those words). Fonts installed on the system aren't offered yet. Compatibility with themes written for the reference application's DOM is a non-goal: their selectors target its HTML structure, and Pyrite's variables have their own names (an alias layer may come with the plugin bridge, [extensions.md](extensions.md)).
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | Libertinus Serif in the window (`serif` families paint in serif) |
 | 2026-11-04 | major | #5: a scheme (light, dark, the system's) and a theme for each, as in Zed; `appearance.setSystemScheme`; a theme's schemes from its rules |
 | 2026-10-23 | minor | `titlebar > button` (`.close`, `.is-active`); `toolbar` is the ribbon at the left |
 | 2026-10-22 | minor | Math: `span.math-inline`, `span.math-error`, `div.math-block`, `--math-color` |

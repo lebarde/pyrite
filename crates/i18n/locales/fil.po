@@ -2463,8 +2463,8 @@ msgid "Text font"
 msgstr "Font ng teksto"
 
 #: setting doc
-msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
-msgstr "Ang font ng tala (kasama: Liberation Sans, Liberation Mono)"
+msgid "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Ang font ng tala (kasama: Liberation Sans, Libertinus Serif, Liberation Mono)"
 
 #: option
 msgid "Theme default"
@@ -2473,6 +2473,10 @@ msgstr "Ang sa tema"
 #: option
 msgid "Liberation Sans"
 msgstr "Liberation Sans"
+
+#: option
+msgid "Libertinus Serif"
+msgstr "Libertinus Serif"
 
 #: option
 msgid "Liberation Mono (typewriter)"

@@ -250,7 +250,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("appearance.setFont", "Set Font", "Settings › Appearance", set_font)
             .note("no family: the theme's own")
-            .example(r#"{"role": "text", "family": "Liberation Serif"}"#)
+            .example(r#"{"role": "text", "family": "Libertinus Serif"}"#)
             .keeps_document(),
         CommandSpec::new(
             "appearance.toggleInlineTitle",

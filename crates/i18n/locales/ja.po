@@ -2442,8 +2442,8 @@ msgid "Text font"
 msgstr "本文のフォント"
 
 #: setting doc
-msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
-msgstr "ノートのフォント（同梱：Liberation Sans、Liberation Mono）"
+msgid "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "ノートのフォント（同梱：Liberation Sans、Libertinus Serif、Liberation Mono）"
 
 #: option
 msgid "Theme default"
@@ -2452,6 +2452,10 @@ msgstr "テーマの設定"
 #: option
 msgid "Liberation Sans"
 msgstr "Liberation Sans"
+
+#: option
+msgid "Libertinus Serif"
+msgstr "Libertinus Serif"
 
 #: option
 msgid "Liberation Mono (typewriter)"

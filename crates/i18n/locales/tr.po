@@ -2455,8 +2455,8 @@ msgid "Text font"
 msgstr "Metin yazı tipi"
 
 #: setting doc
-msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
-msgstr "Notun yazı tipi (birlikte gelenler: Liberation Sans, Liberation Mono)"
+msgid "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Notun yazı tipi (birlikte gelenler: Liberation Sans, Libertinus Serif, Liberation Mono)"
 
 #: option
 msgid "Theme default"
@@ -2465,6 +2465,10 @@ msgstr "Temanınki"
 #: option
 msgid "Liberation Sans"
 msgstr "Liberation Sans"
+
+#: option
+msgid "Libertinus Serif"
+msgstr "Libertinus Serif"
 
 #: option
 msgid "Liberation Mono (typewriter)"

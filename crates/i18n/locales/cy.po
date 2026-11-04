@@ -2469,8 +2469,8 @@ msgid "Text font"
 msgstr "Ffont y testun"
 
 #: setting doc
-msgid "The note's font (bundled: Liberation Sans, Liberation Mono)"
-msgstr "Ffont y nodyn (wedi’u cynnwys: Liberation Sans, Liberation Mono)"
+msgid "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Ffont y nodyn (wedi’u cynnwys: Liberation Sans, Libertinus Serif, Liberation Mono)"
 
 #: option
 msgid "Theme default"
@@ -2479,6 +2479,10 @@ msgstr "Un y thema"
 #: option
 msgid "Liberation Sans"
 msgstr "Liberation Sans"
+
+#: option
+msgid "Libertinus Serif"
+msgstr "Libertinus Serif"
 
 #: option
 msgid "Liberation Mono (typewriter)"

@@ -10,17 +10,10 @@ use std::fmt::Write as _;
 use pyrite_render::math;
 use ttf_parser::{Face, GlyphId};
 
-const SANS: &[u8] = include_bytes!("../../../../assets/fonts/LiberationSans-Regular.ttf");
-const SANS_BOLD: &[u8] = include_bytes!("../../../../assets/fonts/LiberationSans-Bold.ttf");
-const SANS_ITALIC: &[u8] = include_bytes!("../../../../assets/fonts/LiberationSans-Italic.ttf");
-const SANS_BOLD_ITALIC: &[u8] = include_bytes!("../../../../assets/fonts/LiberationSans-BoldItalic.ttf");
-const SERIF: &[u8] = include_bytes!("../../../../assets/fonts/LibertinusSerif-Regular.otf");
-const SERIF_BOLD: &[u8] = include_bytes!("../../../../assets/fonts/LibertinusSerif-Bold.otf");
-const SERIF_ITALIC: &[u8] = include_bytes!("../../../../assets/fonts/LibertinusSerif-Italic.otf");
-const SERIF_BOLD_ITALIC: &[u8] = include_bytes!("../../../../assets/fonts/LibertinusSerif-BoldItalic.otf");
-const HEADING: &[u8] = include_bytes!("../../../../assets/fonts/LibertinusSans-Bold.otf");
-const MONO: &[u8] = include_bytes!("../../../../assets/fonts/LiberationMono-Regular.ttf");
-const MONO_BOLD: &[u8] = include_bytes!("../../../../assets/fonts/LiberationMono-Bold.ttf");
+use pyrite_render::fonts::{
+    MONO, MONO_BOLD, SANS, SANS_BOLD, SANS_BOLD_ITALIC, SANS_ITALIC, SERIF, SERIF_BOLD, SERIF_BOLD_ITALIC,
+    SERIF_HEADING as HEADING, SERIF_ITALIC,
+};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) enum FontKey {

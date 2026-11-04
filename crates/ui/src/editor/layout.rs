@@ -9,7 +9,7 @@ use std::sync::Arc;
 use egui::epaint::text::cursor::CCursor;
 use egui::epaint::text::{LayoutJob, TextWrapping};
 use egui::{Galley, Pos2, Rect, Vec2, vec2};
-use pyrite_engine::model::{Block, Document};
+use pyrite_engine::model::{Block, BlockKind, Document};
 use pyrite_engine::render::footnote::{self, Footnotes};
 use pyrite_engine::render::inline::LinkSpan;
 use pyrite_engine::render::math;
@@ -266,6 +266,9 @@ pub(super) fn folded_blocks(doc: &Document) -> Vec<bool> {
 fn line_node<'a>(elem: &Elem, classes: &'a [&'a str]) -> Node<'a> {
     Node::with(elem.tag, classes)
 }
+
+/// The most columns a `$$` block is indented by (deeper lines are centred as at that depth).
+const MAX_MATH_INDENT: usize = 64;
 
 /// Lay out one block: its galley, the source map, the checkboxes to draw, and the line style.
 /// How a block renders: a plain line, a row of table `t` with its role, a line of a
@@ -596,7 +599,17 @@ fn layout_block(
         let mut p = prepare_math(ui, look.fonts_ready, &m);
         let w = m.layout.width * m.em;
         let h = (m.layout.ascent + m.layout.descent) * m.em;
-        let x = ((inner - w) / 2.0).max(0.0);
+        // Under a list item (`  $$`), centred in the item: past its indent.
+        let cols = if block.kind == BlockKind::Normal { math::indent_columns(&block.text) } else { 0 };
+        let indent = if cols == 0 {
+            0.0
+        } else {
+            let font = look.text_format(&line_style).font_id;
+            let spaces = " ".repeat(cols.min(MAX_MATH_INDENT));
+            ui.ctx().fonts_mut(|f| f.layout_no_wrap(spaces, font, egui::Color32::WHITE).size().x)
+        };
+        let indent = indent.min((inner - w).max(0.0));
+        let x = indent + ((inner - indent - w) / 2.0).max(0.0);
         p.origin = vec2(x, (galley.size().y - h) / 2.0 + m.layout.ascent * m.em);
         maths.push(p);
     }

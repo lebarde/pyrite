@@ -65,6 +65,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-04 | Markdown rendering (#18): `$$` under a list item (`  $$`…), centred in the item in Live Preview, Reading view and the PDF (`math[].indent`); in the PDF, a formula in a quote or a callout is drawn in its frame |
 | 2026-11-04 | **Beta work starts.** Markdown rendering (#18): `$$` formulas in quotes and callouts (`> $$`…`> $$`, each line at the same depth), drawn in the quote's or the callout's box in Live Preview, Reading view, `document.render` (`math[].quote`) and the PDF |
 | 2026-11-04 | Owner's bugs: **temporary vaults**: `pyrite .` (or any folder) opens the vault the folder is in, else the folder as a temporary vault, where Pyrite writes nothing but the notes edited (`vault.open {"temporary": true}`: settings, tabs and bookmarks in memory, deleted notes in the user's cache folder, not in the recent vaults; the window says it is temporary, in every language); the settings window is larger, moves and resizes |
 | 2026-11-04 | **Alpha** (the owner's call): the alpha gate passes in tests and in the owner's hand use since 2026-10-21; version 0.4.0. The work goes towards beta |

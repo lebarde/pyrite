@@ -195,3 +195,15 @@ fn prose_is_justified_with_typographic_apostrophes() {
     assert!(paras.iter().filter(|p| !p.justify).any(|p| p.spans.iter().any(|s| s.text == "A heading")));
     assert!(paras.iter().any(|p| p.spans.iter().any(|s| s.text.contains("it's"))), "code as typed");
 }
+
+/// A `$$` block in a callout (#18) is drawn in its frame: its bar goes on past the title.
+#[test]
+fn a_formula_in_a_callout_is_in_its_frame() {
+    let bars = |text: &str| {
+        let (pdf, _) = export(&Document::from_text(text).unwrap(), &Options::default()).unwrap();
+        contents(&pdf).lines().filter(|l| l.ends_with("re f") && l.contains(" 2.5 ")).count()
+    };
+    assert_eq!(bars("> [!warning] Careful\n> $$\n> x^2\n> $$"), 2);
+    assert_eq!(bars("> $$x^2$$"), 1);
+    assert_eq!(bars("- item\n  $$x^2$$"), 0);
+}

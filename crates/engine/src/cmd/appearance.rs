@@ -672,7 +672,7 @@ fn render(s: &mut Session, v: Render) -> CmdResult {
     let maths: Vec<Value> = maths
         .iter()
         .map(|m| {
-            json!({"blocks": [m.blocks.start, m.blocks.end], "tex": m.tex, "linear": math::linear(&m.tex), "quote": m.quote})
+            json!({"blocks": [m.blocks.start, m.blocks.end], "tex": m.tex, "linear": math::linear(&m.tex), "quote": m.quote, "indent": m.indent})
         })
         .collect();
     let mut out =

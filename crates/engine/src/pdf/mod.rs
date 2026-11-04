@@ -29,7 +29,7 @@ use ttf_parser::GlyphId;
 use crate::CmdError;
 use draw::{draw_figure, draw_math, figures};
 use fonts::{FontKey, Fonts};
-use layout::{Para, Role, Span, break_lines, para_of, span_size};
+use layout::{LIST_INDENT, Para, Role, Span, break_lines, para_of, span_size};
 use pictures::{Picture, picture_embed};
 
 pub use pictures::load_pictures;
@@ -174,11 +174,11 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
     let role = |i: usize| role_of.get(i).copied().unwrap_or(Role::Line);
     let figures = figures(doc, base);
     // `$$` blocks: the first line is the formula, the others are part of it.
-    let mut math_of: Vec<Option<Option<String>>> = vec![None; doc.blocks.len()];
+    let mut math_of: Vec<Option<Option<(String, usize)>>> = vec![None; doc.blocks.len()];
     for mb in math::blocks(doc) {
         for b in mb.blocks.clone() {
             if let Some(slot) = math_of.get_mut(b) {
-                *slot = Some((b == mb.blocks.start).then(|| mb.tex.clone()));
+                *slot = Some((b == mb.blocks.start).then(|| (mb.tex.clone(), mb.indent)));
             }
         }
     }
@@ -193,8 +193,19 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
             continue;
         }
         match math_of.get(i).cloned().flatten() {
-            Some(Some(tex)) => {
-                paras.push(Para { math: Some(math::layout(&tex, true)), ..apart() });
+            Some(Some((tex, indent))) => {
+                let mut p = Para { math: Some(math::layout(&tex, true)), ..apart() };
+                // In a quote or a callout, in its frame; under a list item, in the item.
+                match para_of(b, base, role(i), &notes, pal, opts.serif).filter(|f| f.bar.is_some()) {
+                    Some(frame) => {
+                        p.bar = frame.bar;
+                        p.background = frame.background;
+                        p.indent = frame.indent;
+                    }
+                    None if indent > 0 => p.indent = LIST_INDENT * ((indent / 2).clamp(1, 9) as f32),
+                    None => {}
+                }
+                paras.push(p);
                 continue;
             }
             Some(None) => continue,
@@ -322,11 +333,40 @@ impl Pager {
     fn formula(&mut self, p: &Para, m: &math::MathLayout, fonts: &mut Fonts) -> Result<(), CmdError> {
         let size = p.size * MATH_DISPLAY;
         let h = (m.ascent + m.descent) * size;
-        self.room(p.space_before + h)?;
-        self.y -= p.space_before;
-        let x = MARGIN + ((self.width() - m.width * size) / 2.0).max(0.0);
-        draw_math(&mut self.page, fonts, m, x, self.y - m.ascent * size, size, TEXT);
-        self.y -= h + p.space_after;
+        let width = self.width();
+        // In a frame (a quote's bar, a callout's tint), the room around it is the frame's;
+        // a callout's next line follows on.
+        let (pad, before, after) = match (p.bar, p.background) {
+            (None, _) => (0.0, p.space_before, p.space_after),
+            (Some(_), None) => (p.size * 0.4, 0.0, p.size * 0.45),
+            (Some(_), Some(_)) => (p.size * 0.4, 0.0, 0.0),
+        };
+        let band = h + 2.0 * pad;
+        self.room(before + band)?;
+        self.y -= before;
+        let (top, x0) = (self.y, MARGIN + p.indent);
+        if let Some(bg) = p.background {
+            let _ = writeln!(
+                self.page,
+                "{} {:.2} {:.2} {:.2} {band:.2} re f",
+                color_op(bg, false),
+                x0 - 4.0,
+                top - band,
+                width - p.indent + 8.0
+            );
+        }
+        if let Some(bar) = p.bar {
+            let _ = writeln!(
+                self.page,
+                "{} {:.2} {:.2} 2.5 {band:.2} re f",
+                color_op(bar, false),
+                MARGIN + 2.0,
+                top - band
+            );
+        }
+        let x = x0 + ((width - p.indent - m.width * size) / 2.0).max(0.0);
+        draw_math(&mut self.page, fonts, m, x, top - pad - m.ascent * size, size, TEXT);
+        self.y = top - band - after;
         Ok(())
     }
 

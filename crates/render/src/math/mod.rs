@@ -95,6 +95,16 @@ pub struct MathBlock {
     pub tex: String,
     /// How deep in quotes it is (`0`: not in one; `1`: `> $$`…).
     pub quote: usize,
+    /// Columns before its first `$$` out of a quote (a list item's content, `  $$`: see
+    /// [`indent_columns`]).
+    pub indent: usize,
+}
+
+/// The columns a line's leading spaces and tabs take (a tab: four).
+pub fn indent_columns(text: &str) -> usize {
+    text.chars()
+        .take_while(|c| *c == ' ' || *c == '\t')
+        .fold(0usize, |n, c| n.saturating_add(if c == '\t' { 4 } else { 1 }))
 }
 
 /// The most quotes a line is looked into.
@@ -128,6 +138,10 @@ pub fn blocks(doc: &Document) -> Vec<MathBlock> {
         };
         (fits && line::classify(body).kind == BlockKind::Normal).then(|| (depth, body.trim()))
     };
+    let indent = |i: usize, depth: usize| match depth {
+        0 => doc.blocks.get(i).map_or(0, |b| indent_columns(&b.text)),
+        _ => 0,
+    };
     let mut i = 0usize;
     let n = doc.blocks.len();
     while i < n {
@@ -139,7 +153,12 @@ pub fn blocks(doc: &Document) -> Vec<MathBlock> {
         // One line: `$$x$$` (and nothing else of the kind on it).
         if let Some(inner) = after.strip_suffix("$$") {
             if !inner.contains("$$") {
-                out.push(MathBlock { blocks: i..i.saturating_add(1), tex: inner.trim().to_string(), quote: depth });
+                out.push(MathBlock {
+                    blocks: i..i.saturating_add(1),
+                    tex: inner.trim().to_string(),
+                    quote: depth,
+                    indent: indent(i, depth),
+                });
             }
             i = i.saturating_add(1);
             continue;
@@ -171,7 +190,12 @@ pub fn blocks(doc: &Document) -> Vec<MathBlock> {
         }
         match closed {
             Some(end) => {
-                out.push(MathBlock { blocks: i..end.saturating_add(1), tex: tex.trim().to_string(), quote: depth });
+                out.push(MathBlock {
+                    blocks: i..end.saturating_add(1),
+                    tex: tex.trim().to_string(),
+                    quote: depth,
+                    indent: indent(i, depth),
+                });
                 i = end.saturating_add(1);
             }
             None => i = i.saturating_add(1),

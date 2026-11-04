@@ -23,6 +23,9 @@ pub(super) struct Span {
     pub(super) math: Option<std::sync::Arc<MathLayout>>,
 }
 
+/// A list level's indent, in points.
+pub(super) const LIST_INDENT: f32 = 14.0;
+
 /// How a block is laid out.
 #[derive(Clone, Debug)]
 pub(super) struct Para {
@@ -164,7 +167,7 @@ pub(super) fn para_of(
             let depth = text
                 .get(..info.indent)
                 .map_or(0, |s| s.chars().map(|c| if c == '\t' { 2 } else { 1 }).sum::<usize>() / 2);
-            p.indent = 14.0 * (depth.min(8) as f32 + 1.0);
+            p.indent = LIST_INDENT * (depth.min(8) as f32 + 1.0);
             p.space_after = base * 0.2;
             if rl.elem.classes.contains(&"done") {
                 color_line = MUTED;

@@ -170,8 +170,8 @@ fn blocks_span_lines_like_fences() {
     assert_eq!(
         b,
         vec![
-            MathBlock { blocks: 1..4, tex: "x^2".into(), quote: 0 },
-            MathBlock { blocks: 4..5, tex: "y".into(), quote: 0 }
+            MathBlock { blocks: 1..4, tex: "x^2".into(), quote: 0, indent: 0 },
+            MathBlock { blocks: 4..5, tex: "y".into(), quote: 0, indent: 0 }
         ]
     );
     let doc = Document::from_text("$$\\begin{aligned}\na &= b \\\\\nc &= d\n\\end{aligned}$$").unwrap();
@@ -186,9 +186,9 @@ fn blocks_are_found_in_quotes_and_callouts() {
     assert_eq!(
         blocks(&doc),
         vec![
-            MathBlock { blocks: 1..5, tex: "x^2 +\ny".into(), quote: 1 },
-            MathBlock { blocks: 5..6, tex: "z".into(), quote: 1 },
-            MathBlock { blocks: 6..7, tex: "w".into(), quote: 2 },
+            MathBlock { blocks: 1..5, tex: "x^2 +\ny".into(), quote: 1, indent: 0 },
+            MathBlock { blocks: 5..6, tex: "z".into(), quote: 1, indent: 0 },
+            MathBlock { blocks: 6..7, tex: "w".into(), quote: 2, indent: 0 },
         ]
     );
     // Depths that change, or a quote that ends, leave the `$$` unclosed.
@@ -207,4 +207,19 @@ proptest::proptest! {
         proptest::prop_assert!(l.width.is_finite());
         let _ = linear(&s);
     }
+}
+
+/// `$$` under a list item (gap #18): its lines are the item's content, indented; the block
+/// knows how far, so the formula is centred in the item.
+#[test]
+fn blocks_are_found_under_list_items() {
+    let doc = Document::from_text("- item\n  $$\n  x^2\n  $$\n    1. nested\n\t$$y$$").unwrap();
+    assert_eq!(
+        blocks(&doc),
+        vec![
+            MathBlock { blocks: 1..4, tex: "x^2".into(), quote: 0, indent: 2 },
+            MathBlock { blocks: 5..6, tex: "y".into(), quote: 0, indent: 4 },
+        ]
+    );
+    assert_eq!(indent_columns(" \t x"), 6);
 }

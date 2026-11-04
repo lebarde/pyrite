@@ -2372,6 +2372,24 @@ fn boxes_and_icons_are_centred_on_the_text() {
     }
 }
 
+/// A list item's text starts where a task's does: the bullet is drawn in the room of a box,
+/// its dot where the box's centre is (owner's review, 2026-11-04: 6px apart).
+#[test]
+fn bullets_and_tasks_line_up() {
+    let doc = pyrite_engine::model::Document::from_text("- [ ] task\n- item\n- [x] done").unwrap();
+    let mut s = Session::new(doc);
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let (ed, doc) = (&h.state().editor, &h.state().session.tab.doc);
+    let starts = [ed.x_of(doc, 0, 6), ed.x_of(doc, 1, 2), ed.x_of(doc, 2, 6)].map(Option::unwrap);
+    assert!(starts.iter().all(|x| (x - starts[0]).abs() < 0.5), "{starts:?}");
+    let (boxes, _) = ed.marks_of(0);
+    let dot = ed.bullets_of(1);
+    assert_eq!(dot.len(), 1);
+    assert!((dot[0].x - boxes[0].center().x).abs() < 0.5, "{dot:?} {boxes:?}");
+}
+
 /// #18: in Live Preview, a `$$` block being edited shows its formula under its last line, where
 /// it will show once the caret leaves; not in Source mode, nor once the caret is elsewhere.
 #[test]

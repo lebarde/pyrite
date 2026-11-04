@@ -639,6 +639,9 @@ impl Editor {
                 for b in &line.layout.boxes {
                     paint_checkbox(painter, line, b);
                 }
+                for b in &line.layout.bullets {
+                    paint::paint_bullet(painter, line, b);
+                }
                 for ic in &line.layout.icons {
                     crate::icons::paint(ic.name, painter, icon_rect(line, ic), color(ic.style.color));
                 }

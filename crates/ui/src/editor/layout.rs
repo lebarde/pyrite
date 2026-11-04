@@ -42,6 +42,14 @@ pub(super) struct Checkbox {
     pub(super) style: Arc<ComputedStyle>,
 }
 
+/// A list item's bullet, drawn in code in the room of a task's box (character `at`), in its
+/// style's colour.
+#[derive(Clone, Debug)]
+pub(super) struct Bullet {
+    pub(super) at: usize,
+    pub(super) style: Arc<ComputedStyle>,
+}
+
 /// An icon drawn in code over its room in the text (`render::ICON_SLOT`): a callout's type,
 /// its fold chevron, a footnote's way back.
 #[derive(Clone, Debug)]
@@ -70,6 +78,7 @@ pub(super) struct Layout {
     pub(super) galley: Arc<Galley>,
     pub(super) segs: Vec<Seg>,
     pub(super) boxes: Vec<Checkbox>,
+    pub(super) bullets: Vec<Bullet>,
     pub(super) icons: Vec<Icon>,
     pub(super) links: Vec<LinkSpan>,
     pub(super) style: Arc<ComputedStyle>,
@@ -470,6 +479,8 @@ pub(super) struct Piece {
     pub(super) source: Range<usize>,
     pub(super) display: Display,
     pub(super) is_box: bool,
+    /// A list item's bullet, drawn in code in a box's room.
+    pub(super) is_bullet: bool,
     pub(super) icon: Option<IconRole>,
     pub(super) style: Arc<ComputedStyle>,
     pub(super) cell: Option<usize>,
@@ -562,14 +573,16 @@ pub(super) fn pieces(
         path.extend(run.nodes.iter().zip(&class_lists).map(|(e, c)| Node::with(e.tag, c)));
         let style = look.style(&path);
         let display = if style.hidden { Display::Hidden } else { run.display };
-        let is_box =
-            run.nodes.iter().any(|e| e.classes.contains(&"checkbox")) && matches!(display, Display::Replace(_));
+        let replaced = matches!(display, Display::Replace(_));
+        let is_box = replaced && run.nodes.iter().any(|e| e.classes.contains(&"checkbox"));
+        let is_bullet = replaced && run.nodes.iter().any(|e| e.classes.contains(&"bullet"));
         let icon = icon_role(&run.nodes).filter(|_| matches!(display, Display::Replace(_)));
         let text = match display {
             Display::Hidden => String::new(),
             Display::Text => block.text.get(run.range.clone()).unwrap_or("").to_string(),
-            // A placeholder the width of a box; the box is drawn in code.
-            Display::Replace(_) if is_box => "\u{2003} ".to_string(),
+            // A placeholder the width of a box; the box (or the bullet, in the same column,
+            // so that an item's text starts where a task's does) is drawn in code.
+            Display::Replace(_) if is_box || is_bullet => "\u{2003} ".to_string(),
             Display::Replace(r) => r.to_string(),
             // A zero-width placeholder after the formula's width (see `layout_block`).
             Display::Math => "\u{200b}".to_string(),
@@ -587,7 +600,18 @@ pub(super) fn pieces(
             // The line's box paints its background; text over it would paint it twice.
             format.background = egui::Color32::TRANSPARENT;
         }
-        out.push(Piece { text, format, source: run.range.clone(), display, is_box, icon, style, cell: run.cell, math });
+        out.push(Piece {
+            text,
+            format,
+            source: run.range.clone(),
+            display,
+            is_box,
+            is_bullet,
+            icon,
+            style,
+            cell: run.cell,
+            math,
+        });
     }
     if heading_fold {
         let marker = look.style(&[EDITOR, lnode, Node::with("span", &["marker"])]);
@@ -597,6 +621,7 @@ pub(super) fn pieces(
             source: block.text.len()..block.text.len(),
             display: Display::Replace("…"),
             is_box: false,
+            is_bullet: false,
             icon: None,
             style: marker,
             cell: None,
@@ -649,6 +674,7 @@ fn layout_block(
     let mut job = LayoutJob { wrap: wrapping, ..LayoutJob::default() };
     let mut segs = Vec::with_capacity(pieces.len());
     let mut boxes = Vec::new();
+    let mut bullets = Vec::new();
     let mut icons = Vec::new();
     let mut chars = 0usize;
     let mut x = 0.0f32;
@@ -727,6 +753,9 @@ fn layout_block(
         if p.is_box {
             let checked = rl.elem.classes.contains(&"done");
             boxes.push(Checkbox { shown: chars..chars.saturating_add(1), checked, style: Arc::clone(&p.style) });
+        }
+        if p.is_bullet {
+            bullets.push(Bullet { at: chars, style: Arc::clone(&p.style) });
         }
         if let Some(role) = p.icon {
             let name = match (role, kind) {
@@ -812,6 +841,7 @@ fn layout_block(
         galley,
         segs,
         boxes,
+        bullets,
         icons,
         links: rl.links,
         style: line_style,
@@ -936,6 +966,18 @@ impl Editor {
         let rows = galley.rows.iter();
         let baselines = rows.flat_map(|r| r.row.glyphs.iter().map(|g| line.origin.y + r.pos.y + g.pos.y)).collect();
         (boxes, baselines)
+    }
+
+    /// Where source offset `off` of line `block` is on screen: its caret's x (tests).
+    pub fn x_of(&self, doc: &Document, block: usize, off: usize) -> Option<f32> {
+        let line = self.lines.iter().find(|l| l.block == block)?;
+        Some(line.caret_rect(&doc.block(block)?.text, off).left())
+    }
+
+    /// The centres of line `block`'s bullets on screen (tests).
+    pub fn bullets_of(&self, block: usize) -> Vec<Pos2> {
+        let Some(line) = self.lines.iter().find(|l| l.block == block) else { return Vec::new() };
+        line.layout.bullets.iter().map(|b| super::paint::bullet_center(line, b)).collect()
     }
 
     /// Line `block`'s task boxes and icons on screen, and its first glyph's baseline (tests).

@@ -10,7 +10,7 @@ use pyrite_engine::model::Document;
 use pyrite_engine::render::math::{self, MathLayout};
 use pyrite_engine::render::{Display, Mode, code};
 
-use super::layout::{Checkbox, Kind, Line, Painted, pieces};
+use super::layout::{Bullet, Checkbox, Kind, Line, Painted, pieces};
 use crate::look::{Look, color, paint_box};
 
 /// A formula's look: its layout, its font size in points, its colour and its errors' colour.
@@ -131,6 +131,26 @@ pub(super) fn checkbox_rect(line: &Line, b: &Checkbox) -> Rect {
     Rect::from_min_size(min, Vec2::splat(size))
 }
 
+/// A list item's bullet: a dot in a box's room (its centre where a box's is), at the middle
+/// of the lowercase letters.
+pub(super) fn bullet_center(line: &Line, b: &Bullet) -> Pos2 {
+    let em = b.style.font_size;
+    let r0 = line.galley().pos_from_cursor(CCursor::new(b.at));
+    let size = (em * 0.85).max(8.0);
+    let y = baseline_of(line.galley(), b.at).map_or(r0.center().y, |p| p.y - X_MIDDLE * em);
+    pos2(r0.left() + 1.0 + size / 2.0, y) + line.origin.to_vec2()
+}
+
+pub(super) fn paint_bullet(painter: &egui::Painter, line: &Line, b: &Bullet) {
+    let r = (b.style.font_size * BULLET_RADIUS).max(2.0);
+    painter.circle_filled(bullet_center(line, b), r, color(b.style.color));
+}
+
+/// Half the height of a lowercase letter, in ems (Liberation Sans: 0.53).
+const X_MIDDLE: f32 = 0.27;
+/// A bullet's radius, in ems.
+const BULLET_RADIUS: f32 = 0.16;
+
 pub(super) fn paint_checkbox(painter: &egui::Painter, line: &Line, b: &Checkbox) {
     let rect = checkbox_rect(line, b);
     let size = rect.width();
@@ -182,7 +202,12 @@ pub fn markdown_job(look: &mut Look, text: &str, wrap: f32, scale: f32) -> Layou
         for p in pieces.iter().filter(|p| p.display != Display::Hidden) {
             let mut f = p.format.clone();
             f.font_id.size = (f.font_id.size * scale).max(1.0);
-            let text = if p.is_box { if done { "☑ " } else { "☐ " } } else { p.text.as_str() };
+            let text = match () {
+                _ if p.is_box && done => "☑ ",
+                _ if p.is_box => "☐ ",
+                _ if p.is_bullet => pyrite_engine::render::BULLET_GLYPH,
+                _ => p.text.as_str(),
+            };
             job.append(text, 0.0, f);
         }
     }

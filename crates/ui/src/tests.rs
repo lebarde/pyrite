@@ -937,6 +937,10 @@ fn tabs_open_switch_and_close_from_the_window() {
     h.run();
     assert_eq!(tab_titles(&h), ["A", "B", "New tab"]);
     h.get_by_label("No file is open");
+    // Its shortcuts are the commands' own, named as the status bar names them.
+    let keys = crate::panes::empty_tab_actions(&h.state().session).map(|(_, key, _)| key);
+    assert_eq!(keys, ["Mod+N", "Mod+O", "Mod+W"].map(crate::bars::key_label));
+    assert!(!keys[0].contains("Mod"), "{keys:?}");
     h.event(egui::Event::Text("typed".into()));
     h.run();
     assert!(h.state().session.tab_is_empty());

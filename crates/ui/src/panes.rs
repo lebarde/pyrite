@@ -3,6 +3,7 @@
 //! others painted read-only; an empty tab offers what to do.
 
 use egui::{Align2, Sense, Stroke, vec2};
+use pyrite_engine::Session;
 use pyrite_engine::style::Node;
 use pyrite_i18n::tr;
 
@@ -22,6 +23,17 @@ pub(crate) struct PaneAsks {
     /// The line between two panes was dragged: the split (its path) and its new sizes.
     pub(crate) resize: Option<(Vec<usize>, Vec<f64>)>,
 }
+/// What an empty tab offers: each action's label, its command's shortcut named as everywhere
+/// else (Ctrl+N, or ⌘N on macOS), its command.
+pub(crate) fn empty_tab_actions(s: &Session) -> [(&'static str, String, &'static str); 3] {
+    [("Create new note", "file.new"), ("Go to file", "nav.quickSwitcher"), ("Close", "workspace.closeTab")].map(
+        |(label, id)| {
+            let key = s.registry().get(id).map(|c| c.shortcut).unwrap_or_default();
+            (label, if key.is_empty() { String::new() } else { crate::bars::key_label(key) }, id)
+        },
+    )
+}
+
 impl App {
     /// An empty tab (a new tab, nothing opened in it yet) in a vault: it shows what to do
     /// instead of an editor.
@@ -43,12 +55,8 @@ impl App {
             ui.add_space(hint.margin.top);
             ui.label(egui::RichText::new(tr("No file is open")).font(self.look.font(&hint)).color(color(hint.color)));
             ui.add_space(hint.margin.bottom);
-            for (label, key, id) in [
-                ("Create new note", "Mod+N", "file.new"),
-                ("Go to file", "Mod+O", "nav.quickSwitcher"),
-                ("Close", "Mod+W", "workspace.closeTab"),
-            ] {
-                if shell::row(ui, &mut self.look, editor::EDITOR, &["action"], 0.0, tr(label), key, None).clicked() {
+            for (label, key, id) in empty_tab_actions(&self.session) {
+                if shell::row(ui, &mut self.look, editor::EDITOR, &["action"], 0.0, tr(label), &key, None).clicked() {
                     asked = Some(id);
                 }
             }

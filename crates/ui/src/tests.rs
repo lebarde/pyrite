@@ -2196,3 +2196,22 @@ fn a_tables_columns_have_borders() {
     ]);
     assert!(td.border_width.right > 0.0, "the default theme draws the column borders");
 }
+
+/// #18: a tall inline formula (a matrix) makes its line taller, above and below its text, so
+/// it doesn't run into the lines around it; a small one leaves its line as it is.
+#[test]
+fn a_tall_inline_formula_makes_room_for_itself() {
+    let doc = pyrite_engine::model::Document::from_text(
+        "plain\nA $\\begin{pmatrix} a \\\\ b \\\\ c \\end{pmatrix}$ b\nsmall $x^2$\nplain",
+    )
+    .unwrap();
+    let mut s = Session::new(doc);
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let heights: Vec<f32> = h.state().editor.lines.iter().map(|l| l.rect().height()).collect();
+    let [plain, tall, small, last] = heights[..] else { panic!("{heights:?}") };
+    assert!(tall > 2.0 * plain, "{heights:?}");
+    // (An exponent's line was already a little taller.)
+    assert!(small - plain < 3.0 && (last - plain).abs() < 0.5, "{heights:?}");
+}

@@ -207,3 +207,15 @@ fn a_formula_in_a_callout_is_in_its_frame() {
     assert_eq!(bars("> $$x^2$$"), 1);
     assert_eq!(bars("- item\n  $$x^2$$"), 0);
 }
+
+/// A tall inline formula (#18) makes its line taller in the PDF too: the same lines take more
+/// pages with a matrix in each than with a letter.
+#[test]
+fn a_tall_inline_formula_makes_room_in_the_pdf() {
+    let pages = |formula: &str| {
+        let text = vec![format!("A line with {formula} in it."); 60].join("\n\n");
+        export(&Document::from_text(&text).unwrap(), &Options::default()).unwrap().1
+    };
+    let (plain, tall) = (pages("$x$"), pages("$\\begin{pmatrix} a \\\\ b \\\\ c \\end{pmatrix}$"));
+    assert!(tall > plain, "{plain} {tall}");
+}

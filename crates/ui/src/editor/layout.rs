@@ -267,6 +267,33 @@ fn line_node<'a>(elem: &Elem, classes: &'a [&'a str]) -> Node<'a> {
     Node::with(elem.tag, classes)
 }
 
+/// A font's ascent (its baseline under the row's top) and its row height.
+fn font_metrics(ui: &egui::Ui, format: &egui::TextFormat) -> (f32, f32) {
+    let galley = ui.ctx().fonts_mut(|f| f.layout_job(LayoutJob::single_section("x".into(), format.clone())));
+    let ascent = galley.rows.first().and_then(|r| r.row.glyphs.first()).map_or(0.0, |g| g.pos.y);
+    (ascent, galley.size().y)
+}
+
+/// How much room the line's inline formulas need above and below its text (the same on both
+/// sides), so that a tall one (a fraction, a sum) doesn't run into the lines around it.
+fn math_room(ui: &egui::Ui, pieces: &[Piece]) -> f32 {
+    let mut room = 0.0f32;
+    for p in pieces {
+        let Some(m) = &p.math else { continue };
+        let (ascent, row) = font_metrics(ui, &p.format);
+        let above = m.layout.ascent * m.em - ascent;
+        let below = m.layout.descent * m.em - (row - ascent);
+        // A little into the row's leading is fine (an exponent, a subscript).
+        room = room.max(above.max(below) - MATH_SLACK * m.em);
+    }
+    if room.is_finite() && room > 0.5 { room.ceil().min(MAX_MATH_ROOM) } else { 0.0 }
+}
+
+/// How far (in ems) a formula may reach into the row's leading before the row grows.
+const MATH_SLACK: f32 = 0.2;
+/// The most room a line's formulas get above and below it.
+const MAX_MATH_ROOM: f32 = 400.0;
+
 /// The most columns a `$$` block is indented by (deeper lines are centred as at that depth).
 const MAX_MATH_INDENT: usize = 64;
 
@@ -504,6 +531,7 @@ fn layout_block(
     let mut x = 0.0f32;
     let mut started: Option<usize> = None;
     let mut pending: Vec<(usize, MathLook)> = Vec::new();
+    let room = math_room(ui, &pieces);
     for p in &pieces {
         if p.display == Display::Hidden {
             segs.push(Seg { shown: chars..chars, source: p.source.clone(), verbatim: false });
@@ -535,7 +563,17 @@ fn layout_block(
             x += w;
             pending.push((chars, m.clone()));
         }
-        job.append(&p.text, lead, p.format.clone());
+        let mut format = p.format.clone();
+        // A tall formula: its row grows as much above as below, the text centred in it, so the
+        // formula's baseline stays the text's.
+        if room > 0.0 {
+            format.valign = egui::Align::Center;
+            if p.math.is_some() {
+                let (_, row) = font_metrics(ui, &p.format);
+                format.line_height = Some(row + 2.0 * room);
+            }
+        }
+        job.append(&p.text, lead, format);
         if p.is_box {
             let checked = rl.elem.classes.contains(&"done");
             boxes.push(Checkbox { shown: chars..chars.saturating_add(1), checked, style: Arc::clone(&p.style) });
@@ -590,8 +628,10 @@ fn layout_block(
     let mut maths = Vec::with_capacity(pending.len());
     for (c, m) in pending {
         let mut p = prepare_math(ui, look.fonts_ready, &m);
+        // A placeholder made taller by `room` above and below sits `room` above the text's
+        // baseline (both centred in the row).
         if let Some(b) = baseline_of(&galley, c) {
-            p.origin = vec2(b.x - m.layout.width * m.em, b.y);
+            p.origin = vec2(b.x - m.layout.width * m.em, b.y + room);
         }
         maths.push(p);
     }

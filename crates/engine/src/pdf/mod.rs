@@ -90,6 +90,9 @@ const RULE: Rgb = (0.80, 0.80, 0.78);
 const ERROR: Rgb = (0.70, 0.22, 0.18);
 /// Math is set a little larger than the text around it (as on screen).
 const MATH_INLINE: f32 = 1.1;
+/// A line of text's height, and its baseline under its top, in ems.
+const LINE: f32 = 1.42;
+const ABOVE_BASELINE: f32 = 1.05;
 const MATH_DISPLAY: f32 = 1.15;
 
 fn color_op(c: Rgb, stroke: bool) -> String {
@@ -418,13 +421,22 @@ impl Pager {
     /// (highlight under, text, strikethrough over; inline formulas drawn).
     fn text(&mut self, p: &Para, fonts: &mut Fonts) -> Result<(), CmdError> {
         let width = self.width();
-        let line_h = p.size * 1.42;
         self.y -= p.space_before;
         for l in &break_lines(fonts, p, width - p.indent) {
+            // A tall inline formula (a matrix) makes its line taller, above and below the text.
+            let (above, below) =
+                l.pieces.iter().filter_map(|(_, s, _)| s.math.as_deref()).fold((0.0f32, 0.0f32), |(a, b), m| {
+                    let size = p.size * MATH_INLINE;
+                    (
+                        a.max(m.ascent * size - p.size * ABOVE_BASELINE),
+                        b.max(m.descent * size - p.size * (LINE - ABOVE_BASELINE)),
+                    )
+                });
+            let line_h = p.size * LINE + above + below;
             self.room(line_h)?;
             let (y, page) = (self.y, &mut self.page);
             let x0 = MARGIN + p.indent;
-            let baseline = y - p.size * 1.05;
+            let baseline = y - p.size * ABOVE_BASELINE - above;
             if let Some(bg) = p.background {
                 let _ = writeln!(
                     page,

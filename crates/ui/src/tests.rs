@@ -2320,6 +2320,27 @@ fn text_sits_in_the_middle_of_its_line() {
     assert_eq!(pad(8).bottom, pad(6).top, "the callout's last line");
 }
 
+/// A task's box and a callout's icon are centred on the text's capitals, not on the line's
+/// height with its leading (owner's review, 2026-11-04: they sat low).
+#[test]
+fn boxes_and_icons_are_centred_on_the_text() {
+    let doc = pyrite_engine::model::Document::from_text("- [ ] Task\n- [x] Done\n\n> [!note] Title\n> Body").unwrap();
+    let mut s = Session::new(doc);
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let em = h.state().editor.lines[0].style().font_size;
+    for block in [0, 1, 3] {
+        let (marks, baseline) = h.state().editor.marks_of(block);
+        let (mark, baseline) = (marks.first().copied().expect("a mark"), baseline.unwrap());
+        let (_, top, _) = h.state().editor.text_band_of(block).unwrap();
+        // Half a capital (0.36 em) above the baseline; the row's middle is lower.
+        let want = baseline - 0.36 * em;
+        assert!((mark.center().y - want).abs() < 1.0, "line {block}: {mark:?}, baseline {baseline}");
+        assert!(mark.top() > top - 3.0 && mark.bottom() < baseline + 0.25 * em, "line {block}: {mark:?}");
+    }
+}
+
 /// #18: in Live Preview, a `$$` block being edited shows its formula under its last line, where
 /// it will show once the caret leaves; not in Source mode, nor once the caret is elsewhere.
 #[test]

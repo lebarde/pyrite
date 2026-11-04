@@ -938,6 +938,15 @@ impl Editor {
         (boxes, baselines)
     }
 
+    /// Line `block`'s task boxes and icons on screen, and its first glyph's baseline (tests).
+    pub fn marks_of(&self, block: usize) -> (Vec<Rect>, Option<f32>) {
+        let Some(line) = self.lines.iter().find(|l| l.block == block) else { return (Vec::new(), None) };
+        let boxes = line.layout.boxes.iter().map(|b| super::paint::checkbox_rect(line, b));
+        let icons = line.layout.icons.iter().map(|ic| super::hit::icon_rect(line, ic));
+        let baseline = super::paint::baseline_of(line.galley(), 0).map(|b| line.origin.y + b.y);
+        (boxes.chain(icons).collect(), baseline)
+    }
+
     /// Line `block`'s text room on screen (its box less its padding and borders), and the top
     /// and bottom of its first row's glyphs (the fonts' ascent and descent) (tests).
     pub fn text_band_of(&self, block: usize) -> Option<(Rect, f32, f32)> {

@@ -29,7 +29,8 @@ pub(super) fn icon_rect(line: &Line, ic: &Icon) -> Rect {
     let em = ic.style.font_size.max(4.0);
     let w = if (r1.top() - r0.top()).abs() < 0.5 && r1.left() > r0.left() { r1.left() - r0.left() } else { em };
     let size = (em * 1.1).min(w.max(8.0) * 1.1);
-    Rect::from_center_size(pos2(r0.left() + w / 2.0, r0.center().y), Vec2::splat(size)).translate(line.origin.to_vec2())
+    let mid = super::paint::text_middle(g, ic.at, em).unwrap_or(r0.center().y);
+    Rect::from_center_size(pos2(r0.left() + w / 2.0, mid), Vec2::splat(size)).translate(line.origin.to_vec2())
 }
 
 /// The line under a screen point. A line that goes on with a paragraph (strict line breaks)

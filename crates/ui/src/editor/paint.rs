@@ -80,6 +80,15 @@ pub(super) fn baseline_of(galley: &Galley, c: usize) -> Option<Pos2> {
     None
 }
 
+/// Where an icon drawn in the text at character `c` is centred, from the galley's top: half a
+/// capital's height above the baseline (not the row's middle, which counts its leading).
+pub(super) fn text_middle(galley: &Galley, c: usize, em: f32) -> Option<f32> {
+    baseline_of(galley, c).map(|b| b.y - CAP_MIDDLE * em)
+}
+
+/// Half the height of a capital, in ems (Liberation Sans: 0.73).
+const CAP_MIDDLE: f32 = 0.36;
+
 /// Selection rectangles of `from..to` in one line, row by row; `to_eol` extends the last row
 /// to show that the line break is selected.
 pub(super) fn paint_selection(
@@ -113,11 +122,18 @@ pub(super) fn paint_selection(
 }
 
 /// A to-do checkbox, drawn over its placeholder: a rounded square, a check when done.
-pub(super) fn paint_checkbox(painter: &egui::Painter, line: &Line, b: &Checkbox) {
+/// A task's box on screen: in its placeholder, centred on the text (see [`text_middle`]).
+pub(super) fn checkbox_rect(line: &Line, b: &Checkbox) -> Rect {
     let r0 = line.galley().pos_from_cursor(CCursor::new(b.shown.start));
     let size = (b.style.font_size * 0.85).max(8.0);
-    let min = pos2(r0.left() + 1.0, r0.center().y - size / 2.0) + line.origin.to_vec2();
-    let rect = Rect::from_min_size(min, Vec2::splat(size));
+    let mid = text_middle(line.galley(), b.shown.start, b.style.font_size).unwrap_or(r0.center().y);
+    let min = pos2(r0.left() + 1.0, mid - size / 2.0) + line.origin.to_vec2();
+    Rect::from_min_size(min, Vec2::splat(size))
+}
+
+pub(super) fn paint_checkbox(painter: &egui::Painter, line: &Line, b: &Checkbox) {
+    let rect = checkbox_rect(line, b);
+    let size = rect.width();
     let c = color(b.style.color);
     let stroke = Stroke::new((size / 9.0).max(1.2), c);
     if b.checked {

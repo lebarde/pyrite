@@ -210,11 +210,13 @@ impl App {
     }
 
     /// The formatting bar, in the focused pane's frame (the eye finds it by the note): above
-    /// the note, or under it (Settings › Editor › Formatting bar), over a note only.
+    /// the note, or under it (Settings › Editor › Formatting bar), over a note being edited only
+    /// (not in Reading view, where none of its buttons can act).
     pub(crate) fn pane_formatbar(&mut self, ui: &mut egui::Ui, pane: u64) {
         let a = &self.session.appearance;
         let note = self.session.tab.graph_view.is_none() && self.session.tab.canvas.is_none();
-        if !a.format_bar || !note || self.shows_empty_tab() {
+        let reading = a.mode == pyrite_engine::render::Mode::Reading;
+        if !a.format_bar || !note || reading || self.shows_empty_tab() {
             return;
         }
         let bottom = a.format_bar_bottom;

@@ -7,7 +7,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 
 | Element | Obsidian 1.8.10 | Pyrite | State |
 |---|---|---|---|
-| Main window layout | ribbon, sidebars, tabs, editor, status bar | Pyrite's own title bar (no system frame on the desktop): the left panel's toggle, the icon, the tabs of the panes along the top, the view's button, the right panel's toggle, minimize / maximize / close (`window.*`); its empty part moves the window, a double click maximizes it, the edges resize it. The ribbon down the left side under the left toggle (new note, undo, redo, graph, Quick Switcher, daily note, new canvas, command palette), kept when the left panel collapses (then with Settings and Help at its foot); file explorer (left) ending with the vault switcher, Help and Settings; editor; backlinks (right); formatting bar (can be hidden); status bar | 🟡 |
+| Main window layout | ribbon, sidebars, tabs, editor, status bar | Pyrite's own title bar (no system frame on the desktop): the left panel's toggle, the icon, the tabs of the panes along the top, the view's button, the right panel's toggle, minimize / maximize / close (`window.*`); its empty part moves the window, a double click maximizes it, the edges resize it. The ribbon down the left side under the left toggle (new note, undo, redo, graph, Quick Switcher, daily note, new canvas, command palette), kept when the left panel collapses (then with Settings and Help at its foot); file explorer (left) ending with the vault switcher, Help and Settings; editor; backlinks (right); formatting bar (can be hidden; not in Reading view); status bar | 🟡 |
 | File explorer | folders, notes, context menus | folders (collapsible, chevrons drawn in code) and notes, the open note highlighted, click opens; at the right of the vault's name, icon buttons: New note, New folder, Fold All / Unfold All (no sort order yet: the tree is by name); context menu (new note, new folder, rename, delete with confirmation); no drag and drop yet | 🟡 |
 | Open vault | vault switcher | in-app folder picker (vaults marked) with the recent vaults first (reopen, remove from list), the vault switcher at the foot of the left panel (the vaults opened so far, then Manage vaults…, the picker); the app starts in the last vault opened; `--vault DIR`, `--vault-here`, `--no-vault`, `pyrite DIR` (the vault DIR is in, else DIR as a temporary vault: nothing written in it) | 🟡 |
 | Quick Switcher (`Mod+O`) | fuzzy note search | fuzzy search over names and paths (the name counts more), arrows, Enter opens | 🟡 |
@@ -47,6 +47,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | The formatting bar is hidden in Reading view |
 | 2026-11-04 | minor | Settings: the descriptions take what the controls leave; sliders show their rail |
 | 2026-11-04 | minor | Graph view: a legend of the colours, labels over a halo |
 | 2026-11-04 | minor | File explorer: icon buttons, Fold All / Unfold All |

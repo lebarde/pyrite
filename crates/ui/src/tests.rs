@@ -996,6 +996,14 @@ fn the_formatting_bar_is_hidden_from_the_settings() {
     h.get_by_label("Italic").click();
     h.run();
     assert!(h.state().session.tab.doc.block(1).is_some_and(|b| b.text.contains("*command*")));
+    // Reading view has no use for it: it goes, and comes back with editing (owner's review,
+    // 2026-11-04: it showed greyed out).
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "reading"}));
+    h.run();
+    assert!(h.query_by_label("Italic").is_none());
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "livePreview"}));
+    h.run();
+    h.get_by_label("Italic");
     // Mod+, opens the settings (a command); the Editor section's choice hides the bar.
     h.key_press_modifiers(Modifiers::COMMAND, Key::Comma);
     h.run();

@@ -1136,6 +1136,29 @@ fn an_off_setting_shows_its_switch() {
     }
 }
 
+/// The status bar puts a line between its parts only, and shows a note's word count and view
+/// only for a note (owner's review, 2026-11-04: a line after the view led to nothing, and the
+/// graph showed "0 words · Source").
+#[test]
+fn the_status_bar_shows_what_belongs_to_the_tab() {
+    let (dir, mut s) = vault("status");
+    s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+    s.status.clear();
+    let mut h = harness(s);
+    h.run();
+    assert_eq!(h.state().status_parts(), ["2 words", "Live Preview"]);
+    h.state_mut().session.status = "Saved".into();
+    assert_eq!(h.state().status_parts(), ["2 words", "Live Preview", "Saved"]);
+    h.state_mut().session.status.clear();
+    h.state_mut().run("graph.openGlobal", json!({}));
+    h.run_steps(3);
+    assert!(h.state().status_parts().is_empty(), "{:?}", h.state().status_parts());
+    h.state_mut().run("workspace.newTab", json!({}));
+    h.run();
+    assert!(h.state().status_parts().is_empty(), "{:?}", h.state().status_parts());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A text setting runs its command when typing ends (Enter), not at each key.
 #[test]
 fn a_text_setting_runs_its_command_on_enter() {

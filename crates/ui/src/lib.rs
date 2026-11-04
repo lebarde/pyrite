@@ -224,6 +224,30 @@ impl App {
         self
     }
 
+    /// The status bar's parts, left to right, with a line between them: a note's word count
+    /// and view (not for a graph, a canvas or an empty tab), then the last message, if any
+    /// (the engine's fixed messages in the user's language, the others as they are).
+    pub(crate) fn status_parts(&self) -> Vec<String> {
+        let mut parts = Vec::new();
+        let tab = &self.session.tab;
+        if tab.graph_view.is_none() && tab.canvas.is_none() && !self.shows_empty_tab() {
+            let words = tab.doc.word_count();
+            parts.push(fill(trn("{n} word", "{n} words", words as u64), &[("n", &words)]));
+            parts.push(
+                match self.session.appearance.mode {
+                    Mode::Source => tr("Source"),
+                    Mode::LivePreview => tr("Live Preview"),
+                    Mode::Reading => tr("Reading"),
+                }
+                .to_string(),
+            );
+        }
+        if !self.session.status.trim().is_empty() {
+            parts.push(tr(&self.session.status).to_string());
+        }
+        parts
+    }
+
     /// Run a command; errors land in the status bar (`Session::run` already put them there).
     /// The commands that answer with a list to choose from open the window's view of it: the
     /// command palette, the Quick Switcher, the settings, the vault picker.
@@ -528,21 +552,13 @@ impl App {
             let r =
                 egui::Panel::bottom("status").show_separator_line(false).frame(look::frame(&status)).show(ui, |ui| {
                     ui.horizontal(|ui| {
-                        let words = self.session.tab.doc.word_count();
-                        let mode = match self.session.appearance.mode {
-                            Mode::Source => tr("Source"),
-                            Mode::LivePreview => tr("Live Preview"),
-                            Mode::Reading => tr("Reading"),
-                        };
-                        let c = color(status.color);
-                        let f = self.look.font(&status);
-                        let count = fill(trn("{n} word", "{n} words", words as u64), &[("n", &words)]);
-                        ui.label(egui::RichText::new(count).color(c).font(f.clone()));
-                        ui.separator();
-                        ui.label(egui::RichText::new(mode).color(c).font(f.clone()));
-                        ui.separator();
-                        // The engine's fixed messages in the user's language (the others stay as they are).
-                        ui.label(egui::RichText::new(tr(&self.session.status)).color(c).font(f));
+                        let (c, f) = (color(status.color), self.look.font(&status));
+                        for (i, part) in self.status_parts().into_iter().enumerate() {
+                            if i > 0 {
+                                ui.separator();
+                            }
+                            ui.label(egui::RichText::new(part).color(c).font(f.clone()));
+                        }
                         if self.session.appearance.hints {
                             self.hints(ui);
                         }

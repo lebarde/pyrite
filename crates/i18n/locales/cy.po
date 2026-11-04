@@ -88,10 +88,6 @@ msgid "New note"
 msgstr "Nodyn newydd"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Nodyn newydd (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Ffolder newydd"
 

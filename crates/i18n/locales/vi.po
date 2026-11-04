@@ -83,10 +83,6 @@ msgid "New note"
 msgstr "Ghi chú mới"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Ghi chú mới (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Thư mục mới"
 

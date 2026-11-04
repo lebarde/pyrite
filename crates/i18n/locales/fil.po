@@ -84,10 +84,6 @@ msgid "New note"
 msgstr "Bagong tala"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Bagong tala (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Bagong folder"
 

@@ -84,10 +84,6 @@ msgid "New note"
 msgstr "Nieuwe notitie"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Nieuwe notitie (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Nieuwe map"
 

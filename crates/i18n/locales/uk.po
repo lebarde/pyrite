@@ -85,10 +85,6 @@ msgid "New note"
 msgstr "Нова нотатка"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Нова нотатка (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Нова тека"
 

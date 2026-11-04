@@ -84,10 +84,6 @@ msgid "New note"
 msgstr "Nýr minnispunktur"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Nýr minnispunktur (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Ný mappa"
 

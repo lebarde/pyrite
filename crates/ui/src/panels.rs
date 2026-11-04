@@ -25,24 +25,40 @@ pub fn switcher(
     ui.horizontal(|ui| {
         for &(id, on) in views {
             let Some(spec) = s.registry().get(id) else { continue };
-            let side = 26.0;
-            let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
-            let state = if resp.hovered() { State::HOVER } else { 0 };
-            let classes: &[&str] = if on { &["is-active"] } else { &[] };
-            let style = look.style(&[panel, Node::with("button", classes).state(state)]);
-            paint_box(ui.painter(), rect, &style);
-            crate::icons::paint(spec.icon, ui.painter(), rect.shrink(5.0), tint(style.color, &style));
-            let (label, key) = (tr(spec.label), spec.shortcut);
-            resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, on, label));
-            let tip =
-                if key.is_empty() { label.to_string() } else { format!("{label} ({})", crate::bars::key_label(key)) };
-            if resp.on_hover_text(tip).clicked() && !on {
+            if icon_button(ui, look, panel, spec.icon, tr(spec.label), spec.shortcut, Some(on)).clicked() && !on {
                 ask = Some(Ask::Run(id, json!({})));
             }
         }
     });
     ui.add_space(4.0);
     ask
+}
+
+/// A panel's square button: its icon in the theme's `button` (`.is-active` when `on` is
+/// `Some(true)`, a toggle for the accessibility tree when it is `Some`), its label and
+/// shortcut on hover.
+pub fn icon_button(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    panel: Node<'static>,
+    icon: &str,
+    label: &str,
+    key: &str,
+    on: Option<bool>,
+) -> egui::Response {
+    let side = 26.0;
+    let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
+    let state = if resp.hovered() { State::HOVER } else { 0 };
+    let classes: &[&str] = if on == Some(true) { &["is-active"] } else { &[] };
+    let style = look.style(&[panel, Node::with("button", classes).state(state)]);
+    paint_box(ui.painter(), rect, &style);
+    crate::icons::paint(icon, ui.painter(), rect.shrink(5.0), tint(style.color, &style));
+    resp.widget_info(|| match on {
+        Some(on) => egui::WidgetInfo::selected(egui::WidgetType::Button, true, on, label),
+        None => egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label),
+    });
+    let tip = if key.is_empty() { label.to_string() } else { format!("{label} ({})", crate::bars::key_label(key)) };
+    resp.on_hover_text(tip)
 }
 
 /// The left panel's buttons.

@@ -214,15 +214,52 @@ impl Explorer {
             .map_or(tr("Vault").into(), |n| n.to_string_lossy().into_owned());
         // A temporary vault says so (the vault switcher explains it on hover).
         let name = if s.vault_temporary { fill(tr("{name} (temporary)"), &[("name", &name)]) } else { name };
-        heading(ui, look, EXPLORER, &name);
+        // The vault's name, and at its right: new note, new folder, fold or unfold every folder.
+        let folders = folder_paths(&tree);
+        let all_folded = !folders.is_empty() && folders.iter().all(|f| self.collapsed.contains(f));
+        // (Its margins above and below; a long name is cut short before the buttons.)
+        let h2 = look.style(&[EXPLORER, Node::new("h2")]);
+        ui.add_space(h2.margin.top);
         ui.horizontal(|ui| {
-            if ui.small_button(tr("New note")).on_hover_text(tr("New Note (Mod+N)")).clicked() {
-                ask = Some(Ask::NewNote(String::new()));
-            }
-            if ui.small_button(tr("New folder")).clicked() {
-                ask = Some(Ask::NewFolder(String::new()));
-            }
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let (icon, label) =
+                    if all_folded { ("unfold-all", tr("Unfold All")) } else { ("fold-all", tr("Fold All")) };
+                if !folders.is_empty()
+                    && crate::panels::icon_button(ui, look, EXPLORER, icon, label, "", None).clicked()
+                {
+                    if all_folded {
+                        self.collapsed.clear();
+                    } else {
+                        self.collapsed.extend(folders.iter().cloned());
+                    }
+                }
+                let key = |id: &str| s.registry().get(id).map_or("", |c| c.shortcut);
+                let folder = crate::panels::icon_button(
+                    ui,
+                    look,
+                    EXPLORER,
+                    "folder-plus",
+                    tr("New folder"),
+                    key("vault.newFolder"),
+                    None,
+                );
+                if folder.clicked() {
+                    ask = Some(Ask::NewFolder(String::new()));
+                }
+                if crate::panels::icon_button(ui, look, EXPLORER, "new", tr("New note"), key("file.new"), None)
+                    .clicked()
+                {
+                    ask = Some(Ask::NewNote(String::new()));
+                }
+                if !h2.hidden {
+                    ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                        let text = egui::RichText::new(&name).font(look.font(&h2)).color(color(h2.color));
+                        ui.add(egui::Label::new(text).truncate());
+                    });
+                }
+            });
         });
+        ui.add_space(h2.margin.bottom);
         // Only the rows in view are drawn: the others are skipped over by their height, known
         // from the rows of their kind drawn before (a vault of 20,000 notes, all folders open,
         // drew every row each frame: 70 ms).
@@ -329,6 +366,21 @@ impl Explorer {
             }
         }
     }
+}
+
+/// Every folder of the tree, by path.
+fn folder_paths(tree: &VaultItem) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut stack = vec![tree];
+    while let Some(item) = stack.pop() {
+        if let VaultItem::Folder { path, children, .. } = item {
+            if !path.as_str().is_empty() {
+                out.push(path.as_str().to_string());
+            }
+            stack.extend(children.iter());
+        }
+    }
+    out
 }
 
 /// The open note's backlinks with their lines (`link.mentions`), read again when the note or

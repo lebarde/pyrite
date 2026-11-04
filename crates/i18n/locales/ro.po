@@ -85,10 +85,6 @@ msgid "New note"
 msgstr "Notă nouă"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Notă nouă (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Dosar nou"
 

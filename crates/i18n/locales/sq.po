@@ -84,10 +84,6 @@ msgid "New note"
 msgstr "Shënim i ri"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Shënim i ri (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Dosje e re"
 

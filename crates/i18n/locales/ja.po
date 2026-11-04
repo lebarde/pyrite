@@ -83,10 +83,6 @@ msgid "New note"
 msgstr "新規ノート"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "新規ノート（Mod+N）"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "新規フォルダー"
 

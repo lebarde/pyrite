@@ -84,10 +84,6 @@ msgid "New note"
 msgstr "Új jegyzet"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Új jegyzet (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Új mappa"
 

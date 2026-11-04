@@ -83,10 +83,6 @@ msgid "New note"
 msgstr "Catatan baru"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Catatan baru (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Folder baru"
 

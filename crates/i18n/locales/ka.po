@@ -84,10 +84,6 @@ msgid "New note"
 msgstr "ახალი ჩანაწერი"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "ახალი ჩანაწერი (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "ახალი საქაღალდე"
 

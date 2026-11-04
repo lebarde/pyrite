@@ -85,10 +85,6 @@ msgid "New note"
 msgstr "Nauja pastaba"
 
 #: crates/ui/src/shell.rs
-msgid "New Note (Mod+N)"
-msgstr "Nauja pastaba (Mod+N)"
-
-#: crates/ui/src/shell.rs
 msgid "New folder"
 msgstr "Naujas aplankas"
 

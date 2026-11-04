@@ -1208,6 +1208,25 @@ fn the_palette_lists_recent_commands_first() {
     assert_eq!(ids, ["format.italic", "format.bold"]);
 }
 
+/// The explorer's header: the vault's name, then icon buttons (new note, new folder, fold or
+/// unfold every folder) where it had text buttons (owner's review, 2026-11-04).
+#[test]
+fn the_explorer_folds_every_folder_from_its_header() {
+    let (dir, s) = vault("fold-all");
+    let mut h = harness(s);
+    h.run();
+    assert!(h.query_by_label("B").is_some(), "sub/ is open");
+    h.get_by_label("Fold All").click();
+    h.run();
+    assert!(h.query_by_label("B").is_none(), "sub/ is folded");
+    h.get_by_label("Unfold All").click();
+    h.run();
+    assert!(h.query_by_label("B").is_some());
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "New folder");
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "New note");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A text setting runs its command when typing ends (Enter), not at each key.
 #[test]
 fn a_text_setting_runs_its_command_on_enter() {

@@ -91,7 +91,7 @@ impl App {
                             ui.set_width(rest);
                             let settings = sections.get(dialog.section).and_then(|s| at(s, "settings").as_array());
                             for set in settings.into_iter().flatten() {
-                                setting(ui, set, accent, &mut dialog, &mut runs);
+                                setting(ui, &mut self.look, set, accent, &mut dialog, &mut runs);
                                 ui.separator();
                             }
                         });
@@ -108,28 +108,37 @@ impl App {
 }
 
 /// One setting: its name and description, then its control.
-fn setting(ui: &mut egui::Ui, set: &Value, accent: [u8; 3], dialog: &mut Dialog, runs: &mut Vec<(String, Value)>) {
+fn setting(
+    ui: &mut egui::Ui,
+    look: &mut crate::look::Look,
+    set: &Value,
+    accent: [u8; 3],
+    dialog: &mut Dialog,
+    runs: &mut Vec<(String, Value)>,
+) {
     let id = at(set, "id").as_str().unwrap_or("").to_string();
     let command = at(set, "command").as_str().unwrap_or("").to_string();
     let param = at(set, "param").as_str().unwrap_or("").to_string();
     let value = &at(set, "value");
+    let label = tr(at(set, "label").as_str().unwrap_or(""));
     ui.horizontal(|ui| {
         ui.vertical(|ui| {
             // The name and its description take a little over half the width, the control the rest.
             ui.set_width((ui.available_width() * 0.55).max(200.0));
-            let label = tr(at(set, "label").as_str().unwrap_or(""));
-            if at(set, "kind").as_str() == Some("toggle") {
-                // A switch: its name is its label (a click on either toggles it).
-                let mut on = value.as_bool().unwrap_or(false);
-                if ui.checkbox(&mut on, egui::RichText::new(label).strong()).changed() {
-                    runs.push((command.clone(), json!({ param.clone(): on })));
-                }
-            } else {
-                ui.strong(label);
+            // A switch's name toggles it too.
+            let name = ui.add(egui::Label::new(egui::RichText::new(label).strong()).sense(egui::Sense::click()));
+            if at(set, "kind").as_str() == Some("toggle") && name.clicked() {
+                runs.push((command.clone(), json!({ param.clone(): !value.as_bool().unwrap_or(false) })));
             }
             ui.weak(tr(at(set, "doc").as_str().unwrap_or("")));
         });
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| match at(set, "kind").as_str() {
+            Some("toggle") => {
+                let mut on = value.as_bool().unwrap_or(false);
+                if crate::switch::switch(ui, look, &mut on, label).changed() {
+                    runs.push((command, json!({ param: on })));
+                }
+            }
             Some("choice") => {
                 let options = at(set, "options").as_array().cloned().unwrap_or_default();
                 let current = value.as_str().unwrap_or("");

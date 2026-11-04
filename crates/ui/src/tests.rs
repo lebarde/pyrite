@@ -1103,6 +1103,39 @@ fn insert_template_offers_the_templates() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// An on/off setting is a switch that shows when it is off too (owner's review, 2026-11-04:
+/// an unticked box drew nothing): its track has a colour of its own, the accent when on. A
+/// click on the switch or on the setting's name flips it.
+#[test]
+fn an_off_setting_shows_its_switch() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.state_mut().run("workspace.openSettings", json!({}));
+    h.run();
+    h.get_by_label("Editor").click();
+    h.run();
+    use egui_kittest::kittest::NodeT;
+    let switch = h.get_by_role_and_label(egui::accesskit::Role::CheckBox, "Strict line breaks");
+    assert_eq!(switch.accesskit_node().toggled(), Some(egui::accesskit::Toggled::False));
+    switch.click();
+    h.run();
+    assert!(h.state().session.options.strict_line_breaks);
+    h.get_by_role_and_label(egui::accesskit::Role::Label, "Strict line breaks").click();
+    h.run();
+    assert!(!h.state().session.options.strict_line_breaks);
+    for dark in [false, true] {
+        let scheme = if dark { "dark" } else { "light" };
+        h.state_mut().run("appearance.setScheme", json!({ "scheme": scheme }));
+        h.run();
+        let look = &mut h.state_mut().look;
+        let dialog = look.style(&[Node::new("palette")]).background;
+        let off = look.style(&[Node::new("switch")]);
+        let on = look.style(&[Node::with("switch", &["is-enabled"])]);
+        assert!(off.background.a > 0 && off.background != dialog, "{scheme}: {:?}", off.background);
+        assert!(on.background != off.background && on.color != on.background, "{scheme}");
+    }
+}
+
 /// A text setting runs its command when typing ends (Enter), not at each key.
 #[test]
 fn a_text_setting_runs_its_command_on_enter() {

@@ -24,6 +24,7 @@ pub mod params;
 pub mod settings;
 pub mod shell;
 pub mod suggest;
+mod switch;
 pub mod tabs;
 pub mod titlebar;
 

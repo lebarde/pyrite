@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-04 · **Change:** major (a theme for each scheme; the system's scheme) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-04 · **Change:** minor (`switch`: on/off settings) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -32,6 +32,7 @@ app (:root, .theme-light | .theme-dark)
   graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
                                                                   the graph view
   palette > input, item (.is-selected :hover :disabled) > kbd, span.location
+  switch (.is-enabled :hover)                                     an on/off setting: its track, its knob
   menu > item (.title .danger :hover :disabled)                   a context menu: icon and label
   editor > item (.action :hover), span.hint                       an empty tab: what to do
   editor
@@ -266,6 +267,7 @@ Source mode) are not saved. Names become file names (other characters turn into 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | `switch` (`.is-enabled`): settings and the graph's filters are switches, visible when off |
 | 2026-11-04 | minor | Libertinus Serif in the window (`serif` families paint in serif) |
 | 2026-11-04 | major | #5: a scheme (light, dark, the system's) and a theme for each, as in Zed; `appearance.setSystemScheme`; a theme's schemes from its rules |
 | 2026-10-23 | minor | `titlebar > button` (`.close`, `.is-active`); `toolbar` is the ribbon at the left |

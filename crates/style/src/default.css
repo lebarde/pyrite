@@ -13,6 +13,7 @@
  *     canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
+ *     switch (.is-enabled :hover)                  an on/off setting
  *     menu > item (.title .danger :hover :disabled)   a context menu
  *     menu > cell (.is-selected)                    the table picker's squares
  *     editor > item (.action :hover), span.hint      an empty tab: what to do
@@ -238,6 +239,9 @@ palette item.is-selected { background: var(--active); }
 palette item:disabled { color: var(--text-faint); }
 statusbar kbd { color: var(--text); font-family: var(--font-monospace); font-size: 0.85em; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 4px; }
 statusbar span.hint { color: var(--text-muted); font-size: 0.9em; }
+switch { background: var(--text-faint); color: var(--background); border-radius: 999px; padding: 2px; }
+switch:hover { background: var(--text-muted); }
+switch.is-enabled { background: var(--accent); }
 palette kbd { color: var(--text-muted); font-family: var(--font-monospace); font-size: 0.85em; }
 palette span.location { color: var(--text-faint); font-size: 0.85em; }
 

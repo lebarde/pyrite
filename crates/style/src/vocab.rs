@@ -171,6 +171,13 @@ pub const NODES: &[NodeDef] = &[
         "the command palette, the Quick Switcher and the link suggestions (also dialogs)",
     ),
     node("input", &[], &[], &["palette"], "the palette's search field"),
+    node(
+        "switch",
+        &["is-enabled"],
+        &["hover"],
+        &["app"],
+        "an on/off switch (settings, the graph's filters): `background` is its track, `color` its knob, `padding` the room around the knob; `.is-enabled` when on",
+    ),
     node("kbd", &[], &[], &["item"], "a command's shortcut"),
     node("kbd", &[], &[], &["statusbar"], "a shortcut hint's keys, in the status bar"),
     node("span", &["hint"], &[], &["statusbar"], "what a shortcut hint's keys do"),

@@ -668,9 +668,14 @@ impl GraphPane {
                     ("Orphans", "orphans", q.orphans),
                 ] {
                     let mut v = on;
-                    if ui.checkbox(&mut v, tr(label)).changed() {
-                        ask = Some(GraphAsk::Run(id, json!({ key: v })));
-                    }
+                    ui.horizontal(|ui| {
+                        let name = ui.add(egui::Label::new(tr(label)).sense(Sense::click()));
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if crate::switch::switch(ui, look, &mut v, tr(label)).changed() || name.clicked() {
+                                ask = Some(GraphAsk::Run(id, json!({ key: v != name.clicked() })));
+                            }
+                        });
+                    });
                 }
                 if local {
                     let mut depth = q.depth;

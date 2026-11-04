@@ -3,7 +3,7 @@
 //! each view reads a command's answer or the session's note and asks for commands; colours
 //! and spacing come from the theme's `sidebar` nodes (and `mark` for search hits).
 
-use egui::epaint::text::{LayoutJob, TextWrapping};
+use egui::epaint::text::TextWrapping;
 use egui::{Sense, vec2};
 use pyrite_engine::style::{Node, State};
 use pyrite_engine::{LeftView, RightView, Session};
@@ -245,19 +245,12 @@ pub(crate) fn snippet_row(
     };
     let fg = tint(item.color, item).gamma_multiply(0.85);
     let hit_bg = tint(mark.background, mark);
-    let mut job = LayoutJob::default();
-    let mut at = 0usize;
-    let fmt =
-        |bg: egui::Color32| egui::TextFormat { font_id: font.clone(), color: fg, background: bg, ..Default::default() };
-    for &(a, b) in ranges {
-        if a < at || b > text.len() || !text.is_char_boundary(a) || !text.is_char_boundary(b) {
-            continue;
-        }
-        job.append(text.get(at..a).unwrap_or(""), 0.0, fmt(egui::Color32::TRANSPARENT));
-        job.append(text.get(a..b).unwrap_or(""), 0.0, fmt(hit_bg));
-        at = b;
+    let mut job = crate::editor::snippet_job(look, text, font.size, ranges, hit_bg);
+    // Panel text: the snippet's runs a little fainter than the rows' names.
+    for section in &mut job.sections {
+        let c = &mut section.format.color;
+        *c = if *c == egui::Color32::PLACEHOLDER { fg } else { c.gamma_multiply(0.85) };
     }
-    job.append(text.get(at..).unwrap_or(""), 0.0, fmt(egui::Color32::TRANSPARENT));
     let w = ui.available_width();
     job.wrap = TextWrapping {
         max_width: (w - 22.0).max(40.0),

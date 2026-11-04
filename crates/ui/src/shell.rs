@@ -392,7 +392,15 @@ impl Backlinks {
                 for line in note.get("lines").and_then(|l| l.as_array()).into_iter().flatten().take(8) {
                     let text = line.get("text").and_then(|t| t.as_str()).unwrap_or("");
                     let block = line.get("block").and_then(serde_json::Value::as_u64).unwrap_or(0) as usize;
-                    if crate::panels::snippet_row(ui, look, &item, &mark, text, &[]).clicked() {
+                    // The links to the open note stand out.
+                    let links: Vec<(usize, usize)> = line
+                        .get("links")
+                        .and_then(|l| l.as_array())
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|r| Some((r.get(0)?.as_u64()? as usize, r.get(1)?.as_u64()? as usize)))
+                        .collect();
+                    if crate::panels::snippet_row(ui, look, &item, &mark, text, &links).clicked() {
                         ask = Some(Ask::Find(path.clone(), block));
                     }
                 }

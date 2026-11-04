@@ -227,7 +227,8 @@ fn markdown_links_follow_renames_and_moves() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// The backlinks pane's mentions: linked ones with their lines, unlinked ones (the name or an
+/// The backlinks pane's mentions: linked ones with their lines (and where the links are),
+/// unlinked ones (the name or an
 /// alias as a word, outside links and code); Link turns one into a link, in a closed note's
 /// file or through the editor for the open note. Outgoing links list resolved and unresolved
 /// targets, and the notes named without a link.
@@ -241,7 +242,7 @@ fn mentions_linked_unlinked_and_outgoing() {
     let m = s.run("link.mentions", &json!({"path": "Rust lang.md"})).unwrap();
     assert_eq!(
         m["linked"],
-        json!([{"path": "Coffee.md", "lines": [{"block": 1, "text": "Also [[Rust lang]] here."}]}])
+        json!([{"path": "Coffee.md", "lines": [{"block": 1, "text": "Also [[Rust lang]] here.", "links": [[7, 16]]}]}])
     );
     assert_eq!(
         m["unlinked"],

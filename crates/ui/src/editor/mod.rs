@@ -12,7 +12,7 @@ mod layout;
 mod paint;
 mod structure;
 
-pub use paint::markdown_job;
+pub use paint::{markdown_job, snippet_job};
 
 use std::collections::HashMap;
 use std::ops::Range;

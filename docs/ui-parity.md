@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (the palette lists recent commands first) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (panels' snippets rendered) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -11,7 +11,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | File explorer | folders, notes, context menus | folders (collapsible, chevrons drawn in code) and notes, the open note highlighted, click opens; New note / New folder buttons; context menu (new note, new folder, rename, delete with confirmation); no drag and drop yet | 🟡 |
 | Open vault | vault switcher | in-app folder picker (vaults marked) with the recent vaults first (reopen, remove from list), the vault switcher at the foot of the left panel (the vaults opened so far, then Manage vaults…, the picker); the app starts in the last vault opened; `--vault DIR`, `--vault-here`, `--no-vault`, `pyrite DIR` (the vault DIR is in, else DIR as a temporary vault: nothing written in it) | 🟡 |
 | Quick Switcher (`Mod+O`) | fuzzy note search | fuzzy search over names and paths (the name counts more), arrows, Enter opens | 🟡 |
-| Backlinks | linked and unlinked mentions | linked mentions with their lines (a click goes to the line), unlinked mentions (the name or an alias as a word, outside links and code; looked for when the section opens) with a Link action (`link.mentions`, `link.linkMention`); an Outgoing links pane (`workspace.showOutgoing`, `link.outgoing`): links (a click opens, or creates a note not there yet) and the notes named without a link, with Link | 🟡 |
+| Backlinks | linked and unlinked mentions | linked mentions with their lines, rendered (links by their text, the link to the open note on the highlight colour; a click goes to the line), unlinked mentions (the name or an alias as a word, outside links and code; looked for when the section opens) with a Link action (`link.mentions`, `link.linkMention`); an Outgoing links pane (`workspace.showOutgoing`, `link.outgoing`): links (a click opens, or creates a note not there yet) and the notes named without a link, with Link | 🟡 |
 | Bookmarks | notes, headings, folders, searches, groups; drag to reorder | a left pane (`workspace.showBookmarks`): notes, headings, folders, searches in order; a click opens, Mod+click in a new tab; the menu moves up/down or removes; Bookmark in a note's menu; saved in `.pyrite/bookmarks.json`, a vault's Obsidian list read (never written), its groups flattened; follow moves; no groups, no dragging | 🟡 |
 | Random note | opens a random note | `nav.openRandomNote` (palette), never the open note | ✅ |
 | Shortcuts | | `CommandSpec::shortcut` | 🟡 |
@@ -47,6 +47,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | Backlinks and search results: their lines rendered, links to the open note highlighted |
 | 2026-11-04 | minor | Command palette: recent commands first, the keys' and agents' commands only when searched |
 | 2026-11-04 | minor | Settings › Appearance: scheme with the system's, a light theme and a dark theme |
 | 2026-10-23 | minor | One title bar (tabs, panel toggles, window buttons); the ribbon; the left panel's foot |

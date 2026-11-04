@@ -50,7 +50,7 @@ const MENTION_BATCH: usize = 1024;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.mentions", "Show Mentions", "Links › Navigation", mentions)
-            .note("answers {\"linked\": [{\"path\", \"lines\": [{\"block\", \"text\"}]}], \"unlinked\": [{\"path\", \"lines\": [{\"block\", \"off\", \"len\", \"text\"}]}]}")
+            .note("answers {\"linked\": [{\"path\", \"lines\": [{\"block\", \"text\", \"links\": [[start, end]]}]}], \"unlinked\": [{\"path\", \"lines\": [{\"block\", \"off\", \"len\", \"text\"}]}]}")
             .example(r#"{"path": "My Note.md"}"#)
             .keeps_document(),
         CommandSpec::new("link.linkMention", "Link Mention", "Links › Creation", link_mention)
@@ -187,12 +187,20 @@ fn mentions_in(doc: &Document, names: &[String]) -> Vec<(usize, usize, usize, St
     out
 }
 
-/// Whether a block holds a link that resolves to `target`.
-fn links_to(s: &Session, source: &VaultPath, text: &str, target: &VaultPath) -> bool {
-    pyrite_formats::extract_wikilinks(text).iter().any(|l| s.graph.resolve(&l.target) == Some(target))
-        || pyrite_formats::markdown_link_spans(text)
-            .iter()
-            .any(|l| s.graph.resolve(&s.graph.markdown_target(source, &l.path).0) == Some(target))
+/// The links of a block that resolve to `target`: their byte ranges, in order (a wikilink's
+/// inside its brackets, a Markdown link's whole).
+fn links_to(s: &Session, source: &VaultPath, text: &str, target: &VaultPath) -> Vec<(usize, usize)> {
+    let wiki = pyrite_formats::wikilink_spans(text)
+        .into_iter()
+        .filter(|(_, l)| s.graph.resolve(&l.target) == Some(target))
+        .map(|(r, _)| (r.start, r.end));
+    let markdown = pyrite_formats::markdown_link_spans(text)
+        .into_iter()
+        .filter(|l| s.graph.resolve(&s.graph.markdown_target(source, &l.path).0) == Some(target))
+        .map(|l| (l.range.start, l.range.end));
+    let mut out: Vec<_> = wiki.chain(markdown).collect();
+    out.sort_unstable();
+    out
 }
 
 fn mentions(s: &mut Session, v: Mentions) -> CmdResult {
@@ -204,9 +212,11 @@ fn mentions(s: &mut Session, v: Mentions) -> CmdResult {
             .blocks
             .iter()
             .enumerate()
-            .filter(|(_, b)| links_to(s, &source, &b.text, &target))
+            .filter_map(|(i, b)| {
+                let links = links_to(s, &source, &b.text, &target);
+                (!links.is_empty()).then(|| json!({"block": i, "text": b.text, "links": links}))
+            })
             .take(MAX_LINES)
-            .map(|(i, b)| json!({"block": i, "text": b.text}))
             .collect();
         linked.push(json!({"path": source.as_str(), "lines": lines}));
     }

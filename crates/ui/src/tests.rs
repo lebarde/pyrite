@@ -2390,6 +2390,29 @@ fn bullets_and_tasks_line_up() {
     assert!((dot[0].x - boxes[0].center().x).abs() < 0.5, "{dot:?} {boxes:?}");
 }
 
+/// A panel's snippet (a backlink, a search result) shows the line rendered: links by their
+/// text, tags and emphasis styled, the Markdown syntax hidden; the hits (here the link to the
+/// open note) on their background (owner's review, 2026-11-04: `[[Accueil]]` showed as typed).
+#[test]
+fn snippets_show_their_line_rendered() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    let text = "Back to [[Home]], see **this** #tag";
+    let hit = egui::Color32::YELLOW;
+    let job = crate::editor::snippet_job(&mut h.state_mut().look, text, 12.0, &[(8, 16)], hit);
+    assert_eq!(job.text, "Back to Home, see this #tag");
+    let lit: String = job
+        .sections
+        .iter()
+        .filter(|s| s.format.background == hit)
+        .filter_map(|s| job.text.get(s.byte_range.start.0..s.byte_range.end.0))
+        .collect();
+    assert_eq!(lit, "Home");
+    assert!(job.sections.iter().all(|s| s.format.font_id.size == 12.0));
+    let colours: std::collections::HashSet<_> = job.sections.iter().map(|s| s.format.color).collect();
+    assert!(colours.len() > 1, "the link and the tag in their colour");
+}
+
 /// #18: in Live Preview, a `$$` block being edited shows its formula under its last line, where
 /// it will show once the caret leaves; not in Source mode, nor once the caret is elsewhere.
 #[test]

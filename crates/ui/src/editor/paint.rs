@@ -10,7 +10,7 @@ use pyrite_engine::model::Document;
 use pyrite_engine::render::math::{self, MathLayout};
 use pyrite_engine::render::{Display, Mode, code};
 
-use super::layout::{Bullet, Checkbox, Kind, Line, Painted, pieces};
+use super::layout::{Bullet, Checkbox, Kind, Line, Painted, Piece, pieces};
 use crate::look::{Look, color, paint_box};
 
 /// A formula's look: its layout, its font size in points, its colour and its errors' colour.
@@ -202,14 +202,61 @@ pub fn markdown_job(look: &mut Look, text: &str, wrap: f32, scale: f32) -> Layou
         for p in pieces.iter().filter(|p| p.display != Display::Hidden) {
             let mut f = p.format.clone();
             f.font_id.size = (f.font_id.size * scale).max(1.0);
-            let text = match () {
-                _ if p.is_box && done => "☑ ",
-                _ if p.is_box => "☐ ",
-                _ if p.is_bullet => pyrite_engine::render::BULLET_GLYPH,
-                _ => p.text.as_str(),
-            };
-            job.append(text, 0.0, f);
+            job.append(glyph_text(p, done), 0.0, f);
         }
+    }
+    job
+}
+
+/// What a piece shows as text where the editor draws it in code (a box, a bullet).
+fn glyph_text(p: &Piece, done: bool) -> &str {
+    match () {
+        _ if p.is_box && done => "☑ ",
+        _ if p.is_box => "☐ ",
+        _ if p.is_bullet => pyrite_engine::render::BULLET_GLYPH,
+        _ => p.text.as_str(),
+    }
+}
+
+/// One line of a note rendered as in Reading view, for a panel's snippet (a backlink, a
+/// search result): its links, tags, emphasis and code styled by the theme but every run at
+/// `size`, its Markdown syntax hidden; `hits` (byte ranges of `text`) on `hit` (a search's
+/// words, an unlinked mention).
+pub fn snippet_job(look: &mut Look, text: &str, size: f32, hits: &[(usize, usize)], hit: egui::Color32) -> LayoutJob {
+    let mut job = LayoutJob::default();
+    let block = Document::from_text(text).ok().and_then(|d| d.blocks.into_iter().next());
+    let Some(block) = block.filter(|b| b.text == text) else {
+        // (A line that isn't one block as it is: shown as typed.)
+        let mut f = egui::TextFormat::simple(egui::FontId::proportional(size), egui::Color32::PLACEHOLDER);
+        f.line_height = None;
+        job.append(text, 0.0, f);
+        return job;
+    };
+    let (pieces, _, _, rl) = pieces(look, &block, Kind::Line, "", Mode::Reading, false, None, None);
+    let done = rl.elem.classes.contains(&"done");
+    for p in pieces.iter().filter(|p| p.display != Display::Hidden) {
+        let mut f = p.format.clone();
+        f.font_id.size = size;
+        f.line_height = None;
+        f.valign = egui::Align::BOTTOM;
+        if p.display != Display::Text {
+            job.append(glyph_text(p, done), 0.0, f);
+            continue;
+        }
+        // The hits cut the run: each part over its own background.
+        let mut at = p.source.start;
+        let mut cuts: Vec<(usize, usize)> =
+            hits.iter().map(|&(a, b)| (a.max(p.source.start), b.min(p.source.end))).filter(|(a, b)| a < b).collect();
+        cuts.sort_unstable();
+        for (a, b) in cuts {
+            if a < at {
+                continue;
+            }
+            job.append(text.get(at..a).unwrap_or(""), 0.0, f.clone());
+            job.append(text.get(a..b).unwrap_or(""), 0.0, egui::TextFormat { background: hit, ..f.clone() });
+            at = b;
+        }
+        job.append(text.get(at..p.source.end).unwrap_or(""), 0.0, f);
     }
     job
 }

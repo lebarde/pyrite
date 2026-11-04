@@ -17,7 +17,7 @@
 use pyrite_i18n::tr;
 use std::sync::Arc;
 
-use egui::{Align2, Pos2, Rect, Sense, Stroke, Vec2, pos2, vec2};
+use egui::{Pos2, Rect, Sense, Stroke, Vec2, pos2, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::graph_view::{self, GraphData, GraphLook, GraphQuery, Layout, NodeKind};
 use pyrite_engine::style::{ComputedStyle, Node, State};
@@ -629,10 +629,51 @@ impl GraphPane {
         }
         let text = tint(st.graph.color, &st.graph);
         let strong = color(st.hover.background);
+        // Each label over a halo of the graph's background, so that lines don't cross it.
+        let halo = tint(st.graph.background, &st.graph);
         for (p, label, a, hovered) in labels {
             let c = if hovered { strong } else { text };
-            painter.text(p, Align2::CENTER_TOP, label, font.clone(), c.gamma_multiply(a));
+            let galley = painter.layout_no_wrap(label.to_string(), font.clone(), c.gamma_multiply(a));
+            let at = p - vec2(galley.size().x / 2.0, 0.0);
+            if halo.a() > 0 {
+                for (dx, dy) in HALO {
+                    let around = at + vec2(dx, dy);
+                    painter.galley_with_override_text_color(around, Arc::clone(&galley), halo.gamma_multiply(a));
+                }
+            }
+            painter.galley(at, galley, c);
         }
+    }
+
+    /// What the dots' colours mean, for the legend: a style of [`Styles::nodes`] and its
+    /// name (the top-level folders of each colour group, missing notes, tags), for the
+    /// colours the graph shows.
+    pub(crate) fn legend(&self) -> Vec<(usize, String)> {
+        let mut folders: std::collections::BTreeMap<u8, std::collections::BTreeSet<&str>> = Default::default();
+        let (mut missing, mut tags) = (false, false);
+        for n in &self.data.nodes {
+            match n.kind {
+                NodeKind::Note if n.group > 0 => {
+                    if let Some((top, _)) = n.id.split_once('/') {
+                        folders.entry(n.group).or_default().insert(top);
+                    }
+                }
+                NodeKind::Unresolved => missing = true,
+                NodeKind::Tag => tags = true,
+                NodeKind::Note => {}
+            }
+        }
+        let mut out: Vec<(usize, String)> = folders
+            .into_iter()
+            .map(|(g, names)| (3usize.saturating_add(usize::from(g)), names.into_iter().collect::<Vec<_>>().join(", ")))
+            .collect();
+        if missing {
+            out.push((1, tr("Missing notes").to_string()));
+        }
+        if tags {
+            out.push((2, tr("Tags").to_string()));
+        }
+        out
     }
 
     /// The filters, over the top right corner of the graph: the commands they run.
@@ -704,12 +745,33 @@ impl GraphPane {
                     .font(look.font(&hint))
                     .color(color(hint.color)),
                 );
+                // The colours' legend: a dot and what it stands for.
+                let legend = self.legend();
+                if !legend.is_empty() {
+                    ui.separator();
+                    let st = Styles::read(look);
+                    for (style, name) in legend {
+                        ui.horizontal(|ui| {
+                            let side = hint.font_size;
+                            let (dot, _) = ui.allocate_exact_size(vec2(side, side), Sense::hover());
+                            if let Some(ns) = st.nodes.get(style) {
+                                ui.painter().circle_filled(dot.center(), side * 0.35, tint(ns.background, ns));
+                            }
+                            let text = egui::RichText::new(name).font(look.font(&hint)).color(color(hint.color));
+                            ui.add(egui::Label::new(text).truncate());
+                        });
+                    }
+                }
             });
             crate::look::paint_borders(ui.painter(), shown.response.rect, &frame_style);
         });
         ask
     }
 }
+
+/// Where a label's halo is drawn around it (eight copies, one point away).
+const HALO: [(f32, f32); 8] =
+    [(-1.0, 0.0), (1.0, 0.0), (0.0, -1.0), (0.0, 1.0), (-1.0, -1.0), (1.0, -1.0), (-1.0, 1.0), (1.0, 1.0)];
 
 /// A small button with a command's icon (its label and shortcut on hover).
 fn icon_button(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str) -> egui::Response {

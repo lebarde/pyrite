@@ -1248,6 +1248,22 @@ fn the_search_field_is_a_box() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The graph's legend says what its colours stand for: each top-level folder's colour group,
+/// missing notes, tags (owner's review, 2026-11-04).
+#[test]
+fn the_graph_has_a_legend_of_its_colours() {
+    let (dir, s) = vault("legend");
+    std::fs::write(dir.join("A.md"), "# A\nalpha [[Ghost]] #tag\n").unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("vault.refresh", json!({}));
+    h.state_mut().run("graph.openGlobal", json!({"tags": true, "unresolved": true}));
+    h.run_steps(3);
+    let names: Vec<String> = h.state().graph.legend().into_iter().map(|(_, n)| n).collect();
+    assert_eq!(names, ["sub", "Missing notes", "Tags"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A text setting runs its command when typing ends (Enter), not at each key.
 #[test]
 fn a_text_setting_runs_its_command_on_enter() {

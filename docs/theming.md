@@ -36,7 +36,7 @@ app (:root, .theme-light | .theme-dark)
   menu > item (.title .danger :hover :disabled)                   a context menu: icon and label
   editor > item (.action :hover), span.hint                       an empty tab: what to do
   editor
-    p (.footnote-def), h1…h6, blockquote (.callout .callout-title .callout-<type> .is-last), li (.ul .ol .task .done), pre (.fence),
+    p (.footnote-def), h1…h6, blockquote (.callout .callout-title .callout-<type> .is-last), li (.ul .ol .task .done), pre (.fence .is-first .is-last),
     tr (.head .delimiter) > th | td, div (.math-block)              one per line
       strong, em, del, mark, code, a (.wikilink .external .embed)
       span (.marker .tag .math .math-inline .comment .footnote .url .escape .bullet .checkbox
@@ -267,6 +267,7 @@ Source mode) are not saved. Names become file names (other characters turn into 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | Code blocks: `pre.is-first`, `pre.is-last` while their fences are hidden, `span.code-language` |
 | 2026-11-04 | minor | A line's leading shared above and below its text; a callout's last line `.is-last`; inline boxes (`code`, `mark`) around their glyphs, with padding and radius; borders on whole pixels |
 | 2026-11-04 | minor | `switch` (`.is-enabled`): settings and the graph's filters are switches, visible when off |
 | 2026-11-04 | minor | Libertinus Serif in the window (`serif` families paint in serif) |

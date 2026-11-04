@@ -56,6 +56,7 @@ struct Placed {
     rendered: bool,
     embeds: Vec<(Rect, crate::embeds::Shown)>,
     hide_text: bool,
+    code_label: Option<Arc<egui::Galley>>,
 }
 
 /// A document to paint: the active tab's, or another pane's.
@@ -417,6 +418,7 @@ impl Editor {
                             rendered: p.rendered,
                             embeds: p.embeds,
                             hide_text: p.hide_text,
+                            code_label: p.code_label,
                         });
                     }
                     None => self.heights.measured(k, 0.0),
@@ -582,7 +584,8 @@ impl Editor {
         );
         *y = frame.bottom() + ls.margin.bottom;
         let hide_text = hide_text && !placed.is_empty();
-        Some(Placed { layout: l, kind, origin, frame, rendered, embeds: placed, hide_text })
+        let code_label = info.code_label.as_deref().and_then(|name| paint::code_label(ui, look, name));
+        Some(Placed { layout: l, kind, origin, frame, rendered, embeds: placed, hide_text, code_label })
     }
 
     /// Paint the placed lines in view: each one's box, the selection under its text, the text,
@@ -641,6 +644,9 @@ impl Editor {
                 }
                 for b in &line.layout.bullets {
                     paint::paint_bullet(painter, line, b);
+                }
+                if let Some(label) = &line.code_label {
+                    paint::paint_code_label(painter, line, label);
                 }
                 for ic in &line.layout.icons {
                     crate::icons::paint(ic.name, painter, icon_rect(line, ic), color(ic.style.color));

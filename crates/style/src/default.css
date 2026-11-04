@@ -301,6 +301,9 @@ span.callout-fold { color: color-mix(in srgb, var(--callout-color) 70%, transpar
 li.done { color: var(--text-muted); text-decoration: line-through; }
 pre { font-family: var(--font-monospace); font-size: 0.9em; background: var(--background-code); padding: 0 8px; }
 pre.fence { color: var(--text-faint); }
+pre.is-first { padding-top: 6px; }
+pre.is-last { padding-bottom: 6px; }
+pre span.code-language { color: var(--text-faint); font-family: var(--font-interface); font-size: 0.8em; }
 
 tr { border: 1px solid var(--border); border-top-width: 0; }
 tr.head { border-top-width: 1px; }

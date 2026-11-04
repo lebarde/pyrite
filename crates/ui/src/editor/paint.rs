@@ -9,6 +9,7 @@ use egui::{Galley, Pos2, Rect, Stroke, Vec2, pos2, vec2};
 use pyrite_engine::model::Document;
 use pyrite_engine::render::math::{self, MathLayout};
 use pyrite_engine::render::{Display, Mode, code};
+use pyrite_engine::style::Node;
 
 use super::layout::{Bullet, Checkbox, Kind, Line, Painted, Piece, pieces};
 use crate::look::{Look, color, paint_box};
@@ -146,6 +147,21 @@ pub(super) fn paint_bullet(painter: &egui::Painter, line: &Line, b: &Bullet) {
     painter.circle_filled(bullet_center(line, b), r, color(b.style.color));
 }
 
+/// A code block's language (`span.code-language`), laid out to go at the top right of its
+/// first line; `None` when the theme hides it.
+pub(super) fn code_label(ui: &egui::Ui, look: &mut Look, name: &str) -> Option<Arc<egui::Galley>> {
+    let st = look.style(&[super::EDITOR, Node::with("pre", &["is-first"]), Node::with("span", &["code-language"])]);
+    (!st.hidden).then(|| ui.painter().layout_no_wrap(name.to_string(), look.font(&st), color(st.color)))
+}
+
+/// A code block's language in its first line's top right corner, inside its padding.
+pub(super) fn paint_code_label(painter: &egui::Painter, line: &Line, label: &Arc<egui::Galley>) {
+    let ls = &line.layout.style;
+    let right = line.frame.right() - ls.padding.right - ls.border_width.right;
+    let at = pos2(right - label.size().x, line.frame.top() + ls.border_width.top + 2.0);
+    painter.galley(at, Arc::clone(label), egui::Color32::PLACEHOLDER);
+}
+
 /// Half the height of a lowercase letter, in ems (Liberation Sans: 0.53).
 const X_MIDDLE: f32 = 0.27;
 /// A bullet's radius, in ems.
@@ -191,7 +207,11 @@ pub fn markdown_job(look: &mut Look, text: &str, wrap: f32, scale: f32) -> Layou
     let Ok(doc) = Document::from_text(text) else { return job };
     let code_lines = code::lines(&doc);
     for (i, block) in doc.blocks.iter().enumerate() {
-        let kind = code_lines.get(i).copied().flatten().map_or(Kind::Line, Kind::Code);
+        let kind = code_lines.get(i).copied().flatten().map_or(Kind::Line, |c| Kind::Code {
+            line: Some(c),
+            first: false,
+            last: false,
+        });
         let (pieces, line_style, _, rl) = pieces(look, block, kind, "", Mode::Reading, false, None, None);
         let done = rl.elem.classes.contains(&"done");
         if i > 0 {

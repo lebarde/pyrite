@@ -462,7 +462,9 @@ fn math_is_painted_until_edited() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// Reading view shows a code block's code without its ``` fences (Live Preview keeps them).
+/// Reading view shows a code block's code without its ``` fences; Live Preview too, while
+/// the caret is outside the block (owner's review, 2026-11-04), with room above and below the
+/// code and its language at its top right; with its fences once the caret enters.
 #[test]
 fn reading_view_hides_code_fences() {
     let (dir, mut s) = vault("fences");
@@ -475,6 +477,22 @@ fn reading_view_hides_code_fences() {
     let blocks: Vec<usize> = h.state().editor.lines.iter().map(|l| l.block).collect();
     assert_eq!(blocks, vec![0, 2, 5, 7], "a ``` inside a ~~~ block is code");
     h.state_mut().run("workspace.setViewMode", json!({"mode": "livePreview"}));
+    h.run();
+    let blocks = |h: &Harness<'static, App>| h.state().editor.lines.iter().map(|l| l.block).collect::<Vec<_>>();
+    assert_eq!(blocks(&h), vec![0, 2, 5, 7], "the caret is on the first line");
+    // The code has room above and below it, and names its language at its top right.
+    let style = |h: &Harness<'static, App>, b: usize| {
+        h.state().editor.lines.iter().find(|l| l.block == b).map(|l| l.style().padding).unwrap()
+    };
+    assert!(style(&h, 2).top > 0.0 && style(&h, 2).bottom > 0.0, "{:?}", style(&h, 2));
+    assert_eq!(h.state().editor.code_label_of(2).as_deref(), Some("rust"));
+    assert_eq!(h.state().editor.code_label_of(5), None, "a fence without a language");
+    h.state_mut().run("select.set", json!({"anchor": {"block": 2, "off": 0}, "focus": {"block": 2, "off": 0}}));
+    h.run();
+    assert_eq!(blocks(&h), vec![0, 1, 2, 3, 5, 7], "the caret's block shows its fences");
+    assert_eq!(h.state().editor.code_label_of(2), None, "the fence names it");
+    assert_eq!(style(&h, 2).top, 0.0);
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "source"}));
     h.run();
     assert_eq!(h.state().editor.lines.len(), 8);
     let _ = std::fs::remove_dir_all(&dir);

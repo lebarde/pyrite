@@ -40,7 +40,7 @@ const INLINE_PARENTS: &[&str] =
 const LINE: &[&str] = LINE_CLASSES;
 const P: &[&str] = &["footnote-def", "is-active", "is-source", "is-folded"];
 const LI: &[&str] = &["ul", "ol", "task", "done", "is-active", "is-source", "is-folded"];
-const PRE: &[&str] = &["fence", "is-active", "is-source", "is-folded"];
+const PRE: &[&str] = &["fence", "is-first", "is-last", "is-active", "is-source", "is-folded"];
 const TR: &[&str] = &["head", "delimiter", "is-active", "is-source", "is-folded"];
 const DIV: &[&str] = &["math-block", "is-active", "is-source", "is-folded"];
 const QUOTE: &[&str] = &[
@@ -205,7 +205,13 @@ pub const NODES: &[NodeDef] = &[
         &["editor"],
         "a list item line: bullet (`.ul`), numbered (`.ol`), task (`.task`, done: `.done`)",
     ),
-    node("pre", PRE, &[], &["editor"], "a line of a code block (`.fence`: its fences)"),
+    node(
+        "pre",
+        PRE,
+        &[],
+        &["editor"],
+        "a line of a code block (`.fence`: its fences; while they are hidden, `.is-first` and `.is-last`: its first and last lines)",
+    ),
     node("tr", TR, &[], &["editor"], "a table row (`.head`, `.delimiter`)"),
     node(
         "div",
@@ -294,6 +300,7 @@ pub const NODES: &[NodeDef] = &[
             "code-function",
             "code-variable",
             "code-property",
+            "code-language",
         ],
         &[],
         &[

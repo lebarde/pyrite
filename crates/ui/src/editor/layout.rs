@@ -180,6 +180,8 @@ pub struct Line {
     pub(super) embeds: Vec<(Rect, crate::embeds::Shown)>,
     /// Only embeds, caret elsewhere: the embeds show in place of the text.
     pub(super) hide_text: bool,
+    /// A code block's first line shown without its fences: the language, at its top right.
+    pub(super) code_label: Option<Arc<Galley>>,
 }
 
 /// The galley character index of a source offset.
@@ -432,7 +434,14 @@ pub(super) enum Kind {
         last: bool,
         folded: bool,
     },
-    Code(code::CodeLine),
+    /// A line inside a fenced code block: its highlighting (a known language), and whether it
+    /// is the first or the last line shown while the fences are hidden (`.is-first`,
+    /// `.is-last`: the room above and below the code).
+    Code {
+        line: Option<code::CodeLine>,
+        first: bool,
+        last: bool,
+    },
     /// A footnote's definition gathered at the end of the note (Reading view).
     Footnote,
     /// The first line of a Mermaid fence shown as its diagram (`true`: it can't be drawn).
@@ -522,7 +531,8 @@ pub(super) fn pieces(
         }
         (Kind::Row(role), _) => render_table_row(block, role, mode, active),
         (Kind::Callout { kind, title, .. }, _) => render_callout_line(block, kind, title, mode, active),
-        (Kind::Code(c), _) => render_code_line(block, c),
+        (Kind::Code { line: Some(c), .. }, _) => render_code_line(block, c),
+        (Kind::Code { line: None, .. }, _) => render_line(block, mode, active),
         (Kind::Math { first, active, callout, .. }, _) => {
             let mut rl = render_math_line(block, first, tex, mode, active);
             // In a callout, the formula is in its box.
@@ -560,8 +570,11 @@ pub(super) fn pieces(
     if heading_fold || matches!(kind, Kind::Callout { title: true, folded: true, .. }) {
         classes.push("is-folded");
     }
-    if matches!(kind, Kind::Callout { last: true, .. }) {
+    if matches!(kind, Kind::Callout { last: true, .. } | Kind::Code { last: true, .. }) {
         classes.push("is-last");
+    }
+    if matches!(kind, Kind::Code { first: true, .. }) {
+        classes.push("is-first");
     }
     let lnode = line_node(&rl.elem, &classes);
     let line_style = look.style(&[EDITOR, lnode]);
@@ -972,6 +985,12 @@ impl Editor {
     pub fn x_of(&self, doc: &Document, block: usize, off: usize) -> Option<f32> {
         let line = self.lines.iter().find(|l| l.block == block)?;
         Some(line.caret_rect(&doc.block(block)?.text, off).left())
+    }
+
+    /// The language shown on line `block` (a code block's first line), as last placed (tests).
+    pub fn code_label_of(&self, block: usize) -> Option<String> {
+        let line = self.lines.iter().find(|l| l.block == block)?;
+        line.code_label.as_ref().map(|g| g.text().to_string())
     }
 
     /// The centres of line `block`'s bullets on screen (tests).

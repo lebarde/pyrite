@@ -53,8 +53,10 @@ pub(super) struct Structure {
     /// The `$$` blocks and a hash of each one's TeX.
     maths: Vec<(math::MathBlock, u64)>,
     math_of: Vec<Option<u32>>,
-    /// Reading view: the ``` fences of code blocks (hidden: the code shows without them).
-    fence_lines: Vec<bool>,
+    /// The code blocks (Reading view, Live Preview): their ``` fences are hidden, in Live
+    /// Preview while the selection is outside the block; and each line's block.
+    code_blocks: Vec<pyrite_engine::model::line::Fence>,
+    code_block_of: Vec<Option<u32>>,
     fences: Vec<mermaid::Fence>,
     fence_of: Vec<Option<u32>>,
     /// Reading view: the footnotes, numbered.
@@ -75,6 +77,8 @@ pub(super) struct LineInfo {
     pub(super) diagram: Option<usize>,
     /// A `$$` block's line: the block's index.
     pub(super) math: Option<usize>,
+    /// A code block's first line shown without its fences: the language its fence names.
+    pub(super) code_label: Option<String>,
 }
 
 /// `Some(i)` as the `u32` the structure stores (a note has at most a million blocks).
@@ -132,7 +136,13 @@ impl Structure {
                 mark(&mut fence_of, f.blocks.clone(), k);
             }
         }
-        let fence_lines = if mode == Mode::Reading { code_fences(doc) } else { Vec::new() };
+        let code_blocks = if mode == Mode::Source { Vec::new() } else { doc.fences() };
+        let mut code_block_of = vec![None; n];
+        for (k, f) in code_blocks.iter().enumerate() {
+            if let Some(k) = small(k) {
+                mark(&mut code_block_of, f.lines.clone(), k);
+            }
+        }
         // Reading view: footnotes numbered, their definitions gathered at the end of the note
         // under a rule, in the order of their first reference.
         let notes = (mode == Mode::Reading).then(|| footnote::footnotes(doc)).filter(|n| !n.def_lines.is_empty());
@@ -166,7 +176,8 @@ impl Structure {
             callout_of,
             maths,
             math_of,
-            fence_lines,
+            code_blocks,
+            code_block_of,
             fences,
             fence_of,
             notes,
@@ -203,7 +214,7 @@ impl Structure {
                 && self.math_of.get(i).copied().flatten().is_none()
                 && self.row_of.get(i).copied().flatten().is_none()
                 && self.fence_of.get(i).copied().flatten().is_none()
-                && !self.fence_lines.get(i).copied().unwrap_or(false)
+                && self.code_block_of.get(i).copied().flatten().is_none()
         };
         let still = |b: &Arc<Block>| plain(b) && !b.folded;
         let Some(added) = new.get(came.clone()) else { return false };
@@ -238,8 +249,9 @@ impl Structure {
         self.callout_of.splice(gone.clone(), std::iter::repeat_n(None, n_came));
         self.math_of.splice(gone.clone(), std::iter::repeat_n(None, n_came));
         self.fence_of.splice(gone.clone(), std::iter::repeat_n(None, n_came));
-        if !self.fence_lines.is_empty() {
-            self.fence_lines.splice(gone, std::iter::repeat_n(false, n_came));
+        self.code_blocks.iter_mut().for_each(|f| shift(&mut f.lines));
+        if !self.code_block_of.is_empty() {
+            self.code_block_of.splice(gone, std::iter::repeat_n(None, n_came));
         }
         // Without gathered footnotes, the lines show in their order.
         let n = self.blocks.len();
@@ -292,8 +304,26 @@ impl Structure {
     pub(super) fn line(&self, doc: &Document, e: Entry, sel: Selection, live: bool) -> LineInfo {
         let (i, mode) = (e.block, self.mode);
         let (sel_a, sel_b) = sel.ordered();
-        let mut kind = self.code.get(i).copied().flatten().map_or(Kind::Line, Kind::Code);
+        let mut kind = Kind::Line;
         let mut body_hidden = false;
+        let mut code_label = None;
+        // A code block shows its code, not its ``` fences: in Reading view, and in Live Preview
+        // while the selection is outside it. Its first line shown then names its language.
+        if let Some(f) = self.code_block_of.get(i).copied().flatten().and_then(|k| self.code_blocks.get(k as usize)) {
+            let touched = live && mode == Mode::LivePreview && Self::touched(&f.lines, sel);
+            if i == f.open() || f.close() == Some(i) {
+                body_hidden = !touched;
+            } else {
+                let last_code = f.close().unwrap_or(f.lines.end).saturating_sub(1);
+                let (first, last) = (!touched && i == f.open().saturating_add(1), !touched && i == last_code);
+                kind = Kind::Code { line: self.code.get(i).copied().flatten(), first, last };
+                if first {
+                    code_label = doc.block(f.open()).and_then(|b| fence_language(&b.text));
+                }
+            }
+        } else if let Some(c) = self.code.get(i).copied().flatten() {
+            kind = Kind::Code { line: Some(c), first: false, last: false };
+        }
         let mut math_active = None;
         let mut math = None;
         let mut in_callout = None;
@@ -327,10 +357,6 @@ impl Structure {
                 math = Some(k);
             }
         }
-        // Reading view: a code block shows its code, not its ``` fences.
-        if self.fence_lines.get(i).copied().unwrap_or(false) {
-            body_hidden = true;
-        }
         // A Mermaid fence shows as its diagram (on its first line) unless the selection touches
         // it in Live Preview.
         let mut diagram = None;
@@ -361,8 +387,16 @@ impl Structure {
             table: table.map(|(t, _)| t as usize),
             diagram,
             math: math.filter(|_| !e.at_end),
+            code_label: code_label.filter(|_| !hidden),
         }
     }
+}
+
+/// The language a code fence names (` ```rust `, `~~~ python {x}`): its info string's first
+/// word, if any.
+fn fence_language(fence: &str) -> Option<String> {
+    let info = fence.trim_start().trim_start_matches(['`', '~']).trim();
+    info.split_whitespace().next().filter(|w| !w.is_empty()).map(str::to_string)
 }
 
 /// A line that takes no part in the structure: a paragraph, a list item or a heading (while
@@ -375,19 +409,6 @@ fn plain(b: &Block) -> bool {
         || b.kind.heading_level().is_some();
     kind && !t.starts_with(['>', '|', '`', '~', '$', '['])
         && !["|", "$$", "```", "~~~", "[^"].iter().any(|m| t.contains(m))
-}
-
-/// Reading view: the ``` lines that open and close code blocks.
-fn code_fences(doc: &Document) -> Vec<bool> {
-    let mut out = vec![false; doc.blocks.len()];
-    for f in doc.fences() {
-        for i in std::iter::once(f.open()).chain(f.close()) {
-            if let Some(h) = out.get_mut(i) {
-                *h = true;
-            }
-        }
-    }
-    out
 }
 
 #[cfg(test)]

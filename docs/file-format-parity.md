@@ -1,6 +1,6 @@
 # File-format parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (PDF: tasks' boxes, bullets, callouts' icons) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (PDF: tables, tasks' boxes, callouts' icons) · **Target:** Obsidian 1.8.10
 
 Every format Obsidian 1.8.10 reads or writes, and where Pyrite stands. Formats are implemented
 from public specifications only. ✅ done · 🟡 partial · ❌ missing.
@@ -16,7 +16,7 @@ from public specifications only. ✅ done · 🟡 partial · ❌ missing.
 | Attachments (images, PDFs in the vault) | 🟡 | ✅ | — | — | pictures (png, jpeg, gif, webp, bmp) shown in notes and on canvases; files added by `file.addAttachment` or dropped; PDFs and audio not shown yet |
 | Notes changed outside Pyrite | ✅ | ✅ | — | — | detected by file stamps: a save never overwrites them (keep mine, the other, or both), clean open notes reload and the index follows when the window gets the focus back (`vault.refresh`); no live file watching yet |
 | Earlier versions (file recovery) | ✅ | ✅ | — | — | snapshots on save (interval and history length settings) in the user's cache folder, `recovery/`; Open Local History, restore as an undoable edit; deleted notes go to `.trash/` |
-| PDF (export) | — | 🟡 | — | ISO 32000-1 (PDF 1.7) | `file.exportPdf`: Reading-view typography, Liberation fonts embedded (CID TrueType, ToUnicode), STIX Two Math for formulas, Mermaid diagrams as vector paths, pictures alone on a line (PNG, JPEG, GIF, WebP, BMP; transparency as a soft mask), page numbers on request; tasks' boxes, bullets and callouts' icons drawn; tables as text |
+| PDF (export) | — | 🟡 | — | ISO 32000-1 (PDF 1.7) | `file.exportPdf`: Reading-view typography, Liberation fonts embedded (CID TrueType, ToUnicode), STIX Two Math for formulas, Mermaid diagrams as vector paths, pictures alone on a line (PNG, JPEG, GIF, WebP, BMP; transparency as a soft mask), page numbers on request; tasks' boxes, bullets and callouts' icons drawn; tables on a grid (columns fitted to the page, cells wrapped, alignments kept) |
 | YAML Frontmatter | 🟡 | 🟡 | byte-exact when unedited | YAML 1.2 spec | top-level `key: value`, inline `[a, b]` and `- item` lists; untouched entries and comments are written back verbatim, edited ones keep their list style; nested maps are kept but not editable |
 
 ## Save-path guarantees
@@ -39,6 +39,7 @@ Known normalisation: a CRLF file with stray LF-only lines is written with CRLF t
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | PDF: tables on a grid |
 | 2026-11-04 | minor | PDF: tasks' boxes, bullets and callouts' icons drawn |
 | 2026-10-22 | minor | PDF: pictures, page numbers |
 | 2026-10-22 | minor | Rendering: callouts, footnote definitions, code highlighting |

@@ -258,3 +258,47 @@ fn boxes_bullets_and_callout_icons_are_drawn() {
         .collect();
     assert!(xs.len() == 3 && xs.iter().all(|x| (x - xs[0]).abs() < 0.01), "{xs:?}");
 }
+
+/// #5 review (owner's, 2026-11-04): a table prints as a table, not its pipes: one paragraph
+/// of rows (the delimiter row gone), its cells rendered, its columns' alignments kept; each
+/// cell a box of the grid.
+#[test]
+fn tables_print_as_tables() {
+    let doc = Document::from_text("Before\n| a | b |\n|:-:|--:|\n| **1** | [[x]] |\n| 3 | 4 |\nAfter").unwrap();
+    let paras = paragraphs(&doc, &Options::default(), 11.0);
+    let tables: Vec<_> = paras.iter().filter_map(|p| p.table.as_ref()).collect();
+    assert_eq!(tables.len(), 1);
+    let t = tables[0];
+    use pyrite_render::table::Align;
+    assert_eq!(t.aligns, [Align::Center, Align::Right]);
+    let text = |cells: &[Vec<Span>]| -> Vec<String> {
+        cells.iter().map(|c| c.iter().map(|s| s.text.as_str()).collect()).collect()
+    };
+    let rows: Vec<(bool, Vec<String>)> = t.rows.iter().map(|(h, c)| (*h, text(c))).collect();
+    assert_eq!(
+        rows,
+        [
+            (true, vec!["a".into(), "b".into()]),
+            (false, vec!["1".into(), "x".into()]),
+            (false, vec!["3".into(), "4".into()])
+        ]
+    );
+    let (pdf, _) = export(&doc, &Options::default()).unwrap();
+    let page = contents(&pdf);
+    assert_eq!(page.matches(" re S").count(), 6, "a box for each of the six cells");
+    let spans = paras.iter().flat_map(|p| {
+        p.spans.iter().chain(p.table.iter().flat_map(|t| t.rows.iter().flat_map(|(_, c)| c.iter().flatten())))
+    });
+    assert!(spans.clone().all(|s| !s.text.contains('|')), "no pipes printed");
+}
+
+/// Columns that don't fit: those that want less than an equal share keep their width, the
+/// others share what is left.
+#[test]
+fn table_columns_fit_the_page() {
+    assert_eq!(fit_columns(&[10.0, 20.0], 100.0), [10.0, 20.0]);
+    assert_eq!(fit_columns(&[10.0, 20.0, 300.0], 100.0), [10.0, 20.0, 70.0]);
+    assert_eq!(fit_columns(&[200.0, 300.0], 100.0), [50.0, 50.0]);
+    let w = fit_columns(&[40.0, 60.0, 500.0, 500.0], 300.0);
+    assert!((w.iter().sum::<f32>() - 300.0).abs() < 0.01 && w[0] == 40.0 && w[1] == 60.0, "{w:?}");
+}

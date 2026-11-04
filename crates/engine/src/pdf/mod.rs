@@ -164,6 +164,19 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
             }
         }
     }
+    // A table's rows, and each one's table (its columns' alignments, the rows it gathers).
+    let tables = pyrite_render::table::tables(doc);
+    let mut table_of: Vec<Option<usize>> = vec![None; doc.blocks.len()];
+    for (k, t) in tables.iter().enumerate() {
+        for b in t.blocks.clone() {
+            if let (Some(slot), Some(r)) = (role_of.get_mut(b), t.role(b)) {
+                *slot = Role::Row(r);
+            }
+            if let Some(slot) = table_of.get_mut(b) {
+                *slot = Some(k);
+            }
+        }
+    }
     let notes = footnote::footnotes(doc);
     let pal = &opts.palette;
     let role = |i: usize| role_of.get(i).copied().unwrap_or(Role::Line);
@@ -210,7 +223,21 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
             Some((blocks, g)) if blocks.start == i => paras.push(Para { figure: Some(g.clone()), ..apart() }),
             Some(_) => {}
             None => {
-                let Some(p) = para_of(b, base, role(i), &notes, pal, opts.serif) else { continue };
+                let Some(mut p) = para_of(b, base, role(i), &notes, pal, opts.serif) else { continue };
+                // A table's row joins its table's paragraph (the first row starts it).
+                if let (Some(rows), Some(k)) = (p.table.as_mut(), table_of.get(i).copied().flatten()) {
+                    let start = tables.get(k).map_or(i, |t| t.blocks.start);
+                    match paras.last_mut().and_then(|l| l.table.as_mut()).filter(|_| i > start) {
+                        Some(last) => last.rows.append(&mut rows.rows),
+                        None => {
+                            rows.aligns = tables.get(k).map(|t| t.aligns.clone()).unwrap_or_default();
+                            p.space_before = base * 0.3;
+                            p.space_after = base * 0.8;
+                            paras.push(p);
+                        }
+                    }
+                    continue;
+                }
                 // Strict line breaks: the line goes on with the paragraph above, after a space.
                 let prev = i.checked_sub(1).and_then(|k| doc.block(k));
                 let joins = opts.strict_line_breaks
@@ -308,6 +335,8 @@ impl Pager {
             self.picture(p, target, *asked, pic)
         } else if let Some(g) = &p.figure {
             self.figure(p, g, fonts, opts)
+        } else if let Some(t) = &p.table {
+            self.table(p, t, fonts)
         } else if p.spans.is_empty() {
             self.y -= p.space_after;
             Ok(())
@@ -451,49 +480,83 @@ impl Pager {
                     line_h
                 );
             }
-            for (x, span, w) in &l.pieces {
-                let x = x0 + x;
-                if let Some(g) = span.glyph {
-                    draw_glyph(page, g, x, baseline, span_size(p, span), span.color);
-                    continue;
-                }
-                let text = span.text.trim_end_matches('\n');
-                if text.is_empty() {
-                    continue;
-                }
-                if let Some(m) = &span.math {
-                    draw_math(page, fonts, m, x, baseline, p.size * MATH_INLINE, span.color);
-                    continue;
-                }
-                if span.mark {
-                    let _ = writeln!(
-                        page,
-                        "{} {x:.2} {:.2} {w:.2} {:.2} re f",
-                        color_op(MARK_BG, false),
-                        y - line_h + 1.0,
-                        line_h - 2.0
-                    );
-                }
-                let hex = fonts.encode(span.font, text);
-                let rise = if span.rise { p.size * 0.35 } else { 0.0 };
-                let _ = writeln!(
-                    page,
-                    "BT /F{} {:.2} Tf {} {rise:.2} Ts {x:.2} {baseline:.2} Td <{hex}> Tj ET",
-                    span.font.resource(),
-                    span_size(p, span),
-                    color_op(span.color, false)
-                );
-                if span.strike {
-                    let sy = baseline + p.size * 0.3;
-                    let _ = writeln!(
-                        page,
-                        "{} 0.7 w {x:.2} {sy:.2} m {:.2} {sy:.2} l S",
-                        color_op(span.color, true),
-                        x + w
-                    );
+            draw_pieces(page, fonts, p, l, x0, baseline, y - line_h, line_h);
+            self.y -= line_h;
+        }
+        self.y -= p.space_after;
+        Ok(())
+    }
+
+    /// A table: its columns as wide as their widest cell, narrowed together to the text's
+    /// width when they don't fit (their cells' text wraps), each row as tall as its tallest
+    /// cell, on a grid of the rule's colour; the header row bold on the code's tint.
+    fn table(&mut self, p: &Para, t: &layout::TableRows, fonts: &mut Fonts) -> Result<(), CmdError> {
+        use pyrite_render::table::Align;
+        let (size, line_h) = (p.size, p.size * LINE);
+        let (pad_x, pad_y) = (size * 0.5, size * 0.25);
+        let n = t.rows.iter().map(|(_, cells)| cells.len()).max().unwrap_or(0);
+        if n == 0 {
+            return Ok(());
+        }
+        let cell_para = |spans: &[Span]| Para { spans: spans.to_vec(), ..Para::empty(size, 0.0, 0.0) };
+        // Each column's natural width: its widest cell on one line.
+        let mut natural = vec![0.0f32; n];
+        for (_, cells) in &t.rows {
+            for (k, cell) in cells.iter().enumerate() {
+                let one = break_lines(fonts, &cell_para(cell), f32::INFINITY);
+                let w = one.iter().flat_map(|l| l.pieces.last().map(|(x, _, w)| x + w)).fold(0.0, f32::max);
+                if let Some(c) = natural.get_mut(k) {
+                    *c = c.max(w);
                 }
             }
-            self.y -= line_h;
+        }
+        let room = (self.width() - p.indent).max(size * 4.0);
+        let wanted: Vec<f32> = natural.iter().map(|w| w + 2.0 * pad_x).collect();
+        let cols = fit_columns(&wanted, room);
+        self.room(p.space_before)?;
+        self.y -= p.space_before;
+        for (head, cells) in &t.rows {
+            let lines: Vec<Vec<layout::PlacedLine>> = (0..n)
+                .map(|k| {
+                    let w = cols.get(k).map_or(0.0, |c| (c - 2.0 * pad_x).max(size));
+                    cells.get(k).map_or_else(Vec::new, |c| break_lines(fonts, &cell_para(c), w))
+                })
+                .collect();
+            let rows = lines.iter().map(Vec::len).max().unwrap_or(1).max(1);
+            let row_h = rows as f32 * line_h + 2.0 * pad_y;
+            self.room(row_h)?;
+            let (top, page) = (self.y, &mut self.page);
+            let mut x = MARGIN + p.indent;
+            for (k, cell) in lines.iter().enumerate() {
+                let w = cols.get(k).copied().unwrap_or(0.0);
+                if *head {
+                    let _ =
+                        writeln!(page, "{} {x:.2} {:.2} {w:.2} {row_h:.2} re f", color_op(CODE_BG, false), top - row_h);
+                }
+                for (li, l) in cell.iter().enumerate() {
+                    // (A wrapped line's last space doesn't count.)
+                    let used = l.pieces.last().map_or(0.0, |(px, sp, pw)| {
+                        if sp.glyph.is_some() || sp.math.is_some() {
+                            px + pw
+                        } else {
+                            px + fonts.width(sp.font, sp.text.trim_end(), span_size(p, sp))
+                        }
+                    });
+                    let free = (w - 2.0 * pad_x - used).max(0.0);
+                    let shift = match t.aligns.get(k) {
+                        Some(Align::Center) => free / 2.0,
+                        Some(Align::Right) => free,
+                        _ => 0.0,
+                    };
+                    let line_top = top - pad_y - li as f32 * line_h;
+                    let baseline = line_top - size * ABOVE_BASELINE;
+                    draw_pieces(page, fonts, p, l, x + pad_x + shift, baseline, line_top - line_h, line_h);
+                }
+                let _ =
+                    writeln!(page, "{} 0.6 w {x:.2} {:.2} {w:.2} {row_h:.2} re S", color_op(RULE, true), top - row_h);
+                x += w;
+            }
+            self.y -= row_h;
         }
         self.y -= p.space_after;
         Ok(())
@@ -503,6 +566,83 @@ impl Pager {
     fn finish(mut self) -> (Vec<String>, Vec<String>) {
         self.pages.push(self.page);
         (self.pages, self.pictures)
+    }
+}
+
+/// Columns that fit `room`: as wide as they want when they all fit; otherwise those that
+/// want no more than an equal share of what is left keep their width, and the others share
+/// the rest equally (their text wraps), as a browser sets an automatic table.
+fn fit_columns(wanted: &[f32], room: f32) -> Vec<f32> {
+    if wanted.iter().sum::<f32>() <= room {
+        return wanted.to_vec();
+    }
+    let mut fixed = vec![false; wanted.len()];
+    loop {
+        let open = fixed.iter().filter(|f| !**f).count().max(1);
+        let left = room - wanted.iter().zip(&fixed).filter(|(_, f)| **f).map(|(w, _)| w).sum::<f32>();
+        let share = (left / open as f32).max(0.0);
+        let mut changed = false;
+        for (w, f) in wanted.iter().zip(fixed.iter_mut()) {
+            if !*f && *w <= share {
+                *f = true;
+                changed = true;
+            }
+        }
+        if !changed {
+            return wanted.iter().zip(&fixed).map(|(w, f)| if *f { *w } else { share }).collect();
+        }
+    }
+}
+
+/// A placed line's spans from `x0`, on `baseline`, in a line `line_h` high whose bottom is
+/// `bottom`: highlight under, text, strikethrough over; formulas and glyphs drawn.
+#[allow(clippy::too_many_arguments)]
+fn draw_pieces(
+    page: &mut String,
+    fonts: &mut Fonts,
+    p: &Para,
+    l: &layout::PlacedLine,
+    x0: f32,
+    baseline: f32,
+    bottom: f32,
+    line_h: f32,
+) {
+    for (x, span, w) in &l.pieces {
+        let x = x0 + x;
+        if let Some(g) = span.glyph {
+            draw_glyph(page, g, x, baseline, span_size(p, span), span.color);
+            continue;
+        }
+        let text = span.text.trim_end_matches('\n');
+        if text.is_empty() {
+            continue;
+        }
+        if let Some(m) = &span.math {
+            draw_math(page, fonts, m, x, baseline, p.size * MATH_INLINE, span.color);
+            continue;
+        }
+        if span.mark {
+            let _ = writeln!(
+                page,
+                "{} {x:.2} {:.2} {w:.2} {:.2} re f",
+                color_op(MARK_BG, false),
+                bottom + 1.0,
+                line_h - 2.0
+            );
+        }
+        let hex = fonts.encode(span.font, text);
+        let rise = if span.rise { p.size * 0.35 } else { 0.0 };
+        let _ = writeln!(
+            page,
+            "BT /F{} {:.2} Tf {} {rise:.2} Ts {x:.2} {baseline:.2} Td <{hex}> Tj ET",
+            span.font.resource(),
+            span_size(p, span),
+            color_op(span.color, false)
+        );
+        if span.strike {
+            let sy = baseline + p.size * 0.3;
+            let _ = writeln!(page, "{} 0.7 w {x:.2} {sy:.2} m {:.2} {sy:.2} l S", color_op(span.color, true), x + w);
+        }
     }
 }
 

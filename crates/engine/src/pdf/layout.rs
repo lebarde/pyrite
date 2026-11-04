@@ -65,7 +65,19 @@ pub(super) struct Para {
     pub(super) picture: Option<(String, Option<f32>)>,
     /// Its lines fill the measure (prose; the last line stays ragged): see [`justify`].
     pub(super) justify: bool,
+    /// A table instead of text: its rows, set in columns.
+    pub(super) table: Option<TableRows>,
 }
+
+/// A table's rows (each a header or not, then its cells' spans) and its columns' alignments.
+#[derive(Clone, Debug)]
+pub(super) struct TableRows {
+    pub(super) rows: Vec<(bool, Vec<Vec<Span>>)>,
+    pub(super) aligns: Vec<pyrite_render::table::Align>,
+}
+
+/// Most columns a printed table has.
+const MAX_COLUMNS: usize = pyrite_render::table::MAX_COLUMNS;
 
 impl Span {
     /// Text in one font and colour, nothing else about it.
@@ -90,6 +102,7 @@ impl Para {
             figure: None,
             math: None,
             picture: None,
+            table: None,
         }
     }
 }
@@ -102,6 +115,8 @@ pub(super) enum Role {
     Callout(pyrite_render::callout::CalloutType, bool),
     Code(code::CodeLine),
     Footnote,
+    /// A table's row (its delimiter row prints nothing).
+    Row(pyrite_render::table::Role),
 }
 
 /// A block as a paragraph.
@@ -128,6 +143,7 @@ pub(super) fn para_of(
         math: None,
         picture: None,
         justify: false,
+        table: None,
     };
     if block.kind == BlockKind::Normal && matches!(trimmed, "---" | "***" | "___") {
         p.rule = true;
@@ -140,6 +156,8 @@ pub(super) fn para_of(
         Role::Code(c) => render_code_line(block, c),
         Role::Footnote => footnote::render_footnote(block, notes),
         Role::Line => render_line(block, Mode::Reading, false),
+        Role::Row(pyrite_render::table::Role::Delimiter) => return None,
+        Role::Row(r) => pyrite_render::render_table_row(block, r, Mode::Reading, false),
     };
     footnote::renumber(&mut rl, text, notes);
     let heading = block.kind.heading_level();
@@ -176,6 +194,11 @@ pub(super) fn para_of(
             p.indent = 6.0;
             p.space_after = 0.0;
         }
+        // A header row is bold; the rows of a table follow each other.
+        "tr" => {
+            bold_line = rl.elem.classes.contains(&"head");
+            p.space_after = 0.0;
+        }
         "li" => {
             let info = line::classify(text);
             let depth = text
@@ -192,84 +215,25 @@ pub(super) fn para_of(
     // Prose fills the measure, as in a book: paragraphs, list items, quotes; not headings or
     // code.
     p.justify = heading.is_none() && matches!(rl.elem.tag, "p" | "li" | "blockquote");
-    let done = rl.elem.classes.contains(&"done");
-    for r in &rl.runs {
-        // What the screen draws in code: a task's box and a callout's icon are drawn here too;
-        // a callout's chevron and a footnote's way back mean nothing on paper.
-        let class = |c: &str| r.nodes.iter().any(|n| n.classes.contains(&c));
-        let glyph = match role {
-            _ if r.display == Display::Hidden => None,
-            _ if class("checkbox") => Some(Glyph::Task(done)),
-            _ if class("bullet") && matches!(r.display, Display::Replace(_)) => Some(Glyph::Bullet),
-            Role::Callout(kind, _) if class("callout-icon") => {
-                crate::icons::path(kind.class).map(|_| Glyph::Icon(kind.class))
-            }
-            _ => None,
-        };
-        if let Some(g) = glyph {
-            p.spans.push(Span { glyph: Some(g), ..Span::plain(String::new(), FontKey::text(serif), color_line) });
-            continue;
-        }
-        if class("callout-icon") || class("callout-fold") || class("footnote-backref") {
-            continue;
-        }
-        let piece = match r.display {
-            Display::Hidden => continue,
-            Display::Text => text.get(r.range.clone()).unwrap_or("").to_string(),
-            Display::Replace(s) => s.to_string(),
-            Display::Math => {
-                let tex = text.get(r.range.clone()).unwrap_or("");
-                let layout = math::layout(tex, math::display_inline(text, &r.range));
-                p.spans.push(Span {
-                    text: math::linear(tex),
-                    font: FontKey::Math,
-                    color: color_line,
-                    strike: false,
-                    mark: false,
-                    rise: false,
-                    math: Some(std::sync::Arc::new(layout)),
-                    glyph: None,
-                });
-                continue;
-            }
-        };
-        if piece.is_empty() {
-            continue;
-        }
-        let (mut bold, mut italic, mut mono, mut color, mut strike, mut mark, mut rise) =
-            (bold_line, false, mono_line, color_line, false, false, false);
-        for n in &r.nodes {
-            match n.tag {
-                "strong" => bold = true,
-                "em" => italic = true,
-                "code" => mono = true,
-                "del" => strike = true,
-                "mark" => mark = true,
-                "a" => color = LINK,
-                "span" if n.classes.contains(&"tag") => color = LINK,
-                "span" if n.classes.contains(&"comment") => continue,
-                "span" if n.classes.contains(&"footnote") => {
-                    color = LINK;
-                    rise = rl.elem.classes != ["footnote-def"];
-                }
-                "span" => {
-                    if let Some(c) = n.classes.first().and_then(|c| palette.code(c)) {
-                        color = c;
-                    }
-                    italic |= n.classes.contains(&"code-comment");
-                }
-                _ => {}
-            }
-        }
-        // Liberation Mono has no italic: a code comment stays upright there.
-        let italic = italic && !mono;
-        // Prose takes the typographic apostrophe (`l'été` → `l’été`); code stays as typed.
-        let piece = if mono { piece } else { apostrophes(&piece) };
-        // A serif page's headings are in its sans (Libertinus Sans Bold).
-        let font =
-            if heading.is_some() && serif && !mono { FontKey::Heading } else { FontKey::of(bold, italic, mono, serif) };
-        p.spans.push(Span { text: piece, font, color, strike, mark, rise, math: None, glyph: None });
+    let look = RunLook {
+        bold: bold_line,
+        mono: mono_line,
+        color: color_line,
+        heading: heading.is_some(),
+        serif,
+        done: rl.elem.classes.contains(&"done"),
+        footnote_def: rl.elem.classes == ["footnote-def"],
+    };
+    // A table's row: its cells' spans, set in the table's columns (see `Pager::table`).
+    if let Role::Row(_) = role {
+        let n = rl.runs.iter().filter_map(|r| r.cell).max().map_or(0, |m| m.saturating_add(1)).min(MAX_COLUMNS);
+        let cells = (0..n)
+            .map(|k| spans_of(rl.runs.iter().filter(|r| r.cell == Some(k)), text, role, &look, palette))
+            .collect();
+        p.table = Some(TableRows { rows: vec![(look.bold, cells)], aligns: Vec::new() });
+        return Some(p);
     }
+    p.spans = spans_of(rl.runs.iter(), text, role, &look, palette);
     if p.spans.iter().all(|s| s.text.trim().is_empty() && s.glyph.is_none()) && p.background.is_none() {
         // An empty line: a little space.
         p.spans.clear();
@@ -420,4 +384,109 @@ pub(super) fn break_lines(fonts: &mut Fonts, p: &Para, width: f32) -> Vec<Placed
         }
     }
     lines
+}
+
+/// How a line's runs look before their own elements: its weight, face and colour, and what
+/// its kind changes (a heading's face, a task done, a footnote's definition).
+struct RunLook {
+    bold: bool,
+    mono: bool,
+    color: Rgb,
+    heading: bool,
+    serif: bool,
+    done: bool,
+    footnote_def: bool,
+}
+
+/// A line's runs as spans: their text in their face and colour, glyphs for what the screen
+/// draws (a task's box, a bullet, a callout's icon), formulas laid out.
+fn spans_of<'r>(
+    runs: impl Iterator<Item = &'r pyrite_render::Run>,
+    text: &str,
+    role: Role,
+    look: &RunLook,
+    palette: &Palette,
+) -> Vec<Span> {
+    let mut out = Vec::new();
+    for r in runs {
+        // What the screen draws in code: a task's box and a callout's icon are drawn here too;
+        // a callout's chevron and a footnote's way back mean nothing on paper.
+        let class = |c: &str| r.nodes.iter().any(|n| n.classes.contains(&c));
+        let glyph = match role {
+            _ if r.display == Display::Hidden => None,
+            _ if class("checkbox") => Some(Glyph::Task(look.done)),
+            _ if class("bullet") && matches!(r.display, Display::Replace(_)) => Some(Glyph::Bullet),
+            Role::Callout(kind, _) if class("callout-icon") => {
+                crate::icons::path(kind.class).map(|_| Glyph::Icon(kind.class))
+            }
+            _ => None,
+        };
+        if let Some(g) = glyph {
+            out.push(Span { glyph: Some(g), ..Span::plain(String::new(), FontKey::text(look.serif), look.color) });
+            continue;
+        }
+        if class("callout-icon") || class("callout-fold") || class("footnote-backref") {
+            continue;
+        }
+        let piece = match r.display {
+            Display::Hidden => continue,
+            Display::Text => text.get(r.range.clone()).unwrap_or("").to_string(),
+            Display::Replace(s) => s.to_string(),
+            Display::Math => {
+                let tex = text.get(r.range.clone()).unwrap_or("");
+                let layout = math::layout(tex, math::display_inline(text, &r.range));
+                out.push(Span {
+                    text: math::linear(tex),
+                    font: FontKey::Math,
+                    color: look.color,
+                    strike: false,
+                    mark: false,
+                    rise: false,
+                    math: Some(std::sync::Arc::new(layout)),
+                    glyph: None,
+                });
+                continue;
+            }
+        };
+        if piece.is_empty() {
+            continue;
+        }
+        let (mut bold, mut italic, mut mono, mut color, mut strike, mut mark, mut rise) =
+            (look.bold, false, look.mono, look.color, false, false, false);
+        for n in &r.nodes {
+            match n.tag {
+                "strong" => bold = true,
+                "em" => italic = true,
+                "code" => mono = true,
+                "del" => strike = true,
+                "mark" => mark = true,
+                "a" => color = LINK,
+                "span" if n.classes.contains(&"tag") => color = LINK,
+                "span" if n.classes.contains(&"comment") => continue,
+                "span" if n.classes.contains(&"footnote") => {
+                    color = LINK;
+                    rise = !look.footnote_def;
+                }
+                "span" => {
+                    if let Some(c) = n.classes.first().and_then(|c| palette.code(c)) {
+                        color = c;
+                    }
+                    italic |= n.classes.contains(&"code-comment");
+                }
+                _ => {}
+            }
+        }
+        // Liberation Mono has no italic: a code comment stays upright there.
+        let italic = italic && !mono;
+        // Prose takes the typographic apostrophe (`l'été` → `l’été`); code stays as typed.
+        let piece = if mono { piece } else { apostrophes(&piece) };
+        // A serif page's headings are in its sans (Libertinus Sans Bold).
+        let font = if look.heading && look.serif && !mono {
+            FontKey::Heading
+        } else {
+            FontKey::of(bold, italic, mono, look.serif)
+        };
+        out.push(Span { text: piece, font, color, strike, mark, rise, math: None, glyph: None });
+    }
+    out
 }

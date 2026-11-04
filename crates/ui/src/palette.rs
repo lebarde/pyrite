@@ -52,6 +52,12 @@ pub(crate) fn media_list(r: &Value) -> Vec<String> {
         .filter_map(|m| m.as_str().map(String::from))
         .collect()
 }
+/// The locations of commands made for keys and agents (moving the caret, deleting, setting
+/// the selection): the palette lists them when they are searched for.
+const SEARCHED_ONLY: &[&str] = &["Keyboard", "Agents"];
+/// How many recently run commands the palette lists first.
+const RECENT_COMMANDS: usize = 5;
+
 impl App {
     /// Open the palette as the Quick Switcher, or asking for a command's parameters.
     pub(crate) fn open_switcher(&mut self) {
@@ -129,6 +135,33 @@ impl App {
     }
 
     /// The command list. Returns `false` when a command ran (the palette closes).
+    /// The palette's commands for query `q` (lowercase): the best fuzzy match of the label in
+    /// the user's language, the English one or the id first. Nothing typed: the commands last
+    /// run from the palette first, then the others but those made for keys and agents (Move
+    /// Left, Delete Backward, Set Selection…), which a search still finds.
+    pub(crate) fn palette_commands(&self, q: &str) -> Vec<&pyrite_engine::CommandSpec> {
+        let mut ranked: Vec<(i32, &pyrite_engine::CommandSpec)> = self
+            .session
+            .registry()
+            .all()
+            .iter()
+            .filter_map(|spec| {
+                // The label in the user's language first, then the English one and the id.
+                let label = pyrite_engine::fuzzy::score(q, tr(spec.label)).map(|m| m.score.saturating_add(10));
+                let english = pyrite_engine::fuzzy::score(q, spec.label).map(|m| m.score.saturating_add(5));
+                label.max(english).max(pyrite_engine::fuzzy::score(q, spec.id).map(|m| m.score)).map(|sc| (sc, spec))
+            })
+            .collect();
+        if q.is_empty() {
+            let recent = &self.recent_commands;
+            ranked.retain(|(_, spec)| !SEARCHED_ONLY.contains(&spec.location) || recent.contains(&spec.id));
+            ranked.sort_by_key(|(_, spec)| recent.iter().position(|r| *r == spec.id).unwrap_or(usize::MAX));
+        } else {
+            ranked.sort_by_key(|a| std::cmp::Reverse(a.0));
+        }
+        ranked.into_iter().map(|(_, spec)| spec).collect()
+    }
+
     pub(crate) fn palette_list(&mut self, ctx: &egui::Context, pal: &mut Palette, enter: bool) -> bool {
         enum Pick {
             Command(&'static str),
@@ -213,28 +246,9 @@ impl App {
                 })
                 .collect()
         } else {
-            // Best fuzzy match of the label (or the id) first.
-            let mut ranked: Vec<(i32, &pyrite_engine::CommandSpec)> = self
-                .session
-                .registry()
-                .all()
-                .iter()
-                .filter_map(|spec| {
-                    // The label in the user's language first, then the English one and the id.
-                    let label = pyrite_engine::fuzzy::score(&q, tr(spec.label)).map(|m| m.score.saturating_add(10));
-                    let english = pyrite_engine::fuzzy::score(&q, spec.label).map(|m| m.score.saturating_add(5));
-                    label
-                        .max(english)
-                        .max(pyrite_engine::fuzzy::score(&q, spec.id).map(|m| m.score))
-                        .map(|sc| (sc, spec))
-                })
-                .collect();
-            if !q.is_empty() {
-                ranked.sort_by_key(|a| std::cmp::Reverse(a.0));
-            }
-            ranked
+            self.palette_commands(&q)
                 .into_iter()
-                .map(|(_, spec)| Item {
+                .map(|spec| Item {
                     icon: spec.icon,
                     pick: Pick::Command(spec.id),
                     label: tr(spec.label).to_string(),
@@ -286,8 +300,11 @@ impl App {
             .min_width(560.0)
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
+                let input = self.look.style(&[Node::new("palette"), Node::new("input")]);
                 let edit = ui.add(
                     egui::TextEdit::singleline(&mut pal.query)
+                        .font(self.look.font(&input))
+                        .margin(look::inset(&input))
                         .hint_text(match &pal.choices {
                             Some(c) => tr(c.hint),
                             None if pal.notes => tr("Type a note name…"),
@@ -410,6 +427,9 @@ impl App {
             }
             Pick::Command(id) => *id,
         };
+        self.recent_commands.retain(|r| *r != id);
+        self.recent_commands.insert(0, id);
+        self.recent_commands.truncate(RECENT_COMMANDS);
         // Rename has its own dialog (App::run opens it).
         if item.params && id != "file.rename" {
             // Ask for the parameters, starting from the command's example.

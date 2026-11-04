@@ -72,6 +72,8 @@ pub struct App {
     /// The editors of the panes without the focus, by pane id (they paint the tab each shows).
     pane_editors: std::collections::HashMap<u64, Editor>,
     palette: Option<Palette>,
+    /// The commands last run from the palette, most recent first (it lists them first).
+    recent_commands: Vec<&'static str>,
     explorer: Explorer,
     backlinks: Backlinks,
     /// The search pane (left panel).
@@ -169,6 +171,7 @@ impl App {
             editor: Editor::default(),
             pane_editors: std::collections::HashMap::new(),
             palette: None,
+            recent_commands: Vec::new(),
             explorer: Explorer::default(),
             backlinks: Backlinks::default(),
             search: panels::SearchPane::default(),

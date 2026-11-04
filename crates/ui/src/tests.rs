@@ -1159,6 +1159,37 @@ fn the_status_bar_shows_what_belongs_to_the_tab() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The palette, nothing typed: the commands last run from it first, and not the keyboard's
+/// own and the agents' (Move Left, Set Selection…), which a search still finds (owner's
+/// review, 2026-11-04).
+#[test]
+fn the_palette_lists_recent_commands_first() {
+    let mut s = Session::new(sample_document());
+    s.run("select.text", &json!({"text": "command"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let first = |h: &Harness<'static, App>, q: &str| h.state().palette_commands(q).first().map(|c| c.id);
+    assert!(h.state().palette_commands("").iter().all(|c| !["Keyboard", "Agents"].contains(&c.location)));
+    assert!(h.state().palette_commands("move left").iter().any(|c| c.id == "caret.left"));
+    h.key_press_modifiers(Modifiers::COMMAND, Key::P);
+    h.run();
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().type_text("bold");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().session.tab.doc.block(1).is_some_and(|b| b.text.contains("**command**")));
+    assert_eq!(first(&h, ""), Some("format.bold"));
+    // Running another one puts it in front.
+    h.key_press_modifiers(Modifiers::COMMAND, Key::P);
+    h.run();
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().type_text("italic");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    let ids: Vec<_> = h.state().palette_commands("").iter().take(2).map(|c| c.id).collect();
+    assert_eq!(ids, ["format.italic", "format.bold"]);
+}
+
 /// A text setting runs its command when typing ends (Enter), not at each key.
 #[test]
 fn a_text_setting_runs_its_command_on_enter() {

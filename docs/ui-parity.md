@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (a light theme and a dark theme in the settings) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (the palette lists recent commands first) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -15,7 +15,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Bookmarks | notes, headings, folders, searches, groups; drag to reorder | a left pane (`workspace.showBookmarks`): notes, headings, folders, searches in order; a click opens, Mod+click in a new tab; the menu moves up/down or removes; Bookmark in a note's menu; saved in `.pyrite/bookmarks.json`, a vault's Obsidian list read (never written), its groups flattened; follow moves; no groups, no dragging | 🟡 |
 | Random note | opens a random note | `nav.openRandomNote` (palette), never the open note | ✅ |
 | Shortcuts | | `CommandSpec::shortcut` | 🟡 |
-| Command palette | fuzzy search, arrows, Enter | fuzzy search with each command's icon; arrows, Page Up/Down scroll to the selection; Enter runs; required parameters asked for (JSON, prefilled with the example) | 🟡 |
+| Command palette | fuzzy search, arrows, Enter | fuzzy search with each command's icon; nothing typed: the five commands last run from it first (kept for the session only), and not the keys' and agents' own (Move Left, Set Selection…), which a search finds; arrows, Page Up/Down scroll to the selection; Enter runs; required parameters asked for (JSON, prefilled with the example) | 🟡 |
 | Editor: Live Preview | syntax hidden except on the caret's line | same, from `crates/render` runs (headings, emphasis, links and aliases, embeds, lists, to-dos drawn in code, quotes, code fences, comments, math as code) | 🟡 |
 | Editor: Source mode, Reading view | `Mod+E` toggles Reading view | `workspace.toggleSourceMode`, `workspace.togglePreviewMode` (`Mod+E`); Reading view takes no typing | 🟡 |
 | Editor: caret, selection, mouse | | caret and multi-line selection painted from the layout; click, Shift+click, drag; click a checkbox toggles it; click a rendered link (or Mod+click) follows it; Up/Down/Page Up/Page Down by visual rows; copy, cut, paste; IME commit | 🟡 |
@@ -47,6 +47,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-04 | minor | Command palette: recent commands first, the keys' and agents' commands only when searched |
 | 2026-11-04 | minor | Settings › Appearance: scheme with the system's, a light theme and a dark theme |
 | 2026-10-23 | minor | One title bar (tabs, panel toggles, window buttons); the ribbon; the left panel's foot |
 | 2026-10-22 | minor | Code highlighting, footnotes |

@@ -34,6 +34,16 @@ ship a feature through a panic path, and fix a crash before building on top of i
   manifest takes them with `[lints] workspace = true` (`cargo xtask layers` checks). Tests may
   unwrap (`clippy.toml`).
 
+## Code quality: the best possible, and clear
+
+Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its code must be of the best quality you can give it while staying clear: someone new to it should understand a function by reading it once.
+
+- **The right design, not the first patch that works.** Fix the cause, not the symptom. A number gets a named constant and the reason for its value. A value computed again and again (at every frame, for every line) is kept until what it depends on changes.
+- **Clear before clever.** Short functions named for what they do; types that say what a value is; comments that say *why*, not *what*. No abstraction for a single use, nothing written "in case".
+- **Refactoring is often the right call.** When the code you change has grown unclear (a function doing several things, a file too long to follow, the same logic written twice), clean it up as part of the work, in its own commit before or after the change. Keep it to the code your work touches and to what makes it clearer now: don't reshuffle working code for taste, rename across the codebase, or rewrite a module on your own initiative ([`docs/refactoring.md`](docs/refactoring.md) holds the planned refactorings).
+- **Say what you traded.** If you settle for a compromise (a simplification, a known limit, a test that checks less than it should), say so in the commit message and in your report, and list it in [`docs/gaps.md`](docs/gaps.md) when it is a gap.
+- **Prove it before saying it.** A change is done when a test fails without it and passes with it, and, for the window, when a screenshot shows it (see *Running and looking at the app*). Report only what you checked.
+
 ## Assets: nothing from Obsidian 1.8.10 or any proprietary product
 
 **Non-negotiable.** Breaking it is the worst mistake you can make in this repo.

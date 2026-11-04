@@ -152,15 +152,7 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
         let first = doc.blocks.iter().find(|b| !b.text.trim().is_empty());
         let same = first.is_some_and(|b| b.kind.heading_level() == Some(1));
         if !same {
-            let title = Span {
-                text: t.clone(),
-                font: FontKey::heading(opts.serif),
-                color: TEXT,
-                strike: false,
-                mark: false,
-                rise: false,
-                math: None,
-            };
+            let title = Span::plain(t.clone(), FontKey::heading(opts.serif), TEXT);
             paras.push(Para { spans: vec![title], ..Para::empty(base * 2.2, 0.0, base * 1.2) });
         }
     }
@@ -231,6 +223,7 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
                             last.spans.push(layout::Span {
                                 text: " ".into(),
                                 math: None,
+                                glyph: None,
                                 rise: false,
                                 ..first.clone()
                             });
@@ -459,11 +452,15 @@ impl Pager {
                 );
             }
             for (x, span, w) in &l.pieces {
+                let x = x0 + x;
+                if let Some(g) = span.glyph {
+                    draw_glyph(page, g, x, baseline, span_size(p, span), span.color);
+                    continue;
+                }
                 let text = span.text.trim_end_matches('\n');
                 if text.is_empty() {
                     continue;
                 }
-                let x = x0 + x;
                 if let Some(m) = &span.math {
                     draw_math(page, fonts, m, x, baseline, p.size * MATH_INLINE, span.color);
                     continue;
@@ -507,6 +504,81 @@ impl Pager {
         self.pages.push(self.page);
         (self.pages, self.pictures)
     }
+}
+
+/// A glyph at `x` on the baseline, `size` its text's size: a task's box (filled and ticked
+/// when done), a bullet, or an icon's outline, centred on the capitals.
+fn draw_glyph(page: &mut String, g: layout::Glyph, x: f32, baseline: f32, size: f32, color: Rgb) {
+    let side = size * 0.8;
+    let (left, bottom) = (x + size * 0.05, baseline + size * 0.36 - side / 2.0);
+    // (Its colours and line widths stay inside it.)
+    page.push_str("q\n");
+    match g {
+        layout::Glyph::Task(done) => {
+            let w = (size / 14.0).max(0.6);
+            let box_color = LINK;
+            let _ = writeln!(page, "{} {} {w:.2} w", color_op(box_color, false), color_op(box_color, true));
+            if done {
+                let _ = writeln!(page, "{left:.2} {bottom:.2} {side:.2} {side:.2} re f");
+                let p = |fx: f32, fy: f32| (left + fx * side, bottom + (1.0 - fy) * side);
+                let ((ax, ay), (bx, by), (cx, cy)) = (p(0.22, 0.52), p(0.42, 0.72), p(0.78, 0.30));
+                let _ = writeln!(
+                    page,
+                    "1 1 1 RG {:.2} w 1 J 1 j {ax:.2} {ay:.2} m {bx:.2} {by:.2} l {cx:.2} {cy:.2} l S",
+                    (size / 9.0).max(0.8)
+                );
+            } else {
+                let _ = writeln!(page, "{left:.2} {bottom:.2} {side:.2} {side:.2} re S");
+            }
+        }
+        layout::Glyph::Bullet => {
+            // A dot at the middle of the lowercase letters, under the box's centre.
+            let (cx, cy, r) = (left + side / 2.0, baseline + size * 0.27, (size * 0.16).max(1.0));
+            let k = r * 0.5523;
+            let _ = writeln!(
+                page,
+                "{} {:.2} {cy:.2} m {:.2} {:.2} {:.2} {:.2} {cx:.2} {:.2} c {:.2} {:.2} {:.2} {:.2} {:.2} {cy:.2} c \
+                 {:.2} {:.2} {:.2} {:.2} {cx:.2} {:.2} c {:.2} {:.2} {:.2} {:.2} {:.2} {cy:.2} c f",
+                color_op(LINK, false),
+                cx + r,
+                cx + r,
+                cy + k,
+                cx + k,
+                cy + r,
+                cy + r,
+                cx - k,
+                cy + r,
+                cx - r,
+                cy + k,
+                cx - r,
+                cx - r,
+                cy - k,
+                cx - k,
+                cy - r,
+                cy - r,
+                cx + k,
+                cy - r,
+                cx + r,
+                cy - k,
+                cx + r,
+            );
+        }
+        layout::Glyph::Icon(name) => {
+            let d = crate::icons::path(name).unwrap_or("");
+            let scale = side / 24.0;
+            let _ = writeln!(page, "{} {:.2} w 1 J 1 j", color_op(color, true), (2.2 * scale).max(0.6));
+            for (pts, closed) in crate::icons::outline(d) {
+                // The grid's y goes down, the page's up.
+                let at = |q: &crate::icons::Pt| (left + q.x * scale, bottom + side - q.y * scale);
+                for (k, q) in pts.iter().enumerate() {
+                    let (px, py) = at(q);
+                    let _ = write!(page, "{px:.2} {py:.2} {} ", if k == 0 { "m" } else { "l" });
+                }
+                let _ = writeln!(page, "{}", if closed { "s" } else { "S" });
+            }
+        }
+    }
+    page.push_str("Q\n");
 }
 
 /// "n / N" centred at the foot of each page.

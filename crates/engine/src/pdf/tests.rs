@@ -166,7 +166,7 @@ fn strict_line_breaks_join_a_paragraphs_lines() {
             .filter(|t| !t.trim().is_empty())
             .collect()
     };
-    assert_eq!(texts(true), ["one two  ", "three four", "•  item", "five"]);
+    assert_eq!(texts(true), ["one two  ", "three four", "item", "five"], "(the bullet is drawn)");
     assert_eq!(texts(false).len(), 6);
 }
 
@@ -218,4 +218,43 @@ fn a_tall_inline_formula_makes_room_in_the_pdf() {
     };
     let (plain, tall) = (pages("$x$"), pages("$\\begin{pmatrix} a \\\\ b \\\\ c \\end{pmatrix}$"));
     assert!(tall > plain, "{plain} {tall}");
+}
+
+/// #5 review (owner's, 2026-11-04): a task's box is drawn (ticked when done), not written
+/// `[x]`; a bullet is a dot where a box is, so that their texts start together; a callout's
+/// title has its type's icon.
+#[test]
+fn boxes_bullets_and_callout_icons_are_drawn() {
+    let doc = Document::from_text("- [ ] todo\n- [x] done\n- item\n\n> [!note] Title\n> body").unwrap();
+    let (pdf, _) = export(&doc, &Options::default()).unwrap();
+    let page = contents(&pdf);
+    // Each glyph is drawn between `q` and `Q` lines.
+    let mut glyphs: Vec<String> = Vec::new();
+    let mut inside: Option<String> = None;
+    for line in page.lines() {
+        match (line, inside.as_mut()) {
+            ("q", None) => inside = Some(String::new()),
+            ("Q", Some(_)) => glyphs.extend(inside.take()),
+            (l, Some(g)) => {
+                g.push_str(l);
+                g.push('\n');
+            }
+            _ => {}
+        }
+    }
+    // (The fonts' streams are inflated too: only the page's text counts.)
+    glyphs.retain(|g| g.is_ascii() && (g.contains(" rg") || g.contains(" RG")));
+    assert_eq!(glyphs.len(), 4, "two boxes, a bullet, an icon: {glyphs:#?}");
+    assert!(glyphs[0].contains(" re S") && !glyphs[0].contains("1 1 1 RG"), "an empty box");
+    assert!(glyphs[1].contains(" re f") && glyphs[1].contains("1 1 1 RG"), "a ticked box");
+    assert!(glyphs[2].trim_end().ends_with("c f"), "a dot");
+    assert!(glyphs[3].matches(" l ").count() > 4, "the note icon's outline");
+    // The texts of the three items start at the same x.
+    let xs: Vec<f32> = page
+        .lines()
+        .filter(|l| l.starts_with("BT ") && l.contains(" Td "))
+        .filter_map(|l| l.split(" Td ").next()?.split_whitespace().rev().nth(1)?.parse().ok())
+        .take(3)
+        .collect();
+    assert!(xs.len() == 3 && xs.iter().all(|x| (x - xs[0]).abs() < 0.01), "{xs:?}");
 }

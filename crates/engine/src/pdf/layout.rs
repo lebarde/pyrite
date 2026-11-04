@@ -21,7 +21,23 @@ pub(super) struct Span {
     pub(super) rise: bool,
     /// Inline math: drawn from its layout (the span's text is its linear form).
     pub(super) math: Option<std::sync::Arc<MathLayout>>,
+    /// Drawn in place of text, [`GLYPH_EM`] wide: a task's box, a bullet, a callout's icon.
+    pub(super) glyph: Option<Glyph>,
 }
+
+/// What a span draws instead of text.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Glyph {
+    /// A task's box, ticked when done.
+    Task(bool),
+    /// A list item's bullet, where a task's box is (their texts start together).
+    Bullet,
+    /// An icon of [`crate::icons`], by name (a callout's type).
+    Icon(&'static str),
+}
+
+/// The width of a [`Glyph`] and the room after it, in ems.
+pub(super) const GLYPH_EM: f32 = 1.35;
 
 /// A list level's indent, in points.
 pub(super) const LIST_INDENT: f32 = 14.0;
@@ -51,6 +67,13 @@ pub(super) struct Para {
     pub(super) justify: bool,
 }
 
+impl Span {
+    /// Text in one font and colour, nothing else about it.
+    pub(super) fn plain(text: String, font: FontKey, color: Rgb) -> Span {
+        Span { text, font, color, strike: false, mark: false, rise: false, math: None, glyph: None }
+    }
+}
+
 impl Para {
     /// A paragraph with nothing in it yet, of this size and room above and below.
     pub(super) fn empty(size: f32, space_before: f32, space_after: f32) -> Para {
@@ -68,15 +91,6 @@ impl Para {
             math: None,
             picture: None,
         }
-    }
-}
-
-/// Characters a font may lack, as text it has.
-fn stand_in(c: char) -> Option<&'static str> {
-    match c {
-        '☐' => Some("[ ] "),
-        '☑' => Some("[x] "),
-        _ => None,
     }
 }
 
@@ -178,18 +192,31 @@ pub(super) fn para_of(
     // Prose fills the measure, as in a book: paragraphs, list items, quotes; not headings or
     // code.
     p.justify = heading.is_none() && matches!(rl.elem.tag, "p" | "li" | "blockquote");
+    let done = rl.elem.classes.contains(&"done");
     for r in &rl.runs {
-        // The icons the screen draws in code (a callout's, its chevron, a footnote's way back).
-        let icon = ["callout-icon", "callout-fold", "footnote-backref"];
-        if r.nodes.iter().any(|n| n.classes.first().is_some_and(|c| icon.contains(c))) {
+        // What the screen draws in code: a task's box and a callout's icon are drawn here too;
+        // a callout's chevron and a footnote's way back mean nothing on paper.
+        let class = |c: &str| r.nodes.iter().any(|n| n.classes.contains(&c));
+        let glyph = match role {
+            _ if r.display == Display::Hidden => None,
+            _ if class("checkbox") => Some(Glyph::Task(done)),
+            _ if class("bullet") && matches!(r.display, Display::Replace(_)) => Some(Glyph::Bullet),
+            Role::Callout(kind, _) if class("callout-icon") => {
+                crate::icons::path(kind.class).map(|_| Glyph::Icon(kind.class))
+            }
+            _ => None,
+        };
+        if let Some(g) = glyph {
+            p.spans.push(Span { glyph: Some(g), ..Span::plain(String::new(), FontKey::text(serif), color_line) });
+            continue;
+        }
+        if class("callout-icon") || class("callout-fold") || class("footnote-backref") {
             continue;
         }
         let piece = match r.display {
             Display::Hidden => continue,
             Display::Text => text.get(r.range.clone()).unwrap_or("").to_string(),
-            Display::Replace(s) => {
-                s.chars().map(|c| stand_in(c).map_or_else(|| c.to_string(), str::to_string)).collect()
-            }
+            Display::Replace(s) => s.to_string(),
             Display::Math => {
                 let tex = text.get(r.range.clone()).unwrap_or("");
                 let layout = math::layout(tex, math::display_inline(text, &r.range));
@@ -201,6 +228,7 @@ pub(super) fn para_of(
                     mark: false,
                     rise: false,
                     math: Some(std::sync::Arc::new(layout)),
+                    glyph: None,
                 });
                 continue;
             }
@@ -240,9 +268,9 @@ pub(super) fn para_of(
         // A serif page's headings are in its sans (Libertinus Sans Bold).
         let font =
             if heading.is_some() && serif && !mono { FontKey::Heading } else { FontKey::of(bold, italic, mono, serif) };
-        p.spans.push(Span { text: piece, font, color, strike, mark, rise, math: None });
+        p.spans.push(Span { text: piece, font, color, strike, mark, rise, math: None, glyph: None });
     }
-    if p.spans.iter().all(|s| s.text.trim().is_empty()) && p.background.is_none() {
+    if p.spans.iter().all(|s| s.text.trim().is_empty() && s.glyph.is_none()) && p.background.is_none() {
         // An empty line: a little space.
         p.spans.clear();
         p.space_after = base * 0.5;
@@ -314,6 +342,17 @@ pub(super) fn break_lines(fonts: &mut Fonts, p: &Para, width: f32) -> Vec<Placed
     let mut x = 0.0f32;
     for span in &p.spans {
         let size = span_size(p, span);
+        if span.glyph.is_some() {
+            // A glyph is one word.
+            let w = size * GLYPH_EM;
+            if x + w > width && x > 0.0 {
+                lines.push(PlacedLine { pieces: std::mem::take(&mut cur) });
+                x = 0.0;
+            }
+            cur.push((x, span.clone(), w));
+            x += w;
+            continue;
+        }
         if let Some(m) = &span.math {
             // A formula is one word.
             let w = m.width * size * MATH_INLINE;

@@ -20,6 +20,18 @@ pub struct Dialog {
     editing: Option<(String, String)>,
 }
 
+/// The window's size when it first opens (smaller when the main window is), and the least it
+/// can be resized to.
+const DEFAULT_SIZE: egui::Vec2 = egui::vec2(860.0, 620.0);
+const MIN_SIZE: egui::Vec2 = egui::vec2(560.0, 320.0);
+/// Room left around it, and above it, when it first opens.
+const MARGIN: f32 = 20.0;
+const TOP: f32 = 60.0;
+/// The window's id (its title changes with the language).
+pub(crate) const WINDOW_ID: &str = "settings";
+/// The column of sections.
+const SECTIONS_WIDTH: f32 = 160.0;
+
 /// A field of a description (null when it is missing).
 fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
     v.get(k).unwrap_or(&Value::Null)
@@ -40,16 +52,27 @@ impl App {
         // The theme's own accent, shown when no accent is set.
         let accent = self.look.style(&[]).var("--accent").and_then(|c| rgb(&c)).unwrap_or([128, 128, 128]);
         let mut runs: Vec<(String, Value)> = Vec::new();
+        // Large by default, within the window; moved by its title, resized by its edges
+        // (egui keeps both while Pyrite runs).
+        let screen = ctx.content_rect();
+        let size = egui::vec2(
+            DEFAULT_SIZE.x.min(screen.width() - 2.0 * MARGIN).max(MIN_SIZE.x),
+            DEFAULT_SIZE.y.min(screen.height() - 2.0 * MARGIN - TOP).max(MIN_SIZE.y),
+        );
         egui::Window::new(tr("Settings"))
+            .id(egui::Id::new(WINDOW_ID))
             .open(&mut open)
             .collapsible(false)
-            .resizable(false)
-            .default_width(620.0)
-            .anchor(Align2::CENTER_TOP, [0.0, 60.0])
+            .resizable(true)
+            .movable(true)
+            .min_size(MIN_SIZE)
+            .default_size(size)
+            .pivot(Align2::CENTER_TOP)
+            .default_pos(egui::pos2(screen.center().x, screen.top() + TOP))
             .show(ctx, |ui| {
                 ui.horizontal_top(|ui| {
                     ui.vertical(|ui| {
-                        ui.set_width(130.0);
+                        ui.set_width(SECTIONS_WIDTH);
                         for (i, sec) in sections.iter().enumerate() {
                             let label = tr(at(sec, "label").as_str().unwrap_or(""));
                             if ui.selectable_label(i == dialog.section, label).clicked() {
@@ -59,13 +82,19 @@ impl App {
                         }
                     });
                     ui.separator();
-                    ui.vertical(|ui| {
-                        ui.set_width(440.0);
-                        let settings = sections.get(dialog.section).and_then(|s| at(s, "settings").as_array());
-                        for set in settings.into_iter().flatten() {
-                            setting(ui, set, accent, &mut dialog, &mut runs);
-                            ui.separator();
-                        }
+                    // The settings take what the sections leave of the width, as it is resized,
+                    // and scroll when they don't fit. One under the other: the scroll area alone
+                    // would lay them out in a row, as its parent does.
+                    let rest = ui.available_width().max(0.0);
+                    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                        ui.vertical(|ui| {
+                            ui.set_width(rest);
+                            let settings = sections.get(dialog.section).and_then(|s| at(s, "settings").as_array());
+                            for set in settings.into_iter().flatten() {
+                                setting(ui, set, accent, &mut dialog, &mut runs);
+                                ui.separator();
+                            }
+                        });
                     });
                 });
             });
@@ -86,7 +115,8 @@ fn setting(ui: &mut egui::Ui, set: &Value, accent: [u8; 3], dialog: &mut Dialog,
     let value = &at(set, "value");
     ui.horizontal(|ui| {
         ui.vertical(|ui| {
-            ui.set_width(250.0);
+            // The name and its description take a little over half the width, the control the rest.
+            ui.set_width((ui.available_width() * 0.55).max(200.0));
             let label = tr(at(set, "label").as_str().unwrap_or(""));
             if at(set, "kind").as_str() == Some("toggle") {
                 // A switch: its name is its label (a click on either toggles it).

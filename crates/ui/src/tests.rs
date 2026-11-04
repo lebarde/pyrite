@@ -991,6 +991,51 @@ fn the_formatting_bar_is_hidden_from_the_settings() {
     assert!(h.state().settings.is_none());
 }
 
+/// Owner's bug (2026-11-04): the settings window is larger than it was (620 points), and it
+/// moves by its title and resizes by its corner.
+#[test]
+fn the_settings_window_is_large_movable_and_resizable() {
+    fn drag(h: &mut Harness<'static, App>, from: egui::Pos2, by: egui::Vec2) {
+        let button = |pos, pressed| egui::Event::PointerButton {
+            pos,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        };
+        h.event(egui::Event::PointerMoved(from));
+        h.run();
+        h.event(button(from, true));
+        h.run();
+        for i in 1..=4 {
+            h.event(egui::Event::PointerMoved(from + by * (i as f32 / 4.0)));
+            h.run();
+        }
+        h.event(button(from + by, false));
+        h.run();
+    }
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Comma);
+    h.run();
+    let id = egui::Id::new(crate::settings::WINDOW_ID);
+    let rect = |h: &Harness<'static, App>| h.ctx.memory(|m| m.area_rect(id)).expect("the settings window");
+    let first = rect(&h);
+    assert!(first.width() > 800.0, "{first:?}");
+    assert!(first.max.x <= 900.0 && first.max.y <= 600.0, "{first:?}");
+    // Its title bar moves it.
+    drag(&mut h, first.left_top() + egui::vec2(200.0, 12.0), egui::vec2(-10.0, -40.0));
+    let moved = rect(&h);
+    assert!((moved.min.y - first.min.y + 40.0).abs() < 4.0, "{first:?} → {moved:?}");
+    assert!((moved.min.x - first.min.x + 10.0).abs() < 4.0, "{first:?} → {moved:?}");
+    assert!((moved.width() - first.width()).abs() < 2.0, "{moved:?}");
+    // Its bottom-right corner resizes it.
+    drag(&mut h, moved.right_bottom() - egui::vec2(2.0, 2.0), egui::vec2(-150.0, -100.0));
+    let smaller = rect(&h);
+    assert!(smaller.width() < moved.width() - 100.0, "{moved:?} → {smaller:?}");
+    assert!(smaller.height() < moved.height() - 60.0, "{moved:?} → {smaller:?}");
+    assert!(h.state().settings.is_some());
+}
+
 /// Typing `[[` lists the notes; typing narrows them, Down and Enter write the link;
 /// Escape closes the list and Enter is a line break again.
 #[test]

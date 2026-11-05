@@ -2634,3 +2634,21 @@ msgstr "{lines} 行保持不变：区分大小写才能替换它们。"
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "已替换 {notes} 篇笔记中的 {matches} 处"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "开关 CSS 片段"
+
+msgid "List CSS Snippets"
+msgstr "列出 CSS 片段"
+
+msgid "Reload CSS Snippets"
+msgstr "重新加载 CSS 片段"
+
+msgid "Open Snippets Folder"
+msgstr "打开片段文件夹"
+
+msgid "CSS snippets"
+msgstr "CSS 片段"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "仓库 .pyrite/snippets 文件夹中的 .css 文件：开启后各自叠加到主题上"

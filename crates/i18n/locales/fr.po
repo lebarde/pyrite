@@ -2749,3 +2749,21 @@ msgstr "{lines} lignes restent telles quelles : respectez la casse pour les atte
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "{matches} occurrences remplacées dans {notes} notes"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Activer ou désactiver un extrait CSS"
+
+msgid "List CSS Snippets"
+msgstr "Lister les extraits CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Recharger les extraits CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Ouvrir le dossier des extraits"
+
+msgid "CSS snippets"
+msgstr "Extraits CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Les fichiers .css du dossier .pyrite/snippets du coffre : chacun s’ajoute au thème quand il est activé"

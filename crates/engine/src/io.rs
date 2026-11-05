@@ -148,6 +148,26 @@ pub fn read_text(access: &FileAccess, p: &Path, max: usize) -> Result<String, Cm
     String::from_utf8(bytes).map_err(|_| CmdError::Failed(format!("{}: not UTF-8 text", p.display())))
 }
 
+/// The names, without their extension and in order, of the `.{ext}` files directly in a folder
+/// (none if it can't be read), at most `max` of them.
+pub fn file_stems(access: &FileAccess, dir: &Path, ext: &str, max: usize) -> Vec<String> {
+    let Ok(rd) = access
+        .check_read(dir)
+        .and_then(|d| fs::read_dir(&d).map_err(|e| CmdError::Failed(format!("{}: {e}", dir.display()))))
+    else {
+        return Vec::new();
+    };
+    let mut names: Vec<String> = rd
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_file() && p.extension().is_some_and(|x| x == ext))
+        .filter_map(|p| p.file_stem().map(|n| n.to_string_lossy().into_owned()))
+        .collect();
+    names.sort();
+    names.truncate(max);
+    names
+}
+
 /// Write a small text file atomically (settings, themes), creating its folders.
 pub fn write_text(access: &FileAccess, p: &Path, text: &str) -> Result<PathBuf, CmdError> {
     if let Some(parent) = p.parent() {

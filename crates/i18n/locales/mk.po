@@ -2654,3 +2654,21 @@ msgstr "Редови без промена: {lines}. Внимавајте на �
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Заменети совпаѓања: {matches}, белешки: {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Вклучи или исклучи CSS исечок"
+
+msgid "List CSS Snippets"
+msgstr "Список на CSS исечоци"
+
+msgid "Reload CSS Snippets"
+msgstr "Повторно вчитај CSS исечоци"
+
+msgid "Open Snippets Folder"
+msgstr "Отвори папка со исечоци"
+
+msgid "CSS snippets"
+msgstr "CSS исечоци"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Датотеките .css од папката .pyrite/snippets на трезорот: секоја ја дополнува темата кога е вклучена"

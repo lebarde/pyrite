@@ -2653,3 +2653,21 @@ msgstr "{lines} línur haldast óbreyttar: virtu há- og lágstafi til að ná t
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Skipt út {matches} samsvörunum í {notes} minnispunktum"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Kveikja eða slökkva á CSS-búta"
+
+msgid "List CSS Snippets"
+msgstr "Telja upp CSS-búta"
+
+msgid "Reload CSS Snippets"
+msgstr "Endurhlaða CSS-búta"
+
+msgid "Open Snippets Folder"
+msgstr "Opna möppu bútanna"
+
+msgid "CSS snippets"
+msgstr "CSS-bútar"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr ".css-skrárnar í möppunni .pyrite/snippets í hvelfingunni: hver bætist við þemað þegar kveikt er á henni"

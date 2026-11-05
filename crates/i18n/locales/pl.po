@@ -2652,3 +2652,21 @@ msgstr "Wiersze bez zmian: {lines}. Aby do nich dotrzeć, uwzględnij wielkość
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Zamieniono dopasowań: {matches}, notatek: {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Włącz lub wyłącz fragment CSS"
+
+msgid "List CSS Snippets"
+msgstr "Lista fragmentów CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Wczytaj ponownie fragmenty CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Otwórz folder fragmentów"
+
+msgid "CSS snippets"
+msgstr "Fragmenty CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Pliki .css z folderu .pyrite/snippets sejfu: każdy po włączeniu uzupełnia motyw"

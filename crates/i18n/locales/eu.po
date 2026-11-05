@@ -2655,3 +2655,21 @@ msgstr "{lines} lerro dauden bezala geratzen dira: bereizi maiuskulak haietara i
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "{matches} bat-etortze ordeztu dira {notes} oharretan"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Aktibatu edo desaktibatu CSS zatia"
+
+msgid "List CSS Snippets"
+msgstr "Zerrendatu CSS zatiak"
+
+msgid "Reload CSS Snippets"
+msgstr "Birkargatu CSS zatiak"
+
+msgid "Open Snippets Folder"
+msgstr "Ireki zatien karpeta"
+
+msgid "CSS snippets"
+msgstr "CSS zatiak"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Biltegiko .pyrite/snippets karpetako .css fitxategiak: bakoitza gaiari gehitzen zaio aktibatzean"

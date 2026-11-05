@@ -2652,3 +2652,21 @@ msgstr "Рядків без змін: {lines}. Щоб дістатися до н
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Замінено збігів: {matches}, нотаток: {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Увімкнути або вимкнути фрагмент CSS"
+
+msgid "List CSS Snippets"
+msgstr "Список фрагментів CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Перезавантажити фрагменти CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Відкрити теку фрагментів"
+
+msgid "CSS snippets"
+msgstr "Фрагменти CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Файли .css із теки .pyrite/snippets сховища: кожен доповнює тему, коли ввімкнений"

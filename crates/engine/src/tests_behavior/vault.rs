@@ -317,6 +317,13 @@ fn every_setting_is_a_command_that_accepts_its_values() {
     let mut count = 0;
     for sec in desc["sections"].as_array().unwrap() {
         for set in sec["settings"].as_array().unwrap() {
+            if set["kind"] == json!("actions") {
+                for action in set["actions"].as_array().unwrap() {
+                    s.run(action["command"].as_str().unwrap(), &json!({})).unwrap();
+                    count += 1;
+                }
+                continue;
+            }
             let cmd = set["command"].as_str().unwrap();
             assert!(s.registry().get(cmd).is_some(), "{cmd}");
             let param = set["param"].as_str().unwrap_or("");
@@ -712,4 +719,54 @@ fn a_single_theme_from_older_settings_goes_to_its_schemes() {
         assert!(saved.get("theme").is_none() && saved["darkTheme"]["name"] == json!(dark), "{saved}");
         let _ = std::fs::remove_dir_all(&dir);
     }
+}
+
+/// The snippets folder: its files are listed, turned on and off without being touched, and
+/// come back on with the vault; editing a file outside is never overwritten.
+#[test]
+fn snippets_are_files_turned_on_and_off() {
+    let (dir, mut s) = temp_vault("snippets");
+    let folder = dir.join(".pyrite/snippets");
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(folder.join("wide.css"), "editor { max-width: none }").unwrap();
+    std::fs::write(folder.join("notes.txt"), "not a snippet").unwrap();
+
+    let listed = s.run("appearance.listSnippets", &json!({})).unwrap();
+    assert_eq!(listed["snippets"], json!([{"name": "wide", "on": false}]));
+
+    s.run("appearance.setSnippet", &json!({"name": "wide", "value": true})).unwrap();
+    assert_eq!(s.appearance.snippets.len(), 1);
+    // Twice is the same as once.
+    s.run("appearance.setSnippet", &json!({"name": "wide", "value": true})).unwrap();
+    assert_eq!(s.appearance.snippets.len(), 1);
+
+    // Edited outside, then any setting saved: the file stays as the user left it.
+    std::fs::write(folder.join("wide.css"), "editor { max-width: 90% }").unwrap();
+    s.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
+    assert_eq!(std::fs::read_to_string(folder.join("wide.css")).unwrap(), "editor { max-width: 90% }");
+
+    // Reloading reads it again.
+    s.run("appearance.reloadSnippets", &json!({})).unwrap();
+    assert!(s.appearance.snippets[0].css.contains("90%"));
+
+    // It stays on with the vault, and off once turned off: its file stays.
+    let mut t = Session::new(Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.appearance.snippet_list(), vec![("wide".to_string(), true)]);
+    t.run("appearance.setSnippet", &json!({"name": "wide", "value": false})).unwrap();
+    assert_eq!(t.appearance.snippet_list(), vec![("wide".to_string(), false)]);
+    assert!(folder.join("wide.css").exists());
+
+    // A snippet whose file went away turns off when reloading, and says so.
+    s.run("appearance.reloadSnippets", &json!({})).unwrap();
+    std::fs::remove_file(folder.join("wide.css")).unwrap();
+    let r = s.run("appearance.reloadSnippets", &json!({})).unwrap();
+    assert_eq!(r["problems"].as_array().unwrap().len(), 1);
+    assert!(s.appearance.snippets.is_empty());
+
+    // Names can't leave the folder.
+    let e = s.run("appearance.setSnippet", &json!({"name": "../../secret", "value": true}));
+    assert!(e.is_err());
+    let _ = std::fs::remove_dir_all(&dir);
 }

@@ -2653,3 +2653,21 @@ msgstr "{lines} rreshta mbeten siç janë: përputh shkronjat e mëdha për t'i 
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "U zëvendësuan {matches} përputhje në {notes} shënime"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Aktivizo ose çaktivizo copëzën CSS"
+
+msgid "List CSS Snippets"
+msgstr "Listo copëzat CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Ringarko copëzat CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Hap dosjen e copëzave"
+
+msgid "CSS snippets"
+msgstr "Copëza CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Skedarët .css të dosjes .pyrite/snippets të kasafortës: secili i shtohet temës kur aktivizohet"

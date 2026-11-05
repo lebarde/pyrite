@@ -2775,3 +2775,26 @@ fn a_serif_text_font_is_painted_in_serif() {
     s.run("appearance.setFont", &json!({"role": "text"})).unwrap();
     assert_eq!(family(&s, "editor > p"), named("serif"));
 }
+
+/// Settings › CSS snippets lists the files of the folder; a switch turns one on, which the
+/// theme shows, and off.
+#[test]
+fn the_settings_list_the_snippets_with_a_switch_each() {
+    let (dir, s) = vault("snippets");
+    let folder = dir.join(".pyrite/snippets");
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(folder.join("wide.css"), "editor { max-width: none }").unwrap();
+    let mut h = harness(s);
+    h.state_mut().run("workspace.openSettings", json!({}));
+    h.run();
+    h.get_all_by_label("CSS snippets").next().unwrap().click();
+    h.run();
+    h.get_by_label("Reload CSS Snippets");
+    h.get_all_by_label("wide").next().unwrap().click();
+    h.run();
+    assert_eq!(h.state().session.appearance.snippet_list(), vec![("wide".to_string(), true)]);
+    h.get_all_by_label("wide").next().unwrap().click();
+    h.run();
+    assert_eq!(h.state().session.appearance.snippet_list(), vec![("wide".to_string(), false)]);
+    let _ = std::fs::remove_dir_all(&dir);
+}

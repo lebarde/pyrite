@@ -2659,3 +2659,21 @@ msgstr "{lines} linja jibqgħu kif inhuma: qabbel l-ittri kbar biex tilħaqhom."
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Ġew sostitwiti {matches} tqabbil f'{notes} nota"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Ixgħel jew itfi snippet CSS"
+
+msgid "List CSS Snippets"
+msgstr "Elenka s-snippets CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Erġa’ tella’ s-snippets CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Iftaħ il-folder tas-snippets"
+
+msgid "CSS snippets"
+msgstr "Snippets CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Il-fajls .css tal-folder .pyrite/snippets tal-kaxxa: kull wieħed iżid mat-tema meta jinxtegħel"

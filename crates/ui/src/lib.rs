@@ -317,6 +317,7 @@ impl App {
                 "nav.quickSwitcher" => self.open_switcher(),
                 "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
                 "workspace.openHelp" => self.help = result.as_ref().ok().cloned(),
+                "appearance.snippetsFolder" => self.show_folder(result.as_ref().ok()),
                 "canvas.addMedia" if params.get("file").is_none() => {
                     let items = result.as_ref().ok().map(media_list).unwrap_or_default();
                     self.choose_media(items, json!({}));
@@ -698,6 +699,14 @@ impl App {
         self.table_picker(&ctx);
         if let Some(text) = self.copied.take() {
             ctx.copy_text(text);
+        }
+    }
+
+    /// Open in the file manager the folder a command named (the engine only names it).
+    fn show_folder(&mut self, result: Option<&Value>) {
+        let Some(path) = result.and_then(|r| r.get("path")?.as_str()) else { return };
+        if let Err(e) = pyrite_engine::desktop::open_folder(std::path::Path::new(path)) {
+            self.session.status = e.to_string();
         }
     }
 

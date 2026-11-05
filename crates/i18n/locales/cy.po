@@ -2663,3 +2663,21 @@ msgstr "Mae {lines} llinell yn aros fel y maent: cydweddwch y priflythrennau i'w
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Amnewidiwyd {matches} canlyniad mewn {notes} nodyn"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Troi pyt CSS ymlaen neu i ffwrdd"
+
+msgid "List CSS Snippets"
+msgstr "Rhestru pytiau CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Ail-lwytho pytiau CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Agor ffolder y pytiau"
+
+msgid "CSS snippets"
+msgstr "Pytiau CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Ffeiliau .css ffolder .pyrite/snippets y gladdgell: mae pob un yn ychwanegu at y thema pan fydd ymlaen"

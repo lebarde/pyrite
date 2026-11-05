@@ -2647,3 +2647,21 @@ msgstr "{lines} linjer forblir uendret: skill mellom store og små bokstaver for
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Erstattet {matches} treff i {notes} notater"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Slå CSS-snutt av eller på"
+
+msgid "List CSS Snippets"
+msgstr "List CSS-snutter"
+
+msgid "Reload CSS Snippets"
+msgstr "Last inn CSS-snutter på nytt"
+
+msgid "Open Snippets Folder"
+msgstr "Åpne mappen med snutter"
+
+msgid "CSS snippets"
+msgstr "CSS-snutter"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr ".css-filene i hvelvets mappe .pyrite/snippets: hver legges til temaet når den er slått på"

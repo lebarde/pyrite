@@ -2656,3 +2656,21 @@ msgstr "Ennallaan pysyviä rivejä: {lines}. Huomioi kirjainkoko, jotta tavoitat
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Korvattu osumia: {matches}, muistiinpanoja: {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Ota CSS-katkelma käyttöön tai pois"
+
+msgid "List CSS Snippets"
+msgstr "Luettele CSS-katkelmat"
+
+msgid "Reload CSS Snippets"
+msgstr "Lataa CSS-katkelmat uudelleen"
+
+msgid "Open Snippets Folder"
+msgstr "Avaa katkelmakansio"
+
+msgid "CSS snippets"
+msgstr "CSS-katkelmat"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Holvin .pyrite/snippets-kansion .css-tiedostot: kukin täydentää teemaa, kun se on käytössä"

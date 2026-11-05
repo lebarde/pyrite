@@ -2655,3 +2655,21 @@ msgstr "{lines} regels blijven zoals ze zijn: let op hoofdletters om ze te berei
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "{matches} overeenkomsten vervangen in {notes} notities"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "CSS-fragment aan- of uitzetten"
+
+msgid "List CSS Snippets"
+msgstr "CSS-fragmenten weergeven"
+
+msgid "Reload CSS Snippets"
+msgstr "CSS-fragmenten opnieuw laden"
+
+msgid "Open Snippets Folder"
+msgstr "Map met fragmenten openen"
+
+msgid "CSS snippets"
+msgstr "CSS-fragmenten"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "De .css-bestanden in de map .pyrite/snippets van de kluis: elk bestand vult het thema aan zodra het aanstaat"

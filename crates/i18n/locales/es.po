@@ -2746,3 +2746,21 @@ msgstr "{lines} líneas quedan como están: distingue mayúsculas para alcanzarl
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Reemplazadas {matches} coincidencias en {notes} notas"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Activar o desactivar fragmento CSS"
+
+msgid "List CSS Snippets"
+msgstr "Listar fragmentos CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Recargar fragmentos CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Abrir carpeta de fragmentos"
+
+msgid "CSS snippets"
+msgstr "Fragmentos CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Los archivos .css de la carpeta .pyrite/snippets del baúl: cada uno se suma al tema al activarlo"

@@ -2648,3 +2648,21 @@ msgstr "Muutmata ridu: {lines}. Nendeni jõudmiseks arvesta tähesuurust."
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Asendatud vasteid: {matches}, märkmeid: {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Lülita CSS-i katke sisse või välja"
+
+msgid "List CSS Snippets"
+msgstr "Loetle CSS-i katked"
+
+msgid "Reload CSS Snippets"
+msgstr "Laadi CSS-i katked uuesti"
+
+msgid "Open Snippets Folder"
+msgstr "Ava katkete kaust"
+
+msgid "CSS snippets"
+msgstr "CSS-i katked"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Hoidla kausta .pyrite/snippets .css-failid: igaüks täiendab sisselülitatuna teemat"

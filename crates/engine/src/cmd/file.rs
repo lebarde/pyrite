@@ -634,6 +634,7 @@ fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
         None => (json!({"loaded": false}), crate::options::Options::default(), json!({"loaded": false})),
     };
     s.options = options;
+    s.appearance.scan_snippets(&s.access, s.settings_dir().as_deref());
     // Best effort: a list that can't be saved never keeps the vault from opening. A temporary
     // vault isn't listed (opened again from the list, it would be an ordinary vault).
     let remembered =

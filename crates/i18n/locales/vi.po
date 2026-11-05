@@ -2644,3 +2644,21 @@ msgstr "{lines} dòng giữ nguyên: hãy khớp chữ hoa chữ thường để
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Đã thay {matches} kết quả trong {notes} ghi chú"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Bật hoặc tắt đoạn CSS"
+
+msgid "List CSS Snippets"
+msgstr "Liệt kê các đoạn CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Tải lại các đoạn CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Mở thư mục đoạn"
+
+msgid "CSS snippets"
+msgstr "Các đoạn CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Các tệp .css trong thư mục .pyrite/snippets của kho: mỗi tệp bổ sung vào chủ đề khi được bật"

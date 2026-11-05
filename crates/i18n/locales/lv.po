@@ -2653,3 +2653,21 @@ msgstr "Nemainītas rindas: {lines}. Lai tās sasniegtu, ievērojiet reģistru."
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Aizstātas atbilstības: {matches}, piezīmes: {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Ieslēgt vai izslēgt CSS fragmentu"
+
+msgid "List CSS Snippets"
+msgstr "Uzskaitīt CSS fragmentus"
+
+msgid "Reload CSS Snippets"
+msgstr "Pārlādēt CSS fragmentus"
+
+msgid "Open Snippets Folder"
+msgstr "Atvērt fragmentu mapi"
+
+msgid "CSS snippets"
+msgstr "CSS fragmenti"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Glabātavas mapes .pyrite/snippets .css faili: ieslēgts katrs papildina motīvu"

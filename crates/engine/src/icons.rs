@@ -582,7 +582,12 @@ pub fn for_command(id: &str) -> &'static str {
         "document.setTitle" | "appearance.setFont" | "appearance.systemFonts" => "type",
         "appearance.setScheme" | "appearance.toggleScheme" | "appearance.setSystemScheme" => "contrast",
         "appearance.setTheme" | "appearance.listThemes" => "palette",
-        "appearance.addSnippet" | "appearance.removeSnippet" | "graph.data" => "braces",
+        "appearance.addSnippet"
+        | "appearance.removeSnippet"
+        | "appearance.setSnippet"
+        | "appearance.listSnippets"
+        | "appearance.reloadSnippets"
+        | "graph.data" => "braces",
         "appearance.setAccentColor" => "droplet",
         "appearance.setFontSize" => "text-size",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
@@ -626,7 +631,7 @@ pub fn for_command(id: &str) -> &'static str {
         "file.copyPath" => "copy",
         "file.copySystemPath" => "terminal",
         "vault.tree" => "folder-tree",
-        "vault.browse" | "vault.folders" | "vault.completeFolder" => "folder",
+        "vault.browse" | "vault.folders" | "vault.completeFolder" | "appearance.snippetsFolder" => "folder",
         "vault.open" => "vault",
         "vault.recent" | "vault.openLast" => "history",
         "vault.forget" => "x",

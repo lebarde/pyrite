@@ -2654,3 +2654,21 @@ msgstr "Rânduri neschimbate: {lines}. Potriviți literele mari pentru a ajunge 
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Potriviri înlocuite: {matches}, note: {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Activează sau dezactivează fragment CSS"
+
+msgid "List CSS Snippets"
+msgstr "Listează fragmentele CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Reîncarcă fragmentele CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Deschide dosarul de fragmente"
+
+msgid "CSS snippets"
+msgstr "Fragmente CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Fișierele .css din dosarul .pyrite/snippets al seifului: fiecare se adaugă temei când este activat"

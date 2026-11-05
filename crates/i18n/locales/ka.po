@@ -2649,3 +2649,21 @@ msgstr "{lines} სტრიქონი უცვლელი რჩება: 
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "ჩანაცვლდა {matches} დამთხვევა {notes} ჩანაწერში"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "CSS ფრაგმენტის ჩართვა ან გამორთვა"
+
+msgid "List CSS Snippets"
+msgstr "CSS ფრაგმენტების სია"
+
+msgid "Reload CSS Snippets"
+msgstr "CSS ფრაგმენტების ხელახლა ჩატვირთვა"
+
+msgid "Open Snippets Folder"
+msgstr "ფრაგმენტების საქაღალდის გახსნა"
+
+msgid "CSS snippets"
+msgstr "CSS ფრაგმენტები"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "საცავის .pyrite/snippets საქაღალდის .css ფაილები: ჩართვისას თითოეული ემატება თემას"

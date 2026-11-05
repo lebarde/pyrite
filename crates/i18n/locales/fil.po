@@ -2657,3 +2657,21 @@ msgstr "{lines} linya ang mananatili: itugma ang case para maabot ang mga ito."
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Napalitan ang {matches} tugma sa {notes} tala"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "I-on o i-off ang CSS snippet"
+
+msgid "List CSS Snippets"
+msgstr "Ilista ang mga CSS snippet"
+
+msgid "Reload CSS Snippets"
+msgstr "I-reload ang mga CSS snippet"
+
+msgid "Open Snippets Folder"
+msgstr "Buksan ang folder ng mga snippet"
+
+msgid "CSS snippets"
+msgstr "Mga CSS snippet"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Ang mga .css file sa folder na .pyrite/snippets ng vault: bawat isa ay nadaragdag sa tema kapag naka-on"

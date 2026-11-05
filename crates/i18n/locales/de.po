@@ -2751,3 +2751,21 @@ msgstr "{lines} Zeilen bleiben unverändert: Groß-/Kleinschreibung beachten, um
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "{matches} Treffer in {notes} Notizen ersetzt"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "CSS-Snippet ein- oder ausschalten"
+
+msgid "List CSS Snippets"
+msgstr "CSS-Snippets auflisten"
+
+msgid "Reload CSS Snippets"
+msgstr "CSS-Snippets neu laden"
+
+msgid "Open Snippets Folder"
+msgstr "Snippet-Ordner öffnen"
+
+msgid "CSS snippets"
+msgstr "CSS-Snippets"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Die .css-Dateien im Ordner .pyrite/snippets des Tresors: Jede ergänzt das Design, wenn sie eingeschaltet ist"

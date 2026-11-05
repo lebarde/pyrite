@@ -2651,3 +2651,21 @@ msgstr "Өзгермейтін жолдар: {lines}. Оларға жету үш
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Ауыстырылды: сәйкестік {matches}, жазба {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "CSS үзіндісін қосу не өшіру"
+
+msgid "List CSS Snippets"
+msgstr "CSS үзінділерінің тізімі"
+
+msgid "Reload CSS Snippets"
+msgstr "CSS үзінділерін қайта жүктеу"
+
+msgid "Open Snippets Folder"
+msgstr "Үзінділер қалтасын ашу"
+
+msgid "CSS snippets"
+msgstr "CSS үзінділері"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Қойманың .pyrite/snippets қалтасындағы .css файлдары: әрқайсысы қосылғанда тақырыпқа үстеледі"

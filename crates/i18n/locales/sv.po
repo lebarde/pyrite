@@ -2652,3 +2652,21 @@ msgstr "{lines} rader förblir oförändrade: matcha skiftläge för att nå dem
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Ersatte {matches} träffar i {notes} anteckningar"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Slå på eller av CSS-snutt"
+
+msgid "List CSS Snippets"
+msgstr "Lista CSS-snuttar"
+
+msgid "Reload CSS Snippets"
+msgstr "Läs in CSS-snuttar igen"
+
+msgid "Open Snippets Folder"
+msgstr "Öppna mappen med snuttar"
+
+msgid "CSS snippets"
+msgstr "CSS-snuttar"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr ".css-filerna i valvets mapp .pyrite/snippets: var och en läggs till temat när den är på"

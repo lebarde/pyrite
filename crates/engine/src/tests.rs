@@ -725,6 +725,9 @@ fn every_text_the_window_shows_is_translated() {
             check(set["label"].as_str().unwrap_or(""), "setting");
             check(set["doc"].as_str().unwrap_or(""), "setting's doc");
             check(set["unit"].as_str().unwrap_or(""), "unit");
+            for a in set["actions"].as_array().into_iter().flatten() {
+                check(a["label"].as_str().unwrap_or(""), "action");
+            }
             for o in set["options"].as_array().into_iter().flatten() {
                 let label = o["label"].as_str().unwrap_or("");
                 if !names.contains(&label) {

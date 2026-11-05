@@ -40,7 +40,11 @@ fn choice(
 /// - `text`: `value` is a string, set with `{param: string}` (`placeholder`: what an empty one
 ///   means);
 /// - `color`: `value` is `#rrggbb` (or null: the theme's own), set with `{param: colour}`, reset
-///   with `{}`.
+///   with `{}`;
+/// - `actions`: no value, a button for each of `actions` (`label`, `command`, `enabled`).
+///
+/// `params`, when there: more parameters of its command. `literal`: `label` is a name of the
+/// user's, not a text to translate.
 pub fn describe(s: &Session) -> Value {
     let a = &s.appearance;
     let mode = match a.mode {
@@ -94,7 +98,7 @@ pub fn describe(s: &Session) -> Value {
             .iter()
             .map(|l| (l.code().to_string(), l.name().to_string(), json!({"language": l.code()}))),
     );
-    json!({"sections": [
+    let mut description = json!({"sections": [
         {"id": "general", "label": "General", "settings": [
             choice("language", "Language", "The language of the menus, settings and messages. Automatic: the system's", &s.language_choice, "app.setLanguage", languages),
             {"id": "hints", "label": "Show shortcut hints", "doc": "The status bar shows the keys useful where you are: Pyrite teaches itself as you use it", "kind": "toggle", "value": a.hints, "command": "appearance.toggleHints", "param": "value"},
@@ -140,7 +144,11 @@ pub fn describe(s: &Session) -> Value {
             choice("interfaceFont", "Interface font", "The panels', bars' and menus' font", a.settings.font_interface.as_deref().unwrap_or("default"), "appearance.setFont", fonts("interface")),
             {"id": "fontSize", "label": "Font size", "doc": "The note's text size, in pixels", "kind": "number", "value": a.settings.font_size, "min": FONT_SIZES.start(), "max": FONT_SIZES.end(), "unit": "px", "reset": true, "command": "appearance.setFontSize", "param": "size"},
         ]},
-    ]})
+    ]});
+    if let Some(sections) = description.get_mut("sections").and_then(Value::as_array_mut) {
+        sections.push(snippets_section(s));
+    }
+    description
 }
 
 /// A scheme's theme setting: its value, and the themes made for the scheme (the default, the
@@ -161,5 +169,29 @@ fn theme_choice(current: Option<&Sheet>, scheme: Scheme) -> (String, Vec<(String
 }
 
 fn open_settings(s: &mut Session, _: NoParams) -> CmdResult {
+    s.appearance.scan_snippets(&s.access, s.settings_dir().as_deref());
     Ok(describe(s))
+}
+
+/// The snippets section: what can be done with the folder, then a switch for each snippet.
+/// A snippet's name is a file's, shown as it is.
+fn snippets_section(s: &Session) -> Value {
+    let vault = s.settings_dir().is_some();
+    let folder = json!({
+        "id": "snippetsFolder", "label": "CSS snippets", "kind": "actions",
+        "doc": "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on",
+        "actions": [
+            {"label": "Reload CSS Snippets", "command": "appearance.reloadSnippets", "enabled": vault},
+            {"label": "Open Snippets Folder", "command": "appearance.snippetsFolder", "enabled": vault},
+        ],
+    });
+    let list = s.appearance.snippet_list();
+    let switches = list.iter().map(|(name, on)| {
+        json!({
+            "id": format!("snippet:{name}"), "label": name, "literal": true, "doc": "", "kind": "toggle",
+            "value": on, "command": "appearance.setSnippet", "param": "value", "params": {"name": name},
+        })
+    });
+    let settings: Vec<Value> = std::iter::once(folder).chain(switches).collect();
+    json!({"id": "snippets", "label": "CSS snippets", "settings": settings})
 }

@@ -2651,3 +2651,21 @@ msgstr "Řádky beze změny: {lines}. Abyste na ně dosáhli, rozlišujte veliko
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Nahrazeno shod: {matches}, poznámek: {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Zapnout nebo vypnout úryvek CSS"
+
+msgid "List CSS Snippets"
+msgstr "Seznam úryvků CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Znovu načíst úryvky CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Otevřít složku úryvků"
+
+msgid "CSS snippets"
+msgstr "Úryvky CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Soubory .css ze složky .pyrite/snippets trezoru: každý po zapnutí doplňuje motiv"

@@ -2747,3 +2747,21 @@ msgstr "{lines} righe restano come sono: rispetta le maiuscole per raggiungerle.
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Sostituite {matches} occorrenze in {notes} note"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Attiva o disattiva snippet CSS"
+
+msgid "List CSS Snippets"
+msgstr "Elenca snippet CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Ricarica snippet CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Apri cartella degli snippet"
+
+msgid "CSS snippets"
+msgstr "Snippet CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "I file .css della cartella .pyrite/snippets della cassaforte: ciascuno si aggiunge al tema quando è attivo"

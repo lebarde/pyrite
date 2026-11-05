@@ -9,13 +9,15 @@ use pyrite_render::Mode;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use crate::{FileAccess, io};
+use crate::{CmdError, FileAccess, io};
 use pyrite_style::{
     ComputedStyle, DEFAULT_CSS, Diagnostic, Node, Rgba, Scheme, State, Stylesheet, Theme, Variants, parse, parse_linted,
 };
 
 /// Most CSS snippets a session keeps.
 pub const MAX_SNIPPETS: usize = 64;
+/// Most files the snippets folder lists.
+const MAX_SNIPPET_FILES: usize = 512;
 
 /// The built-in theme, parsed once.
 fn builtin() -> Arc<Stylesheet> {
@@ -248,8 +250,11 @@ pub struct Appearance {
     pub mode: Mode,
     /// The user's theme for each scheme, layered over the built-in one.
     pub themes: Themes,
-    /// Snippets, layered over the theme, in order.
+    /// The snippets turned on, layered over the theme, in order.
     pub snippets: Vec<Sheet>,
+    /// The snippets the vault's folder holds, as last looked at ([`Self::scan_snippets`]): the
+    /// settings window draws from this at every frame, so it doesn't read the folder.
+    pub snippet_files: Vec<String>,
     /// Accent colour, fonts, text size: layered last.
     pub settings: ThemeSettings,
     /// The formatting bar shows in the note's frame (Settings › Editor).
@@ -273,6 +278,7 @@ impl Default for Appearance {
             mode: Mode::LivePreview,
             themes: Themes::default(),
             snippets: Vec::new(),
+            snippet_files: Vec::new(),
             settings: ThemeSettings::default(),
             format_bar: true,
             format_bar_bottom: false,
@@ -426,6 +432,9 @@ pub struct Settings {
     pub hints: Option<bool>,
 }
 
+/// The folder of the CSS snippets, in the vault's settings folder.
+pub const SNIPPETS_DIR: &str = "snippets";
+
 /// A name usable as a file name: letters, digits, space, `-`, `_`, `.`, not starting with a
 /// dot, at most 64 characters. Anything else is replaced by `-`.
 pub fn file_name(name: &str) -> String {
@@ -469,17 +478,15 @@ impl Appearance {
         }
     }
 
-    /// Save the settings and the CSS of the theme and snippets into the vault's settings folder
-    /// ([`crate::Session::settings_dir`]). Best effort: the change is made either way; the
-    /// report says whether it was saved.
+    /// Save the settings and the CSS of the themes into the vault's settings folder
+    /// ([`crate::Session::settings_dir`]). A snippet's file isn't written here: it is the
+    /// user's to edit, and what is in memory may be older ([`Self::write_snippet`]). Best
+    /// effort: the change is made either way; the report says whether it was saved.
     pub fn save(&self, access: &FileAccess, settings: Option<&Path>) -> Value {
         let Some(root) = settings else { return json!({"saved": false, "reason": NOT_SAVED}) };
         let mut files: Vec<(PathBuf, String)> = Vec::new();
         for t in self.themes.distinct().filter(|t| !t.builtin) {
             files.push((sheet_path(root, "themes", &t.name), t.css.clone()));
-        }
-        for sn in &self.snippets {
-            files.push((sheet_path(root, "snippets", &sn.name), sn.css.clone()));
         }
         let json = serde_json::to_string_pretty(&self.settings()).unwrap_or_default();
         files.push((root.join(SETTINGS_FILE), json));
@@ -489,6 +496,36 @@ impl Appearance {
             }
         }
         json!({"saved": true})
+    }
+
+    /// Look again at which snippets the vault's folder holds.
+    pub fn scan_snippets(&mut self, access: &FileAccess, settings: Option<&Path>) {
+        self.snippet_files = settings
+            .map(|root| io::file_stems(access, &root.join(SNIPPETS_DIR), "css", MAX_SNIPPET_FILES))
+            .unwrap_or_default();
+    }
+
+    /// Every snippet known, by name, with whether it is on: those of the folder, and those
+    /// turned on that have no file (no vault is open, or it was deleted).
+    pub fn snippet_list(&self) -> Vec<(String, bool)> {
+        let on = |file: &str| self.snippets.iter().any(|s| file_name(&s.name) == file);
+        let mut list: Vec<(String, bool)> = self.snippet_files.iter().map(|f| (f.clone(), on(f))).collect();
+        let without_file = |s: &&Sheet| !self.snippet_files.contains(&file_name(&s.name));
+        list.extend(self.snippets.iter().filter(without_file).map(|s| (s.name.clone(), true)));
+        list.sort();
+        list
+    }
+
+    /// The snippet `name` as its file is now.
+    pub fn read_snippet(access: &FileAccess, settings: &Path, name: &str) -> Result<Sheet, CmdError> {
+        let file = file_name(name);
+        let path = sheet_path(settings, SNIPPETS_DIR, &file);
+        Ok(Sheet::new(file, io::read_text(access, &path, pyrite_style::parse::MAX_CSS_BYTES)?))
+    }
+
+    /// Write a snippet's file, for one that comes from a command rather than from the folder.
+    pub fn write_snippet(access: &FileAccess, settings: &Path, name: &str, css: &str) -> Result<(), CmdError> {
+        io::write_text(access, &sheet_path(settings, SNIPPETS_DIR, name), css).map(|_| ())
     }
 
     /// Load the vault's settings from its settings folder, if it has any. Missing or
@@ -547,7 +584,7 @@ impl Appearance {
                 Themes { light: light.as_ref().and_then(&mut theme), dark: dark.as_ref().and_then(&mut theme) }
             }
         };
-        self.snippets = settings.snippets.iter().take(MAX_SNIPPETS).filter_map(|n| read("snippets", n)).collect();
+        self.snippets = settings.snippets.iter().take(MAX_SNIPPETS).filter_map(|n| read(SNIPPETS_DIR, n)).collect();
         problems.extend(unknown_builtin);
         // Values from the file are checked like a command's parameters; bad ones are dropped.
         let accent = settings.accent.as_deref().map(|c| (c, pyrite_style::value::parse_color(c)));

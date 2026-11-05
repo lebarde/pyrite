@@ -2663,3 +2663,21 @@ msgstr "Fanann {lines} líne mar atá siad: meaitseáil an cás chun iad a shroi
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Athchuireadh {matches} toradh i {notes} nóta"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Cuir blúire CSS ar siúl nó as"
+
+msgid "List CSS Snippets"
+msgstr "Liostaigh blúirí CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Athluchtaigh blúirí CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Oscail fillteán na mblúirí"
+
+msgid "CSS snippets"
+msgstr "Blúirí CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Comhaid .css fhillteán .pyrite/snippets an taisce: cuireann gach ceann leis an téama nuair a bhíonn sé ar siúl"

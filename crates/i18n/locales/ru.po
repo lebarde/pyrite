@@ -2654,3 +2654,21 @@ msgstr "Строк без изменений: {lines}. Чтобы их затр�
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Заменено совпадений: {matches}, заметок: {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Включить или выключить фрагмент CSS"
+
+msgid "List CSS Snippets"
+msgstr "Список фрагментов CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Перезагрузить фрагменты CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Открыть папку фрагментов"
+
+msgid "CSS snippets"
+msgstr "Фрагменты CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Файлы .css из папки .pyrite/snippets хранилища: каждый дополняет тему, когда включён"

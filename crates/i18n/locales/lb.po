@@ -2657,3 +2657,21 @@ msgstr "{lines} Zeilen bleiwe wéi se sinn: Grouss- a Klengschreiwung beuechten,
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "{matches} Treffer an {notes} Notizen ersat"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "CSS-Snippet un- oder ausschalten"
+
+msgid "List CSS Snippets"
+msgstr "CSS-Snippets oplëschten"
+
+msgid "Reload CSS Snippets"
+msgstr "CSS-Snippets nei lueden"
+
+msgid "Open Snippets Folder"
+msgstr "Snippet-Dossier opmaachen"
+
+msgid "CSS snippets"
+msgstr "CSS-Snippets"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "D'.css-Fichieren aus dem Dossier .pyrite/snippets vum Tresor: all eenzelen ergänzt den Design, wann en ageschalt ass"

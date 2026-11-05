@@ -22,6 +22,19 @@ pub fn data_dir() -> Option<PathBuf> {
         .or_else(|| io::home().filter(|h| !h.as_os_str().is_empty()).map(|h| h.join(".local/share")))
 }
 
+/// Show a folder in the system's file manager. It runs on its own: this doesn't wait for it.
+pub fn open_folder(folder: &Path) -> Result<(), CmdError> {
+    let opener = if cfg!(target_os = "macos") {
+        "open"
+    } else if cfg!(target_os = "windows") {
+        "explorer"
+    } else {
+        "xdg-open"
+    };
+    let spawned = std::process::Command::new(opener).arg(folder).spawn();
+    spawned.map(|_| ()).map_err(|e| CmdError::Failed(format!("{opener}: {e}")))
+}
+
 /// The desktop entry launching `exe`. Paths with characters the entry's `Exec` key would need
 /// to escape (quotes, `$`, `` ` ``, `\`, line breaks) are refused rather than half escaped.
 pub fn entry(exe: &Path) -> Result<String, CmdError> {

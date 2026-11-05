@@ -2649,3 +2649,21 @@ msgstr "{lines} satır olduğu gibi kalır: onlara ulaşmak için büyük/küç�
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "{notes} notta {matches} eşleşme değiştirildi"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "CSS parçacığını aç veya kapat"
+
+msgid "List CSS Snippets"
+msgstr "CSS parçacıklarını listele"
+
+msgid "Reload CSS Snippets"
+msgstr "CSS parçacıklarını yeniden yükle"
+
+msgid "Open Snippets Folder"
+msgstr "Parçacık klasörünü aç"
+
+msgid "CSS snippets"
+msgstr "CSS parçacıkları"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Kasanın .pyrite/snippets klasöründeki .css dosyaları: her biri açıldığında temaya eklenir"

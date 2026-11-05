@@ -2648,3 +2648,21 @@ msgstr "{lines} sətir olduğu kimi qalır: onlara çatmaq üçün hərf registr
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "{notes} qeyddə {matches} uyğunluq əvəz edildi"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "CSS fraqmentini aç və ya bağla"
+
+msgid "List CSS Snippets"
+msgstr "CSS fraqmentlərini sadala"
+
+msgid "Reload CSS Snippets"
+msgstr "CSS fraqmentlərini yenidən yüklə"
+
+msgid "Open Snippets Folder"
+msgstr "Fraqmentlər qovluğunu aç"
+
+msgid "CSS snippets"
+msgstr "CSS fraqmentləri"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Anbarın .pyrite/snippets qovluğundakı .css faylları: hər biri açıldıqda mövzuya əlavə olunur"

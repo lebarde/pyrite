@@ -2654,3 +2654,21 @@ msgstr "{lines} sor változatlan marad: az eléréséhez ügyeljen a kis- és na
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "{matches} találat cserélve {notes} jegyzetben"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "CSS-kódrészlet be- vagy kikapcsolása"
+
+msgid "List CSS Snippets"
+msgstr "CSS-kódrészletek listázása"
+
+msgid "Reload CSS Snippets"
+msgstr "CSS-kódrészletek újratöltése"
+
+msgid "Open Snippets Folder"
+msgstr "Kódrészletek mappájának megnyitása"
+
+msgid "CSS snippets"
+msgstr "CSS-kódrészletek"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "A széf .pyrite/snippets mappájának .css-fájljai: bekapcsolva mindegyik kiegészíti a témát"

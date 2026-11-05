@@ -2635,3 +2635,21 @@ msgstr "{lines}개 줄은 그대로입니다. 대소문자를 구분하면 바�
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "노트 {notes}개에서 {matches}건을 바꿨습니다"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "CSS 스니펫 켜기 또는 끄기"
+
+msgid "List CSS Snippets"
+msgstr "CSS 스니펫 목록"
+
+msgid "Reload CSS Snippets"
+msgstr "CSS 스니펫 다시 불러오기"
+
+msgid "Open Snippets Folder"
+msgstr "스니펫 폴더 열기"
+
+msgid "CSS snippets"
+msgstr "CSS 스니펫"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "보관함의 .pyrite/snippets 폴더에 있는 .css 파일: 켜면 테마에 더해집니다"

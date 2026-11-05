@@ -2649,3 +2649,21 @@ msgstr "{lines} baris tetap seperti semula: cocokkan huruf besar-kecil untuk men
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "{matches} kecocokan diganti di {notes} catatan"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Aktifkan atau nonaktifkan cuplikan CSS"
+
+msgid "List CSS Snippets"
+msgstr "Daftar cuplikan CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Muat ulang cuplikan CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Buka folder cuplikan"
+
+msgid "CSS snippets"
+msgstr "Cuplikan CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Berkas .css di folder .pyrite/snippets brankas: masing-masing menambah tema saat diaktifkan"

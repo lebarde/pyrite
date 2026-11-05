@@ -11,7 +11,7 @@ use pyrite_render::{
 use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
-use crate::appearance::{FONT_SIZES, FontRole, MAX_SNIPPETS, SchemeMode, Sheet, font_name};
+use crate::appearance::{Appearance, FONT_SIZES, FontRole, MAX_SNIPPETS, SchemeMode, Sheet, file_name, font_name};
 use crate::params::{FilePath, NoParams, Schema, Toggle};
 use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
 
@@ -112,6 +112,14 @@ params! {
 }
 
 params! {
+    pub struct SetSnippet {
+        /// A file of the snippets folder, without `.css`.
+        name: String,
+        value: bool,
+    }
+}
+
+params! {
     pub struct Accent {
         /// A CSS colour.
         color: Option<String>,
@@ -195,6 +203,9 @@ params! {
     }
 }
 
+/// Why a command that needs the vault's settings folder can't run.
+const NO_VAULT: &str = "no vault is open";
+
 /// Largest theme or snippet accepted.
 const MAX_CSS: usize = pyrite_style::parse::MAX_CSS_BYTES;
 
@@ -238,7 +249,21 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"name": "big-headings", "css": "h1 { font-size: 2.4em; }"}"#)
             .keeps_document(),
         CommandSpec::new("appearance.removeSnippet", "Remove CSS Snippet", "Settings › Appearance", remove_snippet)
+            .note("turned off: its file stays in the snippets folder")
             .example(r#"{"name": "big-headings"}"#)
+            .keeps_document(),
+        CommandSpec::new("appearance.setSnippet", "Turn CSS Snippet On or Off", "Settings › Appearance", set_snippet)
+            .note("a file of the snippets folder; see appearance.listSnippets")
+            .example(r#"{"name": "big-headings", "value": false}"#)
+            .keeps_document(),
+        CommandSpec::new("appearance.listSnippets", "List CSS Snippets", "Settings › Appearance", list_snippets)
+            .keeps_document(),
+        CommandSpec::new("appearance.reloadSnippets", "Reload CSS Snippets", "Settings › Appearance", reload_snippets)
+            .note("reads the folder and the files of the snippets turned on again")
+            .keeps_document(),
+        CommandSpec::new("appearance.snippetsFolder", "Open Snippets Folder", "Settings › Appearance", snippets_folder)
+            .when(needs_settings_folder)
+            .note("creates the folder and names it; the window opens it in the file manager")
             .keeps_document(),
         CommandSpec::new("appearance.setAccentColor", "Set Accent Color", "Settings › Appearance", set_accent)
             .note("none: the theme's own")
@@ -513,13 +538,88 @@ fn add_snippet(s: &mut Session, v: AddSnippet) -> CmdResult {
         return Err(CmdError::Params(format!("at most {MAX_SNIPPETS} snippets")));
     }
     let sheet = Sheet::new(name.clone(), css);
-    let report = json!({"snippet": name, "replaced": replaces, "rules": sheet.parsed.rules.len(), "diagnostics": diagnostics_json(&sheet.parsed.diagnostics)});
+    let mut report = json!({"snippet": name, "replaced": replaces, "rules": sheet.parsed.rules.len(), "diagnostics": diagnostics_json(&sheet.parsed.diagnostics)});
+    if let Some(dir) = s.settings_dir()
+        && let Err(e) = Appearance::write_snippet(&s.access, &dir, &name, &sheet.css)
+        && let Some(o) = report.as_object_mut()
+    {
+        o.insert("file".into(), json!({"saved": false, "reason": e.to_string()}));
+    }
     match s.appearance.snippets.iter_mut().find(|x| x.name == name) {
         Some(old) => *old = sheet,
         None => s.appearance.snippets.push(sheet),
     }
     s.appearance.rebuild();
+    s.appearance.scan_snippets(&s.access, s.settings_dir().as_deref());
     done(s, report)
+}
+
+fn needs_settings_folder(s: &Session) -> Option<&'static str> {
+    s.settings_dir().is_none().then_some(NO_VAULT)
+}
+
+fn set_snippet(s: &mut Session, v: SetSnippet) -> CmdResult {
+    let file = file_name(&v.name);
+    let on = s.appearance.snippets.iter().position(|x| file_name(&x.name) == file);
+    let mut report = json!({"snippet": file, "value": v.value});
+    match (v.value, on) {
+        (true, None) => {
+            if s.appearance.snippets.len() >= MAX_SNIPPETS {
+                return Err(CmdError::Params(format!("at most {MAX_SNIPPETS} snippets")));
+            }
+            let dir = s.settings_dir().ok_or_else(|| CmdError::Disabled(NO_VAULT.into()))?;
+            let sheet = Appearance::read_snippet(&s.access, &dir, &file)?;
+            if let Some(o) = report.as_object_mut() {
+                o.insert("diagnostics".into(), Value::Array(diagnostics_json(&sheet.parsed.diagnostics)));
+            }
+            s.appearance.snippets.push(sheet);
+        }
+        (false, Some(i)) => {
+            s.appearance.snippets.remove(i);
+        }
+        // Already as asked.
+        _ => return Ok(report),
+    }
+    s.appearance.rebuild();
+    done(s, report)
+}
+
+/// The snippets, as commands report them.
+fn snippets_json(s: &Session) -> Value {
+    let list = s.appearance.snippet_list();
+    list.iter().map(|(name, on)| json!({"name": name, "on": on})).collect()
+}
+
+fn list_snippets(s: &mut Session, _: NoParams) -> CmdResult {
+    s.appearance.scan_snippets(&s.access, s.settings_dir().as_deref());
+    Ok(json!({"snippets": snippets_json(s)}))
+}
+
+/// After the user edited the files: the folder and the snippets turned on, read again. One
+/// whose file is gone turns off; one without a vault stays as it is.
+fn reload_snippets(s: &mut Session, _: NoParams) -> CmdResult {
+    let Some(dir) = s.settings_dir() else { return Ok(json!({"snippets": snippets_json(s), "problems": []})) };
+    let mut problems = Vec::new();
+    let names: Vec<String> = s.appearance.snippets.iter().map(|x| x.name.clone()).collect();
+    s.appearance.snippets = names
+        .iter()
+        .filter_map(|n| match Appearance::read_snippet(&s.access, &dir, n) {
+            Ok(sheet) => Some(sheet),
+            Err(e) => {
+                problems.push(e.to_string());
+                None
+            }
+        })
+        .collect();
+    s.appearance.rebuild();
+    s.appearance.scan_snippets(&s.access, Some(&dir));
+    done(s, json!({"snippets": snippets_json(s), "problems": problems}))
+}
+
+fn snippets_folder(s: &mut Session, _: NoParams) -> CmdResult {
+    let dir = s.settings_dir().ok_or_else(|| CmdError::Disabled(NO_VAULT.into()))?;
+    let folder = io::create_folder(&s.access, &dir.join(crate::appearance::SNIPPETS_DIR))?;
+    Ok(json!({"path": folder.to_string_lossy()}))
 }
 
 fn remove_snippet(s: &mut Session, v: Name) -> CmdResult {

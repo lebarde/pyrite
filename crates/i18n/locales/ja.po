@@ -2636,3 +2636,21 @@ msgstr "{lines} 行はそのままです。対象にするには大文字と小�
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "{notes} 件のノートの {matches} 件を置換しました"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "CSS スニペットのオン・オフ"
+
+msgid "List CSS Snippets"
+msgstr "CSS スニペットを一覧表示"
+
+msgid "Reload CSS Snippets"
+msgstr "CSS スニペットを再読み込み"
+
+msgid "Open Snippets Folder"
+msgstr "スニペットフォルダーを開く"
+
+msgid "CSS snippets"
+msgstr "CSS スニペット"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "保管庫の .pyrite/snippets フォルダーにある .css ファイル：オンにするとテーマに追加されます"

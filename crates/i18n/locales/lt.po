@@ -2654,3 +2654,21 @@ msgstr "Nepakeistų eilučių: {lines}. Kad jas pasiektumėte, skirkite didžią
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Pakeista atitikmenų: {matches}, užrašų: {notes}"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Įjungti arba išjungti CSS fragmentą"
+
+msgid "List CSS Snippets"
+msgstr "Išvardyti CSS fragmentus"
+
+msgid "Reload CSS Snippets"
+msgstr "Iš naujo įkelti CSS fragmentus"
+
+msgid "Open Snippets Folder"
+msgstr "Atverti fragmentų aplanką"
+
+msgid "CSS snippets"
+msgstr "CSS fragmentai"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Saugyklos aplanko .pyrite/snippets .css failai: įjungtas kiekvienas papildo temą"

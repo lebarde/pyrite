@@ -219,7 +219,9 @@ The built-in theme, then the user's theme of the scheme shown, then snippets in 
 | `appearance.setSystemScheme` | what the system uses (the window says it; `system` follows it); not saved |
 | `appearance.setTheme` | a shipped theme by name (`builtin`), or a theme from `css` or a `.css` file `path`, in each scheme it is made for or the one `scheme` asks; no theme: the default one (for `scheme`, or both) |
 | `appearance.listThemes` | the shipped themes (with their scheme) and each scheme's theme |
-| `appearance.addSnippet` / `appearance.removeSnippet` | named snippets layered on top |
+| `appearance.listSnippets`, `appearance.setSnippet` | the `.css` files of `.pyrite/snippets/` and whether each is on; turn one on or off (its file stays). Settings › CSS snippets draws this list |
+| `appearance.reloadSnippets`, `appearance.snippetsFolder` | read the folder and the snippets turned on again, after editing them; create the folder and name it (the window opens it) |
+| `appearance.addSnippet` / `appearance.removeSnippet` | a snippet from `css` or a file: written into the folder and turned on; turned off |
 | `appearance.setAccentColor` | the accent colour over any theme (`{}`: the theme's own) |
 | `appearance.setFontSize` | the note's text size, 8–48 px (`{}`: the theme's own) |
 | `appearance.setFont` | the `interface`, `text` or `monospace` font (no `family`: the theme's own) |
@@ -252,6 +254,8 @@ hidden settings folder, and `vault.open` loads it:
 <vault>/.pyrite/themes/violet.css
 <vault>/.pyrite/snippets/wide.css
 ```
+
+A snippet's file is the user's: changing a setting never writes it, so an edit made in another program stays; Reload brings it in. Only `appearance.addSnippet` writes one.
 
 Saving is best effort: a session that may not write there (a confined agent) still changes
 the appearance, and the command's result says `"settings": {"saved": false, "reason": …}`.

@@ -2646,3 +2646,21 @@ msgstr "{lines} linjer forbliver uændrede: match store og små bogstaver for at
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Erstattede {matches} forekomster i {notes} noter"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Slå CSS-stump til eller fra"
+
+msgid "List CSS Snippets"
+msgstr "Vis CSS-stumper"
+
+msgid "Reload CSS Snippets"
+msgstr "Genindlæs CSS-stumper"
+
+msgid "Open Snippets Folder"
+msgstr "Åbn mappen med stumper"
+
+msgid "CSS snippets"
+msgstr "CSS-stumper"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr ".css-filerne i boksens mappe .pyrite/snippets: hver føjes til temaet, når den er slået til"

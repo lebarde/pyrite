@@ -116,6 +116,7 @@ fn control_width(kind: Option<&str>, ui: &egui::Ui) -> f32 {
         Some("number") => sp.slider_width + 3.0 * sp.interact_size.x + 2.0 * sp.item_spacing.x,
         Some("color") => 2.0 * sp.interact_size.x + 2.0 * sp.item_spacing.x,
         Some("toggle") => 2.0 * sp.interact_size.y,
+        Some("actions") => 400.0,
         _ => 0.0,
     }
 }
@@ -138,7 +139,15 @@ fn setting(
     let command = at(set, "command").as_str().unwrap_or("").to_string();
     let param = at(set, "param").as_str().unwrap_or("").to_string();
     let value = &at(set, "value");
-    let label = tr(at(set, "label").as_str().unwrap_or(""));
+    let label = at(set, "label").as_str().unwrap_or("");
+    let label = if at(set, "literal").as_bool() == Some(true) { label } else { tr(label) };
+    // The parameters that set it to `v`.
+    let name = param.clone();
+    let set_to = |v: Value| {
+        let mut params = at(set, "params").as_object().cloned().unwrap_or_default();
+        params.insert(name.clone(), v);
+        Value::Object(params)
+    };
     ui.horizontal(|ui| {
         ui.vertical(|ui| {
             // The name and its description take what the control leaves (its width and a gap).
@@ -147,15 +156,28 @@ fn setting(
             // A switch's name toggles it too.
             let name = ui.add(egui::Label::new(egui::RichText::new(label).strong()).sense(egui::Sense::click()));
             if at(set, "kind").as_str() == Some("toggle") && name.clicked() {
-                runs.push((command.clone(), json!({ param.clone(): !value.as_bool().unwrap_or(false) })));
+                runs.push((command.clone(), set_to(json!(!value.as_bool().unwrap_or(false)))));
             }
-            ui.weak(tr(at(set, "doc").as_str().unwrap_or("")));
+            if let Some(doc) = at(set, "doc").as_str().filter(|d| !d.is_empty()) {
+                ui.weak(tr(doc));
+            }
         });
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| match at(set, "kind").as_str() {
             Some("toggle") => {
                 let mut on = value.as_bool().unwrap_or(false);
                 if crate::switch::switch(ui, look, &mut on, label).changed() {
-                    runs.push((command, json!({ param: on })));
+                    runs.push((command, set_to(json!(on))));
+                }
+            }
+            Some("actions") => {
+                // Right to left: the first action at the left, as read.
+                for action in at(set, "actions").as_array().into_iter().flatten().rev() {
+                    let enabled = at(action, "enabled").as_bool() == Some(true);
+                    let button = egui::Button::new(tr(at(action, "label").as_str().unwrap_or("")))
+                        .stroke(ui.visuals().widgets.noninteractive.bg_stroke);
+                    if ui.add_enabled(enabled, button).clicked() {
+                        runs.push((at(action, "command").as_str().unwrap_or("").to_string(), json!({})));
+                    }
                 }
             }
             Some("choice") => {

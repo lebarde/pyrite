@@ -2659,3 +2659,21 @@ msgstr "{lines} γραμμές μένουν ως έχουν: ταιριάξτε 
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Αντικαταστάθηκαν {matches} αντιστοιχίες σε {notes} σημειώσεις"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Ενεργοποίηση ή απενεργοποίηση αποσπάσματος CSS"
+
+msgid "List CSS Snippets"
+msgstr "Λίστα αποσπασμάτων CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "Επαναφόρτωση αποσπασμάτων CSS"
+
+msgid "Open Snippets Folder"
+msgstr "Άνοιγμα φακέλου αποσπασμάτων"
+
+msgid "CSS snippets"
+msgstr "Αποσπάσματα CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Τα αρχεία .css του φακέλου .pyrite/snippets του θησαυροφυλακίου: το καθένα προστίθεται στο θέμα όταν ενεργοποιηθεί"

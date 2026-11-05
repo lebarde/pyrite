@@ -2653,3 +2653,21 @@ msgstr "{lines} տող մնում է անփոփոխ. դրանց հասնելու
 
 msgid "Replaced {matches} matches in {notes} notes"
 msgstr "Փոխարինվել է {matches} համընկնում {notes} գրառումում"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "Միացնել կամ անջատել CSS հատվածը"
+
+msgid "List CSS Snippets"
+msgstr "Ցուցակել CSS հատվածները"
+
+msgid "Reload CSS Snippets"
+msgstr "Վերաբեռնել CSS հատվածները"
+
+msgid "Open Snippets Folder"
+msgstr "Բացել հատվածների թղթապանակը"
+
+msgid "CSS snippets"
+msgstr "CSS հատվածներ"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "Պահոցի .pyrite/snippets թղթապանակի .css ֆայլերը. յուրաքանչյուրը միացնելիս ավելանում է թեմային"

@@ -2871,3 +2871,27 @@ msgstr "Dieser Wert ist nicht vom Typ {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Verschachtelte Werte werden im YAML der Notiz bearbeitet"
+
+msgid "Toggle Pin"
+msgstr "Anheften umschalten"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Gestapelte Tabs umschalten"
+
+msgid "Move Tab"
+msgstr "Tab verschieben"
+
+msgid "Pin"
+msgstr "Anheften"
+
+msgid "Unpin"
+msgstr "Lösen"
+
+msgid "Stack tabs"
+msgstr "Tabs stapeln"
+
+msgid "Unstack tabs"
+msgstr "Tabs entstapeln"
+
+msgid "Unpin {name}"
+msgstr "{name} lösen"

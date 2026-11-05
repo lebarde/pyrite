@@ -2772,3 +2772,27 @@ msgstr "Ta wartość nie jest typu {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Wartości zagnieżdżone edytuje się w YAML notatki"
+
+msgid "Toggle Pin"
+msgstr "Przełącz przypięcie"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Przełącz ułożenie kart w stos"
+
+msgid "Move Tab"
+msgstr "Przenieś kartę"
+
+msgid "Pin"
+msgstr "Przypnij"
+
+msgid "Unpin"
+msgstr "Odepnij"
+
+msgid "Stack tabs"
+msgstr "Ułóż karty w stos"
+
+msgid "Unstack tabs"
+msgstr "Rozłóż stos kart"
+
+msgid "Unpin {name}"
+msgstr "Odepnij {name}"

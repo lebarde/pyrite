@@ -182,7 +182,7 @@ impl App {
             let Some(pane) = layout.panes().into_iter().find(|p| p.id == pane_id) else { continue };
             let rect = Rect::from_x_y_ranges(x0..=x1, full.y_range());
             ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt(("title-tabs", pane_id)), |ui| {
-                let (a, used) = tabs::bar(ui, &mut self.look, &self.session, pane);
+                let (a, used) = tabs::bar(ui, &mut self.look, &self.session, pane, &mut self.drops);
                 asked = a.or(asked);
                 self.title_taken.extend(used);
             });

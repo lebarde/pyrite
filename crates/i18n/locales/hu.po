@@ -2774,3 +2774,27 @@ msgstr "Ez az érték nem {type} típusú"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "A beágyazott értékek a jegyzet YAML-jében szerkeszthetők"
+
+msgid "Toggle Pin"
+msgstr "Rögzítés be/ki"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Egymásra rakott lapok be/ki"
+
+msgid "Move Tab"
+msgstr "Lap áthelyezése"
+
+msgid "Pin"
+msgstr "Rögzítés"
+
+msgid "Unpin"
+msgstr "Rögzítés feloldása"
+
+msgid "Stack tabs"
+msgstr "Lapok egymásra rakása"
+
+msgid "Unstack tabs"
+msgstr "Lapok szétbontása"
+
+msgid "Unpin {name}"
+msgstr "{name} rögzítésének feloldása"

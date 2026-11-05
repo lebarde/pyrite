@@ -2769,3 +2769,27 @@ msgstr "ეს მნიშვნელობა არ არის {type} ტ�
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "ჩადგმული მნიშვნელობები ჩანაწერის YAML-ში რედაქტირდება"
+
+msgid "Toggle Pin"
+msgstr "მიმაგრების გადართვა"
+
+msgid "Toggle Stacked Tabs"
+msgstr "ჩანართების დასტის გადართვა"
+
+msgid "Move Tab"
+msgstr "ჩანართის გადატანა"
+
+msgid "Pin"
+msgstr "მიმაგრება"
+
+msgid "Unpin"
+msgstr "მოხსნა"
+
+msgid "Stack tabs"
+msgstr "ჩანართების დასტად დალაგება"
+
+msgid "Unstack tabs"
+msgstr "დასტის დაშლა"
+
+msgid "Unpin {name}"
+msgstr "{name}-ის მოხსნა"

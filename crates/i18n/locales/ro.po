@@ -2774,3 +2774,27 @@ msgstr "Această valoare nu este de tipul {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Valorile imbricate se editează în YAML-ul notei"
+
+msgid "Toggle Pin"
+msgstr "Comută fixarea"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Comută filele stivuite"
+
+msgid "Move Tab"
+msgstr "Mută fila"
+
+msgid "Pin"
+msgstr "Fixează"
+
+msgid "Unpin"
+msgstr "Anulează fixarea"
+
+msgid "Stack tabs"
+msgstr "Stivuiește filele"
+
+msgid "Unstack tabs"
+msgstr "Desfă stiva de file"
+
+msgid "Unpin {name}"
+msgstr "Anulează fixarea pentru {name}"

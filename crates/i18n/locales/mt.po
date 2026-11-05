@@ -2779,3 +2779,27 @@ msgstr "Dan il-valur mhuwiex tat-tip {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Il-valuri ninsati jiġu editjati fil-YAML tan-nota"
+
+msgid "Toggle Pin"
+msgstr "Aqleb it-twaħħil"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Aqleb it-tabs f’munzell"
+
+msgid "Move Tab"
+msgstr "Mexxi t-tab"
+
+msgid "Pin"
+msgstr "Waħħal"
+
+msgid "Unpin"
+msgstr "Neħħi t-twaħħil"
+
+msgid "Stack tabs"
+msgstr "Għamel it-tabs munzell"
+
+msgid "Unstack tabs"
+msgstr "Ifred it-tabs"
+
+msgid "Unpin {name}"
+msgstr "Neħħi t-twaħħil ta’ {name}"

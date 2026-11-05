@@ -2756,3 +2756,27 @@ msgstr "この値は{type}型ではありません"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "ネストされた値はノートのYAMLで編集します"
+
+msgid "Toggle Pin"
+msgstr "ピン留めの切り替え"
+
+msgid "Toggle Stacked Tabs"
+msgstr "タブのスタックの切り替え"
+
+msgid "Move Tab"
+msgstr "タブを移動"
+
+msgid "Pin"
+msgstr "ピン留め"
+
+msgid "Unpin"
+msgstr "ピン留めを解除"
+
+msgid "Stack tabs"
+msgstr "タブをスタック"
+
+msgid "Unstack tabs"
+msgstr "タブのスタックを解除"
+
+msgid "Unpin {name}"
+msgstr "{name} のピン留めを解除"

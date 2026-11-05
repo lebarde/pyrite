@@ -2,6 +2,7 @@
 
 use serde_json::{Value, json};
 
+use crate::panes::Side;
 use crate::params::{NoParams, Toggle};
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
@@ -49,6 +50,39 @@ crate::choice! {
 params! {
     pub struct Mode {
         mode: FullscreenMode,
+    }
+}
+
+params! {
+    pub struct PinTab {
+        /// The tab's place in `workspace.tabs` (default: the active tab).
+        index: Option<usize>,
+    }
+}
+
+crate::choice! {
+    pub enum PaneSide {
+        /// a new pane on its left
+        Left = "left",
+        /// a new pane on its right
+        Right = "right",
+        /// a new pane above it
+        Up = "up",
+        /// a new pane under it
+        Down = "down",
+    }
+}
+
+params! {
+    pub struct MoveTab {
+        /// The tab's place in `workspace.tabs` (default: the active tab).
+        index: Option<usize>,
+        /// The pane's id.
+        pane: u64,
+        /// Its place among that pane's tabs (default: the end).
+        at: Option<usize>,
+        /// Beside the pane rather than in it.
+        side: Option<PaneSide>,
     }
 }
 
@@ -151,6 +185,16 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("workspace.closeOtherTabs", "Close Other Tabs", "View › Tabs", close_other_tabs)
             .note("`index`: the tab to keep (default: the active tab); `discard`: drop unsaved new notes in the others")
+            .keeps_document(),
+        CommandSpec::new("workspace.togglePin", "Toggle Pin", "View › Tabs", toggle_pin)
+            .note("`index`: the tab (default: the active tab). A pinned tab isn't closed, and what opens from it opens in a new tab")
+            .keeps_document(),
+        CommandSpec::new("workspace.toggleStacked", "Toggle Stacked Tabs", "View › Tabs", toggle_stacked)
+            .note("the focused pane shows its tabs as strips on either side of the one it shows")
+            .keeps_document(),
+        CommandSpec::new("workspace.moveTab", "Move Tab", "View › Tabs", move_tab)
+            .example(r#"{"index": 0, "pane": 1, "at": 0}"#)
+            .note("into a pane (`workspace.tabs` lists them), or beside it with `side`; the tab becomes active; a pane left empty closes")
             .keeps_document(),
         CommandSpec::new("workspace.nextTab", "Next Tab", "View › Tabs", next_tab).key("Mod+PageDown").keeps_document(),
         CommandSpec::new("workspace.prevTab", "Previous Tab", "View › Tabs", prev_tab)
@@ -299,6 +343,9 @@ fn close_tab(s: &mut Session, v: CloseTab) -> CmdResult {
             .filter(|i| *i < s.tab_count())
             .ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", s.tab_count() - 1)))?,
     };
+    if s.tabs().get(index).is_some_and(|t| t.pinned) {
+        return Err(CmdError::Disabled("this tab is pinned: unpin it to close it".into()));
+    }
     if index == active {
         if s.tab.dirty && s.tab.path.is_none() && !discard {
             return Err(CmdError::Params(UNSAVED.into()));
@@ -312,6 +359,59 @@ fn close_tab(s: &mut Session, v: CloseTab) -> CmdResult {
         }
         s.drop_parked_tab(index);
     }
+    Ok(tabs_json(s))
+}
+
+fn toggle_pin(s: &mut Session, v: PinTab) -> CmdResult {
+    let index = tab_or_active(s, v.index)?;
+    s.toggle_pin(index);
+    Ok(tabs_json(s))
+}
+
+fn tab_or_active(s: &Session, index: Option<usize>) -> Result<usize, CmdError> {
+    match index {
+        None => Ok(s.active_tab()),
+        Some(i) => Some(i)
+            .filter(|i| *i < s.tab_count())
+            .ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", s.tab_count() - 1))),
+    }
+}
+
+fn toggle_stacked(s: &mut Session, _: NoParams) -> CmdResult {
+    let stacked = s.toggle_stacked();
+    let mut out = panes_json(s);
+    if let Some(o) = out.as_object_mut() {
+        o.insert("stacked".into(), json!(stacked));
+    }
+    Ok(out)
+}
+
+fn move_tab(s: &mut Session, v: MoveTab) -> CmdResult {
+    let index = tab_or_active(s, v.index)?;
+    if !s.panes().panes().iter().any(|p| p.id == v.pane) {
+        return Err(CmdError::Params(format!("no pane {} (see `workspace.tabs`)", v.pane)));
+    }
+    let side = v.side.map(|d| match d {
+        PaneSide::Left => Side { vertical: true, before: true },
+        PaneSide::Right => Side { vertical: true, before: false },
+        PaneSide::Up => Side { vertical: false, before: true },
+        PaneSide::Down => Side { vertical: false, before: false },
+    });
+    // Checked before the tab changes: a refused move leaves the active tab where it was.
+    let id = s.tabs().get(index).map_or(0, |t| t.id);
+    if let Some(side) = side {
+        let mut trial = s.panes().clone();
+        if !trial.split_off(id, v.pane, side) {
+            return Err(CmdError::Failed(
+                "the tab can't go there (it is alone in that pane, or the window is full)".into(),
+            ));
+        }
+    }
+    switch(s, index)?;
+    match side {
+        Some(side) => s.split_off_active_tab(v.pane, side),
+        None => s.move_active_tab(v.pane, v.at),
+    };
     Ok(tabs_json(s))
 }
 

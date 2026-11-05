@@ -435,6 +435,8 @@ pub const ICONS: &[(&str, &str)] = &[
     ("backlinks", "M6 3h8l4 4v14H6z M14 3v4h4 M2 14h9 M8 11l3 3-3 3"),
     // A ribbon hanging from a bar, notched at the bottom.
     ("bookmark", "M7 3h10v18l-5-4-5 4z"),
+    ("pin", "M9 3h6l-1 7 4 4H6l4-4z M12 14v7"),
+    ("stack", "M4 4h4v16H4z M10 4h10v16H10z"),
     // A die showing five.
     ("random", "M4 4h16v16H4z M7.5 8h1 M15.5 8h1 M11.5 12h1 M7.5 16h1 M15.5 16h1"),
     ("split", "M3 4h18v16H3z M12 4v16"),
@@ -540,6 +542,9 @@ pub fn for_command(id: &str) -> &'static str {
         "workspace.toggleRightSidebar" => "sidebar-right",
         "workspace.newTab" => "tab-plus",
         "workspace.closeTab" | "workspace.closeOtherTabs" => "tab-close",
+        "workspace.togglePin" => "pin",
+        "workspace.toggleStacked" => "stack",
+        "workspace.moveTab" => "tabs",
         "workspace.nextTab" => "tab-next",
         "workspace.prevTab" => "tab-prev",
         "workspace.goToTab" | "workspace.tabs" => "tabs",

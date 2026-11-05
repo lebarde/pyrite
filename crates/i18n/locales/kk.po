@@ -2771,3 +2771,27 @@ msgstr "Бұл мән {type} түріне жатпайды"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Кірістірілген мәндер жазбаның YAML-інде өңделеді"
+
+msgid "Toggle Pin"
+msgstr "Бекітуді ауыстыру"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Қойынды бумасын ауыстыру"
+
+msgid "Move Tab"
+msgstr "Қойындыны жылжыту"
+
+msgid "Pin"
+msgstr "Бекіту"
+
+msgid "Unpin"
+msgstr "Босату"
+
+msgid "Stack tabs"
+msgstr "Қойындыларды бумалау"
+
+msgid "Unstack tabs"
+msgstr "Буманы тарату"
+
+msgid "Unpin {name}"
+msgstr "{name} босату"

@@ -2946,3 +2946,122 @@ fn a_notes_properties_can_be_hidden_or_shown_as_yaml() {
     assert_eq!(h.state().session.tab.doc.property("more").as_deref(), Some("1"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A vault with these notes open in tabs of one pane.
+fn open_tabs(name: &str, notes: &[&str]) -> (std::path::PathBuf, Session) {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-tabs-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    for n in notes {
+        std::fs::write(dir.join(format!("{n}.md")), format!("text of {n}\n")).unwrap();
+    }
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    for (i, n) in notes.iter().enumerate() {
+        s.run("file.open", &json!({"path": format!("{n}.md"), "newTab": i > 0})).unwrap();
+    }
+    (dir, s)
+}
+
+/// The node with this label highest in the window: a tab, rather than the file in the explorer
+/// or the note's title.
+fn top_most<'a, S: 'static>(h: &'a Harness<'_, S>, label: &'a str) -> egui_kittest::Node<'a> {
+    h.get_all_by_label(label).min_by(|a, b| a.rect().top().total_cmp(&b.rect().top())).expect("a node with this label")
+}
+
+fn press_and_drag<S: 'static>(h: &mut Harness<'_, S>, from: egui::Pos2, to: egui::Pos2) {
+    let button = |pressed, pos| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: Modifiers::NONE,
+    };
+    h.event(egui::Event::PointerMoved(from));
+    h.step();
+    h.event(button(true, from));
+    h.step();
+    for i in 1..=4 {
+        h.event(egui::Event::PointerMoved(from + (to - from) * (i as f32 / 4.0)));
+        h.step();
+    }
+    h.event(button(false, to));
+    h.run();
+}
+
+/// A tab dragged over a pane's right edge makes a pane there; dragged onto another pane's bar, it
+/// joins its tabs; the pane it left closes.
+#[test]
+fn a_tab_is_dragged_to_a_new_pane_and_back() {
+    let (dir, s) = open_tabs("drag", &["DragA", "DragB"]);
+    let mut h = harness(s);
+    h.run();
+    let from = top_most(&h, "DragA").rect().center();
+    let body = h.state().drops.bodies[0].1;
+    press_and_drag(&mut h, from, egui::pos2(body.right() - 20.0, body.center().y));
+    let panes: Vec<usize> = h.state().session.panes().panes().iter().map(|p| p.tabs.len()).collect();
+    assert_eq!(panes, [1, 1], "a new pane on the right");
+    let on_right = h.state().session.panes().panes()[1].tabs[0];
+    assert_eq!(h.state().session.tab_id(), on_right, "the dragged tab, active");
+
+    let from = top_most(&h, "DragB").rect().center();
+    let to = top_most(&h, "DragA").rect().center();
+    press_and_drag(&mut h, from, to);
+    assert_eq!(h.state().session.panes().pane_count(), 1);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The tab's menu pins and stacks; a stack shows a strip for each tab, a click on one shows it.
+#[test]
+fn tabs_are_pinned_and_stacked_from_their_menu() {
+    let (dir, s) = open_tabs("stack", &["StackA", "StackB", "StackC"]);
+    let mut h = harness(s);
+    h.run();
+    top_most(&h, "StackC").click_secondary();
+    h.run();
+    h.get_by_label("Pin").click();
+    h.run();
+    assert!(h.state().session.tabs()[2].pinned);
+    assert!(h.query_by_label("Close StackC").is_none());
+    h.get_by_label("Unpin StackC").click();
+    h.run();
+    assert!(!h.state().session.tabs()[2].pinned);
+
+    top_most(&h, "StackC").click_secondary();
+    h.run();
+    h.get_by_label("Stack tabs").click();
+    h.run();
+    assert!(h.state().session.panes().panes()[0].stacked);
+    assert!(h.query_by_label("Close StackC").is_none(), "no tab bar");
+    top_most(&h, "StackA").click();
+    h.run();
+    assert_eq!(h.state().session.active_tab(), 0);
+    top_most(&h, "StackB").click_secondary();
+    h.run();
+    h.get_by_label("Unstack tabs").click();
+    h.run();
+    assert!(!h.state().session.panes().panes()[0].stacked);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Where a dragged tab lands: between the tabs of a bar, in the middle of a pane, or on its side
+/// near an edge.
+#[test]
+fn a_dragged_tab_lands_by_where_it_is() {
+    use egui::{Rect, pos2};
+    use tabs::{DropAt, Drops};
+    let tab = |x: f32| Rect::from_min_size(pos2(x, 0.0), egui::vec2(100.0, 30.0));
+    let bar = Rect::from_min_size(pos2(0.0, 0.0), egui::vec2(500.0, 30.0));
+    let body = Rect::from_min_size(pos2(0.0, 30.0), egui::vec2(500.0, 400.0));
+    let drops = Drops { bars: vec![(1, bar, vec![tab(0.0), tab(100.0)])], bodies: vec![(1, body)], ..Drops::default() };
+    let at = |x, y| drops.target(pos2(x, y)).map(|t| t.0);
+    assert_eq!(at(20.0, 10.0), Some(DropAt::Into(1, Some(0))));
+    assert_eq!(at(70.0, 10.0), Some(DropAt::Into(1, Some(1))));
+    assert_eq!(at(400.0, 10.0), Some(DropAt::Into(1, Some(2))));
+    assert_eq!(at(250.0, 230.0), Some(DropAt::Into(1, None)));
+    assert_eq!(at(10.0, 230.0), Some(DropAt::Beside(1, "left")));
+    assert_eq!(at(490.0, 230.0), Some(DropAt::Beside(1, "right")));
+    assert_eq!(at(250.0, 40.0), Some(DropAt::Beside(1, "up")));
+    assert_eq!(at(250.0, 420.0), Some(DropAt::Beside(1, "down")));
+    assert_eq!(at(600.0, 230.0), None);
+}

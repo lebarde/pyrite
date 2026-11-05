@@ -2774,3 +2774,27 @@ msgstr "Ova vrijednost nije vrste {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Ugniježđene vrijednosti uređuju se u YAML-u bilješke"
+
+msgid "Toggle Pin"
+msgstr "Uključi/isključi prikvačivanje"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Uključi/isključi složene kartice"
+
+msgid "Move Tab"
+msgstr "Premjesti karticu"
+
+msgid "Pin"
+msgstr "Prikvači"
+
+msgid "Unpin"
+msgstr "Otkvači"
+
+msgid "Stack tabs"
+msgstr "Složi kartice"
+
+msgid "Unstack tabs"
+msgstr "Razdvoji kartice"
+
+msgid "Unpin {name}"
+msgstr "Otkvači {name}"

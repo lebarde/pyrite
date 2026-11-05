@@ -190,7 +190,8 @@ impl Editing {
     fn date(&mut self, ui: &mut egui::Ui, look: &mut Look, p: &Property, shown: &str, width: f32) -> Option<Asked> {
         let side = ui.spacing().interact_size.y;
         let hint = if p.kind == PropType::Datetime { "YYYY-MM-DDTHH:MM" } else { "YYYY-MM-DD" };
-        let typed = self.field(ui, &p.key, shown, (width - side - 4.0).max(MIN_VALUE), hint);
+        let gap = ui.spacing().item_spacing.x;
+        let typed = self.field(ui, &p.key, shown, (width - side - gap).max(MIN_VALUE), hint);
         let (rect, button) = ui.allocate_exact_size(vec2(side, side), Sense::click());
         let label = tr("Open calendar");
         button.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
@@ -281,7 +282,8 @@ impl Editing {
                 };
                 // A value that is a link opens its note.
                 let side = ui.spacing().interact_size.y;
-                let typed = self.field(ui, &p.key, &shown, (width - side - 4.0).max(MIN_VALUE), "");
+                let gap = ui.spacing().item_spacing.x;
+                let typed = self.field(ui, &p.key, &shown, (width - side - gap).max(MIN_VALUE), "");
                 let (rect, button) = ui.allocate_exact_size(vec2(side, side), Sense::click());
                 let label = tr("Open link");
                 button.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));

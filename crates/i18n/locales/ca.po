@@ -2775,3 +2775,27 @@ msgstr "Aquest valor no és del tipus {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Els valors niats s'editen al YAML de la nota"
+
+msgid "Toggle Pin"
+msgstr "Commuta la fixació"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Commuta les pestanyes apilades"
+
+msgid "Move Tab"
+msgstr "Mou la pestanya"
+
+msgid "Pin"
+msgstr "Fixa"
+
+msgid "Unpin"
+msgstr "Deixa de fixar"
+
+msgid "Stack tabs"
+msgstr "Apila les pestanyes"
+
+msgid "Unstack tabs"
+msgstr "Desapila les pestanyes"
+
+msgid "Unpin {name}"
+msgstr "Deixa de fixar {name}"

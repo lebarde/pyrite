@@ -2767,3 +2767,27 @@ msgstr "Nilai ini bukan jenis {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Nilai bersarang disunting dalam YAML nota"
+
+msgid "Toggle Pin"
+msgstr "Togol semat"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Togol tab bertindan"
+
+msgid "Move Tab"
+msgstr "Alih tab"
+
+msgid "Pin"
+msgstr "Semat"
+
+msgid "Unpin"
+msgstr "Nyahsemat"
+
+msgid "Stack tabs"
+msgstr "Tindan tab"
+
+msgid "Unstack tabs"
+msgstr "Nyahtindan tab"
+
+msgid "Unpin {name}"
+msgstr "Nyahsemat {name}"

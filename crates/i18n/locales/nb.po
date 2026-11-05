@@ -2767,3 +2767,27 @@ msgstr "Denne verdien er ikke av typen {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Nestede verdier redigeres i notatets YAML"
+
+msgid "Toggle Pin"
+msgstr "Slå festing av/på"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Slå stablede faner av/på"
+
+msgid "Move Tab"
+msgstr "Flytt fane"
+
+msgid "Pin"
+msgstr "Fest"
+
+msgid "Unpin"
+msgstr "Løsne"
+
+msgid "Stack tabs"
+msgstr "Stable faner"
+
+msgid "Unstack tabs"
+msgstr "Fjern stabling av faner"
+
+msgid "Unpin {name}"
+msgstr "Løsne {name}"

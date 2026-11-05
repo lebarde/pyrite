@@ -2773,3 +2773,27 @@ msgstr "Kjo vlerë nuk është e llojit {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Vlerat e ndërfutura redaktohen te YAML i shënimit"
+
+msgid "Toggle Pin"
+msgstr "Ndrysho fiksimin"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Ndrysho skedat e grumbulluara"
+
+msgid "Move Tab"
+msgstr "Zhvendos skedën"
+
+msgid "Pin"
+msgstr "Fikso"
+
+msgid "Unpin"
+msgstr "Hiq fiksimin"
+
+msgid "Stack tabs"
+msgstr "Grumbullo skedat"
+
+msgid "Unstack tabs"
+msgstr "Shpërndaj skedat"
+
+msgid "Unpin {name}"
+msgstr "Hiq fiksimin e {name}"

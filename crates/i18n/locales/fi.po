@@ -2776,3 +2776,27 @@ msgstr "Tämä arvo ei ole tyyppiä {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Sisäkkäisiä arvoja muokataan muistiinpanon YAML:ssä"
+
+msgid "Toggle Pin"
+msgstr "Vaihda kiinnitys"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Vaihda pinotut välilehdet"
+
+msgid "Move Tab"
+msgstr "Siirrä välilehti"
+
+msgid "Pin"
+msgstr "Kiinnitä"
+
+msgid "Unpin"
+msgstr "Irrota"
+
+msgid "Stack tabs"
+msgstr "Pinoa välilehdet"
+
+msgid "Unstack tabs"
+msgstr "Pura välilehtipino"
+
+msgid "Unpin {name}"
+msgstr "Irrota {name}"

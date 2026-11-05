@@ -268,7 +268,7 @@ fn base_query(s: &Session) -> GraphQuery {
 
 fn open_global(s: &mut Session, v: OpenGlobal) -> CmdResult {
     let query = filters(base_query(s), &filters_of!(v, None))?;
-    if v.new_tab == Some(true) {
+    if v.new_tab == Some(true) || s.tab.pinned {
         if s.tab_count() >= crate::tabs::MAX_TABS {
             return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
         }

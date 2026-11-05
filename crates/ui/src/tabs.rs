@@ -25,6 +25,157 @@ pub enum TabAsk {
     Then(usize, &'static str),
 }
 
+/// What a dragged tab can land on, gathered while the frame is drawn, and the drag itself.
+#[derive(Default)]
+pub struct Drops {
+    /// Each tab bar: its pane, where it is, where its tabs are.
+    pub bars: Vec<(u64, Rect, Vec<Rect>)>,
+    /// Each pane's room under its bar.
+    pub bodies: Vec<(u64, Rect)>,
+    /// The tab being dragged, by id, with its title.
+    pub dragging: Option<(u64, String)>,
+    /// It was let go in this frame.
+    pub released: bool,
+}
+
+/// Where a dragged tab would land.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum DropAt {
+    /// Among this pane's tabs (`None`: after them).
+    Into(u64, Option<usize>),
+    /// In a new pane on this side of the pane (`workspace.moveTab`'s `side`).
+    Beside(u64, &'static str),
+}
+
+/// How far in from a pane's edge a tab still lands beside it, as a part of its size.
+const EDGE: f32 = 0.25;
+
+impl Drops {
+    /// Follow a tab's drag.
+    fn follow(&mut self, resp: &egui::Response, id: u64, title: &str) {
+        if resp.dragged() || resp.drag_stopped() {
+            self.dragging = Some((id, title.to_string()));
+            self.released |= resp.drag_stopped();
+        }
+    }
+
+    /// Where a tab let go at `pos` lands, and the part of the window to light up.
+    pub fn target(&self, pos: egui::Pos2) -> Option<(DropAt, Rect)> {
+        for (pane, bar, tabs) in &self.bars {
+            if bar.contains(pos) {
+                let at = tabs.iter().filter(|r| r.center().x < pos.x).count();
+                let x = tabs.get(at).map_or_else(|| tabs.last().map_or(bar.left(), |r| r.right()), |r| r.left());
+                let mark = Rect::from_x_y_ranges((x - 1.0)..=(x + 1.0), bar.y_range());
+                return Some((DropAt::Into(*pane, Some(at)), mark));
+            }
+        }
+        let (pane, r) = self.bodies.iter().find(|(_, r)| r.contains(pos))?;
+        let (dx, dy) = ((pos.x - r.left()) / r.width().max(1.0), (pos.y - r.top()) / r.height().max(1.0));
+        let (x, y) = (dx.min(1.0 - dx), dy.min(1.0 - dy));
+        if x.min(y) >= EDGE {
+            return Some((DropAt::Into(*pane, None), *r));
+        }
+        let c = r.center();
+        Some(if x < y {
+            if dx < 0.5 {
+                (DropAt::Beside(*pane, "left"), Rect::from_min_max(r.min, pos2(c.x, r.bottom())))
+            } else {
+                (DropAt::Beside(*pane, "right"), Rect::from_min_max(pos2(c.x, r.top()), r.max))
+            }
+        } else if dy < 0.5 {
+            (DropAt::Beside(*pane, "up"), Rect::from_min_max(r.min, pos2(r.right(), c.y)))
+        } else {
+            (DropAt::Beside(*pane, "down"), Rect::from_min_max(pos2(r.left(), c.y), r.max))
+        })
+    }
+}
+
+/// A pin drawn from the icons (a pinned tab has it instead of its ×).
+fn pin(painter: &egui::Painter, r: Rect, c: egui::Color32) {
+    crate::icons::paint("pin", painter, r, c);
+}
+
+/// What a tab's menu offers, in the bar or on a stack's strip.
+fn tab_menu(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    s: &Session,
+    i: usize,
+    t: &pyrite_engine::TabInfo,
+    stacked: bool,
+    ask: &mut Option<TabAsk>,
+) {
+    crate::menu::title(ui, look, if t.graph.is_some() { "graph" } else { "file-text" }, &t.title);
+    ui.separator();
+    if crate::menu::command(ui, look, s, "workspace.closeTab", Some(tr("Close"))) {
+        *ask = Some(TabAsk::Close(i));
+        ui.close();
+    }
+    if crate::menu::command(ui, look, s, "workspace.closeOtherTabs", Some(tr("Close others"))) {
+        *ask = Some(TabAsk::CloseOthers(i));
+        ui.close();
+    }
+    ui.separator();
+    let pin_label = if t.pinned { tr("Unpin") } else { tr("Pin") };
+    let stack_label = if stacked { tr("Unstack tabs") } else { tr("Stack tabs") };
+    for (id, label) in [
+        ("workspace.togglePin", pin_label),
+        ("workspace.toggleStacked", stack_label),
+        ("workspace.splitVertical", tr("Split right")),
+        ("workspace.splitHorizontal", tr("Split down")),
+    ] {
+        if crate::menu::command(ui, look, s, id, Some(label)) {
+            *ask = Some(TabAsk::Then(i, id));
+            ui.close();
+        }
+    }
+}
+
+/// A stacked tab's strip in `rect`: its name read downward; what it asks for.
+pub fn strip(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    s: &Session,
+    rect: Rect,
+    id: u64,
+    shown: bool,
+    drops: &mut Drops,
+) -> Option<TabAsk> {
+    let tabs = s.tabs();
+    let i = tabs.iter().position(|t| t.id == id)?;
+    let t = tabs.get(i)?;
+    let resp = ui.interact(rect, ui.id().with(("strip", id)), Sense::click_and_drag());
+    drops.follow(&resp, id, &t.title);
+    let classes: &[&str] = if shown { &["is-active"] } else { &[] };
+    let tab = Node::with("tab", classes).state(if resp.hovered() { State::HOVER } else { 0 });
+    let style = look.style(&[TABBAR, tab]);
+    paint_box(ui.painter(), rect, &style);
+    let fg = tint(style.color, &style);
+    let galley = ui.painter().layout_no_wrap(t.title.clone(), look.font(&style), fg);
+    // Turned a quarter to the right, around its first corner.
+    let at = pos2(rect.center().x + galley.size().y / 2.0, rect.top() + style.padding.left.max(4.0));
+    let text = egui::epaint::TextShape::new(at, galley, fg).with_angle(std::f32::consts::FRAC_PI_2);
+    ui.painter().with_clip_rect(rect).add(text);
+    // The line between strips, in the tab bar's colour.
+    let bar = look.style(&[TABBAR]);
+    let line = egui::Stroke::new(1.0, tint(bar.border_color.bottom, &bar));
+    ui.painter().vline(rect.right(), rect.y_range(), line);
+    if t.pinned {
+        let side = (rect.width() - 8.0).max(8.0);
+        let icon = Rect::from_center_size(pos2(rect.center().x, rect.bottom() - side), vec2(side, side));
+        pin(ui.painter(), icon, fg);
+    }
+    resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, shown, &t.title));
+    let mut ask = None;
+    if resp.middle_clicked() {
+        ask = Some(TabAsk::Close(i));
+    } else if resp.clicked() {
+        ask = Some(TabAsk::Activate(i));
+    }
+    resp.on_hover_text(&t.title).context_menu(|ui| tab_menu(ui, look, s, i, t, true, &mut ask));
+    ask
+}
+
 /// The narrowest a tab gets when many are open (the bar clips the rest).
 const MIN_TAB: f32 = 28.0;
 /// Space between tabs.
@@ -56,7 +207,13 @@ pub fn bar_height(look: &mut Look) -> f32 {
 /// Paint `pane`'s tab bar across `ui`'s width; what the user asked for, if anything (tabs by
 /// their place in [`Session::tabs`]), and where its tabs and New Tab button are (the rest of
 /// the bar is empty: in the title bar, it moves the window).
-pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> (Option<TabAsk>, Option<Rect>) {
+pub fn bar(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    s: &Session,
+    pane: &Pane,
+    drops: &mut Drops,
+) -> (Option<TabAsk>, Option<Rect>) {
     let bar = look.style(&[TABBAR]);
     if bar.hidden {
         return (None, None);
@@ -72,21 +229,25 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> (Opt
     let right = full.right() - bar.padding.right - bar.border_width.right;
     let top = full.top() + bar.padding.top + bar.border_width.top;
 
+    // A stack's tabs are its strips: its bar only keeps New Tab.
     let tabs: Vec<(usize, pyrite_engine::TabInfo)> =
-        s.tabs().into_iter().enumerate().filter(|(_, t)| pane.tabs.contains(&t.id)).collect();
+        s.tabs().into_iter().enumerate().filter(|(_, t)| !pane.stacked && pane.tabs.contains(&t.id)).collect();
     let n = tabs.len().max(1) as f32;
     let room = (right - left - tab_h - GAP * n).max(0.0);
     let w = (room / n).min(base.max_width.unwrap_or(200.0)).max(MIN_TAB);
     let mut ask = None;
     let mut x = left;
+    let mut spots = Vec::with_capacity(tabs.len());
     for (i, t) in &tabs {
         let i = *i;
         // The tab the pane shows is highlighted in every pane (the focused one has the caret).
         let shown = t.id == pane.shown;
         let rect = Rect::from_min_size(pos2(x, top), vec2(w, tab_h));
         x += w + GAP;
+        spots.push(rect);
         let id = ui.id().with(("tab", t.id));
-        let resp = ui.interact(rect, id, Sense::click());
+        let resp = ui.interact(rect, id, Sense::click_and_drag());
+        drops.follow(&resp, t.id, &t.title);
         let side = (tab_h - pad.top - pad.bottom).max(8.0);
         let close_rect =
             Rect::from_center_size(pos2(rect.right() - pad.right - side / 2.0, rect.center().y), vec2(side, side));
@@ -98,7 +259,7 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> (Opt
         let style = look.style(&[TABBAR, tab]);
         paint_box(&painter, rect, &style);
 
-        let show_close = shown || hovered;
+        let show_close = shown || hovered || t.pinned;
         let text_left = rect.left() + style.padding.left + style.border_width.left;
         let text_right = if show_close { close_rect.left() - 4.0 } else { rect.right() - style.padding.right };
         let fg = tint(style.color, &style);
@@ -119,45 +280,37 @@ pub fn bar(ui: &mut egui::Ui, look: &mut Look, s: &Session, pane: &Pane) -> (Opt
                 look.style(&[TABBAR, tab, Node::new("button").state(if close.hovered() { State::HOVER } else { 0 })]);
             paint_box(&painter, close_rect, &b);
             let inset = (b.padding.top + 2.0).min(side / 3.0);
-            cross(&painter, close_rect.shrink(inset), tint(b.color, &b));
+            if t.pinned {
+                pin(&painter, close_rect, tint(b.color, &b));
+            } else {
+                cross(&painter, close_rect.shrink(inset), tint(b.color, &b));
+            }
         }
         resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, shown, &t.title));
         close.widget_info(|| {
             egui::WidgetInfo::labeled(
                 egui::WidgetType::Button,
                 show_close,
-                pyrite_i18n::fill(tr("Close {name}"), &[("name", &t.title)]),
+                if t.pinned {
+                    pyrite_i18n::fill(tr("Unpin {name}"), &[("name", &t.title)])
+                } else {
+                    pyrite_i18n::fill(tr("Close {name}"), &[("name", &t.title)])
+                },
             )
         });
 
-        if resp.middle_clicked() || close.middle_clicked() || (show_close && close.clicked()) {
+        if t.pinned && close.clicked() {
+            ask = Some(TabAsk::Then(i, "workspace.togglePin"));
+        } else if resp.middle_clicked() || close.middle_clicked() || (show_close && close.clicked()) {
             ask = Some(TabAsk::Close(i));
         } else if resp.clicked() || close.clicked() {
             ask = Some(TabAsk::Activate(i));
         }
         let title = t.title.clone();
-        resp.on_hover_text(t.path.as_ref().map_or(title.clone(), |p| p.display().to_string())).context_menu(|ui| {
-            crate::menu::title(ui, look, if t.graph.is_some() { "graph" } else { "file-text" }, &title);
-            ui.separator();
-            if crate::menu::command(ui, look, s, "workspace.closeTab", Some(tr("Close"))) {
-                ask = Some(TabAsk::Close(i));
-                ui.close();
-            }
-            if crate::menu::command(ui, look, s, "workspace.closeOtherTabs", Some(tr("Close others"))) {
-                ask = Some(TabAsk::CloseOthers(i));
-                ui.close();
-            }
-            ui.separator();
-            for (id, label) in
-                [("workspace.splitVertical", tr("Split right")), ("workspace.splitHorizontal", tr("Split down"))]
-            {
-                if crate::menu::command(ui, look, s, id, Some(label)) {
-                    ask = Some(TabAsk::Then(i, id));
-                    ui.close();
-                }
-            }
-        });
+        resp.on_hover_text(t.path.as_ref().map_or(title, |p| p.display().to_string()))
+            .context_menu(|ui| tab_menu(ui, look, s, i, t, false, &mut ask));
     }
+    drops.bars.push((pane.id, full, spots));
 
     let rect = Rect::from_min_size(pos2(x, top), vec2(tab_h, tab_h));
     let resp = ui.interact(rect, ui.id().with(("new-tab", pane.id)), Sense::click());

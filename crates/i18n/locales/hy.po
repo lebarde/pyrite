@@ -2773,3 +2773,27 @@ msgstr "Այս արժեքը {type} տեսակի չէ"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Ներդրված արժեքները խմբագրվում են նշման YAML-ում"
+
+msgid "Toggle Pin"
+msgstr "Փոխել ամրացումը"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Փոխել ներդիրների կույտը"
+
+msgid "Move Tab"
+msgstr "Տեղափոխել ներդիրը"
+
+msgid "Pin"
+msgstr "Ամրացնել"
+
+msgid "Unpin"
+msgstr "Ապամրացնել"
+
+msgid "Stack tabs"
+msgstr "Կուտակել ներդիրները"
+
+msgid "Unstack tabs"
+msgstr "Քանդել ներդիրների կույտը"
+
+msgid "Unpin {name}"
+msgstr "Ապամրացնել {name}"

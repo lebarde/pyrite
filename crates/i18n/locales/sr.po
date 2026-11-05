@@ -2773,3 +2773,27 @@ msgstr "Ова вредност није типа {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Угнежђене вредности се уређују у YAML-у белешке"
+
+msgid "Toggle Pin"
+msgstr "Укључи/искључи качење"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Укључи/искључи сложене картице"
+
+msgid "Move Tab"
+msgstr "Премести картицу"
+
+msgid "Pin"
+msgstr "Закачи"
+
+msgid "Unpin"
+msgstr "Откачи"
+
+msgid "Stack tabs"
+msgstr "Сложи картице"
+
+msgid "Unstack tabs"
+msgstr "Раздвоји картице"
+
+msgid "Unpin {name}"
+msgstr "Откачи {name}"

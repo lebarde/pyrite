@@ -2773,3 +2773,27 @@ msgstr "Šī vērtība nav tipa {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Ligzdotās vērtības rediģē piezīmes YAML"
+
+msgid "Toggle Pin"
+msgstr "Pārslēgt piespraušanu"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Pārslēgt sakrautās cilnes"
+
+msgid "Move Tab"
+msgstr "Pārvietot cilni"
+
+msgid "Pin"
+msgstr "Piespraust"
+
+msgid "Unpin"
+msgstr "Atspraust"
+
+msgid "Stack tabs"
+msgstr "Sakraut cilnes"
+
+msgid "Unstack tabs"
+msgstr "Izkraut cilnes"
+
+msgid "Unpin {name}"
+msgstr "Atspraust {name}"

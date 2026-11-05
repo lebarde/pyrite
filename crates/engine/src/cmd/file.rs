@@ -361,7 +361,8 @@ fn resolve_path(s: &Session, p: &str) -> PathBuf {
 /// It opens in a new tab (owner's choice, 2026-11-03: Mod+N is Mod+T then Mod+N), unless the
 /// active tab is empty or `newTab` is false; at the most tabs, in the active one.
 fn new(s: &mut Session, v: New) -> CmdResult {
-    let new_tab = v.new_tab.unwrap_or(true) && !s.tab_is_empty() && s.tab_count() < crate::tabs::MAX_TABS;
+    let new_tab =
+        (v.new_tab.unwrap_or(true) || s.tab.pinned) && !s.tab_is_empty() && s.tab_count() < crate::tabs::MAX_TABS;
     if let Some(root) = s.vault_root.clone() {
         let default = crate::cmd::links::new_note_folder(s);
         let folder = v.folder.as_deref().unwrap_or(&default).trim_matches('/');
@@ -418,7 +419,7 @@ fn new(s: &mut Session, v: New) -> CmdResult {
 fn open(s: &mut Session, v: Open) -> CmdResult {
     let raw = &*v.path;
     let path = resolve_path(s, raw);
-    let new_tab = v.new_tab == Some(true);
+    let new_tab = v.new_tab == Some(true) || s.tab.pinned;
     if crate::cmd::canvas::is_canvas(&path) {
         return crate::cmd::canvas::open_path(s, &path, new_tab);
     }

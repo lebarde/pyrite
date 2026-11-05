@@ -2766,3 +2766,27 @@ msgstr "Denne værdi er ikke af typen {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Indlejrede værdier redigeres i notens YAML"
+
+msgid "Toggle Pin"
+msgstr "Slå fastgørelse til/fra"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Slå stablede faner til/fra"
+
+msgid "Move Tab"
+msgstr "Flyt fane"
+
+msgid "Pin"
+msgstr "Fastgør"
+
+msgid "Unpin"
+msgstr "Frigør"
+
+msgid "Stack tabs"
+msgstr "Stabl faner"
+
+msgid "Unstack tabs"
+msgstr "Fjern stabling af faner"
+
+msgid "Unpin {name}"
+msgstr "Frigør {name}"

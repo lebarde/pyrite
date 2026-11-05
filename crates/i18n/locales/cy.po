@@ -2783,3 +2783,27 @@ msgstr "Nid yw’r gwerth hwn o’r math {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Mae gwerthoedd nythog yn cael eu golygu yn YAML y nodyn"
+
+msgid "Toggle Pin"
+msgstr "Toglo pinio"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Toglo tabiau wedi’u pentyrru"
+
+msgid "Move Tab"
+msgstr "Symud y tab"
+
+msgid "Pin"
+msgstr "Pinio"
+
+msgid "Unpin"
+msgstr "Dadbinio"
+
+msgid "Stack tabs"
+msgstr "Pentyrru tabiau"
+
+msgid "Unstack tabs"
+msgstr "Dadbentyrru tabiau"
+
+msgid "Unpin {name}"
+msgstr "Dadbinio {name}"

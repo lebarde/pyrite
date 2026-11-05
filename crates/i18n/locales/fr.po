@@ -2869,3 +2869,27 @@ msgstr "Cette valeur n’est pas de type {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Les valeurs imbriquées se modifient dans le YAML de la note"
+
+msgid "Toggle Pin"
+msgstr "Épingler ou détacher"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Empiler ou séparer les onglets"
+
+msgid "Move Tab"
+msgstr "Déplacer l’onglet"
+
+msgid "Pin"
+msgstr "Épingler"
+
+msgid "Unpin"
+msgstr "Détacher"
+
+msgid "Stack tabs"
+msgstr "Empiler les onglets"
+
+msgid "Unstack tabs"
+msgstr "Séparer les onglets"
+
+msgid "Unpin {name}"
+msgstr "Détacher {name}"

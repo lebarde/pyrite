@@ -26,6 +26,8 @@ pub const MAX_CLOSED: usize = 20;
 pub struct Tab {
     /// Never changes while the tab is open (a window keys its scroll position on it).
     pub id: u64,
+    /// Pinned: it isn't closed by accident, and what opens from it opens in a new tab.
+    pub pinned: bool,
     pub doc: Document,
     pub sel: Selection,
     /// The file the note was opened from or last saved to.
@@ -57,6 +59,7 @@ impl Tab {
             path: path.cloned(),
             dirty: self.dirty,
             active,
+            pinned: self.pinned,
             empty: blank && graph.is_none(),
             graph: graph_kind(graph),
             canvas: canvas.is_some(),
@@ -85,6 +88,7 @@ pub struct TabInfo {
     pub path: Option<PathBuf>,
     pub dirty: bool,
     pub active: bool,
+    pub pinned: bool,
     /// No note: a new tab, empty until something is opened in it.
     pub empty: bool,
     /// The tab shows the graph view: `"global"` or `"local"` (around its note).
@@ -262,6 +266,31 @@ impl Session {
         true
     }
 
+    /// The active tab goes to place `at` (default: the end) of pane `to`, with the focus.
+    pub(crate) fn move_active_tab(&mut self, to: u64, at: Option<usize>) -> bool {
+        self.tabs.layout.move_tab(self.tab.id, to, at)
+    }
+
+    /// The active tab goes into a new pane on `side` of pane `to`, with the focus.
+    pub(crate) fn split_off_active_tab(&mut self, to: u64, side: crate::panes::Side) -> bool {
+        self.tabs.layout.split_off(self.tab.id, to, side)
+    }
+
+    /// Pin or unpin the tab at `index` (in [`Session::tabs`]).
+    pub(crate) fn toggle_pin(&mut self, index: usize) {
+        let Some(id) = self.tab_order().get(index).copied() else { return };
+        if id == self.tab.id {
+            self.tab.pinned = !self.tab.pinned;
+        } else if let Some(t) = self.tabs.others.iter_mut().find(|t| t.id == id) {
+            t.pinned = !t.pinned;
+        }
+    }
+
+    /// Whether the focused pane stacks its tabs now it was changed.
+    pub(crate) fn toggle_stacked(&mut self) -> bool {
+        self.tabs.layout.toggle_stacked()
+    }
+
     /// One pane again, with every tab; the active tab stays.
     pub(crate) fn merge_panes(&mut self) {
         self.tabs.layout.merge();
@@ -299,13 +328,34 @@ impl Session {
         self.tabs.others.iter().filter(|p| p.dirty && p.path.is_none()).count()
     }
 
-    /// Close every parked tab: one pane again, with the active tab.
+    /// Close every parked tab but the pinned ones: with none, one pane again with the active
+    /// tab.
     pub(crate) fn drop_parked_tabs(&mut self) {
-        for p in std::mem::take(&mut self.tabs.others) {
+        let (kept, closed): (Vec<Tab>, Vec<Tab>) =
+            std::mem::take(&mut self.tabs.others).into_iter().partition(|p| p.pinned);
+        self.tabs.others = kept;
+        for p in closed {
             self.remember_closed(p.path);
         }
-        let id = self.tab.id;
-        self.tabs.layout.retain(|t| t == id);
+        let mut stay: Vec<u64> = self.tabs.others.iter().map(|p| p.id).collect();
+        stay.push(self.tab.id);
+        self.tabs.layout.retain(|t| stay.contains(&t));
+    }
+
+    /// Put the panes a vault saved in place, with the tabs that opened (`ids`, by place in the
+    /// saved list); open tabs it doesn't name join the focused pane. The active tab stays.
+    pub(crate) fn set_saved_panes(&mut self, saved: &crate::panes::SavedPanes, ids: &[Option<u64>]) {
+        let Some(mut layout) = crate::panes::Layout::from_saved(saved, ids) else { return };
+        let open: Vec<u64> = std::iter::once(self.tab.id).chain(self.tabs.others.iter().map(|t| t.id)).collect();
+        let named = layout.order();
+        if named.iter().any(|t| !open.contains(t)) {
+            return;
+        }
+        for t in open.into_iter().filter(|t| !named.contains(t)) {
+            layout.open(t);
+        }
+        layout.show(self.tab.id);
+        self.tabs.layout = layout;
     }
 
     /// Close every tab, active included, and forget the closed ones: one pane with one new,
@@ -433,6 +483,8 @@ pub mod saved {
         /// The note's caret and selection when the window closed.
         #[serde(skip_serializing_if = "Option::is_none")]
         pub caret: Option<Selection>,
+        #[serde(skip_serializing_if = "std::ops::Not::not")]
+        pub pinned: bool,
     }
 
     #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -440,13 +492,19 @@ pub mod saved {
     pub struct SavedTabs {
         pub tabs: Vec<SavedTab>,
         pub active: usize,
+        /// The panes, holding the tabs by their place in `tabs` (none: one pane, as a file
+        /// from before panes were kept).
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub panes: Option<crate::panes::SavedPanes>,
     }
 
     /// The session's tabs as they would be saved: notes of the vault and graphs (new tabs and
-    /// notes outside the vault are left out), with their carets when `carets`.
-    pub fn current(s: &Session, carets: bool) -> SavedTabs {
+    /// notes outside the vault are left out), their panes, with their carets and the panes'
+    /// sizes when `detail` (these two alone don't make a save).
+    pub fn current(s: &Session, detail: bool) -> SavedTabs {
         let mut out = SavedTabs::default();
         let active = s.active_tab();
+        let mut places = Vec::new();
         for (i, t) in s.tabs().iter().enumerate() {
             let path = t.path.as_deref().and_then(|p| crate::vault::note_path(s, p)).map(|n| n.as_str().to_string());
             let graph = t.graph.map(str::to_string);
@@ -456,9 +514,15 @@ pub mod saved {
             if i == active {
                 out.active = out.tabs.len();
             }
-            let caret = (carets && path.is_some() && t.sel != Selection::default()).then_some(t.sel);
-            out.tabs.push(SavedTab { path, graph, caret });
+            let caret = (detail && path.is_some() && t.sel != Selection::default()).then_some(t.sel);
+            places.push(t.id);
+            out.tabs.push(SavedTab { path, graph, caret, pinned: t.pinned });
         }
+        let mut layout = s.panes().clone();
+        if !detail {
+            layout.forget_sizes();
+        }
+        out.panes = layout.saved(&|t| places.iter().position(|p| *p == t));
         out
     }
 
@@ -514,7 +578,8 @@ pub mod saved {
     pub fn restore(s: &mut Session, saved: &SavedTabs) -> Value {
         let mut opened = 0usize;
         let mut skipped = Vec::new();
-        let mut active_at = None;
+        let mut active_id = None;
+        let mut ids = vec![None; saved.tabs.len()];
         for (i, t) in saved.tabs.iter().enumerate() {
             let fresh = s.tab_is_empty() && !s.tab.dirty;
             let new_tab = !fresh;
@@ -532,14 +597,21 @@ pub mod saved {
             };
             if ok {
                 opened = opened.saturating_add(1);
+                s.tab.pinned = t.pinned;
+                if let Some(slot) = ids.get_mut(i) {
+                    *slot = Some(s.tab_id());
+                }
                 if i == saved.active {
-                    active_at = Some(s.active_tab());
+                    active_id = Some(s.tab_id());
                 }
             } else {
                 skipped.push(t.path.clone().unwrap_or_default());
             }
         }
-        if let Some(i) = active_at {
+        if let Some(panes) = &saved.panes {
+            s.set_saved_panes(panes, &ids);
+        }
+        if let Some(i) = active_id.and_then(|id| s.tab_index(id)) {
             let _ = s.run("workspace.goToTab", &json!({"index": i}));
         }
         json!({"opened": opened, "skipped": skipped})

@@ -194,9 +194,50 @@ impl App {
         merged: bool,
         asks: &mut PaneAsks,
     ) {
-        if !merged && let (Some(a), _) = tabs::bar(ui, &mut self.look, &self.session, pane) {
+        if !merged && let (Some(a), _) = tabs::bar(ui, &mut self.look, &self.session, pane, &mut self.drops) {
             asks.tab = Some(a);
         }
+        let room = ui.available_rect_before_wrap();
+        self.drops.bodies.push((pane.id, room));
+        if !pane.stacked {
+            self.pane_body(ui, ctx, layout, pane, asks);
+            return;
+        }
+        // A stack: a strip for each tab, up to the one it shows on the left, the rest on the
+        // right, and what it shows between them.
+        let n = pane.tabs.len().max(1) as f32;
+        let width = tabs::bar_height(&mut self.look).min(room.width() * 0.5 / n).max(1.0);
+        let at = pane.tabs.iter().position(|t| *t == pane.shown).unwrap_or(0);
+        let (left, right) = pane.tabs.split_at((at + 1).min(pane.tabs.len()));
+        let mut x = room.left();
+        for tab in left {
+            let r = egui::Rect::from_x_y_ranges(x..=(x + width), room.y_range());
+            x += width;
+            let shown = *tab == pane.shown;
+            asks.tab = tabs::strip(ui, &mut self.look, &self.session, r, *tab, shown, &mut self.drops).or(asks.tab);
+        }
+        let mut end = room.right();
+        for tab in right.iter().rev() {
+            let r = egui::Rect::from_x_y_ranges((end - width)..=end, room.y_range());
+            end -= width;
+            asks.tab = tabs::strip(ui, &mut self.look, &self.session, r, *tab, false, &mut self.drops).or(asks.tab);
+        }
+        let body = egui::Rect::from_x_y_ranges(x..=end, room.y_range());
+        ui.scope_builder(egui::UiBuilder::new().max_rect(body).id_salt("stack-body"), |ui| {
+            self.pane_body(ui, ctx, layout, pane, asks);
+        });
+    }
+
+    /// What a pane shows: the focused pane's tab in the editor, the others painted from their
+    /// parked tab (a click there gives the pane the focus).
+    fn pane_body(
+        &mut self,
+        ui: &mut egui::Ui,
+        ctx: &egui::Context,
+        layout: &pyrite_engine::panes::Layout,
+        pane: &pyrite_engine::panes::Pane,
+        asks: &mut PaneAsks,
+    ) {
         if pane.id == layout.focus {
             self.pane_formatbar(ui, pane.id);
             let (g, e) = self.active_pane(ui, ctx);

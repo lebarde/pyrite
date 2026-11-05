@@ -2764,3 +2764,27 @@ msgstr "Giá trị này không thuộc kiểu {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Giá trị lồng nhau được sửa trong YAML của ghi chú"
+
+msgid "Toggle Pin"
+msgstr "Bật/tắt ghim"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Bật/tắt xếp chồng thẻ"
+
+msgid "Move Tab"
+msgstr "Di chuyển thẻ"
+
+msgid "Pin"
+msgstr "Ghim"
+
+msgid "Unpin"
+msgstr "Bỏ ghim"
+
+msgid "Stack tabs"
+msgstr "Xếp chồng các thẻ"
+
+msgid "Unstack tabs"
+msgstr "Bỏ xếp chồng các thẻ"
+
+msgid "Unpin {name}"
+msgstr "Bỏ ghim {name}"

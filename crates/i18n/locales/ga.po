@@ -2783,3 +2783,27 @@ msgstr "Níl an luach seo den chineál {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Cuirtear luachanna neadaithe in eagar i YAML an nóta"
+
+msgid "Toggle Pin"
+msgstr "Scoránaigh an phionnáil"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Scoránaigh cluaisíní cruachta"
+
+msgid "Move Tab"
+msgstr "Bog an cluaisín"
+
+msgid "Pin"
+msgstr "Pionnáil"
+
+msgid "Unpin"
+msgstr "Díphionnáil"
+
+msgid "Stack tabs"
+msgstr "Cruach na cluaisíní"
+
+msgid "Unstack tabs"
+msgstr "Díchruach na cluaisíní"
+
+msgid "Unpin {name}"
+msgstr "Díphionnáil {name}"

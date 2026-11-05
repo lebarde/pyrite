@@ -2769,3 +2769,27 @@ msgstr "Bu değer {type} türünde değil"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "İç içe değerler notun YAML bölümünde düzenlenir"
+
+msgid "Toggle Pin"
+msgstr "Sabitlemeyi aç/kapat"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Yığılmış sekmeleri aç/kapat"
+
+msgid "Move Tab"
+msgstr "Sekmeyi taşı"
+
+msgid "Pin"
+msgstr "Sabitle"
+
+msgid "Unpin"
+msgstr "Sabitlemeyi kaldır"
+
+msgid "Stack tabs"
+msgstr "Sekmeleri yığ"
+
+msgid "Unstack tabs"
+msgstr "Sekme yığınını aç"
+
+msgid "Unpin {name}"
+msgstr "{name} sabitlemesini kaldır"

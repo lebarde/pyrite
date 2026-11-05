@@ -2768,3 +2768,27 @@ msgstr "See väärtus ei ole tüüpi {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Pesastatud väärtusi muudetakse märkme YAML-is"
+
+msgid "Toggle Pin"
+msgstr "Lülita kinnitamist"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Lülita virnastatud vahekaarte"
+
+msgid "Move Tab"
+msgstr "Teisalda vahekaart"
+
+msgid "Pin"
+msgstr "Kinnita"
+
+msgid "Unpin"
+msgstr "Vabasta"
+
+msgid "Stack tabs"
+msgstr "Virnasta vahekaardid"
+
+msgid "Unstack tabs"
+msgstr "Eemalda vahekaartide virn"
+
+msgid "Unpin {name}"
+msgstr "Vabasta {name}"

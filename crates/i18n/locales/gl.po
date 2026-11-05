@@ -2771,3 +2771,27 @@ msgstr "Este valor non é do tipo {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Os valores aniñados edítanse no YAML da nota"
+
+msgid "Toggle Pin"
+msgstr "Alternar a fixación"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Alternar as lapelas apiladas"
+
+msgid "Move Tab"
+msgstr "Mover a lapela"
+
+msgid "Pin"
+msgstr "Fixar"
+
+msgid "Unpin"
+msgstr "Deixar de fixar"
+
+msgid "Stack tabs"
+msgstr "Apilar as lapelas"
+
+msgid "Unstack tabs"
+msgstr "Desapilar as lapelas"
+
+msgid "Unpin {name}"
+msgstr "Deixar de fixar {name}"

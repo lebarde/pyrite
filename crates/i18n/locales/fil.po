@@ -2777,3 +2777,27 @@ msgstr "Hindi uring {type} ang value na ito"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Ine-edit ang mga nested na value sa YAML ng tala"
+
+msgid "Toggle Pin"
+msgstr "I-toggle ang pag-pin"
+
+msgid "Toggle Stacked Tabs"
+msgstr "I-toggle ang mga naka-stack na tab"
+
+msgid "Move Tab"
+msgstr "Ilipat ang tab"
+
+msgid "Pin"
+msgstr "I-pin"
+
+msgid "Unpin"
+msgstr "I-unpin"
+
+msgid "Stack tabs"
+msgstr "I-stack ang mga tab"
+
+msgid "Unstack tabs"
+msgstr "I-unstack ang mga tab"
+
+msgid "Unpin {name}"
+msgstr "I-unpin ang {name}"

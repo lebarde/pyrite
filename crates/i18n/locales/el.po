@@ -2779,3 +2779,27 @@ msgstr "Αυτή η τιμή δεν είναι τύπου {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Οι ένθετες τιμές επεξεργάζονται στο YAML της σημείωσης"
+
+msgid "Toggle Pin"
+msgstr "Εναλλαγή καρφιτσώματος"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Εναλλαγή στοίβας καρτελών"
+
+msgid "Move Tab"
+msgstr "Μετακίνηση καρτέλας"
+
+msgid "Pin"
+msgstr "Καρφίτσωμα"
+
+msgid "Unpin"
+msgstr "Ξεκαρφίτσωμα"
+
+msgid "Stack tabs"
+msgstr "Στοίβαξη καρτελών"
+
+msgid "Unstack tabs"
+msgstr "Αναίρεση στοίβαξης καρτελών"
+
+msgid "Unpin {name}"
+msgstr "Ξεκαρφίτσωμα {name}"

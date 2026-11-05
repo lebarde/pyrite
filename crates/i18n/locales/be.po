@@ -2772,3 +2772,27 @@ msgstr "Гэта значэнне не мае тыпу {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Укладзеныя значэнні рэдагуюцца ў YAML нататкі"
+
+msgid "Toggle Pin"
+msgstr "Пераключыць замацаванне"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Пераключыць стос укладак"
+
+msgid "Move Tab"
+msgstr "Перамясціць укладку"
+
+msgid "Pin"
+msgstr "Замацаваць"
+
+msgid "Unpin"
+msgstr "Адмацаваць"
+
+msgid "Stack tabs"
+msgstr "Скласці ўкладкі ў стос"
+
+msgid "Unstack tabs"
+msgstr "Раскласці ўкладкі"
+
+msgid "Unpin {name}"
+msgstr "Адмацаваць {name}"

@@ -2768,3 +2768,27 @@ msgstr "Bu dəyər {type} növündə deyil"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "İç-içə dəyərlər qeydin YAML hissəsində redaktə olunur"
+
+msgid "Toggle Pin"
+msgstr "Sancağı dəyiş"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Yığılmış tabları dəyiş"
+
+msgid "Move Tab"
+msgstr "Tabı köçür"
+
+msgid "Pin"
+msgstr "Sancaqla"
+
+msgid "Unpin"
+msgstr "Sancağı çıxar"
+
+msgid "Stack tabs"
+msgstr "Tabları yığ"
+
+msgid "Unstack tabs"
+msgstr "Tabları ayır"
+
+msgid "Unpin {name}"
+msgstr "{name} sancağını çıxar"

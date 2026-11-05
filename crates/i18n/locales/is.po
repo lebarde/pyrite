@@ -2773,3 +2773,27 @@ msgstr "Þetta gildi er ekki af gerðinni {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Földum gildum er breytt í YAML minnispunktsins"
+
+msgid "Toggle Pin"
+msgstr "Víxla festingu"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Víxla stöfluðum flipum"
+
+msgid "Move Tab"
+msgstr "Færa flipa"
+
+msgid "Pin"
+msgstr "Festa"
+
+msgid "Unpin"
+msgstr "Losa"
+
+msgid "Stack tabs"
+msgstr "Stafla flipum"
+
+msgid "Unstack tabs"
+msgstr "Taka flipa úr stafla"
+
+msgid "Unpin {name}"
+msgstr "Losa {name}"

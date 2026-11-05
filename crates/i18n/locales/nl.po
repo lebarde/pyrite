@@ -2775,3 +2775,27 @@ msgstr "Deze waarde is niet van het type {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Geneste waarden bewerk je in de YAML van de notitie"
+
+msgid "Toggle Pin"
+msgstr "Vastzetten in-/uitschakelen"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Gestapelde tabbladen in-/uitschakelen"
+
+msgid "Move Tab"
+msgstr "Tabblad verplaatsen"
+
+msgid "Pin"
+msgstr "Vastzetten"
+
+msgid "Unpin"
+msgstr "Losmaken"
+
+msgid "Stack tabs"
+msgstr "Tabbladen stapelen"
+
+msgid "Unstack tabs"
+msgstr "Stapel opheffen"
+
+msgid "Unpin {name}"
+msgstr "{name} losmaken"

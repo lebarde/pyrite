@@ -2772,3 +2772,27 @@ msgstr "Det här värdet är inte av typen {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Kapslade värden redigeras i anteckningens YAML"
+
+msgid "Toggle Pin"
+msgstr "Växla fästning"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Växla staplade flikar"
+
+msgid "Move Tab"
+msgstr "Flytta flik"
+
+msgid "Pin"
+msgstr "Fäst"
+
+msgid "Unpin"
+msgstr "Lossa"
+
+msgid "Stack tabs"
+msgstr "Stapla flikar"
+
+msgid "Unstack tabs"
+msgstr "Ta bort stapling av flikar"
+
+msgid "Unpin {name}"
+msgstr "Lossa {name}"

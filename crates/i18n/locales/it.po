@@ -2867,3 +2867,27 @@ msgstr "Questo valore non è di tipo {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "I valori annidati si modificano nello YAML della nota"
+
+msgid "Toggle Pin"
+msgstr "Attiva/disattiva blocco"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Attiva/disattiva schede impilate"
+
+msgid "Move Tab"
+msgstr "Sposta scheda"
+
+msgid "Pin"
+msgstr "Blocca"
+
+msgid "Unpin"
+msgstr "Sblocca"
+
+msgid "Stack tabs"
+msgstr "Impila le schede"
+
+msgid "Unstack tabs"
+msgstr "Separa le schede"
+
+msgid "Unpin {name}"
+msgstr "Sblocca {name}"

@@ -2774,3 +2774,27 @@ msgstr "Это значение не относится к типу {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Вложенные значения редактируются в YAML заметки"
+
+msgid "Toggle Pin"
+msgstr "Закрепить или открепить"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Переключить стопку вкладок"
+
+msgid "Move Tab"
+msgstr "Переместить вкладку"
+
+msgid "Pin"
+msgstr "Закрепить"
+
+msgid "Unpin"
+msgstr "Открепить"
+
+msgid "Stack tabs"
+msgstr "Сложить вкладки в стопку"
+
+msgid "Unstack tabs"
+msgstr "Разложить вкладки"
+
+msgid "Unpin {name}"
+msgstr "Открепить {name}"

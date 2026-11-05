@@ -2754,3 +2754,27 @@ msgstr "此值不是 {type} 類型"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "巢狀值需在筆記的 YAML 中編輯"
+
+msgid "Toggle Pin"
+msgstr "切換釘選"
+
+msgid "Toggle Stacked Tabs"
+msgstr "切換堆疊分頁"
+
+msgid "Move Tab"
+msgstr "移動分頁"
+
+msgid "Pin"
+msgstr "釘選"
+
+msgid "Unpin"
+msgstr "取消釘選"
+
+msgid "Stack tabs"
+msgstr "堆疊分頁"
+
+msgid "Unstack tabs"
+msgstr "取消堆疊分頁"
+
+msgid "Unpin {name}"
+msgstr "取消釘選 {name}"

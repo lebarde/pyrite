@@ -2755,3 +2755,27 @@ msgstr "이 값은 {type} 유형이 아닙니다"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "중첩된 값은 노트의 YAML에서 편집합니다"
+
+msgid "Toggle Pin"
+msgstr "고정 전환"
+
+msgid "Toggle Stacked Tabs"
+msgstr "탭 쌓기 전환"
+
+msgid "Move Tab"
+msgstr "탭 이동"
+
+msgid "Pin"
+msgstr "고정"
+
+msgid "Unpin"
+msgstr "고정 해제"
+
+msgid "Stack tabs"
+msgstr "탭 쌓기"
+
+msgid "Unstack tabs"
+msgstr "탭 쌓기 해제"
+
+msgid "Unpin {name}"
+msgstr "{name} 고정 해제"

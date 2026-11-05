@@ -2774,3 +2774,27 @@ msgstr "Ši reikšmė nėra {type} tipo"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Įdėtosios reikšmės redaguojamos užrašo YAML"
+
+msgid "Toggle Pin"
+msgstr "Perjungti prisegimą"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Perjungti sudėtas korteles"
+
+msgid "Move Tab"
+msgstr "Perkelti kortelę"
+
+msgid "Pin"
+msgstr "Prisegti"
+
+msgid "Unpin"
+msgstr "Atsegti"
+
+msgid "Stack tabs"
+msgstr "Sudėti korteles"
+
+msgid "Unstack tabs"
+msgstr "Išskleisti korteles"
+
+msgid "Unpin {name}"
+msgstr "Atsegti {name}"

@@ -2775,3 +2775,27 @@ msgstr "Balio hau ez da {type} motakoa"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Habiatutako balioak oharraren YAMLean editatzen dira"
+
+msgid "Toggle Pin"
+msgstr "Txandakatu ainguratzea"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Txandakatu pilatutako fitxak"
+
+msgid "Move Tab"
+msgstr "Mugitu fitxa"
+
+msgid "Pin"
+msgstr "Ainguratu"
+
+msgid "Unpin"
+msgstr "Askatu"
+
+msgid "Stack tabs"
+msgstr "Pilatu fitxak"
+
+msgid "Unstack tabs"
+msgstr "Despilatu fitxak"
+
+msgid "Unpin {name}"
+msgstr "Askatu {name}"

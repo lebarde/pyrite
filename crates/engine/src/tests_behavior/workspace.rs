@@ -535,3 +535,127 @@ fn some_keys_and_commands_are_not_given() {
     assert!(set(&mut s, "no.such", "Mod+Alt+L").is_err());
     assert!(!s.hotkeys().iter().any(|h| h.spec_id == "caret.left" || h.spec_id == "edit.paste"));
 }
+
+fn note_tabs(names: &[&str]) -> (std::path::PathBuf, Session) {
+    let (dir, mut s) = temp_vault(&format!("tabs-{}", names.join("-")));
+    for n in names {
+        std::fs::write(dir.join(format!("{n}.md")), format!("[[{n}]] text\n")).unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    for (i, n) in names.iter().enumerate() {
+        s.run("file.open", &json!({"path": format!("{n}.md"), "newTab": i > 0})).unwrap();
+    }
+    (dir, s)
+}
+
+fn pane_titles(s: &Session) -> Vec<Vec<String>> {
+    let tabs = s.tabs();
+    let title = |id: &u64| tabs.iter().find(|t| t.id == *id).map(|t| t.title.clone()).unwrap_or_default();
+    s.panes().panes().iter().map(|p| p.tabs.iter().map(title).collect()).collect()
+}
+
+/// A pinned tab stays: Close refuses it, Close Others leaves it, and what opens from it opens
+/// in a new tab.
+#[test]
+fn a_pinned_tab_stays_open_and_keeps_its_note() {
+    let (_dir, mut s) = note_tabs(&["PinA", "PinB", "PinC"]);
+    s.run("workspace.togglePin", &json!({"index": 0})).unwrap();
+    assert!(s.tabs()[0].pinned, "another tab than the active one");
+    assert_eq!(s.tab.path.as_ref().unwrap().file_stem().unwrap(), "PinC", "the active tab stayed");
+    assert!(s.run("workspace.closeTab", &json!({"index": 0})).is_err());
+    s.run("workspace.closeOtherTabs", &json!({})).unwrap();
+    assert_eq!(pane_titles(&s), [["PinA", "PinC"]]);
+
+    s.run("workspace.goToTab", &json!({"index": 0})).unwrap();
+    assert!(s.run("workspace.closeTab", &json!({})).is_err());
+    s.run("link.followLink", &json!({"target": "PinB"})).unwrap();
+    assert_eq!(pane_titles(&s), [["PinA", "PinB", "PinC"]], "the pinned note stays in its tab");
+
+    s.run("workspace.togglePin", &json!({"index": 0})).unwrap();
+    assert!(s.run("workspace.closeTab", &json!({"index": 0})).is_ok());
+}
+
+/// Tabs change places, go into another pane or make a new one on a side of it; the panes follow
+/// the active tab, and refused moves change nothing.
+#[test]
+fn tabs_are_moved_between_panes() {
+    let (_dir, mut s) = note_tabs(&["MoveA", "MoveB", "MoveC"]);
+    let first = s.panes().focus;
+    s.run("workspace.moveTab", &json!({"index": 2, "pane": first, "at": 0})).unwrap();
+    assert_eq!(pane_titles(&s), [["MoveC", "MoveA", "MoveB"]]);
+
+    // MoveA isn't the active tab: it becomes it, and the note left was saved on the way.
+    s.run("workspace.moveTab", &json!({"index": 1, "pane": first, "side": "right"})).unwrap();
+    assert_eq!(pane_titles(&s), [vec!["MoveC", "MoveB"], vec!["MoveA"]]);
+    assert_eq!(s.tab.path.as_ref().unwrap().file_stem().unwrap(), "MoveA");
+    let second = s.panes().focus;
+    assert_ne!(second, first);
+
+    s.run("workspace.moveTab", &json!({"index": 1, "pane": second, "at": 0})).unwrap();
+    assert_eq!(pane_titles(&s), [vec!["MoveC"], vec!["MoveB", "MoveA"]]);
+    assert!(s.run("workspace.moveTab", &json!({"index": 0, "pane": first, "side": "up"})).is_err());
+    assert_eq!(s.tab.path.as_ref().unwrap().file_stem().unwrap(), "MoveB", "refused: nothing moved");
+    assert!(s.run("workspace.moveTab", &json!({"pane": 999})).is_err());
+    assert!(s.run("workspace.moveTab", &json!({"index": 99, "pane": first})).is_err());
+
+    s.run("workspace.moveTab", &json!({"index": 0, "pane": second})).unwrap();
+    assert_eq!(pane_titles(&s), [["MoveB", "MoveA", "MoveC"]], "the pane left empty closed");
+}
+
+/// The panes, their sizes, the stacks and the pins come back with the vault; notes that are gone
+/// leave their pane out.
+#[test]
+fn panes_come_back_with_the_vault() {
+    let (dir, mut s) = note_tabs(&["KeepA", "KeepB", "KeepC"]);
+    s.remember_workspace();
+    let first = s.panes().focus;
+    s.run("workspace.moveTab", &json!({"index": 2, "pane": first, "side": "right"})).unwrap();
+    s.run("workspace.moveTab", &json!({"index": 1, "pane": first, "side": "down"})).unwrap();
+    s.run("workspace.togglePin", &json!({"index": 0})).unwrap();
+    s.run("workspace.goToTab", &json!({"index": 0})).unwrap();
+    s.run("workspace.toggleStacked", &json!({})).unwrap();
+    s.run("workspace.resizeSplit", &json!({"split": [], "sizes": [3, 1]})).unwrap();
+    s.run("workspace.goToTab", &json!({"index": 2})).unwrap();
+    let before = serde_json::to_value(s.panes()).unwrap();
+    let shape = pane_titles(&s);
+    crate::tabs::saved::save(&mut s);
+
+    let reopen = |dir: &std::path::Path| {
+        let mut again = Session::new(Document::new());
+        again.access = crate::FileAccess::Unrestricted;
+        again.remember_workspace();
+        again.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        again
+    };
+    let again = reopen(&dir);
+    assert_eq!(pane_titles(&again), shape);
+    let after = serde_json::to_value(again.panes()).unwrap();
+    assert_eq!(after["root"]["sizes"], before["root"]["sizes"]);
+    assert_eq!(after["root"]["kind"], "split");
+    assert_eq!(
+        again.tab.path.as_ref().unwrap().file_stem().unwrap(),
+        s.tab.path.as_ref().unwrap().file_stem().unwrap()
+    );
+    assert!(again.tabs()[0].pinned);
+    assert!(again.panes().panes().iter().any(|p| p.stacked));
+
+    std::fs::remove_file(dir.join("KeepC.md")).unwrap();
+    let less = reopen(&dir);
+    assert_eq!(pane_titles(&less).concat().len(), 2);
+    assert_eq!(less.panes().pane_of(less.tab_id()).map(|p| p.shown), Some(less.tab_id()));
+}
+
+/// A file from before panes were kept opens its tabs in one pane.
+#[test]
+fn a_workspace_without_panes_opens_in_one() {
+    let (dir, mut s) = note_tabs(&["OldA", "OldB"]);
+    std::fs::create_dir_all(dir.join(".pyrite")).unwrap();
+    let file = r#"{"tabs": [{"path": "OldA.md"}, {"path": "OldB.md"}], "active": 1}"#;
+    std::fs::write(dir.join(".pyrite/workspace.json"), file).unwrap();
+    s.remember_workspace();
+    let mut again = Session::new(Document::new());
+    again.access = crate::FileAccess::Unrestricted;
+    again.remember_workspace();
+    again.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(pane_titles(&again), [["OldA", "OldB"]]);
+}

@@ -140,6 +140,8 @@ pub struct App {
     /// The panes along the top whose tabs the title bar shows this frame: their id and their
     /// left and right edges.
     top_strips: Vec<(u64, f32, f32)>,
+    /// What a dragged tab can land on in this frame.
+    drops: tabs::Drops,
     /// Pyrite's icon for the title bar.
     icon: Option<egui::TextureHandle>,
     /// The vault switcher's list (`vault.recent`), read when the vault's files change.
@@ -208,6 +210,7 @@ impl App {
             title_rect: None,
             title_room: None,
             top_strips: Vec::new(),
+            drops: tabs::Drops::default(),
             icon: None,
             vault_list: None,
             help: None,
@@ -553,6 +556,7 @@ impl App {
         // The title bar's place, across the window; it is drawn once the panes are, so that
         // the tabs of those along the top go in it, over them.
         self.top_strips.clear();
+        self.drops = tabs::Drops::default();
         self.title_room = None;
         self.title_rect = None;
         if !titlebar.hidden && !focus {
@@ -688,6 +692,7 @@ impl App {
         if let Some(ask) = graph_ask {
             self.graph_ask(ask);
         }
+        self.tab_drop(&ctx);
         self.palette(&ctx);
         self.settings_window(&ctx);
         self.help_window(&ctx);
@@ -763,6 +768,43 @@ impl App {
             graph::GraphAsk::Note(ask, path) => self.panel_ask(Ask::from_note(ask, path)),
             graph::GraphAsk::OpenVault => self.browse(None),
         }
+    }
+
+    /// A tab being dragged: what it would land on lights up, its name follows the pointer, and
+    /// letting go moves it.
+    fn tab_drop(&mut self, ctx: &egui::Context) {
+        let Some((id, title)) = self.drops.dragging.clone() else { return };
+        let Some(pos) = ctx.pointer_latest_pos() else { return };
+        let from = self.session.panes().pane_of(id).cloned();
+        let alone = |pane: u64| from.as_ref().is_some_and(|p| p.id == pane && p.tabs.len() == 1);
+        // Beside itself, a pane's only tab has nowhere to go.
+        let target = self.drops.target(pos).filter(|(at, _)| !matches!(at, tabs::DropAt::Beside(p, _) if alone(*p)));
+        if self.drops.released {
+            let Some(index) = self.session.tab_index(id) else { return };
+            match target {
+                Some((tabs::DropAt::Into(pane, at), _)) => {
+                    self.run("workspace.moveTab", json!({"index": index, "pane": pane, "at": at}));
+                }
+                Some((tabs::DropAt::Beside(pane, side), _)) => {
+                    self.run("workspace.moveTab", json!({"index": index, "pane": pane, "side": side}));
+                }
+                None => {}
+            }
+            self.editor.reset_goal();
+            return;
+        }
+        ctx.set_cursor_icon(egui::CursorIcon::Grabbing);
+        let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, egui::Id::new("tab-drag")));
+        let visuals = ctx.global_style().visuals.clone();
+        if let Some((_, r)) = target {
+            painter.rect_filled(r, 2.0, visuals.selection.bg_fill.gamma_multiply(0.45));
+        }
+        let style = self.look.style(&[tabs::TABBAR, Node::with("tab", &["is-active"])]);
+        let galley = painter.layout_no_wrap(title, self.look.font(&style), color(style.color));
+        let at = pos + egui::vec2(12.0, 8.0);
+        let back = egui::Rect::from_min_size(at, galley.size()).expand(5.0);
+        painter.rect_filled(back, 4.0, visuals.window_fill);
+        painter.galley(at, galley, color(style.color));
     }
 
     /// Run what the tab bar asked for.

@@ -2772,3 +2772,27 @@ msgstr "Táto hodnota nie je typu {type}"
 
 msgid "Nested values are edited in the note's YAML"
 msgstr "Vnorené hodnoty sa upravujú v YAML poznámky"
+
+msgid "Toggle Pin"
+msgstr "Prepnúť pripnutie"
+
+msgid "Toggle Stacked Tabs"
+msgstr "Prepnúť stohovanie kariet"
+
+msgid "Move Tab"
+msgstr "Presunúť kartu"
+
+msgid "Pin"
+msgstr "Pripnúť"
+
+msgid "Unpin"
+msgstr "Odopnúť"
+
+msgid "Stack tabs"
+msgstr "Stohovať karty"
+
+msgid "Unstack tabs"
+msgstr "Zrušiť stohovanie kariet"
+
+msgid "Unpin {name}"
+msgstr "Odopnúť {name}"

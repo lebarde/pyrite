@@ -5,7 +5,7 @@
 
 use std::collections::HashMap;
 
-use super::graph::{Dir, Edge, End, Graph, Group, Node, Stroke, Tip};
+use super::graph::{Dir, Edge, End, Graph, Group, Node, RANK_GAP, Stroke, Tip};
 use super::{Error, MAX_DEPTH, MAX_EDGES, MAX_GROUPS, MAX_NODES, Outline, label_lines};
 
 struct Parser {
@@ -51,7 +51,7 @@ fn statements(line: &str) -> Vec<String> {
 
 pub fn parse(lines: &[(usize, String)]) -> Result<Graph, Error> {
     let mut p = Parser {
-        fc: Graph { dir: Dir::TopDown, nodes: Vec::new(), edges: Vec::new(), groups: Vec::new() },
+        fc: Graph::new(RANK_GAP),
         ids: HashMap::new(),
         raw_edges: Vec::new(),
         defined: Vec::new(),
@@ -69,17 +69,11 @@ pub fn parse(lines: &[(usize, String)]) -> Result<Graph, Error> {
                 header = false;
                 let mut words = st.split_whitespace();
                 words.next();
-                p.fc.dir = match words.next().map(str::to_ascii_uppercase).as_deref() {
-                    None | Some("TB" | "TD") => Dir::TopDown,
-                    Some("BT") => Dir::BottomUp,
-                    Some("LR") => Dir::LeftRight,
-                    Some("RL") => Dir::RightLeft,
-                    Some(d) => {
-                        return err(
-                            p.line,
-                            format!("unknown direction `{}` (TB, TD, BT, LR or RL)", super::clip(d, 20)),
-                        );
-                    }
+                p.fc.dir = match words.next() {
+                    None => Dir::TopDown,
+                    Some(d) => Dir::named(d).ok_or_else(|| {
+                        Error::new(p.line, format!("unknown direction `{}` (TB, TD, BT, LR or RL)", super::clip(d, 20)))
+                    })?,
                 };
                 continue;
             }
@@ -287,14 +281,7 @@ impl Parser {
     fn link(&self, s: &[char], i: &mut usize) -> Result<Edge, Error> {
         skip_ws(s, i);
         let at = *i;
-        let mut e = Edge {
-            from: End::Node(0),
-            to: End::Node(0),
-            label: Vec::new(),
-            stroke: Stroke::Solid,
-            start: Tip::None,
-            end: Tip::None,
-        };
+        let mut e = Edge::between(End::Node(0), End::Node(0));
         // Invisible: `~~~`.
         let tildes = s.iter().skip(at).take_while(|c| **c == '~').count();
         if tildes >= 3 {

@@ -1,6 +1,6 @@
 //! Mermaid diagrams in ```` ```mermaid ```` fences, drawn without a browser: the source is
 //! parsed (the syntax of Mermaid's public documentation: `flowchart`/`graph`,
-//! `sequenceDiagram`, `stateDiagram`, `pie`), laid out, and turned into a [`Geometry`]: shapes, lines, arrow
+//! `sequenceDiagram`, `stateDiagram`, `classDiagram`, `erDiagram`, `pie`), laid out, and turned into a [`Geometry`]: shapes, lines, arrow
 //! heads and texts in pixels at a given font size, in paint order. The editor paints it with
 //! egui, the PDF export with vector paths, and [`svg`] writes it as an SVG picture.
 //!
@@ -12,6 +12,8 @@
 //! The input is hostile: sizes are capped ([`MAX_SOURCE_BYTES`], [`MAX_NODES`]…), every loop
 //! is bounded, and a mistake is an [`Error`] with its line, never a panic.
 
+mod class;
+mod er;
 mod flowchart;
 mod graph;
 mod layered;
@@ -19,6 +21,7 @@ mod pie;
 mod sequence;
 mod state;
 mod svg;
+mod tips;
 
 use std::ops::Range;
 
@@ -77,6 +80,8 @@ pub enum Diagram {
     Sequence(Sequence),
     Pie(Pie),
     State(Graph),
+    Class(Graph),
+    Er(Graph),
 }
 
 impl Diagram {
@@ -87,6 +92,8 @@ impl Diagram {
             Diagram::Sequence(_) => "sequenceDiagram",
             Diagram::Pie(_) => "pie",
             Diagram::State(_) => "stateDiagram",
+            Diagram::Class(_) => "classDiagram",
+            Diagram::Er(_) => "erDiagram",
         }
     }
 }
@@ -547,11 +554,13 @@ pub fn parse(src: &str) -> Result<Diagram, Error> {
         "flowchart" | "graph" | "flowchart-elk" => flowchart::parse(&lines).map(Diagram::Flowchart),
         "sequenceDiagram" => sequence::parse(&lines).map(Diagram::Sequence),
         "stateDiagram" | "stateDiagram-v2" => state::parse(&lines).map(Diagram::State),
+        "classDiagram" | "classDiagram-v2" => class::parse(&lines).map(Diagram::Class),
+        "erDiagram" => er::parse(&lines).map(Diagram::Er),
         w if w == "pie" || w.starts_with("pie") => pie::parse(&lines).map(Diagram::Pie),
         w => Err(Error::new(
             *first,
             format!(
-                "`{}` diagrams aren't supported yet (flowchart, graph, sequenceDiagram, stateDiagram and pie are)",
+                "`{}` diagrams aren't supported yet (flowchart, graph, sequenceDiagram, stateDiagram, classDiagram, erDiagram and pie are)",
                 clip(w, 40)
             ),
         )),
@@ -594,6 +603,21 @@ pub(crate) fn clip(s: &str, max: usize) -> String {
     let mut out: String = s.chars().take(max).collect();
     out.push('…');
     out
+}
+
+/// Where a relation's line is in `st`, as bytes: the first `--` or `..` outside quotes.
+pub(crate) fn relation_line(st: &str) -> Option<(usize, bool)> {
+    let mut quoted = false;
+    let mut last = None;
+    for (k, c) in st.char_indices() {
+        if c == '"' {
+            quoted = !quoted;
+        } else if !quoted && (c == '-' || c == '.') && last == Some(c) {
+            return Some((k.saturating_sub(1), c == '.'));
+        }
+        last = Some(c);
+    }
+    None
 }
 
 /// A label as shown: quotes and Markdown backticks off, `<br>` as line breaks, a few entities
@@ -649,7 +673,7 @@ pub fn layout(d: &Diagram, m: &Metrics<'_>) -> Result<Geometry, Error> {
     }
     let m = Metrics { font_size: fs, line_height: m.line_height.min(3.0), measure: m.measure };
     let mut g = match d {
-        Diagram::Flowchart(f) | Diagram::State(f) => graph::layout(f, &m)?,
+        Diagram::Flowchart(f) | Diagram::State(f) | Diagram::Class(f) | Diagram::Er(f) => graph::layout(f, &m)?,
         Diagram::Sequence(s) => sequence::layout(s, &m),
         Diagram::Pie(p) => pie::layout(p, &m),
     };

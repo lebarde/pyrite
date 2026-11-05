@@ -8,7 +8,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use super::graph::{Dir, Edge, End, Graph, Group, Node, Stroke, Tip};
+use super::graph::{Dir, Edge, End, Graph, Group, Node, RANK_GAP, Stroke, Tip};
 use super::{Error, MAX_DEPTH, MAX_EDGES, MAX_GROUPS, MAX_NODES, Outline, Role, clip, label_lines};
 
 /// A state's corners: half the font size.
@@ -86,7 +86,7 @@ fn err<T>(line: usize, m: impl Into<String>) -> Result<T, Error> {
 
 pub fn parse(lines: &[(usize, String)]) -> Result<Graph, Error> {
     let mut p = Parser {
-        graph: Graph { dir: Dir::TopDown, nodes: Vec::new(), edges: Vec::new(), groups: Vec::new() },
+        graph: Graph::new(RANK_GAP),
         ids: HashMap::new(),
         composites: composites(lines),
         groups: HashMap::new(),
@@ -146,14 +146,13 @@ impl Parser {
     }
 
     fn direction(&mut self, d: &str) -> Result<(), Error> {
-        self.graph.dir = match d.to_ascii_uppercase().as_str() {
-            "TB" | "TD" => Dir::TopDown,
-            "BT" => Dir::BottomUp,
-            "LR" => Dir::LeftRight,
-            "RL" => Dir::RightLeft,
-            _ => return err(self.line, format!("unknown direction `{}` (TB, BT, LR or RL)", clip(d, 20))),
-        };
-        Ok(())
+        match Dir::named(d) {
+            Some(dir) => {
+                self.graph.dir = dir;
+                Ok(())
+            }
+            None => err(self.line, format!("unknown direction `{}` (TB, BT, LR or RL)", clip(d, 20))),
+        }
     }
 
     /// `}`: the regions of the composite state it closes end with it.
@@ -282,7 +281,7 @@ impl Parser {
         if self.raw_edges.len() >= MAX_EDGES {
             return err(self.line, format!("more than {MAX_EDGES} transitions"));
         }
-        let edge = Edge { from: End::Node(0), to: End::Node(0), label, stroke, start: Tip::None, end: tip };
+        let edge = Edge { label, stroke, end: tip, ..Edge::between(End::Node(0), End::Node(0)) };
         self.raw_edges.push((from, to, edge));
         Ok(())
     }
@@ -355,15 +354,13 @@ impl Parser {
 
     fn add_note(&mut self, state: Raw, label: Vec<String>) -> Result<(), Error> {
         let id = format!("note {}", self.graph.nodes.len());
-        let mut node = Node::new(id, label, Outline::Rect { round: 0.0 }, self.scope());
-        node.role = Role::Note;
-        let n = self.add_node(node)?;
+        let n = self.add_node(Node::note(id, label, self.scope()))?;
         self.join(state, Raw::Node(n), Vec::new(), Stroke::Dotted, Tip::None)
     }
 
     /// Bars get their direction and transitions their ends, now both are known.
     fn finish(mut self) -> Result<Graph, Error> {
-        if matches!(self.graph.dir, Dir::LeftRight | Dir::RightLeft) {
+        if self.graph.dir.horizontal() {
             for bar in self.graph.nodes.iter_mut().filter(|n| n.size == Some(BAR_SIZE)) {
                 bar.size = Some((BAR_SIZE.1, BAR_SIZE.0));
             }

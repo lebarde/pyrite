@@ -361,6 +361,12 @@ fn hostile_sources_never_panic() {
         "pie\n\"x\": 1e400".into(),
         "pie\n\"x\": 0".into(),
         "\u{0}\u{1}graph".into(),
+        "classDiagram\n<<>>\n<<\nclass\nclass {\n}\n".into(),
+        "classDiagram\nA -- A\nA .. A\n\"\" -- \"\"".into(),
+        "classDiagram\nclass [\nclass A[\nclass A]\nA : ()\n\" --".into(),
+        "classDiagram\nnote for\nnote for \"x\"\nnote".into(),
+        "erDiagram\n||--||\nA ||--|| A\né||--||é\n--".into(),
+        "erDiagram\nA[\n[B] {\n\"\n}".into(),
         "stateDiagram\n[*] --> [*]".into(),
         "stateDiagram\nstate A {\n--\n--\n}".into(),
         "stateDiagram\nstate {\n}".into(),
@@ -371,6 +377,10 @@ fn hostile_sources_never_panic() {
         "graph TD\né-->ü\n日本-->語".into(),
         "---\ntitle: x\n---\nflowchart LR\nA-->B".into(),
     ];
+    cases.push(format!("classDiagram\n{}", (0..400).map(|i| format!("C{i} <|-- C{}\n", i + 1)).collect::<String>()));
+    cases.push(format!("classDiagram\nclass A {{\n{}}}", "+member\n".repeat(1000)));
+    cases
+        .push(format!("erDiagram\n{}", (0..400).map(|i| format!("E{i} ||--o{{ E{} : r\n", i + 1)).collect::<String>()));
     cases.push(format!("stateDiagram\n{}{}", "state s {\n".repeat(40), "}\n".repeat(40)));
     cases.push(format!("stateDiagram\n{}", (0..400).map(|i| format!("state s{i} {{\n--\n")).collect::<String>()));
     // Deep nesting, long chains, dense graphs, many participants, long lines.
@@ -397,7 +407,7 @@ fn hostile_sources_never_panic() {
         assert!(started.elapsed().as_secs() < 5, "{src:.60} took {:?}", started.elapsed());
     }
     // Junk made of the syntax's own characters.
-    let alphabet: Vec<char> = "AB -->=.|[](){}<>ox&;:\"%\n".chars().collect();
+    let alphabet: Vec<char> = "AB -->=.|[](){}<>ox&;:\"%*~é\n".chars().collect();
     let mut seed = 7u64;
     for _ in 0..400 {
         let mut s = String::from("graph TD\n");
@@ -408,6 +418,8 @@ fn hostile_sources_never_panic() {
         let _ = render(&s, &metrics());
         let _ = render(&s.replacen("graph TD", "sequenceDiagram", 1), &metrics());
         let _ = render(&s.replacen("graph TD", "stateDiagram", 1), &metrics());
+        let _ = render(&s.replacen("graph TD", "classDiagram", 1), &metrics());
+        let _ = render(&s.replacen("graph TD", "erDiagram", 1), &metrics());
     }
     // Absurd metrics.
     let nan: fn(&str) -> f32 = |_| f32::NAN;
@@ -506,4 +518,226 @@ fn a_state_diagram_draws_its_marks_inside_the_ring() {
     let (ring, dot) = (ring.unwrap(), dot.unwrap());
     assert!(dot.w < ring.w && (dot.center().x - ring.center().x).abs() < 0.01);
     assert_eq!(g.items.iter().filter(|i| matches!(i, Item::Text(_))).count(), 1, "only A has a text");
+}
+
+fn classes(src: &str) -> Graph {
+    match parse(src) {
+        Ok(Diagram::Class(g)) => g,
+        other => panic!("{other:?}"),
+    }
+}
+
+fn rows(n: &graph::Node, section: usize) -> Vec<String> {
+    n.table.as_ref().unwrap().sections[section].iter().map(|r| r.join(" ")).collect()
+}
+
+#[test]
+fn classes_hold_their_members() {
+    let g = classes(
+        "classDiagram\nclass Animal {\n  <<interface>>\n  +int age\n  +eat(food) bool\n  -List~int~ ids\n}\n\
+         Animal : +sleep()*\nDuck : swim()\nclass Box~T~[\"A box\"]\nclass Bare",
+    );
+    let animal = node_named(&g, "Animal");
+    assert_eq!(animal.label, ["«interface»", "Animal"]);
+    assert_eq!(rows(animal, 0), ["+int age", "-List<int> ids"]);
+    assert_eq!(rows(animal, 1), ["+eat(food) : bool", "+sleep()"]);
+    assert_eq!(rows(node_named(&g, "Duck"), 1), ["swim()"]);
+    assert_eq!(node_named(&g, "Box").label, ["A box"]);
+    assert!(node_named(&g, "Bare").table.is_none());
+}
+
+#[test]
+fn class_relations_read_their_tips_and_multiplicities() {
+    let g = classes(
+        "classDiagram\nA <|-- B\nC *-- D\nE o-- F\nG --> H\nI -- J\nK ..> L\nM ..|> N\nO .. P\nQ <--> R\n\
+         Cust \"1\" --> \"*\" Ticket : buys\nFoo--Boo\nV *--o W",
+    );
+    let e: Vec<_> = g.edges.iter().map(|e| (e.start, e.end, e.stroke)).collect();
+    use Stroke::{Dotted, Solid};
+    let none = Tip::None;
+    assert_eq!(
+        e,
+        [
+            (Tip::Triangle, none, Solid),
+            (Tip::Diamond, none, Solid),
+            (Tip::HollowDiamond, none, Solid),
+            (none, Tip::Arrow, Solid),
+            (none, none, Solid),
+            (none, Tip::Arrow, Dotted),
+            (none, Tip::Triangle, Dotted),
+            (none, none, Dotted),
+            (Tip::Arrow, Tip::Arrow, Solid),
+            (none, Tip::Arrow, Solid),
+            (none, none, Solid),
+            (Tip::Diamond, Tip::HollowDiamond, Solid),
+        ]
+    );
+    let buys = &g.edges[9];
+    assert_eq!(buys.label, ["buys"]);
+    assert_eq!((buys.start_label.as_deref(), buys.end_label.as_deref()), (Some("1"), Some("*")));
+    assert!(g.nodes.iter().any(|n| n.id == "Boo"), "the final o of Foo is no aggregation");
+}
+
+#[test]
+fn namespaces_and_notes_in_a_class_diagram() {
+    let g = classes(
+        "classDiagram\ndirection RL\nnamespace Shapes {\n  class Square\n  class Circle\n}\nclass Free\nnote \"Alone\"\n\
+         note for Free \"About it\"",
+    );
+    assert_eq!(g.dir, Dir::RightLeft);
+    assert_eq!(node_named(&g, "Square").group, Some(0));
+    assert_eq!(node_named(&g, "Free").group, None);
+    let notes: Vec<_> = g.nodes.iter().filter(|n| n.role == Role::Note).map(|n| n.label.join(" ")).collect();
+    assert_eq!(notes, ["Alone", "About it"]);
+    assert_eq!(g.edges.len(), 1, "a floating note joins nothing");
+}
+
+#[test]
+fn class_mistakes_say_where() {
+    assert_eq!(parse("classDiagram\nclass A {\n+x").unwrap_err().line, 3);
+    assert_eq!(parse("classDiagram\n}").unwrap_err().line, 2);
+    assert_eq!(parse("classDiagram\n<|-- B").unwrap_err().line, 2);
+    assert_eq!(parse("classDiagram\nnamespace {").unwrap_err().line, 2);
+    assert_eq!(parse("classDiagram\nnamespace A {\nnamespace B {").unwrap_err().line, 3);
+    assert_eq!(parse("classDiagram\ndirection XX").unwrap_err().line, 2);
+}
+
+/// Each text of a table's rows sits inside its box, and the rules span it.
+#[test]
+fn a_class_is_a_box_of_sections() {
+    let g = render("classDiagram\nclass Duck {\n+String beak\n+swim()\n+quack() void\n}", &metrics()).unwrap();
+    let boxed = g.items.iter().find_map(|i| match i {
+        Item::Shape(s) => Some(s),
+        _ => None,
+    });
+    let s = boxed.unwrap();
+    let texts: Vec<_> = g
+        .items
+        .iter()
+        .filter_map(|i| match i {
+            Item::Text(t) => Some(t),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(texts.len(), 4);
+    assert!(texts[0].bold && texts[0].lines == ["Duck"] && texts[0].anchor == Anchor::Middle);
+    for t in &texts[1..] {
+        assert_eq!(t.anchor, Anchor::Start);
+        assert!(t.at.x >= s.x && t.at.x + t.width <= s.x + s.w, "{t:?} in {s:?}");
+        assert!(t.at.y > texts[0].at.y && t.at.y < s.y + s.h, "{t:?} in {s:?}");
+    }
+    assert!(texts[1].at.y < texts[2].at.y && texts[2].at.y < texts[3].at.y);
+    let rules: Vec<_> = g
+        .items
+        .iter()
+        .filter_map(|i| match i {
+            Item::Line(l) => Some(l),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(rules.len(), 2, "attributes and methods, each under a rule");
+    assert!(rules.iter().all(|l| l.points[0].x == s.x && l.points[1].x == s.x + s.w));
+}
+
+#[test]
+fn hollow_tips_stop_the_line_at_their_base() {
+    let g = render("classDiagram\nA <|-- B", &metrics()).unwrap();
+    let lines: Vec<_> = g
+        .items
+        .iter()
+        .filter_map(|i| match i {
+            Item::Line(l) => Some(l),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(lines.len(), 2, "the edge and the triangle");
+    let triangle = lines.iter().find(|l| l.points.len() == 4).unwrap();
+    assert_eq!(triangle.points[0], triangle.points[3], "closed");
+    let edge = lines.iter().find(|l| l.points.len() != 4).unwrap();
+    let start = edge.points[0];
+    let tip = triangle.points[0];
+    assert!(start.y > tip.y + 8.0, "the line starts at the base: {start:?}, the tip is at {tip:?}");
+}
+
+#[test]
+fn multiplicities_sit_beside_their_ends() {
+    let g = render("classDiagram\nA \"1\" --> \"many\" B", &metrics()).unwrap();
+    let text = |s: &str| {
+        g.items.iter().find_map(|i| match i {
+            Item::Text(t) if t.lines == [s] => Some(t.at),
+            _ => None,
+        })
+    };
+    let (a, one, many, b) = (text("A").unwrap(), text("1").unwrap(), text("many").unwrap(), text("B").unwrap());
+    assert!(a.y < one.y && one.y < many.y && many.y < b.y);
+    assert!(one.x != a.x && many.x != a.x, "beside the line, not on it");
+}
+
+fn entities(src: &str) -> Graph {
+    match parse(src) {
+        Ok(Diagram::Er(g)) => g,
+        other => panic!("{other:?}"),
+    }
+}
+
+#[test]
+fn entities_and_their_relations() {
+    let g = entities(
+        "erDiagram\nCUSTOMER ||--o{ ORDER : places\nORDER ||--|{ LINE-ITEM : contains\n\
+         CUSTOMER }|..|{ ADDRESS : \"uses for\"\nA |o--o| B\nCUSTOMER {\n  string name PK \"the name\"\n  int id PK, FK\n  float x\n}\n\
+         p[Person] {\n  int age\n}\nLONELY",
+    );
+    let e: Vec<_> = g.edges.iter().map(|e| (e.start, e.end, e.stroke, e.label.join(" "))).collect();
+    assert_eq!(e[0], (Tip::One, Tip::ZeroOrMore, Stroke::Solid, "places".to_string()));
+    assert_eq!(e[1], (Tip::One, Tip::OneOrMore, Stroke::Solid, "contains".to_string()));
+    assert_eq!(e[2], (Tip::OneOrMore, Tip::OneOrMore, Stroke::Dotted, "uses for".to_string()));
+    assert_eq!(e[3], (Tip::ZeroOrOne, Tip::ZeroOrOne, Stroke::Solid, String::new()));
+    let customer = node_named(&g, "CUSTOMER");
+    assert_eq!(
+        customer.table.as_ref().unwrap().sections[0],
+        [["string", "name", "PK", "the name"], ["int", "id", "PK, FK", ""], ["float", "x", "", ""]]
+    );
+    assert_eq!(node_named(&g, "p").label, ["Person"]);
+    assert!(node_named(&g, "LONELY").table.is_none());
+    assert!(node_named(&g, "LINE-ITEM").table.is_none());
+}
+
+#[test]
+fn entity_mistakes_say_where() {
+    assert_eq!(parse("erDiagram\nA {\nint x").unwrap_err().line, 3);
+    assert_eq!(parse("erDiagram\nA --> B").unwrap_err().line, 2);
+    assert_eq!(parse("erDiagram\nA ||--o{").unwrap_err().line, 2);
+    assert_eq!(parse("erDiagram\nCAR 1 to 0+ DRIVER : has").unwrap_err().line, 2);
+}
+
+#[test]
+fn a_table_aligns_its_columns() {
+    let g = render("erDiagram\nA {\nstring name PK\nint i\n}", &metrics()).unwrap();
+    let at = |s: &str| {
+        g.items.iter().find_map(|i| match i {
+            Item::Text(t) if t.lines == [s] => Some(t.at),
+            _ => None,
+        })
+    };
+    let (name, i) = (at("name").unwrap(), at("i").unwrap());
+    assert_eq!(name.x, i.x, "the names start in the same column");
+    assert_eq!(at("string").unwrap().x, at("int").unwrap().x);
+}
+
+#[test]
+fn crow_s_feet_are_drawn_at_both_ends() {
+    let items = |src: &str| render(src, &metrics()).unwrap().items;
+    let lines = |src: &str| items(src).iter().filter(|i| matches!(i, Item::Line(_))).count();
+    assert_eq!(lines("erDiagram\nA ||--|| B"), 1 + 2 + 2, "two bars at each end");
+    assert_eq!(lines("erDiagram\nA }o--o{ B"), 1 + 3 + 3, "two toes and a ring at each end");
+    assert_eq!(lines("erDiagram\nA }|--|{ B"), 1 + 3 + 3, "two toes and a bar at each end");
+}
+
+/// A label's box hides what is behind it: an end's multiplicity is painted after every box.
+#[test]
+fn no_label_box_hides_a_multiplicity() {
+    let g = render("classDiagram\nZoo \"1\" *-- \"many\" Animal : holds\nZoo o-- Keeper : pays", &metrics()).unwrap();
+    let index = |wanted: &str| g.items.iter().position(|i| matches!(i, Item::Text(t) if t.lines == [wanted])).unwrap();
+    let last_box = g.items.iter().rposition(|i| matches!(i, Item::Shape(s) if s.role == Role::Label)).unwrap();
+    assert!(index("1") > last_box && index("many") > last_box);
 }

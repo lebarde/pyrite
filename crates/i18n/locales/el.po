@@ -2635,3 +2635,27 @@ msgstr "Δημιουργία (παλαιότερα πρώτα)"
 
 msgid "System Fonts"
 msgstr "Γραμματοσειρές συστήματος"
+
+msgid "Preview Replace in Vault"
+msgstr "Προεπισκόπηση αντικατάστασης στο θησαυροφυλάκιο"
+
+msgid "Replace in Vault"
+msgstr "Αντικατάσταση στο θησαυροφυλάκιο"
+
+msgid "Replace with"
+msgstr "Αντικατάσταση με"
+
+msgid "Replace all"
+msgstr "Αντικατάσταση όλων"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Αντικατάσταση «{query}» με «{with}»: {matches} αντιστοιχίες σε {notes} σημειώσεις."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Το προηγούμενο κείμενο κάθε σημείωσης μένει στο ιστορικό ανάκτησης."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} γραμμές μένουν ως έχουν: ταιριάξτε πεζά-κεφαλαία για να τις φτάσετε."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Αντικαταστάθηκαν {matches} αντιστοιχίες σε {notes} σημειώσεις"

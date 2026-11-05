@@ -2635,3 +2635,27 @@ msgstr "Maħluq (l-eqdem l-ewwel)"
 
 msgid "System Fonts"
 msgstr "Tipi tal-ittri tas-sistema"
+
+msgid "Preview Replace in Vault"
+msgstr "Ara minn qabel is-sostituzzjoni fil-kaxxa"
+
+msgid "Replace in Vault"
+msgstr "Issostitwixxi fil-kaxxa"
+
+msgid "Replace with"
+msgstr "Issostitwixxi b'"
+
+msgid "Replace all"
+msgstr "Issostitwixxi kollox"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Issostitwixxi “{query}” b'“{with}”: {matches} tqabbil f'{notes} nota."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "It-test ta' qabel ta' kull nota jibqa' fl-istorja tal-irkupru tagħha."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} linja jibqgħu kif inhuma: qabbel l-ittri kbar biex tilħaqhom."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Ġew sostitwiti {matches} tqabbil f'{notes} nota"

@@ -2631,3 +2631,27 @@ msgstr "Gemaakt (oudste eerst)"
 
 msgid "System Fonts"
 msgstr "Systeemlettertypen"
+
+msgid "Preview Replace in Vault"
+msgstr "Voorbeeld van vervangen in de kluis"
+
+msgid "Replace in Vault"
+msgstr "Vervangen in de kluis"
+
+msgid "Replace with"
+msgstr "Vervangen door"
+
+msgid "Replace all"
+msgstr "Alles vervangen"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "“{query}” vervangen door “{with}”: {matches} overeenkomsten in {notes} notities."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "De eerdere tekst van elke notitie blijft in de herstelgeschiedenis."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} regels blijven zoals ze zijn: let op hoofdletters om ze te bereiken."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "{matches} overeenkomsten vervangen in {notes} notities"

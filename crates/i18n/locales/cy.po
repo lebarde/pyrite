@@ -2639,3 +2639,27 @@ msgstr "Crëwyd (yr hynaf yn gyntaf)"
 
 msgid "System Fonts"
 msgstr "Ffontiau'r system"
+
+msgid "Preview Replace in Vault"
+msgstr "Rhagolwg amnewid yn y gladdgell"
+
+msgid "Replace in Vault"
+msgstr "Amnewid yn y gladdgell"
+
+msgid "Replace with"
+msgstr "Amnewid gyda"
+
+msgid "Replace all"
+msgstr "Amnewid popeth"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Amnewid “{query}” gyda “{with}”: {matches} canlyniad mewn {notes} nodyn."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Mae hen destun pob nodyn yn aros yn ei hanes adfer."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Mae {lines} llinell yn aros fel y maent: cydweddwch y priflythrennau i'w cyrraedd."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Amnewidiwyd {matches} canlyniad mewn {notes} nodyn"

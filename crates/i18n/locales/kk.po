@@ -2627,3 +2627,27 @@ msgstr "Жасалған (алдымен ескілері)"
 
 msgid "System Fonts"
 msgstr "Жүйелік қаріптер"
+
+msgid "Preview Replace in Vault"
+msgstr "Қоймада ауыстыруды алдын ала қарау"
+
+msgid "Replace in Vault"
+msgstr "Қоймада ауыстыру"
+
+msgid "Replace with"
+msgstr "Мынаған ауыстыру"
+
+msgid "Replace all"
+msgstr "Барлығын ауыстыру"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "«{query}» мәтінін «{with}» мәтініне ауыстыру: сәйкестік {matches}, жазба {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Әр жазбаның бұрынғы мәтіні қалпына келтіру тарихында қалады."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Өзгермейтін жолдар: {lines}. Оларға жету үшін регистрді ескеріңіз."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Ауыстырылды: сәйкестік {matches}, жазба {notes}"

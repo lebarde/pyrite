@@ -8,6 +8,17 @@ use serde_json::{Value, json};
 
 use crate::App;
 
+/// A replace across the vault, counted, waiting for the user's yes.
+#[derive(Clone)]
+pub(crate) struct ReplacePlan {
+    query: String,
+    with: String,
+    notes: u64,
+    matches: u64,
+    /// Lines the replace can't reach (`search.previewReplace`).
+    unplaced: u64,
+}
+
 /// The Rename dialog: what is renamed (vault path), its folder (`dir/`), its name without
 /// its extension, the extension kept (`.md`), and the name being typed.
 pub(crate) struct Rename {
@@ -435,6 +446,69 @@ impl App {
         if done {
             self.dialog_focus.closed("delete");
             self.confirm_delete = None;
+        }
+    }
+
+    /// Count what a replace across the vault would change, to ask before doing it.
+    pub(crate) fn ask_replace(&mut self, query: String, with: String) {
+        match self.session.run("search.previewReplace", &json!({"query": query})) {
+            Ok(p) => {
+                let count = |key: &str| p.get(key).and_then(serde_json::Value::as_u64).unwrap_or(0);
+                let (notes, matches, unplaced) = (count("notes"), count("matches"), count("unplaced"));
+                self.confirm_replace = Some(ReplacePlan { query, with, notes, matches, unplaced });
+            }
+            Err(e) => self.session.status = e.to_string(),
+        }
+    }
+
+    /// Show what a replace across the vault changes, and ask.
+    pub(crate) fn confirm_replace(&mut self, ctx: &egui::Context) {
+        let Some(plan) = self.confirm_replace.clone() else { return };
+        let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        egui::Window::new(tr("Replace in Vault"))
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::CENTER_TOP, [0.0, 80.0])
+            .show(ctx, |ui| {
+                ui.label(fill(
+                    tr("Replace “{query}” with “{with}”: {matches} matches in {notes} notes."),
+                    &[("query", &plan.query), ("with", &plan.with), ("matches", &plan.matches), ("notes", &plan.notes)],
+                ));
+                ui.label(tr("Each note's former text stays in its File Recovery history."));
+                if plan.unplaced > 0 {
+                    ui.label(fill(
+                        tr("{lines} lines stay as they are: match case to reach them."),
+                        &[("lines", &plan.unplaced)],
+                    ));
+                }
+                ui.horizontal(|ui| {
+                    let replace = ui.add_enabled(plan.matches > 0, egui::Button::new(tr("Replace all")));
+                    self.dialog_focus.default_button("replace", &replace);
+                    if replace.clicked() {
+                        self.replace_all(&plan);
+                        done = true;
+                    }
+                    if ui.button(tr("Cancel")).clicked() {
+                        done = true;
+                    }
+                });
+            });
+        if done {
+            self.dialog_focus.closed("replace");
+            self.confirm_replace = None;
+        }
+    }
+
+    fn replace_all(&mut self, plan: &ReplacePlan) {
+        let params = json!({"query": plan.query, "replace": plan.with});
+        match self.session.run("search.replaceAll", &params) {
+            Ok(r) => {
+                let count = |key: &str| r.get(key).and_then(serde_json::Value::as_u64).unwrap_or(0);
+                let (matches, notes) = (count("matches"), count("notes"));
+                let text = tr("Replaced {matches} matches in {notes} notes");
+                self.session.status = fill(text, &[("matches", &matches), ("notes", &notes)]);
+            }
+            Err(e) => self.session.status = e.to_string(),
         }
     }
 

@@ -65,6 +65,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-05 | #6: replace across the vault (`search.replaceAll`, `search.previewReplace`): what the search highlights, after a dialog that counts; each note's former text kept in File Recovery |
 | 2026-11-05 | #5 closed: the system's fonts in the settings (`appearance.systemFonts`; a family's four styles, read only when chosen, the list made from each file's name and style without reading the file) |
 | 2026-11-05 | #5: the explorer's sort orders (`files.setSort`: name, last change, creation), names sorted without regard to case; the palette's recent commands kept between sessions |
 | 2026-11-05 | Writing Mermaid (owner's request): the diagram under its source while it is edited, as a `$$` formula; `diagram.insert` starts one from an example of its type (formatting bar, editor menu, palette) |

@@ -2629,3 +2629,27 @@ msgstr "Izveidots (vecākie vispirms)"
 
 msgid "System Fonts"
 msgstr "Sistēmas fonti"
+
+msgid "Preview Replace in Vault"
+msgstr "Aizstāšanas priekšskatījums krātuvē"
+
+msgid "Replace in Vault"
+msgstr "Aizstāt krātuvē"
+
+msgid "Replace with"
+msgstr "Aizstāt ar"
+
+msgid "Replace all"
+msgstr "Aizstāt visu"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Aizstāt “{query}” ar “{with}”: atbilstības {matches}, piezīmes {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Katras piezīmes iepriekšējais teksts paliek atkopšanas vēsturē."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Nemainītas rindas: {lines}. Lai tās sasniegtu, ievērojiet reģistru."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Aizstātas atbilstības: {matches}, piezīmes: {notes}"

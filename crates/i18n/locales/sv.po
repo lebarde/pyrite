@@ -2628,3 +2628,27 @@ msgstr "Skapad (äldst först)"
 
 msgid "System Fonts"
 msgstr "Systemteckensnitt"
+
+msgid "Preview Replace in Vault"
+msgstr "Förhandsgranska ersättning i valvet"
+
+msgid "Replace in Vault"
+msgstr "Ersätt i valvet"
+
+msgid "Replace with"
+msgstr "Ersätt med"
+
+msgid "Replace all"
+msgstr "Ersätt alla"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Ersätt ”{query}” med ”{with}”: {matches} träffar i {notes} anteckningar."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Varje antecknings tidigare text finns kvar i dess återställningshistorik."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} rader förblir oförändrade: matcha skiftläge för att nå dem."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Ersatte {matches} träffar i {notes} anteckningar"

@@ -2628,3 +2628,27 @@ msgstr "Vytvorené (najstaršie prvé)"
 
 msgid "System Fonts"
 msgstr "Systémové písma"
+
+msgid "Preview Replace in Vault"
+msgstr "Náhľad nahradenia v trezore"
+
+msgid "Replace in Vault"
+msgstr "Nahradiť v trezore"
+
+msgid "Replace with"
+msgstr "Nahradiť čím"
+
+msgid "Replace all"
+msgstr "Nahradiť všetko"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Nahradiť „{query}“ za „{with}“: zhôd {matches}, poznámok {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Predchádzajúci text každej poznámky zostáva v histórii obnovy."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Riadky bez zmeny: {lines}. Ak ich chcete zasiahnuť, rozlišujte veľkosť písmen."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Nahradené zhody: {matches}, poznámky: {notes}"

@@ -2630,3 +2630,27 @@ msgstr "Létrehozás (legrégebbi elöl)"
 
 msgid "System Fonts"
 msgstr "Rendszerbetűtípusok"
+
+msgid "Preview Replace in Vault"
+msgstr "Csere előnézete a széfben"
+
+msgid "Replace in Vault"
+msgstr "Csere a széfben"
+
+msgid "Replace with"
+msgstr "Csere erre"
+
+msgid "Replace all"
+msgstr "Összes cseréje"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "„{query}” cseréje erre: „{with}”: {matches} találat, {notes} jegyzet."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Minden jegyzet korábbi szövege megmarad a helyreállítási előzményekben."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} sor változatlan marad: az eléréséhez ügyeljen a kis- és nagybetűkre."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "{matches} találat cserélve {notes} jegyzetben"

@@ -2610,3 +2610,27 @@ msgstr "建立時間 (最早優先)"
 
 msgid "System Fonts"
 msgstr "系統字型"
+
+msgid "Preview Replace in Vault"
+msgstr "預覽在儲存庫中取代"
+
+msgid "Replace in Vault"
+msgstr "在儲存庫中取代"
+
+msgid "Replace with"
+msgstr "取代為"
+
+msgid "Replace all"
+msgstr "全部取代"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "將「{query}」取代為「{with}」：{notes} 篇筆記中共 {matches} 處。"
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "每篇筆記的原文都保留在其復原記錄中。"
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} 行維持不變：區分大小寫才能取代它們。"
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "已取代 {notes} 篇筆記中的 {matches} 處"

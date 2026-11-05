@@ -16,6 +16,8 @@
 
 use std::collections::BTreeMap;
 
+/// Most hits highlighted on a line.
+const MAX_HITS: usize = 64;
 /// Most terms in a query.
 pub const MAX_TERMS: usize = 32;
 /// Deepest nesting of groups and operators.
@@ -540,13 +542,33 @@ impl Query {
 
     /// The byte ranges of `line` the looked-for text terms hit (for highlighting), sorted.
     pub fn hits(&self, line: &str) -> Vec<(usize, usize)> {
+        self.hits_at_most(line, MAX_HITS)
+    }
+
+    /// Every place of `line` the text terms hit, not overlapping, sorted: what a replace
+    /// changes. `None`: the line holds a hit that can't be placed (lowercasing it changed its
+    /// length, see [`Query::hits`]), or a place that isn't between two characters.
+    pub fn spans(&self, line: &str) -> Option<Vec<(usize, usize)>> {
+        let mut out: Vec<(usize, usize)> = Vec::new();
+        for (a, b) in self.hits_at_most(line, usize::MAX) {
+            if a == b || !line.is_char_boundary(a) || !line.is_char_boundary(b) {
+                return None;
+            }
+            if out.last().is_none_or(|last| last.1 <= a) {
+                out.push((a, b));
+            }
+        }
+        Some(out)
+    }
+
+    fn hits_at_most(&self, line: &str, max: usize) -> Vec<(usize, usize)> {
         let mut pats = Vec::new();
         self.expr.content_pats(&mut pats);
         let mut out = Vec::new();
         for (pat, case_sensitive) in pats {
             match pat {
                 Pat::Regex(re) => {
-                    out.extend(re.find_iter(line).filter(|m| !m.is_empty()).take(64).map(|m| (m.start(), m.end())));
+                    out.extend(re.find_iter(line).filter(|m| !m.is_empty()).take(max).map(|m| (m.start(), m.end())));
                 }
                 Pat::Text(t) => {
                     let hay = fold(line, case_sensitive);
@@ -557,10 +579,10 @@ impl Query {
                         }
                         continue;
                     }
-                    out.extend(hay.match_indices(t.as_str()).take(64).map(|(i, m)| (i, i.saturating_add(m.len()))));
+                    out.extend(hay.match_indices(t.as_str()).take(max).map(|(i, m)| (i, i.saturating_add(m.len()))));
                 }
             }
-            if out.len() > 64 {
+            if out.len() > max {
                 break;
             }
         }

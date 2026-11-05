@@ -2,10 +2,12 @@
 //! docs/behavior-parity.md, pinned here. One test per row of that document; change behaviour,
 //! doc and test together. Keys go through the same commands as the keyboard.
 //!
-//! The tests are grouped by what they exercise: `editing`, `links`, `vault`, `views`, `workspace`.
+//! The tests are grouped by what they exercise: `editing`, `links`, `replace`, `vault`, `views`,
+//! `workspace`.
 
 mod editing;
 mod links;
+mod replace;
 mod vault;
 mod views;
 mod workspace;

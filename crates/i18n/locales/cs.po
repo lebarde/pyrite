@@ -2627,3 +2627,27 @@ msgstr "Vytvořeno (nejstarší první)"
 
 msgid "System Fonts"
 msgstr "Systémová písma"
+
+msgid "Preview Replace in Vault"
+msgstr "Náhled nahrazení v trezoru"
+
+msgid "Replace in Vault"
+msgstr "Nahradit v trezoru"
+
+msgid "Replace with"
+msgstr "Nahradit čím"
+
+msgid "Replace all"
+msgstr "Nahradit vše"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Nahradit „{query}“ za „{with}“: shod {matches}, poznámek {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Dřívější text každé poznámky zůstává v historii obnovy."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Řádky beze změny: {lines}. Abyste na ně dosáhli, rozlišujte velikost písmen."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Nahrazeno shod: {matches}, poznámek: {notes}"

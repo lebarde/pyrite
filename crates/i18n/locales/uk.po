@@ -2628,3 +2628,27 @@ msgstr "Створено (спочатку старі)"
 
 msgid "System Fonts"
 msgstr "Системні шрифти"
+
+msgid "Preview Replace in Vault"
+msgstr "Попередній перегляд заміни у сховищі"
+
+msgid "Replace in Vault"
+msgstr "Замінити у сховищі"
+
+msgid "Replace with"
+msgstr "Замінити на"
+
+msgid "Replace all"
+msgstr "Замінити все"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Замінити «{query}» на «{with}»: збігів {matches}, нотаток {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Попередній текст кожної нотатки лишається в історії відновлення."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Рядків без змін: {lines}. Щоб дістатися до них, враховуйте регістр."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Замінено збігів: {matches}, нотаток: {notes}"

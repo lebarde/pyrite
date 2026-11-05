@@ -159,6 +159,9 @@ pub struct SearchPane {
     /// The session's query last seen (`workspace.showSearch {"query"}` sets it).
     seen: String,
     focus: bool,
+    /// The replace row is open, with what replaces the query's hits.
+    replacing: bool,
+    replacement: String,
 }
 
 impl SearchPane {
@@ -170,6 +173,23 @@ impl SearchPane {
     /// The notes found (tests).
     pub fn results(&self) -> &[Value] {
         &self.results
+    }
+
+    /// What replaces the hits, and the button that asks to, while the row is open.
+    fn replace_row(&mut self, ui: &mut egui::Ui, look: &mut Look) -> Option<Ask> {
+        if !self.replacing {
+            return None;
+        }
+        let field = look.style(&[EXPLORER, Node::new("input")]);
+        crate::look::frame(&field).show(ui, |ui| {
+            let edit = egui::TextEdit::singleline(&mut self.replacement).frame(egui::Frame::NONE);
+            ui.add(edit.hint_text(tr("Replace with")).font(look.font(&field)).desired_width(f32::INFINITY));
+        });
+        // (With nothing to put instead, a stray Enter in the dialog would delete every match:
+        // agents can ask for that, the window doesn't offer it.)
+        let can = !self.replacement.is_empty();
+        let replace = ui.add_enabled(can, egui::Button::new(tr("Replace all"))).clicked();
+        replace.then(|| Ask::Replace(self.query.clone(), self.replacement.clone()))
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
@@ -237,10 +257,18 @@ impl SearchPane {
             return None;
         }
         let lines: usize = self.results.iter().map(|r| at(r, "matches").as_array().map_or(0, Vec::len)).sum();
-        hint(ui, look, EXPLORER, &format!("{} notes · {lines} lines", self.results.len()));
+        ui.horizontal(|ui| {
+            hint(ui, look, EXPLORER, &format!("{} notes · {lines} lines", self.results.len()));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let label = tr("Replace in Vault");
+                if icon_button(ui, look, EXPLORER, "replace", label, "", Some(self.replacing)).clicked() {
+                    self.replacing = !self.replacing;
+                }
+            });
+        });
+        let mut ask = self.replace_row(ui, look);
         let mark = look.style(&[crate::editor::EDITOR, Node::new("p"), Node::new("mark")]);
         let item = look.style(&[EXPLORER, Node::new("item")]);
-        let mut ask = None;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             for r in &self.results {
                 let path = at(r, "path").as_str().unwrap_or("").to_string();

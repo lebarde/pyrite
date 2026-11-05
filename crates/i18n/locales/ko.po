@@ -2611,3 +2611,27 @@ msgstr "생성일 (오래된순)"
 
 msgid "System Fonts"
 msgstr "시스템 글꼴"
+
+msgid "Preview Replace in Vault"
+msgstr "보관함 바꾸기 미리 보기"
+
+msgid "Replace in Vault"
+msgstr "보관함에서 바꾸기"
+
+msgid "Replace with"
+msgstr "바꿀 내용"
+
+msgid "Replace all"
+msgstr "모두 바꾸기"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "“{query}”을(를) “{with}”(으)로 바꾸기: 노트 {notes}개에서 {matches}건."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "각 노트의 이전 텍스트는 복구 기록에 남습니다."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines}개 줄은 그대로입니다. 대소문자를 구분하면 바꿀 수 있습니다."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "노트 {notes}개에서 {matches}건을 바꿨습니다"

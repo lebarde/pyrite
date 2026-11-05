@@ -666,7 +666,7 @@ pub fn for_command(id: &str) -> &'static str {
         "props.removeProperty" => "minus-circle",
         "props.addTag" | "search.tags" => "hash",
         "find.find" | "search.global" => "search",
-        "find.replace" => "replace",
+        "find.replace" | "search.previewReplace" | "search.replaceAll" => "replace",
         "nav.quickSwitcher" => "file-search",
         "link.insertWikilink" | "link.suggest" | "link.completeWikilink" => "wikilink",
         "link.insertMarkdownLink" => "link",

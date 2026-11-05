@@ -2632,3 +2632,27 @@ msgstr "Luotu (vanhin ensin)"
 
 msgid "System Fonts"
 msgstr "Järjestelmän fontit"
+
+msgid "Preview Replace in Vault"
+msgstr "Holvin korvauksen esikatselu"
+
+msgid "Replace in Vault"
+msgstr "Korvaa holvissa"
+
+msgid "Replace with"
+msgstr "Korvaa tekstillä"
+
+msgid "Replace all"
+msgstr "Korvaa kaikki"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Korvaa ”{query}” tekstillä ”{with}”: osumia {matches}, muistiinpanoja {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Kunkin muistiinpanon aiempi teksti säilyy sen palautushistoriassa."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Ennallaan pysyviä rivejä: {lines}. Huomioi kirjainkoko, jotta tavoitat ne."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Korvattu osumia: {matches}, muistiinpanoja: {notes}"

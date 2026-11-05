@@ -88,6 +88,8 @@ pub struct App {
     settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
     confirm_delete: Option<String>,
+    /// A replace across the vault waiting for the user to confirm it.
+    confirm_replace: Option<dialogs::ReplacePlan>,
     /// The Rename dialog, while it is open.
     rename: Option<Rename>,
     /// The vault picker, while it is open.
@@ -181,6 +183,7 @@ impl App {
             settings: None,
             pick_folder: None,
             confirm_delete: None,
+            confirm_replace: None,
             rename: None,
             picker: None,
             picking: None,
@@ -401,6 +404,7 @@ impl App {
             }
             Ask::Rename(path) => self.rename = Some(Rename::new(&path)),
             Ask::Delete(path) => self.confirm_delete = Some(path),
+            Ask::Replace(query, with) => self.ask_replace(query, with),
             Ask::Move(path) => self.ask_move(path),
             Ask::Run(id, params) => self.run(id, params),
             Ask::Caret(block) => {
@@ -520,6 +524,7 @@ impl App {
         if self.palette.is_none()
             && self.settings.is_none()
             && self.confirm_delete.is_none()
+            && self.confirm_replace.is_none()
             && self.rename.is_none()
             && self.session.disk.conflict.is_none()
             && self.picker.is_none()
@@ -683,6 +688,7 @@ impl App {
         self.settings_window(&ctx);
         self.help_window(&ctx);
         self.confirm_delete(&ctx);
+        self.confirm_replace(&ctx);
         self.rename_dialog(&ctx);
         self.conflict(&ctx);
         self.picker(&ctx);

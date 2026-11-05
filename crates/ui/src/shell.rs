@@ -36,6 +36,8 @@ pub enum Ask {
     Find(String, usize),
     /// Put the caret at the start of this line of the open note (the outline).
     Caret(usize),
+    /// Replace what this query finds with this text (after the app shows how much).
+    Replace(String, String),
 }
 
 impl Ask {

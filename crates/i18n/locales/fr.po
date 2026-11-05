@@ -2725,3 +2725,27 @@ msgstr "Création (anciens d'abord)"
 
 msgid "System Fonts"
 msgstr "Polices du système"
+
+msgid "Preview Replace in Vault"
+msgstr "Aperçu du remplacement dans le coffre"
+
+msgid "Replace in Vault"
+msgstr "Remplacer dans le coffre"
+
+msgid "Replace with"
+msgstr "Remplacer par"
+
+msgid "Replace all"
+msgstr "Tout remplacer"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Remplacer « {query} » par « {with} » : {matches} occurrences dans {notes} notes."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Le texte précédent de chaque note reste dans son historique de récupération."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} lignes restent telles quelles : respectez la casse pour les atteindre."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "{matches} occurrences remplacées dans {notes} notes"

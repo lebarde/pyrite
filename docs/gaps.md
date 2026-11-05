@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-05 · **Change:** minor (#5 closed: the system's fonts) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-05 · **Change:** minor (#6: replace across the vault) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -16,7 +16,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
 | 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (icons, folding), code highlighting, footnotes (gathered in Reading view), LaTeX math (inline and `$$`, also in quotes, callouts and list items; our own layout, STIX Two Math), Mermaid (flowchart, sequence, state, class, entity-relationship, Gantt, pie), code without fences in Reading view, and all of it in the PDF done; left: the rarer Mermaid diagram types (journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY) | notes written in Obsidian look wrong | ~5 | [target-app-parity.md](target-app-parity.md) |
-| 6 | **Search, the rest** | — | search pane with Obsidian's query language (words, phrases, `/regex/`, `OR`, groups, exclusions, `file:` `path:` `content:` `tag:` `line:` `block:` `section:` `task:` `match-case:`, `[property:value]`), fuzzy palette and switcher done; no search-and-replace across files, saved searches, embedded query blocks | power search | ~5 | [ui-parity.md](ui-parity.md) |
+| 6 | **Search, the rest** | — | search pane with Obsidian's query language (words, phrases, `/regex/`, `OR`, groups, exclusions, `file:` `path:` `content:` `tag:` `line:` `block:` `section:` `task:` `match-case:`, `[property:value]`), fuzzy palette and switcher done, replace across the vault done (`search.replaceAll`), saved searches done (bookmarks); no embedded query blocks | power search | ~5 | [ui-parity.md](ui-parity.md) |
 | 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts; saved in `.pyrite/`); missing: CSS snippets list, hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
 | 8 | **Properties, the rest** | — | properties panel (edit, add, remove) and tags pane done; no typed properties (dates, checkboxes, lists as chips), no properties in the note itself | metadata users | ~6 | [file-format-parity.md](file-format-parity.md) |
 | 9 | **Pane layout, the rest** | — | tabs, graph and canvas tabs, any number of panes as a tree with a tab bar each (R1), tabs reopened with the vault done; no pinned or stacked tabs, no dragging tabs between panes, panes not reopened with the vault (their tabs are, in one pane) | multitasking | ~5 | [ui-parity.md](ui-parity.md) |

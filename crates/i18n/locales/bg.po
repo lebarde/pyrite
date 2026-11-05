@@ -2631,3 +2631,27 @@ msgstr "Създадени (първо старите)"
 
 msgid "System Fonts"
 msgstr "Системни шрифтове"
+
+msgid "Preview Replace in Vault"
+msgstr "Преглед на замяната в хранилището"
+
+msgid "Replace in Vault"
+msgstr "Замяна в хранилището"
+
+msgid "Replace with"
+msgstr "Замяна с"
+
+msgid "Replace all"
+msgstr "Замяна на всички"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Замяна на „{query}“ с „{with}“: съвпадения {matches}, бележки {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Предишният текст на всяка бележка остава в историята за възстановяване."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Редове без промяна: {lines}. Съобразете регистъра, за да ги достигнете."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Заменени съвпадения: {matches}, бележки: {notes}"

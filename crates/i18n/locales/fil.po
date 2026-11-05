@@ -2633,3 +2633,27 @@ msgstr "Ginawa (pinakaluma muna)"
 
 msgid "System Fonts"
 msgstr "Mga font ng system"
+
+msgid "Preview Replace in Vault"
+msgstr "I-preview ang pagpapalit sa vault"
+
+msgid "Replace in Vault"
+msgstr "Palitan sa vault"
+
+msgid "Replace with"
+msgstr "Palitan ng"
+
+msgid "Replace all"
+msgstr "Palitan lahat"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Palitan ang “{query}” ng “{with}”: {matches} tugma sa {notes} tala."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Mananatili ang dating teksto ng bawat tala sa kasaysayan ng pagbawi nito."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} linya ang mananatili: itugma ang case para maabot ang mga ito."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Napalitan ang {matches} tugma sa {notes} tala"

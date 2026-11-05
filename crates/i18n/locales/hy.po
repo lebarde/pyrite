@@ -2629,3 +2629,27 @@ msgstr "Ստեղծված (սկզբում՝ հները)"
 
 msgid "System Fonts"
 msgstr "Համակարգի տառատեսակներ"
+
+msgid "Preview Replace in Vault"
+msgstr "Պահոցում փոխարինման նախադիտում"
+
+msgid "Replace in Vault"
+msgstr "Փոխարինել պահոցում"
+
+msgid "Replace with"
+msgstr "Փոխարինել հետևյալով"
+
+msgid "Replace all"
+msgstr "Փոխարինել բոլորը"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Փոխարինել «{query}»-ը «{with}»-ով. {matches} համընկնում {notes} գրառումում։"
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Յուրաքանչյուր գրառման նախորդ տեքստը մնում է վերականգնման պատմության մեջ։"
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} տող մնում է անփոփոխ. դրանց հասնելու համար հաշվի առեք մեծատառերը։"
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Փոխարինվել է {matches} համընկնում {notes} գրառումում"

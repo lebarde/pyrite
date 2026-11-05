@@ -2624,3 +2624,27 @@ msgstr "Loodud (vanimad eespool)"
 
 msgid "System Fonts"
 msgstr "Süsteemi fondid"
+
+msgid "Preview Replace in Vault"
+msgstr "Hoidlas asendamise eelvaade"
+
+msgid "Replace in Vault"
+msgstr "Asenda hoidlas"
+
+msgid "Replace with"
+msgstr "Asenda tekstiga"
+
+msgid "Replace all"
+msgstr "Asenda kõik"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Asenda „{query}” tekstiga „{with}”: vasteid {matches}, märkmeid {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Iga märkme eelmine tekst jääb selle taastamisajalukku."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Muutmata ridu: {lines}. Nendeni jõudmiseks arvesta tähesuurust."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Asendatud vasteid: {matches}, märkmeid: {notes}"

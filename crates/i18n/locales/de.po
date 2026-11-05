@@ -2727,3 +2727,27 @@ msgstr "Erstellt (älteste zuerst)"
 
 msgid "System Fonts"
 msgstr "Systemschriftarten"
+
+msgid "Preview Replace in Vault"
+msgstr "Ersetzen im Tresor: Vorschau"
+
+msgid "Replace in Vault"
+msgstr "Im Tresor ersetzen"
+
+msgid "Replace with"
+msgstr "Ersetzen durch"
+
+msgid "Replace all"
+msgstr "Alle ersetzen"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "„{query}“ durch „{with}“ ersetzen: {matches} Treffer in {notes} Notizen."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Der frühere Text jeder Notiz bleibt in ihrem Wiederherstellungsverlauf."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} Zeilen bleiben unverändert: Groß-/Kleinschreibung beachten, um sie zu erreichen."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "{matches} Treffer in {notes} Notizen ersetzt"

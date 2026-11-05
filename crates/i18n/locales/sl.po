@@ -2630,3 +2630,27 @@ msgstr "Ustvarjeno (najprej starejše)"
 
 msgid "System Fonts"
 msgstr "Sistemske pisave"
+
+msgid "Preview Replace in Vault"
+msgstr "Predogled zamenjave v trezorju"
+
+msgid "Replace in Vault"
+msgstr "Zamenjaj v trezorju"
+
+msgid "Replace with"
+msgstr "Zamenjaj z"
+
+msgid "Replace all"
+msgstr "Zamenjaj vse"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Zamenjaj »{query}« z »{with}«: ujemanj {matches}, zapiskov {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Prejšnje besedilo vsakega zapiska ostane v zgodovini obnovitve."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Vrstice brez sprememb: {lines}. Da jih dosežete, upoštevajte velikost črk."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Zamenjana ujemanja: {matches}, zapiski: {notes}"

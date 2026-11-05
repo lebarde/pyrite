@@ -2630,3 +2630,27 @@ msgstr "Создано (сначала старые)"
 
 msgid "System Fonts"
 msgstr "Системные шрифты"
+
+msgid "Preview Replace in Vault"
+msgstr "Предпросмотр замены в хранилище"
+
+msgid "Replace in Vault"
+msgstr "Заменить в хранилище"
+
+msgid "Replace with"
+msgstr "Заменить на"
+
+msgid "Replace all"
+msgstr "Заменить всё"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Заменить «{query}» на «{with}»: совпадений {matches}, заметок {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Прежний текст каждой заметки остаётся в истории восстановления."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Строк без изменений: {lines}. Чтобы их затронуть, учитывайте регистр."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Заменено совпадений: {matches}, заметок: {notes}"

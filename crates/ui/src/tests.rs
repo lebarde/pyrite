@@ -447,6 +447,37 @@ fn mermaid_fences_show_their_diagram() {
     assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
 }
 
+/// Replace across the vault (#6): from the search pane, after saying how much it changes.
+#[test]
+fn a_search_is_replaced_across_the_vault_after_asking() {
+    let (dir, mut s) = vault("replace");
+    std::fs::write(dir.join("sub/C.md"), "alpha alpha\n").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("workspace.showSearch", &json!({"query": "alpha"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Replace in Vault").click();
+    h.run();
+    use egui_kittest::kittest::NodeT;
+    let with = |n: &egui_kittest::Node<'_>| n.accesskit_node().placeholder() == Some("Replace with");
+    h.get_all_by_role(egui::accesskit::Role::TextInput).find(with).unwrap().focus();
+    h.run();
+    h.get_all_by_role(egui::accesskit::Role::TextInput).find(with).unwrap().type_text("beta");
+    h.run();
+    h.get_by_label("Replace all").click();
+    h.run();
+    assert!(h.state().confirm_replace.is_some(), "it asks first");
+    assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "# A\nalpha\n");
+    let replace = h.get_all_by_label("Replace all").last().unwrap();
+    replace.click();
+    h.run();
+    assert!(h.state().confirm_replace.is_none());
+    assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "# A\nbeta\n");
+    assert_eq!(std::fs::read_to_string(dir.join("sub/C.md")).unwrap(), "beta beta\n");
+    assert_eq!(h.state().session.status, "Replaced 3 matches in 2 notes");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The explorer's sort orders (#5): from its button; folders stay first; the choice is the
 /// vault's.
 #[test]

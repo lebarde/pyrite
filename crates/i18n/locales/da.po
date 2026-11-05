@@ -2622,3 +2622,27 @@ msgstr "Oprettet (ældste først)"
 
 msgid "System Fonts"
 msgstr "Systemskrifttyper"
+
+msgid "Preview Replace in Vault"
+msgstr "Vis erstatning i boksen"
+
+msgid "Replace in Vault"
+msgstr "Erstat i boksen"
+
+msgid "Replace with"
+msgstr "Erstat med"
+
+msgid "Replace all"
+msgstr "Erstat alle"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Erstat “{query}” med “{with}”: {matches} forekomster i {notes} noter."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Hver notes tidligere tekst bliver i dens gendannelseshistorik."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} linjer forbliver uændrede: match store og små bogstaver for at nå dem."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Erstattede {matches} forekomster i {notes} noter"

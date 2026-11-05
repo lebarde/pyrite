@@ -2630,3 +2630,27 @@ msgstr "Creare (cele vechi întâi)"
 
 msgid "System Fonts"
 msgstr "Fonturi de sistem"
+
+msgid "Preview Replace in Vault"
+msgstr "Previzualizare înlocuire în seif"
+
+msgid "Replace in Vault"
+msgstr "Înlocuiește în seif"
+
+msgid "Replace with"
+msgstr "Înlocuiește cu"
+
+msgid "Replace all"
+msgstr "Înlocuiește tot"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Înlocuiește „{query}” cu „{with}”: potriviri {matches}, note {notes}."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Textul anterior al fiecărei note rămâne în istoricul de recuperare."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "Rânduri neschimbate: {lines}. Potriviți literele mari pentru a ajunge la ele."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Potriviri înlocuite: {matches}, note: {notes}"

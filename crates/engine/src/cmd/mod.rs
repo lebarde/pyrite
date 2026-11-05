@@ -18,6 +18,7 @@ pub mod mermaid;
 pub mod options;
 pub mod props;
 pub mod recovery;
+pub mod replace;
 pub mod search;
 pub mod settings;
 pub mod table;
@@ -41,6 +42,7 @@ pub fn registry() -> Registry {
     v.extend(layout::specs());
     v.extend(props::specs());
     v.extend(search::specs());
+    v.extend(replace::specs());
     v.extend(document::specs());
     v.extend(file::specs());
     v.extend(tools::specs());

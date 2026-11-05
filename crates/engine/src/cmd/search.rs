@@ -1,8 +1,9 @@
 //! Search and navigation commands: find in file, replace, tag search, and quick switcher.
 
-use pyrite_model::{Pos, VaultItem, VaultPath};
+use pyrite_model::{Document, Pos, VaultItem, VaultPath};
 use serde_json::{Value, json};
 
+use crate::query::Query;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, params};
 
 params! {
@@ -83,7 +84,7 @@ const SEARCH_BATCH: usize = 1024;
 const MAX_SNIPPET: usize = 240;
 
 /// Every note of the vault (by its files), or the indexed ones without a vault.
-fn vault_notes(s: &Session) -> Vec<VaultPath> {
+pub(super) fn vault_notes(s: &Session) -> Vec<VaultPath> {
     // The index knows every note of the vault: Pyrite's own changes update it, outside ones
     // reach it through `vault.refresh`. Asking it costs no walk of the disk, which the Quick
     // Switcher would otherwise pay on every keystroke (20 ms on 20,000 notes, far more on a
@@ -99,6 +100,20 @@ fn vault_notes(s: &Session) -> Vec<VaultPath> {
     }
     known.retain(VaultPath::is_markdown);
     known
+}
+
+/// Whether the query matches `note`, whose text is `doc`.
+pub(super) fn note_matches(q: &Query, graph: &crate::graph::LinkGraph, note: &VaultPath, doc: &Document) -> bool {
+    let text = doc.plain_text();
+    let tags = graph.tags_of(note);
+    let cand = crate::query::Candidate {
+        path: note.as_str(),
+        name: note.note_name(),
+        text: &text,
+        tags: &tags,
+        properties: &doc.frontmatter,
+    };
+    q.matches(&cand)
 }
 
 /// A line's text for a result: at most [`MAX_SNIPPET`] bytes around its first hit, and its hits
@@ -165,19 +180,10 @@ fn search_global(s: &mut Session, v: Global) -> CmdResult {
             loaded = d;
             &loaded
         };
-        let text = doc.plain_text();
-        let tags = graph.tags_of(note);
-        let name = note.note_name();
-        let cand = crate::query::Candidate {
-            path: note.as_str(),
-            name,
-            text: &text,
-            tags: &tags,
-            properties: &doc.frontmatter,
-        };
-        if !q.matches(&cand) {
+        if !note_matches(&q, graph, note, doc) {
             return None;
         }
+        let name = note.note_name();
         let mut lines = Vec::new();
         if q.has_content_terms() {
             for (i, b) in doc.blocks.iter().enumerate() {

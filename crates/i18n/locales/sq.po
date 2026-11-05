@@ -2629,3 +2629,27 @@ msgstr "Krijuar (më të vjetrat së pari)"
 
 msgid "System Fonts"
 msgstr "Shkronjat e sistemit"
+
+msgid "Preview Replace in Vault"
+msgstr "Parapamje e zëvendësimit në kasafortë"
+
+msgid "Replace in Vault"
+msgstr "Zëvendëso në kasafortë"
+
+msgid "Replace with"
+msgstr "Zëvendëso me"
+
+msgid "Replace all"
+msgstr "Zëvendëso të gjitha"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Zëvendëso “{query}” me “{with}”: {matches} përputhje në {notes} shënime."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Teksti i mëparshëm i çdo shënimi mbetet në historikun e rikthimit."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} rreshta mbeten siç janë: përputh shkronjat e mëdha për t'i arritur."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "U zëvendësuan {matches} përputhje në {notes} shënime"

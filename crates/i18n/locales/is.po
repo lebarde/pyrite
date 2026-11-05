@@ -2629,3 +2629,27 @@ msgstr "Búið til (elst fyrst)"
 
 msgid "System Fonts"
 msgstr "Kerfisletur"
+
+msgid "Preview Replace in Vault"
+msgstr "Forskoða skipti í hvelfingu"
+
+msgid "Replace in Vault"
+msgstr "Skipta út í hvelfingu"
+
+msgid "Replace with"
+msgstr "Skipta út fyrir"
+
+msgid "Replace all"
+msgstr "Skipta öllu út"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Skipta „{query}“ út fyrir „{with}“: {matches} samsvaranir í {notes} minnispunktum."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Fyrri texti hvers minnispunkts helst í endurheimtarsögu hans."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} línur haldast óbreyttar: virtu há- og lágstafi til að ná til þeirra."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Skipt út {matches} samsvörunum í {notes} minnispunktum"

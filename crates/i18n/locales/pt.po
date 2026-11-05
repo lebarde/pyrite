@@ -2719,3 +2719,27 @@ msgstr "Criação (antigos primeiro)"
 
 msgid "System Fonts"
 msgstr "Tipos de letra do sistema"
+
+msgid "Preview Replace in Vault"
+msgstr "Pré-visualizar substituição no cofre"
+
+msgid "Replace in Vault"
+msgstr "Substituir no cofre"
+
+msgid "Replace with"
+msgstr "Substituir por"
+
+msgid "Replace all"
+msgstr "Substituir tudo"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Substituir «{query}» por «{with}»: {matches} ocorrências em {notes} notas."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "O texto anterior de cada nota fica no seu histórico de recuperação."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} linhas ficam como estão: distinga maiúsculas para as alcançar."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Substituídas {matches} ocorrências em {notes} notas"

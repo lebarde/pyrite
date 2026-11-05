@@ -2620,3 +2620,27 @@ msgstr "Tạo (cũ nhất trước)"
 
 msgid "System Fonts"
 msgstr "Phông chữ hệ thống"
+
+msgid "Preview Replace in Vault"
+msgstr "Xem trước thay thế trong kho"
+
+msgid "Replace in Vault"
+msgstr "Thay thế trong kho"
+
+msgid "Replace with"
+msgstr "Thay bằng"
+
+msgid "Replace all"
+msgstr "Thay thế tất cả"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Thay “{query}” bằng “{with}”: {matches} kết quả trong {notes} ghi chú."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Văn bản cũ của mỗi ghi chú vẫn còn trong lịch sử khôi phục."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} dòng giữ nguyên: hãy khớp chữ hoa chữ thường để tiếp cận chúng."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "Đã thay {matches} kết quả trong {notes} ghi chú"

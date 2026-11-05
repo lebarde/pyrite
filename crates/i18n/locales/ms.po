@@ -2623,3 +2623,27 @@ msgstr "Dicipta (terlama dahulu)"
 
 msgid "System Fonts"
 msgstr "Fon sistem"
+
+msgid "Preview Replace in Vault"
+msgstr "Pratonton ganti dalam bilik kebal"
+
+msgid "Replace in Vault"
+msgstr "Ganti dalam bilik kebal"
+
+msgid "Replace with"
+msgstr "Ganti dengan"
+
+msgid "Replace all"
+msgstr "Ganti semua"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "Ganti “{query}” dengan “{with}”: {matches} padanan dalam {notes} nota."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Teks lama setiap nota kekal dalam sejarah pemulihannya."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} baris kekal seperti asal: padankan huruf besar-kecil untuk mencapainya."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "{matches} padanan diganti dalam {notes} nota"

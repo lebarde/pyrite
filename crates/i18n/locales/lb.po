@@ -2633,3 +2633,27 @@ msgstr "Erstallt (al fir d'éischt)"
 
 msgid "System Fonts"
 msgstr "Systemschrëften"
+
+msgid "Preview Replace in Vault"
+msgstr "Virschau vum Ersetzen am Tresor"
+
+msgid "Replace in Vault"
+msgstr "Am Tresor ersetzen"
+
+msgid "Replace with"
+msgstr "Ersetzen duerch"
+
+msgid "Replace all"
+msgstr "Alles ersetzen"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "„{query}“ duerch „{with}“ ersetzen: {matches} Treffer an {notes} Notizen."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "De fréieren Text vun all Notiz bleift an hirem Restauratiounsverlaf."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} Zeilen bleiwe wéi se sinn: Grouss- a Klengschreiwung beuechten, fir se z'erreechen."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "{matches} Treffer an {notes} Notizen ersat"

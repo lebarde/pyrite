@@ -2625,3 +2625,27 @@ msgstr "Oluşturulma (önce eski)"
 
 msgid "System Fonts"
 msgstr "Sistem yazı tipleri"
+
+msgid "Preview Replace in Vault"
+msgstr "Kasada değiştirme önizlemesi"
+
+msgid "Replace in Vault"
+msgstr "Kasada değiştir"
+
+msgid "Replace with"
+msgstr "Şununla değiştir"
+
+msgid "Replace all"
+msgstr "Tümünü değiştir"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "“{query}” ifadesini “{with}” ile değiştir: {notes} notta {matches} eşleşme."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "Her notun önceki metni kurtarma geçmişinde kalır."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} satır olduğu gibi kalır: onlara ulaşmak için büyük/küçük harfi eşleştirin."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "{notes} notta {matches} eşleşme değiştirildi"

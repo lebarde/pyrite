@@ -27,7 +27,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Folding | arrows in the gutter | folded headings hide their section, ` …` marks them; no gutter yet | 🟡 |
 | Status bar | word count, view mode, plugin items | word count, view mode, last message | 🟡 |
 | `[[` suggestions | a note list while typing a link | the vault's notes under the caret while typing `[[`, ranked; headings after `#`, aliases after `\|`; Up/Down/Enter/Tab/Escape (`link.suggest`, `link.completeWikilink`) | 🟡 |
-| Search pane | results by note with context | left panel view (Mod+Shift+F): query language (words, "phrases", -exclusions, path:, file:, tag:), notes with their lines, hits highlighted, a click opens the note on the hit; no regex or line/section operators | 🟡 |
+| Search pane | results by note with context | left panel view (Mod+Shift+F): query language (words, "phrases", `/regex/`, `OR`, groups, exclusions, `file:` `path:` `content:` `tag:` `line:` `block:` `section:` `task:` `match-case:`, `[property:value]`), notes with their lines, hits highlighted, a click opens the note on the hit; Replace in Vault (beyond Obsidian 1.8.10): what is highlighted, after a dialog that counts the matches and notes, each note's former text kept in File Recovery, the open note one undo step | 🟡 |
 | Tags, outline | tag pane with counts and nesting; outline of headings | tags pane (counts, nested, a click searches the tag), outline (by level, the caret's heading highlighted, a click goes there) | 🟡 |
 | Properties view | a typed editor over the frontmatter | right panel view: each property's value edited in place, × removes, Add property; values are text (no dates, checkboxes or chips yet) | 🟡 |
 | Embeds and attachments | pictures and notes shown in place; drop or paste files | pictures (png, jpeg, gif, webp, bmp; `\|width`), embedded notes and sections in a frame, missing names; drop a file to copy it into the attachments folder and embed it; no paste of clipboard images, no PDF or audio embeds yet | 🟡 |
@@ -47,6 +47,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | Search pane: Replace in Vault; the row brought up to date |
 | 2026-11-05 | minor | The explorer's sort orders; the palette's recent commands kept between sessions |
 | 2026-11-05 | minor | Math and Mermaid row brought up to date |
 | 2026-11-04 | minor | The formatting bar is hidden in Reading view |

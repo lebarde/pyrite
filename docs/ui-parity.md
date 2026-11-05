@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (panels' snippets rendered) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-05 · **Change:** minor (Mermaid: the row brought up to date) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -38,7 +38,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Callouts | rendered in Live Preview and Reading: a tinted box per type, an icon and a title, foldable | a tinted box per type (Obsidian's types and aliases, `--callout-color`), the title written or the type's name, folded (`-`) ones show their title until the caret enters; no icon, no click to unfold | 🟡 |
 | Code highlighting | coloured tokens in Live Preview and Reading | coloured tokens for 18 language families (keywords, strings, comments, numbers, types, functions, variables, keys), themed by `--code-*`; other languages plain | 🟡 |
 | Footnotes | `[^1]` a raised number; Reading gathers the definitions at the end, numbered | the label raised; definitions in place as "label. text" (`p.footnote-def`) | 🟡 |
-| Math, Mermaid | rendered in Live Preview and Reading | math as code, Mermaid as a code block ([gaps.md](gaps.md) #18) | ❌ |
+| Math, Mermaid | rendered in Live Preview and Reading | rendered in Live Preview, Reading and the PDF; flowchart, sequence, state, class, entity-relationship, Gantt and pie diagrams ([gaps.md](gaps.md) #18) | 🟡 |
 
 None of these rows has been compared side by side with the reference application yet; the
 evidence is Pyrite's own tests and headless screenshots.
@@ -47,6 +47,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | Math and Mermaid row brought up to date |
 | 2026-11-04 | minor | The formatting bar is hidden in Reading view |
 | 2026-11-04 | minor | Settings: the descriptions take what the controls leave; sliders show their rail |
 | 2026-11-04 | minor | Graph view: a legend of the colours, labels over a halo |

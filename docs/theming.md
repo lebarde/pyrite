@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-04 · **Change:** minor (`switch`: on/off settings) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-05 · **Change:** minor (diagrams: `.terminal`, `.done`, `.crit`, `.band`) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -79,7 +79,7 @@ app (:root, .theme-light | .theme-dark)
   diagram can't be drawn. Inside, every `shape` is filled with its `background`, outlined with
   its top `border` and writes its text in its `color`: `.node` (a flowchart's node),
   `.cluster` (a subgraph), `.actor` (a participant), `.note`, `.frame` and `.tab` (a `loop`/
-  `alt` box and its name), `.label` (an edge's label), `.terminal` (a state diagram's start, end and forks), `.slice-1`…`.slice-6` (a pie's slices,
+  `alt` box and its name), `.label` (an edge's label), `.terminal` (a state diagram's start, end and forks), `.done`, `.crit` and `.band` (a Gantt chart's finished and critical tasks, and its sections), `.slice-1`…`.slice-6` (a pie's slices,
   from `--graph-1`…`--graph-6`). Every `edge` is drawn with its top border's width and colour,
   its label in its `color`: plain, `.dotted`, `.thick`, `.lifeline` (a participant's line, a
   box's dividers). The built-in theme builds them from `--mermaid-node-background`,
@@ -267,6 +267,7 @@ Source mode) are not saved. Names become file names (other characters turn into 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | Mermaid: `shape.terminal`, `.done`, `.crit`, `.band` |
 | 2026-11-04 | minor | `sidebar input` (`:focus`): the search panel's field |
 | 2026-11-04 | minor | Code blocks: `pre.is-first`, `pre.is-last` while their fences are hidden, `span.code-language` |
 | 2026-11-04 | minor | A line's leading shared above and below its text; a callout's last line `.is-last`; inline boxes (`code`, `mark`) around their glyphs, with padding and radius; borders on whole pixels |

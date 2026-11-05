@@ -118,7 +118,7 @@ fn errors_name_their_line() {
         ("flowchart TD\nend", 2),
         ("flowchart TD\nA -- text B", 2),
         ("flowchart TD\n--> B", 2),
-        ("gantt\ntitle x", 1),
+        ("journey\ntitle x", 1),
         ("", 1),
         ("sequenceDiagram\nA->>B: hi\nloop forever\nA->>B: x", 4),
         ("sequenceDiagram\nnonsense here", 2),
@@ -361,6 +361,16 @@ fn hostile_sources_never_panic() {
         "pie\n\"x\": 1e400".into(),
         "pie\n\"x\": 0".into(),
         "\u{0}\u{1}graph".into(),
+        "gantt\nA :".into(),
+        "gantt\n:".into(),
+        "gantt\nA :a, after a, 1d".into(),
+        "gantt\nA : 1e308d".into(),
+        "gantt\nA : 99999999999999999d".into(),
+        "gantt\ndateFormat\nA :, 1d".into(),
+        "gantt\ndateFormat é\nA :é, 1d".into(),
+        "gantt\naxisFormat %\nA :2024-01-01, 1d".into(),
+        "gantt\nA :0001-01-01, 1d\nB :9999-12-31, 1d".into(),
+        "gantt\nexcludes monday tuesday wednesday thursday friday saturday sunday\nA :2024-01-01, 900000d".into(),
         "classDiagram\n<<>>\n<<\nclass\nclass {\n}\n".into(),
         "classDiagram\nA -- A\nA .. A\n\"\" -- \"\"".into(),
         "classDiagram\nclass [\nclass A[\nclass A]\nA : ()\n\" --".into(),
@@ -377,6 +387,14 @@ fn hostile_sources_never_panic() {
         "graph TD\né-->ü\n日本-->語".into(),
         "---\ntitle: x\n---\nflowchart LR\nA-->B".into(),
     ];
+    cases.push(format!(
+        "gantt\n{}",
+        (0..400).map(|i| format!("T{i} :t{i}, after t{}, 1d\n", i + 1)).collect::<String>()
+    ));
+    cases.push(format!(
+        "gantt\n{}",
+        (0..250).map(|i| format!("T{i} :t{i}, after t{}, 1d\n", 249 - i)).collect::<String>()
+    ));
     cases.push(format!("classDiagram\n{}", (0..400).map(|i| format!("C{i} <|-- C{}\n", i + 1)).collect::<String>()));
     cases.push(format!("classDiagram\nclass A {{\n{}}}", "+member\n".repeat(1000)));
     cases
@@ -420,6 +438,7 @@ fn hostile_sources_never_panic() {
         let _ = render(&s.replacen("graph TD", "stateDiagram", 1), &metrics());
         let _ = render(&s.replacen("graph TD", "classDiagram", 1), &metrics());
         let _ = render(&s.replacen("graph TD", "erDiagram", 1), &metrics());
+        let _ = render(&s.replacen("graph TD", "gantt", 1), &metrics());
     }
     // Absurd metrics.
     let nan: fn(&str) -> f32 = |_| f32::NAN;
@@ -740,4 +759,117 @@ fn no_label_box_hides_a_multiplicity() {
     let index = |wanted: &str| g.items.iter().position(|i| matches!(i, Item::Text(t) if t.lines == [wanted])).unwrap();
     let last_box = g.items.iter().rposition(|i| matches!(i, Item::Shape(s) if s.role == Role::Label)).unwrap();
     assert!(index("1") > last_box && index("many") > last_box);
+}
+
+fn chart(src: &str) -> Gantt {
+    match parse(src) {
+        Ok(Diagram::Gantt(g)) => g,
+        other => panic!("{other:?}"),
+    }
+}
+
+/// Whole days between a chart's first task's start and each task's start and end.
+fn days(c: &Gantt) -> Vec<(i64, i64)> {
+    let origin = c.tasks[0].start;
+    c.tasks.iter().map(|t| ((t.start - origin) / 86_400, (t.end - origin) / 86_400)).collect()
+}
+
+#[test]
+fn gantt_tasks_follow_each_other() {
+    let c = chart(
+        "gantt\ntitle Plan\ndateFormat YYYY-MM-DD\nsection A\nFirst :a1, 2024-01-01, 3d\nSecond :a2, after a1, 2d\n\
+         Third : 1w\nsection B\nFourth :2024-01-20, 2024-01-22\nFifth :crit, done, b5, after a1 a2, 1d\nM :milestone, m1, 2024-02-01, 0d",
+    );
+    assert_eq!(c.title.as_deref(), Some("Plan"));
+    assert_eq!(c.sections, ["A", "B"]);
+    assert_eq!(days(&c), [(0, 3), (3, 5), (5, 12), (19, 21), (5, 6), (31, 31)]);
+    assert_eq!((c.tasks[0].section, c.tasks[3].section), (Some(0), Some(1)));
+    let fifth = c.tasks[4].tags;
+    assert!(fifth.crit && fifth.done && !fifth.active);
+    assert!(c.tasks[5].tags.milestone);
+}
+
+#[test]
+fn gantt_tasks_may_follow_one_written_later() {
+    let c = chart("gantt\nLater :b, after a, 1d\nFirst :a, 2024-03-01, 2d");
+    assert_eq!(c.tasks[0].start, c.tasks[1].end);
+}
+
+#[test]
+fn gantt_formats_and_lengths() {
+    let c = chart("gantt\ndateFormat DD/MM/YY HH:mm\nA :01/02/24 08:30, 90m\nB :x, 1.5h");
+    let a = &c.tasks[0];
+    assert_eq!(a.end - a.start, 5400);
+    assert_eq!(c.tasks[1].end - c.tasks[1].start, 5400);
+    assert_eq!(c.tasks[1].start, a.end);
+}
+
+#[test]
+fn excluded_days_lengthen_a_task() {
+    // 2024-01-05 is a Friday.
+    let c = chart("gantt\nexcludes weekends, 2024-01-09\nA :2024-01-05, 3d");
+    assert_eq!(days(&c), [(0, 6)], "Saturday, Sunday and the Tuesday are skipped");
+}
+
+#[test]
+fn gantt_mistakes_say_where() {
+    assert_eq!(parse("gantt\nA :a, after nobody, 1d").unwrap_err().line, 2);
+    assert_eq!(parse("gantt\nA :2024-13-01, 1d").unwrap_err().line, 2);
+    assert_eq!(parse("gantt\nA :2024-02-30, 1d").unwrap_err().line, 2);
+    assert_eq!(parse("gantt\nA :2024-01-01, 3 weeks").unwrap_err().line, 2);
+    assert_eq!(parse("gantt\nno colon").unwrap_err().line, 2);
+    assert_eq!(parse("gantt\ntitle Empty").unwrap_err().line, 2);
+    let cycle = parse("gantt\nA :a, 2024-01-01, 1d\nB :b, after c, 1d\nC :c, after b, 1d").unwrap_err();
+    assert_eq!(cycle.line, 3);
+}
+
+/// Bars lie along the time axis in proportion, names fit, ticks are dated.
+#[test]
+fn a_gantt_chart_draws_time_to_scale() {
+    let g = render(
+        "gantt\naxisFormat %d %b\nsection Work\nLong enough for its name :2024-01-01, 20d\nX :2024-01-21, 10d",
+        &metrics(),
+    )
+    .unwrap();
+    let bars: Vec<_> = g
+        .items
+        .iter()
+        .filter_map(|i| match i {
+            Item::Shape(s) if matches!(s.role, Role::Slice(_)) => Some(s),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(bars.len(), 2);
+    assert!((bars[0].w / bars[1].w - 2.0).abs() < 0.01, "20 days are twice 10 days");
+    assert!((bars[1].x - (bars[0].x + bars[0].w)).abs() < 0.01, "the second starts where the first ends");
+    assert!(bars[1].y > bars[0].y, "a row each");
+    let name = g.items.iter().find_map(|i| match i {
+        Item::Text(t) if t.lines[0].starts_with("Long") => Some(t),
+        _ => None,
+    });
+    let name = name.unwrap();
+    assert!(name.at.x - name.width / 2.0 >= bars[0].x && name.at.x + name.width / 2.0 <= bars[0].x + bars[0].w);
+    let ticks = g.items.iter().filter(|i| matches!(i, Item::Line(l) if l.role == Role::Lifeline)).count();
+    assert!((2..=9).contains(&ticks), "{ticks} ticks");
+    assert!(
+        g.items
+            .iter()
+            .any(|i| matches!(i, Item::Text(t) if t.lines[0].ends_with(" Jan") || t.lines[0].ends_with(" Feb")))
+    );
+}
+
+#[test]
+fn tags_choose_a_task_s_colours() {
+    let g = render("gantt\nA :crit, 2024-01-01, 1d\nB :done, 1d\nC :milestone, 1d", &metrics()).unwrap();
+    let shapes: Vec<_> = g
+        .items
+        .iter()
+        .filter_map(|i| match i {
+            Item::Shape(s) => Some((s.role, s.outline)),
+            _ => None,
+        })
+        .collect();
+    assert!(shapes.iter().any(|s| s.0 == Role::TaskCrit));
+    assert!(shapes.iter().any(|s| s.0 == Role::TaskDone));
+    assert!(shapes.iter().any(|s| s.1 == Outline::Diamond));
 }

@@ -1,7 +1,8 @@
 //! Mermaid diagrams in ```` ```mermaid ```` fences, drawn without a browser: the source is
 //! parsed (the syntax of Mermaid's public documentation: `flowchart`/`graph`,
-//! `sequenceDiagram`, `stateDiagram`, `classDiagram`, `erDiagram`, `pie`), laid out, and turned into a [`Geometry`]: shapes, lines, arrow
-//! heads and texts in pixels at a given font size, in paint order. The editor paints it with
+//! `sequenceDiagram`, `stateDiagram`, `classDiagram`, `erDiagram`, `gantt`, `pie`), laid out,
+//! and turned into a [`Geometry`]: shapes, lines, arrow heads and texts in pixels at a given
+//! font size, in paint order. The editor paints it with
 //! egui, the PDF export with vector paths, and [`svg`] writes it as an SVG picture.
 //!
 //! Every item has a [`Role`], a node of the style tree under `div.mermaid` (`shape.node`,
@@ -15,6 +16,7 @@
 mod class;
 mod er;
 mod flowchart;
+mod gantt;
 mod graph;
 mod layered;
 mod pie;
@@ -28,6 +30,7 @@ use std::ops::Range;
 use pyrite_model::Document;
 use serde::Serialize;
 
+pub use gantt::Gantt;
 pub use graph::Graph;
 pub use pie::Pie;
 pub use sequence::Sequence;
@@ -82,6 +85,7 @@ pub enum Diagram {
     State(Graph),
     Class(Graph),
     Er(Graph),
+    Gantt(Gantt),
 }
 
 impl Diagram {
@@ -94,6 +98,7 @@ impl Diagram {
             Diagram::State(_) => "stateDiagram",
             Diagram::Class(_) => "classDiagram",
             Diagram::Er(_) => "erDiagram",
+            Diagram::Gantt(_) => "gantt",
         }
     }
 }
@@ -133,6 +138,12 @@ pub enum Role {
     Title,
     /// A solid mark of a state diagram: its start, its end, a fork.
     Terminal,
+    /// A Gantt task that is finished.
+    TaskDone,
+    /// A critical Gantt task.
+    TaskCrit,
+    /// The band behind a section of a Gantt chart.
+    Band,
     /// A solid line.
     Edge,
     /// A dotted line.
@@ -148,7 +159,7 @@ pub const SLICE_COLORS: u8 = 6;
 
 impl Role {
     /// Every role (one slice per colour), for the theme.
-    pub const ALL: [Role; 19] = [
+    pub const ALL: [Role; 22] = [
         Role::Node,
         Role::Cluster,
         Role::Actor,
@@ -164,6 +175,9 @@ impl Role {
         Role::Slice(5),
         Role::Title,
         Role::Terminal,
+        Role::TaskDone,
+        Role::TaskCrit,
+        Role::Band,
         Role::Edge,
         Role::Dotted,
         Role::Thick,
@@ -186,6 +200,9 @@ impl Role {
             Role::Slice(k) => ("shape", SLICES.get(usize::from(k % SLICE_COLORS)).copied().unwrap_or(&["slice-1"])),
             Role::Title => ("div", &["mermaid"]),
             Role::Terminal => ("shape", &["terminal"]),
+            Role::TaskDone => ("shape", &["done"]),
+            Role::TaskCrit => ("shape", &["crit"]),
+            Role::Band => ("shape", &["band"]),
             Role::Edge => ("edge", &[]),
             Role::Dotted => ("edge", &["dotted"]),
             Role::Thick => ("edge", &["thick"]),
@@ -556,11 +573,12 @@ pub fn parse(src: &str) -> Result<Diagram, Error> {
         "stateDiagram" | "stateDiagram-v2" => state::parse(&lines).map(Diagram::State),
         "classDiagram" | "classDiagram-v2" => class::parse(&lines).map(Diagram::Class),
         "erDiagram" => er::parse(&lines).map(Diagram::Er),
+        "gantt" => gantt::parse(&lines).map(Diagram::Gantt),
         w if w == "pie" || w.starts_with("pie") => pie::parse(&lines).map(Diagram::Pie),
         w => Err(Error::new(
             *first,
             format!(
-                "`{}` diagrams aren't supported yet (flowchart, graph, sequenceDiagram, stateDiagram, classDiagram, erDiagram and pie are)",
+                "`{}` diagrams aren't supported yet (flowchart, graph, sequenceDiagram, stateDiagram, classDiagram, erDiagram, gantt and pie are)",
                 clip(w, 40)
             ),
         )),
@@ -676,6 +694,7 @@ pub fn layout(d: &Diagram, m: &Metrics<'_>) -> Result<Geometry, Error> {
         Diagram::Flowchart(f) | Diagram::State(f) | Diagram::Class(f) | Diagram::Er(f) => graph::layout(f, &m)?,
         Diagram::Sequence(s) => sequence::layout(s, &m),
         Diagram::Pie(p) => pie::layout(p, &m),
+        Diagram::Gantt(c) => gantt::layout(c, &m),
     };
     g.font_size = fs;
     g.line_height = m.line_height;

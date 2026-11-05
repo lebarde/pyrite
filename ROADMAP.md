@@ -65,6 +65,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-05 | Markdown rendering (#18): Mermaid state, class, entity-relationship and Gantt diagrams, in Live Preview, Reading view, the PDF and the SVG export; the graph's model and layout shared by four syntaxes (`mermaid/graph.rs`) |
 | 2026-11-04 | **Visual polish (#5, the owner's review of the screenshots)**: text in the middle of its line (CSS's half leading), inline code on the baseline in a box of its own, crisp table grids, boxes, bullets and icons centred and aligned; switches for on/off settings; the palette lists recent commands first; rendered backlinks and search results; code blocks without their fences in Live Preview, their language at the top right; icon buttons in the explorer, a framed search field, a legend and halos in the graph; the PDF draws tables, tasks' boxes and callouts' icons |
 | 2026-11-04 | Theming (#5): Libertinus Serif as a text font in the window (it was the PDF's only); a `serif` family now paints in serif, not sans; the bundled fonts are in one place, included once in the binary |
 | 2026-11-04 | **Theming (#5): a scheme and a theme for each**, as in Zed (owner's choice): light, dark or *Adapt to system* (the window tells the session the system's scheme as it changes), a light theme and a dark theme in Settings › Appearance, a theme going to the schemes its rules are for; older vault settings carried over |
@@ -132,6 +133,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | Mermaid: more diagram types |
 | 2026-11-04 | minor | Alpha; temporary vaults, settings window |
 | 2026-11-03 | minor | i18n step 3: 50 languages |
 | 2026-11-03 | minor | i18n step 2: Spanish, Portuguese, German, Italian |

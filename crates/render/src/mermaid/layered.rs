@@ -5,7 +5,7 @@
 //! violators). Labelled edges get a dummy their label's size, in a layer of their own.
 //! Everything is bounded: [`MAX_POINTS`] dummies, [`SWEEPS`] and [`PASSES`] iterations.
 
-use super::flowchart::Dir;
+use super::graph::Dir;
 use super::{Point, pt};
 
 /// The most nodes and dummies of one layout.

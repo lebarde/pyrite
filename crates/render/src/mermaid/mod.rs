@@ -13,6 +13,7 @@
 //! is bounded, and a mistake is an [`Error`] with its line, never a panic.
 
 mod flowchart;
+mod graph;
 mod layered;
 mod pie;
 mod sequence;
@@ -23,7 +24,7 @@ use std::ops::Range;
 use pyrite_model::Document;
 use serde::Serialize;
 
-pub use flowchart::Flowchart;
+pub use graph::Graph;
 pub use pie::Pie;
 pub use sequence::Sequence;
 pub use svg::{Look, Paint, svg};
@@ -71,7 +72,7 @@ impl std::fmt::Display for Error {
 /// A parsed diagram.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Diagram {
-    Flowchart(Flowchart),
+    Flowchart(Graph),
     Sequence(Sequence),
     Pie(Pie),
 }
@@ -635,7 +636,7 @@ pub fn layout(d: &Diagram, m: &Metrics<'_>) -> Result<Geometry, Error> {
     }
     let m = Metrics { font_size: fs, line_height: m.line_height.min(3.0), measure: m.measure };
     let mut g = match d {
-        Diagram::Flowchart(f) => flowchart::layout(f, &m)?,
+        Diagram::Flowchart(f) => graph::layout(f, &m)?,
         Diagram::Sequence(s) => sequence::layout(s, &m),
         Diagram::Pie(p) => pie::layout(p, &m),
     };

@@ -1,4 +1,4 @@
-use super::flowchart::{Dir, End, Stroke, Tip};
+use super::graph::{Dir, End, Stroke, Tip};
 use super::*;
 
 fn metrics() -> Metrics<'static> {
@@ -6,14 +6,14 @@ fn metrics() -> Metrics<'static> {
     Metrics { font_size: 16.0, line_height: 1.3, measure: &MEASURE }
 }
 
-fn flow(src: &str) -> Flowchart {
+fn flow(src: &str) -> Graph {
     match parse(src) {
         Ok(Diagram::Flowchart(f)) => f,
         other => panic!("{other:?}"),
     }
 }
 
-fn label(f: &Flowchart, id: &str) -> (Vec<String>, Outline) {
+fn label(f: &Graph, id: &str) -> (Vec<String>, Outline) {
     let n = f.nodes.iter().find(|n| n.id == id).unwrap();
     (n.label.clone(), n.outline)
 }

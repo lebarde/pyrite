@@ -447,6 +447,48 @@ fn mermaid_fences_show_their_diagram() {
     assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
 }
 
+/// Embedded searches (#6): a `query` fence lists the notes it finds in place of its text,
+/// leaves out its own note, shows why a query can't run, follows the vault, and opens a note.
+#[test]
+fn a_query_block_lists_the_notes_it_finds() {
+    let (dir, mut s) = vault("query");
+    std::fs::write(dir.join("Q.md"), "top\n```query\nalpha\n```\n```query\n/(/\n```\nend\n").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "Q.md"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let e = |h: &Harness<'static, App>, b: usize| h.state().editor.embeds_of(b);
+    assert_eq!(e(&h, 1).0.first().map(|x| x.0), Some("query"));
+    assert!(e(&h, 1).1, "in place of the fence's text");
+    assert_eq!(e(&h, 4).0.first().map(|x| x.0), Some("query-error"));
+    let short = e(&h, 1).0[0].1.y;
+    // A new note it finds shows.
+    std::fs::write(dir.join("New.md"), "alpha again\n").unwrap();
+    h.state_mut().run("vault.refresh", json!({}));
+    h.run();
+    assert!(e(&h, 1).0[0].1.y > short, "one row more");
+    // In Source mode, its text; while edited, its text with the list under it.
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "source"}));
+    h.run();
+    assert!(e(&h, 1).0.is_empty());
+    h.state_mut().run("workspace.setViewMode", json!({"mode": "livePreview"}));
+    h.state_mut().run("select.set", json!({"anchor": {"block": 2, "off": 0}, "focus": {"block": 2, "off": 0}}));
+    h.run();
+    assert_eq!(e(&h, 3).0.first().map(|x| x.0), Some("query"));
+    assert!(!e(&h, 3).1);
+    // A click on a note opens it.
+    h.state_mut().run("select.set", json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}}));
+    h.run();
+    let at = h.state().editor.embed_rect(1).unwrap();
+    let row = at.left_top() + egui::vec2(12.0, 44.0);
+    click(&mut h, row);
+    h.run();
+    let open = h.state().session.tab.path.clone().unwrap();
+    assert!(!open.ends_with("Q.md"), "{open:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Replace across the vault (#6): from the search pane, after saying how much it changes.
 #[test]
 fn a_search_is_replaced_across_the_vault_after_asking() {

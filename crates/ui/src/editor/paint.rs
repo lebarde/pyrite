@@ -196,6 +196,7 @@ pub(super) fn paint_embed(painter: &egui::Painter, r: Rect, shown: &crate::embed
             painter.galley(r.min + vec2(st.padding.left, st.padding.top), Arc::clone(g), color(st.color));
         }
         Shown::Diagram(d, _) => d.paint(painter, r, egui::Color32::GRAY),
+        Shown::Query(q, _) => q.paint(painter, r),
     }
 }
 

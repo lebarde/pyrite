@@ -715,6 +715,7 @@ pub fn render(src: &str, m: &Metrics<'_>) -> Result<Geometry, Error> {
 /// A ```` ```mermaid ```` fence of a document.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Fence {
+    pub kind: FenceKind,
     /// Its blocks, fences included (an unclosed fence runs to the end of the note).
     pub blocks: Range<usize>,
     /// The blocks of its source (between the fences).
@@ -738,19 +739,42 @@ impl Fence {
     }
 }
 
-/// Whether a fence's info string names Mermaid.
-fn is_mermaid(open_line: &str) -> bool {
+/// What a fence that isn't shown as code holds.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+pub enum FenceKind {
+    /// A Mermaid diagram.
+    Diagram,
+    /// An embedded search.
+    Query,
+}
+
+/// What a fence's info string names, if it is shown as something else than code.
+fn kind_of(open_line: &str) -> Option<FenceKind> {
     let info = open_line.trim_start().trim_start_matches(['`', '~']);
-    info.split_whitespace().next().is_some_and(|w| w.trim_matches(['{', '}', '.']).eq_ignore_ascii_case("mermaid"))
+    let word = info.split_whitespace().next()?.trim_matches(['{', '}', '.']);
+    if word.eq_ignore_ascii_case("mermaid") {
+        Some(FenceKind::Diagram)
+    } else if word.eq_ignore_ascii_case("query") {
+        Some(FenceKind::Query)
+    } else {
+        None
+    }
+}
+
+/// The fences of a document that show as something else than code.
+pub fn drawn_fences(doc: &Document) -> Vec<Fence> {
+    doc.fences()
+        .into_iter()
+        .filter_map(|f| {
+            let kind = kind_of(&doc.block(f.open())?.text)?;
+            Some(Fence { kind, body: f.body(), blocks: f.lines })
+        })
+        .collect()
 }
 
 /// The Mermaid fences of a document.
 pub fn fences(doc: &Document) -> Vec<Fence> {
-    doc.fences()
-        .into_iter()
-        .filter(|f| doc.block(f.open()).is_some_and(|b| is_mermaid(&b.text)))
-        .map(|f| Fence { body: f.body(), blocks: f.lines })
-        .collect()
+    drawn_fences(doc).into_iter().filter(|f| f.kind == FenceKind::Diagram).collect()
 }
 
 #[cfg(test)]

@@ -19,6 +19,8 @@ pub(super) enum Target {
     /// A link, and whether its line is rendered (a plain click follows it there; Mod+click
     /// opens it in a new tab).
     Link(Pos, bool),
+    /// A note listed by an embedded search.
+    Note(String),
 }
 
 /// Where an icon is painted on screen: a square over its em space.
@@ -53,6 +55,13 @@ pub(super) fn target_at(
     notes: Option<&Footnotes>,
 ) -> Option<Target> {
     let line = line_at(lines, p)?;
+    let note = line.embeds.iter().find_map(|(r, shown)| match shown {
+        crate::embeds::Shown::Query(results, _) => results.note_at(*r, p),
+        _ => None,
+    });
+    if let Some(note) = note {
+        return Some(Target::Note(note.to_string()));
+    }
     // A foldable callout's title: its icons, or (Reading view) the whole line.
     let foldable = line.layout.icons.iter().any(|ic| ic.role == IconRole::Fold);
     for ic in &line.layout.icons {

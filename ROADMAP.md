@@ -25,8 +25,7 @@ The catalog is covered; the work now goes into depth, safety and the code's shap
 order of [gaps.md](docs/gaps.md):
 
 1. The owner's bug reports ([bugs/](bugs/)).
-2. Towards beta, the depth gaps, in the order of [gaps.md](docs/gaps.md): search and
-   replace across files (#6), settings (#7), typed properties (#8), panes (#9), page preview
+2. Towards beta, the depth gaps, in the order of [gaps.md](docs/gaps.md): settings (#7), typed properties (#8), panes (#9), page preview
    (#19), the editor (#20), the rest of Markdown rendering (#18, ~6 h).
 3. Other platforms (#10), then the extension prototype X0 (#14), now that R1–R3 are done.
 
@@ -41,7 +40,7 @@ order of [gaps.md](docs/gaps.md):
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Opening a vault | 1,000 notes 0.12 s, 5,000 notes 0.49 s (was 5 min 43 s before S1) | measured once (2026-10-21, release, `pyrite-cli run --vault`, synthetic notes of 40 lines with links and tags); `indexing_thousands_of_notes_is_fast` bounds it in CI |
 | Alpha | reached on 2026-11-04 (the owner's call, after two weeks of hand use) | — |
-| Remaining to beta | ~60 h: #18–#20 and #6–#9 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
+| Remaining to beta | ~60 h: #18–#20 and #7–#9 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -65,6 +64,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-05 | #6 closed: embedded searches (` ```query ` fences: the notes found, in Live Preview and Reading view, a click opens one) |
 | 2026-11-05 | #6: replace across the vault (`search.replaceAll`, `search.previewReplace`): what the search highlights, after a dialog that counts; each note's former text kept in File Recovery |
 | 2026-11-05 | #5 closed: the system's fonts in the settings (`appearance.systemFonts`; a family's four styles, read only when chosen, the list made from each file's name and style without reading the file) |
 | 2026-11-05 | #5: the explorer's sort orders (`files.setSort`: name, last change, creation), names sorted without regard to case; the palette's recent commands kept between sessions |

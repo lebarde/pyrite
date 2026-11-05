@@ -21,6 +21,7 @@ use std::sync::Arc;
 use egui::epaint::text::cursor::CCursor;
 use egui::{Pos2, Rect, Sense, Stroke, pos2, vec2};
 use pyrite_engine::model::{Document, Pos};
+use pyrite_engine::render::mermaid::FenceKind;
 use pyrite_engine::render::{Mode, table};
 use pyrite_engine::style::{ComputedStyle, Node};
 use pyrite_engine::{Selection, Session};
@@ -72,6 +73,29 @@ pub struct View<'a> {
     pub title: Option<&'a str>,
 }
 
+/// What a drawn fence shows.
+enum Figure {
+    Diagram(Arc<crate::mermaid::Drawn>),
+    Query(Arc<crate::query_block::Results>),
+}
+
+impl Figure {
+    /// It says why it can't be shown.
+    fn is_error(&self) -> bool {
+        match self {
+            Figure::Diagram(d) => d.is_error(),
+            Figure::Query(q) => q.is_error(),
+        }
+    }
+
+    fn shown(self, width: f32) -> crate::embeds::Shown {
+        match self {
+            Figure::Diagram(d) => crate::embeds::Shown::Diagram(d, width),
+            Figure::Query(q) => crate::embeds::Shown::Query(q, width),
+        }
+    }
+}
+
 /// What the mouse asks the app to do (each is a command).
 #[derive(Clone, Debug, PartialEq)]
 pub enum Action {
@@ -81,6 +105,8 @@ pub enum Action {
     ToggleTask(usize),
     /// Follow the link at a position; `true`: in a new tab (Mod+click on a rendered link).
     FollowLink(Pos, bool),
+    /// Open a note of the vault (an embedded search's result); `true`: in a new tab.
+    OpenNote(String, bool),
     /// A command chosen in the editor's context menu, with its parameters.
     Run(&'static str, serde_json::Value),
     /// The title on top of the note was edited: rename the note to this name.
@@ -119,6 +145,8 @@ pub struct Editor {
     embeds: crate::embeds::Embeds,
     /// Mermaid diagrams, laid out.
     diagrams: crate::mermaid::Diagrams,
+    /// Embedded searches, laid out.
+    queries: crate::query_block::Queries,
     /// The inline title being edited: its tab, its text.
     title: (u64, String),
     /// Why a character typed in the title was left out (shown under it while it has the focus).
@@ -497,15 +525,19 @@ impl Editor {
             return None;
         }
         let wrap = at.wrap;
-        let drawn = info.diagram.or(info.diagram_under).and_then(|f| st.diagram_source(f, doc)).map(|src| {
+        let drawn = info.diagram.or(info.diagram_under).and_then(|f| st.drawn_source(f, doc)).map(|(of, src)| {
             let fs = crate::mermaid::frame_style(look, true);
             let w = wrap - fs.padding.left - fs.padding.right - fs.border_width.left - fs.border_width.right;
-            self.diagrams.get(ui, look, &src, w.max(40.0))
+            let w = w.max(40.0);
+            match of {
+                FenceKind::Diagram => Figure::Diagram(self.diagrams.get(ui, look, &src, w)),
+                FenceKind::Query => Figure::Query(self.queries.get(ui, look, s, &src, w)),
+            }
         });
         // In place of the fence's code, or under it while it is edited.
         let in_place = info.diagram.is_some();
         let kind = match &drawn {
-            Some(d) if in_place => Kind::Diagram(d.is_error()),
+            Some(figure) if in_place => Kind::Diagram(figure.is_error()),
             _ => info.kind,
         };
         // A rendered table gets its column grid (measured over all its rows).
@@ -560,8 +592,8 @@ impl Editor {
         // A formula previewed under the text is part of it (see `Layout::preview`).
         let text_h = l.galley.size().y + l.preview.as_ref().map_or(0.0, |p| p.height);
         let mut ey = if hide_text { origin.y } else { origin.y + text_h + 4.0 };
-        if let Some(d) = drawn {
-            let shown = crate::embeds::Shown::Diagram(d, inner_w);
+        if let Some(figure) = drawn {
+            let shown = figure.shown(inner_w);
             let size = shown.size();
             placed.push((Rect::from_min_size(pos2(origin.x, ey), size), shown));
             ey += size.y + 6.0;
@@ -711,7 +743,7 @@ impl Editor {
         if let Some(p) = resp.hover_pos() {
             let target = target_at(lines, doc, p, mods.command, mode, st.notes.as_ref());
             ui.ctx().set_cursor_icon(match target {
-                Some(Target::Box(_) | Target::Link(..) | Target::Fold(_) | Target::Jump(_)) => {
+                Some(Target::Box(_) | Target::Link(..) | Target::Fold(_) | Target::Jump(_) | Target::Note(_)) => {
                     egui::CursorIcon::PointingHand
                 }
                 _ => egui::CursorIcon::Text,
@@ -751,6 +783,7 @@ impl Editor {
                     None
                 }
                 Some(Target::Link(pos, rendered)) => Some(Action::FollowLink(pos, rendered && mods.command)),
+                Some(Target::Note(path)) => Some(Action::OpenNote(path, mods.command)),
                 None if resp.drag_started() || (resp.clicked() && !resp.dragged()) => {
                     Some(Action::Select(if mods.shift {
                         Selection { anchor: sel.anchor, focus: pos }

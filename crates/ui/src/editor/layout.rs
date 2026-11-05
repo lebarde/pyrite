@@ -971,6 +971,11 @@ impl Editor {
         self.lines.iter().filter(|l| l.layout.preview.is_some()).map(|l| l.block).collect()
     }
 
+    /// Where line `block`'s first embed is on screen (tests).
+    pub fn embed_rect(&self, block: usize) -> Option<Rect> {
+        self.lines.iter().find(|l| l.block == block)?.embeds.first().map(|(r, _)| *r)
+    }
+
     /// Line `block`'s inline boxes on screen, and the baselines of its glyphs (tests).
     pub fn inline_boxes_of(&self, block: usize) -> (Vec<Rect>, Vec<f32>) {
         let Some(line) = self.lines.iter().find(|l| l.block == block) else { return (Vec::new(), Vec::new()) };
@@ -1035,6 +1040,8 @@ impl Editor {
                     crate::embeds::Shown::Missing(..) => "missing",
                     crate::embeds::Shown::Diagram(d, _) if d.is_error() => "diagram-error",
                     crate::embeds::Shown::Diagram(..) => "diagram",
+                    crate::embeds::Shown::Query(q, _) if q.is_error() => "query-error",
+                    crate::embeds::Shown::Query(..) => "query",
                 };
                 (k, r.size())
             })

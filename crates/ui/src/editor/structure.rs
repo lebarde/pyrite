@@ -132,7 +132,7 @@ impl Structure {
                 mark(&mut math_of, m.blocks.clone(), k);
             }
         }
-        let fences = if mode == Mode::Source { Vec::new() } else { mermaid::fences(doc) };
+        let fences = if mode == Mode::Source { Vec::new() } else { mermaid::drawn_fences(doc) };
         let mut fence_of = vec![None; n];
         for (k, f) in fences.iter().enumerate() {
             if let Some(k) = small(k) {
@@ -297,9 +297,9 @@ impl Structure {
         self.maths.get(k).map_or("", |(m, _)| m.tex.as_str())
     }
 
-    /// A Mermaid fence's source.
-    pub(super) fn diagram_source(&self, k: usize, doc: &Document) -> Option<String> {
-        self.fences.get(k).map(|f| f.source(doc))
+    /// A drawn fence's source, and what it holds.
+    pub(super) fn drawn_source(&self, k: usize, doc: &Document) -> Option<(mermaid::FenceKind, String)> {
+        self.fences.get(k).map(|f| (f.kind, f.source(doc)))
     }
 
     /// What entry `e` is, with selection `sel` (`live`: the active pane, whose selection

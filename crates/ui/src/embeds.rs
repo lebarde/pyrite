@@ -35,6 +35,8 @@ pub enum Shown {
     Missing(Arc<Galley>, Arc<ComputedStyle>),
     /// A Mermaid diagram (or why it can't be drawn), within this width.
     Diagram(Arc<crate::mermaid::Drawn>, f32),
+    /// An embedded search's notes, within this width.
+    Query(Arc<crate::query_block::Results>, f32),
 }
 
 impl Shown {
@@ -46,6 +48,7 @@ impl Shown {
                 g.size() + vec2(st.padding.left + st.padding.right, st.padding.top + st.padding.bottom)
             }
             Shown::Diagram(d, width) => d.size(*width),
+            Shown::Query(q, width) => q.size(*width),
         }
     }
 }

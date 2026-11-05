@@ -21,6 +21,7 @@ pub mod menu;
 pub mod mermaid;
 pub mod panels;
 pub mod params;
+pub mod query_block;
 pub mod settings;
 pub mod shell;
 pub mod suggest;
@@ -803,6 +804,7 @@ impl App {
                 self.run("select.set", json!({"anchor": anchor, "focus": focus}));
             }
             Action::ToggleTask(block) => self.run("format.toggleTask", json!({"block": block})),
+            Action::OpenNote(path, new_tab) => self.run("file.open", json!({"path": path, "newTab": new_tab})),
             Action::FollowLink(at, new_tab) => {
                 if let Ok(r) = self.session.run("link.followLink", &json!({"at": at, "newTab": new_tab}))
                     && let Some(url) = r.get("external").and_then(Value::as_str)

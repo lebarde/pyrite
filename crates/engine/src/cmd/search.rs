@@ -147,15 +147,20 @@ fn snippet(line: &str, hits: &[(usize, usize)]) -> (String, Vec<(usize, usize)>)
 /// matching lines (block index, text, highlighted ranges). The open note is searched as it is
 /// in the editor, unsaved changes included.
 fn search_global(s: &mut Session, v: Global) -> CmdResult {
-    let raw = v.query.as_str();
-    let q = crate::query::Query::parse(raw, v.case_sensitive.unwrap_or(false));
+    search(s, &v.query, v.case_sensitive.unwrap_or(false), v.limit.unwrap_or(200))
+}
+
+/// The notes a query finds, with their lines (see [`Global`]): also what an embedded search
+/// shows, which reads the session without changing it.
+pub fn search(s: &Session, raw: &str, case_sensitive: bool, limit: usize) -> CmdResult {
+    let q = crate::query::Query::parse(raw, case_sensitive);
     if let Some(e) = &q.error {
         return Err(CmdError::Params(e.clone()));
     }
     if q.is_empty() {
         return Err(CmdError::Params("`query` has nothing to look for".into()));
     }
-    let limit = v.limit.unwrap_or(200).clamp(1, MAX_SEARCH_RESULTS);
+    let limit = limit.clamp(1, MAX_SEARCH_RESULTS);
     let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
     let mut notes = vault_notes(s);
     if notes.is_empty() && s.vault_root.is_none() {

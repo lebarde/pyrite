@@ -2578,3 +2578,30 @@ msgstr "Dyklikim"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Fut diagram"
+
+msgid "Diagram"
+msgstr "Diagram"
+
+msgid "Flowchart"
+msgstr "Diagram rrjedhe"
+
+msgid "Sequence diagram"
+msgstr "Diagram sekuence"
+
+msgid "State diagram"
+msgstr "Diagram gjendjesh"
+
+msgid "Class diagram"
+msgstr "Diagram klasash"
+
+msgid "Entity-relationship diagram"
+msgstr "Diagram entitet-lidhje"
+
+msgid "Gantt chart"
+msgstr "Diagram Gantt"
+
+msgid "Pie chart"
+msgstr "Grafik rrethor"

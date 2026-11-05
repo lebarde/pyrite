@@ -373,6 +373,8 @@ pub const ICONS: &[(&str, &str)] = &[
     ("formatbar", "M3 14h18v6H3z M6.5 17h2 M11 17h2 M15.5 17h2 M5 5h14 M5 9h10"),
     // A table: a frame, a header row, a column line.
     ("table", "M3 5h18v14H3z M3 10h18 M3 14.5h18 M10 5v14"),
+    // A diagram: a box above two others, joined by lines.
+    ("diagram", "M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4 M6 16v-4h12v4"),
     // A keyboard: three rows of keys, the space bar.
     (
         "keyboard",
@@ -585,6 +587,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.toggleHints" | "workspace.hints" => "keyboard",
         "graph.toggleScope" => "graph",
         id if id.starts_with("table.") => "table",
+        "diagram.insert" => "diagram",
         "app.setLanguage" | "app.language" => "globe",
         "editor.setStrictLineBreaks" => "enter",
         "appearance.toggleInlineTitle" => "heading",

@@ -2572,3 +2572,30 @@ msgstr "Dwiklik"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Sisipkan rajah"
+
+msgid "Diagram"
+msgstr "Rajah"
+
+msgid "Flowchart"
+msgstr "Carta alir"
+
+msgid "Sequence diagram"
+msgstr "Rajah jujukan"
+
+msgid "State diagram"
+msgstr "Rajah keadaan"
+
+msgid "Class diagram"
+msgstr "Rajah kelas"
+
+msgid "Entity-relationship diagram"
+msgstr "Rajah hubungan entiti"
+
+msgid "Gantt chart"
+msgstr "Carta Gantt"
+
+msgid "Pie chart"
+msgstr "Carta pai"

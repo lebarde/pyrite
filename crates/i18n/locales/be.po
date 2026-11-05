@@ -2577,3 +2577,30 @@ msgstr "Падвойная пстрычка"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Уставіць дыяграму"
+
+msgid "Diagram"
+msgstr "Дыяграма"
+
+msgid "Flowchart"
+msgstr "Блок-схема"
+
+msgid "Sequence diagram"
+msgstr "Дыяграма паслядоўнасці"
+
+msgid "State diagram"
+msgstr "Дыяграма станаў"
+
+msgid "Class diagram"
+msgstr "Дыяграма класаў"
+
+msgid "Entity-relationship diagram"
+msgstr "Дыяграма сутнасць-сувязь"
+
+msgid "Gantt chart"
+msgstr "Дыяграма Ганта"
+
+msgid "Pie chart"
+msgstr "Кругавая дыяграма"

@@ -2580,3 +2580,30 @@ msgstr "Klik bikoitza"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ktrl"
+
+msgid "Insert Diagram"
+msgstr "Txertatu diagrama"
+
+msgid "Diagram"
+msgstr "Diagrama"
+
+msgid "Flowchart"
+msgstr "Fluxu-diagrama"
+
+msgid "Sequence diagram"
+msgstr "Sekuentzia-diagrama"
+
+msgid "State diagram"
+msgstr "Egoera-diagrama"
+
+msgid "Class diagram"
+msgstr "Klase-diagrama"
+
+msgid "Entity-relationship diagram"
+msgstr "Entitate-erlazio diagrama"
+
+msgid "Gantt chart"
+msgstr "Gantt diagrama"
+
+msgid "Pie chart"
+msgstr "Diagrama zirkularra"

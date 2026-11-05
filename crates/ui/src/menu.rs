@@ -231,6 +231,13 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
         if command(ui, look, s, "table.insert", Some("Table…")) {
             sub = Some(("table.insert", json!({})));
         }
+        submenu(ui, look, "diagram", tr("Diagram"), |ui, look| {
+            for (label, kind) in crate::bars::DIAGRAMS {
+                if command(ui, look, s, "diagram.insert", Some(label)) {
+                    sub = Some(("diagram.insert", json!({"kind": kind})));
+                }
+            }
+        });
         if command(ui, look, s, "tools.insertTemplate", Some("Template…")) {
             sub = Some(("tools.insertTemplate", json!({})));
         }

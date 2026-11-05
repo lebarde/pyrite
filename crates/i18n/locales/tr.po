@@ -2574,3 +2574,30 @@ msgstr "Çift tıklama"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Diyagram ekle"
+
+msgid "Diagram"
+msgstr "Diyagram"
+
+msgid "Flowchart"
+msgstr "Akış şeması"
+
+msgid "Sequence diagram"
+msgstr "Sıralama diyagramı"
+
+msgid "State diagram"
+msgstr "Durum diyagramı"
+
+msgid "Class diagram"
+msgstr "Sınıf diyagramı"
+
+msgid "Entity-relationship diagram"
+msgstr "Varlık-ilişki diyagramı"
+
+msgid "Gantt chart"
+msgstr "Gantt şeması"
+
+msgid "Pie chart"
+msgstr "Pasta grafiği"

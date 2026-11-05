@@ -2569,3 +2569,30 @@ msgstr "Nhấp đúp"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Chèn sơ đồ"
+
+msgid "Diagram"
+msgstr "Sơ đồ"
+
+msgid "Flowchart"
+msgstr "Lưu đồ"
+
+msgid "Sequence diagram"
+msgstr "Sơ đồ tuần tự"
+
+msgid "State diagram"
+msgstr "Sơ đồ trạng thái"
+
+msgid "Class diagram"
+msgstr "Sơ đồ lớp"
+
+msgid "Entity-relationship diagram"
+msgstr "Sơ đồ thực thể liên kết"
+
+msgid "Gantt chart"
+msgstr "Biểu đồ Gantt"
+
+msgid "Pie chart"
+msgstr "Biểu đồ tròn"

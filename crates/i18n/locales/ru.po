@@ -2579,3 +2579,30 @@ msgstr "Двойной щелчок"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Вставить диаграмму"
+
+msgid "Diagram"
+msgstr "Диаграмма"
+
+msgid "Flowchart"
+msgstr "Блок-схема"
+
+msgid "Sequence diagram"
+msgstr "Диаграмма последовательности"
+
+msgid "State diagram"
+msgstr "Диаграмма состояний"
+
+msgid "Class diagram"
+msgstr "Диаграмма классов"
+
+msgid "Entity-relationship diagram"
+msgstr "Диаграмма сущность-связь"
+
+msgid "Gantt chart"
+msgstr "Диаграмма Ганта"
+
+msgid "Pie chart"
+msgstr "Круговая диаграмма"

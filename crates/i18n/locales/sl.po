@@ -2579,3 +2579,30 @@ msgstr "Dvoklik"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Vstavi diagram"
+
+msgid "Diagram"
+msgstr "Diagram"
+
+msgid "Flowchart"
+msgstr "Diagram poteka"
+
+msgid "Sequence diagram"
+msgstr "Diagram zaporedja"
+
+msgid "State diagram"
+msgstr "Diagram stanj"
+
+msgid "Class diagram"
+msgstr "Diagram razredov"
+
+msgid "Entity-relationship diagram"
+msgstr "Diagram entitet in povezav"
+
+msgid "Gantt chart"
+msgstr "Ganttov diagram"
+
+msgid "Pie chart"
+msgstr "Tortni grafikon"

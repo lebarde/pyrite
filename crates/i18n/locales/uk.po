@@ -2577,3 +2577,30 @@ msgstr "Подвійне клацання"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Вставити діаграму"
+
+msgid "Diagram"
+msgstr "Діаграма"
+
+msgid "Flowchart"
+msgstr "Блок-схема"
+
+msgid "Sequence diagram"
+msgstr "Діаграма послідовності"
+
+msgid "State diagram"
+msgstr "Діаграма станів"
+
+msgid "Class diagram"
+msgstr "Діаграма класів"
+
+msgid "Entity-relationship diagram"
+msgstr "Діаграма сутність-зв'язок"
+
+msgid "Gantt chart"
+msgstr "Діаграма Ганта"
+
+msgid "Pie chart"
+msgstr "Кругова діаграма"

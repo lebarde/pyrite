@@ -75,6 +75,9 @@ pub(super) struct LineInfo {
     pub(super) table: Option<usize>,
     /// The first line of a Mermaid fence shown as its diagram: the fence's index.
     pub(super) diagram: Option<usize>,
+    /// The last line of a Mermaid fence being edited (Live Preview): the fence's index; its
+    /// diagram shows under the line, as a `$$` block's formula does.
+    pub(super) diagram_under: Option<usize>,
     /// A `$$` block's line: the block's index.
     pub(super) math: Option<usize>,
     /// A code block's first line shown without its fences: the language its fence names.
@@ -358,8 +361,9 @@ impl Structure {
             }
         }
         // A Mermaid fence shows as its diagram (on its first line) unless the selection touches
-        // it in Live Preview.
+        // it in Live Preview: its source shows then, the diagram under its last line.
         let mut diagram = None;
+        let mut diagram_under = None;
         if let Some(k) = self.fence_of.get(i).copied().flatten() {
             let k = k as usize;
             if let Some(f) = self.fences.get(k) {
@@ -367,6 +371,8 @@ impl Structure {
                 if !touched {
                     body_hidden = i != f.blocks.start;
                     diagram = (i == f.blocks.start && !e.at_end).then_some(k);
+                } else if i.saturating_add(1) == f.blocks.end && !e.at_end {
+                    diagram_under = Some(k);
                 }
             }
         }
@@ -386,6 +392,7 @@ impl Structure {
             active,
             table: table.map(|(t, _)| t as usize),
             diagram,
+            diagram_under,
             math: math.filter(|_| !e.at_end),
             code_label: code_label.filter(|_| !hidden),
         }

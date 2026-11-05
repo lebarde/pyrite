@@ -2560,3 +2560,30 @@ msgstr "더블클릭"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "다이어그램 삽입"
+
+msgid "Diagram"
+msgstr "다이어그램"
+
+msgid "Flowchart"
+msgstr "순서도"
+
+msgid "Sequence diagram"
+msgstr "시퀀스 다이어그램"
+
+msgid "State diagram"
+msgstr "상태 다이어그램"
+
+msgid "Class diagram"
+msgstr "클래스 다이어그램"
+
+msgid "Entity-relationship diagram"
+msgstr "개체-관계 다이어그램"
+
+msgid "Gantt chart"
+msgstr "간트 차트"
+
+msgid "Pie chart"
+msgstr "원형 차트"

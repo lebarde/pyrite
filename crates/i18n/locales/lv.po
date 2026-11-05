@@ -2578,3 +2578,30 @@ msgstr "Dubultklikšķis"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Ievietot diagrammu"
+
+msgid "Diagram"
+msgstr "Diagramma"
+
+msgid "Flowchart"
+msgstr "Plūsmkarte"
+
+msgid "Sequence diagram"
+msgstr "Secību diagramma"
+
+msgid "State diagram"
+msgstr "Stāvokļu diagramma"
+
+msgid "Class diagram"
+msgstr "Klašu diagramma"
+
+msgid "Entity-relationship diagram"
+msgstr "Entītiju relāciju diagramma"
+
+msgid "Gantt chart"
+msgstr "Ganta diagramma"
+
+msgid "Pie chart"
+msgstr "Sektoru diagramma"

@@ -2579,3 +2579,30 @@ msgstr "Dupla kattintás"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Diagram beszúrása"
+
+msgid "Diagram"
+msgstr "Diagram"
+
+msgid "Flowchart"
+msgstr "Folyamatábra"
+
+msgid "Sequence diagram"
+msgstr "Szekvenciadiagram"
+
+msgid "State diagram"
+msgstr "Állapotdiagram"
+
+msgid "Class diagram"
+msgstr "Osztálydiagram"
+
+msgid "Entity-relationship diagram"
+msgstr "Egyed-kapcsolat diagram"
+
+msgid "Gantt chart"
+msgstr "Gantt-diagram"
+
+msgid "Pie chart"
+msgstr "Kördiagram"

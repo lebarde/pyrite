@@ -2588,3 +2588,30 @@ msgstr "Clic dwbl"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Mewnosod diagram"
+
+msgid "Diagram"
+msgstr "Diagram"
+
+msgid "Flowchart"
+msgstr "Siart llif"
+
+msgid "Sequence diagram"
+msgstr "Diagram dilyniant"
+
+msgid "State diagram"
+msgstr "Diagram cyflwr"
+
+msgid "Class diagram"
+msgstr "Diagram dosbarth"
+
+msgid "Entity-relationship diagram"
+msgstr "Diagram endid-perthynas"
+
+msgid "Gantt chart"
+msgstr "Siart Gantt"
+
+msgid "Pie chart"
+msgstr "Siart cylch"

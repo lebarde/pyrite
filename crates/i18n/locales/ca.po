@@ -2580,3 +2580,30 @@ msgstr "Doble clic"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Insereix un diagrama"
+
+msgid "Diagram"
+msgstr "Diagrama"
+
+msgid "Flowchart"
+msgstr "Diagrama de flux"
+
+msgid "Sequence diagram"
+msgstr "Diagrama de seqüència"
+
+msgid "State diagram"
+msgstr "Diagrama d'estats"
+
+msgid "Class diagram"
+msgstr "Diagrama de classes"
+
+msgid "Entity-relationship diagram"
+msgstr "Diagrama entitat-relació"
+
+msgid "Gantt chart"
+msgstr "Diagrama de Gantt"
+
+msgid "Pie chart"
+msgstr "Gràfic circular"

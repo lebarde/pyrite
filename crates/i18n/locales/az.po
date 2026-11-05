@@ -2573,3 +2573,30 @@ msgstr "İki dəfə klik"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Diaqram əlavə et"
+
+msgid "Diagram"
+msgstr "Diaqram"
+
+msgid "Flowchart"
+msgstr "Axın diaqramı"
+
+msgid "Sequence diagram"
+msgstr "Ardıcıllıq diaqramı"
+
+msgid "State diagram"
+msgstr "Vəziyyət diaqramı"
+
+msgid "Class diagram"
+msgstr "Sinif diaqramı"
+
+msgid "Entity-relationship diagram"
+msgstr "Varlıq-əlaqə diaqramı"
+
+msgid "Gantt chart"
+msgstr "Qant diaqramı"
+
+msgid "Pie chart"
+msgstr "Dairəvi diaqram"

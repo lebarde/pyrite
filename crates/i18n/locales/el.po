@@ -2584,3 +2584,30 @@ msgstr "Διπλό κλικ"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Εισαγωγή διαγράμματος"
+
+msgid "Diagram"
+msgstr "Διάγραμμα"
+
+msgid "Flowchart"
+msgstr "Διάγραμμα ροής"
+
+msgid "Sequence diagram"
+msgstr "Διάγραμμα ακολουθίας"
+
+msgid "State diagram"
+msgstr "Διάγραμμα καταστάσεων"
+
+msgid "Class diagram"
+msgstr "Διάγραμμα κλάσεων"
+
+msgid "Entity-relationship diagram"
+msgstr "Διάγραμμα οντοτήτων-συσχετίσεων"
+
+msgid "Gantt chart"
+msgstr "Διάγραμμα Gantt"
+
+msgid "Pie chart"
+msgstr "Κυκλικό διάγραμμα"

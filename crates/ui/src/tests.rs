@@ -420,11 +420,23 @@ fn mermaid_fences_show_their_diagram() {
     assert!(shown[0].1.y > 40.0, "{shown:?}");
     assert!(!blocks(&h).contains(&3), "the fence's other lines are hidden: {:?}", blocks(&h));
     assert_eq!(e(&h, 8).0.first().map(|x| x.0), Some("diagram-error"));
-    // The caret in the fence: its source.
+    // The caret in the fence: its source, the diagram under its last line.
     h.state_mut().run("select.set", json!({"anchor": {"block": 3, "off": 1}, "focus": {"block": 3, "off": 1}}));
     h.run();
     assert!(e(&h, 1).0.is_empty());
     assert!(blocks(&h).contains(&3));
+    let (under, hidden) = e(&h, 7);
+    assert_eq!(under.first().map(|x| x.0), Some("diagram"), "previewed while it is edited");
+    assert!(!hidden, "the source stays");
+    // A typed mistake shows at once, under the source too.
+    h.state_mut().run("select.set", json!({"anchor": {"block": 9, "off": 0}, "focus": {"block": 9, "off": 0}}));
+    h.run();
+    assert_eq!(e(&h, 11).0.first().map(|x| x.0), Some("diagram-error"));
+    h.state_mut().run("select.set", json!({"anchor": {"block": 10, "off": 6}, "focus": {"block": 10, "off": 6}}));
+    h.state_mut().run("text.insert", json!({"text": "]"}));
+    h.run();
+    assert_eq!(e(&h, 11).0.first().map(|x| x.0), Some("diagram"), "and follows the typing: {:?}", blocks(&h));
+    assert!(e(&h, 7).0.is_empty() && !e(&h, 1).0.is_empty(), "the other fence is rendered again");
     // Reading view: always the diagram; Source mode: never.
     h.state_mut().run("workspace.setViewMode", json!({"mode": "reading"}));
     h.run();
@@ -433,6 +445,23 @@ fn mermaid_fences_show_their_diagram() {
     h.run();
     assert!(e(&h, 1).0.is_empty());
     assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+}
+
+/// A diagram starts from an example of its type (owner's request, 2026-11-05): the button
+/// of the formatting bar lists the types; the caret ends up in the source, the diagram under.
+#[test]
+fn a_diagram_is_inserted_from_the_formatting_bar() {
+    let mut h = harness(Session::new(pyrite_engine::model::Document::from_text("text").unwrap()));
+    h.run();
+    h.get_by_label("Insert Diagram").click();
+    h.run();
+    h.get_by_label("Pie chart").click();
+    h.run();
+    let text = h.state().session.tab.doc.plain_text();
+    assert!(text.starts_with("text\n```mermaid\npie title"), "{text}");
+    let last = h.state().session.tab.doc.blocks.len() - 1;
+    let shown = h.state().editor.embeds_of(last).0;
+    assert_eq!(shown.first().map(|x| x.0), Some("diagram"), "{text}");
 }
 
 /// Math (#18): inline math and a `$$` block are painted as formulas (the block's other

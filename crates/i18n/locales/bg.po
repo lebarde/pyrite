@@ -2580,3 +2580,30 @@ msgstr "Двойно щракване"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Вмъкване на диаграма"
+
+msgid "Diagram"
+msgstr "Диаграма"
+
+msgid "Flowchart"
+msgstr "Блокова схема"
+
+msgid "Sequence diagram"
+msgstr "Диаграма на последователност"
+
+msgid "State diagram"
+msgstr "Диаграма на състояния"
+
+msgid "Class diagram"
+msgstr "Диаграма на класове"
+
+msgid "Entity-relationship diagram"
+msgstr "Диаграма същност-връзка"
+
+msgid "Gantt chart"
+msgstr "Диаграма на Гант"
+
+msgid "Pie chart"
+msgstr "Кръгова диаграма"

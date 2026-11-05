@@ -2559,3 +2559,30 @@ msgstr "双击"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "插入图表"
+
+msgid "Diagram"
+msgstr "图表"
+
+msgid "Flowchart"
+msgstr "流程图"
+
+msgid "Sequence diagram"
+msgstr "时序图"
+
+msgid "State diagram"
+msgstr "状态图"
+
+msgid "Class diagram"
+msgstr "类图"
+
+msgid "Entity-relationship diagram"
+msgstr "实体关系图"
+
+msgid "Gantt chart"
+msgstr "甘特图"
+
+msgid "Pie chart"
+msgstr "饼图"

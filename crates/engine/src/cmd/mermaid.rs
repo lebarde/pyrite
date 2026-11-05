@@ -1,9 +1,11 @@
-//! Mermaid diagrams without the app: `document.exportMermaid` lays out the note's
+//! Mermaid diagrams as commands: `diagram.insert` starts one from a small example of its type,
+//! so that nobody has to know the syntax first; `document.exportMermaid` lays out the note's
 //! ```` ```mermaid ```` fences (or a source given) and returns them as SVG in the theme's
 //! colours, or writes one to a file.
 
 use std::path::PathBuf;
 
+use pyrite_model::Pos;
 use serde_json::{Value, json};
 
 use crate::params::FilePath;
@@ -22,11 +24,79 @@ params! {
     }
 }
 
+crate::choice! {
+    /// The types of diagram `diagram.insert` starts.
+    pub enum DiagramKind {
+        Flowchart = "flowchart",
+        Sequence = "sequence",
+        State = "state",
+        Class = "class",
+        /// Entity-relationship.
+        Er = "er",
+        Gantt = "gantt",
+        Pie = "pie",
+    }
+}
+
+params! {
+    pub struct Insert {
+        /// The type of diagram.
+        kind: DiagramKind,
+    }
+}
+
 pub fn specs() -> Vec<CommandSpec> {
     vec![
+        CommandSpec::new("diagram.insert", "Insert Diagram", "Editor", insert)
+            .note("a small example of the type, after the caret's line (or the code block it is in), the caret in it")
+            .example(r#"{"kind": "flowchart"}"#),
         CommandSpec::new("document.exportMermaid", "Export Mermaid Diagrams", "Agents", export)
             .example(r#"{"source": "graph LR\nA-->B"}"#),
     ]
+}
+
+/// A small diagram of a type: it shows the syntax worth knowing, to be changed rather than
+/// read. In English, like the rest of what commands write into a note (`table.insert`'s
+/// `Column 1`): every catalog would need each diagram, as one valid Mermaid text.
+fn example(kind: DiagramKind) -> &'static str {
+    match kind {
+        DiagramKind::Flowchart => "flowchart TD\n    A[Start] --> B{Ready?}\n    B -->|Yes| C[Done]\n    B -->|No| A",
+        DiagramKind::Sequence => "sequenceDiagram\n    Alice->>Bob: Hello\n    Bob-->>Alice: Hi",
+        DiagramKind::State => {
+            "stateDiagram-v2\n    [*] --> Idle\n    Idle --> Busy: start\n    Busy --> Idle: stop\n    Busy --> [*]"
+        }
+        DiagramKind::Class => {
+            "classDiagram\n    class Animal {\n        +String name\n        +eat()\n    }\n    Animal <|-- Dog"
+        }
+        DiagramKind::Er => "erDiagram\n    CUSTOMER ||--o{ ORDER : places\n    ORDER ||--|{ ITEM : contains",
+        DiagramKind::Gantt => {
+            "gantt\n    title Project\n    dateFormat YYYY-MM-DD\n    section First phase\n    Design :a, 2026-01-05, 5d\n    Build :after a, 10d"
+        }
+        DiagramKind::Pie => "pie title Time spent\n    \"Work\" : 60\n    \"Rest\" : 40",
+    }
+}
+
+fn insert(s: &mut Session, v: Insert) -> CmdResult {
+    let caret = s.tab.sel.focus.block;
+    // A fence can't hold another one: the diagram goes after the code block the caret is in.
+    let line = s
+        .tab
+        .doc
+        .fences()
+        .into_iter()
+        .find(|f| f.lines.contains(&caret))
+        .map_or(caret, |f| f.lines.end.saturating_sub(1));
+    let len = s.tab.doc.block(line).map_or(0, |b| b.text.len());
+    let example = example(v.kind);
+    // On a line of its own: the caret's line if it is empty.
+    let start = if len > 0 { "\n" } else { "" };
+    s.tab.doc.insert_text(Pos::new(line, len), &format!("{start}```mermaid\n{example}\n```"))?;
+    let open = if len > 0 { line.saturating_add(1) } else { line };
+    let last = open.saturating_add(example.lines().count());
+    // The caret on the example's last line: the source shows, the diagram under it.
+    let end = s.tab.doc.block(last).map_or(0, |b| b.text.len());
+    s.tab.sel = crate::Selection { anchor: Pos::new(last, end), focus: Pos::new(last, end) };
+    Ok(json!({"blocks": [open, last.saturating_add(2)]}))
 }
 
 fn export(s: &mut Session, v: Export) -> CmdResult {
@@ -116,7 +186,58 @@ fn export(s: &mut Session, v: Export) -> CmdResult {
 mod tests {
     use serde_json::json;
 
-    use crate::Session;
+    use super::{DiagramKind, example};
+    use crate::{Selection, Session, mermaid};
+
+    const KINDS: [(DiagramKind, &str); 7] = [
+        (DiagramKind::Flowchart, "flowchart"),
+        (DiagramKind::Sequence, "sequenceDiagram"),
+        (DiagramKind::State, "stateDiagram"),
+        (DiagramKind::Class, "classDiagram"),
+        (DiagramKind::Er, "erDiagram"),
+        (DiagramKind::Gantt, "gantt"),
+        (DiagramKind::Pie, "pie"),
+    ];
+
+    /// A diagram starts from an example of its type: on an empty line, after a line of text,
+    /// after the code block the caret is in; the caret ends up in it.
+    #[test]
+    fn a_diagram_is_inserted_from_an_example() {
+        let mut s = Session::new(crate::model::Document::from_text("").unwrap());
+        let r = s.run("diagram.insert", &json!({"kind": "sequence"})).unwrap();
+        assert_eq!(r["blocks"], json!([0, 5]));
+        assert_eq!(
+            s.tab.doc.plain_text(),
+            "```mermaid\nsequenceDiagram\n    Alice->>Bob: Hello\n    Bob-->>Alice: Hi\n```"
+        );
+        assert_eq!(s.tab.sel.focus.block, 3, "on the last line of the example");
+        assert_eq!(s.tab.sel.focus.off, "    Bob-->>Alice: Hi".len());
+        // The caret is still in that fence: the next one goes after it, not inside.
+        s.run("diagram.insert", &json!({"kind": "pie"})).unwrap();
+        assert_eq!(mermaid::diagrams(&Default::default(), &s.tab.doc).len(), 2);
+        assert!(mermaid::diagrams(&Default::default(), &s.tab.doc).iter().all(|(_, g)| g.is_ok()));
+
+        let mut s = Session::new(crate::model::Document::from_text("text\nnext").unwrap());
+        let r = s.run("diagram.insert", &json!({"kind": "state"})).unwrap();
+        assert_eq!(r["blocks"], json!([1, 8]), "on the next line");
+        assert!(s.tab.doc.plain_text().starts_with("text\n```mermaid\nstateDiagram-v2\n"));
+        assert!(s.tab.doc.plain_text().ends_with("\n```\nnext"), "{}", s.tab.doc.plain_text());
+        assert!(s.run("diagram.insert", &json!({"kind": "nope"})).is_err());
+        assert_eq!(s.tab.sel, {
+            let p = pyrite_model::Pos::new(6, "    Busy --> [*]".len());
+            Selection { anchor: p, focus: p }
+        });
+    }
+
+    /// Every example is a diagram that can be drawn: it is the first one the user sees.
+    #[test]
+    fn every_example_can_be_drawn() {
+        for (kind, name) in KINDS {
+            let src = example(kind);
+            assert!(mermaid::render(&Default::default(), src).is_ok(), "{name}: {src}");
+            assert_eq!(pyrite_render::mermaid::parse(src).unwrap().kind(), name);
+        }
+    }
 
     /// Agents get a note's diagrams as SVG, an error with its line for a broken one, and can
     /// draw a source of their own.

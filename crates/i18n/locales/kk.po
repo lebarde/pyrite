@@ -2576,3 +2576,30 @@ msgstr "Екі рет басу"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Диаграмма кірістіру"
+
+msgid "Diagram"
+msgstr "Диаграмма"
+
+msgid "Flowchart"
+msgstr "Блок-схема"
+
+msgid "Sequence diagram"
+msgstr "Реттілік диаграммасы"
+
+msgid "State diagram"
+msgstr "Күйлер диаграммасы"
+
+msgid "Class diagram"
+msgstr "Кластар диаграммасы"
+
+msgid "Entity-relationship diagram"
+msgstr "Мән-байланыс диаграммасы"
+
+msgid "Gantt chart"
+msgstr "Гант диаграммасы"
+
+msgid "Pie chart"
+msgstr "Дөңгелек диаграмма"

@@ -2561,3 +2561,30 @@ msgstr "ダブルクリック"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "図を挿入"
+
+msgid "Diagram"
+msgstr "図"
+
+msgid "Flowchart"
+msgstr "フローチャート"
+
+msgid "Sequence diagram"
+msgstr "シーケンス図"
+
+msgid "State diagram"
+msgstr "状態遷移図"
+
+msgid "Class diagram"
+msgstr "クラス図"
+
+msgid "Entity-relationship diagram"
+msgstr "ER図"
+
+msgid "Gantt chart"
+msgstr "ガントチャート"
+
+msgid "Pie chart"
+msgstr "円グラフ"

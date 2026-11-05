@@ -2573,3 +2573,30 @@ msgstr "Topeltklõps"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Lisa diagramm"
+
+msgid "Diagram"
+msgstr "Diagramm"
+
+msgid "Flowchart"
+msgstr "Vooskeem"
+
+msgid "Sequence diagram"
+msgstr "Jadadiagramm"
+
+msgid "State diagram"
+msgstr "Olekudiagramm"
+
+msgid "Class diagram"
+msgstr "Klassidiagramm"
+
+msgid "Entity-relationship diagram"
+msgstr "Olemi-suhte diagramm"
+
+msgid "Gantt chart"
+msgstr "Gantti diagramm"
+
+msgid "Pie chart"
+msgstr "Sektordiagramm"

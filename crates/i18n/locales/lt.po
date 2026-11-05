@@ -2579,3 +2579,30 @@ msgstr "Dvigubas spustelėjimas"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Įterpti diagramą"
+
+msgid "Diagram"
+msgstr "Diagrama"
+
+msgid "Flowchart"
+msgstr "Struktūrinė schema"
+
+msgid "Sequence diagram"
+msgstr "Sekų diagrama"
+
+msgid "State diagram"
+msgstr "Būsenų diagrama"
+
+msgid "Class diagram"
+msgstr "Klasių diagrama"
+
+msgid "Entity-relationship diagram"
+msgstr "Esybių ryšių diagrama"
+
+msgid "Gantt chart"
+msgstr "Ganto diagrama"
+
+msgid "Pie chart"
+msgstr "Skritulinė diagrama"

@@ -2668,3 +2668,30 @@ msgstr ""
 "  --verbose        diagnósticos na saída de erro: cada comando (duração, resultado), o estado\n"
 "                   da janela (ou PYRITE_VERBOSE=1)\n"
 "  --version\n"
+
+msgid "Insert Diagram"
+msgstr "Inserir diagrama"
+
+msgid "Diagram"
+msgstr "Diagrama"
+
+msgid "Flowchart"
+msgstr "Fluxograma"
+
+msgid "Sequence diagram"
+msgstr "Diagrama de sequência"
+
+msgid "State diagram"
+msgstr "Diagrama de estados"
+
+msgid "Class diagram"
+msgstr "Diagrama de classes"
+
+msgid "Entity-relationship diagram"
+msgstr "Diagrama entidade-relação"
+
+msgid "Gantt chart"
+msgstr "Diagrama de Gantt"
+
+msgid "Pie chart"
+msgstr "Gráfico circular"

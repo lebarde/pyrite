@@ -2582,3 +2582,30 @@ msgstr "Double-click"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Maglagay ng diagram"
+
+msgid "Diagram"
+msgstr "Diagram"
+
+msgid "Flowchart"
+msgstr "Flowchart"
+
+msgid "Sequence diagram"
+msgstr "Sequence diagram"
+
+msgid "State diagram"
+msgstr "State diagram"
+
+msgid "Class diagram"
+msgstr "Class diagram"
+
+msgid "Entity-relationship diagram"
+msgstr "Entity-relationship diagram"
+
+msgid "Gantt chart"
+msgstr "Gantt chart"
+
+msgid "Pie chart"
+msgstr "Pie chart"

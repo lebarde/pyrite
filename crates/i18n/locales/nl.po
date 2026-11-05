@@ -2580,3 +2580,30 @@ msgstr "Dubbelklik"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Diagram invoegen"
+
+msgid "Diagram"
+msgstr "Diagram"
+
+msgid "Flowchart"
+msgstr "Stroomdiagram"
+
+msgid "Sequence diagram"
+msgstr "Sequentiediagram"
+
+msgid "State diagram"
+msgstr "Toestandsdiagram"
+
+msgid "Class diagram"
+msgstr "Klassendiagram"
+
+msgid "Entity-relationship diagram"
+msgstr "Entiteit-relatiediagram"
+
+msgid "Gantt chart"
+msgstr "Gantt-diagram"
+
+msgid "Pie chart"
+msgstr "Cirkeldiagram"

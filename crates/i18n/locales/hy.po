@@ -2578,3 +2578,30 @@ msgstr "Կրկնակի սեղմում"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Տեղադրել դիագրամ"
+
+msgid "Diagram"
+msgstr "Դիագրամ"
+
+msgid "Flowchart"
+msgstr "Հոսքագիծ"
+
+msgid "Sequence diagram"
+msgstr "Հաջորդականության դիագրամ"
+
+msgid "State diagram"
+msgstr "Վիճակների դիագրամ"
+
+msgid "Class diagram"
+msgstr "Դասերի դիագրամ"
+
+msgid "Entity-relationship diagram"
+msgstr "Էություն-կապ դիագրամ"
+
+msgid "Gantt chart"
+msgstr "Գանտի դիագրամ"
+
+msgid "Pie chart"
+msgstr "Շրջանաձև դիագրամ"

@@ -497,14 +497,16 @@ impl Editor {
             return None;
         }
         let wrap = at.wrap;
-        let diagram = info.diagram.and_then(|f| st.diagram_source(f, doc)).map(|src| {
+        let drawn = info.diagram.or(info.diagram_under).and_then(|f| st.diagram_source(f, doc)).map(|src| {
             let fs = crate::mermaid::frame_style(look, true);
             let w = wrap - fs.padding.left - fs.padding.right - fs.border_width.left - fs.border_width.right;
             self.diagrams.get(ui, look, &src, w.max(40.0))
         });
-        let kind = match &diagram {
-            Some(d) => Kind::Diagram(d.is_error()),
-            None => info.kind,
+        // In place of the fence's code, or under it while it is edited.
+        let in_place = info.diagram.is_some();
+        let kind = match &drawn {
+            Some(d) if in_place => Kind::Diagram(d.is_error()),
+            _ => info.kind,
         };
         // A rendered table gets its column grid (measured over all its rows).
         let cols = match info.table {
@@ -552,13 +554,13 @@ impl Editor {
             crate::embeds::of_line(&block.text, &l.links)
         };
         let hide_text =
-            diagram.is_some() || (rendered && !found.is_empty() && crate::embeds::only_embeds(&block.text, &l.links));
+            in_place || (rendered && !found.is_empty() && crate::embeds::only_embeds(&block.text, &l.links));
         let inner_w = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
         let mut placed = Vec::new();
         // A formula previewed under the text is part of it (see `Layout::preview`).
         let text_h = l.galley.size().y + l.preview.as_ref().map_or(0.0, |p| p.height);
         let mut ey = if hide_text { origin.y } else { origin.y + text_h + 4.0 };
-        if let Some(d) = diagram {
+        if let Some(d) = drawn {
             let shown = crate::embeds::Shown::Diagram(d, inner_w);
             let size = shown.size();
             placed.push((Rect::from_min_size(pos2(origin.x, ey), size), shown));

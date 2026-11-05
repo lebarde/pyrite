@@ -43,6 +43,7 @@ pub const FORMATBAR: &[&[&str]] = &[
         "format.taskList",
         "format.codeBlock",
         "table.insert",
+        "diagram.insert",
     ],
     &["link.insertWikilink"],
 ];
@@ -176,6 +177,17 @@ impl App {
                                 }
                             });
                         }
+                    } else if *id == "diagram.insert" {
+                        if on {
+                            egui::Popup::menu(&resp).show(|ui| {
+                                for (label, kind) in DIAGRAMS {
+                                    if ui.button(tr(label)).clicked() {
+                                        self.run(id, json!({"kind": kind}));
+                                        self.editor.reveal = true;
+                                    }
+                                }
+                            });
+                        }
                     } else if *id == "table.insert" {
                         // The size is chosen on a grid, under the button.
                         if resp.clicked() && on {
@@ -191,6 +203,17 @@ impl App {
         });
     }
 }
+
+/// The types of diagram offered by `diagram.insert` (formatting bar, editor menu).
+pub const DIAGRAMS: &[(&str, &str)] = &[
+    ("Flowchart", "flowchart"),
+    ("Sequence diagram", "sequence"),
+    ("State diagram", "state"),
+    ("Class diagram", "class"),
+    ("Entity-relationship diagram", "er"),
+    ("Gantt chart", "gantt"),
+    ("Pie chart", "pie"),
+];
 
 /// A shortcut as the keyboard names it here: `Mod` is Ctrl (⌘ on macOS), `Alt` is ⌥ there;
 /// the keys' names in the user's language (`Maj`, `Entrée` in French).

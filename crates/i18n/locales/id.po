@@ -2574,3 +2574,30 @@ msgstr "Klik dua kali"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Sisipkan diagram"
+
+msgid "Diagram"
+msgstr "Diagram"
+
+msgid "Flowchart"
+msgstr "Diagram alir"
+
+msgid "Sequence diagram"
+msgstr "Diagram urutan"
+
+msgid "State diagram"
+msgstr "Diagram status"
+
+msgid "Class diagram"
+msgstr "Diagram kelas"
+
+msgid "Entity-relationship diagram"
+msgstr "Diagram hubungan entitas"
+
+msgid "Gantt chart"
+msgstr "Bagan Gantt"
+
+msgid "Pie chart"
+msgstr "Diagram lingkaran"

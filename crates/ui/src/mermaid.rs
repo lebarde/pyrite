@@ -1,6 +1,6 @@
 //! Mermaid diagrams in the editor: a ```` ```mermaid ```` fence shows its diagram (laid out by
 //! [`pyrite_engine::render::mermaid`], text measured with egui's fonts) in place of its code,
-//! or a box with the reason it can't be drawn. Thin: this measures, caches by source and
+//! or a box with the reason it can't be drawn; under its code while it is edited. Thin: this measures, caches by source and
 //! theme, and paints the geometry's shapes, lines, heads and texts in the colours of their
 //! style nodes (`div.mermaid > shape.node`, `edge.dotted`…).
 

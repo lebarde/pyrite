@@ -2578,3 +2578,30 @@ msgstr "Tvísmellur"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Setja inn skýringarmynd"
+
+msgid "Diagram"
+msgstr "Skýringarmynd"
+
+msgid "Flowchart"
+msgstr "Flæðirit"
+
+msgid "Sequence diagram"
+msgstr "Rununarit"
+
+msgid "State diagram"
+msgstr "Stöðurit"
+
+msgid "Class diagram"
+msgstr "Klasarit"
+
+msgid "Entity-relationship diagram"
+msgstr "Eininga- og venslarit"
+
+msgid "Gantt chart"
+msgstr "Gantt-rit"
+
+msgid "Pie chart"
+msgstr "Skífurit"

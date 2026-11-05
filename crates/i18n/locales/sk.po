@@ -2577,3 +2577,30 @@ msgstr "Dvojklik"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Vložiť diagram"
+
+msgid "Diagram"
+msgstr "Diagram"
+
+msgid "Flowchart"
+msgstr "Vývojový diagram"
+
+msgid "Sequence diagram"
+msgstr "Sekvenčný diagram"
+
+msgid "State diagram"
+msgstr "Stavový diagram"
+
+msgid "Class diagram"
+msgstr "Diagram tried"
+
+msgid "Entity-relationship diagram"
+msgstr "Diagram entít a vzťahov"
+
+msgid "Gantt chart"
+msgstr "Ganttov diagram"
+
+msgid "Pie chart"
+msgstr "Koláčový graf"

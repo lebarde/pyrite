@@ -65,6 +65,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-05 | Writing Mermaid (owner's request): the diagram under its source while it is edited, as a `$$` formula; `diagram.insert` starts one from an example of its type (formatting bar, editor menu, palette) |
 | 2026-11-05 | Markdown rendering (#18): Mermaid state, class, entity-relationship and Gantt diagrams, in Live Preview, Reading view, the PDF and the SVG export; the graph's model and layout shared by four syntaxes (`mermaid/graph.rs`) |
 | 2026-11-04 | **Visual polish (#5, the owner's review of the screenshots)**: text in the middle of its line (CSS's half leading), inline code on the baseline in a box of its own, crisp table grids, boxes, bullets and icons centred and aligned; switches for on/off settings; the palette lists recent commands first; rendered backlinks and search results; code blocks without their fences in Live Preview, their language at the top right; icon buttons in the explorer, a framed search field, a legend and halos in the graph; the PDF draws tables, tasks' boxes and callouts' icons |
 | 2026-11-04 | Theming (#5): Libertinus Serif as a text font in the window (it was the PDF's only); a `serif` family now paints in serif, not sans; the bundled fonts are in one place, included once in the binary |

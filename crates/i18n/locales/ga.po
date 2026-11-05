@@ -2588,3 +2588,30 @@ msgstr "Déchliceáil"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Cuir léaráid isteach"
+
+msgid "Diagram"
+msgstr "Léaráid"
+
+msgid "Flowchart"
+msgstr "Sreabhchairt"
+
+msgid "Sequence diagram"
+msgstr "Léaráid seichimh"
+
+msgid "State diagram"
+msgstr "Léaráid staide"
+
+msgid "Class diagram"
+msgstr "Léaráid aicmí"
+
+msgid "Entity-relationship diagram"
+msgstr "Léaráid eintitis-caidrimh"
+
+msgid "Gantt chart"
+msgstr "Cairt Gantt"
+
+msgid "Pie chart"
+msgstr "Píchairt"

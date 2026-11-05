@@ -2574,3 +2574,30 @@ msgstr "ორმაგი დაწკაპუნება"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "დიაგრამის ჩასმა"
+
+msgid "Diagram"
+msgstr "დიაგრამა"
+
+msgid "Flowchart"
+msgstr "ბლოკ-სქემა"
+
+msgid "Sequence diagram"
+msgstr "მიმდევრობის დიაგრამა"
+
+msgid "State diagram"
+msgstr "მდგომარეობების დიაგრამა"
+
+msgid "Class diagram"
+msgstr "კლასების დიაგრამა"
+
+msgid "Entity-relationship diagram"
+msgstr "არსი-კავშირის დიაგრამა"
+
+msgid "Gantt chart"
+msgstr "განტის დიაგრამა"
+
+msgid "Pie chart"
+msgstr "წრიული დიაგრამა"

@@ -2576,3 +2576,30 @@ msgstr "Dobre clic"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Inserir diagrama"
+
+msgid "Diagram"
+msgstr "Diagrama"
+
+msgid "Flowchart"
+msgstr "Diagrama de fluxo"
+
+msgid "Sequence diagram"
+msgstr "Diagrama de secuencia"
+
+msgid "State diagram"
+msgstr "Diagrama de estados"
+
+msgid "Class diagram"
+msgstr "Diagrama de clases"
+
+msgid "Entity-relationship diagram"
+msgstr "Diagrama entidade-relación"
+
+msgid "Gantt chart"
+msgstr "Diagrama de Gantt"
+
+msgid "Pie chart"
+msgstr "Gráfico circular"

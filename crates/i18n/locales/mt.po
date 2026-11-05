@@ -2584,3 +2584,30 @@ msgstr "Ikklikkja darbtejn"
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "Daħħal dijagramma"
+
+msgid "Diagram"
+msgstr "Dijagramma"
+
+msgid "Flowchart"
+msgstr "Dijagramma tal-fluss"
+
+msgid "Sequence diagram"
+msgstr "Dijagramma ta' sekwenza"
+
+msgid "State diagram"
+msgstr "Dijagramma tal-istati"
+
+msgid "Class diagram"
+msgstr "Dijagramma tal-klassijiet"
+
+msgid "Entity-relationship diagram"
+msgstr "Dijagramma ta' entità u relazzjoni"
+
+msgid "Gantt chart"
+msgstr "Dijagramma ta' Gantt"
+
+msgid "Pie chart"
+msgstr "Dijagramma tat-torta"

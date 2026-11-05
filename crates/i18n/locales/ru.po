@@ -2708,3 +2708,69 @@ msgstr "Pyrite оставляет эту клавишу себе: выберит
 
 msgid "Remove hotkey"
 msgstr "Удалить горячую клавишу"
+
+msgid "Rename Property"
+msgstr "Переименовать свойство"
+
+msgid "Set Property Type"
+msgstr "Задать тип свойства"
+
+msgid "List Properties"
+msgstr "Список свойств"
+
+msgid "List All Properties"
+msgstr "Список всех свойств"
+
+msgid "Set Frontmatter Source"
+msgstr "Задать исходный текст метаданных"
+
+msgid "Set Properties Display"
+msgstr "Задать отображение свойств"
+
+msgid "Properties in document"
+msgstr "Свойства в документе"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Как свойства показываются над заметками: с полями, как YAML или только на боковой панели"
+
+msgid "Visible"
+msgstr "Видимые"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Number"
+msgstr "Число"
+
+msgid "Checkbox"
+msgstr "Флажок"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Date & time"
+msgstr "Дата и время"
+
+msgid "Aliases"
+msgstr "Псевдонимы"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "All properties"
+msgstr "Все свойства"
+
+msgid "Open calendar"
+msgstr "Открыть календарь"
+
+msgid "Open link"
+msgstr "Открыть ссылку"
+
+msgid "This value isn't of type {type}"
+msgstr "Это значение не относится к типу {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Вложенные значения редактируются в YAML заметки"

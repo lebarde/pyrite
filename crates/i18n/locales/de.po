@@ -2805,3 +2805,69 @@ msgstr "Pyrite behält diese Taste: Wählen Sie eine andere"
 
 msgid "Remove hotkey"
 msgstr "Tastenkürzel entfernen"
+
+msgid "Rename Property"
+msgstr "Eigenschaft umbenennen"
+
+msgid "Set Property Type"
+msgstr "Eigenschaftstyp festlegen"
+
+msgid "List Properties"
+msgstr "Eigenschaften auflisten"
+
+msgid "List All Properties"
+msgstr "Alle Eigenschaften auflisten"
+
+msgid "Set Frontmatter Source"
+msgstr "Frontmatter-Quelltext festlegen"
+
+msgid "Set Properties Display"
+msgstr "Anzeige der Eigenschaften festlegen"
+
+msgid "Properties in document"
+msgstr "Eigenschaften im Dokument"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Wie Eigenschaften über den Notizen erscheinen: mit ihren Feldern, als YAML oder nur in der Seitenleiste"
+
+msgid "Visible"
+msgstr "Sichtbar"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Number"
+msgstr "Zahl"
+
+msgid "Checkbox"
+msgstr "Kontrollkästchen"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date & time"
+msgstr "Datum und Uhrzeit"
+
+msgid "Aliases"
+msgstr "Aliasse"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "All properties"
+msgstr "Alle Eigenschaften"
+
+msgid "Open calendar"
+msgstr "Kalender öffnen"
+
+msgid "Open link"
+msgstr "Link öffnen"
+
+msgid "This value isn't of type {type}"
+msgstr "Dieser Wert ist nicht vom Typ {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Verschachtelte Werte werden im YAML der Notiz bearbeitet"

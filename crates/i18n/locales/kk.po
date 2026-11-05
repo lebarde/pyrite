@@ -2705,3 +2705,69 @@ msgstr "Бұл пернені Pyrite сақтайды: басқасын таңд
 
 msgid "Remove hotkey"
 msgstr "Жылдам пернені алып тастау"
+
+msgid "Rename Property"
+msgstr "Қасиеттің атын өзгерту"
+
+msgid "Set Property Type"
+msgstr "Қасиет түрін орнату"
+
+msgid "List Properties"
+msgstr "Қасиеттерді тізімдеу"
+
+msgid "List All Properties"
+msgstr "Барлық қасиеттерді тізімдеу"
+
+msgid "Set Frontmatter Source"
+msgstr "Метадеректер көзін орнату"
+
+msgid "Set Properties Display"
+msgstr "Қасиеттердің көрсетілуін орнату"
+
+msgid "Properties in document"
+msgstr "Құжаттағы қасиеттер"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Қасиеттер жазбалардың үстінде қалай көрсетіледі: өрістерімен, YAML ретінде немесе тек бүйірлік панельде"
+
+msgid "Visible"
+msgstr "Көрінеді"
+
+msgid "Text"
+msgstr "Мәтін"
+
+msgid "List"
+msgstr "Тізім"
+
+msgid "Number"
+msgstr "Сан"
+
+msgid "Checkbox"
+msgstr "Құсбелгі"
+
+msgid "Date"
+msgstr "Күн"
+
+msgid "Date & time"
+msgstr "Күн мен уақыт"
+
+msgid "Aliases"
+msgstr "Бүркеншік аттар"
+
+msgid "Add"
+msgstr "Қосу"
+
+msgid "All properties"
+msgstr "Барлық қасиеттер"
+
+msgid "Open calendar"
+msgstr "Күнтізбені ашу"
+
+msgid "Open link"
+msgstr "Сілтемені ашу"
+
+msgid "This value isn't of type {type}"
+msgstr "Бұл мән {type} түріне жатпайды"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Кірістірілген мәндер жазбаның YAML-інде өңделеді"

@@ -11,12 +11,11 @@ gap closes.
 ## Ranked
 
 The order is the work order. Numbers are stable ids, not ranks: closed gaps keep their number
-(#1, #2, #3, #4, #5, #6, #7 are closed) and new ones take the next free number.
+(#1, #2, #3, #4, #5, #6, #7, #8 are closed) and new ones take the next free number.
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
 | 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (icons, folding), code highlighting, footnotes (gathered in Reading view), LaTeX math (inline and `$$`, also in quotes, callouts and list items; our own layout, STIX Two Math), Mermaid (flowchart, sequence, state, class, entity-relationship, Gantt, pie), code without fences in Reading view, and all of it in the PDF done; left: the rarer Mermaid diagram types (journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY) | notes written in Obsidian look wrong | ~5 | [target-app-parity.md](target-app-parity.md) |
-| 8 | **Properties, the rest** | — | properties panel (edit, add, remove) and tags pane done; no typed properties (dates, checkboxes, lists as chips), no properties in the note itself | metadata users | ~6 | [file-format-parity.md](file-format-parity.md) |
 | 9 | **Pane layout, the rest** | — | tabs, graph and canvas tabs, any number of panes as a tree with a tab bar each (R1), tabs reopened with the vault done; no pinned or stacked tabs, no dragging tabs between panes, panes not reopened with the vault (their tabs are, in one pane) | multitasking | ~5 | [ui-parity.md](ui-parity.md) |
 | 19 | **Navigation, the rest** | — | no page preview on hover, bookmark groups; outgoing-links pane, unlinked mentions, bookmarks (notes, headings, folders, searches; the vault's Obsidian list read) and random note done (Markdown links to notes now count as links, are followed from the note's folder and rewritten on rename and move) | moving around a large vault | ~5 | [ui-parity.md](ui-parity.md) |
 | 20 | **Editor, the rest** | — | no slash commands, multiple cursors, moving lines up/down, spell check, drag and drop of text | writing comfort | ~20 | [behavior-parity.md](behavior-parity.md) |
@@ -34,13 +33,14 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 - **Code health:** #23 (#17 closed)
 - **Editor and Markdown:** #18, #20
 - **Vault, links and navigation:** #9, #19
-- **Metadata and visualizations:** #8, #11, #12
+- **Metadata and visualizations:** #11, #12
 - **Platform and ecosystem:** #10, #13, #14, #22
 
 ## Closed
 
 | Gap | Closed by |
 |---|---|
+| Properties, the rest (#8) | 2026-11-05: typed properties (text, list, number, checkbox, date, date and time, tags, aliases), a name's type kept for the vault in `.pyrite/types.json` (Obsidian's `types.json` read when there is none), a field of its type in the panel and on top of the note, a calendar, lists as pills, Properties in document (visible, hidden, source), every name of the vault, frontmatter tags counted as tags. Left out: reordering by drag, weekday names in the calendar, links in the middle of a text value |
 | More settings (#7) | 2026-11-05: Settings › CSS snippets (the files of `.pyrite/snippets/`, a switch each; read again on Reload, not watched), Settings › Hotkeys (one key per command, kept with the vault as in Obsidian; Obsidian's `hotkeys.json` isn't read; canvas and graph keep their own keys) |
 | Search, the rest (#6) | 2026-11-05: the query language, replace across the vault (`search.replaceAll`, beyond Obsidian 1.8.10), saved searches (bookmarks), embedded searches (a ` ```query ` fence lists the notes, by name; Obsidian's options of the block aren't read, the PDF shows its text) |
 | CSS theming and visual polish (#5) | 2026-11-05: CSS subset, variable tiers, a theme for each scheme, polish pass (owner's review), the system's fonts in the settings; a theme naming a system family and the PDF keep the bundled fonts ([theming.md](theming.md)) |
@@ -63,6 +63,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | #8 closed: typed properties, properties in the note |
 | 2026-11-05 | minor | #7 closed: CSS snippets list, hotkeys |
 | 2026-11-05 | minor | #18 narrowed: Mermaid state, class, entity-relationship and Gantt diagrams |
 | 2026-11-05 | minor | #6 closed: replace across the vault, embedded searches |

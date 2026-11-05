@@ -2689,3 +2689,69 @@ msgstr "Pyrite가 사용하는 키입니다: 다른 키를 고르세요"
 
 msgid "Remove hotkey"
 msgstr "단축키 제거"
+
+msgid "Rename Property"
+msgstr "속성 이름 바꾸기"
+
+msgid "Set Property Type"
+msgstr "속성 유형 설정"
+
+msgid "List Properties"
+msgstr "속성 나열"
+
+msgid "List All Properties"
+msgstr "모든 속성 나열"
+
+msgid "Set Frontmatter Source"
+msgstr "프런트매터 소스 설정"
+
+msgid "Set Properties Display"
+msgstr "속성 표시 설정"
+
+msgid "Properties in document"
+msgstr "문서의 속성"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "노트 위에 속성을 표시하는 방법: 필드로, YAML로 또는 사이드 패널에만"
+
+msgid "Visible"
+msgstr "표시"
+
+msgid "Text"
+msgstr "텍스트"
+
+msgid "List"
+msgstr "목록"
+
+msgid "Number"
+msgstr "숫자"
+
+msgid "Checkbox"
+msgstr "체크박스"
+
+msgid "Date"
+msgstr "날짜"
+
+msgid "Date & time"
+msgstr "날짜 및 시간"
+
+msgid "Aliases"
+msgstr "별칭"
+
+msgid "Add"
+msgstr "추가"
+
+msgid "All properties"
+msgstr "모든 속성"
+
+msgid "Open calendar"
+msgstr "달력 열기"
+
+msgid "Open link"
+msgstr "링크 열기"
+
+msgid "This value isn't of type {type}"
+msgstr "이 값은 {type} 유형이 아닙니다"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "중첩된 값은 노트의 YAML에서 편집합니다"

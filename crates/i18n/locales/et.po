@@ -2702,3 +2702,69 @@ msgstr "Pyrite jätab selle klahvi endale: vali muu"
 
 msgid "Remove hotkey"
 msgstr "Eemalda kiirklahv"
+
+msgid "Rename Property"
+msgstr "Nimeta omadus ümber"
+
+msgid "Set Property Type"
+msgstr "Määra omaduse tüüp"
+
+msgid "List Properties"
+msgstr "Loetle omadused"
+
+msgid "List All Properties"
+msgstr "Loetle kõik omadused"
+
+msgid "Set Frontmatter Source"
+msgstr "Määra metaandmete lähtekood"
+
+msgid "Set Properties Display"
+msgstr "Määra omaduste kuvamine"
+
+msgid "Properties in document"
+msgstr "Omadused dokumendis"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Kuidas omadusi märkmete kohal näidatakse: väljadega, YAML-ina või ainult külgpaneelil"
+
+msgid "Visible"
+msgstr "Nähtav"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "List"
+msgstr "Loend"
+
+msgid "Number"
+msgstr "Arv"
+
+msgid "Checkbox"
+msgstr "Märkeruut"
+
+msgid "Date"
+msgstr "Kuupäev"
+
+msgid "Date & time"
+msgstr "Kuupäev ja kellaaeg"
+
+msgid "Aliases"
+msgstr "Varjunimed"
+
+msgid "Add"
+msgstr "Lisa"
+
+msgid "All properties"
+msgstr "Kõik omadused"
+
+msgid "Open calendar"
+msgstr "Ava kalender"
+
+msgid "Open link"
+msgstr "Ava link"
+
+msgid "This value isn't of type {type}"
+msgstr "See väärtus ei ole tüüpi {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Pesastatud väärtusi muudetakse märkme YAML-is"

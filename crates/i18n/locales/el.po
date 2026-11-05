@@ -2713,3 +2713,69 @@ msgstr "Το Pyrite κρατά αυτό το πλήκτρο: επιλέξτε ά
 
 msgid "Remove hotkey"
 msgstr "Αφαίρεση συντόμευσης"
+
+msgid "Rename Property"
+msgstr "Μετονομασία ιδιότητας"
+
+msgid "Set Property Type"
+msgstr "Ορισμός τύπου ιδιότητας"
+
+msgid "List Properties"
+msgstr "Λίστα ιδιοτήτων"
+
+msgid "List All Properties"
+msgstr "Λίστα όλων των ιδιοτήτων"
+
+msgid "Set Frontmatter Source"
+msgstr "Ορισμός πηγαίου κώδικα μεταδεδομένων"
+
+msgid "Set Properties Display"
+msgstr "Ορισμός εμφάνισης ιδιοτήτων"
+
+msgid "Properties in document"
+msgstr "Ιδιότητες στο έγγραφο"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Πώς εμφανίζονται οι ιδιότητες πάνω από τις σημειώσεις: με τα πεδία τους, ως YAML ή μόνο στο πλαϊνό πλαίσιο"
+
+msgid "Visible"
+msgstr "Ορατές"
+
+msgid "Text"
+msgstr "Κείμενο"
+
+msgid "List"
+msgstr "Λίστα"
+
+msgid "Number"
+msgstr "Αριθμός"
+
+msgid "Checkbox"
+msgstr "Πλαίσιο επιλογής"
+
+msgid "Date"
+msgstr "Ημερομηνία"
+
+msgid "Date & time"
+msgstr "Ημερομηνία και ώρα"
+
+msgid "Aliases"
+msgstr "Ψευδώνυμα"
+
+msgid "Add"
+msgstr "Προσθήκη"
+
+msgid "All properties"
+msgstr "Όλες οι ιδιότητες"
+
+msgid "Open calendar"
+msgstr "Άνοιγμα ημερολογίου"
+
+msgid "Open link"
+msgstr "Άνοιγμα συνδέσμου"
+
+msgid "This value isn't of type {type}"
+msgstr "Αυτή η τιμή δεν είναι τύπου {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Οι ένθετες τιμές επεξεργάζονται στο YAML της σημείωσης"

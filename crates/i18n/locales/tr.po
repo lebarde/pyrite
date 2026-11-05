@@ -2703,3 +2703,69 @@ msgstr "Pyrite bu tuşu saklar: başka bir tane seçin"
 
 msgid "Remove hotkey"
 msgstr "Kısayolu kaldır"
+
+msgid "Rename Property"
+msgstr "Özelliği yeniden adlandır"
+
+msgid "Set Property Type"
+msgstr "Özellik türünü ayarla"
+
+msgid "List Properties"
+msgstr "Özellikleri listele"
+
+msgid "List All Properties"
+msgstr "Tüm özellikleri listele"
+
+msgid "Set Frontmatter Source"
+msgstr "Üst veri kaynağını ayarla"
+
+msgid "Set Properties Display"
+msgstr "Özelliklerin görünümünü ayarla"
+
+msgid "Properties in document"
+msgstr "Belgedeki özellikler"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Özellikler notların üstünde nasıl gösterilir: alanlarıyla, YAML olarak veya yalnızca yan panelde"
+
+msgid "Visible"
+msgstr "Görünür"
+
+msgid "Text"
+msgstr "Metin"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Number"
+msgstr "Sayı"
+
+msgid "Checkbox"
+msgstr "Onay kutusu"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Date & time"
+msgstr "Tarih ve saat"
+
+msgid "Aliases"
+msgstr "Takma adlar"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "All properties"
+msgstr "Tüm özellikler"
+
+msgid "Open calendar"
+msgstr "Takvimi aç"
+
+msgid "Open link"
+msgstr "Bağlantıyı aç"
+
+msgid "This value isn't of type {type}"
+msgstr "Bu değer {type} türünde değil"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "İç içe değerler notun YAML bölümünde düzenlenir"

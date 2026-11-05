@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use pyrite_formats::{extract_tags, extract_wikilinks, markdown_link_spans};
+use pyrite_formats::{extract_tags, extract_wikilinks, markdown_link_spans, text_properties};
 use pyrite_model::{VaultPath, WikiLink};
 
 /// The vault's notes and how wikilinks resolve to them, plus the links and tags of each note.
@@ -31,6 +31,10 @@ pub struct LinkGraph {
     targets: HashMap<VaultPath, BTreeSet<VaultPath>>,
     /// Each note's tags (what it adds to `tags`).
     note_tags: HashMap<VaultPath, BTreeSet<String>>,
+    /// Each note's property names (what it adds to `properties`).
+    note_properties: HashMap<VaultPath, Vec<String>>,
+    /// Property name -> the notes that have it.
+    pub properties: BTreeMap<String, usize>,
     /// Bumped by every change (a view drawn from the graph knows when to rebuild).
     version: u64,
 }
@@ -147,6 +151,14 @@ impl LinkGraph {
                 }
             }
         }
+        for name in self.note_properties.remove(path).unwrap_or_default() {
+            if let Some(count) = self.properties.get_mut(&name) {
+                *count = count.saturating_sub(1);
+                if *count == 0 {
+                    self.properties.remove(&name);
+                }
+            }
+        }
         for tag in self.note_tags.remove(path).unwrap_or_default() {
             if let Some(notes) = self.tags.get_mut(&tag) {
                 notes.remove(path);
@@ -191,7 +203,21 @@ impl LinkGraph {
         for link in &links {
             self.by_key.entry(link_key(&link.target).to_string()).or_default().insert(path.clone());
         }
-        let tags: BTreeSet<String> = extract_tags(text).into_iter().collect();
+        let properties = text_properties(text);
+        let mut tags: BTreeSet<String> = extract_tags(text).into_iter().collect();
+        // `tags: a, b` and `tags: a b` both list two tags, in Obsidian too.
+        for value in ["tags", "tag"].into_iter().filter_map(|k| properties.get(k)) {
+            let items = value.items();
+            let words = items.iter().flat_map(|t| t.split_whitespace());
+            tags.extend(words.map(|t| t.strip_prefix('#').unwrap_or(t).to_string()).filter(|t| !t.is_empty()));
+        }
+        for name in properties.keys() {
+            let count = self.properties.entry(name.clone()).or_default();
+            *count = count.saturating_add(1);
+        }
+        if !properties.is_empty() {
+            self.note_properties.insert(path.clone(), properties.into_keys().collect());
+        }
         for tag in &tags {
             self.tags.entry(tag.clone()).or_default().insert(path.clone());
         }

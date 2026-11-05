@@ -29,6 +29,7 @@ pub mod panes;
 pub mod parallel;
 pub mod params;
 pub mod pdf;
+pub mod properties;
 pub mod query;
 pub mod recent;
 pub mod recovery;

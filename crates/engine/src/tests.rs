@@ -714,6 +714,11 @@ fn every_text_the_window_shows_is_translated() {
             check(h.label, "hint");
         }
     }
+    for t in crate::properties::PropType::CHOICES {
+        check(t.label(), "property type");
+    }
+    check(crate::properties::PropType::Tags.label(), "property type");
+    check(crate::properties::PropType::Aliases.label(), "property type");
     let mut names = vec!["Liberation Mono"];
     names.extend(Lang::ALL.iter().map(|l| l.name()));
     // (The system's fonts go by their own names.)

@@ -2713,3 +2713,69 @@ msgstr "Pyrite iżomm dan it-tast: agħżel ieħor"
 
 msgid "Remove hotkey"
 msgstr "Neħħi l-hotkey"
+
+msgid "Rename Property"
+msgstr "Biddel l-isem tal-proprjetà"
+
+msgid "Set Property Type"
+msgstr "Issettja t-tip tal-proprjetà"
+
+msgid "List Properties"
+msgstr "Elenka l-proprjetajiet"
+
+msgid "List All Properties"
+msgstr "Elenka l-proprjetajiet kollha"
+
+msgid "Set Frontmatter Source"
+msgstr "Issettja s-sors tal-metadata"
+
+msgid "Set Properties Display"
+msgstr "Issettja l-wiri tal-proprjetajiet"
+
+msgid "Properties in document"
+msgstr "Proprjetajiet fid-dokument"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Kif jidhru l-proprjetajiet fuq in-noti: bl-oqsma tagħhom, bħala YAML, jew fil-pannell tal-ġenb biss"
+
+msgid "Visible"
+msgstr "Viżibbli"
+
+msgid "Text"
+msgstr "Test"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Number"
+msgstr "Numru"
+
+msgid "Checkbox"
+msgstr "Kaxxa tal-għażla"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Date & time"
+msgstr "Data u ħin"
+
+msgid "Aliases"
+msgstr "Psewdonimi"
+
+msgid "Add"
+msgstr "Żid"
+
+msgid "All properties"
+msgstr "Il-proprjetajiet kollha"
+
+msgid "Open calendar"
+msgstr "Iftaħ il-kalendarju"
+
+msgid "Open link"
+msgstr "Iftaħ il-link"
+
+msgid "This value isn't of type {type}"
+msgstr "Dan il-valur mhuwiex tat-tip {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Il-valuri ninsati jiġu editjati fil-YAML tan-nota"

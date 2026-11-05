@@ -2717,3 +2717,69 @@ msgstr "Mae Pyrite yn cadw'r fysell hon: dewiswch un arall"
 
 msgid "Remove hotkey"
 msgstr "Tynnu'r fysell frys"
+
+msgid "Rename Property"
+msgstr "Ailenwi’r briodwedd"
+
+msgid "Set Property Type"
+msgstr "Gosod math y briodwedd"
+
+msgid "List Properties"
+msgstr "Rhestru priodweddau"
+
+msgid "List All Properties"
+msgstr "Rhestru pob priodwedd"
+
+msgid "Set Frontmatter Source"
+msgstr "Gosod ffynhonnell y metadata"
+
+msgid "Set Properties Display"
+msgstr "Gosod dangos priodweddau"
+
+msgid "Properties in document"
+msgstr "Priodweddau yn y ddogfen"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Sut mae priodweddau’n ymddangos ar frig nodiadau: gyda’u meysydd, fel YAML, neu yn y panel ochr yn unig"
+
+msgid "Visible"
+msgstr "Gweladwy"
+
+msgid "Text"
+msgstr "Testun"
+
+msgid "List"
+msgstr "Rhestr"
+
+msgid "Number"
+msgstr "Rhif"
+
+msgid "Checkbox"
+msgstr "Blwch ticio"
+
+msgid "Date"
+msgstr "Dyddiad"
+
+msgid "Date & time"
+msgstr "Dyddiad ac amser"
+
+msgid "Aliases"
+msgstr "Enwau eraill"
+
+msgid "Add"
+msgstr "Ychwanegu"
+
+msgid "All properties"
+msgstr "Pob priodwedd"
+
+msgid "Open calendar"
+msgstr "Agor y calendr"
+
+msgid "Open link"
+msgstr "Agor y ddolen"
+
+msgid "This value isn't of type {type}"
+msgstr "Nid yw’r gwerth hwn o’r math {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Mae gwerthoedd nythog yn cael eu golygu yn YAML y nodyn"

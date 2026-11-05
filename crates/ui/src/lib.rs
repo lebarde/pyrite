@@ -21,6 +21,7 @@ pub mod menu;
 pub mod mermaid;
 pub mod panels;
 pub mod params;
+pub mod props;
 pub mod query_block;
 pub mod settings;
 pub mod shell;

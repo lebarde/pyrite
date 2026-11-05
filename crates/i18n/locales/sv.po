@@ -2706,3 +2706,69 @@ msgstr "Pyrite behåller den här tangenten: välj en annan"
 
 msgid "Remove hotkey"
 msgstr "Ta bort kortkommando"
+
+msgid "Rename Property"
+msgstr "Byt namn på egenskap"
+
+msgid "Set Property Type"
+msgstr "Ange egenskapstyp"
+
+msgid "List Properties"
+msgstr "Lista egenskaper"
+
+msgid "List All Properties"
+msgstr "Lista alla egenskaper"
+
+msgid "Set Frontmatter Source"
+msgstr "Ange källa för metadata"
+
+msgid "Set Properties Display"
+msgstr "Ange visning av egenskaper"
+
+msgid "Properties in document"
+msgstr "Egenskaper i dokumentet"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Hur egenskaper visas överst i anteckningar: med sina fält, som YAML eller bara i sidopanelen"
+
+msgid "Visible"
+msgstr "Synliga"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Number"
+msgstr "Tal"
+
+msgid "Checkbox"
+msgstr "Kryssruta"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date & time"
+msgstr "Datum och tid"
+
+msgid "Aliases"
+msgstr "Alias"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "All properties"
+msgstr "Alla egenskaper"
+
+msgid "Open calendar"
+msgstr "Öppna kalender"
+
+msgid "Open link"
+msgstr "Öppna länk"
+
+msgid "This value isn't of type {type}"
+msgstr "Det här värdet är inte av typen {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Kapslade värden redigeras i anteckningens YAML"

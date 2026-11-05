@@ -204,17 +204,17 @@ fn frontmatter_property_and_tag_manipulation() {
 
     // 1. Add property
     s.run("props.addProperty", &json!({"key": "status", "value": "draft"})).unwrap();
-    assert_eq!(s.tab.doc.frontmatter.get("status").map(String::as_str), Some("draft"));
+    assert_eq!(s.tab.doc.property("status").as_deref(), Some("draft"));
 
     // 2. Edit property
     s.run("props.editProperty", &json!({"key": "status", "value": "published"})).unwrap();
-    assert_eq!(s.tab.doc.frontmatter.get("status").map(String::as_str), Some("published"));
+    assert_eq!(s.tab.doc.property("status").as_deref(), Some("published"));
 
     // 3. Add tag
     s.run("props.addTag", &json!({"tag": "#research"})).unwrap();
-    assert_eq!(s.tab.doc.frontmatter.get("tags").map(String::as_str), Some("research"));
+    assert_eq!(s.tab.doc.property("tags").as_deref(), Some("research"));
     s.run("props.addTag", &json!({"tag": "project"})).unwrap();
-    assert_eq!(s.tab.doc.frontmatter.get("tags").map(String::as_str), Some("research, project"));
+    assert_eq!(s.tab.doc.property("tags").as_deref(), Some("research, project"));
 
     // 4. Remove property
     s.run("props.removeProperty", &json!({"key": "status"})).unwrap();
@@ -615,4 +615,143 @@ fn tables_rows_and_columns_move_align_and_grow() {
     at(&mut t, 0, 21);
     t.run("table.moveColumnRight", &json!({})).unwrap();
     assert_eq!(t.tab.doc.block(0).unwrap().text, "| Test deuxième tableau | Test premier tableau |");
+}
+
+fn typed_vault(name: &str, body: &str) -> (Session, std::path::PathBuf) {
+    let (root, mut s) = temp_vault(name);
+    std::fs::write(root.join("A.md"), format!("---\n{body}\n---\nbody\n")).unwrap();
+    s.run("vault.open", &json!({"path": root.display().to_string()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    (s, root)
+}
+
+fn prop(s: &mut Session, key: &str) -> serde_json::Value {
+    let all = s.run("props.list", &json!({})).unwrap();
+    all["properties"].as_array().unwrap().iter().find(|p| p["key"] == key).cloned().unwrap()
+}
+
+/// A name takes a type for the whole vault, which comes back with it and checks the values.
+#[test]
+fn a_property_has_a_type_in_the_whole_vault() {
+    let (mut s, root) = typed_vault("typed", "due: 2026-11-05\ndone: true\ncount: 3\ntitle: Plan\nmix: [a, b]");
+    assert_eq!(prop(&mut s, "due")["kind"], "date");
+    assert_eq!(prop(&mut s, "due")["assigned"], false);
+    assert_eq!(prop(&mut s, "done")["kind"], "checkbox");
+    assert_eq!(prop(&mut s, "count")["kind"], "number");
+    assert_eq!(prop(&mut s, "mix")["kind"], "multitext");
+    assert_eq!(prop(&mut s, "title")["kind"], "text");
+
+    // A chosen type checks what is written, and what doesn't fit yet shows it.
+    s.run("props.setType", &json!({"key": "title", "kind": "date"})).unwrap();
+    let title = prop(&mut s, "title");
+    assert_eq!((&title["kind"], &title["assigned"], &title["fits"]), (&json!("date"), &json!(true), &json!(false)));
+    let bad = s.run("props.editProperty", &json!({"key": "title", "value": "soon"})).unwrap_err();
+    assert!(bad.to_string().contains("isn't a value of type date"), "{bad}");
+    s.run("props.editProperty", &json!({"key": "title", "value": "2026-12-01"})).unwrap();
+    assert_eq!(prop(&mut s, "title")["fits"], true);
+    s.run("props.setType", &json!({"key": "count", "kind": "multitext"})).unwrap();
+    s.run("props.editProperty", &json!({"key": "count", "value": "x, y"})).unwrap();
+    assert_eq!(prop(&mut s, "count")["value"], json!(["x", "y"]));
+
+    let saved = std::fs::read_to_string(root.join(".pyrite/types.json")).unwrap();
+    let saved: serde_json::Value = serde_json::from_str(&saved).unwrap();
+    assert_eq!(saved["types"]["title"], "date");
+
+    // Another session of the vault finds them; a list file from Obsidian is only read.
+    let mut again = Session::new(pyrite_model::Document::new());
+    again.access = crate::FileAccess::Unrestricted;
+    again.run("vault.open", &json!({"path": root.display().to_string()})).unwrap();
+    again.run("file.open", &json!({"path": "A.md"})).unwrap();
+    assert_eq!(prop(&mut again, "title")["kind"], "date");
+
+    let (other, mut third) = temp_vault("typed-props-obsidian");
+    std::fs::create_dir_all(other.join(".obsidian")).unwrap();
+    std::fs::write(other.join(".obsidian/types.json"), r#"{"types":{"Due":"date","x":"nonsense","t":"tags"}}"#)
+        .unwrap();
+    std::fs::write(other.join("B.md"), "---\ndue: later\n---\n").unwrap();
+    third.run("vault.open", &json!({"path": other.display().to_string()})).unwrap();
+    third.run("file.open", &json!({"path": "B.md"})).unwrap();
+    assert_eq!(prop(&mut third, "due")["kind"], "date", "a name's case doesn't matter");
+    assert!(!third.property_types.contains_key("x"));
+    third.run("props.setType", &json!({"key": "due", "kind": "text"})).unwrap();
+    assert!(std::fs::read_to_string(other.join(".obsidian/types.json")).unwrap().contains("\"date\""));
+    assert!(std::fs::read_to_string(other.join(".pyrite/types.json")).unwrap().contains("\"text\""));
+}
+
+#[test]
+fn some_names_keep_their_type() {
+    let (mut s, _root) = typed_vault("fixed-types", "tags: a, b\naliases: [x]\nmap:\n  sub: 1");
+    assert_eq!(prop(&mut s, "tags")["kind"], "tags");
+    assert_eq!(prop(&mut s, "tags")["fits"], true);
+    assert_eq!(prop(&mut s, "aliases")["kind"], "aliases");
+    let refused = s.run("props.setType", &json!({"key": "Tags", "kind": "text"})).unwrap_err();
+    assert!(refused.to_string().contains("always of type tags"), "{refused}");
+
+    // A list's items are clean, and a tag has no `#`.
+    s.run("props.editProperty", &json!({"key": "tags", "items": ["#x", " y ", "x", ""]})).unwrap();
+    assert_eq!(prop(&mut s, "tags")["value"], json!(["x", "y"]));
+    s.run("props.setType", &json!({"key": "n", "kind": "number"})).unwrap();
+    let wrong = s.run("props.addProperty", &json!({"key": "n", "items": ["1"]}));
+    assert!(wrong.unwrap_err().to_string().contains("isn't a list"));
+
+    // Nested values stay as they are until edited as YAML.
+    assert_eq!(prop(&mut s, "map")["fits"], false);
+    let nested = s.run("props.editProperty", &json!({"key": "map", "value": "x"})).unwrap_err();
+    assert!(nested.to_string().contains("nested"), "{nested}");
+    for bad in ["a:b", "#x", "- y", "\"q", ""] {
+        assert!(s.run("props.addProperty", &json!({"key": bad})).is_err(), "{bad}");
+    }
+}
+
+/// Renaming keeps the property's place, and the file can be edited as YAML.
+#[test]
+fn properties_are_renamed_and_edited_as_yaml() {
+    let (mut s, root) = typed_vault("yaml", "b: 1 # why\na: 2");
+    let order = |s: &mut Session| -> Vec<String> {
+        let all = s.run("props.list", &json!({})).unwrap();
+        all["properties"].as_array().unwrap().iter().map(|p| p["key"].as_str().unwrap().to_string()).collect()
+    };
+    assert_eq!(order(&mut s), ["b", "a"]);
+    assert!(s.run("props.renameProperty", &json!({"key": "b", "name": "a"})).is_err());
+    s.run("props.renameProperty", &json!({"key": "b", "name": "c"})).unwrap();
+    assert_eq!(order(&mut s), ["c", "a"]);
+    s.run("file.save", &json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(root.join("A.md")).unwrap(), "---\nc: 1 # why\na: 2\n---\nbody\n");
+
+    let list = s.run("props.list", &json!({})).unwrap();
+    assert_eq!(list["source"], "c: 1 # why\na: 2");
+    s.run("props.setSource", &json!({"yaml": "z: [p, q]\n# kept"})).unwrap();
+    assert_eq!(prop(&mut s, "z")["value"], json!(["p", "q"]));
+    assert!(s.run("props.setSource", &json!({"yaml": "---"})).is_err());
+    s.run("file.save", &json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(root.join("A.md")).unwrap(), "---\nz: [p, q]\n# kept\n---\nbody\n");
+}
+
+/// The vault knows every property name, and a note's `tags` count as tags.
+#[test]
+fn the_index_knows_properties_and_their_tags() {
+    let (mut s, root) = typed_vault("index-props", "status: draft\ntags: [alpha, \"#beta\"]");
+    std::fs::write(root.join("B.md"), "---\nstatus: done\ntag: gamma delta\n---\n#inline\n").unwrap();
+    s.run("vault.open", &json!({"path": root.display().to_string()})).unwrap();
+    let all = s.run("props.listAll", &json!({})).unwrap();
+    let names: Vec<(String, u64)> = all["properties"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| (p["name"].as_str().unwrap().to_string(), p["notes"].as_u64().unwrap()))
+        .collect();
+    assert_eq!(names, [("status".to_string(), 2), ("tag".to_string(), 1), ("tags".to_string(), 1)]);
+    for tag in ["alpha", "beta", "gamma", "delta", "inline"] {
+        assert!(!s.graph.notes_with_tag(tag).is_empty(), "{tag}");
+    }
+    let found = s.run("search.global", &json!({"query": "tag:#alpha"})).unwrap();
+    assert_eq!(found["results"].as_array().unwrap().len(), 1);
+
+    // A note saved again counts once; one without properties no longer counts.
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    s.run("props.removeProperty", &json!({"key": "status"})).unwrap();
+    s.run("props.removeProperty", &json!({"key": "tag"})).unwrap();
+    s.run("file.save", &json!({})).unwrap();
+    assert_eq!(s.graph.properties.get("status"), Some(&1));
+    assert_eq!(s.graph.properties.get("tag"), None);
 }

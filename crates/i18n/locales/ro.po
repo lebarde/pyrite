@@ -2708,3 +2708,69 @@ msgstr "Pyrite păstrează această tastă: alegeți alta"
 
 msgid "Remove hotkey"
 msgstr "Elimină comanda rapidă"
+
+msgid "Rename Property"
+msgstr "Redenumește proprietatea"
+
+msgid "Set Property Type"
+msgstr "Setează tipul proprietății"
+
+msgid "List Properties"
+msgstr "Listează proprietățile"
+
+msgid "List All Properties"
+msgstr "Listează toate proprietățile"
+
+msgid "Set Frontmatter Source"
+msgstr "Setează sursa metadatelor"
+
+msgid "Set Properties Display"
+msgstr "Setează afișarea proprietăților"
+
+msgid "Properties in document"
+msgstr "Proprietăți în document"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Cum apar proprietățile deasupra notelor: cu câmpurile lor, ca YAML sau doar în panoul lateral"
+
+msgid "Visible"
+msgstr "Vizibile"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "List"
+msgstr "Listă"
+
+msgid "Number"
+msgstr "Număr"
+
+msgid "Checkbox"
+msgstr "Casetă de bifare"
+
+msgid "Date"
+msgstr "Dată"
+
+msgid "Date & time"
+msgstr "Dată și oră"
+
+msgid "Aliases"
+msgstr "Aliasuri"
+
+msgid "Add"
+msgstr "Adaugă"
+
+msgid "All properties"
+msgstr "Toate proprietățile"
+
+msgid "Open calendar"
+msgstr "Deschide calendarul"
+
+msgid "Open link"
+msgstr "Deschide linkul"
+
+msgid "This value isn't of type {type}"
+msgstr "Această valoare nu este de tipul {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Valorile imbricate se editează în YAML-ul notei"

@@ -99,7 +99,7 @@ fn names_of(s: &Session, note: &VaultPath) -> Vec<String> {
     if let Some(doc) = load(s, note) {
         for key in ["aliases", "alias"] {
             if let Some(v) = doc.frontmatter.get(key) {
-                names.extend(v.split(',').map(|a| a.trim().trim_matches('"').to_string()).filter(|a| !a.is_empty()));
+                names.extend(v.items());
             }
         }
     }

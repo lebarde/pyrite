@@ -2706,3 +2706,69 @@ msgstr "Túto klávesu si Pyrite ponecháva: zvoľte inú"
 
 msgid "Remove hotkey"
 msgstr "Odstrániť skratku"
+
+msgid "Rename Property"
+msgstr "Premenovať vlastnosť"
+
+msgid "Set Property Type"
+msgstr "Nastaviť typ vlastnosti"
+
+msgid "List Properties"
+msgstr "Zobraziť vlastnosti"
+
+msgid "List All Properties"
+msgstr "Zobraziť všetky vlastnosti"
+
+msgid "Set Frontmatter Source"
+msgstr "Nastaviť zdroj metadát"
+
+msgid "Set Properties Display"
+msgstr "Nastaviť zobrazenie vlastností"
+
+msgid "Properties in document"
+msgstr "Vlastnosti v dokumente"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Ako sa vlastnosti zobrazujú nad poznámkami: s poľami, ako YAML alebo len v bočnom paneli"
+
+msgid "Visible"
+msgstr "Viditeľné"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "List"
+msgstr "Zoznam"
+
+msgid "Number"
+msgstr "Číslo"
+
+msgid "Checkbox"
+msgstr "Začiarkávacie políčko"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Date & time"
+msgstr "Dátum a čas"
+
+msgid "Aliases"
+msgstr "Aliasy"
+
+msgid "Add"
+msgstr "Pridať"
+
+msgid "All properties"
+msgstr "Všetky vlastnosti"
+
+msgid "Open calendar"
+msgstr "Otvoriť kalendár"
+
+msgid "Open link"
+msgstr "Otvoriť odkaz"
+
+msgid "This value isn't of type {type}"
+msgstr "Táto hodnota nie je typu {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Vnorené hodnoty sa upravujú v YAML poznámky"

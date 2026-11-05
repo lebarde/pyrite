@@ -2710,3 +2710,69 @@ msgstr "Pyrite pitää tämän näppäimen: valitse toinen"
 
 msgid "Remove hotkey"
 msgstr "Poista pikanäppäin"
+
+msgid "Rename Property"
+msgstr "Nimeä ominaisuus uudelleen"
+
+msgid "Set Property Type"
+msgstr "Aseta ominaisuuden tyyppi"
+
+msgid "List Properties"
+msgstr "Luettele ominaisuudet"
+
+msgid "List All Properties"
+msgstr "Luettele kaikki ominaisuudet"
+
+msgid "Set Frontmatter Source"
+msgstr "Aseta metatietojen lähde"
+
+msgid "Set Properties Display"
+msgstr "Aseta ominaisuuksien näyttö"
+
+msgid "Properties in document"
+msgstr "Ominaisuudet asiakirjassa"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Miten ominaisuudet näytetään muistiinpanojen yläosassa: kenttineen, YAML-muodossa tai vain sivupaneelissa"
+
+msgid "Visible"
+msgstr "Näkyvissä"
+
+msgid "Text"
+msgstr "Teksti"
+
+msgid "List"
+msgstr "Luettelo"
+
+msgid "Number"
+msgstr "Numero"
+
+msgid "Checkbox"
+msgstr "Valintaruutu"
+
+msgid "Date"
+msgstr "Päivämäärä"
+
+msgid "Date & time"
+msgstr "Päivämäärä ja aika"
+
+msgid "Aliases"
+msgstr "Aliakset"
+
+msgid "Add"
+msgstr "Lisää"
+
+msgid "All properties"
+msgstr "Kaikki ominaisuudet"
+
+msgid "Open calendar"
+msgstr "Avaa kalenteri"
+
+msgid "Open link"
+msgstr "Avaa linkki"
+
+msgid "This value isn't of type {type}"
+msgstr "Tämä arvo ei ole tyyppiä {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Sisäkkäisiä arvoja muokataan muistiinpanon YAML:ssä"

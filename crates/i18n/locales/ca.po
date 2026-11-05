@@ -2709,3 +2709,69 @@ msgstr "Pyrite es reserva aquesta tecla: trieu-ne una altra"
 
 msgid "Remove hotkey"
 msgstr "Elimina la drecera"
+
+msgid "Rename Property"
+msgstr "Canvia el nom de la propietat"
+
+msgid "Set Property Type"
+msgstr "Defineix el tipus de la propietat"
+
+msgid "List Properties"
+msgstr "Llista les propietats"
+
+msgid "List All Properties"
+msgstr "Llista totes les propietats"
+
+msgid "Set Frontmatter Source"
+msgstr "Defineix el codi font de les metadades"
+
+msgid "Set Properties Display"
+msgstr "Defineix la visualització de les propietats"
+
+msgid "Properties in document"
+msgstr "Propietats al document"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Com es mostren les propietats a dalt de les notes: amb els seus camps, com a YAML o només al plafó lateral"
+
+msgid "Visible"
+msgstr "Visibles"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "List"
+msgstr "Llista"
+
+msgid "Number"
+msgstr "Nombre"
+
+msgid "Checkbox"
+msgstr "Casella"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Date & time"
+msgstr "Data i hora"
+
+msgid "Aliases"
+msgstr "Àlies"
+
+msgid "Add"
+msgstr "Afegeix"
+
+msgid "All properties"
+msgstr "Totes les propietats"
+
+msgid "Open calendar"
+msgstr "Obre el calendari"
+
+msgid "Open link"
+msgstr "Obre l'enllaç"
+
+msgid "This value isn't of type {type}"
+msgstr "Aquest valor no és del tipus {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Els valors niats s'editen al YAML de la nota"

@@ -2703,3 +2703,69 @@ msgstr "Pyrite ინარჩუნებს ამ კლავიშს: ა�
 
 msgid "Remove hotkey"
 msgstr "მალსახმობის ამოღება"
+
+msgid "Rename Property"
+msgstr "თვისების სახელის შეცვლა"
+
+msgid "Set Property Type"
+msgstr "თვისების ტიპის მითითება"
+
+msgid "List Properties"
+msgstr "თვისებების ჩვენება"
+
+msgid "List All Properties"
+msgstr "ყველა თვისების ჩვენება"
+
+msgid "Set Frontmatter Source"
+msgstr "მეტამონაცემების წყაროს მითითება"
+
+msgid "Set Properties Display"
+msgstr "თვისებების ჩვენების მითითება"
+
+msgid "Properties in document"
+msgstr "თვისებები დოკუმენტში"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "როგორ ჩანს თვისებები ჩანაწერების თავში: ველებით, YAML-ად თუ მხოლოდ გვერდით პანელში"
+
+msgid "Visible"
+msgstr "ხილული"
+
+msgid "Text"
+msgstr "ტექსტი"
+
+msgid "List"
+msgstr "სია"
+
+msgid "Number"
+msgstr "რიცხვი"
+
+msgid "Checkbox"
+msgstr "მოსანიშნი ველი"
+
+msgid "Date"
+msgstr "თარიღი"
+
+msgid "Date & time"
+msgstr "თარიღი და დრო"
+
+msgid "Aliases"
+msgstr "ფსევდონიმები"
+
+msgid "Add"
+msgstr "დამატება"
+
+msgid "All properties"
+msgstr "ყველა თვისება"
+
+msgid "Open calendar"
+msgstr "კალენდრის გახსნა"
+
+msgid "Open link"
+msgstr "ბმულის გახსნა"
+
+msgid "This value isn't of type {type}"
+msgstr "ეს მნიშვნელობა არ არის {type} ტიპის"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "ჩადგმული მნიშვნელობები ჩანაწერის YAML-ში რედაქტირდება"

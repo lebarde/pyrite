@@ -120,6 +120,10 @@ pub struct Editor {
     pub lines: Vec<Line>,
     /// The x the caret keeps while moving up and down (screen coordinates).
     goal_x: Option<f32>,
+    /// The note's properties being edited on top of it.
+    properties: crate::props::Editing,
+    /// The height they took at the last frame.
+    properties_height: f32,
     /// Bring the caret into view at the next frame.
     pub reveal: bool,
     /// Focus Mode: paragraphs other than the caret's are dimmed (`--focus-dim`, an opacity).
@@ -258,6 +262,14 @@ impl Editor {
                     y = r.bottom() + title_style.margin.bottom.max(8.0);
                     r
                 });
+                // The properties take the room they took at the last frame, and are placed
+                // after the text's own area, so they get the clicks; a height that changed
+                // sets the frame again.
+                let block = self.properties_block(s, view, mode);
+                let block_top = y;
+                if block.is_some() {
+                    y += self.properties_height;
+                }
                 let at = Geometry { left, wrap, first_top: y };
                 let rule = self.measure(look, &editor_style, &st, view, mode, rebuilt, wrap);
                 let runs = self.runs(&st, view, viewport, at.first_top - top);
@@ -276,6 +288,20 @@ impl Editor {
                     && let Some(new) = self.title_field(ui, look, &title_style, rect, view.tab, name)
                 {
                     asked = Some(new);
+                }
+                if let Some(as_yaml) = block {
+                    let room = Rect::from_min_size(pos2(left, block_top), vec2(wrap, f32::INFINITY));
+                    let inner = ui.scope_builder(egui::UiBuilder::new().max_rect(room), |ui| {
+                        crate::props::in_note(&mut self.properties, ui, look, s, view, as_yaml)
+                    });
+                    if let Some((id, params)) = inner.inner {
+                        asked = Some(Action::Run(id, params));
+                    }
+                    let height = inner.response.rect.height();
+                    if (height - self.properties_height).abs() > 0.5 {
+                        self.properties_height = height;
+                        ui.ctx().request_discard("the properties changed height");
+                    }
                 }
                 if let (Some(r), Some((rs, _))) = (rule_rect, rule.as_ref()) {
                     paint_box(ui.painter(), r, rs);
@@ -301,6 +327,20 @@ impl Editor {
             self.goal_x = None;
         }
         asked
+    }
+
+    /// How the note shows its properties on top: `Some(true)` as YAML, `Some(false)` with
+    /// their fields, `None`: not there.
+    fn properties_block(&self, s: &Session, view: View<'_>, mode: Mode) -> Option<bool> {
+        use pyrite_engine::options::PropertiesDisplay as D;
+        if view.doc.frontmatter.is_empty() && self.properties.is_idle() {
+            return None;
+        }
+        match (mode, s.options.properties_display) {
+            (Mode::Source, _) | (_, D::Source) => Some(true),
+            (_, D::Hidden) => None,
+            (_, D::Visible) => Some(false),
+        }
     }
 
     /// The note's structure, made again only when the note (or the view mode) changed, and

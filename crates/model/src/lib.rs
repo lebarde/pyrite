@@ -334,6 +334,52 @@ impl VaultItem {
     }
 }
 
+/// A frontmatter property's value, as the file holds it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PropValue {
+    /// One value, unquoted: a text, a number, a date, `true`.
+    Text(String),
+    /// A list (`[a, b]` or `- item` lines).
+    List(Vec<String>),
+    /// What properties don't edit (a nested map, a block of text): the entry's lines as
+    /// written, its key included, kept as they are.
+    Other { raw: String },
+}
+
+impl PropValue {
+    /// The value as one text: a list joined with `, `.
+    pub fn text(&self) -> String {
+        match self {
+            PropValue::Text(t) => t.clone(),
+            PropValue::List(items) => items.join(", "),
+            PropValue::Other { raw } => raw.clone(),
+        }
+    }
+
+    /// The value as a list: a text holds its comma-separated parts (`tags: a, b` is a list in
+    /// Obsidian too).
+    pub fn items(&self) -> Vec<String> {
+        match self {
+            PropValue::Text(t) => t.split(',').map(str::trim).filter(|x| !x.is_empty()).map(str::to_string).collect(),
+            PropValue::List(items) => items.clone(),
+            PropValue::Other { .. } => Vec::new(),
+        }
+    }
+}
+
+impl From<&str> for PropValue {
+    fn from(t: &str) -> Self {
+        PropValue::Text(t.to_string())
+    }
+}
+
+impl From<String> for PropValue {
+    fn from(t: String) -> Self {
+        PropValue::Text(t)
+    }
+}
+
 /// The document represents the active note in the workspace.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Document {
@@ -342,7 +388,7 @@ pub struct Document {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub path: Option<VaultPath>,
     #[serde(default)]
-    pub frontmatter: BTreeMap<String, String>,
+    pub frontmatter: BTreeMap<String, PropValue>,
     pub blocks: Vec<Arc<Block>>,
     /// How the file was written (formats read it and write it back).
     #[serde(default)]
@@ -365,6 +411,11 @@ impl Document {
             blocks: vec![Arc::new(Block::default())],
             source: SourceStyle::default(),
         }
+    }
+
+    /// A property's value as one text.
+    pub fn property(&self, key: &str) -> Option<String> {
+        self.frontmatter.get(key).map(PropValue::text)
     }
 
     /// One block per line, kinds derived from the Markdown of each line.

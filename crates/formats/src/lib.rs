@@ -4,7 +4,9 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use pyrite_model::{Block, Document, MAX_BLOCKS, MAX_DOC_BYTES, ModelError, SourceStyle, VaultPath, WikiLink};
+use pyrite_model::{
+    Block, Document, MAX_BLOCKS, MAX_DOC_BYTES, ModelError, PropValue, SourceStyle, VaultPath, WikiLink,
+};
 
 /// Inputs above this size are refused before parsing (JSON overhead included).
 pub const MAX_INPUT_BYTES: usize = MAX_DOC_BYTES.saturating_mul(2);
@@ -19,6 +21,8 @@ pub enum FormatError {
     NotUtf8,
     #[error("unreadable {format} file: {message}")]
     Corrupt { format: &'static str, message: String },
+    #[error("the frontmatter can't hold a `---` line")]
+    Frontmatter,
     #[error(transparent)]
     Model(#[from] ModelError),
 }
@@ -166,55 +170,260 @@ fn entries(inner: &[String]) -> Vec<Result<Entry<'_>, &String>> {
     out
 }
 
-fn unquote(v: &str) -> &str {
-    v.trim().trim_matches('"').trim_matches('\'')
+/// A quoted scalar's text: `Some` with what follows the closing quote, or `None` when `v` isn't
+/// quoted or the quote never closes.
+fn quoted(v: &str) -> Option<(String, &str)> {
+    let quote = v.chars().next().filter(|c| *c == '"' || *c == '\'')?;
+    let mut out = String::new();
+    let mut chars = v.char_indices().skip(1).peekable();
+    while let Some((i, c)) = chars.next() {
+        match c {
+            '\\' if quote == '"' => match chars.next() {
+                Some((_, 'n')) => out.push('\n'),
+                Some((_, 't')) => out.push('\t'),
+                Some((_, other)) => out.push(other),
+                None => return None,
+            },
+            '\'' if quote == '\'' && chars.peek().is_some_and(|(_, n)| *n == '\'') => {
+                chars.next();
+                out.push('\'');
+            }
+            c if c == quote => return Some((out, v.get(i.saturating_add(1)..).unwrap_or(""))),
+            c => out.push(c),
+        }
+    }
+    None
 }
 
-/// The value of an entry as the properties commands see it: a scalar unquoted, a list (inline
-/// `[a, b]` or `- item` lines) joined with `, `.
-fn entry_value(e: &Entry<'_>) -> String {
-    let first = e.lines.first().and_then(|l| l.split_once(':')).map_or("", |(_, v)| v.trim());
-    if let Some(inner) = first.strip_prefix('[').and_then(|r| r.strip_suffix(']')) {
-        return inner.split(',').map(unquote).filter(|x| !x.is_empty()).collect::<Vec<_>>().join(", ");
+/// A plain scalar without its ` # comment`.
+fn plain(v: &str) -> &str {
+    v.find(" #").and_then(|i| v.get(..i)).unwrap_or(v).trim()
+}
+
+/// A scalar's text: unquoted, or without its comment.
+fn scalar(v: &str) -> String {
+    let v = v.trim();
+    match quoted(v) {
+        Some((text, _)) => text,
+        None => plain(v).to_string(),
+    }
+}
+
+/// The items of a flow list's inside (`a, "b, c"`); `None` when it holds more than scalars.
+fn flow_items(inner: &str) -> Option<Vec<String>> {
+    let mut items = Vec::new();
+    let mut rest = inner.trim();
+    while !rest.is_empty() {
+        let (item, after) = match quoted(rest) {
+            Some((text, after)) => {
+                let after = after.trim_start();
+                if !after.is_empty() && !after.starts_with(',') {
+                    return None;
+                }
+                (text, after)
+            }
+            None => {
+                let end = rest.find(',').unwrap_or(rest.len());
+                let item = rest.get(..end)?.trim();
+                if item.starts_with(['[', '{']) || item.contains(": ") {
+                    return None;
+                }
+                (item.to_string(), rest.get(end..)?)
+            }
+        };
+        if !item.is_empty() {
+            items.push(item);
+        }
+        rest = after.strip_prefix(',').unwrap_or(after).trim_start();
+    }
+    Some(items)
+}
+
+/// The value after an entry's key on its first line, without a comment after a flow list.
+fn first_value<'a>(e: &Entry<'a>) -> &'a str {
+    e.lines.first().and_then(|l| l.split_once(':')).map_or("", |(_, v)| v.trim())
+}
+
+/// The `- item` lines of an entry as a list; `None` when they hold more than one level of
+/// scalars.
+fn block_items(lines: &[String]) -> Option<Vec<String>> {
+    let indent = |l: &str| l.len().saturating_sub(l.trim_start().len());
+    let first = indent(lines.first()?);
+    let mut items = Vec::new();
+    for line in lines {
+        let item = line.trim_start();
+        let item = if item == "-" { "" } else { item.strip_prefix("- ")? }.trim();
+        if indent(line) != first {
+            return None;
+        }
+        let nested =
+            item.ends_with(':') || item.contains(": ") || item.starts_with(['[', '{']) || item.starts_with("- ");
+        if quoted(item).is_none() && nested {
+            return None;
+        }
+        let text = scalar(item);
+        if !text.is_empty() {
+            items.push(text);
+        }
+    }
+    Some(items)
+}
+
+/// The value of an entry: a text unquoted, a list (inline `[a, b]` or `- item` lines), or the
+/// lines as written for what properties don't edit.
+fn entry_value(e: &Entry<'_>) -> PropValue {
+    let first = first_value(e);
+    let rest = e.lines.get(1..).unwrap_or(&[]);
+    let other = || PropValue::Other { raw: e.lines.join("\n") };
+    let flow = first.strip_prefix('[').map(|r| plain(r).strip_suffix(']').map(flow_items));
+    match flow {
+        Some(Some(Some(items))) if rest.is_empty() => return PropValue::List(items),
+        Some(_) => return other(),
+        None => {}
     }
     if first.is_empty() {
-        let items: Vec<&str> = e
-            .lines
-            .iter()
-            .skip(1)
-            .filter_map(|l| l.trim_start().strip_prefix('-'))
-            .map(unquote)
-            .filter(|x| !x.is_empty())
-            .collect();
-        return items.join(", ");
+        return match block_items(rest) {
+            Some(items) => PropValue::List(items),
+            None if rest.is_empty() => PropValue::Text(String::new()),
+            None => other(),
+        };
     }
-    unquote(first).to_string()
+    if !rest.is_empty() || first.starts_with(['|', '>', '{', '&', '*', '!']) {
+        return other();
+    }
+    PropValue::Text(scalar(first))
 }
 
-fn parse_frontmatter(fm: &[String]) -> BTreeMap<String, String> {
+fn parse_frontmatter(fm: &[String]) -> BTreeMap<String, PropValue> {
     let inner = fm.get(1..fm.len().saturating_sub(1)).unwrap_or(&[]);
     entries(inner).into_iter().filter_map(Result::ok).map(|e| (e.key.to_string(), entry_value(&e))).collect()
 }
 
-/// Write `key: value` in the style the entry had: a `- item` list stays a list, `[a, b]` stays
-/// inline.
-fn write_entry(key: &str, value: &str, old: Option<&Entry<'_>>, out: &mut Vec<String>) {
-    let first = old.and_then(|e| e.lines.first()).and_then(|l| l.split_once(':')).map_or("", |(_, v)| v.trim());
-    let items: Vec<&str> = value.split(',').map(str::trim).filter(|x| !x.is_empty()).collect();
-    if first.starts_with('[') {
-        out.push(format!("{key}: [{}]", items.join(", ")));
-    } else if let Some(e) = old.filter(|e| first.is_empty() && e.lines.len() > 1) {
-        let item_prefix = e
-            .lines
-            .get(1)
-            .and_then(|l| l.find('-').and_then(|d| l.get(..d.saturating_add(1))))
-            .unwrap_or("  -")
-            .to_string();
-        out.push(format!("{key}:"));
-        out.extend(items.iter().map(|it| format!("{item_prefix} {it}")));
-    } else {
-        out.push(format!("{key}: {value}"));
+/// `text` as a YAML scalar, quoted when bare it would read as something else; `flow`: inside
+/// `[…]`, where more characters mean something.
+fn yaml_scalar(text: &str, flow: bool) -> String {
+    let bare = !text.is_empty()
+        && text == text.trim()
+        && !text
+            .starts_with(['[', ']', '{', '}', '&', '*', '!', '|', '>', '\'', '"', '%', '@', '`', '#', ',', '?', ':'])
+        && !text.starts_with("- ")
+        && text != "-"
+        && !text.contains(": ")
+        && !text.contains(" #")
+        && !text.ends_with(':')
+        && !text.contains(['\n', '\t', '\r'])
+        && !(flow && text.contains([',', '[', ']', '{', '}']));
+    if bare {
+        return text.to_string();
     }
+    let body = text.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n").replace('\t', "\\t");
+    format!("\"{body}\"")
+}
+
+/// Write an entry in the style it had: a `- item` list stays one, `[a, b]` stays inline. A new
+/// list takes `- item` lines, as Obsidian writes them.
+fn write_entry(key: &str, value: &PropValue, old: Option<&Entry<'_>>, out: &mut Vec<String>) {
+    let items = match value {
+        PropValue::Text(t) if t.is_empty() => {
+            out.push(format!("{key}:"));
+            return;
+        }
+        PropValue::Text(t) => {
+            out.push(format!("{key}: {}", yaml_scalar(t, false)));
+            return;
+        }
+        PropValue::Other { raw } => {
+            out.extend(raw.lines().map(str::to_string));
+            return;
+        }
+        PropValue::List(items) => items,
+    };
+    let first = old.map_or("", first_value);
+    if first.starts_with('[') || items.is_empty() {
+        let inside: Vec<String> = items.iter().map(|it| yaml_scalar(it, true)).collect();
+        out.push(format!("{key}: [{}]", inside.join(", ")));
+        return;
+    }
+    let item_prefix = old
+        .filter(|e| first.is_empty() && e.lines.len() > 1)
+        .and_then(|e| e.lines.get(1))
+        .and_then(|l| l.find('-').and_then(|d| l.get(..d.saturating_add(1))))
+        .unwrap_or("  -");
+    out.push(format!("{key}:"));
+    out.extend(items.iter().map(|it| format!("{item_prefix} {}", yaml_scalar(it, false))));
+}
+
+/// The properties of a note's text, read from its top only (the index reads every note).
+pub fn text_properties(text: &str) -> BTreeMap<String, PropValue> {
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
+    let mut lines = text.split('\n').map(|l| l.strip_suffix('\r').unwrap_or(l));
+    if !lines.next().is_some_and(is_delimiter) {
+        return BTreeMap::new();
+    }
+    let mut fm = vec![String::from("---")];
+    for line in lines {
+        if is_delimiter(line) {
+            fm.push(String::from("---"));
+            return parse_frontmatter(&fm);
+        }
+        fm.push(line.to_string());
+    }
+    BTreeMap::new()
+}
+
+/// The note's property names in the order of its file, then the ones not written yet.
+pub fn property_order(doc: &Document) -> Vec<String> {
+    let inner = doc.source.frontmatter.as_deref().unwrap_or(&[]);
+    let inner = inner.get(1..inner.len().saturating_sub(1)).unwrap_or(&[]);
+    let mut keys: Vec<String> = entries(inner)
+        .into_iter()
+        .filter_map(Result::ok)
+        .map(|e| e.key.to_string())
+        .filter(|k| doc.frontmatter.contains_key(k))
+        .collect();
+    let new: Vec<String> = doc.frontmatter.keys().filter(|k| !keys.contains(k)).cloned().collect();
+    keys.extend(new);
+    keys
+}
+
+/// Rename a property where it stands in the file. `false`: the note has no such property.
+pub fn rename_property(doc: &mut Document, old: &str, new: &str) -> bool {
+    let Some(value) = doc.frontmatter.remove(old) else { return false };
+    doc.frontmatter.insert(new.to_string(), value);
+    if let Some(fm) = &mut doc.source.frontmatter {
+        let at = fm.iter().skip(1).position(|l| l.split_once(':').is_some_and(|(k, _)| k.trim() == old));
+        if let Some(line) = at.and_then(|i| fm.get_mut(i.saturating_add(1)))
+            && let Some((_, rest)) = line.split_once(':')
+        {
+            *line = format!("{new}:{rest}");
+        }
+    }
+    true
+}
+
+/// The frontmatter as YAML, without its delimiters: what the note's file holds now.
+pub fn frontmatter_source(doc: &Document) -> String {
+    let lines = frontmatter_lines(doc).unwrap_or_default();
+    lines.get(1..lines.len().saturating_sub(1)).unwrap_or(&[]).join("\n")
+}
+
+/// Replace the frontmatter with this YAML (without its delimiters).
+pub fn set_frontmatter_source(doc: &mut Document, yaml: &str) -> Result<(), FormatError> {
+    if yaml.lines().any(is_delimiter) {
+        return Err(FormatError::Frontmatter);
+    }
+    let yaml = yaml.trim_end();
+    if yaml.is_empty() {
+        doc.frontmatter.clear();
+        doc.source.frontmatter = None;
+        return Ok(());
+    }
+    let mut fm = vec![String::from("---")];
+    fm.extend(yaml.lines().map(str::to_string));
+    fm.push(String::from("---"));
+    doc.frontmatter = parse_frontmatter(&fm);
+    doc.source.frontmatter = Some(fm);
+    Ok(())
 }
 
 /// The frontmatter lines to write: the original lines where the properties didn't change, new
@@ -600,10 +809,11 @@ mod tests {
     fn frontmatter_lists_parse_and_untouched_entries_stay_verbatim() {
         let input = "---\ntitle: \"Quoted\"\n# keep me\ntags:\n  - a\n  - b\naliases: [x, y]\n---\nbody\n";
         let mut doc = read(Format::Markdown, input.as_bytes()).unwrap();
-        assert_eq!(doc.frontmatter.get("tags").map(String::as_str), Some("a, b"));
-        assert_eq!(doc.frontmatter.get("aliases").map(String::as_str), Some("x, y"));
-        doc.frontmatter.insert("tags".into(), "a, b, c".into());
-        doc.frontmatter.insert("aliases".into(), "z".into());
+        assert_eq!(doc.property("tags").as_deref(), Some("a, b"));
+        assert_eq!(doc.property("aliases").as_deref(), Some("x, y"));
+        let list = |items: &[&str]| PropValue::List(items.iter().map(ToString::to_string).collect());
+        doc.frontmatter.insert("tags".into(), list(&["a", "b", "c"]));
+        doc.frontmatter.insert("aliases".into(), list(&["z"]));
         doc.frontmatter.insert("status".into(), "draft".into());
         let out = String::from_utf8(write(Format::Markdown, &doc).unwrap()).unwrap();
         assert_eq!(
@@ -613,6 +823,128 @@ mod tests {
         doc.frontmatter.clear();
         let out = String::from_utf8(write(Format::Markdown, &doc).unwrap()).unwrap();
         assert_eq!(out, "body\n");
+    }
+
+    fn front(body: &str) -> Document {
+        read(Format::Markdown, format!("---\n{body}\n---\nbody\n").as_bytes()).unwrap()
+    }
+
+    #[test]
+    fn frontmatter_values_keep_their_kind() {
+        let list = |items: &[&str]| PropValue::List(items.iter().map(ToString::to_string).collect());
+        let doc = front(
+            "a: \"x, y\"\nb: 'it''s'\nc: [\"Doe, John\", plain]\nd: plain # note\ne:\n  - \"[[Note]]\"\n  - two\n\
+             f:\ng: []\nh: \"\\\"q\\\" \\\\\"\nmap:\n  sub: 1\nnested:\n  - - x\nitems:\n  - k: v\ntext: |\n  one\n  two\n\
+             flow: [a, [b]]\ninline: {x: 1}\nunclosed: [a",
+        );
+        let get = |k: &str| doc.frontmatter.get(k).cloned().unwrap();
+        assert_eq!(get("a"), "x, y".into());
+        assert_eq!(get("b"), "it's".into());
+        assert_eq!(get("c"), list(&["Doe, John", "plain"]));
+        assert_eq!(get("d"), "plain".into());
+        assert_eq!(get("e"), list(&["[[Note]]", "two"]));
+        assert_eq!(get("f"), "".into());
+        assert_eq!(get("g"), list(&[]));
+        assert_eq!(get("h"), "\"q\" \\".into());
+        for k in ["map", "nested", "items", "text", "flow", "inline", "unclosed"] {
+            assert!(matches!(get(k), PropValue::Other { .. }), "{k}: {:?}", get(k));
+        }
+    }
+
+    /// What Pyrite writes reads back as what it was given, whatever the value holds; what it
+    /// can't edit stays as it was.
+    #[test]
+    fn written_values_read_back_the_same() {
+        let texts = [
+            "a: b",
+            "#tag",
+            "[[Note]]",
+            "- x",
+            "x #y",
+            "ends:",
+            "\"q\"",
+            "back\\slash",
+            "tab\tin",
+            " padded ",
+            "{m}",
+            "true",
+            "2026-11-05",
+            "12",
+            "-5",
+            "it's",
+            "é, ü",
+            "*star",
+            "&anchor",
+            "!bang",
+            "|",
+            ">",
+            "%",
+            "@a",
+            "`c`",
+        ];
+        for t in texts {
+            let mut doc = Document::new();
+            doc.frontmatter.insert("k".into(), t.into());
+            doc.frontmatter.insert("list".into(), PropValue::List(vec![t.to_string(), "next".into()]));
+            let bytes = write(Format::Markdown, &doc).unwrap();
+            let again = read(Format::Markdown, &bytes).unwrap();
+            assert_eq!(again.frontmatter, doc.frontmatter, "{t:?}: {}", String::from_utf8_lossy(&bytes));
+        }
+        let mut flow = front("k: [a, b]");
+        flow.frontmatter.insert("k".into(), PropValue::List(vec!["a, b".into(), "[c]".into()]));
+        let bytes = write(Format::Markdown, &flow).unwrap();
+        assert_eq!(read(Format::Markdown, &bytes).unwrap().frontmatter, flow.frontmatter);
+        assert!(String::from_utf8_lossy(&bytes).contains("k: [\"a, b\", \"[c]\"]"));
+
+        let mut other = front("map:\n  sub: 1\nk: 1");
+        other.frontmatter.insert("k".into(), "2".into());
+        let out = String::from_utf8(write(Format::Markdown, &other).unwrap()).unwrap();
+        assert_eq!(out, "---\nmap:\n  sub: 1\nk: 2\n---\nbody\n");
+    }
+
+    #[test]
+    fn a_new_list_takes_item_lines_and_an_emptied_value_no_trailing_space() {
+        let mut doc = front("a: 1\nb: 2");
+        doc.frontmatter.insert("a".into(), PropValue::List(vec!["x".into(), "y".into()]));
+        doc.frontmatter.insert("b".into(), "".into());
+        doc.frontmatter.insert("c".into(), PropValue::List(Vec::new()));
+        let out = String::from_utf8(write(Format::Markdown, &doc).unwrap()).unwrap();
+        assert_eq!(out, "---\na:\n  - x\n  - y\nb:\nc: []\n---\nbody\n");
+    }
+
+    #[test]
+    fn properties_keep_the_file_order_and_rename_in_place() {
+        let mut doc = front("zebra: 1\n# note\napple: 2");
+        doc.frontmatter.insert("mango".into(), "3".into());
+        assert_eq!(property_order(&doc), ["zebra", "apple", "mango"]);
+        assert!(rename_property(&mut doc, "zebra", "yak"));
+        assert!(!rename_property(&mut doc, "absent", "x"));
+        assert_eq!(property_order(&doc), ["yak", "apple", "mango"]);
+        let out = String::from_utf8(write(Format::Markdown, &doc).unwrap()).unwrap();
+        assert_eq!(out, "---\nyak: 1\n# note\napple: 2\nmango: 3\n---\nbody\n");
+    }
+
+    #[test]
+    fn the_frontmatter_can_be_replaced_as_text() {
+        let mut doc = front("a: 1 # keep");
+        doc.frontmatter.insert("b".into(), "2".into());
+        assert_eq!(frontmatter_source(&doc), "a: 1 # keep\nb: 2");
+        set_frontmatter_source(&mut doc, "c: [x]\n# note\n").unwrap();
+        assert_eq!(doc.frontmatter.get("c"), Some(&PropValue::List(vec!["x".into()])));
+        assert!(set_frontmatter_source(&mut doc, "a: 1\n---\nb: 2").is_err());
+        let out = String::from_utf8(write(Format::Markdown, &doc).unwrap()).unwrap();
+        assert_eq!(out, "---\nc: [x]\n# note\n---\nbody\n");
+        set_frontmatter_source(&mut doc, "  \n").unwrap();
+        assert!(doc.frontmatter.is_empty());
+        assert_eq!(write(Format::Markdown, &doc).unwrap(), b"body\n");
+    }
+
+    #[test]
+    fn a_notes_top_gives_its_properties() {
+        assert_eq!(text_properties("---\r\na: 1\r\n---\r\nb: 2\r\n").get("a"), Some(&"1".into()));
+        assert_eq!(text_properties("\u{feff}---\na: [x]\n---\n").len(), 1);
+        assert!(text_properties("---\na: 1\n").is_empty(), "never closed");
+        assert!(text_properties("text\n---\na: 1\n---\n").is_empty());
     }
 
     #[test]
@@ -649,8 +981,8 @@ mod tests {
     fn markdown_round_trip_with_frontmatter_and_blocks() {
         let input = "---\ntitle: My Note\nstatus: active\n---\n# Main Title\n\n- [ ] Task item\n> A quote\n1. First step\nNormal paragraph\n";
         let doc = read(Format::Markdown, input.as_bytes()).unwrap();
-        assert_eq!(doc.frontmatter.get("title").map(String::as_str), Some("My Note"));
-        assert_eq!(doc.frontmatter.get("status").map(String::as_str), Some("active"));
+        assert_eq!(doc.property("title").as_deref(), Some("My Note"));
+        assert_eq!(doc.property("status").as_deref(), Some("active"));
         assert_eq!(doc.blocks.first().unwrap().kind, BlockKind::Heading1);
         assert_eq!(doc.blocks.first().unwrap().text, "# Main Title");
         assert_eq!(doc.blocks.first().unwrap().content(), "Main Title");

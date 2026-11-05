@@ -2688,3 +2688,69 @@ msgstr "Pyrite 保留此键：请另选一个"
 
 msgid "Remove hotkey"
 msgstr "移除快捷键"
+
+msgid "Rename Property"
+msgstr "重命名属性"
+
+msgid "Set Property Type"
+msgstr "设置属性类型"
+
+msgid "List Properties"
+msgstr "列出属性"
+
+msgid "List All Properties"
+msgstr "列出所有属性"
+
+msgid "Set Frontmatter Source"
+msgstr "设置元数据源码"
+
+msgid "Set Properties Display"
+msgstr "设置属性显示方式"
+
+msgid "Properties in document"
+msgstr "文档中的属性"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "属性在笔记顶部的显示方式：显示字段、显示为 YAML，或仅在侧边栏显示"
+
+msgid "Visible"
+msgstr "可见"
+
+msgid "Text"
+msgstr "文本"
+
+msgid "List"
+msgstr "列表"
+
+msgid "Number"
+msgstr "数字"
+
+msgid "Checkbox"
+msgstr "复选框"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Date & time"
+msgstr "日期和时间"
+
+msgid "Aliases"
+msgstr "别名"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "All properties"
+msgstr "所有属性"
+
+msgid "Open calendar"
+msgstr "打开日历"
+
+msgid "Open link"
+msgstr "打开链接"
+
+msgid "This value isn't of type {type}"
+msgstr "此值不是 {type} 类型"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "嵌套值需在笔记的 YAML 中编辑"

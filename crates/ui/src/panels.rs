@@ -465,83 +465,38 @@ pub fn outline(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
     ask
 }
 
-/// The properties pane: the open note's frontmatter, each value editable (Enter saves it with
-/// `props.editProperty`), × removes one, and a row to add one.
+/// The properties pane: the open note's properties ([`crate::props`]), then every name the
+/// vault uses (a click searches for it).
 #[derive(Default)]
 pub struct PropertiesPane {
-    /// The property being edited and its text.
-    editing: Option<(String, String)>,
-    /// A new property being typed: name and value.
-    adding: Option<(String, String)>,
+    editing: crate::props::Editing,
 }
 
 impl PropertiesPane {
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
-        let mut ask = None;
         if s.tab_is_empty() || s.tab.graph_view.is_some() {
             hint(ui, look, BACKLINKS, "Open a note");
             return None;
         }
-        let key_style = look.style(&[BACKLINKS, Node::with("item", &["folder"])]);
-        if s.tab.doc.frontmatter.is_empty() && self.adding.is_none() {
+        let props = s.properties_of(&s.tab.doc);
+        if props.is_empty() {
             hint(ui, look, BACKLINKS, "No properties");
         }
-        let width = ui.available_width();
-        // Each property on its row: its name (a fixed column), its value, ×.
-        let name_w = 76.0;
-        let value_w = (width - name_w - 36.0).max(60.0);
-        for (k, v) in &s.tab.doc.frontmatter {
-            ui.horizontal(|ui| {
-                let (r, _) = ui.allocate_exact_size(vec2(name_w, ui.spacing().interact_size.y), Sense::hover());
-                ui.painter().text(
-                    r.left_center(),
-                    egui::Align2::LEFT_CENTER,
-                    k,
-                    look.font(&key_style),
-                    color(key_style.color),
-                );
-                let mut text = match &self.editing {
-                    Some((ek, t)) if ek == k => t.clone(),
-                    _ => v.clone(),
-                };
-                let resp = ui.add(egui::TextEdit::singleline(&mut text).desired_width(value_w));
-                if resp.changed() || resp.has_focus() {
-                    self.editing = Some((k.clone(), text.clone()));
-                }
-                let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
-                if (resp.lost_focus() || enter && resp.has_focus())
-                    && self.editing.as_ref().is_some_and(|(ek, _)| ek == k)
-                {
-                    if text != *v {
-                        ask = Some(Ask::Run("props.editProperty", json!({"key": k, "value": text})));
-                    }
-                    self.editing = None;
-                }
-                if ui.small_button("×").on_hover_text(tr("Remove Property")).clicked() {
-                    ask = Some(Ask::Run("props.removeProperty", json!({"key": k})));
-                }
-            });
-        }
-        if let Some((mut name, mut value)) = self.adding.take() {
-            let mut keep = true;
-            ui.horizontal(|ui| {
-                let a = ui.add(egui::TextEdit::singleline(&mut name).hint_text(tr("name")).desired_width(name_w - 6.0));
-                let b = ui.add(egui::TextEdit::singleline(&mut value).hint_text(tr("value")).desired_width(value_w));
-                let enter = ui.input(|i| i.key_pressed(egui::Key::Enter)) && (a.lost_focus() || b.lost_focus());
-                if ui.small_button("✓").clicked() || enter {
-                    if !name.trim().is_empty() {
-                        ask = Some(Ask::Run("props.addProperty", json!({"key": name.trim(), "value": value})));
-                    }
-                    keep = false;
-                }
-            });
-            if keep {
-                self.adding = Some((name, value));
+        let mut ask = None;
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            let asked = self.editing.rows(ui, look, s, s.tab_id(), &props, &[BACKLINKS]);
+            ask = asked.map(|(id, params)| Ask::Run(id, params));
+            if s.graph.properties.is_empty() {
+                return;
             }
-        }
-        if self.adding.is_none() && row(ui, look, BACKLINKS, &["action"], 0.0, tr("Add property"), "", None).clicked() {
-            self.adding = Some((String::new(), String::new()));
-        }
+            egui::CollapsingHeader::new(tr("All properties")).show(ui, |ui| {
+                for (name, count) in &s.graph.properties {
+                    if row(ui, look, BACKLINKS, &["note"], 0.0, name, &count.to_string(), None).clicked() {
+                        ask = Some(Ask::Run("workspace.showSearch", json!({"query": format!("[{name}]")})));
+                    }
+                }
+            });
+        });
         ask
     }
 }

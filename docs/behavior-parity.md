@@ -62,6 +62,9 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Insert Markdown Link | formats as standard Markdown link using selected text or `text` param | `insert_markdown_link_wraps_or_inserts_markdown_link` |
 | Insert Embed | formats as `![[target#heading]]` transclusion wikilink | `insert_embed_formats_as_transclusion_wikilink` |
 | Add, edit and remove frontmatter properties and tags | updates note metadata and YAML frontmatter properties | `frontmatter_property_and_tag_manipulation` |
+| Property types | a name has one type for the vault (`types.json`), read off the value until chosen; `tags`, `aliases`, `cssclasses` keep theirs; a chosen type checks what is written; a value that no longer fits stays until edited and warns | `a_property_has_a_type_in_the_whole_vault`, `some_names_keep_their_type` |
+| Properties in the file | renaming keeps the place, the file's order shows, the YAML can be edited as text | `properties_are_renamed_and_edited_as_yaml` |
+| `tags` in the frontmatter | count as the note's tags (pane, `tag:`, also `tag:` and `tags: a b`) | `the_index_knows_properties_and_their_tags` |
 | Search & replace in file, tag search, and quick switcher | finds/replaces occurrences in document, queries vault notes and tags | `search_and_replace_in_file_and_quick_switcher` |
 | Link extract & split, global search, file reveal & palette | refactors notes to link, performs vault-wide search, exposes palette | `link_refactor_and_split_and_global_search_and_workspace_commands` |
 | The window's title bar and the ribbon | one bar at the top: the left panel's toggle above the ribbon, Pyrite's icon (no ground of its own), the tabs of each pane along the top over that pane (a pane under another keeps its own tab bar), the view's button, the right panel's toggle, minimize / maximize or restore / close; the toggles collapse the panels (`workspace.toggleLeftSidebar`, `workspace.toggleRightSidebar`), the ribbon stays (Settings and Help at its foot while the left panel is collapsed); the left panel ends with the vault switcher (the vaults opened so far, the open one first, then Manage vaults…), Help (`workspace.openHelp`: the main commands and their shortcuts) and Settings | `the_title_bar_holds_the_tabs_and_the_panel_toggles`, `panes_along_the_top_have_their_tabs_in_the_title_bar`, `the_ribbon_opens_the_daily_note_and_a_new_canvas`, `the_left_panel_ends_with_the_vault_switcher_help_and_settings`, `the_window_buttons_minimize_maximize_and_close`, `window_buttons_and_help_are_commands` |
@@ -113,6 +116,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | Property types, renaming, `tags` in the frontmatter |
 | 2026-11-05 | minor | Embedded searches |
 | 2026-11-05 | minor | Mermaid: the diagram under its source while it is edited, Insert Diagram |
 | 2026-11-05 | minor | Mermaid: state, class, entity-relationship and Gantt diagrams |

@@ -2708,3 +2708,69 @@ msgstr "Pyrite zadržava ovu tipku: odaberite drugu"
 
 msgid "Remove hotkey"
 msgstr "Ukloni prečicu"
+
+msgid "Rename Property"
+msgstr "Preimenuj svojstvo"
+
+msgid "Set Property Type"
+msgstr "Postavi tip svojstva"
+
+msgid "List Properties"
+msgstr "Prikaži svojstva"
+
+msgid "List All Properties"
+msgstr "Prikaži sva svojstva"
+
+msgid "Set Frontmatter Source"
+msgstr "Postavi izvor metapodataka"
+
+msgid "Set Properties Display"
+msgstr "Postavi prikaz svojstava"
+
+msgid "Properties in document"
+msgstr "Svojstva u dokumentu"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Kako se svojstva prikazuju iznad bilješki: sa svojim poljima, kao YAML ili samo u bočnoj ploči"
+
+msgid "Visible"
+msgstr "Vidljivo"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Number"
+msgstr "Broj"
+
+msgid "Checkbox"
+msgstr "Potvrdni okvir"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date & time"
+msgstr "Datum i vrijeme"
+
+msgid "Aliases"
+msgstr "Pseudonimi"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "All properties"
+msgstr "Sva svojstva"
+
+msgid "Open calendar"
+msgstr "Otvori kalendar"
+
+msgid "Open link"
+msgstr "Otvori vezu"
+
+msgid "This value isn't of type {type}"
+msgstr "Ova vrijednost nije tipa {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Ugniježđene vrijednosti se uređuju u YAML-u bilješke"

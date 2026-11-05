@@ -2702,3 +2702,69 @@ msgstr "Pyrite bu düyməni saxlayır: başqasını seçin"
 
 msgid "Remove hotkey"
 msgstr "Qısayolu sil"
+
+msgid "Rename Property"
+msgstr "Xassənin adını dəyiş"
+
+msgid "Set Property Type"
+msgstr "Xassə növünü təyin et"
+
+msgid "List Properties"
+msgstr "Xassələri göstər"
+
+msgid "List All Properties"
+msgstr "Bütün xassələri göstər"
+
+msgid "Set Frontmatter Source"
+msgstr "Frontmatter mənbəyini təyin et"
+
+msgid "Set Properties Display"
+msgstr "Xassələrin görünüşünü təyin et"
+
+msgid "Properties in document"
+msgstr "Sənəddəki xassələr"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Xassələr qeydlərin yuxarısında necə görünür: sahələri ilə, YAML kimi və ya yalnız yan paneldə"
+
+msgid "Visible"
+msgstr "Görünən"
+
+msgid "Text"
+msgstr "Mətn"
+
+msgid "List"
+msgstr "Siyahı"
+
+msgid "Number"
+msgstr "Rəqəm"
+
+msgid "Checkbox"
+msgstr "Onay qutusu"
+
+msgid "Date"
+msgstr "Tarix"
+
+msgid "Date & time"
+msgstr "Tarix və vaxt"
+
+msgid "Aliases"
+msgstr "Ləqəblər"
+
+msgid "Add"
+msgstr "Əlavə et"
+
+msgid "All properties"
+msgstr "Bütün xassələr"
+
+msgid "Open calendar"
+msgstr "Təqvimi aç"
+
+msgid "Open link"
+msgstr "Keçidi aç"
+
+msgid "This value isn't of type {type}"
+msgstr "Bu dəyər {type} növündə deyil"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "İç-içə dəyərlər qeydin YAML hissəsində redaktə olunur"

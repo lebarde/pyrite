@@ -17,7 +17,7 @@ from public specifications only. ✅ done · 🟡 partial · ❌ missing.
 | Notes changed outside Pyrite | ✅ | ✅ | — | — | detected by file stamps: a save never overwrites them (keep mine, the other, or both), clean open notes reload and the index follows when the window gets the focus back (`vault.refresh`); no live file watching yet |
 | Earlier versions (file recovery) | ✅ | ✅ | — | — | snapshots on save (interval and history length settings) in the user's cache folder, `recovery/`; Open Local History, restore as an undoable edit; deleted notes go to `.trash/` |
 | PDF (export) | — | 🟡 | — | ISO 32000-1 (PDF 1.7) | `file.exportPdf`: Reading-view typography, Liberation fonts embedded (CID TrueType, ToUnicode), STIX Two Math for formulas, Mermaid diagrams as vector paths, pictures alone on a line (PNG, JPEG, GIF, WebP, BMP; transparency as a soft mask), page numbers on request; tasks' boxes, bullets and callouts' icons drawn; tables on a grid (columns fitted to the page, cells wrapped, alignments kept) |
-| YAML Frontmatter | 🟡 | 🟡 | byte-exact when unedited | YAML 1.2 spec | top-level `key: value`, inline `[a, b]` and `- item` lists; untouched entries and comments are written back verbatim, edited ones keep their list style; nested maps are kept but not editable |
+| YAML Frontmatter | 🟡 | 🟡 | byte-exact when unedited | YAML 1.2 spec | top-level `key: value` (quoted scalars, comments), flow `[a, "b, c"]` and `- item` lists; values are text, list, or kept as written (nested maps, block scalars, multi-line values: shown read-only, edited as YAML); untouched entries and comments are written back verbatim, edited ones keep their list style, a new list takes `- item` lines, and a value that would read as something else is quoted. Not a full YAML parser: anchors, aliases and keys holding a colon aren't understood |
 
 ## Save-path guarantees
 
@@ -39,6 +39,7 @@ Known normalisation: a CRLF file with stray LF-only lines is written with CRLF t
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | Frontmatter: values typed, quoted when needed, order kept |
 | 2026-11-04 | minor | PDF: tables on a grid |
 | 2026-11-04 | minor | PDF: tasks' boxes, bullets and callouts' icons drawn |
 | 2026-10-22 | minor | PDF: pictures, page numbers |

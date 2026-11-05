@@ -2711,3 +2711,69 @@ msgstr "Inilalaan ng Pyrite ang key na ito: pumili ng iba"
 
 msgid "Remove hotkey"
 msgstr "Alisin ang hotkey"
+
+msgid "Rename Property"
+msgstr "Palitan ang pangalan ng katangian"
+
+msgid "Set Property Type"
+msgstr "Itakda ang uri ng katangian"
+
+msgid "List Properties"
+msgstr "Ilista ang mga katangian"
+
+msgid "List All Properties"
+msgstr "Ilista ang lahat ng katangian"
+
+msgid "Set Frontmatter Source"
+msgstr "Itakda ang source ng metadata"
+
+msgid "Set Properties Display"
+msgstr "Itakda ang pagpapakita ng mga katangian"
+
+msgid "Properties in document"
+msgstr "Mga katangian sa dokumento"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Paano ipinapakita ang mga katangian sa itaas ng mga tala: kasama ang mga field, bilang YAML, o sa side panel lang"
+
+msgid "Visible"
+msgstr "Nakikita"
+
+msgid "Text"
+msgstr "Teksto"
+
+msgid "List"
+msgstr "Listahan"
+
+msgid "Number"
+msgstr "Numero"
+
+msgid "Checkbox"
+msgstr "Checkbox"
+
+msgid "Date"
+msgstr "Petsa"
+
+msgid "Date & time"
+msgstr "Petsa at oras"
+
+msgid "Aliases"
+msgstr "Mga alyas"
+
+msgid "Add"
+msgstr "Idagdag"
+
+msgid "All properties"
+msgstr "Lahat ng katangian"
+
+msgid "Open calendar"
+msgstr "Buksan ang kalendaryo"
+
+msgid "Open link"
+msgstr "Buksan ang link"
+
+msgid "This value isn't of type {type}"
+msgstr "Hindi uring {type} ang value na ito"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Ine-edit ang mga nested na value sa YAML ng tala"

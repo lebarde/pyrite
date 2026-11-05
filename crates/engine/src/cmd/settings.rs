@@ -57,6 +57,10 @@ pub fn describe(s: &Session) -> Value {
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
         .collect();
+    let displays = [("visible", "Visible"), ("hidden", "Hidden"), ("source", "Source")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
+        .collect();
     let schemes = [("light", "Light"), ("dark", "Dark"), ("system", "Adapt to system")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"scheme": v})))
@@ -109,6 +113,7 @@ pub fn describe(s: &Session) -> Value {
             choice("view", "Default view", "How notes show when they open: Live Preview hides the Markdown syntax except where the caret is", mode, "workspace.setViewMode", views),
             {"id": "strictLineBreaks", "label": "Strict line breaks", "doc": "Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it", "kind": "toggle", "value": o.strict_line_breaks, "command": "editor.setStrictLineBreaks", "param": "value"},
             choice("formatBar", "Formatting bar", "The bar of Markdown buttons, in the note's frame", crate::cmd::appearance::format_bar_place(a), "appearance.setFormatBar", bar_places),
+            choice("propertiesDisplay", "Properties in document", "How properties show on top of notes: with their fields, as YAML, or only in the side panel", o.properties_display.name(), "props.setDisplay", displays),
         ]},
         {"id": "fullscreen", "label": "Full screen", "settings": [
             choice("fullscreenMode", "Full screen mode", "What F11 shows: the whole window, or Focus Mode with only the note", o.fullscreen_mode.name(), "workspace.setFullscreenMode", modes),

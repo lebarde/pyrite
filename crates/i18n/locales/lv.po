@@ -2707,3 +2707,69 @@ msgstr "Pyrite patur šo taustiņu: izvēlieties citu"
 
 msgid "Remove hotkey"
 msgstr "Noņemt īsinājumtaustiņu"
+
+msgid "Rename Property"
+msgstr "Pārdēvēt rekvizītu"
+
+msgid "Set Property Type"
+msgstr "Iestatīt rekvizīta tipu"
+
+msgid "List Properties"
+msgstr "Uzskaitīt rekvizītus"
+
+msgid "List All Properties"
+msgstr "Uzskaitīt visus rekvizītus"
+
+msgid "Set Frontmatter Source"
+msgstr "Iestatīt metadatu avotu"
+
+msgid "Set Properties Display"
+msgstr "Iestatīt rekvizītu rādīšanu"
+
+msgid "Properties in document"
+msgstr "Rekvizīti dokumentā"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Kā rekvizīti tiek rādīti piezīmju augšā: ar laukiem, kā YAML vai tikai sānu panelī"
+
+msgid "Visible"
+msgstr "Redzami"
+
+msgid "Text"
+msgstr "Teksts"
+
+msgid "List"
+msgstr "Saraksts"
+
+msgid "Number"
+msgstr "Skaitlis"
+
+msgid "Checkbox"
+msgstr "Izvēles rūtiņa"
+
+msgid "Date"
+msgstr "Datums"
+
+msgid "Date & time"
+msgstr "Datums un laiks"
+
+msgid "Aliases"
+msgstr "Aizstājvārdi"
+
+msgid "Add"
+msgstr "Pievienot"
+
+msgid "All properties"
+msgstr "Visi rekvizīti"
+
+msgid "Open calendar"
+msgstr "Atvērt kalendāru"
+
+msgid "Open link"
+msgstr "Atvērt saiti"
+
+msgid "This value isn't of type {type}"
+msgstr "Šī vērtība nav tipa {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Ligzdotās vērtības rediģē piezīmes YAML"

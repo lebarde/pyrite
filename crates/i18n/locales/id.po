@@ -2703,3 +2703,69 @@ msgstr "Pyrite mempertahankan tombol ini: pilih yang lain"
 
 msgid "Remove hotkey"
 msgstr "Hapus pintasan"
+
+msgid "Rename Property"
+msgstr "Ganti nama properti"
+
+msgid "Set Property Type"
+msgstr "Atur jenis properti"
+
+msgid "List Properties"
+msgstr "Daftar properti"
+
+msgid "List All Properties"
+msgstr "Daftar semua properti"
+
+msgid "Set Frontmatter Source"
+msgstr "Atur sumber metadata"
+
+msgid "Set Properties Display"
+msgstr "Atur tampilan properti"
+
+msgid "Properties in document"
+msgstr "Properti dalam dokumen"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Cara properti tampil di atas catatan: dengan kolomnya, sebagai YAML, atau hanya di panel samping"
+
+msgid "Visible"
+msgstr "Terlihat"
+
+msgid "Text"
+msgstr "Teks"
+
+msgid "List"
+msgstr "Daftar"
+
+msgid "Number"
+msgstr "Angka"
+
+msgid "Checkbox"
+msgstr "Kotak centang"
+
+msgid "Date"
+msgstr "Tanggal"
+
+msgid "Date & time"
+msgstr "Tanggal & waktu"
+
+msgid "Aliases"
+msgstr "Alias"
+
+msgid "Add"
+msgstr "Tambah"
+
+msgid "All properties"
+msgstr "Semua properti"
+
+msgid "Open calendar"
+msgstr "Buka kalender"
+
+msgid "Open link"
+msgstr "Buka tautan"
+
+msgid "This value isn't of type {type}"
+msgstr "Nilai ini bukan berjenis {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Nilai bertingkat diedit di YAML catatan"

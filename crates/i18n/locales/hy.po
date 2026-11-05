@@ -2707,3 +2707,69 @@ msgstr "Pyrite-ը պահում է այս ստեղնը. ընտրեք մեկ այ�
 
 msgid "Remove hotkey"
 msgstr "Հեռացնել դյուրանցումը"
+
+msgid "Rename Property"
+msgstr "Վերանվանել հատկությունը"
+
+msgid "Set Property Type"
+msgstr "Սահմանել հատկության տեսակը"
+
+msgid "List Properties"
+msgstr "Ցուցադրել հատկությունները"
+
+msgid "List All Properties"
+msgstr "Ցուցադրել բոլոր հատկությունները"
+
+msgid "Set Frontmatter Source"
+msgstr "Սահմանել մետատվյալների աղբյուրը"
+
+msgid "Set Properties Display"
+msgstr "Սահմանել հատկությունների ցուցադրումը"
+
+msgid "Properties in document"
+msgstr "Հատկությունները փաստաթղթում"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Ինչպես են հատկությունները ցուցադրվում նշումների վերևում՝ իրենց դաշտերով, որպես YAML կամ միայն կողային վահանակում"
+
+msgid "Visible"
+msgstr "Տեսանելի"
+
+msgid "Text"
+msgstr "Տեքստ"
+
+msgid "List"
+msgstr "Ցանկ"
+
+msgid "Number"
+msgstr "Թիվ"
+
+msgid "Checkbox"
+msgstr "Նշավանդակ"
+
+msgid "Date"
+msgstr "Ամսաթիվ"
+
+msgid "Date & time"
+msgstr "Ամսաթիվ և ժամ"
+
+msgid "Aliases"
+msgstr "Այլանուններ"
+
+msgid "Add"
+msgstr "Ավելացնել"
+
+msgid "All properties"
+msgstr "Բոլոր հատկությունները"
+
+msgid "Open calendar"
+msgstr "Բացել օրացույցը"
+
+msgid "Open link"
+msgstr "Բացել հղումը"
+
+msgid "This value isn't of type {type}"
+msgstr "Այս արժեքը {type} տեսակի չէ"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Ներդրված արժեքները խմբագրվում են նշման YAML-ում"

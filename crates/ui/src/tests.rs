@@ -41,13 +41,15 @@ fn the_ui_only_paints_nodes_of_the_vocabulary() {
     let dir = std::env::temp_dir().join(format!("pyrite-ui-vocab-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("folder")).unwrap();
-    std::fs::write(dir.join("Note.md"), "# Title\n[[Other]] #tag\n- [x] done\n| a | b |\n|---|---|\n| 1 | 2 |")
-        .unwrap();
+    let note =
+        "---\ntags: [a]\ndue: 2026-11-05\n---\n# Title\n[[Other]] #tag\n- [x] done\n| a | b |\n|---|---|\n| 1 | 2 |";
+    std::fs::write(dir.join("Note.md"), note).unwrap();
     std::fs::write(dir.join("Other.md"), "back to [[Note]]").unwrap();
     let mut s = Session::new(sample_document());
     s.access = pyrite_engine::FileAccess::Unrestricted;
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     s.run("file.open", &json!({"path": dir.join("Note.md").to_str().unwrap()})).unwrap();
+    s.run("workspace.showProperties", &json!({})).unwrap();
     let mut h = harness(s);
     h.run();
     for mode in ["source", "reading", "livePreview"] {
@@ -360,7 +362,7 @@ fn search_tags_outline_and_properties_panels() {
     h.run();
     h.key_press(Key::Enter);
     h.run();
-    assert_eq!(h.state().session.tab.doc.frontmatter.get("status").map(String::as_str), Some("done"));
+    assert_eq!(h.state().session.tab.doc.property("status").as_deref(), Some("done"));
     assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -1455,7 +1457,7 @@ fn sliders_show_their_rail() {
 /// A text setting runs its command when typing ends (Enter), not at each key.
 #[test]
 fn a_text_setting_runs_its_command_on_enter() {
-    let mut h = harness(Session::new(sample_document()));
+    let mut h = harness(no_properties());
     h.run();
     h.state_mut().run("workspace.openSettings", json!({}));
     h.run();
@@ -1726,7 +1728,7 @@ fn ctrl_keys_move_and_delete_by_word_and_paragraph() {
 /// BUGS.md: the palette's arrows move the selection, Enter runs the command.
 #[test]
 fn the_palette_moves_with_arrows_and_runs_with_enter() {
-    let mut h = harness(Session::new(sample_document()));
+    let mut h = harness(no_properties());
     h.run();
     h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::P);
     h.run();
@@ -1745,7 +1747,7 @@ fn the_palette_moves_with_arrows_and_runs_with_enter() {
 /// A command with required parameters asks for them instead of running with none.
 #[test]
 fn the_palette_asks_for_required_parameters() {
-    let mut s = Session::new(sample_document());
+    let mut s = no_properties();
     s.run("select.text", &json!({"text": "command"})).unwrap();
     let mut h = harness(s);
     h.run();
@@ -2801,7 +2803,7 @@ fn the_settings_list_the_snippets_with_a_switch_each() {
 /// command has is given only after asking.
 #[test]
 fn a_hotkey_is_chosen_in_the_settings() {
-    let mut h = harness(Session::new(sample_document()));
+    let mut h = harness(no_properties());
     h.state_mut().run("workspace.openSettings", json!({}));
     h.run();
     h.get_all_by_label("Hotkeys").next().unwrap().click();
@@ -2857,4 +2859,90 @@ fn a_hotkey_on_a_command_with_parameters_asks_for_them() {
     h.key_press_modifiers(Modifiers::COMMAND | Modifiers::ALT, Key::D);
     h.run();
     assert!(h.state().palette.as_ref().is_some_and(|p| p.params.is_some()));
+}
+
+/// The sample note without its property: on top of the note, its field would be one more
+/// text input to tell from the one a test looks for.
+fn no_properties() -> Session {
+    let mut s = Session::new(sample_document());
+    s.tab.doc.frontmatter.clear();
+    s
+}
+
+fn note_with_properties(name: &str, body: &str) -> (std::path::PathBuf, Session) {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-props-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("A.md"), format!("---\n{body}\n---\n# Title\nbody\n")).unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+    (dir, s)
+}
+
+/// On top of the note each property has the field of its type, and each change is a command.
+#[test]
+fn a_notes_properties_show_on_top_with_the_field_of_their_type() {
+    let (dir, mut s) = note_with_properties("note", "done: false\ntags: [one, two]\ndue: 2026-11-05\nlink: \"[[B]]\"");
+    std::fs::write(dir.join("B.md"), "text").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+    let mut h = harness(s);
+    h.run();
+
+    h.get_by_role_and_label(egui::accesskit::Role::CheckBox, "done").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.property("done").as_deref(), Some("true"));
+
+    h.get_by_label("× one").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.property("tags").as_deref(), Some("two"));
+
+    // The calendar writes a day of the month shown, in the date's own format.
+    h.get_by_label("Open calendar").click();
+    h.run();
+    h.get_by_label("21").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.property("due").as_deref(), Some("2026-11-21"));
+    assert!(h.query_by_label("21").is_none(), "the calendar closed");
+
+    // The type's menu sets it for the vault; the value that no longer fits warns.
+    h.get_by_label("Date: due").click();
+    h.run();
+    h.get_by_label("Text").click();
+    h.run();
+    let types = &h.state().session.property_types;
+    assert_eq!(types.get("due"), Some(&pyrite_engine::properties::PropType::Text));
+
+    // A value that is a link opens its note.
+    h.get_by_label("Open link").click();
+    h.run();
+    assert_eq!(h.state().session.tab.path.as_deref().and_then(|p| p.file_name()?.to_str()), Some("B.md"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The setting hides them, or shows the YAML, which Source mode always does.
+#[test]
+fn a_notes_properties_can_be_hidden_or_shown_as_yaml() {
+    let (dir, s) = note_with_properties("display", "status: draft");
+    let mut h = harness(s);
+    h.run();
+    assert!(h.query_by_label("status").is_some());
+
+    h.state_mut().session.run("props.setDisplay", &json!({"mode": "hidden"})).unwrap();
+    h.run();
+    assert!(h.query_by_label("status").is_none());
+
+    h.state_mut().session.run("props.setDisplay", &json!({"mode": "source"})).unwrap();
+    h.run();
+    assert_eq!(h.get_by_role(egui::accesskit::Role::MultilineTextInput).value().as_deref(), Some("status: draft"));
+    h.get_by_role(egui::accesskit::Role::MultilineTextInput).focus();
+    h.run();
+    h.get_by_role(egui::accesskit::Role::MultilineTextInput).type_text("\nmore: 1");
+    h.run();
+    h.get_by_label("Show File Properties").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.property("more").as_deref(), Some("1"));
+    let _ = std::fs::remove_dir_all(&dir);
 }

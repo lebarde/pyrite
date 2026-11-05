@@ -16,6 +16,8 @@
 
 use std::collections::BTreeMap;
 
+use pyrite_model::PropValue;
+
 /// Most hits highlighted on a line.
 const MAX_HITS: usize = 64;
 /// Most terms in a query.
@@ -100,7 +102,7 @@ pub struct Candidate<'a> {
     pub name: &'a str,
     pub text: &'a str,
     pub tags: &'a [String],
-    pub properties: &'a BTreeMap<String, String>,
+    pub properties: &'a BTreeMap<String, PropValue>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -475,7 +477,7 @@ impl Expr {
                 match (found, value) {
                     (None, _) => false,
                     (Some(_), None) => true,
-                    (Some((_, v)), Some(e)) => e.eval(&Ctx { c: cx.c, text: v }),
+                    (Some((_, v)), Some(e)) => e.eval(&Ctx { c: cx.c, text: &v.text() }),
                 }
             }
         }
@@ -610,7 +612,7 @@ impl Query {
 mod tests {
     use super::*;
 
-    fn note<'a>(text: &'a str, tags: &'a [String], props: &'a BTreeMap<String, String>) -> Candidate<'a> {
+    fn note<'a>(text: &'a str, tags: &'a [String], props: &'a BTreeMap<String, PropValue>) -> Candidate<'a> {
         Candidate { path: "work/Plan.md", name: "Plan", text, tags, properties: props }
     }
 
@@ -682,7 +684,7 @@ mod tests {
     #[test]
     fn properties_and_case_operators() {
         let mut props = BTreeMap::new();
-        props.insert("Status".to_string(), "In progress".to_string());
+        props.insert("Status".to_string(), "In progress".into());
         let c = note("Text", &[], &props);
         assert!(Query::parse("[status]", false).matches(&c));
         assert!(Query::parse("[status:progress]", false).matches(&c));

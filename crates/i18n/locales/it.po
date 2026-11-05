@@ -2801,3 +2801,69 @@ msgstr "Pyrite riserva questo tasto: scegline un altro"
 
 msgid "Remove hotkey"
 msgstr "Rimuovi scorciatoia"
+
+msgid "Rename Property"
+msgstr "Rinomina proprietà"
+
+msgid "Set Property Type"
+msgstr "Imposta il tipo della proprietà"
+
+msgid "List Properties"
+msgstr "Elenca le proprietà"
+
+msgid "List All Properties"
+msgstr "Elenca tutte le proprietà"
+
+msgid "Set Frontmatter Source"
+msgstr "Imposta il sorgente dei metadati"
+
+msgid "Set Properties Display"
+msgstr "Imposta la visualizzazione delle proprietà"
+
+msgid "Properties in document"
+msgstr "Proprietà nel documento"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Come appaiono le proprietà in cima alle note: con i loro campi, come YAML o solo nel pannello laterale"
+
+msgid "Visible"
+msgstr "Visibili"
+
+msgid "Text"
+msgstr "Testo"
+
+msgid "List"
+msgstr "Elenco"
+
+msgid "Number"
+msgstr "Numero"
+
+msgid "Checkbox"
+msgstr "Casella di controllo"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Date & time"
+msgstr "Data e ora"
+
+msgid "Aliases"
+msgstr "Alias"
+
+msgid "Add"
+msgstr "Aggiungi"
+
+msgid "All properties"
+msgstr "Tutte le proprietà"
+
+msgid "Open calendar"
+msgstr "Apri il calendario"
+
+msgid "Open link"
+msgstr "Apri il collegamento"
+
+msgid "This value isn't of type {type}"
+msgstr "Questo valore non è di tipo {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "I valori annidati si modificano nello YAML della nota"

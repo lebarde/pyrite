@@ -17,6 +17,7 @@
  *     menu > item (.title .danger :hover :disabled)   a context menu
  *     menu > cell (.is-selected)                    the table picker's squares
  *     editor > item (.action :hover), span.hint      an empty tab: what to do
+ *     editor > properties, sidebar > properties > span.property-key, pill
  *     editor
  *       button.table-add (:hover)                   a table's + (a row under it, a column at its right)
  *       p (.footnote-def), h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
@@ -220,6 +221,10 @@ editor span.hint { color: var(--text-muted); font-size: 1.1em; margin: 0 0 12px 
 editor item { padding: 4px 10px; border-radius: var(--radius); }
 editor item:hover { background: var(--background-hover); }
 editor item.action { color: var(--accent); }
+
+properties { font-family: var(--font-interface); font-size: var(--font-size-interface); margin: 0 0 14px 0; padding: 4px 0; }
+span.property-key { color: var(--text-muted); }
+pill { font-family: var(--font-interface); font-size: var(--font-size-interface); color: var(--text); background: var(--background-hover); border-radius: 10px; padding: 1px 8px; }
 
 menu item { padding: 4px 8px; border-radius: var(--radius); }
 menu item:hover { background: var(--background-hover); }

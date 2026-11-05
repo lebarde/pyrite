@@ -2709,3 +2709,69 @@ msgstr "Pyrite houdt deze toets: kies een andere"
 
 msgid "Remove hotkey"
 msgstr "Sneltoets verwijderen"
+
+msgid "Rename Property"
+msgstr "Eigenschap hernoemen"
+
+msgid "Set Property Type"
+msgstr "Type van eigenschap instellen"
+
+msgid "List Properties"
+msgstr "Eigenschappen weergeven"
+
+msgid "List All Properties"
+msgstr "Alle eigenschappen weergeven"
+
+msgid "Set Frontmatter Source"
+msgstr "Bron van metadata instellen"
+
+msgid "Set Properties Display"
+msgstr "Weergave van eigenschappen instellen"
+
+msgid "Properties in document"
+msgstr "Eigenschappen in document"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Hoe eigenschappen boven notities verschijnen: met hun velden, als YAML of alleen in het zijpaneel"
+
+msgid "Visible"
+msgstr "Zichtbaar"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "List"
+msgstr "Lijst"
+
+msgid "Number"
+msgstr "Getal"
+
+msgid "Checkbox"
+msgstr "Selectievakje"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date & time"
+msgstr "Datum en tijd"
+
+msgid "Aliases"
+msgstr "Aliassen"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "All properties"
+msgstr "Alle eigenschappen"
+
+msgid "Open calendar"
+msgstr "Kalender openen"
+
+msgid "Open link"
+msgstr "Koppeling openen"
+
+msgid "This value isn't of type {type}"
+msgstr "Deze waarde is niet van het type {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Geneste waarden bewerk je in de YAML van de notitie"

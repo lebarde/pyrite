@@ -2707,3 +2707,69 @@ msgstr "Pyrite heldur þessum lykli: veldu annan"
 
 msgid "Remove hotkey"
 msgstr "Fjarlægja flýtilykil"
+
+msgid "Rename Property"
+msgstr "Endurnefna eiginleika"
+
+msgid "Set Property Type"
+msgstr "Stilla gerð eiginleika"
+
+msgid "List Properties"
+msgstr "Lista eiginleika"
+
+msgid "List All Properties"
+msgstr "Lista alla eiginleika"
+
+msgid "Set Frontmatter Source"
+msgstr "Stilla frumtexta lýsigagna"
+
+msgid "Set Properties Display"
+msgstr "Stilla birtingu eiginleika"
+
+msgid "Properties in document"
+msgstr "Eiginleikar í skjali"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Hvernig eiginleikar birtast efst í minnispunktum: með reitum, sem YAML eða aðeins í hliðarspjaldi"
+
+msgid "Visible"
+msgstr "Sýnilegt"
+
+msgid "Text"
+msgstr "Texti"
+
+msgid "List"
+msgstr "Listi"
+
+msgid "Number"
+msgstr "Tala"
+
+msgid "Checkbox"
+msgstr "Gátreitur"
+
+msgid "Date"
+msgstr "Dagsetning"
+
+msgid "Date & time"
+msgstr "Dagsetning og tími"
+
+msgid "Aliases"
+msgstr "Samnefni"
+
+msgid "Add"
+msgstr "Bæta við"
+
+msgid "All properties"
+msgstr "Allir eiginleikar"
+
+msgid "Open calendar"
+msgstr "Opna dagatal"
+
+msgid "Open link"
+msgstr "Opna tengil"
+
+msgid "This value isn't of type {type}"
+msgstr "Þetta gildi er ekki af gerðinni {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Földum gildum er breytt í YAML minnispunktsins"

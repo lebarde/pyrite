@@ -2690,3 +2690,69 @@ msgstr "このキーは Pyrite が使用します：別のキーを選んでく�
 
 msgid "Remove hotkey"
 msgstr "ホットキーを削除"
+
+msgid "Rename Property"
+msgstr "プロパティ名を変更"
+
+msgid "Set Property Type"
+msgstr "プロパティの型を設定"
+
+msgid "List Properties"
+msgstr "プロパティを一覧表示"
+
+msgid "List All Properties"
+msgstr "すべてのプロパティを一覧表示"
+
+msgid "Set Frontmatter Source"
+msgstr "フロントマターのソースを設定"
+
+msgid "Set Properties Display"
+msgstr "プロパティの表示を設定"
+
+msgid "Properties in document"
+msgstr "ドキュメント内のプロパティ"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "ノート上部のプロパティの表示方法：フィールド付き、YAML、またはサイドパネルのみ"
+
+msgid "Visible"
+msgstr "表示"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "Number"
+msgstr "数値"
+
+msgid "Checkbox"
+msgstr "チェックボックス"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Date & time"
+msgstr "日付と時刻"
+
+msgid "Aliases"
+msgstr "エイリアス"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "All properties"
+msgstr "すべてのプロパティ"
+
+msgid "Open calendar"
+msgstr "カレンダーを開く"
+
+msgid "Open link"
+msgstr "リンクを開く"
+
+msgid "This value isn't of type {type}"
+msgstr "この値は{type}型ではありません"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "ネストされた値はノートのYAMLで編集します"

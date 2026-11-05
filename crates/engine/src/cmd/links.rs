@@ -247,16 +247,7 @@ fn suggest_headings(s: &Session, target: &str, q: &str, limit: usize) -> Vec<Val
 /// A note's aliases: its `aliases` (or `alias`) property, a list.
 pub fn aliases(doc: &pyrite_model::Document) -> Vec<String> {
     let raw = doc.frontmatter.get("aliases").or_else(|| doc.frontmatter.get("alias"));
-    raw.map(|v| {
-        v.trim()
-            .trim_start_matches('[')
-            .trim_end_matches(']')
-            .split(',')
-            .map(|a| a.trim().trim_matches(['"', '\'']).to_string())
-            .filter(|a| !a.is_empty())
-            .collect()
-    })
-    .unwrap_or_default()
+    raw.map(pyrite_model::PropValue::items).unwrap_or_default()
 }
 
 /// The aliases of the note `target` matching `q`, then the note's name itself.

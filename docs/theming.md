@@ -35,6 +35,7 @@ app (:root, .theme-light | .theme-dark)
   switch (.is-enabled :hover)                                     an on/off setting: its track, its knob
   menu > item (.title .danger :hover :disabled)                   a context menu: icon and label
   editor > item (.action :hover), span.hint                       an empty tab: what to do
+  editor > properties, sidebar > properties > span.property-key, pill   a note's properties
   editor
     p (.footnote-def), h1…h6, blockquote (.callout .callout-title .callout-<type> .is-last), li (.ul .ol .task .done), pre (.fence .is-first .is-last),
     tr (.head .delimiter) > th | td, div (.math-block)              one per line
@@ -271,6 +272,7 @@ Source mode) are not saved. Names become file names (other characters turn into 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | `properties`, `span.property-key`, `pill` |
 | 2026-11-05 | minor | The system's fonts in the settings |
 | 2026-11-05 | minor | Mermaid: `shape.terminal`, `.done`, `.crit`, `.band` |
 | 2026-11-04 | minor | `sidebar input` (`:focus`): the search panel's field |

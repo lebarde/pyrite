@@ -90,6 +90,30 @@ impl FullscreenMode {
     }
 }
 
+/// How a note shows its properties on top (Obsidian's "Properties in document"). In Source
+/// mode they always show as YAML.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum PropertiesDisplay {
+    /// Each with its type's field.
+    #[default]
+    Visible,
+    /// Not in the note, only in the properties panel.
+    Hidden,
+    /// As the YAML of the file.
+    Source,
+}
+
+impl PropertiesDisplay {
+    pub fn name(self) -> &'static str {
+        match self {
+            PropertiesDisplay::Visible => "visible",
+            PropertiesDisplay::Hidden => "hidden",
+            PropertiesDisplay::Source => "source",
+        }
+    }
+}
+
 /// The name of a new note until the user chooses another (Settings › Files and links).
 pub const DEFAULT_NOTE_NAME: &str = "Untitled";
 
@@ -118,6 +142,8 @@ pub struct Options {
     pub local_graph_depth: usize,
     /// Opening the vault reopens the tabs that were open when it was left.
     pub restore_tabs: bool,
+    /// How notes show their properties.
+    pub properties_display: PropertiesDisplay,
     /// What full screen shows.
     pub fullscreen_mode: FullscreenMode,
     /// Focus Mode: the paragraphs other than the caret's are dimmed.
@@ -152,6 +178,7 @@ impl Default for Options {
             time_format: "HH:mm".into(),
             local_graph_depth: 2,
             restore_tabs: true,
+            properties_display: PropertiesDisplay::Visible,
             fullscreen_mode: FullscreenMode::Normal,
             focus_dim: false,
             focus_allow_delete: true,

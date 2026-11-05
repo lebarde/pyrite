@@ -1,5 +1,6 @@
 //! The editing session: document, selection, undo/redo, file, status. One per window/document.
 
+use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::{Arc, OnceLock};
 
@@ -137,6 +138,8 @@ pub struct Session {
     pub search_query: String,
     /// The vault's options: files and links, templates (`files.*`, `templates.*`).
     pub options: crate::options::Options,
+    /// The types chosen for property names, by lowercase name ([`crate::properties`]).
+    pub property_types: BTreeMap<String, crate::properties::PropType>,
     /// The vault's bookmarks (`bookmark.*`), loaded on first use ([`crate::bookmarks::of`]).
     pub bookmarks: crate::bookmarks::Bookmarks,
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
@@ -205,6 +208,7 @@ impl Session {
             access: FileAccess::Unrestricted,
             appearance: Appearance::default(),
             options: crate::options::Options::default(),
+            property_types: BTreeMap::new(),
             bookmarks: crate::bookmarks::Bookmarks::default(),
             recent_vaults: None,
             recent_commands: Vec::new(),
@@ -459,6 +463,7 @@ impl Session {
 fn same_document(a: &Document, b: &Document, titled: bool) -> bool {
     (!titled || a.title == b.title)
         && a.frontmatter == b.frontmatter
+        && a.source.frontmatter == b.source.frontmatter
         && a.blocks.len() == b.blocks.len()
         && a.blocks.iter().zip(&b.blocks).all(|(x, y)| Arc::ptr_eq(x, y))
 }

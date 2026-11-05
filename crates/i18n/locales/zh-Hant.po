@@ -2688,3 +2688,69 @@ msgstr "Pyrite 保留此鍵：請另選一個"
 
 msgid "Remove hotkey"
 msgstr "移除快捷鍵"
+
+msgid "Rename Property"
+msgstr "重新命名屬性"
+
+msgid "Set Property Type"
+msgstr "設定屬性類型"
+
+msgid "List Properties"
+msgstr "列出屬性"
+
+msgid "List All Properties"
+msgstr "列出所有屬性"
+
+msgid "Set Frontmatter Source"
+msgstr "設定中繼資料原始碼"
+
+msgid "Set Properties Display"
+msgstr "設定屬性顯示方式"
+
+msgid "Properties in document"
+msgstr "文件中的屬性"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "屬性在筆記頂端的顯示方式：顯示欄位、顯示為 YAML，或僅在側邊面板顯示"
+
+msgid "Visible"
+msgstr "可見"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "List"
+msgstr "清單"
+
+msgid "Number"
+msgstr "數字"
+
+msgid "Checkbox"
+msgstr "核取方塊"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Date & time"
+msgstr "日期和時間"
+
+msgid "Aliases"
+msgstr "別名"
+
+msgid "Add"
+msgstr "新增"
+
+msgid "All properties"
+msgstr "所有屬性"
+
+msgid "Open calendar"
+msgstr "開啟行事曆"
+
+msgid "Open link"
+msgstr "開啟連結"
+
+msgid "This value isn't of type {type}"
+msgstr "此值不是 {type} 類型"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "巢狀值需在筆記的 YAML 中編輯"

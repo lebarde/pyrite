@@ -2701,3 +2701,69 @@ msgstr "Pyrite beholder denne tasten: velg en annen"
 
 msgid "Remove hotkey"
 msgstr "Fjern hurtigtast"
+
+msgid "Rename Property"
+msgstr "Gi egenskap nytt navn"
+
+msgid "Set Property Type"
+msgstr "Angi egenskapstype"
+
+msgid "List Properties"
+msgstr "List egenskaper"
+
+msgid "List All Properties"
+msgstr "List alle egenskaper"
+
+msgid "Set Frontmatter Source"
+msgstr "Angi kilde for metadata"
+
+msgid "Set Properties Display"
+msgstr "Angi visning av egenskaper"
+
+msgid "Properties in document"
+msgstr "Egenskaper i dokumentet"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Hvordan egenskaper vises øverst i notater: med feltene sine, som YAML eller bare i sidepanelet"
+
+msgid "Visible"
+msgstr "Synlige"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Number"
+msgstr "Tall"
+
+msgid "Checkbox"
+msgstr "Avkrysningsboks"
+
+msgid "Date"
+msgstr "Dato"
+
+msgid "Date & time"
+msgstr "Dato og tid"
+
+msgid "Aliases"
+msgstr "Aliaser"
+
+msgid "Add"
+msgstr "Legg til"
+
+msgid "All properties"
+msgstr "Alle egenskaper"
+
+msgid "Open calendar"
+msgstr "Åpne kalender"
+
+msgid "Open link"
+msgstr "Åpne lenke"
+
+msgid "This value isn't of type {type}"
+msgstr "Denne verdien er ikke av typen {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Nestede verdier redigeres i notatets YAML"

@@ -2706,3 +2706,69 @@ msgstr "Pyrite пакідае гэту клавішу сабе: выберыце
 
 msgid "Remove hotkey"
 msgstr "Выдаліць спалучэнне клавіш"
+
+msgid "Rename Property"
+msgstr "Перайменаваць уласцівасць"
+
+msgid "Set Property Type"
+msgstr "Задаць тып уласцівасці"
+
+msgid "List Properties"
+msgstr "Спіс уласцівасцей"
+
+msgid "List All Properties"
+msgstr "Спіс усіх уласцівасцей"
+
+msgid "Set Frontmatter Source"
+msgstr "Задаць зыходны тэкст метаданых"
+
+msgid "Set Properties Display"
+msgstr "Задаць паказ уласцівасцей"
+
+msgid "Properties in document"
+msgstr "Уласцівасці ў дакуменце"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Як уласцівасці паказваюцца над нататкамі: з палямі, як YAML або толькі ў бакавой панэлі"
+
+msgid "Visible"
+msgstr "Бачныя"
+
+msgid "Text"
+msgstr "Тэкст"
+
+msgid "List"
+msgstr "Спіс"
+
+msgid "Number"
+msgstr "Лік"
+
+msgid "Checkbox"
+msgstr "Сцяжок"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Date & time"
+msgstr "Дата і час"
+
+msgid "Aliases"
+msgstr "Псеўданімы"
+
+msgid "Add"
+msgstr "Дадаць"
+
+msgid "All properties"
+msgstr "Усе ўласцівасці"
+
+msgid "Open calendar"
+msgstr "Адкрыць каляндар"
+
+msgid "Open link"
+msgstr "Адкрыць спасылку"
+
+msgid "This value isn't of type {type}"
+msgstr "Гэта значэнне не мае тыпу {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Укладзеныя значэнні рэдагуюцца ў YAML нататкі"

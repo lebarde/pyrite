@@ -2698,3 +2698,69 @@ msgstr "Pyrite giữ phím này: hãy chọn phím khác"
 
 msgid "Remove hotkey"
 msgstr "Xóa phím tắt"
+
+msgid "Rename Property"
+msgstr "Đổi tên thuộc tính"
+
+msgid "Set Property Type"
+msgstr "Đặt kiểu thuộc tính"
+
+msgid "List Properties"
+msgstr "Liệt kê thuộc tính"
+
+msgid "List All Properties"
+msgstr "Liệt kê tất cả thuộc tính"
+
+msgid "Set Frontmatter Source"
+msgstr "Đặt nguồn siêu dữ liệu"
+
+msgid "Set Properties Display"
+msgstr "Đặt cách hiển thị thuộc tính"
+
+msgid "Properties in document"
+msgstr "Thuộc tính trong tài liệu"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Cách hiển thị thuộc tính ở đầu ghi chú: kèm trường, dưới dạng YAML, hoặc chỉ trong bảng bên"
+
+msgid "Visible"
+msgstr "Hiển thị"
+
+msgid "Text"
+msgstr "Văn bản"
+
+msgid "List"
+msgstr "Danh sách"
+
+msgid "Number"
+msgstr "Số"
+
+msgid "Checkbox"
+msgstr "Hộp kiểm"
+
+msgid "Date"
+msgstr "Ngày"
+
+msgid "Date & time"
+msgstr "Ngày và giờ"
+
+msgid "Aliases"
+msgstr "Bí danh"
+
+msgid "Add"
+msgstr "Thêm"
+
+msgid "All properties"
+msgstr "Tất cả thuộc tính"
+
+msgid "Open calendar"
+msgstr "Mở lịch"
+
+msgid "Open link"
+msgstr "Mở liên kết"
+
+msgid "This value isn't of type {type}"
+msgstr "Giá trị này không thuộc kiểu {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Giá trị lồng nhau được sửa trong YAML của ghi chú"

@@ -2708,3 +2708,69 @@ msgstr "Pyrite pasilieka šį klavišą: pasirinkite kitą"
 
 msgid "Remove hotkey"
 msgstr "Pašalinti spartųjį klavišą"
+
+msgid "Rename Property"
+msgstr "Pervadinti savybę"
+
+msgid "Set Property Type"
+msgstr "Nustatyti savybės tipą"
+
+msgid "List Properties"
+msgstr "Išvardyti savybes"
+
+msgid "List All Properties"
+msgstr "Išvardyti visas savybes"
+
+msgid "Set Frontmatter Source"
+msgstr "Nustatyti metaduomenų šaltinį"
+
+msgid "Set Properties Display"
+msgstr "Nustatyti savybių rodymą"
+
+msgid "Properties in document"
+msgstr "Savybės dokumente"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Kaip savybės rodomos užrašų viršuje: su laukais, kaip YAML arba tik šoniniame skydelyje"
+
+msgid "Visible"
+msgstr "Matomos"
+
+msgid "Text"
+msgstr "Tekstas"
+
+msgid "List"
+msgstr "Sąrašas"
+
+msgid "Number"
+msgstr "Skaičius"
+
+msgid "Checkbox"
+msgstr "Žymimasis langelis"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Date & time"
+msgstr "Data ir laikas"
+
+msgid "Aliases"
+msgstr "Slapyvardžiai"
+
+msgid "Add"
+msgstr "Pridėti"
+
+msgid "All properties"
+msgstr "Visos savybės"
+
+msgid "Open calendar"
+msgstr "Atverti kalendorių"
+
+msgid "Open link"
+msgstr "Atverti nuorodą"
+
+msgid "This value isn't of type {type}"
+msgstr "Ši reikšmė nėra {type} tipo"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Įdėtosios reikšmės redaguojamos užrašo YAML"

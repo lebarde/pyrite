@@ -31,7 +31,7 @@ a typical user's time in the area (the column sums to 100).
 | Vault & File operations (notes, folders, atomic save) | 20 | 50% | ~25 | open (picker with recent vaults, last vault reopened at launch, `--vault`), create (`Untitled.md`, location setting), rename and move with links updated, delete to `.trash/`, attachments (drop to attach), atomic byte-exact save, autosave · changes made outside Pyrite detected and never overwritten, linear index (5,000 notes in 0.49 s), snapshots (File recovery) · missing: drag and drop in the explorer, Markdown links on rename |
 | Wikilinks & Link graph (resolution, backlinks) | 15 | 60% | ~15 | vault index kept current, Obsidian resolution (path, then shortest name match), follow by click or `Mod+Enter`, backlinks panel, `[[` suggestions with headings and aliases, links follow renames · missing: unlinked mentions, outgoing-links panel, block links, hover preview (#19) |
 | Navigation & Search (Quick Switcher, search, palette) | 10 | 55% | ~15 | fuzzy command palette and Quick Switcher, find/replace in the note, search pane with a query language, tags pane, outline · missing: regex and `line:`/`section:`, replace across files (#6), bookmarks, random note (#19) |
-| Visualizations & Properties (Graph, Canvas, YAML) | 10 | 45% | ~30 | properties panel, tags pane, global and local graph (filters, animation, SVG export, time-lapse), Canvas (JSON Canvas) · missing: typed properties (#8), force settings and groups (#11), canvas depth (#12) |
+| Visualizations & Properties (Graph, Canvas, YAML) | 10 | 45% | ~30 | typed properties (panel and note), tags pane, global and local graph (filters, animation, SVG export, time-lapse), Canvas (JSON Canvas) · missing: force settings and groups (#11), canvas depth (#12) |
 
 Weighted feature depth: **Σ weight × parity / 100 ≈ 51%** (was ≈ 42% before the search pane, panels, embeds, graph and canvas; ≈ 39% on 2026-10-20, ≈ 9.5% on 2026-10-17). The catalog's 100 % is coverage of 79 listed features, not this depth ([gaps.md](gaps.md) #22).
 
@@ -40,7 +40,7 @@ Weighted feature depth: **Σ weight × parity / 100 ≈ 51%** (was ≈ 42% befor
 | Audience | Ready | Hours to ~95% | Work that dominates |
 |---|---|---|---|
 | Full target | ~30% | ~450 h (plus ~465 h for extensions and the plugin bridge, [extensions.md](extensions.md)) | canvas, graph, settings, panes, plugins, themes |
-| Mainstream user | ~50% | ~130 h | outside changes and large vaults, Markdown rendering (callouts, math, code), navigation, settings, typed properties |
+| Mainstream user | ~50% | ~130 h | outside changes and large vaults, Markdown rendering (callouts, math, code), navigation, settings |
 | Essentials user | ~70% | ~11 h | the hand check of the alpha gate |
 
 Discounts applied to the mainstream and essentials numbers (each with its evidence): no person

@@ -2707,3 +2707,69 @@ msgstr "Pyrite e mban këtë tast: zgjidhni një tjetër"
 
 msgid "Remove hotkey"
 msgstr "Hiq shkurtoren"
+
+msgid "Rename Property"
+msgstr "Riemërto vetinë"
+
+msgid "Set Property Type"
+msgstr "Cakto llojin e vetisë"
+
+msgid "List Properties"
+msgstr "Listo vetitë"
+
+msgid "List All Properties"
+msgstr "Listo të gjitha vetitë"
+
+msgid "Set Frontmatter Source"
+msgstr "Cakto burimin e meta të dhënave"
+
+msgid "Set Properties Display"
+msgstr "Cakto shfaqjen e vetive"
+
+msgid "Properties in document"
+msgstr "Vetitë në dokument"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Si shfaqen vetitë mbi shënimet: me fushat e tyre, si YAML ose vetëm në panelin anësor"
+
+msgid "Visible"
+msgstr "E dukshme"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "List"
+msgstr "Listë"
+
+msgid "Number"
+msgstr "Numër"
+
+msgid "Checkbox"
+msgstr "Kuti zgjedhjeje"
+
+msgid "Date"
+msgstr "Datë"
+
+msgid "Date & time"
+msgstr "Datë dhe orë"
+
+msgid "Aliases"
+msgstr "Pseudonime"
+
+msgid "Add"
+msgstr "Shto"
+
+msgid "All properties"
+msgstr "Të gjitha vetitë"
+
+msgid "Open calendar"
+msgstr "Hap kalendarin"
+
+msgid "Open link"
+msgstr "Hap lidhjen"
+
+msgid "This value isn't of type {type}"
+msgstr "Kjo vlerë nuk është e llojit {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Vlerat e ndërfutura redaktohen te YAML i shënimit"

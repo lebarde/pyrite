@@ -2717,3 +2717,69 @@ msgstr "Coinníonn Pyrite an eochair seo: roghnaigh ceann eile"
 
 msgid "Remove hotkey"
 msgstr "Bain an t-aicearra"
+
+msgid "Rename Property"
+msgstr "Athainmnigh an t-airí"
+
+msgid "Set Property Type"
+msgstr "Socraigh cineál an airí"
+
+msgid "List Properties"
+msgstr "Liostaigh na hairíonna"
+
+msgid "List All Properties"
+msgstr "Liostaigh gach airí"
+
+msgid "Set Frontmatter Source"
+msgstr "Socraigh foinse na meiteashonraí"
+
+msgid "Set Properties Display"
+msgstr "Socraigh taispeáint na n-airíonna"
+
+msgid "Properties in document"
+msgstr "Airíonna sa cháipéis"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Conas a thaispeántar airíonna ag barr nótaí: lena réimsí, mar YAML, nó sa phainéal taoibh amháin"
+
+msgid "Visible"
+msgstr "Infheicthe"
+
+msgid "Text"
+msgstr "Téacs"
+
+msgid "List"
+msgstr "Liosta"
+
+msgid "Number"
+msgstr "Uimhir"
+
+msgid "Checkbox"
+msgstr "Ticbhosca"
+
+msgid "Date"
+msgstr "Dáta"
+
+msgid "Date & time"
+msgstr "Dáta agus am"
+
+msgid "Aliases"
+msgstr "Ailiasanna"
+
+msgid "Add"
+msgstr "Cuir leis"
+
+msgid "All properties"
+msgstr "Gach airí"
+
+msgid "Open calendar"
+msgstr "Oscail an féilire"
+
+msgid "Open link"
+msgstr "Oscail an nasc"
+
+msgid "This value isn't of type {type}"
+msgstr "Níl an luach seo den chineál {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Cuirtear luachanna neadaithe in eagar i YAML an nóta"

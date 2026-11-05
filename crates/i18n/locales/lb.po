@@ -2711,3 +2711,69 @@ msgstr "Pyrite behält dës Tast: wielt eng aner"
 
 msgid "Remove hotkey"
 msgstr "Tastekierzel ewechhuelen"
+
+msgid "Rename Property"
+msgstr "Eegeschaft ëmbenennen"
+
+msgid "Set Property Type"
+msgstr "Typ vun der Eegeschaft setzen"
+
+msgid "List Properties"
+msgstr "Eegeschaften oplëschten"
+
+msgid "List All Properties"
+msgstr "All Eegeschaften oplëschten"
+
+msgid "Set Frontmatter Source"
+msgstr "Quell vun de Metadonnéeë setzen"
+
+msgid "Set Properties Display"
+msgstr "Affichage vun den Eegeschafte setzen"
+
+msgid "Properties in document"
+msgstr "Eegeschaften am Dokument"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Wéi d'Eegeschaften uewen an den Notizen ugewise ginn: mat hire Felder, als YAML oder nëmmen am Säitepanel"
+
+msgid "Visible"
+msgstr "Siichtbar"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "List"
+msgstr "Lëscht"
+
+msgid "Number"
+msgstr "Zuel"
+
+msgid "Checkbox"
+msgstr "Kontrollkëschtchen"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date & time"
+msgstr "Datum an Zäit"
+
+msgid "Aliases"
+msgstr "Aliassen"
+
+msgid "Add"
+msgstr "Derbäisetzen"
+
+msgid "All properties"
+msgstr "All Eegeschaften"
+
+msgid "Open calendar"
+msgstr "Kalenner opmaachen"
+
+msgid "Open link"
+msgstr "Link opmaachen"
+
+msgid "This value isn't of type {type}"
+msgstr "Dëse Wäert ass net vum Typ {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Verschachtelt Wäerter ginn am YAML vun der Notiz geännert"

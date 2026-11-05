@@ -2708,3 +2708,69 @@ msgstr "A Pyrite megtartja ezt a billentyűt: válasszon másikat"
 
 msgid "Remove hotkey"
 msgstr "Billentyűparancs eltávolítása"
+
+msgid "Rename Property"
+msgstr "Tulajdonság átnevezése"
+
+msgid "Set Property Type"
+msgstr "Tulajdonság típusának beállítása"
+
+msgid "List Properties"
+msgstr "Tulajdonságok listázása"
+
+msgid "List All Properties"
+msgstr "Összes tulajdonság listázása"
+
+msgid "Set Frontmatter Source"
+msgstr "Metaadatok forrásának beállítása"
+
+msgid "Set Properties Display"
+msgstr "Tulajdonságok megjelenítésének beállítása"
+
+msgid "Properties in document"
+msgstr "Tulajdonságok a dokumentumban"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Hogyan jelennek meg a tulajdonságok a jegyzetek tetején: mezőkkel, YAML-ként vagy csak az oldalsó panelen"
+
+msgid "Visible"
+msgstr "Látható"
+
+msgid "Text"
+msgstr "Szöveg"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Number"
+msgstr "Szám"
+
+msgid "Checkbox"
+msgstr "Jelölőnégyzet"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Date & time"
+msgstr "Dátum és idő"
+
+msgid "Aliases"
+msgstr "Álnevek"
+
+msgid "Add"
+msgstr "Hozzáadás"
+
+msgid "All properties"
+msgstr "Összes tulajdonság"
+
+msgid "Open calendar"
+msgstr "Naptár megnyitása"
+
+msgid "Open link"
+msgstr "Hivatkozás megnyitása"
+
+msgid "This value isn't of type {type}"
+msgstr "Ez az érték nem {type} típusú"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "A beágyazott értékek a jegyzet YAML-jében szerkeszthetők"

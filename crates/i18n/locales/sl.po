@@ -2708,3 +2708,69 @@ msgstr "Pyrite obdrži to tipko: izberite drugo"
 
 msgid "Remove hotkey"
 msgstr "Odstrani bližnjico"
+
+msgid "Rename Property"
+msgstr "Preimenuj lastnost"
+
+msgid "Set Property Type"
+msgstr "Nastavi vrsto lastnosti"
+
+msgid "List Properties"
+msgstr "Izpiši lastnosti"
+
+msgid "List All Properties"
+msgstr "Izpiši vse lastnosti"
+
+msgid "Set Frontmatter Source"
+msgstr "Nastavi vir metapodatkov"
+
+msgid "Set Properties Display"
+msgstr "Nastavi prikaz lastnosti"
+
+msgid "Properties in document"
+msgstr "Lastnosti v dokumentu"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "Kako so lastnosti prikazane nad zapiski: s polji, kot YAML ali samo v stranskem podoknu"
+
+msgid "Visible"
+msgstr "Vidno"
+
+msgid "Text"
+msgstr "Besedilo"
+
+msgid "List"
+msgstr "Seznam"
+
+msgid "Number"
+msgstr "Število"
+
+msgid "Checkbox"
+msgstr "Potrditveno polje"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date & time"
+msgstr "Datum in čas"
+
+msgid "Aliases"
+msgstr "Vzdevki"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "All properties"
+msgstr "Vse lastnosti"
+
+msgid "Open calendar"
+msgstr "Odpri koledar"
+
+msgid "Open link"
+msgstr "Odpri povezavo"
+
+msgid "This value isn't of type {type}"
+msgstr "Ta vrednost ni vrste {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "Ugnezdene vrednosti se urejajo v YAML zapiska"

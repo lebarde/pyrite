@@ -2625,3 +2625,6 @@ msgstr "Skapad (nyast först)"
 
 msgid "Created (oldest first)"
 msgstr "Skapad (äldst först)"
+
+msgid "System Fonts"
+msgstr "Systemteckensnitt"

@@ -2636,3 +2636,6 @@ msgstr "Cruthaithe (is nuaí ar dtús)"
 
 msgid "Created (oldest first)"
 msgstr "Cruthaithe (is sine ar dtús)"
+
+msgid "System Fonts"
+msgstr "Clónna an chórais"

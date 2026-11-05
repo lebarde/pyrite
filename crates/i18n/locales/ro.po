@@ -2627,3 +2627,6 @@ msgstr "Creare (cele noi întâi)"
 
 msgid "Created (oldest first)"
 msgstr "Creare (cele vechi întâi)"
+
+msgid "System Fonts"
+msgstr "Fonturi de sistem"

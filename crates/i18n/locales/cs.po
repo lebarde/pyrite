@@ -2624,3 +2624,6 @@ msgstr "Vytvořeno (nejnovější první)"
 
 msgid "Created (oldest first)"
 msgstr "Vytvořeno (nejstarší první)"
+
+msgid "System Fonts"
+msgstr "Systémová písma"

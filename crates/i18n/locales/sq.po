@@ -2626,3 +2626,6 @@ msgstr "Krijuar (më të rejat së pari)"
 
 msgid "Created (oldest first)"
 msgstr "Krijuar (më të vjetrat së pari)"
+
+msgid "System Fonts"
+msgstr "Shkronjat e sistemit"

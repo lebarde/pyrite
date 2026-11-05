@@ -2622,3 +2622,6 @@ msgstr "შექმნილი (ჯერ ახალი)"
 
 msgid "Created (oldest first)"
 msgstr "შექმნილი (ჯერ ძველი)"
+
+msgid "System Fonts"
+msgstr "სისტემის შრიფტები"

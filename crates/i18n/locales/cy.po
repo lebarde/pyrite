@@ -2636,3 +2636,6 @@ msgstr "Crëwyd (y mwyaf newydd yn gyntaf)"
 
 msgid "Created (oldest first)"
 msgstr "Crëwyd (yr hynaf yn gyntaf)"
+
+msgid "System Fonts"
+msgstr "Ffontiau'r system"

@@ -58,18 +58,17 @@ pub fn describe(s: &Session) -> Value {
         .collect();
     let (light_theme, light_themes) = theme_choice(a.themes.light.as_ref(), Scheme::Light);
     let (dark_theme, dark_themes) = theme_choice(a.themes.dark.as_ref(), Scheme::Dark);
-    // The bundled families a font role can use; "default": the theme's own.
+    // The families a font role can use: the bundled ones, then the system's; "default": the
+    // theme's own.
     let fonts = |role: &str| -> Vec<(String, String, Value)> {
-        vec![
-            ("default".into(), "Theme default".into(), json!({"role": role})),
-            ("Liberation Sans".into(), "Liberation Sans".into(), json!({"role": role, "family": "Liberation Sans"})),
-            ("Libertinus Serif".into(), "Libertinus Serif".into(), json!({"role": role, "family": "Libertinus Serif"})),
-            (
-                "Liberation Mono".into(),
-                "Liberation Mono (typewriter)".into(),
-                json!({"role": role, "family": "Liberation Mono"}),
-            ),
-        ]
+        let option = |family: &str, label: String| (family.to_string(), label, json!({"role": role, "family": family}));
+        let mut list = vec![("default".to_string(), "Theme default".to_string(), json!({"role": role}))];
+        for family in crate::system_fonts::BUNDLED {
+            let label = if family == "Liberation Mono" { "Liberation Mono (typewriter)" } else { family };
+            list.push(option(family, label.to_string()));
+        }
+        list.extend(crate::system_fonts::families().iter().map(|f| option(&f.name, f.name.clone())));
+        list
     };
     let o = &s.options;
     let locations = [

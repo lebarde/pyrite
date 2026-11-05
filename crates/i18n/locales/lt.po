@@ -2627,3 +2627,6 @@ msgstr "Sukurta (naujausi pirmiau)"
 
 msgid "Created (oldest first)"
 msgstr "Sukurta (seniausi pirmiau)"
+
+msgid "System Fonts"
+msgstr "Sistemos šriftai"

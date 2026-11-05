@@ -579,7 +579,7 @@ pub fn for_command(id: &str) -> &'static str {
         "workspace.showProperties" => "property",
         "document.inspect" | "appearance.inspect" | "appearance.state" | "format.state" => "info",
         "document.setText" => "edit",
-        "document.setTitle" | "appearance.setFont" => "type",
+        "document.setTitle" | "appearance.setFont" | "appearance.systemFonts" => "type",
         "appearance.setScheme" | "appearance.toggleScheme" | "appearance.setSystemScheme" => "contrast",
         "appearance.setTheme" | "appearance.listThemes" => "palette",
         "appearance.addSnippet" | "appearance.removeSnippet" | "graph.data" => "braces",

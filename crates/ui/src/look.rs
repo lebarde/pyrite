@@ -8,6 +8,7 @@ use egui::{
     TextFormat, pos2,
 };
 use pyrite_engine::style::{ComputedStyle, Node, Rgba, StyleCache, Theme};
+use pyrite_engine::system_fonts::{self, Family, STYLES, style_slot};
 
 /// The bundled fonts ([`pyrite_engine::render::fonts`]), one egui family per face. Read when
 /// the fonts are installed, not copied into a table of this crate: a table built at compile time
@@ -32,6 +33,47 @@ fn bundled_fonts() -> [(&'static str, &'static [u8]); 11] {
 /// Register the bundled fonts: one egui family per face, egui's own fonts as fallbacks
 /// (symbols, emoji). The default proportional and monospace families use them too.
 pub fn install_fonts(ctx: &egui::Context) {
+    install_fonts_with(ctx, &[]);
+}
+
+/// A system family egui holds (see [`Look::sync_fonts`]).
+#[derive(Clone)]
+struct SystemFamily {
+    name: String,
+    /// Its egui families, by [`style_slot`].
+    styles: [FontFamily; STYLES],
+    /// The egui font each style shows in: the closest face the family has.
+    faces: [Option<String>; STYLES],
+    /// Its faces' data, by egui font name.
+    data: Vec<(String, Arc<FontData>)>,
+}
+
+impl SystemFamily {
+    /// Read the family's faces. `None` when it has none that can be read.
+    fn load(family: &Family) -> Option<SystemFamily> {
+        let key = |slot: usize| format!("system-{}-{slot}", family.name);
+        let mut data = Vec::new();
+        for slot in 0..STYLES {
+            if let Some(f) = family.load(slot) {
+                let mut font = FontData::from_owned(f.bytes);
+                font.index = f.index;
+                data.push((key(slot), Arc::new(font)));
+            }
+        }
+        if data.is_empty() {
+            return None;
+        }
+        Some(SystemFamily {
+            name: family.name.clone(),
+            styles: [0, 1, 2, 3].map(|slot| FontFamily::Name(format!("{}-style", key(slot)).into())),
+            faces: [0, 1, 2, 3].map(|slot| family.closest(slot).map(key)),
+            data,
+        })
+    }
+}
+
+/// [`install_fonts`], and the system families `system` beside them (with the same fallbacks).
+fn install_fonts_with(ctx: &egui::Context, system: &[SystemFamily]) {
     let mut defs = FontDefinitions::default();
     // The user's language may need a script the bundled fonts don't draw (Chinese, Japanese,
     // Korean, Armenian, Georgian): the system's font for it comes after them in every family.
@@ -57,6 +99,16 @@ pub fn install_fonts(ctx: &egui::Context) {
         let mut chain = vec![name.to_string()];
         chain.extend(fallbacks.iter().cloned());
         defs.families.insert(FontFamily::Name(name.into()), chain);
+    }
+    for family in system {
+        for (name, data) in &family.data {
+            defs.font_data.insert(name.clone(), Arc::clone(data));
+        }
+        for (style, face) in family.styles.iter().zip(&family.faces) {
+            let mut chain: Vec<String> = face.iter().cloned().collect();
+            chain.extend(fallbacks.iter().cloned());
+            defs.families.insert(style.clone(), chain);
+        }
     }
     if let Some(p) = defs.families.get_mut(&FontFamily::Proportional) {
         p.insert(0, "sans".into());
@@ -178,11 +230,22 @@ fn face_of(name: &str) -> Option<Face> {
 /// serif or monospace), with its weight and slant. Without the bundled fonts (`named: false`,
 /// before they are loaded) egui's default families.
 pub fn family(s: &ComputedStyle, named: bool) -> FontFamily {
-    let face = s.font_family.iter().find_map(|f| face_of(f)).unwrap_or(Face::Sans);
+    family_among(s, named, &[])
+}
+
+/// [`family`], a family of `system` taken by its name: the first name of `font-family` that
+/// is a system family or a kind of face decides.
+fn family_among(s: &ComputedStyle, named: bool, system: &[SystemFamily]) -> FontFamily {
+    let bold = s.font_weight >= 600;
+    let of_system = |f: &String| system.iter().find(|y| y.name.eq_ignore_ascii_case(f));
+    let first = s.font_family.iter().find(|f| of_system(f).is_some() || face_of(f).is_some());
+    if named && let Some(style) = first.and_then(of_system).and_then(|y| y.styles.get(style_slot(bold, s.italic))) {
+        return style.clone();
+    }
+    let face = first.and_then(|f| face_of(f)).unwrap_or(Face::Sans);
     if !named {
         return if face == Face::Mono { FontFamily::Monospace } else { FontFamily::Proportional };
     }
-    let bold = s.font_weight >= 600;
     let name = match (face, bold, s.italic) {
         // Liberation Mono has no italic.
         (Face::Mono, true, _) => "mono-bold",
@@ -204,16 +267,12 @@ pub fn math_family(named: bool) -> FontFamily {
     if named { FontFamily::Name("math".into()) } else { FontFamily::Proportional }
 }
 
-pub fn font(s: &ComputedStyle, named: bool) -> FontId {
-    FontId::new(s.font_size, family(s, named))
-}
-
-/// A text format for a run in the style `s`.
-pub fn text_format(s: &ComputedStyle, named: bool) -> TextFormat {
+/// A text format for a run in the style `s`, in `font`.
+fn text_format(s: &ComputedStyle, font: FontId) -> TextFormat {
     let c = tint(s.color, s);
     let deco = Stroke::new((s.font_size / 14.0).max(1.0), s.decoration_color.map_or(c, |d| tint(d, s)));
     TextFormat {
-        font_id: font(s, named),
+        font_id: font,
         extra_letter_spacing: s.letter_spacing,
         line_height: Some((s.font_size * s.line_height).round()),
         color: c,
@@ -238,6 +297,15 @@ pub struct Look {
     visuals_for: u64,
     /// The bundled font families can be used (they are loaded one frame after installing).
     pub fonts_ready: bool,
+    /// The system families the settings ask for ([`Look::sync_fonts`]).
+    wanted_fonts: Vec<String>,
+    /// Every system family given to egui so far: it keeps them all, so that a text laid out
+    /// meanwhile never names a family egui no longer has (egui panics on that).
+    held_fonts: Vec<SystemFamily>,
+    /// Those in use.
+    system: Vec<SystemFamily>,
+    /// Those to use from the next frame on (egui takes new fonts at the start of a frame).
+    next_system: Option<Vec<SystemFamily>>,
     /// How many times egui rebuilt its glyph atlas (see [`Look::watch_atlas`]).
     atlas_epoch: u64,
     /// The atlas' fill ratio at the last frame, and the scale it was drawn at.
@@ -255,6 +323,10 @@ impl Look {
             cache: StyleCache::new(),
             visuals_for: 0,
             fonts_ready: false,
+            wanted_fonts: Vec::new(),
+            held_fonts: Vec::new(),
+            system: Vec::new(),
+            next_system: None,
             atlas_epoch: 0,
             atlas_seen: (0.0, 0.0),
             #[cfg(test)]
@@ -267,6 +339,37 @@ impl Look {
         if theme.version() != self.theme.version() {
             self.theme = Arc::clone(theme);
         }
+    }
+
+    /// Follow the fonts the settings name: a system family (`wanted`, bundled ones left out)
+    /// is read the first time it is asked for, and used from the next frame on. A name the
+    /// system doesn't have shows in the theme's generic family. Call once a frame, after the
+    /// bundled fonts are installed.
+    pub fn sync_fonts(&mut self, ctx: &egui::Context, wanted: &[&str]) {
+        if let Some(next) = self.next_system.take() {
+            self.system = next;
+            // Laid-out text names the old fonts.
+            self.atlas_epoch = self.atlas_epoch.wrapping_add(1);
+            ctx.request_repaint();
+        }
+        if self.wanted_fonts.iter().map(String::as_str).eq(wanted.iter().copied()) {
+            return;
+        }
+        self.wanted_fonts = wanted.iter().map(|w| (*w).to_string()).collect();
+        let mut added = false;
+        for name in wanted {
+            let known = self.held_fonts.iter().any(|f| f.name == *name);
+            if let Some(family) = system_fonts::family(name).filter(|_| !known).and_then(SystemFamily::load) {
+                self.held_fonts.push(family);
+                added = true;
+            }
+        }
+        if added {
+            install_fonts_with(ctx, &self.held_fonts);
+        }
+        let in_use = self.held_fonts.iter().filter(|f| wanted.contains(&f.name.as_str())).cloned().collect();
+        self.next_system = Some(in_use);
+        ctx.request_repaint();
     }
 
     /// Notice when egui rebuilt its glyph atlas (it does when the atlas is 80 % full, or the
@@ -296,11 +399,11 @@ impl Look {
     }
 
     pub fn font(&self, s: &ComputedStyle) -> FontId {
-        font(s, self.fonts_ready)
+        FontId::new(s.font_size, family_among(s, self.fonts_ready, &self.system))
     }
 
     pub fn text_format(&self, s: &ComputedStyle) -> TextFormat {
-        text_format(s, self.fonts_ready)
+        text_format(s, self.font(s))
     }
 
     /// The style of a path under the root (`app` with the scheme class is prepended).

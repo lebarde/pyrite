@@ -2630,3 +2630,6 @@ msgstr "Ginawa (pinakabago muna)"
 
 msgid "Created (oldest first)"
 msgstr "Ginawa (pinakaluma muna)"
+
+msgid "System Fonts"
+msgstr "Mga font ng system"

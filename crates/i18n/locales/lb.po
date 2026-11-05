@@ -2630,3 +2630,6 @@ msgstr "Erstallt (nei fir d'éischt)"
 
 msgid "Created (oldest first)"
 msgstr "Erstallt (al fir d'éischt)"
+
+msgid "System Fonts"
+msgstr "Systemschrëften"

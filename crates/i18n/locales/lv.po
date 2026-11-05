@@ -2626,3 +2626,6 @@ msgstr "Izveidots (jaunākie vispirms)"
 
 msgid "Created (oldest first)"
 msgstr "Izveidots (vecākie vispirms)"
+
+msgid "System Fonts"
+msgstr "Sistēmas fonti"

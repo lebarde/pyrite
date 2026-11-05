@@ -2620,3 +2620,6 @@ msgstr "Dicipta (terbaharu dahulu)"
 
 msgid "Created (oldest first)"
 msgstr "Dicipta (terlama dahulu)"
+
+msgid "System Fonts"
+msgstr "Fon sistem"

@@ -248,6 +248,9 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("none: the theme's own")
             .example(r#"{"size": 18}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.systemFonts", "System Fonts", "Settings › Appearance", system_fonts)
+            .note("the families installed, by name: what `appearance.setFont` can use besides the bundled ones")
+            .keeps_document(),
         CommandSpec::new("appearance.setFont", "Set Font", "Settings › Appearance", set_font)
             .note("no family: the theme's own")
             .example(r#"{"role": "text", "family": "Libertinus Serif"}"#)
@@ -639,6 +642,11 @@ fn set_font_size(s: &mut Session, v: FontSize) -> CmdResult {
     s.appearance.settings.font_size = size;
     s.appearance.rebuild();
     done(s, json!({"fontSize": size}))
+}
+
+fn system_fonts(_: &mut Session, _: NoParams) -> CmdResult {
+    let families: Vec<&str> = crate::system_fonts::families().iter().map(|f| f.name.as_str()).collect();
+    Ok(json!({"families": families}))
 }
 
 fn set_font(s: &mut Session, v: SetFont) -> CmdResult {

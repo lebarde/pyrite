@@ -2626,3 +2626,6 @@ msgstr "Búið til (nýjast fyrst)"
 
 msgid "Created (oldest first)"
 msgstr "Búið til (elst fyrst)"
+
+msgid "System Fonts"
+msgstr "Kerfisletur"

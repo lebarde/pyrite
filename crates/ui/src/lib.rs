@@ -44,6 +44,7 @@ use std::sync::mpsc::{Receiver, Sender};
 
 use egui::{Color32, Stroke};
 use pyrite_engine::Session;
+use pyrite_engine::appearance::FontRole;
 use pyrite_engine::render::Mode;
 use pyrite_engine::style::Node;
 use serde_json::{Value, json};
@@ -478,6 +479,15 @@ impl App {
             look::install_fonts(&ctx);
             self.fonts_installed = true;
             ctx.request_repaint();
+        }
+        if self.look.fonts_ready {
+            let settings = &self.session.appearance.settings;
+            let wanted: Vec<&str> = FontRole::ALL
+                .iter()
+                .filter_map(|r| settings.font(*r))
+                .filter(|f| !pyrite_engine::system_fonts::BUNDLED.contains(f))
+                .collect();
+            self.look.sync_fonts(&ctx, &wanted);
         }
         self.look.watch_atlas(&ctx);
         self.now = ctx.input(|i| i.time);

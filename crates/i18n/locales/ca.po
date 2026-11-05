@@ -2628,3 +2628,6 @@ msgstr "Creació (primer els recents)"
 
 msgid "Created (oldest first)"
 msgstr "Creació (primer els antics)"
+
+msgid "System Fonts"
+msgstr "Tipus de lletra del sistema"

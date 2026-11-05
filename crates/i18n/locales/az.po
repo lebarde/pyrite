@@ -2621,3 +2621,6 @@ msgstr "Yaradılıb (əvvəlcə yeni)"
 
 msgid "Created (oldest first)"
 msgstr "Yaradılıb (əvvəlcə köhnə)"
+
+msgid "System Fonts"
+msgstr "Sistem şriftləri"

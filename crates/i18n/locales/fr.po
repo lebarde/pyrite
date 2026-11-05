@@ -2722,3 +2722,6 @@ msgstr "Création (récents d'abord)"
 
 msgid "Created (oldest first)"
 msgstr "Création (anciens d'abord)"
+
+msgid "System Fonts"
+msgstr "Polices du système"

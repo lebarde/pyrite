@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-05 · **Change:** minor (diagrams: `.terminal`, `.done`, `.crit`, `.band`) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-05 · **Change:** minor (the system's fonts) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -171,7 +171,7 @@ mention go back to their initial value).
 | `color` | yes | a colour |
 | `background`, `background-color` | no | a colour (`background`: or `none`); images and gradients are refused |
 | `font` | yes | `[style ∥ weight]? size[/line-height]? family, …` |
-| `font-family` | yes | names, quoted or not; generic `sans-serif`, `serif`, `monospace` |
+| `font-family` | yes | names, quoted or not; generic `sans-serif`, `serif`, `monospace`; a system family chosen in the settings (`appearance.setFont`, `appearance.systemFonts`) shows by its name, and any other name as the kind of face it says (a theme alone can't load a system family; the PDF keeps its bundled fonts) |
 | `font-size` | yes | a length, `%` of the parent, `xx-small`…`xx-large`, `smaller`, `larger` |
 | `font-weight` | yes | `normal`, `bold`, `bolder`, `lighter`, 1–1000 |
 | `font-style` | yes | `normal`, `italic`, `oblique` |
@@ -267,6 +267,7 @@ Source mode) are not saved. Names become file names (other characters turn into 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | The system's fonts in the settings |
 | 2026-11-05 | minor | Mermaid: `shape.terminal`, `.done`, `.crit`, `.band` |
 | 2026-11-04 | minor | `sidebar input` (`:focus`): the search panel's field |
 | 2026-11-04 | minor | Code blocks: `pre.is-first`, `pre.is-last` while their fences are hidden, `span.code-language` |

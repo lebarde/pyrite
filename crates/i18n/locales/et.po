@@ -2621,3 +2621,6 @@ msgstr "Loodud (uusimad eespool)"
 
 msgid "Created (oldest first)"
 msgstr "Loodud (vanimad eespool)"
+
+msgid "System Fonts"
+msgstr "Süsteemi fondid"

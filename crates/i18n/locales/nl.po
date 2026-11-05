@@ -2628,3 +2628,6 @@ msgstr "Gemaakt (nieuwste eerst)"
 
 msgid "Created (oldest first)"
 msgstr "Gemaakt (oudste eerst)"
+
+msgid "System Fonts"
+msgstr "Systeemlettertypen"

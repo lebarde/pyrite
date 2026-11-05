@@ -2628,3 +2628,6 @@ msgstr "Създадени (първо новите)"
 
 msgid "Created (oldest first)"
 msgstr "Създадени (първо старите)"
+
+msgid "System Fonts"
+msgstr "Системни шрифтове"

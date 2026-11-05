@@ -2620,3 +2620,6 @@ msgstr "Opprettet (nyeste først)"
 
 msgid "Created (oldest first)"
 msgstr "Opprettet (eldste først)"
+
+msgid "System Fonts"
+msgstr "Systemskrifter"

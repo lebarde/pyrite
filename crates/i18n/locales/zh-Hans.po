@@ -2607,3 +2607,6 @@ msgstr "创建时间 (最新优先)"
 
 msgid "Created (oldest first)"
 msgstr "创建时间 (最早优先)"
+
+msgid "System Fonts"
+msgstr "系统字体"

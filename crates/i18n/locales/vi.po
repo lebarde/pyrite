@@ -2617,3 +2617,6 @@ msgstr "Tạo (mới nhất trước)"
 
 msgid "Created (oldest first)"
 msgstr "Tạo (cũ nhất trước)"
+
+msgid "System Fonts"
+msgstr "Phông chữ hệ thống"

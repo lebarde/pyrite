@@ -2632,3 +2632,6 @@ msgstr "Δημιουργία (νεότερα πρώτα)"
 
 msgid "Created (oldest first)"
 msgstr "Δημιουργία (παλαιότερα πρώτα)"
+
+msgid "System Fonts"
+msgstr "Γραμματοσειρές συστήματος"

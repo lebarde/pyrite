@@ -2628,3 +2628,6 @@ msgstr "Sorrera (berrienak lehenik)"
 
 msgid "Created (oldest first)"
 msgstr "Sorrera (zaharrenak lehenik)"
+
+msgid "System Fonts"
+msgstr "Sistemako letra-tipoak"

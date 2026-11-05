@@ -2632,3 +2632,6 @@ msgstr "Maħluq (l-aktar ġodda l-ewwel)"
 
 msgid "Created (oldest first)"
 msgstr "Maħluq (l-eqdem l-ewwel)"
+
+msgid "System Fonts"
+msgstr "Tipi tal-ittri tas-sistema"

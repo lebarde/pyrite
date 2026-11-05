@@ -2627,3 +2627,6 @@ msgstr "Создано (сначала новые)"
 
 msgid "Created (oldest first)"
 msgstr "Создано (сначала старые)"
+
+msgid "System Fonts"
+msgstr "Системные шрифты"

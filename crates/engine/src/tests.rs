@@ -716,6 +716,8 @@ fn every_text_the_window_shows_is_translated() {
     }
     let mut names = vec!["Liberation Mono"];
     names.extend(Lang::ALL.iter().map(|l| l.name()));
+    // (The system's fonts go by their own names.)
+    names.extend(crate::system_fonts::families().iter().map(|f| f.name.as_str()));
     let desc = crate::cmd::settings::describe(&s);
     for sec in desc["sections"].as_array().into_iter().flatten() {
         check(sec["label"].as_str().unwrap_or(""), "section");

@@ -643,8 +643,13 @@ fn font_dirs() -> Vec<PathBuf> {
     dirs
 }
 
+/// A font file's bytes.
+pub fn read_font(path: &Path) -> Option<Vec<u8>> {
+    read_bytes(&FileAccess::Unrestricted, path, MAX_FONT_BYTES).ok()
+}
+
 /// Every font file under the font folders, by lower-case file name (the first found wins).
-fn font_files() -> Vec<(String, PathBuf)> {
+pub(crate) fn font_files() -> Vec<(String, PathBuf)> {
     let mut out = Vec::new();
     let mut seen = 0usize;
     let mut stack: Vec<(PathBuf, u32)> = font_dirs().into_iter().map(|d| (d, 0)).collect();

@@ -2622,3 +2622,6 @@ msgstr "Oluşturulma (önce yeni)"
 
 msgid "Created (oldest first)"
 msgstr "Oluşturulma (önce eski)"
+
+msgid "System Fonts"
+msgstr "Sistem yazı tipleri"

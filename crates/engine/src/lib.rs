@@ -35,6 +35,7 @@ pub mod relink;
 pub mod sample;
 mod session;
 pub mod synthetic;
+pub mod system_fonts;
 pub mod tabs;
 pub mod vault;
 pub mod window;

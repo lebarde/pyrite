@@ -2609,3 +2609,6 @@ msgstr "作成日 (新しい順)"
 
 msgid "Created (oldest first)"
 msgstr "作成日 (古い順)"
+
+msgid "System Fonts"
+msgstr "システムフォント"

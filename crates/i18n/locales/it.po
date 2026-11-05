@@ -2720,3 +2720,6 @@ msgstr "Creazione (prima i recenti)"
 
 msgid "Created (oldest first)"
 msgstr "Creazione (prima i vecchi)"
+
+msgid "System Fonts"
+msgstr "Caratteri di sistema"

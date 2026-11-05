@@ -2627,3 +2627,6 @@ msgstr "Létrehozás (legújabb elöl)"
 
 msgid "Created (oldest first)"
 msgstr "Létrehozás (legrégebbi elöl)"
+
+msgid "System Fonts"
+msgstr "Rendszerbetűtípusok"

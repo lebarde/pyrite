@@ -2629,3 +2629,6 @@ msgstr "Luotu (uusin ensin)"
 
 msgid "Created (oldest first)"
 msgstr "Luotu (vanhin ensin)"
+
+msgid "System Fonts"
+msgstr "Järjestelmän fontit"

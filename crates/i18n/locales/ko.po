@@ -2608,3 +2608,6 @@ msgstr "생성일 (최신순)"
 
 msgid "Created (oldest first)"
 msgstr "생성일 (오래된순)"
+
+msgid "System Fonts"
+msgstr "시스템 글꼴"

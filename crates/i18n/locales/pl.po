@@ -2625,3 +2625,6 @@ msgstr "Utworzono (najnowsze najpierw)"
 
 msgid "Created (oldest first)"
 msgstr "Utworzono (najstarsze najpierw)"
+
+msgid "System Fonts"
+msgstr "Czcionki systemowe"

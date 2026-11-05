@@ -2626,3 +2626,6 @@ msgstr "Ստեղծված (սկզբում՝ նորերը)"
 
 msgid "Created (oldest first)"
 msgstr "Ստեղծված (սկզբում՝ հները)"
+
+msgid "System Fonts"
+msgstr "Համակարգի տառատեսակներ"

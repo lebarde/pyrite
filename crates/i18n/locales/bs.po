@@ -2627,3 +2627,6 @@ msgstr "Kreirano (prvo novije)"
 
 msgid "Created (oldest first)"
 msgstr "Kreirano (prvo starije)"
+
+msgid "System Fonts"
+msgstr "Sistemski fontovi"

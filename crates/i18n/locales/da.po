@@ -2664,3 +2664,39 @@ msgstr "CSS-stumper"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr ".css-filerne i boksens mappe .pyrite/snippets: hver føjes til temaet, når den er slået til"
+
+msgid "List Hotkeys"
+msgstr "Vis genveje"
+
+msgid "Set Hotkey"
+msgstr "Angiv genvej"
+
+msgid "Reset Hotkey"
+msgstr "Nulstil genvej"
+
+msgid "Settings › Hotkeys"
+msgstr "Indstillinger › Genveje"
+
+msgid "Hotkeys"
+msgstr "Tastaturgenveje"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Klik på en kommandos taster for at ændre dem. Genveje gemmes med boksen"
+
+msgid "Filter commands…"
+msgstr "Filtrer kommandoer…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Tryk på tasterne… Esc annullerer"
+
+msgid "Already used by {command}"
+msgstr "Bruges allerede af {command}"
+
+msgid "Reassign"
+msgstr "Tildel igen"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite beholder denne tast: vælg en anden"
+
+msgid "Remove hotkey"
+msgstr "Fjern genvej"

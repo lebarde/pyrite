@@ -255,7 +255,7 @@ impl Explorer {
                         }
                     }
                 });
-                let key = |id: &str| s.registry().get(id).map_or("", |c| c.shortcut);
+                let key = |id: &str| s.registry().get(id).map_or("", |c| s.shortcut(c));
                 let folder = crate::panels::icon_button(
                     ui,
                     look,

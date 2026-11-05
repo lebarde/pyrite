@@ -2671,3 +2671,39 @@ msgstr "CSS fragmenti"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Glabātavas mapes .pyrite/snippets .css faili: ieslēgts katrs papildina motīvu"
+
+msgid "List Hotkeys"
+msgstr "Uzskaitīt īsinājumtaustiņus"
+
+msgid "Set Hotkey"
+msgstr "Iestatīt īsinājumtaustiņu"
+
+msgid "Reset Hotkey"
+msgstr "Atiestatīt īsinājumtaustiņu"
+
+msgid "Settings › Hotkeys"
+msgstr "Iestatījumi › Īsinājumtaustiņi"
+
+msgid "Hotkeys"
+msgstr "Īsinājumtaustiņi"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Noklikšķiniet uz komandas taustiņiem, lai tos mainītu. Īsinājumtaustiņi tiek saglabāti kopā ar glabātavu"
+
+msgid "Filter commands…"
+msgstr "Filtrēt komandas…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Nospiediet taustiņus… Esc, lai atceltu"
+
+msgid "Already used by {command}"
+msgstr "Jau izmanto {command}"
+
+msgid "Reassign"
+msgstr "Piešķirt no jauna"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite patur šo taustiņu: izvēlieties citu"
+
+msgid "Remove hotkey"
+msgstr "Noņemt īsinājumtaustiņu"

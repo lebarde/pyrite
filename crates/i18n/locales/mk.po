@@ -2672,3 +2672,39 @@ msgstr "CSS исечоци"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Датотеките .css од папката .pyrite/snippets на трезорот: секоја ја дополнува темата кога е вклучена"
+
+msgid "List Hotkeys"
+msgstr "Список на кратенки"
+
+msgid "Set Hotkey"
+msgstr "Постави кратенка"
+
+msgid "Reset Hotkey"
+msgstr "Врати кратенка"
+
+msgid "Settings › Hotkeys"
+msgstr "Поставки › Кратенки"
+
+msgid "Hotkeys"
+msgstr "Кратенки на тастатурата"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Кликнете на копчињата на командата за да ги промените. Кратенките се зачувуваат со трезорот"
+
+msgid "Filter commands…"
+msgstr "Филтрирај команди…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Притиснете ги копчињата… Esc за откажување"
+
+msgid "Already used by {command}"
+msgstr "Веќе го користи {command}"
+
+msgid "Reassign"
+msgstr "Додели повторно"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite го задржува ова копче: изберете друго"
+
+msgid "Remove hotkey"
+msgstr "Отстрани кратенка"

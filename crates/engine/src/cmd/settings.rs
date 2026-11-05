@@ -41,7 +41,8 @@ fn choice(
 ///   means);
 /// - `color`: `value` is `#rrggbb` (or null: the theme's own), set with `{param: colour}`, reset
 ///   with `{}`;
-/// - `actions`: no value, a button for each of `actions` (`label`, `command`, `enabled`).
+/// - `actions`: no value, a button for each of `actions` (`label`, `command`, `enabled`);
+/// - `hotkeys`: no value: the list of [`Session::hotkeys`], changed with `hotkeys.set`.
 ///
 /// `params`, when there: more parameters of its command. `literal`: `label` is a name of the
 /// user's, not a text to translate.
@@ -147,6 +148,9 @@ pub fn describe(s: &Session) -> Value {
     ]});
     if let Some(sections) = description.get_mut("sections").and_then(Value::as_array_mut) {
         sections.push(snippets_section(s));
+        sections.push(json!({"id": "hotkeys", "label": "Hotkeys", "settings": [
+            {"id": "hotkeys", "label": "Hotkeys", "doc": "Click a command's keys to change them. Hotkeys are saved with the vault", "kind": "hotkeys"},
+        ]}));
     }
     description
 }

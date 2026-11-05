@@ -5,7 +5,7 @@ use egui::{Key, Modifiers};
 use pyrite_engine::render::Mode;
 use serde_json::{Value, json};
 
-use crate::{App, canvas};
+use crate::{App, canvas, params};
 
 impl App {
     /// Keys become commands through the registry; typed text becomes `text.insert`. Up, Down,
@@ -195,15 +195,19 @@ impl App {
             return;
         }
         self.editor.reset_goal();
-        let reg = self.session.registry();
-        if let Some(spec) = reg.by_shortcut(&name) {
-            let id = spec.id;
-            self.run(id, json!({}));
+        if let Some(spec) = self.session.by_shortcut(&name) {
+            let (id, example) = (spec.id, spec.example);
+            // A key gives no parameters: as from the palette, the command asks for them.
+            if params::needs_params(spec.shape.as_ref()) && id != "file.rename" {
+                self.ask_params(id, example);
+            } else {
+                self.run(id, json!({}));
+            }
             self.editor.reveal = true;
         } else if modifiers.shift {
             // Shift + a caret key extends the selection.
             let plain = shortcut_name(key, modifiers.command, false, modifiers.alt);
-            if let Some(spec) = reg.by_shortcut(&plain).filter(|s| s.moves_caret) {
+            if let Some(spec) = self.session.by_shortcut(&plain).filter(|s| s.moves_caret) {
                 let id = spec.id;
                 let extends = spec.shape.as_ref().is_some_and(|s| s.names().contains(&"extend"));
                 self.run(id, if extends { json!({"extend": true}) } else { json!({}) });

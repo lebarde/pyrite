@@ -77,7 +77,7 @@ impl App {
         let spec = self.session.registry().get(id)?;
         let icon = icon.unwrap_or(spec.icon);
         let why = (spec.enabled)(&self.session).or(off);
-        let (label, shortcut) = (tr(spec.label), spec.shortcut);
+        let (label, shortcut) = (tr(spec.label), self.session.shortcut(spec).to_string());
         let why = why.map(tr);
         let (rect, resp) = ui.allocate_exact_size(Vec2::splat(BUTTON), Sense::click());
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, why.is_none(), label));
@@ -96,7 +96,7 @@ impl App {
         let tip = match why {
             Some(reason) => format!("{label} — {reason}"),
             None if shortcut.is_empty() => label.to_string(),
-            None => format!("{label} ({})", key_label(shortcut)),
+            None => format!("{label} ({})", key_label(&shortcut)),
         };
         Some((resp.on_hover_text(tip), why.is_none()))
     }

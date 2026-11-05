@@ -30,6 +30,7 @@ pub mod tabs;
 pub mod titlebar;
 
 mod dialogs;
+mod hotkeys;
 mod keys;
 mod palette;
 mod panes;

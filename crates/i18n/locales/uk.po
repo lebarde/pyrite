@@ -2670,3 +2670,39 @@ msgstr "Фрагменти CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Файли .css із теки .pyrite/snippets сховища: кожен доповнює тему, коли ввімкнений"
+
+msgid "List Hotkeys"
+msgstr "Список гарячих клавіш"
+
+msgid "Set Hotkey"
+msgstr "Призначити гарячу клавішу"
+
+msgid "Reset Hotkey"
+msgstr "Скинути гарячу клавішу"
+
+msgid "Settings › Hotkeys"
+msgstr "Налаштування › Гарячі клавіші"
+
+msgid "Hotkeys"
+msgstr "Гарячі клавіші"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Натисніть на клавіші команди, щоб змінити їх. Гарячі клавіші зберігаються разом зі сховищем"
+
+msgid "Filter commands…"
+msgstr "Фільтр команд…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Натисніть клавіші… Esc для скасування"
+
+msgid "Already used by {command}"
+msgstr "Уже використовує: {command}"
+
+msgid "Reassign"
+msgstr "Перепризначити"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite залишає цю клавішу собі: виберіть іншу"
+
+msgid "Remove hotkey"
+msgstr "Видалити гарячу клавішу"

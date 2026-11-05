@@ -317,6 +317,9 @@ fn every_setting_is_a_command_that_accepts_its_values() {
     let mut count = 0;
     for sec in desc["sections"].as_array().unwrap() {
         for set in sec["settings"].as_array().unwrap() {
+            if set["kind"] == json!("hotkeys") {
+                continue;
+            }
             if set["kind"] == json!("actions") {
                 for action in set["actions"].as_array().unwrap() {
                     s.run(action["command"].as_str().unwrap(), &json!({})).unwrap();

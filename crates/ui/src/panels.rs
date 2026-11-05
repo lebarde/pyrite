@@ -25,7 +25,7 @@ pub fn switcher(
     ui.horizontal(|ui| {
         for &(id, on) in views {
             let Some(spec) = s.registry().get(id) else { continue };
-            if icon_button(ui, look, panel, spec.icon, tr(spec.label), spec.shortcut, Some(on)).clicked() && !on {
+            if icon_button(ui, look, panel, spec.icon, tr(spec.label), s.shortcut(spec), Some(on)).clicked() && !on {
                 ask = Some(Ask::Run(id, json!({})));
             }
         }

@@ -2671,3 +2671,39 @@ msgstr "CSS исечци"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Датотеке .css из фасцикле .pyrite/snippets трезора: свака допуњује тему кад је укључена"
+
+msgid "List Hotkeys"
+msgstr "Списак пречица"
+
+msgid "Set Hotkey"
+msgstr "Постави пречицу"
+
+msgid "Reset Hotkey"
+msgstr "Врати пречицу"
+
+msgid "Settings › Hotkeys"
+msgstr "Подешавања › Пречице"
+
+msgid "Hotkeys"
+msgstr "Пречице на тастатури"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Кликните тастере команде да бисте их променили. Пречице се чувају са трезором"
+
+msgid "Filter commands…"
+msgstr "Филтрирај команде…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Притисните тастере… Esc за отказивање"
+
+msgid "Already used by {command}"
+msgstr "Већ користи {command}"
+
+msgid "Reassign"
+msgstr "Додели поново"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite задржава овај тастер: изаберите други"
+
+msgid "Remove hotkey"
+msgstr "Уклони пречицу"

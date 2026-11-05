@@ -31,10 +31,7 @@ fn shortcut_names_match_the_registry() {
     assert_eq!(shortcut_name(egui::Key::Backtick, true, true, false), "Mod+Shift+`");
     assert_eq!(shortcut_name(egui::Key::Quote, true, true, false), "Mod+Shift+'");
     let s = Session::new(sample_document());
-    assert_eq!(
-        s.registry().by_shortcut(&shortcut_name(egui::Key::Z, true, false, false)).map(|c| c.id),
-        Some("edit.undo")
-    );
+    assert_eq!(s.by_shortcut(&shortcut_name(egui::Key::Z, true, false, false)).map(|c| c.id), Some("edit.undo"));
 }
 
 /// Every node the UI asks the theme for is in the style tree's vocabulary: the editor in
@@ -2797,4 +2794,67 @@ fn the_settings_list_the_snippets_with_a_switch_each() {
     h.run();
     assert_eq!(h.state().session.appearance.snippet_list(), vec![("wide".to_string(), false)]);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Settings › Hotkeys: a click on a command's key, then the keys: they run it, the menus and
+/// the palette name them. Escape stops listening without closing the window; a key another
+/// command has is given only after asking.
+#[test]
+fn a_hotkey_is_chosen_in_the_settings() {
+    let mut h = harness(Session::new(sample_document()));
+    h.state_mut().run("workspace.openSettings", json!({}));
+    h.run();
+    h.get_all_by_label("Hotkeys").next().unwrap().click();
+    h.run();
+    let field = h.get_by_role(egui::accesskit::Role::TextInput);
+    field.focus();
+    h.run();
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("bold");
+    h.run();
+
+    // Listening, then Escape: the window stays.
+    let key = crate::bars::key_label("Mod+B");
+    h.get_by_label(&key).click();
+    h.run();
+    h.get_by_label("Press the keys… Esc to cancel");
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.state().settings.is_some());
+    h.get_by_label(&key);
+
+    // A key of its own.
+    h.get_by_label(&key).click();
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::ALT, Key::K);
+    h.run();
+    assert_eq!(h.state().session.by_shortcut("Mod+Alt+K").map(|c| c.id), Some("format.bold"));
+    h.get_by_label(&crate::bars::key_label("Mod+Alt+K"));
+
+    // A key that is taken: nothing changes until asked.
+    h.get_by_label(&crate::bars::key_label("Mod+Alt+K")).click();
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::I);
+    h.run();
+    h.get_by_label("Already used by Italic");
+    assert_eq!(h.state().session.by_shortcut("Mod+I").map(|c| c.id), Some("format.italic"));
+    h.get_by_label("Reassign").click();
+    h.run();
+    assert_eq!(h.state().session.by_shortcut("Mod+I").map(|c| c.id), Some("format.bold"));
+
+    // Reset gives the default key back.
+    h.get_by_label("Reset").click();
+    h.run();
+    assert_eq!(h.state().session.by_shortcut("Mod+B").map(|c| c.id), Some("format.bold"));
+}
+
+/// A key on a command that needs parameters asks for them, as the palette does.
+#[test]
+fn a_hotkey_on_a_command_with_parameters_asks_for_them() {
+    let mut s = Session::new(sample_document());
+    s.run("hotkeys.set", &json!({"command": "diagram.insert", "key": "Mod+Alt+D"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::ALT, Key::D);
+    h.run();
+    assert!(h.state().palette.as_ref().is_some_and(|p| p.params.is_some()));
 }

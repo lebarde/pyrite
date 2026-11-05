@@ -2667,3 +2667,39 @@ msgstr "CSS ფრაგმენტები"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "საცავის .pyrite/snippets საქაღალდის .css ფაილები: ჩართვისას თითოეული ემატება თემას"
+
+msgid "List Hotkeys"
+msgstr "მალსახმობების სია"
+
+msgid "Set Hotkey"
+msgstr "მალსახმობის დაყენება"
+
+msgid "Reset Hotkey"
+msgstr "მალსახმობის ჩამოყრა"
+
+msgid "Settings › Hotkeys"
+msgstr "პარამეტრები › მალსახმობები"
+
+msgid "Hotkeys"
+msgstr "კლავიატურის მალსახმობები"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "შესაცვლელად დააწკაპუნეთ ბრძანების კლავიშებზე. მალსახმობები საცავთან ერთად ინახება"
+
+msgid "Filter commands…"
+msgstr "ბრძანებების გაფილტვრა…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "დააჭირეთ კლავიშებს… Esc გასაუქმებლად"
+
+msgid "Already used by {command}"
+msgstr "უკვე იყენებს: {command}"
+
+msgid "Reassign"
+msgstr "ხელახლა მინიჭება"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite ინარჩუნებს ამ კლავიშს: აირჩიეთ სხვა"
+
+msgid "Remove hotkey"
+msgstr "მალსახმობის ამოღება"

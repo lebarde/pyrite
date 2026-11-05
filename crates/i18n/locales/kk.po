@@ -2669,3 +2669,39 @@ msgstr "CSS үзінділері"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Қойманың .pyrite/snippets қалтасындағы .css файлдары: әрқайсысы қосылғанда тақырыпқа үстеледі"
+
+msgid "List Hotkeys"
+msgstr "Жылдам пернелер тізімі"
+
+msgid "Set Hotkey"
+msgstr "Жылдам пернені орнату"
+
+msgid "Reset Hotkey"
+msgstr "Жылдам пернені қалпына келтіру"
+
+msgid "Settings › Hotkeys"
+msgstr "Баптаулар › Жылдам пернелер"
+
+msgid "Hotkeys"
+msgstr "Жылдам пернелер"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Өзгерту үшін команданың пернелерін басыңыз. Жылдам пернелер қоймамен бірге сақталады"
+
+msgid "Filter commands…"
+msgstr "Командаларды сүзу…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Пернелерді басыңыз… Бас тарту үшін Esc"
+
+msgid "Already used by {command}"
+msgstr "Бұрыннан қолданылады: {command}"
+
+msgid "Reassign"
+msgstr "Қайта тағайындау"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Бұл пернені Pyrite сақтайды: басқасын таңдаңыз"
+
+msgid "Remove hotkey"
+msgstr "Жылдам пернені алып тастау"

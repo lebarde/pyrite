@@ -2673,3 +2673,39 @@ msgstr "Fragments CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Els fitxers .css de la carpeta .pyrite/snippets de la caixa: cadascun s’afegeix al tema quan s’activa"
+
+msgid "List Hotkeys"
+msgstr "Llista les dreceres"
+
+msgid "Set Hotkey"
+msgstr "Defineix una drecera"
+
+msgid "Reset Hotkey"
+msgstr "Restableix la drecera"
+
+msgid "Settings › Hotkeys"
+msgstr "Configuració › Dreceres"
+
+msgid "Hotkeys"
+msgstr "Dreceres de teclat"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Feu clic a les tecles d’una ordre per canviar-les. Les dreceres es desen amb la caixa"
+
+msgid "Filter commands…"
+msgstr "Filtra les ordres…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Premeu les tecles… Esc per cancel·lar"
+
+msgid "Already used by {command}"
+msgstr "Ja ho fa servir {command}"
+
+msgid "Reassign"
+msgstr "Reassigna"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite es reserva aquesta tecla: trieu-ne una altra"
+
+msgid "Remove hotkey"
+msgstr "Elimina la drecera"

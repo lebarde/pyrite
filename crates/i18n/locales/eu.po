@@ -2673,3 +2673,39 @@ msgstr "CSS zatiak"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Biltegiko .pyrite/snippets karpetako .css fitxategiak: bakoitza gaiari gehitzen zaio aktibatzean"
+
+msgid "List Hotkeys"
+msgstr "Zerrendatu lasterbideak"
+
+msgid "Set Hotkey"
+msgstr "Ezarri lasterbidea"
+
+msgid "Reset Hotkey"
+msgstr "Berrezarri lasterbidea"
+
+msgid "Settings › Hotkeys"
+msgstr "Ezarpenak › Lasterbideak"
+
+msgid "Hotkeys"
+msgstr "Teklatuko lasterbideak"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Egin klik komando baten teklei aldatzeko. Lasterbideak biltegiarekin gordetzen dira"
+
+msgid "Filter commands…"
+msgstr "Iragazi komandoak…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Sakatu teklak… Esc uzteko"
+
+msgid "Already used by {command}"
+msgstr "Dagoeneko {command} erabiltzen ari da"
+
+msgid "Reassign"
+msgstr "Esleitu berriro"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyritek tekla hau gordetzen du: aukeratu beste bat"
+
+msgid "Remove hotkey"
+msgstr "Kendu lasterbidea"

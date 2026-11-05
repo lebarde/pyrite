@@ -2765,3 +2765,39 @@ msgstr "Snippet CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "I file .css della cartella .pyrite/snippets della cassaforte: ciascuno si aggiunge al tema quando è attivo"
+
+msgid "List Hotkeys"
+msgstr "Elenca scorciatoie"
+
+msgid "Set Hotkey"
+msgstr "Imposta scorciatoia"
+
+msgid "Reset Hotkey"
+msgstr "Ripristina scorciatoia"
+
+msgid "Settings › Hotkeys"
+msgstr "Impostazioni › Scorciatoie"
+
+msgid "Hotkeys"
+msgstr "Scorciatoie da tastiera"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Fai clic sui tasti di un comando per cambiarli. Le scorciatoie sono salvate con la cassaforte"
+
+msgid "Filter commands…"
+msgstr "Filtra i comandi…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Premi i tasti… Esc per annullare"
+
+msgid "Already used by {command}"
+msgstr "Già usato da {command}"
+
+msgid "Reassign"
+msgstr "Riassegna"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite riserva questo tasto: scegline un altro"
+
+msgid "Remove hotkey"
+msgstr "Rimuovi scorciatoia"

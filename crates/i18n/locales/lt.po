@@ -2672,3 +2672,39 @@ msgstr "CSS fragmentai"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Saugyklos aplanko .pyrite/snippets .css failai: įjungtas kiekvienas papildo temą"
+
+msgid "List Hotkeys"
+msgstr "Išvardyti sparčiuosius klavišus"
+
+msgid "Set Hotkey"
+msgstr "Nustatyti spartųjį klavišą"
+
+msgid "Reset Hotkey"
+msgstr "Atkurti spartųjį klavišą"
+
+msgid "Settings › Hotkeys"
+msgstr "Nustatymai › Spartieji klavišai"
+
+msgid "Hotkeys"
+msgstr "Spartieji klavišai"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Spustelėkite komandos klavišus, kad juos pakeistumėte. Spartieji klavišai įrašomi su saugykla"
+
+msgid "Filter commands…"
+msgstr "Filtruoti komandas…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Paspauskite klavišus… Esc atšaukia"
+
+msgid "Already used by {command}"
+msgstr "Jau naudoja {command}"
+
+msgid "Reassign"
+msgstr "Priskirti iš naujo"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite pasilieka šį klavišą: pasirinkite kitą"
+
+msgid "Remove hotkey"
+msgstr "Pašalinti spartųjį klavišą"

@@ -18,6 +18,8 @@ pub struct Dialog {
     /// A text being typed: its setting and text (the command runs on Enter or when the field
     /// loses focus).
     editing: Option<(String, String)>,
+    /// The Hotkeys section.
+    hotkeys: crate::hotkeys::Editor,
 }
 
 /// The window's size when it first opens (smaller when the main window is), and the least it
@@ -45,13 +47,14 @@ fn rgb(hex: &str) -> Option<[u8; 3]> {
 impl App {
     pub(crate) fn settings_window(&mut self, ctx: &egui::Context) {
         let Some(mut dialog) = self.settings.take() else { return };
+        let mut runs: Vec<(String, Value)> = Vec::new();
+        dialog.hotkeys.listen(ctx, &self.session, &mut runs);
         let mut open = !ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
         let desc = pyrite_engine::cmd::settings::describe(&self.session);
         let sections = at(&desc, "sections").as_array().cloned().unwrap_or_default();
         dialog.section = dialog.section.min(sections.len().saturating_sub(1));
         // The theme's own accent, shown when no accent is set.
         let accent = self.look.style(&[]).var("--accent").and_then(|c| rgb(&c)).unwrap_or([128, 128, 128]);
-        let mut runs: Vec<(String, Value)> = Vec::new();
         // Large by default, within the window; moved by its title, resized by its edges
         // (egui keeps both while Pyrite runs).
         let screen = ctx.content_rect();
@@ -78,6 +81,7 @@ impl App {
                             if ui.selectable_label(i == dialog.section, label).clicked() {
                                 dialog.section = i;
                                 dialog.dragging = None;
+                                dialog.hotkeys.stop();
                             }
                         }
                     });
@@ -93,6 +97,9 @@ impl App {
                             for set in settings.into_iter().flatten() {
                                 setting(ui, &mut self.look, set, accent, &mut dialog, &mut runs);
                                 ui.separator();
+                                if at(set, "kind").as_str() == Some("hotkeys") {
+                                    dialog.hotkeys.show(ui, &self.session, &mut runs);
+                                }
                             }
                         });
                     });

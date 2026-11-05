@@ -31,7 +31,7 @@ connection; a connection must authenticate within 30 s.
 |---|---|---|
 | `engine.execute` | `command`, `params` | the command's result |
 | `engine.batch` | `steps: [{command, params}]` | the results; stops at the first error |
-| `engine.commands` | — | every command: id, label, location, shortcut, `params` (summary), `schema` (JSON Schema of its parameters), example |
+| `engine.commands` | — | every command: id, label, location, default shortcut (`hotkeys.list`: the key it has now), `params` (summary), `schema` (JSON Schema of its parameters), example |
 | `engine.parity` | — | catalog coverage |
 | `document.inspect` | — | blocks, selection, undo list |
 

@@ -2666,3 +2666,39 @@ msgstr "CSS-i katked"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Hoidla kausta .pyrite/snippets .css-failid: igaüks täiendab sisselülitatuna teemat"
+
+msgid "List Hotkeys"
+msgstr "Loetle kiirklahvid"
+
+msgid "Set Hotkey"
+msgstr "Määra kiirklahv"
+
+msgid "Reset Hotkey"
+msgstr "Lähtesta kiirklahv"
+
+msgid "Settings › Hotkeys"
+msgstr "Sätted › Kiirklahvid"
+
+msgid "Hotkeys"
+msgstr "Kiirklahvid"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Muutmiseks klõpsa käsu klahvidel. Kiirklahvid salvestatakse koos hoidlaga"
+
+msgid "Filter commands…"
+msgstr "Filtreeri käske…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Vajuta klahve… Esc tühistab"
+
+msgid "Already used by {command}"
+msgstr "Juba kasutusel: {command}"
+
+msgid "Reassign"
+msgstr "Määra ümber"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite jätab selle klahvi endale: vali muu"
+
+msgid "Remove hotkey"
+msgstr "Eemalda kiirklahv"

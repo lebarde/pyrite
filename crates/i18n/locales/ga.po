@@ -2681,3 +2681,39 @@ msgstr "Blúirí CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Comhaid .css fhillteán .pyrite/snippets an taisce: cuireann gach ceann leis an téama nuair a bhíonn sé ar siúl"
+
+msgid "List Hotkeys"
+msgstr "Liostaigh aicearraí"
+
+msgid "Set Hotkey"
+msgstr "Socraigh aicearra"
+
+msgid "Reset Hotkey"
+msgstr "Athshocraigh aicearra"
+
+msgid "Settings › Hotkeys"
+msgstr "Socruithe › Aicearraí"
+
+msgid "Hotkeys"
+msgstr "Aicearraí méarchláir"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Cliceáil eochracha ordaithe chun iad a athrú. Sábháiltear aicearraí leis an taisce"
+
+msgid "Filter commands…"
+msgstr "Scag orduithe…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Brúigh na heochracha… Esc le cealú"
+
+msgid "Already used by {command}"
+msgstr "In úsáid cheana ag {command}"
+
+msgid "Reassign"
+msgstr "Sann arís"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Coinníonn Pyrite an eochair seo: roghnaigh ceann eile"
+
+msgid "Remove hotkey"
+msgstr "Bain an t-aicearra"

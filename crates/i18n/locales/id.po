@@ -2667,3 +2667,39 @@ msgstr "Cuplikan CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Berkas .css di folder .pyrite/snippets brankas: masing-masing menambah tema saat diaktifkan"
+
+msgid "List Hotkeys"
+msgstr "Daftar pintasan"
+
+msgid "Set Hotkey"
+msgstr "Atur pintasan"
+
+msgid "Reset Hotkey"
+msgstr "Setel ulang pintasan"
+
+msgid "Settings › Hotkeys"
+msgstr "Pengaturan › Pintasan"
+
+msgid "Hotkeys"
+msgstr "Pintasan papan ketik"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Klik tombol suatu perintah untuk mengubahnya. Pintasan disimpan bersama brankas"
+
+msgid "Filter commands…"
+msgstr "Saring perintah…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Tekan tombol… Esc untuk batal"
+
+msgid "Already used by {command}"
+msgstr "Sudah dipakai oleh {command}"
+
+msgid "Reassign"
+msgstr "Tetapkan ulang"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite mempertahankan tombol ini: pilih yang lain"
+
+msgid "Remove hotkey"
+msgstr "Hapus pintasan"

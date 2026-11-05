@@ -782,7 +782,7 @@ fn icon_button(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str) -> egu
     let style = look.style(&[Node::new("toolbar"), Node::new("button").state(state)]);
     paint_box(ui.painter(), rect, &style);
     crate::icons::paint(spec.icon, ui.painter(), rect.shrink(4.0), tint(style.color, &style));
-    let (label, key) = (tr(spec.label), spec.shortcut);
+    let (label, key) = (tr(spec.label), s.shortcut(spec));
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
     resp.on_hover_text(if key.is_empty() {
         label.to_string()

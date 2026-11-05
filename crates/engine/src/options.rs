@@ -3,6 +3,7 @@
 //! setting commands change them, and the settings window shows them
 //! ([`crate::cmd::settings::describe`]).
 
+use std::collections::BTreeMap;
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
@@ -133,6 +134,8 @@ pub struct Options {
     pub snapshot_minutes: u32,
     /// File recovery: days a snapshot is kept.
     pub snapshot_days: u32,
+    /// The commands whose key differs from the default, by id, with their key (`""`: none).
+    pub hotkeys: BTreeMap<String, String>,
 }
 
 impl Default for Options {
@@ -156,6 +159,7 @@ impl Default for Options {
             strict_line_breaks: false,
             snapshot_minutes: 5,
             snapshot_days: 7,
+            hotkeys: BTreeMap::new(),
         }
     }
 }
@@ -211,6 +215,29 @@ impl Options {
         self.local_graph_depth = self.local_graph_depth.clamp(1, crate::graph_view::MAX_DEPTH);
         self.snapshot_minutes = self.snapshot_minutes.min(MAX_SNAPSHOT_MINUTES);
         self.snapshot_days = self.snapshot_days.clamp(1, MAX_SNAPSHOT_DAYS);
+        // What isn't a key is dropped, the command keeps its default.
+        let keys = std::mem::take(&mut self.hotkeys).into_iter().take(crate::hotkeys::MAX_HOTKEYS);
+        self.hotkeys = keys
+            .filter_map(|(id, key)| {
+                let kept = if key.is_empty() { Some(key) } else { crate::hotkeys::canonical(&key) };
+                kept.map(|k| (id, k))
+            })
+            .collect();
         self
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The file is the user's to edit: what isn't a key is dropped.
+    #[test]
+    fn a_bad_hotkey_in_the_file_is_dropped() {
+        let o: Options = serde_json::from_str(r#"{"hotkeys": {"a.b": "k", "c.d": "mod+k", "e.f": ""}}"#).unwrap();
+        let o = o.clamped();
+        assert_eq!(o.hotkeys.get("a.b"), None);
+        assert_eq!(o.hotkeys.get("c.d").map(String::as_str), Some("Mod+K"));
+        assert_eq!(o.hotkeys.get("e.f").map(String::as_str), Some(""));
     }
 }

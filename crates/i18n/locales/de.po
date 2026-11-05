@@ -2769,3 +2769,39 @@ msgstr "CSS-Snippets"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Die .css-Dateien im Ordner .pyrite/snippets des Tresors: Jede ergänzt das Design, wenn sie eingeschaltet ist"
+
+msgid "List Hotkeys"
+msgstr "Tastenkürzel auflisten"
+
+msgid "Set Hotkey"
+msgstr "Tastenkürzel festlegen"
+
+msgid "Reset Hotkey"
+msgstr "Tastenkürzel zurücksetzen"
+
+msgid "Settings › Hotkeys"
+msgstr "Einstellungen › Tastenkürzel"
+
+msgid "Hotkeys"
+msgstr "Tastenkürzel"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Auf die Tasten eines Befehls klicken, um sie zu ändern. Tastenkürzel werden mit dem Tresor gespeichert"
+
+msgid "Filter commands…"
+msgstr "Befehle filtern…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Tasten drücken… Esc bricht ab"
+
+msgid "Already used by {command}"
+msgstr "Bereits verwendet von {command}"
+
+msgid "Reassign"
+msgstr "Neu zuweisen"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite behält diese Taste: Wählen Sie eine andere"
+
+msgid "Remove hotkey"
+msgstr "Tastenkürzel entfernen"

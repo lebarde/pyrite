@@ -2669,3 +2669,39 @@ msgstr "Fragmentos CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Os ficheiros .css do cartafol .pyrite/snippets da caixa: cada un súmase ao tema cando se activa"
+
+msgid "List Hotkeys"
+msgstr "Listar os atallos"
+
+msgid "Set Hotkey"
+msgstr "Definir un atallo"
+
+msgid "Reset Hotkey"
+msgstr "Restablecer un atallo"
+
+msgid "Settings › Hotkeys"
+msgstr "Configuración › Atallos"
+
+msgid "Hotkeys"
+msgstr "Atallos de teclado"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Preme nas teclas dunha orde para cambialas. Os atallos gárdanse coa caixa"
+
+msgid "Filter commands…"
+msgstr "Filtrar ordes…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Preme as teclas… Esc para cancelar"
+
+msgid "Already used by {command}"
+msgstr "Xa o usa {command}"
+
+msgid "Reassign"
+msgstr "Reasignar"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite resérvase esta tecla: escolle outra"
+
+msgid "Remove hotkey"
+msgstr "Quitar o atallo"

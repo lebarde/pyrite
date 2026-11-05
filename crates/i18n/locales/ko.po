@@ -2653,3 +2653,39 @@ msgstr "CSS 스니펫"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "보관함의 .pyrite/snippets 폴더에 있는 .css 파일: 켜면 테마에 더해집니다"
+
+msgid "List Hotkeys"
+msgstr "단축키 목록"
+
+msgid "Set Hotkey"
+msgstr "단축키 설정"
+
+msgid "Reset Hotkey"
+msgstr "단축키 초기화"
+
+msgid "Settings › Hotkeys"
+msgstr "설정 › 단축키"
+
+msgid "Hotkeys"
+msgstr "단축키"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "명령의 키를 클릭하면 바꿀 수 있습니다. 단축키는 보관함과 함께 저장됩니다"
+
+msgid "Filter commands…"
+msgstr "명령 필터…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "키를 누르세요… 취소하려면 Esc"
+
+msgid "Already used by {command}"
+msgstr "{command}에서 이미 사용 중"
+
+msgid "Reassign"
+msgstr "다시 할당"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite가 사용하는 키입니다: 다른 키를 고르세요"
+
+msgid "Remove hotkey"
+msgstr "단축키 제거"

@@ -28,7 +28,7 @@ pub(crate) struct PaneAsks {
 pub(crate) fn empty_tab_actions(s: &Session) -> [(&'static str, String, &'static str); 3] {
     [("Create new note", "file.new"), ("Go to file", "nav.quickSwitcher"), ("Close", "workspace.closeTab")].map(
         |(label, id)| {
-            let key = s.registry().get(id).map(|c| c.shortcut).unwrap_or_default();
+            let key = s.registry().get(id).map(|c| s.shortcut(c)).unwrap_or_default();
             (label, if key.is_empty() { String::new() } else { crate::bars::key_label(key) }, id)
         },
     )

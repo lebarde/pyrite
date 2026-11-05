@@ -2671,3 +2671,39 @@ msgstr "CSS հատվածներ"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Պահոցի .pyrite/snippets թղթապանակի .css ֆայլերը. յուրաքանչյուրը միացնելիս ավելանում է թեմային"
+
+msgid "List Hotkeys"
+msgstr "Ցուցակել դյուրանցումները"
+
+msgid "Set Hotkey"
+msgstr "Սահմանել դյուրանցում"
+
+msgid "Reset Hotkey"
+msgstr "Վերակայել դյուրանցումը"
+
+msgid "Settings › Hotkeys"
+msgstr "Կարգավորումներ › Դյուրանցումներ"
+
+msgid "Hotkeys"
+msgstr "Ստեղնաշարի դյուրանցումներ"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Սեղմեք հրամանի ստեղների վրա՝ դրանք փոխելու համար։ Դյուրանցումները պահվում են պահոցի հետ"
+
+msgid "Filter commands…"
+msgstr "Զտել հրամանները…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Սեղմեք ստեղները… Esc՝ չեղարկելու համար"
+
+msgid "Already used by {command}"
+msgstr "Արդեն օգտագործվում է՝ {command}"
+
+msgid "Reassign"
+msgstr "Վերանշանակել"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite-ը պահում է այս ստեղնը. ընտրեք մեկ այլ"
+
+msgid "Remove hotkey"
+msgstr "Հեռացնել դյուրանցումը"

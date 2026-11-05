@@ -78,7 +78,8 @@ impl App {
         classes: &'static [&'static str],
     ) -> bool {
         let Some(spec) = self.session.registry().get(id) else { return false };
-        let (label, shortcut, why) = (tr(spec.label), spec.shortcut, (spec.enabled)(&self.session).map(tr));
+        let (label, shortcut, why) =
+            (tr(spec.label), self.session.shortcut(spec).to_string(), (spec.enabled)(&self.session).map(tr));
         let icon = icon.unwrap_or(spec.icon);
         let resp = ui.interact(rect, ui.id().with(("title-button", id)), Sense::click());
         self.title_taken.push(rect);
@@ -100,7 +101,7 @@ impl App {
         let tip = match why {
             Some(reason) => format!("{label} — {reason}"),
             None if shortcut.is_empty() => label.to_string(),
-            None => format!("{label} ({})", crate::bars::key_label(shortcut)),
+            None => format!("{label} ({})", crate::bars::key_label(&shortcut)),
         };
         resp.on_hover_text(tip).clicked() && why.is_none()
     }

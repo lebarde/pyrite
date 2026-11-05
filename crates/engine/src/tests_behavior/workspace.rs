@@ -464,3 +464,74 @@ fn shortcut_hints_follow_the_context() {
     assert!(!t.appearance.hints);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A command's key can change: the key then runs it, the former one stops, the hints follow,
+/// and it comes back with the vault.
+#[test]
+fn a_hotkey_changes_runs_and_comes_back_with_the_vault() {
+    let (dir, mut s) = temp_vault("hotkeys");
+    assert_eq!(s.by_shortcut("Mod+B").map(|c| c.id), Some("format.bold"));
+
+    let r = s.run("hotkeys.set", &json!({"command": "format.bold", "key": "alt+shift+mod+k"})).unwrap();
+    assert_eq!(r["key"], json!("Mod+Alt+Shift+K"));
+    assert_eq!(r["settings"]["saved"], json!(true));
+    assert_eq!(s.by_shortcut("Mod+Alt+Shift+K").map(|c| c.id), Some("format.bold"));
+    assert!(s.by_shortcut("Mod+B").is_none());
+
+    let spec = s.registry().get("format.bold").unwrap().clone();
+    assert_eq!(s.shortcut(&spec), "Mod+Alt+Shift+K");
+    let listed = s.run("hotkeys.list", &json!({})).unwrap();
+    let row = listed["hotkeys"].as_array().unwrap().iter().find(|h| h["id"] == "format.bold").unwrap();
+    assert_eq!((row["default"].clone(), row["custom"].clone()), (json!("Mod+B"), json!(true)));
+
+    let mut t = Session::new(Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.by_shortcut("Mod+Alt+Shift+K").map(|c| c.id), Some("format.bold"));
+
+    // Back to the default: nothing differs any more.
+    s.run("hotkeys.reset", &json!({"command": "format.bold"})).unwrap();
+    assert_eq!(s.by_shortcut("Mod+B").map(|c| c.id), Some("format.bold"));
+    assert!(s.options.hotkeys.is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A key has one command: taking it is asked for, and the other command keeps its second key
+/// if it has one. Going back asks too.
+#[test]
+fn a_hotkey_used_elsewhere_is_taken_only_when_asked() {
+    let mut s = session("x");
+    let bold = |key: &str, replace: bool| json!({"command": "format.bold", "key": key, "replace": replace});
+    assert!(s.run("hotkeys.set", &bold("Mod+I", false)).is_err());
+    assert_eq!(s.by_shortcut("Mod+B").map(|c| c.id), Some("format.bold"));
+
+    s.run("hotkeys.set", &bold("Mod+I", true)).unwrap();
+    assert_eq!(s.by_shortcut("Mod+I").map(|c| c.id), Some("format.bold"));
+    assert_eq!(s.options.hotkeys.get("format.italic").map(String::as_str), Some(""));
+    // Italic's own key is now bold's: resetting italic asks, as any key does.
+    assert!(s.run("hotkeys.reset", &json!({"command": "format.italic"})).is_err());
+    s.run("hotkeys.reset", &json!({"command": "format.italic", "replace": true})).unwrap();
+    assert_eq!(s.by_shortcut("Mod+I").map(|c| c.id), Some("format.italic"));
+
+    // The palette has two keys: it keeps the second when the first goes.
+    s.run("hotkeys.set", &json!({"command": "format.bold", "key": "Mod+P", "replace": true})).unwrap();
+    assert_eq!(s.by_shortcut("Mod+Shift+P").map(|c| c.id), Some("workspace.commandPalette"));
+}
+
+/// Typing and the window keep their keys.
+#[test]
+fn some_keys_and_commands_are_not_given() {
+    let mut s = session("x");
+    let set = |s: &mut Session, command: &str, key: &str| {
+        s.run("hotkeys.set", &json!({"command": command, "key": key, "replace": true}))
+    };
+    for key in ["K", "Shift+K", "Enter", "Left", "Mod+1", "Mod+Tab", "Mod+C", "Mod+Left", "Mod+Shift+Left", "Mod+", "é"]
+    {
+        assert!(set(&mut s, "format.bold", key).is_err(), "{key}");
+    }
+    assert!(set(&mut s, "format.bold", "F6").is_ok());
+    assert!(set(&mut s, "edit.copy", "Mod+Alt+C").is_err());
+    assert!(set(&mut s, "caret.left", "Mod+Alt+L").is_err());
+    assert!(set(&mut s, "no.such", "Mod+Alt+L").is_err());
+    assert!(!s.hotkeys().iter().any(|h| h.spec_id == "caret.left" || h.spec_id == "edit.paste"));
+}

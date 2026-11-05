@@ -2675,3 +2675,39 @@ msgstr "Mga CSS snippet"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Ang mga .css file sa folder na .pyrite/snippets ng vault: bawat isa ay nadaragdag sa tema kapag naka-on"
+
+msgid "List Hotkeys"
+msgstr "Ilista ang mga hotkey"
+
+msgid "Set Hotkey"
+msgstr "Itakda ang hotkey"
+
+msgid "Reset Hotkey"
+msgstr "I-reset ang hotkey"
+
+msgid "Settings › Hotkeys"
+msgstr "Mga setting › Mga Hotkey"
+
+msgid "Hotkeys"
+msgstr "Mga hotkey"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "I-click ang mga key ng utos para baguhin ang mga ito. Naka-save ang mga hotkey kasama ng vault"
+
+msgid "Filter commands…"
+msgstr "I-filter ang mga utos…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Pindutin ang mga key… Esc para kanselahin"
+
+msgid "Already used by {command}"
+msgstr "Ginagamit na ng {command}"
+
+msgid "Reassign"
+msgstr "Italagang muli"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Inilalaan ng Pyrite ang key na ito: pumili ng iba"
+
+msgid "Remove hotkey"
+msgstr "Alisin ang hotkey"

@@ -2767,3 +2767,39 @@ msgstr "Extraits CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Les fichiers .css du dossier .pyrite/snippets du coffre : chacun s’ajoute au thème quand il est activé"
+
+msgid "List Hotkeys"
+msgstr "Lister les raccourcis clavier"
+
+msgid "Set Hotkey"
+msgstr "Définir un raccourci clavier"
+
+msgid "Reset Hotkey"
+msgstr "Rétablir un raccourci clavier"
+
+msgid "Settings › Hotkeys"
+msgstr "Réglages › Raccourcis clavier"
+
+msgid "Hotkeys"
+msgstr "Raccourcis clavier"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Cliquez sur les touches d’une commande pour les changer. Les raccourcis sont enregistrés avec le coffre"
+
+msgid "Filter commands…"
+msgstr "Filtrer les commandes…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Appuyez sur les touches… Échap pour annuler"
+
+msgid "Already used by {command}"
+msgstr "Déjà utilisé par {command}"
+
+msgid "Reassign"
+msgstr "Réattribuer"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite garde cette touche : choisissez-en une autre"
+
+msgid "Remove hotkey"
+msgstr "Retirer le raccourci"

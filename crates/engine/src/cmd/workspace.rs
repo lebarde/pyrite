@@ -202,7 +202,7 @@ fn command_palette(s: &mut Session, v: Query) -> CmdResult {
                 "id": spec.id,
                 "label": spec.label,
                 "location": spec.location,
-                "shortcut": spec.shortcut,
+                "shortcut": s.shortcut(spec),
                 "icon": spec.icon,
                 "enabled": (spec.enabled)(s).is_none(),
             })
@@ -247,7 +247,7 @@ fn open_help(s: &mut Session, _: NoParams) -> CmdResult {
     let commands: Vec<Value> = HELP
         .iter()
         .filter_map(|id| s.registry().get(id))
-        .map(|c| json!({"id": c.id, "label": c.label, "shortcut": c.shortcut}))
+        .map(|c| json!({"id": c.id, "label": c.label, "shortcut": s.shortcut(c)}))
         .collect();
     Ok(json!({
         "version": env!("CARGO_PKG_VERSION"),

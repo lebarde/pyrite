@@ -165,8 +165,8 @@ pub fn hints(s: &Session) -> Vec<Hint> {
         .iter()
         .filter_map(|(key, label)| match key {
             Ok(id) => {
-                let spec = reg.get(id).filter(|c| !c.shortcut.is_empty())?;
-                Some(Hint { keys: spec.shortcut.to_string(), label, command: Some(spec.id) })
+                let spec = reg.get(id).filter(|c| !s.shortcut(c).is_empty())?;
+                Some(Hint { keys: s.shortcut(spec).to_string(), label, command: Some(spec.id) })
             }
             Err(keys) => Some(Hint { keys: (*keys).to_string(), label, command: None }),
         })

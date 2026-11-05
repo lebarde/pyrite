@@ -2670,3 +2670,39 @@ msgstr "Úryvky CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Súbory .css z priečinka .pyrite/snippets trezoru: každý po zapnutí dopĺňa motív"
+
+msgid "List Hotkeys"
+msgstr "Zoznam klávesových skratiek"
+
+msgid "Set Hotkey"
+msgstr "Nastaviť klávesovú skratku"
+
+msgid "Reset Hotkey"
+msgstr "Obnoviť klávesovú skratku"
+
+msgid "Settings › Hotkeys"
+msgstr "Nastavenia › Klávesové skratky"
+
+msgid "Hotkeys"
+msgstr "Klávesové skratky"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Kliknutím na klávesy príkazu ich zmeníte. Skratky sa ukladajú s trezorom"
+
+msgid "Filter commands…"
+msgstr "Filtrovať príkazy…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Stlačte klávesy… Esc zruší"
+
+msgid "Already used by {command}"
+msgstr "Už používa {command}"
+
+msgid "Reassign"
+msgstr "Priradiť znova"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Túto klávesu si Pyrite ponecháva: zvoľte inú"
+
+msgid "Remove hotkey"
+msgstr "Odstrániť skratku"

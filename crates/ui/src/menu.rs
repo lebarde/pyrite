@@ -89,7 +89,8 @@ pub fn command_with(
     let Some(spec) = s.registry().get(id) else { return false };
     let why = (spec.enabled)(s);
     // A command's row: its label (or the caller's) in the user's language.
-    let keys = if spec.shortcut.is_empty() { String::new() } else { crate::bars::key_label(spec.shortcut) };
+    let key = s.shortcut(spec);
+    let keys = if key.is_empty() { String::new() } else { crate::bars::key_label(key) };
     let resp = item(ui, look, spec.icon, tr(label.unwrap_or(spec.label)), &keys, classes, why.is_none());
     let clicked = resp.clicked();
     if let Some(why) = why {

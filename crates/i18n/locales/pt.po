@@ -2761,3 +2761,39 @@ msgstr "Trechos CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Os arquivos .css da pasta .pyrite/snippets do cofre: cada um se soma ao tema quando ativado"
+
+msgid "List Hotkeys"
+msgstr "Listar atalhos"
+
+msgid "Set Hotkey"
+msgstr "Definir atalho"
+
+msgid "Reset Hotkey"
+msgstr "Redefinir atalho"
+
+msgid "Settings › Hotkeys"
+msgstr "Configurações › Atalhos"
+
+msgid "Hotkeys"
+msgstr "Atalhos de teclado"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Clique nas teclas de um comando para alterá-las. Os atalhos são salvos com o cofre"
+
+msgid "Filter commands…"
+msgstr "Filtrar comandos…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Pressione as teclas… Esc para cancelar"
+
+msgid "Already used by {command}"
+msgstr "Já usado por {command}"
+
+msgid "Reassign"
+msgstr "Reatribuir"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "O Pyrite reserva esta tecla: escolha outra"
+
+msgid "Remove hotkey"
+msgstr "Remover atalho"

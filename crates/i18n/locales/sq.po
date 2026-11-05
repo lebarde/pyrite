@@ -2671,3 +2671,39 @@ msgstr "Copëza CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Skedarët .css të dosjes .pyrite/snippets të kasafortës: secili i shtohet temës kur aktivizohet"
+
+msgid "List Hotkeys"
+msgstr "Listo shkurtoret"
+
+msgid "Set Hotkey"
+msgstr "Cakto shkurtore"
+
+msgid "Reset Hotkey"
+msgstr "Rivendos shkurtoren"
+
+msgid "Settings › Hotkeys"
+msgstr "Rregullime › Shkurtoret"
+
+msgid "Hotkeys"
+msgstr "Shkurtoret e tastierës"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Klikoni tastet e një komande për t’i ndryshuar. Shkurtoret ruhen me kasafortën"
+
+msgid "Filter commands…"
+msgstr "Filtro komandat…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Shtypni tastet… Esc për të anuluar"
+
+msgid "Already used by {command}"
+msgstr "Përdoret tashmë nga {command}"
+
+msgid "Reassign"
+msgstr "Ricakto"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite e mban këtë tast: zgjidhni një tjetër"
+
+msgid "Remove hotkey"
+msgstr "Hiq shkurtoren"

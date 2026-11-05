@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-05 · **Change:** minor (#7: the CSS snippets list) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-05 · **Change:** minor (#7 closed: CSS snippets list, hotkeys) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -11,12 +11,11 @@ gap closes.
 ## Ranked
 
 The order is the work order. Numbers are stable ids, not ranks: closed gaps keep their number
-(#1, #2, #3, #4, #5, #6 are closed) and new ones take the next free number.
+(#1, #2, #3, #4, #5, #6, #7 are closed) and new ones take the next free number.
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
 | 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (icons, folding), code highlighting, footnotes (gathered in Reading view), LaTeX math (inline and `$$`, also in quotes, callouts and list items; our own layout, STIX Two Math), Mermaid (flowchart, sequence, state, class, entity-relationship, Gantt, pie), code without fences in Reading view, and all of it in the PDF done; left: the rarer Mermaid diagram types (journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY) | notes written in Obsidian look wrong | ~5 | [target-app-parity.md](target-app-parity.md) |
-| 7 | **More settings** | — | the settings window exists (General, Editor, Full screen, Files and links with the attachments folder, Templates, Graph, Appearance with fonts, CSS snippets; saved in `.pyrite/`); missing: hotkeys | discoverability for non-agents | ~5 | [ui-parity.md](ui-parity.md) |
 | 8 | **Properties, the rest** | — | properties panel (edit, add, remove) and tags pane done; no typed properties (dates, checkboxes, lists as chips), no properties in the note itself | metadata users | ~6 | [file-format-parity.md](file-format-parity.md) |
 | 9 | **Pane layout, the rest** | — | tabs, graph and canvas tabs, any number of panes as a tree with a tab bar each (R1), tabs reopened with the vault done; no pinned or stacked tabs, no dragging tabs between panes, panes not reopened with the vault (their tabs are, in one pane) | multitasking | ~5 | [ui-parity.md](ui-parity.md) |
 | 19 | **Navigation, the rest** | — | no page preview on hover, bookmark groups; outgoing-links pane, unlinked mentions, bookmarks (notes, headings, folders, searches; the vault's Obsidian list read) and random note done (Markdown links to notes now count as links, are followed from the note's folder and rewritten on rename and move) | moving around a large vault | ~5 | [ui-parity.md](ui-parity.md) |
@@ -36,12 +35,13 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 - **Editor and Markdown:** #18, #20
 - **Vault, links and navigation:** #9, #19
 - **Metadata and visualizations:** #8, #11, #12
-- **Platform and ecosystem:** #7, #10, #13, #14, #22
+- **Platform and ecosystem:** #10, #13, #14, #22
 
 ## Closed
 
 | Gap | Closed by |
 |---|---|
+| More settings (#7) | 2026-11-05: Settings › CSS snippets (the files of `.pyrite/snippets/`, a switch each; read again on Reload, not watched), Settings › Hotkeys (one key per command, kept with the vault as in Obsidian; Obsidian's `hotkeys.json` isn't read; canvas and graph keep their own keys) |
 | Search, the rest (#6) | 2026-11-05: the query language, replace across the vault (`search.replaceAll`, beyond Obsidian 1.8.10), saved searches (bookmarks), embedded searches (a ` ```query ` fence lists the notes, by name; Obsidian's options of the block aren't read, the PDF shows its text) |
 | CSS theming and visual polish (#5) | 2026-11-05: CSS subset, variable tiers, a theme for each scheme, polish pass (owner's review), the system's fonts in the settings; a theme naming a system family and the PDF keep the bundled fonts ([theming.md](theming.md)) |
 | Hand check of the alpha gate (#1) | 2026-11-04: the owner's hand use since 2026-10-21, its bugs fixed (`bugs/CORRIGÉ_*`); alpha |
@@ -63,6 +63,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | #7 closed: CSS snippets list, hotkeys |
 | 2026-11-05 | minor | #18 narrowed: Mermaid state, class, entity-relationship and Gantt diagrams |
 | 2026-11-05 | minor | #6 closed: replace across the vault, embedded searches |
 | 2026-11-05 | minor | #5 closed: the system's fonts, the explorer's sort orders, the palette's recent commands kept |

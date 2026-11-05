@@ -2662,3 +2662,39 @@ msgstr "Các đoạn CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Các tệp .css trong thư mục .pyrite/snippets của kho: mỗi tệp bổ sung vào chủ đề khi được bật"
+
+msgid "List Hotkeys"
+msgstr "Liệt kê phím tắt"
+
+msgid "Set Hotkey"
+msgstr "Đặt phím tắt"
+
+msgid "Reset Hotkey"
+msgstr "Đặt lại phím tắt"
+
+msgid "Settings › Hotkeys"
+msgstr "Cài đặt › Phím tắt"
+
+msgid "Hotkeys"
+msgstr "Phím tắt"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Nhấp vào phím của lệnh để thay đổi. Phím tắt được lưu cùng kho"
+
+msgid "Filter commands…"
+msgstr "Lọc lệnh…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Nhấn phím… Esc để hủy"
+
+msgid "Already used by {command}"
+msgstr "Đã được {command} sử dụng"
+
+msgid "Reassign"
+msgstr "Gán lại"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite giữ phím này: hãy chọn phím khác"
+
+msgid "Remove hotkey"
+msgstr "Xóa phím tắt"

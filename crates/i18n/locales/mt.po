@@ -2677,3 +2677,39 @@ msgstr "Snippets CSS"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Il-fajls .css tal-folder .pyrite/snippets tal-kaxxa: kull wieħed iżid mat-tema meta jinxtegħel"
+
+msgid "List Hotkeys"
+msgstr "Elenka l-hotkeys"
+
+msgid "Set Hotkey"
+msgstr "Issettja hotkey"
+
+msgid "Reset Hotkey"
+msgstr "Irrisettja hotkey"
+
+msgid "Settings › Hotkeys"
+msgstr "Settings › Hotkeys"
+
+msgid "Hotkeys"
+msgstr "Hotkeys"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Ikklikkja t-tasti ta’ kmand biex tibdilhom. Il-hotkeys jiġu ssejvjati mal-kaxxa"
+
+msgid "Filter commands…"
+msgstr "Iffiltra l-kmandi…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Agħfas it-tasti… Esc biex tikkanċella"
+
+msgid "Already used by {command}"
+msgstr "Diġà użat minn {command}"
+
+msgid "Reassign"
+msgstr "Assenja mill-ġdid"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite iżomm dan it-tast: agħżel ieħor"
+
+msgid "Remove hotkey"
+msgstr "Neħħi l-hotkey"

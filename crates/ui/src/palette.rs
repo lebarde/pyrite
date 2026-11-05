@@ -52,9 +52,8 @@ pub(crate) fn media_list(r: &Value) -> Vec<String> {
         .filter_map(|m| m.as_str().map(String::from))
         .collect()
 }
-/// The locations of commands made for keys and agents (moving the caret, deleting, setting
-/// the selection): the palette lists them when they are searched for.
-const SEARCHED_ONLY: &[&str] = &["Keyboard", "Agents"];
+/// The commands made for keys and agents: the palette lists them when they are searched for.
+const SEARCHED_ONLY: &[&str] = pyrite_engine::hotkeys::KEY_LOCATIONS;
 
 impl App {
     /// Open the palette as the Quick Switcher, or asking for a command's parameters.
@@ -171,7 +170,7 @@ impl App {
             icon: &'static str,
             label: String,
             location: String,
-            shortcut: &'static str,
+            shortcut: String,
             example: &'static str,
             params: bool,
             enabled: bool,
@@ -197,7 +196,7 @@ impl App {
                         label: name.to_string(),
                         location: folder.to_string(),
                         pick: Pick::Choice(t.clone()),
-                        shortcut: "",
+                        shortcut: String::new(),
                         example: "",
                         params: false,
                         enabled: true,
@@ -236,7 +235,7 @@ impl App {
                         label: name.strip_suffix(".md").unwrap_or(&name).to_string(),
                         location: folder,
                         pick: Pick::Note(path),
-                        shortcut: "",
+                        shortcut: String::new(),
                         example: "",
                         params: false,
                         enabled: true,
@@ -251,7 +250,7 @@ impl App {
                     pick: Pick::Command(spec.id),
                     label: tr(spec.label).to_string(),
                     location: tr(spec.location).to_string(),
-                    shortcut: spec.shortcut,
+                    shortcut: self.session.shortcut(spec).to_string(),
                     example: spec.example,
                     params: params::needs_params(spec.shape.as_ref()),
                     enabled: (spec.enabled)(&self.session).is_none(),
@@ -379,7 +378,7 @@ impl App {
                             ui.painter().text(
                                 inner.right_center(),
                                 Align2::RIGHT_CENTER,
-                                crate::bars::key_label(item.shortcut),
+                                crate::bars::key_label(&item.shortcut),
                                 self.look.font(&kbd),
                                 color(kbd.color),
                             );

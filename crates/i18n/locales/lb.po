@@ -2675,3 +2675,39 @@ msgstr "CSS-Snippets"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "D'.css-Fichieren aus dem Dossier .pyrite/snippets vum Tresor: all eenzelen ergänzt den Design, wann en ageschalt ass"
+
+msgid "List Hotkeys"
+msgstr "Tastekierzele oplëschten"
+
+msgid "Set Hotkey"
+msgstr "Tastekierzel festleeën"
+
+msgid "Reset Hotkey"
+msgstr "Tastekierzel zerécksetzen"
+
+msgid "Settings › Hotkeys"
+msgstr "Astellungen › Tastekierzelen"
+
+msgid "Hotkeys"
+msgstr "Tastekierzelen"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Klickt op d'Taste vun engem Befehl, fir se z'änneren. Tastekierzele ginn mam Tresor gespäichert"
+
+msgid "Filter commands…"
+msgstr "Befehler filteren…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Dréckt d'Tasten… Esc fir ofzebriechen"
+
+msgid "Already used by {command}"
+msgstr "Scho benotzt vun {command}"
+
+msgid "Reassign"
+msgstr "Nei zouweisen"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite behält dës Tast: wielt eng aner"
+
+msgid "Remove hotkey"
+msgstr "Tastekierzel ewechhuelen"

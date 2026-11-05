@@ -2654,3 +2654,39 @@ msgstr "CSS スニペット"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "保管庫の .pyrite/snippets フォルダーにある .css ファイル：オンにするとテーマに追加されます"
+
+msgid "List Hotkeys"
+msgstr "ホットキーを一覧表示"
+
+msgid "Set Hotkey"
+msgstr "ホットキーを設定"
+
+msgid "Reset Hotkey"
+msgstr "ホットキーをリセット"
+
+msgid "Settings › Hotkeys"
+msgstr "設定 › ホットキー"
+
+msgid "Hotkeys"
+msgstr "ホットキー"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "コマンドのキーをクリックすると変更できます。ホットキーは保管庫とともに保存されます"
+
+msgid "Filter commands…"
+msgstr "コマンドを絞り込む…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "キーを押してください… Esc で取り消し"
+
+msgid "Already used by {command}"
+msgstr "{command} が使用中です"
+
+msgid "Reassign"
+msgstr "割り当て直す"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "このキーは Pyrite が使用します：別のキーを選んでください"
+
+msgid "Remove hotkey"
+msgstr "ホットキーを削除"

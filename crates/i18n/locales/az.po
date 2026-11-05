@@ -2666,3 +2666,39 @@ msgstr "CSS fraqmentləri"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Anbarın .pyrite/snippets qovluğundakı .css faylları: hər biri açıldıqda mövzuya əlavə olunur"
+
+msgid "List Hotkeys"
+msgstr "Qısayolları sadala"
+
+msgid "Set Hotkey"
+msgstr "Qısayol təyin et"
+
+msgid "Reset Hotkey"
+msgstr "Qısayolu sıfırla"
+
+msgid "Settings › Hotkeys"
+msgstr "Parametrlər › Qısayollar"
+
+msgid "Hotkeys"
+msgstr "Klaviatura qısayolları"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Dəyişmək üçün əmrin düymələrinə klikləyin. Qısayollar anbarla birlikdə saxlanılır"
+
+msgid "Filter commands…"
+msgstr "Əmrləri süz…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Düymələri basın… ləğv etmək üçün Esc"
+
+msgid "Already used by {command}"
+msgstr "Artıq {command} tərəfindən istifadə olunur"
+
+msgid "Reassign"
+msgstr "Yenidən təyin et"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite bu düyməni saxlayır: başqasını seçin"
+
+msgid "Remove hotkey"
+msgstr "Qısayolu sil"

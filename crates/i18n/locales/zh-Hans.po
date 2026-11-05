@@ -2652,3 +2652,39 @@ msgstr "CSS 片段"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "仓库 .pyrite/snippets 文件夹中的 .css 文件：开启后各自叠加到主题上"
+
+msgid "List Hotkeys"
+msgstr "列出快捷键"
+
+msgid "Set Hotkey"
+msgstr "设置快捷键"
+
+msgid "Reset Hotkey"
+msgstr "重置快捷键"
+
+msgid "Settings › Hotkeys"
+msgstr "设置 › 快捷键"
+
+msgid "Hotkeys"
+msgstr "快捷键"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "点击命令的按键即可更改。快捷键随仓库保存"
+
+msgid "Filter commands…"
+msgstr "筛选命令…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "请按键… Esc 取消"
+
+msgid "Already used by {command}"
+msgstr "已被 {command} 使用"
+
+msgid "Reassign"
+msgstr "重新分配"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite 保留此键：请另选一个"
+
+msgid "Remove hotkey"
+msgstr "移除快捷键"

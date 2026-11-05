@@ -591,7 +591,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setAccentColor" => "droplet",
         "appearance.setFontSize" => "text-size",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
-        "appearance.toggleHints" | "workspace.hints" => "keyboard",
+        "appearance.toggleHints" | "workspace.hints" | "hotkeys.list" | "hotkeys.set" | "hotkeys.reset" => "keyboard",
         "graph.toggleScope" => "graph",
         id if id.starts_with("table.") => "table",
         "diagram.insert" => "diagram",

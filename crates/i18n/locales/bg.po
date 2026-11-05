@@ -2673,3 +2673,39 @@ msgstr "CSS фрагменти"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr "Файловете .css от папката .pyrite/snippets на хранилището: всеки допълва темата, когато е включен"
+
+msgid "List Hotkeys"
+msgstr "Списък с клавишни комбинации"
+
+msgid "Set Hotkey"
+msgstr "Задаване на клавишна комбинация"
+
+msgid "Reset Hotkey"
+msgstr "Нулиране на клавишна комбинация"
+
+msgid "Settings › Hotkeys"
+msgstr "Настройки › Клавишни комбинации"
+
+msgid "Hotkeys"
+msgstr "Клавишни комбинации"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Щракнете върху клавишите на команда, за да ги промените. Комбинациите се запазват с хранилището"
+
+msgid "Filter commands…"
+msgstr "Филтриране на команди…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Натиснете клавишите… Esc за отказ"
+
+msgid "Already used by {command}"
+msgstr "Вече се използва от {command}"
+
+msgid "Reassign"
+msgstr "Преназначаване"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite запазва този клавиш: изберете друг"
+
+msgid "Remove hotkey"
+msgstr "Премахване на комбинацията"

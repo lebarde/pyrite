@@ -2671,3 +2671,39 @@ msgstr "CSS-bútar"
 
 msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
 msgstr ".css-skrárnar í möppunni .pyrite/snippets í hvelfingunni: hver bætist við þemað þegar kveikt er á henni"
+
+msgid "List Hotkeys"
+msgstr "Telja upp flýtilykla"
+
+msgid "Set Hotkey"
+msgstr "Setja flýtilykil"
+
+msgid "Reset Hotkey"
+msgstr "Endurstilla flýtilykil"
+
+msgid "Settings › Hotkeys"
+msgstr "Stillingar › Flýtilyklar"
+
+msgid "Hotkeys"
+msgstr "Flýtilyklar"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "Smelltu á lykla skipunar til að breyta þeim. Flýtilyklar vistast með hvelfingunni"
+
+msgid "Filter commands…"
+msgstr "Sía skipanir…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "Ýttu á lyklana… Esc hættir við"
+
+msgid "Already used by {command}"
+msgstr "Þegar í notkun hjá {command}"
+
+msgid "Reassign"
+msgstr "Úthluta aftur"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite heldur þessum lykli: veldu annan"
+
+msgid "Remove hotkey"
+msgstr "Fjarlægja flýtilykil"

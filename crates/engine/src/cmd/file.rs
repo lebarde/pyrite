@@ -785,7 +785,7 @@ fn complete_folder(s: &mut Session, v: CompleteFolder) -> CmdResult {
 /// The vault's folders and notes, for a file explorer.
 fn vault_tree(s: &mut Session, _: NoParams) -> CmdResult {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
-    let tree = io::scan_vault(&s.access, &root)?;
+    let tree = io::scan_vault_sorted(&s.access, &root, s.options.file_sort)?;
     Ok(json!({"vault": root, "tree": tree}))
 }
 

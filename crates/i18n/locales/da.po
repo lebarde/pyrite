@@ -2598,3 +2598,24 @@ msgstr "Gantt-diagram"
 
 msgid "Pie chart"
 msgstr "Cirkeldiagram"
+
+msgid "Sort Files"
+msgstr "Sortér filer"
+
+msgid "Name (A to Z)"
+msgstr "Navn (A til Å)"
+
+msgid "Name (Z to A)"
+msgstr "Navn (Å til A)"
+
+msgid "Modified (newest first)"
+msgstr "Ændret (nyeste først)"
+
+msgid "Modified (oldest first)"
+msgstr "Ændret (ældste først)"
+
+msgid "Created (newest first)"
+msgstr "Oprettet (nyeste først)"
+
+msgid "Created (oldest first)"
+msgstr "Oprettet (ældste først)"

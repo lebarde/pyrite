@@ -2587,3 +2587,24 @@ msgstr "간트 차트"
 
 msgid "Pie chart"
 msgstr "원형 차트"
+
+msgid "Sort Files"
+msgstr "파일 정렬"
+
+msgid "Name (A to Z)"
+msgstr "이름 (A→Z)"
+
+msgid "Name (Z to A)"
+msgstr "이름 (Z→A)"
+
+msgid "Modified (newest first)"
+msgstr "수정일 (최신순)"
+
+msgid "Modified (oldest first)"
+msgstr "수정일 (오래된순)"
+
+msgid "Created (newest first)"
+msgstr "생성일 (최신순)"
+
+msgid "Created (oldest first)"
+msgstr "생성일 (오래된순)"

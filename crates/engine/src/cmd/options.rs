@@ -4,9 +4,27 @@
 use pyrite_model::VaultPath;
 use serde_json::{Value, json};
 
-use crate::options::{MAX_SETTING, NewNoteLocation};
+use crate::options::{FileSort, MAX_SETTING, NewNoteLocation};
 use crate::params::Toggle;
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
+
+crate::choice! {
+    pub enum SortOrder {
+        NameAsc = "nameAsc",
+        NameDesc = "nameDesc",
+        ModifiedNew = "modifiedNew",
+        ModifiedOld = "modifiedOld",
+        CreatedNew = "createdNew",
+        CreatedOld = "createdOld",
+    }
+}
+
+params! {
+    pub struct SortFiles {
+        /// Folders come first, in name order: the dates sort the notes.
+        order: SortOrder,
+    }
+}
 
 crate::choice! {
     pub enum Location {
@@ -71,6 +89,9 @@ params! {
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
+        CommandSpec::new("files.setSort", "Sort Files", "Settings › Files and links", set_sort)
+            .example(r#"{"order": "modifiedNew"}"#)
+            .keeps_document(),
         CommandSpec::new(
             "files.setUpdateLinks",
             "Automatically Update Internal Links",
@@ -158,6 +179,20 @@ fn format(f: &str) -> Result<String, CmdError> {
         return Err(CmdError::Params(format!("`format` is at most {MAX_SETTING} bytes")));
     }
     Ok(f.to_string())
+}
+
+fn set_sort(s: &mut Session, v: SortFiles) -> CmdResult {
+    s.options.file_sort = match v.order {
+        SortOrder::NameAsc => FileSort::NameAsc,
+        SortOrder::NameDesc => FileSort::NameDesc,
+        SortOrder::ModifiedNew => FileSort::ModifiedNew,
+        SortOrder::ModifiedOld => FileSort::ModifiedOld,
+        SortOrder::CreatedNew => FileSort::CreatedNew,
+        SortOrder::CreatedOld => FileSort::CreatedOld,
+    };
+    // The file explorer reads the tree again.
+    s.files_version = s.files_version.wrapping_add(1);
+    done(s, json!({"order": s.options.file_sort.name()}))
 }
 
 fn set_update_links(s: &mut Session, v: Toggle) -> CmdResult {

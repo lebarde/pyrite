@@ -2599,3 +2599,24 @@ msgstr "Gantt-diagram"
 
 msgid "Pie chart"
 msgstr "Sektordiagram"
+
+msgid "Sort Files"
+msgstr "Sorter filer"
+
+msgid "Name (A to Z)"
+msgstr "Navn (A til Å)"
+
+msgid "Name (Z to A)"
+msgstr "Navn (Å til A)"
+
+msgid "Modified (newest first)"
+msgstr "Endret (nyeste først)"
+
+msgid "Modified (oldest first)"
+msgstr "Endret (eldste først)"
+
+msgid "Created (newest first)"
+msgstr "Opprettet (nyeste først)"
+
+msgid "Created (oldest first)"
+msgstr "Opprettet (eldste først)"

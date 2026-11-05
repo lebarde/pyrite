@@ -2603,3 +2603,24 @@ msgstr "Ganttův diagram"
 
 msgid "Pie chart"
 msgstr "Výsečový graf"
+
+msgid "Sort Files"
+msgstr "Seřadit soubory"
+
+msgid "Name (A to Z)"
+msgstr "Název (A až Z)"
+
+msgid "Name (Z to A)"
+msgstr "Název (Z až A)"
+
+msgid "Modified (newest first)"
+msgstr "Změněno (nejnovější první)"
+
+msgid "Modified (oldest first)"
+msgstr "Změněno (nejstarší první)"
+
+msgid "Created (newest first)"
+msgstr "Vytvořeno (nejnovější první)"
+
+msgid "Created (oldest first)"
+msgstr "Vytvořeno (nejstarší první)"

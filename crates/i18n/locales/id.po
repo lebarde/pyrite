@@ -2601,3 +2601,24 @@ msgstr "Bagan Gantt"
 
 msgid "Pie chart"
 msgstr "Diagram lingkaran"
+
+msgid "Sort Files"
+msgstr "Urutkan berkas"
+
+msgid "Name (A to Z)"
+msgstr "Nama (A ke Z)"
+
+msgid "Name (Z to A)"
+msgstr "Nama (Z ke A)"
+
+msgid "Modified (newest first)"
+msgstr "Diubah (terbaru dahulu)"
+
+msgid "Modified (oldest first)"
+msgstr "Diubah (terlama dahulu)"
+
+msgid "Created (newest first)"
+msgstr "Dibuat (terbaru dahulu)"
+
+msgid "Created (oldest first)"
+msgstr "Dibuat (terlama dahulu)"

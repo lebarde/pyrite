@@ -447,6 +447,42 @@ fn mermaid_fences_show_their_diagram() {
     assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
 }
 
+/// The explorer's sort orders (#5): from its button; folders stay first; the choice is the
+/// vault's.
+#[test]
+fn the_explorer_sorts_its_files() {
+    use std::time::{Duration, SystemTime};
+    let (dir, s) = vault("sort");
+    std::fs::write(dir.join("zebra.md"), "z").unwrap();
+    let old = SystemTime::now() - Duration::from_secs(3600);
+    std::fs::File::options().write(true).open(dir.join("zebra.md")).unwrap().set_modified(old).unwrap();
+    let mut s = s;
+    s.run("vault.refresh", &json!({})).unwrap();
+    let names = |s: &mut Session| -> Vec<String> {
+        let t = s.run("vault.tree", &json!({})).unwrap();
+        t["tree"]["children"].as_array().unwrap().iter().map(|c| c["name"].as_str().unwrap().to_string()).collect()
+    };
+    assert_eq!(names(&mut s), ["sub", "A.md", "zebra.md"], "case doesn't count");
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Sort Files").click();
+    h.run();
+    h.get_by_label("Name (Z to A)").click();
+    h.run();
+    assert_eq!(names(&mut h.state_mut().session), ["sub", "zebra.md", "A.md"]);
+    for (order, want) in [
+        ("modifiedOld", ["sub", "zebra.md", "A.md"]),
+        ("modifiedNew", ["sub", "A.md", "zebra.md"]),
+        ("createdNew", ["sub", "zebra.md", "A.md"]),
+    ] {
+        h.state_mut().run("files.setSort", json!({"order": order}));
+        assert_eq!(names(&mut h.state_mut().session), want, "{order}");
+    }
+    let options = std::fs::read_to_string(dir.join(".pyrite/options.json")).unwrap();
+    assert!(options.contains("createdNew"), "{options}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A diagram starts from an example of its type (owner's request, 2026-11-05): the button
 /// of the formatting bar lists the types; the caret ends up in the source, the diagram under.
 #[test]
@@ -1243,6 +1279,34 @@ fn the_palette_lists_recent_commands_first() {
     h.run();
     let ids: Vec<_> = h.state().palette_commands("").iter().take(2).map(|c| c.id).collect();
     assert_eq!(ids, ["format.italic", "format.bold"]);
+}
+
+/// The palette's recent commands outlast the session (#5); a command that no longer exists
+/// is forgotten.
+#[test]
+fn the_palette_remembers_recent_commands_between_sessions() {
+    let dir = std::env::temp_dir().join(format!("pyrite-recent-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("commands.json");
+    let mut s = Session::new(sample_document());
+    s.remember_commands(Some(file.clone()));
+    s.command_ran("format.bold");
+    s.command_ran("format.italic");
+    let text = std::fs::read_to_string(&file).unwrap().replace("format.bold", "format.gone");
+    std::fs::write(&file, text).unwrap();
+
+    let mut s = Session::new(sample_document());
+    s.remember_commands(Some(file.clone()));
+    let h = harness(s);
+    let first: Vec<_> = h.state().palette_commands("").iter().take(1).map(|c| c.id).collect();
+    assert_eq!(first, ["format.italic"]);
+    assert_eq!(h.state().session.recent_commands, ["format.italic"]);
+    // An unreadable file is an empty list, not an error.
+    std::fs::write(&file, "not json").unwrap();
+    let mut s = Session::new(sample_document());
+    s.remember_commands(Some(file));
+    assert!(s.recent_commands.is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 /// The explorer's header: the vault's name, then icon buttons (new note, new folder, fold or

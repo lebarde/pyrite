@@ -2611,3 +2611,24 @@ msgstr "Dijagramma ta' Gantt"
 
 msgid "Pie chart"
 msgstr "Dijagramma tat-torta"
+
+msgid "Sort Files"
+msgstr "Issortja l-fajls"
+
+msgid "Name (A to Z)"
+msgstr "Isem (A sa Ż)"
+
+msgid "Name (Z to A)"
+msgstr "Isem (Ż sa A)"
+
+msgid "Modified (newest first)"
+msgstr "Modifikat (l-aktar ġodda l-ewwel)"
+
+msgid "Modified (oldest first)"
+msgstr "Modifikat (l-eqdem l-ewwel)"
+
+msgid "Created (newest first)"
+msgstr "Maħluq (l-aktar ġodda l-ewwel)"
+
+msgid "Created (oldest first)"
+msgstr "Maħluq (l-eqdem l-ewwel)"

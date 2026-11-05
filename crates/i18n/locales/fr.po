@@ -2701,3 +2701,24 @@ msgstr "Diagramme de Gantt"
 
 msgid "Pie chart"
 msgstr "Diagramme circulaire"
+
+msgid "Sort Files"
+msgstr "Trier les fichiers"
+
+msgid "Name (A to Z)"
+msgstr "Nom (A à Z)"
+
+msgid "Name (Z to A)"
+msgstr "Nom (Z à A)"
+
+msgid "Modified (newest first)"
+msgstr "Modification (récents d'abord)"
+
+msgid "Modified (oldest first)"
+msgstr "Modification (anciens d'abord)"
+
+msgid "Created (newest first)"
+msgstr "Création (récents d'abord)"
+
+msgid "Created (oldest first)"
+msgstr "Création (anciens d'abord)"

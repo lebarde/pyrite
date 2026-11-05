@@ -2605,3 +2605,24 @@ msgstr "Diagram Gantt"
 
 msgid "Pie chart"
 msgstr "Grafik rrethor"
+
+msgid "Sort Files"
+msgstr "Rendit skedarët"
+
+msgid "Name (A to Z)"
+msgstr "Emri (A–Zh)"
+
+msgid "Name (Z to A)"
+msgstr "Emri (Zh–A)"
+
+msgid "Modified (newest first)"
+msgstr "Ndryshuar (më të rejat së pari)"
+
+msgid "Modified (oldest first)"
+msgstr "Ndryshuar (më të vjetrat së pari)"
+
+msgid "Created (newest first)"
+msgstr "Krijuar (më të rejat së pari)"
+
+msgid "Created (oldest first)"
+msgstr "Krijuar (më të vjetrat së pari)"

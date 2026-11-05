@@ -101,6 +101,7 @@ fn main() -> ExitCode {
     pyrite_engine::log::set_verbose(verbose);
     let mut session = Session::new(Document::new());
     session.remember_vaults();
+    session.remember_commands(None);
     session.keep_snapshots();
     session.remember_workspace();
     // The window's language: the user's choice, PYRITE_LANG, else the system's.

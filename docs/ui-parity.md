@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-05 · **Change:** minor (Mermaid: the row brought up to date) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-05 · **Change:** minor (the explorer's sort orders, the palette's recent commands) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -8,14 +8,14 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Element | Obsidian 1.8.10 | Pyrite | State |
 |---|---|---|---|
 | Main window layout | ribbon, sidebars, tabs, editor, status bar | Pyrite's own title bar (no system frame on the desktop): the left panel's toggle, the icon, the tabs of the panes along the top, the view's button, the right panel's toggle, minimize / maximize / close (`window.*`); its empty part moves the window, a double click maximizes it, the edges resize it. The ribbon down the left side under the left toggle (new note, undo, redo, graph, Quick Switcher, daily note, new canvas, command palette), kept when the left panel collapses (then with Settings and Help at its foot); file explorer (left) ending with the vault switcher, Help and Settings; editor; backlinks (right); formatting bar (can be hidden; not in Reading view); status bar | 🟡 |
-| File explorer | folders, notes, context menus | folders (collapsible, chevrons drawn in code) and notes, the open note highlighted, click opens; at the right of the vault's name, icon buttons: New note, New folder, Fold All / Unfold All (no sort order yet: the tree is by name); context menu (new note, new folder, rename, delete with confirmation); no drag and drop yet | 🟡 |
+| File explorer | folders, notes, context menus | folders (collapsible, chevrons drawn in code) and notes, the open note highlighted, click opens; at the right of the vault's name, icon buttons: New note, New folder, Sort Files (name, last change or creation, each way; folders first, in name order; kept in the vault's options, `files.setSort`), Fold All / Unfold All; names sort without regard to case; context menu (new note, new folder, rename, delete with confirmation); no drag and drop yet | 🟡 |
 | Open vault | vault switcher | in-app folder picker (vaults marked) with the recent vaults first (reopen, remove from list), the vault switcher at the foot of the left panel (the vaults opened so far, then Manage vaults…, the picker); the app starts in the last vault opened; `--vault DIR`, `--vault-here`, `--no-vault`, `pyrite DIR` (the vault DIR is in, else DIR as a temporary vault: nothing written in it) | 🟡 |
 | Quick Switcher (`Mod+O`) | fuzzy note search | fuzzy search over names and paths (the name counts more), arrows, Enter opens | 🟡 |
 | Backlinks | linked and unlinked mentions | linked mentions with their lines, rendered (links by their text, the link to the open note on the highlight colour; a click goes to the line), unlinked mentions (the name or an alias as a word, outside links and code; looked for when the section opens) with a Link action (`link.mentions`, `link.linkMention`); an Outgoing links pane (`workspace.showOutgoing`, `link.outgoing`): links (a click opens, or creates a note not there yet) and the notes named without a link, with Link | 🟡 |
 | Bookmarks | notes, headings, folders, searches, groups; drag to reorder | a left pane (`workspace.showBookmarks`): notes, headings, folders, searches in order; a click opens, Mod+click in a new tab; the menu moves up/down or removes; Bookmark in a note's menu; saved in `.pyrite/bookmarks.json`, a vault's Obsidian list read (never written), its groups flattened; follow moves; no groups, no dragging | 🟡 |
 | Random note | opens a random note | `nav.openRandomNote` (palette), never the open note | ✅ |
 | Shortcuts | | `CommandSpec::shortcut` | 🟡 |
-| Command palette | fuzzy search, arrows, Enter | fuzzy search with each command's icon; nothing typed: the five commands last run from it first (kept for the session only), and not the keys' and agents' own (Move Left, Set Selection…), which a search finds; arrows, Page Up/Down scroll to the selection; Enter runs; required parameters asked for (JSON, prefilled with the example) | 🟡 |
+| Command palette | fuzzy search, arrows, Enter | fuzzy search with each command's icon; nothing typed: the five commands last run from it first (kept between sessions, in the user's cache folder), and not the keys' and agents' own (Move Left, Set Selection…), which a search finds; arrows, Page Up/Down scroll to the selection; Enter runs; required parameters asked for (JSON, prefilled with the example) | 🟡 |
 | Editor: Live Preview | syntax hidden except on the caret's line | same, from `crates/render` runs (headings, emphasis, links and aliases, embeds, lists, to-dos drawn in code, quotes, code fences, comments, math as code) | 🟡 |
 | Editor: Source mode, Reading view | `Mod+E` toggles Reading view | `workspace.toggleSourceMode`, `workspace.togglePreviewMode` (`Mod+E`); Reading view takes no typing | 🟡 |
 | Editor: caret, selection, mouse | | caret and multi-line selection painted from the layout; click, Shift+click, drag; click a checkbox toggles it; click a rendered link (or Mod+click) follows it; Up/Down/Page Up/Page Down by visual rows; copy, cut, paste; IME commit | 🟡 |
@@ -47,6 +47,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-05 | minor | The explorer's sort orders; the palette's recent commands kept between sessions |
 | 2026-11-05 | minor | Math and Mermaid row brought up to date |
 | 2026-11-04 | minor | The formatting bar is hidden in Reading view |
 | 2026-11-04 | minor | Settings: the descriptions take what the controls leave; sliders show their rail |

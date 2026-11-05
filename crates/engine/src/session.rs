@@ -142,6 +142,10 @@ pub struct Session {
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
     /// keeps it: `vault.open` records each vault there. `None` (the default): no list.
     pub recent_vaults: Option<PathBuf>,
+    /// The commands run lately from the palette, most recent first.
+    pub recent_commands: Vec<String>,
+    /// Their file (`commands.json` in the user's cache folder), when this session keeps them.
+    commands_file: Option<PathBuf>,
     /// The user's language choice's file (`cmd::language`), when the binary keeps it.
     pub language_file: Option<PathBuf>,
     /// `auto` or a language's code (`fr`).
@@ -203,6 +207,8 @@ impl Session {
             options: crate::options::Options::default(),
             bookmarks: crate::bookmarks::Bookmarks::default(),
             recent_vaults: None,
+            recent_commands: Vec::new(),
+            commands_file: None,
             language_file: None,
             language_choice: "auto".into(),
             system_language: None,
@@ -236,6 +242,29 @@ impl Session {
     /// Keep the user's list of recent vaults (the app and the CLI do; see [`crate::recent`]).
     pub fn remember_vaults(&mut self) {
         self.recent_vaults = crate::io::cache_dir().map(|d| d.join(crate::recent::FILE));
+    }
+
+    /// Keep the commands run lately from the palette between sessions (the desktop app does).
+    /// `file`: where (`None`: the user's cache folder).
+    pub fn remember_commands(&mut self, file: Option<PathBuf>) {
+        self.commands_file = file.or_else(|| crate::io::cache_dir().map(|d| d.join(crate::recent::COMMANDS_FILE)));
+        if let Some(f) = &self.commands_file {
+            let known = crate::recent::read_commands(f).into_iter().filter(|id| self.registry.get(id).is_some());
+            self.recent_commands = known.collect();
+        }
+    }
+
+    /// `id` was run from the palette: it comes first in the list (saved, if this session
+    /// keeps it; the list is only a convenience, so a failed save is just logged).
+    pub fn command_ran(&mut self, id: &str) {
+        self.recent_commands.retain(|c| c != id);
+        self.recent_commands.insert(0, id.to_string());
+        self.recent_commands.truncate(crate::recent::MAX_COMMANDS);
+        if let Some(f) = &self.commands_file
+            && let Err(e) = crate::recent::write_commands(f, &self.recent_commands)
+        {
+            crate::log::debug(&format!("recent commands not saved: {e}"));
+        }
     }
 
     /// Keep snapshots of the notes as they are saved (File recovery), and a temporary vault's

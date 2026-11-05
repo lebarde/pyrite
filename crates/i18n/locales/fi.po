@@ -2608,3 +2608,24 @@ msgstr "Gantt-kaavio"
 
 msgid "Pie chart"
 msgstr "Ympyräkaavio"
+
+msgid "Sort Files"
+msgstr "Lajittele tiedostot"
+
+msgid "Name (A to Z)"
+msgstr "Nimi (A–Ö)"
+
+msgid "Name (Z to A)"
+msgstr "Nimi (Ö–A)"
+
+msgid "Modified (newest first)"
+msgstr "Muokattu (uusin ensin)"
+
+msgid "Modified (oldest first)"
+msgstr "Muokattu (vanhin ensin)"
+
+msgid "Created (newest first)"
+msgstr "Luotu (uusin ensin)"
+
+msgid "Created (oldest first)"
+msgstr "Luotu (vanhin ensin)"

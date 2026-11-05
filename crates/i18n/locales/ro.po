@@ -2606,3 +2606,24 @@ msgstr "Diagramă Gantt"
 
 msgid "Pie chart"
 msgstr "Diagramă circulară"
+
+msgid "Sort Files"
+msgstr "Sortează fișierele"
+
+msgid "Name (A to Z)"
+msgstr "Nume (A–Z)"
+
+msgid "Name (Z to A)"
+msgstr "Nume (Z–A)"
+
+msgid "Modified (newest first)"
+msgstr "Modificare (cele noi întâi)"
+
+msgid "Modified (oldest first)"
+msgstr "Modificare (cele vechi întâi)"
+
+msgid "Created (newest first)"
+msgstr "Creare (cele noi întâi)"
+
+msgid "Created (oldest first)"
+msgstr "Creare (cele vechi întâi)"

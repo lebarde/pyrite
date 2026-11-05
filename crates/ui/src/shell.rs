@@ -54,6 +54,16 @@ impl Ask {
     }
 }
 
+/// The explorer's sort orders (`files.setSort`).
+const SORTS: &[(&str, &str)] = &[
+    ("Name (A to Z)", "nameAsc"),
+    ("Name (Z to A)", "nameDesc"),
+    ("Modified (newest first)", "modifiedNew"),
+    ("Modified (oldest first)", "modifiedOld"),
+    ("Created (newest first)", "createdNew"),
+    ("Created (oldest first)", "createdOld"),
+];
+
 /// The file explorer's state: the vault tree (reloaded when files change) and the folders
 /// the user collapsed.
 #[derive(Default)]
@@ -220,6 +230,7 @@ impl Explorer {
         // (Its margins above and below; a long name is cut short before the buttons.)
         let h2 = look.style(&[EXPLORER, Node::new("h2")]);
         ui.add_space(h2.margin.top);
+        let mut sort = None;
         ui.horizontal(|ui| {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 let (icon, label) =
@@ -233,6 +244,15 @@ impl Explorer {
                         self.collapsed.extend(folders.iter().cloned());
                     }
                 }
+                let button = crate::panels::icon_button(ui, look, EXPLORER, "sort", tr("Sort Files"), "", None);
+                let current = s.options.file_sort.name();
+                egui::Popup::menu(&button).show(|ui| {
+                    for (label, order) in SORTS {
+                        if ui.selectable_label(*order == current, tr(label)).clicked() {
+                            sort = Some(*order);
+                        }
+                    }
+                });
                 let key = |id: &str| s.registry().get(id).map_or("", |c| c.shortcut);
                 let folder = crate::panels::icon_button(
                     ui,
@@ -260,6 +280,11 @@ impl Explorer {
             });
         });
         ui.add_space(h2.margin.bottom);
+        if let Some(order) = sort
+            && let Err(e) = s.run("files.setSort", &json!({"order": order}))
+        {
+            s.status = e.to_string();
+        }
         // Only the rows in view are drawn: the others are skipped over by their height, known
         // from the rows of their kind drawn before (a vault of 20,000 notes, all folders open,
         // drew every row each frame: 70 ms).

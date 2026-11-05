@@ -2605,3 +2605,24 @@ msgstr "Ganta diagramma"
 
 msgid "Pie chart"
 msgstr "Sektoru diagramma"
+
+msgid "Sort Files"
+msgstr "Kārtot failus"
+
+msgid "Name (A to Z)"
+msgstr "Nosaukums (A–Z)"
+
+msgid "Name (Z to A)"
+msgstr "Nosaukums (Z–A)"
+
+msgid "Modified (newest first)"
+msgstr "Mainīts (jaunākie vispirms)"
+
+msgid "Modified (oldest first)"
+msgstr "Mainīts (vecākie vispirms)"
+
+msgid "Created (newest first)"
+msgstr "Izveidots (jaunākie vispirms)"
+
+msgid "Created (oldest first)"
+msgstr "Izveidots (vecākie vispirms)"

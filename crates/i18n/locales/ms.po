@@ -2599,3 +2599,24 @@ msgstr "Carta Gantt"
 
 msgid "Pie chart"
 msgstr "Carta pai"
+
+msgid "Sort Files"
+msgstr "Isih fail"
+
+msgid "Name (A to Z)"
+msgstr "Nama (A ke Z)"
+
+msgid "Name (Z to A)"
+msgstr "Nama (Z ke A)"
+
+msgid "Modified (newest first)"
+msgstr "Diubah (terbaharu dahulu)"
+
+msgid "Modified (oldest first)"
+msgstr "Diubah (terlama dahulu)"
+
+msgid "Created (newest first)"
+msgstr "Dicipta (terbaharu dahulu)"
+
+msgid "Created (oldest first)"
+msgstr "Dicipta (terlama dahulu)"

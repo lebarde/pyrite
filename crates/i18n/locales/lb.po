@@ -2609,3 +2609,24 @@ msgstr "Gantt-Diagramm"
 
 msgid "Pie chart"
 msgstr "Krees-Diagramm"
+
+msgid "Sort Files"
+msgstr "Fichiere sortéieren"
+
+msgid "Name (A to Z)"
+msgstr "Numm (A bis Z)"
+
+msgid "Name (Z to A)"
+msgstr "Numm (Z bis A)"
+
+msgid "Modified (newest first)"
+msgstr "Geännert (nei fir d'éischt)"
+
+msgid "Modified (oldest first)"
+msgstr "Geännert (al fir d'éischt)"
+
+msgid "Created (newest first)"
+msgstr "Erstallt (nei fir d'éischt)"
+
+msgid "Created (oldest first)"
+msgstr "Erstallt (al fir d'éischt)"

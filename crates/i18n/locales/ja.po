@@ -2588,3 +2588,24 @@ msgstr "ガントチャート"
 
 msgid "Pie chart"
 msgstr "円グラフ"
+
+msgid "Sort Files"
+msgstr "ファイルを並べ替え"
+
+msgid "Name (A to Z)"
+msgstr "名前 (A→Z)"
+
+msgid "Name (Z to A)"
+msgstr "名前 (Z→A)"
+
+msgid "Modified (newest first)"
+msgstr "更新日 (新しい順)"
+
+msgid "Modified (oldest first)"
+msgstr "更新日 (古い順)"
+
+msgid "Created (newest first)"
+msgstr "作成日 (新しい順)"
+
+msgid "Created (oldest first)"
+msgstr "作成日 (古い順)"

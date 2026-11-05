@@ -2601,3 +2601,24 @@ msgstr "განტის დიაგრამა"
 
 msgid "Pie chart"
 msgstr "წრიული დიაგრამა"
+
+msgid "Sort Files"
+msgstr "ფაილების დალაგება"
+
+msgid "Name (A to Z)"
+msgstr "სახელი (ა–ჰ)"
+
+msgid "Name (Z to A)"
+msgstr "სახელი (ჰ–ა)"
+
+msgid "Modified (newest first)"
+msgstr "შეცვლილი (ჯერ ახალი)"
+
+msgid "Modified (oldest first)"
+msgstr "შეცვლილი (ჯერ ძველი)"
+
+msgid "Created (newest first)"
+msgstr "შექმნილი (ჯერ ახალი)"
+
+msgid "Created (oldest first)"
+msgstr "შექმნილი (ჯერ ძველი)"

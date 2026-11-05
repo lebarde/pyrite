@@ -2606,3 +2606,24 @@ msgstr "Ganto diagrama"
 
 msgid "Pie chart"
 msgstr "Skritulinė diagrama"
+
+msgid "Sort Files"
+msgstr "Rikiuoti failus"
+
+msgid "Name (A to Z)"
+msgstr "Pavadinimas (A–Ž)"
+
+msgid "Name (Z to A)"
+msgstr "Pavadinimas (Ž–A)"
+
+msgid "Modified (newest first)"
+msgstr "Pakeista (naujausi pirmiau)"
+
+msgid "Modified (oldest first)"
+msgstr "Pakeista (seniausi pirmiau)"
+
+msgid "Created (newest first)"
+msgstr "Sukurta (naujausi pirmiau)"
+
+msgid "Created (oldest first)"
+msgstr "Sukurta (seniausi pirmiau)"

@@ -2586,3 +2586,24 @@ msgstr "甘特图"
 
 msgid "Pie chart"
 msgstr "饼图"
+
+msgid "Sort Files"
+msgstr "排序文件"
+
+msgid "Name (A to Z)"
+msgstr "名称 (A 到 Z)"
+
+msgid "Name (Z to A)"
+msgstr "名称 (Z 到 A)"
+
+msgid "Modified (newest first)"
+msgstr "修改时间 (最新优先)"
+
+msgid "Modified (oldest first)"
+msgstr "修改时间 (最早优先)"
+
+msgid "Created (newest first)"
+msgstr "创建时间 (最新优先)"
+
+msgid "Created (oldest first)"
+msgstr "创建时间 (最早优先)"

@@ -2600,3 +2600,24 @@ msgstr "Gantti diagramm"
 
 msgid "Pie chart"
 msgstr "Sektordiagramm"
+
+msgid "Sort Files"
+msgstr "Sordi faile"
+
+msgid "Name (A to Z)"
+msgstr "Nimi (A–Z)"
+
+msgid "Name (Z to A)"
+msgstr "Nimi (Z–A)"
+
+msgid "Modified (newest first)"
+msgstr "Muudetud (uusimad eespool)"
+
+msgid "Modified (oldest first)"
+msgstr "Muudetud (vanimad eespool)"
+
+msgid "Created (newest first)"
+msgstr "Loodud (uusimad eespool)"
+
+msgid "Created (oldest first)"
+msgstr "Loodud (vanimad eespool)"

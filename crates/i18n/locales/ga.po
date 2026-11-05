@@ -2615,3 +2615,24 @@ msgstr "Cairt Gantt"
 
 msgid "Pie chart"
 msgstr "Píchairt"
+
+msgid "Sort Files"
+msgstr "Sórtáil comhaid"
+
+msgid "Name (A to Z)"
+msgstr "Ainm (A go Z)"
+
+msgid "Name (Z to A)"
+msgstr "Ainm (Z go A)"
+
+msgid "Modified (newest first)"
+msgstr "Athraithe (is nuaí ar dtús)"
+
+msgid "Modified (oldest first)"
+msgstr "Athraithe (is sine ar dtús)"
+
+msgid "Created (newest first)"
+msgstr "Cruthaithe (is nuaí ar dtús)"
+
+msgid "Created (oldest first)"
+msgstr "Cruthaithe (is sine ar dtús)"

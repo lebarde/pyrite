@@ -2601,3 +2601,24 @@ msgstr "Gantt şeması"
 
 msgid "Pie chart"
 msgstr "Pasta grafiği"
+
+msgid "Sort Files"
+msgstr "Dosyaları sırala"
+
+msgid "Name (A to Z)"
+msgstr "Ad (A'dan Z'ye)"
+
+msgid "Name (Z to A)"
+msgstr "Ad (Z'den A'ya)"
+
+msgid "Modified (newest first)"
+msgstr "Değiştirilme (önce yeni)"
+
+msgid "Modified (oldest first)"
+msgstr "Değiştirilme (önce eski)"
+
+msgid "Created (newest first)"
+msgstr "Oluşturulma (önce yeni)"
+
+msgid "Created (oldest first)"
+msgstr "Oluşturulma (önce eski)"

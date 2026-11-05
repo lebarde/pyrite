@@ -2606,3 +2606,24 @@ msgstr "Ganttov diagram"
 
 msgid "Pie chart"
 msgstr "Tortni grafikon"
+
+msgid "Sort Files"
+msgstr "Razvrsti datoteke"
+
+msgid "Name (A to Z)"
+msgstr "Ime (A–Ž)"
+
+msgid "Name (Z to A)"
+msgstr "Ime (Ž–A)"
+
+msgid "Modified (newest first)"
+msgstr "Spremenjeno (najprej novejše)"
+
+msgid "Modified (oldest first)"
+msgstr "Spremenjeno (najprej starejše)"
+
+msgid "Created (newest first)"
+msgstr "Ustvarjeno (najprej novejše)"
+
+msgid "Created (oldest first)"
+msgstr "Ustvarjeno (najprej starejše)"

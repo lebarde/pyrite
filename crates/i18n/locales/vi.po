@@ -2596,3 +2596,24 @@ msgstr "Biểu đồ Gantt"
 
 msgid "Pie chart"
 msgstr "Biểu đồ tròn"
+
+msgid "Sort Files"
+msgstr "Sắp xếp tệp"
+
+msgid "Name (A to Z)"
+msgstr "Tên (A đến Z)"
+
+msgid "Name (Z to A)"
+msgstr "Tên (Z đến A)"
+
+msgid "Modified (newest first)"
+msgstr "Sửa đổi (mới nhất trước)"
+
+msgid "Modified (oldest first)"
+msgstr "Sửa đổi (cũ nhất trước)"
+
+msgid "Created (newest first)"
+msgstr "Tạo (mới nhất trước)"
+
+msgid "Created (oldest first)"
+msgstr "Tạo (cũ nhất trước)"

@@ -2609,3 +2609,24 @@ msgstr "Gantt chart"
 
 msgid "Pie chart"
 msgstr "Pie chart"
+
+msgid "Sort Files"
+msgstr "Pagbukud-bukurin ang mga file"
+
+msgid "Name (A to Z)"
+msgstr "Pangalan (A hanggang Z)"
+
+msgid "Name (Z to A)"
+msgstr "Pangalan (Z hanggang A)"
+
+msgid "Modified (newest first)"
+msgstr "Binago (pinakabago muna)"
+
+msgid "Modified (oldest first)"
+msgstr "Binago (pinakaluma muna)"
+
+msgid "Created (newest first)"
+msgstr "Ginawa (pinakabago muna)"
+
+msgid "Created (oldest first)"
+msgstr "Ginawa (pinakaluma muna)"

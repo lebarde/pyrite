@@ -2604,3 +2604,24 @@ msgstr "Дыяграма Ганта"
 
 msgid "Pie chart"
 msgstr "Кругавая дыяграма"
+
+msgid "Sort Files"
+msgstr "Сартаваць файлы"
+
+msgid "Name (A to Z)"
+msgstr "Назва (А–Я)"
+
+msgid "Name (Z to A)"
+msgstr "Назва (Я–А)"
+
+msgid "Modified (newest first)"
+msgstr "Зменены (спачатку новыя)"
+
+msgid "Modified (oldest first)"
+msgstr "Зменены (спачатку старыя)"
+
+msgid "Created (newest first)"
+msgstr "Створаны (спачатку новыя)"
+
+msgid "Created (oldest first)"
+msgstr "Створаны (спачатку старыя)"

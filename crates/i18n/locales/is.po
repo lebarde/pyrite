@@ -2605,3 +2605,24 @@ msgstr "Gantt-rit"
 
 msgid "Pie chart"
 msgstr "Skífurit"
+
+msgid "Sort Files"
+msgstr "Raða skrám"
+
+msgid "Name (A to Z)"
+msgstr "Heiti (A til Ö)"
+
+msgid "Name (Z to A)"
+msgstr "Heiti (Ö til A)"
+
+msgid "Modified (newest first)"
+msgstr "Breytt (nýjast fyrst)"
+
+msgid "Modified (oldest first)"
+msgstr "Breytt (elst fyrst)"
+
+msgid "Created (newest first)"
+msgstr "Búið til (nýjast fyrst)"
+
+msgid "Created (oldest first)"
+msgstr "Búið til (elst fyrst)"

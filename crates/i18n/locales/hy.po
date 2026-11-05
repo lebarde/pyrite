@@ -2605,3 +2605,24 @@ msgstr "Գանտի դիագրամ"
 
 msgid "Pie chart"
 msgstr "Շրջանաձև դիագրամ"
+
+msgid "Sort Files"
+msgstr "Տեսակավորել ֆայլերը"
+
+msgid "Name (A to Z)"
+msgstr "Անուն (Ա–Ֆ)"
+
+msgid "Name (Z to A)"
+msgstr "Անուն (Ֆ–Ա)"
+
+msgid "Modified (newest first)"
+msgstr "Փոփոխված (սկզբում՝ նորերը)"
+
+msgid "Modified (oldest first)"
+msgstr "Փոփոխված (սկզբում՝ հները)"
+
+msgid "Created (newest first)"
+msgstr "Ստեղծված (սկզբում՝ նորերը)"
+
+msgid "Created (oldest first)"
+msgstr "Ստեղծված (սկզբում՝ հները)"

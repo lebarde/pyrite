@@ -55,8 +55,6 @@ pub(crate) fn media_list(r: &Value) -> Vec<String> {
 /// The locations of commands made for keys and agents (moving the caret, deleting, setting
 /// the selection): the palette lists them when they are searched for.
 const SEARCHED_ONLY: &[&str] = &["Keyboard", "Agents"];
-/// How many recently run commands the palette lists first.
-const RECENT_COMMANDS: usize = 5;
 
 impl App {
     /// Open the palette as the Quick Switcher, or asking for a command's parameters.
@@ -153,9 +151,9 @@ impl App {
             })
             .collect();
         if q.is_empty() {
-            let recent = &self.recent_commands;
-            ranked.retain(|(_, spec)| !SEARCHED_ONLY.contains(&spec.location) || recent.contains(&spec.id));
-            ranked.sort_by_key(|(_, spec)| recent.iter().position(|r| *r == spec.id).unwrap_or(usize::MAX));
+            let recent = &self.session.recent_commands;
+            ranked.retain(|(_, spec)| !SEARCHED_ONLY.contains(&spec.location) || recent.iter().any(|r| r == spec.id));
+            ranked.sort_by_key(|(_, spec)| recent.iter().position(|r| r == spec.id).unwrap_or(usize::MAX));
         } else {
             ranked.sort_by_key(|a| std::cmp::Reverse(a.0));
         }
@@ -427,9 +425,7 @@ impl App {
             }
             Pick::Command(id) => *id,
         };
-        self.recent_commands.retain(|r| *r != id);
-        self.recent_commands.insert(0, id);
-        self.recent_commands.truncate(RECENT_COMMANDS);
+        self.session.command_ran(id);
         // Rename has its own dialog (App::run opens it).
         if item.params && id != "file.rename" {
             // Ask for the parameters, starting from the command's example.

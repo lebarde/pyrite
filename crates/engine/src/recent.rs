@@ -2,6 +2,9 @@
 //! launch. The list is the user's, not a vault's: it lives in the platform's cache folder
 //! ([`crate::io::cache_dir`]), in `vaults.json`. A session keeps it only when its binary asks
 //! ([`crate::Session::remember_vaults`]): tests and embedders leave the user's list alone.
+//!
+//! The commands run lately from the palette live beside it, in `commands.json`
+//! ([`crate::Session::remember_commands`]).
 
 use std::path::{Path, PathBuf};
 
@@ -14,6 +17,10 @@ pub const FILE: &str = "vaults.json";
 /// At most this many vaults are remembered.
 pub const MAX_RECENT: usize = 20;
 const MAX_BYTES: usize = 64 * 1024;
+/// The file of the commands run lately, in the cache folder.
+pub const COMMANDS_FILE: &str = "commands.json";
+/// At most this many commands are remembered: those the palette lists first.
+pub const MAX_COMMANDS: usize = 5;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -65,6 +72,30 @@ pub fn forget(file: &Path, vault: &Path) -> Result<bool, CmdError> {
     }
     write(file, vaults)?;
     Ok(true)
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+struct Commands {
+    /// Most recent first.
+    commands: Vec<String>,
+}
+
+/// The commands remembered, most recent first. Only a convenience: a missing or unreadable
+/// file is an empty list.
+pub fn read_commands(file: &Path) -> Vec<String> {
+    let access = FileAccess::Unrestricted;
+    let Ok(text) = io::read_text(&access, file, MAX_BYTES) else { return Vec::new() };
+    let mut list = serde_json::from_str::<Commands>(&text).map_or_else(|_| Vec::new(), |c| c.commands);
+    list.truncate(MAX_COMMANDS);
+    list
+}
+
+/// Save the commands remembered, most recent first.
+pub fn write_commands(file: &Path, commands: &[String]) -> Result<(), CmdError> {
+    let text = serde_json::to_string_pretty(&Commands { commands: commands.to_vec() })
+        .map_err(|e| CmdError::Failed(format!("couldn't write the recent commands: {e}")))?;
+    io::write_text(&FileAccess::Unrestricted, file, &text).map(|_| ())
 }
 
 #[cfg(test)]

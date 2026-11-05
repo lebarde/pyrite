@@ -2603,3 +2603,24 @@ msgstr "Гант диаграммасы"
 
 msgid "Pie chart"
 msgstr "Дөңгелек диаграмма"
+
+msgid "Sort Files"
+msgstr "Файлдарды сұрыптау"
+
+msgid "Name (A to Z)"
+msgstr "Атауы (А–Я)"
+
+msgid "Name (Z to A)"
+msgstr "Атауы (Я–А)"
+
+msgid "Modified (newest first)"
+msgstr "Өзгертілген (алдымен жаңалары)"
+
+msgid "Modified (oldest first)"
+msgstr "Өзгертілген (алдымен ескілері)"
+
+msgid "Created (newest first)"
+msgstr "Жасалған (алдымен жаңалары)"
+
+msgid "Created (oldest first)"
+msgstr "Жасалған (алдымен ескілері)"

@@ -2604,3 +2604,24 @@ msgstr "Ganttov diagram"
 
 msgid "Pie chart"
 msgstr "Koláčový graf"
+
+msgid "Sort Files"
+msgstr "Zoradiť súbory"
+
+msgid "Name (A to Z)"
+msgstr "Názov (A až Z)"
+
+msgid "Name (Z to A)"
+msgstr "Názov (Z až A)"
+
+msgid "Modified (newest first)"
+msgstr "Zmenené (najnovšie prvé)"
+
+msgid "Modified (oldest first)"
+msgstr "Zmenené (najstaršie prvé)"
+
+msgid "Created (newest first)"
+msgstr "Vytvorené (najnovšie prvé)"
+
+msgid "Created (oldest first)"
+msgstr "Vytvorené (najstaršie prvé)"

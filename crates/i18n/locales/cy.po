@@ -2615,3 +2615,24 @@ msgstr "Siart Gantt"
 
 msgid "Pie chart"
 msgstr "Siart cylch"
+
+msgid "Sort Files"
+msgstr "Trefnu ffeiliau"
+
+msgid "Name (A to Z)"
+msgstr "Enw (A i Z)"
+
+msgid "Name (Z to A)"
+msgstr "Enw (Z i A)"
+
+msgid "Modified (newest first)"
+msgstr "Addaswyd (y mwyaf newydd yn gyntaf)"
+
+msgid "Modified (oldest first)"
+msgstr "Addaswyd (yr hynaf yn gyntaf)"
+
+msgid "Created (newest first)"
+msgstr "Crëwyd (y mwyaf newydd yn gyntaf)"
+
+msgid "Created (oldest first)"
+msgstr "Crëwyd (yr hynaf yn gyntaf)"

@@ -2611,3 +2611,24 @@ msgstr "Διάγραμμα Gantt"
 
 msgid "Pie chart"
 msgstr "Κυκλικό διάγραμμα"
+
+msgid "Sort Files"
+msgstr "Ταξινόμηση αρχείων"
+
+msgid "Name (A to Z)"
+msgstr "Όνομα (Α έως Ω)"
+
+msgid "Name (Z to A)"
+msgstr "Όνομα (Ω έως Α)"
+
+msgid "Modified (newest first)"
+msgstr "Τροποποίηση (νεότερα πρώτα)"
+
+msgid "Modified (oldest first)"
+msgstr "Τροποποίηση (παλαιότερα πρώτα)"
+
+msgid "Created (newest first)"
+msgstr "Δημιουργία (νεότερα πρώτα)"
+
+msgid "Created (oldest first)"
+msgstr "Δημιουργία (παλαιότερα πρώτα)"

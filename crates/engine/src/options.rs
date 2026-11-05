@@ -43,6 +43,32 @@ impl NewNoteLocation {
     }
 }
 
+/// The order of the file explorer. Folders come first, in name order: the dates sort the notes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum FileSort {
+    #[default]
+    NameAsc,
+    NameDesc,
+    ModifiedNew,
+    ModifiedOld,
+    CreatedNew,
+    CreatedOld,
+}
+
+impl FileSort {
+    pub fn name(self) -> &'static str {
+        match self {
+            FileSort::NameAsc => "nameAsc",
+            FileSort::NameDesc => "nameDesc",
+            FileSort::ModifiedNew => "modifiedNew",
+            FileSort::ModifiedOld => "modifiedOld",
+            FileSort::CreatedNew => "createdNew",
+            FileSort::CreatedOld => "createdOld",
+        }
+    }
+}
+
 /// What full screen (F11) shows.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -69,6 +95,8 @@ pub const DEFAULT_NOTE_NAME: &str = "Untitled";
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
+    /// The order of the file explorer.
+    pub file_sort: FileSort,
     /// Renaming or moving a note rewrites the links to it.
     pub update_links: bool,
     pub new_note_location: NewNoteLocation,
@@ -110,6 +138,7 @@ pub struct Options {
 impl Default for Options {
     fn default() -> Self {
         Options {
+            file_sort: FileSort::NameAsc,
             update_links: true,
             new_note_location: NewNoteLocation::Root,
             new_note_folder: String::new(),

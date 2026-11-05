@@ -2607,3 +2607,24 @@ msgstr "Gantt diagrama"
 
 msgid "Pie chart"
 msgstr "Diagrama zirkularra"
+
+msgid "Sort Files"
+msgstr "Ordenatu fitxategiak"
+
+msgid "Name (A to Z)"
+msgstr "Izena (A-tik Z-ra)"
+
+msgid "Name (Z to A)"
+msgstr "Izena (Z-tik A-ra)"
+
+msgid "Modified (newest first)"
+msgstr "Aldaketa (berrienak lehenik)"
+
+msgid "Modified (oldest first)"
+msgstr "Aldaketa (zaharrenak lehenik)"
+
+msgid "Created (newest first)"
+msgstr "Sorrera (berrienak lehenik)"
+
+msgid "Created (oldest first)"
+msgstr "Sorrera (zaharrenak lehenik)"

@@ -2606,3 +2606,24 @@ msgstr "Гантов дијаграм"
 
 msgid "Pie chart"
 msgstr "Кружен дијаграм"
+
+msgid "Sort Files"
+msgstr "Подреди датотеки"
+
+msgid "Name (A to Z)"
+msgstr "Име (А–Ш)"
+
+msgid "Name (Z to A)"
+msgstr "Име (Ш–А)"
+
+msgid "Modified (newest first)"
+msgstr "Изменето (прво најновите)"
+
+msgid "Modified (oldest first)"
+msgstr "Изменето (прво најстарите)"
+
+msgid "Created (newest first)"
+msgstr "Создадено (прво најновите)"
+
+msgid "Created (oldest first)"
+msgstr "Создадено (прво најстарите)"

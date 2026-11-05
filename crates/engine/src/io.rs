@@ -7,11 +7,13 @@ use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::SystemTime;
 
 use pyrite_formats::{Format, MAX_INPUT_BYTES};
 use pyrite_model::{Document, MAX_FOLDER_DEPTH, VaultItem, VaultPath};
 
 use crate::CmdError;
+use crate::options::FileSort;
 
 /// What files commands may read and write.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -406,11 +408,50 @@ fn copy_tree(from: &Path, to: &Path, depth: usize) -> std::io::Result<()> {
 
 /// Scan a directory and return a hierarchical [`VaultItem`] tree.
 pub fn scan_vault(access: &FileAccess, root: &Path) -> Result<VaultItem, CmdError> {
-    let canon_root = access.check_read(root)?;
-    scan_dir_rec(&canon_root, &canon_root, 0)
+    scan_vault_sorted(access, root, FileSort::NameAsc)
 }
 
-fn scan_dir_rec(base: &Path, current: &Path, depth: usize) -> Result<VaultItem, CmdError> {
+/// [`scan_vault`], each folder in `order`.
+pub fn scan_vault_sorted(access: &FileAccess, root: &Path, order: FileSort) -> Result<VaultItem, CmdError> {
+    let canon_root = access.check_read(root)?;
+    scan_dir_rec(&canon_root, &canon_root, 0, order)
+}
+
+/// The date of a file that `order` sorts by (a file system without creation dates gives the
+/// last change).
+fn sort_time(meta: &fs::Metadata, order: FileSort) -> Option<SystemTime> {
+    match order {
+        FileSort::NameAsc | FileSort::NameDesc => None,
+        FileSort::ModifiedNew | FileSort::ModifiedOld => meta.modified().ok(),
+        FileSort::CreatedNew | FileSort::CreatedOld => meta.created().or_else(|_| meta.modified()).ok(),
+    }
+}
+
+/// A folder's items in `order`: its folders first, in name order (reversed by Z to A), then
+/// its notes. Names ignore case, so that `apple` comes before `Zebra`.
+fn sorted_items(
+    mut folders: Vec<VaultItem>,
+    mut notes: Vec<(VaultItem, Option<SystemTime>)>,
+    order: FileSort,
+) -> Vec<VaultItem> {
+    let key = |name: &str| (name.to_lowercase(), name.to_string());
+    folders.sort_by_cached_key(|f| key(f.name()));
+    notes.sort_by_cached_key(|(n, _)| key(n.name()));
+    match order {
+        FileSort::NameAsc => {}
+        FileSort::NameDesc => {
+            folders.reverse();
+            notes.reverse();
+        }
+        // (Stable: notes of the same date stay in name order.)
+        FileSort::ModifiedNew | FileSort::CreatedNew => notes.sort_by_key(|(_, t)| std::cmp::Reverse(*t)),
+        FileSort::ModifiedOld | FileSort::CreatedOld => notes.sort_by_key(|(_, t)| *t),
+    }
+    folders.extend(notes.into_iter().map(|(n, _)| n));
+    folders
+}
+
+fn scan_dir_rec(base: &Path, current: &Path, depth: usize, order: FileSort) -> Result<VaultItem, CmdError> {
     if depth > MAX_FOLDER_DEPTH {
         return Err(CmdError::Failed(format!("vault folder nesting exceeds max depth of {MAX_FOLDER_DEPTH}")));
     }
@@ -424,7 +465,8 @@ fn scan_dir_rec(base: &Path, current: &Path, depth: usize) -> Result<VaultItem, 
     };
 
     let entries = fs::read_dir(current).map_err(|e| CmdError::Failed(format!("{}: {e}", current.display())))?;
-    let mut children = Vec::new();
+    let mut folders = Vec::new();
+    let mut notes = Vec::new();
 
     for entry in entries {
         let entry = entry.map_err(|e| CmdError::Failed(format!("{}: {e}", current.display())))?;
@@ -440,23 +482,18 @@ fn scan_dir_rec(base: &Path, current: &Path, depth: usize) -> Result<VaultItem, 
         let entry_rel = path.strip_prefix(base).unwrap_or(&path).to_string_lossy().replace('\\', "/");
 
         if file_type.is_dir() {
-            children.push(scan_dir_rec(base, &path, depth + 1)?);
+            folders.push(scan_dir_rec(base, &path, depth + 1, order)?);
         } else if file_type.is_file() {
-            let size = entry.metadata().map(|m| m.len() as usize).unwrap_or(0);
+            let meta = entry.metadata().ok();
+            let size = meta.as_ref().map_or(0, |m| m.len() as usize);
+            let time = meta.and_then(|m| sort_time(&m, order));
             if let Ok(vp) = VaultPath::new(&entry_rel) {
-                children.push(VaultItem::Note { path: vp, name: file_name, size_bytes: size });
+                notes.push((VaultItem::Note { path: vp, name: file_name, size_bytes: size }, time));
             }
         }
     }
 
-    // Sort folders first, then alphabetical
-    children.sort_by(|a, b| match (a, b) {
-        (VaultItem::Folder { .. }, VaultItem::Note { .. }) => std::cmp::Ordering::Less,
-        (VaultItem::Note { .. }, VaultItem::Folder { .. }) => std::cmp::Ordering::Greater,
-        _ => a.name().cmp(b.name()),
-    });
-
-    Ok(VaultItem::Folder { path: folder_path, name, children })
+    Ok(VaultItem::Folder { path: folder_path, name, children: sorted_items(folders, notes, order) })
 }
 
 /// Write to an exclusively created sibling, sync it, then rename over the destination.

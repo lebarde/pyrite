@@ -2600,3 +2600,24 @@ msgstr "Qant diaqramı"
 
 msgid "Pie chart"
 msgstr "Dairəvi diaqram"
+
+msgid "Sort Files"
+msgstr "Faylları sırala"
+
+msgid "Name (A to Z)"
+msgstr "Ad (A-dan Z-yə)"
+
+msgid "Name (Z to A)"
+msgstr "Ad (Z-dən A-ya)"
+
+msgid "Modified (newest first)"
+msgstr "Dəyişdirilib (əvvəlcə yeni)"
+
+msgid "Modified (oldest first)"
+msgstr "Dəyişdirilib (əvvəlcə köhnə)"
+
+msgid "Created (newest first)"
+msgstr "Yaradılıb (əvvəlcə yeni)"
+
+msgid "Created (oldest first)"
+msgstr "Yaradılıb (əvvəlcə köhnə)"

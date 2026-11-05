@@ -361,9 +361,18 @@ fn hostile_sources_never_panic() {
         "pie\n\"x\": 1e400".into(),
         "pie\n\"x\": 0".into(),
         "\u{0}\u{1}graph".into(),
+        "stateDiagram\n[*] --> [*]".into(),
+        "stateDiagram\nstate A {\n--\n--\n}".into(),
+        "stateDiagram\nstate {\n}".into(),
+        "stateDiagram\nA --> A\nA --> A".into(),
+        "stateDiagram\nstate A {\nA --> A\n}".into(),
+        "stateDiagram\nnote right of : x".into(),
+        "stateDiagram\n<<<<>>\nstate <<\nstate <<>> as {".into(),
         "graph TD\né-->ü\n日本-->語".into(),
         "---\ntitle: x\n---\nflowchart LR\nA-->B".into(),
     ];
+    cases.push(format!("stateDiagram\n{}{}", "state s {\n".repeat(40), "}\n".repeat(40)));
+    cases.push(format!("stateDiagram\n{}", (0..400).map(|i| format!("state s{i} {{\n--\n")).collect::<String>()));
     // Deep nesting, long chains, dense graphs, many participants, long lines.
     cases.push(format!("graph TD\n{}{}", "subgraph s\n".repeat(40), "end\n".repeat(40)));
     cases.push(format!("graph TD\n{}", (0..400).map(|i| format!("n{i}")).collect::<Vec<_>>().join("-->")));
@@ -398,9 +407,103 @@ fn hostile_sources_never_panic() {
         }
         let _ = render(&s, &metrics());
         let _ = render(&s.replacen("graph TD", "sequenceDiagram", 1), &metrics());
+        let _ = render(&s.replacen("graph TD", "stateDiagram", 1), &metrics());
     }
     // Absurd metrics.
     let nan: fn(&str) -> f32 = |_| f32::NAN;
     assert!(render("graph TD\nA-->B", &Metrics { font_size: 16.0, line_height: 1.3, measure: &nan }).is_ok());
     assert!(render("graph TD\nA-->B", &Metrics { font_size: f32::INFINITY, line_height: 1.3, measure: &nan }).is_err());
+}
+
+fn states(src: &str) -> Graph {
+    match parse(src) {
+        Ok(Diagram::State(g)) => g,
+        other => panic!("{other:?}"),
+    }
+}
+
+fn node_named<'a>(g: &'a Graph, id: &str) -> &'a graph::Node {
+    g.nodes.iter().find(|n| n.id == id).unwrap()
+}
+
+#[test]
+fn states_and_their_transitions() {
+    let g = states(
+        "stateDiagram-v2\n[*] --> Still\nStill --> Moving : go\nMoving --> Still\nMoving --> [*]\n\
+         Still : At rest\nstate \"Long name\" as Crash\nMoving --> Crash",
+    );
+    assert_eq!(node_named(&g, "Still").label, ["At rest"]);
+    assert_eq!(node_named(&g, "Crash").label, ["Long name"]);
+    assert_eq!(g.edges.len(), 5);
+    assert_eq!(g.edges[1].label, ["go"]);
+    assert!(g.edges.iter().all(|e| e.end == Tip::Arrow && e.stroke == Stroke::Solid));
+    // One start, one end, drawn as marks without text.
+    let marks: Vec<_> = g.nodes.iter().filter(|n| n.label.is_empty()).map(|n| (n.outline, n.role)).collect();
+    assert_eq!(marks, [(Outline::Circle, Role::Terminal), (Outline::Bullseye, Role::Node)]);
+}
+
+#[test]
+fn a_composite_state_is_a_subgraph_with_its_own_start() {
+    let g = states(
+        "stateDiagram\n[*] --> Busy\nBusy --> [*]\nstate Busy {\n  [*] --> Working\n  state Deep {\n    [*] --> Inner\n  }\n}",
+    );
+    assert_eq!(g.groups.iter().map(|g| g.id.as_str()).collect::<Vec<_>>(), ["Busy", "Deep"]);
+    assert_eq!(g.groups[1].parent, Some(0));
+    assert_eq!(node_named(&g, "Working").group, Some(0));
+    assert_eq!(node_named(&g, "Inner").group, Some(1));
+    // Named before it is declared, it is the box, not a state of its own.
+    assert!(!g.nodes.iter().any(|n| n.id == "Busy"));
+    assert_eq!(g.edges[0].to, End::Group(0));
+    assert_eq!(g.nodes.iter().filter(|n| n.outline == Outline::Circle).count(), 3, "a start per scope");
+}
+
+#[test]
+fn regions_share_a_composite_state() {
+    let g = states("stateDiagram-v2\nstate Active {\n[*] --> A\n--\n[*] --> B\n--\nC\n}\nD");
+    assert_eq!(g.groups.len(), 4, "the state and its three regions");
+    assert!(g.groups[1..].iter().all(|r| r.parent == Some(0) && r.label.is_empty()));
+    let group = |id| node_named(&g, id).group;
+    assert_eq!((group("A"), group("B"), group("C"), group("D")), (Some(1), Some(2), Some(3), None));
+}
+
+#[test]
+fn choices_forks_and_notes() {
+    let g = states(
+        "stateDiagram-v2\nstate c <<choice>>\nstate f <<fork>>\nstate j <<join>>\ndirection LR\nA --> c\n\
+         c --> f\nf --> j\nnote right of A : one line\nnote left of c\n  two\n  lines\nend note",
+    );
+    assert_eq!(g.dir, Dir::LeftRight);
+    assert_eq!(node_named(&g, "c").outline, Outline::Diamond);
+    assert_eq!(node_named(&g, "f").role, Role::Terminal);
+    assert_eq!(node_named(&g, "j").size, Some((0.4, 4.0)), "bars stand across the flow");
+    let notes: Vec<_> = g.nodes.iter().filter(|n| n.role == Role::Note).map(|n| n.label.clone()).collect();
+    assert_eq!(notes, [vec!["one line"], vec!["two", "lines"]]);
+    assert_eq!(g.edges.iter().filter(|e| e.stroke == Stroke::Dotted).count(), 2);
+}
+
+#[test]
+fn state_mistakes_say_where() {
+    assert_eq!(parse("stateDiagram\nA --> B\n}").unwrap_err().line, 3);
+    assert_eq!(parse("stateDiagram\nA --> B\n--").unwrap_err().line, 3);
+    assert_eq!(parse("stateDiagram\nstate A {\nB").unwrap_err().line, 3);
+    assert_eq!(parse("stateDiagram\nnote left of A\ntext").unwrap_err().line, 3);
+    assert_eq!(parse("stateDiagram\n --> B").unwrap_err().line, 2);
+}
+
+#[test]
+fn a_state_diagram_draws_its_marks_inside_the_ring() {
+    let g = render("stateDiagram-v2\n[*] --> A\nA --> [*]", &metrics()).unwrap();
+    let terminals = g.items.iter().filter(|i| matches!(i, Item::Shape(s) if s.role == Role::Terminal));
+    assert_eq!(terminals.count(), 2, "the start, and the end's dot");
+    let ring = g.items.iter().find_map(|i| match i {
+        Item::Shape(s) if s.outline == Outline::Bullseye => Some(s),
+        _ => None,
+    });
+    let dot = g.items.iter().rev().find_map(|i| match i {
+        Item::Shape(s) if s.role == Role::Terminal => Some(s),
+        _ => None,
+    });
+    let (ring, dot) = (ring.unwrap(), dot.unwrap());
+    assert!(dot.w < ring.w && (dot.center().x - ring.center().x).abs() < 0.01);
+    assert_eq!(g.items.iter().filter(|i| matches!(i, Item::Text(_))).count(), 1, "only A has a text");
 }

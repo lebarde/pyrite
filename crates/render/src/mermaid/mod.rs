@@ -1,6 +1,6 @@
 //! Mermaid diagrams in ```` ```mermaid ```` fences, drawn without a browser: the source is
 //! parsed (the syntax of Mermaid's public documentation: `flowchart`/`graph`,
-//! `sequenceDiagram`, `pie`), laid out, and turned into a [`Geometry`]: shapes, lines, arrow
+//! `sequenceDiagram`, `stateDiagram`, `pie`), laid out, and turned into a [`Geometry`]: shapes, lines, arrow
 //! heads and texts in pixels at a given font size, in paint order. The editor paints it with
 //! egui, the PDF export with vector paths, and [`svg`] writes it as an SVG picture.
 //!
@@ -17,6 +17,7 @@ mod graph;
 mod layered;
 mod pie;
 mod sequence;
+mod state;
 mod svg;
 
 use std::ops::Range;
@@ -75,6 +76,7 @@ pub enum Diagram {
     Flowchart(Graph),
     Sequence(Sequence),
     Pie(Pie),
+    State(Graph),
 }
 
 impl Diagram {
@@ -84,6 +86,7 @@ impl Diagram {
             Diagram::Flowchart(_) => "flowchart",
             Diagram::Sequence(_) => "sequenceDiagram",
             Diagram::Pie(_) => "pie",
+            Diagram::State(_) => "stateDiagram",
         }
     }
 }
@@ -121,6 +124,8 @@ pub enum Role {
     Slice(u8),
     /// The diagram's own text: titles, legends.
     Title,
+    /// A solid mark of a state diagram: its start, its end, a fork.
+    Terminal,
     /// A solid line.
     Edge,
     /// A dotted line.
@@ -136,7 +141,7 @@ pub const SLICE_COLORS: u8 = 6;
 
 impl Role {
     /// Every role (one slice per colour), for the theme.
-    pub const ALL: [Role; 18] = [
+    pub const ALL: [Role; 19] = [
         Role::Node,
         Role::Cluster,
         Role::Actor,
@@ -151,6 +156,7 @@ impl Role {
         Role::Slice(4),
         Role::Slice(5),
         Role::Title,
+        Role::Terminal,
         Role::Edge,
         Role::Dotted,
         Role::Thick,
@@ -172,6 +178,7 @@ impl Role {
             Role::Label => ("shape", &["label"]),
             Role::Slice(k) => ("shape", SLICES.get(usize::from(k % SLICE_COLORS)).copied().unwrap_or(&["slice-1"])),
             Role::Title => ("div", &["mermaid"]),
+            Role::Terminal => ("shape", &["terminal"]),
             Role::Edge => ("edge", &[]),
             Role::Dotted => ("edge", &["dotted"]),
             Role::Thick => ("edge", &["thick"]),
@@ -214,6 +221,8 @@ pub enum Outline {
     },
     /// A frame's tab: a rectangle with its bottom right corner cut.
     Tab,
+    /// A state diagram's end: a ring around a [`Role::Terminal`] dot.
+    Bullseye,
 }
 
 /// A filled and stroked shape: its box (top left, size) and its outline.
@@ -269,7 +278,7 @@ impl Shape {
                 arc(&mut out, pt(r - rad, c.y), rad, h / 2.0, -FRAC_PI_2, FRAC_PI_2, ARC_STEPS * 2);
                 arc(&mut out, pt(x + rad, c.y), rad, h / 2.0, FRAC_PI_2, PI + FRAC_PI_2, ARC_STEPS * 2);
             }
-            Outline::Circle | Outline::DoubleCircle => {
+            Outline::Circle | Outline::DoubleCircle | Outline::Bullseye => {
                 arc(&mut out, c, w / 2.0, h / 2.0, 0.0, 2.0 * PI, ARC_STEPS * 4);
                 out.pop();
             }
@@ -537,10 +546,14 @@ pub fn parse(src: &str) -> Result<Diagram, Error> {
     match word {
         "flowchart" | "graph" | "flowchart-elk" => flowchart::parse(&lines).map(Diagram::Flowchart),
         "sequenceDiagram" => sequence::parse(&lines).map(Diagram::Sequence),
+        "stateDiagram" | "stateDiagram-v2" => state::parse(&lines).map(Diagram::State),
         w if w == "pie" || w.starts_with("pie") => pie::parse(&lines).map(Diagram::Pie),
         w => Err(Error::new(
             *first,
-            format!("`{}` diagrams aren't supported yet (flowchart, graph, sequenceDiagram and pie are)", clip(w, 40)),
+            format!(
+                "`{}` diagrams aren't supported yet (flowchart, graph, sequenceDiagram, stateDiagram and pie are)",
+                clip(w, 40)
+            ),
         )),
     }
 }
@@ -636,7 +649,7 @@ pub fn layout(d: &Diagram, m: &Metrics<'_>) -> Result<Geometry, Error> {
     }
     let m = Metrics { font_size: fs, line_height: m.line_height.min(3.0), measure: m.measure };
     let mut g = match d {
-        Diagram::Flowchart(f) => graph::layout(f, &m)?,
+        Diagram::Flowchart(f) | Diagram::State(f) => graph::layout(f, &m)?,
         Diagram::Sequence(s) => sequence::layout(s, &m),
         Diagram::Pie(p) => pie::layout(p, &m),
     };

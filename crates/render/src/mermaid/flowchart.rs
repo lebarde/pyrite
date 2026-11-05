@@ -207,12 +207,7 @@ impl Parser {
                 if self.fc.nodes.len() >= MAX_NODES {
                     return err(self.line, format!("more than {MAX_NODES} nodes"));
                 }
-                self.fc.nodes.push(Node {
-                    id: id.clone(),
-                    label: vec![id.clone()],
-                    outline: Outline::Rect { round: 0.0 },
-                    group: None,
-                });
+                self.fc.nodes.push(Node::new(id.clone(), vec![id.clone()], Outline::Rect { round: 0.0 }, None));
                 self.defined.push(false);
                 self.ids.insert(id, self.fc.nodes.len().saturating_sub(1));
                 self.fc.nodes.len().saturating_sub(1)

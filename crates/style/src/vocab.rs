@@ -254,11 +254,11 @@ pub const NODES: &[NodeDef] = &[
         "shape",
         &[
             "node", "cluster", "actor", "note", "frame", "tab", "label", "slice-1", "slice-2", "slice-3", "slice-4",
-            "slice-5", "slice-6",
+            "slice-5", "slice-6", "terminal",
         ],
         &[],
         &["div"],
-        "a shape of a diagram, filled with its `background`, stroked with its `border`, its text in its `color`: a flowchart's node (`.node`), a subgraph (`.cluster`), a participant (`.actor`), a note, a `loop`/`alt` box (`.frame`) and its tab (`.tab`), an edge's label (`.label`), a pie's slices (`.slice-1`…`.slice-6`)",
+        "a shape of a diagram, filled with its `background`, stroked with its `border`, its text in its `color`: a flowchart's node (`.node`), a subgraph (`.cluster`), a participant (`.actor`), a note, a `loop`/`alt` box (`.frame`) and its tab (`.tab`), an edge's label (`.label`), a pie's slices (`.slice-1`…`.slice-6`), a state diagram's start, end and forks (`.terminal`)",
     ),
     node(
         "edge",

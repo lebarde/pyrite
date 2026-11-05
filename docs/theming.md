@@ -79,7 +79,7 @@ app (:root, .theme-light | .theme-dark)
   diagram can't be drawn. Inside, every `shape` is filled with its `background`, outlined with
   its top `border` and writes its text in its `color`: `.node` (a flowchart's node),
   `.cluster` (a subgraph), `.actor` (a participant), `.note`, `.frame` and `.tab` (a `loop`/
-  `alt` box and its name), `.label` (an edge's label), `.slice-1`…`.slice-6` (a pie's slices,
+  `alt` box and its name), `.label` (an edge's label), `.terminal` (a state diagram's start, end and forks), `.slice-1`…`.slice-6` (a pie's slices,
   from `--graph-1`…`--graph-6`). Every `edge` is drawn with its top border's width and colour,
   its label in its `color`: plain, `.dotted`, `.thick`, `.lifeline` (a participant's line, a
   box's dividers). The built-in theme builds them from `--mermaid-node-background`,

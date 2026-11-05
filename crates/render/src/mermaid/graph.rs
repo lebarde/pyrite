@@ -1,5 +1,5 @@
-//! A graph of boxes and lines, the common ground of flowcharts, and laying it out: nodes with
-//! their shapes, edges with their strokes, heads and labels, and subgraphs. Laid out in layers
+//! A graph of boxes and lines, the common ground of flowcharts and state diagrams, and laying
+//! it out: nodes with their shapes, edges with their strokes, heads and labels, and subgraphs. Laid out in layers
 //! ([`super::layered`]); a subgraph is laid out first, then placed as one box in its parent.
 
 use super::layered::{self, LEdge};
@@ -42,6 +42,17 @@ pub struct Node {
     pub label: Vec<String>,
     pub outline: Outline,
     pub group: Option<usize>,
+    /// Who paints it: [`Role::Node`], or a state diagram's marks and notes.
+    pub role: Role,
+    /// A size of its own (width, height, in font sizes) instead of its label's.
+    pub size: Option<(f32, f32)>,
+}
+
+impl Node {
+    /// A node sized by its label, in `group`.
+    pub fn new(id: String, label: Vec<String>, outline: Outline, group: Option<usize>) -> Node {
+        Node { id, label, outline, group, role: Role::Node, size: None }
+    }
 }
 
 /// An edge's end: a node or a subgraph.
@@ -252,7 +263,8 @@ fn place(level: &Level, origin: Point, sizes: &Sizes, fs: f32, out: &mut Placed,
                     o => o,
                 };
                 if let Some(slot) = out.node.get_mut(*n) {
-                    *slot = Some(Shape { x: c.x - w / 2.0, y: c.y - h / 2.0, w, h, outline, role: Role::Node });
+                    let role = graph.nodes.get(*n).map_or(Role::Node, |x| x.role);
+                    *slot = Some(Shape { x: c.x - w / 2.0, y: c.y - h / 2.0, w, h, outline, role });
                 }
             }
             Member::Group(g) => {
@@ -399,10 +411,12 @@ pub fn layout(graph: &Graph, m: &Metrics<'_>) -> Result<Geometry, Error> {
     let mut sizes = Sizes { node: Vec::new(), title: Vec::new(), label: Vec::new() };
     for n in &graph.nodes {
         let (tw, th) = m.text_size(&n.label, 1.0);
-        sizes.node.push(node_size(n.outline, tw, th, fs));
+        let size = n.size.map_or_else(|| node_size(n.outline, tw, th, fs), |(w, h)| (w * fs, h * fs));
+        sizes.node.push(size);
     }
     for g in &graph.groups {
-        sizes.title.push(m.text_size(&g.label, 1.0));
+        // A region of a state has no title, and takes no room for one.
+        sizes.title.push(if g.label.is_empty() { (0.0, 0.0) } else { m.text_size(&g.label, 1.0) });
     }
     for e in &graph.edges {
         let has = e.label.iter().any(|l| !l.is_empty());
@@ -514,10 +528,18 @@ pub fn layout(graph: &Graph, m: &Metrics<'_>) -> Result<Geometry, Error> {
         let at = s.center();
         let at = if n.outline == Outline::Cylinder { pt(at.x, at.y + fs * 0.3) } else { at };
         items.push(Item::Shape(s.clone()));
+        if n.outline == Outline::Bullseye {
+            let (w, h) = (s.w * 0.6, s.h * 0.6);
+            let (x, y) = (at.x - w / 2.0, at.y - h / 2.0);
+            items.push(Item::Shape(Shape { x, y, w, h, outline: Outline::Circle, role: Role::Terminal }));
+        }
+        if n.label.iter().all(String::is_empty) {
+            continue;
+        }
         items.push(Item::Text(Text {
             at,
             lines: n.label.clone(),
-            role: Role::Node,
+            role: n.role,
             anchor: Anchor::Middle,
             size: 1.0,
             bold: false,

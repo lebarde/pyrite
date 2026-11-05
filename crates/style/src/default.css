@@ -31,7 +31,7 @@
  *         ::selection
  *       figure (.image .note .missing)              an embed under its line
  *       div.mermaid (.error) > shape (.node .cluster .actor .note .frame .tab .label
- *                              .slice-1….slice-6), edge (.dotted .thick .lifeline)
+ *                              .slice-1….slice-6 .terminal), edge (.dotted .thick .lifeline)
  *                                                   a diagram in place of its code block
  *
  * A theme usually overrides the variables below, then any rule. The variables come in
@@ -362,6 +362,7 @@ shape.note { background: var(--mermaid-note-background); border: 1px solid color
 shape.frame { background: transparent; border: 1px solid var(--mermaid-line-color); color: var(--text-muted); }
 shape.tab { background: var(--mermaid-node-background); border: 1px solid var(--mermaid-line-color); }
 shape.label { background: var(--background); border-width: 0; color: var(--text-muted); }
+shape.terminal { background: var(--mermaid-line-color); border: 1px solid var(--mermaid-line-color); }
 shape.slice-1 { background: var(--graph-1); }
 shape.slice-2 { background: var(--graph-2); }
 shape.slice-3 { background: var(--graph-3); }

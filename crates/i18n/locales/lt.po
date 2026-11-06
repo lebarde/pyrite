@@ -2798,3 +2798,12 @@ msgstr "Išskleisti korteles"
 
 msgid "Unpin {name}"
 msgstr "Atsegti {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nauja žymių grupė"
+
+msgid "Preview Link"
+msgstr "Nuorodos peržiūra"
+
+msgid "Search"
+msgstr "Paieška"

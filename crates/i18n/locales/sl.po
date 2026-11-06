@@ -2798,3 +2798,12 @@ msgstr "Razloži zavihke"
 
 msgid "Unpin {name}"
 msgstr "Odpni {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nova skupina zaznamkov"
+
+msgid "Preview Link"
+msgstr "Predogled povezave"
+
+msgid "Search"
+msgstr "Iskanje"

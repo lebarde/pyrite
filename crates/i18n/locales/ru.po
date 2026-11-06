@@ -2798,3 +2798,12 @@ msgstr "Разложить вкладки"
 
 msgid "Unpin {name}"
 msgstr "Открепить {name}"
+
+msgid "New Bookmark Group"
+msgstr "Новая группа закладок"
+
+msgid "Preview Link"
+msgstr "Предпросмотр ссылки"
+
+msgid "Search"
+msgstr "Поиск"

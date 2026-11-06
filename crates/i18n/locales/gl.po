@@ -2795,3 +2795,12 @@ msgstr "Desapilar as lapelas"
 
 msgid "Unpin {name}"
 msgstr "Deixar de fixar {name}"
+
+msgid "New Bookmark Group"
+msgstr "Novo grupo de marcadores"
+
+msgid "Preview Link"
+msgstr "Previsualizar a ligazón"
+
+msgid "Search"
+msgstr "Busca"

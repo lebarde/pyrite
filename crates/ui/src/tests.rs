@@ -3065,3 +3065,113 @@ fn a_dragged_tab_lands_by_where_it_is() {
     assert_eq!(at(250.0, 420.0), Some(DropAt::Beside(1, "down")));
     assert_eq!(at(600.0, 230.0), None);
 }
+
+/// A vault with a link to a longer note, its link rendered, in `mode`.
+fn preview_vault(name: &str, mode: pyrite_engine::render::Mode) -> (std::path::PathBuf, Harness<'static, App>) {
+    let (dir, mut s) = vault(name);
+    std::fs::write(dir.join("Far.md"), "# Far\nthe preview shows this\n").unwrap();
+    std::fs::write(dir.join("Here.md"), "go to [[Far]] now\nsecond line\n").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "Here.md"})).unwrap();
+    s.appearance.mode = mode;
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 0}, "focus": {"block": 1, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    (dir, h)
+}
+
+/// Rest on the link of the note for longer than the preview waits (a step is 0.1 s here).
+fn rest_on_link(h: &mut Harness<'static, App>) {
+    let at = pyrite_engine::model::Pos::new(0, 8);
+    let p = h.state().editor.point_of(&h.state().session.tab.doc, at).expect("the link is shown");
+    h.hover_at(p + egui::vec2(3.0, 0.0));
+    for _ in 0..6 {
+        h.step();
+    }
+}
+
+/// Reading view: resting on a link shows its note in a popover, without opening it; a click in
+/// it opens the note; going away closes it.
+#[test]
+fn resting_on_a_link_previews_its_note() {
+    let (dir, mut h) = preview_vault("preview-read", pyrite_engine::render::Mode::Reading);
+    assert!(h.state().preview.shown().is_none());
+    rest_on_link(&mut h);
+    let (target, r) = h.state().preview.shown().map(|(t, r)| (t.to_string(), r)).expect("it opened");
+    assert_eq!(target, "Far");
+    let name = |h: &Harness<'static, App>| {
+        h.state().session.tab.path.as_deref().and_then(|p| p.file_name()?.to_str()).map(String::from)
+    };
+    assert_eq!(name(&h).as_deref(), Some("Here.md"), "nothing opened");
+
+    // The pointer goes to it: it stays. Away: it leaves.
+    h.hover_at(r.center());
+    for _ in 0..8 {
+        h.step();
+    }
+    assert!(h.state().preview.shown().is_some());
+    h.hover_at(egui::pos2(880.0, 590.0));
+    for _ in 0..8 {
+        h.step();
+    }
+    assert!(h.state().preview.shown().is_none(), "it left");
+
+    rest_on_link(&mut h);
+    let r = h.state().preview.shown().map(|(_, r)| r).expect("it opened again");
+    click(&mut h, r.center());
+    h.run();
+    assert_eq!(name(&h).as_deref(), Some("Far.md"), "the click opened it");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// While writing, a link only shows its note with Mod held.
+#[test]
+fn a_link_in_a_note_being_edited_previews_with_mod() {
+    let (dir, mut h) = preview_vault("preview-edit", pyrite_engine::render::Mode::LivePreview);
+    rest_on_link(&mut h);
+    assert!(h.state().preview.shown().is_none(), "not without Mod");
+    h.event(egui::Event::ModifiersChanged(Modifiers::COMMAND));
+    for _ in 0..6 {
+        h.step();
+    }
+    assert!(h.state().preview.shown().is_some(), "with Mod");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The palette's Preview Link: the link under the caret, until Escape.
+#[test]
+fn preview_link_shows_the_link_under_the_caret_until_escape() {
+    let (dir, mut h) = preview_vault("preview-key", pyrite_engine::render::Mode::LivePreview);
+    let caret = json!({"anchor": {"block": 0, "off": 8}, "focus": {"block": 0, "off": 8}});
+    h.state_mut().run("select.set", caret);
+    h.state_mut().run("link.preview", json!({}));
+    h.run();
+    assert!(h.state().preview.shown().is_some());
+    h.key_press(egui::Key::Escape);
+    h.run();
+    assert!(h.state().preview.shown().is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The bookmarks pane shows a group, folds it, and asks for its title when it is new.
+#[test]
+fn bookmark_groups_show_and_fold() {
+    let (dir, mut s) = vault("bookmarks");
+    s.run("bookmark.addGroup", &json!({"title": "Work"})).unwrap();
+    s.run("bookmark.toggleFile", &json!({"path": "A.md"})).unwrap();
+    s.run("bookmark.move", &json!({"from": 1, "to": 0, "place": "into"})).unwrap();
+    s.run("workspace.showBookmarks", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    assert!(h.query_by_label("A").is_some());
+    h.get_by_label("Work").click();
+    h.run();
+    assert!(h.query_by_label("A").is_none(), "folded");
+    h.get_by_label("Work").click();
+    h.run();
+    assert!(h.query_by_label("A").is_some(), "unfolded");
+    h.get_by_label("New Bookmark Group").click();
+    h.run();
+    assert!(h.query_by_label("Title").is_some(), "the form asks for its title");
+    let _ = std::fs::remove_dir_all(&dir);
+}

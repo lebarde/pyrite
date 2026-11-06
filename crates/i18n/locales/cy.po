@@ -2807,3 +2807,12 @@ msgstr "Dadbentyrru tabiau"
 
 msgid "Unpin {name}"
 msgstr "Dadbinio {name}"
+
+msgid "New Bookmark Group"
+msgstr "Grŵp nodau tudalen newydd"
+
+msgid "Preview Link"
+msgstr "Rhagolwg o’r ddolen"
+
+msgid "Search"
+msgstr "Chwilio"

@@ -2803,3 +2803,12 @@ msgstr "Αναίρεση στοίβαξης καρτελών"
 
 msgid "Unpin {name}"
 msgstr "Ξεκαρφίτσωμα {name}"
+
+msgid "New Bookmark Group"
+msgstr "Νέα ομάδα σελιδοδεικτών"
+
+msgid "Preview Link"
+msgstr "Προεπισκόπηση συνδέσμου"
+
+msgid "Search"
+msgstr "Αναζήτηση"

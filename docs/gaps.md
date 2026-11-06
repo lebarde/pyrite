@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-05 · **Change:** minor (#7 closed: CSS snippets list, hotkeys) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (#19 closed: page preview, bookmark groups) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -11,12 +11,11 @@ gap closes.
 ## Ranked
 
 The order is the work order. Numbers are stable ids, not ranks: closed gaps keep their number
-(#1, #2, #3, #4, #5, #6, #7, #8, #9 are closed) and new ones take the next free number.
+(#1, #2, #3, #4, #5, #6, #7, #8, #9, #19 are closed) and new ones take the next free number.
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
 | 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (icons, folding), code highlighting, footnotes (gathered in Reading view), LaTeX math (inline and `$$`, also in quotes, callouts and list items; our own layout, STIX Two Math), Mermaid (flowchart, sequence, state, class, entity-relationship, Gantt, pie), code without fences in Reading view, and all of it in the PDF done; left: the rarer Mermaid diagram types (journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY) | notes written in Obsidian look wrong | ~5 | [target-app-parity.md](target-app-parity.md) |
-| 19 | **Navigation, the rest** | — | no page preview on hover, bookmark groups; outgoing-links pane, unlinked mentions, bookmarks (notes, headings, folders, searches; the vault's Obsidian list read) and random note done (Markdown links to notes now count as links, are followed from the note's folder and rewritten on rename and move) | moving around a large vault | ~5 | [ui-parity.md](ui-parity.md) |
 | 20 | **Editor, the rest** | — | no slash commands, multiple cursors, moving lines up/down, spell check, drag and drop of text | writing comfort | ~20 | [behavior-parity.md](behavior-parity.md) |
 | 10 | **macOS, Windows and web builds; packaging** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app; the application icon is the owner's `assets/pyrite.svg` (`pyrite --install-desktop` gives Wayland desktops its desktop entry), no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
 | 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs, time-lapse); no force sliders, search-query colour groups, local graph in the sidebar | visual links | ~8 | [ui-parity.md](ui-parity.md) |
@@ -31,7 +30,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 - **Data safety and performance:** none open (#15, #16, #21 closed)
 - **Code health:** #23 (#17 closed)
 - **Editor and Markdown:** #18, #20
-- **Vault, links and navigation:** #19
+- **Vault, links and navigation:** none open (#19 closed)
 - **Metadata and visualizations:** #11, #12
 - **Platform and ecosystem:** #10, #13, #14, #22
 
@@ -39,6 +38,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Gap | Closed by |
 |---|---|
+| Navigation, the rest (#19) | 2026-11-06: page preview (`link.preview`: a note, a section, a block, a picture, shown read-only in a popover; on hovering a link in Reading view, with Mod in a note being edited, on the rows of the panels and the graph's dots; from the keyboard on the link under the caret), bookmark groups (read from a vault's Obsidian list, nested, folded, dragged; `bookmark.addGroup`, `bookmark.move`'s `place`). Left out: the settings to choose where a preview needs Mod; a folded group is forgotten when the window closes; removing a group keeps what it holds |
 | Pane layout, the rest (#9) | 2026-11-05: pinned tabs (`workspace.togglePin`: never closed by accident, what opens from them opens in a new tab), stacked tabs (`workspace.toggleStacked`: strips on either side of the tab shown, not Obsidian's sliding panes), tabs dragged along a bar, into another pane or to a pane's side (`workspace.moveTab`), panes reopened with the vault with their sizes, stacks and pins. Left out: tabs or panes in a separate window |
 | Properties, the rest (#8) | 2026-11-05: typed properties (text, list, number, checkbox, date, date and time, tags, aliases), a name's type kept for the vault in `.pyrite/types.json` (Obsidian's `types.json` read when there is none), a field of its type in the panel and on top of the note, a calendar, lists as pills, Properties in document (visible, hidden, source), every name of the vault, frontmatter tags counted as tags. Left out: reordering by drag, weekday names in the calendar, links in the middle of a text value |
 | More settings (#7) | 2026-11-05: Settings › CSS snippets (the files of `.pyrite/snippets/`, a switch each; read again on Reload, not watched), Settings › Hotkeys (one key per command, kept with the vault as in Obsidian; Obsidian's `hotkeys.json` isn't read; canvas and graph keep their own keys) |
@@ -63,6 +63,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | #19 closed: page preview, bookmark groups |
 | 2026-11-05 | minor | #9 closed: pinned and stacked tabs, tabs dragged, panes reopened |
 | 2026-11-05 | minor | #8 closed: typed properties, properties in the note |
 | 2026-11-05 | minor | #7 closed: CSS snippets list, hotkeys |

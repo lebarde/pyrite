@@ -2798,3 +2798,12 @@ msgstr "Раздели јазичиња"
 
 msgid "Unpin {name}"
 msgstr "Откачи {name}"
+
+msgid "New Bookmark Group"
+msgstr "Нова група обележувачи"
+
+msgid "Preview Link"
+msgstr "Преглед на врската"
+
+msgid "Search"
+msgstr "Пребарување"

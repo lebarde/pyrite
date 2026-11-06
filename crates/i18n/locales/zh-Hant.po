@@ -2778,3 +2778,12 @@ msgstr "取消堆疊分頁"
 
 msgid "Unpin {name}"
 msgstr "取消釘選 {name}"
+
+msgid "New Bookmark Group"
+msgstr "新增書籤群組"
+
+msgid "Preview Link"
+msgstr "預覽連結"
+
+msgid "Search"
+msgstr "搜尋"

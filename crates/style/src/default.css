@@ -239,6 +239,7 @@ editor button.table-add { color: var(--text-muted); background: var(--background
 editor button.table-add:hover { color: var(--text); background: var(--background-hover); }
 
 palette { background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+popover { background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; }
 palette input { background: var(--background-secondary); border-radius: var(--radius); padding: 8px 10px; font-size: 1.1em; }
 palette item { padding: 4px 8px; border-radius: var(--radius); }
 palette item:hover { background: var(--background-hover); }

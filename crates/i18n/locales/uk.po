@@ -2796,3 +2796,12 @@ msgstr "Розкласти вкладки"
 
 msgid "Unpin {name}"
 msgstr "Відкріпити {name}"
+
+msgid "New Bookmark Group"
+msgstr "Нова група закладок"
+
+msgid "Preview Link"
+msgstr "Попередній перегляд посилання"
+
+msgid "Search"
+msgstr "Пошук"

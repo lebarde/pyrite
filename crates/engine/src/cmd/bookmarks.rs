@@ -2,9 +2,9 @@
 
 use serde_json::json;
 
-use crate::bookmarks::{self, Item};
+use crate::bookmarks::{self, Item, Place};
 use crate::params::{FilePath, NoParams};
-use crate::{CmdError, CmdResult, CommandSpec, Session, params};
+use crate::{CmdError, CmdResult, CommandSpec, Session, choice, params};
 
 params! {
     pub struct ToggleFile {
@@ -46,10 +46,30 @@ params! {
     }
 }
 
+choice! {
+    /// Where a moved bookmark lands.
+    pub enum Landing {
+        /// Just before the other one.
+        Before = "before",
+        /// Just after the other one.
+        After = "after",
+        /// At the end of the group.
+        Into = "into",
+    }
+}
+
 params! {
     pub struct Move {
         from: usize,
         to: usize,
+        /// Default: where bookmark `to` is now (after it when moving down the list).
+        place: Option<Landing>,
+    }
+}
+
+params! {
+    pub struct NewGroup {
+        title: String,
     }
 }
 
@@ -85,18 +105,23 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("bookmark.addSearch", "Bookmark Search", "Bookmarks › Edit", add_search)
             .example(r#"{"query": "tag:#project", "title": "Projects"}"#)
             .when(need_vault),
+        CommandSpec::new("bookmark.addGroup", "New Bookmark Group", "Bookmarks › Edit", add_group)
+            .note("at the end of the list; bookmark.move puts items in it")
+            .example(r#"{"title": "Projects"}"#)
+            .when(need_vault),
         CommandSpec::new("bookmark.remove", "Remove Bookmark", "Bookmarks › Edit", remove)
+            .note("what a group holds stays, in the group's place")
             .example(r#"{"index": 0}"#)
             .when(need_vault),
         CommandSpec::new("bookmark.rename", "Rename Bookmark", "Bookmarks › Edit", rename)
             .example(r#"{"index": 0, "title": "Start here"}"#)
             .when(need_vault),
         CommandSpec::new("bookmark.move", "Move Bookmark", "Bookmarks › Edit", move_item)
-            .note("its new place in the list")
-            .example(r#"{"from": 0, "to": 1}"#)
+            .note("next to bookmark `to`, or into it (a group)")
+            .example(r#"{"from": 0, "to": 1, "place": "into"}"#)
             .when(need_vault),
         CommandSpec::new("bookmark.list", "List Bookmarks", "Bookmarks › Navigation", list)
-            .note("answers {\"items\": [{\"index\", \"type\": \"file\" | \"folder\" | \"search\", \"path\"?, \"subpath\"?, \"query\"?, \"title\"?, \"label\"}]}")
+            .note("answers {\"items\": [{\"index\", \"depth\", \"type\": \"file\" | \"folder\" | \"search\" | \"group\", \"path\"?, \"subpath\"?, \"query\"?, \"title\"?, \"count\"?, \"label\"}]}, in reading order: a group, then what it holds")
             .example("{}")
             .when(need_vault)
             .keeps_document(),
@@ -114,14 +139,6 @@ pub fn specs() -> Vec<CommandSpec> {
     ]
 }
 
-fn in_range(b: &bookmarks::Bookmarks, i: usize) -> Result<usize, CmdError> {
-    if i < b.items.len() {
-        Ok(i)
-    } else {
-        Err(CmdError::Params(format!("no bookmark {i} (there are {})", b.items.len())))
-    }
-}
-
 fn open_note(s: &Session) -> Option<String> {
     s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p)).map(|n| n.as_str().to_string())
 }
@@ -133,17 +150,9 @@ fn toggle_file(s: &mut Session, v: ToggleFile) -> CmdResult {
     };
     let subpath = v.heading.as_deref().filter(|h| !h.is_empty()).map(|h| format!("#{}", h.trim_start_matches('#')));
     let item = Item::File { path, subpath, title: None };
-    let added = bookmarks::change(s, |b| {
-        let same = |it: &Item| match (it, &item) {
-            (Item::File { path: a, subpath: sa, .. }, Item::File { path: b, subpath: sb, .. }) => a == b && sa == sb,
-            _ => false,
-        };
-        if let Some(i) = b.items.iter().position(same) {
-            b.items.remove(i);
-            Ok(false)
-        } else {
-            bookmarks::add(b, item.clone()).map(|_| true)
-        }
+    let added = bookmarks::change(s, |b| match b.position(&item) {
+        Some(i) => b.remove(i).map(|()| false),
+        None => bookmarks::add(b, item.clone()).map(|_| true),
     })?;
     let mut out = bookmarks::of(s)?.to_json();
     if let Some(o) = out.as_object_mut() {
@@ -176,44 +185,49 @@ fn add_search(s: &mut Session, v: Search) -> CmdResult {
     Ok(out)
 }
 
+fn add_group(s: &mut Session, v: NewGroup) -> CmdResult {
+    let title = v.title.trim().to_string();
+    let i = bookmarks::change(s, |b| bookmarks::add(b, Item::Group { title, items: Vec::new() }))?;
+    let mut out = bookmarks::of(s)?.to_json();
+    if let Some(o) = out.as_object_mut() {
+        o.insert("index".into(), json!(i));
+    }
+    Ok(out)
+}
+
 fn remove(s: &mut Session, v: Index) -> CmdResult {
-    let i = v.index;
-    bookmarks::change(s, |b| {
-        let i = in_range(b, i)?;
-        b.items.remove(i);
-        Ok(())
-    })?;
+    bookmarks::change(s, |b| b.remove(v.index))?;
     Ok(bookmarks::of(s)?.to_json())
 }
 
 fn rename(s: &mut Session, v: Rename) -> CmdResult {
-    let i = v.index;
     let title = v.title.as_str();
     if title.len() > bookmarks::MAX_TEXT {
         return Err(CmdError::Params(format!("a title takes at most {} bytes", bookmarks::MAX_TEXT)));
     }
     let new = (!title.is_empty()).then(|| title.to_string());
-    bookmarks::change(s, |b| {
-        let i = in_range(b, i)?;
-        if let Some(Item::File { title, .. } | Item::Folder { title, .. } | Item::Search { title, .. }) =
-            b.items.get_mut(i)
-        {
+    bookmarks::change(s, |b| match b.get_mut(v.index)? {
+        Item::File { title, .. } | Item::Folder { title, .. } | Item::Search { title, .. } => {
             *title = new;
+            Ok(())
         }
-        Ok(())
+        Item::Group { title, .. } => {
+            *title = new.ok_or_else(|| CmdError::Params("a group needs a title".into()))?;
+            Ok(())
+        }
     })?;
     Ok(bookmarks::of(s)?.to_json())
 }
 
 fn move_item(s: &mut Session, v: Move) -> CmdResult {
-    let (from, to) = (v.from, v.to);
-    bookmarks::change(s, |b| {
-        let from = in_range(b, from)?;
-        let to = in_range(b, to)?;
-        let it = b.items.remove(from);
-        b.items.insert(to, it);
-        Ok(())
-    })?;
+    let place = match v.place {
+        Some(Landing::Before) => Place::Before,
+        Some(Landing::After) => Place::After,
+        Some(Landing::Into) => Place::Into,
+        None if v.from < v.to => Place::After,
+        None => Place::Before,
+    };
+    bookmarks::change(s, |b| b.move_to(v.from, v.to, place))?;
     Ok(bookmarks::of(s)?.to_json())
 }
 
@@ -222,9 +236,7 @@ fn list(s: &mut Session, _: NoParams) -> CmdResult {
 }
 
 fn open(s: &mut Session, v: Open) -> CmdResult {
-    let i = v.index;
-    let b = bookmarks::of(s)?;
-    let item = b.items.get(in_range(b, i)?).cloned().ok_or_else(|| CmdError::Params("no such bookmark".into()))?;
+    let item = bookmarks::of(s)?.get(v.index)?.clone();
     let new_tab = v.new_tab == Some(true);
     match item {
         Item::File { path, subpath, .. } => {
@@ -252,6 +264,7 @@ fn open(s: &mut Session, v: Open) -> CmdResult {
             s.run("workspace.showSearch", &json!({"query": query}))?;
             Ok(json!({"search": query}))
         }
+        Item::Group { title, .. } => Err(CmdError::Params(format!("“{title}” is a group: it doesn't open"))),
     }
 }
 

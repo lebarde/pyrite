@@ -2801,3 +2801,12 @@ msgstr "Tabs entstapelen"
 
 msgid "Unpin {name}"
 msgstr "{name} lassmaachen"
+
+msgid "New Bookmark Group"
+msgstr "Nei Lieszeechegrupp"
+
+msgid "Preview Link"
+msgstr "Link-Virschau"
+
+msgid "Search"
+msgstr "Sich"

@@ -2887,3 +2887,12 @@ msgstr "Desempilhar separadores"
 
 msgid "Unpin {name}"
 msgstr "Desafixar {name}"
+
+msgid "New Bookmark Group"
+msgstr "Novo grupo de marcadores"
+
+msgid "Preview Link"
+msgstr "Pré-visualizar ligação"
+
+msgid "Search"
+msgstr "Pesquisa"

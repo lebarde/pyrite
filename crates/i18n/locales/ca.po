@@ -2799,3 +2799,12 @@ msgstr "Desapila les pestanyes"
 
 msgid "Unpin {name}"
 msgstr "Deixa de fixar {name}"
+
+msgid "New Bookmark Group"
+msgstr "Grup de marcadors nou"
+
+msgid "Preview Link"
+msgstr "Previsualitza l’enllaç"
+
+msgid "Search"
+msgstr "Cerca"

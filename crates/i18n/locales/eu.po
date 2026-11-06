@@ -2799,3 +2799,12 @@ msgstr "Despilatu fitxak"
 
 msgid "Unpin {name}"
 msgstr "Askatu {name}"
+
+msgid "New Bookmark Group"
+msgstr "Laster-marken talde berria"
+
+msgid "Preview Link"
+msgstr "Estekaren aurrebista"
+
+msgid "Search"
+msgstr "Bilaketa"

@@ -63,10 +63,12 @@ Links|Refactor|Extract Selection to Note|link.extractSelection
 Links|Navigation|Unlinked Mentions|link.mentions
 Links|Creation|Link Unlinked Mention|link.linkMention
 Links|Navigation|Outgoing Links|link.outgoing
+Links|Navigation|Page Preview|link.preview
 Bookmarks|Edit|Bookmark Current File|bookmark.toggleFile
 Bookmarks|Edit|Bookmark Folder|bookmark.addFolder
 Bookmarks|Edit|Bookmark Search|bookmark.addSearch
 Bookmarks|Edit|Remove, Rename, Reorder Bookmarks|bookmark.remove
+Bookmarks|Edit|Bookmark Groups|bookmark.addGroup
 Bookmarks|Navigation|Show Bookmarks|workspace.showBookmarks
 Bookmarks|Navigation|Open Bookmark|bookmark.open
 Navigation|Notes|Open Random Note|nav.openRandomNote

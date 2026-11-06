@@ -10,6 +10,7 @@
 
 pub mod app_icon;
 pub mod bars;
+mod bookmarks;
 pub mod canvas;
 pub mod editor;
 pub mod embeds;
@@ -35,6 +36,7 @@ mod hotkeys;
 mod keys;
 mod palette;
 mod panes;
+mod preview;
 pub mod table_picker;
 
 use dialogs::{History, Rename};
@@ -81,6 +83,9 @@ pub struct App {
     /// The search pane (left panel).
     pub search: panels::SearchPane,
     tags_pane: panels::TagsPane,
+    bookmarks: bookmarks::BookmarksPane,
+    /// The page preview of a link.
+    preview: preview::Preview,
     outgoing: shell::Outgoing,
     properties: panels::PropertiesPane,
     /// The graph view's picture and simulation (shown while `Session::graph_view` is set).
@@ -181,6 +186,8 @@ impl App {
             backlinks: Backlinks::default(),
             search: panels::SearchPane::default(),
             tags_pane: panels::TagsPane::default(),
+            bookmarks: bookmarks::BookmarksPane::default(),
+            preview: preview::Preview::default(),
             outgoing: shell::Outgoing::default(),
             properties: panels::PropertiesPane::default(),
             graph: graph::GraphPane::default(),
@@ -296,6 +303,12 @@ impl App {
         let mutates = self.session.registry().get(id).is_some_and(|s| s.mutates);
         let result = self.session.run(id, &params);
         let ok = result.is_ok();
+        if id == "link.preview"
+            && let Ok(answer) = &result
+        {
+            let caret = self.editor.point_of(&self.session.tab.doc, self.session.tab.sel.focus);
+            self.preview.show_at_caret(answer, caret);
+        }
         // A new note: its name is selected in the inline title, typing replaces it.
         if ok && id == "file.new" && self.session.tab.path.is_some() {
             self.editor.edit_title = true;
@@ -414,6 +427,7 @@ impl App {
             Ask::Replace(query, with) => self.ask_replace(query, with),
             Ask::Move(path) => self.ask_move(path),
             Ask::Run(id, params) => self.run(id, params),
+            Ask::Form(id, params) => self.ask_params(id, &params),
             Ask::Caret(block) => {
                 self.run(
                     "select.set",
@@ -622,7 +636,9 @@ impl App {
                         pyrite_engine::LeftView::Files => self.explorer.show(ui, &mut self.look, &mut self.session),
                         pyrite_engine::LeftView::Search => self.search.show(ui, &mut self.look, &mut self.session),
                         pyrite_engine::LeftView::Tags => self.tags_pane.show(ui, &mut self.look, &mut self.session),
-                        pyrite_engine::LeftView::Bookmarks => panels::bookmarks(ui, &mut self.look, &mut self.session),
+                        pyrite_engine::LeftView::Bookmarks => {
+                            self.bookmarks.show(ui, &mut self.look, &mut self.session)
+                        }
                     };
                     switch.or(view)
                 });
@@ -693,6 +709,10 @@ impl App {
             self.graph_ask(ask);
         }
         self.tab_drop(&ctx);
+        if let Some((target, new_tab)) = self.preview.frame(&ctx, &mut self.look, &mut self.session, self.now) {
+            self.run("link.followLink", json!({"target": target, "newTab": new_tab}));
+        }
+
         self.palette(&ctx);
         self.settings_window(&ctx);
         self.help_window(&ctx);

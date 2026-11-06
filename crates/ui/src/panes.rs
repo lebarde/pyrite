@@ -287,7 +287,8 @@ impl App {
             ui.painter().text(r.center(), Align2::CENTER_CENTER, text, self.look.font(&hint), color(hint.color));
             return resp.clicked();
         }
-        let view = editor::View { doc, sel, tab: id, active: false, title: None };
+        let path = self.session.parked_path(id);
+        let view = editor::View { doc, sel, tab: id, active: false, title: None, path, preview: false };
         let ed = self.pane_editors.entry(pane).or_default();
         matches!(ed.show_view(ui, &mut self.look, &self.session, view), Some(Action::Focus))
     }

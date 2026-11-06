@@ -439,11 +439,22 @@ fn show_backlinks(s: &mut Session, v: NotePath) -> CmdResult {
 /// as the renderer finds it: its target and whether it points outside the vault.
 pub(crate) fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
     let b = s.tab.doc.block(at.block)?;
+    link_in(s, b, at.off, s.tab.path.as_deref())
+}
+
+/// The link at byte `off` of a line of the note at `note`, as [`link_at`] answers: a pane
+/// other than the active one has its own note, and its Markdown links start from its folder.
+pub fn link_in(
+    s: &Session,
+    b: &pyrite_model::Block,
+    off: usize,
+    note: Option<&std::path::Path>,
+) -> Option<(String, bool)> {
     if b.kind == pyrite_model::BlockKind::CodeBlock {
         return None;
     }
     let found = pyrite_render::inline::parse(&b.text, b.content_start()..b.text.len());
-    let link = found.links.into_iter().find(|l| l.range.start <= at.off && at.off <= l.range.end)?;
+    let link = found.links.into_iter().find(|l| l.range.start <= off && off <= l.range.end)?;
     let lower = link.target.to_ascii_lowercase();
     let external = lower.starts_with("http://")
         || lower.starts_with("https://")
@@ -457,7 +468,7 @@ pub(crate) fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
     let raw = link.target.trim().trim_start_matches('<').trim_end_matches('>');
     let (path, heading) = raw.split_once('#').map_or((raw, None), |(p, h)| (p, Some(h)));
     let path = pyrite_formats::percent_decode(path);
-    let source = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    let source = note.and_then(|p| crate::vault::note_path(s, p));
     let target = match source {
         Some(src) if !path.is_empty() => s.graph.markdown_target(&src, &path).0,
         _ => path,
@@ -471,7 +482,7 @@ pub(crate) fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
 /// as `{"external": url}` for the caller to open (the engine never launches programs).
 /// The link a command follows: `target`, else the link at `at` or the caret; whether it is a
 /// web address.
-fn link_target(s: &Session, target: Option<String>, at: Option<Pos>) -> Result<(String, bool), CmdError> {
+pub(crate) fn link_target(s: &Session, target: Option<String>, at: Option<Pos>) -> Result<(String, bool), CmdError> {
     match target {
         Some(t) => Ok((t, false)),
         None => {

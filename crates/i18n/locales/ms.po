@@ -2791,3 +2791,12 @@ msgstr "Nyahtindan tab"
 
 msgid "Unpin {name}"
 msgstr "Nyahsemat {name}"
+
+msgid "New Bookmark Group"
+msgstr "Kumpulan penanda buku baharu"
+
+msgid "Preview Link"
+msgstr "Pratonton pautan"
+
+msgid "Search"
+msgstr "Carian"

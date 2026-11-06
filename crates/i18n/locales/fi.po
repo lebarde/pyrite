@@ -2800,3 +2800,12 @@ msgstr "Pura välilehtipino"
 
 msgid "Unpin {name}"
 msgstr "Irrota {name}"
+
+msgid "New Bookmark Group"
+msgstr "Uusi kirjanmerkkiryhmä"
+
+msgid "Preview Link"
+msgstr "Linkin esikatselu"
+
+msgid "Search"
+msgstr "Haku"

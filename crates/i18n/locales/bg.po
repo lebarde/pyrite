@@ -2799,3 +2799,12 @@ msgstr "Разделяне на разделите"
 
 msgid "Unpin {name}"
 msgstr "Откачане на {name}"
+
+msgid "New Bookmark Group"
+msgstr "Нова група отметки"
+
+msgid "Preview Link"
+msgstr "Преглед на връзката"
+
+msgid "Search"
+msgstr "Търсене"

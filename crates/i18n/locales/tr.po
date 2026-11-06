@@ -2793,3 +2793,12 @@ msgstr "Sekme yığınını aç"
 
 msgid "Unpin {name}"
 msgstr "{name} sabitlemesini kaldır"
+
+msgid "New Bookmark Group"
+msgstr "Yeni yer imi grubu"
+
+msgid "Preview Link"
+msgstr "Bağlantıyı önizle"
+
+msgid "Search"
+msgstr "Arama"

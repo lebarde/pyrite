@@ -132,7 +132,7 @@ fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
     v.get(k).unwrap_or(&Value::Null)
 }
 
-fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
+pub(crate) fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
     let faint = look.style(&[panel, Node::with("span", &["hint"])]);
     ui.label(egui::RichText::new(tr(text)).color(color(faint.color)).font(look.font(&faint)));
 }
@@ -388,57 +388,6 @@ impl TagsPane {
         });
         ask
     }
-}
-
-/// The bookmarks (`bookmark.list`): a click opens one (Mod+click: a note in a new tab); the
-/// context menu moves one up or down, or removes it.
-pub fn bookmarks(ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
-    if s.vault_root.is_none() {
-        hint(ui, look, EXPLORER, "Open a vault");
-        return None;
-    }
-    let items =
-        s.run("bookmark.list", &json!({})).ok().and_then(|r| at(&r, "items").as_array().cloned()).unwrap_or_default();
-    if items.is_empty() {
-        hint(ui, look, EXPLORER, "No bookmarks yet: Bookmark in a note's menu or the palette");
-        return None;
-    }
-    let mut ask = None;
-    let last = items.len().saturating_sub(1);
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-        for (i, it) in items.iter().enumerate() {
-            let kind = at(it, "type").as_str().unwrap_or("");
-            let label = at(it, "label").as_str().unwrap_or("");
-            let class = if kind == "folder" { "folder" } else { "note" };
-            let hint_text = match kind {
-                "search" => "search",
-                "folder" => "folder",
-                _ => at(it, "path").as_str().and_then(|p| p.rsplit_once('/')).map_or("", |(f, _)| f),
-            };
-            let resp = row(ui, look, EXPLORER, &[class], 0.0, label, hint_text, None);
-            let new_tab = resp.middle_clicked() || resp.clicked() && ui.input(|x| x.modifiers.command);
-            if new_tab || resp.clicked() {
-                ask = Some(Ask::Run("bookmark.open", json!({"index": i, "newTab": new_tab})));
-            }
-            resp.context_menu(|ui| {
-                crate::menu::title(ui, look, "bookmark", label);
-                ui.separator();
-                if i > 0 && crate::menu::item(ui, look, "undo", tr("Move up"), "", &[], true).clicked() {
-                    ask = Some(Ask::Run("bookmark.move", json!({"from": i, "to": i - 1})));
-                }
-                if i < last && crate::menu::item(ui, look, "redo", tr("Move down"), "", &[], true).clicked() {
-                    ask = Some(Ask::Run("bookmark.move", json!({"from": i, "to": i + 1})));
-                }
-                if crate::menu::command_with(ui, look, s, "bookmark.remove", Some(tr("Remove bookmark")), &["danger"]) {
-                    ask = Some(Ask::Run("bookmark.remove", json!({"index": i})));
-                }
-                if ask.is_some() {
-                    ui.close();
-                }
-            });
-        }
-    });
-    ask
 }
 
 /// The outline: the open note's headings, indented by level; the one the caret is under is

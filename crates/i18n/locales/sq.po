@@ -2797,3 +2797,12 @@ msgstr "Shpërndaj skedat"
 
 msgid "Unpin {name}"
 msgstr "Hiq fiksimin e {name}"
+
+msgid "New Bookmark Group"
+msgstr "Grup i ri faqeshënuesish"
+
+msgid "Preview Link"
+msgstr "Parapamje e lidhjes"
+
+msgid "Search"
+msgstr "Kërkim"

@@ -2891,3 +2891,12 @@ msgstr "Separa le schede"
 
 msgid "Unpin {name}"
 msgstr "Sblocca {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nuovo gruppo di segnalibri"
+
+msgid "Preview Link"
+msgstr "Anteprima del collegamento"
+
+msgid "Search"
+msgstr "Ricerca"

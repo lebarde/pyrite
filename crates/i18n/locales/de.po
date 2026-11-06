@@ -2895,3 +2895,12 @@ msgstr "Tabs entstapeln"
 
 msgid "Unpin {name}"
 msgstr "{name} lösen"
+
+msgid "New Bookmark Group"
+msgstr "Neue Lesezeichengruppe"
+
+msgid "Preview Link"
+msgstr "Link-Vorschau"
+
+msgid "Search"
+msgstr "Suche"

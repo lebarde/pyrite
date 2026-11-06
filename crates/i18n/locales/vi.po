@@ -2788,3 +2788,12 @@ msgstr "Bỏ xếp chồng các thẻ"
 
 msgid "Unpin {name}"
 msgstr "Bỏ ghim {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nhóm dấu trang mới"
+
+msgid "Preview Link"
+msgstr "Xem trước liên kết"
+
+msgid "Search"
+msgstr "Tìm kiếm"

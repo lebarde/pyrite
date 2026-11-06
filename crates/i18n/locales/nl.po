@@ -2799,3 +2799,12 @@ msgstr "Stapel opheffen"
 
 msgid "Unpin {name}"
 msgstr "{name} losmaken"
+
+msgid "New Bookmark Group"
+msgstr "Nieuwe bladwijzergroep"
+
+msgid "Preview Link"
+msgstr "Link bekijken"
+
+msgid "Search"
+msgstr "Zoeken"

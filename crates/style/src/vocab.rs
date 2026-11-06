@@ -178,6 +178,7 @@ pub const NODES: &[NodeDef] = &[
         &["app"],
         "the command palette, the Quick Switcher and the link suggestions (also dialogs)",
     ),
+    node("popover", &[], &[], &["app"], "a link's page preview, shown over the window"),
     node("input", &[], &[], &["palette"], "the palette's search field"),
     node(
         "switch",

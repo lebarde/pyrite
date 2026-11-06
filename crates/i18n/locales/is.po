@@ -2797,3 +2797,12 @@ msgstr "Taka flipa úr stafla"
 
 msgid "Unpin {name}"
 msgstr "Losa {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nýr bókamerkjahópur"
+
+msgid "Preview Link"
+msgstr "Forskoða tengil"
+
+msgid "Search"
+msgstr "Leit"

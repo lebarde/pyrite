@@ -2796,3 +2796,12 @@ msgstr "Rozłóż stos kart"
 
 msgid "Unpin {name}"
 msgstr "Odepnij {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nowa grupa zakładek"
+
+msgid "Preview Link"
+msgstr "Podgląd linku"
+
+msgid "Search"
+msgstr "Wyszukiwanie"

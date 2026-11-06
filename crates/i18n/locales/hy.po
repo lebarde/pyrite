@@ -2797,3 +2797,12 @@ msgstr "Քանդել ներդիրների կույտը"
 
 msgid "Unpin {name}"
 msgstr "Ապամրացնել {name}"
+
+msgid "New Bookmark Group"
+msgstr "Էջանիշերի նոր խումբ"
+
+msgid "Preview Link"
+msgstr "Հղման նախադիտում"
+
+msgid "Search"
+msgstr "Որոնում"

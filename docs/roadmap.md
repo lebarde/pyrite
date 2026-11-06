@@ -45,7 +45,7 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 | M0 | Skeleton, CI, catalog, and baseline tests | complete | 0 h |
 | M1 | Vault model, local note store, wikilinks, atomic I/O | complete (M1.1–M1.6, lossless Markdown G4.1, vault index G5.1) | 0 h |
 | M2 | Markdown editing, formatting and preview | in progress: formatting commands (M2.1–M2.5), rendered editor with Live Preview / Source / Reading (G4.2–G4.5), images and embeds (G6) done; callouts, code highlighting, footnotes (2026-10-22); left: math, Mermaid (gap #18), editor depth (#20) | ~42 h |
-| M3 | UI shell, file explorer, command palette and quick switcher | nearly complete (M3.1–M3.2, G5.1–G5.2, fuzzy ranking G6); left: drag and drop in the explorer, bookmarks, hover preview (#19) | ~15 h |
+| M3 | UI shell, file explorer, command palette and quick switcher | nearly complete (M3.1–M3.2, G5.1–G5.2, fuzzy ranking G6); left: drag and drop in the explorer | ~15 h |
 | M4 | Frontmatter properties and tag management | done: commands (M4.1), frontmatter kept verbatim (G4.1), properties panel and tags pane (G6); typed properties and properties in the note (#8, 2026-11-05) | done |
 | M5 | Multi-pane workspace (splits, tabs) and backlinks view | done: backlinks panel, sidebar toggles, tabs, tabs restored with the vault, panes as a tree with a tab bar each (G9, R1) (#9, 2026-11-05) | done |
 | M6 | Visualizations (local/global graph view, canvas) | in progress: graph view (global and local, filters, folder colours, animated layout, time-lapse, SVG export), Canvas (M8, JSON Canvas); left: force settings, query groups, sidebar local graph (#11), canvas depth (#12) | ~18 h |

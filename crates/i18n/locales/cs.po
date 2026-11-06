@@ -2795,3 +2795,12 @@ msgstr "Rozložit karty"
 
 msgid "Unpin {name}"
 msgstr "Odepnout {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nová skupina záložek"
+
+msgid "Preview Link"
+msgstr "Náhled odkazu"
+
+msgid "Search"
+msgstr "Hledání"

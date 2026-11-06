@@ -2793,3 +2793,12 @@ msgstr "Pisahkan tab"
 
 msgid "Unpin {name}"
 msgstr "Lepas sematan {name}"
+
+msgid "New Bookmark Group"
+msgstr "Grup bookmark baru"
+
+msgid "Preview Link"
+msgstr "Pratinjau tautan"
+
+msgid "Search"
+msgstr "Pencarian"

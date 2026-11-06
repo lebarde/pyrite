@@ -2778,3 +2778,12 @@ msgstr "取消堆叠标签页"
 
 msgid "Unpin {name}"
 msgstr "取消固定 {name}"
+
+msgid "New Bookmark Group"
+msgstr "新建书签组"
+
+msgid "Preview Link"
+msgstr "预览链接"
+
+msgid "Search"
+msgstr "搜索"

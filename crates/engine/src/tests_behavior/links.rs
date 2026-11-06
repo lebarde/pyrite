@@ -277,18 +277,14 @@ fn mentions_linked_unlinked_and_outgoing() {
 }
 
 /// Bookmarks: a note (toggled), a heading, a folder, a search; listed in order, renamed,
-/// reordered, opened; saved in `.pyrite/bookmarks.json`; a moved note's bookmark follows it.
+/// reordered, opened, in groups; saved in `.pyrite/bookmarks.json`; a moved note's bookmark follows it.
 /// A vault from Obsidian brings its list (read, never written). Random note: never the open
 /// one, the same seed the same note.
 #[test]
 fn bookmarks_and_random_note() {
     let (dir, mut s) = temp_vault("bookmarks");
     std::fs::create_dir_all(dir.join(".obsidian")).unwrap();
-    std::fs::write(
-        dir.join(".obsidian/bookmarks.json"),
-        r#"{"items":[{"type":"group","title":"G","items":[{"type":"file","path":"A.md"}]}]}"#,
-    )
-    .unwrap();
+    std::fs::write(dir.join(".obsidian/bookmarks.json"), r#"{"items":[{"type":"file","path":"A.md"}]}"#).unwrap();
     std::fs::write(dir.join("A.md"), "# A\n## Part\ntext\n").unwrap();
     std::fs::write(dir.join("B.md"), "b\n").unwrap();
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
@@ -336,6 +332,56 @@ fn bookmarks_and_random_note() {
     assert_eq!(s.run("nav.openRandomNote", &json!({"seed": 7})).unwrap()["opened"], a["opened"]);
     s.run("workspace.showBookmarks", &json!({})).unwrap();
     assert_eq!(s.workspace.left_view, crate::LeftView::Bookmarks);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Groups: a vault from Obsidian brings its groups; items go in and out by `bookmark.move`,
+/// one index naming each in reading order; a group doesn't open; removing it keeps what it
+/// holds; saved, they come back as they were; a note moved follows inside its group.
+#[test]
+fn bookmark_groups() {
+    let (dir, mut s) = temp_vault("bookmark-groups");
+    std::fs::create_dir_all(dir.join(".obsidian")).unwrap();
+    std::fs::write(
+        dir.join(".obsidian/bookmarks.json"),
+        r#"{"items":[{"type":"group","title":"G","items":[{"type":"file","path":"A.md"}]},{"type":"file","path":"B.md"}]}"#,
+    )
+    .unwrap();
+    std::fs::write(dir.join("A.md"), "a\n").unwrap();
+    std::fs::write(dir.join("B.md"), "b\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let shape = |s: &mut Session| -> Vec<String> {
+        let l = s.run("bookmark.list", &json!({})).unwrap();
+        let items = l["items"].as_array().unwrap().iter();
+        items.map(|i| format!("{}:{}", i["depth"], i["label"].as_str().unwrap())).collect()
+    };
+    assert_eq!(shape(&mut s), vec!["0:G", "1:A", "0:B"]);
+    let l = s.run("bookmark.list", &json!({})).unwrap();
+    assert_eq!((&l["items"][0]["type"], &l["items"][0]["count"]), (&json!("group"), &json!(1)));
+    assert!(l["items"][0].get("items").is_none(), "what it holds follows it");
+
+    let r = s.run("bookmark.addGroup", &json!({"title": "Later"})).unwrap();
+    assert_eq!(r["index"], json!(3));
+    s.run("bookmark.move", &json!({"from": 2, "to": 3, "place": "into"})).unwrap();
+    assert_eq!(shape(&mut s), vec!["0:G", "1:A", "0:Later", "1:B"]);
+    s.run("bookmark.move", &json!({"from": 1, "to": 3, "place": "before"})).unwrap();
+    assert_eq!(shape(&mut s), vec!["0:G", "0:Later", "1:A", "1:B"]);
+    assert!(s.run("bookmark.move", &json!({"from": 0, "to": 3, "place": "into"})).is_err(), "not a group");
+    assert!(s.run("bookmark.move", &json!({"from": 1, "to": 2})).is_err(), "not into itself");
+    assert!(s.run("bookmark.open", &json!({"index": 1})).is_err(), "a group doesn't open");
+    assert!(s.run("bookmark.rename", &json!({"index": 1, "title": ""})).is_err(), "a group has a name");
+    s.run("bookmark.rename", &json!({"index": 1, "title": "Soon"})).unwrap();
+    assert_eq!(s.run("bookmark.toggleFile", &json!({"path": "B.md"})).unwrap()["bookmarked"], json!(false));
+    assert_eq!(shape(&mut s), vec!["0:G", "0:Soon", "1:A"]);
+
+    s.run("file.rename", &json!({"from": "A.md", "to": "A2.md"})).unwrap();
+    assert_eq!(s.run("bookmark.list", &json!({})).unwrap()["items"][2]["path"], json!("A2.md"));
+    let mut again = Session::new(Document::new());
+    again.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(shape(&mut again), vec!["0:G", "0:Soon", "1:A2"]);
+
+    s.run("bookmark.remove", &json!({"index": 1})).unwrap();
+    assert_eq!(shape(&mut s), vec!["0:G", "0:A2"], "what the group held stays");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -447,5 +493,41 @@ fn outline_search_switcher_and_tags() {
     assert_eq!(s.workspace.left_view, crate::LeftView::Search);
     s.run("workspace.showOutline", &json!({})).unwrap();
     assert_eq!(s.workspace.right_view, crate::RightView::Outline);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// `link.preview`: a note (without its properties), a heading's section, what isn't saved of
+/// the open note, a picture, a name the vault doesn't have, a web page; the link under the
+/// caret when no target is given; and it opens nothing.
+#[test]
+fn a_links_preview_says_what_it_leads_to() {
+    let (dir, mut s) = temp_vault("preview");
+    std::fs::write(dir.join("A.md"), "---\ntags: [x]\n---\n# One\nfirst\n## Two\nsecond\n# Three\n").unwrap();
+    std::fs::write(dir.join("p.png"), [0u8; 4]).unwrap();
+    std::fs::write(dir.join("B.md"), "see [[A#Two]] and [site](https://example.org)\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    let preview = |s: &mut Session, p: serde_json::Value| s.run("link.preview", &p).unwrap();
+
+    let a = preview(&mut s, json!({"target": "A"}));
+    assert_eq!((&a["kind"], &a["path"]), (&json!("note"), &json!("A.md")));
+    assert_eq!(a["text"], json!("# One\nfirst\n## Two\nsecond\n# Three"), "no properties");
+    assert_eq!(preview(&mut s, json!({"target": "A#Two"}))["text"], json!("## Two\nsecond"));
+
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 6}, "focus": {"block": 0, "off": 6}})).unwrap();
+    assert_eq!(preview(&mut s, json!({}))["text"], json!("## Two\nsecond"), "the link under the caret");
+    assert_eq!(s.tab.path.as_deref().and_then(|p| p.file_name()?.to_str()), Some("B.md"), "nothing opened");
+    assert!(!s.tab.dirty);
+    let web = preview(&mut s, json!({"at": {"block": 0, "off": 22}}));
+    assert_eq!((&web["kind"], &web["target"]), (&json!("web"), &json!("https://example.org")));
+
+    assert_eq!(preview(&mut s, json!({"target": "p.png"}))["kind"], json!("image"));
+    assert_eq!(preview(&mut s, json!({"target": "p.png"}))["path"], json!("p.png"));
+    assert_eq!(preview(&mut s, json!({"target": "Nowhere"}))["kind"], json!("missing"));
+
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "unsaved"})).unwrap();
+    assert!(preview(&mut s, json!({"target": "A"}))["text"].as_str().unwrap().contains("unsaved"));
     let _ = std::fs::remove_dir_all(&dir);
 }

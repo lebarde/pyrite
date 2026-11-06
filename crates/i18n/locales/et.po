@@ -2792,3 +2792,12 @@ msgstr "Eemalda vahekaartide virn"
 
 msgid "Unpin {name}"
 msgstr "Vabasta {name}"
+
+msgid "New Bookmark Group"
+msgstr "Uus järjehoidjate rühm"
+
+msgid "Preview Link"
+msgstr "Lingi eelvaade"
+
+msgid "Search"
+msgstr "Otsing"

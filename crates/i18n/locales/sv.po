@@ -2796,3 +2796,12 @@ msgstr "Ta bort stapling av flikar"
 
 msgid "Unpin {name}"
 msgstr "Lossa {name}"
+
+msgid "New Bookmark Group"
+msgstr "Ny bokmärkesgrupp"
+
+msgid "Preview Link"
+msgstr "Förhandsgranska länk"
+
+msgid "Search"
+msgstr "Sökning"

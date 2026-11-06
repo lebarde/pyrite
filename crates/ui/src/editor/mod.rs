@@ -71,6 +71,10 @@ pub struct View<'a> {
     pub active: bool,
     /// The note's name, shown on top as its title (editing it renames the file).
     pub title: Option<&'a str>,
+    /// Its file: its Markdown links start from its folder.
+    pub path: Option<&'a std::path::Path>,
+    /// A page preview: in Reading view, whatever the note's mode, without the page's margins.
+    pub preview: bool,
 }
 
 /// What a drawn fence shows.
@@ -132,6 +136,8 @@ pub struct Editor {
     pub typewriter: bool,
     /// The visible height (for Page Up / Page Down).
     viewport_h: f32,
+    /// The height of all the text, at the last frame.
+    content_h: f32,
     /// Layouts by block address (see [`Cached`]).
     cache: HashMap<usize, Cached>,
     /// Table cell widths by block address.
@@ -167,6 +173,11 @@ pub struct Editor {
 pub const EDITOR: Node<'static> = Node::new("editor");
 
 impl Editor {
+    /// The height of all the text, at the last frame.
+    pub fn content_height(&self) -> f32 {
+        self.content_h
+    }
+
     pub fn reset_goal(&mut self) {
         self.goal_x = None;
     }
@@ -214,7 +225,8 @@ impl Editor {
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Action> {
         // The title on top: the note's file name, without `.md` (Settings › Show inline title).
         let title = s.tab.path.as_deref().filter(|_| s.appearance.inline_title).and_then(|p| p.file_stem()?.to_str());
-        let view = View { doc: &s.tab.doc, sel: s.tab.sel, tab: s.tab_id(), active: true, title };
+        let path = s.tab.path.as_deref();
+        let view = View { doc: &s.tab.doc, sel: s.tab.sel, tab: s.tab_id(), active: true, title, path, preview: false };
         self.show_view(ui, look, s, view)
     }
 
@@ -229,7 +241,7 @@ impl Editor {
     /// ([`Editor::paint`], [`Editor::caret`]), and the mouse ([`Editor::mouse`]).
     pub fn show_view(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, view: View<'_>) -> Option<Action> {
         let editor_style = look.style(&[EDITOR]);
-        let mode = s.appearance.mode;
+        let mode = if view.preview { Mode::Reading } else { s.appearance.mode };
         self.laid_out = 0;
         for c in self.cache.values_mut() {
             c.used = false;
@@ -244,8 +256,8 @@ impl Editor {
             ui,
             |ui, viewport| {
                 let full = ui.available_width();
-                let width = editor_style.max_width.map_or(full, |m| m.min(full));
-                let pad = editor_style.padding;
+                let width = editor_style.max_width.filter(|_| !view.preview).map_or(full, |m| m.min(full));
+                let pad = if view.preview { Default::default() } else { editor_style.padding };
                 let top = ui.max_rect().top();
                 let left = ui.max_rect().left() + ((full - width) / 2.0).max(0.0) + pad.left;
                 let wrap = (width - pad.left - pad.right).max(80.0);
@@ -323,6 +335,7 @@ impl Editor {
         );
         self.structure = Some(st);
         self.viewport_h = scroll.inner_rect.height();
+        self.content_h = scroll.content_size.y;
         if asked.is_some() {
             self.goal_x = None;
         }
@@ -782,6 +795,15 @@ impl Editor {
         let mods = ui.input(|i| i.modifiers);
         if let Some(p) = resp.hover_pos() {
             let target = target_at(lines, doc, p, mods.command, mode, st.notes.as_ref());
+            if let Some(Target::Link(at, _)) = &target
+                && !view.preview
+                && let Some(block) = doc.block(at.block)
+                && let Some((link, false)) = pyrite_engine::cmd::links::link_in(s, block, at.off, view.path)
+            {
+                // While writing, a link only gives way to its note on demand.
+                let around = Rect::from_center_size(p, vec2(16.0, 16.0));
+                crate::preview::hovering(ui.ctx(), link, around, mode != Mode::Reading);
+            }
             ui.ctx().set_cursor_icon(match target {
                 Some(Target::Box(_) | Target::Link(..) | Target::Fold(_) | Target::Jump(_) | Target::Note(_)) => {
                     egui::CursorIcon::PointingHand

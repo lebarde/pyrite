@@ -2796,3 +2796,12 @@ msgstr "Zrušiť stohovanie kariet"
 
 msgid "Unpin {name}"
 msgstr "Odopnúť {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nová skupina záložiek"
+
+msgid "Preview Link"
+msgstr "Náhľad odkazu"
+
+msgid "Search"
+msgstr "Hľadanie"

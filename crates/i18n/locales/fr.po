@@ -2893,3 +2893,12 @@ msgstr "Séparer les onglets"
 
 msgid "Unpin {name}"
 msgstr "Détacher {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nouveau groupe de signets"
+
+msgid "Preview Link"
+msgstr "Aperçu du lien"
+
+msgid "Search"
+msgstr "Recherche"

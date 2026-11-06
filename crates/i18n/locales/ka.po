@@ -2793,3 +2793,12 @@ msgstr "დასტის დაშლა"
 
 msgid "Unpin {name}"
 msgstr "{name}-ის მოხსნა"
+
+msgid "New Bookmark Group"
+msgstr "სანიშნეების ახალი ჯგუფი"
+
+msgid "Preview Link"
+msgstr "ბმულის გადახედვა"
+
+msgid "Search"
+msgstr "ძიება"

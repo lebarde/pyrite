@@ -2797,3 +2797,12 @@ msgstr "Izkraut cilnes"
 
 msgid "Unpin {name}"
 msgstr "Atspraust {name}"
+
+msgid "New Bookmark Group"
+msgstr "Jauna grāmatzīmju grupa"
+
+msgid "Preview Link"
+msgstr "Saites priekšskatījums"
+
+msgid "Search"
+msgstr "Meklēšana"

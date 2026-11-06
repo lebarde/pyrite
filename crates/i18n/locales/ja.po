@@ -2780,3 +2780,12 @@ msgstr "タブのスタックを解除"
 
 msgid "Unpin {name}"
 msgstr "{name} のピン留めを解除"
+
+msgid "New Bookmark Group"
+msgstr "新しいブックマークグループ"
+
+msgid "Preview Link"
+msgstr "リンクをプレビュー"
+
+msgid "Search"
+msgstr "検索"

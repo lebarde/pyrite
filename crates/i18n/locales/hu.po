@@ -2798,3 +2798,12 @@ msgstr "Lapok szétbontása"
 
 msgid "Unpin {name}"
 msgstr "{name} rögzítésének feloldása"
+
+msgid "New Bookmark Group"
+msgstr "Új könyvjelzőcsoport"
+
+msgid "Preview Link"
+msgstr "Hivatkozás előnézete"
+
+msgid "Search"
+msgstr "Keresés"

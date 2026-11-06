@@ -407,6 +407,11 @@ impl Session {
         }
     }
 
+    /// The file of a tab other than the active one.
+    pub fn parked_path(&self, id: u64) -> Option<&std::path::Path> {
+        self.tabs.others.iter().find(|p| p.id == id)?.path.as_deref()
+    }
+
     /// What a tab other than the active one shows: its note and selection, or what it is
     /// instead of a note (`"graph"`, `"canvas"`, `"empty"`); the second pane of a split paints it.
     pub fn parked_view(&self, id: u64) -> Option<(&Document, Selection, Option<&'static str>)> {

@@ -2795,3 +2795,12 @@ msgstr "Буманы тарату"
 
 msgid "Unpin {name}"
 msgstr "{name} босату"
+
+msgid "New Bookmark Group"
+msgstr "Жаңа бетбелгілер тобы"
+
+msgid "Preview Link"
+msgstr "Сілтемені алдын ала қарау"
+
+msgid "Search"
+msgstr "Іздеу"

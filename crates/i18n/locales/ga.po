@@ -2807,3 +2807,12 @@ msgstr "Díchruach na cluaisíní"
 
 msgid "Unpin {name}"
 msgstr "Díphionnáil {name}"
+
+msgid "New Bookmark Group"
+msgstr "Grúpa leabharmharcanna nua"
+
+msgid "Preview Link"
+msgstr "Réamhamharc ar an nasc"
+
+msgid "Search"
+msgstr "Cuardach"

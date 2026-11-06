@@ -2791,3 +2791,12 @@ msgstr "Fjern stabling av faner"
 
 msgid "Unpin {name}"
 msgstr "Løsne {name}"
+
+msgid "New Bookmark Group"
+msgstr "Ny bokmerkegruppe"
+
+msgid "Preview Link"
+msgstr "Forhåndsvis lenke"
+
+msgid "Search"
+msgstr "Søk"

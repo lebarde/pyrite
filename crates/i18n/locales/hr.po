@@ -2798,3 +2798,12 @@ msgstr "Razdvoji kartice"
 
 msgid "Unpin {name}"
 msgstr "Otkvači {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nova grupa oznaka"
+
+msgid "Preview Link"
+msgstr "Pregled poveznice"
+
+msgid "Search"
+msgstr "Pretraga"

@@ -32,6 +32,8 @@ pub enum Ask {
     Delete(String),
     /// Run a command (copy a path, change a property, switch a panel's view).
     Run(&'static str, serde_json::Value),
+    /// Ask for a command's parameters, filled from this JSON, in its form.
+    Form(&'static str, String),
     /// Open a note and select what the search found on this line (the search query's words).
     Find(String, usize),
     /// Put the caret at the start of this line of the open note (the outline).
@@ -160,6 +162,9 @@ pub fn row(
 
 /// A click on a note opens it; Mod+click or a middle click opens it in a new tab.
 fn open_ask(ui: &egui::Ui, resp: &egui::Response, path: String) -> Option<Ask> {
+    if resp.hovered() {
+        crate::preview::hovering(ui.ctx(), path.clone(), resp.rect, true);
+    }
     if resp.middle_clicked() || resp.clicked() && ui.input(|i| i.modifiers.command) {
         Some(Ask::OpenInNewTab(path))
     } else if resp.clicked() {

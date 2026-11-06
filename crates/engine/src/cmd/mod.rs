@@ -17,6 +17,7 @@ pub mod links;
 pub mod mentions;
 pub mod mermaid;
 pub mod options;
+pub mod preview;
 pub mod props;
 pub mod recovery;
 pub mod replace;
@@ -38,6 +39,7 @@ pub fn registry() -> Registry {
     v.extend(format::specs());
     v.extend(table::specs());
     v.extend(links::specs());
+    v.extend(preview::specs());
     v.extend(mentions::specs());
     v.extend(bookmarks::specs());
     v.extend(layout::specs());

@@ -2890,3 +2890,12 @@ msgstr "Desapilar pestañas"
 
 msgid "Unpin {name}"
 msgstr "Dejar de fijar {name}"
+
+msgid "New Bookmark Group"
+msgstr "Nuevo grupo de marcadores"
+
+msgid "Preview Link"
+msgstr "Previsualizar enlace"
+
+msgid "Search"
+msgstr "Búsqueda"

@@ -2792,3 +2792,12 @@ msgstr "Tabları ayır"
 
 msgid "Unpin {name}"
 msgstr "{name} sancağını çıxar"
+
+msgid "New Bookmark Group"
+msgstr "Yeni əlfəcin qrupu"
+
+msgid "Preview Link"
+msgstr "Keçidə ön baxış"
+
+msgid "Search"
+msgstr "Axtarış"

@@ -2797,3 +2797,12 @@ msgstr "Раздвоји картице"
 
 msgid "Unpin {name}"
 msgstr "Откачи {name}"
+
+msgid "New Bookmark Group"
+msgstr "Нова група обележивача"
+
+msgid "Preview Link"
+msgstr "Преглед везе"
+
+msgid "Search"
+msgstr "Претрага"

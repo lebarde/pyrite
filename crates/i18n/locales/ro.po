@@ -2798,3 +2798,12 @@ msgstr "Desfă stiva de file"
 
 msgid "Unpin {name}"
 msgstr "Anulează fixarea pentru {name}"
+
+msgid "New Bookmark Group"
+msgstr "Grup nou de marcaje"
+
+msgid "Preview Link"
+msgstr "Previzualizare link"
+
+msgid "Search"
+msgstr "Căutare"

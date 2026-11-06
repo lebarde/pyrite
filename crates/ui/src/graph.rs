@@ -342,6 +342,13 @@ impl GraphPane {
         if self.drag.is_none() {
             self.hover = pointer.and_then(|p| self.hit(r, &base, p));
         }
+        if let (Some(i), Some(p)) = (self.hover, pointer)
+            && let Some(n) = self.data.nodes.get(i).filter(|n| n.kind == NodeKind::Note)
+            && self.drag.is_none()
+        {
+            let around = egui::Rect::from_center_size(p, egui::vec2(24.0, 24.0));
+            crate::preview::hovering(ui.ctx(), n.id.clone(), around, true);
+        }
         if resp.drag_started() && !filming {
             self.drag = Some(match self.hover {
                 Some(i) => Drag::Node(i),

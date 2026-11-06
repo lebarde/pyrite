@@ -2801,3 +2801,12 @@ msgstr "I-unstack ang mga tab"
 
 msgid "Unpin {name}"
 msgstr "I-unpin ang {name}"
+
+msgid "New Bookmark Group"
+msgstr "Bagong pangkat ng bookmark"
+
+msgid "Preview Link"
+msgstr "I-preview ang link"
+
+msgid "Search"
+msgstr "Paghahanap"

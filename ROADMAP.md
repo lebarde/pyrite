@@ -2,7 +2,7 @@
 
 **Stage: alpha** (the owner's call, 2026-11-04) · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests and in the owner's hand use since 2026-10-21; the work goes towards beta
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-04 · **Change:** minor (alpha) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (#19 closed) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -25,8 +25,7 @@ The catalog is covered; the work now goes into depth, safety and the code's shap
 order of [gaps.md](docs/gaps.md):
 
 1. The owner's bug reports ([bugs/](bugs/)).
-2. Towards beta, the depth gaps, in the order of [gaps.md](docs/gaps.md): page preview
-   (#19), the editor (#20), the rest of Markdown rendering (#18, ~6 h).
+2. Towards beta, the depth gaps, in the order of [gaps.md](docs/gaps.md): the editor (#20), the rest of Markdown rendering (#18, ~5 h).
 3. Other platforms (#10), then the extension prototype X0 (#14), now that R1–R3 are done.
 
 ## Headline numbers (2026-10-22, evening)
@@ -40,7 +39,7 @@ order of [gaps.md](docs/gaps.md):
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Opening a vault | 1,000 notes 0.12 s, 5,000 notes 0.49 s (was 5 min 43 s before S1) | measured once (2026-10-21, release, `pyrite-cli run --vault`, synthetic notes of 40 lines with links and tags); `indexing_thousands_of_notes_is_fast` bounds it in CI |
 | Alpha | reached on 2026-11-04 (the owner's call, after two weeks of hand use) | — |
-| Remaining to beta | ~44 h: #18–#20 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
+| Remaining to beta | ~25 h: #18, #20 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -64,6 +63,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-06 | #19 closed: page preview (`link.preview`: a popover showing a note, a section, a block or a picture as in Reading view; on resting on a link, with Mod while writing and in the panels, or on the link under the caret from the palette) and bookmark groups (read from a vault's Obsidian list, nested, folded, dragged; `bookmark.addGroup`) |
 | 2026-11-05 | #9 closed: tabs and panes. Pin a tab (`workspace.togglePin`), stack a pane's tabs (`workspace.toggleStacked`), drag a tab along a bar, into another pane or to a pane's side (`workspace.moveTab`); the panes come back with the vault, with their sizes, stacks and pins (`workspace.json`) |
 | 2026-11-05 | #8 closed: typed properties. A name has a type for the whole vault (`props.setType`, `.pyrite/types.json`, Obsidian's `types.json` read when there is none), read off the value until chosen; a field of that type in the panel and on top of the note (Settings › Editor › Properties in document: visible, hidden, source; `props.setDisplay`): checkbox, date with a calendar, lists as pills, a warning on what no longer fits. `props.renameProperty`, `props.setSource`, `props.list`, `props.listAll`. Frontmatter read and written properly: lists hold commas, values are quoted when they need it, nested values kept as written; before, a list made here was written as `tags: a, b`, and `tags` in the frontmatter were not counted as tags |
 | 2026-11-05 | #6 closed: embedded searches (` ```query ` fences: the notes found, in Live Preview and Reading view, a click opens one) |

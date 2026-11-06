@@ -3625,3 +3625,29 @@ fn the_board_menu_colours_cards_and_edits_arrows() {
     assert_eq!(canvas(&h).edges[0].from_end.as_deref(), Some("arrow"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Keys never reach a note hidden behind a window: with Local History or Agent Control open,
+/// typing changes nothing.
+#[test]
+fn a_window_over_the_note_keeps_the_keys_from_it() {
+    let (dir, mut s) = vault("keys-behind");
+    s.snapshots = Some(dir.join(".cache-recovery"));
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let before = h.state().session.tab.doc.plain_text();
+    h.state_mut().run("recovery.list", json!({}));
+    h.run();
+    assert!(h.state().history.is_some());
+    h.event(egui::Event::Text("x".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), before, "Local History");
+    h.state_mut().history = None;
+    h.state_mut().run("tools.agentControl", json!({}));
+    h.run();
+    assert!(h.state().agent_window);
+    h.event(egui::Event::Text("x".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), before, "Agent Control");
+    let _ = std::fs::remove_dir_all(&dir);
+}

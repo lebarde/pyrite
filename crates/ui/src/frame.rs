@@ -151,6 +151,8 @@ impl App {
             && self.picker.is_none()
             && self.help.is_none()
             && self.table_picker.is_none()
+            && self.history.is_none()
+            && !self.agent_window
             && !ctx.egui_wants_keyboard_input()
     }
 

@@ -53,7 +53,7 @@ pub(crate) fn media_list(r: &Value) -> Vec<String> {
         .collect()
 }
 /// The commands made for keys and agents: the palette lists them when they are searched for.
-const SEARCHED_ONLY: &[&str] = pyrite_engine::hotkeys::KEY_LOCATIONS;
+pub(crate) const SEARCHED_ONLY: &[&str] = pyrite_engine::hotkeys::KEY_LOCATIONS;
 
 impl App {
     /// Open the palette as the Quick Switcher, or asking for a command's parameters.

@@ -1,24 +1,28 @@
-//! Link suggestions: typing `[[` lists the vault's notes for what follows (`link.suggest`);
-//! Up and Down choose, Enter or Tab writes the link (`link.completeWikilink`), Escape closes
-//! the list until another link is started. Themed as the palette (`palette > item`).
+//! Suggestions under the caret. Typing `[[` lists the vault's notes for what follows
+//! (`link.suggest`): Enter or Tab writes the link (`link.completeWikilink`). Typing `/` at the
+//! start of a word lists the commands that change the note (slash commands): Enter or Tab
+//! removes what was typed and runs the command, asking for its parameters if it has some. Up
+//! and Down choose, Escape closes the list until another one is started. Themed as the palette
+//! (`palette > item`).
 
 use egui::{Align2, Color32, Key, Modifiers, Sense, vec2};
 use pyrite_engine::model::Pos;
 use pyrite_engine::style::{Node, State};
 use serde_json::{Value, json};
 
-use crate::App;
 use crate::look::color;
+use crate::{App, params};
 
 /// Rows shown at once.
 pub const SHOWN: usize = 10;
 
-/// One suggested note.
+/// One suggestion: a note or a command.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Item {
     pub name: String,
+    /// The faint text after it: a note's folder, a command's key.
     pub folder: String,
-    /// The text the link is written with.
+    /// The text the link is written with, or the command's id.
     pub link: String,
 }
 
@@ -29,8 +33,10 @@ pub struct Suggest {
     query: String,
     pub items: Vec<Item>,
     pub selected: usize,
-    /// Escape closed the list for the link starting here.
+    /// Escape closed the list for what starts here.
     dismissed: Option<Pos>,
+    /// It lists commands, not notes.
+    commands: bool,
 }
 
 impl Suggest {
@@ -41,19 +47,27 @@ impl Suggest {
 }
 
 impl App {
-    /// Follow the caret: ask for suggestions when the link being typed changed.
+    /// Follow the caret: ask for suggestions when what is being typed changed.
     pub(crate) fn refresh_suggestions(&mut self) {
-        let typing = pyrite_engine::cmd::links::typing_link(&self.session);
+        let link = pyrite_engine::cmd::links::typing_link(&self.session);
+        let slash = pyrite_engine::cmd::text::typing_slash(&self.session);
+        let (typing, commands) = (link.clone().or(slash), link.is_none());
         let Some((start, query)) = typing else {
             self.suggest = Suggest::default();
             return;
         };
-        if self.suggest.start == Some(start) && self.suggest.query == query {
+        if self.suggest.start == Some(start) && self.suggest.query == query && self.suggest.commands == commands {
             return;
         }
+        let items = if commands { self.command_items(&query) } else { self.note_items() };
+        let dismissed = self.suggest.dismissed.filter(|d| *d == start);
+        self.suggest = Suggest { start: Some(start), query, items, selected: 0, dismissed, commands };
+    }
+
+    /// The notes for the link being typed.
+    fn note_items(&mut self) -> Vec<Item> {
         let r = self.session.run("link.suggest", &json!({"limit": SHOWN})).unwrap_or_else(|_| json!({}));
-        let items = r
-            .get("notes")
+        r.get("notes")
             .and_then(Value::as_array)
             .into_iter()
             .flatten()
@@ -61,9 +75,26 @@ impl App {
                 let s = |k: &str| n.get(k).and_then(Value::as_str).unwrap_or("").to_string();
                 Item { name: s("name"), folder: s("folder"), link: s("link") }
             })
-            .collect();
-        let dismissed = self.suggest.dismissed.filter(|d| *d == start);
-        self.suggest = Suggest { start: Some(start), query, items, selected: 0, dismissed };
+            .collect()
+    }
+
+    /// The commands for `query`, best first: those that change the note and can run now, but
+    /// not the editing keys (undo, the clipboard…), which are no use from a list.
+    fn command_items(&self, query: &str) -> Vec<Item> {
+        self.palette_commands(query)
+            .into_iter()
+            .filter(|spec| {
+                let enabled = (spec.enabled)(&self.session).is_none();
+                let key = crate::palette::SEARCHED_ONLY.contains(&spec.location) || spec.id.starts_with("edit.");
+                spec.edits_note() && enabled && !key
+            })
+            .take(SHOWN)
+            .map(|spec| Item {
+                name: pyrite_i18n::tr(spec.label).to_string(),
+                folder: crate::bars::key_label(self.session.shortcut(spec)),
+                link: spec.id.to_string(),
+            })
+            .collect()
     }
 
     /// A key while the list is open. `true` if it was the list's.
@@ -86,9 +117,29 @@ impl App {
 
     fn accept_suggestion(&mut self, i: usize) {
         let Some(item) = self.suggest.items.get(i).cloned() else { return };
-        self.run("link.completeWikilink", json!({"target": item.link}));
+        if self.suggest.commands {
+            self.run_slash_command(&item.link);
+        } else {
+            self.run("link.completeWikilink", json!({"target": item.link}));
+        }
         self.suggest = Suggest::default();
         self.editor.reveal = true;
+    }
+
+    /// What was typed goes, then the command runs. Two undo steps: the first takes the
+    /// command back, the second gives the typed text back.
+    fn run_slash_command(&mut self, id: &str) {
+        let Some(start) = self.suggest.start else { return };
+        let caret = self.session.tab.sel.focus;
+        self.run("select.set", json!({"anchor": start, "focus": caret}));
+        self.run("text.backspace", json!({}));
+        let Some(spec) = self.session.registry().get(id) else { return };
+        let (id, example, asks) = (spec.id, spec.example, params::needs_params(spec.shape.as_ref()));
+        if asks {
+            self.ask_params(id, example);
+        } else {
+            self.run(id, json!({}));
+        }
     }
 
     /// The list under the caret.

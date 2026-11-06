@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (moving lines) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (slash commands) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
@@ -45,6 +45,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Code block on selection (`Mod+Shift+C`) | wraps selection in ```` ``` ```` fences; toggle off removes fences | `code_block_wraps_the_selection_in_a_markdown_fence` |
 | Toggle Fold (no shortcut: `Mod+Up` moves by paragraph), Fold All, Unfold All | folds/unfolds heading section under caret, or all headings | `toggle_fold_and_fold_all_unfold_all` |
 | Alt+Up / Alt+Down (`edit.moveLineUp`, `edit.moveLineDown`) | the caret's line, or the lines the selection touches (not a line it ends at the very start of), goes past the line next to it, the selection with it; one undo step each; nothing happens at the ends of the note | `lines_move_up_and_down`, `a_moved_line_is_what_its_new_place_makes_it` |
+| `/` at the start of a word, outside code (slash commands) | the commands that change the note list under the caret, what follows the `/` narrowing them; Up, Down, Enter, Tab, Escape as for links; a command with parameters asks for them; the typed text goes, one undo gives back the command, a second the text | `slash_commands_run_from_the_note`, `a_slash_lists_nothing_in_code_or_after_a_letter` |
 | `Mod+Left` / `Mod+Right` (macOS: `Alt`) | the caret skips spaces, then one word (letters, digits, `_`) or one run of punctuation; at a paragraph's end it goes to the next paragraph; `Shift` extends (confirmed by the owner) | `word_moves_skip_spaces_then_one_word_or_punctuation_run` |
 | `Mod+Up` / `Mod+Down` | the caret goes to the start of the paragraph (source line), else the previous one / the next one's start, over blank lines; `Shift` extends (owner's request, confirmed) | `paragraph_moves_go_to_paragraph_starts_over_blank_lines` |
 | `Mod+Backspace` / `Mod+Delete` (macOS: `Alt`) | delete back to the word's start / up to its end; at a paragraph's edge, join the paragraphs; a selection is deleted instead | `delete_word_backward_and_forward` |
@@ -122,6 +123,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | Slash commands |
 | 2026-11-06 | minor | Moving lines |
 | 2026-11-06 | minor | F11 is full screen only; Focus Mode on Mod+F11, Shift+F11, Mod+Shift+F11 |
 | 2026-11-06 | minor | Page preview, bookmark groups |

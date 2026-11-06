@@ -3216,3 +3216,58 @@ fn alt_up_moves_the_line() {
     h.run();
     assert_eq!(h.state().session.tab.doc.plain_text(), "two\none");
 }
+
+/// A note open with the caret at its end, to type in.
+fn typing_in(text: &str) -> Harness<'static, App> {
+    let mut s = Session::new(pyrite_engine::model::Document::from_text(text).unwrap());
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h
+}
+
+/// `/` lists the commands that change the note, what follows narrows them, Enter removes what
+/// was typed and runs the one chosen; one undo gives the command back, another the text. A
+/// command with parameters asks for them.
+#[test]
+fn slash_commands_run_from_the_note() {
+    let mut h = typing_in("word ");
+    h.event(egui::Event::Text("/".into()));
+    h.run();
+    assert!(h.state().suggest.is_open());
+    let ids: Vec<String> = h.state().suggest.items.iter().map(|i| i.link.clone()).collect();
+    assert!(!ids.iter().any(|id| id.starts_with("text.") || id.starts_with("edit.")), "{ids:?}");
+    h.event(egui::Event::Text("code bl".into()));
+    h.run();
+    assert_eq!(h.state().suggest.items.first().map(|i| i.link.as_str()), Some("format.codeBlock"));
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(!h.state().suggest.is_open());
+    let text = h.state().session.tab.doc.plain_text();
+    assert!(text.contains("```") && !text.contains('/'), "{text:?}");
+    h.state_mut().run("edit.undo", json!({}));
+    h.state_mut().run("edit.undo", json!({}));
+    assert_eq!(h.state().session.tab.doc.plain_text(), "word /code bl");
+
+    let mut h = typing_in("");
+    h.event(egui::Event::Text("/insert wikilink".into()));
+    h.run();
+    assert_eq!(h.state().suggest.items.first().map(|i| i.link.as_str()), Some("link.insertWikilink"));
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(!h.state().suggest.is_open(), "Escape closes it");
+    h.event(egui::Event::Text(" x".into()));
+    h.run();
+    assert!(!h.state().suggest.is_open(), "and it stays closed for this slash");
+}
+
+/// Not after a letter (a path, a date), not in code, not for a query that starts with a space.
+#[test]
+fn a_slash_lists_nothing_in_code_or_after_a_letter() {
+    for (text, typed) in [("and", "/or"), ("```\ncode ", "/b"), ("", "/ b")] {
+        let mut h = typing_in(text);
+        h.event(egui::Event::Text(typed.into()));
+        h.run();
+        assert!(!h.state().suggest.is_open(), "{text:?} {typed:?}");
+    }
+}

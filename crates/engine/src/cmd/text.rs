@@ -155,3 +155,23 @@ fn move_lines(s: &mut Session, down: bool) -> CmdResult {
     }
     Ok(json!({"block": s.tab.sel.focus.block}))
 }
+
+/// Most bytes typed after a `/` that can still name a command.
+const MAX_SLASH_QUERY: usize = 64;
+
+/// The slash command being typed: a `/` at the start of a word, the text since it up to the
+/// caret its query. Where the `/` is, and the query. Not in code, where a `/` is code, nor when
+/// what is written must stay (Focus Mode without deleting): it would have to be deleted.
+pub fn typing_slash(s: &Session) -> Option<(Pos, String)> {
+    if !s.tab.sel.is_collapsed() || s.keeps_text() {
+        return None;
+    }
+    let at = s.tab.sel.focus;
+    let block = s.tab.doc.block(at.block).filter(|b| b.kind != BlockKind::CodeBlock)?;
+    let before = block.text.get(..at.off)?;
+    let slash = before.rfind('/')?;
+    let query = before.get(slash.saturating_add(1)..)?;
+    let word_start = before.get(..slash)?.chars().next_back().is_none_or(char::is_whitespace);
+    (word_start && !query.starts_with(' ') && query.len() <= MAX_SLASH_QUERY)
+        .then(|| (Pos::new(at.block, slash), query.to_string()))
+}

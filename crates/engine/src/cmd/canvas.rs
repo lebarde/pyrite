@@ -501,23 +501,9 @@ fn move_card(s: &mut Session, v: MoveCard) -> CmdResult {
         let card = c.card(&id).ok_or_else(|| CmdError::Params(format!("no card `{id}` on this canvas")))?.clone();
         let (dx, dy) = (x - card.x, y - card.y);
         // A group takes the cards inside it along.
-        let inside: Vec<String> = if card.kind == "group" {
-            c.nodes
-                .iter()
-                .filter(|n| {
-                    n.id != card.id
-                        && n.x >= card.x
-                        && n.y >= card.y
-                        && n.x.saturating_add(n.width) <= card.x.saturating_add(card.width)
-                        && n.y.saturating_add(n.height) <= card.y.saturating_add(card.height)
-                })
-                .map(|n| n.id.clone())
-                .collect()
-        } else {
-            Vec::new()
-        };
+        let moving = crate::canvas::inside(c, std::slice::from_ref(&card.id));
         for n in &mut c.nodes {
-            if n.id == card.id || inside.contains(&n.id) {
+            if moving.contains(&n.id) {
                 n.x = n.x.saturating_add(dx).clamp(-FAR, FAR);
                 n.y = n.y.saturating_add(dy).clamp(-FAR, FAR);
             }

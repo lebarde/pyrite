@@ -2932,3 +2932,33 @@ msgstr "Bağlantı kuvveti"
 
 msgid "Link distance"
 msgstr "Bağlantı mesafesi"
+
+msgid "Set Canvas Colour"
+msgstr "Tuval rengini ayarla"
+
+msgid "Edit Arrow"
+msgstr "Oku düzenle"
+
+msgid "Move Cards"
+msgstr "Kartları taşı"
+
+msgid "Remove Cards"
+msgstr "Kartları kaldır"
+
+msgid "No colour"
+msgstr "Renk yok"
+
+msgid "Colour {n}"
+msgstr "Renk {n}"
+
+msgid "Label"
+msgstr "Etiket"
+
+msgid "Arrow at start"
+msgstr "Başta ok"
+
+msgid "Arrow at end"
+msgstr "Sonda ok"
+
+msgid "Reverse arrow"
+msgstr "Oku ters çevir"

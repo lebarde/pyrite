@@ -2935,3 +2935,33 @@ msgstr "Կապի ուժ"
 
 msgid "Link distance"
 msgstr "Կապի հեռավորություն"
+
+msgid "Set Canvas Colour"
+msgstr "Սահմանել կտավի գույնը"
+
+msgid "Edit Arrow"
+msgstr "Խմբագրել սլաքը"
+
+msgid "Move Cards"
+msgstr "Տեղափոխել քարտերը"
+
+msgid "Remove Cards"
+msgstr "Հեռացնել քարտերը"
+
+msgid "No colour"
+msgstr "Առանց գույնի"
+
+msgid "Colour {n}"
+msgstr "Գույն {n}"
+
+msgid "Label"
+msgstr "Պիտակ"
+
+msgid "Arrow at start"
+msgstr "Սլաք սկզբում"
+
+msgid "Arrow at end"
+msgstr "Սլաք վերջում"
+
+msgid "Reverse arrow"
+msgstr "Շրջել սլաքը"

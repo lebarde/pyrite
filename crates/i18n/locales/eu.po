@@ -2937,3 +2937,33 @@ msgstr "Esteka-indarra"
 
 msgid "Link distance"
 msgstr "Esteka-distantzia"
+
+msgid "Set Canvas Colour"
+msgstr "Ezarri oihalaren kolorea"
+
+msgid "Edit Arrow"
+msgstr "Editatu gezia"
+
+msgid "Move Cards"
+msgstr "Eraman txartelak"
+
+msgid "Remove Cards"
+msgstr "Kendu txartelak"
+
+msgid "No colour"
+msgstr "Kolorerik ez"
+
+msgid "Colour {n}"
+msgstr "{n}. kolorea"
+
+msgid "Label"
+msgstr "Etiketa"
+
+msgid "Arrow at start"
+msgstr "Gezia hasieran"
+
+msgid "Arrow at end"
+msgstr "Gezia amaieran"
+
+msgid "Reverse arrow"
+msgstr "Alderantzikatu gezia"

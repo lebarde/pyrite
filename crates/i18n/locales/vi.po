@@ -2927,3 +2927,33 @@ msgstr "Lực liên kết"
 
 msgid "Link distance"
 msgstr "Khoảng cách liên kết"
+
+msgid "Set Canvas Colour"
+msgstr "Đặt màu trên canvas"
+
+msgid "Edit Arrow"
+msgstr "Sửa mũi tên"
+
+msgid "Move Cards"
+msgstr "Di chuyển thẻ"
+
+msgid "Remove Cards"
+msgstr "Xóa thẻ"
+
+msgid "No colour"
+msgstr "Không màu"
+
+msgid "Colour {n}"
+msgstr "Màu {n}"
+
+msgid "Label"
+msgstr "Nhãn"
+
+msgid "Arrow at start"
+msgstr "Mũi tên ở đầu"
+
+msgid "Arrow at end"
+msgstr "Mũi tên ở cuối"
+
+msgid "Reverse arrow"
+msgstr "Đảo mũi tên"

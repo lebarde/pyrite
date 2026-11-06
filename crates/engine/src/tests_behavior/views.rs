@@ -320,3 +320,60 @@ fn the_graphs_lines_know_their_direction() {
     assert_eq!(ab, if forward { FORWARD } else { BACKWARD });
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Colours on cards and arrows, one undo step for several; an arrow's label, ends and
+/// direction, an end moved to another card; several cards moved and removed at once, a group
+/// taking what lies inside it along. All saved in the `.canvas` file.
+#[test]
+fn a_canvas_is_edited_after_the_fact() {
+    let (dir, mut s) = temp_vault("canvas-edit");
+    s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+    let id = |r: serde_json::Value| r["id"].as_str().unwrap().to_string();
+    let a = id(s.run("canvas.addCard", &json!({"text": "A", "x": 0, "y": 0, "width": 100, "height": 50})).unwrap());
+    let b = id(s.run("canvas.addCard", &json!({"text": "B", "x": 300, "y": 0, "width": 100, "height": 50})).unwrap());
+    let c = id(s.run("canvas.addCard", &json!({"text": "C", "x": 600, "y": 0, "width": 100, "height": 50})).unwrap());
+    let e = id(s.run("canvas.connect", &json!({"from": a, "to": b})).unwrap());
+    let card = |s: &Session, i: &str| s.tab.canvas.as_ref().unwrap().canvas.card(i).unwrap().clone();
+    let arrow = |s: &Session| s.tab.canvas.as_ref().unwrap().canvas.edges[0].clone();
+
+    s.run("canvas.setColor", &json!({"ids": [a, e], "color": "3"})).unwrap();
+    assert_eq!(card(&s, &a).color.as_deref(), Some("3"));
+    assert_eq!(arrow(&s).color.as_deref(), Some("3"));
+    s.run("canvas.undo", &json!({})).unwrap();
+    assert_eq!((card(&s, &a).color, arrow(&s).color), (None, None), "one undo step");
+    s.run("canvas.setColor", &json!({"ids": [a], "color": "#ff8800"})).unwrap();
+    s.run("canvas.setColor", &json!({"ids": [a], "color": ""})).unwrap();
+    assert_eq!(card(&s, &a).color, None, "no colour");
+    assert!(s.run("canvas.setColor", &json!({"ids": [a], "color": "red"})).is_err());
+    assert!(s.run("canvas.setColor", &json!({"ids": ["nope"], "color": "1"})).is_err());
+
+    s.run("canvas.editArrow", &json!({"id": e, "label": "leads to", "fromEnd": "arrow", "toEnd": "none"})).unwrap();
+    let got = arrow(&s);
+    assert_eq!(
+        (got.label.as_deref(), got.from_end.as_deref(), got.to_end.as_deref()),
+        (Some("leads to"), Some("arrow"), Some("none"))
+    );
+    s.run("canvas.editArrow", &json!({"id": e, "label": ""})).unwrap();
+    assert_eq!(arrow(&s).label, None);
+    s.run("canvas.editArrow", &json!({"id": e, "reverse": true})).unwrap();
+    assert_eq!((arrow(&s).from_node, arrow(&s).to_node), (b.clone(), a.clone()));
+    s.run("canvas.editArrow", &json!({"id": e, "to": c, "toSide": "left"})).unwrap();
+    assert_eq!((arrow(&s).to_node, arrow(&s).to_side.as_deref().map(str::to_string)), (c.clone(), Some("left".into())));
+    assert!(s.run("canvas.editArrow", &json!({"id": e, "to": "nope"})).is_err());
+    assert!(s.run("canvas.editArrow", &json!({"id": e, "to": b})).is_err(), "not to itself");
+
+    let g =
+        id(s.run("canvas.addGroup", &json!({"label": "G", "x": -10, "y": -10, "width": 200, "height": 100})).unwrap());
+    s.run("canvas.moveCards", &json!({"ids": [g, c], "dx": 10, "dy": 5})).unwrap();
+    assert_eq!((card(&s, &a).x, card(&s, &a).y), (10, 5), "inside the group");
+    assert_eq!(card(&s, &c).x, 610);
+    assert_eq!(card(&s, &b).x, 300, "not selected");
+    s.run("canvas.undo", &json!({})).unwrap();
+    assert_eq!((card(&s, &a).x, card(&s, &c).x), (0, 600), "one undo step");
+
+    s.run("canvas.removeCards", &json!({"ids": [b, c]})).unwrap();
+    let saved = std::fs::read_to_string(dir.join("Board.canvas")).unwrap();
+    assert!(!saved.contains(&b) && saved.contains(&a));
+    assert!(s.tab.canvas.as_ref().unwrap().canvas.edges.is_empty(), "their arrows went too");
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -2933,3 +2933,33 @@ msgstr "Байланыс күші"
 
 msgid "Link distance"
 msgstr "Байланыс қашықтығы"
+
+msgid "Set Canvas Colour"
+msgstr "Кенеп түсін орнату"
+
+msgid "Edit Arrow"
+msgstr "Көрсеткіні өңдеу"
+
+msgid "Move Cards"
+msgstr "Карталарды жылжыту"
+
+msgid "Remove Cards"
+msgstr "Карталарды жою"
+
+msgid "No colour"
+msgstr "Түссіз"
+
+msgid "Colour {n}"
+msgstr "Түс {n}"
+
+msgid "Label"
+msgstr "Белгі"
+
+msgid "Arrow at start"
+msgstr "Басындағы көрсеткі"
+
+msgid "Arrow at end"
+msgstr "Соңындағы көрсеткі"
+
+msgid "Reverse arrow"
+msgstr "Көрсеткіні аудару"

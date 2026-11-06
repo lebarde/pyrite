@@ -2917,3 +2917,33 @@ msgstr "连线力"
 
 msgid "Link distance"
 msgstr "连线距离"
+
+msgid "Set Canvas Colour"
+msgstr "设置画布颜色"
+
+msgid "Edit Arrow"
+msgstr "编辑箭头"
+
+msgid "Move Cards"
+msgstr "移动卡片"
+
+msgid "Remove Cards"
+msgstr "移除卡片"
+
+msgid "No colour"
+msgstr "无颜色"
+
+msgid "Colour {n}"
+msgstr "颜色 {n}"
+
+msgid "Label"
+msgstr "标签"
+
+msgid "Arrow at start"
+msgstr "起点箭头"
+
+msgid "Arrow at end"
+msgstr "终点箭头"
+
+msgid "Reverse arrow"
+msgstr "反转箭头"

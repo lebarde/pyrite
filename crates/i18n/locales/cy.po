@@ -2945,3 +2945,33 @@ msgstr "Grym dolen"
 
 msgid "Link distance"
 msgstr "Pellter dolen"
+
+msgid "Set Canvas Colour"
+msgstr "Gosod lliw’r cynfas"
+
+msgid "Edit Arrow"
+msgstr "Golygu saeth"
+
+msgid "Move Cards"
+msgstr "Symud cardiau"
+
+msgid "Remove Cards"
+msgstr "Tynnu cardiau"
+
+msgid "No colour"
+msgstr "Dim lliw"
+
+msgid "Colour {n}"
+msgstr "Lliw {n}"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Arrow at start"
+msgstr "Saeth ar y dechrau"
+
+msgid "Arrow at end"
+msgstr "Saeth ar y diwedd"
+
+msgid "Reverse arrow"
+msgstr "Gwrthdroi’r saeth"

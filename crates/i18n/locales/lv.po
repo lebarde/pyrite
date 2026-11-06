@@ -2936,3 +2936,33 @@ msgstr "Saites spēks"
 
 msgid "Link distance"
 msgstr "Saites attālums"
+
+msgid "Set Canvas Colour"
+msgstr "Iestatīt audekla krāsu"
+
+msgid "Edit Arrow"
+msgstr "Rediģēt bultu"
+
+msgid "Move Cards"
+msgstr "Pārvietot kartītes"
+
+msgid "Remove Cards"
+msgstr "Noņemt kartītes"
+
+msgid "No colour"
+msgstr "Bez krāsas"
+
+msgid "Colour {n}"
+msgstr "Krāsa {n}"
+
+msgid "Label"
+msgstr "Etiķete"
+
+msgid "Arrow at start"
+msgstr "Bulta sākumā"
+
+msgid "Arrow at end"
+msgstr "Bulta beigās"
+
+msgid "Reverse arrow"
+msgstr "Apgriezt bultu"

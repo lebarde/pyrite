@@ -2929,3 +2929,33 @@ msgstr "Daya pautan"
 
 msgid "Link distance"
 msgstr "Jarak pautan"
+
+msgid "Set Canvas Colour"
+msgstr "Tetapkan warna kanvas"
+
+msgid "Edit Arrow"
+msgstr "Sunting anak panah"
+
+msgid "Move Cards"
+msgstr "Alih kad"
+
+msgid "Remove Cards"
+msgstr "Buang kad"
+
+msgid "No colour"
+msgstr "Tiada warna"
+
+msgid "Colour {n}"
+msgstr "Warna {n}"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Arrow at start"
+msgstr "Anak panah di mula"
+
+msgid "Arrow at end"
+msgstr "Anak panah di hujung"
+
+msgid "Reverse arrow"
+msgstr "Terbalikkan anak panah"

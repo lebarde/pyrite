@@ -4,6 +4,7 @@
 pub mod appearance;
 pub mod bookmarks;
 pub mod canvas;
+pub mod canvas_edit;
 pub mod caret;
 pub mod cursors;
 pub mod document;
@@ -42,6 +43,7 @@ pub fn registry() -> Registry {
     v.extend(format::specs());
     v.extend(table::specs());
     v.extend(links::specs());
+    v.extend(canvas_edit::specs());
     v.extend(graph_settings::specs());
     v.extend(spell::specs());
     v.extend(cursors::specs());

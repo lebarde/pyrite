@@ -2945,3 +2945,33 @@ msgstr "Fórsa naisc"
 
 msgid "Link distance"
 msgstr "Fad naisc"
+
+msgid "Set Canvas Colour"
+msgstr "Socraigh dath an chanbháis"
+
+msgid "Edit Arrow"
+msgstr "Cuir an tsaighead in eagar"
+
+msgid "Move Cards"
+msgstr "Bog na cártaí"
+
+msgid "Remove Cards"
+msgstr "Bain na cártaí"
+
+msgid "No colour"
+msgstr "Gan dath"
+
+msgid "Colour {n}"
+msgstr "Dath {n}"
+
+msgid "Label"
+msgstr "Lipéad"
+
+msgid "Arrow at start"
+msgstr "Saighead ag an tús"
+
+msgid "Arrow at end"
+msgstr "Saighead ag an deireadh"
+
+msgid "Reverse arrow"
+msgstr "Aisiompaigh an tsaighead"

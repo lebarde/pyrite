@@ -2938,3 +2938,33 @@ msgstr "Linkkivoima"
 
 msgid "Link distance"
 msgstr "Linkin pituus"
+
+msgid "Set Canvas Colour"
+msgstr "Aseta pohjan väri"
+
+msgid "Edit Arrow"
+msgstr "Muokkaa nuolta"
+
+msgid "Move Cards"
+msgstr "Siirrä kortteja"
+
+msgid "Remove Cards"
+msgstr "Poista kortit"
+
+msgid "No colour"
+msgstr "Ei väriä"
+
+msgid "Colour {n}"
+msgstr "Väri {n}"
+
+msgid "Label"
+msgstr "Nimiö"
+
+msgid "Arrow at start"
+msgstr "Nuoli alussa"
+
+msgid "Arrow at end"
+msgstr "Nuoli lopussa"
+
+msgid "Reverse arrow"
+msgstr "Käännä nuoli"

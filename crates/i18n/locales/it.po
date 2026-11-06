@@ -3029,3 +3029,33 @@ msgstr "Forza dei collegamenti"
 
 msgid "Link distance"
 msgstr "Distanza dei collegamenti"
+
+msgid "Set Canvas Colour"
+msgstr "Imposta colore della tela"
+
+msgid "Edit Arrow"
+msgstr "Modifica freccia"
+
+msgid "Move Cards"
+msgstr "Sposta schede"
+
+msgid "Remove Cards"
+msgstr "Rimuovi schede"
+
+msgid "No colour"
+msgstr "Nessun colore"
+
+msgid "Colour {n}"
+msgstr "Colore {n}"
+
+msgid "Label"
+msgstr "Etichetta"
+
+msgid "Arrow at start"
+msgstr "Freccia all’inizio"
+
+msgid "Arrow at end"
+msgstr "Freccia alla fine"
+
+msgid "Reverse arrow"
+msgstr "Inverti freccia"

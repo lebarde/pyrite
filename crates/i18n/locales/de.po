@@ -3034,3 +3034,33 @@ msgstr "Verbindungskraft"
 
 msgid "Link distance"
 msgstr "Verbindungslänge"
+
+msgid "Set Canvas Colour"
+msgstr "Canvas-Farbe festlegen"
+
+msgid "Edit Arrow"
+msgstr "Pfeil bearbeiten"
+
+msgid "Move Cards"
+msgstr "Karten verschieben"
+
+msgid "Remove Cards"
+msgstr "Karten entfernen"
+
+msgid "No colour"
+msgstr "Keine Farbe"
+
+msgid "Colour {n}"
+msgstr "Farbe {n}"
+
+msgid "Label"
+msgstr "Beschriftung"
+
+msgid "Arrow at start"
+msgstr "Pfeil am Anfang"
+
+msgid "Arrow at end"
+msgstr "Pfeil am Ende"
+
+msgid "Reverse arrow"
+msgstr "Pfeil umkehren"

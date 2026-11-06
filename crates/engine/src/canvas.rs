@@ -96,6 +96,34 @@ pub struct Canvas {
     pub extra: Map<String, Value>,
 }
 
+/// Longest arrow label kept, in characters.
+pub const MAX_LABEL: usize = 500;
+
+/// `ids` with what lies inside the groups among them (a group within a group too), each once,
+/// in order: what moves when they do. A card is inside when all of it is.
+pub fn inside(board: &Canvas, ids: &[String]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::with_capacity(ids.len());
+    let mut todo: Vec<String> = ids.iter().rev().cloned().collect();
+    while let Some(id) = todo.pop() {
+        if out.contains(&id) {
+            continue;
+        }
+        if let Some(g) = board.card(&id).filter(|c| c.kind == "group") {
+            let within = |c: &&Card| {
+                c.id != g.id
+                    && c.x >= g.x
+                    && c.y >= g.y
+                    && c.x.saturating_add(c.width) <= g.x.saturating_add(g.width)
+                    && c.y.saturating_add(c.height) <= g.y.saturating_add(g.height)
+            };
+            let held: Vec<String> = board.nodes.iter().filter(within).map(|c| c.id.clone()).collect();
+            todo.extend(held.into_iter().rev());
+        }
+        out.push(id);
+    }
+    out
+}
+
 /// The sides an arrow can leave or reach a card by.
 pub const SIDES: [&str; 4] = ["top", "right", "bottom", "left"];
 

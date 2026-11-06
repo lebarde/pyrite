@@ -1,5 +1,7 @@
 //! The canvas board (`canvas.*`): cards on an infinite dotted plane, arrows between them.
-//! Drag the background to pan, scroll to zoom around the pointer; drag a card to move it, its
+//! Drag the background to pan (with Shift: to select the cards in a box), scroll to zoom around
+//! the pointer; Shift+click adds a card to the selection, and dragging one moves them all (a group
+//! takes what lies inside it along); drag a card to move it, its
 //! corner to resize it, a dot on its side to draw an arrow to another card; double-click the
 //! board for a new card, a text card to write in it, a note card to open the note; Delete
 //! removes what is selected. Thin: every change is a command (the engine saves the file and
@@ -61,6 +63,15 @@ enum Drag {
         from: String,
         side: &'static str,
     },
+    /// The box selecting cards: where it started (canvas units).
+    Band {
+        from: Pos2,
+    },
+    /// An end of the selected arrow being moved to another card (`head`: the end it reaches).
+    Reattach {
+        id: String,
+        head: bool,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -82,6 +93,8 @@ struct Pointer {
     /// Over one of its side dots, or its resize corner.
     on_side: Option<&'static str>,
     on_corner: bool,
+    /// Over an end of the selected arrow: whether the end it reaches.
+    on_end: Option<bool>,
 }
 
 /// The board's state between frames.
@@ -95,6 +108,15 @@ pub struct CanvasPane {
     /// Where a dragged or resized card is drawn until the command lands (canvas units).
     live: Option<(String, Rect)>,
     pub selected: Option<Selected>,
+    /// The other cards selected, beside `selected`.
+    also: Vec<String>,
+    /// What moves with the dragged card, and by how much so far (canvas units).
+    carried: Vec<String>,
+    offset: Vec2,
+    /// The box being drawn, its other corner.
+    band_to: Option<Pos2>,
+    /// The label being written in the arrow's menu.
+    pub(crate) arrow_label: String,
     /// A text card being written in: its id and text.
     editing: Option<(String, String)>,
     focus_editor: bool,
@@ -115,6 +137,11 @@ impl Default for CanvasPane {
             drag: None,
             live: None,
             selected: None,
+            also: Vec::new(),
+            carried: Vec::new(),
+            offset: Vec2::ZERO,
+            band_to: None,
+            arrow_label: String::new(),
             editing: None,
             focus_editor: false,
             previews: HashMap::new(),
@@ -187,8 +214,28 @@ impl CanvasPane {
         Some(self.to_screen_rect(self.rect, card_rect(c)))
     }
 
-    /// What Delete removes: the selected card or arrow.
+    /// The cards selected.
+    pub fn selected_cards(&self) -> Vec<String> {
+        let first = match &self.selected {
+            Some(Selected::Card(id)) => Some(id.clone()),
+            _ => None,
+        };
+        first.into_iter().chain(self.also.iter().cloned()).collect()
+    }
+
+    /// Nothing selected.
+    pub fn clear_selection(&mut self) {
+        self.selected = None;
+        self.also.clear();
+    }
+
+    /// What Delete removes: what is selected.
     pub fn delete_selected(&mut self) -> Option<CanvasAsk> {
+        if !self.also.is_empty() {
+            let ids = self.selected_cards();
+            self.clear_selection();
+            return Some(CanvasAsk::Run("canvas.removeCards", json!({"ids": ids})));
+        }
         match self.selected.take()? {
             Selected::Card(id) => Some(CanvasAsk::Run("canvas.removeCard", json!({"id": id}))),
             Selected::Arrow(id) => Some(CanvasAsk::Run("canvas.disconnect", json!({"id": id}))),
@@ -228,6 +275,7 @@ impl CanvasPane {
     fn rect_of(&self, c: &Card) -> Rect {
         match &self.live {
             Some((id, r)) if *id == c.id => *r,
+            _ if self.carried.contains(&c.id) => card_rect(c).translate(self.offset),
             _ => card_rect(c),
         }
     }
@@ -310,7 +358,10 @@ impl CanvasPane {
         for c in board.nodes.iter().filter(|n| n.kind != "group") {
             self.paint_card(ui, &painter, look, s, r, c, hovered, font_scale);
         }
-        self.paint_handles(&painter, look, &resp, r, &cards, &at, &bg);
+        self.paint_handles(&painter, look, &resp, r, board, &cards, &at, &bg);
+        let mut menu_ask = None;
+        resp.context_menu(|ui| menu_ask = self.menu(ui, look, board));
+        ask = ask.or(menu_ask);
         if let Some(edited) = self.write_in_card(ui, r, &cards) {
             ask = Some(edited);
         }
@@ -375,7 +426,18 @@ impl CanvasPane {
             }
             on_corner = sr.right_bottom().distance(p) <= HANDLE * 1.5;
         }
-        Pointer { screen, at, hovered, handle_card, on_side, on_corner }
+        let on_end = match (&self.selected, screen) {
+            (Some(Selected::Arrow(id)), Some(p)) => board.edges.iter().find(|e| e.id == *id).and_then(|e| {
+                let [start, _, _, end] = self.curve(r, cards, e)?;
+                if end.distance(p) <= HANDLE * 1.5 {
+                    Some(true)
+                } else {
+                    (start.distance(p) <= HANDLE * 1.5).then_some(false)
+                }
+            }),
+            _ => None,
+        };
+        Pointer { screen, at, hovered, handle_card, on_side, on_corner, on_end }
     }
 
     /// The mouse: a drag pans the board, moves a card, resizes it or draws an arrow (the
@@ -391,13 +453,25 @@ impl CanvasPane {
         cards: &HashMap<&str, &Card>,
         at: &Pointer,
     ) -> Option<CanvasAsk> {
-        let mut ask = self.drag(resp, r, board, cards, at);
+        let shift = ui.input(|i| i.modifiers.shift);
+        let mut ask = self.drag(resp, r, board, cards, at, shift);
         if resp.clicked() && self.editing.is_none() {
-            self.selected = match (&at.hovered, at.screen) {
-                (Some(id), _) => Some(Selected::Card(id.clone())),
-                (None, Some(p)) => self.arrow_at(r, board, cards, p).map(|e| Selected::Arrow(e.id.clone())),
-                _ => None,
-            };
+            if let (true, Some(id)) = (shift, &at.hovered) {
+                self.toggle(id);
+            } else {
+                self.select_at(r, board, cards, at);
+            }
+        }
+        // A right click on something outside the selection selects it, for its menu.
+        if resp.secondary_clicked() && self.editing.is_none() {
+            let held = at.hovered.as_ref().is_some_and(|id| self.selected_cards().contains(id));
+            if !held {
+                self.select_at(r, board, cards, at);
+            }
+            if let Some(Selected::Arrow(id)) = &self.selected {
+                let label = board.edges.iter().find(|e| e.id == *id).and_then(|e| e.label.clone());
+                self.arrow_label = label.unwrap_or_default();
+            }
         }
         if resp.double_clicked() && self.editing.is_none() {
             match at.hovered.as_deref().and_then(|id| cards.get(id)) {
@@ -433,6 +507,33 @@ impl CanvasPane {
         ask
     }
 
+    /// Select only what lies at the pointer.
+    fn select_at(&mut self, r: Rect, board: &Canvas, cards: &HashMap<&str, &Card>, at: &Pointer) {
+        self.also.clear();
+        self.selected = match (&at.hovered, at.screen) {
+            (Some(id), _) => Some(Selected::Card(id.clone())),
+            (None, Some(p)) => self.arrow_at(r, board, cards, p).map(|e| Selected::Arrow(e.id.clone())),
+            _ => None,
+        };
+    }
+
+    /// Add a card to the selection, or take it out.
+    fn toggle(&mut self, id: &str) {
+        let cards = self.selected_cards();
+        if cards.iter().any(|c| c == id) {
+            let rest: Vec<String> = cards.into_iter().filter(|c| c != id).collect();
+            self.set_selection(rest);
+        } else {
+            let more = cards.into_iter().chain([id.to_string()]).collect();
+            self.set_selection(more);
+        }
+    }
+
+    fn set_selection(&mut self, mut cards: Vec<String>) {
+        self.selected = (!cards.is_empty()).then(|| Selected::Card(cards.remove(0)));
+        self.also = cards;
+    }
+
     /// A drag: what it does is decided where it starts (a side dot: an arrow; the corner: a
     /// resize; a card: a move; the board: a pan), the picture follows it, and its end asks
     /// for the command.
@@ -443,10 +544,18 @@ impl CanvasPane {
         board: &Canvas,
         cards: &HashMap<&str, &Card>,
         at: &Pointer,
+        shift: bool,
     ) -> Option<CanvasAsk> {
         let mut ask = None;
         if resp.drag_started() && self.editing.is_none() {
+            let arrow = match &self.selected {
+                Some(Selected::Arrow(id)) => Some(id.clone()),
+                _ => None,
+            };
             self.drag = Some(match (&at.handle_card, at.on_side, at.on_corner, &at.hovered) {
+                _ if at.on_end.is_some() && arrow.is_some() => {
+                    Drag::Reattach { id: arrow.unwrap_or_default(), head: at.on_end == Some(true) }
+                }
                 (Some(id), Some(side), _, _) => Drag::Connect { from: id.clone(), side },
                 (Some(id), None, true, _) => Drag::Resize { id: id.clone() },
                 (_, _, _, Some(id)) => {
@@ -454,9 +563,14 @@ impl CanvasPane {
                         (Some(c), Some(p)) => p - card_rect(c).min,
                         _ => Vec2::ZERO,
                     };
-                    self.selected = Some(Selected::Card(id.clone()));
+                    if !self.selected_cards().contains(id) {
+                        self.set_selection(vec![id.clone()]);
+                    }
+                    self.carried = pyrite_engine::canvas::inside(board, &self.selected_cards());
+                    self.offset = Vec2::ZERO;
                     Drag::Move { id: id.clone(), grab }
                 }
+                _ if shift => Drag::Band { from: at.at.unwrap_or_default() },
                 _ => Drag::Pan,
             });
         }
@@ -468,9 +582,11 @@ impl CanvasPane {
                 }
                 (Some(Drag::Move { id, grab }), Some(p)) => {
                     if let Some(c) = cards.get(id.as_str()) {
+                        self.offset = (p - *grab) - card_rect(c).min;
                         self.live = Some((id.clone(), Rect::from_min_size(p - *grab, card_rect(c).size())));
                     }
                 }
+                (Some(Drag::Band { .. }), Some(p)) => self.band_to = Some(p),
                 (Some(Drag::Resize { id }), Some(p)) => {
                     if let Some(c) = cards.get(id.as_str()) {
                         let min = card_rect(c).min;
@@ -483,10 +599,28 @@ impl CanvasPane {
         }
         if resp.drag_stopped() {
             match self.drag.take() {
-                Some(Drag::Move { id, .. }) => {
-                    if let Some((_, lr)) = self.live.clone() {
-                        let to = json!({"id": id, "x": lr.min.x.round(), "y": lr.min.y.round()});
-                        ask = Some(CanvasAsk::Run("canvas.moveCard", to));
+                Some(Drag::Move { .. }) => {
+                    if self.live.is_some() {
+                        let (dx, dy) = (self.offset.x.round(), self.offset.y.round());
+                        let to = json!({"ids": self.selected_cards(), "dx": dx, "dy": dy});
+                        ask = Some(CanvasAsk::Run("canvas.moveCards", to));
+                    }
+                }
+                Some(Drag::Band { from }) => {
+                    if let Some(to) = self.band_to.take() {
+                        let area = Rect::from_two_pos(from, to);
+                        let held = board.nodes.iter().filter(|c| area.contains_rect(card_rect(c)));
+                        self.set_selection(held.map(|c| c.id.clone()).collect());
+                    }
+                }
+                Some(Drag::Reattach { id, head }) => {
+                    let to = resp
+                        .interact_pointer_pos()
+                        .map(|p| self.to_canvas(r, p))
+                        .and_then(|p| self.card_at(board, p).map(|c| (c.id.clone(), facing(card_rect(c), p))));
+                    if let Some((card, side)) = to {
+                        let (node, sides) = if head { ("to", "toSide") } else { ("from", "fromSide") };
+                        ask = Some(CanvasAsk::Run("canvas.editArrow", json!({"id": id, node: card, sides: side})));
                     }
                 }
                 Some(Drag::Resize { id }) => {
@@ -514,6 +648,9 @@ impl CanvasPane {
         }
         if ask.is_none() && self.drag.is_none() && !resp.dragged() {
             self.live = self.live.take().filter(|_| resp.drag_stopped());
+            if self.live.is_none() {
+                self.carried.clear();
+            }
         }
         ask
     }
@@ -556,16 +693,21 @@ impl CanvasPane {
             }
             let sel = self.selected == Some(Selected::Arrow(e.id.clone()));
             let st = if sel { &arrow_sel } else { &arrow };
-            let c = tint(st.border_color.top, st);
+            let c = if sel { tint(st.border_color.top, st) } else { self.arrow_colour(look, e, st) };
             let w = (st.border_width.top * self.zoom.sqrt()).max(1.0);
             painter.add(CubicBezierShape::from_points_stroke(pts, false, Color32::TRANSPARENT, Stroke::new(w, c)));
-            if e.to_end.as_deref() != Some("none") {
-                let [_, _, c2, end] = pts;
-                let dir = (end - c2).normalized();
+            let head = |tip: Pos2, from: Pos2| {
+                let dir = (tip - from).normalized();
                 let side = vec2(-dir.y, dir.x);
                 let size = (10.0 * self.zoom.sqrt()).clamp(5.0, 16.0);
-                let tip = vec![end, end - dir * size + side * size * 0.5, end - dir * size - side * size * 0.5];
-                painter.add(Shape::convex_polygon(tip, c, Stroke::NONE));
+                let points = vec![tip, tip - dir * size + side * size * 0.5, tip - dir * size - side * size * 0.5];
+                Shape::convex_polygon(points, c, Stroke::NONE)
+            };
+            if e.to_end.as_deref() != Some("none") {
+                painter.add(head(pts[3], pts[2]));
+            }
+            if e.from_end.as_deref() == Some("arrow") {
+                painter.add(head(pts[0], pts[1]));
             }
             if let Some(label) = &e.label {
                 let mid =
@@ -579,6 +721,17 @@ impl CanvasPane {
         }
     }
 
+    /// An arrow's colour: its own, else `style`'s.
+    fn arrow_colour(&self, look: &mut Look, e: &Edge, style: &ComputedStyle) -> Color32 {
+        let Some(c) = e.color.as_deref() else { return tint(style.border_color.top, style) };
+        if let Some(rgba) = pyrite_engine::style::value::parse_color(c) {
+            return color(rgba);
+        }
+        let class = format!("color-{c}");
+        let st = look.style(&[CANVAS, Node::with("card", &[class.as_str()])]);
+        tint(st.border_color.top, &st)
+    }
+
     /// The side dots and the corner of the card under the pointer (not while dragging), and
     /// the arrow being drawn from a side dot.
     #[allow(clippy::too_many_arguments)]
@@ -588,6 +741,7 @@ impl CanvasPane {
         look: &mut Look,
         resp: &egui::Response,
         r: Rect,
+        board: &Canvas,
         cards: &HashMap<&str, &Card>,
         at: &Pointer,
         bg: &ComputedStyle,
@@ -603,6 +757,26 @@ impl CanvasPane {
             }
             let corner = [sr.right_bottom() - vec2(10.0, 3.0), sr.right_bottom() - vec2(3.0, 10.0)];
             painter.line_segment(corner, Stroke::new(1.5, dot));
+        }
+        if let (Some(Selected::Arrow(id)), None) = (&self.selected, &self.drag)
+            && let Some(e) = board.edges.iter().find(|e| e.id == *id)
+            && let Some(pts) = self.curve(r, cards, e)
+        {
+            for p in [pts[0], pts[3]] {
+                painter.circle_filled(p, 4.5, color(bg.background));
+                painter.circle_stroke(p, 4.5, Stroke::new(1.5, dot));
+            }
+        }
+        if let (Some(Drag::Band { from }), Some(to)) = (&self.drag, self.band_to) {
+            let area = Rect::from_two_pos(self.to_screen(r, *from), self.to_screen(r, to));
+            painter.rect_stroke(area, 2.0, Stroke::new(1.0, dot), egui::StrokeKind::Middle);
+        }
+        if let (Some(Drag::Reattach { id, head }), Some(p)) = (&self.drag, resp.interact_pointer_pos())
+            && let Some(e) = board.edges.iter().find(|e| e.id == *id)
+            && let Some(pts) = self.curve(r, cards, e)
+        {
+            let fixed = if *head { pts[0] } else { pts[3] };
+            painter.line_segment([fixed, p], Stroke::new(2.0, dot));
         }
         if let (Some(Drag::Connect { from, side }), Some(p)) = (&self.drag, resp.interact_pointer_pos())
             && let Some(c) = cards.get(from.as_str())
@@ -648,7 +822,7 @@ impl CanvasPane {
         if !sr.intersects(r) {
             return;
         }
-        let selected = self.selected == Some(Selected::Card(c.id.clone()));
+        let selected = self.selected == Some(Selected::Card(c.id.clone())) || self.also.contains(&c.id);
         let mut classes: Vec<&str> = vec![match c.kind.as_str() {
             "file" => "file",
             "link" => "link",

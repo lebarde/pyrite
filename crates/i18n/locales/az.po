@@ -2931,3 +2931,33 @@ msgstr "Keçid qüvvəsi"
 
 msgid "Link distance"
 msgstr "Keçid məsafəsi"
+
+msgid "Set Canvas Colour"
+msgstr "Kanvas rəngini təyin et"
+
+msgid "Edit Arrow"
+msgstr "Oxu redaktə et"
+
+msgid "Move Cards"
+msgstr "Kartları köçür"
+
+msgid "Remove Cards"
+msgstr "Kartları sil"
+
+msgid "No colour"
+msgstr "Rəng yoxdur"
+
+msgid "Colour {n}"
+msgstr "Rəng {n}"
+
+msgid "Label"
+msgstr "Etiket"
+
+msgid "Arrow at start"
+msgstr "Başlanğıcda ox"
+
+msgid "Arrow at end"
+msgstr "Sonda ox"
+
+msgid "Reverse arrow"
+msgstr "Oxu tərsinə çevir"

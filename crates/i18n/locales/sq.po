@@ -2935,3 +2935,33 @@ msgstr "Forca e lidhjes"
 
 msgid "Link distance"
 msgstr "Distanca e lidhjes"
+
+msgid "Set Canvas Colour"
+msgstr "Cakto ngjyrën e kanavacës"
+
+msgid "Edit Arrow"
+msgstr "Redakto shigjetën"
+
+msgid "Move Cards"
+msgstr "Zhvendos kartat"
+
+msgid "Remove Cards"
+msgstr "Hiq kartat"
+
+msgid "No colour"
+msgstr "Pa ngjyrë"
+
+msgid "Colour {n}"
+msgstr "Ngjyra {n}"
+
+msgid "Label"
+msgstr "Etiketë"
+
+msgid "Arrow at start"
+msgstr "Shigjetë në fillim"
+
+msgid "Arrow at end"
+msgstr "Shigjetë në fund"
+
+msgid "Reverse arrow"
+msgstr "Përmbys shigjetën"

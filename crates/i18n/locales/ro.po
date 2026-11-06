@@ -2937,3 +2937,33 @@ msgstr "Forța legăturii"
 
 msgid "Link distance"
 msgstr "Distanța legăturii"
+
+msgid "Set Canvas Colour"
+msgstr "Setează culoarea pânzei"
+
+msgid "Edit Arrow"
+msgstr "Editează săgeata"
+
+msgid "Move Cards"
+msgstr "Mută cardurile"
+
+msgid "Remove Cards"
+msgstr "Elimină cardurile"
+
+msgid "No colour"
+msgstr "Fără culoare"
+
+msgid "Colour {n}"
+msgstr "Culoarea {n}"
+
+msgid "Label"
+msgstr "Etichetă"
+
+msgid "Arrow at start"
+msgstr "Săgeată la început"
+
+msgid "Arrow at end"
+msgstr "Săgeată la sfârșit"
+
+msgid "Reverse arrow"
+msgstr "Inversează săgeata"

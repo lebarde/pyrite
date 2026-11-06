@@ -69,6 +69,9 @@ Bookmarks|Edit|Bookmark Folder|bookmark.addFolder
 Bookmarks|Edit|Bookmark Search|bookmark.addSearch
 Bookmarks|Edit|Remove, Rename, Reorder Bookmarks|bookmark.remove
 Bookmarks|Edit|Bookmark Groups|bookmark.addGroup
+Canvas|Board|Card and Arrow Colours|canvas.setColor
+Canvas|Board|Edit Arrows|canvas.editArrow
+Canvas|Board|Move Several Cards|canvas.moveCards
 Graph|View|Graph Forces|graph.setForces
 Graph|View|Graph Display|graph.setDisplay
 Graph|View|Graph Colour Groups|graph.addGroup

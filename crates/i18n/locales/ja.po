@@ -2919,3 +2919,33 @@ msgstr "リンクの力"
 
 msgid "Link distance"
 msgstr "リンクの距離"
+
+msgid "Set Canvas Colour"
+msgstr "キャンバスの色を設定"
+
+msgid "Edit Arrow"
+msgstr "矢印を編集"
+
+msgid "Move Cards"
+msgstr "カードを移動"
+
+msgid "Remove Cards"
+msgstr "カードを削除"
+
+msgid "No colour"
+msgstr "色なし"
+
+msgid "Colour {n}"
+msgstr "色 {n}"
+
+msgid "Label"
+msgstr "ラベル"
+
+msgid "Arrow at start"
+msgstr "始点の矢印"
+
+msgid "Arrow at end"
+msgstr "終点の矢印"
+
+msgid "Reverse arrow"
+msgstr "矢印を反転"

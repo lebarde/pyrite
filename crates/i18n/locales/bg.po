@@ -2938,3 +2938,33 @@ msgstr "Сила на връзката"
 
 msgid "Link distance"
 msgstr "Дължина на връзката"
+
+msgid "Set Canvas Colour"
+msgstr "Задаване на цвят на платното"
+
+msgid "Edit Arrow"
+msgstr "Редактиране на стрелка"
+
+msgid "Move Cards"
+msgstr "Преместване на карти"
+
+msgid "Remove Cards"
+msgstr "Премахване на карти"
+
+msgid "No colour"
+msgstr "Без цвят"
+
+msgid "Colour {n}"
+msgstr "Цвят {n}"
+
+msgid "Label"
+msgstr "Етикет"
+
+msgid "Arrow at start"
+msgstr "Стрелка в началото"
+
+msgid "Arrow at end"
+msgstr "Стрелка в края"
+
+msgid "Reverse arrow"
+msgstr "Обръщане на стрелката"

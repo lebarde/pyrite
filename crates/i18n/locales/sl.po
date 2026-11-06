@@ -2937,3 +2937,33 @@ msgstr "Sila povezave"
 
 msgid "Link distance"
 msgstr "Dolžina povezave"
+
+msgid "Set Canvas Colour"
+msgstr "Nastavi barvo platna"
+
+msgid "Edit Arrow"
+msgstr "Uredi puščico"
+
+msgid "Move Cards"
+msgstr "Premakni kartice"
+
+msgid "Remove Cards"
+msgstr "Odstrani kartice"
+
+msgid "No colour"
+msgstr "Brez barve"
+
+msgid "Colour {n}"
+msgstr "Barva {n}"
+
+msgid "Label"
+msgstr "Oznaka"
+
+msgid "Arrow at start"
+msgstr "Puščica na začetku"
+
+msgid "Arrow at end"
+msgstr "Puščica na koncu"
+
+msgid "Reverse arrow"
+msgstr "Obrni puščico"

@@ -2929,3 +2929,33 @@ msgstr "Linkkraft"
 
 msgid "Link distance"
 msgstr "Linkafstand"
+
+msgid "Set Canvas Colour"
+msgstr "Angiv lærredsfarve"
+
+msgid "Edit Arrow"
+msgstr "Rediger pil"
+
+msgid "Move Cards"
+msgstr "Flyt kort"
+
+msgid "Remove Cards"
+msgstr "Fjern kort"
+
+msgid "No colour"
+msgstr "Ingen farve"
+
+msgid "Colour {n}"
+msgstr "Farve {n}"
+
+msgid "Label"
+msgstr "Etiket"
+
+msgid "Arrow at start"
+msgstr "Pil ved start"
+
+msgid "Arrow at end"
+msgstr "Pil ved slut"
+
+msgid "Reverse arrow"
+msgstr "Vend pil"

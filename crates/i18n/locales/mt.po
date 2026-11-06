@@ -2942,3 +2942,33 @@ msgstr "Forza tal-link"
 
 msgid "Link distance"
 msgstr "Distanza tal-link"
+
+msgid "Set Canvas Colour"
+msgstr "Issettja l-kulur tal-canvas"
+
+msgid "Edit Arrow"
+msgstr "Editja l-vleġġa"
+
+msgid "Move Cards"
+msgstr "Mexxi l-kards"
+
+msgid "Remove Cards"
+msgstr "Neħħi l-kards"
+
+msgid "No colour"
+msgstr "L-ebda kulur"
+
+msgid "Colour {n}"
+msgstr "Kulur {n}"
+
+msgid "Label"
+msgstr "Tikketta"
+
+msgid "Arrow at start"
+msgstr "Vleġġa fil-bidu"
+
+msgid "Arrow at end"
+msgstr "Vleġġa fl-aħħar"
+
+msgid "Reverse arrow"
+msgstr "Aqleb il-vleġġa"

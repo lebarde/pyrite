@@ -12,6 +12,7 @@ pub mod app_icon;
 pub mod bars;
 mod bookmarks;
 pub mod canvas;
+mod canvas_menu;
 pub mod editor;
 pub mod embeds;
 pub mod film;

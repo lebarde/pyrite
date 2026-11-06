@@ -2932,3 +2932,33 @@ msgstr "ბმულის ძალა"
 
 msgid "Link distance"
 msgstr "ბმულის მანძილი"
+
+msgid "Set Canvas Colour"
+msgstr "ტილოს ფერის დაყენება"
+
+msgid "Edit Arrow"
+msgstr "ისრის რედაქტირება"
+
+msgid "Move Cards"
+msgstr "ბარათების გადატანა"
+
+msgid "Remove Cards"
+msgstr "ბარათების წაშლა"
+
+msgid "No colour"
+msgstr "ფერის გარეშე"
+
+msgid "Colour {n}"
+msgstr "ფერი {n}"
+
+msgid "Label"
+msgstr "იარლიყი"
+
+msgid "Arrow at start"
+msgstr "ისარი დასაწყისში"
+
+msgid "Arrow at end"
+msgstr "ისარი ბოლოში"
+
+msgid "Reverse arrow"
+msgstr "ისრის შებრუნება"

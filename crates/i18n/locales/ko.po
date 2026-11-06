@@ -2918,3 +2918,33 @@ msgstr "링크 힘"
 
 msgid "Link distance"
 msgstr "링크 거리"
+
+msgid "Set Canvas Colour"
+msgstr "캔버스 색상 설정"
+
+msgid "Edit Arrow"
+msgstr "화살표 편집"
+
+msgid "Move Cards"
+msgstr "카드 이동"
+
+msgid "Remove Cards"
+msgstr "카드 제거"
+
+msgid "No colour"
+msgstr "색상 없음"
+
+msgid "Colour {n}"
+msgstr "색상 {n}"
+
+msgid "Label"
+msgstr "레이블"
+
+msgid "Arrow at start"
+msgstr "시작 화살표"
+
+msgid "Arrow at end"
+msgstr "끝 화살표"
+
+msgid "Reverse arrow"
+msgstr "화살표 뒤집기"

@@ -2935,3 +2935,33 @@ msgstr "Sila odkazu"
 
 msgid "Link distance"
 msgstr "Dĺžka odkazu"
+
+msgid "Set Canvas Colour"
+msgstr "Nastaviť farbu plátna"
+
+msgid "Edit Arrow"
+msgstr "Upraviť šípku"
+
+msgid "Move Cards"
+msgstr "Presunúť karty"
+
+msgid "Remove Cards"
+msgstr "Odstrániť karty"
+
+msgid "No colour"
+msgstr "Bez farby"
+
+msgid "Colour {n}"
+msgstr "Farba {n}"
+
+msgid "Label"
+msgstr "Popis"
+
+msgid "Arrow at start"
+msgstr "Šípka na začiatku"
+
+msgid "Arrow at end"
+msgstr "Šípka na konci"
+
+msgid "Reverse arrow"
+msgstr "Otočiť šípku"

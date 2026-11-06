@@ -2941,3 +2941,33 @@ msgstr "Δύναμη σύνδεσης"
 
 msgid "Link distance"
 msgstr "Απόσταση σύνδεσης"
+
+msgid "Set Canvas Colour"
+msgstr "Ορισμός χρώματος καμβά"
+
+msgid "Edit Arrow"
+msgstr "Επεξεργασία βέλους"
+
+msgid "Move Cards"
+msgstr "Μετακίνηση καρτών"
+
+msgid "Remove Cards"
+msgstr "Αφαίρεση καρτών"
+
+msgid "No colour"
+msgstr "Χωρίς χρώμα"
+
+msgid "Colour {n}"
+msgstr "Χρώμα {n}"
+
+msgid "Label"
+msgstr "Ετικέτα"
+
+msgid "Arrow at start"
+msgstr "Βέλος στην αρχή"
+
+msgid "Arrow at end"
+msgstr "Βέλος στο τέλος"
+
+msgid "Reverse arrow"
+msgstr "Αντιστροφή βέλους"

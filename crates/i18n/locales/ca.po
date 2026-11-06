@@ -2937,3 +2937,33 @@ msgstr "Força d’enllaç"
 
 msgid "Link distance"
 msgstr "Distància d’enllaç"
+
+msgid "Set Canvas Colour"
+msgstr "Defineix el color del llenç"
+
+msgid "Edit Arrow"
+msgstr "Edita la fletxa"
+
+msgid "Move Cards"
+msgstr "Mou les targetes"
+
+msgid "Remove Cards"
+msgstr "Elimina les targetes"
+
+msgid "No colour"
+msgstr "Sense color"
+
+msgid "Colour {n}"
+msgstr "Color {n}"
+
+msgid "Label"
+msgstr "Etiqueta"
+
+msgid "Arrow at start"
+msgstr "Fletxa a l’inici"
+
+msgid "Arrow at end"
+msgstr "Fletxa al final"
+
+msgid "Reverse arrow"
+msgstr "Inverteix la fletxa"

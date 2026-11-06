@@ -2940,3 +2940,33 @@ msgstr "Puwersa ng link"
 
 msgid "Link distance"
 msgstr "Layo ng link"
+
+msgid "Set Canvas Colour"
+msgstr "Itakda ang kulay ng canvas"
+
+msgid "Edit Arrow"
+msgstr "I-edit ang palaso"
+
+msgid "Move Cards"
+msgstr "Ilipat ang mga card"
+
+msgid "Remove Cards"
+msgstr "Alisin ang mga card"
+
+msgid "No colour"
+msgstr "Walang kulay"
+
+msgid "Colour {n}"
+msgstr "Kulay {n}"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Arrow at start"
+msgstr "Palaso sa simula"
+
+msgid "Arrow at end"
+msgstr "Palaso sa dulo"
+
+msgid "Reverse arrow"
+msgstr "Baligtarin ang palaso"

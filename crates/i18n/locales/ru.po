@@ -2937,3 +2937,33 @@ msgstr "Сила связи"
 
 msgid "Link distance"
 msgstr "Длина связи"
+
+msgid "Set Canvas Colour"
+msgstr "Задать цвет на холсте"
+
+msgid "Edit Arrow"
+msgstr "Изменить стрелку"
+
+msgid "Move Cards"
+msgstr "Переместить карточки"
+
+msgid "Remove Cards"
+msgstr "Удалить карточки"
+
+msgid "No colour"
+msgstr "Без цвета"
+
+msgid "Colour {n}"
+msgstr "Цвет {n}"
+
+msgid "Label"
+msgstr "Подпись"
+
+msgid "Arrow at start"
+msgstr "Стрелка в начале"
+
+msgid "Arrow at end"
+msgstr "Стрелка в конце"
+
+msgid "Reverse arrow"
+msgstr "Развернуть стрелку"

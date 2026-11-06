@@ -2931,3 +2931,33 @@ msgstr "Lingijõud"
 
 msgid "Link distance"
 msgstr "Lingi pikkus"
+
+msgid "Set Canvas Colour"
+msgstr "Määra lõuendi värv"
+
+msgid "Edit Arrow"
+msgstr "Muuda noolt"
+
+msgid "Move Cards"
+msgstr "Liiguta kaarte"
+
+msgid "Remove Cards"
+msgstr "Eemalda kaardid"
+
+msgid "No colour"
+msgstr "Värvita"
+
+msgid "Colour {n}"
+msgstr "Värv {n}"
+
+msgid "Label"
+msgstr "Silt"
+
+msgid "Arrow at start"
+msgstr "Nool alguses"
+
+msgid "Arrow at end"
+msgstr "Nool lõpus"
+
+msgid "Reverse arrow"
+msgstr "Pööra nool ümber"

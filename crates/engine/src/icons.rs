@@ -353,6 +353,7 @@ pub const ICONS: &[(&str, &str)] = &[
     ("window-restore", "M6 9h9v9H6z M9 9V6h9v9h-3"),
     ("type", "M5 7V4h14v3 M12 4v16 M9 20h6"),
     ("text-cursor", "M9 4h6 M9 20h6 M12 4v16"),
+    ("check", "M5 12l5 5 9-10"),
     ("spell", "M4 16L8 6l4 10 M5.5 12.5h5 M13 16l3 3 5-7"),
     // A disc, half hatched.
     ("contrast", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M12 3v18 M12 7h4.5 M12 11h6 M12 15h5.5"),
@@ -701,6 +702,7 @@ pub fn for_command(id: &str) -> &'static str {
         | "spell.addWord"
         | "spell.removeWord" => "spell",
         "bookmark.addGroup" => "folder-plus",
+        "canvas.setColor" | "canvas.editArrow" | "canvas.moveCards" | "canvas.removeCards" => "canvas",
         "workspace.showLocalGraph"
         | "graph.setForces"
         | "graph.setDisplay"

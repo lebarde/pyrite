@@ -2937,3 +2937,33 @@ msgstr "Nuorodos jėga"
 
 msgid "Link distance"
 msgstr "Nuorodos atstumas"
+
+msgid "Set Canvas Colour"
+msgstr "Nustatyti drobės spalvą"
+
+msgid "Edit Arrow"
+msgstr "Redaguoti rodyklę"
+
+msgid "Move Cards"
+msgstr "Perkelti korteles"
+
+msgid "Remove Cards"
+msgstr "Pašalinti korteles"
+
+msgid "No colour"
+msgstr "Be spalvos"
+
+msgid "Colour {n}"
+msgstr "Spalva {n}"
+
+msgid "Label"
+msgstr "Etiketė"
+
+msgid "Arrow at start"
+msgstr "Rodyklė pradžioje"
+
+msgid "Arrow at end"
+msgstr "Rodyklė pabaigoje"
+
+msgid "Reverse arrow"
+msgstr "Apversti rodyklę"

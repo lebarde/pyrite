@@ -3026,3 +3026,33 @@ msgstr "Força da ligação"
 
 msgid "Link distance"
 msgstr "Distância da ligação"
+
+msgid "Set Canvas Colour"
+msgstr "Definir cor da tela"
+
+msgid "Edit Arrow"
+msgstr "Editar seta"
+
+msgid "Move Cards"
+msgstr "Mover cartões"
+
+msgid "Remove Cards"
+msgstr "Remover cartões"
+
+msgid "No colour"
+msgstr "Sem cor"
+
+msgid "Colour {n}"
+msgstr "Cor {n}"
+
+msgid "Label"
+msgstr "Etiqueta"
+
+msgid "Arrow at start"
+msgstr "Seta no início"
+
+msgid "Arrow at end"
+msgstr "Seta no fim"
+
+msgid "Reverse arrow"
+msgstr "Inverter seta"

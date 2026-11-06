@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (graph settings) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (canvas selection and menu) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
@@ -52,6 +52,8 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Download Dictionary (`spell.download`) | the window says first that this goes on the network, to GitHub, what GitHub sees, and that Hunspell has no part in it; Cancel has the focus. A command must give `acceptNetwork: true`. Nothing else in Pyrite goes on the network | `downloading_a_dictionary_warns_first` |
 | The graph's settings (`graph.setForces`, `graph.setDisplay`, `graph.addGroup`, `graph.setGroup`, `graph.removeGroup`, `graph.resetSettings`) | sliders act as they move and are saved when let go, with the vault; a dot takes the colour of the first group whose search finds its note, the theme's colours marking the open note and the dot under the pointer; arrows show a link's direction, hidden when zoomed out; Reset leaves the groups | `the_graph_has_forces_and_colour_groups`, `the_graphs_lines_know_their_direction`, `the_graph_views_settings_act_on_it` |
 | The right panel's graph (`workspace.showLocalGraph`) | the open note's local graph, following it, as deep as Settings › Graph says, with the graph view's last filters | `the_side_panel_shows_the_notes_local_graph` |
+| On a canvas: Shift+click, Shift+drag on the board, a drag from a selected card, Delete | Shift+click adds or takes out a card; the box selects the cards all inside it; a drag moves the selection, a group taking what lies inside it along; Delete removes it; each is one undo step. A plain drag on the board pans, as before (Obsidian uses Space for that) | `several_cards_are_selected_moved_and_removed`, `a_box_selects_the_cards_inside_it`, `a_canvas_is_edited_after_the_fact` |
+| The board's menu (right click) | a card: its colours, Remove; an arrow: its label, an arrow at either end, Reverse, its colours, Remove; on something outside the selection, it selects that first | `the_board_menu_colours_cards_and_edits_arrows` |
 | `Mod+Left` / `Mod+Right` (macOS: `Alt`) | the caret skips spaces, then one word (letters, digits, `_`) or one run of punctuation; at a paragraph's end it goes to the next paragraph; `Shift` extends (confirmed by the owner) | `word_moves_skip_spaces_then_one_word_or_punctuation_run` |
 | `Mod+Up` / `Mod+Down` | the caret goes to the start of the paragraph (source line), else the previous one / the next one's start, over blank lines; `Shift` extends (owner's request, confirmed) | `paragraph_moves_go_to_paragraph_starts_over_blank_lines` |
 | `Mod+Backspace` / `Mod+Delete` (macOS: `Alt`) | delete back to the word's start / up to its end; at a paragraph's edge, join the paragraphs; a selection is deleted instead | `delete_word_backward_and_forward` |
@@ -129,6 +131,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | Canvas: selecting several cards, the board's menu |
 | 2026-11-06 | minor | Graph settings, colour groups, local graph in the right panel |
 | 2026-11-06 | minor | Mermaid: journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY |
 | 2026-11-06 | minor | Spell check |

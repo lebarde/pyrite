@@ -2935,3 +2935,33 @@ msgstr "Tengilskraftur"
 
 msgid "Link distance"
 msgstr "Lengd tengils"
+
+msgid "Set Canvas Colour"
+msgstr "Stilla lit striga"
+
+msgid "Edit Arrow"
+msgstr "Breyta ör"
+
+msgid "Move Cards"
+msgstr "Færa spjöld"
+
+msgid "Remove Cards"
+msgstr "Fjarlægja spjöld"
+
+msgid "No colour"
+msgstr "Enginn litur"
+
+msgid "Colour {n}"
+msgstr "Litur {n}"
+
+msgid "Label"
+msgstr "Merki"
+
+msgid "Arrow at start"
+msgstr "Ör í upphafi"
+
+msgid "Arrow at end"
+msgstr "Ör í lokin"
+
+msgid "Reverse arrow"
+msgstr "Snúa ör við"

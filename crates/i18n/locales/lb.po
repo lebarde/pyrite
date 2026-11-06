@@ -2940,3 +2940,33 @@ msgstr "Linkkraaft"
 
 msgid "Link distance"
 msgstr "Linkdistanz"
+
+msgid "Set Canvas Colour"
+msgstr "Canvas-Faarf astellen"
+
+msgid "Edit Arrow"
+msgstr "Feil änneren"
+
+msgid "Move Cards"
+msgstr "Kaarte réckelen"
+
+msgid "Remove Cards"
+msgstr "Kaarten ewechhuelen"
+
+msgid "No colour"
+msgstr "Keng Faarf"
+
+msgid "Colour {n}"
+msgstr "Faarf {n}"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Arrow at start"
+msgstr "Feil um Ufank"
+
+msgid "Arrow at end"
+msgstr "Feil um Enn"
+
+msgid "Reverse arrow"
+msgstr "Feil ëmdréinen"

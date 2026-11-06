@@ -2937,3 +2937,33 @@ msgstr "Sila veze"
 
 msgid "Link distance"
 msgstr "Duljina veze"
+
+msgid "Set Canvas Colour"
+msgstr "Postavi boju platna"
+
+msgid "Edit Arrow"
+msgstr "Uredi strelicu"
+
+msgid "Move Cards"
+msgstr "Premjesti kartice"
+
+msgid "Remove Cards"
+msgstr "Ukloni kartice"
+
+msgid "No colour"
+msgstr "Bez boje"
+
+msgid "Colour {n}"
+msgstr "Boja {n}"
+
+msgid "Label"
+msgstr "Oznaka"
+
+msgid "Arrow at start"
+msgstr "Strelica na početku"
+
+msgid "Arrow at end"
+msgstr "Strelica na kraju"
+
+msgid "Reverse arrow"
+msgstr "Obrni strelicu"

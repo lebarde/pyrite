@@ -2937,3 +2937,33 @@ msgstr "Linkkracht"
 
 msgid "Link distance"
 msgstr "Linkafstand"
+
+msgid "Set Canvas Colour"
+msgstr "Canvaskleur instellen"
+
+msgid "Edit Arrow"
+msgstr "Pijl bewerken"
+
+msgid "Move Cards"
+msgstr "Kaarten verplaatsen"
+
+msgid "Remove Cards"
+msgstr "Kaarten verwijderen"
+
+msgid "No colour"
+msgstr "Geen kleur"
+
+msgid "Colour {n}"
+msgstr "Kleur {n}"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Arrow at start"
+msgstr "Pijl aan het begin"
+
+msgid "Arrow at end"
+msgstr "Pijl aan het einde"
+
+msgid "Reverse arrow"
+msgstr "Pijl omkeren"

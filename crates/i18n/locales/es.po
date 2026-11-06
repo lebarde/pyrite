@@ -3028,3 +3028,33 @@ msgstr "Fuerza de enlace"
 
 msgid "Link distance"
 msgstr "Distancia de enlace"
+
+msgid "Set Canvas Colour"
+msgstr "Definir color del lienzo"
+
+msgid "Edit Arrow"
+msgstr "Editar flecha"
+
+msgid "Move Cards"
+msgstr "Mover tarjetas"
+
+msgid "Remove Cards"
+msgstr "Quitar tarjetas"
+
+msgid "No colour"
+msgstr "Sin color"
+
+msgid "Colour {n}"
+msgstr "Color {n}"
+
+msgid "Label"
+msgstr "Etiqueta"
+
+msgid "Arrow at start"
+msgstr "Flecha al inicio"
+
+msgid "Arrow at end"
+msgstr "Flecha al final"
+
+msgid "Reverse arrow"
+msgstr "Invertir flecha"

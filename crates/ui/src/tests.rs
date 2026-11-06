@@ -3508,3 +3508,120 @@ fn the_formatting_bar_stays_in_a_narrow_pane() {
     let bar = h.get_by_label("Insert Diagram").rect();
     assert!(bar.max.x <= panel_left, "{bar:?} reaches past {panel_left}");
 }
+
+/// A board with three cards, drawn.
+fn board(name: &str) -> (std::path::PathBuf, Harness<'static, App>, [String; 3]) {
+    let (dir, mut s) = vault(name);
+    s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+    let mut add = |text: &str, x: i64| {
+        let r = s.run("canvas.addCard", &json!({"text": text, "x": x, "y": 0, "width": 120, "height": 60})).unwrap();
+        r["id"].as_str().unwrap().to_string()
+    };
+    let ids = [add("A", 0), add("B", 200), add("C", 400)];
+    let mut h = harness(s);
+    h.run_steps(3);
+    (dir, h, ids)
+}
+
+fn press(h: &mut Harness<'static, App>, p: egui::Pos2, button: egui::PointerButton, mods: Modifiers) {
+    h.event(egui::Event::ModifiersChanged(mods));
+    h.hover_at(p);
+    h.step();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton { pos: p, button, pressed, modifiers: mods });
+    }
+    h.step();
+    h.event(egui::Event::ModifiersChanged(Modifiers::NONE));
+    h.step();
+}
+
+fn drag_with(h: &mut Harness<'static, App>, from: egui::Pos2, to: egui::Pos2, mods: Modifiers) {
+    let button = |pos, pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: mods,
+    };
+    h.event(egui::Event::ModifiersChanged(mods));
+    h.hover_at(from);
+    h.step();
+    h.event(button(from, true));
+    h.step();
+    h.hover_at(from + (to - from) * 0.5);
+    h.step();
+    h.hover_at(to);
+    h.step();
+    h.event(button(to, false));
+    h.step();
+    h.event(egui::Event::ModifiersChanged(Modifiers::NONE));
+    h.step();
+}
+
+/// Shift+click adds cards to the selection; dragging one moves them all; Delete removes them.
+#[test]
+fn several_cards_are_selected_moved_and_removed() {
+    let (dir, mut h, [a, b, c]) = board("board-select");
+    let centre =
+        |h: &Harness<'static, App>, id: &str| h.state().board.screen_rect(&h.state().session, id).unwrap().center();
+    let x =
+        |h: &Harness<'static, App>, id: &str| h.state().session.tab.canvas.as_ref().unwrap().canvas.card(id).unwrap().x;
+    let (pa, pb) = (centre(&h, &a), centre(&h, &b));
+    press(&mut h, pa, egui::PointerButton::Primary, Modifiers::NONE);
+    press(&mut h, pb, egui::PointerButton::Primary, Modifiers::SHIFT);
+    assert_eq!(h.state().board.selected_cards(), [a.clone(), b.clone()]);
+    drag_with(&mut h, pa, pa + egui::vec2(0.0, 80.0), Modifiers::NONE);
+    h.run();
+    let card =
+        |h: &Harness<'static, App>, id: &str| h.state().session.tab.canvas.as_ref().unwrap().canvas.card(id).unwrap().y;
+    assert!(card(&h, &a) > 10 && card(&h, &b) == card(&h, &a), "both moved");
+    assert_eq!((card(&h, &c), x(&h, &c)), (0, 400), "the third stayed");
+    h.key_press(Key::Delete);
+    h.run();
+    let left = h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.len();
+    assert_eq!(left, 1);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Shift and a drag on the board draw a box: the cards all inside it are selected.
+#[test]
+fn a_box_selects_the_cards_inside_it() {
+    let (dir, mut h, [a, b, _]) = board("board-band");
+    let rect = |h: &Harness<'static, App>, id: &str| h.state().board.screen_rect(&h.state().session, id).unwrap();
+    let (ra, rb) = (rect(&h, &a), rect(&h, &b));
+    drag_with(
+        &mut h,
+        ra.left_top() - egui::vec2(20.0, 20.0),
+        rb.right_bottom() + egui::vec2(10.0, 10.0),
+        Modifiers::SHIFT,
+    );
+    assert_eq!(h.state().board.selected_cards(), [a, b]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A right click on a card offers its colours; on an arrow, its ends and direction.
+#[test]
+fn the_board_menu_colours_cards_and_edits_arrows() {
+    let (dir, mut h, [a, b, _]) = board("board-menu");
+    h.state_mut().run("canvas.connect", json!({"from": a, "to": b}));
+    h.run();
+    let p = h.state().board.screen_rect(&h.state().session, &a).unwrap().center();
+    press(&mut h, p, egui::PointerButton::Secondary, Modifiers::NONE);
+    h.run_steps(2);
+    h.get_by_label("Colour 2").click();
+    h.run();
+    let canvas = |h: &Harness<'static, App>| h.state().session.tab.canvas.as_ref().unwrap().canvas.clone();
+    assert_eq!(canvas(&h).card(&a).unwrap().color.as_deref(), Some("2"));
+    let middle = {
+        let (ra, rb) = (
+            h.state().board.screen_rect(&h.state().session, &a).unwrap(),
+            h.state().board.screen_rect(&h.state().session, &b).unwrap(),
+        );
+        egui::pos2((ra.right() + rb.left()) / 2.0, ra.center().y)
+    };
+    press(&mut h, middle, egui::PointerButton::Secondary, Modifiers::NONE);
+    h.run_steps(2);
+    h.get_by_label("Arrow at start").click();
+    h.run();
+    assert_eq!(canvas(&h).edges[0].from_end.as_deref(), Some("arrow"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

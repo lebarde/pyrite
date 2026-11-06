@@ -2935,3 +2935,33 @@ msgstr "Siła łącza"
 
 msgid "Link distance"
 msgstr "Długość łącza"
+
+msgid "Set Canvas Colour"
+msgstr "Ustaw kolor płótna"
+
+msgid "Edit Arrow"
+msgstr "Edytuj strzałkę"
+
+msgid "Move Cards"
+msgstr "Przenieś karty"
+
+msgid "Remove Cards"
+msgstr "Usuń karty"
+
+msgid "No colour"
+msgstr "Bez koloru"
+
+msgid "Colour {n}"
+msgstr "Kolor {n}"
+
+msgid "Label"
+msgstr "Etykieta"
+
+msgid "Arrow at start"
+msgstr "Strzałka na początku"
+
+msgid "Arrow at end"
+msgstr "Strzałka na końcu"
+
+msgid "Reverse arrow"
+msgstr "Odwróć strzałkę"

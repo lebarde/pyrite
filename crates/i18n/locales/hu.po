@@ -2936,3 +2936,33 @@ msgstr "Hivatkozási erő"
 
 msgid "Link distance"
 msgstr "Hivatkozás hossza"
+
+msgid "Set Canvas Colour"
+msgstr "Vászon színének beállítása"
+
+msgid "Edit Arrow"
+msgstr "Nyíl szerkesztése"
+
+msgid "Move Cards"
+msgstr "Kártyák áthelyezése"
+
+msgid "Remove Cards"
+msgstr "Kártyák eltávolítása"
+
+msgid "No colour"
+msgstr "Nincs szín"
+
+msgid "Colour {n}"
+msgstr "{n}. szín"
+
+msgid "Label"
+msgstr "Címke"
+
+msgid "Arrow at start"
+msgstr "Nyíl az elején"
+
+msgid "Arrow at end"
+msgstr "Nyíl a végén"
+
+msgid "Reverse arrow"
+msgstr "Nyíl megfordítása"

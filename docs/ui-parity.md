@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-06 · **Change:** minor (graph settings, local graph panel) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-06 · **Change:** minor (canvas: colours, arrows, several cards) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -24,7 +24,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Tables | rendered grid, source while editing | aligned cells on a column grid (left, center, right), header rule; source while the selection touches the table; no table editor yet | 🟡 |
 | Tabs | tab bar, close buttons, new tab, empty tab, context menu, open in new tab, pinned and stacked tabs | tab bar themed by `tabbar` and `tab`: the active tab joins the note, long names cut with `…`, × on the active and the hovered tab, `+` for a new tab, middle click closes, context menu (Close, Close others); an empty tab offers New Note, Go to File, Close; Mod+click or middle click in the explorer, backlinks and on links opens a new tab; each tab keeps its scroll position; a tab can show the graph view; the open tabs come back with the vault, in their panes; Pin (a pin instead of the ×), Stack tabs (a strip for each tab on either side of the one shown, in place of Obsidian's sliding panes), tabs dragged along the bar | ✅ |
 | Split panes | side-by-side and stacked panes | any number of panes (16 at most), side by side or one over the other, as a tree (`workspace.splitVertical`, `splitHorizontal`, the tab menu, Open Link in Split); each pane has its own tab bar; the panes without the focus paint their note, a click there gives them the focus; dragging the line between two panes resizes them (`workspace.resizeSplit`, at least 5 % each); a tab dragged onto another pane's bar or middle joins it, near an edge makes a pane on that side (what it would land on lights up); the panes come back with the vault, with their sizes | ✅ |
-| Canvas | infinite board of cards and arrows | `.canvas` files (JSON Canvas): text cards (their Markdown rendered as in Reading view), note, picture, link and group cards, coloured, joined by arrows; pan, zoom, drag to move, corner to resize, side dots to draw arrows, double-click to add or write, Delete, undo/redo; every change a command and saved at once | 🟡 |
+| Canvas | infinite board of cards and arrows | `.canvas` files (JSON Canvas): text cards (their Markdown rendered as in Reading view), note, picture, link and group cards, coloured, joined by arrows; pan, zoom, drag to move, corner to resize, side dots to draw arrows, double-click to add or write, Delete, undo/redo; Shift+click and a Shift+drag box select several cards, moved and removed together; a right click colours cards and arrows, and edits an arrow's label, ends and direction; a selected arrow's ends drag to other cards; every change a command and saved at once; web pages show as links, not embedded | 🟡 |
 | Folding | arrows in the gutter | folded headings hide their section, ` …` marks them; no gutter yet | 🟡 |
 | Status bar | word count, view mode, plugin items | word count, view mode, last message | 🟡 |
 | `[[` suggestions | a note list while typing a link | the vault's notes under the caret while typing `[[`, ranked; headings after `#`, aliases after `\|`; Up/Down/Enter/Tab/Escape (`link.suggest`, `link.completeWikilink`) | 🟡 |
@@ -51,6 +51,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | Canvas: colours, arrows edited, several cards |
 | 2026-11-06 | minor | Graph: forces, display, colour groups, a local graph in the right panel |
 | 2026-11-06 | minor | Spell check |
 | 2026-11-06 | minor | Multiple cursors, dragging text |

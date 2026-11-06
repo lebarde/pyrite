@@ -111,7 +111,7 @@ impl App {
                     return;
                 }
                 "Escape" => {
-                    self.board.selected = None;
+                    self.board.clear_selection();
                     return;
                 }
                 "Mod+Z" => return self.run("canvas.undo", json!({})),

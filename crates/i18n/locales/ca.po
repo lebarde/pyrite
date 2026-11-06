@@ -2799,3 +2799,21 @@ msgstr "Mou la línia avall"
 
 msgid "Edit › Lines"
 msgstr "Edició › Línies"
+
+msgid "Add Cursor"
+msgstr "Afegeix un cursor"
+
+msgid "Add Cursor Above"
+msgstr "Afegeix un cursor a sobre"
+
+msgid "Add Cursor Below"
+msgstr "Afegeix un cursor a sota"
+
+msgid "Add Next Occurrence"
+msgstr "Afegeix la coincidència següent"
+
+msgid "Keep One Cursor"
+msgstr "Mantén un sol cursor"
+
+msgid "Move Selection"
+msgstr "Mou la selecció"

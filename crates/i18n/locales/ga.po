@@ -2807,3 +2807,21 @@ msgstr "Bog an líne síos"
 
 msgid "Edit › Lines"
 msgstr "Eagar › Línte"
+
+msgid "Add Cursor"
+msgstr "Cuir cúrsóir leis"
+
+msgid "Add Cursor Above"
+msgstr "Cuir cúrsóir leis thuas"
+
+msgid "Add Cursor Below"
+msgstr "Cuir cúrsóir leis thíos"
+
+msgid "Add Next Occurrence"
+msgstr "Cuir an chéad teagmhas eile leis"
+
+msgid "Keep One Cursor"
+msgstr "Coinnigh cúrsóir amháin"
+
+msgid "Move Selection"
+msgstr "Bog an roghnúchán"

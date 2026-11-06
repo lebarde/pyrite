@@ -4,8 +4,10 @@
 
 use std::sync::Arc;
 
+use pyrite_model::Pos;
 use serde_json::json;
 
+use crate::cursors::Mark;
 use crate::params::NoParams;
 use crate::session::Snapshot;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, params};
@@ -14,6 +16,15 @@ params! {
     pub struct Paste {
         /// What to paste (default: the session's clipboard).
         text: Option<String>,
+    }
+}
+
+params! {
+    pub struct MoveTo {
+        /// Where the text goes.
+        to: Pos,
+        /// Copy it there, leaving it where it is.
+        copy: Option<bool>,
     }
 }
 
@@ -30,8 +41,13 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("edit.copy", "Copy", "Edit › Clipboard", copy).key("Mod+C").keeps_document(),
         CommandSpec::new("edit.cut", "Cut", "Edit › Clipboard", cut).key("Mod+X").when(crate::cmd::text::deletes),
         CommandSpec::new("edit.paste", "Paste", "Edit › Clipboard", paste)
+            .at_each_cursor()
             .key("Mod+V")
             .example(r#"{"text": "pasted"}"#),
+        CommandSpec::new("edit.moveSelection", "Move Selection", "Edit › Selection", move_selection)
+            .note("what a drag of the selection does; the text stays selected at its new place")
+            .example(r#"{"to": {"block": 0, "off": 0}, "copy": true}"#)
+            .when(crate::cmd::text::deletes),
         CommandSpec::new("edit.repeat", "Repeat", "Quick Access", repeat)
             .key("F4")
             .when(|s| if s.last_command.is_some() { None } else { Some("nothing to repeat") }),
@@ -40,14 +56,24 @@ pub fn specs() -> Vec<CommandSpec> {
 
 fn undo(s: &mut Session, _: NoParams) -> CmdResult {
     let snap = s.tab.history.pop().ok_or_else(|| CmdError::Disabled("nothing to undo".into()))?;
-    s.tab.redo.push(Arc::new(Snapshot { label: snap.label, doc: s.tab.doc.clone(), sel: s.tab.sel }));
+    s.tab.redo.push(Arc::new(Snapshot {
+        label: snap.label,
+        doc: s.tab.doc.clone(),
+        sel: s.tab.sel,
+        others: s.tab.others.clone(),
+    }));
     restore(s, &snap);
     Ok(json!({"undone": snap.label}))
 }
 
 fn redo(s: &mut Session, _: NoParams) -> CmdResult {
     let snap = s.tab.redo.pop().ok_or_else(|| CmdError::Disabled("nothing to redo".into()))?;
-    s.tab.history.push(Arc::new(Snapshot { label: snap.label, doc: s.tab.doc.clone(), sel: s.tab.sel }));
+    s.tab.history.push(Arc::new(Snapshot {
+        label: snap.label,
+        doc: s.tab.doc.clone(),
+        sel: s.tab.sel,
+        others: s.tab.others.clone(),
+    }));
     restore(s, &snap);
     Ok(json!({"redone": snap.label}))
 }
@@ -61,6 +87,7 @@ fn restore(s: &mut Session, snap: &Snapshot) {
         s.tab.doc.title = title;
     }
     s.tab.sel = snap.sel;
+    s.tab.others = snap.others.clone();
 }
 
 fn repeat(s: &mut Session, _: NoParams) -> CmdResult {
@@ -99,4 +126,26 @@ fn paste(s: &mut Session, a: Paste) -> CmdResult {
     let end = s.tab.doc.insert_text(s.tab.sel.focus, &text)?;
     s.tab.sel = Selection::caret(end);
     Ok(json!({"caret": end}))
+}
+
+/// Move the selected text to `to`, or copy it there. Into the selection itself, nothing moves.
+fn move_selection(s: &mut Session, v: MoveTo) -> CmdResult {
+    s.tab.doc.check(v.to)?;
+    let (a, b) = s.tab.sel.ordered();
+    let text = s.selected_text();
+    let copy = v.copy == Some(true);
+    if text.is_empty() {
+        return Err(CmdError::Disabled("nothing is selected".into()));
+    }
+    let mut to = v.to;
+    if !(a <= to && to <= b && !copy) {
+        if !copy {
+            let after = (to > b).then(|| Mark::of(&s.tab.doc, to));
+            s.tab.doc.delete_range(a, b)?;
+            to = after.map_or(to, |m| m.at(&s.tab.doc));
+        }
+        let end = s.tab.doc.insert_text(to, &text)?;
+        s.tab.sel = Selection { anchor: to, focus: end };
+    }
+    Ok(json!({"selection": s.tab.sel}))
 }

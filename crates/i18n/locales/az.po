@@ -2793,3 +2793,21 @@ msgstr "Sətri aşağı apar"
 
 msgid "Edit › Lines"
 msgstr "Redaktə › Sətirlər"
+
+msgid "Add Cursor"
+msgstr "Kursor əlavə et"
+
+msgid "Add Cursor Above"
+msgstr "Yuxarıya kursor əlavə et"
+
+msgid "Add Cursor Below"
+msgstr "Aşağıya kursor əlavə et"
+
+msgid "Add Next Occurrence"
+msgstr "Növbəti uyğunluğu əlavə et"
+
+msgid "Keep One Cursor"
+msgstr "Bir kursor saxla"
+
+msgid "Move Selection"
+msgstr "Seçimi köçür"

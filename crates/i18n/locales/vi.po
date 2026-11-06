@@ -2789,3 +2789,21 @@ msgstr "Di chuyển dòng xuống"
 
 msgid "Edit › Lines"
 msgstr "Sửa › Dòng"
+
+msgid "Add Cursor"
+msgstr "Thêm con trỏ"
+
+msgid "Add Cursor Above"
+msgstr "Thêm con trỏ phía trên"
+
+msgid "Add Cursor Below"
+msgstr "Thêm con trỏ phía dưới"
+
+msgid "Add Next Occurrence"
+msgstr "Thêm lần xuất hiện tiếp theo"
+
+msgid "Keep One Cursor"
+msgstr "Giữ một con trỏ"
+
+msgid "Move Selection"
+msgstr "Di chuyển vùng chọn"

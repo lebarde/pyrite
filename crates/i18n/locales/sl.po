@@ -2799,3 +2799,21 @@ msgstr "Premakni vrstico navzdol"
 
 msgid "Edit › Lines"
 msgstr "Urejanje › Vrstice"
+
+msgid "Add Cursor"
+msgstr "Dodaj kazalec"
+
+msgid "Add Cursor Above"
+msgstr "Dodaj kazalec zgoraj"
+
+msgid "Add Cursor Below"
+msgstr "Dodaj kazalec spodaj"
+
+msgid "Add Next Occurrence"
+msgstr "Dodaj naslednjo pojavitev"
+
+msgid "Keep One Cursor"
+msgstr "Obdrži en kazalec"
+
+msgid "Move Selection"
+msgstr "Premakni izbor"

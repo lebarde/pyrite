@@ -2807,3 +2807,21 @@ msgstr "Symud y llinell i lawr"
 
 msgid "Edit › Lines"
 msgstr "Golygu › Llinellau"
+
+msgid "Add Cursor"
+msgstr "Ychwanegu cyrchwr"
+
+msgid "Add Cursor Above"
+msgstr "Ychwanegu cyrchwr uwchben"
+
+msgid "Add Cursor Below"
+msgstr "Ychwanegu cyrchwr islaw"
+
+msgid "Add Next Occurrence"
+msgstr "Ychwanegu’r digwyddiad nesaf"
+
+msgid "Keep One Cursor"
+msgstr "Cadw un cyrchwr"
+
+msgid "Move Selection"
+msgstr "Symud y dewisiad"

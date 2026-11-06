@@ -2781,3 +2781,21 @@ msgstr "行を下へ移動"
 
 msgid "Edit › Lines"
 msgstr "編集 › 行"
+
+msgid "Add Cursor"
+msgstr "カーソルを追加"
+
+msgid "Add Cursor Above"
+msgstr "上にカーソルを追加"
+
+msgid "Add Cursor Below"
+msgstr "下にカーソルを追加"
+
+msgid "Add Next Occurrence"
+msgstr "次の出現箇所を追加"
+
+msgid "Keep One Cursor"
+msgstr "カーソルを1つにする"
+
+msgid "Move Selection"
+msgstr "選択範囲を移動"

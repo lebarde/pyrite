@@ -15,20 +15,31 @@ params! {
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("text.insert", "Type Text", "Keyboard", insert).typing().example(r#"{"text": "Hello"}"#),
+        CommandSpec::new("text.insert", "Type Text", "Keyboard", insert)
+            .at_each_cursor()
+            .typing()
+            .example(r#"{"text": "Hello"}"#),
         CommandSpec::new("edit.moveLineUp", "Move Line Up", "Edit › Lines", |s, _: NoParams| move_lines(s, false))
             .key("Alt+Up")
             .note("the caret's line, or the lines of the selection"),
         CommandSpec::new("edit.moveLineDown", "Move Line Down", "Edit › Lines", |s, _: NoParams| move_lines(s, true))
             .key("Alt+Down")
             .note("the caret's line, or the lines of the selection"),
-        CommandSpec::new("text.enter", "New Paragraph", "Keyboard", enter).key("Enter"),
-        CommandSpec::new("text.backspace", "Delete Backward", "Keyboard", backspace).key("Backspace").when(deletes),
-        CommandSpec::new("text.delete", "Delete Forward", "Keyboard", delete).key("Delete").when(deletes),
+        CommandSpec::new("text.enter", "New Paragraph", "Keyboard", enter).at_each_cursor().key("Enter"),
+        CommandSpec::new("text.backspace", "Delete Backward", "Keyboard", backspace)
+            .at_each_cursor()
+            .key("Backspace")
+            .when(deletes),
+        CommandSpec::new("text.delete", "Delete Forward", "Keyboard", delete)
+            .at_each_cursor()
+            .key("Delete")
+            .when(deletes),
         CommandSpec::new("text.deleteWordBackward", "Delete Previous Word", "Keyboard", delete_word_backward)
+            .at_each_cursor()
             .key("Mod+Backspace")
             .when(deletes),
         CommandSpec::new("text.deleteWordForward", "Delete Next Word", "Keyboard", delete_word_forward)
+            .at_each_cursor()
             .key("Mod+Delete")
             .when(deletes),
     ]

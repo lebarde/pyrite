@@ -2797,3 +2797,21 @@ msgstr "Перемістити рядок униз"
 
 msgid "Edit › Lines"
 msgstr "Редагування › Рядки"
+
+msgid "Add Cursor"
+msgstr "Додати курсор"
+
+msgid "Add Cursor Above"
+msgstr "Додати курсор вище"
+
+msgid "Add Cursor Below"
+msgstr "Додати курсор нижче"
+
+msgid "Add Next Occurrence"
+msgstr "Додати наступне входження"
+
+msgid "Keep One Cursor"
+msgstr "Залишити один курсор"
+
+msgid "Move Selection"
+msgstr "Перемістити виділення"

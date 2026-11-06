@@ -2798,3 +2798,21 @@ msgstr "Премести го редот надолу"
 
 msgid "Edit › Lines"
 msgstr "Уредување › Редови"
+
+msgid "Add Cursor"
+msgstr "Додај курсор"
+
+msgid "Add Cursor Above"
+msgstr "Додај курсор горе"
+
+msgid "Add Cursor Below"
+msgstr "Додај курсор долу"
+
+msgid "Add Next Occurrence"
+msgstr "Додај го следното појавување"
+
+msgid "Keep One Cursor"
+msgstr "Задржи еден курсор"
+
+msgid "Move Selection"
+msgstr "Премести го изборот"

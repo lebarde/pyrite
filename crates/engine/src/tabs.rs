@@ -30,6 +30,8 @@ pub struct Tab {
     pub pinned: bool,
     pub doc: Document,
     pub sel: Selection,
+    /// The other cursors ([`crate::cursors`]).
+    pub others: Vec<Selection>,
     /// The file the note was opened from or last saved to.
     pub path: Option<PathBuf>,
     pub dirty: bool,

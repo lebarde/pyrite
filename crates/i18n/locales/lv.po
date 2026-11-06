@@ -2798,3 +2798,21 @@ msgstr "Pārvietot rindu lejup"
 
 msgid "Edit › Lines"
 msgstr "Rediģēt › Rindas"
+
+msgid "Add Cursor"
+msgstr "Pievienot kursoru"
+
+msgid "Add Cursor Above"
+msgstr "Pievienot kursoru augšā"
+
+msgid "Add Cursor Below"
+msgstr "Pievienot kursoru apakšā"
+
+msgid "Add Next Occurrence"
+msgstr "Pievienot nākamo gadījumu"
+
+msgid "Keep One Cursor"
+msgstr "Paturēt vienu kursoru"
+
+msgid "Move Selection"
+msgstr "Pārvietot atlasi"

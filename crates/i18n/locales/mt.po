@@ -2804,3 +2804,21 @@ msgstr "Mexxi l-linja ’l isfel"
 
 msgid "Edit › Lines"
 msgstr "Editja › Linji"
+
+msgid "Add Cursor"
+msgstr "Żid cursor"
+
+msgid "Add Cursor Above"
+msgstr "Żid cursor ’il fuq"
+
+msgid "Add Cursor Below"
+msgstr "Żid cursor ’l isfel"
+
+msgid "Add Next Occurrence"
+msgstr "Żid l-okkorrenza li jmiss"
+
+msgid "Keep One Cursor"
+msgstr "Żomm cursor wieħed"
+
+msgid "Move Selection"
+msgstr "Mexxi l-għażla"

@@ -71,6 +71,11 @@ Bookmarks|Edit|Remove, Rename, Reorder Bookmarks|bookmark.remove
 Bookmarks|Edit|Bookmark Groups|bookmark.addGroup
 Edit|Lines|Move Line Up|edit.moveLineUp
 Edit|Lines|Move Line Down|edit.moveLineDown
+Edit|Selection|Multiple Cursors|select.addCursor
+Edit|Selection|Add Cursor Above|select.addCursorAbove
+Edit|Selection|Add Cursor Below|select.addCursorBelow
+Edit|Selection|Add Next Occurrence|select.addNextOccurrence
+Edit|Selection|Drag Selected Text|edit.moveSelection
 Bookmarks|Navigation|Show Bookmarks|workspace.showBookmarks
 Bookmarks|Navigation|Open Bookmark|bookmark.open
 Navigation|Notes|Open Random Note|nav.openRandomNote

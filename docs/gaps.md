@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (#20 narrowed: slash commands) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (#20 narrowed: multiple cursors, dragging text) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -16,7 +16,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
 | 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (icons, folding), code highlighting, footnotes (gathered in Reading view), LaTeX math (inline and `$$`, also in quotes, callouts and list items; our own layout, STIX Two Math), Mermaid (flowchart, sequence, state, class, entity-relationship, Gantt, pie), code without fences in Reading view, and all of it in the PDF done; left: the rarer Mermaid diagram types (journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY) | notes written in Obsidian look wrong | ~5 | [target-app-parity.md](target-app-parity.md) |
-| 20 | **Editor, the rest** | — | no multiple cursors, spell check, drag and drop of text; moving lines and slash commands done | writing comfort | ~17 | [behavior-parity.md](behavior-parity.md) |
+| 20 | **Editor, the rest** | — | no spell check (the owner chooses the dictionaries); moving lines, slash commands, multiple cursors and dragging text done (copy and cut take the main selection only) | writing comfort | ~6 | [behavior-parity.md](behavior-parity.md) |
 | 10 | **macOS, Windows and web builds; packaging** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app; the application icon is the owner's `assets/pyrite.svg` (`pyrite --install-desktop` gives Wayland desktops its desktop entry), no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
 | 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs, time-lapse); no force sliders, search-query colour groups, local graph in the sidebar | visual links | ~8 | [ui-parity.md](ui-parity.md) |
 | 12 | **Canvas, the rest** | — | boards in the JSON Canvas format (text, note, picture, link and group cards; arrows with labels; colours; undo), drawn and edited in the app, every change a command, text cards rendered as in Reading view; no arrow editing beyond delete, no card colour picker in the window, no embedded web pages | visual thinking | ~8 | [ui-parity.md](ui-parity.md) |
@@ -63,6 +63,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | #20 narrowed: multiple cursors, dragging text |
 | 2026-11-06 | minor | #20 narrowed: slash commands |
 | 2026-11-06 | minor | #20 narrowed: moving lines |
 | 2026-11-06 | minor | #19 closed: page preview, bookmark groups |

@@ -804,3 +804,111 @@ fn a_moved_line_is_what_its_new_place_makes_it() {
     assert_eq!(s.tab.doc.plain_text(), "```\ncode\n# Title\n```");
     assert_eq!(s.tab.doc.block(2).map(|b| b.kind), Some(BlockKind::CodeBlock));
 }
+
+/// A session on `text` with cursors at these (line, offset).
+fn with_cursors(text: &str, at: &[(usize, usize)]) -> Session {
+    let mut s = session(text);
+    for (i, &(block, off)) in at.iter().enumerate() {
+        let p = json!({"block": block, "off": off});
+        let id = if i == 0 { "select.set" } else { "select.addCursor" };
+        let params = if i == 0 { json!({"anchor": p, "focus": p}) } else { json!({"at": p}) };
+        s.run(id, &params).unwrap();
+    }
+    s
+}
+
+/// Typing, deleting and Enter act at every cursor, on one line or many, as one undo step that
+/// gives the cursors back; each cursor stays where its text went.
+#[test]
+fn several_cursors_edit_at_each() {
+    let mut s = with_cursors("ab\ncd\nef", &[(0, 1), (1, 1), (2, 1)]);
+    s.run("text.insert", &json!({"text": "XY"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "aXYb\ncXYd\neXYf");
+    s.run("text.backspace", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "aXb\ncXd\neXf");
+    assert_eq!(crate::cursors::all(&s).len(), 3);
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "aX\nb\ncX\nd\neX\nf");
+    let mut carets: Vec<usize> = crate::cursors::all(&s).iter().map(|c| c.focus.block).collect();
+    carets.sort_unstable();
+    assert_eq!(carets, vec![1, 3, 5]);
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "aXb\ncXd\neXf");
+    assert_eq!(crate::cursors::all(&s).len(), 3, "undo gives the cursors back");
+
+    // Several on one line.
+    let mut s = with_cursors("a b c", &[(0, 1), (0, 3), (0, 5)]);
+    s.run("text.insert", &json!({"text": "!"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "a! b! c!");
+    // A multi-line paste at each, and a selection replaced among carets.
+    let mut s = with_cursors("ab\ncd", &[(0, 2), (1, 2)]);
+    s.run("edit.paste", &json!({"text": "1\n2"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "ab1\n2\ncd1\n2");
+}
+
+/// Caret keys move every cursor; those that meet become one. Bold wraps each selection.
+#[test]
+fn several_cursors_move_and_format_together() {
+    let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
+    s.run("caret.right", &json!({"extend": true})).unwrap();
+    s.run("format.bold", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "a**b**c\na**b**c");
+    let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
+    s.run("caret.docEnd", &json!({})).unwrap();
+    assert!(s.tab.others.is_empty(), "both went to the same place");
+    // A command for one place leaves the main cursor only; Keep One Cursor too.
+    let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
+    s.run("format.heading", &json!({"level": 1})).unwrap();
+    assert!(s.tab.others.is_empty());
+    let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
+    assert!(s.tab.others.is_empty());
+    let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
+    s.run("select.clearCursors", &json!({})).unwrap();
+    assert_eq!((s.tab.others.len(), s.tab.sel.focus), (0, pyrite_model::Pos::new(1, 1)));
+}
+
+/// Alt+click on a cursor removes it; above and below add one on the next line, in its column;
+/// Mod+D picks the word, then each occurrence, going round the note.
+#[test]
+fn cursors_are_added_and_removed() {
+    let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
+    s.run("select.addCursor", &json!({"at": {"block": 0, "off": 1}})).unwrap();
+    assert!(s.tab.others.is_empty(), "there was one there");
+
+    let mut s = with_cursors("abc\nab\nabc\nabc", &[(1, 2)]);
+    assert_eq!(s.by_shortcut("Mod+Alt+Down").map(|c| c.id), Some("select.addCursorBelow"));
+    s.run("select.addCursorBelow", &json!({})).unwrap();
+    s.run("select.addCursorBelow", &json!({})).unwrap();
+    s.run("select.addCursorAbove", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "|"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "ab|c\nab|\nab|c\nab|c");
+
+    let mut s = with_cursors("one two one\nthree one", &[(0, 9)]);
+    assert_eq!(s.by_shortcut("Mod+D").map(|c| c.id), Some("select.addNextOccurrence"));
+    for _ in 0..4 {
+        s.run("select.addNextOccurrence", &json!({})).unwrap();
+    }
+    s.run("text.insert", &json!({"text": "1"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "1 two 1\nthree 1", "a fourth press finds nothing new");
+}
+
+/// Dragging the selection moves its text, across lines, or copies it; it stays selected.
+#[test]
+fn the_selection_moves_or_copies() {
+    let drag = |text: &str, sel: ((usize, usize), (usize, usize)), to: (usize, usize), copy: bool| {
+        let mut s = session(text);
+        let p = |(block, off): (usize, usize)| json!({"block": block, "off": off});
+        s.run("select.set", &json!({"anchor": p(sel.0), "focus": p(sel.1)})).unwrap();
+        s.run("edit.moveSelection", &json!({"to": p(to), "copy": copy})).unwrap();
+        let picked = s.selected_text();
+        (s.tab.doc.plain_text(), picked)
+    };
+    let word = ((0, 0), (0, 3));
+    assert_eq!(drag("one two", word, (0, 7), false), (" twoone".into(), "one".into()), "later on its line");
+    assert_eq!(drag("a one", ((0, 2), (0, 5)), (0, 0), false), ("onea ".into(), "one".into()), "earlier");
+    assert_eq!(drag("one\ntwo", word, (1, 3), false), ("\ntwoone".into(), "one".into()), "to another line");
+    assert_eq!(drag("one\ntwo", ((0, 2), (1, 1)), (1, 3), false), ("onwoe\nt".into(), "e\nt".into()), "several lines");
+    assert_eq!(drag("one two", word, (0, 2), false), ("one two".into(), "one".into()), "into itself");
+    assert_eq!(drag("one two", word, (0, 7), true), ("one twoone".into(), "one".into()), "copied");
+}

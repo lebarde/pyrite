@@ -2779,3 +2779,21 @@ msgstr "下移行"
 
 msgid "Edit › Lines"
 msgstr "编辑 › 行"
+
+msgid "Add Cursor"
+msgstr "添加光标"
+
+msgid "Add Cursor Above"
+msgstr "在上方添加光标"
+
+msgid "Add Cursor Below"
+msgstr "在下方添加光标"
+
+msgid "Add Next Occurrence"
+msgstr "添加下一处匹配"
+
+msgid "Keep One Cursor"
+msgstr "保留一个光标"
+
+msgid "Move Selection"
+msgstr "移动所选内容"

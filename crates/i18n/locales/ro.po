@@ -2799,3 +2799,21 @@ msgstr "Mută linia în jos"
 
 msgid "Edit › Lines"
 msgstr "Editare › Linii"
+
+msgid "Add Cursor"
+msgstr "Adaugă cursor"
+
+msgid "Add Cursor Above"
+msgstr "Adaugă cursor deasupra"
+
+msgid "Add Cursor Below"
+msgstr "Adaugă cursor dedesubt"
+
+msgid "Add Next Occurrence"
+msgstr "Adaugă următoarea apariție"
+
+msgid "Keep One Cursor"
+msgstr "Păstrează un singur cursor"
+
+msgid "Move Selection"
+msgstr "Mută selecția"

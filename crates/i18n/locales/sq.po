@@ -2797,3 +2797,21 @@ msgstr "Zhvendos rreshtin poshtë"
 
 msgid "Edit › Lines"
 msgstr "Përpunim › Rreshta"
+
+msgid "Add Cursor"
+msgstr "Shto kursor"
+
+msgid "Add Cursor Above"
+msgstr "Shto kursor sipër"
+
+msgid "Add Cursor Below"
+msgstr "Shto kursor poshtë"
+
+msgid "Add Next Occurrence"
+msgstr "Shto paraqitjen tjetër"
+
+msgid "Keep One Cursor"
+msgstr "Mbaj një kursor"
+
+msgid "Move Selection"
+msgstr "Zhvendos përzgjedhjen"

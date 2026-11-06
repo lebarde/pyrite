@@ -2793,3 +2793,21 @@ msgstr "Liiguta rida alla"
 
 msgid "Edit › Lines"
 msgstr "Redigeeri › Read"
+
+msgid "Add Cursor"
+msgstr "Lisa kursor"
+
+msgid "Add Cursor Above"
+msgstr "Lisa kursor ülespoole"
+
+msgid "Add Cursor Below"
+msgstr "Lisa kursor allapoole"
+
+msgid "Add Next Occurrence"
+msgstr "Lisa järgmine esinemine"
+
+msgid "Keep One Cursor"
+msgstr "Jäta üks kursor"
+
+msgid "Move Selection"
+msgstr "Liiguta valikut"

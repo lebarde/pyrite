@@ -2794,3 +2794,21 @@ msgstr "ხაზის ქვემოთ გადატანა"
 
 msgid "Edit › Lines"
 msgstr "რედაქტირება › ხაზები"
+
+msgid "Add Cursor"
+msgstr "კურსორის დამატება"
+
+msgid "Add Cursor Above"
+msgstr "კურსორის დამატება ზემოთ"
+
+msgid "Add Cursor Below"
+msgstr "კურსორის დამატება ქვემოთ"
+
+msgid "Add Next Occurrence"
+msgstr "შემდეგი შემთხვევის დამატება"
+
+msgid "Keep One Cursor"
+msgstr "ერთი კურსორის დატოვება"
+
+msgid "Move Selection"
+msgstr "მონიშნულის გადატანა"

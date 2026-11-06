@@ -2891,3 +2891,21 @@ msgstr "Sposta riga in basso"
 
 msgid "Edit › Lines"
 msgstr "Modifica › Righe"
+
+msgid "Add Cursor"
+msgstr "Aggiungi cursore"
+
+msgid "Add Cursor Above"
+msgstr "Aggiungi cursore sopra"
+
+msgid "Add Cursor Below"
+msgstr "Aggiungi cursore sotto"
+
+msgid "Add Next Occurrence"
+msgstr "Aggiungi occorrenza successiva"
+
+msgid "Keep One Cursor"
+msgstr "Mantieni un solo cursore"
+
+msgid "Move Selection"
+msgstr "Sposta selezione"

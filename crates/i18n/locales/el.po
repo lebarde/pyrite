@@ -2803,3 +2803,21 @@ msgstr "Μετακίνηση γραμμής κάτω"
 
 msgid "Edit › Lines"
 msgstr "Επεξεργασία › Γραμμές"
+
+msgid "Add Cursor"
+msgstr "Προσθήκη δρομέα"
+
+msgid "Add Cursor Above"
+msgstr "Προσθήκη δρομέα επάνω"
+
+msgid "Add Cursor Below"
+msgstr "Προσθήκη δρομέα κάτω"
+
+msgid "Add Next Occurrence"
+msgstr "Προσθήκη επόμενης εμφάνισης"
+
+msgid "Keep One Cursor"
+msgstr "Διατήρηση ενός δρομέα"
+
+msgid "Move Selection"
+msgstr "Μετακίνηση επιλογής"

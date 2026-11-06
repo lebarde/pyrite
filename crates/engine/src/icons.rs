@@ -352,6 +352,7 @@ pub const ICONS: &[(&str, &str)] = &[
     ("window-maximize", "M6 6h12v12H6z"),
     ("window-restore", "M6 9h9v9H6z M9 9V6h9v9h-3"),
     ("type", "M5 7V4h14v3 M12 4v16 M9 20h6"),
+    ("text-cursor", "M9 4h6 M9 20h6 M12 4v16"),
     // A disc, half hatched.
     ("contrast", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M12 3v18 M12 7h4.5 M12 11h6 M12 15h5.5"),
     ("eye", "M2 12C5 6 19 6 22 12C19 18 5 18 2 12z M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"),
@@ -691,8 +692,14 @@ pub fn for_command(id: &str) -> &'static str {
         | "bookmark.open"
         | "workspace.showBookmarks" => "bookmark",
         "bookmark.addGroup" => "folder-plus",
+        "select.addCursor"
+        | "select.addCursorAbove"
+        | "select.addCursorBelow"
+        | "select.addNextOccurrence"
+        | "select.clearCursors" => "text-cursor",
         "edit.moveLineUp" => "arrow-up",
         "edit.moveLineDown" => "arrow-down",
+        "edit.moveSelection" => "folder-move",
         "link.preview" => "eye",
         "bookmark.remove" => "minus-circle",
         "bookmark.rename" => "edit",

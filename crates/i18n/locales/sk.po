@@ -2797,3 +2797,21 @@ msgstr "Presunúť riadok nadol"
 
 msgid "Edit › Lines"
 msgstr "Upraviť › Riadky"
+
+msgid "Add Cursor"
+msgstr "Pridať kurzor"
+
+msgid "Add Cursor Above"
+msgstr "Pridať kurzor nad"
+
+msgid "Add Cursor Below"
+msgstr "Pridať kurzor pod"
+
+msgid "Add Next Occurrence"
+msgstr "Pridať ďalší výskyt"
+
+msgid "Keep One Cursor"
+msgstr "Ponechať jeden kurzor"
+
+msgid "Move Selection"
+msgstr "Presunúť výber"

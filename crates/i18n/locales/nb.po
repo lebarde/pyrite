@@ -2792,3 +2792,21 @@ msgstr "Flytt linje ned"
 
 msgid "Edit › Lines"
 msgstr "Rediger › Linjer"
+
+msgid "Add Cursor"
+msgstr "Legg til markør"
+
+msgid "Add Cursor Above"
+msgstr "Legg til markør over"
+
+msgid "Add Cursor Below"
+msgstr "Legg til markør under"
+
+msgid "Add Next Occurrence"
+msgstr "Legg til neste forekomst"
+
+msgid "Keep One Cursor"
+msgstr "Behold én markør"
+
+msgid "Move Selection"
+msgstr "Flytt markering"

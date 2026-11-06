@@ -2793,3 +2793,21 @@ msgstr "Pindahkan baris ke bawah"
 
 msgid "Edit › Lines"
 msgstr "Sunting › Baris"
+
+msgid "Add Cursor"
+msgstr "Tambah kursor"
+
+msgid "Add Cursor Above"
+msgstr "Tambah kursor di atas"
+
+msgid "Add Cursor Below"
+msgstr "Tambah kursor di bawah"
+
+msgid "Add Next Occurrence"
+msgstr "Tambah kemunculan berikutnya"
+
+msgid "Keep One Cursor"
+msgstr "Pertahankan satu kursor"
+
+msgid "Move Selection"
+msgstr "Pindahkan pilihan"

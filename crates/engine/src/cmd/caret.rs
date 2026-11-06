@@ -34,37 +34,60 @@ params! {
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("caret.left", "Move Left", "Keyboard", left).caret().key("Left").keeps_document(),
-        CommandSpec::new("caret.right", "Move Right", "Keyboard", right).caret().key("Right").keeps_document(),
-        CommandSpec::new("caret.up", "Move Up", "Keyboard", up).caret().key("Up").keeps_document(),
-        CommandSpec::new("caret.down", "Move Down", "Keyboard", down).caret().key("Down").keeps_document(),
+        CommandSpec::new("caret.left", "Move Left", "Keyboard", left)
+            .caret()
+            .at_each_cursor()
+            .key("Left")
+            .keeps_document(),
+        CommandSpec::new("caret.right", "Move Right", "Keyboard", right)
+            .caret()
+            .at_each_cursor()
+            .key("Right")
+            .keeps_document(),
+        CommandSpec::new("caret.up", "Move Up", "Keyboard", up).caret().at_each_cursor().key("Up").keeps_document(),
+        CommandSpec::new("caret.down", "Move Down", "Keyboard", down)
+            .caret()
+            .at_each_cursor()
+            .key("Down")
+            .keeps_document(),
         CommandSpec::new("caret.wordLeft", "Previous Word", "Keyboard", word_left)
             .caret()
+            .at_each_cursor()
             .key("Mod+Left")
             .keeps_document(),
         CommandSpec::new("caret.wordRight", "Next Word", "Keyboard", word_right)
             .caret()
+            .at_each_cursor()
             .key("Mod+Right")
             .keeps_document(),
         CommandSpec::new("caret.paragraphUp", "Previous Paragraph", "Keyboard", paragraph_up)
             .caret()
+            .at_each_cursor()
             .key("Mod+Up")
             .keeps_document(),
         CommandSpec::new("caret.paragraphDown", "Next Paragraph", "Keyboard", paragraph_down)
             .caret()
+            .at_each_cursor()
             .key("Mod+Down")
             .keeps_document(),
         CommandSpec::new("caret.lineStart", "Start of Paragraph", "Keyboard", home)
             .caret()
+            .at_each_cursor()
             .key("Home")
             .keeps_document(),
-        CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end).caret().key("End").keeps_document(),
+        CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end)
+            .caret()
+            .at_each_cursor()
+            .key("End")
+            .keeps_document(),
         CommandSpec::new("caret.docStart", "Start of Document", "Keyboard", doc_start)
             .caret()
+            .at_each_cursor()
             .key("Mod+Home")
             .keeps_document(),
         CommandSpec::new("caret.docEnd", "End of Document", "Keyboard", doc_end)
             .caret()
+            .at_each_cursor()
             .key("Mod+End")
             .keeps_document(),
         CommandSpec::new("select.all", "Select All", "Edit › Selection", all).caret().key("Mod+A").keeps_document(),
@@ -112,12 +135,7 @@ fn vertical(s: &mut Session, v: &Extend, down: bool) -> CmdResult {
     let to = match target {
         None if down => s.tab.doc.end(),
         None => s.tab.doc.start(),
-        Some(b) => {
-            let column = s.tab.doc.block(f.block).and_then(|x| x.text.get(..f.off)).map_or(0, |t| t.chars().count());
-            let text = s.tab.doc.block(b).map_or("", |x| x.text.as_str());
-            let off = text.char_indices().nth(column).map_or(text.len(), |(i, _)| i);
-            pyrite_model::Pos::new(b, off)
-        }
+        Some(b) => super::cursors::same_column(&s.tab.doc, f, b),
     };
     place(s, v, to)
 }

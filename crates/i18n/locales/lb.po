@@ -2802,3 +2802,21 @@ msgstr "Zeil no ënne réckelen"
 
 msgid "Edit › Lines"
 msgstr "Beaarbechten › Zeilen"
+
+msgid "Add Cursor"
+msgstr "Cursor derbäisetzen"
+
+msgid "Add Cursor Above"
+msgstr "Cursor driwwer derbäisetzen"
+
+msgid "Add Cursor Below"
+msgstr "Cursor drënner derbäisetzen"
+
+msgid "Add Next Occurrence"
+msgstr "Nächst Virkommes derbäisetzen"
+
+msgid "Keep One Cursor"
+msgstr "Nëmmen ee Cursor behalen"
+
+msgid "Move Selection"
+msgstr "Auswiel réckelen"

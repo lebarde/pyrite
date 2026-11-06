@@ -69,13 +69,23 @@ params! {
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("format.bold", "Bold", "Home › Font", bold).key("Mod+B").example(r#"{"value": true}"#),
-        CommandSpec::new("format.italic", "Italic", "Home › Font", italic).key("Mod+I").example(r#"{"value": true}"#),
+        CommandSpec::new("format.bold", "Bold", "Home › Font", bold)
+            .at_each_cursor()
+            .key("Mod+B")
+            .example(r#"{"value": true}"#),
+        CommandSpec::new("format.italic", "Italic", "Home › Font", italic)
+            .at_each_cursor()
+            .key("Mod+I")
+            .example(r#"{"value": true}"#),
         CommandSpec::new("format.strikethrough", "Strikethrough", "Home › Font", strikethrough)
+            .at_each_cursor()
             .key("Mod+Shift+X")
             .example(r#"{"value": true}"#),
-        CommandSpec::new("format.highlight", "Highlight", "Home › Font", highlight).example(r#"{"value": true}"#),
+        CommandSpec::new("format.highlight", "Highlight", "Home › Font", highlight)
+            .at_each_cursor()
+            .example(r#"{"value": true}"#),
         CommandSpec::new("format.code", "Inline Code", "Home › Font", code)
+            .at_each_cursor()
             .key("Mod+Shift+`")
             .example(r#"{"value": true}"#),
         CommandSpec::new("format.heading", "Heading", "Home › Styles", heading).example(r#"{"level": 1}"#),

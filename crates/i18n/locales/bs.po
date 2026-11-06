@@ -2799,3 +2799,21 @@ msgstr "Pomjeri red dolje"
 
 msgid "Edit › Lines"
 msgstr "Uredi › Redovi"
+
+msgid "Add Cursor"
+msgstr "Dodaj kursor"
+
+msgid "Add Cursor Above"
+msgstr "Dodaj kursor iznad"
+
+msgid "Add Cursor Below"
+msgstr "Dodaj kursor ispod"
+
+msgid "Add Next Occurrence"
+msgstr "Dodaj sljedeće pojavljivanje"
+
+msgid "Keep One Cursor"
+msgstr "Zadrži jedan kursor"
+
+msgid "Move Selection"
+msgstr "Pomjeri odabir"

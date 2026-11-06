@@ -2799,3 +2799,21 @@ msgstr "Perkelti eilutę žemyn"
 
 msgid "Edit › Lines"
 msgstr "Redagavimas › Eilutės"
+
+msgid "Add Cursor"
+msgstr "Pridėti žymeklį"
+
+msgid "Add Cursor Above"
+msgstr "Pridėti žymeklį viršuje"
+
+msgid "Add Cursor Below"
+msgstr "Pridėti žymeklį apačioje"
+
+msgid "Add Next Occurrence"
+msgstr "Pridėti kitą atitikmenį"
+
+msgid "Keep One Cursor"
+msgstr "Palikti vieną žymeklį"
+
+msgid "Move Selection"
+msgstr "Perkelti žymėjimą"

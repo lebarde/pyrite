@@ -2800,3 +2800,21 @@ msgstr "Siirrä rivi alas"
 
 msgid "Edit › Lines"
 msgstr "Muokkaa › Rivit"
+
+msgid "Add Cursor"
+msgstr "Lisää kohdistin"
+
+msgid "Add Cursor Above"
+msgstr "Lisää kohdistin yläpuolelle"
+
+msgid "Add Cursor Below"
+msgstr "Lisää kohdistin alapuolelle"
+
+msgid "Add Next Occurrence"
+msgstr "Lisää seuraava esiintymä"
+
+msgid "Keep One Cursor"
+msgstr "Säilytä yksi kohdistin"
+
+msgid "Move Selection"
+msgstr "Siirrä valinta"

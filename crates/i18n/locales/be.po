@@ -2797,3 +2797,21 @@ msgstr "Перамясціць радок уніз"
 
 msgid "Edit › Lines"
 msgstr "Рэдагаванне › Радкі"
+
+msgid "Add Cursor"
+msgstr "Дадаць курсор"
+
+msgid "Add Cursor Above"
+msgstr "Дадаць курсор вышэй"
+
+msgid "Add Cursor Below"
+msgstr "Дадаць курсор ніжэй"
+
+msgid "Add Next Occurrence"
+msgstr "Дадаць наступнае супадзенне"
+
+msgid "Keep One Cursor"
+msgstr "Пакінуць адзін курсор"
+
+msgid "Move Selection"
+msgstr "Перамясціць вылучэнне"

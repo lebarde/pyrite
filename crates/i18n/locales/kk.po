@@ -2795,3 +2795,21 @@ msgstr "Жолды төмен жылжыту"
 
 msgid "Edit › Lines"
 msgstr "Өңдеу › Жолдар"
+
+msgid "Add Cursor"
+msgstr "Курсор қосу"
+
+msgid "Add Cursor Above"
+msgstr "Жоғарыға курсор қосу"
+
+msgid "Add Cursor Below"
+msgstr "Төменге курсор қосу"
+
+msgid "Add Next Occurrence"
+msgstr "Келесі сәйкестікті қосу"
+
+msgid "Keep One Cursor"
+msgstr "Бір курсор қалдыру"
+
+msgid "Move Selection"
+msgstr "Таңдауды жылжыту"

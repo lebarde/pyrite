@@ -2796,3 +2796,21 @@ msgstr "Přesunout řádek dolů"
 
 msgid "Edit › Lines"
 msgstr "Úpravy › Řádky"
+
+msgid "Add Cursor"
+msgstr "Přidat kurzor"
+
+msgid "Add Cursor Above"
+msgstr "Přidat kurzor nad"
+
+msgid "Add Cursor Below"
+msgstr "Přidat kurzor pod"
+
+msgid "Add Next Occurrence"
+msgstr "Přidat další výskyt"
+
+msgid "Keep One Cursor"
+msgstr "Ponechat jeden kurzor"
+
+msgid "Move Selection"
+msgstr "Přesunout výběr"

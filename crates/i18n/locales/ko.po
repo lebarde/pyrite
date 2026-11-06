@@ -2780,3 +2780,21 @@ msgstr "줄을 아래로 이동"
 
 msgid "Edit › Lines"
 msgstr "편집 › 줄"
+
+msgid "Add Cursor"
+msgstr "커서 추가"
+
+msgid "Add Cursor Above"
+msgstr "위에 커서 추가"
+
+msgid "Add Cursor Below"
+msgstr "아래에 커서 추가"
+
+msgid "Add Next Occurrence"
+msgstr "다음 항목 추가"
+
+msgid "Keep One Cursor"
+msgstr "커서 하나만 유지"
+
+msgid "Move Selection"
+msgstr "선택 영역 이동"

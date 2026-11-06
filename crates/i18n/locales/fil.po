@@ -2802,3 +2802,21 @@ msgstr "Ilipat ang linya pababa"
 
 msgid "Edit › Lines"
 msgstr "I-edit › Mga linya"
+
+msgid "Add Cursor"
+msgstr "Magdagdag ng cursor"
+
+msgid "Add Cursor Above"
+msgstr "Magdagdag ng cursor sa itaas"
+
+msgid "Add Cursor Below"
+msgstr "Magdagdag ng cursor sa ibaba"
+
+msgid "Add Next Occurrence"
+msgstr "Idagdag ang susunod na paglitaw"
+
+msgid "Keep One Cursor"
+msgstr "Panatilihin ang isang cursor"
+
+msgid "Move Selection"
+msgstr "Ilipat ang pinili"

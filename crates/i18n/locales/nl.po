@@ -2799,3 +2799,21 @@ msgstr "Regel omlaag verplaatsen"
 
 msgid "Edit › Lines"
 msgstr "Bewerken › Regels"
+
+msgid "Add Cursor"
+msgstr "Cursor toevoegen"
+
+msgid "Add Cursor Above"
+msgstr "Cursor erboven toevoegen"
+
+msgid "Add Cursor Below"
+msgstr "Cursor eronder toevoegen"
+
+msgid "Add Next Occurrence"
+msgstr "Volgende overeenkomst toevoegen"
+
+msgid "Keep One Cursor"
+msgstr "Eén cursor behouden"
+
+msgid "Move Selection"
+msgstr "Selectie verplaatsen"

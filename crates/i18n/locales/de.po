@@ -2896,3 +2896,21 @@ msgstr "Zeile nach unten verschieben"
 
 msgid "Edit › Lines"
 msgstr "Bearbeiten › Zeilen"
+
+msgid "Add Cursor"
+msgstr "Cursor hinzufügen"
+
+msgid "Add Cursor Above"
+msgstr "Cursor darüber hinzufügen"
+
+msgid "Add Cursor Below"
+msgstr "Cursor darunter hinzufügen"
+
+msgid "Add Next Occurrence"
+msgstr "Nächstes Vorkommen hinzufügen"
+
+msgid "Keep One Cursor"
+msgstr "Nur einen Cursor behalten"
+
+msgid "Move Selection"
+msgstr "Auswahl verschieben"

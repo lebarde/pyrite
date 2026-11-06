@@ -13,6 +13,7 @@ pub mod canvas;
 pub mod catalog;
 pub mod clock;
 pub mod cmd;
+pub mod cursors;
 pub mod desktop;
 pub mod disk;
 pub mod fuzzy;
@@ -138,6 +139,8 @@ pub struct CommandSpec {
     pub recordable: bool,
     /// Consecutive runs join one undo step (typing).
     pub joins_typing: bool,
+    /// What it does with several cursors.
+    pub cursors: cursors::Cursors,
     pub enabled: EnabledFn,
     pub run: RunFn,
 }
@@ -194,6 +197,7 @@ impl CommandSpec {
             moves_caret: false,
             recordable: true,
             joins_typing: false,
+            cursors: cursors::Cursors::One,
             enabled: always,
             run: Arc::new(run),
         }
@@ -289,6 +293,16 @@ impl CommandSpec {
     /// Consecutive runs join one undo step (`text.insert`).
     pub fn typing(mut self) -> Self {
         self.joins_typing = true;
+        self
+    }
+    /// It acts at each cursor ([`cursors::Cursors::Each`]).
+    pub fn at_each_cursor(mut self) -> Self {
+        self.cursors = cursors::Cursors::Each;
+        self
+    }
+    /// It manages the cursors itself ([`cursors::Cursors::Keep`]).
+    pub fn keep_cursors(mut self) -> Self {
+        self.cursors = cursors::Cursors::Keep;
         self
     }
     pub fn when(mut self, f: EnabledFn) -> Self {

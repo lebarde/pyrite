@@ -2797,3 +2797,21 @@ msgstr "Przenieś wiersz w dół"
 
 msgid "Edit › Lines"
 msgstr "Edycja › Wiersze"
+
+msgid "Add Cursor"
+msgstr "Dodaj kursor"
+
+msgid "Add Cursor Above"
+msgstr "Dodaj kursor powyżej"
+
+msgid "Add Cursor Below"
+msgstr "Dodaj kursor poniżej"
+
+msgid "Add Next Occurrence"
+msgstr "Dodaj następne wystąpienie"
+
+msgid "Keep One Cursor"
+msgstr "Zachowaj jeden kursor"
+
+msgid "Move Selection"
+msgstr "Przenieś zaznaczenie"

@@ -39,7 +39,7 @@ order of [gaps.md](docs/gaps.md):
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Opening a vault | 1,000 notes 0.12 s, 5,000 notes 0.49 s (was 5 min 43 s before S1) | measured once (2026-10-21, release, `pyrite-cli run --vault`, synthetic notes of 40 lines with links and tags); `indexing_thousands_of_notes_is_fast` bounds it in CI |
 | Alpha | reached on 2026-11-04 (the owner's call, after two weeks of hand use) | — |
-| Remaining to beta | ~22 h: #18, #20 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
+| Remaining to beta | ~11 h: #18, #20 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -63,6 +63,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-06 | #20: multiple cursors (`crate::cursors`: Alt+click, above and below, next occurrence; typing, deleting, Enter, paste, caret keys and inline formatting at each) and the selection dragged (`edit.moveSelection`) |
 | 2026-11-06 | #20: slash commands (`/` at a word's start lists the commands that change the note, under the caret) |
 | 2026-11-06 | #20: moving lines (`edit.moveLineUp`, `edit.moveLineDown`, Alt+Up, Alt+Down) |
 | 2026-11-06 | Focus Mode has its own keys (the owner's request): F11 is full screen only, Mod+F11, Shift+F11 and Mod+Shift+F11 run `workspace.toggleFocusMode`; the setting that made F11 go to Focus Mode and `workspace.setFullscreenMode` are gone |

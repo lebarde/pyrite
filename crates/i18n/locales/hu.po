@@ -2798,3 +2798,21 @@ msgstr "Sor mozgatása lefelé"
 
 msgid "Edit › Lines"
 msgstr "Szerkesztés › Sorok"
+
+msgid "Add Cursor"
+msgstr "Kurzor hozzáadása"
+
+msgid "Add Cursor Above"
+msgstr "Kurzor hozzáadása fölé"
+
+msgid "Add Cursor Below"
+msgstr "Kurzor hozzáadása alá"
+
+msgid "Add Next Occurrence"
+msgstr "Következő előfordulás hozzáadása"
+
+msgid "Keep One Cursor"
+msgstr "Egy kurzor megtartása"
+
+msgid "Move Selection"
+msgstr "Kijelölés áthelyezése"

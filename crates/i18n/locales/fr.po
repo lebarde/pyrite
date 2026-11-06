@@ -2893,3 +2893,21 @@ msgstr "Déplacer la ligne vers le bas"
 
 msgid "Edit › Lines"
 msgstr "Édition › Lignes"
+
+msgid "Add Cursor"
+msgstr "Ajouter un curseur"
+
+msgid "Add Cursor Above"
+msgstr "Ajouter un curseur au-dessus"
+
+msgid "Add Cursor Below"
+msgstr "Ajouter un curseur au-dessous"
+
+msgid "Add Next Occurrence"
+msgstr "Ajouter l’occurrence suivante"
+
+msgid "Keep One Cursor"
+msgstr "Garder un seul curseur"
+
+msgid "Move Selection"
+msgstr "Déplacer la sélection"

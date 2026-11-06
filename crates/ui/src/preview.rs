@@ -219,6 +219,7 @@ impl Preview {
                     let view = View {
                         doc: &open.doc,
                         sel: pyrite_engine::Selection::default(),
+                        others: &[],
                         tab: PREVIEW_TAB,
                         active: false,
                         title: None,

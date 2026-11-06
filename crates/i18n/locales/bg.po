@@ -2800,3 +2800,21 @@ msgstr "Преместване на реда надолу"
 
 msgid "Edit › Lines"
 msgstr "Редактиране › Редове"
+
+msgid "Add Cursor"
+msgstr "Добавяне на курсор"
+
+msgid "Add Cursor Above"
+msgstr "Добавяне на курсор отгоре"
+
+msgid "Add Cursor Below"
+msgstr "Добавяне на курсор отдолу"
+
+msgid "Add Next Occurrence"
+msgstr "Добавяне на следващото срещане"
+
+msgid "Keep One Cursor"
+msgstr "Запазване на един курсор"
+
+msgid "Move Selection"
+msgstr "Преместване на избраното"

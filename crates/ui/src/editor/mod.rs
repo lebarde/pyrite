@@ -65,6 +65,8 @@ struct Placed {
 pub struct View<'a> {
     pub doc: &'a Document,
     pub sel: Selection,
+    /// The other cursors of the active tab.
+    pub others: &'a [Selection],
     /// The tab's id (its scroll position is kept by it).
     pub tab: u64,
     /// The active tab: it has the caret and takes the mouse.
@@ -134,6 +136,8 @@ pub struct Editor {
     pub dim: bool,
     /// Focus Mode: the caret's line is kept in the middle of the view (typewriter scrolling).
     pub typewriter: bool,
+    /// The selection is being dragged somewhere.
+    dragging_text: bool,
     /// The visible height (for Page Up / Page Down).
     viewport_h: f32,
     /// The height of all the text, at the last frame.
@@ -226,7 +230,17 @@ impl Editor {
         // The title on top: the note's file name, without `.md` (Settings › Show inline title).
         let title = s.tab.path.as_deref().filter(|_| s.appearance.inline_title).and_then(|p| p.file_stem()?.to_str());
         let path = s.tab.path.as_deref();
-        let view = View { doc: &s.tab.doc, sel: s.tab.sel, tab: s.tab_id(), active: true, title, path, preview: false };
+        let others = s.tab.others.as_slice();
+        let view = View {
+            doc: &s.tab.doc,
+            sel: s.tab.sel,
+            others,
+            tab: s.tab_id(),
+            active: true,
+            title,
+            path,
+            preview: false,
+        };
         self.show_view(ui, look, s, view)
     }
 
@@ -717,12 +731,15 @@ impl Editor {
                 }
             }
             let text = doc.block(line.block).map_or("", |b| b.text.as_str());
-            // The selection, under the text.
-            if !sel.is_collapsed() && line.block >= sel_a.block && line.block <= sel_b.block {
-                let from = if line.block == sel_a.block { sel_a.off } else { 0 };
-                let to = if line.block == sel_b.block { sel_b.off } else { text.len() };
-                let fill = tint(line.layout.selection.background, &line.layout.selection);
-                paint_selection(painter, line, text, from, to, line.block < sel_b.block, fill);
+            // The selections, under the text.
+            for c in std::iter::once(&sel).chain(view.others).filter(|c| !c.is_collapsed()) {
+                let (a, b) = c.ordered();
+                if line.block >= a.block && line.block <= b.block {
+                    let from = if line.block == a.block { a.off } else { 0 };
+                    let to = if line.block == b.block { b.off } else { text.len() };
+                    let fill = tint(line.layout.selection.background, &line.layout.selection);
+                    paint_selection(painter, line, text, from, to, line.block < b.block, fill);
+                }
             }
             if !line.hide_text {
                 painter.galley(line.origin, Arc::clone(line.galley()), color(ls.color));
@@ -758,6 +775,16 @@ impl Editor {
         let r = line.caret_rect(text, focus.off);
         let ls = &line.layout.style;
         ui.painter().line_segment([r.left_top(), r.left_bottom()], Stroke::new(caret_width, tint(ls.caret(), ls)));
+        // The other cursors: those whose lines are in view.
+        for c in view.others {
+            if let Some(line) = lines.iter().find(|l| l.block == c.focus.block) {
+                let text = view.doc.block(line.block).map_or("", |b| b.text.as_str());
+                let r = line.caret_rect(text, c.focus.off);
+                let ls = &line.layout.style;
+                ui.painter()
+                    .line_segment([r.left_top(), r.left_bottom()], Stroke::new(caret_width, tint(ls.caret(), ls)));
+            }
+        }
         if self.reveal {
             let align = if self.typewriter { Some(egui::Align::Center) } else { None };
             ui.scroll_to_rect(r.expand(24.0), align);
@@ -818,6 +845,9 @@ impl Editor {
             }
             return;
         }
+        if self.drag_text(ui, resp, lines, view, mods.command, asked) {
+            return;
+        }
         if let Some(p) = resp.interact_pointer_pos()
             && let Some(pos) = hit_lines(lines, doc, p)
         {
@@ -846,6 +876,9 @@ impl Editor {
                 }
                 Some(Target::Link(pos, rendered)) => Some(Action::FollowLink(pos, rendered && mods.command)),
                 Some(Target::Note(path)) => Some(Action::OpenNote(path, mods.command)),
+                None if mods.alt && resp.clicked() => {
+                    Some(Action::Run("select.addCursor", serde_json::json!({"at": pos})))
+                }
                 None if resp.drag_started() || (resp.clicked() && !resp.dragged()) => {
                     Some(Action::Select(if mods.shift {
                         Selection { anchor: sel.anchor, focus: pos }
@@ -873,6 +906,47 @@ impl Editor {
                 *asked = Some(Action::Run(id, params));
             }
         });
+    }
+
+    /// Dragging the selection: a press inside it starts it, the place it would land shows as
+    /// a caret, letting go moves the text there (with Mod: copies it). Whether a drag of the
+    /// text is going on, so that the mouse doesn't select.
+    fn drag_text(
+        &mut self,
+        ui: &egui::Ui,
+        resp: &egui::Response,
+        lines: &[Line],
+        view: View<'_>,
+        copy: bool,
+        asked: &mut Option<Action>,
+    ) -> bool {
+        let (doc, sel) = (view.doc, view.sel);
+        if resp.drag_started() && !sel.is_collapsed() && view.others.is_empty() {
+            let origin = ui.input(|i| i.pointer.press_origin());
+            let (a, b) = sel.ordered();
+            self.dragging_text = origin.and_then(|p| hit_lines(lines, doc, p)).is_some_and(|p| a <= p && p < b);
+        }
+        if !self.dragging_text {
+            return false;
+        }
+        let over = resp.interact_pointer_pos().and_then(|p| hit_lines(lines, doc, p));
+        if resp.drag_stopped() {
+            self.dragging_text = false;
+            if let Some(to) = over {
+                *asked = Some(Action::Run("edit.moveSelection", serde_json::json!({"to": to, "copy": copy})));
+            }
+            return true;
+        }
+        ui.ctx().set_cursor_icon(if copy { egui::CursorIcon::Copy } else { egui::CursorIcon::Grabbing });
+        if let Some(to) = over
+            && let Some(line) = lines.iter().find(|l| l.block == to.block)
+        {
+            let text = doc.block(to.block).map_or("", |b| b.text.as_str());
+            let r = line.caret_rect(text, to.off);
+            let ls = &line.layout.style;
+            ui.painter().line_segment([r.left_top(), r.left_bottom()], Stroke::new(2.0, tint(ls.caret(), ls)));
+        }
+        true
     }
 
     /// The note's title on top, editable: Enter or leaving the field renames the note (Escape

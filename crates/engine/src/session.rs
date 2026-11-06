@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::appearance::Appearance;
+use crate::cursors::Cursors;
 use crate::graph::LinkGraph;
 use crate::io::FileAccess;
 use crate::{CmdError, CmdResult, Registry};
@@ -96,6 +97,7 @@ pub(crate) struct Snapshot {
     pub label: &'static str,
     pub doc: Document,
     pub sel: Selection,
+    pub others: Vec<Selection>,
 }
 
 /// Everything a failed command must put back: the active tab whole (note, selection, undo,
@@ -336,12 +338,19 @@ impl Session {
                 label: spec.label,
                 doc: self.tab.doc.clone(),
                 sel: self.tab.sel,
+                others: self.tab.others.clone(),
             }));
+        }
+        let each = self.depth == 0 && !self.tab.others.is_empty() && spec.cursors == Cursors::Each;
+        if spec.cursors == Cursors::One && (spec.mutates || spec.moves_caret || spec.loads) {
+            self.tab.others.clear();
         }
         let run = &spec.run;
         let timer = crate::log::Timer::start();
         self.depth += 1;
-        let caught = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(self, params)));
+        let caught = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            if each { crate::cursors::run_each(self, spec, params) } else { run(self, params) }
+        }));
         self.depth = self.depth.saturating_sub(1);
         let result = caught.unwrap_or_else(|payload| {
             let msg = payload
@@ -452,6 +461,10 @@ impl Session {
             anchor: self.tab.doc.clamp(self.tab.sel.anchor),
             focus: self.tab.doc.clamp(self.tab.sel.focus),
         };
+        let doc = &self.tab.doc;
+        for c in &mut self.tab.others {
+            *c = Selection { anchor: doc.clamp(c.anchor), focus: doc.clamp(c.focus) };
+        }
     }
 
     pub fn selected_text(&self) -> String {

@@ -2794,3 +2794,21 @@ msgstr "Satırı aşağı taşı"
 
 msgid "Edit › Lines"
 msgstr "Düzen › Satırlar"
+
+msgid "Add Cursor"
+msgstr "İmleç ekle"
+
+msgid "Add Cursor Above"
+msgstr "Yukarıya imleç ekle"
+
+msgid "Add Cursor Below"
+msgstr "Aşağıya imleç ekle"
+
+msgid "Add Next Occurrence"
+msgstr "Sonraki eşleşmeyi ekle"
+
+msgid "Keep One Cursor"
+msgstr "Tek imleç bırak"
+
+msgid "Move Selection"
+msgstr "Seçimi taşı"

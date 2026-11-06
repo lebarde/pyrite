@@ -2799,3 +2799,21 @@ msgstr "Переместить строку вниз"
 
 msgid "Edit › Lines"
 msgstr "Правка › Строки"
+
+msgid "Add Cursor"
+msgstr "Добавить курсор"
+
+msgid "Add Cursor Above"
+msgstr "Добавить курсор выше"
+
+msgid "Add Cursor Below"
+msgstr "Добавить курсор ниже"
+
+msgid "Add Next Occurrence"
+msgstr "Добавить следующее вхождение"
+
+msgid "Keep One Cursor"
+msgstr "Оставить один курсор"
+
+msgid "Move Selection"
+msgstr "Переместить выделение"

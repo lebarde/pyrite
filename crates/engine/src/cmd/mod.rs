@@ -5,6 +5,7 @@ pub mod appearance;
 pub mod bookmarks;
 pub mod canvas;
 pub mod caret;
+pub mod cursors;
 pub mod document;
 pub mod edit;
 pub mod file;
@@ -39,6 +40,7 @@ pub fn registry() -> Registry {
     v.extend(format::specs());
     v.extend(table::specs());
     v.extend(links::specs());
+    v.extend(cursors::specs());
     v.extend(preview::specs());
     v.extend(mentions::specs());
     v.extend(bookmarks::specs());

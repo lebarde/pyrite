@@ -2797,3 +2797,21 @@ msgstr "Færa línu niður"
 
 msgid "Edit › Lines"
 msgstr "Breyta › Línur"
+
+msgid "Add Cursor"
+msgstr "Bæta við bendli"
+
+msgid "Add Cursor Above"
+msgstr "Bæta við bendli fyrir ofan"
+
+msgid "Add Cursor Below"
+msgstr "Bæta við bendli fyrir neðan"
+
+msgid "Add Next Occurrence"
+msgstr "Bæta við næsta tilviki"
+
+msgid "Keep One Cursor"
+msgstr "Halda einum bendli"
+
+msgid "Move Selection"
+msgstr "Færa val"

@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-06 · **Change:** minor (slash commands) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-06 · **Change:** minor (multiple cursors, dragging text) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -36,7 +36,8 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Graph view | global and local graph, filters, groups, forces, animation | global and local graph in the note's place (`Mod+G`, toolbar button), animated force layout (Barnes–Hut), drag dots, pan, zoom around the pointer, hover lights the neighbourhood, click opens (Mod+click: new tab; a missing note is created), filters (path, tags, missing notes, orphans, depth), colour per top-level folder (with a legend under the filters), labels over a halo of the background, switches for the filters, Replay, zoom buttons and commands, a note's context menu, a graph in its own tab, a time-lapse of the vault's growth with a scrubbable bar (`graph.timelapse`; animated SVG export); `graph.data` and `graph.exportSvg` for agents; no force sliders, query groups or local graph in the sidebar yet | 🟡 |
 | Moving lines | Alt+Up/Down moves a line | `edit.moveLineUp`, `edit.moveLineDown`: the caret's line or the selection's | ✅ |
 | Slash commands | `/` lists commands in the note | `/` at a word's start lists the commands that change the note, under the caret; on by default, no setting (Obsidian's is a core plugin, off by default) | 🟡 |
-| Multiple cursors | Alt+click adds a cursor | none ([gaps.md](gaps.md) #20) | ❌ |
+| Multiple cursors | Alt+click adds a cursor | Alt+click adds or removes one; Mod+Alt+Up/Down above and below; Mod+D the word, then its next occurrence; each caret and selection drawn; Escape keeps the main one | ✅ |
+| Dragging text | a selection dragged moves the text | a drag from inside the selection moves it, with Mod copies it (`edit.moveSelection`); the place it lands shows as a caret | ✅ |
 | Callouts | rendered in Live Preview and Reading: a tinted box per type, an icon and a title, foldable | a tinted box per type (Obsidian's types and aliases, `--callout-color`), the title written or the type's name, folded (`-`) ones show their title until the caret enters; no icon, no click to unfold | 🟡 |
 | Code highlighting | coloured tokens in Live Preview and Reading | coloured tokens for 18 language families (keywords, strings, comments, numbers, types, functions, variables, keys), themed by `--code-*`; other languages plain | 🟡 |
 | Footnotes | `[^1]` a raised number; Reading gathers the definitions at the end, numbered | the label raised; definitions in place as "label. text" (`p.footnote-def`) | 🟡 |
@@ -49,6 +50,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | Multiple cursors, dragging text |
 | 2026-11-06 | minor | Slash commands |
 | 2026-11-06 | minor | Moving lines |
 | 2026-11-06 | minor | Page preview, bookmark groups |

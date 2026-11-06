@@ -2797,3 +2797,21 @@ msgstr "Flytta rad nedåt"
 
 msgid "Edit › Lines"
 msgstr "Redigera › Rader"
+
+msgid "Add Cursor"
+msgstr "Lägg till markör"
+
+msgid "Add Cursor Above"
+msgstr "Lägg till markör ovanför"
+
+msgid "Add Cursor Below"
+msgstr "Lägg till markör nedanför"
+
+msgid "Add Next Occurrence"
+msgstr "Lägg till nästa förekomst"
+
+msgid "Keep One Cursor"
+msgstr "Behåll en markör"
+
+msgid "Move Selection"
+msgstr "Flytta markering"

@@ -3271,3 +3271,79 @@ fn a_slash_lists_nothing_in_code_or_after_a_letter() {
         assert!(!h.state().suggest.is_open(), "{text:?} {typed:?}");
     }
 }
+
+/// Alt+click adds a cursor, typing goes to both, Escape keeps the main one.
+#[test]
+fn alt_click_adds_a_cursor_and_escape_clears_them() {
+    let mut h = typing_in("first\nsecond");
+    let doc = h.state().session.tab.doc.clone();
+    let p = h.state().editor.point_of(&doc, pyrite_engine::model::Pos::new(0, 5)).expect("the line is shown");
+    h.hover_at(p);
+    h.run();
+    h.event(egui::Event::ModifiersChanged(Modifiers::ALT));
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::ALT,
+        });
+    }
+    h.step();
+    h.event(egui::Event::ModifiersChanged(Modifiers::NONE));
+    h.run();
+    assert_eq!(h.state().session.tab.others.len(), 1, "{:?}", h.state().session.tab.sel);
+    h.event(egui::Event::Text("!".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "first!\nsecond!");
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.state().session.tab.others.is_empty());
+    h.event(egui::Event::Text("?".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "first!?\nsecond!", "the last added is the main one");
+}
+
+/// Up and Down move every cursor, a source line each.
+#[test]
+fn up_and_down_move_every_cursor() {
+    let mut h = typing_in("ab\ncd\nef");
+    h.state_mut().run("select.addCursorAbove", json!({}));
+    h.run();
+    h.key_press(Key::ArrowUp);
+    h.run();
+    h.event(egui::Event::Text("!".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "ab!\ncd!\nef");
+}
+
+/// Dragging the selection with the mouse moves the text; a drag from outside it selects.
+#[test]
+fn the_selection_is_dragged_to_another_line() {
+    let mut h = typing_in("word here\nthere");
+    let select = json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 4}});
+    h.state_mut().run("select.set", select);
+    h.run();
+    let at = |h: &Harness<'static, App>, block, off| {
+        h.state().editor.point_of(&h.state().session.tab.doc, pyrite_engine::model::Pos::new(block, off)).unwrap()
+    };
+    let (from, to) = (at(&h, 0, 2), at(&h, 1, 5));
+    let button = |pos, pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: Modifiers::NONE,
+    };
+    h.hover_at(from);
+    h.step();
+    h.event(button(from, true));
+    h.step();
+    h.hover_at(from + (to - from) * 0.5);
+    h.step();
+    h.hover_at(to);
+    h.step();
+    h.event(button(to, false));
+    h.step();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), " here\ntherewore".replace("wore", "word"));
+}

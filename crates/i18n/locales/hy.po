@@ -2797,3 +2797,21 @@ msgstr "Տեղափոխել տողը վար"
 
 msgid "Edit › Lines"
 msgstr "Խմբագրել › Տողեր"
+
+msgid "Add Cursor"
+msgstr "Ավելացնել կուրսոր"
+
+msgid "Add Cursor Above"
+msgstr "Ավելացնել կուրսոր վերևում"
+
+msgid "Add Cursor Below"
+msgstr "Ավելացնել կուրսոր ներքևում"
+
+msgid "Add Next Occurrence"
+msgstr "Ավելացնել հաջորդ համընկնումը"
+
+msgid "Keep One Cursor"
+msgstr "Թողնել մեկ կուրսոր"
+
+msgid "Move Selection"
+msgstr "Տեղափոխել ընտրվածը"

@@ -120,6 +120,11 @@ impl App {
                 _ => {}
             }
         }
+        // Escape goes back to one cursor, before anything else it does.
+        if key == Key::Escape && !self.session.tab.others.is_empty() {
+            self.run("select.clearCursors", json!({}));
+            return;
+        }
         // Escape leaves Focus Mode.
         if key == Key::Escape && self.session.focus_mode() {
             self.run("workspace.toggleFocusMode", json!({"value": false}));
@@ -160,7 +165,10 @@ impl App {
         if vertical && !modifiers.command && !modifiers.alt {
             let down = matches!(key, Key::ArrowDown | Key::PageDown);
             let page = matches!(key, Key::PageUp | Key::PageDown);
-            let to = self.editor.vertical(&self.session.tab.doc, self.session.tab.sel.focus, down, page);
+            // Several cursors each go a source line: only one could follow the rows on screen.
+            let alone = self.session.tab.others.is_empty();
+            let to =
+                self.editor.vertical(&self.session.tab.doc, self.session.tab.sel.focus, down, page).filter(|_| alone);
             if let Some(to) = to {
                 let anchor = if modifiers.shift { self.session.tab.sel.anchor } else { to };
                 self.run("select.set", json!({"anchor": anchor, "focus": to}));

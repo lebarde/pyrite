@@ -64,7 +64,9 @@ fn cli_vault_workflow_end_to_end() {
 
     let note_path = dir.join("daily/today.md");
     let cmd_insert = r##"text.insert={"text":"# Today\nCheck [[tasks]] note"}"##;
-    let cmd_save = format!(r#"file.save={{"path":"{}"}}"#, note_path.display());
+    // (`/`: a Windows path's `\` would be an escape in the JSON.)
+    let saved_to = note_path.display().to_string().replace('\\', "/");
+    let cmd_save = format!(r#"file.save={{"path":"{saved_to}"}}"#);
 
     let run_out = cli().args(["run", "--cmd", "file.new", "--cmd", cmd_insert, "--cmd", &cmd_save]).output().unwrap();
     assert!(run_out.status.success(), "{}", String::from_utf8_lossy(&run_out.stderr));

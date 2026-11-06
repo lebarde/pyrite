@@ -739,6 +739,7 @@ impl App {
         if let Some(text) = self.copied.take() {
             ctx.copy_text(text);
         }
+        self.look.atlas_used(&ctx);
     }
 
     /// Open in the file manager the folder a command named (the engine only names it).

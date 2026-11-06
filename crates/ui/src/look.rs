@@ -308,7 +308,7 @@ pub struct Look {
     next_system: Option<Vec<SystemFamily>>,
     /// How many times egui rebuilt its glyph atlas (see [`Look::watch_atlas`]).
     atlas_epoch: u64,
-    /// The atlas' fill ratio at the last frame, and the scale it was drawn at.
+    /// The atlas' fill ratio at the end of the last frame, and the scale it was drawn at.
     atlas_seen: (f32, f32),
     /// Nodes asked for that are not in the style tree's vocabulary (tests check it stays
     /// empty: a theme must be able to reach every node the UI paints).
@@ -380,6 +380,18 @@ impl Look {
     pub fn watch_atlas(&mut self, ctx: &egui::Context) {
         let seen = (ctx.fonts(|f| f.font_atlas_fill_ratio()), ctx.pixels_per_point());
         self.note_atlas(seen);
+    }
+
+    /// Note how full the atlas is at the end of a frame. Measured only as a frame starts, an
+    /// atlas rebuilt just after the first frames goes unseen: both starts see it nearly empty,
+    /// the text of the frame between them lost (the first thing the web version showed).
+    pub fn atlas_used(&mut self, ctx: &egui::Context) {
+        self.note_fill(ctx.fonts(|f| f.font_atlas_fill_ratio()));
+    }
+
+    /// [`Look::atlas_used`] with the atlas' fill ratio.
+    pub fn note_fill(&mut self, fill: f32) {
+        self.atlas_seen.0 = fill;
     }
 
     /// [`Look::watch_atlas`] with the atlas' fill ratio and the scale: a fill that went down

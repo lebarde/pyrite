@@ -571,16 +571,17 @@ fn the_explorer_sorts_its_files() {
     h.get_by_label("Name (Z to A)").click();
     h.run();
     assert_eq!(names(&mut h.state_mut().session), ["sub", "zebra.md", "A.md"]);
-    for (order, want) in [
-        ("modifiedOld", ["sub", "zebra.md", "A.md"]),
-        ("modifiedNew", ["sub", "A.md", "zebra.md"]),
-        ("createdNew", ["sub", "zebra.md", "A.md"]),
-    ] {
+    let born = |name: &str| std::fs::metadata(dir.join(name)).and_then(|m| m.created()).ok();
+    // (Not every file system dates a file's creation: some answer with its last change.)
+    let dated = born("zebra.md") >= born("A.md");
+    let created = dated.then_some(("createdNew", ["sub", "zebra.md", "A.md"]));
+    let orders = [("modifiedOld", ["sub", "zebra.md", "A.md"]), ("modifiedNew", ["sub", "A.md", "zebra.md"])];
+    for (order, want) in orders.into_iter().chain(created) {
         h.state_mut().run("files.setSort", json!({"order": order}));
         assert_eq!(names(&mut h.state_mut().session), want, "{order}");
     }
     let options = std::fs::read_to_string(dir.join(".pyrite/options.json")).unwrap();
-    assert!(options.contains("createdNew"), "{options}");
+    assert!(options.contains(if dated { "createdNew" } else { "modifiedNew" }), "{options}");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -979,6 +980,11 @@ fn the_inline_title_refuses_a_slash() {
     h.run();
     assert!(dir.join("PlanB v2.md").exists(), "renamed without the refused characters");
     assert!(!dir.join("A.md").exists() && !dir.join("Plan").exists());
+    if cfg!(windows) {
+        // (Windows has no such names.)
+        let _ = std::fs::remove_dir_all(&dir);
+        return;
+    }
     // A name made elsewhere with a `:` stays as it is when the title is only visited.
     std::fs::write(dir.join("Q: old.md"), "text").unwrap();
     h.state_mut().run("vault.refresh", json!({}));
@@ -3413,4 +3419,25 @@ fn downloading_a_dictionary_warns_first() {
     h.run();
     assert!(h.state().download.is_none());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// An atlas rebuilt between two frames' starts, both seeing it nearly empty, is still noticed
+/// by what the frame between them put in it (the web version's first screen, its text garbled).
+#[test]
+fn an_atlas_rebuilt_early_is_noticed() {
+    let mut h = harness(Session::new(pyrite_engine::model::Document::from_text("text").unwrap()));
+    h.run();
+    let look = &mut h.state_mut().look;
+    let before = look.fonts_key();
+    look.note_atlas((0.01, 1.0));
+    let same = look.fonts_key();
+    look.note_fill(0.3);
+    look.note_atlas((0.01, 1.0));
+    assert_ne!(look.fonts_key(), same, "{before}");
+    look.note_fill(0.3);
+    look.note_atlas((0.3, 1.0));
+    let steady = look.fonts_key();
+    look.note_fill(0.3);
+    look.note_atlas((0.3, 1.0));
+    assert_eq!(look.fonts_key(), steady, "nothing rebuilt");
 }

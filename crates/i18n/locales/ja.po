@@ -2772,3 +2772,12 @@ msgstr "検索"
 
 msgid "Toggle Focus Mode"
 msgstr "集中モードの切り替え"
+
+msgid "Move Line Up"
+msgstr "行を上へ移動"
+
+msgid "Move Line Down"
+msgstr "行を下へ移動"
+
+msgid "Edit › Lines"
+msgstr "編集 › 行"

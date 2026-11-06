@@ -2793,3 +2793,12 @@ msgstr "Sich"
 
 msgid "Toggle Focus Mode"
 msgstr "Fokusmodus ëmschalten"
+
+msgid "Move Line Up"
+msgstr "Zeil no uewe réckelen"
+
+msgid "Move Line Down"
+msgstr "Zeil no ënne réckelen"
+
+msgid "Edit › Lines"
+msgstr "Beaarbechten › Zeilen"

@@ -2789,3 +2789,12 @@ msgstr "Keresés"
 
 msgid "Toggle Focus Mode"
 msgstr "Fókusz mód be/ki"
+
+msgid "Move Line Up"
+msgstr "Sor mozgatása felfelé"
+
+msgid "Move Line Down"
+msgstr "Sor mozgatása lefelé"
+
+msgid "Edit › Lines"
+msgstr "Szerkesztés › Sorok"

@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-06 · **Change:** minor (page preview, bookmark groups) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-06 · **Change:** minor (moving lines) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -47,6 +47,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | Moving lines |
 | 2026-11-06 | minor | Page preview, bookmark groups |
 | 2026-11-05 | minor | Pinned and stacked tabs, tabs dragged, panes reopened |
 | 2026-11-05 | minor | Properties: typed fields, in the panel and on top of the note |

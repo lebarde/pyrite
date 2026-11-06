@@ -2790,3 +2790,12 @@ msgstr "Bilaketa"
 
 msgid "Toggle Focus Mode"
 msgstr "Txandakatu kontzentrazio modua"
+
+msgid "Move Line Up"
+msgstr "Eraman lerroa gora"
+
+msgid "Move Line Down"
+msgstr "Eraman lerroa behera"
+
+msgid "Edit › Lines"
+msgstr "Editatu › Lerroak"

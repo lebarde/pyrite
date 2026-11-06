@@ -2790,3 +2790,12 @@ msgstr "Zoeken"
 
 msgid "Toggle Focus Mode"
 msgstr "Focusmodus aan/uit"
+
+msgid "Move Line Up"
+msgstr "Regel omhoog verplaatsen"
+
+msgid "Move Line Down"
+msgstr "Regel omlaag verplaatsen"
+
+msgid "Edit › Lines"
+msgstr "Bewerken › Regels"

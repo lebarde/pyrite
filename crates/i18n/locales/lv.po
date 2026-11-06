@@ -2789,3 +2789,12 @@ msgstr "Meklēšana"
 
 msgid "Toggle Focus Mode"
 msgstr "Pārslēgt fokusa režīmu"
+
+msgid "Move Line Up"
+msgstr "Pārvietot rindu augšup"
+
+msgid "Move Line Down"
+msgstr "Pārvietot rindu lejup"
+
+msgid "Edit › Lines"
+msgstr "Rediģēt › Rindas"

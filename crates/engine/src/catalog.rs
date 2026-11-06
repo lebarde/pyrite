@@ -69,6 +69,8 @@ Bookmarks|Edit|Bookmark Folder|bookmark.addFolder
 Bookmarks|Edit|Bookmark Search|bookmark.addSearch
 Bookmarks|Edit|Remove, Rename, Reorder Bookmarks|bookmark.remove
 Bookmarks|Edit|Bookmark Groups|bookmark.addGroup
+Edit|Lines|Move Line Up|edit.moveLineUp
+Edit|Lines|Move Line Down|edit.moveLineDown
 Bookmarks|Navigation|Show Bookmarks|workspace.showBookmarks
 Bookmarks|Navigation|Open Bookmark|bookmark.open
 Navigation|Notes|Open Random Note|nav.openRandomNote

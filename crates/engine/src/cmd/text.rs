@@ -16,6 +16,12 @@ params! {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("text.insert", "Type Text", "Keyboard", insert).typing().example(r#"{"text": "Hello"}"#),
+        CommandSpec::new("edit.moveLineUp", "Move Line Up", "Edit › Lines", |s, _: NoParams| move_lines(s, false))
+            .key("Alt+Up")
+            .note("the caret's line, or the lines of the selection"),
+        CommandSpec::new("edit.moveLineDown", "Move Line Down", "Edit › Lines", |s, _: NoParams| move_lines(s, true))
+            .key("Alt+Down")
+            .note("the caret's line, or the lines of the selection"),
         CommandSpec::new("text.enter", "New Paragraph", "Keyboard", enter).key("Enter"),
         CommandSpec::new("text.backspace", "Delete Backward", "Keyboard", backspace).key("Backspace").when(deletes),
         CommandSpec::new("text.delete", "Delete Forward", "Keyboard", delete).key("Delete").when(deletes),
@@ -135,4 +141,17 @@ fn delete_word_forward(s: &mut Session, _: NoParams) -> CmdResult {
     let at = s.tab.doc.delete_range(s.tab.sel.focus, to)?;
     s.tab.sel = Selection::caret(at);
     Ok(json!({"caret": at}))
+}
+
+/// Move the selection's lines one line up or down, the selection with them. A selection
+/// ending at a line's very start doesn't hold that line.
+fn move_lines(s: &mut Session, down: bool) -> CmdResult {
+    let (from, to) = s.tab.sel.ordered();
+    let last = if to.off == 0 && to.block > from.block { to.block } else { to.block.saturating_add(1) };
+    if s.tab.doc.move_lines(from.block..last, down) {
+        let shift =
+            |p: Pos| Pos { block: if down { p.block.saturating_add(1) } else { p.block.saturating_sub(1) }, ..p };
+        s.tab.sel = Selection { anchor: shift(s.tab.sel.anchor), focus: shift(s.tab.sel.focus) };
+    }
+    Ok(json!({"block": s.tab.sel.focus.block}))
 }

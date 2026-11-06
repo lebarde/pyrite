@@ -2789,3 +2789,12 @@ msgstr "Пребарување"
 
 msgid "Toggle Focus Mode"
 msgstr "Вклучи/исклучи режим на фокус"
+
+msgid "Move Line Up"
+msgstr "Премести го редот нагоре"
+
+msgid "Move Line Down"
+msgstr "Премести го редот надолу"
+
+msgid "Edit › Lines"
+msgstr "Уредување › Редови"

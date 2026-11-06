@@ -2782,3 +2782,12 @@ msgstr "Søgning"
 
 msgid "Toggle Focus Mode"
 msgstr "Slå fokustilstand til/fra"
+
+msgid "Move Line Up"
+msgstr "Flyt linje op"
+
+msgid "Move Line Down"
+msgstr "Flyt linje ned"
+
+msgid "Edit › Lines"
+msgstr "Redigér › Linjer"

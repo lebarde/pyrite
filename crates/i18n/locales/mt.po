@@ -2795,3 +2795,12 @@ msgstr "Tfittxija"
 
 msgid "Toggle Focus Mode"
 msgstr "Ibdel il-Modalità Fokus"
+
+msgid "Move Line Up"
+msgstr "Mexxi l-linja ’l fuq"
+
+msgid "Move Line Down"
+msgstr "Mexxi l-linja ’l isfel"
+
+msgid "Edit › Lines"
+msgstr "Editja › Linji"

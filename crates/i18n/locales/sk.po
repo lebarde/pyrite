@@ -2788,3 +2788,12 @@ msgstr "Hľadanie"
 
 msgid "Toggle Focus Mode"
 msgstr "Prepnúť režim sústredenia"
+
+msgid "Move Line Up"
+msgstr "Presunúť riadok nahor"
+
+msgid "Move Line Down"
+msgstr "Presunúť riadok nadol"
+
+msgid "Edit › Lines"
+msgstr "Upraviť › Riadky"

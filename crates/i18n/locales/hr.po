@@ -2790,3 +2790,12 @@ msgstr "Pretraga"
 
 msgid "Toggle Focus Mode"
 msgstr "Uključi/isključi način fokusa"
+
+msgid "Move Line Up"
+msgstr "Pomakni redak gore"
+
+msgid "Move Line Down"
+msgstr "Pomakni redak dolje"
+
+msgid "Edit › Lines"
+msgstr "Uredi › Retci"

@@ -2798,3 +2798,12 @@ msgstr "Chwilio"
 
 msgid "Toggle Focus Mode"
 msgstr "Toglo’r modd ffocws"
+
+msgid "Move Line Up"
+msgstr "Symud y llinell i fyny"
+
+msgid "Move Line Down"
+msgstr "Symud y llinell i lawr"
+
+msgid "Edit › Lines"
+msgstr "Golygu › Llinellau"

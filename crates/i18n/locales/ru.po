@@ -2790,3 +2790,12 @@ msgstr "Поиск"
 
 msgid "Toggle Focus Mode"
 msgstr "Переключить режим концентрации"
+
+msgid "Move Line Up"
+msgstr "Переместить строку вверх"
+
+msgid "Move Line Down"
+msgstr "Переместить строку вниз"
+
+msgid "Edit › Lines"
+msgstr "Правка › Строки"

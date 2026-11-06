@@ -2771,3 +2771,12 @@ msgstr "검색"
 
 msgid "Toggle Focus Mode"
 msgstr "집중 모드 전환"
+
+msgid "Move Line Up"
+msgstr "줄을 위로 이동"
+
+msgid "Move Line Down"
+msgstr "줄을 아래로 이동"
+
+msgid "Edit › Lines"
+msgstr "편집 › 줄"

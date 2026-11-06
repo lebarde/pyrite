@@ -2790,3 +2790,12 @@ msgstr "Iskanje"
 
 msgid "Toggle Focus Mode"
 msgstr "Preklopi način osredotočenosti"
+
+msgid "Move Line Up"
+msgstr "Premakni vrstico navzgor"
+
+msgid "Move Line Down"
+msgstr "Premakni vrstico navzdol"
+
+msgid "Edit › Lines"
+msgstr "Urejanje › Vrstice"

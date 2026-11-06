@@ -691,6 +691,8 @@ pub fn for_command(id: &str) -> &'static str {
         | "bookmark.open"
         | "workspace.showBookmarks" => "bookmark",
         "bookmark.addGroup" => "folder-plus",
+        "edit.moveLineUp" => "arrow-up",
+        "edit.moveLineDown" => "arrow-down",
         "link.preview" => "eye",
         "bookmark.remove" => "minus-circle",
         "bookmark.rename" => "edit",

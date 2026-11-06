@@ -2788,3 +2788,12 @@ msgstr "Sökning"
 
 msgid "Toggle Focus Mode"
 msgstr "Växla fokusläge"
+
+msgid "Move Line Up"
+msgstr "Flytta rad uppåt"
+
+msgid "Move Line Down"
+msgstr "Flytta rad nedåt"
+
+msgid "Edit › Lines"
+msgstr "Redigera › Rader"

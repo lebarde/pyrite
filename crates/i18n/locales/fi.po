@@ -2791,3 +2791,12 @@ msgstr "Haku"
 
 msgid "Toggle Focus Mode"
 msgstr "Keskittymistila päälle/pois"
+
+msgid "Move Line Up"
+msgstr "Siirrä rivi ylös"
+
+msgid "Move Line Down"
+msgstr "Siirrä rivi alas"
+
+msgid "Edit › Lines"
+msgstr "Muokkaa › Rivit"

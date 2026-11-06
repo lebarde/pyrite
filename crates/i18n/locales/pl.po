@@ -2788,3 +2788,12 @@ msgstr "Wyszukiwanie"
 
 msgid "Toggle Focus Mode"
 msgstr "Przełącz tryb skupienia"
+
+msgid "Move Line Up"
+msgstr "Przenieś wiersz w górę"
+
+msgid "Move Line Down"
+msgstr "Przenieś wiersz w dół"
+
+msgid "Edit › Lines"
+msgstr "Edycja › Wiersze"

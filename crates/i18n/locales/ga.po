@@ -2798,3 +2798,12 @@ msgstr "Cuardach"
 
 msgid "Toggle Focus Mode"
 msgstr "Scoránaigh an mód fócais"
+
+msgid "Move Line Up"
+msgstr "Bog an líne suas"
+
+msgid "Move Line Down"
+msgstr "Bog an líne síos"
+
+msgid "Edit › Lines"
+msgstr "Eagar › Línte"

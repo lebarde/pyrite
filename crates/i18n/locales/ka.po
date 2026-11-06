@@ -2785,3 +2785,12 @@ msgstr "ძიება"
 
 msgid "Toggle Focus Mode"
 msgstr "ფოკუსის რეჟიმის გადართვა"
+
+msgid "Move Line Up"
+msgstr "ხაზის ზემოთ გადატანა"
+
+msgid "Move Line Down"
+msgstr "ხაზის ქვემოთ გადატანა"
+
+msgid "Edit › Lines"
+msgstr "რედაქტირება › ხაზები"

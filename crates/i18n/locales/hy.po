@@ -2788,3 +2788,12 @@ msgstr "Որոնում"
 
 msgid "Toggle Focus Mode"
 msgstr "Փոխարկել կենտրոնացման ռեժիմը"
+
+msgid "Move Line Up"
+msgstr "Տեղափոխել տողը վեր"
+
+msgid "Move Line Down"
+msgstr "Տեղափոխել տողը վար"
+
+msgid "Edit › Lines"
+msgstr "Խմբագրել › Տողեր"

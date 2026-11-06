@@ -2793,3 +2793,12 @@ msgstr "Paghahanap"
 
 msgid "Toggle Focus Mode"
 msgstr "I-toggle ang Focus Mode"
+
+msgid "Move Line Up"
+msgstr "Ilipat ang linya pataas"
+
+msgid "Move Line Down"
+msgstr "Ilipat ang linya pababa"
+
+msgid "Edit › Lines"
+msgstr "I-edit › Mga linya"

@@ -2879,3 +2879,12 @@ msgstr "Pesquisa"
 
 msgid "Toggle Focus Mode"
 msgstr "Alternar modo Concentração"
+
+msgid "Move Line Up"
+msgstr "Mover linha para cima"
+
+msgid "Move Line Down"
+msgstr "Mover linha para baixo"
+
+msgid "Edit › Lines"
+msgstr "Editar › Linhas"

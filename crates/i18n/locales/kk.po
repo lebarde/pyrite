@@ -2786,3 +2786,12 @@ msgstr "Іздеу"
 
 msgid "Toggle Focus Mode"
 msgstr "Зейін режимін ауыстыру"
+
+msgid "Move Line Up"
+msgstr "Жолды жоғары жылжыту"
+
+msgid "Move Line Down"
+msgstr "Жолды төмен жылжыту"
+
+msgid "Edit › Lines"
+msgstr "Өңдеу › Жолдар"

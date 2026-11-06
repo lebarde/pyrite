@@ -2770,3 +2770,12 @@ msgstr "搜尋"
 
 msgid "Toggle Focus Mode"
 msgstr "切換專注模式"
+
+msgid "Move Line Up"
+msgstr "上移行"
+
+msgid "Move Line Down"
+msgstr "下移行"
+
+msgid "Edit › Lines"
+msgstr "編輯 › 行"

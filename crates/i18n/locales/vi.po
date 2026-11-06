@@ -2780,3 +2780,12 @@ msgstr "Tìm kiếm"
 
 msgid "Toggle Focus Mode"
 msgstr "Bật/tắt chế độ Tập trung"
+
+msgid "Move Line Up"
+msgstr "Di chuyển dòng lên"
+
+msgid "Move Line Down"
+msgstr "Di chuyển dòng xuống"
+
+msgid "Edit › Lines"
+msgstr "Sửa › Dòng"

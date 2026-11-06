@@ -3204,3 +3204,15 @@ fn bookmark_groups_show_and_fold() {
     assert!(h.query_by_label("Title").is_some(), "the form asks for its title");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Alt+Up moves the caret's line, in the window too (the caret's keys let it through).
+#[test]
+fn alt_up_moves_the_line() {
+    let mut s = Session::new(pyrite_engine::model::Document::from_text("one\ntwo").unwrap());
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 1}, "focus": {"block": 1, "off": 1}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::ALT, Key::ArrowUp);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "two\none");
+}

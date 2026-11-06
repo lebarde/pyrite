@@ -2784,3 +2784,12 @@ msgstr "Otsing"
 
 msgid "Toggle Focus Mode"
 msgstr "Lülita keskendumisrežiim sisse/välja"
+
+msgid "Move Line Up"
+msgstr "Liiguta rida üles"
+
+msgid "Move Line Down"
+msgstr "Liiguta rida alla"
+
+msgid "Edit › Lines"
+msgstr "Redigeeri › Read"

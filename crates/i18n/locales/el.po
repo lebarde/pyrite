@@ -2794,3 +2794,12 @@ msgstr "Αναζήτηση"
 
 msgid "Toggle Focus Mode"
 msgstr "Εναλλαγή λειτουργίας εστίασης"
+
+msgid "Move Line Up"
+msgstr "Μετακίνηση γραμμής πάνω"
+
+msgid "Move Line Down"
+msgstr "Μετακίνηση γραμμής κάτω"
+
+msgid "Edit › Lines"
+msgstr "Επεξεργασία › Γραμμές"

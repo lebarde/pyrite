@@ -2784,3 +2784,12 @@ msgstr "Axtarış"
 
 msgid "Toggle Focus Mode"
 msgstr "Fokus rejimini aç/bağla"
+
+msgid "Move Line Up"
+msgstr "Sətri yuxarı apar"
+
+msgid "Move Line Down"
+msgstr "Sətri aşağı apar"
+
+msgid "Edit › Lines"
+msgstr "Redaktə › Sətirlər"

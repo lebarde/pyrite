@@ -2785,3 +2785,12 @@ msgstr "Arama"
 
 msgid "Toggle Focus Mode"
 msgstr "Odak modunu aç/kapat"
+
+msgid "Move Line Up"
+msgstr "Satırı yukarı taşı"
+
+msgid "Move Line Down"
+msgstr "Satırı aşağı taşı"
+
+msgid "Edit › Lines"
+msgstr "Düzen › Satırlar"

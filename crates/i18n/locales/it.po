@@ -2882,3 +2882,12 @@ msgstr "Ricerca"
 
 msgid "Toggle Focus Mode"
 msgstr "Attiva/disattiva modalità Concentrazione"
+
+msgid "Move Line Up"
+msgstr "Sposta riga in alto"
+
+msgid "Move Line Down"
+msgstr "Sposta riga in basso"
+
+msgid "Edit › Lines"
+msgstr "Modifica › Righe"

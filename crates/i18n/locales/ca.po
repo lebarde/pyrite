@@ -2790,3 +2790,12 @@ msgstr "Cerca"
 
 msgid "Toggle Focus Mode"
 msgstr "Commuta el mode de concentració"
+
+msgid "Move Line Up"
+msgstr "Mou la línia amunt"
+
+msgid "Move Line Down"
+msgstr "Mou la línia avall"
+
+msgid "Edit › Lines"
+msgstr "Edició › Línies"

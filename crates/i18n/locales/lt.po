@@ -2790,3 +2790,12 @@ msgstr "Paieška"
 
 msgid "Toggle Focus Mode"
 msgstr "Perjungti susitelkimo režimą"
+
+msgid "Move Line Up"
+msgstr "Perkelti eilutę aukštyn"
+
+msgid "Move Line Down"
+msgstr "Perkelti eilutę žemyn"
+
+msgid "Edit › Lines"
+msgstr "Redagavimas › Eilutės"

@@ -12,6 +12,7 @@
 //! - [`VaultItem`]: hierarchical folder/note tree representation.
 
 use std::collections::BTreeMap;
+use std::ops::Range;
 use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
@@ -449,6 +450,20 @@ impl Document {
     /// The fenced code blocks ([`line::fences`]).
     pub fn fences(&self) -> Vec<line::Fence> {
         line::fences(self.blocks.iter().map(|b| b.text.as_str()))
+    }
+
+    /// Move the lines `lines` past the line above or below them, which goes to their other
+    /// side. `false`: they are at that end of the note, or there are no such lines.
+    pub fn move_lines(&mut self, lines: Range<usize>, down: bool) -> bool {
+        let span =
+            if down { lines.start..lines.end.saturating_add(1) } else { lines.start.saturating_sub(1)..lines.end };
+        let moves = !lines.is_empty() && (down || lines.start > 0);
+        match self.blocks.get_mut(span).filter(|_| moves) {
+            Some(span) if down => span.rotate_right(1),
+            Some(span) => span.rotate_left(1),
+            None => return false,
+        }
+        true
     }
 
     pub fn block(&self, i: usize) -> Option<&Block> {

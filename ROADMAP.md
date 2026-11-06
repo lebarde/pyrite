@@ -39,7 +39,7 @@ order of [gaps.md](docs/gaps.md):
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Opening a vault | 1,000 notes 0.12 s, 5,000 notes 0.49 s (was 5 min 43 s before S1) | measured once (2026-10-21, release, `pyrite-cli run --vault`, synthetic notes of 40 lines with links and tags); `indexing_thousands_of_notes_is_fast` bounds it in CI |
 | Alpha | reached on 2026-11-04 (the owner's call, after two weeks of hand use) | — |
-| Remaining to beta | ~25 h: #18, #20 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
+| Remaining to beta | ~24 h: #18, #20 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -63,6 +63,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-06 | #20: moving lines (`edit.moveLineUp`, `edit.moveLineDown`, Alt+Up, Alt+Down) |
 | 2026-11-06 | Focus Mode has its own keys (the owner's request): F11 is full screen only, Mod+F11, Shift+F11 and Mod+Shift+F11 run `workspace.toggleFocusMode`; the setting that made F11 go to Focus Mode and `workspace.setFullscreenMode` are gone |
 | 2026-11-06 | #19 closed: page preview (`link.preview`: a popover showing a note, a section, a block or a picture as in Reading view; on resting on a link, with Mod while writing and in the panels, or on the link under the caret from the palette) and bookmark groups (read from a vault's Obsidian list, nested, folded, dragged; `bookmark.addGroup`) |
 | 2026-11-05 | #9 closed: tabs and panes. Pin a tab (`workspace.togglePin`), stack a pane's tabs (`workspace.toggleStacked`), drag a tab along a bar, into another pane or to a pane's side (`workspace.moveTab`); the panes come back with the vault, with their sizes, stacks and pins (`workspace.json`) |

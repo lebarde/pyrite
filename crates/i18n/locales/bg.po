@@ -2791,3 +2791,12 @@ msgstr "Търсене"
 
 msgid "Toggle Focus Mode"
 msgstr "Превключване на режим на концентрация"
+
+msgid "Move Line Up"
+msgstr "Преместване на реда нагоре"
+
+msgid "Move Line Down"
+msgstr "Преместване на реда надолу"
+
+msgid "Edit › Lines"
+msgstr "Редактиране › Редове"

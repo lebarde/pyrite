@@ -2788,3 +2788,12 @@ msgstr "Leit"
 
 msgid "Toggle Focus Mode"
 msgstr "Kveikja/slökkva á einbeitingarham"
+
+msgid "Move Line Up"
+msgstr "Færa línu upp"
+
+msgid "Move Line Down"
+msgstr "Færa línu niður"
+
+msgid "Edit › Lines"
+msgstr "Breyta › Línur"

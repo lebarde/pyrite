@@ -2784,3 +2784,12 @@ msgstr "Pencarian"
 
 msgid "Toggle Focus Mode"
 msgstr "Alihkan Mode Fokus"
+
+msgid "Move Line Up"
+msgstr "Pindahkan baris ke atas"
+
+msgid "Move Line Down"
+msgstr "Pindahkan baris ke bawah"
+
+msgid "Edit › Lines"
+msgstr "Sunting › Baris"

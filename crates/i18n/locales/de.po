@@ -2887,3 +2887,12 @@ msgstr "Suche"
 
 msgid "Toggle Focus Mode"
 msgstr "Fokusmodus umschalten"
+
+msgid "Move Line Up"
+msgstr "Zeile nach oben verschieben"
+
+msgid "Move Line Down"
+msgstr "Zeile nach unten verschieben"
+
+msgid "Edit › Lines"
+msgstr "Bearbeiten › Zeilen"

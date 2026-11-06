@@ -755,3 +755,52 @@ fn the_index_knows_properties_and_their_tags() {
     assert_eq!(s.graph.properties.get("status"), Some(&1));
     assert_eq!(s.graph.properties.get("tag"), None);
 }
+
+/// Alt+Up and Alt+Down move the caret's line, or the selection's lines, past the line next to
+/// them; the caret and the selection go with the text, one undo step puts it back; a
+/// selection ending at a line's very start doesn't take that line; nothing moves past the ends.
+#[test]
+fn lines_move_up_and_down() {
+    let mut s = session("one\ntwo\nthree\nfour");
+    let place = |s: &mut Session, a: (usize, usize), f: (usize, usize)| {
+        let at = |(block, off): (usize, usize)| json!({"block": block, "off": off});
+        s.run("select.set", &json!({"anchor": at(a), "focus": at(f)})).unwrap();
+    };
+    assert_eq!(s.by_shortcut("Alt+Up").map(|c| c.id), Some("edit.moveLineUp"));
+    assert_eq!(s.by_shortcut("Alt+Down").map(|c| c.id), Some("edit.moveLineDown"));
+
+    place(&mut s, (1, 2), (1, 2));
+    s.run("edit.moveLineDown", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "one\nthree\ntwo\nfour");
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(2, 2));
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "one\ntwo\nthree\nfour");
+
+    place(&mut s, (1, 1), (2, 3));
+    s.run("edit.moveLineUp", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "two\nthree\none\nfour");
+    assert_eq!((s.tab.sel.anchor, s.tab.sel.focus), (pyrite_model::Pos::new(0, 1), pyrite_model::Pos::new(1, 3)));
+
+    place(&mut s, (0, 0), (1, 0));
+    s.run("edit.moveLineDown", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "three\ntwo\none\nfour", "the line the selection ends at stays");
+
+    place(&mut s, (0, 1), (0, 1));
+    s.run("edit.moveLineUp", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(0, 1), "already on top");
+    place(&mut s, (3, 1), (3, 1));
+    s.run("edit.moveLineDown", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "three\ntwo\none\nfour", "already at the bottom");
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(3, 1));
+}
+
+/// What a line is follows its place: a line moved into a code block is code.
+#[test]
+fn a_moved_line_is_what_its_new_place_makes_it() {
+    let mut s = session("# Title\n```\ncode\n```");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}})).unwrap();
+    s.run("edit.moveLineDown", &json!({})).unwrap();
+    s.run("edit.moveLineDown", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "```\ncode\n# Title\n```");
+    assert_eq!(s.tab.doc.block(2).map(|b| b.kind), Some(BlockKind::CodeBlock));
+}

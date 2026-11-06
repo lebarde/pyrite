@@ -2782,3 +2782,12 @@ msgstr "Carian"
 
 msgid "Toggle Focus Mode"
 msgstr "Togol Mod Fokus"
+
+msgid "Move Line Up"
+msgstr "Alih baris ke atas"
+
+msgid "Move Line Down"
+msgstr "Alih baris ke bawah"
+
+msgid "Edit › Lines"
+msgstr "Edit › Baris"

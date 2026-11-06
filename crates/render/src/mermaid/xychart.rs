@@ -17,13 +17,21 @@ pub struct Series {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+/// An `xychart-beta` chart.
 pub struct XyChart {
+    /// Its `title`.
     pub title: Option<String>,
+    /// The horizontal axis's name.
     pub x_name: Option<String>,
+    /// The vertical axis's name.
     pub y_name: Option<String>,
+    /// The horizontal axis's categories, when it has some.
     pub categories: Vec<String>,
+    /// The horizontal axis's range, when it has one.
     pub x_range: Option<(f64, f64)>,
+    /// The vertical axis's range; without one, the series' own.
     pub y_range: Option<(f64, f64)>,
+    /// The bars and lines, in order.
     pub series: Vec<Series>,
 }
 

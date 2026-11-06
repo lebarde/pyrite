@@ -9,11 +9,17 @@ use super::{Anchor, Error, Geometry, MAX_NODES, Metrics, Role, clip, label_lines
 const SIDE: f32 = 26.0;
 
 #[derive(Clone, Debug, Default, PartialEq)]
+/// A `quadrantChart`.
 pub struct Quadrant {
+    /// Its `title`.
     pub title: Option<String>,
+    /// The ends of the horizontal axis.
     pub x_axis: (String, String),
+    /// The ends of the vertical axis.
     pub y_axis: (String, String),
+    /// `quadrant-1` to `quadrant-4`: 1 at the top right, going anticlockwise.
     pub names: [String; 4],
+    /// Each point's name, and where it is.
     pub points: Vec<(String, f32, f32)>,
 }
 

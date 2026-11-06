@@ -41,8 +41,11 @@ pub struct Branch {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+/// A `gitGraph`.
 pub struct GitGraph {
+    /// The branches, each on its own line of the picture.
     pub branches: Vec<Branch>,
+    /// The commits, in order.
     pub commits: Vec<Commit>,
 }
 

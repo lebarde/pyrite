@@ -18,9 +18,13 @@ pub struct Period {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+/// A `timeline`.
 pub struct Timeline {
+    /// Its `title`.
     pub title: Option<String>,
+    /// Its sections, in order.
     pub sections: Vec<String>,
+    /// Its periods, in order.
     pub periods: Vec<Period>,
 }
 

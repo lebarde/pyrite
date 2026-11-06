@@ -24,6 +24,7 @@ pub struct Topic {
 /// A map's topics, each after its parent.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Mindmap {
+    /// The topics.
     pub topics: Vec<Topic>,
 }
 

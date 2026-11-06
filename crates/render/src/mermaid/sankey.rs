@@ -17,7 +17,9 @@ const NODE_GAP: f32 = 1.0;
 const RIBBON_STEPS: usize = 16;
 
 #[derive(Clone, Debug, Default, PartialEq)]
+/// A `sankey-beta` diagram.
 pub struct Sankey {
+    /// The names, each once: flows point to them.
     pub nodes: Vec<String>,
     /// (source, target, value)
     pub flows: Vec<(usize, usize, f64)>,

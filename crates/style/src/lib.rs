@@ -11,6 +11,30 @@
 //! The node vocabulary (what themes can select) is documented in `docs/theming.md` and in
 //! the built-in theme, [`DEFAULT_CSS`]. Nothing here touches a UI toolkit: the same theme
 //! answers the desktop, the CLI and agents.
+//!
+//! # Where to start reading
+//!
+//! [`parse::parse`] turns text into a [`parse::Stylesheet`] (read `Reading` for a selector);
+//! [`Theme`] holds the sheets; `Theme::cascade` is the one function that decides a node's
+//! style, one path step at a time; [`props::apply`] writes one declaration into a
+//! [`ComputedStyle`]; [`value`] reads colours and lengths, with `calc()` and `var()`.
+//! [`vocab`] is the list of what can be selected, and the warnings about what never will be.
+//!
+//! # Why a path and not a tree
+//!
+//! The window is redrawn from nothing at each frame (see `pyrite_ui`), so there is no tree of
+//! elements to attach styles to: a node exists while it is being painted. Its path is all a
+//! selector can look at, which is also why the subset has no `+` or `~`, no `:nth-child()` and
+//! no attributes: they would ask about nodes that aren't on the path.
+//!
+//! # What holds
+//!
+//! - A stylesheet comes from a stranger: nothing in it can stop Pyrite. Parsing never fails, it
+//!   skips and says why (`hostile_stylesheets_never_panic`, `hostile_css_never_panics`).
+//! - A rule that can't apply is reported rather than silently kept
+//!   (`selectors_that_never_match_are_warned_about`).
+
+#![warn(missing_docs)]
 
 pub mod parse;
 pub mod props;
@@ -35,13 +59,17 @@ pub const DEFAULT_CSS: &str = include_str!("default.css");
 /// A theme compiled into Pyrite, chosen by name (`appearance.setTheme {"builtin": …}`).
 #[derive(Clone, Copy, Debug, Serialize)]
 pub struct BuiltinTheme {
+    /// What themes are chosen by.
     pub name: &'static str,
+    /// Its name in the settings.
     pub label: &'static str,
     /// The scheme it is made for: it is a light theme or a dark one.
     #[serde(serialize_with = "scheme_name")]
     pub scheme: Scheme,
+    /// What it is, in a sentence.
     pub doc: &'static str,
     #[serde(skip)]
+    /// Its stylesheet.
     pub css: &'static str,
 }
 
@@ -68,6 +96,7 @@ pub const BUILTIN_THEMES: &[BuiltinTheme] = &[
     },
 ];
 
+/// The built-in theme called `name`.
 pub fn builtin_theme(name: &str) -> Option<&'static BuiltinTheme> {
     BUILTIN_THEMES.iter().find(|t| t.name.eq_ignore_ascii_case(name))
 }
@@ -90,15 +119,21 @@ const MAX_CACHE: usize = 8192;
 pub struct State;
 
 impl State {
+    /// `:hover`.
     pub const HOVER: u8 = 1;
+    /// `:focus`.
     pub const FOCUS: u8 = 2;
+    /// `:active`.
     pub const ACTIVE: u8 = 4;
+    /// `:disabled`.
     pub const DISABLED: u8 = 8;
+    /// `:checked`.
     pub const CHECKED: u8 = 16;
 
     /// The pseudo-classes of the states, in bit order.
     pub const NAMES: [&'static str; 5] = ["hover", "focus", "active", "disabled", "checked"];
 
+    /// The bit of the pseudo-class `name`, if it is a state.
     pub fn from_pseudo(name: &str) -> Option<u8> {
         Some(match name {
             "hover" => Self::HOVER,
@@ -115,20 +150,26 @@ impl State {
 /// nothing. A pseudo-element is a node of its own whose tag starts with `::`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Node<'a> {
+    /// What the node is: `editor`, `h2`, `strong`…
     pub tag: &'a str,
+    /// Its classes.
     pub classes: &'a [&'a str],
+    /// The states it is in, as bits of [`State`].
     pub state: u8,
 }
 
 impl<'a> Node<'a> {
+    /// A node without classes.
     pub const fn new(tag: &'a str) -> Self {
         Node { tag, classes: &[], state: 0 }
     }
 
+    /// A node with classes.
     pub const fn with(tag: &'a str, classes: &'a [&'a str]) -> Self {
         Node { tag, classes, state: 0 }
     }
 
+    /// The same node in these states.
     pub const fn state(mut self, state: u8) -> Self {
         self.state = state;
         self
@@ -150,13 +191,18 @@ impl<'a> Node<'a> {
 /// Four values, one per side of a box.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize)]
 pub struct Sides<T = f32> {
+    /// The top side.
     pub top: T,
+    /// The right side.
     pub right: T,
+    /// The bottom side.
     pub bottom: T,
+    /// The left side.
     pub left: T,
 }
 
 impl<T: Copy> Sides<T> {
+    /// The same value on the four sides.
     pub const fn all(v: T) -> Self {
         Sides { top: v, right: v, bottom: v, left: v }
     }
@@ -177,6 +223,7 @@ impl<T: Copy> Sides<T> {
         }
     }
 
+    /// Set side `i`, as in CSS: 0 top, 1 right, 2 bottom, 3 left.
     pub fn set(&mut self, i: usize, v: T) {
         match i {
             0 => self.top = v,
@@ -192,15 +239,22 @@ impl<T: Copy> Sides<T> {
 #[serde(rename_all = "lowercase")]
 pub enum LineStyle {
     #[default]
+    /// No line.
     None,
+    /// No line, like `none`.
     Hidden,
+    /// A plain line.
     Solid,
+    /// A dashed line.
     Dashed,
+    /// A dotted line.
     Dotted,
+    /// Two lines.
     Double,
 }
 
 impl LineStyle {
+    /// Whether a line is drawn at all.
     pub fn visible(self) -> bool {
         !matches!(self, LineStyle::None | LineStyle::Hidden)
     }
@@ -211,6 +265,7 @@ impl LineStyle {
 #[serde(rename_all = "lowercase")]
 pub enum VerticalAlign {
     #[default]
+    /// On the line's baseline.
     Baseline,
     /// Raised: the top of the line (a footnote's number).
     Super,
@@ -221,14 +276,21 @@ pub enum VerticalAlign {
 /// Everything a painter needs about one node, resolved to pixels and colours.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ComputedStyle {
+    /// The text's colour.
     pub color: Rgba,
+    /// The box's background.
     pub background: Rgba,
     /// Font families in order of preference; generic names: `sans-serif`, `serif`, `monospace`.
     pub font_family: Vec<String>,
+    /// In pixels.
     pub font_size: f32,
+    /// 1 to 1000; 400 is the normal weight.
     pub font_weight: u16,
+    /// `font-style: italic`.
     pub italic: bool,
+    /// `text-decoration: underline`.
     pub underline: bool,
+    /// `text-decoration: line-through`.
     pub line_through: bool,
     /// The colour of underlines and strike-throughs (`None`: the text's).
     pub decoration_color: Option<Rgba>,
@@ -236,16 +298,23 @@ pub struct ComputedStyle {
     pub line_height: f32,
     /// Extra space between letters, in pixels.
     pub letter_spacing: f32,
+    /// Where the run sits on its line.
     pub vertical_align: VerticalAlign,
     /// The caret's colour (`None`: `auto`, the text's).
     pub caret_color: Option<Rgba>,
+    /// Room inside the box, in pixels.
     pub padding: Sides,
+    /// Room outside the box, in pixels.
     pub margin: Sides,
     /// Border widths; 0 where the side has no visible style.
     pub border_width: Sides,
+    /// How each side's line is drawn.
     pub border_style: Sides<LineStyle>,
+    /// Each side's colour.
     pub border_color: Sides<Rgba>,
+    /// The radius of the box's corners, in pixels.
     pub border_radius: f32,
+    /// The widest the box may be, in pixels.
     pub max_width: Option<f32>,
     /// `display: none` on this node or an ancestor.
     pub hidden: bool,
@@ -374,18 +443,22 @@ impl Default for Theme {
 }
 
 impl Theme {
+    /// A theme of these stylesheets, later ones over earlier ones, in this scheme.
     pub fn new(sheets: Vec<(String, Arc<Stylesheet>)>, scheme: Scheme) -> Theme {
         Theme { sheets, scheme, version: VERSION.fetch_add(1, Ordering::Relaxed) }
     }
 
+    /// The scheme it answers for.
     pub fn scheme(&self) -> Scheme {
         self.scheme
     }
 
+    /// Different for each theme made: what a [`StyleCache`] notices a change by.
     pub fn version(&self) -> u64 {
         self.version
     }
 
+    /// Its stylesheets, each with its name.
     pub fn sheets(&self) -> &[(String, Arc<Stylesheet>)] {
         &self.sheets
     }
@@ -506,6 +579,7 @@ pub struct StyleCache {
 }
 
 impl StyleCache {
+    /// An empty cache.
     pub fn new() -> Self {
         Self::default()
     }

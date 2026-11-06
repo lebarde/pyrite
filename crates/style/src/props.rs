@@ -19,6 +19,7 @@ use crate::{ComputedStyle, LineStyle, Sides, VerticalAlign};
 /// A property of the subset.
 #[derive(Clone, Copy, Debug, Serialize)]
 pub struct Prop {
+    /// Its name in CSS.
     pub name: &'static str,
     /// Inherited by default (as in CSS).
     pub inherited: bool,
@@ -122,10 +123,12 @@ pub const PROPERTIES: &[Prop] = &[
     long("opacity", false, "<number> | <percentage>"),
 ];
 
+/// The property called `name`.
 pub fn get(name: &str) -> Option<&'static Prop> {
     PROPERTIES.iter().find(|p| p.name == name)
 }
 
+/// Whether the subset has a property called `name`.
 pub fn is_known(name: &str) -> bool {
     get(name).is_some()
 }
@@ -157,12 +160,16 @@ pub fn in_pass(name: &str, pass: u8) -> bool {
 /// `inherit`, `initial`, `unset`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Keyword {
+    /// The parent's value.
     Inherit,
+    /// The property's initial value.
     Initial,
+    /// `inherit` for an inherited property, else `initial`.
     Unset,
 }
 
 impl Keyword {
+    /// The keyword `v` is, if any.
     pub fn parse(v: &str) -> Option<Keyword> {
         match v.trim().to_ascii_lowercase().as_str() {
             "inherit" => Some(Keyword::Inherit),

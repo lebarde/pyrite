@@ -14,6 +14,31 @@
 //!
 //! The input is hostile: sizes are capped ([`MAX_SOURCE_BYTES`], [`MAX_NODES`]…), every loop
 //! is bounded, and a mistake is an [`Error`] with its line, never a panic.
+//!
+//! # Where to start reading
+//!
+//! [`render`] is the whole story in three lines: [`parse`] finds the kind of diagram on its
+//! first line and hands the rest to that kind's module, [`layout`] gives the module's answer
+//! a place in pixels, and the [`Geometry`] comes out. Each small kind (`pie`, `journey`,
+//! `quadrant`…) reads alone, top to bottom, with both steps in one file. `flowchart`, `state`,
+//! `class`, `er`, `requirement` and `c4` only build a [`Graph`]: boxes and lines, laid out by
+//! one algorithm, `layered`, whose steps are named in its `layout`. `sequence` and `gantt` are
+//! the other two long ones, for they place things along time.
+//!
+//! # Why not Mermaid itself
+//!
+//! Mermaid is a program for a browser, and Pyrite has none: its layout measures text in a page.
+//! So this is a second implementation, from the public documentation of the syntax. Its
+//! pictures have Mermaid's meaning, not Mermaid's pixels.
+//!
+//! # What holds
+//!
+//! - No source can stop Pyrite (`hostile_sources_never_panic`, `hostile_charts_never_panic`).
+//! - A mistake says where it is (`errors_name_their_line`).
+//! - The same source gives the same picture (`layout_is_deterministic`): no map's order, no
+//!   random start, or a diagram would shift when the note is opened again.
+
+#![warn(missing_docs)]
 
 mod c4;
 mod class;
@@ -67,6 +92,7 @@ pub const MAX_NODES: usize = 300;
 pub const MAX_EDGES: usize = 600;
 /// The most subgraphs of a flowchart, and how deep they nest.
 pub const MAX_GROUPS: usize = 100;
+/// How deep subgraphs nest.
 pub const MAX_DEPTH: usize = 12;
 /// The most participants of a sequence diagram.
 pub const MAX_PARTICIPANTS: usize = 60;
@@ -79,11 +105,14 @@ pub const MAX_LABEL_CHARS: usize = 300;
 /// after the opening fence).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Error {
+    /// The line.
     pub line: usize,
+    /// What is wrong with it.
     pub message: String,
 }
 
 impl Error {
+    /// The mistake `message` on line `line`.
     pub fn new(line: usize, message: impl Into<String>) -> Error {
         Error { line, message: message.into() }
     }
@@ -98,22 +127,37 @@ impl std::fmt::Display for Error {
 /// A parsed diagram.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Diagram {
+    /// `flowchart` or `graph`.
     Flowchart(Graph),
+    /// `sequenceDiagram`.
     Sequence(Sequence),
+    /// `pie`.
     Pie(Pie),
+    /// `stateDiagram`.
     State(Graph),
+    /// `classDiagram`.
     Class(Graph),
+    /// `erDiagram`.
     Er(Graph),
+    /// `gantt`.
     Gantt(Gantt),
+    /// `journey`.
     Journey(Journey),
+    /// `timeline`.
     Timeline(Timeline),
+    /// `mindmap`.
     Mindmap(Mindmap),
+    /// `gitGraph`.
     GitGraph(GitGraph),
+    /// `quadrantChart`.
     Quadrant(Quadrant),
+    /// `requirementDiagram`.
     Requirement(Graph),
     /// Its graph and title.
     C4(Graph, Option<String>),
+    /// `sankey-beta`.
     Sankey(Sankey),
+    /// `xychart-beta`.
     XyChart(XyChart),
 }
 
@@ -144,7 +188,9 @@ impl Diagram {
 /// A point, in pixels.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize)]
 pub struct Point {
+    /// Across, in pixels.
     pub x: f32,
+    /// Down, in pixels.
     pub y: f32,
 }
 
@@ -276,30 +322,40 @@ impl Role {
 pub enum Outline {
     /// A rectangle; `round`: its corners' radius, in pixels.
     Rect {
+        /// The radius.
         round: f32,
     },
+    /// `([ ])`: a rectangle with round ends.
     Stadium,
     /// A rectangle with a bar inside each side, `[[ ]]`.
     Subroutine,
     /// A database, `[( )]`.
     Cylinder,
+    /// `(( ))`.
     Circle,
+    /// `((( )))`.
     DoubleCircle,
+    /// `{ }`.
     Diamond,
+    /// `{{ }}`.
     Hexagon,
     /// `>text]`: a flag notched on the left.
     Flag,
     /// `[/text/]`, `[\text\]`.
     Lean {
+        /// It leans to the right: `[/text/]`.
         right: bool,
     },
     /// `[/text\]` (wider at the bottom), `[\text/]` (wider at the top).
     Trapezoid {
+        /// Wider at the top: `[\text/]`.
         top: bool,
     },
     /// A slice of a pie between two angles (radians, clockwise from 12 o'clock).
     Wedge {
+        /// The first angle.
         from: f32,
+        /// The last angle.
         to: f32,
     },
     /// A frame's tab: a rectangle with its bottom right corner cut.
@@ -311,11 +367,17 @@ pub enum Outline {
 /// A filled and stroked shape: its box (top left, size) and its outline.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Shape {
+    /// The left of its box.
     pub x: f32,
+    /// The top of its box.
     pub y: f32,
+    /// The width of its box.
     pub w: f32,
+    /// The height of its box.
     pub h: f32,
+    /// The outline in that box.
     pub outline: Outline,
+    /// Its node in the style tree.
     pub role: Role,
 }
 
@@ -331,6 +393,7 @@ fn arc(out: &mut Vec<Point>, c: Point, rx: f32, ry: f32, from: f32, to: f32, ste
 }
 
 impl Shape {
+    /// The middle of its box.
     pub fn center(&self) -> Point {
         pt(self.x + self.w / 2.0, self.y + self.h / 2.0)
     }
@@ -459,15 +522,20 @@ fn cylinder_ry(w: f32, h: f32) -> f32 {
 /// A line (open polyline); `dashed`: drawn in dashes.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Line {
+    /// Its points, in order.
     pub points: Vec<Point>,
+    /// Its node in the style tree.
     pub role: Role,
+    /// Drawn in dashes.
     pub dashed: bool,
 }
 
 /// A filled arrow head (or a circle at an edge's end): a polygon in the line's colour.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Head {
+    /// The polygon.
     pub points: Vec<Point>,
+    /// Its node in the style tree.
     pub role: Role,
 }
 
@@ -484,12 +552,17 @@ pub enum Anchor {
 /// One or more lines of text centred vertically on `at`.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Text {
+    /// Where it sits.
     pub at: Point,
+    /// Its lines.
     pub lines: Vec<String>,
+    /// Its node in the style tree.
     pub role: Role,
+    /// How it sits on `at`.
     pub anchor: Anchor,
     /// A multiple of the font size.
     pub size: f32,
+    /// Bold.
     pub bold: bool,
     /// The widest line's width, as measured by the layout.
     pub width: f32,
@@ -499,20 +572,28 @@ pub struct Text {
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase", tag = "type")]
 pub enum Item {
+    /// A box.
     Shape(Shape),
+    /// A line.
     Line(Line),
+    /// An arrow head.
     Head(Head),
+    /// A text.
     Text(Text),
 }
 
 /// A laid-out diagram: its size and its items in paint order, in pixels at `font_size`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct Geometry {
+    /// Its width.
     pub width: f32,
+    /// Its height.
     pub height: f32,
+    /// The size of its text, what the sizes are multiples of.
     pub font_size: f32,
     /// A text line's height, as a multiple of the font size.
     pub line_height: f32,
+    /// What to paint, in order.
     pub items: Vec<Item>,
 }
 
@@ -594,8 +675,11 @@ fn unicode_wide(c: char) -> bool {
 /// What a layout needs: the font size, the text line height, and how wide a line of text is
 /// at that size.
 pub struct Metrics<'a> {
+    /// The font size, in pixels.
     pub font_size: f32,
+    /// A text line's height, as a multiple of the font size.
     pub line_height: f32,
+    /// How wide a line of text is, in pixels.
     pub measure: &'a dyn Fn(&str) -> f32,
 }
 
@@ -797,6 +881,7 @@ pub fn render(src: &str, m: &Metrics<'_>) -> Result<Geometry, Error> {
 /// A ```` ```mermaid ```` fence of a document.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Fence {
+    /// What it holds.
     pub kind: FenceKind,
     /// Its blocks, fences included (an unclosed fence runs to the end of the note).
     pub blocks: Range<usize>,

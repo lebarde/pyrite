@@ -269,7 +269,6 @@ Done on 2026-11-06, the tests untouched: `ui::App::ui` (244 → `ui::frame`, a p
 Done on 2026-11-06 too, the tests untouched: `ui::editor::layout::layout_block` (203 → `Run`, the text as it is laid out; `place_formulas`, `cell_boxes`), `ui::dialogs::App::picker` (186 → `picker_answer`, `picker_dialog_answer`, `recent_vaults`, `folder_field`, `folder_list`, `picker_buttons`), `apps::pyrite::main` (160 → `remembered_session`, `open_as_asked`, `viewport`), `style::parse::selector_at_depth` (153 → `Reading`, one reader per syntax), `ui::graph::GraphPane::paint` (149 → `Scene`, `paint_lines`, `paint_dots`, `label_alpha`, `paint_labels`).
 
 **Next:** no function outside the tables is above 150 lines. `engine::icons::for_command` (213) stays: it is a table already, and a `match` reads better than a list of pairs. The 32 functions of 100 to 150 lines are cut when work takes us through them (`cargo xtask stats --functions`), then the crate boundaries below, with outputs compared before and after as above (a probe test writing the output to a file, run on both
-outputs before and after as above (a probe test writing the output to a file, run on both
 versions).
 
 The list as measured before the work started:
@@ -300,7 +299,9 @@ compiled in parallel, and their layers checked by `cargo xtask layers`.
 
 ## R8 — Transmission
 
-**Begun (2026-11-06, the owner agreeing).** Done: a narrative `//!` on `engine`, `model`, `formats`, `agent`, `ui` and `render` (what it is for, where to start reading, its invariants with the test guarding each, why it is built so); [`tour.md`](tour.md) follows a key press from the window to the disk; `cargo doc` with no broken link is part of `cargo xtask ci`. `render::math` explains TeX's model where it is used. Left: `style`, `render::mermaid`, `missing_docs`. The goal: every module, every choice and every invariant understood
+**Begun (2026-11-06, the owner agreeing).** Done: a narrative `//!` on `engine`, `model`, `formats`, `agent`, `ui`, `render`, `style` and `render::mermaid` (what it is for, where to start reading, its invariants with the test guarding each, why it is built so); [`tour.md`](tour.md) follows a key press from the window to the disk; `cargo doc` with no broken link is part of `cargo xtask ci`. `render::math` explains TeX's model where it is used. Left: `style`, `render::mermaid`, `missing_docs`. The goal: every module, every choice and every invariant understood
+
+`missing_docs` is on, as a warning the gate refuses, for `geom`, `i18n`, `model`, `style`, `render::math` and `render::mermaid`. Next, from the bottom layer up: the rest of `render`, `formats`, `engine`, `agent`, `ui`.
 by someone who discovers the code. Not more comments for their own sake, but three layers that
 are missing: a narrative `//!` per crate (its job, its central types, how data flows through
 it, its invariants, where to start reading: `cargo doc` becomes the book of the project); the
@@ -321,7 +322,7 @@ turned on crate by crate, the algorithmic code first (`render::math`, `render::m
 
 | Date | Change | Summary |
 |---|---|---|
-| 2026-11-06 | minor | R7: ten more functions cut, none left above 150 lines but a table; R8 begun |
+| 2026-11-06 | minor | R7: ten more functions cut, none left above 150 lines but a table; R8 begun, `missing_docs` on the lower crates |
 | 2026-10-23 | minor | R7 under way: `pdf::export`, `show_view`, the two Mermaid layouts, the highlighter, the canvas pane cut; what is next |
 | 2026-10-23 | minor | R6 done: lints in one place, fences paired in one place, `.keeps_document()`, `find.find` offsets |
 | 2026-10-23 | major | The review of 2026-10-23: R5 (performance) done; R6 (quick wins), R7 (long functions, crate boundaries), R8 (transmission) planned |

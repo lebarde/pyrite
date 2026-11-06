@@ -14,6 +14,8 @@
 //!
 //! `cargo xtask i18n` checks that every literal passed to these functions has its French entry.
 
+#![warn(missing_docs)]
+
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::fmt::Display;
@@ -173,8 +175,9 @@ macro_rules! languages {
         #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
         pub enum Lang {
             #[default]
+            /// English, the language of the source: its texts are the keys of the catalogs.
             En,
-            $( $v, )*
+            $( #[doc = $name] $v, )*
         }
 
         impl Lang {
@@ -453,10 +456,12 @@ impl Catalog {
         self.entries.keys().map(String::as_str)
     }
 
+    /// How many texts the catalog holds.
     pub fn len(&self) -> usize {
         self.entries.len()
     }
 
+    /// Whether it holds none.
     pub fn is_empty(&self) -> bool {
         self.entries.is_empty()
     }

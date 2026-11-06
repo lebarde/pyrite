@@ -10,6 +10,7 @@ use crate::BlockKind;
 /// The block kind of one line and where its content starts.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct LineInfo {
+    /// What the line is.
     pub kind: BlockKind,
     /// Bytes of leading spaces and tabs.
     pub indent: usize,
@@ -144,6 +145,7 @@ pub fn fence_closes(line: &str, open: (u8, usize)) -> bool {
 /// end of the note when it is never closed).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Fence {
+    /// The fence's lines, as block indices.
     pub lines: std::ops::Range<usize>,
     /// It has a closing fence (its last line).
     pub closed: bool,

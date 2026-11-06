@@ -96,10 +96,15 @@ pub struct Task {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+/// A `gantt` chart.
 pub struct Gantt {
+    /// Its `title`.
     pub title: Option<String>,
+    /// `axisFormat`: how the axis writes its dates.
     pub axis_format: String,
+    /// Its sections, in order.
     pub sections: Vec<String>,
+    /// Its tasks, in order.
     pub tasks: Vec<Task>,
 }
 

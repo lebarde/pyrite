@@ -4,16 +4,21 @@
 //! request) goes through these helpers: parsed with an error, never assumed finite, clamped to a
 //! sane range.
 
+#![warn(missing_docs)]
+
 /// Points per inch (the internal unit is the typographic point).
 pub const PT_PER_INCH: f64 = 72.0;
 /// The largest length the model accepts, in points (about 350 m): beyond is hostile input.
 pub const MAX_LENGTH_PT: f64 = 1_000_000.0;
 
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]
+/// A measurement that can't be used.
 pub enum GeomError {
     #[error("not a measurement: `{0}` (examples: 12pt, 1in, 2.5cm, 10mm)")]
+    /// The text isn't a number with a known unit.
     Parse(String),
     #[error("measurement out of range: {0} pt (allowed: 0 to {MAX_LENGTH_PT} pt)")]
+    /// The length, in points, is negative or above [`MAX_LENGTH_PT`].
     Range(f64),
 }
 

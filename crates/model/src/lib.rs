@@ -33,6 +33,8 @@
 //! can't leave the vault; [`WikiLink`], `[[target#heading|alias]]`; [`NoteMeta`]; [`VaultItem`],
 //! the folder tree.
 
+#![warn(missing_docs)]
+
 use std::collections::BTreeMap;
 use std::ops::Range;
 use std::sync::Arc;
@@ -51,31 +53,54 @@ pub const MAX_PATH_BYTES: usize = 1024;
 pub const MAX_FOLDER_DEPTH: usize = 32;
 
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]
+/// What the model refuses: an edit out of the document, or input over its limits.
 pub enum ModelError {
     #[error("no block {0} (the document has {1})")]
+    /// Block `.0` doesn't exist in a document of `.1` blocks.
     NoBlock(usize, usize),
     #[error("offset {off} is past the end of block {block} ({len} bytes)")]
-    PastEnd { block: usize, off: usize, len: usize },
+    /// An offset beyond the block's last byte.
+    PastEnd {
+        /// The block.
+        block: usize,
+        /// The offset.
+        off: usize,
+        /// The length of the block, in bytes.
+        len: usize,
+    },
     #[error("offset {off} of block {block} is inside a character")]
-    NotCharBoundary { block: usize, off: usize },
+    /// An offset in the middle of a UTF-8 sequence.
+    NotCharBoundary {
+        /// The block.
+        block: usize,
+        /// The offset.
+        off: usize,
+    },
     #[error("the document would exceed {0} bytes")]
+    /// The edit would pass [`MAX_DOC_BYTES`], here `.0`.
     TooLarge(usize),
     #[error("invalid document: {0}")]
+    /// A document broken in itself (loaded from a hostile file, say).
     Invalid(String),
     #[error("invalid vault path `{0}`: {1}")]
+    /// Path `.0` breaks a rule of [`VaultPath`], given by `.1`.
     InvalidPath(String, String),
 }
 
+/// The model's result.
 pub type Result<T> = std::result::Result<T, ModelError>;
 
 /// A place in the document: a block index and a byte offset at a character boundary.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub struct Pos {
+    /// The block's index in [`Document::blocks`].
     pub block: usize,
+    /// A byte offset in the block's text, on a character boundary.
     pub off: usize,
 }
 
 impl Pos {
+    /// The position `off` bytes into block `block`. Nothing is checked here: edits check it.
     pub const fn new(block: usize, off: usize) -> Self {
         Pos { block, off }
     }
@@ -86,19 +111,32 @@ impl Pos {
 #[serde(rename_all = "camelCase")]
 pub enum BlockKind {
     #[default]
+    /// A paragraph's line, or an empty one.
     Normal,
+    /// `# `.
     Heading1,
+    /// `## `.
     Heading2,
+    /// `### `.
     Heading3,
+    /// `#### `.
     Heading4,
+    /// `##### `.
     Heading5,
+    /// `###### `.
     Heading6,
+    /// `> `.
     Quote,
+    /// A line of a code fence, its two fences included.
     CodeBlock,
+    /// `- `, `* ` or `+ `.
     ListBullet,
+    /// `1. ` or `1) `.
     ListNumbered,
+    /// `- [ ] `, or `- [x] ` when `checked`.
     ListTask {
         #[serde(default)]
+        /// The box is ticked.
         checked: bool,
     },
 }
@@ -123,8 +161,10 @@ impl BlockKind {
 /// from the text (see [`line::classify`]) and kept in sync by [`Document::reclassify`].
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Block {
+    /// The line, without its line ending.
     pub text: String,
     #[serde(default)]
+    /// What the text makes it: see [`line::classify`].
     pub kind: BlockKind,
     /// View state, never saved: a heading's section is folded; on a callout's first line (a
     /// quote), the reader flipped the fold its source asks for (`[!type]-` / `[!type]+`).
@@ -133,6 +173,7 @@ pub struct Block {
 }
 
 impl Block {
+    /// The line `text`, of [`BlockKind::Normal`] until it is classified.
     pub fn new(text: impl Into<String>) -> Self {
         Block { text: text.into(), ..Block::default() }
     }
@@ -194,14 +235,17 @@ pub struct WikiLink {
 }
 
 impl WikiLink {
+    /// `[[target]]`.
     pub fn new(target: impl Into<String>) -> Self {
         WikiLink { target: target.into(), heading: None, alias: None }
     }
 
+    /// `[[target|alias]]`.
     pub fn with_alias(target: impl Into<String>, alias: impl Into<String>) -> Self {
         WikiLink { target: target.into(), heading: None, alias: Some(alias.into()) }
     }
 
+    /// `[[target#heading]]`.
     pub fn with_heading(target: impl Into<String>, heading: impl Into<String>) -> Self {
         WikiLink { target: target.into(), heading: Some(heading.into()), alias: None }
     }
@@ -223,15 +267,18 @@ impl WikiLink {
 pub struct VaultPath(String);
 
 impl VaultPath {
+    /// `raw` cleaned up, or why it can't be a path in a vault.
     pub fn new(raw: &str) -> Result<Self> {
         let clean = normalize_vault_path(raw)?;
         Ok(VaultPath(clean))
     }
 
+    /// The path, `/` separated.
     pub fn as_str(&self) -> &str {
         &self.0
     }
 
+    /// Whether this is the default value: [`VaultPath::new`] never makes an empty path.
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
@@ -316,13 +363,18 @@ fn normalize_vault_path(raw: &str) -> Result<String> {
 /// Metadata attached to a note in the vault.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NoteMeta {
+    /// Where the note is.
     pub path: VaultPath,
+    /// Its title.
     pub title: String,
     #[serde(default)]
+    /// Its tags.
     pub tags: Vec<String>,
     #[serde(default)]
+    /// The notes it links to.
     pub links: Vec<WikiLink>,
     #[serde(default)]
+    /// Its properties, as text.
     pub frontmatter: BTreeMap<String, String>,
 }
 
@@ -330,26 +382,36 @@ pub struct NoteMeta {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum VaultItem {
+    /// A folder and what is in it.
     Folder {
+        /// Where it is.
         path: VaultPath,
+        /// Its name, for the file tree.
         name: String,
+        /// What it holds.
         children: Vec<VaultItem>,
     },
+    /// A note.
     Note {
+        /// Where it is.
         path: VaultPath,
+        /// Its name, for the file tree.
         name: String,
         #[serde(default)]
+        /// The file's size.
         size_bytes: usize,
     },
 }
 
 impl VaultItem {
+    /// Where the entry is.
     pub fn path(&self) -> &VaultPath {
         match self {
             VaultItem::Folder { path, .. } | VaultItem::Note { path, .. } => path,
         }
     }
 
+    /// The entry's name, for the file tree.
     pub fn name(&self) -> &str {
         match self {
             VaultItem::Folder { name, .. } | VaultItem::Note { name, .. } => name.as_str(),
@@ -367,7 +429,10 @@ pub enum PropValue {
     List(Vec<String>),
     /// What properties don't edit (a nested map, a block of text): the entry's lines as
     /// written, its key included, kept as they are.
-    Other { raw: String },
+    Other {
+        /// Those lines.
+        raw: String,
+    },
 }
 
 impl PropValue {
@@ -407,11 +472,15 @@ impl From<String> for PropValue {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Document {
     #[serde(default)]
+    /// Its title.
     pub title: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Where it is in the vault, when it is in one.
     pub path: Option<VaultPath>,
     #[serde(default)]
+    /// The properties of its frontmatter.
     pub frontmatter: BTreeMap<String, PropValue>,
+    /// Its lines, shared with the snapshots of undo: see [`Block`].
     pub blocks: Vec<Arc<Block>>,
     /// How the file was written (formats read it and write it back).
     #[serde(default)]
@@ -488,6 +557,7 @@ impl Document {
         true
     }
 
+    /// Line `i`, if there is one.
     pub fn block(&self, i: usize) -> Option<&Block> {
         self.blocks.get(i).map(|b| b.as_ref())
     }
@@ -497,14 +567,17 @@ impl Document {
         self.blocks.get_mut(i).map(Arc::make_mut).ok_or(ModelError::NoBlock(i, n))
     }
 
+    /// The bytes of all the lines, line endings left out.
     pub fn len_bytes(&self) -> usize {
         self.blocks.iter().map(|b| b.text.len()).fold(0usize, usize::saturating_add)
     }
 
+    /// The start of the note.
     pub fn start(&self) -> Pos {
         Pos::new(0, 0)
     }
 
+    /// The end of the note.
     pub fn end(&self) -> Pos {
         let last = self.blocks.len().saturating_sub(1);
         Pos::new(last, self.block(last).map_or(0, |b| b.text.len()))
@@ -635,6 +708,7 @@ impl Document {
         Ok(out)
     }
 
+    /// The note's lines joined by `\n`, Markdown and all.
     pub fn plain_text(&self) -> String {
         self.blocks.iter().map(|b| b.text.as_str()).collect::<Vec<_>>().join("\n")
     }

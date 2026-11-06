@@ -10,9 +10,13 @@ use serde::{Serialize, Serializer};
 /// theme author writes.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct Rgba {
+    /// Red.
     pub r: u8,
+    /// Green.
     pub g: u8,
+    /// Blue.
     pub b: u8,
+    /// Opacity: 255 is opaque.
     pub a: u8,
 }
 
@@ -23,9 +27,12 @@ impl Serialize for Rgba {
 }
 
 impl Rgba {
+    /// Nothing shows.
     pub const TRANSPARENT: Rgba = Rgba { r: 0, g: 0, b: 0, a: 0 };
+    /// Opaque black.
     pub const BLACK: Rgba = Rgba { r: 0, g: 0, b: 0, a: 255 };
 
+    /// An opaque colour.
     pub const fn rgb(r: u8, g: u8, b: u8) -> Rgba {
         Rgba { r, g, b, a: 255 }
     }

@@ -20,9 +20,13 @@ pub struct Task {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+/// A `journey`.
 pub struct Journey {
+    /// Its `title`.
     pub title: Option<String>,
+    /// Its sections, in order.
     pub sections: Vec<String>,
+    /// Its tasks, in order.
     pub tasks: Vec<Task>,
 }
 

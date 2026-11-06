@@ -8,6 +8,7 @@ use std::fmt;
 pub const MAX_CSS_BYTES: usize = 1024 * 1024;
 /// Caps on what one stylesheet may hold.
 pub const MAX_RULES: usize = 10_000;
+/// The most diagnostics kept for one stylesheet.
 pub const MAX_DIAGNOSTICS: usize = 200;
 const MAX_COMPOUNDS: usize = 32;
 
@@ -15,13 +16,17 @@ const MAX_COMPOUNDS: usize = 32;
 /// warning), and why. `line` is 1-based.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct Diagnostic {
+    /// Where.
     pub line: usize,
+    /// What, for the theme's author.
     pub message: String,
+    /// How serious.
     pub level: Level,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 #[serde(rename_all = "lowercase")]
+/// How serious a [`Diagnostic`] is.
 pub enum Level {
     /// Outside the subset or invalid: skipped.
     Error,
@@ -42,11 +47,14 @@ impl fmt::Display for Diagnostic {
 /// The colour scheme a rule is limited to (`@media (prefers-color-scheme: dark)`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Scheme {
+    /// Dark text on a light ground.
     Light,
+    /// Light text on a dark ground.
     Dark,
 }
 
 impl Scheme {
+    /// Both schemes.
     pub const ALL: [Scheme; 2] = [Scheme::Light, Scheme::Dark];
 
     /// `light` or `dark`, as settings and commands write it.
@@ -57,6 +65,7 @@ impl Scheme {
         }
     }
 
+    /// The scheme called `name`.
     pub fn parse(name: &str) -> Option<Scheme> {
         Scheme::ALL.into_iter().find(|s| s.name() == name)
     }
@@ -69,6 +78,7 @@ impl Scheme {
         }
     }
 
+    /// The opposite scheme.
     pub const fn other(self) -> Scheme {
         match self {
             Scheme::Light => Scheme::Dark,
@@ -81,13 +91,17 @@ impl Scheme {
 /// for light, for dark, or for both.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Variants {
+    /// It has something for the light scheme.
     pub light: bool,
+    /// It has something for the dark scheme.
     pub dark: bool,
 }
 
 impl Variants {
+    /// Made for both schemes.
     pub const BOTH: Variants = Variants { light: true, dark: true };
 
+    /// Whether `scheme` is one of them.
     pub const fn has(self, scheme: Scheme) -> bool {
         match scheme {
             Scheme::Light => self.light,
@@ -121,20 +135,27 @@ pub enum Combinator {
 pub struct Compound {
     /// `None` for `*` or no tag.
     pub tag: Option<String>,
+    /// The classes it asks for, all of them.
     pub classes: Vec<String>,
+    /// The states it asks for, as bits of [`crate::State`].
     pub states: u8,
+    /// `:root`: only the path's first node.
     pub root: bool,
+    /// Its `:is()`, `:where()` and `:not()`.
     pub filters: Vec<Filter>,
 }
 
 /// `:is(a, b)`, `:where(a, b)`, `:not(a, b)`: a list of compound selectors.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Filter {
+    /// How the list counts.
     pub kind: FilterKind,
+    /// The selectors of the list.
     pub list: Vec<Compound>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// Which filter a [`Filter`] is.
 pub enum FilterKind {
     /// Matches when one of the list matches; specificity of the most specific.
     Is,
@@ -176,31 +197,42 @@ impl Compound {
 /// A complex selector, stored right to left: `parts[0]` is the subject.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Selector {
+    /// The subject first; each part keeps what links it to the next one, on its left.
     pub parts: Vec<(Compound, Combinator)>,
     /// (classes + pseudo-classes, tags), compared lexicographically.
     pub specificity: (u16, u16),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+/// `name: value`, in a rule.
 pub struct Declaration {
+    /// The property, in lower case unless it is a custom property.
     pub name: String,
+    /// What it is set to, as written.
     pub value: String,
+    /// It ended in `!important`.
     pub important: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+/// `selectors { declarations }`.
 pub struct Rule {
     /// Where the rule starts (1-based), for diagnostics about it.
     pub line: usize,
+    /// What it applies to: any one of them.
     pub selectors: Vec<Selector>,
+    /// What it sets.
     pub declarations: Vec<Declaration>,
+    /// The scheme it is limited to.
     pub scheme: Option<Scheme>,
 }
 
 /// A parsed stylesheet and what was skipped in it.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Stylesheet {
+    /// The rules, in the order of the source: the cascade depends on it.
     pub rules: Vec<Rule>,
+    /// What was skipped, and why.
     pub diagnostics: Vec<Diagnostic>,
 }
 

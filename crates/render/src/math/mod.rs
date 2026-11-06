@@ -13,6 +13,8 @@
 //! the output too ([`MAX_ITEMS`]); an unknown command is laid out as its source, flagged as an
 //! error (the painter colours it), and nothing panics.
 
+#![warn(missing_docs)]
+
 mod layout;
 mod linear;
 mod node;
@@ -50,11 +52,36 @@ pub const MAX_CELLS: usize = 1000;
 pub enum Item {
     /// Text of the math font: its baseline starts at `(x, y)`; `size` is its font size in em.
     /// `error`: source Pyrite can't lay out (an unknown command), to colour as an error.
-    Glyph { x: f32, y: f32, size: f32, text: String, error: bool },
+    Glyph {
+        /// Where it starts.
+        x: f32,
+        /// Where its baseline is.
+        y: f32,
+        /// Its font size.
+        size: f32,
+        /// What it shows.
+        text: String,
+        /// It is source that could not be laid out.
+        error: bool,
+    },
     /// A filled rectangle (fraction bar, overline): top-left corner and size.
-    Rule { x: f32, y: f32, w: f32, h: f32 },
+    Rule {
+        /// Its left.
+        x: f32,
+        /// Its top.
+        y: f32,
+        /// Its width.
+        w: f32,
+        /// Its height.
+        h: f32,
+    },
     /// A stroked polyline (radical sign, tall delimiter, wide accent) of `width`.
-    Path { points: Vec<(f32, f32)>, width: f32 },
+    Path {
+        /// Its points, in order.
+        points: Vec<(f32, f32)>,
+        /// The stroke's width.
+        width: f32,
+    },
 }
 
 impl Item {
@@ -77,9 +104,13 @@ impl Item {
 /// A laid-out formula, in em: its width, how far it rises above its baseline and falls below.
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct MathLayout {
+    /// Its width.
     pub width: f32,
+    /// How far it rises above its baseline.
     pub ascent: f32,
+    /// How far it falls below.
     pub descent: f32,
+    /// What to paint, the origin on the baseline at the left end.
     pub items: Vec<Item>,
     /// Some of it couldn't be laid out (shown as source, in error glyphs).
     pub error: bool,
@@ -90,6 +121,7 @@ pub struct MathLayout {
 /// lines then all start with the same number of `>`, which aren't part of the TeX.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct MathBlock {
+    /// Its lines, as block indices.
     pub blocks: Range<usize>,
     /// The TeX between the `$$`s, lines joined by `\n`.
     pub tex: String,

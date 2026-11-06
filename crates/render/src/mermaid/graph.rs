@@ -139,12 +139,18 @@ pub struct Group {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+/// What flowcharts, state, class, ER, requirement and C4 diagrams all are: boxes joined by lines,
+/// laid out in layers.
 pub struct Graph {
+    /// Which way the layers go.
     pub dir: Dir,
     /// Between layers, in font sizes (see [`Graph::new`]).
     pub rank_gap: f32,
+    /// The boxes.
     pub nodes: Vec<Node>,
+    /// The lines between them.
     pub edges: Vec<Edge>,
+    /// The subgraphs.
     pub groups: Vec<Group>,
 }
 

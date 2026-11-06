@@ -64,10 +64,15 @@ pub enum Event {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+/// A `sequenceDiagram`.
 pub struct Sequence {
+    /// Who talks, left to right.
     pub participants: Vec<Participant>,
+    /// What happens, top to bottom.
     pub events: Vec<Event>,
+    /// `autonumber`: messages are numbered.
     pub autonumber: bool,
+    /// Its `title`.
     pub title: Option<String>,
 }
 

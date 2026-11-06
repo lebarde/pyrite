@@ -11,6 +11,7 @@ use crate::parse::{Compound, Diagnostic, Level, Stylesheet};
 /// One kind of node.
 #[derive(Clone, Copy, Debug, Serialize)]
 pub struct NodeDef {
+    /// What selectors call it.
     pub tag: &'static str,
     /// The classes it may carry.
     pub classes: &'static [&'static str],
@@ -18,6 +19,7 @@ pub struct NodeDef {
     pub states: &'static [&'static str],
     /// The tags it appears under.
     pub parents: &'static [&'static str],
+    /// What it is, for the theme's author.
     pub doc: &'static str,
 }
 
@@ -352,7 +354,9 @@ pub const NODES: &[NodeDef] = &[
 /// A custom property of the built-in theme: what overriding it changes.
 #[derive(Clone, Copy, Debug, Serialize)]
 pub struct VarDef {
+    /// Its name, with its `--`.
     pub name: &'static str,
+    /// What it changes.
     pub doc: &'static str,
 }
 

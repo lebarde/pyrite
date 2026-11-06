@@ -8,9 +8,13 @@ use super::{Anchor, Geometry, Item, Point, Role};
 /// How one role is painted: RGBA colours, a stroke width.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Paint {
+    /// The inside of shapes.
     pub fill: [u8; 4],
+    /// Lines and outlines.
     pub stroke: [u8; 4],
+    /// The width of the lines, in pixels.
     pub stroke_width: f32,
+    /// Text.
     pub text: [u8; 4],
 }
 
@@ -25,11 +29,14 @@ impl Default for Paint {
 pub struct Look {
     /// The picture's background (transparent: none).
     pub background: [u8; 4],
+    /// The text's font family.
     pub font_family: String,
+    /// How each role is painted; what isn't here gets [`Paint::default`].
     pub paints: Vec<(Role, Paint)>,
 }
 
 impl Look {
+    /// How `role` is painted.
     pub fn paint(&self, role: Role) -> Paint {
         self.paints.iter().find(|(r, _)| *r == role).map(|(_, p)| *p).unwrap_or_default()
     }

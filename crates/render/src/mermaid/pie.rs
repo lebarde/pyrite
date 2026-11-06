@@ -7,9 +7,13 @@ use super::{
 };
 
 #[derive(Clone, Debug, PartialEq)]
+/// A `pie`.
 pub struct Pie {
+    /// Its `title`.
     pub title: Option<String>,
+    /// `showData`: the values are written beside the names.
     pub show_data: bool,
+    /// Each slice's name and value.
     pub slices: Vec<(String, f64)>,
 }
 

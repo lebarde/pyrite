@@ -152,6 +152,11 @@ pub const PSEUDO_ELEMENTS: &[&str] = &["selection"];
 const MAX_FILTER_DEPTH: usize = 4;
 
 impl Compound {
+    /// Whether anything was read into it (`*` adds nothing).
+    fn has_anything(&self) -> bool {
+        self.tag.is_some() || !self.classes.is_empty() || self.states != 0 || self.root || !self.filters.is_empty()
+    }
+
     /// (classes + pseudo-classes, tags + pseudo-elements).
     pub fn specificity(&self) -> (u16, u16) {
         let n =
@@ -569,6 +574,173 @@ fn compound_list(inner: &str, depth: usize) -> Result<Vec<Compound>, String> {
     Ok(out)
 }
 
+/// One selector being read, left to right.
+struct Reading<'a> {
+    chars: std::iter::Peekable<std::str::Chars<'a>>,
+    /// How deep in `:is()`, `:where()` and `:not()` this selector is.
+    depth: usize,
+    /// The parts finished, each with what links it to the part on its left.
+    parts: Vec<(Compound, Combinator)>,
+    /// The part being read, and what links it to the part on its left.
+    current: Option<Compound>,
+    link: Combinator,
+    /// The combinator read last: it links the next part.
+    pending: Combinator,
+    /// A pseudo-element ends the selector.
+    ended: bool,
+}
+
+impl Reading<'_> {
+    /// The part being read, started if none is.
+    fn part(&mut self) -> &mut Compound {
+        let (pending, link) = (self.pending, &mut self.link);
+        self.current.get_or_insert_with(|| {
+            *link = pending;
+            Compound::default()
+        })
+    }
+
+    /// The part being read is complete.
+    fn finish(&mut self) -> Result<(), String> {
+        if let Some(c) = self.current.take() {
+            if self.parts.len() >= MAX_COMPOUNDS {
+                return Err("too long".into());
+            }
+            self.parts.push((c, self.link));
+        }
+        Ok(())
+    }
+
+    fn skip(&mut self) {
+        let _ = self.chars.next();
+    }
+
+    /// The name that starts here.
+    fn name(&mut self) -> String {
+        let mut name = String::new();
+        while let Some(&n) = self.chars.peek().filter(|n| is_ident_char(**n)) {
+            name.push(n);
+            self.skip();
+        }
+        name
+    }
+
+    /// Spaces and `>` between two parts.
+    fn combinator(&mut self) -> Result<(), String> {
+        let mut saw_child = false;
+        while let Some(&w) = self.chars.peek() {
+            if w == '>' {
+                if saw_child {
+                    return Err("`> >`".into());
+                }
+                saw_child = true;
+            } else if !w.is_whitespace() {
+                break;
+            }
+            self.skip();
+        }
+        self.finish()?;
+        if self.parts.is_empty() && saw_child {
+            return Err("starts with `>`".into());
+        }
+        self.pending = if saw_child { Combinator::Child } else { Combinator::Descendant };
+        Ok(())
+    }
+
+    /// A tag: only the start of a part may have one.
+    fn tag(&mut self) -> Result<(), String> {
+        let name = self.name().to_ascii_lowercase();
+        let part = self.part();
+        if part.has_anything() {
+            return Err(format!("the tag `{name}` must come first in its part"));
+        }
+        part.tag = Some(name);
+        Ok(())
+    }
+
+    /// What follows `.`, `:`, `::` or `#` (`mark`, the next character).
+    fn marked(&mut self, mark: char) -> Result<(), String> {
+        self.skip();
+        let pseudo_element = mark == ':' && self.chars.peek() == Some(&':');
+        if pseudo_element {
+            self.skip();
+        }
+        let name = self.name();
+        if name.is_empty() {
+            return Err(format!("`{mark}` without a name"));
+        }
+        let lower = name.to_ascii_lowercase();
+        match mark {
+            _ if pseudo_element => self.pseudo_element(&name, &lower),
+            '.' => {
+                self.part().classes.push(name);
+                Ok(())
+            }
+            '#' => Err("ids (`#`) are not supported; use a class".into()),
+            _ => self.pseudo_class(&lower),
+        }
+    }
+
+    /// `::name`. `h1::selection` is a `::selection` node whose parent is the `h1`.
+    fn pseudo_element(&mut self, name: &str, lower: &str) -> Result<(), String> {
+        if !PSEUDO_ELEMENTS.contains(&lower) {
+            return Err(format!("the pseudo-element `::{name}` is not supported (only `::selection`)"));
+        }
+        if self.part().has_anything() {
+            self.finish()?;
+            self.link = Combinator::Child;
+        }
+        self.current = Some(Compound { tag: Some(format!("::{lower}")), ..Compound::default() });
+        self.ended = true;
+        Ok(())
+    }
+
+    /// `:name`: `:root`, a filter on a list of selectors, or a state.
+    fn pseudo_class(&mut self, lower: &str) -> Result<(), String> {
+        let kind = match lower {
+            "root" => {
+                self.part().root = true;
+                return Ok(());
+            }
+            "is" => FilterKind::Is,
+            "where" => FilterKind::Where,
+            "not" => FilterKind::Not,
+            other => {
+                let Some(bit) = crate::State::from_pseudo(other) else {
+                    return Err(format!("`:{other}` is not supported"));
+                };
+                self.part().states |= bit;
+                return Ok(());
+            }
+        };
+        if self.chars.next() != Some('(') {
+            return Err(format!("`:{lower}` needs its selectors in parentheses"));
+        }
+        let inner = parenthesized(&mut self.chars)?;
+        let list = compound_list(&inner, self.depth.saturating_add(1))?;
+        self.part().filters.push(Filter { kind, list });
+        Ok(())
+    }
+
+    /// The selector read. Its parts are stored right to left; each keeps the combinator that
+    /// links it to the part on its left (the next one in `parts`).
+    fn selector(mut self) -> Result<Selector, String> {
+        if self.current.is_none() && self.pending == Combinator::Child {
+            return Err("ends with `>`".into());
+        }
+        self.finish()?;
+        if self.parts.is_empty() {
+            return Err("empty".into());
+        }
+        let mut specificity = (0u16, 0u16);
+        for (c, _) in &self.parts {
+            let (a, b) = c.specificity();
+            specificity = (specificity.0.saturating_add(a), specificity.1.saturating_add(b));
+        }
+        Ok(Selector { parts: self.parts.into_iter().rev().collect(), specificity })
+    }
+}
+
 fn selector_at_depth(text: &str, depth: usize) -> Result<Selector, String> {
     if text.is_empty() {
         return Err("empty".into());
@@ -576,151 +748,36 @@ fn selector_at_depth(text: &str, depth: usize) -> Result<Selector, String> {
     if depth > MAX_FILTER_DEPTH {
         return Err("`:is()`, `:where()` and `:not()` nest too deeply".into());
     }
-    let mut compounds: Vec<(Compound, Combinator)> = Vec::new();
-    let mut pending = Combinator::Descendant;
-    let mut chars = text.chars().peekable();
-    let mut current: Option<Compound> = None;
-    // A pseudo-element ends the selector.
-    let mut ended = false;
-    let finish =
-        |cur: &mut Option<Compound>, list: &mut Vec<(Compound, Combinator)>, comb: Combinator| -> Result<(), String> {
-            if let Some(c) = cur.take() {
-                if list.len() >= MAX_COMPOUNDS {
-                    return Err("too long".into());
-                }
-                list.push((c, comb));
-            }
-            Ok(())
-        };
-    let mut comb_for_current = Combinator::Descendant;
-    while let Some(&c) = chars.peek() {
-        if ended {
+    let mut r = Reading {
+        chars: text.chars().peekable(),
+        depth,
+        parts: Vec::new(),
+        current: None,
+        link: Combinator::Descendant,
+        pending: Combinator::Descendant,
+        ended: false,
+    };
+    while let Some(&c) = r.chars.peek() {
+        if r.ended {
             return Err("nothing may follow a pseudo-element".into());
         }
-        if c.is_whitespace() || c == '>' {
-            let mut saw_child = false;
-            while let Some(&w) = chars.peek() {
-                if w == '>' {
-                    if saw_child {
-                        return Err("`> >`".into());
-                    }
-                    saw_child = true;
-                } else if !w.is_whitespace() {
-                    break;
-                }
-                let _ = chars.next();
-            }
-            finish(&mut current, &mut compounds, comb_for_current)?;
-            if compounds.is_empty() && saw_child {
-                return Err("starts with `>`".into());
-            }
-            pending = if saw_child { Combinator::Child } else { Combinator::Descendant };
-            continue;
-        }
-        if current.is_none() {
-            current = Some(Compound::default());
-            comb_for_current = pending;
-        }
-        let Some(cur) = current.as_mut() else { break };
         match c {
+            c if c.is_whitespace() || c == '>' => r.combinator()?,
             '*' => {
-                let _ = chars.next();
+                let _ = r.part();
+                r.skip();
             }
             '.' | ':' | '#' => {
-                let _ = chars.next();
-                let pseudo_element = c == ':' && chars.peek() == Some(&':');
-                if pseudo_element {
-                    let _ = chars.next();
-                }
-                let mut name = String::new();
-                while let Some(&n) = chars.peek().filter(|n| is_ident_char(**n)) {
-                    name.push(n);
-                    let _ = chars.next();
-                }
-                if name.is_empty() {
-                    return Err(format!("`{c}` without a name"));
-                }
-                let lower = name.to_ascii_lowercase();
-                if pseudo_element {
-                    if !PSEUDO_ELEMENTS.contains(&lower.as_str()) {
-                        return Err(format!("the pseudo-element `::{name}` is not supported (only `::selection`)"));
-                    }
-                    // `h1::selection` is a `::selection` node whose parent is the `h1`.
-                    let element = Compound { tag: Some(format!("::{lower}")), ..Compound::default() };
-                    let has_host = cur.tag.is_some()
-                        || !cur.classes.is_empty()
-                        || cur.states != 0
-                        || cur.root
-                        || !cur.filters.is_empty();
-                    if has_host {
-                        finish(&mut current, &mut compounds, comb_for_current)?;
-                        comb_for_current = Combinator::Child;
-                    }
-                    current = Some(element);
-                    ended = true;
-                    continue;
-                }
-                match c {
-                    '.' => cur.classes.push(name),
-                    '#' => return Err("ids (`#`) are not supported; use a class".into()),
-                    _ => match lower.as_str() {
-                        "root" => cur.root = true,
-                        "is" | "where" | "not" => {
-                            if chars.next() != Some('(') {
-                                return Err(format!("`:{lower}` needs its selectors in parentheses"));
-                            }
-                            let inner = parenthesized(&mut chars)?;
-                            let kind = match lower.as_str() {
-                                "is" => FilterKind::Is,
-                                "where" => FilterKind::Where,
-                                _ => FilterKind::Not,
-                            };
-                            cur.filters.push(Filter { kind, list: compound_list(&inner, depth.saturating_add(1))? });
-                        }
-                        other => match crate::State::from_pseudo(other) {
-                            Some(bit) => cur.states |= bit,
-                            None => return Err(format!("`:{other}` is not supported")),
-                        },
-                    },
-                }
+                let _ = r.part();
+                r.marked(c)?;
             }
-            c if is_ident_char(c) => {
-                let mut name = String::new();
-                while let Some(&n) = chars.peek().filter(|n| is_ident_char(**n)) {
-                    name.push(n.to_ascii_lowercase());
-                    let _ = chars.next();
-                }
-                if cur.tag.is_some()
-                    || !cur.classes.is_empty()
-                    || cur.states != 0
-                    || cur.root
-                    || !cur.filters.is_empty()
-                {
-                    return Err(format!("the tag `{name}` must come first in its part"));
-                }
-                cur.tag = Some(name);
-            }
+            c if is_ident_char(c) => r.tag()?,
             '[' => return Err("attribute selectors are not supported".into()),
             '+' | '~' => return Err(format!("the `{c}` combinator is not supported")),
             other => return Err(format!("unexpected `{other}`")),
         }
     }
-    if current.is_none() && pending == Combinator::Child {
-        return Err("ends with `>`".into());
-    }
-    finish(&mut current, &mut compounds, comb_for_current)?;
-    if compounds.is_empty() {
-        return Err("empty".into());
-    }
-    let mut specificity = (0u16, 0u16);
-    for (c, _) in &compounds {
-        let (a, b) = c.specificity();
-        specificity = (specificity.0.saturating_add(a), specificity.1.saturating_add(b));
-    }
-    // Stored right to left; each part keeps the combinator that links it to the part on its
-    // left (the next one in `parts`).
-    let parts: Vec<(Compound, Combinator)> = compounds.into_iter().rev().collect();
-    Ok(Selector { parts, specificity })
+    r.selector()
 }
 
 /// Parse a stylesheet. Never fails: what can't be used is skipped and reported.

@@ -181,6 +181,58 @@ impl Styles {
     }
 }
 
+/// What one picture of the graph is painted from.
+struct Scene<'a> {
+    r: Rect,
+    st: &'a Styles,
+    /// Each dot's radius in the theme, before its links grow it.
+    base: &'a [f32],
+    /// The open note's dot.
+    current: Option<usize>,
+    /// The time-lapse's frame, when one plays.
+    film: Option<&'a crate::film::Frame>,
+    settings: &'a GraphSettings,
+    /// The dots the focus lights up ([`GraphPane::near_focus`]).
+    near: Vec<bool>,
+    /// How much of their colour the other dots keep.
+    dim: f32,
+    /// The rectangle outside which nothing is drawn.
+    view: Rect,
+}
+
+impl Scene<'_> {
+    fn lit(&self, i: usize) -> bool {
+        self.near.get(i).copied().unwrap_or(false)
+    }
+}
+
+/// A dot's name, to put under it.
+struct Label<'a> {
+    at: Pos2,
+    text: &'a str,
+    alpha: f32,
+    hovered: bool,
+}
+
+/// The labels, each over a halo of the graph's background, so that lines don't cross it.
+fn paint_labels(painter: &egui::Painter, st: &Styles, font: egui::FontId, labels: Vec<Label<'_>>) {
+    let text = tint(st.graph.color, &st.graph);
+    let strong = color(st.hover.background);
+    let halo = tint(st.graph.background, &st.graph);
+    for Label { at, text: label, alpha, hovered } in labels {
+        let c = if hovered { strong } else { text };
+        let galley = painter.layout_no_wrap(label.to_string(), font.clone(), c.gamma_multiply(alpha));
+        let at = at - vec2(galley.size().x / 2.0, 0.0);
+        if halo.a() > 0 {
+            for (dx, dy) in HALO {
+                let around = at + vec2(dx, dy);
+                painter.galley_with_override_text_color(around, Arc::clone(&galley), halo.gamma_multiply(alpha));
+            }
+        }
+        painter.galley(at, galley, c);
+    }
+}
+
 impl GraphPane {
     /// The graph's dots and lines (tests, the status line).
     pub fn data(&self) -> &GraphData {
@@ -596,44 +648,61 @@ impl GraphPane {
         film: Option<&crate::film::Frame>,
         settings: &GraphSettings,
     ) {
-        let focused = self.focused;
-        let near: Vec<bool> = match focused {
-            Some(f) => {
-                let mut v = vec![false; self.data.nodes.len()];
-                if let Some(x) = v.get_mut(f) {
-                    *x = true;
-                }
-                for j in self.data.neighbours(f) {
-                    if let Some(x) = v.get_mut(j) {
-                        *x = true;
-                    }
-                }
-                v
-            }
-            None => Vec::new(),
+        let scene = Scene {
+            r,
+            st,
+            base,
+            current,
+            film,
+            settings,
+            near: self.near_focus(),
+            dim: 1.0 - (1.0 - DIM) * self.focus,
+            view: r.expand(40.0),
         };
-        let lit = |i: usize| near.get(i).copied().unwrap_or(false);
-        let dim = 1.0 - (1.0 - DIM) * self.focus;
-        // In a time-lapse, dots not born yet are nowhere.
-        let pos = |i: usize| -> Option<Pos2> {
-            match film {
-                Some(f) => f.pos.get(i).copied().flatten().map(|g| self.to_screen(r, g.x, g.y)),
-                None => Some(self.to_screen(r, *self.layout.x.get(i)?, *self.layout.y.get(i)?)),
-            }
-        };
-        let view = r.expand(40.0);
+        self.paint_lines(painter, &scene);
+        let labels = self.paint_dots(painter, &scene);
+        paint_labels(painter, st, font, labels);
+    }
 
-        // Lines, under the dots: one mesh for all (a shape each made 170,000 shapes a frame).
+    /// Which dots the focused one lights up: itself and its neighbours (none when no dot is).
+    fn near_focus(&self) -> Vec<bool> {
+        let Some(f) = self.focused else { return Vec::new() };
+        let mut v = vec![false; self.data.nodes.len()];
+        if let Some(x) = v.get_mut(f) {
+            *x = true;
+        }
+        for j in self.data.neighbours(f) {
+            if let Some(x) = v.get_mut(j) {
+                *x = true;
+            }
+        }
+        v
+    }
+
+    /// Where dot `i` is on the screen. In a time-lapse, dots not born yet are nowhere.
+    fn dot_at(&self, scene: &Scene, i: usize) -> Option<Pos2> {
+        match scene.film {
+            Some(f) => f.pos.get(i).copied().flatten().map(|g| self.to_screen(scene.r, g.x, g.y)),
+            None => Some(self.to_screen(scene.r, *self.layout.x.get(i)?, *self.layout.y.get(i)?)),
+        }
+    }
+
+    /// The radius of dot `i` before a time-lapse scales it.
+    fn radius_of(&self, scene: &Scene, i: usize) -> f32 {
+        self.data.nodes.get(i).map_or(0.0, |n| self.dot_radius(scene.base.get(i).copied().unwrap_or(4.0), n.degree))
+    }
+
+    /// The links, under the dots: one mesh for all (a shape each made 170,000 shapes a frame).
+    fn paint_lines(&self, painter: &egui::Painter, scene: &Scene) {
+        let Scene { st, film, settings, .. } = *scene;
+        let focused = self.focused;
         let width =
             |s: &ComputedStyle| (s.border_width.top * settings.link_width * self.zoom.sqrt().clamp(0.5, 2.0)).max(0.5);
         let arrows = settings.arrows && self.zoom >= ARROW_ZOOM;
-        let edge = |i: usize| {
-            self.data.nodes.get(i).map_or(0.0, |n| self.dot_radius(base.get(i).copied().unwrap_or(4.0), n.degree))
-        };
         let mut lines = LineBatch::default();
         for (k, &(a, b)) in self.data.links.iter().enumerate() {
             let (a, b) = (a as usize, b as usize);
-            let (Some(mut pa), Some(mut pb)) = (pos(a), pos(b)) else { continue };
+            let (Some(mut pa), Some(mut pb)) = (self.dot_at(scene, a), self.dot_at(scene, b)) else { continue };
             if let Some((grown, from_a)) = film.and_then(|f| f.links.get(k).copied()) {
                 // A line grows from the older dot toward the newborn one.
                 if grown <= 0.0 {
@@ -645,14 +714,14 @@ impl GraphPane {
                     pa = pb + (pa - pb) * grown;
                 }
             }
-            if !view.intersects(Rect::from_two_pos(pa, pb)) {
+            if !scene.view.intersects(Rect::from_two_pos(pa, pb)) {
                 continue;
             }
             let active = focused.is_some_and(|f| f == a || f == b);
             let s = if active { &st.link_active } else { &st.link };
             let mut c = tint(s.border_color.top, s);
             if !active && focused.is_some() {
-                c = c.gamma_multiply(dim);
+                c = c.gamma_multiply(scene.dim);
             } else if active {
                 // The lit lines fade in with the focus.
                 let plain = tint(st.link.border_color.top, &st.link);
@@ -662,20 +731,23 @@ impl GraphPane {
             if arrows && film.is_none() {
                 let way = self.data.ways.get(k).copied().unwrap_or(0);
                 if way & graph_view::FORWARD != 0 {
-                    lines.arrow(pa, pb, edge(b), c);
+                    lines.arrow(pa, pb, self.radius_of(scene, b), c);
                 }
                 if way & graph_view::BACKWARD != 0 {
-                    lines.arrow(pb, pa, edge(a), c);
+                    lines.arrow(pb, pa, self.radius_of(scene, a), c);
                 }
             }
         }
         painter.add(lines.into_shape());
+    }
 
-        // Dots, then labels on top.
-        let mut labels: Vec<(Pos2, &str, f32, bool)> = Vec::new();
+    /// The dots in view. The answer is the labels to put on top of them all.
+    fn paint_dots<'a>(&'a self, painter: &egui::Painter, scene: &Scene) -> Vec<Label<'a>> {
+        let Scene { st, current, film, .. } = *scene;
+        let mut labels = Vec::new();
         for (i, n) in self.data.nodes.iter().enumerate() {
-            let Some(p) = pos(i) else { continue };
-            if !view.contains(p) {
+            let Some(p) = self.dot_at(scene, i) else { continue };
+            if !scene.view.contains(p) {
                 continue;
             }
             let is_current = Some(i) == current;
@@ -683,7 +755,7 @@ impl GraphPane {
             let (scale, glow) = film.map_or((1.0, 0.0), |f| {
                 (f.scale.get(i).copied().unwrap_or(1.0), f.glow.get(i).copied().unwrap_or(0.0))
             });
-            let radius = self.dot_radius(base.get(i).copied().unwrap_or(4.0), n.degree) * scale.max(0.0);
+            let radius = self.radius_of(scene, i) * scale.max(0.0);
             let hovered = self.hover == Some(i);
             let fill_style = if hovered && !is_current { &st.hover } else { s };
             let mut fill = tint(fill_style.background, fill_style);
@@ -691,8 +763,8 @@ impl GraphPane {
             if let Some([r, g, b]) = n.color.filter(|_| !is_current && !hovered) {
                 fill = egui::Color32::from_rgb(r, g, b);
             }
-            if focused.is_some() && !lit(i) {
-                fill = fill.gamma_multiply(dim);
+            if self.focused.is_some() && !scene.lit(i) {
+                fill = fill.gamma_multiply(scene.dim);
             }
             if s.border_width.top > 0.0 {
                 let ring = tint(s.border_color.top, s);
@@ -700,38 +772,30 @@ impl GraphPane {
             }
             crate::film::paint_glow(painter, p, radius, glow, tint(st.link_active.border_color.top, &st.link_active));
             painter.circle_filled(p, radius, fill);
-            let grown = GraphLook::radius(1.0, n.degree);
-            let label_alpha = ((self.zoom * grown - LABEL_ZOOM + settings.text_fade) / LABEL_FADE).clamp(0.0, 1.0);
-            let a = if hovered || is_current {
-                1.0
-            } else if glow > 0.0 {
-                label_alpha.max(glow)
-            } else if lit(i) {
-                label_alpha.max(self.focus)
-            } else if focused.is_some() {
-                label_alpha * dim
-            } else {
-                label_alpha
-            };
-            if a > 0.02 {
-                labels.push((p + vec2(0.0, radius + 2.0), n.label.as_str(), a, hovered));
+            let alpha = self.label_alpha(scene, i, n.degree, hovered || is_current, glow);
+            if alpha > 0.02 {
+                labels.push(Label { at: p + vec2(0.0, radius + 2.0), text: n.label.as_str(), alpha, hovered });
             }
         }
-        let text = tint(st.graph.color, &st.graph);
-        let strong = color(st.hover.background);
-        // Each label over a halo of the graph's background, so that lines don't cross it.
-        let halo = tint(st.graph.background, &st.graph);
-        for (p, label, a, hovered) in labels {
-            let c = if hovered { strong } else { text };
-            let galley = painter.layout_no_wrap(label.to_string(), font.clone(), c.gamma_multiply(a));
-            let at = p - vec2(galley.size().x / 2.0, 0.0);
-            if halo.a() > 0 {
-                for (dx, dy) in HALO {
-                    let around = at + vec2(dx, dy);
-                    painter.galley_with_override_text_color(around, Arc::clone(&galley), halo.gamma_multiply(a));
-                }
-            }
-            painter.galley(at, galley, c);
+        labels
+    }
+
+    /// How much a dot's label shows: more as the view comes closer, and for the dots of more
+    /// links; fully on the open note and under the pointer (`marked`), with a dot's glow or the
+    /// focus's light when they are stronger, and dimmed with the dots out of the focus.
+    fn label_alpha(&self, scene: &Scene, i: usize, degree: u32, marked: bool, glow: f32) -> f32 {
+        let grown = GraphLook::radius(1.0, degree);
+        let alpha = ((self.zoom * grown - LABEL_ZOOM + scene.settings.text_fade) / LABEL_FADE).clamp(0.0, 1.0);
+        if marked {
+            1.0
+        } else if glow > 0.0 {
+            alpha.max(glow)
+        } else if scene.lit(i) {
+            alpha.max(self.focus)
+        } else if self.focused.is_some() {
+            alpha * scene.dim
+        } else {
+            alpha
         }
     }
 

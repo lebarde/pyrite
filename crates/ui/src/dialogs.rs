@@ -140,6 +140,12 @@ impl Picker {
             .then(|| answer.get("dir").and_then(Value::as_str).map(String::from))
             .flatten()
     }
+
+    /// Complete the path with this folder, and go on typing after it.
+    fn go_into(&mut self, m: &Value) {
+        self.input = m["complete"].as_str().unwrap_or_default().to_string();
+        self.caret_to_end = true;
+    }
 }
 
 impl App {
@@ -522,165 +528,41 @@ impl App {
         // The keys the picker uses, before the field sees them.
         let [close, enter, tab, up, down] = [Key::Escape, Key::Enter, Key::Tab, Key::ArrowUp, Key::ArrowDown]
             .map(|k| ctx.input_mut(|i| i.consume_key(Modifiers::NONE, k)));
-        if p.answer.as_ref().is_none_or(|(asked, _)| *asked != p.input) {
-            let answer = self
-                .session
-                .run("vault.completeFolder", &json!({"input": p.input}))
-                .unwrap_or_else(|e| json!({"error": e.to_string()}));
-            p.answer = Some((p.input.clone(), answer));
-            p.selected = 0;
-        }
-        let answer = p.answer.as_ref().map(|(_, a)| a.clone()).unwrap_or_default();
+        let answer = self.picker_answer(&mut p);
         let matches: Vec<Value> = answer.get("matches").and_then(Value::as_array).cloned().unwrap_or_default();
-        let moved = up || down;
         if down {
             p.selected = p.selected.saturating_add(1).min(matches.len().saturating_sub(1));
         }
         if up {
             p.selected = p.selected.saturating_sub(1);
         }
-        let mut open: Option<String> = None;
+        let mut chosen = PickerChoice::default();
         if tab && let Some(m) = matches.get(p.selected) {
-            p.input = m["complete"].as_str().unwrap_or_default().to_string();
-            p.caret_to_end = true;
+            p.go_into(m);
         }
         if enter {
-            open = p.target(&answer, &matches);
-            if open.is_none() {
+            chosen.open = p.target(&answer, &matches);
+            if chosen.open.is_none() {
                 p.error = Some(tr("No such folder.").into());
             }
         }
-        // The system's dialog answered.
-        if let Some(rx) = &self.picking {
-            match rx.try_recv() {
-                Ok(chosen) => {
-                    self.picking = None;
-                    open = chosen.map(|d| d.display().to_string()).or(open);
-                }
-                Err(std::sync::mpsc::TryRecvError::Empty) => {
-                    ctx.request_repaint_after(std::time::Duration::from_millis(100))
-                }
-                Err(std::sync::mpsc::TryRecvError::Disconnected) => self.picking = None,
-            }
-        }
-        let mut forget: Option<String> = None;
-        let mut system = false;
-        let recent = self.recent.clone();
-        let waiting = self.picking.is_some();
+        self.picker_dialog_answer(ctx, &mut chosen);
+        let dialog = self.pick_folder.is_some().then_some(self.picking.is_some());
         egui::Window::new(tr("Open a vault"))
             .collapsible(false)
             .resizable(false)
             .default_width(520.0)
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
-                if !recent.is_empty() {
-                    ui.strong(tr("Recent vaults"));
-                    for v in &recent {
-                        let (Some(path), name) = (v["path"].as_str(), v["name"].as_str().unwrap_or("")) else {
-                            continue;
-                        };
-                        ui.horizontal(|ui| {
-                            let exists = v["exists"].as_bool() == Some(true);
-                            let label = if v["open"].as_bool() == Some(true) {
-                                fill(tr("{name}   (open)"), &[("name", &name)])
-                            } else {
-                                name.to_string()
-                            };
-                            if ui.add_enabled(exists, egui::Button::new(label)).on_hover_text(path).clicked() {
-                                open = Some(path.to_string());
-                            }
-                            ui.label(egui::RichText::new(path).small().weak());
-                            if ui.small_button(tr("Remove from list")).clicked() {
-                                forget = Some(path.to_string());
-                            }
-                        });
-                    }
-                    ui.separator();
-                }
-                ui.strong(tr("Folder"));
-                let out = egui::TextEdit::singleline(&mut p.input)
-                    .hint_text("~/")
-                    .font(egui::TextStyle::Monospace)
-                    .desired_width(f32::INFINITY)
-                    .show(ui);
-                if !p.focused || p.caret_to_end || !out.response.has_focus() {
-                    p.focused = true;
-                    out.response.request_focus();
-                }
-                if std::mem::take(&mut p.caret_to_end) {
-                    let mut state = out.state;
-                    let end = egui::text::CCursor::new(p.input.chars().count());
-                    state.cursor.set_char_range(Some(egui::text::CCursorRange::one(end)));
-                    state.store(ui.ctx(), out.response.id);
-                }
-                if out.response.changed() {
-                    p.error = None;
-                }
-                ui.label(
-                    egui::RichText::new(tr(
-                        "Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close",
-                    ))
-                    .small()
-                    .weak(),
-                );
-                if let Some(e) = answer.get("error").and_then(Value::as_str).or(p.error.as_deref()) {
-                    ui.colored_label(ui.visuals().error_fg_color, e);
-                }
-                egui::ScrollArea::vertical().max_height(280.0).show(ui, |ui| {
-                    for (i, m) in matches.iter().enumerate() {
-                        let name = m["name"].as_str().unwrap_or("");
-                        let label = if m["isVault"].as_bool() == Some(true) {
-                            fill(tr("{name}   (vault)"), &[("name", &name)])
-                        } else {
-                            name.to_string()
-                        };
-                        let row = ui.selectable_label(i == p.selected, label);
-                        if moved && i == p.selected {
-                            row.scroll_to_me(None);
-                        }
-                        if row.double_clicked() {
-                            open = m["path"].as_str().map(String::from);
-                        } else if row.clicked() {
-                            p.input = m["complete"].as_str().unwrap_or_default().to_string();
-                            p.caret_to_end = true;
-                        }
-                    }
-                    if let Some(more) = answer.get("more").and_then(Value::as_u64).filter(|n| *n > 0) {
-                        ui.label(
-                            egui::RichText::new(fill(tr("and {more} more: type more of the name"), &[("more", &more)]))
-                                .small()
-                                .weak(),
-                        );
-                    }
-                });
+                recent_vaults(ui, &self.recent, &mut chosen);
+                folder_field(ui, &mut p, &answer);
+                folder_list(ui, &mut p, &answer, &matches, up || down, &mut chosen);
                 ui.separator();
-                ui.horizontal(|ui| {
-                    let target = p.target(&answer, &matches);
-                    let tip = target.clone().unwrap_or_else(|| tr("No such folder").into());
-                    if ui
-                        .add_enabled(target.is_some(), egui::Button::new(tr("Open as vault")))
-                        .on_hover_text(tip)
-                        .clicked()
-                    {
-                        open = target;
-                    }
-                    if self.pick_folder.is_some() {
-                        let label = if waiting {
-                            tr("Waiting for the system's dialog…")
-                        } else {
-                            tr("Open folder as vault…")
-                        };
-                        if ui
-                            .add_enabled(!waiting, egui::Button::new(label))
-                            .on_hover_text(tr("Choose the folder in the system's dialog"))
-                            .clicked()
-                        {
-                            system = true;
-                        }
-                    }
-                });
+                picker_buttons(ui, &p, &answer, &matches, dialog, &mut chosen);
             });
-        if system && let Some(dialog) = self.pick_folder {
+        if chosen.system
+            && let Some(dialog) = self.pick_folder
+        {
             let start = answer.get("dir").and_then(Value::as_str).map(std::path::PathBuf::from);
             let (tx, rx) = std::sync::mpsc::channel();
             std::thread::spawn(move || {
@@ -689,11 +571,11 @@ impl App {
             self.picking = Some(rx);
             ctx.request_repaint();
         }
-        if let Some(path) = forget {
+        if let Some(path) = chosen.forget {
             let _ = self.session.run("vault.forget", &json!({"path": path}));
             self.recent.retain(|v| v["path"].as_str() != Some(path.as_str()));
         }
-        if let Some(path) = open {
+        if let Some(path) = chosen.open {
             match self.session.run("vault.open", &json!({"path": path})) {
                 Ok(_) => return,
                 Err(e) => p.error = Some(e.to_string()),
@@ -703,4 +585,168 @@ impl App {
             self.picker = Some(p);
         }
     }
+
+    /// `vault.completeFolder`'s answer for what is typed, asked again when that changed.
+    fn picker_answer(&mut self, p: &mut Picker) -> Value {
+        if p.answer.as_ref().is_none_or(|(asked, _)| *asked != p.input) {
+            let answer = self
+                .session
+                .run("vault.completeFolder", &json!({"input": p.input}))
+                .unwrap_or_else(|e| json!({"error": e.to_string()}));
+            p.answer = Some((p.input.clone(), answer));
+            p.selected = 0;
+        }
+        p.answer.as_ref().map(|(_, a)| a.clone()).unwrap_or_default()
+    }
+
+    /// The system's dialog, if it answered: its folder is the one to open.
+    fn picker_dialog_answer(&mut self, ctx: &egui::Context, chosen: &mut PickerChoice) {
+        let Some(rx) = &self.picking else { return };
+        match rx.try_recv() {
+            Ok(folder) => {
+                self.picking = None;
+                chosen.open = folder.map(|d| d.display().to_string()).or(chosen.open.take());
+            }
+            Err(std::sync::mpsc::TryRecvError::Empty) => {
+                ctx.request_repaint_after(std::time::Duration::from_millis(100))
+            }
+            Err(std::sync::mpsc::TryRecvError::Disconnected) => self.picking = None,
+        }
+    }
+}
+
+/// What the picker was asked for in this frame.
+#[derive(Default)]
+struct PickerChoice {
+    /// The vault to open.
+    open: Option<String>,
+    /// The vault to take off the recent list.
+    forget: Option<String>,
+    /// Open the system's dialog.
+    system: bool,
+}
+
+/// The vaults opened lately, when there are any.
+fn recent_vaults(ui: &mut egui::Ui, recent: &[Value], chosen: &mut PickerChoice) {
+    if recent.is_empty() {
+        return;
+    }
+    ui.strong(tr("Recent vaults"));
+    for v in recent {
+        let (Some(path), name) = (v["path"].as_str(), v["name"].as_str().unwrap_or("")) else {
+            continue;
+        };
+        ui.horizontal(|ui| {
+            let exists = v["exists"].as_bool() == Some(true);
+            let label = if v["open"].as_bool() == Some(true) {
+                fill(tr("{name}   (open)"), &[("name", &name)])
+            } else {
+                name.to_string()
+            };
+            if ui.add_enabled(exists, egui::Button::new(label)).on_hover_text(path).clicked() {
+                chosen.open = Some(path.to_string());
+            }
+            ui.label(egui::RichText::new(path).small().weak());
+            if ui.small_button(tr("Remove from list")).clicked() {
+                chosen.forget = Some(path.to_string());
+            }
+        });
+    }
+    ui.separator();
+}
+
+/// The path typed, with what the keys do and what is wrong with it.
+fn folder_field(ui: &mut egui::Ui, p: &mut Picker, answer: &Value) {
+    ui.strong(tr("Folder"));
+    let out = egui::TextEdit::singleline(&mut p.input)
+        .hint_text("~/")
+        .font(egui::TextStyle::Monospace)
+        .desired_width(f32::INFINITY)
+        .show(ui);
+    if !p.focused || p.caret_to_end || !out.response.has_focus() {
+        p.focused = true;
+        out.response.request_focus();
+    }
+    if std::mem::take(&mut p.caret_to_end) {
+        let mut state = out.state;
+        let end = egui::text::CCursor::new(p.input.chars().count());
+        state.cursor.set_char_range(Some(egui::text::CCursorRange::one(end)));
+        state.store(ui.ctx(), out.response.id);
+    }
+    if out.response.changed() {
+        p.error = None;
+    }
+    ui.label(
+        egui::RichText::new(tr("Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"))
+            .small()
+            .weak(),
+    );
+    if let Some(e) = answer.get("error").and_then(Value::as_str).or(p.error.as_deref()) {
+        ui.colored_label(ui.visuals().error_fg_color, e);
+    }
+}
+
+/// The folders that complete the path: a click goes into one, a double click opens it.
+fn folder_list(
+    ui: &mut egui::Ui,
+    p: &mut Picker,
+    answer: &Value,
+    matches: &[Value],
+    moved: bool,
+    chosen: &mut PickerChoice,
+) {
+    egui::ScrollArea::vertical().max_height(280.0).show(ui, |ui| {
+        for (i, m) in matches.iter().enumerate() {
+            let name = m["name"].as_str().unwrap_or("");
+            let label = if m["isVault"].as_bool() == Some(true) {
+                fill(tr("{name}   (vault)"), &[("name", &name)])
+            } else {
+                name.to_string()
+            };
+            let row = ui.selectable_label(i == p.selected, label);
+            if moved && i == p.selected {
+                row.scroll_to_me(None);
+            }
+            if row.double_clicked() {
+                chosen.open = m["path"].as_str().map(String::from);
+            } else if row.clicked() {
+                p.go_into(m);
+            }
+        }
+        if let Some(more) = answer.get("more").and_then(Value::as_u64).filter(|n| *n > 0) {
+            ui.label(
+                egui::RichText::new(fill(tr("and {more} more: type more of the name"), &[("more", &more)]))
+                    .small()
+                    .weak(),
+            );
+        }
+    });
+}
+
+/// The two ways out. `dialog`: whether the system offers one, and whether it is open already.
+fn picker_buttons(
+    ui: &mut egui::Ui,
+    p: &Picker,
+    answer: &Value,
+    matches: &[Value],
+    dialog: Option<bool>,
+    chosen: &mut PickerChoice,
+) {
+    ui.horizontal(|ui| {
+        let target = p.target(answer, matches);
+        let tip = target.clone().unwrap_or_else(|| tr("No such folder").into());
+        if ui.add_enabled(target.is_some(), egui::Button::new(tr("Open as vault"))).on_hover_text(tip).clicked() {
+            chosen.open = target;
+        }
+        if let Some(waiting) = dialog {
+            let label = if waiting { tr("Waiting for the system's dialog…") } else { tr("Open folder as vault…") };
+            if ui
+                .add_enabled(!waiting, egui::Button::new(label))
+                .on_hover_text(tr("Choose the folder in the system's dialog"))
+                .clicked()
+            {
+                chosen.system = true;
+            }
+        }
+    });
 }

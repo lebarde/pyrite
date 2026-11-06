@@ -96,113 +96,13 @@ usage: pyrite [options] [NOTE | FOLDER]...
 fn main() -> ExitCode {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     // Diagnostics first, so that opening the vault is logged too.
-    let verbose = pyrite_engine::log::verbose_from_env() || args.iter().any(|a| a == "--verbose" || a == "-v");
-    args.retain(|a| a != "--verbose");
+    let verbose = take_verbose(&mut args) || pyrite_engine::log::verbose_from_env();
     pyrite_engine::log::set_verbose(verbose);
-    let mut session = Session::new(Document::new());
-    session.remember_vaults();
-    session.remember_commands(None);
-    session.keep_snapshots();
-    session.remember_workspace();
-    // The window's language: the user's choice, PYRITE_LANG, else the system's.
-    session.remember_language(sys_locale::get_locale().as_deref());
-    session.remember_spell();
-    let mut control = None;
-    // Without a vault, a note or the sample named: the last vault opened.
-    let mut default_vault = true;
-    let mut i = 0;
-    while let Some(a) = args.get(i) {
-        match a.as_str() {
-            "--sample" => {
-                session.tab.doc = pyrite_engine::sample::sample_document();
-                default_vault = false;
-            }
-            "--vault" | "--vault-here" => {
-                let dir = if a == "--vault" {
-                    i += 1;
-                    let Some(dir) = args.get(i) else {
-                        eprintln!(
-                            "{}\n\n{}",
-                            pyrite_engine::i18n::tr("error: --vault needs a folder"),
-                            pyrite_engine::i18n::tr(USAGE)
-                        );
-                        return ExitCode::from(2);
-                    };
-                    dir.clone()
-                } else {
-                    ".".to_string()
-                };
-                if let Err(e) = session.run("vault.open", &json!({"path": dir})) {
-                    eprintln!("error: {e}");
-                }
-                default_vault = false;
-            }
-            "--no-vault" => default_vault = false,
-            "-h" | "--help" => {
-                print!("{}", pyrite_engine::i18n::tr(USAGE));
-                return ExitCode::SUCCESS;
-            }
-            "--control" => {
-                i += 1;
-                match args.get(i).and_then(|p| p.parse::<u16>().ok()).filter(|p| *p > 0) {
-                    Some(p) => control = Some(p),
-                    None => {
-                        eprintln!("error: --control needs a port (1-65535)");
-                        return ExitCode::from(2);
-                    }
-                }
-            }
-            "--version" => {
-                println!("pyrite {}", env!("CARGO_PKG_VERSION"));
-                return ExitCode::SUCCESS;
-            }
-            "--install-desktop" => return install_desktop(),
-            flag if flag.starts_with("--") => {
-                eprintln!(
-                    "{}\n\n{}",
-                    pyrite_engine::i18n::fill(
-                        pyrite_engine::i18n::tr("error: unknown option `{name}`"),
-                        &[("name", &flag)]
-                    ),
-                    pyrite_engine::i18n::tr(USAGE)
-                );
-                return ExitCode::from(2);
-            }
-            // A folder: the vault it belongs to, else the folder as a temporary vault.
-            dir if pyrite_engine::io::is_folder(&session.access, std::path::Path::new(dir)) => {
-                if let Err(e) = open_folder(&mut session, dir) {
-                    eprintln!("error: {e}");
-                }
-                default_vault = false;
-            }
-            path => {
-                if let Err(e) = session.run("file.open", &json!({"path": path})) {
-                    eprintln!("error: {e}");
-                }
-                default_vault = false;
-            }
-        }
-        i += 1;
-    }
-    if default_vault {
-        match session.run("vault.openLast", &json!({})) {
-            Ok(_) | Err(pyrite_engine::CmdError::Disabled(_)) => {}
-            Err(e) => eprintln!("error: the last vault: {e}"),
-        }
-    }
-    // The window opens as it was left: maximized, or at its place and size.
-    // Pyrite's own icon (Alt-Tab, task bar), `assets/pyrite.svg` drawn by `app_icon`; the app id names the window's
-    // class for the window manager.
-    let (rgba, size) = pyrite_ui::app_icon::rgba(256);
-    let icon = egui::IconData { rgba, width: size, height: size };
-    // No system title bar: Pyrite's own holds the tabs, the side panels' toggles and the
-    // window's buttons (`pyrite_ui::titlebar`).
-    let mut viewport = egui::ViewportBuilder::default()
-        .with_title("Pyrite")
-        .with_app_id("pyrite")
-        .with_icon(Arc::new(icon))
-        .with_decorations(false)
-        .with_min_inner_size([window::MIN_SIZE, window::MIN_SIZE]);
+    let mut session = remembered_session();
+    let control = match open_as_asked(&mut session, &args) {
+        Ok(control) => control,
+        Err(code) => return code,
+    };
     if let Some(port) = control {
         session.agents.channel = Some(pyrite_engine::agents::Channel {
             kind: "control".into(),
@@ -212,18 +112,7 @@ fn main() -> ExitCode {
     }
     let saved = window::file().and_then(|f| window::read(&f));
     pyrite_engine::log::debug(&format!("window as it was left: {saved:?}"));
-    if let Some(w) = saved {
-        viewport = viewport.with_inner_size([w.width, w.height]).with_maximized(w.maximized);
-        // Full screen, as it was left (F11 leaves it).
-        if w.fullscreen {
-            viewport = viewport.with_fullscreen(true);
-            session.workspace.fullscreen = true;
-        }
-        if let (Some(x), Some(y)) = (w.x, w.y) {
-            viewport = viewport.with_position([x, y]);
-        }
-    }
-    let options = eframe::NativeOptions { viewport, ..Default::default() };
+    let options = eframe::NativeOptions { viewport: viewport(saved.as_ref(), &mut session), ..Default::default() };
     let result = eframe::run_native(
         "Pyrite",
         options,
@@ -252,6 +141,138 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// Whether the command line asks for diagnostics. The options that do so leave it: nothing else
+/// reads them, and what is left is taken for options and notes to open.
+fn take_verbose(args: &mut Vec<String>) -> bool {
+    let before = args.len();
+    args.retain(|a| a != "--verbose" && a != "-v");
+    args.len() != before
+}
+
+/// A session with what the last ones left: vaults, commands, snapshots, workspace, language
+/// (the user's choice, PYRITE_LANG, else the system's), spelling.
+fn remembered_session() -> Session {
+    let mut session = Session::new(Document::new());
+    session.remember_vaults();
+    session.remember_commands(None);
+    session.keep_snapshots();
+    session.remember_workspace();
+    session.remember_language(sys_locale::get_locale().as_deref());
+    session.remember_spell();
+    session
+}
+
+/// A bad command line: the error, the usage, and the exit code that goes with them.
+fn usage_error(message: &str) -> ExitCode {
+    eprintln!("{message}\n\n{}", pyrite_engine::i18n::tr(USAGE));
+    ExitCode::from(2)
+}
+
+/// Do what the command line says. The answer is the control port asked for; `Err` is the exit
+/// code when the window shouldn't open (`--help`, `--version`, a bad option).
+fn open_as_asked(session: &mut Session, args: &[String]) -> Result<Option<u16>, ExitCode> {
+    let mut control = None;
+    // Without a vault, a note or the sample named: the last vault opened.
+    let mut default_vault = true;
+    let mut i = 0;
+    while let Some(a) = args.get(i) {
+        match a.as_str() {
+            "--sample" => {
+                session.tab.doc = pyrite_engine::sample::sample_document();
+                default_vault = false;
+            }
+            "--vault" | "--vault-here" => {
+                let dir = if a == "--vault" {
+                    i += 1;
+                    let Some(dir) = args.get(i) else {
+                        return Err(usage_error(pyrite_engine::i18n::tr("error: --vault needs a folder")));
+                    };
+                    dir.as_str()
+                } else {
+                    "."
+                };
+                if let Err(e) = session.run("vault.open", &json!({"path": dir})) {
+                    eprintln!("error: {e}");
+                }
+                default_vault = false;
+            }
+            "--no-vault" => default_vault = false,
+            "-h" | "--help" => {
+                print!("{}", pyrite_engine::i18n::tr(USAGE));
+                return Err(ExitCode::SUCCESS);
+            }
+            "--control" => {
+                i += 1;
+                match args.get(i).and_then(|p| p.parse::<u16>().ok()).filter(|p| *p > 0) {
+                    Some(p) => control = Some(p),
+                    None => {
+                        eprintln!("error: --control needs a port (1-65535)");
+                        return Err(ExitCode::from(2));
+                    }
+                }
+            }
+            "--version" => {
+                println!("pyrite {}", env!("CARGO_PKG_VERSION"));
+                return Err(ExitCode::SUCCESS);
+            }
+            "--install-desktop" => return Err(install_desktop()),
+            flag if flag.starts_with("--") => {
+                let text = pyrite_engine::i18n::tr("error: unknown option `{name}`");
+                return Err(usage_error(&pyrite_engine::i18n::fill(text, &[("name", &flag)])));
+            }
+            // A folder: the vault it belongs to, else the folder as a temporary vault.
+            dir if pyrite_engine::io::is_folder(&session.access, std::path::Path::new(dir)) => {
+                if let Err(e) = open_folder(session, dir) {
+                    eprintln!("error: {e}");
+                }
+                default_vault = false;
+            }
+            path => {
+                if let Err(e) = session.run("file.open", &json!({"path": path})) {
+                    eprintln!("error: {e}");
+                }
+                default_vault = false;
+            }
+        }
+        i += 1;
+    }
+    if default_vault {
+        match session.run("vault.openLast", &json!({})) {
+            Ok(_) | Err(pyrite_engine::CmdError::Disabled(_)) => {}
+            Err(e) => eprintln!("error: the last vault: {e}"),
+        }
+    }
+    Ok(control)
+}
+
+/// The window, which opens as it was left: maximized, full screen (noted in the session), or at
+/// its place and size. Pyrite's own icon (Alt-Tab, task bar), `assets/pyrite.svg` drawn by
+/// `app_icon`; the app id names the window's class for the window manager. No system title
+/// bar: Pyrite's own holds the tabs, the side panels' toggles and the window's buttons
+/// (`pyrite_ui::titlebar`).
+fn viewport(saved: Option<&WindowState>, session: &mut Session) -> egui::ViewportBuilder {
+    let (rgba, size) = pyrite_ui::app_icon::rgba(256);
+    let icon = egui::IconData { rgba, width: size, height: size };
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_title("Pyrite")
+        .with_app_id("pyrite")
+        .with_icon(Arc::new(icon))
+        .with_decorations(false)
+        .with_min_inner_size([window::MIN_SIZE, window::MIN_SIZE]);
+    if let Some(w) = saved {
+        viewport = viewport.with_inner_size([w.width, w.height]).with_maximized(w.maximized);
+        // Full screen, as it was left (F11 leaves it).
+        if w.fullscreen {
+            viewport = viewport.with_fullscreen(true);
+            session.workspace.fullscreen = true;
+        }
+        if let (Some(x), Some(y)) = (w.x, w.y) {
+            viewport = viewport.with_position([x, y]);
+        }
+    }
+    viewport
 }
 
 /// `pyrite DIR`: the vault DIR is in (DIR or one of its parents has `.pyrite/` or
@@ -342,4 +363,23 @@ fn pick_folder(start: Option<&std::path::Path>) -> Option<std::path::PathBuf> {
         dialog = dialog.set_directory(dir);
     }
     dialog.pick_folder()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `-v` was seen, then left among the arguments: Pyrite tried to open a note called `-v`,
+    /// and so didn't open the last vault.
+    #[test]
+    fn both_spellings_of_verbose_leave_the_command_line() {
+        for option in ["-v", "--verbose"] {
+            let mut args = vec![option.to_string(), "note.md".to_string()];
+            assert!(take_verbose(&mut args), "{option}");
+            assert_eq!(args, ["note.md"], "{option}");
+        }
+        let mut args = vec!["note.md".to_string()];
+        assert!(!take_verbose(&mut args));
+        assert_eq!(args, ["note.md"]);
+    }
 }

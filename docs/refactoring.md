@@ -266,7 +266,9 @@ before and after (PDFs to the byte, diagram geometry, highlighter tokens): `engi
 
 Done on 2026-11-06, the tests untouched: `ui::App::ui` (244 → `ui::frame`, a page that is the frame's list of steps), `ui::palette::App::palette_list` (277 → its rows' sources, the keys, the window, a row, the choice), `render::inline::parse_into` (179 → `Scan`, one reader per syntax), `render::math::parse::Parser::command` (186 → what prints nothing, `symbol_named`, `construct`), `ui::graph::GraphPane::show_graph` (179 → `advance`, `film_frame`, `film_controls`).
 
-**Next**, in this order: `ui::editor::layout::layout_block` (203), `ui::dialogs::App::picker` (186), `apps::pyrite::main` (160), `style::parse::selector_at_depth` (153), `ui::graph::GraphPane::paint` (149), then the crate boundaries below. `engine::icons::for_command` (213) stays: it is a table already, and a `match` reads better than a list of pairs. Check each with `cargo xtask stats --functions`, and compare
+Done on 2026-11-06 too, the tests untouched: `ui::editor::layout::layout_block` (203 → `Run`, the text as it is laid out; `place_formulas`, `cell_boxes`), `ui::dialogs::App::picker` (186 → `picker_answer`, `picker_dialog_answer`, `recent_vaults`, `folder_field`, `folder_list`, `picker_buttons`), `apps::pyrite::main` (160 → `remembered_session`, `open_as_asked`, `viewport`), `style::parse::selector_at_depth` (153 → `Reading`, one reader per syntax), `ui::graph::GraphPane::paint` (149 → `Scene`, `paint_lines`, `paint_dots`, `label_alpha`, `paint_labels`).
+
+**Next:** no function outside the tables is above 150 lines. `engine::icons::for_command` (213) stays: it is a table already, and a `match` reads better than a list of pairs. The 32 functions of 100 to 150 lines are cut when work takes us through them (`cargo xtask stats --functions`), then the crate boundaries below, with outputs compared before and after as above (a probe test writing the output to a file, run on both
 outputs before and after as above (a probe test writing the output to a file, run on both
 versions).
 
@@ -319,7 +321,7 @@ turned on crate by crate, the algorithmic code first (`render::math`, `render::m
 
 | Date | Change | Summary |
 |---|---|---|
-| 2026-11-06 | minor | R7: five more functions cut; R8 begun |
+| 2026-11-06 | minor | R7: ten more functions cut, none left above 150 lines but a table; R8 begun |
 | 2026-10-23 | minor | R7 under way: `pdf::export`, `show_view`, the two Mermaid layouts, the highlighter, the canvas pane cut; what is next |
 | 2026-10-23 | minor | R6 done: lints in one place, fences paired in one place, `.keeps_document()`, `find.find` offsets |
 | 2026-10-23 | major | The review of 2026-10-23: R5 (performance) done; R6 (quick wins), R7 (long functions, crate boundaries), R8 (transmission) planned |

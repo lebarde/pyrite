@@ -421,7 +421,6 @@ const MAX_MATH_ROOM: f32 = 400.0;
 /// The most columns a `$$` block is indented by (deeper lines are centred as at that depth).
 const MAX_MATH_INDENT: usize = 64;
 
-/// Lay out one block: its galley, the source map, the checkboxes to draw, and the line style.
 /// How a block renders: a plain line, a row of table `t` with its role, a line of a
 /// callout of this type (`true`: its first line), or a line of highlighted code.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -664,6 +663,178 @@ fn cell_widths(ui: &egui::Ui, pieces: &[Piece]) -> Vec<f32> {
         .collect()
 }
 
+/// The running text of a block as it is laid out, piece after piece: the job for the fonts, and
+/// what the shown characters will have to be matched with.
+struct Run<'a> {
+    ui: &'a egui::Ui,
+    kind: Kind,
+    /// A task's line, checked.
+    done: bool,
+    /// What a tall formula on the line adds above and below it.
+    room: f32,
+    /// The line's own format, and its font's ascent: what other fonts sit on.
+    line_format: &'a egui::TextFormat,
+    line_ascent: f32,
+    /// A table row's columns, and the width of each of its cells' text.
+    cols: Option<&'a Columns>,
+    own: Vec<f32>,
+    job: LayoutJob,
+    segs: Vec<Seg>,
+    boxes: Vec<Checkbox>,
+    bullets: Vec<Bullet>,
+    icons: Vec<Icon>,
+    /// The formulas, each with the character of its placeholder.
+    pending: Vec<(usize, MathLook)>,
+    backs: Vec<(Range<usize>, Arc<ComputedStyle>)>,
+    /// Characters laid out so far.
+    chars: usize,
+    /// Where a table row's text has come to.
+    x: f32,
+    /// The cell whose first piece was laid out last.
+    started: Option<usize>,
+    /// The right padding of the inline box just laid out: room before what follows it.
+    carry: f32,
+}
+
+impl Run<'_> {
+    /// One piece more.
+    fn add(&mut self, p: &Piece) {
+        if p.display == Display::Hidden {
+            self.segs.push(Seg { shown: self.chars..self.chars, source: p.source.clone(), verbatim: false });
+            return;
+        }
+        let n = p.text.chars().count();
+        let mut lead = self.cell_start(p);
+        if let Some(m) = &p.math {
+            // The formula takes the room before its placeholder.
+            let w = m.layout.width * m.em;
+            lead += w;
+            self.x += w;
+            self.pending.push((self.chars, m.clone()));
+        }
+        let mut format = p.format.clone();
+        lead += std::mem::take(&mut self.carry);
+        if let Some((left, right)) = boxed(p) {
+            format.background = egui::Color32::TRANSPARENT;
+            lead += left;
+            self.carry = right;
+            self.backs.push((self.chars..self.chars.saturating_add(n), Arc::clone(&p.style)));
+        }
+        self.fit_to_line(p, &mut format);
+        self.job.append(&p.text, lead, format);
+        self.note_drawn(p);
+        self.segs.push(Seg {
+            shown: self.chars..self.chars.saturating_add(n),
+            source: p.source.clone(),
+            verbatim: p.display == Display::Text,
+        });
+        self.chars = self.chars.saturating_add(n);
+    }
+
+    /// The first piece of a cell starts at its column: the room to leave before it.
+    fn cell_start(&mut self, p: &Piece) -> f32 {
+        let (Some(c), Some(k)) = (self.cols, p.cell) else { return 0.0 };
+        if self.started == Some(k) {
+            return 0.0;
+        }
+        self.started = Some(k);
+        let width = self.own.get(k).copied().unwrap_or(0.0);
+        let col_w = c.w.get(k).copied().unwrap_or(width);
+        let free = (col_w - 2.0 * c.pad - width).max(0.0);
+        let shift = match c.aligns.get(k) {
+            Some(table::Align::Center) => free / 2.0,
+            Some(table::Align::Right) => free,
+            _ => 0.0,
+        };
+        let target = c.x.get(k).copied().unwrap_or(self.x) + c.pad + shift;
+        let lead = (target - self.x).max(0.0);
+        self.x = target + width;
+        lead
+    }
+
+    /// Keep a piece's baseline on the line's.
+    fn fit_to_line(&self, p: &Piece, format: &mut egui::TextFormat) {
+        // A tall formula: its row grows as much above as below, the text centred in it, so the
+        // formula's baseline stays the text's.
+        if self.room > 0.0 {
+            format.valign = egui::Align::Center;
+            if p.math.is_some() {
+                let (_, row) = font_metrics(self.ui, &p.format);
+                format.line_height = Some(row + 2.0 * self.room);
+            }
+        }
+        // A run in another font (code, a smaller marker) sits on the line's baseline: egui
+        // aligns the bottoms of the runs' line boxes, so its box is made as much shorter as
+        // its font's ascent is.
+        if p.math.is_none()
+            && format.font_id != self.line_format.font_id
+            && format.valign != egui::Align::TOP
+            && let (Some(own), Some(line)) = (format.line_height, self.line_format.line_height)
+        {
+            let (ascent, _) = font_metrics(self.ui, format);
+            let factor = if format.valign == egui::Align::Center { 2.0 } else { 1.0 };
+            let h = line + factor * (ascent - self.line_ascent);
+            if h.is_finite() && h > 1.0 && (h - own).abs() > 0.01 {
+                format.line_height = Some(h);
+            }
+        }
+    }
+
+    /// What is drawn in code over this piece's room: a checkbox, a bullet, an icon.
+    fn note_drawn(&mut self, p: &Piece) {
+        let chars = self.chars;
+        if p.is_box {
+            let (shown, checked) = (chars..chars.saturating_add(1), self.done);
+            self.boxes.push(Checkbox { shown, checked, style: Arc::clone(&p.style) });
+        }
+        if p.is_bullet {
+            self.bullets.push(Bullet { at: chars, style: Arc::clone(&p.style) });
+        }
+        if let Some(role) = p.icon {
+            let name = match (role, self.kind) {
+                (IconRole::Callout, Kind::Callout { kind: t, .. }) => t.class,
+                (IconRole::Callout, _) => "callout-note",
+                (IconRole::Fold, Kind::Callout { folded: true, .. }) => "chevron-right",
+                (IconRole::Fold, _) => "chevron-down",
+                (IconRole::Back, _) => "footnote-back",
+            };
+            // The em space of the room.
+            let at = p.text.chars().position(|c| c == '\u{2003}').unwrap_or(0);
+            self.icons.push(Icon { at: chars.saturating_add(at), name, role, style: Arc::clone(&p.style) });
+        }
+    }
+}
+
+/// The formulas laid out by `run` at their places in `galley`, `room` as in [`Run`].
+fn place_formulas(
+    ui: &egui::Ui,
+    ready: bool,
+    pending: Vec<(usize, MathLook)>,
+    galley: &Galley,
+    room: f32,
+) -> Vec<Painted> {
+    let mut maths = Vec::with_capacity(pending.len().saturating_add(1));
+    for (c, m) in pending {
+        let mut p = prepare_math(ui, ready, &m);
+        // A placeholder made taller by `room` above and below sits `room` above the text's
+        // baseline (both centred in the row).
+        if let Some(b) = baseline_of(galley, c) {
+            p.origin = vec2(b.x - m.layout.width * m.em, b.y + room);
+        }
+        maths.push(p);
+    }
+    maths
+}
+
+/// The boxes of a table row's cells.
+fn cell_boxes(look: &mut Look, kind: Kind, cols: Option<&Columns>) -> Vec<(f32, f32, Arc<ComputedStyle>)> {
+    let (Some(c), Kind::Row(role)) = (cols, kind) else { return Vec::new() };
+    let head = role == table::Role::Header;
+    let tr = Node::with("tr", if head { &["head"] } else { &[] });
+    let style = look.style(&[EDITOR, tr, Node::new(if head { "th" } else { "td" })]);
+    c.x.iter().zip(&c.w).map(|(x, w)| (*x, *w, Arc::clone(&style))).collect()
+}
+
 /// Lay out one block: its galley, the source map, the checkboxes to draw, and the line style.
 /// A table row is placed on `cols` (its cells start at their column, aligned) and not wrapped.
 fn layout_block(
@@ -684,113 +855,34 @@ fn layout_block(
     let (pad, border) = (line_style.padding, line_style.border_width);
     let inner = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
     let wrapping = if cols.is_some() { TextWrapping::no_max_width() } else { TextWrapping::wrap_at_width(inner) };
-    let own = if cols.is_some() { cell_widths(ui, &pieces) } else { Vec::new() };
-
-    let mut job = LayoutJob { wrap: wrapping, ..LayoutJob::default() };
-    let mut segs = Vec::with_capacity(pieces.len());
-    let mut boxes = Vec::new();
-    let mut bullets = Vec::new();
-    let mut icons = Vec::new();
-    let mut chars = 0usize;
-    let mut x = 0.0f32;
-    let mut started: Option<usize> = None;
-    let mut pending: Vec<(usize, MathLook)> = Vec::new();
     let room = math_room(ui, &pieces);
     let line_format = look.text_format(&line_style);
     let (line_ascent, _) = font_metrics(ui, &line_format);
-    let mut backs: Vec<(std::ops::Range<usize>, Arc<ComputedStyle>)> = Vec::new();
-    // The right padding of the inline box just laid out: room before what follows it.
-    let mut carry = 0.0f32;
+    let mut run = Run {
+        ui,
+        kind,
+        done: rl.elem.classes.contains(&"done"),
+        room,
+        line_format: &line_format,
+        line_ascent,
+        cols,
+        own: if cols.is_some() { cell_widths(ui, &pieces) } else { Vec::new() },
+        job: LayoutJob { wrap: wrapping, ..LayoutJob::default() },
+        segs: Vec::with_capacity(pieces.len()),
+        boxes: Vec::new(),
+        bullets: Vec::new(),
+        icons: Vec::new(),
+        pending: Vec::new(),
+        backs: Vec::new(),
+        chars: 0,
+        x: 0.0,
+        started: None,
+        carry: 0.0,
+    };
     for p in &pieces {
-        if p.display == Display::Hidden {
-            segs.push(Seg { shown: chars..chars, source: p.source.clone(), verbatim: false });
-            continue;
-        }
-        // The first piece of a cell starts at its column.
-        let mut lead = 0.0;
-        if let (Some(c), Some(k)) = (cols, p.cell)
-            && started != Some(k)
-        {
-            started = Some(k);
-            let width = own.get(k).copied().unwrap_or(0.0);
-            let col_w = c.w.get(k).copied().unwrap_or(width);
-            let free = (col_w - 2.0 * c.pad - width).max(0.0);
-            let shift = match c.aligns.get(k) {
-                Some(table::Align::Center) => free / 2.0,
-                Some(table::Align::Right) => free,
-                _ => 0.0,
-            };
-            let target = c.x.get(k).copied().unwrap_or(x) + c.pad + shift;
-            lead = (target - x).max(0.0);
-            x = target + width;
-        }
-        let n = p.text.chars().count();
-        if let Some(m) = &p.math {
-            // The formula takes the room before its placeholder.
-            let w = m.layout.width * m.em;
-            lead += w;
-            x += w;
-            pending.push((chars, m.clone()));
-        }
-        let mut format = p.format.clone();
-        lead += std::mem::take(&mut carry);
-        if let Some((left, right)) = boxed(p) {
-            format.background = egui::Color32::TRANSPARENT;
-            lead += left;
-            carry = right;
-            backs.push((chars..chars.saturating_add(n), Arc::clone(&p.style)));
-        }
-        // A tall formula: its row grows as much above as below, the text centred in it, so the
-        // formula's baseline stays the text's.
-        if room > 0.0 {
-            format.valign = egui::Align::Center;
-            if p.math.is_some() {
-                let (_, row) = font_metrics(ui, &p.format);
-                format.line_height = Some(row + 2.0 * room);
-            }
-        }
-        // A run in another font (code, a smaller marker) sits on the line's baseline: egui
-        // aligns the bottoms of the runs' line boxes, so its box is made as much shorter as
-        // its font's ascent is.
-        if p.math.is_none()
-            && format.font_id != line_format.font_id
-            && format.valign != egui::Align::TOP
-            && let (Some(own), Some(line)) = (format.line_height, line_format.line_height)
-        {
-            let (ascent, _) = font_metrics(ui, &format);
-            let factor = if format.valign == egui::Align::Center { 2.0 } else { 1.0 };
-            let h = line + factor * (ascent - line_ascent);
-            if h.is_finite() && h > 1.0 && (h - own).abs() > 0.01 {
-                format.line_height = Some(h);
-            }
-        }
-        job.append(&p.text, lead, format);
-        if p.is_box {
-            let checked = rl.elem.classes.contains(&"done");
-            boxes.push(Checkbox { shown: chars..chars.saturating_add(1), checked, style: Arc::clone(&p.style) });
-        }
-        if p.is_bullet {
-            bullets.push(Bullet { at: chars, style: Arc::clone(&p.style) });
-        }
-        if let Some(role) = p.icon {
-            let name = match (role, kind) {
-                (IconRole::Callout, Kind::Callout { kind: t, .. }) => t.class,
-                (IconRole::Callout, _) => "callout-note",
-                (IconRole::Fold, Kind::Callout { folded: true, .. }) => "chevron-right",
-                (IconRole::Fold, _) => "chevron-down",
-                (IconRole::Back, _) => "footnote-back",
-            };
-            // The em space of the room.
-            let at = p.text.chars().position(|c| c == '\u{2003}').unwrap_or(0);
-            icons.push(Icon { at: chars.saturating_add(at), name, role, style: Arc::clone(&p.style) });
-        }
-        segs.push(Seg {
-            shown: chars..chars.saturating_add(n),
-            source: p.source.clone(),
-            verbatim: p.display == Display::Text,
-        });
-        chars = chars.saturating_add(n);
+        run.add(p);
     }
+    let Run { mut job, mut segs, boxes, bullets, icons, pending, backs, chars, .. } = run;
     // A rendered `$$` block: one placeholder as tall as the formula, which is centred on it.
     let block_math = rl.math.as_deref().map(|tex| {
         let m = block_math_look(look, &rl.elem, tex);
@@ -816,16 +908,7 @@ fn layout_block(
     let above = if block_math.is_none() { (line_leading(ui, &line_format) / 2.0).round() } else { 0.0 };
     let above = if above >= 1.0 && above.is_finite() { above } else { 0.0 };
     let galley = half_leading(galley, above);
-    let mut maths = Vec::with_capacity(pending.len());
-    for (c, m) in pending {
-        let mut p = prepare_math(ui, look.fonts_ready, &m);
-        // A placeholder made taller by `room` above and below sits `room` above the text's
-        // baseline (both centred in the row).
-        if let Some(b) = baseline_of(&galley, c) {
-            p.origin = vec2(b.x - m.layout.width * m.em, b.y + room);
-        }
-        maths.push(p);
-    }
+    let mut maths = place_formulas(ui, look.fonts_ready, pending, &galley, room);
     if let Some(m) = block_math {
         let mut p = prepare_math(ui, look.fonts_ready, &m);
         let h = (m.layout.ascent + m.layout.descent) * m.em;
@@ -842,15 +925,7 @@ fn layout_block(
         formula.origin = vec2(x, galley.size().y + PREVIEW_GAP + m.layout.ascent * m.em);
         Preview { formula, height: h + 2.0 * PREVIEW_GAP }
     });
-    let cells = match (cols, kind) {
-        (Some(c), Kind::Row(role)) => {
-            let head = role == table::Role::Header;
-            let tr = Node::with("tr", if head { &["head"] } else { &[] });
-            let style = look.style(&[EDITOR, tr, Node::new(if head { "th" } else { "td" })]);
-            c.x.iter().zip(&c.w).map(|(x, w)| (*x, *w, Arc::clone(&style))).collect()
-        }
-        _ => Vec::new(),
-    };
+    let cells = cell_boxes(look, kind, cols);
     let backs = inline_boxes(&galley, &backs);
     Layout {
         galley,

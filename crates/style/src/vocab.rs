@@ -267,7 +267,10 @@ pub const NODES: &[NodeDef] = &[
     ),
     node(
         "edge",
-        &["dotted", "thick", "lifeline"],
+        &[
+            "dotted", "thick", "lifeline", "series-1", "series-2", "series-3", "series-4", "series-5", "series-6",
+            "flow-1", "flow-2", "flow-3", "flow-4", "flow-5", "flow-6",
+        ],
         &[],
         &["div"],
         "a line of a diagram, drawn with its border's width and colour, its label in its `color`: `.dotted` (`-.->`, `-->>`), `.thick` (`==>`), `.lifeline` (a participant's, a box's dividers)",

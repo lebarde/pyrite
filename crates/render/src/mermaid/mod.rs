@@ -1,6 +1,8 @@
 //! Mermaid diagrams in ```` ```mermaid ```` fences, drawn without a browser: the source is
 //! parsed (the syntax of Mermaid's public documentation: `flowchart`/`graph`,
-//! `sequenceDiagram`, `stateDiagram`, `classDiagram`, `erDiagram`, `gantt`, `pie`), laid out,
+//! `sequenceDiagram`, `stateDiagram`, `classDiagram`, `erDiagram`, `gantt`, `pie`, `journey`,
+//! `timeline`, `mindmap`, `gitGraph`, `quadrantChart`, `requirementDiagram`, `C4…`, `sankey-beta`,
+//! `xychart-beta`), laid out,
 //! and turned into a [`Geometry`]: shapes, lines, arrow heads and texts in pixels at a given
 //! font size, in paint order. The editor paints it with
 //! egui, the PDF export with vector paths, and [`svg`] writes it as an SVG picture.
@@ -13,17 +15,27 @@
 //! The input is hostile: sizes are capped ([`MAX_SOURCE_BYTES`], [`MAX_NODES`]…), every loop
 //! is bounded, and a mistake is an [`Error`] with its line, never a panic.
 
+mod c4;
 mod class;
+mod draw;
 mod er;
 mod flowchart;
 mod gantt;
+mod gitgraph;
 mod graph;
+mod journey;
 mod layered;
+mod mindmap;
 mod pie;
+mod quadrant;
+mod requirement;
+mod sankey;
 mod sequence;
 mod state;
 mod svg;
+mod timeline;
 mod tips;
+mod xychart;
 
 use std::ops::Range;
 
@@ -31,10 +43,17 @@ use pyrite_model::Document;
 use serde::Serialize;
 
 pub use gantt::Gantt;
+pub use gitgraph::GitGraph;
 pub use graph::Graph;
+pub use journey::Journey;
+pub use mindmap::Mindmap;
 pub use pie::Pie;
+pub use quadrant::Quadrant;
+pub use sankey::Sankey;
 pub use sequence::Sequence;
 pub use svg::{Look, Paint, svg};
+pub use timeline::Timeline;
+pub use xychart::XyChart;
 
 /// The largest diagram source read, in bytes.
 pub const MAX_SOURCE_BYTES: usize = 64 * 1024;
@@ -86,6 +105,16 @@ pub enum Diagram {
     Class(Graph),
     Er(Graph),
     Gantt(Gantt),
+    Journey(Journey),
+    Timeline(Timeline),
+    Mindmap(Mindmap),
+    GitGraph(GitGraph),
+    Quadrant(Quadrant),
+    Requirement(Graph),
+    /// Its graph and title.
+    C4(Graph, Option<String>),
+    Sankey(Sankey),
+    XyChart(XyChart),
 }
 
 impl Diagram {
@@ -99,6 +128,15 @@ impl Diagram {
             Diagram::Class(_) => "classDiagram",
             Diagram::Er(_) => "erDiagram",
             Diagram::Gantt(_) => "gantt",
+            Diagram::Journey(_) => "journey",
+            Diagram::Timeline(_) => "timeline",
+            Diagram::Mindmap(_) => "mindmap",
+            Diagram::GitGraph(_) => "gitGraph",
+            Diagram::Quadrant(_) => "quadrantChart",
+            Diagram::Requirement(_) => "requirementDiagram",
+            Diagram::C4(..) => "C4Context",
+            Diagram::Sankey(_) => "sankey-beta",
+            Diagram::XyChart(_) => "xychart-beta",
         }
     }
 }
@@ -152,6 +190,10 @@ pub enum Role {
     Thick,
     /// A participant's lifeline, a frame's dividers.
     Lifeline,
+    /// A line in the colour of a section or series (`0..6`).
+    Series(u8),
+    /// A flow of a Sankey diagram, a paler [`Role::Series`] (`0..6`).
+    Flow(u8),
 }
 
 /// Number of slice colours.
@@ -159,7 +201,7 @@ pub const SLICE_COLORS: u8 = 6;
 
 impl Role {
     /// Every role (one slice per colour), for the theme.
-    pub const ALL: [Role; 22] = [
+    pub const ALL: [Role; 34] = [
         Role::Node,
         Role::Cluster,
         Role::Actor,
@@ -182,6 +224,18 @@ impl Role {
         Role::Dotted,
         Role::Thick,
         Role::Lifeline,
+        Role::Series(0),
+        Role::Series(1),
+        Role::Series(2),
+        Role::Series(3),
+        Role::Series(4),
+        Role::Series(5),
+        Role::Flow(0),
+        Role::Flow(1),
+        Role::Flow(2),
+        Role::Flow(3),
+        Role::Flow(4),
+        Role::Flow(5),
     ];
 
     /// Its style node under `div.mermaid`: a tag and its classes (`div` itself for
@@ -189,6 +243,9 @@ impl Role {
     pub fn node(self) -> (&'static str, &'static [&'static str]) {
         const SLICES: [&[&str]; 6] =
             [&["slice-1"], &["slice-2"], &["slice-3"], &["slice-4"], &["slice-5"], &["slice-6"]];
+        const SERIES: [&[&str]; 6] =
+            [&["series-1"], &["series-2"], &["series-3"], &["series-4"], &["series-5"], &["series-6"]];
+        const FLOWS: [&[&str]; 6] = [&["flow-1"], &["flow-2"], &["flow-3"], &["flow-4"], &["flow-5"], &["flow-6"]];
         match self {
             Role::Node => ("shape", &["node"]),
             Role::Cluster => ("shape", &["cluster"]),
@@ -207,6 +264,8 @@ impl Role {
             Role::Dotted => ("edge", &["dotted"]),
             Role::Thick => ("edge", &["thick"]),
             Role::Lifeline => ("edge", &["lifeline"]),
+            Role::Series(k) => ("edge", SERIES.get(usize::from(k % SLICE_COLORS)).copied().unwrap_or(&["series-1"])),
+            Role::Flow(k) => ("edge", FLOWS.get(usize::from(k % SLICE_COLORS)).copied().unwrap_or(&["flow-1"])),
         }
     }
 }
@@ -574,14 +633,19 @@ pub fn parse(src: &str) -> Result<Diagram, Error> {
         "classDiagram" | "classDiagram-v2" => class::parse(&lines).map(Diagram::Class),
         "erDiagram" => er::parse(&lines).map(Diagram::Er),
         "gantt" => gantt::parse(&lines).map(Diagram::Gantt),
+        "journey" => journey::parse(&lines).map(Diagram::Journey),
+        "timeline" => timeline::parse(&lines).map(Diagram::Timeline),
+        "mindmap" => mindmap::parse(src).map(Diagram::Mindmap),
+        "quadrantChart" => quadrant::parse(&lines).map(Diagram::Quadrant),
+        "requirementDiagram" => requirement::parse(&lines).map(Diagram::Requirement),
+        "C4Context" | "C4Container" | "C4Component" | "C4Dynamic" | "C4Deployment" => {
+            c4::parse(&lines).map(|(graph, title)| Diagram::C4(graph, title))
+        }
+        "sankey-beta" | "sankey" => sankey::parse(&lines).map(Diagram::Sankey),
+        "xychart-beta" | "xychart" => xychart::parse(&lines).map(Diagram::XyChart),
+        w if w.starts_with("gitGraph") => gitgraph::parse(&lines).map(Diagram::GitGraph),
         w if w == "pie" || w.starts_with("pie") => pie::parse(&lines).map(Diagram::Pie),
-        w => Err(Error::new(
-            *first,
-            format!(
-                "`{}` diagrams aren't supported yet (flowchart, graph, sequenceDiagram, stateDiagram, classDiagram, erDiagram, gantt and pie are)",
-                clip(w, 40)
-            ),
-        )),
+        w => Err(Error::new(*first, format!("`{}` diagrams aren't supported yet", clip(w, 40)))),
     }
 }
 
@@ -691,10 +755,28 @@ pub fn layout(d: &Diagram, m: &Metrics<'_>) -> Result<Geometry, Error> {
     }
     let m = Metrics { font_size: fs, line_height: m.line_height.min(3.0), measure: m.measure };
     let mut g = match d {
-        Diagram::Flowchart(f) | Diagram::State(f) | Diagram::Class(f) | Diagram::Er(f) => graph::layout(f, &m)?,
+        Diagram::Flowchart(f) | Diagram::State(f) | Diagram::Class(f) | Diagram::Er(f) | Diagram::Requirement(f) => {
+            graph::layout(f, &m)?
+        }
+        Diagram::C4(f, title) => {
+            let mut g = graph::layout(f, &m)?;
+            // (Over the left of the chart: its width comes when it is fitted.)
+            if let Some(t) = title {
+                let at = pt((m.measure)(t) * 0.6, -m.line_h());
+                g.items.push(draw::text(at, t.clone(), Role::Title, Anchor::Middle, 1.2, true));
+            }
+            g
+        }
         Diagram::Sequence(s) => sequence::layout(s, &m),
         Diagram::Pie(p) => pie::layout(p, &m),
         Diagram::Gantt(c) => gantt::layout(c, &m),
+        Diagram::Journey(j) => journey::layout(j, &m),
+        Diagram::Timeline(t) => timeline::layout(t, &m),
+        Diagram::Mindmap(t) => mindmap::layout(t, &m),
+        Diagram::GitGraph(c) => gitgraph::layout(c, &m),
+        Diagram::Quadrant(q) => quadrant::layout(q, &m),
+        Diagram::Sankey(s) => sankey::layout(s, &m),
+        Diagram::XyChart(c) => xychart::layout(c, &m),
     };
     g.font_size = fs;
     g.line_height = m.line_height;

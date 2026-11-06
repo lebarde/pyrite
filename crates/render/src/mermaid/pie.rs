@@ -69,7 +69,7 @@ pub fn parse(lines: &[(usize, String)]) -> Result<Pie, Error> {
 }
 
 /// A value as written in the legend: without trailing zeros.
-fn number(v: f64) -> String {
+pub(super) fn number(v: f64) -> String {
     if v.fract() == 0.0 && v.abs() < 1e15 {
         format!("{v:.0}")
     } else {

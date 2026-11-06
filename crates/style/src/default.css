@@ -386,3 +386,15 @@ shape.slice-1, shape.slice-2, shape.slice-3, shape.slice-4, shape.slice-5, shape
 edge { border: 1.5px solid var(--mermaid-line-color); color: var(--text-muted); }
 edge.thick { border-width: 3px; }
 edge.lifeline { border: 1px solid var(--border); }
+edge.series-1 { border: 2px solid var(--graph-1); }
+edge.series-2 { border: 2px solid var(--graph-2); }
+edge.series-3 { border: 2px solid var(--graph-3); }
+edge.series-4 { border: 2px solid var(--graph-4); }
+edge.series-5 { border: 2px solid var(--graph-5); }
+edge.series-6 { border: 2px solid var(--graph-6); }
+edge.flow-1 { border: 1px solid color-mix(in srgb, var(--graph-1) 40%, var(--background)); }
+edge.flow-2 { border: 1px solid color-mix(in srgb, var(--graph-2) 40%, var(--background)); }
+edge.flow-3 { border: 1px solid color-mix(in srgb, var(--graph-3) 40%, var(--background)); }
+edge.flow-4 { border: 1px solid color-mix(in srgb, var(--graph-4) 40%, var(--background)); }
+edge.flow-5 { border: 1px solid color-mix(in srgb, var(--graph-5) 40%, var(--background)); }
+edge.flow-6 { border: 1px solid color-mix(in srgb, var(--graph-6) 40%, var(--background)); }

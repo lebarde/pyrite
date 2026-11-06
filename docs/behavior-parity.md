@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (spell check) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (the other Mermaid diagrams) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
@@ -120,13 +120,14 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 - **Mermaid is Pyrite's own drawing, not Mermaid's.** Diagrams are parsed and laid out in Rust
   (layered layout for flowcharts) and coloured by the theme: the same graph may be placed
   differently than Mermaid.js places it, `classDef`/`style`/`click` are ignored, a state's notes go where the layers put them, regions are boxes without a title, and the
-  diagram types beyond flowchart, sequence, state, class, entity-relationship, Gantt and pie are not drawn yet. A Gantt chart has no "today" line (its picture depends on the source alone), its ticks fall at round lengths rather than on calendar months, and excluded days lengthen tasks without being shaded. In class diagrams a member's `$` and `*` (underlined, italic in Mermaid) are dropped; entity relations are read as symbols (`||--o{`), not as Mermaid's words (`one or more`).
+  Git graphs and XY charts are always drawn one way (`TB`, `horizontal` are read and ignored), C4 follows the layers rather than `Rel_U` and the like, and mind maps show no icons. A Gantt chart has no "today" line (its picture depends on the source alone), its ticks fall at round lengths rather than on calendar months, and excluded days lengthen tasks without being shaded. In class diagrams a member's `$` and `*` (underlined, italic in Mermaid) are dropped; entity relations are read as symbols (`||--o{`), not as Mermaid's words (`one or more`).
 - **Math is laid out by Pyrite, not MathJax.** `$…$` and `$$…$$` (one line, or a block of lines up to the line ending with `$$`, also in a quote, a callout or under a list item) render a TeX subset — Greek, symbols, scripts, `\frac`, `\sqrt`, big operators with limits, `\left…\right`, font commands, accents, `matrix`/`pmatrix`/`bmatrix`/`cases`/`aligned`… — in STIX Two Math with simplified TeX metrics, so spacing differs slightly from Obsidian's MathJax. A command outside the subset shows as its source in the error colour (MathJax shows it in red too). Live Preview shows a block's source while the selection touches it, with the formula previewed under it, as Obsidian does. A tall inline formula makes its line taller by the same room above and below (a browser adds only the room each side needs).
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | Mermaid: journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY |
 | 2026-11-06 | minor | Spell check |
 | 2026-11-06 | minor | Multiple cursors, dragging text |
 | 2026-11-06 | minor | Slash commands |

@@ -118,7 +118,7 @@ fn errors_name_their_line() {
         ("flowchart TD\nend", 2),
         ("flowchart TD\nA -- text B", 2),
         ("flowchart TD\n--> B", 2),
-        ("journey\ntitle x", 1),
+        ("zenuml\ntitle x", 1),
         ("", 1),
         ("sequenceDiagram\nA->>B: hi\nloop forever\nA->>B: x", 4),
         ("sequenceDiagram\nnonsense here", 2),
@@ -872,4 +872,216 @@ fn tags_choose_a_task_s_colours() {
     assert!(shapes.iter().any(|s| s.0 == Role::TaskCrit));
     assert!(shapes.iter().any(|s| s.0 == Role::TaskDone));
     assert!(shapes.iter().any(|s| s.1 == Outline::Diamond));
+}
+
+/// The texts of a drawing.
+fn texts(g: &Geometry) -> Vec<String> {
+    let of = |it: &Item| if let Item::Text(t) = it { Some(t.lines.join(" ")) } else { None };
+    g.items.iter().filter_map(of).collect()
+}
+
+fn drawn(src: &str) -> Geometry {
+    let g = render(src, &metrics()).unwrap_or_else(|e| panic!("{e}: {src}"));
+    assert!(g.width > 1.0 && g.height > 1.0, "{src}");
+    g
+}
+
+/// Where the text `name` was placed.
+fn place_of(g: &Geometry, name: &str) -> Point {
+    let found = g.items.iter().find_map(|it| match it {
+        Item::Text(t) if t.lines.join(" ") == name => Some(t.at),
+        _ => None,
+    });
+    found.unwrap_or_else(|| panic!("no `{name}` in {:?}", texts(g)))
+}
+
+#[test]
+fn journeys_place_tasks_by_score() {
+    let g =
+        drawn("journey\ntitle My day\nsection Work\nMake tea: 5: Me, Cat\nDo work: 1: Me\nsection Home\nRest: 3: Me");
+    assert!(texts(&g).contains(&"Make tea".to_string()));
+    assert!(texts(&g).contains(&"Me, Cat".to_string()));
+    assert!(place_of(&g, "5").y < place_of(&g, "3").y && place_of(&g, "3").y < place_of(&g, "1").y, "5 is on top");
+    assert!(place_of(&g, "Make tea").x < place_of(&g, "Rest").x);
+    assert!(parse("journey\nA: 9: Me").is_err(), "a score goes from 1 to 5");
+    assert!(parse("journey\ntitle only").is_err());
+}
+
+#[test]
+fn timelines_stack_events_under_their_period() {
+    let g = drawn(
+        "timeline\ntitle History\nsection Early\n2002 : LinkedIn\n2004 : Facebook : Google\n     : Orkut\nsection Late\n2006 : Twitter",
+    );
+    assert_eq!(place_of(&g, "Facebook").x, place_of(&g, "Orkut").x, "a `:` line adds to the period before");
+    assert!(place_of(&g, "Facebook").y < place_of(&g, "Google").y);
+    assert!(place_of(&g, "2002").x < place_of(&g, "2006").x);
+    assert!(parse("timeline\n: no period").is_err());
+}
+
+#[test]
+fn mind_maps_read_their_indentation_and_shapes() {
+    let src = "mindmap\n  root((Center))\n    A[Square]\n      A1\n      A2\n    B(Round)\n    C))Bang((\n    D{{Hex}}\n    ::icon(fa fa-book)\n";
+    let Ok(Diagram::Mindmap(map)) = parse(src) else { panic!() };
+    let of = |name: &str| map.topics.iter().find(|t| t.label == [name]).unwrap();
+    assert_eq!(of("Center").outline, Outline::Circle);
+    assert_eq!(of("Square").outline, Outline::Rect { round: 0.0 });
+    assert_eq!(of("Hex").outline, Outline::Hexagon);
+    let square = map.topics.iter().position(|t| t.label == ["Square"]);
+    assert_eq!(of("A2").parent, square, "children by indentation");
+    assert_eq!(of("Round").parent, Some(0));
+    let g = drawn(src);
+    let center = place_of(&g, "Center").x;
+    let sides: Vec<bool> = ["Square", "Round", "Bang", "Hex"].iter().map(|n| place_of(&g, n).x < center).collect();
+    assert!(sides.contains(&true) && sides.contains(&false), "branches on both sides: {sides:?}");
+    assert!(parse("mindmap\nroot\nsecond root").is_err());
+    assert!(parse("mindmap").is_err());
+}
+
+#[test]
+fn git_graphs_follow_their_branches() {
+    let src = "gitGraph\n commit id: \"one\"\n branch dev\n checkout dev\n commit id: \"two\" tag: \"v1\"\n commit type: HIGHLIGHT\n checkout main\n merge dev id: \"three\"\n branch fix order: 1\n commit id: \"four\"\n cherry-pick id: \"two\"";
+    let Ok(Diagram::GitGraph(c)) = parse(src) else { panic!() };
+    assert_eq!(c.branches.len(), 3);
+    assert_eq!(c.commits.len(), 6);
+    let merge = c.commits.iter().find(|x| x.id.as_deref() == Some("three")).unwrap();
+    assert_eq!((merge.branch, merge.parent, merge.other), (0, Some(0), Some(2)));
+    let g = drawn(src);
+    assert!(texts(&g).contains(&"v1".to_string()));
+    assert!(place_of(&g, "one").x < place_of(&g, "two").x && place_of(&g, "two").x < place_of(&g, "three").x);
+    assert_ne!(place_of(&g, "one").y, place_of(&g, "two").y, "a lane each");
+    for bad in [
+        "gitGraph\ncheckout nowhere",
+        "gitGraph\ncommit\nmerge main",
+        "gitGraph\nbranch main",
+        "gitGraph\ncommit\ncherry-pick id: \"x\"",
+        "gitGraph\nnonsense",
+        "gitGraph",
+    ] {
+        assert!(parse(bad).is_err(), "{bad}");
+    }
+}
+
+#[test]
+fn quadrants_place_points_by_their_share() {
+    let g = drawn(
+        "quadrantChart\ntitle Reach\nx-axis Low --> High\ny-axis Bad --> Good\nquadrant-1 Grow\nquadrant-2 Plan\nquadrant-3 Drop\nquadrant-4 Fix\nA: [0.9, 0.9]\nB: [0.1, 0.2] radius: 12",
+    );
+    let (a, b) = (place_of(&g, "A"), place_of(&g, "B"));
+    assert!(a.x > b.x && a.y < b.y, "right and up");
+    assert!(place_of(&g, "Grow").x > place_of(&g, "Plan").x, "quadrant 1 is on the right");
+    assert!(place_of(&g, "Plan").y < place_of(&g, "Drop").y);
+    assert!(place_of(&g, "Good").y < place_of(&g, "Bad").y);
+    assert!(parse("quadrantChart\nA: [2, 0]").is_err());
+    assert!(parse("quadrantChart\nnot a point").is_err());
+}
+
+#[test]
+fn requirement_diagrams_are_graphs() {
+    let src = "requirementDiagram\nrequirement test_req {\n id: 1\n text: the test text.\n risk: high\n}\nelement test_entity {\n type: simulation\n}\ntest_entity - satisfies -> test_req\ntest_req <- copies - test_entity";
+    let Ok(Diagram::Requirement(f)) = parse(src) else { panic!() };
+    assert_eq!(f.nodes.len(), 2);
+    let rows = &f.nodes[0].table.as_ref().unwrap().sections[0];
+    assert_eq!(rows[0], vec!["id", "1"]);
+    assert_eq!(rows[1], vec!["text", "the test text."]);
+    assert_eq!((f.edges[0].from, f.edges[0].to), (End::Node(1), End::Node(0)));
+    assert_eq!((f.edges[1].from, f.edges[1].to), (End::Node(1), End::Node(0)), "`<-` points back");
+    assert_eq!(f.edges[0].label, vec!["«satisfies»"]);
+    drawn(src);
+    assert!(parse("requirementDiagram\nelement a {\n}\na - x -> b").is_err(), "an unknown box");
+    assert!(parse("requirementDiagram\nrequirement a").is_err());
+}
+
+#[test]
+fn c4_diagrams_are_graphs_with_boundaries() {
+    let src = "C4Context\ntitle System of a bank\nEnterprise_Boundary(b0, \"Bank\") {\n Person(alice, \"Alice\", \"A customer, with \\\"accounts\\\"\")\n System_Boundary(b1, \"Core\") {\n  SystemDb(db, \"Ledger\")\n  Container(api, \"API\", \"Rust\", \"Serves apps\")\n }\n}\nSystem_Ext(mail, \"Mail\", \"Sends mail\")\nRel(alice, api, \"Uses\", \"HTTPS\")\nBiRel(api, db, \"Reads\")\nRel_Back(mail, api, \"Sends\")\nUpdateRelStyle(alice, api, $textColor=\"red\")";
+    let Ok(Diagram::C4(f, title)) = parse(src) else { panic!() };
+    assert_eq!(title.as_deref(), Some("System of a bank"));
+    assert_eq!(f.groups.len(), 2);
+    assert_eq!(f.groups[1].parent, Some(0));
+    let node = |id: &str| f.nodes.iter().find(|n| n.id == id).unwrap();
+    assert_eq!(node("alice").group, Some(0));
+    assert_eq!(node("db").group, Some(1));
+    assert_eq!(node("db").outline, Outline::Cylinder);
+    assert_eq!(node("api").label[1], "[Container: Rust]");
+    assert_eq!(node("mail").role, Role::Cluster, "external");
+    assert_eq!(f.edges[0].label, vec!["Uses", "[HTTPS]"]);
+    assert_eq!(f.edges[1].start, Tip::Arrow);
+    let mail = f.nodes.iter().position(|n| n.id == "mail").unwrap();
+    assert_eq!(f.edges[2].to, End::Node(mail), "Rel_Back turns around");
+    assert!(texts(&drawn(src)).contains(&"System of a bank".to_string()));
+    assert!(parse("C4Context\nRel(a, b)").is_err());
+    assert!(parse("C4Context\ntitle only").is_err());
+}
+
+#[test]
+fn sankey_flows_go_by_columns() {
+    let src = "sankey-beta\nCoal,Power,10\n\"Gas, natural\",Power,5\nPower,Homes,12\nPower,Loss,3\n";
+    let Ok(Diagram::Sankey(s)) = parse(src) else { panic!() };
+    assert_eq!(s.nodes, vec!["Coal", "Power", "Gas, natural", "Homes", "Loss"]);
+    let g = drawn(src);
+    let (coal, power, homes) = (place_of(&g, "Coal 10"), place_of(&g, "Power 15"), place_of(&g, "Homes 12"));
+    assert!(coal.x < power.x && power.x < homes.x, "{:?}", texts(&g));
+    for bad in [
+        "sankey-beta\na,b",
+        "sankey-beta\na,b,x",
+        "sankey-beta\na,b,-1",
+        "sankey-beta\na,a,1",
+        "sankey-beta\na,b,1\nb,a,1",
+        "sankey-beta",
+    ] {
+        assert!(parse(bad).is_err(), "{bad}");
+    }
+}
+
+#[test]
+fn xy_charts_draw_bars_and_lines() {
+    let src = "xychart-beta\ntitle \"Sales\"\nx-axis \"Month\" [jan, feb, mar]\ny-axis \"Euros\" 0 --> 100\nbar [10, 50, 100]\nline [5, 25, 50]";
+    let Ok(Diagram::XyChart(c)) = parse(src) else { panic!() };
+    assert_eq!(c.categories, vec!["jan", "feb", "mar"]);
+    assert_eq!((c.x_name.as_deref(), c.y_range), (Some("Month"), Some((0.0, 100.0))));
+    let g = drawn(src);
+    let bars: Vec<f32> = g
+        .items
+        .iter()
+        .filter_map(|i| match i {
+            Item::Shape(s) if matches!(s.role, Role::Slice(0)) && matches!(s.outline, Outline::Rect { .. }) => {
+                Some(s.h)
+            }
+            _ => None,
+        })
+        .collect();
+    assert_eq!(bars.len(), 3);
+    assert!(bars[0] < bars[1] && bars[1] < bars[2], "{bars:?}");
+    assert!((bars[2] / bars[0] - 10.0).abs() < 0.01, "to scale");
+    drawn("xychart-beta\nx-axis 0 --> 10\nline [1, 2, 3]");
+    drawn("xychart-beta horizontal\nbar [0, 0]");
+    for bad in ["xychart-beta", "xychart-beta\nbar [a]", "xychart-beta\nbar 1", "xychart-beta\nnonsense"] {
+        assert!(parse(bad).is_err(), "{bad}");
+    }
+}
+
+/// Huge, tiny or odd inputs never panic in the new layouts.
+#[test]
+fn hostile_charts_never_panic() {
+    let many = |line: &str, n: usize| line.repeat(n);
+    let sources = [
+        format!("journey\n{}", many("A: 1: B\n", 900)),
+        format!("timeline\n{}", many("a : b : c\n", 900)),
+        format!("mindmap\nroot\n{}", many(" a\n", 900)),
+        format!("mindmap\n{}", (0..250).map(|i| format!("{}x\n", " ".repeat(i))).collect::<String>()),
+        format!("gitGraph\n{}", many("commit\n", 900)),
+        format!("quadrantChart\n{}", many("A: [1, 1]\n", 900)),
+        format!("sankey-beta\n{}", (0..250).map(|i| format!("{i},{},1e300\n", i + 1)).collect::<String>()),
+        format!("xychart-beta\ny-axis 1 --> 2\nbar [{}]", vec!["1e308"; 250].join(",")),
+        "xychart-beta\ny-axis 5 --> 1\nbar [1]".into(),
+        "xychart-beta\nx-axis [".into(),
+        "C4Context\nPerson()".into(),
+        "C4Context\nSystem_Boundary(\n}\n}\n}".into(),
+        "mindmap\né((".into(),
+        "gitGraph\ncommit id: \"".into(),
+        "requirementDiagram\nrequirement é {\n: \n}".into(),
+    ];
+    for s in sources {
+        let _ = render(&s, &metrics());
+    }
 }

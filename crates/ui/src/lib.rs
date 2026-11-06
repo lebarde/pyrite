@@ -1,12 +1,31 @@
-//! L6: the user interface. Thin by rule: it reads [`Session`] state and runs commands by id; it
-//! holds no document logic. Every colour, font and spacing comes from the session's CSS theme
-//! through [`look::Look`]; icons are drawn in code.
+//! L6: the window, and nothing but the window. It reads [`Session`] state and runs commands by
+//! id; it holds no document logic, so anything it can do, an agent can do without it. Every
+//! colour, font and spacing comes from the session's CSS theme through [`look::Look`]; icons are
+//! drawn in code.
 //!
-//! [`App`] is defined here with `run` (a command, then what the window opens for it) and
-//! autosave. The rest of `impl App` is spread by job: one frame, top to bottom (`frame`), the
-//! window's title bar (`titlebar`), the ribbon and the formatting bar (`bars`), the panes and their tabs (`panes`,
-//! `tabs`), the side panels (`shell`, `panels`), the keyboard (`keys`), the command palette and
-//! Quick Switcher (`palette`), the dialogs (`dialogs`), the settings window (`settings`).
+//! # Where to start reading
+//!
+//! `frame` is one frame from top to bottom, and the map of everything else. [`App`] is
+//! defined here with `run` (a command, then what the window opens for it) and autosave. The rest
+//! of `impl App` is spread by job: the title bar (`titlebar`), the ribbon and the formatting bar
+//! (`bars`), the panes and their tabs (`panes`, `tabs`), the side panels (`shell`, `panels`), the
+//! keyboard (`keys`), the command palette and Quick Switcher (`palette`), the dialogs (`dialogs`),
+//! the settings window (`settings`).
+//!
+//! # An immediate-mode window
+//!
+//! egui redraws everything at each frame from the state as it is: no widget tree to keep in step
+//! with the session, so the window can't disagree with it. The price is that a frame must stay
+//! under 16 ms however large the vault, and the rule that pays it is in `AGENTS.md`: **a view
+//! never does work proportional to the vault or the note at every frame**. The editor lays out
+//! only the lines in view ([`editor`]), panels draw only the rows in view, and what is costly is
+//! kept until what it depends on changes (`docs/performance.md` has the measures).
+//!
+//! # What keeps it honest
+//!
+//! Tests drive the real window headless with kittest: real clicks and keys, the same frame
+//! code. `the_ui_only_paints_nodes_of_the_vocabulary` refuses a colour that doesn't come from the
+//! theme's tree.
 
 pub mod app_icon;
 pub mod bars;

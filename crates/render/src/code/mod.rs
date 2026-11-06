@@ -197,7 +197,7 @@ fn is_key(text: &str, end: usize, keys: Keys, quoted: bool) -> bool {
 /// Cut a line of code into tokens; also what it leaves open for the next line. Lines longer
 /// than [`crate::inline::MAX_INLINE_BYTES`] are not highlighted.
 ///
-/// A scan from left to right ([`Scan`]): what the previous line left open is finished first,
+/// A scan from left to right (`Scan`): what the previous line left open is finished first,
 /// then at each place the rules are tried in order (inside a tag, block comments, tags and
 /// entities, line comments, Rust characters, strings, numbers, `$` variables, `@` names,
 /// `#`/`!` keywords, names) and the first that applies takes its token.

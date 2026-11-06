@@ -75,7 +75,7 @@ params! {
 
 params! {
     pub struct DateFormat {
-        /// YYYY MM DD dddd MMMM… ; [text] is kept as is.
+        /// YYYY MM DD dddd MMMM… ; `[text]` is kept as is.
         format: String,
     }
 }

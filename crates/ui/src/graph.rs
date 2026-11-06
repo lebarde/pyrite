@@ -463,8 +463,30 @@ impl GraphPane {
             };
         }
 
-        // The simulation: a tick per frame (two for small graphs, which settle quicker); the
-        // time-lapse plays on the settled picture.
+        self.advance(ui, r, filming, dt);
+        let mut font = look.font(&st.graph);
+        font.size = (font.size * self.zoom.sqrt().clamp(0.8, 1.6)).clamp(6.0, 40.0);
+        let frame = self.film_frame(ui, dt);
+        self.paint(&painter, r, &st, &base, current_i, font, frame.as_ref(), &s.options.graph);
+        self.film_controls(ui, look, r);
+        if self.hover.is_some() {
+            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+        } else if self.drag == Some(Drag::Pan) {
+            ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+        }
+        if self.side {
+            return ask.or(menu_ask);
+        }
+        let local = s.tab.graph_view.as_ref().is_some_and(|v| v.local);
+        let controls = self.controls(ui, look, r, s, local);
+        ask.or(menu_ask).or(controls)
+    }
+
+    /// One frame of life: the simulation moves, the view follows or eases to its zoom, the
+    /// hovered neighbourhood lights up and the rest dims.
+    fn advance(&mut self, ui: &egui::Ui, r: Rect, filming: bool, dt: f32) {
+        // A tick per frame (two for small graphs, which settle quicker); the time-lapse plays
+        // on the settled picture.
         if !self.layout.settled() && !filming {
             let ticks = if self.data.nodes.len() < 2000 { 2 } else { 1 };
             for _ in 0..ticks {
@@ -476,7 +498,6 @@ impl GraphPane {
             let first = self.key.is_some() && self.zoom == 1.0 && self.center == Vec2::ZERO;
             self.fit(r, first, if filming { crate::film::BAR_ROOM } else { 0.0 });
         } else if let Some(goal) = self.zoom_goal {
-            let dt = ui.input(|i| i.stable_dt).clamp(0.0, 0.1);
             self.zoom += (goal - self.zoom) * (dt * 14.0).min(1.0);
             if (goal - self.zoom).abs() < goal * 1e-3 {
                 self.zoom = goal;
@@ -484,7 +505,6 @@ impl GraphPane {
             }
             ui.ctx().request_repaint();
         }
-        // The hovered neighbourhood lights up and the rest dims, eased.
         if self.hover.is_some() {
             self.focused = self.hover;
         }
@@ -498,27 +518,24 @@ impl GraphPane {
                 self.focused = None;
             }
         }
-        let mut font = look.font(&st.graph);
-        font.size = (font.size * self.zoom.sqrt().clamp(0.8, 1.6)).clamp(6.0, 40.0);
-        let frame = match self.film.as_mut() {
-            Some(f) => {
-                let over = f.advance(dt);
-                ui.ctx().request_repaint();
-                if over {
-                    self.film = None;
-                    None
-                } else {
-                    self.film.as_ref().map(|f| f.frame(&self.data, &self.layout))
-                }
-            }
-            None => None,
-        };
-        self.paint(&painter, r, &st, &base, current_i, font, frame.as_ref(), &s.options.graph);
-        let mut film_ask = None;
-        if let Some(f) = &self.film {
-            film_ask = crate::film::overlay(ui, look, r, f);
+    }
+
+    /// The time-lapse's picture at this frame, `None` once it is over.
+    fn film_frame(&mut self, ui: &egui::Ui, dt: f32) -> Option<crate::film::Frame> {
+        let film = self.film.as_mut()?;
+        let over = film.advance(dt);
+        ui.ctx().request_repaint();
+        if over {
+            self.film = None;
+            return None;
         }
-        match film_ask {
+        self.film.as_ref().map(|f| f.frame(&self.data, &self.layout))
+    }
+
+    /// The time-lapse's bar: play, pause, seek, close.
+    fn film_controls(&mut self, ui: &mut egui::Ui, look: &mut Look, r: Rect) {
+        let Some(f) = &self.film else { return };
+        match crate::film::overlay(ui, look, r, f) {
             Some(crate::film::FilmAsk::Toggle) => {
                 self.toggle_film();
             }
@@ -531,17 +548,6 @@ impl GraphPane {
             Some(crate::film::FilmAsk::Close) => self.film = None,
             None => {}
         }
-        if self.hover.is_some() {
-            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
-        } else if self.drag == Some(Drag::Pan) {
-            ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
-        }
-        if self.side {
-            return ask.or(menu_ask);
-        }
-        let local = s.tab.graph_view.as_ref().is_some_and(|v| v.local);
-        let controls = self.controls(ui, look, r, s, local);
-        ask.or(menu_ask).or(controls)
     }
 
     /// The context menu: a note's (open, rename, move, copy its path, delete), a missing

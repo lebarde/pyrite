@@ -442,7 +442,7 @@ pub(crate) fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
     link_in(s, b, at.off, s.tab.path.as_deref())
 }
 
-/// The link at byte `off` of a line of the note at `note`, as [`link_at`] answers: a pane
+/// The link at byte `off` of a line of the note at `note`, as `link_at` answers: a pane
 /// other than the active one has its own note, and its Markdown links start from its folder.
 pub fn link_in(
     s: &Session,

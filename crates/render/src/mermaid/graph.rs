@@ -149,7 +149,7 @@ pub struct Graph {
 }
 
 impl Graph {
-    /// An empty graph flowing top-down. `rank_gap`: [`RANK_GAP`], or [`ROOMY_RANK_GAP`] when edges
+    /// An empty graph flowing top-down. `rank_gap`: `RANK_GAP`, or `ROOMY_RANK_GAP` when edges
     /// carry marks at their ends.
     pub fn new(rank_gap: f32) -> Graph {
         Graph { dir: Dir::TopDown, rank_gap, nodes: Vec::new(), edges: Vec::new(), groups: Vec::new() }

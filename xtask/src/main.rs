@@ -21,7 +21,8 @@ commands:
   ci [--skip a,b]   fmt, clippy, test, assets, layers, docs, i18n, parity, wasm (stops at the first failure)
   layers            enforce the crate layering (xtask/src/layers.rs)
   assets            every asset file is attributed in ATTRIBUTION.md
-  docs              progress docs have a status line and a revision history; relative links resolve
+  docs              progress docs have a status line and a revision history; relative links resolve,
+                    and `cargo doc`, the code's own book, builds without a broken link
   i18n              every text the code translates (tr, trc, trn) is in each catalog
   parity [--check]  regenerate docs/parity-checklist.md (--check: fail if it is stale)
   wasm              cargo check --target wasm32-unknown-unknown for the wasm-safe crates
@@ -145,7 +146,13 @@ fn cmd_ci(rest: &[&str]) -> Result<(), String> {
         }),
         ("assets", || assets::run(&root())),
         ("layers", layers::run),
-        ("docs", || docs::run(&root())),
+        ("docs", || {
+            docs::run(&root())?;
+            let mut c = cargo();
+            c.args(["doc", "--workspace", "--no-deps", "--document-private-items"]);
+            c.env("RUSTDOCFLAGS", "-D warnings");
+            run(c, "cargo doc --workspace --no-deps --document-private-items")
+        }),
         ("i18n", || i18n::run(&root())),
         ("parity", || parity::run(&root(), true)),
         ("wasm", cmd_wasm),

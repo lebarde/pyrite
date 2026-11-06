@@ -115,10 +115,10 @@ fn pdf_text(s: &str) -> String {
 
 /// The note as a PDF file, and its number of pages.
 ///
-/// Four steps: the note becomes paragraphs ([`paragraphs`]: Reading view's order, pictures,
+/// Four steps: the note becomes paragraphs (`paragraphs`: Reading view's order, pictures,
 /// formulas and diagrams in their place, footnotes at the end); the paragraphs are set on
-/// pages ([`Pager`]: each page a content stream); the page numbers are added; then the file is
-/// written ([`objects`], [`file`]): the fonts actually used, the pictures, the pages.
+/// pages (`Pager`: each page a content stream); the page numbers are added; then the file is
+/// written (`objects`, `file`): the fonts actually used, the pictures, the pages.
 pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdError> {
     let (pw, ph) = opts.page;
     if !(pw.is_finite() && ph.is_finite() && (100.0..=5000.0).contains(&pw) && (100.0..=5000.0).contains(&ph)) {

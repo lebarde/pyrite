@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-10-23 · **Change:** minor (R7 under way: five long functions cut) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (R7 goes on; R8 begun: crate narratives, the tour, `cargo doc` in the gate) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -264,10 +264,9 @@ before and after (PDFs to the byte, diagram geometry, highlighter tokens): `engi
 `ui::canvas::CanvasPane::show` (297 → `point`, `mouse`, `drag`, `arrow_at`, `paint_arrows`,
 `paint_handles`, `write_in_card`; the cards found through the frame's index, never the list).
 
-**Next**, in this order: `ui::palette::App::palette_list` (287), `ui::App::ui` (222),
-`render::math::parse::Parser::command` (186), `render::inline::parse_into` (179),
-`engine::icons::for_command` (170, a table: make it data), `ui::graph::GraphPane::show` (169),
-then the crate boundaries below. Check each with `cargo xtask stats --functions`, and compare
+Done on 2026-11-06, the tests untouched: `ui::App::ui` (244 → `ui::frame`, a page that is the frame's list of steps), `ui::palette::App::palette_list` (277 → its rows' sources, the keys, the window, a row, the choice), `render::inline::parse_into` (179 → `Scan`, one reader per syntax), `render::math::parse::Parser::command` (186 → what prints nothing, `symbol_named`, `construct`), `ui::graph::GraphPane::show_graph` (179 → `advance`, `film_frame`, `film_controls`).
+
+**Next**, in this order: `ui::editor::layout::layout_block` (203), `ui::dialogs::App::picker` (186), `apps::pyrite::main` (160), `style::parse::selector_at_depth` (153), `ui::graph::GraphPane::paint` (149), then the crate boundaries below. `engine::icons::for_command` (213) stays: it is a table already, and a `match` reads better than a list of pairs. Check each with `cargo xtask stats --functions`, and compare
 outputs before and after as above (a probe test writing the output to a file, run on both
 versions).
 
@@ -299,7 +298,7 @@ compiled in parallel, and their layers checked by `cargo xtask layers`.
 
 ## R8 — Transmission
 
-**Later, with the owner.** The goal: every module, every choice and every invariant understood
+**Begun (2026-11-06, the owner agreeing).** Done: a narrative `//!` on `engine`, `model`, `formats`, `agent` and `ui` (what it is for, where to start reading, its invariants with the test guarding each, why it is built so); [`tour.md`](tour.md) follows a key press from the window to the disk; `cargo doc` with no broken link is part of `cargo xtask ci`. Left: the same on `render` and `style`, the algorithmic code (`render::math`: 2–3 % comments), `missing_docs`. The goal: every module, every choice and every invariant understood
 by someone who discovers the code. Not more comments for their own sake, but three layers that
 are missing: a narrative `//!` per crate (its job, its central types, how data flows through
 it, its invariants, where to start reading: `cargo doc` becomes the book of the project); the
@@ -320,6 +319,7 @@ turned on crate by crate, the algorithmic code first (`render::math`, `render::m
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | R7: five more functions cut; R8 begun |
 | 2026-10-23 | minor | R7 under way: `pdf::export`, `show_view`, the two Mermaid layouts, the highlighter, the canvas pane cut; what is next |
 | 2026-10-23 | minor | R6 done: lints in one place, fences paired in one place, `.keeps_document()`, `find.find` offsets |
 | 2026-10-23 | major | The review of 2026-10-23: R5 (performance) done; R6 (quick wins), R7 (long functions, crate boundaries), R8 (transmission) planned |

@@ -1,15 +1,37 @@
-//! L1: the document and vault model and its edit primitives.
+//! L1: what a note is. The document, its positions, and the only code that edits them.
 //!
-//! A [`Document`] is a list of blocks; each block is shared through an [`Arc`], so cloning the
-//! whole document (one undo snapshot) copies pointers, and an edit copies only the block it
-//! changes (`Arc::make_mut`). Every primitive checks its positions and returns a [`ModelError`]
-//! instead of panicking: positions come from users, files and agents, and are hostile.
+//! # A note is its Markdown source
 //!
-//! Domain types for Obsidian parity:
-//! - [`VaultPath`]: a normalized, safe relative path within the vault.
-//! - [`WikiLink`]: a bidirection link `[[target#heading|alias]]`.
-//! - [`NoteMeta`]: metadata (path, title, tags, frontmatter, links).
-//! - [`VaultItem`]: hierarchical folder/note tree representation.
+//! A [`Document`] is a list of [`Block`]s, **one per source line**. A block's `text` is the line
+//! exactly as written, prefix included (`- [ ] buy milk`); its [`BlockKind`] is derived from that
+//! text ([`line::classify`], [`Document::reclassify`]), never set by hand. So there is nothing to
+//! keep in sync: what is on screen, in the file and in memory are one thing read three ways, and
+//! saving an untouched note writes back the same bytes.
+//!
+//! A position is local on purpose: [`Pos`] is a line and a byte offset *within that line*.
+//! Editing one line can't shift a position in another, so a cumulative sum of lengths has no
+//! place here, and code that needs one has gone wrong.
+//!
+//! # Why blocks in `Arc`s, not a rope
+//!
+//! Each block is shared through an [`Arc`]. Copying a document, which every undo step does,
+//! copies pointers; an edit copies only the line it changes (`Arc::make_mut`). A rope would make
+//! edits inside a huge line cheaper, but notes are lines, the rest of the program thinks in
+//! lines, and undo gets its snapshots for free. A view can also tell a line hasn't changed by
+//! comparing pointers, which is what its caches key on.
+//!
+//! # Input is hostile
+//!
+//! Positions and text come from users, files and agents. Every primitive checks its positions
+//! and returns a [`ModelError`] instead of panicking, and sizes are capped ([`MAX_DOC_BYTES`],
+//! [`MAX_BLOCKS`]). `hostile_positions_are_errors` and the property test
+//! `random_edits_never_panic` hold it to that.
+//!
+//! # Also here
+//!
+//! The vault's types, for layers above to share: [`VaultPath`], a normalized relative path that
+//! can't leave the vault; [`WikiLink`], `[[target#heading|alias]]`; [`NoteMeta`]; [`VaultItem`],
+//! the folder tree.
 
 use std::collections::BTreeMap;
 use std::ops::Range;

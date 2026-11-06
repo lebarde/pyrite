@@ -320,8 +320,8 @@ impl CanvasPane {
 
     /// Draw the board in `ui`'s remaining space; what the user asked for, if anything.
     ///
-    /// Each frame: the plane, what the pointer is over ([`CanvasPane::point`]), the mouse
-    /// ([`CanvasPane::mouse`]: drags, clicks, zoom), the board painted (groups, arrows, cards,
+    /// Each frame: the plane, what the pointer is over (`CanvasPane::point`), the mouse
+    /// (`CanvasPane::mouse`: drags, clicks, zoom), the board painted (groups, arrows, cards,
     /// the handles, an arrow being drawn), the card being written in, the buttons.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<CanvasAsk> {
         let view = s.tab.canvas.as_ref()?;

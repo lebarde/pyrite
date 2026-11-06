@@ -52,6 +52,8 @@ Tools: `list_commands`, `execute`, `batch`, `get_text`, `inspect_document`, `ope
 
 ## Architecture
 
+New here? [A tour of the code](docs/tour.md) follows a key press from the window to the disk.
+
 See [docs/architecture.md](docs/architecture.md). `cargo xtask ci` runs formatting, clippy,
 tests, asset attribution, layering, docs, parity and wasm checks. Contributor and agent
 instructions: [AGENTS.md](AGENTS.md).

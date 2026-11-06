@@ -2,10 +2,10 @@
 //! command and view knows; [`crate::tabs::Tab::others`] holds the rest, in no order.
 //!
 //! A command says what it does with them ([`Cursors`]). One that acts at each cursor is run
-//! once per cursor by [`run_each`], from the last in the note to the first: an edit never
+//! once per cursor by `run_each`, from the last in the note to the first: an edit never
 //! disturbs what comes before it, and what comes after it, cursors already done, is unchanged
 //! too, only moved. So each of those is kept by its distance from the end of the note
-//! ([`Mark`]), which an edit before it can't change. This holds whatever the command does at
+//! (`Mark`), which an edit before it can't change. This holds whatever the command does at
 //! its own cursor, so commands need not know about any of this.
 
 use pyrite_model::{Document, Pos};

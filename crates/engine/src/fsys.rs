@@ -1,5 +1,5 @@
 //! The file system [`crate::io`] stands on: the system's on a computer, a memory one on the web
-//! ([`crate::memfs`]), where `std::fs` only answers errors and `Path::exists` always no. The
+//! (`crate::memfs`), where `std::fs` only answers errors and `Path::exists` always no. The
 //! same names either way, so `io` is one code.
 
 #[cfg(target_arch = "wasm32")]

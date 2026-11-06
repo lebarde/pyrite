@@ -5,7 +5,7 @@
 //! `xychart-beta`), laid out,
 //! and turned into a [`Geometry`]: shapes, lines, arrow heads and texts in pixels at a given
 //! font size, in paint order. The editor paints it with
-//! egui, the PDF export with vector paths, and [`svg`] writes it as an SVG picture.
+//! egui, the PDF export with vector paths, and `svg` writes it as an SVG picture.
 //!
 //! Every item has a [`Role`], a node of the style tree under `div.mermaid` (`shape.node`,
 //! `edge.dotted`…): painters take colours and strokes from the theme, never from here.

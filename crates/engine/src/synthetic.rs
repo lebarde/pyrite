@@ -3,7 +3,7 @@
 //!
 //! Everything is generated text, our own (no copied content), and deterministic: the same
 //! sizes and seed give the same bytes on every machine, so two runs of a benchmark measure the
-//! same work. The generators return text; [`bench`] writes the benchmarks' fixtures (through
+//! same work. The generators return text; `bench`(mod) writes the benchmarks' fixtures (through
 //! [`crate::io`], like everything that touches the disk) and keeps them for the next run.
 //!
 //! The notes look like real ones on purpose: frontmatter, headings, paragraphs with emphasis,
@@ -178,8 +178,8 @@ pub fn canvas(cards: usize, arrows: usize, seed: u64) -> String {
 /// reported in the one line format `cargo xtask bench` reads.
 ///
 /// A benchmark is an ignored test named `bench_…` (in `engine::bench` and `ui::bench`): it
-/// builds its data with the generators above, times the operation with [`Samples`], and
-/// [`Samples::report`] prints
+/// builds its data with the generators above, times the operation with `Samples`, and
+/// `Samples::report` prints
 ///
 /// ```text
 /// BENCH <name> <median ms> <max ms> <budget ms> <runs>

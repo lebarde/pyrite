@@ -1,9 +1,57 @@
-//! Pyrite engine: the editing session and its commands.
+//! L4: Pyrite without a window. The engine holds an editing [`Session`], and everything a person
+//! or an agent can do to it is a command. The window, the command line and the MCP server are
+//! three ways of asking; none of them can do anything the others can't.
 //!
-//! **Everything is a command.** Each user-visible action is a [`CommandSpec`] with a stable id
-//! (`format.bold`, `file.save`), a label, its place in the UI, a default shortcut, a parameter
-//! description, an example and a `run` function. Menus, toolbars, shortcuts, the command
-//! palette, the CLI, the control channel and the MCP server all call [`Session::run`].
+//! # Where to start reading
+//!
+//! [`Session::run`] is the centre of the program: read it first, it is short. Then one command
+//! from end to end, `insert` in [`cmd::text`]; then [`tabs::Tab`], what a session is mostly
+//! made of. `docs/tour.md` follows a key press from the window to the disk.
+//!
+//! # Everything is a command
+//!
+//! Each user-visible action is a [`CommandSpec`] with a stable id (`format.bold`, `file.save`),
+//! a label, its place in the UI, a default shortcut, typed parameters ([`params!`]), an example
+//! and a `run` function. Menus, toolbars, shortcuts, the command palette, the CLI, the control
+//! channel and the MCP server all call [`Session::run`]. That one door is why a feature is
+//! usable by agents the day it exists, and why the guarantees below hold for all of them.
+//!
+//! What a command needs from the system sits behind the same door: it is declared on its spec
+//! as flags ([`CommandSpec::keeps_document`], `.caret()`, `.files()`…), so the rest of the
+//! program never reads meaning into an id.
+//!
+//! # What a run does
+//!
+//! 1. Finds the command, asks it whether it can run now (`enabled`), parses its parameters into
+//!    their type: anything wrong is an error naming the parameter, not a surprise further in.
+//! 2. If it changes the document, keeps a copy of the tab to go back to, and pushes an undo
+//!    step. A copy costs pointers: blocks are shared ([`pyrite_model`]).
+//! 3. Runs it, inside `catch_unwind`: a panic becomes an error and the document comes back.
+//!    That is a safety net, not a licence: no code here may panic.
+//! 4. Derives what depends on the text (each line's kind), marks the tab dirty, or drops the
+//!    empty undo step if nothing changed.
+//!
+//! # What holds, and what guards it
+//!
+//! - **No command ever panics, whatever it is given**: `hostile_params_never_panic` and
+//!   `hostile_params_per_schema_never_panic` throw junk at every field of every command.
+//! - **Every command works and undoes cleanly**: `every_example_runs_and_undo_restores`, also
+//!   on graph and canvas tabs (`every_example_runs_on_graph_and_canvas_tabs`).
+//! - **A note is only changed by an edit of it**, and saved by replacing the file whole
+//!   ([`io::atomic_write`]): `editing_one_line_keeps_every_other_byte_of_the_file`.
+//! - **Only [`io`] touches the file system**, under the session's [`FileAccess`]; on the web
+//!   that file system is a memory one (`memfs`). Only [`dictionaries`] goes on the network.
+//! - **Nothing here knows of a window**: `cargo xtask layers` refuses a UI toolkit below L6.
+//!
+//! # Why it is built so
+//!
+//! *Tabs are values*: the active one is [`Session::tab`], the others wait whole, so a command
+//! has one note to think about and a new kind of tab touches one type. *Commands are data
+//! before they are code*: the palette's forms, the JSON Schemas for agents and the hostile tests
+//! all come from the same description. *A failed command leaves nothing behind*, because a half
+//! done edit in someone's notes is worse than no edit: a command that keeps the document has no
+//! copy to go back to (a copy per caret move would cost a millisecond on a huge note), so it
+//! checks everything that can fail first and changes things last.
 
 pub mod agents;
 pub mod appearance;
@@ -97,7 +145,7 @@ pub type CmdResult = Result<Value, CmdError>;
 
 /// `None` = enabled; `Some(reason)` = disabled, with a reason a user or an agent can act on.
 pub type EnabledFn = fn(&Session) -> Option<&'static str>;
-/// How a command runs: its parameters already checked against its type (see [`params`]).
+/// How a command runs: its parameters already checked against its type (see `params`).
 pub type RunFn = Arc<dyn Fn(&mut Session, &Value) -> CmdResult + Send + Sync>;
 /// Checks parameters without running the command (examples, forms, recorded macros).
 pub type CheckFn = fn(&Value) -> Result<(), CmdError>;

@@ -254,11 +254,11 @@ impl Editor {
     /// (no caret; a click asks to focus it).
     ///
     /// Only the lines in view are laid out and painted, with those around the caret (the
-    /// keyboard moves through them): the note's [`Structure`] says what each line is, the
-    /// [`Heights`] where it sits. A frame costs the same on a page and on 200,000 lines. The
-    /// steps: the structure ([`Editor::structure_of`]), the heights ([`Editor::measure`]), the
-    /// lines to place ([`Editor::runs`]), placing them ([`Editor::place`]), painting
-    /// ([`Editor::paint`], [`Editor::caret`]), and the mouse ([`Editor::mouse`]).
+    /// keyboard moves through them): the note's `Structure` says what each line is, the
+    /// `Heights` where it sits. A frame costs the same on a page and on 200,000 lines. The
+    /// steps: the structure (`Editor::structure_of`), the heights (`Editor::measure`), the
+    /// lines to place (`Editor::runs`), placing them (`Editor::place`), painting
+    /// (`Editor::paint`, `Editor::caret`), and the mouse (`Editor::mouse`).
     pub fn show_view(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, view: View<'_>) -> Option<Action> {
         let editor_style = look.style(&[EDITOR]);
         let mode = if view.preview { Mode::Reading } else { s.appearance.mode };

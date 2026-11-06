@@ -1,5 +1,15 @@
-//! L2: file formats. Readers take bytes (never a path: the engine owns file access) and return
-//! a validated [`Document`]; writers return bytes.
+//! L2: bytes in, [`Document`] out, and back. Readers take bytes, never a path: the engine owns
+//! file access, so this crate can't touch a disk and is trivial to test.
+//!
+//! The promise that matters is **lossless Markdown**: a note read and written without an edit
+//! comes back byte for byte (`unedited_notes_are_written_back_unchanged`, and the property test
+//! `markdown_round_trip_is_byte_exact`), CRLF, a BOM or a missing final newline included. What
+//! lines don't carry is kept beside them in `Document::source`. Someone's files are theirs:
+//! opening them in Pyrite must leave no trace.
+//!
+//! Also here, because they read the same text: links (`extract_wikilinks`, `markdown_link_spans`)
+//! and the frontmatter's properties. A file that can't be read is an error, never a panic
+//! (`hostile_files_are_errors_not_panics`).
 
 use std::collections::BTreeMap;
 use std::sync::Arc;

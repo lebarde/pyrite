@@ -63,6 +63,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-06 | #23: the frame, the palette, the inline and TeX parsers and the graph's frame cut into steps; each main crate opens on its story, `docs/tour.md` follows a key press to the disk, `cargo doc` joins the gate |
 | 2026-11-06 | #12 closed: card and arrow colours in the board's menu, arrows edited, ends dragged to other cards, several cards selected, moved and removed at once |
 | 2026-11-06 | #11 closed: the graph's forces and display, colour groups by search, arrows, a local graph in the right panel |
 | 2026-11-06 | #10: the web app (`apps/pyrite-web`, built by `trunk`: the same window on a canvas, a vault in `engine::memfs` kept in the browser's local storage); Windows cross-built, every test run under Wine; macOS type-checked; glyphs garbled by an atlas rebuilt after the first frames fixed |

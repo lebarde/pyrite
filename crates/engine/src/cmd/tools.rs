@@ -25,7 +25,7 @@ params! {
     pub struct Template {
         /// A note of the template folder; without it: the list of templates.
         name: Option<String>,
-        /// "YYYY-MM-DD[THH:MM[:SS]]" (default: the local time).
+        /// `YYYY-MM-DD[THH:MM[:SS]]` (default: the local time).
         now: Option<String>,
     }
 }

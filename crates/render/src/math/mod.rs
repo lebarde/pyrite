@@ -1,8 +1,8 @@
 //! LaTeX math: `$…$` inline and `$$…$$` display (one line, or a block of lines like a code
-//! fence). A subset of TeX is parsed ([`parse`]) and laid out in boxes ([`layout`]): glyphs
+//! fence). A subset of TeX is parsed (`parse`) and laid out in boxes (`layout`): glyphs
 //! placed in em units, rules (fraction bars, overlines) and stroked paths (radical signs, tall
 //! delimiters, wide accents), with simplified TeX metrics. The desktop UI and the PDF export
-//! paint the same [`MathLayout`]; [`linear`] is a one-line Unicode form for agents and plain
+//! paint the same `MathLayout`; `linear` is a one-line Unicode form for agents and plain
 //! text (`x² + 1`, `(a+b)/c`, `√x`).
 //!
 //! Glyphs come from STIX Two Math ([`FONT`], SIL OFL 1.1): the bundled Liberation fonts lack

@@ -2815,3 +2815,69 @@ msgstr "Halda einum bendli"
 
 msgid "Move Selection"
 msgstr "Færa val"
+
+msgid "Toggle Spell Check"
+msgstr "Kveikja/slökkva á stafsetningarleiðréttingu"
+
+msgid "List Dictionaries"
+msgstr "Sýna orðabækur"
+
+msgid "Use Dictionary"
+msgstr "Nota orðabók"
+
+msgid "Check Spelling"
+msgstr "Athuga stafsetningu"
+
+msgid "Suggest Spellings"
+msgstr "Stinga upp á stafsetningu"
+
+msgid "Add to Dictionary"
+msgstr "Bæta við orðabók"
+
+msgid "Remove from Dictionary"
+msgstr "Fjarlægja úr orðabók"
+
+msgid "Download Dictionary"
+msgstr "Sækja orðabók"
+
+msgid "Spell check"
+msgstr "Stafsetningarleiðrétting"
+
+msgid "Dictionaries"
+msgstr "Orðabækur"
+
+msgid "Download"
+msgstr "Sækja"
+
+msgid "Downloading…"
+msgstr "Sæki…"
+
+msgid "Looking for suggestions…"
+msgstr "Leita að tillögum…"
+
+msgid "No suggestions"
+msgstr "Engar tillögur"
+
+msgid "This goes out on the network"
+msgstr "Þetta fer út á netið"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Orðabókin kemur úr opnu safni á GitHub, þjónustu Microsoft sem Pyrite hefur ekki stjórn á. GitHub sér IP-tölu þína, upplýsingar um kerfið þitt og tíma beiðninnar, getur geymt þær og deilt þeim með Microsoft: það getur jafngilt fjarmælingum af þeirra hálfu. Pyrite sendir ekkert annað og fer aðeins á netið þegar þú biður um það hér."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, snið þessara orðabóka, er frjálst stafsetningarsafn: það rekur enga niðurhalsþjónustu og á engan þátt í þessu."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Hver orðabók hefur eigið leyfi, vistað við hlið hennar."
+
+msgid "GitHub's privacy statement"
+msgstr "Persónuverndaryfirlýsing GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Rangt stafsett orð fá bylgjulínu á meðan þú skrifar; hægrismellur býður leiðréttingar"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Engin orðabók fannst á þessari tölvu: sæktu eina eða stilltu PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Stillingar › Stafsetningarleiðrétting"

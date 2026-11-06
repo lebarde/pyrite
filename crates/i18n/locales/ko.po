@@ -2798,3 +2798,69 @@ msgstr "커서 하나만 유지"
 
 msgid "Move Selection"
 msgstr "선택 영역 이동"
+
+msgid "Toggle Spell Check"
+msgstr "맞춤법 검사 전환"
+
+msgid "List Dictionaries"
+msgstr "사전 목록"
+
+msgid "Use Dictionary"
+msgstr "사전 사용"
+
+msgid "Check Spelling"
+msgstr "맞춤법 검사"
+
+msgid "Suggest Spellings"
+msgstr "철자 제안"
+
+msgid "Add to Dictionary"
+msgstr "사전에 추가"
+
+msgid "Remove from Dictionary"
+msgstr "사전에서 제거"
+
+msgid "Download Dictionary"
+msgstr "사전 다운로드"
+
+msgid "Spell check"
+msgstr "맞춤법 검사"
+
+msgid "Dictionaries"
+msgstr "사전"
+
+msgid "Download"
+msgstr "다운로드"
+
+msgid "Downloading…"
+msgstr "다운로드 중…"
+
+msgid "Looking for suggestions…"
+msgstr "제안 찾는 중…"
+
+msgid "No suggestions"
+msgstr "제안 없음"
+
+msgid "This goes out on the network"
+msgstr "네트워크로 나가는 작업입니다"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "사전은 Pyrite가 통제할 수 없는 Microsoft 서비스인 GitHub의 공개 모음에서 받습니다. GitHub는 IP 주소, 시스템 정보, 요청 시각을 볼 수 있고 이를 보관하거나 Microsoft와 공유할 수 있으며, 이는 그쪽의 원격 측정에 해당할 수 있습니다. Pyrite는 그 밖에 아무것도 보내지 않으며 여기에서 요청할 때만 네트워크에 연결합니다."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "이 사전들의 형식인 Hunspell은 자유 맞춤법 검사 라이브러리로, 다운로드 서비스를 운영하지 않으며 이 과정에 관여하지 않습니다."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "사전마다 고유한 라이선스가 있으며 사전 옆에 저장됩니다."
+
+msgid "GitHub's privacy statement"
+msgstr "GitHub 개인정보 보호정책"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "작성하는 동안 맞춤법이 틀린 단어에 물결선이 표시되며, 오른쪽 클릭으로 수정 제안을 볼 수 있습니다"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "이 컴퓨터에서 사전을 찾지 못했습니다. 사전을 다운로드하거나 PYRITE_DICT_DIRS를 설정하세요"
+
+msgid "Settings › Spell check"
+msgstr "설정 › 맞춤법 검사"

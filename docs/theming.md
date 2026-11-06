@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (`popover`) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (`span.misspelled`) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -33,6 +33,7 @@ app (:root, .theme-light | .theme-dark)
                                                                   the graph view
   palette > input, item (.is-selected :hover :disabled) > kbd, span.location
   popover                                                         a link's page preview
+  editor > span.misspelled                                       the wavy line under a misspelled word
   switch (.is-enabled :hover)                                     an on/off setting: its track, its knob
   menu > item (.title .danger :hover :disabled)                   a context menu: icon and label
   editor > item (.action :hover), span.hint                       an empty tab: what to do
@@ -273,6 +274,7 @@ Source mode) are not saved. Names become file names (other characters turn into 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | `editor span.misspelled` |
 | 2026-11-06 | minor | `popover`, the page preview |
 | 2026-11-05 | minor | `properties`, `span.property-key`, `pill` |
 | 2026-11-05 | minor | The system's fonts in the settings |

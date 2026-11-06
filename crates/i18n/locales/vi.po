@@ -2807,3 +2807,69 @@ msgstr "Giữ một con trỏ"
 
 msgid "Move Selection"
 msgstr "Di chuyển vùng chọn"
+
+msgid "Toggle Spell Check"
+msgstr "Bật/tắt kiểm tra chính tả"
+
+msgid "List Dictionaries"
+msgstr "Liệt kê từ điển"
+
+msgid "Use Dictionary"
+msgstr "Dùng từ điển"
+
+msgid "Check Spelling"
+msgstr "Kiểm tra chính tả"
+
+msgid "Suggest Spellings"
+msgstr "Gợi ý chính tả"
+
+msgid "Add to Dictionary"
+msgstr "Thêm vào từ điển"
+
+msgid "Remove from Dictionary"
+msgstr "Xóa khỏi từ điển"
+
+msgid "Download Dictionary"
+msgstr "Tải từ điển"
+
+msgid "Spell check"
+msgstr "Kiểm tra chính tả"
+
+msgid "Dictionaries"
+msgstr "Từ điển"
+
+msgid "Download"
+msgstr "Tải xuống"
+
+msgid "Downloading…"
+msgstr "Đang tải…"
+
+msgid "Looking for suggestions…"
+msgstr "Đang tìm gợi ý…"
+
+msgid "No suggestions"
+msgstr "Không có gợi ý"
+
+msgid "This goes out on the network"
+msgstr "Thao tác này ra mạng"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Từ điển đến từ một bộ sưu tập công khai trên GitHub, dịch vụ của Microsoft nằm ngoài tầm kiểm soát của Pyrite. GitHub thấy địa chỉ IP, thông tin hệ thống của bạn và thời điểm yêu cầu, có thể lưu giữ và chia sẻ chúng với Microsoft: điều này có thể được xem là đo từ xa từ phía họ. Pyrite không gửi gì khác và chỉ ra mạng khi bạn yêu cầu tại đây."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, định dạng của các từ điển này, là một thư viện kiểm tra chính tả tự do: nó không vận hành dịch vụ tải xuống nào và không liên quan đến việc này."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Mỗi từ điển có giấy phép riêng, được lưu bên cạnh nó."
+
+msgid "GitHub's privacy statement"
+msgstr "Tuyên bố quyền riêng tư của GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Từ sai chính tả có đường lượn sóng khi bạn viết; nhấp chuột phải để xem sửa lỗi"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Không tìm thấy từ điển trên máy tính này: hãy tải một bộ hoặc đặt PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Cài đặt › Kiểm tra chính tả"

@@ -16,6 +16,7 @@ pub mod inline;
 pub mod math;
 pub mod mermaid;
 pub mod table;
+pub mod words;
 
 use std::ops::Range;
 

@@ -111,6 +111,7 @@ pub fn describe(s: &Session) -> Value {
             choice("formatBar", "Formatting bar", "The bar of Markdown buttons, in the note's frame", crate::cmd::appearance::format_bar_place(a), "appearance.setFormatBar", bar_places),
             choice("propertiesDisplay", "Properties in document", "How properties show on top of notes: with their fields, as YAML, or only in the side panel", o.properties_display.name(), "props.setDisplay", displays),
         ]},
+        {"id": "spell", "label": "Spell check", "settings": spell_settings(s)},
         {"id": "fullscreen", "label": "Full screen", "settings": [
             {"id": "focusDim", "label": "Focus Mode: dim other paragraphs", "doc": "Only the paragraph being written stays bright", "kind": "toggle", "value": o.focus_dim, "command": "focus.setDimParagraphs", "param": "value"},
             {"id": "focusDelete", "label": "Focus Mode: allow deleting", "doc": "Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward", "kind": "toggle", "value": o.focus_allow_delete, "command": "focus.setAllowDelete", "param": "value"},
@@ -157,6 +158,30 @@ pub fn describe(s: &Session) -> Value {
 
 /// A scheme's theme setting: its value, and the themes made for the scheme (the default, the
 /// built-in ones, and the scheme's theme from a file, which is chosen again with its CSS only).
+/// The Spell check section: the switch, a switch for each dictionary found, the download.
+fn spell_settings(s: &Session) -> Vec<Value> {
+    let found = crate::spell::found(&s.spell.folders);
+    let used = s.spell.languages();
+    let doc = if found.is_empty() {
+        "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+    } else {
+        "Misspelled words get a wavy line while you write; a right click offers corrections"
+    };
+    let mut rows = vec![
+        json!({"id": "spell", "label": "Spell check", "doc": doc, "kind": "toggle",
+               "value": s.spell.is_enabled(), "command": "spell.toggle", "param": "value"}),
+        json!({"id": "spellDownload", "label": "Dictionaries", "kind": "actions",
+               "doc": "",
+               "actions": [{"label": "Download Dictionary", "command": "spell.download", "enabled": s.spell.downloads().is_some()}]}),
+    ];
+    rows.extend(found.iter().map(|f| {
+        json!({"id": format!("dictionary:{}", f.name), "label": f.name, "literal": true, "doc": "", "kind": "toggle",
+               "value": used.contains(&f.name.as_str()), "command": "spell.toggleLanguage", "param": "value",
+               "params": {"language": f.name}})
+    }));
+    rows
+}
+
 fn theme_choice(current: Option<&Sheet>, scheme: Scheme) -> (String, Vec<(String, String, Value)>) {
     let name = scheme.name();
     let mut options = vec![("default".to_string(), "Pyrite (default)".to_string(), json!({"scheme": name}))];

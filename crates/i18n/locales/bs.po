@@ -2817,3 +2817,69 @@ msgstr "Zadrži jedan kursor"
 
 msgid "Move Selection"
 msgstr "Pomjeri odabir"
+
+msgid "Toggle Spell Check"
+msgstr "Uključi/isključi provjeru pravopisa"
+
+msgid "List Dictionaries"
+msgstr "Prikaži rječnike"
+
+msgid "Use Dictionary"
+msgstr "Koristi rječnik"
+
+msgid "Check Spelling"
+msgstr "Provjeri pravopis"
+
+msgid "Suggest Spellings"
+msgstr "Predloži pisanje"
+
+msgid "Add to Dictionary"
+msgstr "Dodaj u rječnik"
+
+msgid "Remove from Dictionary"
+msgstr "Ukloni iz rječnika"
+
+msgid "Download Dictionary"
+msgstr "Preuzmi rječnik"
+
+msgid "Spell check"
+msgstr "Provjera pravopisa"
+
+msgid "Dictionaries"
+msgstr "Rječnici"
+
+msgid "Download"
+msgstr "Preuzmi"
+
+msgid "Downloading…"
+msgstr "Preuzimanje…"
+
+msgid "Looking for suggestions…"
+msgstr "Traženje prijedloga…"
+
+msgid "No suggestions"
+msgstr "Nema prijedloga"
+
+msgid "This goes out on the network"
+msgstr "Ovo izlazi na mrežu"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Rječnik dolazi iz javne kolekcije na GitHubu, Microsoftovoj usluzi koju Pyrite ne kontroliše. GitHub vidi vašu IP adresu, podatke o vašem sistemu i vrijeme zahtjeva, može ih čuvati i dijeliti s Microsoftom: s njihove strane to može biti telemetrija. Pyrite ne šalje ništa drugo i izlazi na mrežu samo kada to ovdje zatražite."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, format ovih rječnika, slobodna je biblioteka za provjeru pravopisa: nema uslugu preuzimanja i ne učestvuje u ovome."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Svaki rječnik ima svoju licencu, sačuvanu uz njega."
+
+msgid "GitHub's privacy statement"
+msgstr "GitHubova izjava o privatnosti"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Pogrešno napisane riječi dobijaju valovitu liniju dok pišete; desni klik nudi ispravke"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Na ovom računaru nije pronađen rječnik: preuzmite ga ili postavite PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Postavke › Provjera pravopisa"

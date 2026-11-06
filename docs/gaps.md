@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (#20 narrowed: multiple cursors, dragging text) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (#20 closed: spell check) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -11,12 +11,11 @@ gap closes.
 ## Ranked
 
 The order is the work order. Numbers are stable ids, not ranks: closed gaps keep their number
-(#1, #2, #3, #4, #5, #6, #7, #8, #9, #19 are closed) and new ones take the next free number.
+(#1, #2, #3, #4, #5, #6, #7, #8, #9, #19, #20 are closed) and new ones take the next free number.
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
 | 18 | **Markdown rendering, the rest** | — | lossless source, inline syntax, tables, embeds, callouts (icons, folding), code highlighting, footnotes (gathered in Reading view), LaTeX math (inline and `$$`, also in quotes, callouts and list items; our own layout, STIX Two Math), Mermaid (flowchart, sequence, state, class, entity-relationship, Gantt, pie), code without fences in Reading view, and all of it in the PDF done; left: the rarer Mermaid diagram types (journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY) | notes written in Obsidian look wrong | ~5 | [target-app-parity.md](target-app-parity.md) |
-| 20 | **Editor, the rest** | — | no spell check (the owner chooses the dictionaries); moving lines, slash commands, multiple cursors and dragging text done (copy and cut take the main selection only) | writing comfort | ~6 | [behavior-parity.md](behavior-parity.md) |
 | 10 | **macOS, Windows and web builds; packaging** | — | only Linux built and run; engine and UI crates compile for wasm32 (`cargo xtask wasm`), no web app; the application icon is the owner's `assets/pyrite.svg` (`pyrite --install-desktop` gives Wayland desktops its desktop entry), no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
 | 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs, time-lapse); no force sliders, search-query colour groups, local graph in the sidebar | visual links | ~8 | [ui-parity.md](ui-parity.md) |
 | 12 | **Canvas, the rest** | — | boards in the JSON Canvas format (text, note, picture, link and group cards; arrows with labels; colours; undo), drawn and edited in the app, every change a command, text cards rendered as in Reading view; no arrow editing beyond delete, no card colour picker in the window, no embedded web pages | visual thinking | ~8 | [ui-parity.md](ui-parity.md) |
@@ -29,7 +28,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 - **Data safety and performance:** none open (#15, #16, #21 closed)
 - **Code health:** #23 (#17 closed)
-- **Editor and Markdown:** #18, #20
+- **Editor and Markdown:** #18 (#20 closed)
 - **Vault, links and navigation:** none open (#19 closed)
 - **Metadata and visualizations:** #11, #12
 - **Platform and ecosystem:** #10, #13, #14, #22
@@ -38,6 +37,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Gap | Closed by |
 |---|---|
+| Editor, the rest (#20) | 2026-11-06: moving lines, slash commands, multiple cursors, the selection dragged, spell check (`spell.*`: Hunspell dictionaries read by `spellbook`, those of the system or downloaded after a warning; several at once; misspelled words under a wavy line, corrections and Add to Dictionary on a right click; measured on French: 25 ms to load, 5 µs a word, 10 to 250 ms a suggestion list, on another thread). Left out: Ignore for a note, the added words' list in the settings, a dictionary removed from the window; copy and cut with several cursors take the main selection |
 | Navigation, the rest (#19) | 2026-11-06: page preview (`link.preview`: a note, a section, a block, a picture, shown read-only in a popover; on hovering a link in Reading view, with Mod in a note being edited, on the rows of the panels and the graph's dots; from the keyboard on the link under the caret), bookmark groups (read from a vault's Obsidian list, nested, folded, dragged; `bookmark.addGroup`, `bookmark.move`'s `place`). Left out: the settings to choose where a preview needs Mod; a folded group is forgotten when the window closes; removing a group keeps what it holds |
 | Pane layout, the rest (#9) | 2026-11-05: pinned tabs (`workspace.togglePin`: never closed by accident, what opens from them opens in a new tab), stacked tabs (`workspace.toggleStacked`: strips on either side of the tab shown, not Obsidian's sliding panes), tabs dragged along a bar, into another pane or to a pane's side (`workspace.moveTab`), panes reopened with the vault with their sizes, stacks and pins. Left out: tabs or panes in a separate window |
 | Properties, the rest (#8) | 2026-11-05: typed properties (text, list, number, checkbox, date, date and time, tags, aliases), a name's type kept for the vault in `.pyrite/types.json` (Obsidian's `types.json` read when there is none), a field of its type in the panel and on top of the note, a calendar, lists as pills, Properties in document (visible, hidden, source), every name of the vault, frontmatter tags counted as tags. Left out: reordering by drag, weekday names in the calendar, links in the middle of a text value |
@@ -63,6 +63,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | #20 closed: spell check |
 | 2026-11-06 | minor | #20 narrowed: multiple cursors, dragging text |
 | 2026-11-06 | minor | #20 narrowed: slash commands |
 | 2026-11-06 | minor | #20 narrowed: moving lines |

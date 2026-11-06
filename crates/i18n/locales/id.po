@@ -2811,3 +2811,69 @@ msgstr "Pertahankan satu kursor"
 
 msgid "Move Selection"
 msgstr "Pindahkan pilihan"
+
+msgid "Toggle Spell Check"
+msgstr "Alihkan pemeriksa ejaan"
+
+msgid "List Dictionaries"
+msgstr "Daftar kamus"
+
+msgid "Use Dictionary"
+msgstr "Gunakan kamus"
+
+msgid "Check Spelling"
+msgstr "Periksa ejaan"
+
+msgid "Suggest Spellings"
+msgstr "Sarankan ejaan"
+
+msgid "Add to Dictionary"
+msgstr "Tambahkan ke kamus"
+
+msgid "Remove from Dictionary"
+msgstr "Hapus dari kamus"
+
+msgid "Download Dictionary"
+msgstr "Unduh kamus"
+
+msgid "Spell check"
+msgstr "Pemeriksa ejaan"
+
+msgid "Dictionaries"
+msgstr "Kamus"
+
+msgid "Download"
+msgstr "Unduh"
+
+msgid "Downloading…"
+msgstr "Mengunduh…"
+
+msgid "Looking for suggestions…"
+msgstr "Mencari saran…"
+
+msgid "No suggestions"
+msgstr "Tidak ada saran"
+
+msgid "This goes out on the network"
+msgstr "Ini keluar ke jaringan"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Kamus berasal dari koleksi publik di GitHub, layanan Microsoft di luar kendali Pyrite. GitHub melihat alamat IP Anda, detail sistem Anda, dan waktu permintaan, dapat menyimpannya dan membagikannya kepada Microsoft: hal ini dapat berarti telemetri di pihak mereka. Pyrite tidak mengirim apa pun selain itu dan hanya tersambung saat Anda memintanya di sini."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, format kamus ini, adalah pustaka pemeriksa ejaan bebas: tidak menjalankan layanan unduhan dan tidak berperan dalam hal ini."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Setiap kamus memiliki lisensinya sendiri, disimpan di sebelahnya."
+
+msgid "GitHub's privacy statement"
+msgstr "Pernyataan privasi GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Kata yang salah eja mendapat garis bergelombang saat Anda menulis; klik kanan menawarkan koreksi"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Tidak ada kamus di komputer ini: unduh satu, atau atur PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Pengaturan › Pemeriksa ejaan"

@@ -2817,3 +2817,69 @@ msgstr "Păstrează un singur cursor"
 
 msgid "Move Selection"
 msgstr "Mută selecția"
+
+msgid "Toggle Spell Check"
+msgstr "Comută verificarea ortografică"
+
+msgid "List Dictionaries"
+msgstr "Listează dicționarele"
+
+msgid "Use Dictionary"
+msgstr "Folosește dicționarul"
+
+msgid "Check Spelling"
+msgstr "Verifică ortografia"
+
+msgid "Suggest Spellings"
+msgstr "Sugerează scrieri"
+
+msgid "Add to Dictionary"
+msgstr "Adaugă în dicționar"
+
+msgid "Remove from Dictionary"
+msgstr "Elimină din dicționar"
+
+msgid "Download Dictionary"
+msgstr "Descarcă dicționar"
+
+msgid "Spell check"
+msgstr "Verificare ortografică"
+
+msgid "Dictionaries"
+msgstr "Dicționare"
+
+msgid "Download"
+msgstr "Descarcă"
+
+msgid "Downloading…"
+msgstr "Se descarcă…"
+
+msgid "Looking for suggestions…"
+msgstr "Se caută sugestii…"
+
+msgid "No suggestions"
+msgstr "Nicio sugestie"
+
+msgid "This goes out on the network"
+msgstr "Aceasta iese în rețea"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Dicționarul provine dintr-o colecție publică de pe GitHub, un serviciu Microsoft aflat în afara controlului Pyrite. GitHub vede adresa dvs. IP, detalii despre sistem și ora cererii, le poate păstra și le poate partaja cu Microsoft: din partea lor, aceasta poate echivala cu telemetrie. Pyrite nu trimite nimic altceva și iese în rețea doar când cereți aici."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, formatul acestor dicționare, este o bibliotecă liberă de verificare ortografică: nu oferă niciun serviciu de descărcare și nu are niciun rol aici."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Fiecare dicționar are propria licență, salvată lângă el."
+
+msgid "GitHub's privacy statement"
+msgstr "Declarația de confidențialitate GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Cuvintele greșite primesc o linie ondulată în timp ce scrieți; clicul dreapta oferă corecturi"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Nu s-a găsit niciun dicționar pe acest computer: descărcați unul sau setați PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Setări › Verificare ortografică"

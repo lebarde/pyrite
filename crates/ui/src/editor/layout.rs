@@ -182,6 +182,8 @@ pub struct Line {
     pub(super) hide_text: bool,
     /// A code block's first line shown without its fences: the language, at its top right.
     pub(super) code_label: Option<Arc<Galley>>,
+    /// Its misspelled words.
+    pub(super) misspelled: super::spelling::Words,
 }
 
 /// The galley character index of a source offset.

@@ -2825,3 +2825,69 @@ msgstr "Cadw un cyrchwr"
 
 msgid "Move Selection"
 msgstr "Symud y dewisiad"
+
+msgid "Toggle Spell Check"
+msgstr "Toglo’r gwirydd sillafu"
+
+msgid "List Dictionaries"
+msgstr "Rhestru geiriaduron"
+
+msgid "Use Dictionary"
+msgstr "Defnyddio geiriadur"
+
+msgid "Check Spelling"
+msgstr "Gwirio’r sillafu"
+
+msgid "Suggest Spellings"
+msgstr "Awgrymu sillafiadau"
+
+msgid "Add to Dictionary"
+msgstr "Ychwanegu at y geiriadur"
+
+msgid "Remove from Dictionary"
+msgstr "Tynnu o’r geiriadur"
+
+msgid "Download Dictionary"
+msgstr "Llwytho geiriadur i lawr"
+
+msgid "Spell check"
+msgstr "Gwirio sillafu"
+
+msgid "Dictionaries"
+msgstr "Geiriaduron"
+
+msgid "Download"
+msgstr "Llwytho i lawr"
+
+msgid "Downloading…"
+msgstr "Wrthi’n llwytho i lawr…"
+
+msgid "Looking for suggestions…"
+msgstr "Wrthi’n chwilio am awgrymiadau…"
+
+msgid "No suggestions"
+msgstr "Dim awgrymiadau"
+
+msgid "This goes out on the network"
+msgstr "Mae hyn yn mynd allan i’r rhwydwaith"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Daw’r geiriadur o gasgliad cyhoeddus ar GitHub, gwasanaeth gan Microsoft y tu hwnt i reolaeth Pyrite. Mae GitHub yn gweld eich cyfeiriad IP, manylion eich system ac amser y cais, gall eu cadw a’u rhannu â Microsoft: gall hyn fod yn delemetreg ar eu rhan nhw. Nid yw Pyrite yn anfon dim arall, ac mae’n mynd ar-lein dim ond pan fyddwch yn gofyn yma."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Llyfrgell wirio sillafu rydd yw Hunspell, fformat y geiriaduron hyn: nid yw’n rhedeg gwasanaeth llwytho i lawr ac nid oes ganddo ran yn hyn."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Mae gan bob geiriadur ei drwydded ei hun, wedi’i chadw wrth ei ochr."
+
+msgid "GitHub's privacy statement"
+msgstr "Datganiad preifatrwydd GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Mae geiriau wedi’u camsillafu yn cael llinell donnog wrth i chi ysgrifennu; mae clic de yn cynnig cywiriadau"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Ni chafwyd geiriadur ar y cyfrifiadur hwn: llwythwch un i lawr, neu osodwch PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Gosodiadau › Gwirio sillafu"

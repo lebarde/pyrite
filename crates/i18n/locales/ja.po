@@ -2799,3 +2799,69 @@ msgstr "カーソルを1つにする"
 
 msgid "Move Selection"
 msgstr "選択範囲を移動"
+
+msgid "Toggle Spell Check"
+msgstr "スペルチェックの切り替え"
+
+msgid "List Dictionaries"
+msgstr "辞書の一覧"
+
+msgid "Use Dictionary"
+msgstr "辞書を使用"
+
+msgid "Check Spelling"
+msgstr "スペルをチェック"
+
+msgid "Suggest Spellings"
+msgstr "綴りを提案"
+
+msgid "Add to Dictionary"
+msgstr "辞書に追加"
+
+msgid "Remove from Dictionary"
+msgstr "辞書から削除"
+
+msgid "Download Dictionary"
+msgstr "辞書をダウンロード"
+
+msgid "Spell check"
+msgstr "スペルチェック"
+
+msgid "Dictionaries"
+msgstr "辞書"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Downloading…"
+msgstr "ダウンロード中…"
+
+msgid "Looking for suggestions…"
+msgstr "候補を検索中…"
+
+msgid "No suggestions"
+msgstr "候補なし"
+
+msgid "This goes out on the network"
+msgstr "これはネットワークに接続します"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "辞書は GitHub 上の公開コレクションから取得します。GitHub は Pyrite の管理外にある Microsoft のサービスです。GitHub はお使いの IP アドレス、システムの情報、リクエストの時刻を確認でき、それらを保存し Microsoft と共有することがあります。これは先方によるテレメトリに当たる場合があります。Pyrite はほかに何も送信せず、ここで求められたときにのみネットワークに接続します。"
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "これらの辞書の形式である Hunspell は自由なスペルチェックライブラリです。ダウンロードサービスは運営しておらず、この処理には関与しません。"
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "辞書ごとに独自のライセンスがあり、辞書と一緒に保存されます。"
+
+msgid "GitHub's privacy statement"
+msgstr "GitHub のプライバシーに関する声明"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "入力中に誤字には波線が付き、右クリックで修正候補が表示されます"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "このコンピューターに辞書が見つかりません。ダウンロードするか PYRITE_DICT_DIRS を設定してください"
+
+msgid "Settings › Spell check"
+msgstr "設定 › スペルチェック"

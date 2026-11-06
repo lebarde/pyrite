@@ -912,3 +912,63 @@ fn the_selection_moves_or_copies() {
     assert_eq!(drag("one two", word, (0, 2), false), ("one two".into(), "one".into()), "into itself");
     assert_eq!(drag("one two", word, (0, 7), true), ("one twoone".into(), "one".into()), "copied");
 }
+
+/// A small dictionary of our own, in a folder of its own (`name.aff`, `name.dic`).
+fn spelling_session(dir: &str, name: &str) -> (std::path::PathBuf, Session) {
+    let folder = std::env::temp_dir().join(format!("pyrite-spell-{dir}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(
+        folder.join(format!("{name}.aff")),
+        "SET UTF-8\nTRY abcdefghijklmnopqrstuvwxyzé\nSFX S Y 1\nSFX S 0 s .\n",
+    )
+    .unwrap();
+    std::fs::write(folder.join(format!("{name}.dic")), "4\nchat/S\nété\nbonjour\nmaison/S\n").unwrap();
+    let mut s = session("");
+    s.spell.folders = vec![folder.clone()];
+    (folder, s)
+}
+
+/// A dictionary chosen checks the note's prose, not its code; a word added is known;
+/// suggestions come from it; off, nothing is flagged. Without a dictionary nothing is.
+#[test]
+fn spelling_is_checked_with_the_dictionary_chosen() {
+    let (folder, mut s) = spelling_session("check", "xx");
+    let wrong = |s: &mut Session, p: serde_json::Value| -> Vec<String> {
+        let r = s.run("spell.check", &p).unwrap();
+        r["misspelled"].as_array().unwrap().iter().map(|m| m["word"].as_str().unwrap().to_string()).collect()
+    };
+    let text = json!({"text": "bonjour chats bonjuor `zzzz`\n```\nzzzz\n```"});
+    assert!(wrong(&mut s, text.clone()).is_empty(), "no dictionary in use");
+    assert_eq!(s.run("spell.dictionaries", &json!({})).unwrap()["dictionaries"][0]["name"], json!("xx"));
+
+    s.run("spell.toggleLanguage", &json!({"language": "xx"})).unwrap();
+    assert_eq!(wrong(&mut s, text.clone()), vec!["bonjuor"]);
+    let r = s.run("spell.suggest", &json!({"word": "bonjuor"})).unwrap();
+    assert_eq!(r["suggestions"][0], json!("bonjour"));
+
+    s.run("spell.addWord", &json!({"word": "bonjuor"})).unwrap();
+    assert!(wrong(&mut s, text.clone()).is_empty(), "a word added is known");
+    s.run("spell.removeWord", &json!({"word": "bonjuor"})).unwrap();
+    assert_eq!(wrong(&mut s, text.clone()).len(), 1);
+
+    s.run("spell.toggle", &json!({"value": false})).unwrap();
+    assert!(wrong(&mut s, text.clone()).is_empty(), "off");
+    s.run("spell.toggle", &json!({"value": true})).unwrap();
+    s.run("spell.toggleLanguage", &json!({"language": "xx"})).unwrap();
+    assert!(!s.spell.is_active(), "the last dictionary left");
+    assert!(s.run("spell.toggleLanguage", &json!({"language": "nope"})).is_err());
+    let _ = std::fs::remove_dir_all(&folder);
+}
+
+/// Latin-1 system dictionaries work: `SET` says so, the words keep their accents.
+#[test]
+fn a_latin_1_dictionary_is_read() {
+    let (folder, mut s) = spelling_session("latin", "yy");
+    std::fs::write(folder.join("yy.aff"), b"SET ISO8859-1\nTRY abc\n").unwrap();
+    std::fs::write(folder.join("yy.dic"), b"1\n\xE9t\xE9\n").unwrap();
+    s.run("spell.toggleLanguage", &json!({"language": "yy"})).unwrap();
+    assert!(s.spell.is_active(), "{:?}", s.spell.problem());
+    assert!(s.spell.knows("été"));
+    let _ = std::fs::remove_dir_all(&folder);
+}

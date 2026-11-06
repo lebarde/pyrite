@@ -2820,3 +2820,69 @@ msgstr "Nëmmen ee Cursor behalen"
 
 msgid "Move Selection"
 msgstr "Auswiel réckelen"
+
+msgid "Toggle Spell Check"
+msgstr "Rechtschreifkorrektur ëmschalten"
+
+msgid "List Dictionaries"
+msgstr "Dictionnairen opzielen"
+
+msgid "Use Dictionary"
+msgstr "Dictionnaire benotzen"
+
+msgid "Check Spelling"
+msgstr "Schreifweis préiwen"
+
+msgid "Suggest Spellings"
+msgstr "Schreifweise virschloen"
+
+msgid "Add to Dictionary"
+msgstr "An den Dictionnaire derbäisetzen"
+
+msgid "Remove from Dictionary"
+msgstr "Aus dem Dictionnaire ewechhuelen"
+
+msgid "Download Dictionary"
+msgstr "Dictionnaire eroflueden"
+
+msgid "Spell check"
+msgstr "Rechtschreifkorrektur"
+
+msgid "Dictionaries"
+msgstr "Dictionnairen"
+
+msgid "Download"
+msgstr "Eroflueden"
+
+msgid "Downloading…"
+msgstr "Gëtt erofgelueden…"
+
+msgid "Looking for suggestions…"
+msgstr "Virschléi gi gesicht…"
+
+msgid "No suggestions"
+msgstr "Keng Virschléi"
+
+msgid "This goes out on the network"
+msgstr "Dëst geet eraus op d’Netz"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Den Dictionnaire kënnt aus enger ëffentlecher Sammlung op GitHub, engem Microsoft-Service ausserhalb vun der Kontroll vu Pyrite. GitHub gesäit Är IP-Adress, Detailer vun Ärem System an d’Zäit vun der Ufro, ka se späicheren a mat Microsoft deelen: dat kann op hirer Säit Telemetrie sinn. Pyrite schéckt näischt anescht a geet nëmmen online, wann Dir et hei ufrot."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, de Format vun dësen Dictionnairen, ass eng fräi Bibliothéik fir d’Rechtschreifkorrektur: se bedreift kee Service fir erofzelueden an huet hei näischt domat ze dinn."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "All Dictionnaire huet seng eege Lizenz, déi dernieft gespäichert gëtt."
+
+msgid "GitHub's privacy statement"
+msgstr "Dateschutzerklärung vu GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Falsch geschriwwe Wierder kréien eng Wellelinn, wärend Dir schreift; e Rietsklick proposéiert Korrekturen"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Op dësem Computer gouf keen Dictionnaire fonnt: lued een erof oder setzt PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Astellungen › Rechtschreifkorrektur"

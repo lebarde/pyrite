@@ -2816,3 +2816,69 @@ msgstr "Egy kurzor megtartása"
 
 msgid "Move Selection"
 msgstr "Kijelölés áthelyezése"
+
+msgid "Toggle Spell Check"
+msgstr "Helyesírás-ellenőrzés be/ki"
+
+msgid "List Dictionaries"
+msgstr "Szótárak listája"
+
+msgid "Use Dictionary"
+msgstr "Szótár használata"
+
+msgid "Check Spelling"
+msgstr "Helyesírás ellenőrzése"
+
+msgid "Suggest Spellings"
+msgstr "Írásmód javaslása"
+
+msgid "Add to Dictionary"
+msgstr "Hozzáadás a szótárhoz"
+
+msgid "Remove from Dictionary"
+msgstr "Eltávolítás a szótárból"
+
+msgid "Download Dictionary"
+msgstr "Szótár letöltése"
+
+msgid "Spell check"
+msgstr "Helyesírás-ellenőrzés"
+
+msgid "Dictionaries"
+msgstr "Szótárak"
+
+msgid "Download"
+msgstr "Letöltés"
+
+msgid "Downloading…"
+msgstr "Letöltés…"
+
+msgid "Looking for suggestions…"
+msgstr "Javaslatok keresése…"
+
+msgid "No suggestions"
+msgstr "Nincs javaslat"
+
+msgid "This goes out on the network"
+msgstr "Ez kimegy a hálózatra"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "A szótár egy nyilvános GitHub-gyűjteményből származik; a GitHub a Microsoft szolgáltatása, amelyre a Pyrite-nak nincs ráhatása. A GitHub látja az IP-címét, a rendszere adatait és a kérés idejét, megőrizheti és megoszthatja őket a Microsofttal: ez részükről telemetriának minősülhet. A Pyrite semmi mást nem küld, és csak akkor megy hálózatra, ha itt kéri."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "A Hunspell, e szótárak formátuma, szabad helyesírás-ellenőrző könyvtár: nem üzemeltet letöltési szolgáltatást, és nincs köze ehhez."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Minden szótárnak saját licence van, amely mellé mentődik."
+
+msgid "GitHub's privacy statement"
+msgstr "A GitHub adatvédelmi nyilatkozata"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "A hibás szavak írás közben hullámos aláhúzást kapnak; a jobb kattintás javításokat kínál"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Nem található szótár ezen a számítógépen: töltsön le egyet, vagy állítsa be a PYRITE_DICT_DIRS változót"
+
+msgid "Settings › Spell check"
+msgstr "Beállítások › Helyesírás-ellenőrzés"

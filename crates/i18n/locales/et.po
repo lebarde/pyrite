@@ -2811,3 +2811,69 @@ msgstr "Jäta üks kursor"
 
 msgid "Move Selection"
 msgstr "Liiguta valikut"
+
+msgid "Toggle Spell Check"
+msgstr "Lülita õigekirjakontroll sisse/välja"
+
+msgid "List Dictionaries"
+msgstr "Sõnastike loend"
+
+msgid "Use Dictionary"
+msgstr "Kasuta sõnastikku"
+
+msgid "Check Spelling"
+msgstr "Kontrolli õigekirja"
+
+msgid "Suggest Spellings"
+msgstr "Soovita kirjapilte"
+
+msgid "Add to Dictionary"
+msgstr "Lisa sõnastikku"
+
+msgid "Remove from Dictionary"
+msgstr "Eemalda sõnastikust"
+
+msgid "Download Dictionary"
+msgstr "Laadi sõnastik alla"
+
+msgid "Spell check"
+msgstr "Õigekirjakontroll"
+
+msgid "Dictionaries"
+msgstr "Sõnastikud"
+
+msgid "Download"
+msgstr "Laadi alla"
+
+msgid "Downloading…"
+msgstr "Allalaadimine…"
+
+msgid "Looking for suggestions…"
+msgstr "Otsin soovitusi…"
+
+msgid "No suggestions"
+msgstr "Soovitusi pole"
+
+msgid "This goes out on the network"
+msgstr "See läheb võrku"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Sõnastik pärineb avalikust kogust GitHubis, Microsofti teenuses, mida Pyrite ei kontrolli. GitHub näeb sinu IP-aadressi, süsteemi andmeid ja päringu aega, võib neid säilitada ja Microsoftiga jagada: nende poolt võib see olla telemeetria. Pyrite ei saada midagi muud ja läheb võrku ainult siis, kui seda siin palud."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, nende sõnastike vorming, on vaba õigekirjakontrolli teek: sellel pole allalaadimisteenust ja see ei osale selles."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Igal sõnastikul on oma litsents, mis salvestatakse selle kõrvale."
+
+msgid "GitHub's privacy statement"
+msgstr "GitHubi privaatsusavaldus"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Valesti kirjutatud sõnad saavad kirjutades lainelise joone; paremklõps pakub parandusi"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Selles arvutis ei leitud ühtegi sõnastikku: laadi üks alla või määra PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Sätted › Õigekirjakontroll"

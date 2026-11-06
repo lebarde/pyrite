@@ -106,6 +106,7 @@ fn main() -> ExitCode {
     session.remember_workspace();
     // The window's language: the user's choice, PYRITE_LANG, else the system's.
     session.remember_language(sys_locale::get_locale().as_deref());
+    session.remember_spell();
     let mut control = None;
     // Without a vault, a note or the sample named: the last vault opened.
     let mut default_vault = true;

@@ -25,6 +25,10 @@ regex = "1"
 # the tree through the UI's embeds).
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
 
+# Spell checking: reads Hunspell dictionaries (pure Rust, MPL-2.0, the Helix editor's; the
+# alternative binds Hunspell's C++). Measured on French before choosing it: docs/gaps.md #20.
+spellbook = "0.4"
+
 [lints]
 workspace = true
 
@@ -32,3 +36,7 @@ workspace = true
 # database itself (pure Rust, MIT OR Apache-2.0). On wasm the date is UTC.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# Downloading a dictionary, only when the user asks (`crate::dictionaries`). Over rustls, whose
+# `ring` holds C and assembly: the one exception to "pure Rust", as no pure-Rust TLS provider is
+# ready (rustls-rustcrypto calls itself experimental). ISC, Apache-2.0, MIT, BSD.
+ureq = "3"

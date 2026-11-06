@@ -2820,3 +2820,69 @@ msgstr "Panatilihin ang isang cursor"
 
 msgid "Move Selection"
 msgstr "Ilipat ang pinili"
+
+msgid "Toggle Spell Check"
+msgstr "I-toggle ang spell check"
+
+msgid "List Dictionaries"
+msgstr "Ilista ang mga diksiyonaryo"
+
+msgid "Use Dictionary"
+msgstr "Gamitin ang diksiyonaryo"
+
+msgid "Check Spelling"
+msgstr "Suriin ang baybay"
+
+msgid "Suggest Spellings"
+msgstr "Magmungkahi ng baybay"
+
+msgid "Add to Dictionary"
+msgstr "Idagdag sa diksiyonaryo"
+
+msgid "Remove from Dictionary"
+msgstr "Alisin sa diksiyonaryo"
+
+msgid "Download Dictionary"
+msgstr "I-download ang diksiyonaryo"
+
+msgid "Spell check"
+msgstr "Spell check"
+
+msgid "Dictionaries"
+msgstr "Mga diksiyonaryo"
+
+msgid "Download"
+msgstr "I-download"
+
+msgid "Downloading…"
+msgstr "Dina-download…"
+
+msgid "Looking for suggestions…"
+msgstr "Naghahanap ng mga mungkahi…"
+
+msgid "No suggestions"
+msgstr "Walang mungkahi"
+
+msgid "This goes out on the network"
+msgstr "Lalabas ito sa network"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Galing ang diksiyonaryo sa isang pampublikong koleksiyon sa GitHub, isang serbisyo ng Microsoft na wala sa kontrol ng Pyrite. Nakikita ng GitHub ang iyong IP address, mga detalye ng iyong system at ang oras ng hiling, at maaari nitong itago ang mga ito at ibahagi sa Microsoft: maaari itong maging telemetry sa panig nila. Wala nang ibang ipinapadala ang Pyrite, at online lang ito kapag hiniling mo rito."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Ang Hunspell, ang format ng mga diksiyonaryong ito, ay isang malayang library sa spell check: wala itong serbisyo sa pag-download at wala itong bahagi rito."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "May sariling lisensiya ang bawat diksiyonaryo, na naka-save sa tabi nito."
+
+msgid "GitHub's privacy statement"
+msgstr "Pahayag sa privacy ng GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "May kulot na linya ang mga maling baybay habang nagsusulat; nag-aalok ng pagwawasto ang right click"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Walang nakitang diksiyonaryo sa computer na ito: mag-download ng isa, o itakda ang PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Mga setting › Spell check"

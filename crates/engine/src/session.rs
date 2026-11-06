@@ -144,6 +144,8 @@ pub struct Session {
     pub options: crate::options::Options,
     /// The types chosen for property names, by lowercase name ([`crate::properties`]).
     pub property_types: BTreeMap<String, crate::properties::PropType>,
+    /// The spell checker.
+    pub spell: crate::spell::Spell,
     /// The vault's bookmarks (`bookmark.*`), loaded on first use ([`crate::bookmarks::of`]).
     pub bookmarks: crate::bookmarks::Bookmarks,
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
@@ -213,6 +215,7 @@ impl Session {
             appearance: Appearance::default(),
             options: crate::options::Options::default(),
             property_types: BTreeMap::new(),
+            spell: crate::spell::Spell::default(),
             bookmarks: crate::bookmarks::Bookmarks::default(),
             recent_vaults: None,
             recent_commands: Vec::new(),

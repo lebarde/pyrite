@@ -2821,3 +2821,69 @@ msgstr "Διατήρηση ενός δρομέα"
 
 msgid "Move Selection"
 msgstr "Μετακίνηση επιλογής"
+
+msgid "Toggle Spell Check"
+msgstr "Εναλλαγή ορθογραφικού ελέγχου"
+
+msgid "List Dictionaries"
+msgstr "Λίστα λεξικών"
+
+msgid "Use Dictionary"
+msgstr "Χρήση λεξικού"
+
+msgid "Check Spelling"
+msgstr "Έλεγχος ορθογραφίας"
+
+msgid "Suggest Spellings"
+msgstr "Πρόταση ορθογραφίας"
+
+msgid "Add to Dictionary"
+msgstr "Προσθήκη στο λεξικό"
+
+msgid "Remove from Dictionary"
+msgstr "Αφαίρεση από το λεξικό"
+
+msgid "Download Dictionary"
+msgstr "Λήψη λεξικού"
+
+msgid "Spell check"
+msgstr "Ορθογραφικός έλεγχος"
+
+msgid "Dictionaries"
+msgstr "Λεξικά"
+
+msgid "Download"
+msgstr "Λήψη"
+
+msgid "Downloading…"
+msgstr "Λήψη…"
+
+msgid "Looking for suggestions…"
+msgstr "Αναζήτηση προτάσεων…"
+
+msgid "No suggestions"
+msgstr "Καμία πρόταση"
+
+msgid "This goes out on the network"
+msgstr "Αυτό βγαίνει στο δίκτυο"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Το λεξικό προέρχεται από μια δημόσια συλλογή στο GitHub, μια υπηρεσία της Microsoft εκτός του ελέγχου του Pyrite. Το GitHub βλέπει τη διεύθυνση IP σας, στοιχεία του συστήματός σας και την ώρα του αιτήματος, μπορεί να τα διατηρήσει και να τα μοιραστεί με τη Microsoft: αυτό μπορεί να ισοδυναμεί με τηλεμετρία από την πλευρά τους. Το Pyrite δεν στέλνει τίποτε άλλο και συνδέεται μόνο όταν το ζητήσετε εδώ."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Το Hunspell, η μορφή αυτών των λεξικών, είναι μια ελεύθερη βιβλιοθήκη ορθογραφικού ελέγχου: δεν διαθέτει υπηρεσία λήψης και δεν έχει ρόλο σε αυτό."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Κάθε λεξικό έχει τη δική του άδεια, αποθηκευμένη δίπλα του."
+
+msgid "GitHub's privacy statement"
+msgstr "Δήλωση απορρήτου του GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Οι λανθασμένες λέξεις παίρνουν κυματιστή γραμμή καθώς γράφετε· το δεξί κλικ προτείνει διορθώσεις"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Δεν βρέθηκε λεξικό σε αυτόν τον υπολογιστή: κατεβάστε ένα ή ορίστε το PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Ρυθμίσεις › Ορθογραφικός έλεγχος"

@@ -100,6 +100,7 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
   The UI is thin: it reads `Session` state and runs commands; every colour, font and spacing
   comes from the CSS theme (`Session::appearance`, [`docs/theming.md`](docs/theming.md)), never a literal.
 - **Only `engine::io` touches the file system** (tested), under the session's `FileAccess`.
+- **Only `engine::dictionaries` goes on the network** (owner's decision, 2026-11-06), when the user asks, after the window said what it means, or with a command's explicit `acceptNetwork`. Nothing else does: zero telemetry. Over `ureq` and rustls, whose `ring` holds C and assembly: the one exception to "pure Rust", as no pure-Rust TLS provider is ready.
 - **Extensions** (WASM, and the Obsidian plugin bridge) are designed in
   [`docs/extensions.md`](docs/extensions.md), not started: don't begin them unscheduled; their
   open decisions belong to the owner.

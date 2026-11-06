@@ -321,7 +321,7 @@ fn every_setting_is_a_command_that_accepts_its_values() {
                 continue;
             }
             if set["kind"] == json!("actions") {
-                for action in set["actions"].as_array().unwrap() {
+                for action in set["actions"].as_array().unwrap().iter().filter(|a| a["enabled"] != json!(false)) {
                     s.run(action["command"].as_str().unwrap(), &json!({})).unwrap();
                     count += 1;
                 }

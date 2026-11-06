@@ -2815,3 +2815,69 @@ msgstr "Mbaj një kursor"
 
 msgid "Move Selection"
 msgstr "Zhvendos përzgjedhjen"
+
+msgid "Toggle Spell Check"
+msgstr "Ndërro kontrollin drejtshkrimor"
+
+msgid "List Dictionaries"
+msgstr "Listo fjalorët"
+
+msgid "Use Dictionary"
+msgstr "Përdor fjalorin"
+
+msgid "Check Spelling"
+msgstr "Kontrollo drejtshkrimin"
+
+msgid "Suggest Spellings"
+msgstr "Sugjero drejtshkrim"
+
+msgid "Add to Dictionary"
+msgstr "Shto në fjalor"
+
+msgid "Remove from Dictionary"
+msgstr "Hiq nga fjalori"
+
+msgid "Download Dictionary"
+msgstr "Shkarko fjalor"
+
+msgid "Spell check"
+msgstr "Kontroll drejtshkrimor"
+
+msgid "Dictionaries"
+msgstr "Fjalorë"
+
+msgid "Download"
+msgstr "Shkarko"
+
+msgid "Downloading…"
+msgstr "Po shkarkohet…"
+
+msgid "Looking for suggestions…"
+msgstr "Po kërkohen sugjerime…"
+
+msgid "No suggestions"
+msgstr "Pa sugjerime"
+
+msgid "This goes out on the network"
+msgstr "Kjo del në rrjet"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Fjalori vjen nga një koleksion publik në GitHub, një shërbim i Microsoft jashtë kontrollit të Pyrite. GitHub sheh adresën tuaj IP, të dhënat e sistemit dhe kohën e kërkesës, mund t’i ruajë dhe t’i ndajë me Microsoft: nga ana e tyre kjo mund të jetë telemetri. Pyrite nuk dërgon asgjë tjetër dhe del në rrjet vetëm kur e kërkoni këtu."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, formati i këtyre fjalorëve, është një bibliotekë e lirë për kontroll drejtshkrimor: nuk ka shërbim shkarkimi dhe nuk ka asnjë rol këtu."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Çdo fjalor ka licencën e vet, të ruajtur pranë tij."
+
+msgid "GitHub's privacy statement"
+msgstr "Deklarata e privatësisë së GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Fjalët e shkruara gabim marrin një vijë të valëzuar ndërsa shkruani; klikimi i djathtë ofron korrigjime"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Nuk u gjet asnjë fjalor në këtë kompjuter: shkarkoni një ose caktoni PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Rregullime › Kontroll drejtshkrimor"

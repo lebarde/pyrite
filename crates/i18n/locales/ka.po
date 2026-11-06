@@ -2812,3 +2812,69 @@ msgstr "ერთი კურსორის დატოვება"
 
 msgid "Move Selection"
 msgstr "მონიშნულის გადატანა"
+
+msgid "Toggle Spell Check"
+msgstr "მართლწერის შემოწმების გადართვა"
+
+msgid "List Dictionaries"
+msgstr "ლექსიკონების სია"
+
+msgid "Use Dictionary"
+msgstr "ლექსიკონის გამოყენება"
+
+msgid "Check Spelling"
+msgstr "მართლწერის შემოწმება"
+
+msgid "Suggest Spellings"
+msgstr "მართლწერის შეთავაზება"
+
+msgid "Add to Dictionary"
+msgstr "ლექსიკონში დამატება"
+
+msgid "Remove from Dictionary"
+msgstr "ლექსიკონიდან წაშლა"
+
+msgid "Download Dictionary"
+msgstr "ლექსიკონის ჩამოტვირთვა"
+
+msgid "Spell check"
+msgstr "მართლწერის შემოწმება"
+
+msgid "Dictionaries"
+msgstr "ლექსიკონები"
+
+msgid "Download"
+msgstr "ჩამოტვირთვა"
+
+msgid "Downloading…"
+msgstr "იტვირთება…"
+
+msgid "Looking for suggestions…"
+msgstr "შეთავაზებების ძიება…"
+
+msgid "No suggestions"
+msgstr "შეთავაზებები არ არის"
+
+msgid "This goes out on the network"
+msgstr "ეს ქსელში გადის"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "ლექსიკონი მოდის GitHub-ის საჯარო კოლექციიდან; ეს არის Microsoft-ის სერვისი, რომელსაც Pyrite ვერ აკონტროლებს. GitHub ხედავს თქვენს IP მისამართს, სისტემის მონაცემებს და მოთხოვნის დროს, შეუძლია შეინახოს ისინი და გაუზიაროს Microsoft-ს: მათი მხრიდან ეს შეიძლება ტელემეტრია იყოს. Pyrite სხვას არაფერს აგზავნის და ქსელში მხოლოდ მაშინ გადის, როცა აქ ითხოვთ."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, ამ ლექსიკონების ფორმატი, მართლწერის შემოწმების თავისუფალი ბიბლიოთეკაა: მას ჩამოტვირთვის სერვისი არ აქვს და ამაში მონაწილეობას არ იღებს."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "თითოეულ ლექსიკონს საკუთარი ლიცენზია აქვს, გვერდით შენახული."
+
+msgid "GitHub's privacy statement"
+msgstr "GitHub-ის კონფიდენციალურობის განცხადება"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "წერისას შეცდომით დაწერილ სიტყვებს ტალღოვანი ხაზი ესმება; მარჯვენა დაწკაპუნება შესწორებებს გთავაზობთ"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "ამ კომპიუტერზე ლექსიკონი ვერ მოიძებნა: ჩამოტვირთეთ ერთი ან დააყენეთ PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "პარამეტრები › მართლწერის შემოწმება"

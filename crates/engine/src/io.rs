@@ -663,6 +663,49 @@ fn font_dirs() -> Vec<PathBuf> {
     dirs
 }
 
+/// Where Hunspell dictionaries are: `downloaded` (those the user got through Pyrite),
+/// `PYRITE_DICT_DIRS` (a path list), then the system's usual folders.
+pub fn dictionary_dirs(downloaded: Option<PathBuf>) -> Vec<PathBuf> {
+    let mut dirs: Vec<PathBuf> = downloaded.into_iter().collect();
+    dirs.extend(
+        std::env::var_os("PYRITE_DICT_DIRS").map(|v| std::env::split_paths(&v).collect::<Vec<_>>()).unwrap_or_default(),
+    );
+    let home = home();
+    if cfg!(target_os = "macos") {
+        dirs.extend(home.iter().map(|h| h.join("Library/Spelling")));
+        dirs.push(PathBuf::from("/Library/Spelling"));
+    } else if !cfg!(target_os = "windows") {
+        dirs.extend(
+            [
+                "/usr/share/hunspell",
+                "/usr/share/myspell",
+                "/usr/local/share/hunspell",
+                "/run/current-system/sw/share/hunspell",
+            ]
+            .map(PathBuf::from),
+        );
+        dirs.extend(home.iter().map(|h| h.join(".nix-profile/share/hunspell")));
+    }
+    dirs
+}
+
+/// Every `.aff` file of `dirs` with its `.dic` beside it (not their subfolders).
+pub(crate) fn dictionary_files(dirs: &[PathBuf]) -> Vec<PathBuf> {
+    let mut out = Vec::new();
+    for dir in dirs {
+        let Ok(rd) = fs::read_dir(dir) else { continue };
+        let mut here: Vec<PathBuf> = rd
+            .flatten()
+            .take(MAX_FONT_ENTRIES)
+            .map(|e| e.path())
+            .filter(|p| p.extension().is_some_and(|x| x == "aff") && p.with_extension("dic").is_file())
+            .collect();
+        here.sort();
+        out.extend(here);
+    }
+    out
+}
+
 /// A font file's bytes.
 pub fn read_font(path: &Path) -> Option<Vec<u8>> {
     read_bytes(&FileAccess::Unrestricted, path, MAX_FONT_BYTES).ok()

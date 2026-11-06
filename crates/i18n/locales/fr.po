@@ -2911,3 +2911,69 @@ msgstr "Garder un seul curseur"
 
 msgid "Move Selection"
 msgstr "Déplacer la sélection"
+
+msgid "Toggle Spell Check"
+msgstr "Activer ou désactiver le correcteur"
+
+msgid "List Dictionaries"
+msgstr "Lister les dictionnaires"
+
+msgid "Use Dictionary"
+msgstr "Utiliser le dictionnaire"
+
+msgid "Check Spelling"
+msgstr "Vérifier l’orthographe"
+
+msgid "Suggest Spellings"
+msgstr "Suggérer des orthographes"
+
+msgid "Add to Dictionary"
+msgstr "Ajouter au dictionnaire"
+
+msgid "Remove from Dictionary"
+msgstr "Retirer du dictionnaire"
+
+msgid "Download Dictionary"
+msgstr "Télécharger un dictionnaire"
+
+msgid "Spell check"
+msgstr "Correcteur orthographique"
+
+msgid "Dictionaries"
+msgstr "Dictionnaires"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Downloading…"
+msgstr "Téléchargement…"
+
+msgid "Looking for suggestions…"
+msgstr "Recherche de suggestions…"
+
+msgid "No suggestions"
+msgstr "Aucune suggestion"
+
+msgid "This goes out on the network"
+msgstr "Ceci sort sur le réseau"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Le dictionnaire vient d’une collection publique sur GitHub, un service de Microsoft qui échappe à Pyrite. GitHub voit votre adresse IP, des informations sur votre système et l’heure de la demande, peut les conserver et les partager avec Microsoft : cela peut constituer de la télémétrie de leur part. Pyrite n’envoie rien d’autre et ne sort sur le réseau que lorsque vous le demandez ici."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, le format de ces dictionnaires, est une bibliothèque libre de correction orthographique : elle ne propose aucun service de téléchargement et n’y est pour rien."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Chaque dictionnaire a sa propre licence, enregistrée à côté de lui."
+
+msgid "GitHub's privacy statement"
+msgstr "Déclaration de confidentialité de GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Les mots mal orthographiés sont soulignés d’une vague pendant que vous écrivez ; un clic droit propose des corrections"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Aucun dictionnaire trouvé sur cet ordinateur : téléchargez-en un, ou définissez PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Réglages › Correcteur orthographique"

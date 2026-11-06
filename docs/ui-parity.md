@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-06 · **Change:** minor (multiple cursors, dragging text) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-06 · **Change:** minor (spell check) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -34,6 +34,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Embeds and attachments | pictures and notes shown in place; drop or paste files | pictures (png, jpeg, gif, webp, bmp; `\|width`), embedded notes and sections in a frame, missing names; drop a file to copy it into the attachments folder and embed it; no paste of clipboard images, no PDF or audio embeds yet | 🟡 |
 | Settings | a settings window | a settings window (`Mod+,`, gear button) drawn from `workspace.openSettings`: General, Editor, Full screen, Files and links (new notes, attachments folder, links on rename), Templates, Graph, Appearance (scheme: light, dark or the system's; a light theme and a dark theme; accent colour, font size, fonts); CSS snippets (the files of `.pyrite/snippets/`, each with a switch; reload, open the folder), Hotkeys (every command filtered as you type, a click on its key then the new keys; a key another command has is taken only after asking; reset, remove; the menus, tooltips, palette and hints show the key chosen); each control at the right of its setting's name and description (on/off settings as switches), and runs the setting's command; saved in `.pyrite/` | ✅ |
 | Graph view | global and local graph, filters, groups, forces, animation | global and local graph in the note's place (`Mod+G`, toolbar button), animated force layout (Barnes–Hut), drag dots, pan, zoom around the pointer, hover lights the neighbourhood, click opens (Mod+click: new tab; a missing note is created), filters (path, tags, missing notes, orphans, depth), colour per top-level folder (with a legend under the filters), labels over a halo of the background, switches for the filters, Replay, zoom buttons and commands, a note's context menu, a graph in its own tab, a time-lapse of the vault's growth with a scrubbable bar (`graph.timelapse`; animated SVG export); `graph.data` and `graph.exportSvg` for agents; no force sliders, query groups or local graph in the sidebar yet | 🟡 |
+| Spell check | the system's or Chromium's dictionaries; misspelled words underlined; corrections in the menu | Settings › Spell check: on or off, a switch for each Hunspell dictionary found, Download Dictionary (a dialog says it goes to GitHub and what GitHub sees); a wavy line (`editor span.misspelled`), not in Reading view nor under the word being written; a right click offers corrections and Add to Dictionary | ✅ |
 | Moving lines | Alt+Up/Down moves a line | `edit.moveLineUp`, `edit.moveLineDown`: the caret's line or the selection's | ✅ |
 | Slash commands | `/` lists commands in the note | `/` at a word's start lists the commands that change the note, under the caret; on by default, no setting (Obsidian's is a core plugin, off by default) | 🟡 |
 | Multiple cursors | Alt+click adds a cursor | Alt+click adds or removes one; Mod+Alt+Up/Down above and below; Mod+D the word, then its next occurrence; each caret and selection drawn; Escape keeps the main one | ✅ |
@@ -50,6 +51,7 @@ evidence is Pyrite's own tests and headless screenshots.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | Spell check |
 | 2026-11-06 | minor | Multiple cursors, dragging text |
 | 2026-11-06 | minor | Slash commands |
 | 2026-11-06 | minor | Moving lines |

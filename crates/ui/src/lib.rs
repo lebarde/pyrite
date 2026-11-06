@@ -26,6 +26,7 @@ pub mod props;
 pub mod query_block;
 pub mod settings;
 pub mod shell;
+mod spelling;
 pub mod suggest;
 mod switch;
 pub mod tabs;
@@ -84,6 +85,8 @@ pub struct App {
     pub search: panels::SearchPane,
     tags_pane: panels::TagsPane,
     bookmarks: bookmarks::BookmarksPane,
+    /// The dictionary download's dialog, while it is open.
+    download: Option<spelling::Download>,
     /// The page preview of a link.
     preview: preview::Preview,
     outgoing: shell::Outgoing,
@@ -188,6 +191,7 @@ impl App {
             tags_pane: panels::TagsPane::default(),
             bookmarks: bookmarks::BookmarksPane::default(),
             preview: preview::Preview::default(),
+            download: None,
             outgoing: shell::Outgoing::default(),
             properties: panels::PropertiesPane::default(),
             graph: graph::GraphPane::default(),
@@ -279,6 +283,12 @@ impl App {
             if let Some(from) = from {
                 self.rename = Some(Rename::new(&from));
             }
+            return;
+        }
+        // A dictionary to download: the dialog says what it means first. Agents give their own
+        // consent (`acceptNetwork`) and don't come through here.
+        if id == "spell.download" && params.get("acceptNetwork").is_none() {
+            self.ask_download();
             return;
         }
         // Insert Table without a size (its shortcut, the palette, a menu): the picker asks for
@@ -546,6 +556,7 @@ impl App {
             && self.settings.is_none()
             && self.confirm_delete.is_none()
             && self.confirm_replace.is_none()
+            && self.download.is_none()
             && self.rename.is_none()
             && self.session.disk.conflict.is_none()
             && self.picker.is_none()
@@ -718,6 +729,7 @@ impl App {
         self.help_window(&ctx);
         self.confirm_delete(&ctx);
         self.confirm_replace(&ctx);
+        self.download_dialog(&ctx);
         self.rename_dialog(&ctx);
         self.conflict(&ctx);
         self.picker(&ctx);
@@ -867,6 +879,10 @@ impl App {
                 }
             }
             // Only a pane without the focus asks for it (see `pane`).
+            Action::ReplaceWord(word, with) => {
+                self.run("select.set", json!({"anchor": word.anchor, "focus": word.focus}));
+                self.run("text.insert", json!({"text": with}));
+            }
             Action::Focus => {}
             Action::Select(sel) => {
                 // A click on the syntax between a table's cells lands in a cell.

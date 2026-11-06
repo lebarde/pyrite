@@ -2817,3 +2817,69 @@ msgstr "Оставить один курсор"
 
 msgid "Move Selection"
 msgstr "Переместить выделение"
+
+msgid "Toggle Spell Check"
+msgstr "Переключить проверку орфографии"
+
+msgid "List Dictionaries"
+msgstr "Список словарей"
+
+msgid "Use Dictionary"
+msgstr "Использовать словарь"
+
+msgid "Check Spelling"
+msgstr "Проверить орфографию"
+
+msgid "Suggest Spellings"
+msgstr "Предложить написание"
+
+msgid "Add to Dictionary"
+msgstr "Добавить в словарь"
+
+msgid "Remove from Dictionary"
+msgstr "Удалить из словаря"
+
+msgid "Download Dictionary"
+msgstr "Скачать словарь"
+
+msgid "Spell check"
+msgstr "Проверка орфографии"
+
+msgid "Dictionaries"
+msgstr "Словари"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Downloading…"
+msgstr "Скачивание…"
+
+msgid "Looking for suggestions…"
+msgstr "Поиск вариантов…"
+
+msgid "No suggestions"
+msgstr "Нет вариантов"
+
+msgid "This goes out on the network"
+msgstr "Это выход в сеть"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Словарь загружается из публичной коллекции на GitHub, сервисе Microsoft, который Pyrite не контролирует. GitHub видит ваш IP-адрес, сведения о вашей системе и время запроса, может их хранить и передавать Microsoft: с их стороны это может быть телеметрией. Pyrite не отправляет ничего другого и выходит в сеть только по вашему запросу здесь."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, формат этих словарей, — свободная библиотека проверки орфографии: у неё нет сервиса загрузки, и она здесь ни при чём."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "У каждого словаря своя лицензия, она сохраняется рядом с ним."
+
+msgid "GitHub's privacy statement"
+msgstr "Заявление о конфиденциальности GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Слова с ошибками подчёркиваются волнистой линией при письме; правый щелчок предлагает исправления"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "На этом компьютере словарь не найден: скачайте его или задайте PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Настройки › Проверка орфографии"

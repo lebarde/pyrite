@@ -2812,3 +2812,69 @@ msgstr "Tek imleç bırak"
 
 msgid "Move Selection"
 msgstr "Seçimi taşı"
+
+msgid "Toggle Spell Check"
+msgstr "Yazım denetimini aç/kapat"
+
+msgid "List Dictionaries"
+msgstr "Sözlükleri listele"
+
+msgid "Use Dictionary"
+msgstr "Sözlüğü kullan"
+
+msgid "Check Spelling"
+msgstr "Yazımı denetle"
+
+msgid "Suggest Spellings"
+msgstr "Yazım öner"
+
+msgid "Add to Dictionary"
+msgstr "Sözlüğe ekle"
+
+msgid "Remove from Dictionary"
+msgstr "Sözlükten kaldır"
+
+msgid "Download Dictionary"
+msgstr "Sözlük indir"
+
+msgid "Spell check"
+msgstr "Yazım denetimi"
+
+msgid "Dictionaries"
+msgstr "Sözlükler"
+
+msgid "Download"
+msgstr "İndir"
+
+msgid "Downloading…"
+msgstr "İndiriliyor…"
+
+msgid "Looking for suggestions…"
+msgstr "Öneriler aranıyor…"
+
+msgid "No suggestions"
+msgstr "Öneri yok"
+
+msgid "This goes out on the network"
+msgstr "Bu işlem ağa çıkar"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Sözlük, Pyrite’ın denetimi dışındaki bir Microsoft hizmeti olan GitHub’daki herkese açık bir koleksiyondan gelir. GitHub IP adresinizi, sisteminizin bilgilerini ve isteğin saatini görür, bunları saklayabilir ve Microsoft ile paylaşabilir: bu, onların tarafında telemetri sayılabilir. Pyrite başka hiçbir şey göndermez ve yalnızca burada istediğinizde ağa çıkar."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Bu sözlüklerin biçimi olan Hunspell, serbest bir yazım denetimi kitaplığıdır: indirme hizmeti işletmez ve bu işlemde yeri yoktur."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Her sözlüğün kendi lisansı vardır ve yanına kaydedilir."
+
+msgid "GitHub's privacy statement"
+msgstr "GitHub gizlilik bildirimi"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Yanlış yazılan sözcükler siz yazarken dalgalı çizgi alır; sağ tıklama düzeltmeler önerir"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Bu bilgisayarda sözlük bulunamadı: bir tane indirin veya PYRITE_DICT_DIRS değerini ayarlayın"
+
+msgid "Settings › Spell check"
+msgstr "Ayarlar › Yazım denetimi"

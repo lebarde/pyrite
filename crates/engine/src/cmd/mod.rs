@@ -24,6 +24,7 @@ pub mod recovery;
 pub mod replace;
 pub mod search;
 pub mod settings;
+pub mod spell;
 pub mod table;
 pub mod text;
 pub mod tools;
@@ -40,6 +41,7 @@ pub fn registry() -> Registry {
     v.extend(format::specs());
     v.extend(table::specs());
     v.extend(links::specs());
+    v.extend(spell::specs());
     v.extend(cursors::specs());
     v.extend(preview::specs());
     v.extend(mentions::specs());

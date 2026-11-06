@@ -25,7 +25,7 @@ The catalog is covered; the work now goes into depth, safety and the code's shap
 order of [gaps.md](docs/gaps.md):
 
 1. The owner's bug reports ([bugs/](bugs/)).
-2. Towards beta, the depth gaps, in the order of [gaps.md](docs/gaps.md): the editor (#20), the rest of Markdown rendering (#18, ~5 h).
+2. Towards beta, the depth gaps, in the order of [gaps.md](docs/gaps.md): the rest of Markdown rendering (#18, ~5 h).
 3. Other platforms (#10), then the extension prototype X0 (#14), now that R1–R3 are done.
 
 ## Headline numbers (2026-10-22, evening)
@@ -39,7 +39,7 @@ order of [gaps.md](docs/gaps.md):
 | Editor frame, idle | 0.27 ms at 2,000 lines, 6.8 ms at 20,000 (release, headless) | measured once (G4.4, scratch harness); no benchmark in CI yet |
 | Opening a vault | 1,000 notes 0.12 s, 5,000 notes 0.49 s (was 5 min 43 s before S1) | measured once (2026-10-21, release, `pyrite-cli run --vault`, synthetic notes of 40 lines with links and tags); `indexing_thousands_of_notes_is_fast` bounds it in CI |
 | Alpha | reached on 2026-11-04 (the owner's call, after two weeks of hand use) | — |
-| Remaining to beta | ~11 h: #18, #20 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
+| Remaining to beta | ~5 h: #18 ([gaps.md](docs/gaps.md)) | estimated (sum of the gaps' hours) |
 
 "Measured" numbers come from a tool and can be re-run; "estimated" numbers say how they were
 estimated. Never present an estimate as a measurement.
@@ -63,6 +63,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-06 | #20 closed: spell check (`spell.*`, `spellbook`, Hunspell dictionaries of the system, or downloaded from a collection on GitHub after a warning: the owner's decision, Pyrite's only network use) |
 | 2026-11-06 | #20: multiple cursors (`crate::cursors`: Alt+click, above and below, next occurrence; typing, deleting, Enter, paste, caret keys and inline formatting at each) and the selection dragged (`edit.moveSelection`) |
 | 2026-11-06 | #20: slash commands (`/` at a word's start lists the commands that change the note, under the caret) |
 | 2026-11-06 | #20: moving lines (`edit.moveLineUp`, `edit.moveLineDown`, Alt+Up, Alt+Down) |

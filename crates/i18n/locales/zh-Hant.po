@@ -2797,3 +2797,69 @@ msgstr "保留一個游標"
 
 msgid "Move Selection"
 msgstr "移動選取內容"
+
+msgid "Toggle Spell Check"
+msgstr "切換拼字檢查"
+
+msgid "List Dictionaries"
+msgstr "列出字典"
+
+msgid "Use Dictionary"
+msgstr "使用字典"
+
+msgid "Check Spelling"
+msgstr "檢查拼字"
+
+msgid "Suggest Spellings"
+msgstr "建議拼字"
+
+msgid "Add to Dictionary"
+msgstr "加入字典"
+
+msgid "Remove from Dictionary"
+msgstr "從字典移除"
+
+msgid "Download Dictionary"
+msgstr "下載字典"
+
+msgid "Spell check"
+msgstr "拼字檢查"
+
+msgid "Dictionaries"
+msgstr "字典"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "Downloading…"
+msgstr "正在下載…"
+
+msgid "Looking for suggestions…"
+msgstr "正在尋找建議…"
+
+msgid "No suggestions"
+msgstr "沒有建議"
+
+msgid "This goes out on the network"
+msgstr "這會連線到網路"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "字典來自 GitHub 上的公開收藏。GitHub 是 Microsoft 的服務，不受 Pyrite 控制。GitHub 能看到您的 IP 位址、系統資訊和請求時間，可能保存這些資訊並與 Microsoft 分享：這可能構成對方的遙測。Pyrite 不會傳送其他任何內容，只有您在此處提出要求時才會連線。"
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell 是這些字典的格式，也是自由的拼字檢查程式庫：它不經營任何下載服務，與此無關。"
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "每部字典都有自己的授權條款，儲存在字典旁邊。"
+
+msgid "GitHub's privacy statement"
+msgstr "GitHub 隱私權聲明"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "書寫時，拼錯的字下方會顯示波浪線；按一下滑鼠右鍵可查看更正建議"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "此電腦上找不到字典：請下載一部，或設定 PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "設定 › 拼字檢查"

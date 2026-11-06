@@ -2815,3 +2815,69 @@ msgstr "Թողնել մեկ կուրսոր"
 
 msgid "Move Selection"
 msgstr "Տեղափոխել ընտրվածը"
+
+msgid "Toggle Spell Check"
+msgstr "Փոխարկել ուղղագրության ստուգումը"
+
+msgid "List Dictionaries"
+msgstr "Բառարանների ցուցակ"
+
+msgid "Use Dictionary"
+msgstr "Օգտագործել բառարանը"
+
+msgid "Check Spelling"
+msgstr "Ստուգել ուղղագրությունը"
+
+msgid "Suggest Spellings"
+msgstr "Առաջարկել ուղղագրություն"
+
+msgid "Add to Dictionary"
+msgstr "Ավելացնել բառարանին"
+
+msgid "Remove from Dictionary"
+msgstr "Հեռացնել բառարանից"
+
+msgid "Download Dictionary"
+msgstr "Ներբեռնել բառարան"
+
+msgid "Spell check"
+msgstr "Ուղղագրության ստուգում"
+
+msgid "Dictionaries"
+msgstr "Բառարաններ"
+
+msgid "Download"
+msgstr "Ներբեռնել"
+
+msgid "Downloading…"
+msgstr "Ներբեռնում…"
+
+msgid "Looking for suggestions…"
+msgstr "Առաջարկների որոնում…"
+
+msgid "No suggestions"
+msgstr "Առաջարկներ չկան"
+
+msgid "This goes out on the network"
+msgstr "Սա դուրս է գալիս ցանց"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Բառարանը գալիս է GitHub-ի հանրային հավաքածուից. դա Microsoft-ի ծառայություն է, որը Pyrite-ի վերահսկողությունից դուրս է։ GitHub-ը տեսնում է ձեր IP հասցեն, ձեր համակարգի տվյալները և հարցման ժամը, կարող է պահել դրանք և կիսվել Microsoft-ի հետ. նրանց կողմից սա կարող է լինել հեռաչափություն։ Pyrite-ը այլ բան չի ուղարկում և ցանց է դուրս գալիս միայն այստեղ խնդրելիս։"
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell-ը՝ այս բառարանների ձևաչափը, ուղղագրության ստուգման ազատ գրադարան է. այն ներբեռնման ծառայություն չունի և այստեղ դեր չունի։"
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Յուրաքանչյուր բառարան ունի իր արտոնագիրը՝ պահված կողքին։"
+
+msgid "GitHub's privacy statement"
+msgstr "GitHub-ի գաղտնիության հայտարարությունը"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Սխալ գրված բառերը գրելիս ստանում են ալիքավոր գիծ. աջ սեղմումն առաջարկում է ուղղումներ"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Այս համակարգչում բառարան չի գտնվել. ներբեռնեք մեկը կամ սահմանեք PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Կարգավորումներ › Ուղղագրության ստուգում"

@@ -3347,3 +3347,70 @@ fn the_selection_is_dragged_to_another_line() {
     h.run();
     assert_eq!(h.state().session.tab.doc.plain_text(), " here\ntherewore".replace("wore", "word"));
 }
+
+/// A session using a small dictionary of our own, on `text`, the caret at its end.
+fn spelling(name: &str, text: &str) -> (std::path::PathBuf, Harness<'static, App>) {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-spell-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("xx.aff"), "SET UTF-8\nTRY abcdefghijklmnopqrstuvwxyz\n").unwrap();
+    std::fs::write(dir.join("xx.dic"), "3\nbonjour\nmonde\nmaison\n").unwrap();
+    let mut s = Session::new(pyrite_engine::model::Document::from_text(text).unwrap());
+    s.spell.folders = vec![dir.clone()];
+    s.run("spell.toggleLanguage", &json!({"language": "xx"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    (dir, h)
+}
+
+/// Right click on a misspelled word: its suggestions, which replace it, one undo step; Add to
+/// Dictionary makes it known. Elsewhere, the plain menu.
+#[test]
+fn a_misspelled_word_offers_corrections() {
+    let (dir, mut h) = spelling("menu", "bonjuor monde\nautre\nfin");
+    let doc = h.state().session.tab.doc.clone();
+    let p = h.state().editor.point_of(&doc, pyrite_engine::model::Pos::new(0, 3)).expect("shown");
+    h.hover_at(p);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Secondary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    // The suggestions come from another thread.
+    for _ in 0..200 {
+        h.step();
+        if h.query_by_label("bonjour").is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert!(h.query_by_label("Add to Dictionary").is_some());
+    h.get_by_label("bonjour").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "bonjour monde\nautre\nfin");
+    h.state_mut().run("edit.undo", json!({}));
+    assert_eq!(h.state().session.tab.doc.plain_text(), "bonjuor monde\nautre\nfin");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The download goes through a dialog that says what it means; Cancel, which has the focus,
+/// leaves nothing done. Agents must say they accept.
+#[test]
+fn downloading_a_dictionary_warns_first() {
+    let (dir, mut h) = spelling("download", "mot");
+    h.state_mut().run("spell.download", json!({}));
+    h.run();
+    assert!(h.state().download.is_some(), "it asks first");
+    assert!(h.query_by_label("This goes out on the network").is_some());
+    assert!(h.query_by_label("GitHub's privacy statement").is_some());
+    assert!(h.state_mut().session.run("spell.download", &json!({"language": "fr"})).is_err(), "no consent, no network");
+    h.get_by_label("Cancel").click();
+    h.run();
+    assert!(h.state().download.is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}

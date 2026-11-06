@@ -2814,3 +2814,69 @@ msgstr "Ponechat jeden kurzor"
 
 msgid "Move Selection"
 msgstr "Přesunout výběr"
+
+msgid "Toggle Spell Check"
+msgstr "Přepnout kontrolu pravopisu"
+
+msgid "List Dictionaries"
+msgstr "Seznam slovníků"
+
+msgid "Use Dictionary"
+msgstr "Použít slovník"
+
+msgid "Check Spelling"
+msgstr "Zkontrolovat pravopis"
+
+msgid "Suggest Spellings"
+msgstr "Navrhnout pravopis"
+
+msgid "Add to Dictionary"
+msgstr "Přidat do slovníku"
+
+msgid "Remove from Dictionary"
+msgstr "Odebrat ze slovníku"
+
+msgid "Download Dictionary"
+msgstr "Stáhnout slovník"
+
+msgid "Spell check"
+msgstr "Kontrola pravopisu"
+
+msgid "Dictionaries"
+msgstr "Slovníky"
+
+msgid "Download"
+msgstr "Stáhnout"
+
+msgid "Downloading…"
+msgstr "Stahování…"
+
+msgid "Looking for suggestions…"
+msgstr "Hledání návrhů…"
+
+msgid "No suggestions"
+msgstr "Žádné návrhy"
+
+msgid "This goes out on the network"
+msgstr "Toto jde ven do sítě"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Slovník pochází z veřejné sbírky na GitHubu, službě Microsoftu, kterou Pyrite nemá pod kontrolou. GitHub vidí vaši IP adresu, údaje o vašem systému a čas požadavku, může je uchovávat a sdílet s Microsoftem: z jejich strany to může být telemetrie. Pyrite nic dalšího neposílá a do sítě jde jen tehdy, když o to zde požádáte."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, formát těchto slovníků, je svobodná knihovna pro kontrolu pravopisu: neprovozuje žádnou službu stahování a nemá s tím nic společného."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Každý slovník má vlastní licenci, uloženou vedle něj."
+
+msgid "GitHub's privacy statement"
+msgstr "Prohlášení GitHubu o ochraně soukromí"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Překlepy se při psaní podtrhávají vlnovkou; pravé tlačítko nabídne opravy"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "V tomto počítači nebyl nalezen žádný slovník: stáhněte některý nebo nastavte PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Nastavení › Kontrola pravopisu"

@@ -2816,3 +2816,69 @@ msgstr "Paturēt vienu kursoru"
 
 msgid "Move Selection"
 msgstr "Pārvietot atlasi"
+
+msgid "Toggle Spell Check"
+msgstr "Pārslēgt pareizrakstības pārbaudi"
+
+msgid "List Dictionaries"
+msgstr "Vārdnīcu saraksts"
+
+msgid "Use Dictionary"
+msgstr "Izmantot vārdnīcu"
+
+msgid "Check Spelling"
+msgstr "Pārbaudīt pareizrakstību"
+
+msgid "Suggest Spellings"
+msgstr "Ieteikt rakstību"
+
+msgid "Add to Dictionary"
+msgstr "Pievienot vārdnīcai"
+
+msgid "Remove from Dictionary"
+msgstr "Noņemt no vārdnīcas"
+
+msgid "Download Dictionary"
+msgstr "Lejupielādēt vārdnīcu"
+
+msgid "Spell check"
+msgstr "Pareizrakstības pārbaude"
+
+msgid "Dictionaries"
+msgstr "Vārdnīcas"
+
+msgid "Download"
+msgstr "Lejupielādēt"
+
+msgid "Downloading…"
+msgstr "Lejupielādē…"
+
+msgid "Looking for suggestions…"
+msgstr "Meklē ieteikumus…"
+
+msgid "No suggestions"
+msgstr "Nav ieteikumu"
+
+msgid "This goes out on the network"
+msgstr "Tas iziet tīklā"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Vārdnīca nāk no publiskas kolekcijas GitHub, Microsoft pakalpojumā, ko Pyrite nekontrolē. GitHub redz jūsu IP adresi, sistēmas datus un pieprasījuma laiku, var tos glabāt un kopīgot ar Microsoft: no viņu puses tā var būt telemetrija. Pyrite neko citu nesūta un iziet tīklā tikai tad, kad to šeit pieprasāt."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, šo vārdnīcu formāts, ir brīva pareizrakstības pārbaudes bibliotēka: tai nav lejupielādes pakalpojuma, un tai ar to nav nekāda sakara."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Katrai vārdnīcai ir sava licence, kas saglabāta blakus."
+
+msgid "GitHub's privacy statement"
+msgstr "GitHub privātuma paziņojums"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Rakstot kļūdainie vārdi tiek pasvītroti ar viļņotu līniju; labais klikšķis piedāvā labojumus"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Šajā datorā vārdnīca nav atrasta: lejupielādējiet to vai iestatiet PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Iestatījumi › Pareizrakstības pārbaude"

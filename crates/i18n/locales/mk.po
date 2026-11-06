@@ -2816,3 +2816,69 @@ msgstr "Задржи еден курсор"
 
 msgid "Move Selection"
 msgstr "Премести го изборот"
+
+msgid "Toggle Spell Check"
+msgstr "Вклучи/исклучи проверка на правопис"
+
+msgid "List Dictionaries"
+msgstr "Список на речници"
+
+msgid "Use Dictionary"
+msgstr "Користи речник"
+
+msgid "Check Spelling"
+msgstr "Провери правопис"
+
+msgid "Suggest Spellings"
+msgstr "Предложи пишување"
+
+msgid "Add to Dictionary"
+msgstr "Додај во речникот"
+
+msgid "Remove from Dictionary"
+msgstr "Отстрани од речникот"
+
+msgid "Download Dictionary"
+msgstr "Преземи речник"
+
+msgid "Spell check"
+msgstr "Проверка на правопис"
+
+msgid "Dictionaries"
+msgstr "Речници"
+
+msgid "Download"
+msgstr "Преземи"
+
+msgid "Downloading…"
+msgstr "Се презема…"
+
+msgid "Looking for suggestions…"
+msgstr "Се бараат предлози…"
+
+msgid "No suggestions"
+msgstr "Нема предлози"
+
+msgid "This goes out on the network"
+msgstr "Ова излегува на мрежата"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Речникот доаѓа од јавна колекција на GitHub, услуга на Microsoft надвор од контролата на Pyrite. GitHub ги гледа вашата IP-адреса, податоците за системот и времето на барањето, може да ги чува и да ги споделува со Microsoft: од нивна страна тоа може да биде телеметрија. Pyrite не испраќа ништо друго и излегува на мрежата само кога ќе побарате тука."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, форматот на овие речници, е слободна библиотека за проверка на правопис: нема услуга за преземање и нема никаква улога во ова."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Секој речник има своја лиценца, зачувана покрај него."
+
+msgid "GitHub's privacy statement"
+msgstr "Изјава за приватност на GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Погрешно напишаните зборови добиваат брановидна линија додека пишувате; десен клик нуди исправки"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "На овој компјутер не е пронајден речник: преземете еден или поставете PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Поставки › Проверка на правопис"

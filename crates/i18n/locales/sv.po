@@ -2815,3 +2815,69 @@ msgstr "Behåll en markör"
 
 msgid "Move Selection"
 msgstr "Flytta markering"
+
+msgid "Toggle Spell Check"
+msgstr "Växla stavningskontroll"
+
+msgid "List Dictionaries"
+msgstr "Lista ordlistor"
+
+msgid "Use Dictionary"
+msgstr "Använd ordlista"
+
+msgid "Check Spelling"
+msgstr "Kontrollera stavning"
+
+msgid "Suggest Spellings"
+msgstr "Föreslå stavningar"
+
+msgid "Add to Dictionary"
+msgstr "Lägg till i ordlista"
+
+msgid "Remove from Dictionary"
+msgstr "Ta bort från ordlista"
+
+msgid "Download Dictionary"
+msgstr "Ladda ner ordlista"
+
+msgid "Spell check"
+msgstr "Stavningskontroll"
+
+msgid "Dictionaries"
+msgstr "Ordlistor"
+
+msgid "Download"
+msgstr "Ladda ner"
+
+msgid "Downloading…"
+msgstr "Laddar ner…"
+
+msgid "Looking for suggestions…"
+msgstr "Söker förslag…"
+
+msgid "No suggestions"
+msgstr "Inga förslag"
+
+msgid "This goes out on the network"
+msgstr "Det här går ut på nätet"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "Ordlistan kommer från en offentlig samling på GitHub, en Microsoft-tjänst utanför Pyrites kontroll. GitHub ser din IP-adress, uppgifter om ditt system och tidpunkten för begäran, kan spara dem och dela dem med Microsoft: det kan motsvara telemetri från deras sida. Pyrite skickar inget annat och går bara ut på nätet när du ber om det här."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, formatet för dessa ordlistor, är ett fritt bibliotek för stavningskontroll: det driver ingen nedladdningstjänst och har ingen del i detta."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "Varje ordlista har sin egen licens, sparad bredvid den."
+
+msgid "GitHub's privacy statement"
+msgstr "GitHubs integritetspolicy"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "Felstavade ord får en vågig linje medan du skriver; ett högerklick föreslår rättelser"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "Ingen ordlista hittades på den här datorn: ladda ner en eller ange PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "Inställningar › Stavningskontroll"

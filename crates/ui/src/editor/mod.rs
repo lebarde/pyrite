@@ -10,6 +10,7 @@ mod heights;
 mod hit;
 mod layout;
 mod paint;
+mod spelling;
 mod structure;
 
 pub use paint::{markdown_job, snippet_job};
@@ -58,6 +59,7 @@ struct Placed {
     embeds: Vec<(Rect, crate::embeds::Shown)>,
     hide_text: bool,
     code_label: Option<Arc<egui::Galley>>,
+    misspelled: spelling::Words,
 }
 
 /// A document to paint: the active tab's, or another pane's.
@@ -117,6 +119,8 @@ pub enum Action {
     Run(&'static str, serde_json::Value),
     /// The title on top of the note was edited: rename the note to this name.
     Rename(String),
+    /// A misspelled word chosen in the menu: put this one in its place.
+    ReplaceWord(Selection, String),
 }
 
 /// Editor state kept between frames.
@@ -136,6 +140,8 @@ pub struct Editor {
     pub dim: bool,
     /// Focus Mode: the caret's line is kept in the middle of the view (typewriter scrolling).
     pub typewriter: bool,
+    /// Spelling: what lines have misspelled, the menu's words.
+    spelling: spelling::Spelling,
     /// The selection is being dragged somewhere.
     dragging_text: bool,
     /// The visible height (for Page Up / Page Down).
@@ -332,7 +338,8 @@ impl Editor {
                 if let (Some(r), Some((rs, _))) = (rule_rect, rule.as_ref()) {
                     paint_box(ui.painter(), r, rs);
                 }
-                self.paint(ui, &lines, view, &editor_style);
+                let misspelled = look.style(&[EDITOR, Node::with("span", &["misspelled"])]);
+                self.paint(ui, &lines, view, &editor_style, tint(misspelled.color, &misspelled));
                 // A table's `+` under it and at its right (Live Preview, the pointer over it).
                 if view.active
                     && mode == Mode::LivePreview
@@ -514,6 +521,7 @@ impl Editor {
                             embeds: p.embeds,
                             hide_text: p.hide_text,
                             code_label: p.code_label,
+                            misspelled: p.misspelled,
                         });
                     }
                     None => self.heights.measured(k, 0.0),
@@ -686,13 +694,22 @@ impl Editor {
         *y = frame.bottom() + ls.margin.bottom;
         let hide_text = hide_text && !placed.is_empty();
         let code_label = info.code_label.as_deref().and_then(|name| paint::code_label(ui, look, name));
-        Some(Placed { layout: l, kind, origin, frame, rendered, embeds: placed, hide_text, code_label })
+        let checked = mode != Mode::Reading && !view.preview;
+        let misspelled = self.spelling.of(s, block, checked);
+        Some(Placed { layout: l, kind, origin, frame, rendered, embeds: placed, hide_text, code_label, misspelled })
     }
 
     /// Paint the placed lines in view: each one's box, the selection under its text, the text,
     /// its checkboxes, icons and formulas, its embeds. In Focus Mode the paragraphs other than
     /// the caret's are dimmed (the theme's `--focus-dim`).
-    fn paint(&self, ui: &egui::Ui, lines: &[Line], view: View<'_>, editor_style: &ComputedStyle) {
+    fn paint(
+        &self,
+        ui: &egui::Ui,
+        lines: &[Line],
+        view: View<'_>,
+        editor_style: &ComputedStyle,
+        misspelled: egui::Color32,
+    ) {
         let (doc, sel) = (view.doc, view.sel);
         let (sel_a, sel_b) = sel.ordered();
         let painter = ui.painter();
@@ -743,6 +760,13 @@ impl Editor {
             }
             if !line.hide_text {
                 painter.galley(line.origin, Arc::clone(line.galley()), color(ls.color));
+                // Under each misspelled word, but the one being written.
+                let focus = sel.focus;
+                let on_line = view.active && focus.block == line.block;
+                let writing = |r: &Range<usize>| on_line && r.start <= focus.off && focus.off <= r.end;
+                for r in line.misspelled.iter().filter(|r| !writing(r)) {
+                    spelling::paint_wave(painter, line, text, r, misspelled);
+                }
                 for b in &line.layout.boxes {
                     paint_checkbox(painter, line, b);
                 }
@@ -896,12 +920,17 @@ impl Editor {
             && let Some(p) = resp.interact_pointer_pos()
             && let Some(pos) = hit_lines(lines, doc, p)
         {
+            self.spelling.right_click(ui.ctx(), s, lines, doc, pos);
             let (a, b) = sel.ordered();
             if sel.is_collapsed() || pos < a || pos > b {
                 *asked = Some(Action::Select(Selection::caret(pos)));
             }
         }
         resp.context_menu(|ui| {
+            if let Some(action) = self.spelling.menu_rows(ui, look, s) {
+                *asked = Some(action);
+                ui.close();
+            }
             if let Some((id, params)) = crate::menu::editor(ui, look, s) {
                 *asked = Some(Action::Run(id, params));
             }

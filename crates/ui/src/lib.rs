@@ -2,9 +2,9 @@
 //! holds no document logic. Every colour, font and spacing comes from the session's CSS theme
 //! through [`look::Look`]; icons are drawn in code.
 //!
-//! [`App`] is defined here with its frame loop (`ui`), `run` (a command, then what the window
-//! opens for it) and autosave. The rest of `impl App` is spread by job: the window's frame
-//! (`titlebar`), the ribbon and the formatting bar (`bars`), the panes and their tabs (`panes`,
+//! [`App`] is defined here with `run` (a command, then what the window opens for it) and
+//! autosave. The rest of `impl App` is spread by job: one frame, top to bottom (`frame`), the
+//! window's title bar (`titlebar`), the ribbon and the formatting bar (`bars`), the panes and their tabs (`panes`,
 //! `tabs`), the side panels (`shell`, `panels`), the keyboard (`keys`), the command palette and
 //! Quick Switcher (`palette`), the dialogs (`dialogs`), the settings window (`settings`).
 
@@ -34,6 +34,7 @@ pub mod tabs;
 pub mod titlebar;
 
 mod dialogs;
+mod frame;
 mod hotkeys;
 mod keys;
 mod palette;
@@ -44,14 +45,12 @@ pub mod table_picker;
 use dialogs::{History, Rename};
 pub use keys::shortcut_name;
 use palette::{Choices, Palette, media_list};
-use panes::PaneAsks;
 use pyrite_i18n::{fill, tr, trn};
 
 use std::sync::mpsc::{Receiver, Sender};
 
 use egui::{Color32, Stroke};
 use pyrite_engine::Session;
-use pyrite_engine::appearance::FontRole;
 use pyrite_engine::render::Mode;
 use pyrite_engine::style::Node;
 use serde_json::{Value, json};
@@ -507,251 +506,6 @@ impl App {
                 },
             );
         }
-    }
-
-    pub fn ui(&mut self, ui: &mut egui::Ui) {
-        let ctx = ui.ctx().clone();
-        // Fonts installed now are usable from the next frame on.
-        if self.fonts_installed {
-            self.look.fonts_ready = true;
-        } else {
-            look::install_fonts(&ctx);
-            self.fonts_installed = true;
-            ctx.request_repaint();
-        }
-        if self.look.fonts_ready {
-            let settings = &self.session.appearance.settings;
-            let wanted: Vec<&str> = FontRole::ALL
-                .iter()
-                .filter_map(|r| settings.font(*r))
-                .filter(|f| !pyrite_engine::system_fonts::BUNDLED.contains(f))
-                .collect();
-            self.look.sync_fonts(&ctx, &wanted);
-        }
-        self.look.watch_atlas(&ctx);
-        self.now = ctx.input(|i| i.time);
-        self.check_outside_changes(&ctx);
-        self.autosave(&ctx);
-        // Files dropped on the window become attachments, embedded at the caret.
-        let dropped: Vec<std::path::PathBuf> = ctx.input(|i| {
-            i.raw.dropped_files.iter().map(|f| f.path().to_path_buf()).filter(|p| !p.as_os_str().is_empty()).collect()
-        });
-        for path in dropped {
-            if self.session.vault_root.is_some() && !self.shows_empty_tab() && self.session.tab.graph_view.is_none() {
-                self.run("file.addAttachment", json!({"source": path}));
-                self.editor.reveal = true;
-            }
-        }
-        self.follow_system_scheme(&ctx);
-        self.look.sync(self.session.appearance.theme());
-        self.look.apply_visuals(&ctx);
-        // Full screen follows the session (F11, `workspace.toggleFullscreen`); Focus Mode shows
-        // only the note.
-        if self.session.workspace.fullscreen != self.fullscreen {
-            self.fullscreen = self.session.workspace.fullscreen;
-            ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(self.fullscreen));
-        }
-        let focus = self.session.focus_mode();
-        self.editor.dim = focus && self.session.options.focus_dim;
-        self.editor.typewriter = focus && self.session.options.focus_typewriter;
-        // A text field of a panel (search, properties) takes the keys it has focus for.
-        let field = ctx.egui_wants_keyboard_input();
-        if self.palette.is_none()
-            && self.settings.is_none()
-            && self.confirm_delete.is_none()
-            && self.confirm_replace.is_none()
-            && self.download.is_none()
-            && self.rename.is_none()
-            && self.session.disk.conflict.is_none()
-            && self.picker.is_none()
-            && self.help.is_none()
-            && self.table_picker.is_none()
-            && !field
-        {
-            self.keyboard(&ctx);
-        }
-        self.window_request(&ctx);
-        self.resize_edges(&ctx);
-
-        let titlebar = self.look.style(&[titlebar::TITLEBAR]);
-        let toolbar = self.look.style(&[Node::new("toolbar")]);
-        let status = self.look.style(&[Node::new("statusbar")]);
-        let app = self.look.style(&[]);
-        // Panels: background, padding and radius from their node; their borders are painted
-        // over the panel once it is placed. `display: none` removes the panel.
-        let borders = |ctx: &egui::Context, r: &egui::Response, s: &pyrite_engine::style::ComputedStyle| {
-            look::paint_borders(&ctx.layer_painter(r.layer_id), r.rect, s);
-        };
-        // The title bar's place, across the window; it is drawn once the panes are, so that
-        // the tabs of those along the top go in it, over them.
-        self.top_strips.clear();
-        self.drops = tabs::Drops::default();
-        self.title_room = None;
-        self.title_rect = None;
-        if !titlebar.hidden && !focus {
-            let h = self.titlebar_height();
-            let r = egui::Panel::top("titlebar")
-                .show_separator_line(false)
-                .resizable(false)
-                .exact_size(h)
-                .frame(egui::Frame::NONE.fill(color(titlebar.background)))
-                .show(ui, |ui| ui.max_rect());
-            borders(&ctx, &r.response, &titlebar);
-            self.title_room = Some(self.title_room(r.inner));
-            self.title_rect = Some(r.inner);
-        }
-        if !status.hidden && !focus {
-            let r =
-                egui::Panel::bottom("status").show_separator_line(false).frame(look::frame(&status)).show(ui, |ui| {
-                    ui.horizontal(|ui| {
-                        let (c, f) = (color(status.color), self.look.font(&status));
-                        for (i, part) in self.status_parts().into_iter().enumerate() {
-                            if i > 0 {
-                                ui.separator();
-                            }
-                            ui.label(egui::RichText::new(part).color(c).font(f.clone()));
-                        }
-                        if self.session.appearance.hints {
-                            self.hints(ui);
-                        }
-                    });
-                });
-            borders(&ctx, &r.response, &status);
-        }
-        let explorer = self.look.style(&[shell::EXPLORER]);
-        let backlinks = self.look.style(&[shell::BACKLINKS]);
-        let layout = self.session.workspace;
-        let mut ask = None;
-        // The ribbon, under the left panel's toggle; it stays when the panel is collapsed.
-        if !toolbar.hidden && !focus {
-            let w = self.ribbon_width();
-            let r = egui::Panel::left("toolbar")
-                .show_separator_line(false)
-                .resizable(false)
-                .exact_size(w)
-                .frame(look::frame(&toolbar))
-                .show(ui, |ui| self.toolbar(ui));
-            borders(&ctx, &r.response, &toolbar);
-        }
-        if layout.left_sidebar && !explorer.hidden && !focus {
-            let r = egui::Panel::left("files")
-                .show_separator_line(false)
-                .resizable(true)
-                .default_size(230.0)
-                .min_size(140.0)
-                .frame(look::frame(&explorer))
-                .show(ui, |ui| {
-                    // At the bottom: the vault switcher, Help, Settings.
-                    egui::Panel::bottom("files-footer")
-                        .show_separator_line(false)
-                        .frame(egui::Frame::NONE.inner_margin(egui::Margin { top: 6, ..Default::default() }))
-                        .show(ui, |ui| self.left_footer(ui));
-                    let switch = panels::left_switcher(ui, &mut self.look, &self.session);
-                    let view = match self.session.workspace.left_view {
-                        pyrite_engine::LeftView::Files => self.explorer.show(ui, &mut self.look, &mut self.session),
-                        pyrite_engine::LeftView::Search => self.search.show(ui, &mut self.look, &mut self.session),
-                        pyrite_engine::LeftView::Tags => self.tags_pane.show(ui, &mut self.look, &mut self.session),
-                        pyrite_engine::LeftView::Bookmarks => {
-                            self.bookmarks.show(ui, &mut self.look, &mut self.session)
-                        }
-                    };
-                    switch.or(view)
-                });
-            borders(&ctx, &r.response, &explorer);
-            ask = r.inner;
-        }
-        let mut side_ask = None;
-        let current = self.explorer.current().map(str::to_string);
-        if layout.right_sidebar && !backlinks.hidden && !focus {
-            let r = egui::Panel::right("backlinks")
-                .show_separator_line(false)
-                .resizable(true)
-                .default_size(220.0)
-                .min_size(140.0)
-                .frame(look::frame(&backlinks))
-                .show(ui, |ui| {
-                    let switch = panels::right_switcher(ui, &mut self.look, &self.session);
-                    let view = match self.session.workspace.right_view {
-                        pyrite_engine::RightView::Backlinks => {
-                            self.backlinks.show(ui, &mut self.look, &mut self.session, current.as_deref())
-                        }
-                        pyrite_engine::RightView::Outline => panels::outline(ui, &mut self.look, &self.session),
-                        pyrite_engine::RightView::Properties => self.properties.show(ui, &mut self.look, &self.session),
-                        pyrite_engine::RightView::Outgoing => {
-                            self.outgoing.show(ui, &mut self.look, &mut self.session, current.as_deref())
-                        }
-                        pyrite_engine::RightView::LocalGraph => {
-                            side_ask = self.side_graph.show_side(ui, &mut self.look, &self.session);
-                            None
-                        }
-                    };
-                    switch.or(view)
-                });
-            borders(&ctx, &r.response, &backlinks);
-            ask = ask.or(r.inner);
-        }
-        if let Some(ask) = ask {
-            self.panel_ask(ask);
-        }
-        if let Some(ask) = side_ask {
-            self.graph_ask(ask);
-        }
-        let mut tab_ask = None;
-        let mut empty_ask = None;
-        let mut graph_ask = None;
-        egui::CentralPanel::default().frame(egui::Frame::NONE.fill(color(app.background))).show(ui, |ui| {
-            if focus {
-                // Focus Mode: only the note, no tab bar.
-                (graph_ask, empty_ask) = self.active_pane(ui, &ctx);
-            } else {
-                let layout = self.session.panes().clone();
-                let mut asks = PaneAsks::default();
-                self.pane_node(ui, &ctx, &layout, &layout.root, &[], true, &mut asks);
-                self.pane_editors.retain(|id, _| layout.panes().iter().any(|p| p.id == *id && p.id != layout.focus));
-                (tab_ask, graph_ask, empty_ask) = (asks.tab, asks.graph, asks.empty);
-                if let Some((split, sizes)) = asks.resize {
-                    self.run("workspace.resizeSplit", json!({"split": split, "sizes": sizes}));
-                }
-                if let Some(i) = asks.focus.and_then(|tab| self.session.tab_index(tab)) {
-                    self.run("workspace.goToTab", json!({"index": i}));
-                }
-            }
-        });
-        if let Some(rect) = self.title_rect {
-            ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt("titlebar"), |ui| self.titlebar(ui));
-        }
-        self.refresh_suggestions();
-        self.suggestions(&ctx);
-        if let Some(ask) = tab_ask {
-            self.tab_ask(ask);
-        }
-        if let Some(id) = empty_ask {
-            self.run(id, json!({}));
-        }
-        if let Some(ask) = graph_ask {
-            self.graph_ask(ask);
-        }
-        self.tab_drop(&ctx);
-        if let Some((target, new_tab)) = self.preview.frame(&ctx, &mut self.look, &mut self.session, self.now) {
-            self.run("link.followLink", json!({"target": target, "newTab": new_tab}));
-        }
-
-        self.palette(&ctx);
-        self.settings_window(&ctx);
-        self.help_window(&ctx);
-        self.confirm_delete(&ctx);
-        self.confirm_replace(&ctx);
-        self.download_dialog(&ctx);
-        self.rename_dialog(&ctx);
-        self.conflict(&ctx);
-        self.picker(&ctx);
-        self.agent_control(&ctx);
-        self.local_history(&ctx);
-        self.table_picker(&ctx);
-        if let Some(text) = self.copied.take() {
-            ctx.copy_text(text);
-        }
-        self.look.atlas_used(&ctx);
     }
 
     /// Open in the file manager the folder a command named (the engine only names it).

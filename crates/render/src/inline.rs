@@ -102,184 +102,193 @@ fn find(text: &str, from: usize, end: usize, pat: &str) -> Option<usize> {
     text.get(from..end)?.find(pat).map(|i| i.saturating_add(from))
 }
 
+/// A run of inline text being read, left to right. Each reader below gets the position of what
+/// it may recognize, and answers where to go on, or `None` if it isn't what it looks like: the
+/// character is then plain text.
+struct Scan<'a> {
+    text: &'a str,
+    start: usize,
+    end: usize,
+    depth: usize,
+    out: &'a mut Inline,
+    /// The emphasis delimiters met: they pair up at the end ([`emphasis`]).
+    delims: Vec<Delim>,
+}
+
 fn parse_into(text: &str, range: Range<usize>, depth: usize, out: &mut Inline) {
-    let end = range.end;
-    let mut delims: Vec<Delim> = Vec::new();
+    let mut scan = Scan { text, start: range.start, end: range.end, depth, out, delims: Vec::new() };
     let mut i = range.start;
-    while i < end {
+    while i < scan.end {
         let Some(c) = next_char(text, i) else { break };
-        let rest = text.get(i..end).unwrap_or("");
-        let after_space = prev_char(text, i).is_none_or(char::is_whitespace) || i == range.start;
-        match c {
-            '\\' => {
-                if let Some(n) = next_char(text, i.saturating_add(1)).filter(char::is_ascii_punctuation) {
-                    push(out, Kind::Escape, i, i.saturating_add(1));
-                    i = i.saturating_add(1).saturating_add(n.len_utf8());
-                    continue;
-                }
-            }
-            '`' => {
-                let n = rest.bytes().take_while(|b| *b == b'`').count();
-                let fence = rest.get(..n).unwrap_or("`");
-                let mut j = i.saturating_add(n);
-                let mut closed = None;
-                while let Some(k) = find(text, j, end, fence) {
-                    let run = text.get(k..end).map_or(0, |r| r.bytes().take_while(|b| *b == b'`').count());
-                    if run == n {
-                        closed = Some(k);
-                        break;
-                    }
-                    j = k.saturating_add(run);
-                }
-                match closed {
-                    Some(k) => {
-                        push(out, Kind::Marker, i, i.saturating_add(n));
-                        push(out, Kind::Code, i.saturating_add(n), k);
-                        push(out, Kind::Marker, k, k.saturating_add(n));
-                        i = k.saturating_add(n);
-                    }
-                    None => i = i.saturating_add(n),
-                }
-                continue;
-            }
-            '$' => {
-                let n = if rest.starts_with("$$") { 2 } else { 1 };
-                let open_end = i.saturating_add(n);
-                let opens = next_char(text, open_end).is_some_and(|c| !c.is_whitespace());
-                if opens {
-                    let fence = if n == 2 { "$$" } else { "$" };
-                    let mut j = open_end;
-                    let mut closed = None;
-                    while let Some(k) = find(text, j, end, fence) {
-                        let before_ok = prev_char(text, k).is_some_and(|c| !c.is_whitespace()) && k > open_end;
-                        let after_ok =
-                            n == 2 || next_char(text, k.saturating_add(1)).is_none_or(|c| !c.is_ascii_digit());
-                        if before_ok && after_ok {
-                            closed = Some(k);
-                            break;
-                        }
-                        j = k.saturating_add(1);
-                    }
-                    if let Some(k) = closed {
-                        push(out, Kind::Marker, i, open_end);
-                        push(out, Kind::Math, open_end, k);
-                        push(out, Kind::Marker, k, k.saturating_add(n));
-                        i = k.saturating_add(n);
-                        continue;
-                    }
-                }
-                i = open_end;
-                continue;
-            }
-            '%' if rest.starts_with("%%") => {
-                if let Some(k) = find(text, i.saturating_add(2), end, "%%") {
-                    push(out, Kind::Marker, i, i.saturating_add(2));
-                    push(out, Kind::Comment, i.saturating_add(2), k);
-                    push(out, Kind::Marker, k, k.saturating_add(2));
-                    i = k.saturating_add(2);
-                    continue;
-                }
-            }
-            '!' | '[' if rest.starts_with("[[") || rest.starts_with("![[") => {
-                let embed = c == '!';
-                let open = if embed { 3 } else { 2 };
-                let inner_start = i.saturating_add(open);
-                if let Some(k) = find(text, inner_start, end, "]]").filter(|k| *k > inner_start) {
-                    let inner = text.get(inner_start..k).unwrap_or("");
-                    if !inner.contains("[[") {
-                        let kind = if embed { Kind::Embed } else { Kind::WikiLink };
-                        let close = k.saturating_add(2);
-                        push(out, kind, i, close);
-                        push(out, Kind::Marker, i, inner_start);
-                        let (target, shown_from) = match inner.find('|') {
-                            Some(bar) => {
-                                (inner.get(..bar).unwrap_or(""), inner_start.saturating_add(bar).saturating_add(1))
-                            }
-                            None => (inner, inner_start),
-                        };
-                        push(out, Kind::Marker, inner_start, shown_from);
-                        push(out, Kind::Marker, k, close);
-                        // In a table the alias bar is escaped: `[[Note\\|alias]]`.
-                        let target = target.strip_suffix('\\').unwrap_or(target).trim();
-                        out.links.push(LinkSpan { range: i..close, target: target.to_string(), kind });
-                        i = close;
-                        continue;
-                    }
-                }
-            }
-            '[' | '!' if rest.starts_with('[') || rest.starts_with("![") => {
-                if let Some(next) = markdown_link(text, i, end, c == '!', depth, out) {
-                    i = next;
-                    continue;
-                }
-            }
-            '<' => {
-                if let Some(k) = find(text, i, end, ">") {
-                    let inner = text.get(i.saturating_add(1)..k).unwrap_or("");
-                    if is_url(inner) && !inner.contains(char::is_whitespace) {
-                        push(out, Kind::Link, i, k.saturating_add(1));
-                        push(out, Kind::Marker, i, i.saturating_add(1));
-                        push(out, Kind::Marker, k, k.saturating_add(1));
-                        out.links.push(LinkSpan {
-                            range: i..k.saturating_add(1),
-                            target: inner.to_string(),
-                            kind: Kind::Link,
-                        });
-                        i = k.saturating_add(1);
-                        continue;
-                    }
-                }
-            }
-            'h' | 'w' if after_space && is_url(rest) => {
-                let len = rest.find(char::is_whitespace).unwrap_or(rest.len());
-                let url = rest.get(..len).unwrap_or("");
-                let url = url.trim_end_matches(['.', ',', ';', ':', '!', '?', ')', '"', '\'']);
-                let k = i.saturating_add(url.len());
-                push(out, Kind::Link, i, k);
-                out.links.push(LinkSpan { range: i..k, target: url.to_string(), kind: Kind::Link });
-                i = k;
-                continue;
-            }
-            '#' if after_space => {
-                let body: usize = rest
-                    .chars()
-                    .skip(1)
-                    .take_while(|c| c.is_alphanumeric() || matches!(c, '_' | '-' | '/'))
-                    .map(char::len_utf8)
-                    .sum();
-                let tag = rest.get(1..body.saturating_add(1)).unwrap_or("");
-                if !tag.is_empty() && !tag.chars().all(|c| c.is_ascii_digit()) {
-                    let k = i.saturating_add(1).saturating_add(body);
-                    push(out, Kind::Tag, i, k);
-                    i = k;
-                    continue;
-                }
-            }
-            '*' | '_' | '~' | '=' => {
-                let ch = c as u8;
-                let n = rest.bytes().take_while(|b| *b == ch).count();
-                let before = prev_char(text, i);
-                let after = next_char(text, i.saturating_add(n));
-                let (open, close) = flanking(before, after);
-                let (can_open, can_close) = match ch {
-                    b'_' => (
-                        open && (!close || before.is_some_and(is_punct)),
-                        close && (!open || after.is_some_and(is_punct)),
-                    ),
-                    b'~' | b'=' if n != 2 => (false, false),
-                    _ => (open, close),
-                };
-                if can_open || can_close {
-                    delims.push(Delim { ch, start: i, len: n, orig_len: n, can_open, can_close });
-                }
-                i = i.saturating_add(n);
-                continue;
-            }
-            _ => {}
-        }
-        i = i.saturating_add(c.len_utf8());
+        let next = scan.at(c, i);
+        i = next.unwrap_or_else(|| i.saturating_add(c.len_utf8()));
     }
-    emphasis(&mut delims, out);
+    emphasis(&mut scan.delims, scan.out);
+}
+
+impl Scan<'_> {
+    /// What starts with `c` at `i`, by the character that announces it.
+    fn at(&mut self, c: char, i: usize) -> Option<usize> {
+        let rest = self.text.get(i..self.end).unwrap_or("");
+        let after_space = prev_char(self.text, i).is_none_or(char::is_whitespace) || i == self.start;
+        match c {
+            '\\' => self.escape(i),
+            '`' => Some(self.code_span(i, rest)),
+            '$' => Some(self.math(i, rest)),
+            '%' if rest.starts_with("%%") => self.comment(i),
+            '!' | '[' if rest.starts_with("[[") || rest.starts_with("![[") => self.wikilink(i, c == '!'),
+            '[' | '!' if rest.starts_with('[') || rest.starts_with("![") => {
+                markdown_link(self.text, i, self.end, c == '!', self.depth, self.out)
+            }
+            '<' => self.autolink(i),
+            'h' | 'w' if after_space && is_url(rest) => Some(self.bare_url(i, rest)),
+            '#' if after_space => self.tag(i, rest),
+            '*' | '_' | '~' | '=' => Some(self.delimiter(c as u8, i, rest)),
+            _ => None,
+        }
+    }
+
+    /// `\*`: a backslash before punctuation.
+    fn escape(&mut self, i: usize) -> Option<usize> {
+        let n = next_char(self.text, i.saturating_add(1)).filter(char::is_ascii_punctuation)?;
+        push(self.out, Kind::Escape, i, i.saturating_add(1));
+        Some(i.saturating_add(1).saturating_add(n.len_utf8()))
+    }
+
+    /// `` `code` ``: closed by a run of as many backticks; unclosed, the run is plain text.
+    fn code_span(&mut self, i: usize, rest: &str) -> usize {
+        let n = rest.bytes().take_while(|b| *b == b'`').count();
+        let fence = rest.get(..n).unwrap_or("`");
+        let mut j = i.saturating_add(n);
+        let mut closed = None;
+        while let Some(k) = find(self.text, j, self.end, fence) {
+            let run = self.text.get(k..self.end).map_or(0, |r| r.bytes().take_while(|b| *b == b'`').count());
+            if run == n {
+                closed = Some(k);
+                break;
+            }
+            j = k.saturating_add(run);
+        }
+        let Some(k) = closed else { return i.saturating_add(n) };
+        push(self.out, Kind::Marker, i, i.saturating_add(n));
+        push(self.out, Kind::Code, i.saturating_add(n), k);
+        push(self.out, Kind::Marker, k, k.saturating_add(n));
+        k.saturating_add(n)
+    }
+
+    /// `$x$` and `$$x$$`: no space inside the fences, and a `$` before a digit doesn't close
+    /// (`$5 and $6` is about money).
+    fn math(&mut self, i: usize, rest: &str) -> usize {
+        let n = if rest.starts_with("$$") { 2 } else { 1 };
+        let open_end = i.saturating_add(n);
+        if !next_char(self.text, open_end).is_some_and(|c| !c.is_whitespace()) {
+            return open_end;
+        }
+        let fence = if n == 2 { "$$" } else { "$" };
+        let mut j = open_end;
+        while let Some(k) = find(self.text, j, self.end, fence) {
+            let before_ok = prev_char(self.text, k).is_some_and(|c| !c.is_whitespace()) && k > open_end;
+            let after_ok = n == 2 || next_char(self.text, k.saturating_add(1)).is_none_or(|c| !c.is_ascii_digit());
+            if before_ok && after_ok {
+                push(self.out, Kind::Marker, i, open_end);
+                push(self.out, Kind::Math, open_end, k);
+                push(self.out, Kind::Marker, k, k.saturating_add(n));
+                return k.saturating_add(n);
+            }
+            j = k.saturating_add(1);
+        }
+        open_end
+    }
+
+    /// `%%hidden%%`.
+    fn comment(&mut self, i: usize) -> Option<usize> {
+        let k = find(self.text, i.saturating_add(2), self.end, "%%")?;
+        push(self.out, Kind::Marker, i, i.saturating_add(2));
+        push(self.out, Kind::Comment, i.saturating_add(2), k);
+        push(self.out, Kind::Marker, k, k.saturating_add(2));
+        Some(k.saturating_add(2))
+    }
+
+    /// `[[Note]]`, `[[Note|shown]]`, `![[embed]]`.
+    fn wikilink(&mut self, i: usize, embed: bool) -> Option<usize> {
+        let inner_start = i.saturating_add(if embed { 3 } else { 2 });
+        let k = find(self.text, inner_start, self.end, "]]").filter(|k| *k > inner_start)?;
+        let inner = self.text.get(inner_start..k).filter(|inner| !inner.contains("[["))?;
+        let kind = if embed { Kind::Embed } else { Kind::WikiLink };
+        let close = k.saturating_add(2);
+        push(self.out, kind, i, close);
+        push(self.out, Kind::Marker, i, inner_start);
+        let (target, shown_from) = match inner.find('|') {
+            Some(bar) => (inner.get(..bar).unwrap_or(""), inner_start.saturating_add(bar).saturating_add(1)),
+            None => (inner, inner_start),
+        };
+        push(self.out, Kind::Marker, inner_start, shown_from);
+        push(self.out, Kind::Marker, k, close);
+        // In a table the alias bar is escaped: `[[Note\\|alias]]`.
+        let target = target.strip_suffix('\\').unwrap_or(target).trim();
+        self.out.links.push(LinkSpan { range: i..close, target: target.to_string(), kind });
+        Some(close)
+    }
+
+    /// `<https://example.org>`.
+    fn autolink(&mut self, i: usize) -> Option<usize> {
+        let k = find(self.text, i, self.end, ">")?;
+        let inner = self.text.get(i.saturating_add(1)..k)?;
+        if !is_url(inner) || inner.contains(char::is_whitespace) {
+            return None;
+        }
+        let close = k.saturating_add(1);
+        push(self.out, Kind::Link, i, close);
+        push(self.out, Kind::Marker, i, i.saturating_add(1));
+        push(self.out, Kind::Marker, k, close);
+        self.out.links.push(LinkSpan { range: i..close, target: inner.to_string(), kind: Kind::Link });
+        Some(close)
+    }
+
+    /// A web address in the text: up to a space, without the punctuation that ends a sentence.
+    fn bare_url(&mut self, i: usize, rest: &str) -> usize {
+        let len = rest.find(char::is_whitespace).unwrap_or(rest.len());
+        let url = rest.get(..len).unwrap_or("");
+        let url = url.trim_end_matches(['.', ',', ';', ':', '!', '?', ')', '"', '\'']);
+        let k = i.saturating_add(url.len());
+        push(self.out, Kind::Link, i, k);
+        self.out.links.push(LinkSpan { range: i..k, target: url.to_string(), kind: Kind::Link });
+        k
+    }
+
+    /// `#tag`, but not `#123`.
+    fn tag(&mut self, i: usize, rest: &str) -> Option<usize> {
+        let body: usize = rest
+            .chars()
+            .skip(1)
+            .take_while(|c| c.is_alphanumeric() || matches!(c, '_' | '-' | '/'))
+            .map(char::len_utf8)
+            .sum();
+        let tag = rest.get(1..body.saturating_add(1)).unwrap_or("");
+        if tag.is_empty() || tag.chars().all(|c| c.is_ascii_digit()) {
+            return None;
+        }
+        let k = i.saturating_add(1).saturating_add(body);
+        push(self.out, Kind::Tag, i, k);
+        Some(k)
+    }
+
+    /// A run of `*`, `_`, `~` or `=`, kept for [`emphasis`] if it can open or close something.
+    fn delimiter(&mut self, ch: u8, i: usize, rest: &str) -> usize {
+        let n = rest.bytes().take_while(|b| *b == ch).count();
+        let before = prev_char(self.text, i);
+        let after = next_char(self.text, i.saturating_add(n));
+        let (open, close) = flanking(before, after);
+        let (can_open, can_close) = match ch {
+            b'_' => (open && (!close || before.is_some_and(is_punct)), close && (!open || after.is_some_and(is_punct))),
+            b'~' | b'=' if n != 2 => (false, false),
+            _ => (open, close),
+        };
+        if can_open || can_close {
+            self.delims.push(Delim { ch, start: i, len: n, orig_len: n, can_open, can_close });
+        }
+        i.saturating_add(n)
+    }
 }
 
 /// Left- and right-flanking, from the characters around a delimiter run (CommonMark 6.2).

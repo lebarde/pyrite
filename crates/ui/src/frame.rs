@@ -1,0 +1,341 @@
+//! One frame of the window, top to bottom: get ready ([`App::ready`]), take the keyboard, place
+//! the bars and the side panels around the panes, draw the panes, then what floats over them.
+//!
+//! The order matters. egui places panels as they are declared, so the outer ones come first;
+//! what a panel asks for runs after the panels are drawn, never in the middle of a frame that
+//! still reads the session; the title bar is drawn last of the bars, once the panes said where
+//! their tabs go. Each step is short enough to read in one go; the frame itself is the list.
+
+use egui::Color32;
+use pyrite_engine::appearance::FontRole;
+use pyrite_engine::style::{ComputedStyle, Node};
+use pyrite_engine::{LeftView, RightView};
+use serde_json::json;
+
+use crate::look::{self, color};
+use crate::panes::PaneAsks;
+use crate::shell::{self, Ask};
+use crate::{App, TabAsk, graph, panels, tabs, titlebar};
+
+/// The width a side panel opens with, and the least it can be dragged to.
+const LEFT_PANEL: f32 = 230.0;
+const RIGHT_PANEL: f32 = 220.0;
+const PANEL_MIN: f32 = 140.0;
+
+/// What the panes asked for while they were drawn.
+#[derive(Default)]
+struct Asks {
+    tab: Option<TabAsk>,
+    empty: Option<&'static str>,
+    graph: Option<graph::GraphAsk>,
+}
+
+/// A panel's borders, painted over it once it is placed (egui frames have one stroke for all
+/// sides).
+fn borders(ctx: &egui::Context, r: &egui::Response, s: &ComputedStyle) {
+    look::paint_borders(&ctx.layer_painter(r.layer_id), r.rect, s);
+}
+
+/// What panels have in common: no line of egui's own. `display: none` in the theme removes a
+/// panel: callers check `hidden` first.
+fn panel(p: egui::Panel) -> egui::Panel {
+    p.show_separator_line(false)
+}
+
+impl App {
+    /// Draw the whole window.
+    pub fn ui(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
+        self.ready(&ctx);
+        if self.keyboard_is_free(&ctx) {
+            self.keyboard(&ctx);
+        }
+        self.window_request(&ctx);
+        self.resize_edges(&ctx);
+
+        let focus = self.session.focus_mode();
+        self.top_strips.clear();
+        self.drops = tabs::Drops::default();
+        self.title_room = None;
+        self.title_rect = None;
+        if !focus {
+            self.title_bar_place(ui, &ctx);
+            self.status_bar(ui, &ctx);
+            self.ribbon(ui, &ctx);
+            self.side_panels(ui, &ctx);
+        }
+        let asks = self.panes(ui, &ctx, focus);
+        if let Some(rect) = self.title_rect {
+            ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt("titlebar"), |ui| self.titlebar(ui));
+        }
+        self.refresh_suggestions();
+        self.suggestions(&ctx);
+        self.answer(asks);
+        self.tab_drop(&ctx);
+        if let Some((target, new_tab)) = self.preview.frame(&ctx, &mut self.look, &mut self.session, self.now) {
+            self.run("link.followLink", json!({"target": target, "newTab": new_tab}));
+        }
+        self.windows(&ctx);
+        if let Some(text) = self.copied.take() {
+            ctx.copy_text(text);
+        }
+        self.look.atlas_used(&ctx);
+    }
+
+    /// Before anything is drawn: the fonts, the outside world (files changed, the autosave's
+    /// time, files dropped), the theme, what the session wants of the window.
+    fn ready(&mut self, ctx: &egui::Context) {
+        self.ready_fonts(ctx);
+        self.now = ctx.input(|i| i.time);
+        self.check_outside_changes(ctx);
+        self.autosave(ctx);
+        self.attach_dropped_files(ctx);
+        self.follow_system_scheme(ctx);
+        self.look.sync(self.session.appearance.theme());
+        self.look.apply_visuals(ctx);
+        // Full screen follows the session (F11, `workspace.toggleFullscreen`).
+        if self.session.workspace.fullscreen != self.fullscreen {
+            self.fullscreen = self.session.workspace.fullscreen;
+            ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(self.fullscreen));
+        }
+        let focus = self.session.focus_mode();
+        self.editor.dim = focus && self.session.options.focus_dim;
+        self.editor.typewriter = focus && self.session.options.focus_typewriter;
+    }
+
+    /// Fonts installed now are usable from the next frame on; a system font the settings name
+    /// is read when first asked for.
+    fn ready_fonts(&mut self, ctx: &egui::Context) {
+        if self.fonts_installed {
+            self.look.fonts_ready = true;
+        } else {
+            look::install_fonts(ctx);
+            self.fonts_installed = true;
+            ctx.request_repaint();
+        }
+        if self.look.fonts_ready {
+            let settings = &self.session.appearance.settings;
+            let wanted: Vec<&str> = FontRole::ALL
+                .iter()
+                .filter_map(|r| settings.font(*r))
+                .filter(|f| !pyrite_engine::system_fonts::BUNDLED.contains(f))
+                .collect();
+            self.look.sync_fonts(ctx, &wanted);
+        }
+        self.look.watch_atlas(ctx);
+    }
+
+    /// Files dropped on the window become attachments, embedded at the caret.
+    fn attach_dropped_files(&mut self, ctx: &egui::Context) {
+        let dropped: Vec<std::path::PathBuf> = ctx.input(|i| {
+            i.raw.dropped_files.iter().map(|f| f.path().to_path_buf()).filter(|p| !p.as_os_str().is_empty()).collect()
+        });
+        for path in dropped {
+            if self.session.vault_root.is_some() && !self.shows_empty_tab() && self.session.tab.graph_view.is_none() {
+                self.run("file.addAttachment", json!({"source": path}));
+                self.editor.reveal = true;
+            }
+        }
+    }
+
+    /// Whether keys are the note's: no dialog is open, and no text field of a panel (search,
+    /// properties) has them.
+    fn keyboard_is_free(&self, ctx: &egui::Context) -> bool {
+        self.palette.is_none()
+            && self.settings.is_none()
+            && self.confirm_delete.is_none()
+            && self.confirm_replace.is_none()
+            && self.download.is_none()
+            && self.rename.is_none()
+            && self.session.disk.conflict.is_none()
+            && self.picker.is_none()
+            && self.help.is_none()
+            && self.table_picker.is_none()
+            && !ctx.egui_wants_keyboard_input()
+    }
+
+    /// The title bar's place, across the window; it is drawn once the panes are, so that the
+    /// tabs of those along the top go in it, over them.
+    fn title_bar_place(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let style = self.look.style(&[titlebar::TITLEBAR]);
+        if style.hidden {
+            return;
+        }
+        let r = panel(egui::Panel::top("titlebar"))
+            .resizable(false)
+            .exact_size(self.titlebar_height())
+            .frame(egui::Frame::NONE.fill(color(style.background)))
+            .show(ui, |ui| ui.max_rect());
+        borders(ctx, &r.response, &style);
+        self.title_room = Some(self.title_room(r.inner));
+        self.title_rect = Some(r.inner);
+    }
+
+    fn status_bar(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let style = self.look.style(&[Node::new("statusbar")]);
+        if style.hidden {
+            return;
+        }
+        let r = panel(egui::Panel::bottom("status")).frame(look::frame(&style)).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                let (c, f) = (color(style.color), self.look.font(&style));
+                for (i, part) in self.status_parts().into_iter().enumerate() {
+                    if i > 0 {
+                        ui.separator();
+                    }
+                    ui.label(egui::RichText::new(part).color(c).font(f.clone()));
+                }
+                if self.session.appearance.hints {
+                    self.hints(ui);
+                }
+            });
+        });
+        borders(ctx, &r.response, &style);
+    }
+
+    /// The ribbon, under the left panel's toggle; it stays when the panel is collapsed.
+    fn ribbon(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let style = self.look.style(&[Node::new("toolbar")]);
+        if style.hidden {
+            return;
+        }
+        let r = panel(egui::Panel::left("toolbar"))
+            .resizable(false)
+            .exact_size(self.ribbon_width())
+            .frame(look::frame(&style))
+            .show(ui, |ui| self.toolbar(ui));
+        borders(ctx, &r.response, &style);
+    }
+
+    /// The left and right panels, and what they ask for.
+    fn side_panels(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let layout = self.session.workspace;
+        let left = if layout.left_sidebar { self.left_panel(ui, ctx) } else { None };
+        let mut graph_ask = None;
+        let right = if layout.right_sidebar { self.right_panel(ui, ctx, &mut graph_ask) } else { None };
+        if let Some(ask) = left.or(right) {
+            self.panel_ask(ask);
+        }
+        if let Some(ask) = graph_ask {
+            self.graph_ask(ask);
+        }
+    }
+
+    fn left_panel(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) -> Option<Ask> {
+        let style = self.look.style(&[shell::EXPLORER]);
+        if style.hidden {
+            return None;
+        }
+        let r = panel(egui::Panel::left("files"))
+            .resizable(true)
+            .default_size(LEFT_PANEL)
+            .min_size(PANEL_MIN)
+            .frame(look::frame(&style))
+            .show(ui, |ui| {
+                // At the bottom: the vault switcher, Help, Settings.
+                panel(egui::Panel::bottom("files-footer"))
+                    .frame(egui::Frame::NONE.inner_margin(egui::Margin { top: 6, ..Default::default() }))
+                    .show(ui, |ui| self.left_footer(ui));
+                let switch = panels::left_switcher(ui, &mut self.look, &self.session);
+                let (look, s) = (&mut self.look, &mut self.session);
+                let view = match s.workspace.left_view {
+                    LeftView::Files => self.explorer.show(ui, look, s),
+                    LeftView::Search => self.search.show(ui, look, s),
+                    LeftView::Tags => self.tags_pane.show(ui, look, s),
+                    LeftView::Bookmarks => self.bookmarks.show(ui, look, s),
+                };
+                switch.or(view)
+            });
+        borders(ctx, &r.response, &style);
+        r.inner
+    }
+
+    /// `graph_ask`: what the local graph asks for, which isn't a panel's kind of ask.
+    fn right_panel(
+        &mut self,
+        ui: &mut egui::Ui,
+        ctx: &egui::Context,
+        graph_ask: &mut Option<graph::GraphAsk>,
+    ) -> Option<Ask> {
+        let style = self.look.style(&[shell::BACKLINKS]);
+        if style.hidden {
+            return None;
+        }
+        let current = self.explorer.current().map(str::to_string);
+        let r = panel(egui::Panel::right("backlinks"))
+            .resizable(true)
+            .default_size(RIGHT_PANEL)
+            .min_size(PANEL_MIN)
+            .frame(look::frame(&style))
+            .show(ui, |ui| {
+                let switch = panels::right_switcher(ui, &mut self.look, &self.session);
+                let (look, s) = (&mut self.look, &mut self.session);
+                let view = match s.workspace.right_view {
+                    RightView::Backlinks => self.backlinks.show(ui, look, s, current.as_deref()),
+                    RightView::Outline => panels::outline(ui, look, s),
+                    RightView::Properties => self.properties.show(ui, look, s),
+                    RightView::Outgoing => self.outgoing.show(ui, look, s, current.as_deref()),
+                    RightView::LocalGraph => {
+                        *graph_ask = self.side_graph.show_side(ui, look, s);
+                        None
+                    }
+                };
+                switch.or(view)
+            });
+        borders(ctx, &r.response, &style);
+        r.inner
+    }
+
+    /// The note, the graph or the board, in their panes; in Focus Mode only the note, no tabs.
+    fn panes(&mut self, ui: &mut egui::Ui, ctx: &egui::Context, focus: bool) -> Asks {
+        let background: Color32 = color(self.look.style(&[]).background);
+        let mut asks = Asks::default();
+        egui::CentralPanel::default().frame(egui::Frame::NONE.fill(background)).show(ui, |ui| {
+            if focus {
+                (asks.graph, asks.empty) = self.active_pane(ui, ctx);
+                return;
+            }
+            let layout = self.session.panes().clone();
+            let mut pane = PaneAsks::default();
+            self.pane_node(ui, ctx, &layout, &layout.root, &[], true, &mut pane);
+            self.pane_editors.retain(|id, _| layout.panes().iter().any(|p| p.id == *id && p.id != layout.focus));
+            (asks.tab, asks.graph, asks.empty) = (pane.tab, pane.graph, pane.empty);
+            if let Some((split, sizes)) = pane.resize {
+                self.run("workspace.resizeSplit", json!({"split": split, "sizes": sizes}));
+            }
+            if let Some(i) = pane.focus.and_then(|tab| self.session.tab_index(tab)) {
+                self.run("workspace.goToTab", json!({"index": i}));
+            }
+        });
+        asks
+    }
+
+    /// Do what the panes asked for.
+    fn answer(&mut self, asks: Asks) {
+        if let Some(ask) = asks.tab {
+            self.tab_ask(ask);
+        }
+        if let Some(id) = asks.empty {
+            self.run(id, json!({}));
+        }
+        if let Some(ask) = asks.graph {
+            self.graph_ask(ask);
+        }
+    }
+
+    /// What floats over the window.
+    fn windows(&mut self, ctx: &egui::Context) {
+        self.palette(ctx);
+        self.settings_window(ctx);
+        self.help_window(ctx);
+        self.confirm_delete(ctx);
+        self.confirm_replace(ctx);
+        self.download_dialog(ctx);
+        self.rename_dialog(ctx);
+        self.conflict(ctx);
+        self.picker(ctx);
+        self.agent_control(ctx);
+        self.local_history(ctx);
+        self.table_picker(ctx);
+    }
+}

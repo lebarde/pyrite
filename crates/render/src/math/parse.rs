@@ -506,66 +506,52 @@ impl<'a> Parser<'a> {
         if known { array } else { Node::Group(vec![Node::Error(format!("\\begin{{{name}}}")), array]) }
     }
 
+    /// What a `\name` stands for: a space or a style, a symbol, or a construct with arguments.
     fn command(&mut self, name: &'a str) -> Node {
-        let sym = |s: &str, class: Class| Node::Sym(s.to_string(), class);
-        match name {
-            "," | "thinspace" => return Node::Space(3.0 / 18.0),
-            ":" | ">" | "medspace" => return Node::Space(4.0 / 18.0),
-            ";" | "thickspace" => return Node::Space(5.0 / 18.0),
-            "!" | "negthinspace" => return Node::Space(-3.0 / 18.0),
-            " " => return Node::Space(0.25),
-            "quad" => return Node::Space(1.0),
-            "qquad" => return Node::Space(2.0),
-            "enspace" => return Node::Space(0.5),
+        if let Some(n) = self.spacing_or_style(name) {
+            return n;
+        }
+        symbol_named(name, self.font).unwrap_or_else(|| self.construct(name))
+    }
+
+    /// The commands that print nothing of their own: spaces, styles, fonts, and those read and
+    /// left out (`\label`, `\nonumber`).
+    fn spacing_or_style(&mut self, name: &'a str) -> Option<Node> {
+        Some(match name {
+            "," | "thinspace" => Node::Space(3.0 / 18.0),
+            ":" | ">" | "medspace" => Node::Space(4.0 / 18.0),
+            ";" | "thickspace" => Node::Space(5.0 / 18.0),
+            "!" | "negthinspace" => Node::Space(-3.0 / 18.0),
+            " " => Node::Space(0.25),
+            "quad" => Node::Space(1.0),
+            "qquad" => Node::Space(2.0),
+            "enspace" => Node::Space(0.5),
             "hspace" | "hspace*" | "kern" | "mkern" | "mskip" | "hskip" => {
                 let raw = if self.rest().trim_start().starts_with('{') { self.raw_arg() } else { String::new() };
-                return Node::Space(length(&raw));
+                Node::Space(length(&raw))
             }
             "\\" | "hline" | "hdashline" | "limits" | "nolimits" | "displaylimits" | "nonumber" | "notag" | "label"
             | "relax" | "strut" => {
                 if name == "label" {
                     let _ = self.raw_arg();
                 }
-                return Node::Space(0.0);
+                Node::Space(0.0)
             }
-            "displaystyle" => return Node::SetStyle(Style::D),
-            "textstyle" => return Node::SetStyle(Style::T),
-            "scriptstyle" => return Node::SetStyle(Style::S),
-            "scriptscriptstyle" => return Node::SetStyle(Style::SS),
+            "displaystyle" => Node::SetStyle(Style::D),
+            "textstyle" => Node::SetStyle(Style::T),
+            "scriptstyle" => Node::SetStyle(Style::S),
+            "scriptscriptstyle" => Node::SetStyle(Style::SS),
             "rm" | "mathrm" | "textrm" | "textnormal" | "text" | "mbox" | "textup" | "operatorname"
             | "operatorname*" | "it" | "mathit" | "textit" | "bf" | "mathbf" | "textbf" | "cal" | "mathcal"
             | "mathscr" | "mathbb" | "Bbb" | "mathfrak" | "frak" | "mathsf" | "textsf" | "sf" | "mathtt" | "texttt"
-            | "tt" | "boldsymbol" | "bm" | "mathbfit" | "mathnormal" => return self.font_command(name),
-            _ => {}
-        }
-        if let Some((_, c)) = GREEK.iter().find(|(n, _)| *n == name) {
-            let up = c.is_uppercase() && !name.starts_with("var");
-            let font = if up && self.font == Font::Normal { Font::Roman } else { self.font };
-            let font = if name.starts_with("var") && c.is_uppercase() { Font::Italic } else { font };
-            return Node::Sym(styled(*c, font).to_string(), Ord);
-        }
-        if let Some((_, t, class)) = SYMBOLS.iter().find(|(n, _, _)| *n == name) {
-            return Node::Sym((*t).to_string(), *class);
-        }
-        if let Some((_, t, integral)) = BIG_OPS.iter().find(|(n, _, _)| *n == name) {
-            let limits = if *integral { Limits::Never } else { Limits::Auto };
-            return Node::Op { text: (*t).to_string(), limits, big: true, integral: *integral };
-        }
-        if let Some((_, limits)) = FUNCTIONS.iter().find(|(n, _)| *n == name) {
-            let limits = if *limits { Limits::Auto } else { Limits::Never };
-            let text = match name {
-                "liminf" => "lim inf",
-                "limsup" => "lim sup",
-                "argmax" => "arg max",
-                "argmin" => "arg min",
-                n => n,
-            };
-            return Node::Op { text: text.to_string(), limits, big: false, integral: false };
-        }
-        if let Some((_, kind)) = ACCENTS.iter().find(|(n, _)| *n == name) {
-            let body = self.arg();
-            return Node::Accent { kind: *kind, body: Box::new(body) };
-        }
+            | "tt" | "boldsymbol" | "bm" | "mathbfit" | "mathnormal" => self.font_command(name),
+            _ => return None,
+        })
+    }
+
+    /// The constructs: what takes arguments or builds a shape.
+    fn construct(&mut self, name: &'a str) -> Node {
+        let sym = |s: &str, class: Class| Node::Sym(s.to_string(), class);
         match name {
             "frac" | "dfrac" | "tfrac" | "cfrac" | "binom" | "dbinom" | "tbinom" => {
                 let num = self.arg();
@@ -625,28 +611,10 @@ impl<'a> Parser<'a> {
                 Node::Stack { base: Box::new(base), over: over.map(Box::new), under: under.map(Box::new), class }
             }
             "not" => match self.atom() {
-                Node::Sym(s, _) => {
-                    let negated = match s.as_str() {
-                        "=" => "≠",
-                        "∈" => "∉",
-                        "<" => "≮",
-                        ">" => "≯",
-                        "≤" => "≰",
-                        "≥" => "≱",
-                        "⊂" => "⊄",
-                        "⊃" => "⊅",
-                        "⊆" => "⊈",
-                        "⊇" => "⊉",
-                        "∼" => "≁",
-                        "≡" => "≢",
-                        "≈" => "≉",
-                        "≅" => "≇",
-                        "∣" => "∤",
-                        "∥" => "∦",
-                        _ => "",
-                    };
-                    if negated.is_empty() { Node::Sym(format!("{s}\u{338}"), Rel) } else { sym(negated, Rel) }
-                }
+                Node::Sym(s, _) => match negation(&s) {
+                    Some(negated) => sym(negated, Rel),
+                    None => Node::Sym(format!("{s}\u{338}"), Rel),
+                },
                 other => other,
             },
             "begin" => {
@@ -689,6 +657,14 @@ impl<'a> Parser<'a> {
                 let t = if name == "tag" { format!("({raw})") } else { raw };
                 Node::Group(vec![Node::Space(2.0), Node::Text(t)])
             }
+            name if ACCENTS.iter().any(|(n, _)| *n == name) => {
+                let kind = ACCENTS.iter().find(|(n, _)| *n == name).map(|(_, k)| *k);
+                let body = self.arg();
+                match kind {
+                    Some(kind) => Node::Accent { kind, body: Box::new(body) },
+                    None => body,
+                }
+            }
             _ => Node::Error(format!("\\{name}")),
         }
     }
@@ -725,6 +701,58 @@ impl<'a> Parser<'a> {
             _ => self.with_font(font),
         }
     }
+}
+
+/// A symbol, a Greek letter, a big operator or a function name: what needs no argument.
+fn symbol_named(name: &str, font: Font) -> Option<Node> {
+    if let Some((_, c)) = GREEK.iter().find(|(n, _)| *n == name) {
+        let up = c.is_uppercase() && !name.starts_with("var");
+        let font = if up && font == Font::Normal { Font::Roman } else { font };
+        let font = if name.starts_with("var") && c.is_uppercase() { Font::Italic } else { font };
+        return Some(Node::Sym(styled(*c, font).to_string(), Ord));
+    }
+    if let Some((_, t, class)) = SYMBOLS.iter().find(|(n, _, _)| *n == name) {
+        return Some(Node::Sym((*t).to_string(), *class));
+    }
+    if let Some((_, t, integral)) = BIG_OPS.iter().find(|(n, _, _)| *n == name) {
+        let limits = if *integral { Limits::Never } else { Limits::Auto };
+        return Some(Node::Op { text: (*t).to_string(), limits, big: true, integral: *integral });
+    }
+    if let Some((_, limits)) = FUNCTIONS.iter().find(|(n, _)| *n == name) {
+        let limits = if *limits { Limits::Auto } else { Limits::Never };
+        let text = match name {
+            "liminf" => "lim inf",
+            "limsup" => "lim sup",
+            "argmax" => "arg max",
+            "argmin" => "arg min",
+            n => n,
+        };
+        return Some(Node::Op { text: text.to_string(), limits, big: false, integral: false });
+    }
+    None
+}
+
+/// The sign of `\not` over `symbol`, where one has its own glyph.
+fn negation(symbol: &str) -> Option<&'static str> {
+    Some(match symbol {
+        "=" => "≠",
+        "∈" => "∉",
+        "<" => "≮",
+        ">" => "≯",
+        "≤" => "≰",
+        "≥" => "≱",
+        "⊂" => "⊄",
+        "⊃" => "⊅",
+        "⊆" => "⊈",
+        "⊇" => "⊉",
+        "∼" => "≁",
+        "≡" => "≢",
+        "≈" => "≉",
+        "≅" => "≇",
+        "∣" => "∤",
+        "∥" => "∦",
+        _ => return None,
+    })
 }
 
 /// A TeX length (`1em`, `3mu`, `5pt`, `0.5ex`) in em.

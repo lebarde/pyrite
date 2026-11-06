@@ -96,7 +96,9 @@ pub fn metadata() -> Result<serde_json::Value, String> {
 }
 
 fn cmd_wasm() -> Result<(), String> {
-    let set = layers::wasm_set(&layers::from_metadata(&metadata()?)?);
+    let mut set = layers::wasm_set(&layers::from_metadata(&metadata()?)?);
+    // The web app itself (built by `trunk`, see `apps/pyrite-web`).
+    set.push("pyrite-web".to_string());
     let mut failed = Vec::new();
     for pkg in &set {
         let mut c = cargo();

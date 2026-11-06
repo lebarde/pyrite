@@ -2478,6 +2478,7 @@ version = "0.5.0"
 dependencies = [
  "chrono",
  "image",
+ "js-sys",
  "miniz_oxide 0.8.9",
  "pyrite-formats",
  "pyrite-i18n",
@@ -2554,6 +2555,20 @@ dependencies = [
  "pyrite-engine",
  "pyrite-i18n",
  "serde_json",
+]
+
+[[package]]
+name = "pyrite-web"
+version = "0.5.0"
+dependencies = [
+ "eframe",
+ "egui",
+ "pyrite-engine",
+ "pyrite-ui",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
 ]
 
 [[package]]

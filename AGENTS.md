@@ -99,7 +99,7 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
 - **Layering** is enforced by `cargo xtask layers`. Nothing below L6 depends on a UI toolkit.
   The UI is thin: it reads `Session` state and runs commands; every colour, font and spacing
   comes from the CSS theme (`Session::appearance`, [`docs/theming.md`](docs/theming.md)), never a literal.
-- **Only `engine::io` touches the file system** (tested), under the session's `FileAccess`.
+- **Only `engine::io` touches the file system** (tested), under the session's `FileAccess`, through `engine::fsys`: the system's, or `engine::memfs` on the web, where `std::fs`, `Path::exists`, `Path::is_absolute`, `std::time::SystemTime::now`, `std::process::id` and `std::env::temp_dir` fail or panic: go through `fsys` and `clock::system_now`.
 - **Only `engine::dictionaries` goes on the network** (owner's decision, 2026-11-06), when the user asks, after the window said what it means, or with a command's explicit `acceptNetwork`. Nothing else does: zero telemetry. Over `ureq` and rustls, whose `ring` holds C and assembly: the one exception to "pure Rust", as no pure-Rust TLS provider is ready.
 - **Extensions** (WASM, and the Obsidian plugin bridge) are designed in
   [`docs/extensions.md`](docs/extensions.md), not started: don't begin them unscheduled; their
@@ -153,6 +153,7 @@ behave predictably and match Obsidian conventions.
   the key from `<profile>/control-key.local-7981` (see [`docs/control-protocol.md`](docs/control-protocol.md)).
 - MCP: `pyrite-cli mcp` (see [`docs/mcp.md`](docs/mcp.md)).
 - Desktop UI: `cargo run -p pyrite`
+- Web app: `cd apps/pyrite-web && trunk serve` (`trunk build --release` for the files to host).
 - **For UI work, look at the result** (headless screenshot) and compare with Obsidian 1.8.10 side by side.
 - Parallel agents: one `CARGO_TARGET_DIR` per agent; edit only the crates you own.
 

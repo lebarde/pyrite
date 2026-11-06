@@ -3,8 +3,7 @@
 //! [`FileAccess`]; saves are atomic (temporary sibling, sync, rename): a failed save never
 //! damages the previous file.
 
-use std::fs::{self, OpenOptions};
-use std::io::Write;
+use crate::fsys as fs;
 use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::SystemTime;
@@ -34,7 +33,7 @@ impl FileAccess {
     pub fn confined(read: Option<&Path>, write: Option<&Path>) -> Result<Self, String> {
         let canon = |p: &Path| -> Result<PathBuf, String> {
             let c = fs::canonicalize(p).map_err(|e| format!("{}: {e}", p.display()))?;
-            if c.is_dir() { Ok(c) } else { Err(format!("{}: not a folder", p.display())) }
+            if fs::is_dir(&c) { Ok(c) } else { Err(format!("{}: not a folder", p.display())) }
         };
         Ok(FileAccess::Confined { read: read.map(canon).transpose()?, write: write.map(canon).transpose()? })
     }
@@ -65,7 +64,7 @@ fn resolve(p: &Path) -> Result<PathBuf, CmdError> {
     let abs = if p.is_absolute() {
         p.to_path_buf()
     } else {
-        std::env::current_dir().map_err(|e| CmdError::Failed(format!("current folder: {e}")))?.join(p)
+        fs::current_dir().map_err(|e| CmdError::Failed(format!("current folder: {e}")))?.join(p)
     };
     if let Ok(c) = fs::canonicalize(&abs) {
         return Ok(c);
@@ -160,7 +159,7 @@ pub fn file_stems(access: &FileAccess, dir: &Path, ext: &str, max: usize) -> Vec
     let mut names: Vec<String> = rd
         .flatten()
         .map(|e| e.path())
-        .filter(|p| p.is_file() && p.extension().is_some_and(|x| x == ext))
+        .filter(|p| fs::is_file(p) && p.extension().is_some_and(|x| x == ext))
         .filter_map(|p| p.file_stem().map(|n| n.to_string_lossy().into_owned()))
         .collect();
     names.sort();
@@ -171,7 +170,7 @@ pub fn file_stems(access: &FileAccess, dir: &Path, ext: &str, max: usize) -> Vec
 /// Write a small text file atomically (settings, themes), creating its folders.
 pub fn write_text(access: &FileAccess, p: &Path, text: &str) -> Result<PathBuf, CmdError> {
     if let Some(parent) = p.parent() {
-        let mut chain: Vec<&Path> = parent.ancestors().take_while(|a| !a.exists()).collect();
+        let mut chain: Vec<&Path> = parent.ancestors().take_while(|a| !fs::exists(a)).collect();
         chain.reverse();
         for dir in chain {
             create_folder(access, dir)?;
@@ -185,11 +184,8 @@ pub fn write_text(access: &FileAccess, p: &Path, text: &str) -> Result<PathBuf, 
 
 /// The first `max` bytes of a file, as text (a cut UTF-8 character at the end is dropped).
 pub fn read_head(access: &FileAccess, p: &Path, max: usize) -> Result<String, CmdError> {
-    use std::io::Read;
     let path = access.check_read(p)?;
-    let f = fs::File::open(&path).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?;
-    let mut bytes = Vec::with_capacity(max.min(64 * 1024));
-    f.take(max as u64).read_to_end(&mut bytes).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?;
+    let bytes = fs::read_head(&path, max).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?;
     Ok(match String::from_utf8(bytes) {
         Ok(s) => s,
         Err(e) => {
@@ -227,10 +223,10 @@ pub fn read_bytes(access: &FileAccess, p: &Path, max: usize) -> Result<Vec<u8>, 
 pub fn copy_file(access: &FileAccess, from: &Path, to: &Path) -> Result<PathBuf, CmdError> {
     let src = access.check_read(from)?;
     let dest = access.check_write(to)?;
-    if dest.exists() {
+    if fs::exists(&dest) {
         return Err(CmdError::Failed(format!("{} already exists", to.display())));
     }
-    if !src.is_file() {
+    if !fs::is_file(&src) {
         return Err(CmdError::Params(format!("{} is not a file", from.display())));
     }
     let bytes = fs::read(&src).map_err(|e| CmdError::Failed(format!("{}: {e}", from.display())))?;
@@ -254,22 +250,22 @@ pub fn file_birth(access: &FileAccess, p: &Path) -> Option<i64> {
 
 /// Whether `p` exists and may be read.
 pub fn exists(access: &FileAccess, p: &Path) -> bool {
-    access.check_read(p).is_ok_and(|c| c.exists())
+    access.check_read(p).is_ok_and(|c| fs::exists(&c))
 }
 
 /// `dir/stem.ext`, or `dir/stem 1.ext`, `dir/stem 2.ext`… the first that doesn't exist.
 pub fn free_name(dir: &Path, stem: &str, ext: &str) -> PathBuf {
     let dotted = if ext.is_empty() { String::new() } else { format!(".{ext}") };
     let first = dir.join(format!("{stem}{dotted}"));
-    if !first.exists() {
+    if !fs::exists(&first) {
         return first;
     }
-    (1..10_000u32).map(|n| dir.join(format!("{stem} {n}{dotted}"))).find(|p| !p.exists()).unwrap_or(first)
+    (1..10_000u32).map(|n| dir.join(format!("{stem} {n}{dotted}"))).find(|p| !fs::exists(p)).unwrap_or(first)
 }
 
 /// Create an empty file; never overwrites one.
 pub fn create_file(access: &FileAccess, p: &Path) -> Result<PathBuf, CmdError> {
-    if p.exists() {
+    if fs::exists(p) {
         return Err(CmdError::Failed(format!("{} already exists", p.display())));
     }
     write_text(access, p, "")
@@ -292,7 +288,7 @@ pub fn list_folders(access: &FileAccess, dir: &Path) -> Result<Vec<(String, Path
 
 /// Whether `p` is a folder.
 pub fn is_folder(access: &FileAccess, p: &Path) -> bool {
-    access.check_read(p).is_ok_and(|c| c.is_dir())
+    access.check_read(p).is_ok_and(|c| fs::is_dir(&c))
 }
 
 /// The files in `dir` (hidden ones skipped), sorted by name: `(name, size in bytes)`. At most
@@ -315,7 +311,7 @@ pub fn list_files(access: &FileAccess, dir: &Path, max: usize) -> Result<Vec<(St
 
 /// Whether a folder looks like a vault (it has Pyrite's or Obsidian's settings folder).
 pub fn is_vault(dir: &Path) -> bool {
-    dir.join(".pyrite").is_dir() || dir.join(".obsidian").is_dir()
+    fs::is_dir(&dir.join(".pyrite")) || fs::is_dir(&dir.join(".obsidian"))
 }
 
 /// The vault a folder belongs to: the folder itself or the nearest of its parents that is a
@@ -327,10 +323,10 @@ pub fn enclosing_vault(access: &FileAccess, dir: &Path) -> Result<Option<PathBuf
 
 /// Create a folder (and its parents) if it doesn't exist yet.
 pub fn ensure_folder(access: &FileAccess, dir: &Path) -> Result<(), CmdError> {
-    if dir.is_dir() {
+    if fs::is_dir(dir) {
         return Ok(());
     }
-    let mut chain: Vec<&Path> = dir.ancestors().take_while(|a| !a.exists()).collect();
+    let mut chain: Vec<&Path> = dir.ancestors().take_while(|a| !fs::exists(a)).collect();
     chain.reverse();
     for d in chain {
         create_folder(access, d)?;
@@ -402,7 +398,8 @@ pub fn move_path(access: &FileAccess, from: &Path, to: &Path) -> Result<PathBuf,
     let failed =
         |e: std::io::Error| CmdError::Failed(format!("couldn't move {} to {}: {e}", from.display(), to.display()));
     copy_tree(&from_canon, &to_path, 0).map_err(failed)?;
-    if from_canon.is_dir() { fs::remove_dir_all(&from_canon) } else { fs::remove_file(&from_canon) }.map_err(failed)?;
+    if fs::is_dir(&from_canon) { fs::remove_dir_all(&from_canon) } else { fs::remove_file(&from_canon) }
+        .map_err(failed)?;
     Ok(to_path)
 }
 
@@ -521,12 +518,9 @@ fn scan_dir_rec(base: &Path, current: &Path, depth: usize, order: FileSort) -> R
 pub fn atomic_write(dest: &Path, bytes: &[u8]) -> std::io::Result<()> {
     static NEXT: AtomicU64 = AtomicU64::new(0);
     let id = NEXT.fetch_add(1, Ordering::Relaxed);
-    let tmp = dest.with_file_name(format!(".pyrite-save-{}-{id}.tmp", std::process::id()));
+    let tmp = dest.with_file_name(format!(".pyrite-save-{}-{id}.tmp", fs::process_id()));
     let result = (|| {
-        let mut f = OpenOptions::new().write(true).create_new(true).open(&tmp)?;
-        f.write_all(bytes)?;
-        f.sync_all()?;
-        drop(f);
+        fs::write_new(&tmp, bytes)?;
         fs::rename(&tmp, dest)
     })();
     if result.is_err() {
@@ -698,7 +692,7 @@ pub(crate) fn dictionary_files(dirs: &[PathBuf]) -> Vec<PathBuf> {
             .flatten()
             .take(MAX_FONT_ENTRIES)
             .map(|e| e.path())
-            .filter(|p| p.extension().is_some_and(|x| x == "aff") && p.with_extension("dic").is_file())
+            .filter(|p| p.extension().is_some_and(|x| x == "aff") && fs::is_file(&p.with_extension("dic")))
             .collect();
         here.sort();
         out.extend(here);
@@ -725,7 +719,7 @@ pub(crate) fn font_files() -> Vec<(String, PathBuf)> {
                 return out;
             }
             let p = e.path();
-            if p.is_dir() {
+            if fs::is_dir(&p) {
                 if depth < 6 {
                     stack.push((p, depth + 1));
                 }

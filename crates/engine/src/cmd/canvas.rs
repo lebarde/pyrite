@@ -379,7 +379,7 @@ fn add(s: &mut Session, v: Place, kind: &str, size: (i64, i64), make: impl FnOnc
 }
 
 fn now_seed() -> u64 {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() as u64)
+    crate::clock::system_now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() as u64)
 }
 
 fn add_card(s: &mut Session, v: AddCard) -> CmdResult {

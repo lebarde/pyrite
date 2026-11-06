@@ -568,7 +568,7 @@ fn create_linked_note(
     } else {
         root.join(VaultPath::new(&folder)?.as_str()).join(rel.as_str())
     };
-    if full.exists() {
+    if crate::io::exists(&s.access, &full) {
         return Ok(None);
     }
     if s.tab.dirty && s.tab.path.is_none() && !new_tab {

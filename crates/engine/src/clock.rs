@@ -85,11 +85,18 @@ impl DateTime {
     }
 }
 
+/// The time now. On the web `std`'s clock panics: the browser's gives it.
+pub fn system_now() -> std::time::SystemTime {
+    #[cfg(target_arch = "wasm32")]
+    return std::time::UNIX_EPOCH + std::time::Duration::from_secs_f64((js_sys::Date::now() / 1000.0).max(0.0));
+    #[cfg(not(target_arch = "wasm32"))]
+    std::time::SystemTime::now()
+}
+
 /// Now, on the local wall clock (UTC where the zone is unknown, as on the web).
 pub fn now() -> DateTime {
-    let secs = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(0));
+    let secs =
+        system_now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(0));
     DateTime::from_unix(secs.saturating_add(local_offset()))
 }
 

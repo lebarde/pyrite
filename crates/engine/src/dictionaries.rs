@@ -18,6 +18,7 @@ const SOURCE: &str =
 pub const PRIVACY_STATEMENT: &str =
     "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement";
 /// Biggest file taken (the largest dictionaries of the collection are some tens of MB).
+#[cfg(not(target_arch = "wasm32"))]
 const MAX_BYTES: u64 = 128 * 1024 * 1024;
 
 /// What can be downloaded: the collection's folder, the language's own name.

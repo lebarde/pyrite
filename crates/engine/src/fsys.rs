@@ -1,0 +1,61 @@
+//! The file system [`crate::io`] stands on: the system's on a computer, a memory one on the web
+//! ([`crate::memfs`]), where `std::fs` only answers errors and `Path::exists` always no. The
+//! same names either way, so `io` is one code.
+
+#[cfg(target_arch = "wasm32")]
+pub use crate::memfs::*;
+
+#[cfg(not(target_arch = "wasm32"))]
+pub use std::fs::{
+    Metadata, canonicalize, copy, create_dir, create_dir_all, metadata, read, read_dir, remove_dir_all, remove_file,
+    rename, symlink_metadata,
+};
+
+// (Only `io`'s tests write directly.)
+#[cfg(all(test, not(target_arch = "wasm32")))]
+pub use std::fs::write;
+
+#[cfg(not(target_arch = "wasm32"))]
+mod native {
+    use std::fs::OpenOptions;
+    use std::io::{Read, Write};
+    use std::path::Path;
+
+    pub fn exists(p: &Path) -> bool {
+        p.exists()
+    }
+
+    pub fn is_dir(p: &Path) -> bool {
+        p.is_dir()
+    }
+
+    pub fn is_file(p: &Path) -> bool {
+        p.is_file()
+    }
+
+    pub fn current_dir() -> std::io::Result<std::path::PathBuf> {
+        std::env::current_dir()
+    }
+
+    /// Who is running, for names no other process picks.
+    pub fn process_id() -> u32 {
+        std::process::id()
+    }
+
+    /// Write a new file, and see it on the disk: a file already there is an error.
+    pub fn write_new(p: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        let mut f = OpenOptions::new().write(true).create_new(true).open(p)?;
+        f.write_all(bytes)?;
+        f.sync_all()
+    }
+
+    /// The first `max` bytes of a file.
+    pub fn read_head(p: &Path, max: usize) -> std::io::Result<Vec<u8>> {
+        let mut bytes = Vec::with_capacity(max.min(64 * 1024));
+        std::fs::File::open(p)?.take(max as u64).read_to_end(&mut bytes)?;
+        Ok(bytes)
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+pub use native::*;

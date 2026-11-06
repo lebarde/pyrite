@@ -33,6 +33,7 @@ cargo run -p pyrite -- --sample               # or on the sample note
 cargo run -p pyrite -- --install-desktop      # Linux: menu entry and icon (GNOME/Wayland shows it then)
 cargo run -p pyrite-cli -- run --sample --cmd document.inspect
 cargo run -p pyrite-cli -- convert notes.txt notes.pyrite
+cd apps/pyrite-web && trunk serve              # the web app (a vault kept in the browser)
 ```
 
 On NixOS, the windowing libraries are opened at run time and a cargo build finds them only in a

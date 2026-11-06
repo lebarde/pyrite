@@ -50,7 +50,7 @@ impl AgentLog {
         if error.is_some() {
             self.failed = self.failed.saturating_add(1);
         }
-        let at = std::time::SystemTime::now()
+        let at = crate::clock::system_now()
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(0));
         self.recent.push_back(Request {

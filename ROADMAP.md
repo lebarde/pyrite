@@ -54,7 +54,7 @@ estimated. Never present an estimate as a measurement.
 | Theming | coherent CSS subset (property table, `calc()`, `color-mix()`, `:is()`/`:not()`, `::selection`, `vertical-align`), code tokens (`--code-*`), vocabulary checked, accent/font/size settings, light/dark, saved per vault | ~10 h (milestone T: settings UI, more fonts, side-by-side look) | [theming.md](docs/theming.md) |
 | Stability | zero panics in tests; panic-free lint gates; outside changes never overwritten; snapshots of earlier versions (File recovery) | ongoing | [gaps.md](docs/gaps.md) |
 | Performance | editor frame measured; vault opening linear (5,000 notes in 0.49 s); startup not measured yet | ongoing | [architecture.md](docs/architecture.md) |
-| Platforms | Linux built and run; engine and UI crates compile for wasm32 (no web app yet); macOS and Windows not built yet | ~20 h | [gaps.md](docs/gaps.md) |
+| Platforms | Linux built and run; Windows cross-built, all tests under Wine; macOS type-checked (aarch64, x86_64), not linked or run; web app in `apps/pyrite-web`, run in Chromium | ~20 h | [gaps.md](docs/gaps.md) |
 | Code health | layered, panic-free, one command registry; tabs are values and panes a tree (R1); command traits are flags (R2); typed parameters (R3); long files split (R4); every frame within budget on colossal data (R5, [performance.md](docs/performance.md)); quick wins (R6); R7 under way (six longest functions cut); left: the rest of R7, R8 transmission | ~12 h | [refactoring.md](docs/refactoring.md) |
 | Agent control | beyond Obsidian 1.8.10: every command from the CLI, the control channel and MCP, themes and rendering included | — | [mcp.md](docs/mcp.md) |
 | Extensions (WASM) and Obsidian plugin bridge | 0% (designed) | ~465 h (X0–X5) | [extensions.md](docs/extensions.md) |
@@ -63,6 +63,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-06 | #10: the web app (`apps/pyrite-web`, built by `trunk`: the same window on a canvas, a vault in `engine::memfs` kept in the browser's local storage); Windows cross-built, every test run under Wine; macOS type-checked; glyphs garbled by an atlas rebuilt after the first frames fixed |
 | 2026-11-06 | #18 closed: the rest of Mermaid (journey, timeline, mindmap, gitGraph, quadrantChart, requirementDiagram, C4, sankey-beta, xychart-beta) |
 | 2026-11-06 | #20 closed: spell check (`spell.*`, `spellbook`, Hunspell dictionaries of the system, or downloaded from a collection on GitHub after a warning: the owner's decision, Pyrite's only network use) |
 | 2026-11-06 | #20: multiple cursors (`crate::cursors`: Alt+click, above and below, next occurrence; typing, deleting, Enter, paste, caret keys and inline formatting at each) and the selection dragged (`edit.moveSelection`) |

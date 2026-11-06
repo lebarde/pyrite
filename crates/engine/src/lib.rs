@@ -17,6 +17,7 @@ pub mod cursors;
 pub mod desktop;
 pub mod dictionaries;
 pub mod disk;
+mod fsys;
 pub mod fuzzy;
 pub mod graph;
 pub mod graph_view;
@@ -25,6 +26,8 @@ pub mod hotkeys;
 pub mod icons;
 pub mod io;
 pub mod log;
+#[cfg(any(target_arch = "wasm32", test))]
+pub mod memfs;
 pub mod mermaid;
 pub mod options;
 pub mod panes;

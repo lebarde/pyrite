@@ -298,7 +298,7 @@ compiled in parallel, and their layers checked by `cargo xtask layers`.
 
 ## R8 — Transmission
 
-**Begun (2026-11-06, the owner agreeing).** Done: a narrative `//!` on `engine`, `model`, `formats`, `agent` and `ui` (what it is for, where to start reading, its invariants with the test guarding each, why it is built so); [`tour.md`](tour.md) follows a key press from the window to the disk; `cargo doc` with no broken link is part of `cargo xtask ci`. Left: the same on `render` and `style`, the algorithmic code (`render::math`: 2–3 % comments), `missing_docs`. The goal: every module, every choice and every invariant understood
+**Begun (2026-11-06, the owner agreeing).** Done: a narrative `//!` on `engine`, `model`, `formats`, `agent`, `ui` and `render` (what it is for, where to start reading, its invariants with the test guarding each, why it is built so); [`tour.md`](tour.md) follows a key press from the window to the disk; `cargo doc` with no broken link is part of `cargo xtask ci`. `render::math` explains TeX's model where it is used. Left: `style`, `render::mermaid`, `missing_docs`. The goal: every module, every choice and every invariant understood
 by someone who discovers the code. Not more comments for their own sake, but three layers that
 are missing: a narrative `//!` per crate (its job, its central types, how data flows through
 it, its invariants, where to start reading: `cargo doc` becomes the book of the project); the

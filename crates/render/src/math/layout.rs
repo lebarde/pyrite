@@ -1,6 +1,30 @@
-//! Laying out the tree in boxes, with simplified TeX metrics: glyph sizes from the math font,
-//! spacing between atoms by class, scripts, fractions, radicals, delimiters, accents and arrays.
-//! The result is a [`MathLayout`] in em units.
+//! Laying the tree out in boxes, the way TeX does, simplified. If you know Knuth's *TeXbook*,
+//! appendix G is this file's ancestor; if you don't, here is all you need.
+//!
+//! **A box** ([`Bx`]) is the unit of everything: a width, a height above the baseline, a depth
+//! below it, and what it holds. A glyph is a box; a fraction is a box holding two boxes and a
+//! rule. Boxes sit on a shared baseline, which is why `x²` and `x` line up without anyone asking:
+//! a formula is built bottom-up, each node asking its children for boxes and placing them.
+//! Everything is in **em**, the font size: the result scales to any size, and the window and the
+//! PDF place the same numbers.
+//!
+//! **Styles** ([`Style`]) are why a fraction's digits get smaller inside a line: D (display, a
+//! formula on its own line), T (text, inside a line), S and SS (scripts, and scripts of scripts).
+//! A numerator drops a style, a superscript drops one further.
+//!
+//! **Spacing comes from what things are, not from the source.** Spaces typed in TeX mean nothing:
+//! `a+b` and `a + b` are the same. Each atom has a [`Class`] (ordinary, operator, binary,
+//! relation, opening, closing, punctuation, inner), and [`gap`] reads the space between two
+//! neighbours off a table: nothing around `(`, a medium space around `+`, a thick one around `=`.
+//! A negative code means "not in scripts", where room is short. These are Knuth's numbers: 1 is
+//! a thin space, 2 a medium one, 3 a thick one, of 3, 4 and 5 eighteenths of an em.
+//!
+//! **What is simplified:** real TeX reads a math font's own parameters and stretches delimiters
+//! from glyph parts. Here [`RULE`], [`XH`] and friends are fixed values that look right with STIX
+//! Two Math, and tall delimiters and radical signs are drawn as paths ([`delimiter`], [`radical`]).
+//!
+//! The source is hostile: [`Ctx`] counts what is placed, and a formula past [`MAX_ITEMS`] is
+//! flagged as an error rather than laid out.
 
 use super::node::Class::{Bin, Close, Inner, Open, Ord, Punct, Rel};
 use super::node::{Accent, Align, Class, Env, Limits, Node, Style};
@@ -56,10 +80,14 @@ const AXIS: f32 = 0.25;
 const RULE: f32 = 0.055;
 const XH: f32 = 0.45;
 
+/// What a layout keeps count of as it goes.
 #[derive(Default)]
 struct Ctx {
+    /// Things placed so far ([`MAX_ITEMS`]).
     items: usize,
+    /// There were too many: the formula is flagged.
     overflow: bool,
+    /// Something in it couldn't be understood.
     error: bool,
 }
 
@@ -73,11 +101,16 @@ impl Ctx {
     }
 }
 
+/// A box, TeX's unit: see the module's first page.
 #[derive(Clone, Debug, Default)]
 struct Bx {
+    /// Its width.
     w: f32,
+    /// How far it rises above the baseline.
     h: f32,
+    /// How far it goes below it.
     d: f32,
+    /// What it holds, placed relative to its origin on the baseline.
     items: Vec<Item>,
 }
 
@@ -149,6 +182,7 @@ const SPACING: [[i8; 8]; 8] = [
     [-1, 1, -2, -3, -1, 0, -1, -1],
 ];
 
+/// The space between two neighbours, in em, from their classes.
 fn gap(l: Class, r: Class, style: Style) -> f32 {
     let code = SPACING.get(l.index()).and_then(|row| row.get(r.index())).copied().unwrap_or(0);
     if code < 0 && style.tight() {

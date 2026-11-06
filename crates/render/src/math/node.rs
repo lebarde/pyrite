@@ -72,11 +72,16 @@ pub(super) enum Align {
     Right,
 }
 
+/// TeX's styles, largest first: see `layout`'s first page.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Style {
+    /// Display: a formula on its own line.
     D,
+    /// Text: within a line.
     T,
+    /// Script: a superscript or a subscript.
     S,
+    /// Scriptscript: a script of a script.
     SS,
 }
 

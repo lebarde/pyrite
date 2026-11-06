@@ -1,6 +1,12 @@
-//! Parsing TeX into [`Node`]s: tokens, groups, commands with their arguments, `\left…\right`,
-//! environments (`matrix`, `cases`, `aligned`…). Depth and size are bounded: a source too deep
-//! or too big is flagged, never followed.
+//! Parsing TeX into [`Node`]s, by recursive descent: a list of atoms, each perhaps followed by
+//! `^` and `_`; a `{…}` group is a list; a `\command` is looked up by kind ([`Parser::command`]):
+//! what prints nothing, what needs no argument, what takes some. The tree says what a formula
+//! *is*; `layout` decides where it goes.
+//!
+//! Unknown commands aren't errors that stop anything: they become [`Node::Error`], shown as
+//! their source, flagged, and the rest of the formula is laid out. A typo in one symbol shouldn't
+//! blank a line of mathematics. Depth and size are bounded: a source too deep or too big is
+//! flagged, never followed.
 
 use super::node::Class::{Bin, Close, Open, Ord, Punct, Rel};
 use super::node::{Align, Class, Env, Font, Limits, Node, Style};

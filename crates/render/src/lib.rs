@@ -1,12 +1,29 @@
-//! L3: how a note looks, without painting it. A block (one Markdown source line) becomes a
-//! [`RenderLine`]: the line's element (`h2`, `li.task.done`, `pre`…) and contiguous [`Run`]s
-//! that cover its whole text, each with the style nodes it sits in (`a.wikilink > strong`,
-//! `span.marker`…) and how to show it in the current [`Mode`] (as is, hidden, or replaced by
-//! a glyph such as a bullet).
+//! L3: how a note looks, without painting it. This crate decides what each line of Markdown
+//! shows and in which style; whoever draws (the window, the PDF, an agent asking) gets the same
+//! answer, in plain data. It knows no fonts' pixels and no window.
 //!
-//! The desktop editor paints runs with egui; an HTML export or an agent can walk the same runs.
-//! Styles come from `pyrite-style` (the nodes are its vocabulary); offsets are the block's
-//! source offsets, so a caret or a click maps straight back to the document.
+//! # Where to start reading
+//!
+//! [`render_line`], then [`inline::parse`], which finds a line's syntax. A block (one Markdown
+//! source line) becomes a [`RenderLine`]: the line's element (`h2`, `li.task.done`, `pre`…) and
+//! contiguous [`Run`]s that cover its whole text, each with the style nodes it sits in
+//! (`a.wikilink > strong`, `span.marker`…) and how to show it in the current [`Mode`]: as is,
+//! hidden, or replaced by a glyph such as a bullet.
+//!
+//! # The invariant that makes it work
+//!
+//! **Runs cover the source without a gap, and their offsets are the block's source offsets.**
+//! Nothing is rewritten: Live Preview *hides* `**`, it doesn't remove it. So a caret or a click
+//! maps straight back to the document, and hiding syntax can't lose any.
+//!
+//! # A line at a time, on purpose
+//!
+//! Most of Markdown is decided within a line, which is what lets the window lay out only the
+//! lines in view and only the one that changed. What spans lines (code fences, tables, math
+//! blocks, callouts, footnotes) is worked out once for the note and handed down per line.
+//!
+//! The parts with a subject of their own have their own page: [`math`], a small TeX;
+//! [`mermaid`], diagrams without a browser; [`code`], syntax highlighting.
 
 pub mod callout;
 pub mod code;

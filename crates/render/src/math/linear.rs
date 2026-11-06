@@ -1,4 +1,6 @@
 //! The one-line Unicode form of a formula, for agents and plain text: `x² + 1`, `(a+b)/c`, `√x`.
+//! It walks the same tree as `layout`, so what an agent reads is what the window draws,
+//! and falls back on `^(…)` where Unicode has no superscript for a character.
 
 use super::MAX_SOURCE;
 use super::layout::class_of;

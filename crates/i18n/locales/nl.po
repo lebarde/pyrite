@@ -2883,3 +2883,57 @@ msgstr "Geen woordenboek gevonden op deze computer: download er een of stel PYRI
 
 msgid "Settings › Spell check"
 msgstr "Instellingen › Spellingcontrole"
+
+msgid "Set Graph Forces"
+msgstr "Graafkrachten instellen"
+
+msgid "Set Graph Display"
+msgstr "Graafweergave instellen"
+
+msgid "Reset Graph Settings"
+msgstr "Graafinstellingen herstellen"
+
+msgid "New Colour Group"
+msgstr "Nieuwe kleurgroep"
+
+msgid "Change Colour Group"
+msgstr "Kleurgroep wijzigen"
+
+msgid "Remove Colour Group"
+msgstr "Kleurgroep verwijderen"
+
+msgid "Show Local Graph"
+msgstr "Lokale graaf tonen"
+
+msgid "Groups"
+msgstr "Groepen"
+
+msgid "Display"
+msgstr "Weergave"
+
+msgid "Forces"
+msgstr "Krachten"
+
+msgid "Arrows"
+msgstr "Pijlen"
+
+msgid "Text fade"
+msgstr "Tekstvervaging"
+
+msgid "Node size"
+msgstr "Knooppuntgrootte"
+
+msgid "Link thickness"
+msgstr "Linkdikte"
+
+msgid "Center force"
+msgstr "Middelpuntkracht"
+
+msgid "Repel force"
+msgstr "Afstotingskracht"
+
+msgid "Link force"
+msgstr "Linkkracht"
+
+msgid "Link distance"
+msgstr "Linkafstand"

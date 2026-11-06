@@ -2881,3 +2881,57 @@ msgstr "Այս համակարգչում բառարան չի գտնվել. ներ
 
 msgid "Settings › Spell check"
 msgstr "Կարգավորումներ › Ուղղագրության ստուգում"
+
+msgid "Set Graph Forces"
+msgstr "Սահմանել գրաֆի ուժերը"
+
+msgid "Set Graph Display"
+msgstr "Սահմանել գրաֆի ցուցադրումը"
+
+msgid "Reset Graph Settings"
+msgstr "Վերակայել գրաֆի կարգավորումները"
+
+msgid "New Colour Group"
+msgstr "Նոր գունային խումբ"
+
+msgid "Change Colour Group"
+msgstr "Փոխել գունային խումբը"
+
+msgid "Remove Colour Group"
+msgstr "Հեռացնել գունային խումբը"
+
+msgid "Show Local Graph"
+msgstr "Ցույց տալ տեղային գրաֆը"
+
+msgid "Groups"
+msgstr "Խմբեր"
+
+msgid "Display"
+msgstr "Ցուցադրում"
+
+msgid "Forces"
+msgstr "Ուժեր"
+
+msgid "Arrows"
+msgstr "Սլաքներ"
+
+msgid "Text fade"
+msgstr "Տեքստի մարում"
+
+msgid "Node size"
+msgstr "Հանգույցի չափ"
+
+msgid "Link thickness"
+msgstr "Կապի հաստություն"
+
+msgid "Center force"
+msgstr "Կենտրոնական ուժ"
+
+msgid "Repel force"
+msgstr "Վանման ուժ"
+
+msgid "Link force"
+msgstr "Կապի ուժ"
+
+msgid "Link distance"
+msgstr "Կապի հեռավորություն"

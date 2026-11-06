@@ -2886,3 +2886,57 @@ msgstr "Walang nakitang diksiyonaryo sa computer na ito: mag-download ng isa, o 
 
 msgid "Settings › Spell check"
 msgstr "Mga setting › Spell check"
+
+msgid "Set Graph Forces"
+msgstr "Itakda ang mga puwersa ng graph"
+
+msgid "Set Graph Display"
+msgstr "Itakda ang display ng graph"
+
+msgid "Reset Graph Settings"
+msgstr "I-reset ang mga setting ng graph"
+
+msgid "New Colour Group"
+msgstr "Bagong pangkat ng kulay"
+
+msgid "Change Colour Group"
+msgstr "Baguhin ang pangkat ng kulay"
+
+msgid "Remove Colour Group"
+msgstr "Alisin ang pangkat ng kulay"
+
+msgid "Show Local Graph"
+msgstr "Ipakita ang lokal na graph"
+
+msgid "Groups"
+msgstr "Mga pangkat"
+
+msgid "Display"
+msgstr "Display"
+
+msgid "Forces"
+msgstr "Mga puwersa"
+
+msgid "Arrows"
+msgstr "Mga palaso"
+
+msgid "Text fade"
+msgstr "Pagkupas ng teksto"
+
+msgid "Node size"
+msgstr "Laki ng node"
+
+msgid "Link thickness"
+msgstr "Kapal ng link"
+
+msgid "Center force"
+msgstr "Puwersa sa gitna"
+
+msgid "Repel force"
+msgstr "Puwersang pantulak"
+
+msgid "Link force"
+msgstr "Puwersa ng link"
+
+msgid "Link distance"
+msgstr "Layo ng link"

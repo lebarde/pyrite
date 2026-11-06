@@ -2877,3 +2877,57 @@ msgstr "Bu kompüterdə lüğət tapılmadı: birini endirin və ya PYRITE_DICT_
 
 msgid "Settings › Spell check"
 msgstr "Parametrlər › Orfoqrafiya yoxlaması"
+
+msgid "Set Graph Forces"
+msgstr "Qrafın qüvvələrini təyin et"
+
+msgid "Set Graph Display"
+msgstr "Qrafın görünüşünü təyin et"
+
+msgid "Reset Graph Settings"
+msgstr "Qraf ayarlarını sıfırla"
+
+msgid "New Colour Group"
+msgstr "Yeni rəng qrupu"
+
+msgid "Change Colour Group"
+msgstr "Rəng qrupunu dəyiş"
+
+msgid "Remove Colour Group"
+msgstr "Rəng qrupunu sil"
+
+msgid "Show Local Graph"
+msgstr "Yerli qrafı göstər"
+
+msgid "Groups"
+msgstr "Qruplar"
+
+msgid "Display"
+msgstr "Görünüş"
+
+msgid "Forces"
+msgstr "Qüvvələr"
+
+msgid "Arrows"
+msgstr "Oxlar"
+
+msgid "Text fade"
+msgstr "Mətnin solması"
+
+msgid "Node size"
+msgstr "Düyün ölçüsü"
+
+msgid "Link thickness"
+msgstr "Keçid qalınlığı"
+
+msgid "Center force"
+msgstr "Mərkəz qüvvəsi"
+
+msgid "Repel force"
+msgstr "İtələmə qüvvəsi"
+
+msgid "Link force"
+msgstr "Keçid qüvvəsi"
+
+msgid "Link distance"
+msgstr "Keçid məsafəsi"

@@ -2883,3 +2883,57 @@ msgstr "V tem računalniku ni bilo najdenega slovarja: prenesite ga ali nastavit
 
 msgid "Settings › Spell check"
 msgstr "Nastavitve › Preverjanje črkovanja"
+
+msgid "Set Graph Forces"
+msgstr "Nastavi sile grafa"
+
+msgid "Set Graph Display"
+msgstr "Nastavi prikaz grafa"
+
+msgid "Reset Graph Settings"
+msgstr "Ponastavi nastavitve grafa"
+
+msgid "New Colour Group"
+msgstr "Nova barvna skupina"
+
+msgid "Change Colour Group"
+msgstr "Spremeni barvno skupino"
+
+msgid "Remove Colour Group"
+msgstr "Odstrani barvno skupino"
+
+msgid "Show Local Graph"
+msgstr "Pokaži lokalni graf"
+
+msgid "Groups"
+msgstr "Skupine"
+
+msgid "Display"
+msgstr "Prikaz"
+
+msgid "Forces"
+msgstr "Sile"
+
+msgid "Arrows"
+msgstr "Puščice"
+
+msgid "Text fade"
+msgstr "Bledenje besedila"
+
+msgid "Node size"
+msgstr "Velikost vozlišča"
+
+msgid "Link thickness"
+msgstr "Debelina povezave"
+
+msgid "Center force"
+msgstr "Sredinska sila"
+
+msgid "Repel force"
+msgstr "Odbojna sila"
+
+msgid "Link force"
+msgstr "Sila povezave"
+
+msgid "Link distance"
+msgstr "Dolžina povezave"

@@ -2875,3 +2875,57 @@ msgstr "Tiada kamus ditemui pada komputer ini: muat turun satu, atau tetapkan PY
 
 msgid "Settings › Spell check"
 msgstr "Tetapan › Semakan ejaan"
+
+msgid "Set Graph Forces"
+msgstr "Tetapkan daya graf"
+
+msgid "Set Graph Display"
+msgstr "Tetapkan paparan graf"
+
+msgid "Reset Graph Settings"
+msgstr "Set semula tetapan graf"
+
+msgid "New Colour Group"
+msgstr "Kumpulan warna baharu"
+
+msgid "Change Colour Group"
+msgstr "Tukar kumpulan warna"
+
+msgid "Remove Colour Group"
+msgstr "Buang kumpulan warna"
+
+msgid "Show Local Graph"
+msgstr "Tunjukkan graf setempat"
+
+msgid "Groups"
+msgstr "Kumpulan"
+
+msgid "Display"
+msgstr "Paparan"
+
+msgid "Forces"
+msgstr "Daya"
+
+msgid "Arrows"
+msgstr "Anak panah"
+
+msgid "Text fade"
+msgstr "Pudar teks"
+
+msgid "Node size"
+msgstr "Saiz nod"
+
+msgid "Link thickness"
+msgstr "Ketebalan pautan"
+
+msgid "Center force"
+msgstr "Daya pusat"
+
+msgid "Repel force"
+msgstr "Daya tolakan"
+
+msgid "Link force"
+msgstr "Daya pautan"
+
+msgid "Link distance"
+msgstr "Jarak pautan"

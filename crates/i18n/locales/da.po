@@ -2875,3 +2875,57 @@ msgstr "Der blev ikke fundet nogen ordbog på denne computer: hent en, eller ang
 
 msgid "Settings › Spell check"
 msgstr "Indstillinger › Stavekontrol"
+
+msgid "Set Graph Forces"
+msgstr "Angiv grafens kræfter"
+
+msgid "Set Graph Display"
+msgstr "Angiv grafens visning"
+
+msgid "Reset Graph Settings"
+msgstr "Nulstil grafindstillinger"
+
+msgid "New Colour Group"
+msgstr "Ny farvegruppe"
+
+msgid "Change Colour Group"
+msgstr "Skift farvegruppe"
+
+msgid "Remove Colour Group"
+msgstr "Fjern farvegruppe"
+
+msgid "Show Local Graph"
+msgstr "Vis lokal graf"
+
+msgid "Groups"
+msgstr "Grupper"
+
+msgid "Display"
+msgstr "Visning"
+
+msgid "Forces"
+msgstr "Kræfter"
+
+msgid "Arrows"
+msgstr "Pile"
+
+msgid "Text fade"
+msgstr "Tekstudtoning"
+
+msgid "Node size"
+msgstr "Knudestørrelse"
+
+msgid "Link thickness"
+msgstr "Linktykkelse"
+
+msgid "Center force"
+msgstr "Centerkraft"
+
+msgid "Repel force"
+msgstr "Frastødende kraft"
+
+msgid "Link force"
+msgstr "Linkkraft"
+
+msgid "Link distance"
+msgstr "Linkafstand"

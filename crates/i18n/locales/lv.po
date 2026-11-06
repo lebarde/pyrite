@@ -2882,3 +2882,57 @@ msgstr "Šajā datorā vārdnīca nav atrasta: lejupielādējiet to vai iestatie
 
 msgid "Settings › Spell check"
 msgstr "Iestatījumi › Pareizrakstības pārbaude"
+
+msgid "Set Graph Forces"
+msgstr "Iestatīt grafa spēkus"
+
+msgid "Set Graph Display"
+msgstr "Iestatīt grafa attēlojumu"
+
+msgid "Reset Graph Settings"
+msgstr "Atiestatīt grafa iestatījumus"
+
+msgid "New Colour Group"
+msgstr "Jauna krāsu grupa"
+
+msgid "Change Colour Group"
+msgstr "Mainīt krāsu grupu"
+
+msgid "Remove Colour Group"
+msgstr "Noņemt krāsu grupu"
+
+msgid "Show Local Graph"
+msgstr "Rādīt lokālo grafu"
+
+msgid "Groups"
+msgstr "Grupas"
+
+msgid "Display"
+msgstr "Attēlojums"
+
+msgid "Forces"
+msgstr "Spēki"
+
+msgid "Arrows"
+msgstr "Bultas"
+
+msgid "Text fade"
+msgstr "Teksta izbalēšana"
+
+msgid "Node size"
+msgstr "Mezgla izmērs"
+
+msgid "Link thickness"
+msgstr "Saites biezums"
+
+msgid "Center force"
+msgstr "Centra spēks"
+
+msgid "Repel force"
+msgstr "Atgrūšanās spēks"
+
+msgid "Link force"
+msgstr "Saites spēks"
+
+msgid "Link distance"
+msgstr "Saites attālums"

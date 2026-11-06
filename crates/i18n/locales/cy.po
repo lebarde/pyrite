@@ -2891,3 +2891,57 @@ msgstr "Ni chafwyd geiriadur ar y cyfrifiadur hwn: llwythwch un i lawr, neu osod
 
 msgid "Settings › Spell check"
 msgstr "Gosodiadau › Gwirio sillafu"
+
+msgid "Set Graph Forces"
+msgstr "Gosod grymoedd y graff"
+
+msgid "Set Graph Display"
+msgstr "Gosod dangosiad y graff"
+
+msgid "Reset Graph Settings"
+msgstr "Ailosod gosodiadau’r graff"
+
+msgid "New Colour Group"
+msgstr "Grŵp lliw newydd"
+
+msgid "Change Colour Group"
+msgstr "Newid y grŵp lliw"
+
+msgid "Remove Colour Group"
+msgstr "Tynnu’r grŵp lliw"
+
+msgid "Show Local Graph"
+msgstr "Dangos y graff lleol"
+
+msgid "Groups"
+msgstr "Grwpiau"
+
+msgid "Display"
+msgstr "Dangos"
+
+msgid "Forces"
+msgstr "Grymoedd"
+
+msgid "Arrows"
+msgstr "Saethau"
+
+msgid "Text fade"
+msgstr "Pylu testun"
+
+msgid "Node size"
+msgstr "Maint nod"
+
+msgid "Link thickness"
+msgstr "Trwch dolen"
+
+msgid "Center force"
+msgstr "Grym canol"
+
+msgid "Repel force"
+msgstr "Grym gwrthyrru"
+
+msgid "Link force"
+msgstr "Grym dolen"
+
+msgid "Link distance"
+msgstr "Pellter dolen"

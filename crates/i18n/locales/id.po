@@ -2877,3 +2877,57 @@ msgstr "Tidak ada kamus di komputer ini: unduh satu, atau atur PYRITE_DICT_DIRS"
 
 msgid "Settings › Spell check"
 msgstr "Pengaturan › Pemeriksa ejaan"
+
+msgid "Set Graph Forces"
+msgstr "Atur gaya grafik"
+
+msgid "Set Graph Display"
+msgstr "Atur tampilan grafik"
+
+msgid "Reset Graph Settings"
+msgstr "Atur ulang pengaturan grafik"
+
+msgid "New Colour Group"
+msgstr "Grup warna baru"
+
+msgid "Change Colour Group"
+msgstr "Ubah grup warna"
+
+msgid "Remove Colour Group"
+msgstr "Hapus grup warna"
+
+msgid "Show Local Graph"
+msgstr "Tampilkan grafik lokal"
+
+msgid "Groups"
+msgstr "Grup"
+
+msgid "Display"
+msgstr "Tampilan"
+
+msgid "Forces"
+msgstr "Gaya"
+
+msgid "Arrows"
+msgstr "Panah"
+
+msgid "Text fade"
+msgstr "Pudar teks"
+
+msgid "Node size"
+msgstr "Ukuran simpul"
+
+msgid "Link thickness"
+msgstr "Ketebalan tautan"
+
+msgid "Center force"
+msgstr "Gaya pusat"
+
+msgid "Repel force"
+msgstr "Gaya tolak"
+
+msgid "Link force"
+msgstr "Gaya tautan"
+
+msgid "Link distance"
+msgstr "Jarak tautan"

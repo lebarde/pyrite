@@ -2882,3 +2882,57 @@ msgstr "На овом рачунару није пронађен речник: �
 
 msgid "Settings › Spell check"
 msgstr "Подешавања › Провера правописа"
+
+msgid "Set Graph Forces"
+msgstr "Постави силе графа"
+
+msgid "Set Graph Display"
+msgstr "Постави приказ графа"
+
+msgid "Reset Graph Settings"
+msgstr "Врати подешавања графа"
+
+msgid "New Colour Group"
+msgstr "Нова група боја"
+
+msgid "Change Colour Group"
+msgstr "Промени групу боја"
+
+msgid "Remove Colour Group"
+msgstr "Уклони групу боја"
+
+msgid "Show Local Graph"
+msgstr "Прикажи локални граф"
+
+msgid "Groups"
+msgstr "Групе"
+
+msgid "Display"
+msgstr "Приказ"
+
+msgid "Forces"
+msgstr "Силе"
+
+msgid "Arrows"
+msgstr "Стрелице"
+
+msgid "Text fade"
+msgstr "Бледење текста"
+
+msgid "Node size"
+msgstr "Величина чвора"
+
+msgid "Link thickness"
+msgstr "Дебљина везе"
+
+msgid "Center force"
+msgstr "Сила ка центру"
+
+msgid "Repel force"
+msgstr "Сила одбијања"
+
+msgid "Link force"
+msgstr "Сила везе"
+
+msgid "Link distance"
+msgstr "Дужина везе"

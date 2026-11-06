@@ -2883,3 +2883,57 @@ msgstr "Ez da hiztegirik aurkitu ordenagailu honetan: deskargatu bat edo ezarri 
 
 msgid "Settings › Spell check"
 msgstr "Ezarpenak › Ortografia-zuzentzailea"
+
+msgid "Set Graph Forces"
+msgstr "Ezarri grafoaren indarrak"
+
+msgid "Set Graph Display"
+msgstr "Ezarri grafoaren bistaratzea"
+
+msgid "Reset Graph Settings"
+msgstr "Berrezarri grafoaren ezarpenak"
+
+msgid "New Colour Group"
+msgstr "Kolore-talde berria"
+
+msgid "Change Colour Group"
+msgstr "Aldatu kolore-taldea"
+
+msgid "Remove Colour Group"
+msgstr "Kendu kolore-taldea"
+
+msgid "Show Local Graph"
+msgstr "Erakutsi grafo lokala"
+
+msgid "Groups"
+msgstr "Taldeak"
+
+msgid "Display"
+msgstr "Bistaratzea"
+
+msgid "Forces"
+msgstr "Indarrak"
+
+msgid "Arrows"
+msgstr "Geziak"
+
+msgid "Text fade"
+msgstr "Testuaren desagertzea"
+
+msgid "Node size"
+msgstr "Nodoaren tamaina"
+
+msgid "Link thickness"
+msgstr "Estekaren lodiera"
+
+msgid "Center force"
+msgstr "Zentroko indarra"
+
+msgid "Repel force"
+msgstr "Aldaratze-indarra"
+
+msgid "Link force"
+msgstr "Esteka-indarra"
+
+msgid "Link distance"
+msgstr "Esteka-distantzia"

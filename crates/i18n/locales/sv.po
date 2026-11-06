@@ -2881,3 +2881,57 @@ msgstr "Ingen ordlista hittades på den här datorn: ladda ner en eller ange PYR
 
 msgid "Settings › Spell check"
 msgstr "Inställningar › Stavningskontroll"
+
+msgid "Set Graph Forces"
+msgstr "Ange grafens krafter"
+
+msgid "Set Graph Display"
+msgstr "Ange grafens visning"
+
+msgid "Reset Graph Settings"
+msgstr "Återställ grafinställningar"
+
+msgid "New Colour Group"
+msgstr "Ny färggrupp"
+
+msgid "Change Colour Group"
+msgstr "Ändra färggrupp"
+
+msgid "Remove Colour Group"
+msgstr "Ta bort färggrupp"
+
+msgid "Show Local Graph"
+msgstr "Visa lokal graf"
+
+msgid "Groups"
+msgstr "Grupper"
+
+msgid "Display"
+msgstr "Visning"
+
+msgid "Forces"
+msgstr "Krafter"
+
+msgid "Arrows"
+msgstr "Pilar"
+
+msgid "Text fade"
+msgstr "Texttoning"
+
+msgid "Node size"
+msgstr "Nodstorlek"
+
+msgid "Link thickness"
+msgstr "Länktjocklek"
+
+msgid "Center force"
+msgstr "Centerkraft"
+
+msgid "Repel force"
+msgstr "Repulsionskraft"
+
+msgid "Link force"
+msgstr "Länkkraft"
+
+msgid "Link distance"
+msgstr "Länkavstånd"

@@ -2878,3 +2878,57 @@ msgstr "ამ კომპიუტერზე ლექსიკონი ვ
 
 msgid "Settings › Spell check"
 msgstr "პარამეტრები › მართლწერის შემოწმება"
+
+msgid "Set Graph Forces"
+msgstr "გრაფის ძალების დაყენება"
+
+msgid "Set Graph Display"
+msgstr "გრაფის ჩვენების დაყენება"
+
+msgid "Reset Graph Settings"
+msgstr "გრაფის პარამეტრების აღდგენა"
+
+msgid "New Colour Group"
+msgstr "ახალი ფერადი ჯგუფი"
+
+msgid "Change Colour Group"
+msgstr "ფერადი ჯგუფის შეცვლა"
+
+msgid "Remove Colour Group"
+msgstr "ფერადი ჯგუფის წაშლა"
+
+msgid "Show Local Graph"
+msgstr "ლოკალური გრაფის ჩვენება"
+
+msgid "Groups"
+msgstr "ჯგუფები"
+
+msgid "Display"
+msgstr "ჩვენება"
+
+msgid "Forces"
+msgstr "ძალები"
+
+msgid "Arrows"
+msgstr "ისრები"
+
+msgid "Text fade"
+msgstr "ტექსტის გაქრობა"
+
+msgid "Node size"
+msgstr "კვანძის ზომა"
+
+msgid "Link thickness"
+msgstr "ბმულის სისქე"
+
+msgid "Center force"
+msgstr "ცენტრის ძალა"
+
+msgid "Repel force"
+msgstr "განზიდვის ძალა"
+
+msgid "Link force"
+msgstr "ბმულის ძალა"
+
+msgid "Link distance"
+msgstr "ბმულის მანძილი"

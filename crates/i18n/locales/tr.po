@@ -2878,3 +2878,57 @@ msgstr "Bu bilgisayarda sözlük bulunamadı: bir tane indirin veya PYRITE_DICT_
 
 msgid "Settings › Spell check"
 msgstr "Ayarlar › Yazım denetimi"
+
+msgid "Set Graph Forces"
+msgstr "Grafik kuvvetlerini ayarla"
+
+msgid "Set Graph Display"
+msgstr "Grafik görünümünü ayarla"
+
+msgid "Reset Graph Settings"
+msgstr "Grafik ayarlarını sıfırla"
+
+msgid "New Colour Group"
+msgstr "Yeni renk grubu"
+
+msgid "Change Colour Group"
+msgstr "Renk grubunu değiştir"
+
+msgid "Remove Colour Group"
+msgstr "Renk grubunu kaldır"
+
+msgid "Show Local Graph"
+msgstr "Yerel grafiği göster"
+
+msgid "Groups"
+msgstr "Gruplar"
+
+msgid "Display"
+msgstr "Görünüm"
+
+msgid "Forces"
+msgstr "Kuvvetler"
+
+msgid "Arrows"
+msgstr "Oklar"
+
+msgid "Text fade"
+msgstr "Metin solması"
+
+msgid "Node size"
+msgstr "Düğüm boyutu"
+
+msgid "Link thickness"
+msgstr "Bağlantı kalınlığı"
+
+msgid "Center force"
+msgstr "Merkez kuvveti"
+
+msgid "Repel force"
+msgstr "İtme kuvveti"
+
+msgid "Link force"
+msgstr "Bağlantı kuvveti"
+
+msgid "Link distance"
+msgstr "Bağlantı mesafesi"

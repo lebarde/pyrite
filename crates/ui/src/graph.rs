@@ -14,6 +14,7 @@
 //! Without a vault, the view shows what it will be: a constellation drawn in code, and a
 //! button to open a vault.
 
+use pyrite_engine::graph_view::settings::{self, ColorGroup, GraphSettings};
 use pyrite_i18n::tr;
 use std::sync::Arc;
 
@@ -52,6 +53,16 @@ const LABEL_FADE: f32 = 0.4;
 const HIT_SLOP: f32 = 4.0;
 /// How dim the dots and lines away from the hovered one get, 0 to 1.
 const DIM: f32 = 0.2;
+/// Below this zoom a graph's arrows are too small to read, and are left out.
+const ARROW_ZOOM: f32 = 0.4;
+/// An arrow head's length, in pixels.
+const ARROW_SIZE: f32 = 7.0;
+/// How warm a change of the forces makes the simulation.
+const REHEAT: f32 = 0.5;
+/// What the settings' sections leave of the panel's height for the rest.
+const CONTROLS_ROOM: f32 = 250.0;
+/// The least height the settings' sections get.
+const SETTINGS_MIN: f32 = 80.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Drag {
@@ -61,6 +72,10 @@ enum Drag {
 
 /// The graph view's state between frames.
 pub struct GraphPane {
+    /// In the side panel: the active note's local graph, without filters or time-lapse.
+    side: bool,
+    /// What the dots' colours were worked out from: the files' version and the groups.
+    coloured: Option<(u64, Vec<ColorGroup>)>,
     /// What `data` was built from: the link index's version, and the query.
     key: Option<(u64, GraphQuery)>,
     data: GraphData,
@@ -95,6 +110,8 @@ pub struct GraphPane {
 impl Default for GraphPane {
     fn default() -> Self {
         GraphPane {
+            side: false,
+            coloured: None,
             key: None,
             data: GraphData::default(),
             layout: Layout::default(),
@@ -184,11 +201,32 @@ impl GraphPane {
     /// Rebuild the graph when the vault's links or the filters changed; the dots already shown
     /// stay where they are.
     fn sync(&mut self, s: &Session) {
-        let Some(q) = s.graph_query() else { return };
+        let wanted = if self.side { s.side_graph_query() } else { s.graph_query() };
+        let Some(q) = wanted else { return };
         let key = (s.graph.version(), q);
+        self.rebuild(s, key);
+        // Colours read notes when a group looks at their text: only when something changed.
+        let groups = &s.options.graph.groups;
+        if self.coloured.as_ref().is_none_or(|(files, g)| *files != s.files_version || g != groups) {
+            for n in &mut self.data.nodes {
+                n.color = None;
+            }
+            pyrite_engine::cmd::graph_settings::colour_nodes(s, &mut self.data);
+            self.coloured = Some((s.files_version, groups.clone()));
+        }
+        let forces = s.options.graph.forces();
+        if self.layout.forces != forces {
+            self.layout.forces = forces;
+            self.layout.reheat(REHEAT);
+        }
+    }
+
+    /// Build the graph again if what it shows changed.
+    fn rebuild(&mut self, s: &Session, key: (u64, GraphQuery)) {
         if self.key.as_ref() == Some(&key) {
             return;
         }
+        self.coloured = None;
         let data = graph_view::build(&s.graph, &key.1);
         let local_moved = self.key.as_ref().is_some_and(|(_, old)| old.center != key.1.center);
         self.layout = if self.key.is_none() || self.data.nodes.is_empty() {
@@ -313,10 +351,26 @@ impl GraphPane {
         if s.vault_root.is_none() {
             return no_vault(ui, look);
         }
+        self.show_graph(ui, look, s)
+    }
+
+    /// The side panel's graph: the active note's, or a word about what it needs.
+    pub fn show_side(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<GraphAsk> {
+        self.side = true;
+        if s.side_graph_query().is_none() {
+            crate::panels::hint(ui, look, crate::shell::BACKLINKS, "Open a note of a vault");
+            return None;
+        }
+        self.show_graph(ui, look, s)
+    }
+
+    fn show_graph(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<GraphAsk> {
         let dt = ui.input(|i| i.stable_dt).clamp(0.0, 0.1);
         self.sync(s);
-        self.zoom_asked(s);
-        self.film_asked(s);
+        if !self.side {
+            self.zoom_asked(s);
+            self.film_asked(s);
+        }
         let filming = self.film.is_some();
         let st = Styles::read(look);
         let r = ui.available_rect_before_wrap();
@@ -334,6 +388,7 @@ impl GraphPane {
             .iter()
             .enumerate()
             .map(|(i, n)| st.node(n, Some(i) == current_i).map_or(4.0, |s| s.padding.top.max(1.0)))
+            .map(|size| size * s.options.graph.node_size)
             .collect();
 
         // The mouse.
@@ -458,7 +513,7 @@ impl GraphPane {
             }
             None => None,
         };
-        self.paint(&painter, r, &st, &base, current_i, font, frame.as_ref());
+        self.paint(&painter, r, &st, &base, current_i, font, frame.as_ref(), &s.options.graph);
         let mut film_ask = None;
         if let Some(f) = &self.film {
             film_ask = crate::film::overlay(ui, look, r, f);
@@ -480,6 +535,9 @@ impl GraphPane {
             ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
         } else if self.drag == Some(Drag::Pan) {
             ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+        }
+        if self.side {
+            return ask.or(menu_ask);
         }
         let local = s.tab.graph_view.as_ref().is_some_and(|v| v.local);
         let controls = self.controls(ui, look, r, s, local);
@@ -530,6 +588,7 @@ impl GraphPane {
         current: Option<usize>,
         font: egui::FontId,
         film: Option<&crate::film::Frame>,
+        settings: &GraphSettings,
     ) {
         let focused = self.focused;
         let near: Vec<bool> = match focused {
@@ -559,7 +618,12 @@ impl GraphPane {
         let view = r.expand(40.0);
 
         // Lines, under the dots: one mesh for all (a shape each made 170,000 shapes a frame).
-        let width = |s: &ComputedStyle| (s.border_width.top * self.zoom.sqrt().clamp(0.5, 2.0)).max(0.5);
+        let width =
+            |s: &ComputedStyle| (s.border_width.top * settings.link_width * self.zoom.sqrt().clamp(0.5, 2.0)).max(0.5);
+        let arrows = settings.arrows && self.zoom >= ARROW_ZOOM;
+        let edge = |i: usize| {
+            self.data.nodes.get(i).map_or(0.0, |n| self.dot_radius(base.get(i).copied().unwrap_or(4.0), n.degree))
+        };
         let mut lines = LineBatch::default();
         for (k, &(a, b)) in self.data.links.iter().enumerate() {
             let (a, b) = (a as usize, b as usize);
@@ -589,6 +653,15 @@ impl GraphPane {
                 c = lerp_color(plain, c, self.focus);
             }
             lines.add(pa, pb, width(s), c);
+            if arrows && film.is_none() {
+                let way = self.data.ways.get(k).copied().unwrap_or(0);
+                if way & graph_view::FORWARD != 0 {
+                    lines.arrow(pa, pb, edge(b), c);
+                }
+                if way & graph_view::BACKWARD != 0 {
+                    lines.arrow(pb, pa, edge(a), c);
+                }
+            }
         }
         painter.add(lines.into_shape());
 
@@ -608,6 +681,10 @@ impl GraphPane {
             let hovered = self.hover == Some(i);
             let fill_style = if hovered && !is_current { &st.hover } else { s };
             let mut fill = tint(fill_style.background, fill_style);
+            // A colour group's, but for what the theme marks: the open note, the pointer.
+            if let Some([r, g, b]) = n.color.filter(|_| !is_current && !hovered) {
+                fill = egui::Color32::from_rgb(r, g, b);
+            }
             if focused.is_some() && !lit(i) {
                 fill = fill.gamma_multiply(dim);
             }
@@ -618,7 +695,7 @@ impl GraphPane {
             crate::film::paint_glow(painter, p, radius, glow, tint(st.link_active.border_color.top, &st.link_active));
             painter.circle_filled(p, radius, fill);
             let grown = GraphLook::radius(1.0, n.degree);
-            let label_alpha = ((self.zoom * grown - LABEL_ZOOM) / LABEL_FADE).clamp(0.0, 1.0);
+            let label_alpha = ((self.zoom * grown - LABEL_ZOOM + settings.text_fade) / LABEL_FADE).clamp(0.0, 1.0);
             let a = if hovered || is_current {
                 1.0
             } else if glow > 0.0 {
@@ -660,7 +737,7 @@ impl GraphPane {
         let (mut missing, mut tags) = (false, false);
         for n in &self.data.nodes {
             match n.kind {
-                NodeKind::Note if n.group > 0 => {
+                NodeKind::Note if n.group > 0 && n.color.is_none() => {
                     if let Some((top, _)) = n.id.split_once('/') {
                         folders.entry(n.group).or_default().insert(top);
                     }
@@ -742,6 +819,12 @@ impl GraphPane {
                         }
                     }
                 });
+                let room = (r.height() - CONTROLS_ROOM).max(SETTINGS_MIN);
+                egui::ScrollArea::vertical().max_height(room).auto_shrink([false, true]).show(ui, |ui| {
+                    ask = groups_section(ui, s).or(ask.take());
+                    ask = display_section(ui, look, s).or(ask.take());
+                    ask = forces_section(ui, s).or(ask.take());
+                });
                 let (n, l) = (self.data.nodes.len(), self.data.links.len());
                 let more = if self.data.truncated { tr(" (truncated)") } else { "" };
                 ui.label(
@@ -774,6 +857,101 @@ impl GraphPane {
         });
         ask
     }
+}
+
+/// A setting's slider, its name above it: it applies as it moves, and is saved when let go.
+fn slider(
+    ui: &mut egui::Ui,
+    value: f32,
+    range: (f32, f32),
+    name: &str,
+    id: &'static str,
+    key: &str,
+) -> Option<GraphAsk> {
+    let mut v = value;
+    ui.label(tr(name));
+    let w = ui.available_width();
+    let r = ui.scope(|ui| {
+        ui.spacing_mut().slider_width = (w - ui.spacing().interact_size.x - 8.0).max(40.0);
+        ui.add(egui::Slider::new(&mut v, range.0..=range.1))
+    });
+    let moved = r.inner;
+    (moved.changed() || moved.drag_stopped()).then(|| {
+        let save = !moved.dragged() || moved.drag_stopped();
+        GraphAsk::Run(id, json!({ key: v, "save": save }))
+    })
+}
+
+/// The colour groups: for each, its colour, its search, a way to remove it.
+fn groups_section(ui: &mut egui::Ui, s: &Session) -> Option<GraphAsk> {
+    let mut ask = None;
+    egui::CollapsingHeader::new(tr("Groups")).id_salt("graph-groups").show(ui, |ui| {
+        for (i, g) in s.options.graph.groups.iter().enumerate() {
+            ui.horizontal(|ui| {
+                let mut rgb = GraphSettings::rgb(&g.color).unwrap_or([128, 128, 128]);
+                if ui.color_edit_button_srgb(&mut rgb).changed() {
+                    let [r, g, b] = rgb;
+                    let color = format!("#{r:02x}{g:02x}{b:02x}");
+                    ask = Some(GraphAsk::Run("graph.setGroup", json!({"index": i, "color": color})));
+                }
+                let mut query = g.query.clone();
+                let room = (ui.available_width() - ui.spacing().interact_size.y - 8.0).max(40.0);
+                let edit = egui::TextEdit::singleline(&mut query).hint_text(tr("Search")).desired_width(room);
+                let field = ui.add(edit);
+                if field.changed() {
+                    ask = Some(GraphAsk::Run("graph.setGroup", json!({"index": i, "query": query, "save": false})));
+                } else if field.lost_focus() {
+                    ask = Some(GraphAsk::Run("graph.setGroup", json!({"index": i})));
+                }
+                if ui.small_button("×").on_hover_text(tr("Remove Colour Group")).clicked() {
+                    ask = Some(GraphAsk::Run("graph.removeGroup", json!({"index": i})));
+                }
+            });
+        }
+        if ui.button(tr("New Colour Group")).clicked() {
+            ask = Some(GraphAsk::Run("graph.addGroup", json!({"query": ""})));
+        }
+    });
+    ask
+}
+
+/// How the graph is drawn.
+fn display_section(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<GraphAsk> {
+    let g = &s.options.graph;
+    let id = "graph.setDisplay";
+    let mut ask = None;
+    egui::CollapsingHeader::new(tr("Display")).id_salt("graph-display").show(ui, |ui| {
+        let mut on = g.arrows;
+        ui.horizontal(|ui| {
+            let name = ui.add(egui::Label::new(tr("Arrows")).sense(Sense::click()));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if crate::switch::switch(ui, look, &mut on, tr("Arrows")).changed() || name.clicked() {
+                    ask = Some(GraphAsk::Run(id, json!({"arrows": on != name.clicked()})));
+                }
+            });
+        });
+        ask = slider(ui, g.text_fade, settings::TEXT_FADE, "Text fade", id, "textFade").or(ask.take());
+        ask = slider(ui, g.node_size, settings::NODE_SIZE, "Node size", id, "nodeSize").or(ask.take());
+        ask = slider(ui, g.link_width, settings::LINK_WIDTH, "Link thickness", id, "linkWidth").or(ask.take());
+    });
+    ask
+}
+
+/// What moves the dots.
+fn forces_section(ui: &mut egui::Ui, s: &Session) -> Option<GraphAsk> {
+    let g = &s.options.graph;
+    let id = "graph.setForces";
+    let mut ask = None;
+    egui::CollapsingHeader::new(tr("Forces")).id_salt("graph-forces").show(ui, |ui| {
+        ask = slider(ui, g.center, settings::CENTER, "Center force", id, "center").or(ask.take());
+        ask = slider(ui, g.repel, settings::REPEL, "Repel force", id, "repel").or(ask.take());
+        ask = slider(ui, g.link, settings::LINK, "Link force", id, "link").or(ask.take());
+        ask = slider(ui, g.distance, settings::DISTANCE, "Link distance", id, "distance").or(ask.take());
+        if ui.button(tr("Reset Graph Settings")).clicked() {
+            ask = Some(GraphAsk::Run("graph.resetSettings", json!({})));
+        }
+    });
+    ask
 }
 
 /// Where a label's halo is drawn around it (eight copies, one point away).
@@ -940,6 +1118,24 @@ impl LineBatch {
         }
         self.0.add_triangle(i, i + 1, i + 2);
         self.0.add_triangle(i, i + 2, i + 3);
+    }
+
+    /// An arrow head on the line from `a` to `b`, stopping `gap` short of `b` (its dot).
+    fn arrow(&mut self, a: Pos2, b: Pos2, gap: f32, c: egui::Color32) {
+        let d = b - a;
+        let len = d.length();
+        if !(len.is_finite() && len > gap + ARROW_SIZE) {
+            return;
+        }
+        let along = d / len;
+        let side = vec2(-along.y, along.x) * (ARROW_SIZE * 0.45);
+        let tip = b - along * gap;
+        let back = tip - along * ARROW_SIZE;
+        let Ok(i) = u32::try_from(self.0.vertices.len()) else { return };
+        for p in [tip, back + side, back - side] {
+            self.0.colored_vertex(p, c);
+        }
+        self.0.add_triangle(i, i + 1, i + 2);
     }
 
     fn into_shape(self) -> egui::Shape {

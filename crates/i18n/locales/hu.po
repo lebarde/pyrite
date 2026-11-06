@@ -2882,3 +2882,57 @@ msgstr "Nem található szótár ezen a számítógépen: töltsön le egyet, va
 
 msgid "Settings › Spell check"
 msgstr "Beállítások › Helyesírás-ellenőrzés"
+
+msgid "Set Graph Forces"
+msgstr "Gráf erőinek beállítása"
+
+msgid "Set Graph Display"
+msgstr "Gráf megjelenítésének beállítása"
+
+msgid "Reset Graph Settings"
+msgstr "Gráfbeállítások visszaállítása"
+
+msgid "New Colour Group"
+msgstr "Új színcsoport"
+
+msgid "Change Colour Group"
+msgstr "Színcsoport módosítása"
+
+msgid "Remove Colour Group"
+msgstr "Színcsoport eltávolítása"
+
+msgid "Show Local Graph"
+msgstr "Helyi gráf megjelenítése"
+
+msgid "Groups"
+msgstr "Csoportok"
+
+msgid "Display"
+msgstr "Megjelenítés"
+
+msgid "Forces"
+msgstr "Erők"
+
+msgid "Arrows"
+msgstr "Nyilak"
+
+msgid "Text fade"
+msgstr "Szöveg halványítása"
+
+msgid "Node size"
+msgstr "Csomópont mérete"
+
+msgid "Link thickness"
+msgstr "Hivatkozás vastagsága"
+
+msgid "Center force"
+msgstr "Középponti erő"
+
+msgid "Repel force"
+msgstr "Taszítóerő"
+
+msgid "Link force"
+msgstr "Hivatkozási erő"
+
+msgid "Link distance"
+msgstr "Hivatkozás hossza"

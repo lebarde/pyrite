@@ -701,6 +701,13 @@ pub fn for_command(id: &str) -> &'static str {
         | "spell.addWord"
         | "spell.removeWord" => "spell",
         "bookmark.addGroup" => "folder-plus",
+        "workspace.showLocalGraph"
+        | "graph.setForces"
+        | "graph.setDisplay"
+        | "graph.resetSettings"
+        | "graph.addGroup"
+        | "graph.setGroup"
+        | "graph.removeGroup" => "graph",
         "select.addCursor"
         | "select.addCursorAbove"
         | "select.addCursorBelow"

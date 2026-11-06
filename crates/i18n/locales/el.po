@@ -2887,3 +2887,57 @@ msgstr "Δεν βρέθηκε λεξικό σε αυτόν τον υπολογι
 
 msgid "Settings › Spell check"
 msgstr "Ρυθμίσεις › Ορθογραφικός έλεγχος"
+
+msgid "Set Graph Forces"
+msgstr "Ορισμός δυνάμεων γράφου"
+
+msgid "Set Graph Display"
+msgstr "Ορισμός εμφάνισης γράφου"
+
+msgid "Reset Graph Settings"
+msgstr "Επαναφορά ρυθμίσεων γράφου"
+
+msgid "New Colour Group"
+msgstr "Νέα ομάδα χρώματος"
+
+msgid "Change Colour Group"
+msgstr "Αλλαγή ομάδας χρώματος"
+
+msgid "Remove Colour Group"
+msgstr "Αφαίρεση ομάδας χρώματος"
+
+msgid "Show Local Graph"
+msgstr "Εμφάνιση τοπικού γράφου"
+
+msgid "Groups"
+msgstr "Ομάδες"
+
+msgid "Display"
+msgstr "Εμφάνιση"
+
+msgid "Forces"
+msgstr "Δυνάμεις"
+
+msgid "Arrows"
+msgstr "Βέλη"
+
+msgid "Text fade"
+msgstr "Ξεθώριασμα κειμένου"
+
+msgid "Node size"
+msgstr "Μέγεθος κόμβου"
+
+msgid "Link thickness"
+msgstr "Πάχος σύνδεσης"
+
+msgid "Center force"
+msgstr "Κεντρική δύναμη"
+
+msgid "Repel force"
+msgstr "Δύναμη άπωσης"
+
+msgid "Link force"
+msgstr "Δύναμη σύνδεσης"
+
+msgid "Link distance"
+msgstr "Απόσταση σύνδεσης"

@@ -147,6 +147,8 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.showOutline", "Show Outline", "View › Sidebars", show_outline).keeps_document(),
         CommandSpec::new("workspace.showProperties", "Show File Properties", "View › Sidebars", show_properties)
             .keeps_document(),
+        CommandSpec::new("workspace.showLocalGraph", "Show Local Graph", "View › Sidebars", show_local_graph)
+            .keeps_document(),
         CommandSpec::new("workspace.splitVertical", "Split Vertically", "View › Panes", split_vertical)
             .note("a new pane beside the focused one, with a new tab; at most 16 panes")
             .keeps_document(),
@@ -566,6 +568,10 @@ fn show_outline(s: &mut Session, _: NoParams) -> CmdResult {
 
 fn show_properties(s: &mut Session, _: NoParams) -> CmdResult {
     right(s, crate::RightView::Properties)
+}
+
+fn show_local_graph(s: &mut Session, _: NoParams) -> CmdResult {
+    right(s, crate::RightView::LocalGraph)
 }
 
 fn split_open(s: &Session) -> Option<&'static str> {

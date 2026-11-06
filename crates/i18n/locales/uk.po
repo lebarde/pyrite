@@ -2881,3 +2881,57 @@ msgstr "На цьому комп’ютері словник не знайден
 
 msgid "Settings › Spell check"
 msgstr "Налаштування › Перевірка правопису"
+
+msgid "Set Graph Forces"
+msgstr "Задати сили графа"
+
+msgid "Set Graph Display"
+msgstr "Задати вигляд графа"
+
+msgid "Reset Graph Settings"
+msgstr "Скинути налаштування графа"
+
+msgid "New Colour Group"
+msgstr "Нова кольорова група"
+
+msgid "Change Colour Group"
+msgstr "Змінити кольорову групу"
+
+msgid "Remove Colour Group"
+msgstr "Вилучити кольорову групу"
+
+msgid "Show Local Graph"
+msgstr "Показати локальний граф"
+
+msgid "Groups"
+msgstr "Групи"
+
+msgid "Display"
+msgstr "Вигляд"
+
+msgid "Forces"
+msgstr "Сили"
+
+msgid "Arrows"
+msgstr "Стрілки"
+
+msgid "Text fade"
+msgstr "Згасання тексту"
+
+msgid "Node size"
+msgstr "Розмір вузла"
+
+msgid "Link thickness"
+msgstr "Товщина зв’язку"
+
+msgid "Center force"
+msgstr "Сила до центру"
+
+msgid "Repel force"
+msgstr "Сила відштовхування"
+
+msgid "Link force"
+msgstr "Сила зв’язку"
+
+msgid "Link distance"
+msgstr "Довжина зв’язку"

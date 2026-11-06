@@ -2881,3 +2881,57 @@ msgstr "Nie znaleziono słownika na tym komputerze: pobierz go lub ustaw PYRITE_
 
 msgid "Settings › Spell check"
 msgstr "Ustawienia › Sprawdzanie pisowni"
+
+msgid "Set Graph Forces"
+msgstr "Ustaw siły grafu"
+
+msgid "Set Graph Display"
+msgstr "Ustaw wygląd grafu"
+
+msgid "Reset Graph Settings"
+msgstr "Przywróć ustawienia grafu"
+
+msgid "New Colour Group"
+msgstr "Nowa grupa kolorów"
+
+msgid "Change Colour Group"
+msgstr "Zmień grupę kolorów"
+
+msgid "Remove Colour Group"
+msgstr "Usuń grupę kolorów"
+
+msgid "Show Local Graph"
+msgstr "Pokaż graf lokalny"
+
+msgid "Groups"
+msgstr "Grupy"
+
+msgid "Display"
+msgstr "Wygląd"
+
+msgid "Forces"
+msgstr "Siły"
+
+msgid "Arrows"
+msgstr "Strzałki"
+
+msgid "Text fade"
+msgstr "Zanikanie tekstu"
+
+msgid "Node size"
+msgstr "Rozmiar węzła"
+
+msgid "Link thickness"
+msgstr "Grubość łącza"
+
+msgid "Center force"
+msgstr "Siła środkowa"
+
+msgid "Repel force"
+msgstr "Siła odpychania"
+
+msgid "Link force"
+msgstr "Siła łącza"
+
+msgid "Link distance"
+msgstr "Długość łącza"

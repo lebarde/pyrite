@@ -8,6 +8,7 @@
 //! quadtree, O(n log n)), links pull like springs, a weak gravity keeps islands on screen.
 
 mod forces;
+pub mod settings;
 mod svg;
 #[cfg(test)]
 mod tests;
@@ -78,14 +79,23 @@ pub struct GraphNode {
     pub group: u8,
     /// Lines touching it.
     pub degree: u32,
+    /// The colour of the group that found it, red, green, blue.
+    pub color: Option<[u8; 3]>,
 }
 
-/// The dots and lines of a graph; a line joins two indices of `nodes` (no direction, no
+/// A line goes from its first dot to its second.
+pub const FORWARD: u8 = 1;
+/// A line goes from its second dot to its first.
+pub const BACKWARD: u8 = 2;
+
+/// The dots and lines of a graph; a line joins two indices of `nodes`, lower first (no
 /// duplicates, no loops).
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct GraphData {
     pub nodes: Vec<GraphNode>,
     pub links: Vec<(u32, u32)>,
+    /// Which way each line goes: [`FORWARD`], [`BACKWARD`], or both.
+    pub ways: Vec<u8>,
     /// Dots or lines left out over [`MAX_NODES`] / [`MAX_LINKS`].
     pub truncated: bool,
 }
@@ -141,7 +151,7 @@ pub fn build(graph: &LinkGraph, q: &GraphQuery) -> GraphData {
             NodeKind::Unresolved => (label_of(id), 0),
             NodeKind::Tag => (id.to_string(), 0),
         };
-        data.nodes.push(GraphNode { id: id.to_string(), label, kind, group, degree: 0 });
+        data.nodes.push(GraphNode { id: id.to_string(), label, kind, group, degree: 0, color: None });
         index.insert(id.to_string(), i);
         Some(i)
     };
@@ -149,16 +159,17 @@ pub fn build(graph: &LinkGraph, q: &GraphQuery) -> GraphData {
     for note in graph.notes().filter(|n| shown(n.as_str())) {
         add(&mut data, &mut index, note.as_str(), NodeKind::Note);
     }
-    let mut pairs: BTreeSet<(u32, u32)> = BTreeSet::new();
+    let mut pairs: BTreeMap<(u32, u32), u8> = BTreeMap::new();
     let mut link = |data: &mut GraphData, a: u32, b: u32| {
         if a == b {
             return;
         }
-        if pairs.len() >= MAX_LINKS {
+        let key = (a.min(b), a.max(b));
+        if pairs.len() >= MAX_LINKS && !pairs.contains_key(&key) {
             data.truncated = true;
             return;
         }
-        pairs.insert((a.min(b), a.max(b)));
+        *pairs.entry(key).or_insert(0) |= if a < b { FORWARD } else { BACKWARD };
     };
     for (source, links) in &graph.outgoing {
         let Some(&from) = index.get(source.as_str()) else { continue };
@@ -190,7 +201,7 @@ pub fn build(graph: &LinkGraph, q: &GraphQuery) -> GraphData {
             }
         }
     }
-    data.links = pairs.into_iter().collect();
+    (data.links, data.ways) = pairs.into_iter().unzip();
     if let Some(center) = &q.center {
         let keep = neighbourhood(&data, center, q.depth.clamp(1, MAX_DEPTH));
         data = keep_only(data, &keep);
@@ -250,12 +261,13 @@ fn keep_only(data: GraphData, keep: &BTreeSet<usize>) -> GraphData {
             nodes.push(n);
         }
     }
-    let links = data
+    let (links, ways) = data
         .links
         .into_iter()
-        .filter_map(|(a, b)| Some((*renumber.get(&(a as usize))?, *renumber.get(&(b as usize))?)))
-        .collect();
-    GraphData { nodes, links, truncated: data.truncated }
+        .zip(data.ways)
+        .filter_map(|((a, b), way)| Some(((*renumber.get(&(a as usize))?, *renumber.get(&(b as usize))?), way)))
+        .unzip();
+    GraphData { nodes, links, ways, truncated: data.truncated }
 }
 
 // ---------------------------------------------------------------------------------------------

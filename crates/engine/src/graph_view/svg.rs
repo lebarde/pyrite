@@ -15,6 +15,9 @@ pub struct GraphLook {
     /// current, group-1 … group-6]`.
     pub nodes: Vec<(pyrite_style::Rgba, pyrite_style::Rgba, f32, f32)>,
     pub link: (pyrite_style::Rgba, f32),
+    /// Multiples of the theme's sizes (the graph's settings).
+    pub node_size: f32,
+    pub link_width: f32,
 }
 
 /// The classes of a dot in the style tree.
@@ -66,6 +69,8 @@ pub fn graph_look(theme: &pyrite_style::Theme) -> GraphLook {
         font_family: graph.font_family.join(", "),
         nodes,
         link: (link.border_color.top, link.border_width.top),
+        node_size: 1.0,
+        link_width: 1.0,
     }
 }
 
@@ -82,7 +87,12 @@ impl GraphLook {
                 NodeKind::Note => 0,
             }
         };
-        self.nodes.get(i).or(self.nodes.first()).copied().unwrap_or_default()
+        let (fill, ring, width, base) = self.nodes.get(i).or(self.nodes.first()).copied().unwrap_or_default();
+        let fill = match n.color.filter(|_| !current) {
+            Some([r, g, b]) => pyrite_style::Rgba { r, g, b, a: 255 },
+            None => fill,
+        };
+        (fill, ring, width, base * self.node_size)
     }
 
     /// A dot's radius: the theme's, growing with its links.
@@ -156,7 +166,7 @@ pub fn svg_animated(
         svg_color(look.background),
         opacity(look.background)
     );
-    let (lc, lw) = look.link;
+    let (lc, lw) = (look.link.0, look.link.1 * look.link_width);
     let _ = writeln!(
         out,
         r#"<g stroke="{}" stroke-opacity="{:.3}" stroke-width="{:.2}">"#,

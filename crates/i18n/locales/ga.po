@@ -2891,3 +2891,57 @@ msgstr "Níor aimsíodh foclóir ar an ríomhaire seo: íoslódáil ceann, nó s
 
 msgid "Settings › Spell check"
 msgstr "Socruithe › Seiceáil litrithe"
+
+msgid "Set Graph Forces"
+msgstr "Socraigh fórsaí an ghraif"
+
+msgid "Set Graph Display"
+msgstr "Socraigh taispeáint an ghraif"
+
+msgid "Reset Graph Settings"
+msgstr "Athshocraigh socruithe an ghraif"
+
+msgid "New Colour Group"
+msgstr "Grúpa datha nua"
+
+msgid "Change Colour Group"
+msgstr "Athraigh an grúpa datha"
+
+msgid "Remove Colour Group"
+msgstr "Bain an grúpa datha"
+
+msgid "Show Local Graph"
+msgstr "Taispeáin an graf áitiúil"
+
+msgid "Groups"
+msgstr "Grúpaí"
+
+msgid "Display"
+msgstr "Taispeáint"
+
+msgid "Forces"
+msgstr "Fórsaí"
+
+msgid "Arrows"
+msgstr "Saigheada"
+
+msgid "Text fade"
+msgstr "Céimniú téacs"
+
+msgid "Node size"
+msgstr "Méid nóid"
+
+msgid "Link thickness"
+msgstr "Tiús naisc"
+
+msgid "Center force"
+msgstr "Fórsa láir"
+
+msgid "Repel force"
+msgstr "Fórsa athchuir"
+
+msgid "Link force"
+msgstr "Fórsa naisc"
+
+msgid "Link distance"
+msgstr "Fad naisc"

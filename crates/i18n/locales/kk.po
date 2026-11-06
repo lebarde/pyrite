@@ -2879,3 +2879,57 @@ msgstr "Бұл компьютерде сөздік табылмады: біре�
 
 msgid "Settings › Spell check"
 msgstr "Баптаулар › Емле тексеру"
+
+msgid "Set Graph Forces"
+msgstr "Граф күштерін орнату"
+
+msgid "Set Graph Display"
+msgstr "Граф көрінісін орнату"
+
+msgid "Reset Graph Settings"
+msgstr "Граф баптауларын қалпына келтіру"
+
+msgid "New Colour Group"
+msgstr "Жаңа түс тобы"
+
+msgid "Change Colour Group"
+msgstr "Түс тобын өзгерту"
+
+msgid "Remove Colour Group"
+msgstr "Түс тобын жою"
+
+msgid "Show Local Graph"
+msgstr "Жергілікті графты көрсету"
+
+msgid "Groups"
+msgstr "Топтар"
+
+msgid "Display"
+msgstr "Көрініс"
+
+msgid "Forces"
+msgstr "Күштер"
+
+msgid "Arrows"
+msgstr "Көрсеткілер"
+
+msgid "Text fade"
+msgstr "Мәтіннің солуы"
+
+msgid "Node size"
+msgstr "Түйін өлшемі"
+
+msgid "Link thickness"
+msgstr "Байланыс қалыңдығы"
+
+msgid "Center force"
+msgstr "Орталық күш"
+
+msgid "Repel force"
+msgstr "Тебу күші"
+
+msgid "Link force"
+msgstr "Байланыс күші"
+
+msgid "Link distance"
+msgstr "Байланыс қашықтығы"

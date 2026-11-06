@@ -2881,3 +2881,57 @@ msgstr "Engin orðabók fannst á þessari tölvu: sæktu eina eða stilltu PYRI
 
 msgid "Settings › Spell check"
 msgstr "Stillingar › Stafsetningarleiðrétting"
+
+msgid "Set Graph Forces"
+msgstr "Stilla krafta netmyndar"
+
+msgid "Set Graph Display"
+msgstr "Stilla birtingu netmyndar"
+
+msgid "Reset Graph Settings"
+msgstr "Endurstilla netmynd"
+
+msgid "New Colour Group"
+msgstr "Nýr litahópur"
+
+msgid "Change Colour Group"
+msgstr "Breyta litahópi"
+
+msgid "Remove Colour Group"
+msgstr "Fjarlægja litahóp"
+
+msgid "Show Local Graph"
+msgstr "Sýna staðbundna netmynd"
+
+msgid "Groups"
+msgstr "Hópar"
+
+msgid "Display"
+msgstr "Birting"
+
+msgid "Forces"
+msgstr "Kraftar"
+
+msgid "Arrows"
+msgstr "Örvar"
+
+msgid "Text fade"
+msgstr "Dofnun texta"
+
+msgid "Node size"
+msgstr "Stærð hnúts"
+
+msgid "Link thickness"
+msgstr "Þykkt tengils"
+
+msgid "Center force"
+msgstr "Miðjukraftur"
+
+msgid "Repel force"
+msgstr "Fráhrindikraftur"
+
+msgid "Link force"
+msgstr "Tengilskraftur"
+
+msgid "Link distance"
+msgstr "Lengd tengils"

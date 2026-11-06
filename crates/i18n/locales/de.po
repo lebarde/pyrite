@@ -2980,3 +2980,57 @@ msgstr "Auf diesem Computer wurde kein Wörterbuch gefunden: Laden Sie eines her
 
 msgid "Settings › Spell check"
 msgstr "Einstellungen › Rechtschreibprüfung"
+
+msgid "Set Graph Forces"
+msgstr "Graphkräfte festlegen"
+
+msgid "Set Graph Display"
+msgstr "Graphanzeige festlegen"
+
+msgid "Reset Graph Settings"
+msgstr "Grapheinstellungen zurücksetzen"
+
+msgid "New Colour Group"
+msgstr "Neue Farbgruppe"
+
+msgid "Change Colour Group"
+msgstr "Farbgruppe ändern"
+
+msgid "Remove Colour Group"
+msgstr "Farbgruppe entfernen"
+
+msgid "Show Local Graph"
+msgstr "Lokalen Graphen anzeigen"
+
+msgid "Groups"
+msgstr "Gruppen"
+
+msgid "Display"
+msgstr "Anzeige"
+
+msgid "Forces"
+msgstr "Kräfte"
+
+msgid "Arrows"
+msgstr "Pfeile"
+
+msgid "Text fade"
+msgstr "Textausblendung"
+
+msgid "Node size"
+msgstr "Knotengröße"
+
+msgid "Link thickness"
+msgstr "Linienstärke"
+
+msgid "Center force"
+msgstr "Zentrierkraft"
+
+msgid "Repel force"
+msgstr "Abstoßungskraft"
+
+msgid "Link force"
+msgstr "Verbindungskraft"
+
+msgid "Link distance"
+msgstr "Verbindungslänge"

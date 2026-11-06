@@ -11,6 +11,7 @@ pub mod edit;
 pub mod file;
 pub mod format;
 pub mod graph;
+pub mod graph_settings;
 pub mod hotkeys;
 pub mod language;
 pub mod layout;
@@ -41,6 +42,7 @@ pub fn registry() -> Registry {
     v.extend(format::specs());
     v.extend(table::specs());
     v.extend(links::specs());
+    v.extend(graph_settings::specs());
     v.extend(spell::specs());
     v.extend(cursors::specs());
     v.extend(preview::specs());

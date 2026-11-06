@@ -2883,3 +2883,57 @@ msgstr "Šiame kompiuteryje žodyno nerasta: atsisiųskite arba nustatykite PYRI
 
 msgid "Settings › Spell check"
 msgstr "Nustatymai › Rašybos tikrinimas"
+
+msgid "Set Graph Forces"
+msgstr "Nustatyti grafo jėgas"
+
+msgid "Set Graph Display"
+msgstr "Nustatyti grafo rodymą"
+
+msgid "Reset Graph Settings"
+msgstr "Atkurti grafo nustatymus"
+
+msgid "New Colour Group"
+msgstr "Nauja spalvų grupė"
+
+msgid "Change Colour Group"
+msgstr "Keisti spalvų grupę"
+
+msgid "Remove Colour Group"
+msgstr "Pašalinti spalvų grupę"
+
+msgid "Show Local Graph"
+msgstr "Rodyti vietinį grafą"
+
+msgid "Groups"
+msgstr "Grupės"
+
+msgid "Display"
+msgstr "Rodymas"
+
+msgid "Forces"
+msgstr "Jėgos"
+
+msgid "Arrows"
+msgstr "Rodyklės"
+
+msgid "Text fade"
+msgstr "Teksto blukimas"
+
+msgid "Node size"
+msgstr "Mazgo dydis"
+
+msgid "Link thickness"
+msgstr "Nuorodos storis"
+
+msgid "Center force"
+msgstr "Centrinė jėga"
+
+msgid "Repel force"
+msgstr "Stūmos jėga"
+
+msgid "Link force"
+msgstr "Nuorodos jėga"
+
+msgid "Link distance"
+msgstr "Nuorodos atstumas"

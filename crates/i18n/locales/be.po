@@ -2881,3 +2881,57 @@ msgstr "На гэтым камп’ютары слоўнік не знойдзе
 
 msgid "Settings › Spell check"
 msgstr "Налады › Праверка правапісу"
+
+msgid "Set Graph Forces"
+msgstr "Задаць сілы графа"
+
+msgid "Set Graph Display"
+msgstr "Задаць выгляд графа"
+
+msgid "Reset Graph Settings"
+msgstr "Скінуць налады графа"
+
+msgid "New Colour Group"
+msgstr "Новая каляровая група"
+
+msgid "Change Colour Group"
+msgstr "Змяніць каляровую групу"
+
+msgid "Remove Colour Group"
+msgstr "Выдаліць каляровую групу"
+
+msgid "Show Local Graph"
+msgstr "Паказаць лакальны граф"
+
+msgid "Groups"
+msgstr "Групы"
+
+msgid "Display"
+msgstr "Выгляд"
+
+msgid "Forces"
+msgstr "Сілы"
+
+msgid "Arrows"
+msgstr "Стрэлкі"
+
+msgid "Text fade"
+msgstr "Знікненне тэксту"
+
+msgid "Node size"
+msgstr "Памер вузла"
+
+msgid "Link thickness"
+msgstr "Таўшчыня сувязі"
+
+msgid "Center force"
+msgstr "Сіла да цэнтра"
+
+msgid "Repel force"
+msgstr "Сіла адштурхоўвання"
+
+msgid "Link force"
+msgstr "Сіла сувязі"
+
+msgid "Link distance"
+msgstr "Даўжыня сувязі"

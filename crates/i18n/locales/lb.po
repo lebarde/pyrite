@@ -2886,3 +2886,57 @@ msgstr "Op dësem Computer gouf keen Dictionnaire fonnt: lued een erof oder setz
 
 msgid "Settings › Spell check"
 msgstr "Astellungen › Rechtschreifkorrektur"
+
+msgid "Set Graph Forces"
+msgstr "Graphkräften astellen"
+
+msgid "Set Graph Display"
+msgstr "Graphusiicht astellen"
+
+msgid "Reset Graph Settings"
+msgstr "Graphastellungen zrécksetzen"
+
+msgid "New Colour Group"
+msgstr "Nei Faarfgrupp"
+
+msgid "Change Colour Group"
+msgstr "Faarfgrupp änneren"
+
+msgid "Remove Colour Group"
+msgstr "Faarfgrupp ewechhuelen"
+
+msgid "Show Local Graph"
+msgstr "Lokale Graph weisen"
+
+msgid "Groups"
+msgstr "Gruppen"
+
+msgid "Display"
+msgstr "Usiicht"
+
+msgid "Forces"
+msgstr "Kräften"
+
+msgid "Arrows"
+msgstr "Feiler"
+
+msgid "Text fade"
+msgstr "Textausblendung"
+
+msgid "Node size"
+msgstr "Knuetgréisst"
+
+msgid "Link thickness"
+msgstr "Linkdéckt"
+
+msgid "Center force"
+msgstr "Zentrumskraaft"
+
+msgid "Repel force"
+msgstr "Ofstoussungskraaft"
+
+msgid "Link force"
+msgstr "Linkkraaft"
+
+msgid "Link distance"
+msgstr "Linkdistanz"

@@ -60,6 +60,8 @@ pub enum RightView {
     Properties,
     /// The open note's outgoing links and the notes it names without a link.
     Outgoing,
+    /// The local graph of the open note.
+    LocalGraph,
 }
 
 /// The window's layout, as commands see it.

@@ -237,3 +237,86 @@ fn strict_line_breaks_join_a_paragraphs_lines_in_reading_view() {
     s.run("editor.setStrictLineBreaks", &json!({"value": true})).unwrap();
     assert_eq!(joins(&mut s), [true, false, false, false, false]);
 }
+
+/// The graph's settings: forces and display within their ranges, saved with the vault, used
+/// by `graph.data`; Reset leaves the groups. Colour groups: a search and a colour, the first
+/// group that finds a note wins, by name, tag, text or property.
+#[test]
+fn the_graph_has_forces_and_colour_groups() {
+    let (dir, mut s) = temp_vault("graph-settings");
+    std::fs::write(dir.join("A.md"), "---\nstatus: draft\n---\n[[B]] alpha #work\n").unwrap();
+    std::fs::write(dir.join("B.md"), "beta\n").unwrap();
+    std::fs::write(dir.join("C.md"), "gamma\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("graph.setForces", &json!({"repel": 300, "distance": 1e9})).unwrap();
+    s.run("graph.setDisplay", &json!({"nodeSize": 2, "arrows": true})).unwrap();
+    let g = &s.options.graph;
+    assert_eq!((g.repel, g.distance, g.node_size, g.arrows), (300.0, 500.0, 2.0, true), "kept in range");
+
+    s.run("graph.addGroup", &json!({"query": "tag:#work", "color": "#FF0000"})).unwrap();
+    s.run("graph.addGroup", &json!({"query": "beta"})).unwrap();
+    s.run("graph.addGroup", &json!({"query": "file:C"})).unwrap();
+    assert!(s.run("graph.addGroup", &json!({"query": "x", "color": "red"})).is_err());
+    let colours = |s: &mut Session| -> Vec<(String, serde_json::Value)> {
+        let d = s.run("graph.data", &json!({"layout": false})).unwrap();
+        d["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|n| (n["id"].as_str().unwrap().to_string(), n["color"].clone()))
+            .collect()
+    };
+    let got = colours(&mut s);
+    let of = |id: &str| got.iter().find(|(n, _)| n == id).map(|(_, c)| c.clone()).unwrap();
+    assert_eq!(of("A.md"), json!([255, 0, 0]));
+    assert_eq!(of("B.md"), json!([62, 127, 191]), "by its text, in the next colour");
+    assert_ne!(of("C.md"), json!(null));
+
+    s.run("graph.setGroup", &json!({"index": 0, "query": "[status:draft]", "color": "#00ff00"})).unwrap();
+    let got = colours(&mut s);
+    assert_eq!(
+        got.iter().find(|(n, _)| n == "A.md").map(|(_, c)| c.clone()),
+        Some(json!([0, 255, 0])),
+        "by a property"
+    );
+    s.run("graph.removeGroup", &json!({"index": 2})).unwrap();
+    assert!(s.run("graph.removeGroup", &json!({"index": 9})).is_err());
+    assert!(s.run("graph.setGroup", &json!({"index": 9, "query": "x"})).is_err());
+
+    let saved = std::fs::read_to_string(dir.join(".pyrite/options.json")).unwrap();
+    assert!(saved.contains("\"repel\": 300.0") && saved.contains("status:draft"), "{saved}");
+    let mut again = Session::new(Document::new());
+    again.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(again.options.graph, s.options.graph, "the vault keeps them");
+
+    s.run("graph.setForces", &json!({"repel": 10, "save": false})).unwrap();
+    assert!(
+        std::fs::read_to_string(dir.join(".pyrite/options.json")).unwrap().contains("\"repel\": 300.0"),
+        "not saved"
+    );
+    s.run("graph.resetSettings", &json!({})).unwrap();
+    assert_eq!(s.options.graph.repel, 140.0);
+    assert_eq!(s.options.graph.groups.len(), 2, "the groups stay");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A line knows which way its link goes, both ways when each note links to the other.
+#[test]
+fn the_graphs_lines_know_their_direction() {
+    use crate::graph_view::{BACKWARD, FORWARD};
+    let (dir, mut s) = temp_vault("graph-ways");
+    std::fs::write(dir.join("A.md"), "[[B]]\n").unwrap();
+    std::fs::write(dir.join("B.md"), "[[C]]\n").unwrap();
+    std::fs::write(dir.join("C.md"), "[[B]]\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let d = crate::graph_view::build(&s.graph, &crate::graph_view::GraphQuery::default());
+    let way = |x: &str, y: &str| {
+        let (a, b) = (d.index_of(x).unwrap() as u32, d.index_of(y).unwrap() as u32);
+        let at = d.links.iter().position(|l| *l == (a.min(b), a.max(b))).unwrap();
+        (d.ways[at], a < b)
+    };
+    assert_eq!(way("B.md", "C.md").0, FORWARD | BACKWARD);
+    let (ab, forward) = way("A.md", "B.md");
+    assert_eq!(ab, if forward { FORWARD } else { BACKWARD });
+    let _ = std::fs::remove_dir_all(&dir);
+}

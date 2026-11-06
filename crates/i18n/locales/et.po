@@ -2877,3 +2877,57 @@ msgstr "Selles arvutis ei leitud ühtegi sõnastikku: laadi üks alla või mää
 
 msgid "Settings › Spell check"
 msgstr "Sätted › Õigekirjakontroll"
+
+msgid "Set Graph Forces"
+msgstr "Määra graafi jõud"
+
+msgid "Set Graph Display"
+msgstr "Määra graafi kuva"
+
+msgid "Reset Graph Settings"
+msgstr "Lähtesta graafi seaded"
+
+msgid "New Colour Group"
+msgstr "Uus värvirühm"
+
+msgid "Change Colour Group"
+msgstr "Muuda värvirühma"
+
+msgid "Remove Colour Group"
+msgstr "Eemalda värvirühm"
+
+msgid "Show Local Graph"
+msgstr "Näita kohalikku graafi"
+
+msgid "Groups"
+msgstr "Rühmad"
+
+msgid "Display"
+msgstr "Kuva"
+
+msgid "Forces"
+msgstr "Jõud"
+
+msgid "Arrows"
+msgstr "Nooled"
+
+msgid "Text fade"
+msgstr "Teksti hajumine"
+
+msgid "Node size"
+msgstr "Sõlme suurus"
+
+msgid "Link thickness"
+msgstr "Lingi paksus"
+
+msgid "Center force"
+msgstr "Keskjõud"
+
+msgid "Repel force"
+msgstr "Tõukejõud"
+
+msgid "Link force"
+msgstr "Lingijõud"
+
+msgid "Link distance"
+msgstr "Lingi pikkus"

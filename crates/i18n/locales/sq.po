@@ -2881,3 +2881,57 @@ msgstr "Nuk u gjet asnjë fjalor në këtë kompjuter: shkarkoni një ose cakton
 
 msgid "Settings › Spell check"
 msgstr "Rregullime › Kontroll drejtshkrimor"
+
+msgid "Set Graph Forces"
+msgstr "Cakto forcat e grafit"
+
+msgid "Set Graph Display"
+msgstr "Cakto shfaqjen e grafit"
+
+msgid "Reset Graph Settings"
+msgstr "Rivendos cilësimet e grafit"
+
+msgid "New Colour Group"
+msgstr "Grup i ri ngjyrash"
+
+msgid "Change Colour Group"
+msgstr "Ndrysho grupin e ngjyrave"
+
+msgid "Remove Colour Group"
+msgstr "Hiq grupin e ngjyrave"
+
+msgid "Show Local Graph"
+msgstr "Shfaq grafin lokal"
+
+msgid "Groups"
+msgstr "Grupe"
+
+msgid "Display"
+msgstr "Shfaqja"
+
+msgid "Forces"
+msgstr "Forcat"
+
+msgid "Arrows"
+msgstr "Shigjeta"
+
+msgid "Text fade"
+msgstr "Zbehja e tekstit"
+
+msgid "Node size"
+msgstr "Madhësia e nyjës"
+
+msgid "Link thickness"
+msgstr "Trashësia e lidhjes"
+
+msgid "Center force"
+msgstr "Forca qendrore"
+
+msgid "Repel force"
+msgstr "Forca e shtytjes"
+
+msgid "Link force"
+msgstr "Forca e lidhjes"
+
+msgid "Link distance"
+msgstr "Distanca e lidhjes"

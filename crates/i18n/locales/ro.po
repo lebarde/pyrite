@@ -2883,3 +2883,57 @@ msgstr "Nu s-a găsit niciun dicționar pe acest computer: descărcați unul sau
 
 msgid "Settings › Spell check"
 msgstr "Setări › Verificare ortografică"
+
+msgid "Set Graph Forces"
+msgstr "Setează forțele grafului"
+
+msgid "Set Graph Display"
+msgstr "Setează afișarea grafului"
+
+msgid "Reset Graph Settings"
+msgstr "Resetează setările grafului"
+
+msgid "New Colour Group"
+msgstr "Grup de culoare nou"
+
+msgid "Change Colour Group"
+msgstr "Modifică grupul de culoare"
+
+msgid "Remove Colour Group"
+msgstr "Elimină grupul de culoare"
+
+msgid "Show Local Graph"
+msgstr "Afișează graful local"
+
+msgid "Groups"
+msgstr "Grupuri"
+
+msgid "Display"
+msgstr "Afișare"
+
+msgid "Forces"
+msgstr "Forțe"
+
+msgid "Arrows"
+msgstr "Săgeți"
+
+msgid "Text fade"
+msgstr "Estompare text"
+
+msgid "Node size"
+msgstr "Dimensiune nod"
+
+msgid "Link thickness"
+msgstr "Grosime legătură"
+
+msgid "Center force"
+msgstr "Forță centrală"
+
+msgid "Repel force"
+msgstr "Forță de respingere"
+
+msgid "Link force"
+msgstr "Forța legăturii"
+
+msgid "Link distance"
+msgstr "Distanța legăturii"

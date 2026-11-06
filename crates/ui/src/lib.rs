@@ -94,6 +94,8 @@ pub struct App {
     /// The graph view's picture and simulation (shown while `Session::graph_view` is set).
     pub graph: graph::GraphPane,
     /// The canvas board (shown while `Session::canvas` is set).
+    /// The local graph of the right panel.
+    side_graph: graph::GraphPane,
     pub board: canvas::CanvasPane,
     /// The settings window, while it is open.
     settings: Option<settings::Dialog>,
@@ -187,6 +189,7 @@ impl App {
             palette: None,
             explorer: Explorer::default(),
             backlinks: Backlinks::default(),
+            side_graph: graph::GraphPane::default(),
             search: panels::SearchPane::default(),
             tags_pane: panels::TagsPane::default(),
             bookmarks: bookmarks::BookmarksPane::default(),
@@ -656,6 +659,7 @@ impl App {
             borders(&ctx, &r.response, &explorer);
             ask = r.inner;
         }
+        let mut side_ask = None;
         let current = self.explorer.current().map(str::to_string);
         if layout.right_sidebar && !backlinks.hidden && !focus {
             let r = egui::Panel::right("backlinks")
@@ -675,6 +679,10 @@ impl App {
                         pyrite_engine::RightView::Outgoing => {
                             self.outgoing.show(ui, &mut self.look, &mut self.session, current.as_deref())
                         }
+                        pyrite_engine::RightView::LocalGraph => {
+                            side_ask = self.side_graph.show_side(ui, &mut self.look, &self.session);
+                            None
+                        }
                     };
                     switch.or(view)
                 });
@@ -683,6 +691,9 @@ impl App {
         }
         if let Some(ask) = ask {
             self.panel_ask(ask);
+        }
+        if let Some(ask) = side_ask {
+            self.graph_ask(ask);
         }
         let mut tab_ask = None;
         let mut empty_ask = None;

@@ -2884,3 +2884,57 @@ msgstr "Tietokoneelta ei löytynyt sanakirjaa: lataa sellainen tai aseta PYRITE_
 
 msgid "Settings › Spell check"
 msgstr "Asetukset › Oikoluku"
+
+msgid "Set Graph Forces"
+msgstr "Aseta graafin voimat"
+
+msgid "Set Graph Display"
+msgstr "Aseta graafin näyttö"
+
+msgid "Reset Graph Settings"
+msgstr "Palauta graafin asetukset"
+
+msgid "New Colour Group"
+msgstr "Uusi väriryhmä"
+
+msgid "Change Colour Group"
+msgstr "Muuta väriryhmää"
+
+msgid "Remove Colour Group"
+msgstr "Poista väriryhmä"
+
+msgid "Show Local Graph"
+msgstr "Näytä paikallinen graafi"
+
+msgid "Groups"
+msgstr "Ryhmät"
+
+msgid "Display"
+msgstr "Näyttö"
+
+msgid "Forces"
+msgstr "Voimat"
+
+msgid "Arrows"
+msgstr "Nuolet"
+
+msgid "Text fade"
+msgstr "Tekstin häivytys"
+
+msgid "Node size"
+msgstr "Solmun koko"
+
+msgid "Link thickness"
+msgstr "Linkin paksuus"
+
+msgid "Center force"
+msgstr "Keskivoima"
+
+msgid "Repel force"
+msgstr "Hylkimisvoima"
+
+msgid "Link force"
+msgstr "Linkkivoima"
+
+msgid "Link distance"
+msgstr "Linkin pituus"

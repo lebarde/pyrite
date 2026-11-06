@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (#10: Windows, macOS, web app) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (#11 closed: graph settings, colour groups, local graph in the side panel) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -11,12 +11,11 @@ gap closes.
 ## Ranked
 
 The order is the work order. Numbers are stable ids, not ranks: closed gaps keep their number
-(#1, #2, #3, #4, #5, #6, #7, #8, #9, #18, #19, #20 are closed) and new ones take the next free number.
+(#1, #2, #3, #4, #5, #6, #7, #8, #9, #11, #18, #19, #20 are closed) and new ones take the next free number.
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
 | 10 | **macOS, Windows and web builds; packaging** | — | Linux built and run; Windows cross-built, its tests passing under Wine, the window not yet tried; macOS type-checked for both architectures, neither linked nor run; a web app (`apps/pyrite-web`, a vault kept in the browser, a few MB) run in Chromium; the application icon is the owner's `assets/pyrite.svg` (`pyrite --install-desktop` gives Wayland desktops its desktop entry), no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
-| 11 | **Graph view, the rest** | — | global and local graph done (filters, folder colours, animated layout, SVG export, zoom commands, note menus, graph tabs, time-lapse); no force sliders, search-query colour groups, local graph in the sidebar | visual links | ~8 | [ui-parity.md](ui-parity.md) |
 | 12 | **Canvas, the rest** | — | boards in the JSON Canvas format (text, note, picture, link and group cards; arrows with labels; colours; undo), drawn and edited in the app, every change a command, text cards rendered as in Reading view; no arrow editing beyond delete, no card colour picker in the window, no embedded web pages | visual thinking | ~8 | [ui-parity.md](ui-parity.md) |
 | 13 | **PDF export, the rest** | — | `file.exportPdf`: A4/Letter, typography of Reading view, fonts embedded, text searchable, code in colour, callouts (with their icons), tasks' boxes, footnotes, math, Mermaid, pictures, page numbers, tables; no margins or landscape setting | sharing | ~2 | [file-format-parity.md](file-format-parity.md) |
 | 23 | **Code review of 2026-10-23, the rest** | — | measured (`cargo xtask bench`, `cargo xtask stats --comments --functions`) and performance done (R5: every frame within budget on 20,000 notes, 200,000 lines, 10,000 cards, 100 tabs; [performance.md](performance.md)); quick wins done (R6), the six longest functions cut (R7); left: the other long functions and the crate boundaries (R7), the explanations for whoever discovers the code (R8, with the owner) | the code's shape and its transmission | ~12 | [refactoring.md](refactoring.md) |
@@ -29,13 +28,14 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 - **Code health:** #23 (#17 closed)
 - **Editor and Markdown:** none open (#18, #20 closed)
 - **Vault, links and navigation:** none open (#19 closed)
-- **Metadata and visualizations:** #11, #12
+- **Metadata and visualizations:** #12 (#11 closed)
 - **Platform and ecosystem:** #10, #13, #14, #22
 
 ## Closed
 
 | Gap | Closed by |
 |---|---|
+| Graph view, the rest (#11) | 2026-11-06: forces and display (node size, link thickness, text fade, arrows) kept with the vault, colour groups by search (the search pane's language, the first group wins), a local graph in the right panel. Left out: a tag's dot takes no group colour; the local graph in the panel has no filters of its own |
 | Markdown rendering, the rest (#18) | 2026-11-06: the rest of Mermaid: user journeys, timelines, mind maps, Git graphs, quadrant charts, requirement, C4, Sankey and XY charts, in Live Preview, Reading view, the PDF and SVG. Left out: Git graphs and XY charts always drawn one way (`TB`, `horizontal`), C4's layout hints (`Rel_U`…) and styling, icons in mind maps |
 | Editor, the rest (#20) | 2026-11-06: moving lines, slash commands, multiple cursors, the selection dragged, spell check (`spell.*`: Hunspell dictionaries read by `spellbook`, those of the system or downloaded after a warning; several at once; misspelled words under a wavy line, corrections and Add to Dictionary on a right click; measured on French: 25 ms to load, 5 µs a word, 10 to 250 ms a suggestion list, on another thread). Left out: Ignore for a note, the added words' list in the settings, a dictionary removed from the window; copy and cut with several cursors take the main selection |
 | Navigation, the rest (#19) | 2026-11-06: page preview (`link.preview`: a note, a section, a block, a picture, shown read-only in a popover; on hovering a link in Reading view, with Mod in a note being edited, on the rows of the panels and the graph's dots; from the keyboard on the link under the caret), bookmark groups (read from a vault's Obsidian list, nested, folded, dragged; `bookmark.addGroup`, `bookmark.move`'s `place`). Left out: the settings to choose where a preview needs Mod; a folded group is forgotten when the window closes; removing a group keeps what it holds |
@@ -63,6 +63,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | #11 closed |
 | 2026-11-06 | minor | #10 narrowed: Windows under Wine, macOS checked, web app |
 | 2026-11-06 | minor | #18 closed: journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY |
 | 2026-11-06 | minor | #20 closed: spell check |

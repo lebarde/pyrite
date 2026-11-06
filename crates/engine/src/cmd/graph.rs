@@ -245,6 +245,14 @@ fn filters(mut q: GraphQuery, v: &Filters) -> Result<GraphQuery, CmdError> {
 }
 
 impl Session {
+    /// What the side panel's local graph shows: the active note, as far as the setting says,
+    /// with the graph view's last filters but its search.
+    pub fn side_graph_query(&self) -> Option<GraphQuery> {
+        let center = Some(active_note(self)?);
+        let depth = self.options.local_graph_depth.clamp(1, MAX_DEPTH);
+        Some(GraphQuery { center, depth, search: String::new(), ..self.graph_filters.clone() })
+    }
+
     /// What the graph view shows now: its filters, centred on the active note if local.
     pub fn graph_query(&self) -> Option<GraphQuery> {
         let view = self.tab.graph_view.as_ref()?;
@@ -353,12 +361,14 @@ fn asked(
         let n = s.graph.resolve(note).ok_or_else(|| CmdError::Params(format!("no note `{note}` in the vault")))?;
         q.center = Some(n.as_str().to_string());
     }
-    let d = graph_view::build(&s.graph, &q);
+    let mut d = graph_view::build(&s.graph, &q);
+    crate::cmd::graph_settings::colour_nodes(s, &mut d);
     if !layout {
         return Ok((q, d, None));
     }
     let ticks = ticks.unwrap_or(SETTLE_TICKS).min(MAX_TICKS);
     let mut l = Layout::new(d.nodes.len());
+    l.forces = s.options.graph.forces();
     l.settle(&d, ticks);
     Ok((q, d, Some(l)))
 }
@@ -446,7 +456,9 @@ fn export_svg(s: &mut Session, v: ExportSvg) -> CmdResult {
     let width = v.width.filter(|w| w.is_finite()).unwrap_or(1200.0).clamp(64.0, 16_384.0) as f32;
     let (q, d, l) = asked(s, v.note.as_deref(), &filters_of!(v, v.depth), None, true)?;
     let l = l.unwrap_or_default();
-    let look = graph_view::graph_look(s.appearance.theme());
+    let mut look = graph_view::graph_look(s.appearance.theme());
+    look.node_size = s.options.graph.node_size;
+    look.link_width = s.options.graph.link_width;
     let current = q.center.clone().or_else(|| active_note(s));
     let film = if v.animate == Some(true) {
         let seconds = v.seconds.filter(|x| x.is_finite()).unwrap_or(12.0).clamp(1.0, 600.0) as f32;

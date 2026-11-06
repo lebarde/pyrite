@@ -2864,3 +2864,57 @@ msgstr "이 컴퓨터에서 사전을 찾지 못했습니다. 사전을 다운�
 
 msgid "Settings › Spell check"
 msgstr "설정 › 맞춤법 검사"
+
+msgid "Set Graph Forces"
+msgstr "그래프 힘 설정"
+
+msgid "Set Graph Display"
+msgstr "그래프 표시 설정"
+
+msgid "Reset Graph Settings"
+msgstr "그래프 설정 초기화"
+
+msgid "New Colour Group"
+msgstr "새 색상 그룹"
+
+msgid "Change Colour Group"
+msgstr "색상 그룹 변경"
+
+msgid "Remove Colour Group"
+msgstr "색상 그룹 제거"
+
+msgid "Show Local Graph"
+msgstr "로컬 그래프 표시"
+
+msgid "Groups"
+msgstr "그룹"
+
+msgid "Display"
+msgstr "표시"
+
+msgid "Forces"
+msgstr "힘"
+
+msgid "Arrows"
+msgstr "화살표"
+
+msgid "Text fade"
+msgstr "텍스트 흐림"
+
+msgid "Node size"
+msgstr "노드 크기"
+
+msgid "Link thickness"
+msgstr "링크 두께"
+
+msgid "Center force"
+msgstr "중심력"
+
+msgid "Repel force"
+msgstr "척력"
+
+msgid "Link force"
+msgstr "링크 힘"
+
+msgid "Link distance"
+msgstr "링크 거리"

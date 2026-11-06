@@ -2888,3 +2888,57 @@ msgstr "Ma nstab l-ebda dizzjunarju fuq dan il-kompjuter: niżżel wieħed, jew 
 
 msgid "Settings › Spell check"
 msgstr "Settings › Kontroll tal-ortografija"
+
+msgid "Set Graph Forces"
+msgstr "Issettja l-forzi tal-graff"
+
+msgid "Set Graph Display"
+msgstr "Issettja l-wiri tal-graff"
+
+msgid "Reset Graph Settings"
+msgstr "Irrisettja s-settings tal-graff"
+
+msgid "New Colour Group"
+msgstr "Grupp ġdid ta’ kuluri"
+
+msgid "Change Colour Group"
+msgstr "Ibdel il-grupp ta’ kuluri"
+
+msgid "Remove Colour Group"
+msgstr "Neħħi l-grupp ta’ kuluri"
+
+msgid "Show Local Graph"
+msgstr "Uri l-graff lokali"
+
+msgid "Groups"
+msgstr "Gruppi"
+
+msgid "Display"
+msgstr "Wiri"
+
+msgid "Forces"
+msgstr "Forzi"
+
+msgid "Arrows"
+msgstr "Vleġeġ"
+
+msgid "Text fade"
+msgstr "Tbiddil tat-test"
+
+msgid "Node size"
+msgstr "Daqs tan-nodu"
+
+msgid "Link thickness"
+msgstr "Ħxuna tal-link"
+
+msgid "Center force"
+msgstr "Forza ċentrali"
+
+msgid "Repel force"
+msgstr "Forza ta’ repulsjoni"
+
+msgid "Link force"
+msgstr "Forza tal-link"
+
+msgid "Link distance"
+msgstr "Distanza tal-link"

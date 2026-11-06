@@ -2873,3 +2873,57 @@ msgstr "Không tìm thấy từ điển trên máy tính này: hãy tải một 
 
 msgid "Settings › Spell check"
 msgstr "Cài đặt › Kiểm tra chính tả"
+
+msgid "Set Graph Forces"
+msgstr "Đặt lực của đồ thị"
+
+msgid "Set Graph Display"
+msgstr "Đặt hiển thị đồ thị"
+
+msgid "Reset Graph Settings"
+msgstr "Đặt lại cài đặt đồ thị"
+
+msgid "New Colour Group"
+msgstr "Nhóm màu mới"
+
+msgid "Change Colour Group"
+msgstr "Đổi nhóm màu"
+
+msgid "Remove Colour Group"
+msgstr "Xóa nhóm màu"
+
+msgid "Show Local Graph"
+msgstr "Hiện đồ thị cục bộ"
+
+msgid "Groups"
+msgstr "Nhóm"
+
+msgid "Display"
+msgstr "Hiển thị"
+
+msgid "Forces"
+msgstr "Lực"
+
+msgid "Arrows"
+msgstr "Mũi tên"
+
+msgid "Text fade"
+msgstr "Mờ dần văn bản"
+
+msgid "Node size"
+msgstr "Kích thước nút"
+
+msgid "Link thickness"
+msgstr "Độ dày liên kết"
+
+msgid "Center force"
+msgstr "Lực trung tâm"
+
+msgid "Repel force"
+msgstr "Lực đẩy"
+
+msgid "Link force"
+msgstr "Lực liên kết"
+
+msgid "Link distance"
+msgstr "Khoảng cách liên kết"

@@ -2881,3 +2881,57 @@ msgstr "V tomto počítači sa nenašiel žiadny slovník: stiahnite si ho alebo
 
 msgid "Settings › Spell check"
 msgstr "Nastavenia › Kontrola pravopisu"
+
+msgid "Set Graph Forces"
+msgstr "Nastaviť sily grafu"
+
+msgid "Set Graph Display"
+msgstr "Nastaviť zobrazenie grafu"
+
+msgid "Reset Graph Settings"
+msgstr "Obnoviť nastavenia grafu"
+
+msgid "New Colour Group"
+msgstr "Nová farebná skupina"
+
+msgid "Change Colour Group"
+msgstr "Zmeniť farebnú skupinu"
+
+msgid "Remove Colour Group"
+msgstr "Odstrániť farebnú skupinu"
+
+msgid "Show Local Graph"
+msgstr "Zobraziť miestny graf"
+
+msgid "Groups"
+msgstr "Skupiny"
+
+msgid "Display"
+msgstr "Zobrazenie"
+
+msgid "Forces"
+msgstr "Sily"
+
+msgid "Arrows"
+msgstr "Šípky"
+
+msgid "Text fade"
+msgstr "Prelínanie textu"
+
+msgid "Node size"
+msgstr "Veľkosť uzla"
+
+msgid "Link thickness"
+msgstr "Hrúbka odkazu"
+
+msgid "Center force"
+msgstr "Sila k stredu"
+
+msgid "Repel force"
+msgstr "Odpudivá sila"
+
+msgid "Link force"
+msgstr "Sila odkazu"
+
+msgid "Link distance"
+msgstr "Dĺžka odkazu"

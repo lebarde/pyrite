@@ -3441,3 +3441,70 @@ fn an_atlas_rebuilt_early_is_noticed() {
     look.note_atlas((0.3, 1.0));
     assert_eq!(look.fonts_key(), steady, "nothing rebuilt");
 }
+
+/// The right panel shows the open note's local graph, which follows the note; a dot's colour
+/// comes from the first group that finds it.
+#[test]
+fn the_side_panel_shows_the_notes_local_graph() {
+    let (dir, mut s) = vault("side-graph");
+    std::fs::write(dir.join("C.md"), "alone\n").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("workspace.showLocalGraph", &json!({})).unwrap();
+    s.run("graph.addGroup", &json!({"query": "file:B", "color": "#102030"})).unwrap();
+    let mut h = harness(s);
+    h.run_steps(2);
+    let ids = |h: &Harness<'static, App>| -> Vec<String> {
+        let mut v: Vec<String> = h.state().side_graph.data().nodes.iter().map(|n| n.id.clone()).collect();
+        v.sort();
+        v
+    };
+    assert_eq!(ids(&h), ["A.md", "sub/B.md"], "the note and what links to it");
+    let b = h.state().side_graph.data().nodes.iter().find(|n| n.id == "sub/B.md").unwrap();
+    assert_eq!(b.color, Some([16, 32, 48]));
+    h.state_mut().run("file.open", json!({"path": "C.md"}));
+    h.run_steps(2);
+    assert_eq!(ids(&h), ["C.md"], "it follows the open note");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Over the graph view: a force changed heats the simulation up again with it; sections of
+/// settings open; a new group shows.
+#[test]
+fn the_graph_views_settings_act_on_it() {
+    let (dir, mut s) = vault("graph-settings");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("graph.openGlobal", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run_steps(2);
+    for _ in 0..600 {
+        h.step();
+        if !h.state().graph.moving() {
+            break;
+        }
+    }
+    assert!(!h.state().graph.moving(), "it settled");
+    h.state_mut().run("graph.setForces", json!({"repel": 500}));
+    h.run_steps(2);
+    assert!(h.state().graph.moving(), "the new force moves the dots");
+    h.get_by_label("Groups").click();
+    h.run_steps(2);
+    h.get_by_label("New Colour Group").click();
+    h.run_steps(2);
+    assert_eq!(h.state().session.options.graph.groups.len(), 1);
+    h.get_by_label("Display").click();
+    h.run_steps(2);
+    assert!(h.query_by_label("Node size").is_some());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// In a narrow window the formatting bar wraps: every button stays inside the note's pane,
+/// where a click reaches it.
+#[test]
+fn the_formatting_bar_stays_in_a_narrow_pane() {
+    let mut h = harness(Session::new(pyrite_engine::model::Document::from_text("text").unwrap()));
+    h.run();
+    let panel_left = h.get_by_label("Show Backlinks").rect().min.x;
+    let bar = h.get_by_label("Insert Diagram").rect();
+    assert!(bar.max.x <= panel_left, "{bar:?} reaches past {panel_left}");
+}

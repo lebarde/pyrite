@@ -2865,3 +2865,57 @@ msgstr "このコンピューターに辞書が見つかりません。ダウン
 
 msgid "Settings › Spell check"
 msgstr "設定 › スペルチェック"
+
+msgid "Set Graph Forces"
+msgstr "グラフの力を設定"
+
+msgid "Set Graph Display"
+msgstr "グラフの表示を設定"
+
+msgid "Reset Graph Settings"
+msgstr "グラフ設定をリセット"
+
+msgid "New Colour Group"
+msgstr "新しい色グループ"
+
+msgid "Change Colour Group"
+msgstr "色グループを変更"
+
+msgid "Remove Colour Group"
+msgstr "色グループを削除"
+
+msgid "Show Local Graph"
+msgstr "ローカルグラフを表示"
+
+msgid "Groups"
+msgstr "グループ"
+
+msgid "Display"
+msgstr "表示"
+
+msgid "Forces"
+msgstr "力"
+
+msgid "Arrows"
+msgstr "矢印"
+
+msgid "Text fade"
+msgstr "テキストのフェード"
+
+msgid "Node size"
+msgstr "ノードのサイズ"
+
+msgid "Link thickness"
+msgstr "リンクの太さ"
+
+msgid "Center force"
+msgstr "中心力"
+
+msgid "Repel force"
+msgstr "反発力"
+
+msgid "Link force"
+msgstr "リンクの力"
+
+msgid "Link distance"
+msgstr "リンクの距離"

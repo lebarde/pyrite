@@ -2863,3 +2863,57 @@ msgstr "此電腦上找不到字典：請下載一部，或設定 PYRITE_DICT_DI
 
 msgid "Settings › Spell check"
 msgstr "設定 › 拼字檢查"
+
+msgid "Set Graph Forces"
+msgstr "設定關聯圖力度"
+
+msgid "Set Graph Display"
+msgstr "設定關聯圖顯示"
+
+msgid "Reset Graph Settings"
+msgstr "重設關聯圖設定"
+
+msgid "New Colour Group"
+msgstr "新增色彩群組"
+
+msgid "Change Colour Group"
+msgstr "變更色彩群組"
+
+msgid "Remove Colour Group"
+msgstr "移除色彩群組"
+
+msgid "Show Local Graph"
+msgstr "顯示局部關聯圖"
+
+msgid "Groups"
+msgstr "群組"
+
+msgid "Display"
+msgstr "顯示"
+
+msgid "Forces"
+msgstr "力度"
+
+msgid "Arrows"
+msgstr "箭頭"
+
+msgid "Text fade"
+msgstr "文字淡出"
+
+msgid "Node size"
+msgstr "節點大小"
+
+msgid "Link thickness"
+msgstr "連線粗細"
+
+msgid "Center force"
+msgstr "中心力"
+
+msgid "Repel force"
+msgstr "排斥力"
+
+msgid "Link force"
+msgstr "連線力"
+
+msgid "Link distance"
+msgstr "連線距離"

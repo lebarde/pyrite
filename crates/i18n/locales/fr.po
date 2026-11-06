@@ -2977,3 +2977,57 @@ msgstr "Aucun dictionnaire trouvé sur cet ordinateur : téléchargez-en un, ou
 
 msgid "Settings › Spell check"
 msgstr "Réglages › Correcteur orthographique"
+
+msgid "Set Graph Forces"
+msgstr "Définir les forces du graphe"
+
+msgid "Set Graph Display"
+msgstr "Définir l’affichage du graphe"
+
+msgid "Reset Graph Settings"
+msgstr "Réinitialiser les réglages du graphe"
+
+msgid "New Colour Group"
+msgstr "Nouveau groupe de couleur"
+
+msgid "Change Colour Group"
+msgstr "Modifier le groupe de couleur"
+
+msgid "Remove Colour Group"
+msgstr "Retirer le groupe de couleur"
+
+msgid "Show Local Graph"
+msgstr "Afficher le graphe local"
+
+msgid "Groups"
+msgstr "Groupes"
+
+msgid "Display"
+msgstr "Affichage"
+
+msgid "Forces"
+msgstr "Forces"
+
+msgid "Arrows"
+msgstr "Flèches"
+
+msgid "Text fade"
+msgstr "Apparition du texte"
+
+msgid "Node size"
+msgstr "Taille des nœuds"
+
+msgid "Link thickness"
+msgstr "Épaisseur des liens"
+
+msgid "Center force"
+msgstr "Force centrale"
+
+msgid "Repel force"
+msgstr "Force de répulsion"
+
+msgid "Link force"
+msgstr "Force des liens"
+
+msgid "Link distance"
+msgstr "Distance des liens"

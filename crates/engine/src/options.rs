@@ -120,6 +120,8 @@ pub struct Options {
     pub time_format: String,
     /// How many links away a local graph reaches when it opens (1 to 5).
     pub local_graph_depth: usize,
+    /// The graph view's forces, display and colour groups.
+    pub graph: crate::graph_view::settings::GraphSettings,
     /// Opening the vault reopens the tabs that were open when it was left.
     pub restore_tabs: bool,
     /// How notes show their properties.
@@ -155,6 +157,7 @@ impl Default for Options {
             date_format: "YYYY-MM-DD".into(),
             time_format: "HH:mm".into(),
             local_graph_depth: 2,
+            graph: Default::default(),
             restore_tabs: true,
             properties_display: PropertiesDisplay::Visible,
             focus_dim: false,
@@ -217,6 +220,7 @@ impl Options {
             self.new_note_name = DEFAULT_NOTE_NAME.into();
         }
         self.local_graph_depth = self.local_graph_depth.clamp(1, crate::graph_view::MAX_DEPTH);
+        self.graph = std::mem::take(&mut self.graph).clamped();
         self.snapshot_minutes = self.snapshot_minutes.min(MAX_SNAPSHOT_MINUTES);
         self.snapshot_days = self.snapshot_days.clamp(1, MAX_SNAPSHOT_DAYS);
         // What isn't a key is dropped, the command keeps its default.

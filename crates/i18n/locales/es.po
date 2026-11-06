@@ -2974,3 +2974,57 @@ msgstr "No se encontró ningún diccionario en este ordenador: descarga uno o de
 
 msgid "Settings › Spell check"
 msgstr "Ajustes › Corrector ortográfico"
+
+msgid "Set Graph Forces"
+msgstr "Definir fuerzas del grafo"
+
+msgid "Set Graph Display"
+msgstr "Definir visualización del grafo"
+
+msgid "Reset Graph Settings"
+msgstr "Restablecer ajustes del grafo"
+
+msgid "New Colour Group"
+msgstr "Nuevo grupo de color"
+
+msgid "Change Colour Group"
+msgstr "Cambiar grupo de color"
+
+msgid "Remove Colour Group"
+msgstr "Quitar grupo de color"
+
+msgid "Show Local Graph"
+msgstr "Mostrar grafo local"
+
+msgid "Groups"
+msgstr "Grupos"
+
+msgid "Display"
+msgstr "Visualización"
+
+msgid "Forces"
+msgstr "Fuerzas"
+
+msgid "Arrows"
+msgstr "Flechas"
+
+msgid "Text fade"
+msgstr "Atenuación del texto"
+
+msgid "Node size"
+msgstr "Tamaño del nodo"
+
+msgid "Link thickness"
+msgstr "Grosor del enlace"
+
+msgid "Center force"
+msgstr "Fuerza central"
+
+msgid "Repel force"
+msgstr "Fuerza de repulsión"
+
+msgid "Link force"
+msgstr "Fuerza de enlace"
+
+msgid "Link distance"
+msgstr "Distancia de enlace"

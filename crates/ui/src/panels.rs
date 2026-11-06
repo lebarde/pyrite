@@ -13,6 +13,9 @@ use serde_json::{Value, json};
 use crate::look::{Look, color, paint_box, tint};
 use crate::shell::{Ask, BACKLINKS, EXPLORER, row};
 
+/// Between a panel's view buttons.
+const BUTTON_GAP: f32 = 4.0;
+
 /// The view buttons of a panel: (command, icon, active).
 pub fn switcher(
     ui: &mut egui::Ui,
@@ -22,7 +25,9 @@ pub fn switcher(
     views: &[(&'static str, bool)],
 ) -> Option<Ask> {
     let mut ask = None;
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
+        // Close together, and wrapped: a panel's buttons never widen it, which narrows the note.
+        ui.spacing_mut().item_spacing.x = BUTTON_GAP;
         for &(id, on) in views {
             let Some(spec) = s.registry().get(id) else { continue };
             if icon_button(ui, look, panel, spec.icon, tr(spec.label), s.shortcut(spec), Some(on)).clicked() && !on {
@@ -123,6 +128,7 @@ pub fn right_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option
             ("workspace.showOutline", v == RightView::Outline),
             ("workspace.showProperties", v == RightView::Properties),
             ("workspace.showOutgoing", v == RightView::Outgoing),
+            ("workspace.showLocalGraph", v == RightView::LocalGraph),
         ],
     )
 }

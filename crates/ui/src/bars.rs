@@ -159,7 +159,8 @@ impl App {
         } else {
             None
         };
-        ui.horizontal(|ui| {
+        // Wrapped: in a narrow pane its last buttons go on a second row, not under the panel.
+        ui.horizontal_wrapped(|ui| {
             for (g, group) in FORMATBAR.iter().enumerate() {
                 if g > 0 {
                     ui.separator();

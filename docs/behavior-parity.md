@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (the other Mermaid diagrams) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (graph settings) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
@@ -50,6 +50,8 @@ changes, change it here and in the tests together. A row without a test is a wis
 | A drag from inside the selection (`edit.moveSelection`) | the text moves where it is let go, and stays selected there; with Mod it is copied; let go inside itself nothing moves. Only within a note, not with several cursors | `the_selection_moves_or_copies`, `the_selection_is_dragged_to_another_line` |
 | Spell check (`spell.toggle`, `spell.toggleLanguage`, `spell.check`, `spell.suggest`, `spell.addWord`, `spell.removeWord`) | prose only: code, math, links, tags, footnotes, comments and a callout's type aren't read, nor a word touching a digit. Words get a wavy line, but not the one the caret is in, and not in Reading view. A right click on one offers up to five corrections, which replace it (one undo step), and Add to Dictionary, for every vault. A word is right if any dictionary in use knows it. Without a choice, the dictionary of the window's language. Obsidian's comes from Chromium; here the dictionaries are the system's (`PYRITE_DICT_DIRS` adds folders) or downloaded | `spelling_is_checked_with_the_dictionary_chosen`, `a_latin_1_dictionary_is_read`, `a_misspelled_word_offers_corrections` |
 | Download Dictionary (`spell.download`) | the window says first that this goes on the network, to GitHub, what GitHub sees, and that Hunspell has no part in it; Cancel has the focus. A command must give `acceptNetwork: true`. Nothing else in Pyrite goes on the network | `downloading_a_dictionary_warns_first` |
+| The graph's settings (`graph.setForces`, `graph.setDisplay`, `graph.addGroup`, `graph.setGroup`, `graph.removeGroup`, `graph.resetSettings`) | sliders act as they move and are saved when let go, with the vault; a dot takes the colour of the first group whose search finds its note, the theme's colours marking the open note and the dot under the pointer; arrows show a link's direction, hidden when zoomed out; Reset leaves the groups | `the_graph_has_forces_and_colour_groups`, `the_graphs_lines_know_their_direction`, `the_graph_views_settings_act_on_it` |
+| The right panel's graph (`workspace.showLocalGraph`) | the open note's local graph, following it, as deep as Settings › Graph says, with the graph view's last filters | `the_side_panel_shows_the_notes_local_graph` |
 | `Mod+Left` / `Mod+Right` (macOS: `Alt`) | the caret skips spaces, then one word (letters, digits, `_`) or one run of punctuation; at a paragraph's end it goes to the next paragraph; `Shift` extends (confirmed by the owner) | `word_moves_skip_spaces_then_one_word_or_punctuation_run` |
 | `Mod+Up` / `Mod+Down` | the caret goes to the start of the paragraph (source line), else the previous one / the next one's start, over blank lines; `Shift` extends (owner's request, confirmed) | `paragraph_moves_go_to_paragraph_starts_over_blank_lines` |
 | `Mod+Backspace` / `Mod+Delete` (macOS: `Alt`) | delete back to the word's start / up to its end; at a paragraph's edge, join the paragraphs; a selection is deleted instead | `delete_word_backward_and_forward` |
@@ -127,6 +129,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | Graph settings, colour groups, local graph in the right panel |
 | 2026-11-06 | minor | Mermaid: journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY |
 | 2026-11-06 | minor | Spell check |
 | 2026-11-06 | minor | Multiple cursors, dragging text |

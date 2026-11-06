@@ -2883,3 +2883,57 @@ msgstr "На этом компьютере словарь не найден: с�
 
 msgid "Settings › Spell check"
 msgstr "Настройки › Проверка орфографии"
+
+msgid "Set Graph Forces"
+msgstr "Задать силы графа"
+
+msgid "Set Graph Display"
+msgstr "Задать вид графа"
+
+msgid "Reset Graph Settings"
+msgstr "Сбросить настройки графа"
+
+msgid "New Colour Group"
+msgstr "Новая цветовая группа"
+
+msgid "Change Colour Group"
+msgstr "Изменить цветовую группу"
+
+msgid "Remove Colour Group"
+msgstr "Удалить цветовую группу"
+
+msgid "Show Local Graph"
+msgstr "Показать локальный граф"
+
+msgid "Groups"
+msgstr "Группы"
+
+msgid "Display"
+msgstr "Вид"
+
+msgid "Forces"
+msgstr "Силы"
+
+msgid "Arrows"
+msgstr "Стрелки"
+
+msgid "Text fade"
+msgstr "Исчезание текста"
+
+msgid "Node size"
+msgstr "Размер узла"
+
+msgid "Link thickness"
+msgstr "Толщина связи"
+
+msgid "Center force"
+msgstr "Сила к центру"
+
+msgid "Repel force"
+msgstr "Сила отталкивания"
+
+msgid "Link force"
+msgstr "Сила связи"
+
+msgid "Link distance"
+msgstr "Длина связи"

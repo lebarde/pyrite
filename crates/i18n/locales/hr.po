@@ -2883,3 +2883,57 @@ msgstr "Na ovom računalu nije pronađen rječnik: preuzmite ga ili postavite PY
 
 msgid "Settings › Spell check"
 msgstr "Postavke › Provjera pravopisa"
+
+msgid "Set Graph Forces"
+msgstr "Postavi sile grafa"
+
+msgid "Set Graph Display"
+msgstr "Postavi prikaz grafa"
+
+msgid "Reset Graph Settings"
+msgstr "Vrati postavke grafa"
+
+msgid "New Colour Group"
+msgstr "Nova skupina boja"
+
+msgid "Change Colour Group"
+msgstr "Promijeni skupinu boja"
+
+msgid "Remove Colour Group"
+msgstr "Ukloni skupinu boja"
+
+msgid "Show Local Graph"
+msgstr "Prikaži lokalni graf"
+
+msgid "Groups"
+msgstr "Skupine"
+
+msgid "Display"
+msgstr "Prikaz"
+
+msgid "Forces"
+msgstr "Sile"
+
+msgid "Arrows"
+msgstr "Strelice"
+
+msgid "Text fade"
+msgstr "Blijeđenje teksta"
+
+msgid "Node size"
+msgstr "Veličina čvora"
+
+msgid "Link thickness"
+msgstr "Debljina veze"
+
+msgid "Center force"
+msgstr "Sila prema središtu"
+
+msgid "Repel force"
+msgstr "Sila odbijanja"
+
+msgid "Link force"
+msgstr "Sila veze"
+
+msgid "Link distance"
+msgstr "Duljina veze"

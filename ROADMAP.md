@@ -63,6 +63,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-06 | #11 closed: the graph's forces and display, colour groups by search, arrows, a local graph in the right panel |
 | 2026-11-06 | #10: the web app (`apps/pyrite-web`, built by `trunk`: the same window on a canvas, a vault in `engine::memfs` kept in the browser's local storage); Windows cross-built, every test run under Wine; macOS type-checked; glyphs garbled by an atlas rebuilt after the first frames fixed |
 | 2026-11-06 | #18 closed: the rest of Mermaid (journey, timeline, mindmap, gitGraph, quadrantChart, requirementDiagram, C4, sankey-beta, xychart-beta) |
 | 2026-11-06 | #20 closed: spell check (`spell.*`, `spellbook`, Hunspell dictionaries of the system, or downloaded from a collection on GitHub after a warning: the owner's decision, Pyrite's only network use) |

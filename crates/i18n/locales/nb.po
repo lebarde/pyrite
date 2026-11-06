@@ -2876,3 +2876,57 @@ msgstr "Fant ingen ordbok på denne datamaskinen: last ned en, eller angi PYRITE
 
 msgid "Settings › Spell check"
 msgstr "Innstillinger › Stavekontroll"
+
+msgid "Set Graph Forces"
+msgstr "Angi grafens krefter"
+
+msgid "Set Graph Display"
+msgstr "Angi grafens visning"
+
+msgid "Reset Graph Settings"
+msgstr "Tilbakestill grafinnstillinger"
+
+msgid "New Colour Group"
+msgstr "Ny fargegruppe"
+
+msgid "Change Colour Group"
+msgstr "Endre fargegruppe"
+
+msgid "Remove Colour Group"
+msgstr "Fjern fargegruppe"
+
+msgid "Show Local Graph"
+msgstr "Vis lokal graf"
+
+msgid "Groups"
+msgstr "Grupper"
+
+msgid "Display"
+msgstr "Visning"
+
+msgid "Forces"
+msgstr "Krefter"
+
+msgid "Arrows"
+msgstr "Piler"
+
+msgid "Text fade"
+msgstr "Tekstutfasing"
+
+msgid "Node size"
+msgstr "Nodestørrelse"
+
+msgid "Link thickness"
+msgstr "Lenketykkelse"
+
+msgid "Center force"
+msgstr "Senterkraft"
+
+msgid "Repel force"
+msgstr "Frastøtende kraft"
+
+msgid "Link force"
+msgstr "Lenkekraft"
+
+msgid "Link distance"
+msgstr "Lenkeavstand"

@@ -2975,3 +2975,57 @@ msgstr "Nessun dizionario trovato su questo computer: scaricane uno o imposta PY
 
 msgid "Settings › Spell check"
 msgstr "Impostazioni › Controllo ortografico"
+
+msgid "Set Graph Forces"
+msgstr "Imposta forze del grafo"
+
+msgid "Set Graph Display"
+msgstr "Imposta visualizzazione del grafo"
+
+msgid "Reset Graph Settings"
+msgstr "Reimposta impostazioni del grafo"
+
+msgid "New Colour Group"
+msgstr "Nuovo gruppo di colore"
+
+msgid "Change Colour Group"
+msgstr "Modifica gruppo di colore"
+
+msgid "Remove Colour Group"
+msgstr "Rimuovi gruppo di colore"
+
+msgid "Show Local Graph"
+msgstr "Mostra grafo locale"
+
+msgid "Groups"
+msgstr "Gruppi"
+
+msgid "Display"
+msgstr "Visualizzazione"
+
+msgid "Forces"
+msgstr "Forze"
+
+msgid "Arrows"
+msgstr "Frecce"
+
+msgid "Text fade"
+msgstr "Dissolvenza del testo"
+
+msgid "Node size"
+msgstr "Dimensione dei nodi"
+
+msgid "Link thickness"
+msgstr "Spessore dei collegamenti"
+
+msgid "Center force"
+msgstr "Forza centrale"
+
+msgid "Repel force"
+msgstr "Forza di repulsione"
+
+msgid "Link force"
+msgstr "Forza dei collegamenti"
+
+msgid "Link distance"
+msgstr "Distanza dei collegamenti"

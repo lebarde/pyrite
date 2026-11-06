@@ -69,6 +69,10 @@ Bookmarks|Edit|Bookmark Folder|bookmark.addFolder
 Bookmarks|Edit|Bookmark Search|bookmark.addSearch
 Bookmarks|Edit|Remove, Rename, Reorder Bookmarks|bookmark.remove
 Bookmarks|Edit|Bookmark Groups|bookmark.addGroup
+Graph|View|Graph Forces|graph.setForces
+Graph|View|Graph Display|graph.setDisplay
+Graph|View|Graph Colour Groups|graph.addGroup
+Graph|View|Local Graph in the Sidebar|workspace.showLocalGraph
 Edit|Lines|Move Line Up|edit.moveLineUp
 Edit|Lines|Move Line Down|edit.moveLineDown
 Edit|Selection|Multiple Cursors|select.addCursor

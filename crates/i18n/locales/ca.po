@@ -2883,3 +2883,57 @@ msgstr "No s’ha trobat cap diccionari en aquest ordinador: baixeu-ne un o defi
 
 msgid "Settings › Spell check"
 msgstr "Configuració › Correcció ortogràfica"
+
+msgid "Set Graph Forces"
+msgstr "Defineix les forces del graf"
+
+msgid "Set Graph Display"
+msgstr "Defineix la visualització del graf"
+
+msgid "Reset Graph Settings"
+msgstr "Restableix la configuració del graf"
+
+msgid "New Colour Group"
+msgstr "Grup de color nou"
+
+msgid "Change Colour Group"
+msgstr "Canvia el grup de color"
+
+msgid "Remove Colour Group"
+msgstr "Elimina el grup de color"
+
+msgid "Show Local Graph"
+msgstr "Mostra el graf local"
+
+msgid "Groups"
+msgstr "Grups"
+
+msgid "Display"
+msgstr "Visualització"
+
+msgid "Forces"
+msgstr "Forces"
+
+msgid "Arrows"
+msgstr "Fletxes"
+
+msgid "Text fade"
+msgstr "Esvaïment del text"
+
+msgid "Node size"
+msgstr "Mida del node"
+
+msgid "Link thickness"
+msgstr "Gruix de l’enllaç"
+
+msgid "Center force"
+msgstr "Força central"
+
+msgid "Repel force"
+msgstr "Força de repulsió"
+
+msgid "Link force"
+msgstr "Força d’enllaç"
+
+msgid "Link distance"
+msgstr "Distància d’enllaç"

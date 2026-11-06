@@ -97,8 +97,16 @@ fn coincident_dots_and_hostile_forces_stay_finite() {
     assert!(l.x.iter().chain(&l.y).all(|v| v.is_finite()));
     // Many dots: the quadtree handles them all.
     let big = GraphData {
+        ways: Vec::new(),
         nodes: (0..3000)
-            .map(|i| GraphNode { id: i.to_string(), label: String::new(), kind: NodeKind::Note, group: 0, degree: 0 })
+            .map(|i| GraphNode {
+                id: i.to_string(),
+                label: String::new(),
+                kind: NodeKind::Note,
+                group: 0,
+                degree: 0,
+                color: None,
+            })
             .collect(),
         links: Vec::new(),
         truncated: false,

@@ -778,10 +778,6 @@ msgstr "Full screen"
 msgid "View › Full Screen"
 msgstr "View › Full screen"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Full screen mode"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Mga setting › Full screen"
@@ -2203,22 +2199,6 @@ msgid "Hidden"
 msgstr "Nakatago"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Full screen mode"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Ang ipinapakita ng F11: ang buong window, o focus mode na tala lang"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normal: ang buong window"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Focus mode: tala lang"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Focus mode: palabuin ang ibang talata"
 
@@ -2810,3 +2790,6 @@ msgstr "I-preview ang link"
 
 msgid "Search"
 msgstr "Paghahanap"
+
+msgid "Toggle Focus Mode"
+msgstr "I-toggle ang Focus Mode"

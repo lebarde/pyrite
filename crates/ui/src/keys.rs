@@ -122,12 +122,12 @@ impl App {
         }
         // Escape leaves Focus Mode.
         if key == Key::Escape && self.session.focus_mode() {
-            self.run("workspace.toggleFullscreen", json!({"value": false}));
+            self.run("workspace.toggleFocusMode", json!({"value": false}));
             return;
         }
         // Over the graph, Escape closes it (or stops its time-lapse), Space plays or pauses the
         // time-lapse, + - 0 zoom, and the note's editing keys do nothing.
-        if self.session.tab.graph_view.is_some() && !modifiers.command && !modifiers.alt {
+        if self.session.tab.graph_view.is_some() && !modifiers.command && !modifiers.alt && key != Key::F11 {
             if key == Key::Space && self.graph.toggle_film() {
                 return;
             }
@@ -135,7 +135,6 @@ impl App {
                 return;
             }
             let id = match key {
-                Key::F11 => Some("workspace.toggleFullscreen"),
                 Key::Escape => Some("graph.close"),
                 Key::Plus | Key::Equals => Some("graph.zoomIn"),
                 Key::Minus => Some("graph.zoomOut"),

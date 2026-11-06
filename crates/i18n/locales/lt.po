@@ -781,10 +781,6 @@ msgstr "Visas ekranas"
 msgid "View › Full Screen"
 msgstr "Rodinys › Visas ekranas"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Viso ekrano režimas"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Nustatymai › Visas ekranas"
@@ -2204,22 +2200,6 @@ msgid "Hidden"
 msgstr "Paslėpta"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Viso ekrano režimas"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Ką rodo F11: visą langą arba susikaupimo režimą tik su pastaba"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Įprastas: visas langas"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Susikaupimo režimas: tik pastaba"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Susikaupimo režimas: pritemdyti kitas pastraipas"
 
@@ -2807,3 +2787,6 @@ msgstr "Nuorodos peržiūra"
 
 msgid "Search"
 msgstr "Paieška"
+
+msgid "Toggle Focus Mode"
+msgstr "Perjungti susitelkimo režimą"

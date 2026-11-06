@@ -70,26 +70,6 @@ impl FileSort {
     }
 }
 
-/// What full screen (F11) shows.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum FullscreenMode {
-    /// The whole window, panels included.
-    #[default]
-    Normal,
-    /// Only the note: no bars, no panels, no tabs (and the Focus settings).
-    Focus,
-}
-
-impl FullscreenMode {
-    pub fn name(self) -> &'static str {
-        match self {
-            FullscreenMode::Normal => "normal",
-            FullscreenMode::Focus => "focus",
-        }
-    }
-}
-
 /// How a note shows its properties on top (Obsidian's "Properties in document"). In Source
 /// mode they always show as YAML.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -144,8 +124,6 @@ pub struct Options {
     pub restore_tabs: bool,
     /// How notes show their properties.
     pub properties_display: PropertiesDisplay,
-    /// What full screen shows.
-    pub fullscreen_mode: FullscreenMode,
     /// Focus Mode: the paragraphs other than the caret's are dimmed.
     pub focus_dim: bool,
     /// Focus Mode: text can be deleted (off: only writing forward, like a writing sprint).
@@ -179,7 +157,6 @@ impl Default for Options {
             local_graph_depth: 2,
             restore_tabs: true,
             properties_display: PropertiesDisplay::Visible,
-            fullscreen_mode: FullscreenMode::Normal,
             focus_dim: false,
             focus_allow_delete: true,
             focus_typewriter: false,

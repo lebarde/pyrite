@@ -778,10 +778,6 @@ msgstr "Pantalla completa"
 msgid "View › Full Screen"
 msgstr "Visualització › Pantalla completa"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Mode de pantalla completa"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Configuració › Pantalla completa"
@@ -2202,23 +2198,6 @@ msgid "Hidden"
 msgstr "Amagada"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Mode de pantalla completa"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Què mostra F11: tota la finestra, o el mode concentració només amb la nota"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normal: tota la finestra"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Mode concentració: només la nota"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Mode concentració: enfosqueix els altres paràgrafs"
 
@@ -2808,3 +2787,6 @@ msgstr "Previsualitza l’enllaç"
 
 msgid "Search"
 msgstr "Cerca"
+
+msgid "Toggle Focus Mode"
+msgstr "Commuta el mode de concentració"

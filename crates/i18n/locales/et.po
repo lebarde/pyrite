@@ -776,10 +776,6 @@ msgstr "Täisekraan"
 msgid "View › Full Screen"
 msgstr "Vaade › Täisekraan"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Täisekraanirežiim"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Sätted › Täisekraan"
@@ -2198,22 +2194,6 @@ msgid "Hidden"
 msgstr "Peidetud"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Täisekraanirežiim"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Mida F11 näitab: kogu akent või keskendumisrežiimi ainult märkmega"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Tavaline: kogu aken"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Keskendumisrežiim: ainult märge"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Keskendumisrežiim: tuhmista teisi lõike"
 
@@ -2801,3 +2781,6 @@ msgstr "Lingi eelvaade"
 
 msgid "Search"
 msgstr "Otsing"
+
+msgid "Toggle Focus Mode"
+msgstr "Lülita keskendumisrežiim sisse/välja"

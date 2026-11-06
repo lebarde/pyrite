@@ -777,10 +777,6 @@ msgstr "Tam ekran"
 msgid "View › Full Screen"
 msgstr "Görünüm › Tam ekran"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Tam ekran modu"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Ayarlar › Tam ekran"
@@ -2198,22 +2194,6 @@ msgid "Hidden"
 msgstr "Gizli"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Tam ekran modu"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "F11’in gösterdiği: tüm pencere ya da yalnızca notla odak modu"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normal: tüm pencere"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Odak modu: yalnızca not"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Odak modu: diğer paragrafları soluklaştır"
 
@@ -2802,3 +2782,6 @@ msgstr "Bağlantıyı önizle"
 
 msgid "Search"
 msgstr "Arama"
+
+msgid "Toggle Focus Mode"
+msgstr "Odak modunu aç/kapat"

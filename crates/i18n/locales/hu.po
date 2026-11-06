@@ -779,10 +779,6 @@ msgstr "Teljes képernyő"
 msgid "View › Full Screen"
 msgstr "Nézet › Teljes képernyő"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Teljes képernyős mód"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Beállítások › Teljes képernyő"
@@ -2202,23 +2198,6 @@ msgid "Hidden"
 msgstr "Rejtett"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Teljes képernyős mód"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Mit mutat az F11: az egész ablakot vagy a fókusz módot csak a jegyzettel"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normál: az egész ablak"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Fókusz mód: csak a jegyzet"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Fókusz mód: a többi bekezdés halványítása"
 
@@ -2807,3 +2786,6 @@ msgstr "Hivatkozás előnézete"
 
 msgid "Search"
 msgstr "Keresés"
+
+msgid "Toggle Focus Mode"
+msgstr "Fókusz mód be/ki"

@@ -781,10 +781,6 @@ msgstr "Цео екран"
 msgid "View › Full Screen"
 msgstr "Приказ › Цео екран"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Режим целог екрана"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Подешавања › Цео екран"
@@ -2203,22 +2199,6 @@ msgid "Hidden"
 msgstr "Скривено"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Режим целог екрана"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Шта F11 приказује: цео прозор или режим фокуса само са белешком"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Уобичајено: цео прозор"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Режим фокуса: само белешка"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Режим фокуса: затамни остале пасусе"
 
@@ -2806,3 +2786,6 @@ msgstr "Преглед везе"
 
 msgid "Search"
 msgstr "Претрага"
+
+msgid "Toggle Focus Mode"
+msgstr "Укључи/искључи режим фокуса"

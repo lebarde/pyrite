@@ -776,10 +776,6 @@ msgstr "Толық экран"
 msgid "View › Full Screen"
 msgstr "Көрініс › Толық экран"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Толық экран режимі"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Баптаулар › Толық экран"
@@ -2199,23 +2195,6 @@ msgid "Hidden"
 msgstr "Жасырын"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Толық экран режимі"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"F11 нені көрсетеді: бүкіл терезені немесе тек жазбасы бар зейін режимін"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Қалыпты: бүкіл терезе"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Зейін режимі: тек жазба"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Зейін режимі: басқа азат жолдарды күңгірттеу"
 
@@ -2804,3 +2783,6 @@ msgstr "Сілтемені алдын ала қарау"
 
 msgid "Search"
 msgstr "Іздеу"
+
+msgid "Toggle Focus Mode"
+msgstr "Зейін режимін ауыстыру"

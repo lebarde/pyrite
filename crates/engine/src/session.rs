@@ -71,9 +71,10 @@ pub struct Workspace {
     pub left_view: LeftView,
     /// The right panel's view (`workspace.showBacklinks`, `showOutline`, `showProperties`).
     pub right_view: RightView,
-    /// Full screen (`workspace.toggleFullscreen`, F11): the window fills the screen; in Focus
-    /// Mode only the note shows.
+    /// Full screen (`workspace.toggleFullscreen`, F11): the window fills the screen.
     pub fullscreen: bool,
+    /// Focus Mode (`workspace.toggleFocusMode`, Mod+F11): full screen, only the note showing.
+    pub focus: bool,
 }
 
 impl Default for Workspace {
@@ -84,6 +85,7 @@ impl Default for Workspace {
             left_view: LeftView::Files,
             right_view: RightView::Backlinks,
             fullscreen: false,
+            focus: false,
         }
     }
 }
@@ -435,7 +437,7 @@ impl Session {
 
     /// Full screen in Focus Mode: only the note shows.
     pub fn focus_mode(&self) -> bool {
-        self.workspace.fullscreen && self.options.fullscreen_mode == crate::options::FullscreenMode::Focus
+        self.workspace.focus
     }
 
     /// Focus Mode with deleting turned off: what is written stays (typing over a selection

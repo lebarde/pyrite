@@ -781,10 +781,6 @@ msgstr "Pilnekrāns"
 msgid "View › Full Screen"
 msgstr "Skats › Pilnekrāns"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Pilnekrāna režīms"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Iestatījumi › Pilnekrāns"
@@ -2203,22 +2199,6 @@ msgid "Hidden"
 msgstr "Paslēpta"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Pilnekrāna režīms"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Ko rāda F11: visu logu vai fokusa režīmu tikai ar piezīmi"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Parasts: viss logs"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Fokusa režīms: tikai piezīme"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Fokusa režīms: aptumšot citas rindkopas"
 
@@ -2806,3 +2786,6 @@ msgstr "Saites priekšskatījums"
 
 msgid "Search"
 msgstr "Meklēšana"
+
+msgid "Toggle Focus Mode"
+msgstr "Pārslēgt fokusa režīmu"

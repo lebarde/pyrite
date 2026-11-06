@@ -106,9 +106,9 @@ pub struct CommandSpec {
     pub location: &'static str,
     /// Default shortcut in portable form (`Mod+B`, `Mod+Shift+Z`, `F7`); `Mod` = Ctrl, ⌘ on macOS.
     pub shortcut: &'static str,
-    /// A second shortcut that runs it too, not shown (`Mod+Shift+P` for the palette, besides
+    /// Other shortcuts that run it too, not shown (`Mod+Shift+P` for the palette, besides
     /// Obsidian's `Mod+P`).
-    pub also: &'static str,
+    pub also: &'static [&'static str],
     /// Parameter summary for people and agents (`{"text": string}`), written from [`Self::shape`].
     pub params: String,
     /// The command's own remark about its parameters (after the summary).
@@ -180,7 +180,7 @@ impl CommandSpec {
             label,
             location,
             shortcut: "",
-            also: "",
+            also: &[],
             params: "{}".into(),
             note: "",
             shape: None,
@@ -202,9 +202,9 @@ impl CommandSpec {
         self.shortcut = s;
         self
     }
-    /// A second shortcut ([`Self::also`]).
-    pub fn also_key(mut self, s: &'static str) -> Self {
-        self.also = s;
+    /// Other shortcuts ([`Self::also`]).
+    pub fn also_keys(mut self, keys: &'static [&'static str]) -> Self {
+        self.also = keys;
         self
     }
     /// The parameter summary of an untyped command ([`Self::raw`]).
@@ -337,7 +337,7 @@ impl Registry {
     /// The command bound to a shortcut (`Mod+B`), if any.
     pub fn by_shortcut(&self, key: &str) -> Option<&CommandSpec> {
         let is = |k: &str| !k.is_empty() && k.eq_ignore_ascii_case(key);
-        self.specs.iter().find(|s| is(s.shortcut) || is(s.also))
+        self.specs.iter().find(|s| is(s.shortcut) || s.also.iter().copied().any(is))
     }
 }
 

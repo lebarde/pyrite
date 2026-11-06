@@ -774,10 +774,6 @@ msgstr "Toàn màn hình"
 msgid "View › Full Screen"
 msgstr "Xem › Toàn màn hình"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Chế độ toàn màn hình"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Cài đặt › Toàn màn hình"
@@ -2195,22 +2191,6 @@ msgid "Hidden"
 msgstr "Ẩn"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Chế độ toàn màn hình"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "F11 hiện gì: toàn bộ cửa sổ, hoặc chế độ tập trung chỉ có ghi chú"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Bình thường: toàn bộ cửa sổ"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Chế độ tập trung: chỉ ghi chú"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Chế độ tập trung: làm mờ các đoạn khác"
 
@@ -2797,3 +2777,6 @@ msgstr "Xem trước liên kết"
 
 msgid "Search"
 msgstr "Tìm kiếm"
+
+msgid "Toggle Focus Mode"
+msgstr "Bật/tắt chế độ Tập trung"

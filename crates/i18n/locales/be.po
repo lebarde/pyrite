@@ -780,10 +780,6 @@ msgstr "Поўнаэкранны рэжым"
 msgid "View › Full Screen"
 msgstr "Выгляд › Поўны экран"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Рэжым поўнага экрана"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Налады › Поўны экран"
@@ -2202,22 +2198,6 @@ msgid "Hidden"
 msgstr "Схаваная"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Рэжым поўнага экрана"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Што паказвае F11: усё акно або рэжым фокусу толькі з нататкай"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Звычайны: усё акно"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Рэжым фокусу: толькі нататка"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Рэжым фокусу: прыглушаць іншыя абзацы"
 
@@ -2805,3 +2785,6 @@ msgstr "Папярэдні прагляд спасылкі"
 
 msgid "Search"
 msgstr "Пошук"
+
+msgid "Toggle Focus Mode"
+msgstr "Пераключыць рэжым канцэнтрацыі"

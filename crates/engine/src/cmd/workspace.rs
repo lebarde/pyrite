@@ -38,21 +38,6 @@ params! {
     }
 }
 
-crate::choice! {
-    pub enum FullscreenMode {
-        /// the whole window
-        Normal = "normal",
-        /// only the note
-        Focus = "focus",
-    }
-}
-
-params! {
-    pub struct Mode {
-        mode: FullscreenMode,
-    }
-}
-
 params! {
     pub struct PinTab {
         /// The tab's place in `workspace.tabs` (default: the active tab).
@@ -90,7 +75,7 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.commandPalette", "Open Command Palette", "View › Command Palette", command_palette)
             .key("Mod+P")
-            .also_key("Mod+Shift+P")
+            .also_keys(&["Mod+Shift+P"])
             .example(r#"{"query": ""}"#)
             .keeps_document(),
         CommandSpec::new("workspace.hints", "Shortcut Hints", "Agents", hints)
@@ -117,17 +102,15 @@ pub fn specs() -> Vec<CommandSpec> {
         .keeps_document(),
         CommandSpec::new("workspace.toggleFullscreen", "Toggle Full Screen", "View › Full Screen", toggle_fullscreen)
             .key("F11")
-            .note("Settings › Full screen: the whole window, or Focus Mode: only the note")
+            .note("the whole window; leaving it leaves Focus Mode too")
             .example(r#"{"value": false}"#)
             .keeps_document(),
-        CommandSpec::new(
-            "workspace.setFullscreenMode",
-            "Full Screen Mode",
-            "Settings › Full screen",
-            set_fullscreen_mode,
-        )
-        .example(r#"{"mode": "focus"}"#)
-        .keeps_document(),
+        CommandSpec::new("workspace.toggleFocusMode", "Toggle Focus Mode", "View › Full Screen", toggle_focus_mode)
+            .key("Mod+F11")
+            .also_keys(&["Shift+F11", "Mod+Shift+F11"])
+            .note("full screen with only the note, as Settings › Full screen says; leaving it leaves full screen")
+            .example(r#"{"value": true}"#)
+            .keeps_document(),
         CommandSpec::new(
             "focus.setDimParagraphs",
             "Focus Mode: Dim Other Paragraphs",
@@ -504,6 +487,14 @@ fn set_restore_tabs(s: &mut Session, v: Toggle) -> CmdResult {
 
 fn toggle_fullscreen(s: &mut Session, v: Toggle) -> CmdResult {
     s.workspace.fullscreen = v.value.unwrap_or(!s.workspace.fullscreen);
+    // Focus Mode is a kind of full screen: it never outlives it, and this never starts it.
+    s.workspace.focus &= s.workspace.fullscreen;
+    Ok(json!({"workspace": s.workspace, "focus": s.focus_mode()}))
+}
+
+fn toggle_focus_mode(s: &mut Session, v: Toggle) -> CmdResult {
+    s.workspace.focus = v.value.unwrap_or(!s.workspace.focus);
+    s.workspace.fullscreen = s.workspace.focus;
     Ok(json!({"workspace": s.workspace, "focus": s.focus_mode()}))
 }
 
@@ -514,14 +505,6 @@ fn option_set(s: &Session, mut v: Value) -> CmdResult {
         o.insert("settings".into(), report);
     }
     Ok(v)
-}
-
-fn set_fullscreen_mode(s: &mut Session, v: Mode) -> CmdResult {
-    s.options.fullscreen_mode = match v.mode {
-        FullscreenMode::Normal => crate::options::FullscreenMode::Normal,
-        FullscreenMode::Focus => crate::options::FullscreenMode::Focus,
-    };
-    option_set(s, json!({"mode": s.options.fullscreen_mode.name()}))
 }
 
 fn set_focus_dim(s: &mut Session, v: Toggle) -> CmdResult {

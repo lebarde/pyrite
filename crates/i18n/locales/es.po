@@ -778,10 +778,6 @@ msgstr "Pantalla completa"
 msgid "View › Full Screen"
 msgstr "Vista › Pantalla completa"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Modo de pantalla completa"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Ajustes › Pantalla completa"
@@ -2202,23 +2198,6 @@ msgid "Hidden"
 msgstr "Oculta"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Modo de pantalla completa"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Lo que muestra F11: toda la ventana, o el modo concentración con solo la nota"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normal: toda la ventana"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Modo concentración: solo la nota"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Modo concentración: atenuar los demás párrafos"
 
@@ -2899,3 +2878,6 @@ msgstr "Previsualizar enlace"
 
 msgid "Search"
 msgstr "Búsqueda"
+
+msgid "Toggle Focus Mode"
+msgstr "Alternar modo Concentración"

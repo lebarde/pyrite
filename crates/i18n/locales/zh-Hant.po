@@ -771,10 +771,6 @@ msgstr "全螢幕"
 msgid "View › Full Screen"
 msgstr "檢視 › 全螢幕"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "全螢幕模式"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "設定 › 全螢幕"
@@ -2189,22 +2185,6 @@ msgid "Hidden"
 msgstr "隱藏"
 
 #: setting
-msgid "Full screen mode"
-msgstr "全螢幕模式"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "F11 顯示的內容：整個視窗，或僅顯示筆記的專注模式"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "普通：整個視窗"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "專注模式：僅筆記"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "專注模式：淡化其他段落"
 
@@ -2787,3 +2767,6 @@ msgstr "預覽連結"
 
 msgid "Search"
 msgstr "搜尋"
+
+msgid "Toggle Focus Mode"
+msgstr "切換專注模式"

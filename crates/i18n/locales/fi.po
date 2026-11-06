@@ -779,10 +779,6 @@ msgstr "Koko näyttö"
 msgid "View › Full Screen"
 msgstr "Näytä › Koko näyttö"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Koko näytön tila"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Asetukset › Koko näyttö"
@@ -2202,23 +2198,6 @@ msgid "Hidden"
 msgstr "Piilotettu"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Koko näytön tila"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Mitä F11 näyttää: koko ikkunan tai keskittymistilan pelkällä muistiinpanolla"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normaali: koko ikkuna"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Keskittymistila: pelkkä muistiinpano"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Keskittymistila: himmennä muut kappaleet"
 
@@ -2809,3 +2788,6 @@ msgstr "Linkin esikatselu"
 
 msgid "Search"
 msgstr "Haku"
+
+msgid "Toggle Focus Mode"
+msgstr "Keskittymistila päälle/pois"

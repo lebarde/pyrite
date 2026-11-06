@@ -554,7 +554,7 @@ pub fn for_command(id: &str) -> &'static str {
         "window.minimize" => "window-minimize",
         "window.toggleMaximize" => "window-maximize",
         "window.close" => "x",
-        "workspace.toggleFullscreen" | "workspace.setFullscreenMode" => "fullscreen",
+        "workspace.toggleFullscreen" | "workspace.toggleFocusMode" => "fullscreen",
         "focus.setDimParagraphs" | "focus.setAllowDelete" | "focus.setTypewriter" => "focus",
         "workspace.togglePreviewMode" => "read",
         "workspace.toggleSourceMode" => "code",

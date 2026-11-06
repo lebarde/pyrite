@@ -780,10 +780,6 @@ msgstr "Pełny ekran"
 msgid "View › Full Screen"
 msgstr "Widok › Pełny ekran"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Tryb pełnoekranowy"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Ustawienia › Pełny ekran"
@@ -2201,22 +2197,6 @@ msgid "Hidden"
 msgstr "Ukryty"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Tryb pełnoekranowy"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Co pokazuje F11: całe okno albo tryb skupienia z samą notatką"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Zwykły: całe okno"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Tryb skupienia: tylko notatka"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Tryb skupienia: przyciemnij inne akapity"
 
@@ -2805,3 +2785,6 @@ msgstr "Podgląd linku"
 
 msgid "Search"
 msgstr "Wyszukiwanie"
+
+msgid "Toggle Focus Mode"
+msgstr "Przełącz tryb skupienia"

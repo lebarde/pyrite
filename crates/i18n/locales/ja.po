@@ -772,10 +772,6 @@ msgstr "全画面表示"
 msgid "View › Full Screen"
 msgstr "表示 › 全画面"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "全画面モード"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "設定 › 全画面"
@@ -2191,22 +2187,6 @@ msgid "Hidden"
 msgstr "非表示"
 
 #: setting
-msgid "Full screen mode"
-msgstr "全画面モード"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "F11 の表示内容：ウィンドウ全体、またはノートだけの集中モード"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "通常：ウィンドウ全体"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "集中モード：ノートのみ"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "集中モード：ほかの段落を暗くする"
 
@@ -2789,3 +2769,6 @@ msgstr "リンクをプレビュー"
 
 msgid "Search"
 msgstr "検索"
+
+msgid "Toggle Focus Mode"
+msgstr "集中モードの切り替え"

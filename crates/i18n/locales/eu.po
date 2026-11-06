@@ -778,10 +778,6 @@ msgstr "Pantaila osoa"
 msgid "View › Full Screen"
 msgstr "Ikusi › Pantaila osoa"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Pantaila osoko modua"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Ezarpenak › Pantaila osoa"
@@ -2201,23 +2197,6 @@ msgid "Hidden"
 msgstr "Ezkutatuta"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Pantaila osoko modua"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"F11-k zer erakusten duen: leiho osoa, edo oharra bakarrik duen kontzentrazio modua"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normala: leiho osoa"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Kontzentrazio modua: oharra bakarrik"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Kontzentrazio modua: ilundu beste paragrafoak"
 
@@ -2808,3 +2787,6 @@ msgstr "Estekaren aurrebista"
 
 msgid "Search"
 msgstr "Bilaketa"
+
+msgid "Toggle Focus Mode"
+msgstr "Txandakatu kontzentrazio modua"

@@ -781,10 +781,6 @@ msgstr "Cijeli zaslon"
 msgid "View › Full Screen"
 msgstr "Prikaz › Cijeli zaslon"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Način cijelog zaslona"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Postavke › Cijeli zaslon"
@@ -2203,22 +2199,6 @@ msgid "Hidden"
 msgstr "Skriveno"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Način cijelog zaslona"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Što F11 prikazuje: cijeli prozor ili način fokusa samo s bilješkom"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Uobičajeno: cijeli prozor"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Način fokusa: samo bilješka"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Način fokusa: zatamni ostale odlomke"
 
@@ -2807,3 +2787,6 @@ msgstr "Pregled poveznice"
 
 msgid "Search"
 msgstr "Pretraga"
+
+msgid "Toggle Focus Mode"
+msgstr "Uključi/isključi način fokusa"

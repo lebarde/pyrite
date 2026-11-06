@@ -783,10 +783,6 @@ msgstr "Skrin sħiħ"
 msgid "View › Full Screen"
 msgstr "Uri › Skrin sħiħ"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Modalità ta’ skrin sħiħ"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Settings › Skrin sħiħ"
@@ -2207,22 +2203,6 @@ msgid "Hidden"
 msgstr "Moħbi"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Modalità ta’ skrin sħiħ"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "X’juri F11: it-tieqa kollha, jew il-modalità ta’ fokus bin-nota biss"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normali: it-tieqa kollha"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Modalità ta’ fokus: in-nota biss"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Modalità ta’ fokus: dallam il-paragrafi l-oħra"
 
@@ -2812,3 +2792,6 @@ msgstr "Ara l-link minn qabel"
 
 msgid "Search"
 msgstr "Tfittxija"
+
+msgid "Toggle Focus Mode"
+msgstr "Ibdel il-Modalità Fokus"

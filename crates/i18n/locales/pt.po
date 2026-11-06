@@ -778,10 +778,6 @@ msgstr "Tela cheia"
 msgid "View › Full Screen"
 msgstr "Exibir › Tela cheia"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Modo de tela cheia"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Configurações › Tela cheia"
@@ -2201,22 +2197,6 @@ msgid "Hidden"
 msgstr "Oculta"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Modo de tela cheia"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "O que F11 mostra: a janela inteira, ou o modo foco só com a nota"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normal: a janela inteira"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Modo foco: só a nota"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Modo foco: esmaecer os outros parágrafos"
 
@@ -2896,3 +2876,6 @@ msgstr "Pré-visualizar ligação"
 
 msgid "Search"
 msgstr "Pesquisa"
+
+msgid "Toggle Focus Mode"
+msgstr "Alternar modo Concentração"

@@ -780,10 +780,6 @@ msgstr "Celá obrazovka"
 msgid "View › Full Screen"
 msgstr "Zobraziť › Celá obrazovka"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Režim celej obrazovky"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Nastavenia › Celá obrazovka"
@@ -2202,22 +2198,6 @@ msgid "Hidden"
 msgstr "Skrytý"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Režim celej obrazovky"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Čo ukáže F11: celé okno alebo režim sústredenia len s poznámkou"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normálny: celé okno"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Režim sústredenia: len poznámka"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Režim sústredenia: stlmiť ostatné odseky"
 
@@ -2805,3 +2785,6 @@ msgstr "Náhľad odkazu"
 
 msgid "Search"
 msgstr "Hľadanie"
+
+msgid "Toggle Focus Mode"
+msgstr "Prepnúť režim sústredenia"

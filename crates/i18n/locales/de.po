@@ -781,10 +781,6 @@ msgstr "Vollbild"
 msgid "View › Full Screen"
 msgstr "Ansicht › Vollbild"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Vollbildmodus"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Einstellungen › Vollbild"
@@ -2206,22 +2202,6 @@ msgid "Hidden"
 msgstr "Ausgeblendet"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Vollbildmodus"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Was F11 zeigt: das ganze Fenster oder den Fokusmodus nur mit der Notiz"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normal: das ganze Fenster"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Fokusmodus: nur die Notiz"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Fokusmodus: andere Absätze abdunkeln"
 
@@ -2904,3 +2884,6 @@ msgstr "Link-Vorschau"
 
 msgid "Search"
 msgstr "Suche"
+
+msgid "Toggle Focus Mode"
+msgstr "Fokusmodus umschalten"

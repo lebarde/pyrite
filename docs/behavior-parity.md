@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (page preview, bookmark groups) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (Focus Mode has its own keys) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
@@ -74,7 +74,7 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Right-click a note (graph dot or explorer) | a menu headed by its name: Open in new tab, Rename…, Move file to… (a folder from the palette), Copy path › As Pyrite URL (`pyrite://open?vault=…&file=…`) / From vault folder / From system root, then Delete file (danger colour, confirmed, to `.trash`); every row shows its command's icon | `notes_paths_are_copied_and_notes_moved_into_folders`, `the_graph_button_menu_and_zoom` |
 | Switch to another vault | the open vault's edited notes are saved and its tabs close (they stay saved in it and come back when it opens again); the new vault's tabs come back, else one empty tab; Reopen Closed Tab can't bring back the old vault's notes; a new note with no file stops the switch (`"discard": true` gives it up) | `switching_vaults_closes_the_old_vaults_tabs`, `switching_vaults_keeps_an_unsaved_note_without_a_file`, `the_left_panel_ends_with_the_vault_switcher_help_and_settings` |
 | Reopen the vault | the tabs left open (notes, graphs) come back, the active one active, notes that are gone skipped (Settings › General › Reopen tabs at startup; the desktop app only: scripts and agents start empty, or run `workspace.restoreTabs`) | `the_tabs_come_back_when_the_vault_opens_again` |
-| F11 (`workspace.toggleFullscreen`) | full screen; Settings › Full screen: Normal (the whole window) or Focus Mode (only the note; Escape leaves it). Focus Mode options: dim the other paragraphs (off by default), allow deleting (on; off: Backspace, Delete, Cut and Undo do nothing and typing over a selection adds after it), keep the line centred (off: the caret's line stays where scrolling leaves it, toward the bottom) | `full_screen_and_focus_mode_without_deleting`, `focus_mode_shows_only_the_note` |
+| F11 (`workspace.toggleFullscreen`); Mod+F11, Shift+F11, Mod+Shift+F11 (`workspace.toggleFocusMode`) | F11: full screen, the whole window, never Focus Mode (owner's rule, 2026-11-06). The other keys: Focus Mode, full screen with only the note (F11 or Escape leaves it). Settings › Full screen, Focus Mode options: dim the other paragraphs (off by default), allow deleting (on; off: Backspace, Delete, Cut and Undo do nothing and typing over a selection adds after it), keep the line centred (off: the caret's line stays where scrolling leaves it, toward the bottom) | `full_screen_and_focus_mode_without_deleting`, `focus_mode_shows_only_the_note` |
 | Search pane (Mod+Shift+F, the selection as the query) | words must all appear, `"phrases"`, `/regex/`, `OR`, `( … )` groups, `-` excludes a word or a group, `path:`, `file:`, `content:`, `tag:` (nested tags too), `line:`, `block:`, `section:`, `task:`, `task-todo:`, `task-done:`, `match-case:`, `ignore-case:`, `[property]`, `[property:value]`; an invalid regex says why; the open note is searched as edited; each note lists its lines with the hits highlighted; a click on a line opens the note with the hit selected | `outline_search_switcher_and_tags`, `search_tags_outline_and_properties_panels` |
 | Palette, Quick Switcher | fuzzy: letters in order, word starts and runs first; the note's name counts more than its folder | `letters_in_order_match_and_better_matches_score_higher` |
 | `[[Note#` / `[[Note\|` | the note's headings / aliases are suggested (`[[#`: the open note's); Enter writes `Note#Heading` / `Note\|alias` | `typing_a_link_suggests_notes_and_completes_it` |
@@ -121,6 +121,7 @@ Where Pyrite deliberately differs from Obsidian 1.8.10, and why.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-06 | minor | F11 is full screen only; Focus Mode on Mod+F11, Shift+F11, Mod+Shift+F11 |
 | 2026-11-06 | minor | Page preview, bookmark groups |
 | 2026-11-05 | minor | Pinned tabs, tabs dragged, panes reopened |
 | 2026-11-05 | minor | Property types, renaming, `tags` in the frontmatter |

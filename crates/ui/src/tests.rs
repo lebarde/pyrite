@@ -284,18 +284,31 @@ fn the_graph_view_without_a_vault_explains_itself() {
     assert!(h.state().picker.is_some(), "the vault picker opens");
 }
 
-/// BUGS.md: F11 asks the window for full screen; in Focus Mode only the note shows, its
-/// other paragraphs dimmed when asked; Escape leaves it.
+/// BUGS.md: F11 asks the window for full screen, the panels staying; Mod+F11, Shift+F11 or both
+/// go to Focus Mode: only the note shows, its other paragraphs dimmed when asked; Escape leaves
+/// it.
 #[test]
 fn focus_mode_shows_only_the_note() {
     let (dir, mut s) = vault("focusmode");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    s.run("workspace.setFullscreenMode", &json!({"mode": "focus"})).unwrap();
     s.run("focus.setDimParagraphs", &json!({"value": true})).unwrap();
     let mut h = harness(s);
     h.run();
     h.get_by_label("New Note");
     h.key_press(Key::F11);
+    h.run();
+    assert!(h.state().session.workspace.fullscreen && !h.state().session.focus_mode(), "F11 alone");
+    h.get_by_label("New Note");
+    h.key_press(Key::F11);
+    h.run();
+    for mods in [Modifiers::SHIFT, Modifiers::COMMAND | Modifiers::SHIFT] {
+        h.key_press_modifiers(mods, Key::F11);
+        h.run();
+        assert!(h.state().session.focus_mode(), "{mods:?}");
+        h.key_press(Key::Escape);
+        h.run();
+    }
+    h.key_press_modifiers(Modifiers::COMMAND, Key::F11);
     h.run();
     assert!(h.state().session.focus_mode());
     let asked =
@@ -308,6 +321,22 @@ fn focus_mode_shows_only_the_note() {
     h.run();
     assert!(!h.state().session.workspace.fullscreen);
     h.get_by_label("New Note");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Over the graph too, F11 is full screen and Shift+F11 Focus Mode.
+#[test]
+fn the_graph_keeps_the_full_screen_keys() {
+    let (dir, mut s) = vault("graph-f11");
+    s.run("graph.openGlobal", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run_steps(2);
+    h.key_press(Key::F11);
+    h.run_steps(2);
+    assert!(h.state().session.workspace.fullscreen && !h.state().session.focus_mode());
+    h.key_press_modifiers(Modifiers::SHIFT, Key::F11);
+    h.run_steps(2);
+    assert!(h.state().session.focus_mode());
     let _ = std::fs::remove_dir_all(&dir);
 }
 

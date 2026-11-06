@@ -777,10 +777,6 @@ msgstr "Լիաէկրան"
 msgid "View › Full Screen"
 msgstr "Տեսք › Լիաէկրան"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Լիաէկրան ռեժիմ"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Կարգավորումներ › Լիաէկրան"
@@ -2201,23 +2197,6 @@ msgid "Hidden"
 msgstr "Թաքցված"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Լիաէկրան ռեժիմ"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Ինչ է ցույց տալիս F11-ը՝ ամբողջ պատուհանը կամ կենտրոնացման ռեժիմը միայն նշումով"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Սովորական՝ ամբողջ պատուհանը"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Կենտրոնացման ռեժիմ՝ միայն նշումը"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Կենտրոնացման ռեժիմ՝ մգացնել մյուս պարբերությունները"
 
@@ -2806,3 +2785,6 @@ msgstr "Հղման նախադիտում"
 
 msgid "Search"
 msgstr "Որոնում"
+
+msgid "Toggle Focus Mode"
+msgstr "Փոխարկել կենտրոնացման ռեժիմը"

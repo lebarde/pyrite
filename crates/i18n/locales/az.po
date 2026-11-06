@@ -776,10 +776,6 @@ msgstr "Tam ekran"
 msgid "View › Full Screen"
 msgstr "Görünüş › Tam ekran"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Tam ekran rejimi"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Parametrlər › Tam ekran"
@@ -2197,22 +2193,6 @@ msgid "Hidden"
 msgstr "Gizli"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Tam ekran rejimi"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "F11-in göstərdiyi: bütün pəncərə və ya yalnız qeydlə diqqət rejimi"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normal: bütün pəncərə"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Diqqət rejimi: yalnız qeyd"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Diqqət rejimi: digər abzasları solğunlaşdır"
 
@@ -2801,3 +2781,6 @@ msgstr "Keçidə ön baxış"
 
 msgid "Search"
 msgstr "Axtarış"
+
+msgid "Toggle Focus Mode"
+msgstr "Fokus rejimini aç/bağla"

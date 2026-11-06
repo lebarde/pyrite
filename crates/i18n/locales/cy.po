@@ -789,10 +789,6 @@ msgstr "Sgrin lawn"
 msgid "View › Full Screen"
 msgstr "Gweld › Sgrin lawn"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Modd sgrin lawn"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Gosodiadau › Sgrin lawn"
@@ -2212,23 +2208,6 @@ msgid "Hidden"
 msgstr "Cudd"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Modd sgrin lawn"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Beth mae F11 yn ei ddangos: y ffenestr gyfan, neu’r modd canolbwyntio gyda’r nodyn yn unig"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Arferol: y ffenestr gyfan"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Modd canolbwyntio: y nodyn yn unig"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Modd canolbwyntio: pylu paragraffau eraill"
 
@@ -2816,3 +2795,6 @@ msgstr "Rhagolwg o’r ddolen"
 
 msgid "Search"
 msgstr "Chwilio"
+
+msgid "Toggle Focus Mode"
+msgstr "Toglo’r modd ffocws"

@@ -206,21 +206,39 @@ fn the_tabs_come_back_when_the_vault_opens_again() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md « Mode Plein Écran »: F11 toggles full screen; Settings › Full screen chooses the
-/// whole window or Focus Mode (dim the other paragraphs, deleting allowed or not, the line
-/// kept centred). Defaults: normal paragraphs, deleting allowed, not centred.
+/// BUGS.md « Mode Plein Écran »: F11 toggles full screen, never Focus Mode; Mod+F11 and its
+/// Shift variants toggle Focus Mode, as Settings › Full screen says (dim the other paragraphs,
+/// deleting allowed or not, the line kept centred). Defaults: normal paragraphs, deleting
+/// allowed, not centred.
 #[test]
 fn full_screen_and_focus_mode_without_deleting() {
     let (dir, mut s) = temp_vault("focus");
     std::fs::write(dir.join("A.md"), "one two").unwrap();
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    assert_eq!(s.registry().get("workspace.toggleFullscreen").map(|c| c.shortcut), Some("F11"));
+    let key = |s: &Session, k: &str| s.by_shortcut(k).map(|c| c.id);
+    assert_eq!(key(&s, "F11"), Some("workspace.toggleFullscreen"));
+    for k in ["Mod+F11", "Shift+F11", "Mod+Shift+F11"] {
+        assert_eq!(key(&s, k), Some("workspace.toggleFocusMode"), "{k}");
+    }
     let o = &s.options;
     assert!(!o.focus_dim && o.focus_allow_delete && !o.focus_typewriter);
     s.run("workspace.toggleFullscreen", &json!({})).unwrap();
-    assert!(s.workspace.fullscreen && !s.focus_mode(), "normal full screen by default");
-    s.run("workspace.setFullscreenMode", &json!({"mode": "focus"})).unwrap();
+    assert!(s.workspace.fullscreen && !s.focus_mode(), "F11 alone is never Focus Mode");
+    s.run("workspace.toggleFullscreen", &json!({})).unwrap();
+    assert!(!s.workspace.fullscreen);
+    s.run("workspace.toggleFocusMode", &json!({})).unwrap();
+    assert!(s.workspace.fullscreen && s.focus_mode(), "Focus Mode takes the screen");
+    // F11 from Focus Mode leaves both, and F11 again doesn't bring Focus Mode back.
+    s.run("workspace.toggleFullscreen", &json!({})).unwrap();
+    assert!(!s.workspace.fullscreen && !s.focus_mode());
+    s.run("workspace.toggleFullscreen", &json!({})).unwrap();
+    assert!(s.workspace.fullscreen && !s.focus_mode());
+    // From plain full screen it goes to Focus Mode; leaving it leaves full screen.
+    s.run("workspace.toggleFocusMode", &json!({})).unwrap();
     assert!(s.focus_mode());
+    s.run("workspace.toggleFocusMode", &json!({})).unwrap();
+    assert!(!s.workspace.fullscreen && !s.focus_mode());
+    s.run("workspace.toggleFocusMode", &json!({})).unwrap();
     // Deleting allowed: Backspace deletes.
     s.run("caret.docEnd", &json!({})).unwrap();
     s.run("text.backspace", &json!({})).unwrap();
@@ -247,7 +265,6 @@ fn full_screen_and_focus_mode_without_deleting() {
     t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     let o = &t.options;
     assert!(o.focus_dim && !o.focus_allow_delete && o.focus_typewriter);
-    assert_eq!(o.fullscreen_mode, crate::options::FullscreenMode::Focus);
     assert!(!t.workspace.fullscreen, "full screen itself is not saved");
     let _ = std::fs::remove_dir_all(&dir);
 }

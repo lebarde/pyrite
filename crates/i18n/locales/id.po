@@ -774,10 +774,6 @@ msgstr "Layar penuh"
 msgid "View › Full Screen"
 msgstr "Tampilan › Layar penuh"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Mode layar penuh"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Pengaturan › Layar penuh"
@@ -2196,23 +2192,6 @@ msgid "Hidden"
 msgstr "Tersembunyi"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Mode layar penuh"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Yang ditampilkan F11: seluruh jendela, atau mode fokus hanya dengan catatan"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normal: seluruh jendela"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Mode fokus: hanya catatan"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Mode fokus: redupkan paragraf lain"
 
@@ -2802,3 +2781,6 @@ msgstr "Pratinjau tautan"
 
 msgid "Search"
 msgstr "Pencarian"
+
+msgid "Toggle Focus Mode"
+msgstr "Alihkan Mode Fokus"

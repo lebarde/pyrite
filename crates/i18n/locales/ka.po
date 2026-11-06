@@ -777,10 +777,6 @@ msgstr "სრული ეკრანი"
 msgid "View › Full Screen"
 msgstr "ხედი › სრული ეკრანი"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "სრული ეკრანის რეჟიმი"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "პარამეტრები › სრული ეკრანი"
@@ -2199,22 +2195,6 @@ msgid "Hidden"
 msgstr "დამალული"
 
 #: setting
-msgid "Full screen mode"
-msgstr "სრული ეკრანის რეჟიმი"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "რას აჩვენებს F11: მთელ ფანჯარას ან ფოკუსის რეჟიმს მხოლოდ ჩანაწერით"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "ჩვეულებრივი: მთელი ფანჯარა"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "ფოკუსის რეჟიმი: მხოლოდ ჩანაწერი"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "ფოკუსის რეჟიმი: სხვა აბზაცების ჩაბნელება"
 
@@ -2802,3 +2782,6 @@ msgstr "ბმულის გადახედვა"
 
 msgid "Search"
 msgstr "ძიება"
+
+msgid "Toggle Focus Mode"
+msgstr "ფოკუსის რეჟიმის გადართვა"

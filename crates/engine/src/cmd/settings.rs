@@ -92,10 +92,6 @@ pub fn describe(s: &Session) -> Value {
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"position": v})))
         .collect();
-    let modes = [("normal", "Normal: the whole window"), ("focus", "Focus Mode: only the note")]
-        .into_iter()
-        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
-        .collect();
     let text = |id: &str, label: &str, doc: &str, value: &str, command: &str, param: &str, placeholder: &str| json!({"id": id, "label": label, "doc": doc, "kind": "text", "value": value, "command": command, "param": param, "placeholder": placeholder});
     let mut languages = vec![("auto".to_string(), "Automatic (system)".to_string(), json!({"language": "auto"}))];
     languages.extend(
@@ -116,7 +112,6 @@ pub fn describe(s: &Session) -> Value {
             choice("propertiesDisplay", "Properties in document", "How properties show on top of notes: with their fields, as YAML, or only in the side panel", o.properties_display.name(), "props.setDisplay", displays),
         ]},
         {"id": "fullscreen", "label": "Full screen", "settings": [
-            choice("fullscreenMode", "Full screen mode", "What F11 shows: the whole window, or Focus Mode with only the note", o.fullscreen_mode.name(), "workspace.setFullscreenMode", modes),
             {"id": "focusDim", "label": "Focus Mode: dim other paragraphs", "doc": "Only the paragraph being written stays bright", "kind": "toggle", "value": o.focus_dim, "command": "focus.setDimParagraphs", "param": "value"},
             {"id": "focusDelete", "label": "Focus Mode: allow deleting", "doc": "Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward", "kind": "toggle", "value": o.focus_allow_delete, "command": "focus.setAllowDelete", "param": "value"},
             {"id": "focusTypewriter", "label": "Focus Mode: keep the line centred", "doc": "The line being written stays in the middle of the screen (typewriter scrolling)", "kind": "toggle", "value": o.focus_typewriter, "command": "focus.setTypewriter", "param": "value"},

@@ -775,10 +775,6 @@ msgstr "Fuld skærm"
 msgid "View › Full Screen"
 msgstr "Vis › Fuld skærm"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Fuldskærmstilstand"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Indstillinger › Fuld skærm"
@@ -2197,22 +2193,6 @@ msgid "Hidden"
 msgstr "Skjult"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Fuldskærmstilstand"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Hvad F11 viser: hele vinduet, eller fokustilstand med kun noten"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normal: hele vinduet"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Fokustilstand: kun noten"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Fokustilstand: dæmp andre afsnit"
 
@@ -2799,3 +2779,6 @@ msgstr "Forhåndsvis link"
 
 msgid "Search"
 msgstr "Søgning"
+
+msgid "Toggle Focus Mode"
+msgstr "Slå fokustilstand til/fra"

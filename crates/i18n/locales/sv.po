@@ -776,10 +776,6 @@ msgstr "Helskärm"
 msgid "View › Full Screen"
 msgstr "Visa › Helskärm"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Helskärmsläge"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Inställningar › Helskärm"
@@ -2200,22 +2196,6 @@ msgid "Hidden"
 msgstr "Dolt"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Helskärmsläge"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Vad F11 visar: hela fönstret, eller fokusläget med bara anteckningen"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normalt: hela fönstret"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Fokusläge: bara anteckningen"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Fokusläge: dämpa andra stycken"
 
@@ -2805,3 +2785,6 @@ msgstr "Förhandsgranska länk"
 
 msgid "Search"
 msgstr "Sökning"
+
+msgid "Toggle Focus Mode"
+msgstr "Växla fokusläge"

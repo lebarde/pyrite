@@ -788,10 +788,6 @@ msgstr "Lánscáileán"
 msgid "View › Full Screen"
 msgstr "Amharc › Lánscáileán"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Mód lánscáileáin"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Socruithe › Lánscáileán"
@@ -2211,23 +2207,6 @@ msgid "Hidden"
 msgstr "I bhfolach"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Mód lánscáileáin"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Cad a thaispeánann F11: an fhuinneog ar fad, nó an mód fócais leis an nóta amháin"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Gnáth: an fhuinneog ar fad"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Mód fócais: an nóta amháin"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Mód fócais: maolaigh na hailt eile"
 
@@ -2816,3 +2795,6 @@ msgstr "Réamhamharc ar an nasc"
 
 msgid "Search"
 msgstr "Cuardach"
+
+msgid "Toggle Focus Mode"
+msgstr "Scoránaigh an mód fócais"

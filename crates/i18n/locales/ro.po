@@ -781,10 +781,6 @@ msgstr "Ecran complet"
 msgid "View › Full Screen"
 msgstr "Vizualizare › Ecran complet"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Modul ecran complet"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Setări › Ecran complet"
@@ -2204,22 +2200,6 @@ msgid "Hidden"
 msgstr "Ascunsă"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Modul ecran complet"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "Ce arată F11: toată fereastra sau modul concentrare doar cu nota"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normal: toată fereastra"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Modul concentrare: doar nota"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Modul concentrare: estompează celelalte paragrafe"
 
@@ -2807,3 +2787,6 @@ msgstr "Previzualizare link"
 
 msgid "Search"
 msgstr "Căutare"
+
+msgid "Toggle Focus Mode"
+msgstr "Comută modul Concentrare"

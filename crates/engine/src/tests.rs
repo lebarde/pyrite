@@ -58,7 +58,7 @@ fn shortcuts_are_unique() {
     let mut keys: Vec<String> = reg
         .all()
         .iter()
-        .flat_map(|s| [s.shortcut, s.also])
+        .flat_map(|s| std::iter::once(s.shortcut).chain(s.also.iter().copied()))
         .filter(|k| !k.is_empty())
         .map(|k| k.to_ascii_lowercase())
         .collect();

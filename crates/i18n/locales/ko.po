@@ -771,10 +771,6 @@ msgstr "전체 화면"
 msgid "View › Full Screen"
 msgstr "보기 › 전체 화면"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "전체 화면 모드"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "설정 › 전체 화면"
@@ -2190,22 +2186,6 @@ msgid "Hidden"
 msgstr "숨김"
 
 #: setting
-msgid "Full screen mode"
-msgstr "전체 화면 모드"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr "F11이 보여 주는 것: 창 전체, 또는 노트만 보이는 집중 모드"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "보통: 창 전체"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "집중 모드: 노트만"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "집중 모드: 다른 문단 흐리게"
 
@@ -2788,3 +2768,6 @@ msgstr "링크 미리 보기"
 
 msgid "Search"
 msgstr "검색"
+
+msgid "Toggle Focus Mode"
+msgstr "집중 모드 전환"

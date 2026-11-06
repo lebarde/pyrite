@@ -780,10 +780,6 @@ msgstr "Πλήρης οθόνη"
 msgid "View › Full Screen"
 msgstr "Προβολή › Πλήρης οθόνη"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Λειτουργία πλήρους οθόνης"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Ρυθμίσεις › Πλήρης οθόνη"
@@ -2205,23 +2201,6 @@ msgid "Hidden"
 msgstr "Κρυφή"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Λειτουργία πλήρους οθόνης"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Τι δείχνει το F11: όλο το παράθυρο ή τη λειτουργία εστίασης μόνο με τη σημείωση"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Κανονική: όλο το παράθυρο"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Λειτουργία εστίασης: μόνο η σημείωση"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Λειτουργία εστίασης: χαμήλωμα άλλων παραγράφων"
 
@@ -2812,3 +2791,6 @@ msgstr "Προεπισκόπηση συνδέσμου"
 
 msgid "Search"
 msgstr "Αναζήτηση"
+
+msgid "Toggle Focus Mode"
+msgstr "Εναλλαγή λειτουργίας εστίασης"

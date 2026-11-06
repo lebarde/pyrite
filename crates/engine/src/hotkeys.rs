@@ -84,10 +84,10 @@ pub struct Hotkey {
 }
 
 impl Session {
-    /// A command's keys now: the one shown, and a second that runs it too.
-    fn keys_of<'a>(&'a self, spec: &'a CommandSpec) -> (&'a str, &'a str) {
+    /// A command's keys now: the one shown, and those that run it too.
+    fn keys_of<'a>(&'a self, spec: &'a CommandSpec) -> (&'a str, &'static [&'static str]) {
         match self.options.hotkeys.get(spec.id) {
-            Some(key) => (key, ""),
+            Some(key) => (key, &[]),
             None => (spec.shortcut, spec.also),
         }
     }
@@ -103,8 +103,8 @@ impl Session {
         let chosen = self.options.hotkeys.iter().find(|(_, k)| same_key(k, key));
         chosen.and_then(|(id, _)| self.registry().get(id)).or_else(|| {
             self.registry().all().iter().find(|spec| {
-                let (first, second) = self.keys_of(spec);
-                same_key(first, key) || same_key(second, key)
+                let (first, others) = self.keys_of(spec);
+                same_key(first, key) || others.iter().any(|k| same_key(k, key))
             })
         })
     }
@@ -144,12 +144,13 @@ impl Session {
     }
 
     /// Give `key` (`""`: none) to a command. `canonical` and [`Self::key_problem`] came first;
-    /// a key used elsewhere leaves that command, which keeps its second key if it has one.
+    /// a key used elsewhere leaves that command, which keeps another key if it has one.
     pub(crate) fn assign_key(&mut self, spec: &CommandSpec, key: &str) {
         let owner = Some(key).filter(|k| !k.is_empty()).and_then(|k| self.by_shortcut(k));
         if let Some(owner) = owner.filter(|o| o.id != spec.id) {
-            let (first, second) = self.keys_of(owner);
-            let kept = if same_key(second, key) { first } else { second }.to_string();
+            let (first, others) = self.keys_of(owner);
+            let left = std::iter::once(first).chain(others.iter().copied()).find(|k| !same_key(k, key));
+            let kept = left.unwrap_or("").to_string();
             let id = owner.id;
             self.options.hotkeys.insert(id.to_string(), kept);
         }

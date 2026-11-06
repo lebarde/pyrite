@@ -778,10 +778,6 @@ msgstr "Volledig scherm"
 msgid "View › Full Screen"
 msgstr "Beeld › Volledig scherm"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Modus volledig scherm"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Instellingen › Volledig scherm"
@@ -2202,23 +2198,6 @@ msgid "Hidden"
 msgstr "Verborgen"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Modus volledig scherm"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Wat F11 toont: het hele venster, of de focusmodus met alleen de notitie"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normaal: het hele venster"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Focusmodus: alleen de notitie"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Focusmodus: andere alinea’s dimmen"
 
@@ -2808,3 +2787,6 @@ msgstr "Link bekijken"
 
 msgid "Search"
 msgstr "Zoeken"
+
+msgid "Toggle Focus Mode"
+msgstr "Focusmodus aan/uit"

@@ -777,10 +777,6 @@ msgstr "Sa krejt ekrani"
 msgid "View › Full Screen"
 msgstr "Pamje › Sa krejt ekrani"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Mënyra sa krejt ekrani"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Rregullime › Sa krejt ekrani"
@@ -2200,23 +2196,6 @@ msgid "Hidden"
 msgstr "E fshehur"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Mënyra sa krejt ekrani"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Ç’shfaq F11: krejt dritaren, ose mënyrën e përqendrimit vetëm me shënimin"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Normale: krejt dritarja"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Mënyra e përqendrimit: vetëm shënimi"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Mënyra e përqendrimit: zbeh paragrafët e tjerë"
 
@@ -2806,3 +2785,6 @@ msgstr "Parapamje e lidhjes"
 
 msgid "Search"
 msgstr "Kërkim"
+
+msgid "Toggle Focus Mode"
+msgstr "Ndërro modalitetin e përqendrimit"

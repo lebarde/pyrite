@@ -778,10 +778,6 @@ msgstr "Allur skjárinn"
 msgid "View › Full Screen"
 msgstr "Skoða › Allur skjárinn"
 
-#: label workspace.setFullscreenMode
-msgid "Full Screen Mode"
-msgstr "Skjáfyllingarhamur"
-
 #: location
 msgid "Settings › Full screen"
 msgstr "Stillingar › Allur skjárinn"
@@ -2201,23 +2197,6 @@ msgid "Hidden"
 msgstr "Falin"
 
 #: setting
-msgid "Full screen mode"
-msgstr "Skjáfyllingarhamur"
-
-#: setting doc
-msgid "What F11 shows: the whole window, or Focus Mode with only the note"
-msgstr ""
-"Hvað F11 sýnir: allan gluggann eða einbeitingarham með minnispunktinum einum"
-
-#: option
-msgid "Normal: the whole window"
-msgstr "Venjulegt: allur glugginn"
-
-#: option
-msgid "Focus Mode: only the note"
-msgstr "Einbeitingarhamur: aðeins minnispunkturinn"
-
-#: setting
 msgid "Focus Mode: dim other paragraphs"
 msgstr "Einbeitingarhamur: dempa aðrar efnisgreinar"
 
@@ -2806,3 +2785,6 @@ msgstr "Forskoða tengil"
 
 msgid "Search"
 msgstr "Leit"
+
+msgid "Toggle Focus Mode"
+msgstr "Kveikja/slökkva á einbeitingarham"

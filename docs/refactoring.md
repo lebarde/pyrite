@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (R7 goes on; R8 begun: crate narratives, the tour, `cargo doc` in the gate) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-07 · **Change:** minor (R8 on hold until the owner specifies it) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -299,9 +299,9 @@ compiled in parallel, and their layers checked by `cargo xtask layers`.
 
 ## R8 — Transmission
 
-**Begun (2026-11-06, the owner agreeing).** Done: a narrative `//!` on `engine`, `model`, `formats`, `agent`, `ui`, `render`, `style` and `render::mermaid` (what it is for, where to start reading, its invariants with the test guarding each, why it is built so); [`tour.md`](tour.md) follows a key press from the window to the disk; `cargo doc` with no broken link is part of `cargo xtask ci`. `render::math` explains TeX's model where it is used. Left: `style`, `render::mermaid`, `missing_docs`. The goal: every module, every choice and every invariant understood
+**On hold (2026-11-07): the owner will specify this work; nothing goes on until then. Begun on 2026-11-06, the owner agreeing.** Done: a narrative `//!` on `engine`, `model`, `formats`, `agent`, `ui`, `render`, `style` and `render::mermaid` (what it is for, where to start reading, its invariants with the test guarding each, why it is built so); [`tour.md`](tour.md) follows a key press from the window to the disk; `cargo doc` with no broken link is part of `cargo xtask ci`. `render::math` explains TeX's model where it is used. Left: `style`, `render::mermaid`, `missing_docs`. The goal: every module, every choice and every invariant understood
 
-`missing_docs` is on, as a warning the gate refuses, for `geom`, `i18n`, `model`, `style`, `render::math` and `render::mermaid`. Next, from the bottom layer up: the rest of `render`, `formats`, `engine`, `agent`, `ui`.
+`missing_docs` is on, as a warning the gate refuses, for `geom`, `i18n`, `model`, `style`, `render::math` and `render::mermaid`.
 by someone who discovers the code. Not more comments for their own sake, but three layers that
 are missing: a narrative `//!` per crate (its job, its central types, how data flows through
 it, its invariants, where to start reading: `cargo doc` becomes the book of the project); the
@@ -322,6 +322,7 @@ turned on crate by crate, the algorithmic code first (`render::math`, `render::m
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-07 | minor | R8 on hold: the owner will specify the documentation work |
 | 2026-11-06 | minor | R7: ten more functions cut, none left above 150 lines but a table; R8 begun, `missing_docs` on the lower crates |
 | 2026-10-23 | minor | R7 under way: `pdf::export`, `show_view`, the two Mermaid layouts, the highlighter, the canvas pane cut; what is next |
 | 2026-10-23 | minor | R6 done: lints in one place, fences paired in one place, `.keeps_document()`, `find.find` offsets |

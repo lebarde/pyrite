@@ -3171,3 +3171,36 @@ msgstr "Enter tęsia sąrašą ir baigia jį ties tuščiu punktu; numeruoti są
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Naujame skirtuke atverta nuoroda rodoma iš karto; išjungta: skirtukas laukia fone"
+
+msgid "Show Indentation Guides"
+msgstr "Rodyti įtraukų gaires"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Konvertuoti įklijuotą HTML į Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Antraščių ir sąrašų sutraukimas"
+
+msgid "Show indentation guides"
+msgstr "Rodyti įtraukų gaires"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Vertikalios linijos žymi įtrauktų eilučių lygius"
+
+msgid "Fold headings"
+msgstr "Sutraukti antraštes"
+
+msgid "A heading can hide the section under it"
+msgstr "Antraštė gali paslėpti savo skyrių"
+
+msgid "Fold lists"
+msgstr "Sutraukti sąrašus"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Sąrašo punktas gali paslėpti įdėtus punktus"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Konvertuoti įklijuotą HTML į Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Formatuotas tekstas iš žiniatinklio ar biuro paketo tampa Markdown"

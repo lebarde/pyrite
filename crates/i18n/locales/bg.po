@@ -3172,3 +3172,36 @@ msgstr "Enter продължава списъка и го завършва пр�
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Връзка, отворена в нов раздел, се показва веднага; изключено: разделът чака отзад"
+
+msgid "Show Indentation Guides"
+msgstr "Показвай водачи за отстъп"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Преобразувай поставения HTML в Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Сгъване на заглавия и списъци"
+
+msgid "Show indentation guides"
+msgstr "Показвай водачи за отстъп"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Вертикални линии отбелязват нивата на редовете с отстъп"
+
+msgid "Fold headings"
+msgstr "Сгъвай заглавия"
+
+msgid "A heading can hide the section under it"
+msgstr "Заглавие може да скрие своя раздел"
+
+msgid "Fold lists"
+msgstr "Сгъвай списъци"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Елемент от списък може да скрие вложените елементи"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Преобразувай поставения HTML в Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Форматиран текст, поставен от уеб или офис пакет, става Markdown"

@@ -169,6 +169,41 @@ pub(super) fn paint_line_numbers(
     }
 }
 
+/// Where each level of a line's indent starts, in bytes: a tab is a level, `width` spaces too.
+fn indent_stops(text: &str, width: usize) -> Vec<usize> {
+    let mut stops = Vec::new();
+    let (mut at, mut spaces) = (0usize, 0usize);
+    for b in text.bytes().take_while(|b| *b == b' ' || *b == b'\t') {
+        if b == b'\t' {
+            stops.push(at.saturating_sub(spaces));
+            spaces = 0;
+        } else {
+            spaces = spaces.saturating_add(1);
+            if spaces == width {
+                stops.push(at.saturating_add(1).saturating_sub(width));
+                spaces = 0;
+            }
+        }
+        at = at.saturating_add(1);
+    }
+    stops
+}
+
+/// A vertical line at each level of indent of the lines in view, under the bullet of the level
+/// above. Lines one under the other join into one guide.
+pub(super) fn paint_indent_guides(ui: &egui::Ui, lines: &[Line], doc: &Document, width: usize, color: egui::Color32) {
+    for line in lines.iter().filter(|l| !l.hide_text && l.frame.intersects(ui.clip_rect())) {
+        let text = doc.block(line.block).map_or("", |b| b.text.as_str());
+        let em = line.layout.style.font_size;
+        for stop in indent_stops(text, width) {
+            let at = line.galley().pos_from_cursor(CCursor::new(line.cursor_of(text, stop)));
+            // Where a bullet's centre is, from the left of its room (see [`bullet_center`]).
+            let x = (line.origin.x + at.left() + 1.0 + (em * 0.85).max(8.0) / 2.0).round() + 0.5;
+            ui.painter().vline(x, line.frame.y_range(), egui::Stroke::new(1.0, color));
+        }
+    }
+}
+
 pub(super) fn paint_bullet(painter: &egui::Painter, line: &Line, b: &Bullet) {
     let r = (b.style.font_size * BULLET_RADIUS).max(2.0);
     painter.circle_filled(bullet_center(line, b), r, color(b.style.color));
@@ -307,4 +342,18 @@ pub fn snippet_job(look: &mut Look, text: &str, size: f32, hits: &[(usize, usize
         job.append(text.get(at..p.source.end).unwrap_or(""), 0.0, f);
     }
     job
+}
+
+#[cfg(test)]
+mod indent_tests {
+    use super::indent_stops;
+
+    #[test]
+    fn a_tab_or_a_full_width_of_spaces_is_a_level() {
+        assert_eq!(indent_stops("\t\t- a", 4), vec![0, 1]);
+        assert_eq!(indent_stops("        - a", 4), vec![0, 4]);
+        assert_eq!(indent_stops("   - a", 4), Vec::<usize>::new(), "short of a level");
+        assert_eq!(indent_stops("  \t- a", 4), vec![0], "a tab finishes the spaces before it");
+        assert_eq!(indent_stops("text", 4), Vec::<usize>::new());
+    }
 }

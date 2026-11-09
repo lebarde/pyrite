@@ -3152,3 +3152,36 @@ msgstr "Enter는 목록을 이어 가고 빈 항목에서 끝냅니다. 번호 �
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "새 탭에서 연 링크를 바로 표시합니다. 끄면 탭이 뒤에서 기다립니다"
+
+msgid "Show Indentation Guides"
+msgstr "들여쓰기 안내선 표시"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "붙여넣은 HTML을 Markdown으로 변환"
+
+msgid "Folding of Headings and Lists"
+msgstr "제목과 목록 접기"
+
+msgid "Show indentation guides"
+msgstr "들여쓰기 안내선 표시"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "세로선이 들여쓴 줄의 단계를 표시합니다"
+
+msgid "Fold headings"
+msgstr "제목 접기"
+
+msgid "A heading can hide the section under it"
+msgstr "제목은 아래 섹션을 숨길 수 있습니다"
+
+msgid "Fold lists"
+msgstr "목록 접기"
+
+msgid "A list item can hide the items nested under it"
+msgstr "목록 항목은 아래 중첩 항목을 숨길 수 있습니다"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "붙여넣은 HTML을 Markdown으로 변환"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "웹이나 오피스 제품에서 붙여넣은 서식 있는 텍스트가 Markdown이 됩니다"

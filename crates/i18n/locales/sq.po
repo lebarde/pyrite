@@ -3169,3 +3169,36 @@ msgstr "Enter vazhdon një listë dhe e mbyll te një element bosh; listat e num
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Një lidhje e hapur në skedë të re shfaqet menjëherë; joaktive, skeda pret prapa"
+
+msgid "Show Indentation Guides"
+msgstr "Shfaq udhëzuesit e dhëmbëzimit"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Konverto HTML-në e ngjitur në Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Palosja e titujve dhe listave"
+
+msgid "Show indentation guides"
+msgstr "Shfaq udhëzuesit e dhëmbëzimit"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Vija vertikale shënojnë nivelet e rreshtave të dhëmbëzuar"
+
+msgid "Fold headings"
+msgstr "Palos titujt"
+
+msgid "A heading can hide the section under it"
+msgstr "Një titull mund të fshehë seksionin e vet"
+
+msgid "Fold lists"
+msgstr "Palos listat"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Një element liste mund të fshehë të ndërfuturit"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Konverto HTML-në e ngjitur në Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Teksti i formatuar i ngjitur nga uebi ose një paketë zyre bëhet Markdown"

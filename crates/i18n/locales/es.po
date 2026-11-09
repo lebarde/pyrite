@@ -3268,3 +3268,36 @@ msgstr "Intro continúa una lista y la termina en un elemento vacío; las listas
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Un enlace abierto en una pestaña nueva se muestra enseguida; desactivado, la pestaña espera detrás"
+
+msgid "Show Indentation Guides"
+msgstr "Mostrar guías de sangría"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Convertir HTML pegado a Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Plegado de encabezados y listas"
+
+msgid "Show indentation guides"
+msgstr "Mostrar guías de sangría"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Líneas verticales marcan los niveles de las líneas con sangría"
+
+msgid "Fold headings"
+msgstr "Plegar encabezados"
+
+msgid "A heading can hide the section under it"
+msgstr "Un encabezado puede ocultar su sección"
+
+msgid "Fold lists"
+msgstr "Plegar listas"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Un elemento de lista puede ocultar los anidados bajo él"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Convertir HTML pegado a Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "El texto enriquecido pegado desde la web o una suite ofimática se convierte en Markdown"

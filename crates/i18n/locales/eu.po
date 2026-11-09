@@ -3171,3 +3171,36 @@ msgstr "Enter-ek zerrenda jarraitzen du eta elementu huts batean amaitzen du; ze
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Fitxa berri batean irekitako esteka berehala agertzen da; desaktibatuta, fitxak atzean itxaroten du"
+
+msgid "Show Indentation Guides"
+msgstr "Erakutsi koska-gidak"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Bihurtu itsatsitako HTML Markdown-era"
+
+msgid "Folding of Headings and Lists"
+msgstr "Izenburuak eta zerrendak tolestea"
+
+msgid "Show indentation guides"
+msgstr "Erakutsi koska-gidak"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Lerro bertikalek koskatutako lerroen mailak markatzen dituzte"
+
+msgid "Fold headings"
+msgstr "Tolestu izenburuak"
+
+msgid "A heading can hide the section under it"
+msgstr "Izenburu batek bere atala ezkutatu dezake"
+
+msgid "Fold lists"
+msgstr "Tolestu zerrendak"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Zerrendako elementu batek habiaratutakoak ezkutatu ditzake"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Bihurtu itsatsitako HTML Markdown-era"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Webetik edo bulegotika-suite batetik itsatsitako testu aberatsa Markdown bihurtzen da"

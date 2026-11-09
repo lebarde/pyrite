@@ -3171,3 +3171,36 @@ msgstr "Enter nadaljuje seznam in ga konča pri prazni postavki; oštevilčeni s
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Povezava, odprta v novem zavihku, se pokaže takoj; izklopljeno: zavihek čaka v ozadju"
+
+msgid "Show Indentation Guides"
+msgstr "Pokaži vodila zamika"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Pretvori prilepljeni HTML v Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Zlaganje naslovov in seznamov"
+
+msgid "Show indentation guides"
+msgstr "Pokaži vodila zamika"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Navpične črte označujejo ravni zamaknjenih vrstic"
+
+msgid "Fold headings"
+msgstr "Zlaganje naslovov"
+
+msgid "A heading can hide the section under it"
+msgstr "Naslov lahko skrije svoj razdelek"
+
+msgid "Fold lists"
+msgstr "Zlaganje seznamov"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Postavka seznama lahko skrije ugnezdene postavke"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Pretvori prilepljeni HTML v Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Oblikovano besedilo, prilepljeno s spleta ali iz pisarniškega paketa, postane Markdown"

@@ -3274,3 +3274,36 @@ msgstr "Eingabe setzt eine Liste fort und beendet sie bei einem leeren Eintrag; 
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Ein in einem neuen Tab geöffneter Link erscheint sofort; aus: der Tab wartet im Hintergrund"
+
+msgid "Show Indentation Guides"
+msgstr "Einzugslinien anzeigen"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Eingefügtes HTML in Markdown umwandeln"
+
+msgid "Folding of Headings and Lists"
+msgstr "Falten von Überschriften und Listen"
+
+msgid "Show indentation guides"
+msgstr "Einzugslinien anzeigen"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Senkrechte Linien markieren die Ebenen eingerückter Zeilen"
+
+msgid "Fold headings"
+msgstr "Überschriften falten"
+
+msgid "A heading can hide the section under it"
+msgstr "Eine Überschrift kann ihren Abschnitt ausblenden"
+
+msgid "Fold lists"
+msgstr "Listen falten"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Ein Listeneintrag kann verschachtelte Einträge ausblenden"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Eingefügtes HTML in Markdown umwandeln"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Aus dem Web oder einer Office-Suite eingefügter Text wird zu Markdown"

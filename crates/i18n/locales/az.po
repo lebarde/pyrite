@@ -3165,3 +3165,36 @@ msgstr "Enter siyahını davam etdirir və boş elementdə bitirir; nömrəli si
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Yeni tabda açılan keçid dərhal göstərilir; söndürülübsə, tab arxada gözləyir"
+
+msgid "Show Indentation Guides"
+msgstr "Abzas bələdçilərini göstər"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Yapışdırılan HTML-i Markdown-a çevir"
+
+msgid "Folding of Headings and Lists"
+msgstr "Başlıq və siyahıların bükülməsi"
+
+msgid "Show indentation guides"
+msgstr "Abzas bələdçilərini göstər"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Şaquli xətlər abzaslı sətirlərin səviyyələrini göstərir"
+
+msgid "Fold headings"
+msgstr "Başlıqları bük"
+
+msgid "A heading can hide the section under it"
+msgstr "Başlıq öz bölməsini gizlədə bilər"
+
+msgid "Fold lists"
+msgstr "Siyahıları bük"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Siyahı elementi iç-içə elementləri gizlədə bilər"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Yapışdırılan HTML-i Markdown-a çevir"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Vebdən və ya ofis paketindən yapışdırılan formatlı mətn Markdown olur"

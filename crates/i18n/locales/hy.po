@@ -3169,3 +3169,36 @@ msgstr "Enter-ը շարունակում է ցանկը և ավարտում դատ
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Նոր ներդիրում բացված հղումը անմիջապես ցուցադրվում է. անջատված՝ ներդիրը սպասում է ետևում"
+
+msgid "Show Indentation Guides"
+msgstr "Ցույց տալ խորքի ուղեցույցները"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Փոխարկել տեղադրված HTML-ը Markdown-ի"
+
+msgid "Folding of Headings and Lists"
+msgstr "Վերնագրերի և ցանկերի ծալում"
+
+msgid "Show indentation guides"
+msgstr "Ցույց տալ խորքի ուղեցույցները"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Ուղղահայաց գծերը նշում են խորքով տողերի մակարդակները"
+
+msgid "Fold headings"
+msgstr "Ծալել վերնագրերը"
+
+msgid "A heading can hide the section under it"
+msgstr "Վերնագիրը կարող է թաքցնել իր բաժինը"
+
+msgid "Fold lists"
+msgstr "Ծալել ցանկերը"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Ցանկի կետը կարող է թաքցնել ներդրված կետերը"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Փոխարկել տեղադրված HTML-ը Markdown-ի"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Վեբից կամ գրասենյակային փաթեթից տեղադրված ձևաչափված տեքստը դառնում է Markdown"

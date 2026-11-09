@@ -171,6 +171,14 @@ pub struct Options {
     pub smart_lists: bool,
     /// A link opened in a new tab shows at once (off: the tab waits behind).
     pub focus_new_tabs: bool,
+    /// Vertical lines mark the levels of indented lines.
+    pub indent_guides: bool,
+    /// A heading can hide its section.
+    pub fold_headings: bool,
+    /// A list item can hide what is nested under it.
+    pub fold_lists: bool,
+    /// HTML on the clipboard is pasted as Markdown.
+    pub convert_html: bool,
     /// A `pyrite://` link may name an address to open when it is done (`x-success`, `x-error`).
     pub uri_callbacks: bool,
     /// Typing an opening bracket or quote writes its closing one.
@@ -217,6 +225,10 @@ impl Default for Options {
             use_wikilinks: true,
             smart_lists: true,
             focus_new_tabs: true,
+            indent_guides: true,
+            fold_headings: true,
+            fold_lists: true,
+            convert_html: true,
             uri_callbacks: false,
             auto_pair_brackets: true,
             auto_pair_markdown: true,

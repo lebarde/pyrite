@@ -3163,3 +3163,36 @@ msgstr "Enter fortsætter en liste og afslutter den ved et tomt punkt; nummerere
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Et link åbnet i en ny fane vises straks; fra: fanen venter i baggrunden"
+
+msgid "Show Indentation Guides"
+msgstr "Vis indrykningslinjer"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Konvertér indsat HTML til Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Foldning af overskrifter og lister"
+
+msgid "Show indentation guides"
+msgstr "Vis indrykningslinjer"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Lodrette linjer markerer niveauerne for indrykkede linjer"
+
+msgid "Fold headings"
+msgstr "Fold overskrifter"
+
+msgid "A heading can hide the section under it"
+msgstr "En overskrift kan skjule sit afsnit"
+
+msgid "Fold lists"
+msgstr "Fold lister"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Et listepunkt kan skjule underpunkter"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Konvertér indsat HTML til Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Formateret tekst fra nettet eller en kontorpakke bliver til Markdown"

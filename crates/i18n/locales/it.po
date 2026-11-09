@@ -3269,3 +3269,36 @@ msgstr "Invio continua un elenco e lo termina su una voce vuota; gli elenchi num
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Un link aperto in una nuova scheda si mostra subito; disattivato, la scheda attende dietro"
+
+msgid "Show Indentation Guides"
+msgstr "Mostra guide di rientro"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Converti in Markdown l'HTML incollato"
+
+msgid "Folding of Headings and Lists"
+msgstr "Piegatura di titoli ed elenchi"
+
+msgid "Show indentation guides"
+msgstr "Mostra guide di rientro"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Linee verticali segnano i livelli delle righe rientrate"
+
+msgid "Fold headings"
+msgstr "Piega i titoli"
+
+msgid "A heading can hide the section under it"
+msgstr "Un titolo può nascondere la sua sezione"
+
+msgid "Fold lists"
+msgstr "Piega gli elenchi"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Una voce di elenco può nascondere quelle annidate"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Converti in Markdown l'HTML incollato"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Il testo formattato incollato dal web o da una suite per ufficio diventa Markdown"

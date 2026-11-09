@@ -3271,3 +3271,36 @@ msgstr "Entrée continue une liste et la termine sur un élément vide ; les lis
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Un lien ouvert dans un nouvel onglet s'affiche aussitôt ; désactivé, l'onglet attend derrière"
+
+msgid "Show Indentation Guides"
+msgstr "Afficher les guides d'indentation"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Convertir le HTML collé en Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Pliage des titres et des listes"
+
+msgid "Show indentation guides"
+msgstr "Afficher les guides d'indentation"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Des traits verticaux marquent les niveaux des lignes indentées"
+
+msgid "Fold headings"
+msgstr "Plier les titres"
+
+msgid "A heading can hide the section under it"
+msgstr "Un titre peut masquer la section qu'il ouvre"
+
+msgid "Fold lists"
+msgstr "Plier les listes"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Un élément de liste peut masquer ceux imbriqués dessous"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Convertir le HTML collé en Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Le texte enrichi collé depuis le web ou une suite bureautique devient du Markdown"

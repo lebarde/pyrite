@@ -3171,3 +3171,36 @@ msgstr "Retorn continua una llista i l'acaba en un element buit; les llistes num
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Un enllaç obert en una pestanya nova es mostra de seguida; desactivat, la pestanya espera darrere"
+
+msgid "Show Indentation Guides"
+msgstr "Mostra guies de sagnat"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Converteix l'HTML enganxat a Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Plegat d'encapçalaments i llistes"
+
+msgid "Show indentation guides"
+msgstr "Mostra guies de sagnat"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Línies verticals marquen els nivells de les línies sagnades"
+
+msgid "Fold headings"
+msgstr "Plega encapçalaments"
+
+msgid "A heading can hide the section under it"
+msgstr "Un encapçalament pot amagar la seva secció"
+
+msgid "Fold lists"
+msgstr "Plega llistes"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Un element de llista pot amagar els niats"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Converteix l'HTML enganxat a Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "El text amb format enganxat del web o d'una suite ofimàtica esdevé Markdown"

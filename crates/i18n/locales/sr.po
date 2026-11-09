@@ -3170,3 +3170,36 @@ msgstr "Enter наставља листу и завршава је на праз
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Веза отворена у новој картици одмах се приказује; искључено: картица чека у позадини"
+
+msgid "Show Indentation Guides"
+msgstr "Прикажи водиље увлачења"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Претвори налепљени HTML у Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Склапање наслова и листа"
+
+msgid "Show indentation guides"
+msgstr "Прикажи водиље увлачења"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Усправне линије означавају нивое увучених редова"
+
+msgid "Fold headings"
+msgstr "Склапај наслове"
+
+msgid "A heading can hide the section under it"
+msgstr "Наслов може сакрити свој одељак"
+
+msgid "Fold lists"
+msgstr "Склапај листе"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Ставка листе може сакрити угнежђене ставке"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Претвори налепљени HTML у Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Форматирани текст налепљен са веба или из канцеларијског пакета постаје Markdown"

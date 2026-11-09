@@ -3169,3 +3169,36 @@ msgstr "Enter heldur lista áfram og endar hann á tómu atriði; númeraðir li
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Tengill opnaður í nýjum flipa birtist strax; slökkt: flipinn bíður að baki"
+
+msgid "Show Indentation Guides"
+msgstr "Sýna inndráttarlínur"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Breyta límdu HTML í Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Samfelling fyrirsagna og lista"
+
+msgid "Show indentation guides"
+msgstr "Sýna inndráttarlínur"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Lóðréttar línur merkja stig inndreginna lína"
+
+msgid "Fold headings"
+msgstr "Fella fyrirsagnir"
+
+msgid "A heading can hide the section under it"
+msgstr "Fyrirsögn getur falið kafla sinn"
+
+msgid "Fold lists"
+msgstr "Fella lista"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Listaatriði getur falið undiratriði"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Breyta límdu HTML í Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Sniðinn texti af vefnum eða úr skrifstofuhugbúnaði verður Markdown"

@@ -20,7 +20,11 @@ impl App {
                 // The clipboard commands, with the system clipboard on both ends.
                 egui::Event::Paste(text) => {
                     let plain = ctx.input(|i| i.modifiers.command && i.modifiers.shift);
-                    self.typed(if plain { "edit.pastePlain" } else { "edit.paste" }, json!({"text": text}))
+                    let html = self.clipboard_html.filter(|_| !plain).and_then(|read| read());
+                    self.typed(
+                        if plain { "edit.pastePlain" } else { "edit.paste" },
+                        json!({"text": text, "html": html}),
+                    )
                 }
                 egui::Event::Copy | egui::Event::Cut => {
                     let id = if matches!(e, egui::Event::Cut) { "edit.cut" } else { "edit.copy" };

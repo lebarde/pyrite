@@ -8,13 +8,7 @@ use crate::{CmdError, Session};
 
 fn list_indent(doc: &Document, i: usize) -> Option<usize> {
     let b = doc.block(i)?;
-    matches!(b.kind, BlockKind::ListBullet | BlockKind::ListNumbered | BlockKind::ListTask { .. })
-        .then(|| indent_columns(&b.text))
-}
-
-/// A line's indent, a tab counted as more than any run of spaces under it would be.
-fn indent_columns(text: &str) -> usize {
-    text.bytes().take_while(|b| *b == b' ' || *b == b'\t').map(|b| if b == b'\t' { 4 } else { 1 }).sum()
+    b.kind.is_list_item().then(|| line::indent_columns(&b.text))
 }
 
 /// The list's first item at the level of `line`.

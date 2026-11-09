@@ -3179,3 +3179,36 @@ msgstr "Mae Enter yn parhau rhestr ac yn ei gorffen ar eitem wag; mae rhestrau r
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Mae dolen a agorir mewn tab newydd yn ymddangos ar unwaith; i ffwrdd: mae'r tab yn aros y tu ôl"
+
+msgid "Show Indentation Guides"
+msgstr "Dangos canllawiau mewnoliad"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Trosi HTML wedi'i ludo i Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Plygu penawdau a rhestrau"
+
+msgid "Show indentation guides"
+msgstr "Dangos canllawiau mewnoliad"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Mae llinellau fertigol yn nodi lefelau llinellau wedi'u mewnoli"
+
+msgid "Fold headings"
+msgstr "Plygu penawdau"
+
+msgid "A heading can hide the section under it"
+msgstr "Gall pennawd guddio ei adran"
+
+msgid "Fold lists"
+msgstr "Plygu rhestrau"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Gall eitem rhestr guddio eitemau nythog"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Trosi HTML wedi'i ludo i Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Daw testun fformatiedig o'r we neu gyfres swyddfa yn Markdown"

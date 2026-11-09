@@ -3169,3 +3169,36 @@ msgstr "Enter kontynuuje listę i kończy ją na pustym elemencie; listy numerow
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Łącze otwarte w nowej karcie pokazuje się od razu; wyłączone: karta czeka w tle"
+
+msgid "Show Indentation Guides"
+msgstr "Pokaż prowadnice wcięć"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Konwertuj wklejony HTML na Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Zwijanie nagłówków i list"
+
+msgid "Show indentation guides"
+msgstr "Pokaż prowadnice wcięć"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Pionowe linie oznaczają poziomy wciętych wierszy"
+
+msgid "Fold headings"
+msgstr "Zwijaj nagłówki"
+
+msgid "A heading can hide the section under it"
+msgstr "Nagłówek może ukryć swoją sekcję"
+
+msgid "Fold lists"
+msgstr "Zwijaj listy"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Element listy może ukryć elementy zagnieżdżone"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Konwertuj wklejony HTML na Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Tekst sformatowany wklejony z sieci lub pakietu biurowego staje się Markdownem"

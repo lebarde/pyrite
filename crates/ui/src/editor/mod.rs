@@ -345,6 +345,10 @@ impl Editor {
                 }
                 let misspelled = look.style(&[EDITOR, Node::with("span", &["misspelled"])]);
                 self.paint(ui, &lines, view, &editor_style, tint(misspelled.color, &misspelled));
+                if s.options.indent_guides && mode != Mode::Reading {
+                    let guide = look.style(&[EDITOR, Node::with("span", &["indent-guide"])]);
+                    paint::paint_indent_guides(ui, &lines, view.doc, s.options.indent_width, tint(guide.color, &guide));
+                }
                 if let (Some(style), Some(font)) = (&numbers, number_font) {
                     paint::paint_line_numbers(ui, &lines, left, font, tint(style.color, style));
                 }

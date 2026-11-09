@@ -3163,3 +3163,36 @@ msgstr "Enter menyambung senarai dan menamatkannya pada item kosong; senarai ber
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Pautan yang dibuka dalam tab baharu terus dipaparkan; jika dimatikan, tab menunggu di belakang"
+
+msgid "Show Indentation Guides"
+msgstr "Tunjukkan panduan inden"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Tukar HTML yang ditampal kepada Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Lipatan tajuk dan senarai"
+
+msgid "Show indentation guides"
+msgstr "Tunjukkan panduan inden"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Garis menegak menandakan tahap baris berinden"
+
+msgid "Fold headings"
+msgstr "Lipat tajuk"
+
+msgid "A heading can hide the section under it"
+msgstr "Tajuk boleh menyembunyikan bahagiannya"
+
+msgid "Fold lists"
+msgstr "Lipat senarai"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Item senarai boleh menyembunyikan item bersarang"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Tukar HTML yang ditampal kepada Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Teks berformat dari web atau suite pejabat menjadi Markdown"

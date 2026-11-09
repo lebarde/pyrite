@@ -3166,3 +3166,36 @@ msgstr "Enter listeyi sürdürür ve boş bir öğede bitirir; numaralı listele
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Yeni sekmede açılan bağlantı hemen gösterilir; kapalıysa sekme arkada bekler"
+
+msgid "Show Indentation Guides"
+msgstr "Girinti kılavuzlarını göster"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Yapıştırılan HTML'yi Markdown'a dönüştür"
+
+msgid "Folding of Headings and Lists"
+msgstr "Başlık ve liste katlama"
+
+msgid "Show indentation guides"
+msgstr "Girinti kılavuzlarını göster"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Dikey çizgiler girintili satırların düzeylerini gösterir"
+
+msgid "Fold headings"
+msgstr "Başlıkları katla"
+
+msgid "A heading can hide the section under it"
+msgstr "Başlık kendi bölümünü gizleyebilir"
+
+msgid "Fold lists"
+msgstr "Listeleri katla"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Liste öğesi iç içe öğeleri gizleyebilir"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Yapıştırılan HTML'yi Markdown'a dönüştür"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Web'den veya ofis paketinden yapıştırılan biçimli metin Markdown olur"

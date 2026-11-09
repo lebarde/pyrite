@@ -132,6 +132,8 @@ pub struct App {
     /// The system's folder dialog, when the window has one (the desktop app sets it): the
     /// picker offers it first, its own folder browser stays for the rest (web, tests).
     pub pick_folder: Option<FolderDialog>,
+    /// Reads the HTML on the system clipboard, where the desktop app can.
+    pub clipboard_html: Option<fn() -> Option<String>>,
     /// The link suggestions while a `[[` is being typed.
     suggest: suggest::Suggest,
     /// The vaults the picker offers first (`vault.recent`), read when it opens.
@@ -220,6 +222,7 @@ impl App {
             board: canvas::CanvasPane::default(),
             settings: None,
             pick_folder: None,
+            clipboard_html: None,
             confirm_delete: None,
             confirm_replace: None,
             rename: None,

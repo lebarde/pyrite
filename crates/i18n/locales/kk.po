@@ -3167,3 +3167,36 @@ msgstr "Enter тізімді жалғастырады және бос элеме
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Жаңа қойындыда ашылған сілтеме бірден көрсетіледі; өшірулі болса, қойынды артта күтеді"
+
+msgid "Show Indentation Guides"
+msgstr "Шегініс нұсқауларын көрсету"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Қойылған HTML-ді Markdown-ға түрлендіру"
+
+msgid "Folding of Headings and Lists"
+msgstr "Тақырыптар мен тізімдерді жию"
+
+msgid "Show indentation guides"
+msgstr "Шегініс нұсқауларын көрсету"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Тік сызықтар шегінген жолдардың деңгейлерін белгілейді"
+
+msgid "Fold headings"
+msgstr "Тақырыптарды жию"
+
+msgid "A heading can hide the section under it"
+msgstr "Тақырып өз бөлімін жасыра алады"
+
+msgid "Fold lists"
+msgstr "Тізімдерді жию"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Тізім элементі ішкі элементтерді жасыра алады"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Қойылған HTML-ді Markdown-ға түрлендіру"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Вебтен не кеңсе топтамасынан қойылған пішімделген мәтін Markdown болады"

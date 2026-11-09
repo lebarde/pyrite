@@ -3165,3 +3165,36 @@ msgstr "Enter jätkab loendit ja lõpetab selle tühja üksuse juures; nummerdat
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Uuel vahekaardil avatud link kuvatakse kohe; väljas: vahekaart ootab taustal"
+
+msgid "Show Indentation Guides"
+msgstr "Kuva taandejuhikud"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Teisenda kleebitud HTML Markdowniks"
+
+msgid "Folding of Headings and Lists"
+msgstr "Pealkirjade ja loendite voltimine"
+
+msgid "Show indentation guides"
+msgstr "Kuva taandejuhikud"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Püstjooned märgivad taandatud ridade tasemeid"
+
+msgid "Fold headings"
+msgstr "Volti pealkirjad"
+
+msgid "A heading can hide the section under it"
+msgstr "Pealkiri saab peita oma jaotise"
+
+msgid "Fold lists"
+msgstr "Volti loendid"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Loendi üksus saab peita pesastatud üksused"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Teisenda kleebitud HTML Markdowniks"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Veebist või kontoritarkvarast kleebitud vormindatud tekst muutub Markdowniks"

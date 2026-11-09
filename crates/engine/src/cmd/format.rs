@@ -542,32 +542,45 @@ fn code_block(s: &mut Session, v: Toggle) -> CmdResult {
     Ok(json!({"kind": BlockKind::CodeBlock, "value": true}))
 }
 
+/// A line with something deeper right under it.
+fn has_nested(doc: &pyrite_model::Document, i: usize) -> bool {
+    let indent = |b: &pyrite_model::Block| line::indent_columns(&b.text);
+    match (doc.block(i), doc.block(i.saturating_add(1))) {
+        (Some(this), Some(next)) => !next.text.trim().is_empty() && indent(next) > indent(this),
+        _ => false,
+    }
+}
+
+/// Whether line `i` can fold under the settings.
+fn foldable(s: &Session, i: usize) -> bool {
+    s.tab.doc.block(i).is_some_and(|b| {
+        (s.options.fold_headings && b.kind.heading_level().is_some())
+            || (s.options.fold_lists && b.kind.is_list_item() && has_nested(&s.tab.doc, i))
+    })
+}
+
+/// The line a fold at the caret takes: its list item with something under it, else the heading
+/// at or above it.
+fn fold_target(s: &Session) -> Result<usize, CmdError> {
+    let caret = s.tab.sel.focus.block;
+    let is_list = s.tab.doc.block(caret).is_some_and(|b| b.kind.is_list_item());
+    if is_list && foldable(s, caret) {
+        return Ok(caret);
+    }
+    let heading = (0..=caret).rev().find(|i| s.tab.doc.block(*i).is_some_and(|b| b.kind.heading_level().is_some()));
+    heading
+        .filter(|i| foldable(s, *i))
+        .ok_or_else(|| CmdError::Disabled("no heading or list item to fold at the caret".into()))
+}
+
 fn toggle_fold(s: &mut Session, v: BlockToggle) -> CmdResult {
     let target_block = match v.block {
-        Some(i) => i,
-        None => {
-            // Find current heading block or nearest preceding heading
-            let current = s.tab.sel.focus.block;
-            let mut found = None;
-            for i in (0..=current).rev() {
-                if let Some(blk) = s.tab.doc.block(i)
-                    && blk.kind.heading_level().is_some()
-                {
-                    found = Some(i);
-                    break;
-                }
-            }
-            match found {
-                Some(i) => i,
-                None => return Err(CmdError::Disabled("no heading found at or before caret".into())),
-            }
-        }
+        Some(i) if foldable(s, i) => i,
+        Some(i) if i < s.tab.doc.blocks.len() => return Err(CmdError::Disabled("that line doesn't fold".into())),
+        Some(_) => return Err(CmdError::Params("block index out of bounds".into())),
+        None => fold_target(s)?,
     };
-
     let blk = s.tab.doc.block(target_block).ok_or_else(|| CmdError::Params("block index out of bounds".into()))?;
-    if blk.kind.heading_level().is_none() {
-        return Err(CmdError::Disabled("block is not a heading".into()));
-    }
 
     let current_folded = blk.folded;
     let new_val = v.value.unwrap_or(!current_folded);
@@ -607,9 +620,7 @@ fn toggle_callout_fold(s: &mut Session, v: CalloutFold) -> CmdResult {
 fn fold_all(s: &mut Session, _: NoParams) -> CmdResult {
     let mut folded_count = 0usize;
     for i in 0..s.tab.doc.blocks.len() {
-        if let Some(blk) = s.tab.doc.block(i)
-            && blk.kind.heading_level().is_some()
-        {
+        if foldable(s, i) {
             s.tab.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
                 b.folded = true;
             })?;
@@ -623,7 +634,8 @@ fn unfold_all(s: &mut Session, _: NoParams) -> CmdResult {
     let mut unfolded_count = 0usize;
     for i in 0..s.tab.doc.blocks.len() {
         if let Some(blk) = s.tab.doc.block(i)
-            && blk.kind.heading_level().is_some()
+            && (blk.kind.heading_level().is_some() || blk.kind.is_list_item())
+            && blk.folded
         {
             s.tab.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| {
                 b.folded = false;

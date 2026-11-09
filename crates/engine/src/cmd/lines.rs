@@ -3,7 +3,7 @@
 
 use std::ops::Range;
 
-use pyrite_model::{BlockKind, Pos};
+use pyrite_model::Pos;
 use serde_json::json;
 
 use crate::cmd::smart_lists::renumber;
@@ -41,10 +41,7 @@ fn indent_unit(s: &Session) -> String {
 }
 
 fn is_list_item(s: &Session, line: usize) -> bool {
-    s.tab
-        .doc
-        .block(line)
-        .is_some_and(|b| matches!(b.kind, BlockKind::ListBullet | BlockKind::ListNumbered | BlockKind::ListTask { .. }))
+    s.tab.doc.block(line).is_some_and(|b| b.kind.is_list_item())
 }
 
 /// Apply `f` to the offsets of the selection's ends that are on `line`.

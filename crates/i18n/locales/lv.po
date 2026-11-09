@@ -3170,3 +3170,36 @@ msgstr "Enter turpina sarakstu un beidz to pie tukša vienuma; numurētie saraks
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Jaunā cilnē atvērta saite tiek rādīta uzreiz; izslēgts: cilne gaida fonā"
+
+msgid "Show Indentation Guides"
+msgstr "Rādīt atkāpju vadlīnijas"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Pārvērst ielīmēto HTML par Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Virsrakstu un sarakstu sakļaušana"
+
+msgid "Show indentation guides"
+msgstr "Rādīt atkāpju vadlīnijas"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Vertikālas līnijas iezīmē atkāpto rindu līmeņus"
+
+msgid "Fold headings"
+msgstr "Sakļaut virsrakstus"
+
+msgid "A heading can hide the section under it"
+msgstr "Virsraksts var paslēpt savu sadaļu"
+
+msgid "Fold lists"
+msgstr "Sakļaut sarakstus"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Saraksta vienums var paslēpt ligzdotos vienumus"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Pārvērst ielīmēto HTML par Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "No tīmekļa vai biroja komplekta ielīmēts formatēts teksts kļūst par Markdown"

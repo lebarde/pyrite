@@ -24,9 +24,17 @@ impl LineInfo {
     }
 }
 
+/// Columns a tab counts for when indents are compared.
+pub const TAB_COLUMNS: usize = 4;
+
 /// Spaces and tabs at the start of `line`, in bytes.
 pub fn indent_len(line: &str) -> usize {
     line.bytes().take_while(|b| *b == b' ' || *b == b'\t').count()
+}
+
+/// The width of the indent at the start of `line`: a tab counts as [`TAB_COLUMNS`] spaces.
+pub fn indent_columns(line: &str) -> usize {
+    line.bytes().take_while(|b| *b == b' ' || *b == b'\t').map(|b| if b == b'\t' { TAB_COLUMNS } else { 1 }).sum()
 }
 
 /// `true` if the byte at `i` is a space, a tab, or the end of the line.

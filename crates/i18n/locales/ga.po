@@ -3179,3 +3179,36 @@ msgstr "Leanann Enter ar aghaidh le liosta agus críochnaíonn sé é ar mhír f
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Taispeántar nasc a osclaítear i gcluaisín nua láithreach; as: fanann an cluaisín taobh thiar"
+
+msgid "Show Indentation Guides"
+msgstr "Taispeáin treoirlínte eangaithe"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Tiontaigh HTML greamaithe go Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Filleadh ceannteideal agus liostaí"
+
+msgid "Show indentation guides"
+msgstr "Taispeáin treoirlínte eangaithe"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Marcálann línte ingearacha leibhéil na línte eangaithe"
+
+msgid "Fold headings"
+msgstr "Fill ceannteidil"
+
+msgid "A heading can hide the section under it"
+msgstr "Is féidir le ceannteideal a alt a cheilt"
+
+msgid "Fold lists"
+msgstr "Fill liostaí"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Is féidir le mír liosta míreanna neadaithe a cheilt"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Tiontaigh HTML greamaithe go Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Éiríonn téacs formáidithe ón ngréasán nó ó shraith oifige ina Markdown"

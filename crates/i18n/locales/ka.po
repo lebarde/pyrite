@@ -3166,3 +3166,36 @@ msgstr "Enter აგრძელებს სიას და ამთავრ
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "ახალ ჩანართში გახსნილი ბმული მაშინვე ჩანს; გამორთული: ჩანართი უკან ელოდება"
+
+msgid "Show Indentation Guides"
+msgstr "შეწევის გიდების ჩვენება"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "ჩასმული HTML-ის Markdown-ად გარდაქმნა"
+
+msgid "Folding of Headings and Lists"
+msgstr "სათაურებისა და სიების აკეცვა"
+
+msgid "Show indentation guides"
+msgstr "შეწევის გიდების ჩვენება"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "ვერტიკალური ხაზები აღნიშნავს შეწეული ხაზების დონეებს"
+
+msgid "Fold headings"
+msgstr "სათაურების აკეცვა"
+
+msgid "A heading can hide the section under it"
+msgstr "სათაურს შეუძლია თავისი განყოფილების დამალვა"
+
+msgid "Fold lists"
+msgstr "სიების აკეცვა"
+
+msgid "A list item can hide the items nested under it"
+msgstr "სიის ელემენტს შეუძლია ჩადგმულების დამალვა"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "ჩასმული HTML-ის Markdown-ად გარდაქმნა"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "ვებიდან ან საოფისე პაკეტიდან ჩასმული ფორმატირებული ტექსტი ხდება Markdown"

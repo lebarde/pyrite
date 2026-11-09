@@ -3165,3 +3165,36 @@ msgstr "Enter melanjutkan daftar dan mengakhirinya pada butir kosong; daftar ber
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Tautan yang dibuka di tab baru langsung tampil; jika mati, tab menunggu di belakang"
+
+msgid "Show Indentation Guides"
+msgstr "Tampilkan panduan indentasi"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Ubah HTML yang ditempel menjadi Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Pelipatan judul dan daftar"
+
+msgid "Show indentation guides"
+msgstr "Tampilkan panduan indentasi"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Garis vertikal menandai tingkat baris berindentasi"
+
+msgid "Fold headings"
+msgstr "Lipat judul"
+
+msgid "A heading can hide the section under it"
+msgstr "Judul dapat menyembunyikan bagiannya"
+
+msgid "Fold lists"
+msgstr "Lipat daftar"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Butir daftar dapat menyembunyikan butir bersarang"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Ubah HTML yang ditempel menjadi Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Teks berformat dari web atau paket kantor menjadi Markdown"

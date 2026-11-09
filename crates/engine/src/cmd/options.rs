@@ -103,6 +103,15 @@ params! {
 }
 
 params! {
+    pub struct Folding {
+        /// A heading can hide its section.
+        headings: Option<bool>,
+        /// A list item can hide what is nested under it.
+        lists: Option<bool>,
+    }
+}
+
+params! {
     pub struct IndentWidth {
         /// Spaces in a level of indent.
         width: usize,
@@ -166,6 +175,15 @@ pub fn specs() -> Vec<CommandSpec> {
         editor_toggle("editor.setFocusNewTabs", "Always Focus New Tabs", |s, v| {
             toggled(s, v, "focusNewTabs", |o| &mut o.focus_new_tabs)
         }),
+        editor_toggle("editor.setIndentGuides", "Show Indentation Guides", |s, v| {
+            toggled(s, v, "indentGuides", |o| &mut o.indent_guides)
+        }),
+        editor_toggle("editor.setConvertHtml", "Convert Pasted HTML to Markdown", |s, v| {
+            toggled(s, v, "convertHtml", |o| &mut o.convert_html)
+        }),
+        CommandSpec::new("editor.setFolding", "Folding of Headings and Lists", "Settings › Editor", set_folding)
+            .note("what is folded of a kind turned off opens")
+            .example(r#"{"lists": false}"#),
         editor_toggle("editor.setAutoPairBrackets", "Auto-pair Brackets", |s, v| {
             toggled(s, v, "autoPairBrackets", |o| &mut o.auto_pair_brackets)
         }),
@@ -236,6 +254,29 @@ fn set_new_link_format(s: &mut Session, v: SetLinkFormat) -> CmdResult {
         NewLinkFormat::Absolute => LinkFormat::Absolute,
     };
     done(s, json!({"format": s.options.new_link_format.name()}))
+}
+
+/// Turning a kind of fold off opens what is folded of that kind.
+fn set_folding(s: &mut Session, v: Folding) -> CmdResult {
+    s.options.fold_headings = v.headings.unwrap_or(s.options.fold_headings);
+    s.options.fold_lists = v.lists.unwrap_or(s.options.fold_lists);
+    let (headings, lists) = (s.options.fold_headings, s.options.fold_lists);
+    let keeps =
+        |kind: pyrite_model::BlockKind| (kind.heading_level().is_some() && headings) || (kind.is_list_item() && lists);
+    let closing: Vec<usize> = s
+        .tab
+        .doc
+        .blocks
+        .iter()
+        .enumerate()
+        .filter(|(_, b)| b.folded && b.kind != pyrite_model::BlockKind::Quote && !keeps(b.kind))
+        .map(|(i, _)| i)
+        .collect();
+    for i in closing {
+        let p = pyrite_model::Pos::new(i, 0);
+        s.tab.doc.update_blocks(p, p, |b| b.folded = false)?;
+    }
+    done(s, json!({"headings": headings, "lists": lists}))
 }
 
 fn set_indent_width(s: &mut Session, v: IndentWidth) -> CmdResult {

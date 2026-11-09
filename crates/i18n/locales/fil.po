@@ -3174,3 +3174,36 @@ msgstr "Ipinagpapatuloy ng Enter ang listahan at tinatapos sa walang lamang item
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Agad ipinapakita ang link na binuksan sa bagong tab; kapag naka-off, naghihintay ang tab sa likod"
+
+msgid "Show Indentation Guides"
+msgstr "Ipakita ang mga gabay sa indent"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "I-convert sa Markdown ang na-paste na HTML"
+
+msgid "Folding of Headings and Lists"
+msgstr "Pag-fold ng heading at listahan"
+
+msgid "Show indentation guides"
+msgstr "Ipakita ang mga gabay sa indent"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Minamarkahan ng mga patayong linya ang antas ng mga linyang naka-indent"
+
+msgid "Fold headings"
+msgstr "I-fold ang mga heading"
+
+msgid "A heading can hide the section under it"
+msgstr "Maaaring itago ng heading ang seksyon nito"
+
+msgid "Fold lists"
+msgstr "I-fold ang mga listahan"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Maaaring itago ng item ng listahan ang mga nakapaloob dito"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "I-convert sa Markdown ang na-paste na HTML"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Nagiging Markdown ang rich text na na-paste mula sa web o office suite"

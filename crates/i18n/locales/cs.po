@@ -3168,3 +3168,36 @@ msgstr "Enter pokračuje v seznamu a ukončí ho na prázdné položce; číslov
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Odkaz otevřený na nové kartě se ukáže hned; vypnuto: karta čeká na pozadí"
+
+msgid "Show Indentation Guides"
+msgstr "Zobrazit vodítka odsazení"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Převést vložené HTML na Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Sbalování nadpisů a seznamů"
+
+msgid "Show indentation guides"
+msgstr "Zobrazit vodítka odsazení"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Svislé čáry označují úrovně odsazených řádků"
+
+msgid "Fold headings"
+msgstr "Sbalovat nadpisy"
+
+msgid "A heading can hide the section under it"
+msgstr "Nadpis může skrýt svou sekci"
+
+msgid "Fold lists"
+msgstr "Sbalovat seznamy"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Položka seznamu může skrýt vnořené položky"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Převést vložené HTML na Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Formátovaný text vložený z webu nebo kancelářského balíku se změní na Markdown"

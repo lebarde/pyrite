@@ -3169,3 +3169,36 @@ msgstr "Retur fortsätter en lista och avslutar den vid ett tomt objekt; numrera
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "En länk som öppnas i en ny flik visas direkt; av: fliken väntar i bakgrunden"
+
+msgid "Show Indentation Guides"
+msgstr "Visa indragslinjer"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Konvertera inklistrad HTML till Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Vikning av rubriker och listor"
+
+msgid "Show indentation guides"
+msgstr "Visa indragslinjer"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Lodräta linjer markerar nivåerna för indragna rader"
+
+msgid "Fold headings"
+msgstr "Vik rubriker"
+
+msgid "A heading can hide the section under it"
+msgstr "En rubrik kan dölja sitt avsnitt"
+
+msgid "Fold lists"
+msgstr "Vik listor"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Ett listobjekt kan dölja underordnade objekt"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Konvertera inklistrad HTML till Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Formaterad text från webben eller ett kontorspaket blir Markdown"

@@ -3169,3 +3169,36 @@ msgstr "Enter працягвае спіс і завяршае яго на пус
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Спасылка, адкрытая ў новай картцы, паказваецца адразу; калі выключана, картка чакае ў фоне"
+
+msgid "Show Indentation Guides"
+msgstr "Паказваць накіроўвальныя водступаў"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Пераўтвараць устаўлены HTML у Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Згортванне загалоўкаў і спісаў"
+
+msgid "Show indentation guides"
+msgstr "Паказваць накіроўвальныя водступаў"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Вертыкальныя лініі пазначаюць узроўні радкоў з водступам"
+
+msgid "Fold headings"
+msgstr "Згортваць загалоўкі"
+
+msgid "A heading can hide the section under it"
+msgstr "Загаловак можа схаваць свой раздзел"
+
+msgid "Fold lists"
+msgstr "Згортваць спісы"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Пункт спіса можа схаваць укладзеныя пункты"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Пераўтвараць устаўлены HTML у Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Фарматаваны тэкст з інтэрнэту ці афіснага пакета становіцца Markdown"

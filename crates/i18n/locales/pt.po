@@ -3266,3 +3266,36 @@ msgstr "Enter continua uma lista e termina-a num item vazio; as listas numeradas
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Uma ligação aberta num novo separador mostra-se logo; desativado, o separador espera atrás"
+
+msgid "Show Indentation Guides"
+msgstr "Mostrar guias de recuo"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Converter HTML colado em Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Dobragem de títulos e listas"
+
+msgid "Show indentation guides"
+msgstr "Mostrar guias de recuo"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Linhas verticais marcam os níveis das linhas recuadas"
+
+msgid "Fold headings"
+msgstr "Dobrar títulos"
+
+msgid "A heading can hide the section under it"
+msgstr "Um título pode ocultar a sua secção"
+
+msgid "Fold lists"
+msgstr "Dobrar listas"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Um item de lista pode ocultar os aninhados por baixo"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Converter HTML colado em Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "O texto formatado colado da web ou de um pacote de escritório torna-se Markdown"

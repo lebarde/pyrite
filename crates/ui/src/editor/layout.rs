@@ -271,25 +271,30 @@ impl Line {
     }
 }
 
-/// The blocks hidden by folded headings.
+/// The blocks hidden by folded headings and list items.
 pub(super) fn folded_blocks(doc: &Document) -> Vec<bool> {
     let mut hidden = vec![false; doc.blocks.len()];
-    let mut fold_level: Option<u8> = None;
+    let mut heading: Option<u8> = None;
+    let mut list: Option<usize> = None;
     for (i, b) in doc.blocks.iter().enumerate() {
         let level = b.kind.heading_level();
-        if let (Some(f), Some(l)) = (fold_level, level)
-            && l <= f
-        {
-            fold_level = None;
+        if heading.zip(level).is_some_and(|(f, l)| l <= f) {
+            heading = None;
         }
-        if fold_level.is_some() {
+        let indent = pyrite_engine::model::line::indent_columns(&b.text);
+        if list.is_some_and(|f| b.text.trim().is_empty() || indent <= f) {
+            list = None;
+        }
+        if heading.is_some() || list.is_some() {
             if let Some(h) = hidden.get_mut(i) {
                 *h = true;
             }
             continue;
         }
         if b.folded && level.is_some() {
-            fold_level = level;
+            heading = level;
+        } else if b.folded && b.kind.is_list_item() {
+            list = Some(indent);
         }
     }
     hidden
@@ -567,7 +572,7 @@ pub(super) fn pieces(
         classes.push("is-source");
     }
     // A folded heading; a callout's title while the callout shows folded.
-    let heading_fold = block.folded && block.kind.heading_level().is_some();
+    let heading_fold = block.folded && (block.kind.heading_level().is_some() || block.kind.is_list_item());
     if heading_fold || matches!(kind, Kind::Callout { title: true, folded: true, .. }) {
         classes.push("is-folded");
     }

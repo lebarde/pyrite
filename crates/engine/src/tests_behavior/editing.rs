@@ -1349,3 +1349,62 @@ fn numbers_typed_by_hand_wait_and_the_setting_turns_it_all_off() {
     s.run("text.enter", &json!({})).unwrap();
     assert_eq!(s.tab.doc.plain_text(), "1. a\n\n2. b", "Enter only breaks the line");
 }
+
+#[test]
+fn pasted_html_becomes_markdown_unless_told_otherwise() {
+    let html = "<p>A <b>bold</b> word</p>";
+    let mut s = session("");
+    s.run("edit.paste", &json!({"text": "A bold word", "html": html})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "A **bold** word");
+    let mut s = session("");
+    s.run("edit.pastePlain", &json!({"text": "A bold word", "html": html})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "A bold word");
+    let mut s = session("");
+    s.run("editor.setConvertHtml", &json!({"value": false})).unwrap();
+    s.run("edit.paste", &json!({"text": "A bold word", "html": html})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "A bold word");
+}
+
+#[test]
+fn html_pasted_in_code_stays_the_text_and_empty_html_falls_back() {
+    let mut s = session("```\n\n```");
+    caret_at(&mut s, 1, 0);
+    s.run("edit.paste", &json!({"text": "a b", "html": "<b>a</b> b"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "```\na b\n```");
+    let mut s = session("");
+    s.run("edit.paste", &json!({"text": "kept", "html": "<div></div>"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "kept");
+}
+
+fn folded_lines(s: &Session) -> Vec<usize> {
+    s.tab.doc.blocks.iter().enumerate().filter(|(_, b)| b.folded).map(|(i, _)| i).collect()
+}
+
+#[test]
+fn a_list_item_with_items_under_it_folds_before_its_heading() {
+    let mut s = session("# H\n- a\n\t- b\n- c");
+    caret_at(&mut s, 1, 1);
+    s.run("format.toggleFold", &json!({})).unwrap();
+    assert_eq!(folded_lines(&s), vec![1], "the item, not the heading");
+    s.run("format.toggleFold", &json!({})).unwrap();
+    assert_eq!(folded_lines(&s), Vec::<usize>::new());
+    caret_at(&mut s, 3, 1);
+    s.run("format.toggleFold", &json!({})).unwrap();
+    assert_eq!(folded_lines(&s), vec![0], "an item with nothing under it: its heading");
+}
+
+#[test]
+fn fold_all_takes_both_kinds_and_the_settings_open_what_they_turn_off() {
+    let mut s = session("# H\n- a\n\t- b");
+    s.run("format.foldAll", &json!({})).unwrap();
+    assert_eq!(folded_lines(&s), vec![0, 1]);
+    s.run("editor.setFolding", &json!({"lists": false})).unwrap();
+    assert_eq!(folded_lines(&s), vec![0], "the list opens");
+    s.run("format.unfoldAll", &json!({})).unwrap();
+    caret_at(&mut s, 1, 1);
+    s.run("format.toggleFold", &json!({})).unwrap();
+    assert_eq!(folded_lines(&s), vec![0], "lists don't fold: the heading does");
+    s.run("format.unfoldAll", &json!({})).unwrap();
+    s.run("editor.setFolding", &json!({"headings": false})).unwrap();
+    assert!(s.run("format.toggleFold", &json!({})).is_err());
+}

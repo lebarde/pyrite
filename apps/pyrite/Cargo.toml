@@ -17,6 +17,9 @@ serde_json = { workspace = true }
 sys-locale = "0.3"
 # The system's file dialogs on macOS and Windows (and the fallback elsewhere). MIT.
 rfd = "0.17"
+# The HTML on the system clipboard (egui only gives its text): pasted as Markdown. MIT OR
+# Apache-2.0, pure Rust on Linux, already built for the window's own clipboard.
+arboard = "3.7"
 
 # Linux and the BSDs: the XDG desktop portal's folder dialog over D-Bus, in pure Rust. zbus
 # (MIT) is already built for the window's accessibility (accesskit); rfd's portal backend

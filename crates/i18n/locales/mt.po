@@ -3176,3 +3176,36 @@ msgstr "Enter ikompli lista u jtemmha f'oġġett vojt; il-listi numerati jibqgħ
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Link miftuħ f'tab ġdid jidher mill-ewwel; mitfi, it-tab jistenna wara"
+
+msgid "Show Indentation Guides"
+msgstr "Uri gwidi tal-inċiżjoni"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Ikkonverti l-HTML imwaħħal f'Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Tiwi ta' titoli u listi"
+
+msgid "Show indentation guides"
+msgstr "Uri gwidi tal-inċiżjoni"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Linji vertikali jimmarkaw il-livelli tal-linji inċiżi"
+
+msgid "Fold headings"
+msgstr "Itwi t-titoli"
+
+msgid "A heading can hide the section under it"
+msgstr "Titolu jista' jaħbi s-sezzjoni tiegħu"
+
+msgid "Fold lists"
+msgstr "Itwi l-listi"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Oġġett ta' lista jista' jaħbi dawk ta' taħtu"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Ikkonverti l-HTML imwaħħal f'Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Test ifformattjat mill-web jew minn suite tal-uffiċċju jsir Markdown"

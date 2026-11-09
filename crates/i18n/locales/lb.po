@@ -3174,3 +3174,36 @@ msgstr "Enter setzt eng Lëscht weider a schléisst se bei engem eidelen Element
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "E Link an engem neien Tab weist sech direkt; aus: den Tab waart hannendrun"
+
+msgid "Show Indentation Guides"
+msgstr "Aréckungslinne weisen"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Agesate HTML a Markdown ëmwandelen"
+
+msgid "Folding of Headings and Lists"
+msgstr "Faalen vun Iwwerschrëften a Lëschten"
+
+msgid "Show indentation guides"
+msgstr "Aréckungslinne weisen"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Vertikal Linne markéieren d'Niveaue vun aréckte Zeilen"
+
+msgid "Fold headings"
+msgstr "Iwwerschrëfte faalen"
+
+msgid "A heading can hide the section under it"
+msgstr "Eng Iwwerschrëft kann hir Sektioun verstoppen"
+
+msgid "Fold lists"
+msgstr "Lëschte faalen"
+
+msgid "A list item can hide the items nested under it"
+msgstr "En Element kann déi dorënner verstoppen"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Agesate HTML a Markdown ëmwandelen"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Formatéierten Text aus dem Web oder engem Office-Pak gëtt Markdown"

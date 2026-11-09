@@ -3171,3 +3171,36 @@ msgstr "Enter zet een lijst voort en beëindigt die bij een leeg item; genummerd
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Een koppeling in een nieuw tabblad verschijnt meteen; uit: het tabblad wacht op de achtergrond"
+
+msgid "Show Indentation Guides"
+msgstr "Inspringhulplijnen tonen"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Geplakte HTML omzetten naar Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Vouwen van koppen en lijsten"
+
+msgid "Show indentation guides"
+msgstr "Inspringhulplijnen tonen"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Verticale lijnen markeren de niveaus van ingesprongen regels"
+
+msgid "Fold headings"
+msgstr "Koppen vouwen"
+
+msgid "A heading can hide the section under it"
+msgstr "Een kop kan zijn sectie verbergen"
+
+msgid "Fold lists"
+msgstr "Lijsten vouwen"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Een lijstitem kan geneste items verbergen"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Geplakte HTML omzetten naar Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Opgemaakte tekst van het web of uit een kantoorpakket wordt Markdown"

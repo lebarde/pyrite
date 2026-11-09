@@ -142,6 +142,11 @@ pub enum BlockKind {
 }
 
 impl BlockKind {
+    /// A bullet, numbered or to-do item.
+    pub fn is_list_item(self) -> bool {
+        matches!(self, BlockKind::ListBullet | BlockKind::ListNumbered | BlockKind::ListTask { .. })
+    }
+
     /// Heading level if this block is a heading (1..=6), or `None`.
     pub const fn heading_level(self) -> Option<u8> {
         match self {
@@ -527,11 +532,11 @@ impl Document {
             while fence.next_if(|f| f.lines.end <= i).is_some() {}
             let in_code = fence.peek().is_some_and(|f| f.lines.contains(&i));
             let kind = if in_code { BlockKind::CodeBlock } else { line::classify(&b.text).kind };
-            let folds = kind.heading_level().is_some() || kind == BlockKind::Quote;
+            let folds = kind.heading_level().is_some() || kind == BlockKind::Quote || kind.is_list_item();
             if b.kind != kind || (b.folded && !folds) {
                 let m = Arc::make_mut(b);
                 m.kind = kind;
-                // Only a heading folds (and a callout's first line, a quote, flips its fold):
+                // Only a heading or a list item folds (and a callout's first line, a quote, flips its fold):
                 // a line that stopped being one unfolds.
                 m.folded &= folds;
             }

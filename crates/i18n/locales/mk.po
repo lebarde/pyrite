@@ -3170,3 +3170,36 @@ msgstr "Enter ја продолжува листата и ја завршува 
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Врска отворена во ново јазиче се прикажува веднаш; исклучено: јазичето чека во заднина"
+
+msgid "Show Indentation Guides"
+msgstr "Прикажи водичи за вовлекување"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Претвори залепен HTML во Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Склопување наслови и листи"
+
+msgid "Show indentation guides"
+msgstr "Прикажи водичи за вовлекување"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Вертикални линии ги означуваат нивоата на вовлечените редови"
+
+msgid "Fold headings"
+msgstr "Склопувај наслови"
+
+msgid "A heading can hide the section under it"
+msgstr "Наслов може да го скрие својот дел"
+
+msgid "Fold lists"
+msgstr "Склопувај листи"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Ставка од листа може да ги скрие вгнездените ставки"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Претвори залепен HTML во Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Форматиран текст залепен од веб или канцелариски пакет станува Markdown"

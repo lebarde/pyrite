@@ -3171,3 +3171,36 @@ msgstr "Enter continuă o listă și o încheie la un element gol; listele numer
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Un link deschis într-o filă nouă apare imediat; dezactivat, fila așteaptă în spate"
+
+msgid "Show Indentation Guides"
+msgstr "Afișează ghidaje de indentare"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Convertește HTML-ul lipit în Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Plierea titlurilor și listelor"
+
+msgid "Show indentation guides"
+msgstr "Afișează ghidaje de indentare"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Linii verticale marchează nivelurile liniilor indentate"
+
+msgid "Fold headings"
+msgstr "Pliază titlurile"
+
+msgid "A heading can hide the section under it"
+msgstr "Un titlu își poate ascunde secțiunea"
+
+msgid "Fold lists"
+msgstr "Pliază listele"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Un element de listă le poate ascunde pe cele imbricate"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Convertește HTML-ul lipit în Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Textul formatat lipit de pe web sau dintr-o suită de birou devine Markdown"

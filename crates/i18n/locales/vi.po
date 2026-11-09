@@ -3161,3 +3161,36 @@ msgstr "Enter tiếp tục danh sách và kết thúc ở mục trống; danh s�
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Liên kết mở trong thẻ mới hiện ngay; khi tắt, thẻ chờ phía sau"
+
+msgid "Show Indentation Guides"
+msgstr "Hiện đường dẫn thụt lề"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Chuyển HTML đã dán thành Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Thu gọn tiêu đề và danh sách"
+
+msgid "Show indentation guides"
+msgstr "Hiện đường dẫn thụt lề"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Các đường dọc đánh dấu cấp của dòng thụt lề"
+
+msgid "Fold headings"
+msgstr "Thu gọn tiêu đề"
+
+msgid "A heading can hide the section under it"
+msgstr "Tiêu đề có thể ẩn phần của nó"
+
+msgid "Fold lists"
+msgstr "Thu gọn danh sách"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Mục danh sách có thể ẩn các mục lồng bên dưới"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Chuyển HTML đã dán thành Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Văn bản định dạng dán từ web hoặc bộ văn phòng trở thành Markdown"

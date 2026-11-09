@@ -3764,3 +3764,28 @@ fn back_and_forward_are_keys_and_buttons() {
     assert_eq!(h.state().session.tab.doc.plain_text(), "a");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_folded_list_item_hides_what_is_under_it() {
+    let doc = pyrite_engine::model::Document::from_text("- a\n\t- b\n\t\t- c\n- d").unwrap();
+    let mut s = Session::new(doc);
+    s.run("format.toggleFold", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let shown: Vec<usize> = h.state().editor.lines.iter().map(|l| l.block).collect();
+    assert_eq!(shown, vec![0, 3]);
+}
+
+#[test]
+fn the_clipboard_html_goes_with_a_paste_but_not_a_plain_one() {
+    let mut h = harness(Session::new(pyrite_engine::model::Document::new()));
+    h.state_mut().clipboard_html = Some(|| Some("<b>x</b>".to_string()));
+    h.run();
+    h.event(egui::Event::Paste("x".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "**x**");
+    h.state_mut().run("select.all", json!({}));
+    h.event_modifiers(egui::Event::Paste("x".into()), Modifiers::COMMAND | Modifiers::SHIFT);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "x");
+}

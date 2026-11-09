@@ -3172,3 +3172,36 @@ msgstr "Enter jatkaa luetteloa ja päättää sen tyhjään kohtaan; numeroidut 
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Uuteen välilehteen avattu linkki näkyy heti; pois: välilehti odottaa taustalla"
+
+msgid "Show Indentation Guides"
+msgstr "Näytä sisennysviivat"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Muunna liitetty HTML Markdowniksi"
+
+msgid "Folding of Headings and Lists"
+msgstr "Otsikoiden ja luetteloiden taitto"
+
+msgid "Show indentation guides"
+msgstr "Näytä sisennysviivat"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Pystyviivat merkitsevät sisennettyjen rivien tasot"
+
+msgid "Fold headings"
+msgstr "Taita otsikot"
+
+msgid "A heading can hide the section under it"
+msgstr "Otsikko voi piilottaa osionsa"
+
+msgid "Fold lists"
+msgstr "Taita luettelot"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Luettelokohta voi piilottaa alakohdat"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Muunna liitetty HTML Markdowniksi"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Verkosta tai toimisto-ohjelmasta liitetty muotoiltu teksti muuttuu Markdowniksi"

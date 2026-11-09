@@ -194,6 +194,7 @@ pub const NODES: &[NodeDef] = &[
     node("span", &["hint"], &[], &["statusbar"], "what a shortcut hint's keys do"),
     node("span", &["misspelled"], &[], &["editor"], "the colour of the wavy line under a misspelled word"),
     node("span", &["line-number"], &[], &["editor"], "a line's number in the margin (Settings › Editor)"),
+    node("span", &["indent-guide"], &[], &["editor"], "the colour of the vertical lines marking indent levels"),
     node("editor", &[], &[], &["app"], "the note"),
     node("properties", &[], &[], &["editor", "sidebar"], "a note's properties, on top of it and in the side panel"),
     node("span", &["property-key"], &[], &["properties"], "a property's name"),

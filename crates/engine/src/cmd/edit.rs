@@ -16,6 +16,8 @@ params! {
     pub struct Paste {
         /// What to paste (default: the session's clipboard).
         text: Option<String>,
+        /// The same as HTML, when the clipboard has it: pasted as Markdown (a setting).
+        html: Option<String>,
     }
 }
 
@@ -44,10 +46,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .at_each_cursor()
             .key("Mod+V")
             .example(r#"{"text": "pasted"}"#),
-        CommandSpec::new("edit.pastePlain", "Paste Without Formatting", "Edit › Clipboard", paste)
+        CommandSpec::new("edit.pastePlain", "Paste Without Formatting", "Edit › Clipboard", paste_plain)
             .at_each_cursor()
             .key("Mod+Shift+V")
-            .note("the window pastes text only, so far: what Paste does")
+            .note("the text alone, whatever formatting the clipboard has")
             .example(r#"{"text": "pasted"}"#),
         CommandSpec::new("edit.moveSelection", "Move Selection", "Edit › Selection", move_selection)
             .note("what a drag of the selection does; the text stays selected at its new place")
@@ -123,7 +125,8 @@ fn cut(s: &mut Session, _: NoParams) -> CmdResult {
 
 /// Insert `text` (or the clipboard) over the selection, like typing it.
 fn paste(s: &mut Session, a: Paste) -> CmdResult {
-    let text = a.text.unwrap_or_else(|| s.clipboard.clone());
+    let converted = a.html.as_deref().filter(|_| converts_html(s)).map(crate::html_paste::to_markdown);
+    let text = converted.filter(|m| !m.is_empty()).or(a.text).unwrap_or_else(|| s.clipboard.clone());
     if text.is_empty() {
         return Err(CmdError::Disabled("the clipboard is empty".into()));
     }
@@ -131,6 +134,16 @@ fn paste(s: &mut Session, a: Paste) -> CmdResult {
     let end = s.tab.doc.insert_text(s.tab.sel.focus, &text)?;
     s.tab.sel = Selection::caret(end);
     Ok(json!({"caret": end}))
+}
+
+/// In a code block, what is pasted is code; a huge clipboard stays the text it also holds.
+fn converts_html(s: &Session) -> bool {
+    let in_code = s.tab.doc.block(s.tab.sel.focus.block).is_some_and(|b| b.kind == pyrite_model::BlockKind::CodeBlock);
+    s.options.convert_html && !in_code
+}
+
+fn paste_plain(s: &mut Session, a: Paste) -> CmdResult {
+    paste(s, Paste { html: None, ..a })
 }
 
 /// Move the selected text to `to`, or copy it there. Into the selection itself, nothing moves.

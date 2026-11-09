@@ -3151,3 +3151,36 @@ msgstr "Enter 繼續清單並在空項目處結束；編號清單繼續計數"
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "在新分頁開啟的連結立即顯示；關閉時分頁在背景等待"
+
+msgid "Show Indentation Guides"
+msgstr "顯示縮排參考線"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "將貼上的 HTML 轉換為 Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "摺疊標題和清單"
+
+msgid "Show indentation guides"
+msgstr "顯示縮排參考線"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "直線標示縮排行的層級"
+
+msgid "Fold headings"
+msgstr "摺疊標題"
+
+msgid "A heading can hide the section under it"
+msgstr "標題可以隱藏其下的章節"
+
+msgid "Fold lists"
+msgstr "摺疊清單"
+
+msgid "A list item can hide the items nested under it"
+msgstr "清單項目可以隱藏其下的巢狀項目"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "將貼上的 HTML 轉換為 Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "從網頁或辦公室套件貼上的 RTF 文字會變成 Markdown"

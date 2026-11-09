@@ -3153,3 +3153,36 @@ msgstr "Enter でリストを続け、空の項目で終了します。番号付
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "新しいタブで開いたリンクをすぐ表示します。オフの場合はタブが背後で待機します"
+
+msgid "Show Indentation Guides"
+msgstr "インデントガイドを表示"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "貼り付けた HTML を Markdown に変換"
+
+msgid "Folding of Headings and Lists"
+msgstr "見出しとリストの折りたたみ"
+
+msgid "Show indentation guides"
+msgstr "インデントガイドを表示"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "縦線でインデントされた行の階層を示します"
+
+msgid "Fold headings"
+msgstr "見出しを折りたたむ"
+
+msgid "A heading can hide the section under it"
+msgstr "見出しはその下のセクションを隠せます"
+
+msgid "Fold lists"
+msgstr "リストを折りたたむ"
+
+msgid "A list item can hide the items nested under it"
+msgstr "リスト項目はその下の入れ子の項目を隠せます"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "貼り付けた HTML を Markdown に変換"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "ウェブやオフィスソフトから貼り付けたリッチテキストを Markdown にします"

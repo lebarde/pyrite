@@ -3170,3 +3170,36 @@ msgstr "Az Enter folytatja a listát, és üres elemnél lezárja; a számozott 
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Az új lapon megnyitott hivatkozás azonnal megjelenik; kikapcsolva a lap a háttérben vár"
+
+msgid "Show Indentation Guides"
+msgstr "Behúzási segédvonalak megjelenítése"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Beillesztett HTML átalakítása Markdownná"
+
+msgid "Folding of Headings and Lists"
+msgstr "Címsorok és listák összecsukása"
+
+msgid "Show indentation guides"
+msgstr "Behúzási segédvonalak megjelenítése"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Függőleges vonalak jelölik a behúzott sorok szintjeit"
+
+msgid "Fold headings"
+msgstr "Címsorok összecsukása"
+
+msgid "A heading can hide the section under it"
+msgstr "Egy címsor elrejtheti a szakaszát"
+
+msgid "Fold lists"
+msgstr "Listák összecsukása"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Egy listaelem elrejtheti a beágyazott elemeket"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Beillesztett HTML átalakítása Markdownná"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "A webről vagy irodai programból beillesztett formázott szöveg Markdown lesz"

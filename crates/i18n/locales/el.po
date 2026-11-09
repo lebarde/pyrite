@@ -3175,3 +3175,36 @@ msgstr "Το Enter συνεχίζει μια λίστα και την τελει
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Ένας σύνδεσμος σε νέα καρτέλα εμφανίζεται αμέσως· ανενεργό, η καρτέλα περιμένει πίσω"
+
+msgid "Show Indentation Guides"
+msgstr "Εμφάνιση οδηγών εσοχής"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Μετατροπή επικολλημένου HTML σε Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Αναδίπλωση επικεφαλίδων και λιστών"
+
+msgid "Show indentation guides"
+msgstr "Εμφάνιση οδηγών εσοχής"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Κάθετες γραμμές σημειώνουν τα επίπεδα των γραμμών με εσοχή"
+
+msgid "Fold headings"
+msgstr "Αναδίπλωση επικεφαλίδων"
+
+msgid "A heading can hide the section under it"
+msgstr "Μια επικεφαλίδα μπορεί να κρύψει την ενότητά της"
+
+msgid "Fold lists"
+msgstr "Αναδίπλωση λιστών"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Ένα στοιχείο λίστας μπορεί να κρύψει τα ένθετα"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Μετατροπή επικολλημένου HTML σε Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Το μορφοποιημένο κείμενο από τον ιστό ή σουίτα γραφείου γίνεται Markdown"

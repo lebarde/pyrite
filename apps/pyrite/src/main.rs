@@ -122,6 +122,7 @@ fn main() -> ExitCode {
             pyrite_ui::look::install_fonts(&cc.egui_ctx);
             let mut app = App::new(session).fonts_installed();
             app.pick_folder = Some(pick_folder);
+            app.clipboard_html = Some(clipboard_html);
             app.frameless = true;
             if let Some(port) = control {
                 let (tx, rx) = mpsc::channel::<ControlRequest>();
@@ -143,6 +144,12 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// The HTML on the system clipboard, if it has some, within what is converted.
+fn clipboard_html() -> Option<String> {
+    let html = arboard::Clipboard::new().ok()?.get().html().ok()?;
+    (html.len() <= pyrite_engine::html_paste::MAX_HTML_BYTES).then_some(html)
 }
 
 /// A session with what the last ones left: vaults, commands, snapshots, workspace, language

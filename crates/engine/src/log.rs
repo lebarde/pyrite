@@ -55,9 +55,9 @@ pub fn cut(text: &str, max: usize) -> String {
 /// would put in a note (`text`, `content`) replaced by its length.
 pub fn params(v: &serde_json::Value) -> String {
     let shown = match v.as_object() {
-        Some(o) if o.keys().any(|k| matches!(k.as_str(), "text" | "content")) => {
+        Some(o) if o.keys().any(|k| matches!(k.as_str(), "text" | "content" | "html")) => {
             let mut o = o.clone();
-            for k in ["text", "content"] {
+            for k in ["text", "content", "html"] {
                 if let Some(t) = o.get_mut(k)
                     && let Some(n) = t.as_str().map(|t| t.chars().count())
                 {
@@ -129,5 +129,13 @@ mod tests {
         let v = serde_json::json!({"text": "secret plans", "at": 3});
         assert_eq!(params(&v), r#"{"at":3,"text":"<12 chars>"}"#);
         assert!(params(&serde_json::json!({"to": "x".repeat(500)})).chars().count() <= MAX_PARAMS + 1);
+    }
+
+    /// What is pasted is the user's: a log line says its length only, HTML included.
+    #[test]
+    fn pasted_html_is_shown_by_its_length() {
+        let shown = params(&serde_json::json!({"text": "secret", "html": "<b>secret</b>"}));
+        assert!(!shown.contains("secret"), "{shown}");
+        assert!(shown.contains("<13 chars>"), "{shown}");
     }
 }

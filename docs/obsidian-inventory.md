@@ -1,6 +1,6 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-09 · **Change:** minor (editing commands and settings landed) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-09 · **Change:** minor (#26 and #27 landed; Vim and right-to-left left) · **Target:** Obsidian 1.8.10
 
 The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
@@ -68,10 +68,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
-| Pasted HTML becomes Markdown | setting, on by default | absent | `editor.setConvertHtml` | M |
 | Vim key bindings | a mode of the editor | absent | `editor.setVim` | XL |
-| Indentation guides | setting | absent | `editor.setIndentGuides` | S |
-| Fold settings | fold by heading, by indent | headings only, no setting; lists don't fold | `editor.setFolding` | M |
 | Right-to-left | setting | waits for a shaping engine (AGENTS.md § i18n) | `editor.setRtl` | L |
 | After 1.8.10 | highlight colours (1.14), a URL pasted over a selection (1.11), pictures resized by dragging (1.12), copied (1.12.2), viewed full screen (1.13.2) | absent | `LATER` | S to M |
 

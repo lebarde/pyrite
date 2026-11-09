@@ -715,7 +715,10 @@ pub fn for_command(id: &str) -> &'static str {
         | "select.addCursorBelow"
         | "select.addNextOccurrence"
         | "select.clearCursors" => "text-cursor",
-        "editor.setSmartLists"
+        "editor.setIndentGuides"
+        | "editor.setConvertHtml"
+        | "editor.setFolding"
+        | "editor.setSmartLists"
         | "editor.setFocusNewTabs"
         | "editor.setAutoPairBrackets"
         | "editor.setAutoPairMarkdown"

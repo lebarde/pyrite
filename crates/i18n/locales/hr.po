@@ -3171,3 +3171,36 @@ msgstr "Enter nastavlja popis i završava ga na praznoj stavci; numerirani popis
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Veza otvorena u novoj kartici odmah se prikazuje; isključeno: kartica čeka u pozadini"
+
+msgid "Show Indentation Guides"
+msgstr "Prikaži vodilice uvlake"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Pretvori zalijepljeni HTML u Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Sklapanje naslova i popisa"
+
+msgid "Show indentation guides"
+msgstr "Prikaži vodilice uvlake"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Okomite crte označuju razine uvučenih redaka"
+
+msgid "Fold headings"
+msgstr "Sklapaj naslove"
+
+msgid "A heading can hide the section under it"
+msgstr "Naslov može sakriti svoj odjeljak"
+
+msgid "Fold lists"
+msgstr "Sklapaj popise"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Stavka popisa može sakriti ugniježđene stavke"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Pretvori zalijepljeni HTML u Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Oblikovani tekst zalijepljen s weba ili iz uredskog paketa postaje Markdown"

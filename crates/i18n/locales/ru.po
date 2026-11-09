@@ -3171,3 +3171,36 @@ msgstr "Enter продолжает список и завершает его н�
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "Ссылка, открытая в новой вкладке, показывается сразу; если выключено, вкладка ждёт на фоне"
+
+msgid "Show Indentation Guides"
+msgstr "Показывать направляющие отступов"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "Преобразовывать вставленный HTML в Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "Сворачивание заголовков и списков"
+
+msgid "Show indentation guides"
+msgstr "Показывать направляющие отступов"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "Вертикальные линии отмечают уровни строк с отступом"
+
+msgid "Fold headings"
+msgstr "Сворачивать заголовки"
+
+msgid "A heading can hide the section under it"
+msgstr "Заголовок может скрыть свой раздел"
+
+msgid "Fold lists"
+msgstr "Сворачивать списки"
+
+msgid "A list item can hide the items nested under it"
+msgstr "Пункт списка может скрыть вложенные пункты"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "Преобразовывать вставленный HTML в Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "Форматированный текст из интернета или офисного пакета становится Markdown"

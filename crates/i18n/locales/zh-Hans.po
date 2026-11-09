@@ -3151,3 +3151,36 @@ msgstr "回车继续列表并在空项处结束；编号列表继续计数"
 
 msgid "A link opened in a new tab shows at once; off, the tab waits behind"
 msgstr "在新标签页中打开的链接立即显示；关闭时标签页在后台等待"
+
+msgid "Show Indentation Guides"
+msgstr "显示缩进参考线"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "将粘贴的 HTML 转换为 Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "折叠标题和列表"
+
+msgid "Show indentation guides"
+msgstr "显示缩进参考线"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "竖线标示缩进行的层级"
+
+msgid "Fold headings"
+msgstr "折叠标题"
+
+msgid "A heading can hide the section under it"
+msgstr "标题可以隐藏其下的章节"
+
+msgid "Fold lists"
+msgstr "折叠列表"
+
+msgid "A list item can hide the items nested under it"
+msgstr "列表项可以隐藏其下的嵌套项"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "将粘贴的 HTML 转换为 Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "从网页或办公套件粘贴的富文本会变成 Markdown"

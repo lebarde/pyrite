@@ -264,14 +264,9 @@ fn mentions(s: &mut Session, v: Mentions) -> CmdResult {
 
 /// The link text for a mention: `[[Name]]` when written like the name, else
 /// `[[Name|mention]]` (the shortest target that resolves, else the path).
-fn link_text(s: &Session, target: &VaultPath, mention: &str) -> String {
-    let name = target.note_name();
-    let t = if s.graph.resolve(name) == Some(target) {
-        name.to_string()
-    } else {
-        target.as_str().strip_suffix(".md").unwrap_or(target.as_str()).to_string()
-    };
-    if mention == t { format!("[[{t}]]") } else { format!("[[{t}|{mention}]]") }
+fn link_text(s: &Session, target: &VaultPath, source: &VaultPath, mention: &str) -> String {
+    let t = crate::cmd::links::link_text_from(s, target, Some(source));
+    crate::cmd::links::written_link(s, &if mention == t { t.clone() } else { format!("{t}|{mention}") })
 }
 
 fn link_mention(s: &mut Session, v: LinkMention) -> CmdResult {
@@ -287,7 +282,7 @@ fn link_mention(s: &mut Session, v: LinkMention) -> CmdResult {
     if mention.is_empty() || mention.contains('\n') {
         return Err(CmdError::Params("`off` and `len` must cover the mention on one line".into()));
     }
-    let link = link_text(s, &target, &mention);
+    let link = link_text(s, &target, &note, &mention);
     if active {
         // Through the editor's commands: one undo step.
         s.run("select.set", &json!({"anchor": {"block": block, "off": off}, "focus": {"block": block, "off": b.off}}))?;

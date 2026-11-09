@@ -3090,3 +3090,39 @@ msgstr "Copiază linkul către titlu"
 
 msgid "the note is not in a vault"
 msgstr "notița nu este într-un seif"
+
+msgid "Rename Heading"
+msgstr "Redenumește titlul"
+
+msgid "New Link Format"
+msgstr "Formatul linkurilor noi"
+
+msgid "Use Wikilinks"
+msgstr "Folosește wikilinkuri"
+
+msgid "New link format"
+msgstr "Formatul linkurilor noi"
+
+msgid "Shortest path when possible"
+msgstr "Cea mai scurtă cale, dacă se poate"
+
+msgid "Relative path from the note"
+msgstr "Cale relativă de la notiță"
+
+msgid "Absolute path in the vault"
+msgstr "Cale absolută în seif"
+
+msgid "How a link written for you names its note"
+msgstr "Cum își numește notița un link scris pentru tine"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Folosește [[wikilinkuri]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Dezactivat: linkurile noi se scriu ca linkuri Markdown, citite și de alte unelte"
+
+msgid "Rename heading…"
+msgstr "Redenumește titlul…"
+
+msgid "the caret is not on a heading"
+msgstr "cursorul nu este pe un titlu"

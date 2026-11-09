@@ -3089,3 +3089,39 @@ msgstr "Копирај врска до наслов"
 
 msgid "the note is not in a vault"
 msgstr "белешката не е во трезор"
+
+msgid "Rename Heading"
+msgstr "Преименувај наслов"
+
+msgid "New Link Format"
+msgstr "Формат на нови врски"
+
+msgid "Use Wikilinks"
+msgstr "Користи викиврски"
+
+msgid "New link format"
+msgstr "Формат на нови врски"
+
+msgid "Shortest path when possible"
+msgstr "Најкратка патека ако е можно"
+
+msgid "Relative path from the note"
+msgstr "Релативна патека од белешката"
+
+msgid "Absolute path in the vault"
+msgstr "Апсолутна патека во трезорот"
+
+msgid "How a link written for you names its note"
+msgstr "Како врска напишана за вас ја именува својата белешка"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Користи [[викиврски]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Исклучено: новите врски се пишуваат како Markdown врски што ги читаат и други алатки"
+
+msgid "Rename heading…"
+msgstr "Преименувај наслов…"
+
+msgid "the caret is not on a heading"
+msgstr "курсорот не е на наслов"

@@ -3095,3 +3095,39 @@ msgstr "Ikkopja l-link għat-titolu"
 
 msgid "the note is not in a vault"
 msgstr "in-nota mhijiex f'kaxxaforti"
+
+msgid "Rename Heading"
+msgstr "Semmi mill-ġdid it-titolu"
+
+msgid "New Link Format"
+msgstr "Format tal-links ġodda"
+
+msgid "Use Wikilinks"
+msgstr "Uża wikilinks"
+
+msgid "New link format"
+msgstr "Format tal-links ġodda"
+
+msgid "Shortest path when possible"
+msgstr "L-iqsar triq jekk possibbli"
+
+msgid "Relative path from the note"
+msgstr "Triq relattiva min-nota"
+
+msgid "Absolute path in the vault"
+msgstr "Triq assoluta fil-kaxxaforti"
+
+msgid "How a link written for you names its note"
+msgstr "Kif link miktub għalik isemmi n-nota tiegħu"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Uża [[wikilinks]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Mitfi: il-links il-ġodda jinkitbu bħala links Markdown, li jaqrawhom għodod oħra"
+
+msgid "Rename heading…"
+msgstr "Semmi mill-ġdid it-titolu…"
+
+msgid "the caret is not on a heading"
+msgstr "il-kursur mhuwiex fuq titolu"

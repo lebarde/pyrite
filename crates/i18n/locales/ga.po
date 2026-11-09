@@ -3098,3 +3098,39 @@ msgstr "Cóipeáil nasc chuig ceannteideal"
 
 msgid "the note is not in a vault"
 msgstr "níl an nóta i gciste"
+
+msgid "Rename Heading"
+msgstr "Athainmnigh ceannteideal"
+
+msgid "New Link Format"
+msgstr "Formáid nasc nua"
+
+msgid "Use Wikilinks"
+msgstr "Úsáid vicínaisc"
+
+msgid "New link format"
+msgstr "Formáid nasc nua"
+
+msgid "Shortest path when possible"
+msgstr "An cosán is giorra más féidir"
+
+msgid "Relative path from the note"
+msgstr "Cosán coibhneasta ón nóta"
+
+msgid "Absolute path in the vault"
+msgstr "Cosán iomlán sa chiste"
+
+msgid "How a link written for you names its note"
+msgstr "Conas a ainmníonn nasc a scríobhadh duit a nóta"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Úsáid [[vicínaisc]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "As: scríobhtar naisc nua mar naisc Markdown, a léann uirlisí eile"
+
+msgid "Rename heading…"
+msgstr "Athainmnigh ceannteideal…"
+
+msgid "the caret is not on a heading"
+msgstr "níl an cúrsóir ar cheannteideal"

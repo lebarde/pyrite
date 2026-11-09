@@ -723,6 +723,8 @@ pub fn for_command(id: &str) -> &'static str {
         | "editor.setLineNumbers" => "enter",
         "link.copyBlockLink" | "link.copyHeadingLink" => "link",
         "link.suggestBlocks" | "link.suggestVaultHeadings" => "link",
+        "link.renameHeading" => "edit",
+        "files.setNewLinkFormat" | "files.setUseWikilinks" => "link",
         "nav.back" => "arrow-left",
         "nav.forward" => "arrow-right",
         "edit.indent" => "arrow-right",

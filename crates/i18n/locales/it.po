@@ -3188,3 +3188,39 @@ msgstr "Copia link al titolo"
 
 msgid "the note is not in a vault"
 msgstr "la nota non è in una cassaforte"
+
+msgid "Rename Heading"
+msgstr "Rinomina titolo"
+
+msgid "New Link Format"
+msgstr "Formato dei nuovi link"
+
+msgid "Use Wikilinks"
+msgstr "Usa i wikilink"
+
+msgid "New link format"
+msgstr "Formato dei nuovi link"
+
+msgid "Shortest path when possible"
+msgstr "Percorso più breve se possibile"
+
+msgid "Relative path from the note"
+msgstr "Percorso relativo dalla nota"
+
+msgid "Absolute path in the vault"
+msgstr "Percorso assoluto nella cassaforte"
+
+msgid "How a link written for you names its note"
+msgstr "Come un link scritto per te nomina la sua nota"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Usa i [[wikilink]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Disattivato: i nuovi link sono scritti come link Markdown, letti anche da altri strumenti"
+
+msgid "Rename heading…"
+msgstr "Rinomina titolo…"
+
+msgid "the caret is not on a heading"
+msgstr "il cursore non è su un titolo"

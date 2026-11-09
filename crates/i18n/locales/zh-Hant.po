@@ -3070,3 +3070,39 @@ msgstr "複製標題連結"
 
 msgid "the note is not in a vault"
 msgstr "筆記不在儲存庫中"
+
+msgid "Rename Heading"
+msgstr "重新命名標題"
+
+msgid "New Link Format"
+msgstr "新連結格式"
+
+msgid "Use Wikilinks"
+msgstr "使用維基連結"
+
+msgid "New link format"
+msgstr "新連結格式"
+
+msgid "Shortest path when possible"
+msgstr "盡可能使用最短路徑"
+
+msgid "Relative path from the note"
+msgstr "相對於筆記的路徑"
+
+msgid "Absolute path in the vault"
+msgstr "儲存庫中的絕對路徑"
+
+msgid "How a link written for you names its note"
+msgstr "自動寫入的連結如何指向筆記"
+
+msgid "Use [[Wikilinks]]"
+msgstr "使用 [[維基連結]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "關閉時，新連結寫成其他工具可讀的 Markdown 連結"
+
+msgid "Rename heading…"
+msgstr "重新命名標題…"
+
+msgid "the caret is not on a heading"
+msgstr "游標不在標題上"

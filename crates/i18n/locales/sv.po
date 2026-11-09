@@ -3088,3 +3088,39 @@ msgstr "Kopiera länk till rubrik"
 
 msgid "the note is not in a vault"
 msgstr "anteckningen ligger inte i ett valv"
+
+msgid "Rename Heading"
+msgstr "Byt namn på rubrik"
+
+msgid "New Link Format"
+msgstr "Format för nya länkar"
+
+msgid "Use Wikilinks"
+msgstr "Använd wikilänkar"
+
+msgid "New link format"
+msgstr "Format för nya länkar"
+
+msgid "Shortest path when possible"
+msgstr "Kortaste sökväg om möjligt"
+
+msgid "Relative path from the note"
+msgstr "Relativ sökväg från anteckningen"
+
+msgid "Absolute path in the vault"
+msgstr "Absolut sökväg i valvet"
+
+msgid "How a link written for you names its note"
+msgstr "Hur en länk som skrivs åt dig namnger sin anteckning"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Använd [[wikilänkar]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Av: nya länkar skrivs som Markdown-länkar, som andra verktyg läser"
+
+msgid "Rename heading…"
+msgstr "Byt namn på rubrik…"
+
+msgid "the caret is not on a heading"
+msgstr "markören är inte på en rubrik"

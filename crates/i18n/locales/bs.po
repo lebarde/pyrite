@@ -3090,3 +3090,39 @@ msgstr "Kopiraj vezu na naslov"
 
 msgid "the note is not in a vault"
 msgstr "bilješka nije u trezoru"
+
+msgid "Rename Heading"
+msgstr "Preimenuj naslov"
+
+msgid "New Link Format"
+msgstr "Format novih veza"
+
+msgid "Use Wikilinks"
+msgstr "Koristi wikiveze"
+
+msgid "New link format"
+msgstr "Format novih veza"
+
+msgid "Shortest path when possible"
+msgstr "Najkraća putanja ako je moguće"
+
+msgid "Relative path from the note"
+msgstr "Relativna putanja od bilješke"
+
+msgid "Absolute path in the vault"
+msgstr "Apsolutna putanja u trezoru"
+
+msgid "How a link written for you names its note"
+msgstr "Kako veza napisana za vas imenuje svoju bilješku"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Koristi [[wikiveze]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Isključeno: nove veze pišu se kao Markdown veze koje čitaju i drugi alati"
+
+msgid "Rename heading…"
+msgstr "Preimenuj naslov…"
+
+msgid "the caret is not on a heading"
+msgstr "kursor nije na naslovu"

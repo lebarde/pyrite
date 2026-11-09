@@ -115,7 +115,7 @@ pub fn before(s: &mut Session, from: &Path) -> Option<Before> {
 }
 
 /// The path from folder `from` (a vault path, `""` for the root) to `to`.
-fn relative(from: &str, to: &str) -> String {
+pub(crate) fn relative(from: &str, to: &str) -> String {
     let from: Vec<&str> = from.split('/').filter(|p| !p.is_empty()).collect();
     let to: Vec<&str> = to.split('/').collect();
     let common = from.iter().zip(&to).take_while(|(a, b)| a == b).count();
@@ -228,7 +228,7 @@ pub fn after(s: &mut Session, b: Before, to: &Path) -> Value {
             .collect();
         let file = root.join(source.as_str());
         let result = io::read_text(&s.access, &file, pyrite_model::MAX_DOC_BYTES).and_then(|text| {
-            let (wiki, n) = rewrite(&text, |old| map.get(old).cloned());
+            let (wiki, n) = rewrite(&text, |old| map.get(&s.graph.wiki_target(&old_source, old)).cloned());
             let wiki_text = wiki.as_deref().unwrap_or(&text);
             let (mdt, m) = rewrite_markdown(wiki_text, |old| md_map.get(old).cloned());
             match mdt.or(wiki) {

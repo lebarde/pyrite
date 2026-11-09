@@ -694,3 +694,122 @@ fn double_hash_lists_the_headings_of_the_whole_vault() {
     assert_eq!(links.len(), 2, "{links:?}");
     assert!(links.contains(&"One#Budget") && links.contains(&"Two#Budget draft"), "{links:?}");
 }
+
+/// A vault of `(path, text)` notes, the first open.
+fn vault_of(name: &str, notes: &[(&str, &str)]) -> (std::path::PathBuf, Session) {
+    let (dir, mut s) = temp_vault(name);
+    for (path, text) in notes {
+        let file = dir.join(path);
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(file, text).unwrap();
+    }
+    s.run("vault.refresh", &json!({})).unwrap();
+    if let Some((first, _)) = notes.first() {
+        s.run("file.open", &json!({"path": first})).unwrap();
+    }
+    (dir, s)
+}
+
+fn complete(s: &mut Session, target: &str) -> String {
+    s.run("text.insert", &json!({"text": "[["})).unwrap();
+    s.run("link.completeWikilink", &json!({"target": target})).unwrap();
+    s.tab.doc.plain_text()
+}
+
+fn suggested(s: &mut Session, query: &str) -> String {
+    let r = s.run("link.suggest", &json!({"query": query})).unwrap();
+    r["notes"][0]["link"].as_str().unwrap().to_string()
+}
+
+#[test]
+fn the_new_link_format_names_the_note_as_chosen() {
+    let (_d, mut s) =
+        vault_of("format", &[("d/e/Here.md", ""), ("d/Up.md", ""), ("d/e/f/Under.md", ""), ("Top.md", "")]);
+    assert_eq!(suggested(&mut s, "Up"), "Up", "the shortest by default");
+    s.run("files.setNewLinkFormat", &json!({"format": "absolute"})).unwrap();
+    assert_eq!(suggested(&mut s, "Up"), "d/Up");
+    s.run("files.setNewLinkFormat", &json!({"format": "relative"})).unwrap();
+    assert_eq!(suggested(&mut s, "Up"), "../Up");
+    assert_eq!(suggested(&mut s, "Under"), "./f/Under");
+    assert_eq!(suggested(&mut s, "Top"), "../../Top");
+}
+
+#[test]
+fn a_relative_wikilink_leads_to_its_note_and_counts_as_a_backlink() {
+    let (_d, mut s) = vault_of(
+        "relative",
+        &[("d/e/Here.md", "[[../Up]]\n[[./f/Under#Sec]]"), ("d/Up.md", "u"), ("d/e/f/Under.md", "x\n# Sec")],
+    );
+    let r = s.run("link.showBacklinks", &json!({"path": "d/Up.md"})).unwrap();
+    assert!(r.to_string().contains("d/e/Here.md"), "{r}");
+    s.run("link.followLink", &json!({"at": {"block": 1, "off": 3}})).unwrap();
+    assert!(s.tab.path.as_ref().unwrap().ends_with("d/e/f/Under.md"));
+    assert_eq!(s.tab.sel.focus, Pos::new(1, 0), "and to its heading");
+}
+
+#[test]
+fn a_renamed_note_keeps_its_relative_links_leading_to_it() {
+    let (dir, mut s) = vault_of("relative-rename", &[("d/e/Here.md", "[[../Up]]"), ("d/Up.md", "u")]);
+    s.run("file.save", &json!({})).ok();
+    s.run("file.open", &json!({"path": "d/Up.md"})).unwrap();
+    s.run("file.rename", &json!({"to": "d/Upper.md"})).unwrap();
+    let text = std::fs::read_to_string(dir.join("d/e/Here.md")).unwrap();
+    assert_eq!(text, "[[d/Upper]]");
+}
+
+#[test]
+fn off_wikilinks_new_links_are_written_in_markdown_and_still_lead_there() {
+    let (_d, mut s) = vault_of("markdown-links", &[("Here.md", ""), ("My Note.md", "x\n# A sec")]);
+    s.run("files.setUseWikilinks", &json!({"value": false})).unwrap();
+    assert_eq!(complete(&mut s, "My Note#A sec"), "[My Note](My%20Note.md#A%20sec)");
+    assert_eq!(s.tab.sel.focus, s.tab.doc.end());
+    s.run("link.followLink", &json!({"at": {"block": 0, "off": 3}})).unwrap();
+    assert!(s.tab.path.as_ref().unwrap().ends_with("My Note.md"));
+    assert_eq!(s.tab.sel.focus, Pos::new(1, 0));
+}
+
+#[test]
+fn a_copied_link_follows_the_settings() {
+    let (_d, mut s) = vault_of("copied-format", &[("sub/N.md", "# Sec")]);
+    s.run("files.setUseWikilinks", &json!({"value": false})).unwrap();
+    let r = s.run("link.copyHeadingLink", &json!({})).unwrap();
+    assert_eq!(r["text"], "[N](N.md#Sec)");
+}
+
+#[test]
+fn renaming_a_heading_takes_the_links_with_it() {
+    let (dir, mut s) = vault_of(
+        "rename-heading",
+        &[
+            ("N.md", "# Old one\nsee [[#Old one]] and [[N#Other]]\n# Other"),
+            ("A.md", "[[N#Old one|shown]] [[N]] [[X#Old one]]\n"),
+            ("B.md", "[link](N.md#Old%20one)\n"),
+            ("X.md", "# Old one"),
+        ],
+    );
+    s.run("link.renameHeading", &json!({"to": "Brand new"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "# Brand new\nsee [[#Brand new]] and [[N#Other]]\n# Other");
+    assert_eq!(
+        std::fs::read_to_string(dir.join("A.md")).unwrap(),
+        "[[N#Brand new|shown]] [[N]] [[X#Old one]]\n",
+        "the other note's heading is another heading"
+    );
+    assert_eq!(std::fs::read_to_string(dir.join("B.md")).unwrap(), "[link](N.md#Brand%20new)\n");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert!(s.tab.doc.plain_text().starts_with("# Old one\nsee [[#Old one]]"), "the note's part is one undo step");
+}
+
+#[test]
+fn renaming_a_heading_leaves_other_notes_when_the_setting_is_off() {
+    let (dir, mut s) = vault_of("rename-heading-off", &[("N.md", "# Old"), ("A.md", "[[N#Old]]")]);
+    s.run("files.setUpdateLinks", &json!({"value": false})).unwrap();
+    s.run("link.renameHeading", &json!({"to": "New"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "# New");
+    assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "[[N#Old]]");
+}
+
+#[test]
+fn only_a_heading_can_be_renamed() {
+    let (_d, mut s) = vault_of("rename-not-heading", &[("N.md", "text")]);
+    assert!(s.run("link.renameHeading", &json!({"to": "x"})).is_err());
+}

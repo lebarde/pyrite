@@ -3193,3 +3193,39 @@ msgstr "Link zur Überschrift kopieren"
 
 msgid "the note is not in a vault"
 msgstr "die Notiz liegt in keinem Tresor"
+
+msgid "Rename Heading"
+msgstr "Überschrift umbenennen"
+
+msgid "New Link Format"
+msgstr "Format neuer Links"
+
+msgid "Use Wikilinks"
+msgstr "Wikilinks verwenden"
+
+msgid "New link format"
+msgstr "Format neuer Links"
+
+msgid "Shortest path when possible"
+msgstr "Kürzester Pfad, wenn möglich"
+
+msgid "Relative path from the note"
+msgstr "Relativer Pfad von der Notiz"
+
+msgid "Absolute path in the vault"
+msgstr "Absoluter Pfad im Tresor"
+
+msgid "How a link written for you names its note"
+msgstr "Wie ein für Sie geschriebener Link seine Notiz benennt"
+
+msgid "Use [[Wikilinks]]"
+msgstr "[[Wikilinks]] verwenden"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Aus: Neue Links werden als Markdown-Links geschrieben, die andere Programme lesen"
+
+msgid "Rename heading…"
+msgstr "Überschrift umbenennen…"
+
+msgid "the caret is not on a heading"
+msgstr "der Cursor steht nicht auf einer Überschrift"

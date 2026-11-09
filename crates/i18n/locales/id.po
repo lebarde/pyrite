@@ -3084,3 +3084,39 @@ msgstr "Salin tautan ke judul"
 
 msgid "the note is not in a vault"
 msgstr "catatan tidak ada di brankas"
+
+msgid "Rename Heading"
+msgstr "Ganti nama judul"
+
+msgid "New Link Format"
+msgstr "Format tautan baru"
+
+msgid "Use Wikilinks"
+msgstr "Gunakan wikilink"
+
+msgid "New link format"
+msgstr "Format tautan baru"
+
+msgid "Shortest path when possible"
+msgstr "Jalur terpendek jika memungkinkan"
+
+msgid "Relative path from the note"
+msgstr "Jalur relatif dari catatan"
+
+msgid "Absolute path in the vault"
+msgstr "Jalur absolut di brankas"
+
+msgid "How a link written for you names its note"
+msgstr "Cara tautan yang ditulis untuk Anda menamai catatannya"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Gunakan [[wikilink]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Mati: tautan baru ditulis sebagai tautan Markdown yang dibaca alat lain"
+
+msgid "Rename heading…"
+msgstr "Ganti nama judul…"
+
+msgid "the caret is not on a heading"
+msgstr "kursor tidak berada pada judul"

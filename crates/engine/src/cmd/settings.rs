@@ -88,6 +88,14 @@ pub fn describe(s: &Session) -> Value {
     .into_iter()
     .map(|(v, l)| (v.to_string(), l.to_string(), json!({"location": v})))
     .collect();
+    let link_formats = [
+        ("shortest", "Shortest path when possible"),
+        ("relative", "Relative path from the note"),
+        ("absolute", "Absolute path in the vault"),
+    ]
+    .into_iter()
+    .map(|(v, l)| (v.to_string(), l.to_string(), json!({"format": v})))
+    .collect();
     let bar_places = [("top", "Above the note"), ("bottom", "Under the note"), ("hidden", "Hidden")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"position": v})))
@@ -128,6 +136,8 @@ pub fn describe(s: &Session) -> Value {
             text("newNoteFolder", "Folder to create new notes in", "Used when the location above is a folder", &o.new_note_folder, "files.setNewNoteFolder", "folder", "Vault folder"),
             text("newNoteName", "Name of new notes", "New Note names its file so (then adds 1, 2… when taken)", &o.new_note_name, "files.setNewNoteName", "name", "Untitled"),
             text("attachmentFolder", "Default location for new attachments", "Where dropped or added files go: a folder of the vault, or ./ for the open note's folder", &o.attachment_folder, "files.setAttachmentFolder", "folder", "Vault folder"),
+            choice("newLinkFormat", "New link format", "How a link written for you names its note", o.new_link_format.name(), "files.setNewLinkFormat", link_formats),
+            {"id": "useWikilinks", "label": "Use [[Wikilinks]]", "doc": "Off: new links are written as Markdown links, which other tools read", "kind": "toggle", "value": o.use_wikilinks, "command": "files.setUseWikilinks", "param": "value"},
             {"id": "updateLinks", "label": "Automatically update internal links", "doc": "Renaming or moving a note rewrites the links to it", "kind": "toggle", "value": o.update_links, "command": "files.setUpdateLinks", "param": "value"},
         ]},
         {"id": "templates", "label": "Templates", "settings": [

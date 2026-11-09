@@ -3089,3 +3089,39 @@ msgstr "Kopēt saiti uz virsrakstu"
 
 msgid "the note is not in a vault"
 msgstr "piezīme nav glabātuvē"
+
+msgid "Rename Heading"
+msgstr "Pārdēvēt virsrakstu"
+
+msgid "New Link Format"
+msgstr "Jauno saišu formāts"
+
+msgid "Use Wikilinks"
+msgstr "Lietot vikisaites"
+
+msgid "New link format"
+msgstr "Jauno saišu formāts"
+
+msgid "Shortest path when possible"
+msgstr "Īsākais ceļš, ja iespējams"
+
+msgid "Relative path from the note"
+msgstr "Relatīvs ceļš no piezīmes"
+
+msgid "Absolute path in the vault"
+msgstr "Absolūts ceļš glabātuvē"
+
+msgid "How a link written for you names its note"
+msgstr "Kā jūsu vietā rakstīta saite nosauc savu piezīmi"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Lietot [[vikisaites]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Izslēgts: jaunās saites tiek rakstītas kā Markdown saites, ko lasa arī citi rīki"
+
+msgid "Rename heading…"
+msgstr "Pārdēvēt virsrakstu…"
+
+msgid "the caret is not on a heading"
+msgstr "kursors nav uz virsraksta"

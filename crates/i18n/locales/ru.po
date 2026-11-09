@@ -3090,3 +3090,39 @@ msgstr "Копировать ссылку на заголовок"
 
 msgid "the note is not in a vault"
 msgstr "заметка не находится в хранилище"
+
+msgid "Rename Heading"
+msgstr "Переименовать заголовок"
+
+msgid "New Link Format"
+msgstr "Формат новых ссылок"
+
+msgid "Use Wikilinks"
+msgstr "Использовать вики-ссылки"
+
+msgid "New link format"
+msgstr "Формат новых ссылок"
+
+msgid "Shortest path when possible"
+msgstr "Кратчайший путь, если возможно"
+
+msgid "Relative path from the note"
+msgstr "Относительный путь от заметки"
+
+msgid "Absolute path in the vault"
+msgstr "Абсолютный путь в хранилище"
+
+msgid "How a link written for you names its note"
+msgstr "Как ссылка, написанная за вас, называет свою заметку"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Использовать [[вики-ссылки]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Выключено: новые ссылки пишутся как ссылки Markdown, которые читают другие программы"
+
+msgid "Rename heading…"
+msgstr "Переименовать заголовок…"
+
+msgid "the caret is not on a heading"
+msgstr "курсор не на заголовке"

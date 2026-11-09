@@ -3187,3 +3187,39 @@ msgstr "Copiar enlace al encabezado"
 
 msgid "the note is not in a vault"
 msgstr "la nota no está en una bóveda"
+
+msgid "Rename Heading"
+msgstr "Renombrar encabezado"
+
+msgid "New Link Format"
+msgstr "Formato de enlaces nuevos"
+
+msgid "Use Wikilinks"
+msgstr "Usar wikienlaces"
+
+msgid "New link format"
+msgstr "Formato de enlaces nuevos"
+
+msgid "Shortest path when possible"
+msgstr "Ruta más corta si es posible"
+
+msgid "Relative path from the note"
+msgstr "Ruta relativa desde la nota"
+
+msgid "Absolute path in the vault"
+msgstr "Ruta absoluta en la bóveda"
+
+msgid "How a link written for you names its note"
+msgstr "Cómo un enlace escrito por ti nombra su nota"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Usar [[wikienlaces]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Desactivado: los enlaces nuevos se escriben como enlaces Markdown, que otras herramientas leen"
+
+msgid "Rename heading…"
+msgstr "Renombrar encabezado…"
+
+msgid "the caret is not on a heading"
+msgstr "el cursor no está en un encabezado"

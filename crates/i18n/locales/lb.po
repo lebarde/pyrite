@@ -3093,3 +3093,39 @@ msgstr "Link op d'Iwwerschrëft kopéieren"
 
 msgid "the note is not in a vault"
 msgstr "d'Notiz ass an kengem Tresor"
+
+msgid "Rename Heading"
+msgstr "Iwwerschrëft ëmbenennen"
+
+msgid "New Link Format"
+msgstr "Format vun neie Linken"
+
+msgid "Use Wikilinks"
+msgstr "Wikilinke benotzen"
+
+msgid "New link format"
+msgstr "Format vun neie Linken"
+
+msgid "Shortest path when possible"
+msgstr "Kierzte Pad wa méiglech"
+
+msgid "Relative path from the note"
+msgstr "Relative Pad vun der Notiz"
+
+msgid "Absolute path in the vault"
+msgstr "Absolute Pad am Tresor"
+
+msgid "How a link written for you names its note"
+msgstr "Wéi e fir Iech geschriwwene Link seng Notiz nennt"
+
+msgid "Use [[Wikilinks]]"
+msgstr "[[Wikilinke]] benotzen"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Aus: nei Linke ginn als Markdown-Linke geschriwwen, déi aner Programmer liesen"
+
+msgid "Rename heading…"
+msgstr "Iwwerschrëft ëmbenennen…"
+
+msgid "the caret is not on a heading"
+msgstr "de Cursor ass net op enger Iwwerschrëft"

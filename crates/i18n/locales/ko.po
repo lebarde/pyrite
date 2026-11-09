@@ -3071,3 +3071,39 @@ msgstr "제목 링크 복사"
 
 msgid "the note is not in a vault"
 msgstr "노트가 보관소에 없습니다"
+
+msgid "Rename Heading"
+msgstr "제목 이름 바꾸기"
+
+msgid "New Link Format"
+msgstr "새 링크 형식"
+
+msgid "Use Wikilinks"
+msgstr "위키링크 사용"
+
+msgid "New link format"
+msgstr "새 링크 형식"
+
+msgid "Shortest path when possible"
+msgstr "가능하면 가장 짧은 경로"
+
+msgid "Relative path from the note"
+msgstr "노트 기준 상대 경로"
+
+msgid "Absolute path in the vault"
+msgstr "보관소 내 절대 경로"
+
+msgid "How a link written for you names its note"
+msgstr "자동으로 작성되는 링크가 노트를 가리키는 방식"
+
+msgid "Use [[Wikilinks]]"
+msgstr "[[위키링크]] 사용"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "끄면 새 링크를 다른 도구도 읽는 Markdown 링크로 작성합니다"
+
+msgid "Rename heading…"
+msgstr "제목 이름 바꾸기…"
+
+msgid "the caret is not on a heading"
+msgstr "커서가 제목에 있지 않습니다"

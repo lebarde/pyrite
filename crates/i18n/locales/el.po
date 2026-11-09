@@ -3094,3 +3094,39 @@ msgstr "Αντιγραφή συνδέσμου προς επικεφαλίδα"
 
 msgid "the note is not in a vault"
 msgstr "η σημείωση δεν είναι σε θησαυροφυλάκιο"
+
+msgid "Rename Heading"
+msgstr "Μετονομασία επικεφαλίδας"
+
+msgid "New Link Format"
+msgstr "Μορφή νέων συνδέσμων"
+
+msgid "Use Wikilinks"
+msgstr "Χρήση wikilinks"
+
+msgid "New link format"
+msgstr "Μορφή νέων συνδέσμων"
+
+msgid "Shortest path when possible"
+msgstr "Συντομότερη διαδρομή αν γίνεται"
+
+msgid "Relative path from the note"
+msgstr "Σχετική διαδρομή από τη σημείωση"
+
+msgid "Absolute path in the vault"
+msgstr "Απόλυτη διαδρομή στο θησαυροφυλάκιο"
+
+msgid "How a link written for you names its note"
+msgstr "Πώς ένας σύνδεσμος γραμμένος για εσάς ονομάζει τη σημείωσή του"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Χρήση [[wikilinks]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Ανενεργό: οι νέοι σύνδεσμοι γράφονται ως σύνδεσμοι Markdown, που διαβάζουν και άλλα εργαλεία"
+
+msgid "Rename heading…"
+msgstr "Μετονομασία επικεφαλίδας…"
+
+msgid "the caret is not on a heading"
+msgstr "ο δρομέας δεν είναι σε επικεφαλίδα"

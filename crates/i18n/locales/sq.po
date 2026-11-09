@@ -3088,3 +3088,39 @@ msgstr "Kopjo lidhjen te titulli"
 
 msgid "the note is not in a vault"
 msgstr "shënimi nuk është në një kasafortë"
+
+msgid "Rename Heading"
+msgstr "Riemërto titullin"
+
+msgid "New Link Format"
+msgstr "Formati i lidhjeve të reja"
+
+msgid "Use Wikilinks"
+msgstr "Përdor wikilidhje"
+
+msgid "New link format"
+msgstr "Formati i lidhjeve të reja"
+
+msgid "Shortest path when possible"
+msgstr "Shtegu më i shkurtër kur është e mundur"
+
+msgid "Relative path from the note"
+msgstr "Shteg relativ nga shënimi"
+
+msgid "Absolute path in the vault"
+msgstr "Shteg absolut në kasafortë"
+
+msgid "How a link written for you names its note"
+msgstr "Si e emërton shënimin e vet një lidhje e shkruar për ju"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Përdor [[wikilidhje]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Joaktive: lidhjet e reja shkruhen si lidhje Markdown, që i lexojnë edhe mjete të tjera"
+
+msgid "Rename heading…"
+msgstr "Riemërto titullin…"
+
+msgid "the caret is not on a heading"
+msgstr "kursori nuk është mbi një titull"

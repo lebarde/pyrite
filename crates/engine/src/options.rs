@@ -44,6 +44,29 @@ impl NewNoteLocation {
     }
 }
 
+/// How a new link names its note (Obsidian's "New link format").
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum LinkFormat {
+    /// The note's name, or its path when the name leads elsewhere.
+    #[default]
+    Shortest,
+    /// From the folder of the note holding the link.
+    Relative,
+    /// From the vault's root.
+    Absolute,
+}
+
+impl LinkFormat {
+    pub fn name(self) -> &'static str {
+        match self {
+            LinkFormat::Shortest => "shortest",
+            LinkFormat::Relative => "relative",
+            LinkFormat::Absolute => "absolute",
+        }
+    }
+}
+
 /// The order of the file explorer. Folders come first, in name order: the dates sort the notes.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -140,6 +163,10 @@ pub struct Options {
     /// the exports join a paragraph's lines, as Markdown does; a line ending with two spaces
     /// (or `\\`) breaks, a blank line starts a new paragraph. Off: every line break shows.
     pub strict_line_breaks: bool,
+    /// How a new link names its note.
+    pub new_link_format: LinkFormat,
+    /// New links are written `[[Note]]` (else `[Note](Note.md)`).
+    pub use_wikilinks: bool,
     /// Typing an opening bracket or quote writes its closing one.
     pub auto_pair_brackets: bool,
     /// Typing a Markdown mark over a selection wraps it; `**` and `` ` `` close themselves.
@@ -180,6 +207,8 @@ impl Default for Options {
             focus_allow_delete: true,
             focus_typewriter: false,
             strict_line_breaks: false,
+            new_link_format: LinkFormat::Shortest,
+            use_wikilinks: true,
             auto_pair_brackets: true,
             auto_pair_markdown: true,
             readable_length: true,

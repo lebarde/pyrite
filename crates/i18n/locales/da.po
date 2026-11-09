@@ -3082,3 +3082,39 @@ msgstr "Kopiér link til overskrift"
 
 msgid "the note is not in a vault"
 msgstr "noten er ikke i en boks"
+
+msgid "Rename Heading"
+msgstr "Omdøb overskrift"
+
+msgid "New Link Format"
+msgstr "Format for nye links"
+
+msgid "Use Wikilinks"
+msgstr "Brug wikilinks"
+
+msgid "New link format"
+msgstr "Format for nye links"
+
+msgid "Shortest path when possible"
+msgstr "Korteste sti hvis muligt"
+
+msgid "Relative path from the note"
+msgstr "Relativ sti fra noten"
+
+msgid "Absolute path in the vault"
+msgstr "Absolut sti i boksen"
+
+msgid "How a link written for you names its note"
+msgstr "Hvordan et link skrevet for dig navngiver sin note"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Brug [[wikilinks]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Fra: nye links skrives som Markdown-links, som andre værktøjer læser"
+
+msgid "Rename heading…"
+msgstr "Omdøb overskrift…"
+
+msgid "the caret is not on a heading"
+msgstr "markøren er ikke på en overskrift"

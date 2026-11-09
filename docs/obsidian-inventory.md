@@ -81,9 +81,6 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
-| New link format | shortest, relative, absolute | always the shortest | `files.setNewLinkFormat` | M |
-| Use Wikilinks | off: Markdown links | always wikilinks when typing | `files.setUseWikilinks` | S |
-| Rename a heading *(to observe)* | links to it follow | absent | `link.renameHeading` | M |
 | URI scheme | `open`, `new`, `daily`, `search`, callbacks | Pyrite copies `pyrite://open` links; nothing registers or reads them | `uri.open`, `uri.new`, `uri.daily`, `uri.search`, `uri.setCallbacks` | M |
 | After 1.8.10 | `unique`, `choose-vault`, append under a heading | absent | `LATER` | S |
 

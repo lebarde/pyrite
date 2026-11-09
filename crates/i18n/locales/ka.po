@@ -3085,3 +3085,39 @@ msgstr "სათაურის ბმულის კოპირება"
 
 msgid "the note is not in a vault"
 msgstr "ჩანაწერი საცავში არ არის"
+
+msgid "Rename Heading"
+msgstr "სათაურის გადარქმევა"
+
+msgid "New Link Format"
+msgstr "ახალი ბმულების ფორმატი"
+
+msgid "Use Wikilinks"
+msgstr "ვიკიბმულების გამოყენება"
+
+msgid "New link format"
+msgstr "ახალი ბმულების ფორმატი"
+
+msgid "Shortest path when possible"
+msgstr "უმოკლესი გზა, თუ შესაძლებელია"
+
+msgid "Relative path from the note"
+msgstr "ფარდობითი გზა ჩანაწერიდან"
+
+msgid "Absolute path in the vault"
+msgstr "აბსოლუტური გზა საცავში"
+
+msgid "How a link written for you names its note"
+msgstr "როგორ ასახელებს თქვენთვის დაწერილი ბმული თავის ჩანაწერს"
+
+msgid "Use [[Wikilinks]]"
+msgstr "[[ვიკიბმულების]] გამოყენება"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "გამორთული: ახალი ბმულები იწერება Markdown ბმულებად, რომლებსაც სხვა ხელსაწყოებიც კითხულობენ"
+
+msgid "Rename heading…"
+msgstr "სათაურის გადარქმევა…"
+
+msgid "the caret is not on a heading"
+msgstr "კურსორი სათაურზე არ არის"

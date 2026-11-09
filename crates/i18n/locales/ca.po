@@ -3090,3 +3090,39 @@ msgstr "Copia l'enllaç a l'encapçalament"
 
 msgid "the note is not in a vault"
 msgstr "la nota no és en una caixa"
+
+msgid "Rename Heading"
+msgstr "Canvia el nom de l'encapçalament"
+
+msgid "New Link Format"
+msgstr "Format dels enllaços nous"
+
+msgid "Use Wikilinks"
+msgstr "Fes servir wikienllaços"
+
+msgid "New link format"
+msgstr "Format dels enllaços nous"
+
+msgid "Shortest path when possible"
+msgstr "Camí més curt si és possible"
+
+msgid "Relative path from the note"
+msgstr "Camí relatiu des de la nota"
+
+msgid "Absolute path in the vault"
+msgstr "Camí absolut a la caixa"
+
+msgid "How a link written for you names its note"
+msgstr "Com un enllaç escrit per tu anomena la seva nota"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Fes servir [[wikienllaços]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Desactivat: els enllaços nous s'escriuen com a enllaços Markdown, que llegeixen altres eines"
+
+msgid "Rename heading…"
+msgstr "Canvia el nom de l'encapçalament…"
+
+msgid "the caret is not on a heading"
+msgstr "el cursor no és en un encapçalament"

@@ -122,6 +122,16 @@ impl LinkGraph {
         }
     }
 
+    /// What a wikilink written `target` in `source` names: `./x` and `../x` are read from
+    /// `source`'s folder, anything else stays as written.
+    pub fn wiki_target(&self, source: &VaultPath, target: &str) -> String {
+        if target.starts_with("./") || target.starts_with("../") {
+            self.markdown_target(source, target).0
+        } else {
+            target.to_string()
+        }
+    }
+
     fn add_note(&mut self, path: &VaultPath) -> bool {
         if !self.notes.insert(path.clone()) {
             return false;
@@ -197,6 +207,9 @@ impl LinkGraph {
         self.clear_links(path);
         self.headings.insert(path.clone(), pyrite_model::line::heading_titles(text));
         let mut links = extract_wikilinks(text);
+        for link in &mut links {
+            link.target = self.wiki_target(path, &link.target);
+        }
         // `[text](path.md)` links count like wikilinks, their target the path they lead to.
         links.extend(markdown_link_spans(text).into_iter().map(|l| WikiLink {
             target: self.markdown_target(path, &l.path).0,

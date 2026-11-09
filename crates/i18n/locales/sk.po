@@ -3088,3 +3088,39 @@ msgstr "Kopírovať odkaz na nadpis"
 
 msgid "the note is not in a vault"
 msgstr "poznámka nie je v trezore"
+
+msgid "Rename Heading"
+msgstr "Premenovať nadpis"
+
+msgid "New Link Format"
+msgstr "Formát nových odkazov"
+
+msgid "Use Wikilinks"
+msgstr "Používať wikiodkazy"
+
+msgid "New link format"
+msgstr "Formát nových odkazov"
+
+msgid "Shortest path when possible"
+msgstr "Najkratšia cesta, ak je to možné"
+
+msgid "Relative path from the note"
+msgstr "Relatívna cesta od poznámky"
+
+msgid "Absolute path in the vault"
+msgstr "Absolútna cesta v trezore"
+
+msgid "How a link written for you names its note"
+msgstr "Ako odkaz napísaný za vás pomenuje svoju poznámku"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Používať [[wikiodkazy]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Vypnuté: nové odkazy sa píšu ako odkazy Markdown, ktoré čítajú aj iné nástroje"
+
+msgid "Rename heading…"
+msgstr "Premenovať nadpis…"
+
+msgid "the caret is not on a heading"
+msgstr "kurzor nie je na nadpise"

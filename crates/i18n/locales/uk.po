@@ -3088,3 +3088,39 @@ msgstr "Копіювати посилання на заголовок"
 
 msgid "the note is not in a vault"
 msgstr "нотатка не у сховищі"
+
+msgid "Rename Heading"
+msgstr "Перейменувати заголовок"
+
+msgid "New Link Format"
+msgstr "Формат нових посилань"
+
+msgid "Use Wikilinks"
+msgstr "Використовувати вікіпосилання"
+
+msgid "New link format"
+msgstr "Формат нових посилань"
+
+msgid "Shortest path when possible"
+msgstr "Найкоротший шлях, якщо можливо"
+
+msgid "Relative path from the note"
+msgstr "Відносний шлях від нотатки"
+
+msgid "Absolute path in the vault"
+msgstr "Абсолютний шлях у сховищі"
+
+msgid "How a link written for you names its note"
+msgstr "Як посилання, написане за вас, називає свою нотатку"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Використовувати [[вікіпосилання]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Вимкнено: нові посилання пишуться як посилання Markdown, які читають інші програми"
+
+msgid "Rename heading…"
+msgstr "Перейменувати заголовок…"
+
+msgid "the caret is not on a heading"
+msgstr "курсор не на заголовку"

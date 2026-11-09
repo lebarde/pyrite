@@ -3093,3 +3093,39 @@ msgstr "Kopyahin ang link sa heading"
 
 msgid "the note is not in a vault"
 msgstr "wala sa vault ang tala"
+
+msgid "Rename Heading"
+msgstr "Palitan ang pangalan ng heading"
+
+msgid "New Link Format"
+msgstr "Format ng bagong link"
+
+msgid "Use Wikilinks"
+msgstr "Gumamit ng wikilink"
+
+msgid "New link format"
+msgstr "Format ng bagong link"
+
+msgid "Shortest path when possible"
+msgstr "Pinakamaikling path kung maaari"
+
+msgid "Relative path from the note"
+msgstr "Relative path mula sa tala"
+
+msgid "Absolute path in the vault"
+msgstr "Absolute path sa vault"
+
+msgid "How a link written for you names its note"
+msgstr "Paano pinangangalanan ng link na isinulat para sa iyo ang tala nito"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Gumamit ng [[wikilink]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Naka-off: isinusulat ang bagong link bilang Markdown link na nababasa ng ibang tool"
+
+msgid "Rename heading…"
+msgstr "Palitan ang pangalan ng heading…"
+
+msgid "the caret is not on a heading"
+msgstr "wala sa heading ang cursor"

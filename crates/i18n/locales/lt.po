@@ -3090,3 +3090,39 @@ msgstr "Kopijuoti nuorodą į antraštę"
 
 msgid "the note is not in a vault"
 msgstr "užrašas nėra saugykloje"
+
+msgid "Rename Heading"
+msgstr "Pervadinti antraštę"
+
+msgid "New Link Format"
+msgstr "Naujų nuorodų formatas"
+
+msgid "Use Wikilinks"
+msgstr "Naudoti vikinuorodas"
+
+msgid "New link format"
+msgstr "Naujų nuorodų formatas"
+
+msgid "Shortest path when possible"
+msgstr "Trumpiausias kelias, jei įmanoma"
+
+msgid "Relative path from the note"
+msgstr "Santykinis kelias nuo užrašo"
+
+msgid "Absolute path in the vault"
+msgstr "Absoliutus kelias saugykloje"
+
+msgid "How a link written for you names its note"
+msgstr "Kaip už jus parašyta nuoroda įvardija savo užrašą"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Naudoti [[vikinuorodas]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Išjungta: naujos nuorodos rašomos kaip Markdown nuorodos, kurias skaito ir kiti įrankiai"
+
+msgid "Rename heading…"
+msgstr "Pervadinti antraštę…"
+
+msgid "the caret is not on a heading"
+msgstr "žymeklis ne ant antraštės"

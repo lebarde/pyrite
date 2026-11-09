@@ -4,7 +4,7 @@
 use pyrite_model::VaultPath;
 use serde_json::{Value, json};
 
-use crate::options::{FileSort, MAX_INDENT_WIDTH, MAX_SETTING, NewNoteLocation};
+use crate::options::{FileSort, LinkFormat, MAX_INDENT_WIDTH, MAX_SETTING, NewNoteLocation};
 use crate::params::Toggle;
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
@@ -87,6 +87,21 @@ params! {
     }
 }
 
+crate::choice! {
+    pub enum NewLinkFormat {
+        Shortest = "shortest",
+        Relative = "relative",
+        Absolute = "absolute",
+    }
+}
+
+params! {
+    pub struct SetLinkFormat {
+        /// How a new link names its note.
+        format: NewLinkFormat,
+    }
+}
+
 params! {
     pub struct IndentWidth {
         /// Spaces in a level of indent.
@@ -130,6 +145,19 @@ pub fn specs() -> Vec<CommandSpec> {
             set_strict_line_breaks,
         )
         .note("Reading view and the exports join a paragraph's lines (two spaces at a line's end break it)")
+        .example(r#"{"value": true}"#)
+        .keeps_document(),
+        CommandSpec::new(
+            "files.setNewLinkFormat",
+            "New Link Format",
+            "Settings › Files and links",
+            set_new_link_format,
+        )
+        .example(r#"{"format": "relative"}"#)
+        .keeps_document(),
+        CommandSpec::new("files.setUseWikilinks", "Use Wikilinks", "Settings › Files and links", |s, v: Toggle| {
+            toggled(s, v, "useWikilinks", |o| &mut o.use_wikilinks)
+        })
         .example(r#"{"value": true}"#)
         .keeps_document(),
         editor_toggle("editor.setAutoPairBrackets", "Auto-pair Brackets", |s, v| {
@@ -193,6 +221,15 @@ fn toggled(s: &mut Session, v: Toggle, name: &str, field: fn(&mut crate::options
     *option = v.value.unwrap_or(!*option);
     let value = *option;
     done(s, json!({ name: value }))
+}
+
+fn set_new_link_format(s: &mut Session, v: SetLinkFormat) -> CmdResult {
+    s.options.new_link_format = match v.format {
+        NewLinkFormat::Shortest => LinkFormat::Shortest,
+        NewLinkFormat::Relative => LinkFormat::Relative,
+        NewLinkFormat::Absolute => LinkFormat::Absolute,
+    };
+    done(s, json!({"format": s.options.new_link_format.name()}))
 }
 
 fn set_indent_width(s: &mut Session, v: IndentWidth) -> CmdResult {

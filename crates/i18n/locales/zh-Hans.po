@@ -3070,3 +3070,39 @@ msgstr "复制标题链接"
 
 msgid "the note is not in a vault"
 msgstr "笔记不在仓库中"
+
+msgid "Rename Heading"
+msgstr "重命名标题"
+
+msgid "New Link Format"
+msgstr "新链接格式"
+
+msgid "Use Wikilinks"
+msgstr "使用维基链接"
+
+msgid "New link format"
+msgstr "新链接格式"
+
+msgid "Shortest path when possible"
+msgstr "尽可能使用最短路径"
+
+msgid "Relative path from the note"
+msgstr "相对于笔记的路径"
+
+msgid "Absolute path in the vault"
+msgstr "仓库中的绝对路径"
+
+msgid "How a link written for you names its note"
+msgstr "自动写入的链接如何指向笔记"
+
+msgid "Use [[Wikilinks]]"
+msgstr "使用 [[维基链接]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "关闭时，新链接写成其他工具可读的 Markdown 链接"
+
+msgid "Rename heading…"
+msgstr "重命名标题…"
+
+msgid "the caret is not on a heading"
+msgstr "光标不在标题上"

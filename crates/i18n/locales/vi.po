@@ -3080,3 +3080,39 @@ msgstr "Sao chép liên kết tới tiêu đề"
 
 msgid "the note is not in a vault"
 msgstr "ghi chú không nằm trong kho"
+
+msgid "Rename Heading"
+msgstr "Đổi tên tiêu đề"
+
+msgid "New Link Format"
+msgstr "Định dạng liên kết mới"
+
+msgid "Use Wikilinks"
+msgstr "Dùng wikilink"
+
+msgid "New link format"
+msgstr "Định dạng liên kết mới"
+
+msgid "Shortest path when possible"
+msgstr "Đường dẫn ngắn nhất nếu có thể"
+
+msgid "Relative path from the note"
+msgstr "Đường dẫn tương đối từ ghi chú"
+
+msgid "Absolute path in the vault"
+msgstr "Đường dẫn tuyệt đối trong kho"
+
+msgid "How a link written for you names its note"
+msgstr "Cách một liên kết được viết hộ bạn gọi tên ghi chú của nó"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Dùng [[wikilink]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Tắt: liên kết mới được viết dạng liên kết Markdown, mà các công cụ khác đọc được"
+
+msgid "Rename heading…"
+msgstr "Đổi tên tiêu đề…"
+
+msgid "the caret is not on a heading"
+msgstr "con trỏ không ở trên tiêu đề"

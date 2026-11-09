@@ -3082,3 +3082,39 @@ msgstr "Salin pautan ke tajuk"
 
 msgid "the note is not in a vault"
 msgstr "nota tiada dalam peti besi"
+
+msgid "Rename Heading"
+msgstr "Namakan semula tajuk"
+
+msgid "New Link Format"
+msgstr "Format pautan baharu"
+
+msgid "Use Wikilinks"
+msgstr "Guna wikilink"
+
+msgid "New link format"
+msgstr "Format pautan baharu"
+
+msgid "Shortest path when possible"
+msgstr "Laluan terpendek jika boleh"
+
+msgid "Relative path from the note"
+msgstr "Laluan relatif dari nota"
+
+msgid "Absolute path in the vault"
+msgstr "Laluan mutlak dalam peti besi"
+
+msgid "How a link written for you names its note"
+msgstr "Cara pautan yang ditulis untuk anda menamakan notanya"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Guna [[wikilink]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Mati: pautan baharu ditulis sebagai pautan Markdown yang dibaca alat lain"
+
+msgid "Rename heading…"
+msgstr "Namakan semula tajuk…"
+
+msgid "the caret is not on a heading"
+msgstr "kursor tiada pada tajuk"

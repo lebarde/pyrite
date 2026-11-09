@@ -3084,3 +3084,39 @@ msgstr "Başlığa keçidi kopyala"
 
 msgid "the note is not in a vault"
 msgstr "qeyd seyfdə deyil"
+
+msgid "Rename Heading"
+msgstr "Başlığın adını dəyiş"
+
+msgid "New Link Format"
+msgstr "Yeni keçidlərin formatı"
+
+msgid "Use Wikilinks"
+msgstr "Vikikeçidlərdən istifadə et"
+
+msgid "New link format"
+msgstr "Yeni keçidlərin formatı"
+
+msgid "Shortest path when possible"
+msgstr "Mümkünsə ən qısa yol"
+
+msgid "Relative path from the note"
+msgstr "Qeyddən nisbi yol"
+
+msgid "Absolute path in the vault"
+msgstr "Seyfdə mütləq yol"
+
+msgid "How a link written for you names its note"
+msgstr "Sizin üçün yazılan keçidin qeydini adlandırma üsulu"
+
+msgid "Use [[Wikilinks]]"
+msgstr "[[Vikikeçidlərdən]] istifadə et"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Söndürülüb: yeni keçidlər digər alətlərin oxuduğu Markdown keçidləri kimi yazılır"
+
+msgid "Rename heading…"
+msgstr "Başlığın adını dəyiş…"
+
+msgid "the caret is not on a heading"
+msgstr "kursor başlıqda deyil"

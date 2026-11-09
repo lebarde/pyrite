@@ -3088,3 +3088,39 @@ msgstr "Kopiuj łącze do nagłówka"
 
 msgid "the note is not in a vault"
 msgstr "notatka nie jest w skarbcu"
+
+msgid "Rename Heading"
+msgstr "Zmień nazwę nagłówka"
+
+msgid "New Link Format"
+msgstr "Format nowych łączy"
+
+msgid "Use Wikilinks"
+msgstr "Używaj wikiłączy"
+
+msgid "New link format"
+msgstr "Format nowych łączy"
+
+msgid "Shortest path when possible"
+msgstr "Najkrótsza ścieżka, jeśli możliwe"
+
+msgid "Relative path from the note"
+msgstr "Ścieżka względna od notatki"
+
+msgid "Absolute path in the vault"
+msgstr "Ścieżka bezwzględna w skarbcu"
+
+msgid "How a link written for you names its note"
+msgstr "Jak łącze napisane za Ciebie nazywa swoją notatkę"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Używaj [[wikiłączy]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Wyłączone: nowe łącza są zapisywane jako łącza Markdown, czytane przez inne narzędzia"
+
+msgid "Rename heading…"
+msgstr "Zmień nazwę nagłówka…"
+
+msgid "the caret is not on a heading"
+msgstr "kursor nie jest na nagłówku"

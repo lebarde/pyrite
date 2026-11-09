@@ -3090,3 +3090,39 @@ msgstr "Kopiatu izenbururako esteka"
 
 msgid "the note is not in a vault"
 msgstr "oharra ez dago kutxa batean"
+
+msgid "Rename Heading"
+msgstr "Aldatu izenburuaren izena"
+
+msgid "New Link Format"
+msgstr "Esteka berrien formatua"
+
+msgid "Use Wikilinks"
+msgstr "Erabili wikiestekak"
+
+msgid "New link format"
+msgstr "Esteka berrien formatua"
+
+msgid "Shortest path when possible"
+msgstr "Biderik laburrena ahal bada"
+
+msgid "Relative path from the note"
+msgstr "Bide erlatiboa oharretik"
+
+msgid "Absolute path in the vault"
+msgstr "Bide absolutua kutxan"
+
+msgid "How a link written for you names its note"
+msgstr "Zuretzat idatzitako esteka batek nola izendatzen duen bere oharra"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Erabili [[wikiestekak]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Desaktibatuta: esteka berriak Markdown esteka gisa idazten dira, beste tresnek irakurtzen dituztenak"
+
+msgid "Rename heading…"
+msgstr "Aldatu izenburuaren izena…"
+
+msgid "the caret is not on a heading"
+msgstr "kurtsorea ez dago izenburu batean"

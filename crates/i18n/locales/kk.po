@@ -3086,3 +3086,39 @@ msgstr "Тақырыпқа сілтемені көшіру"
 
 msgid "the note is not in a vault"
 msgstr "жазба қоймада емес"
+
+msgid "Rename Heading"
+msgstr "Тақырыпты қайта атау"
+
+msgid "New Link Format"
+msgstr "Жаңа сілтемелер пішімі"
+
+msgid "Use Wikilinks"
+msgstr "Викисілтемелерді қолдану"
+
+msgid "New link format"
+msgstr "Жаңа сілтемелер пішімі"
+
+msgid "Shortest path when possible"
+msgstr "Мүмкін болса ең қысқа жол"
+
+msgid "Relative path from the note"
+msgstr "Жазбадан салыстырмалы жол"
+
+msgid "Absolute path in the vault"
+msgstr "Қоймадағы абсолютті жол"
+
+msgid "How a link written for you names its note"
+msgstr "Сіз үшін жазылған сілтеме жазбасын қалай атайды"
+
+msgid "Use [[Wikilinks]]"
+msgstr "[[Викисілтемелерді]] қолдану"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Өшірулі: жаңа сілтемелер басқа құралдар оқитын Markdown сілтемелері ретінде жазылады"
+
+msgid "Rename heading…"
+msgstr "Тақырыпты қайта атау…"
+
+msgid "the caret is not on a heading"
+msgstr "курсор тақырыпта емес"

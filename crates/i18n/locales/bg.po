@@ -3091,3 +3091,39 @@ msgstr "Копирай връзка към заглавие"
 
 msgid "the note is not in a vault"
 msgstr "бележката не е в трезор"
+
+msgid "Rename Heading"
+msgstr "Преименувай заглавие"
+
+msgid "New Link Format"
+msgstr "Формат на новите връзки"
+
+msgid "Use Wikilinks"
+msgstr "Използвай уикивръзки"
+
+msgid "New link format"
+msgstr "Формат на новите връзки"
+
+msgid "Shortest path when possible"
+msgstr "Най-кратък път, ако е възможно"
+
+msgid "Relative path from the note"
+msgstr "Относителен път от бележката"
+
+msgid "Absolute path in the vault"
+msgstr "Абсолютен път в трезора"
+
+msgid "How a link written for you names its note"
+msgstr "Как връзка, написана за вас, именува бележката си"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Използвай [[уикивръзки]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Изключено: новите връзки се пишат като Markdown връзки, които четат и други инструменти"
+
+msgid "Rename heading…"
+msgstr "Преименувай заглавие…"
+
+msgid "the caret is not on a heading"
+msgstr "курсорът не е на заглавие"

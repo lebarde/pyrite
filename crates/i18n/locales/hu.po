@@ -3089,3 +3089,39 @@ msgstr "Címsorhivatkozás másolása"
 
 msgid "the note is not in a vault"
 msgstr "a jegyzet nincs széfben"
+
+msgid "Rename Heading"
+msgstr "Címsor átnevezése"
+
+msgid "New Link Format"
+msgstr "Új hivatkozások formátuma"
+
+msgid "Use Wikilinks"
+msgstr "Wikihivatkozások használata"
+
+msgid "New link format"
+msgstr "Új hivatkozások formátuma"
+
+msgid "Shortest path when possible"
+msgstr "Legrövidebb útvonal, ha lehet"
+
+msgid "Relative path from the note"
+msgstr "Relatív útvonal a jegyzettől"
+
+msgid "Absolute path in the vault"
+msgstr "Abszolút útvonal a széfben"
+
+msgid "How a link written for you names its note"
+msgstr "Hogyan nevezi meg jegyzetét egy önnek írt hivatkozás"
+
+msgid "Use [[Wikilinks]]"
+msgstr "[[Wikihivatkozások]] használata"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Ki: az új hivatkozások Markdown-hivatkozásként íródnak, amelyeket más eszközök is olvasnak"
+
+msgid "Rename heading…"
+msgstr "Címsor átnevezése…"
+
+msgid "the caret is not on a heading"
+msgstr "a kurzor nincs címsoron"

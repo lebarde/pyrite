@@ -3090,3 +3090,39 @@ msgstr "Link naar kop kopiëren"
 
 msgid "the note is not in a vault"
 msgstr "de notitie staat niet in een kluis"
+
+msgid "Rename Heading"
+msgstr "Kop hernoemen"
+
+msgid "New Link Format"
+msgstr "Indeling nieuwe koppelingen"
+
+msgid "Use Wikilinks"
+msgstr "Wikilinks gebruiken"
+
+msgid "New link format"
+msgstr "Indeling nieuwe koppelingen"
+
+msgid "Shortest path when possible"
+msgstr "Kortste pad indien mogelijk"
+
+msgid "Relative path from the note"
+msgstr "Relatief pad vanaf de notitie"
+
+msgid "Absolute path in the vault"
+msgstr "Absoluut pad in de kluis"
+
+msgid "How a link written for you names its note"
+msgstr "Hoe een voor u geschreven koppeling zijn notitie noemt"
+
+msgid "Use [[Wikilinks]]"
+msgstr "[[Wikilinks]] gebruiken"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Uit: nieuwe koppelingen worden als Markdown-koppelingen geschreven, die andere programma's lezen"
+
+msgid "Rename heading…"
+msgstr "Kop hernoemen…"
+
+msgid "the caret is not on a heading"
+msgstr "de cursor staat niet op een kop"

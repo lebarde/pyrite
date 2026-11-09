@@ -3088,3 +3088,39 @@ msgstr "Պատճենել վերնագրի հղումը"
 
 msgid "the note is not in a vault"
 msgstr "նշումը պահոցում չէ"
+
+msgid "Rename Heading"
+msgstr "Վերանվանել վերնագիրը"
+
+msgid "New Link Format"
+msgstr "Նոր հղումների ձևաչափ"
+
+msgid "Use Wikilinks"
+msgstr "Օգտագործել վիքիհղումներ"
+
+msgid "New link format"
+msgstr "Նոր հղումների ձևաչափ"
+
+msgid "Shortest path when possible"
+msgstr "Ամենակարճ ուղին, եթե հնարավոր է"
+
+msgid "Relative path from the note"
+msgstr "Հարաբերական ուղի նշումից"
+
+msgid "Absolute path in the vault"
+msgstr "Բացարձակ ուղի պահոցում"
+
+msgid "How a link written for you names its note"
+msgstr "Ինչպես է ձեզ համար գրված հղումը անվանում իր նշումը"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Օգտագործել [[վիքիհղումներ]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Անջատված՝ նոր հղումները գրվում են Markdown հղումներով, որոնք կարդում են այլ գործիքներ"
+
+msgid "Rename heading…"
+msgstr "Վերանվանել վերնագիրը…"
+
+msgid "the caret is not on a heading"
+msgstr "կուրսորը վերնագրի վրա չէ"

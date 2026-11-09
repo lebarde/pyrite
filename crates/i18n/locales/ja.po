@@ -3072,3 +3072,39 @@ msgstr "見出しへのリンクをコピー"
 
 msgid "the note is not in a vault"
 msgstr "ノートが保管庫にありません"
+
+msgid "Rename Heading"
+msgstr "見出しの名前を変更"
+
+msgid "New Link Format"
+msgstr "新しいリンクの形式"
+
+msgid "Use Wikilinks"
+msgstr "ウィキリンクを使用"
+
+msgid "New link format"
+msgstr "新しいリンクの形式"
+
+msgid "Shortest path when possible"
+msgstr "可能な限り最短のパス"
+
+msgid "Relative path from the note"
+msgstr "ノートからの相対パス"
+
+msgid "Absolute path in the vault"
+msgstr "保管庫内の絶対パス"
+
+msgid "How a link written for you names its note"
+msgstr "自動で書かれるリンクがノートを示す方法"
+
+msgid "Use [[Wikilinks]]"
+msgstr "[[ウィキリンク]] を使用"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "オフ：新しいリンクは他のツールでも読める Markdown リンクとして書かれます"
+
+msgid "Rename heading…"
+msgstr "見出しの名前を変更…"
+
+msgid "the caret is not on a heading"
+msgstr "カーソルが見出しの上にありません"

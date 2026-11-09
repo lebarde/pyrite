@@ -14,6 +14,7 @@ pub mod file;
 pub mod format;
 pub mod graph;
 pub mod graph_settings;
+pub mod heading_rename;
 pub mod hotkeys;
 pub mod insert;
 pub mod language;
@@ -54,6 +55,7 @@ pub fn registry() -> Registry {
     v.extend(links::specs());
     v.extend(nav::specs());
     v.extend(anchors::specs());
+    v.extend(heading_rename::specs());
     v.extend(canvas_edit::specs());
     v.extend(graph_settings::specs());
     v.extend(spell::specs());

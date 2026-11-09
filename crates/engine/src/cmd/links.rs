@@ -4,6 +4,7 @@ use pyrite_formats::format_wikilink;
 use pyrite_model::{Pos, VaultPath, WikiLink};
 use serde_json::{Value, json};
 
+use crate::options::LinkFormat;
 use crate::params::FilePath;
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
@@ -162,14 +163,40 @@ fn rank(note: &VaultPath, q: &str) -> Option<u8> {
     }
 }
 
-/// The text a link to `note` is written with: its name when that resolves to it, else its
-/// path without `.md`.
+/// The text a link to `note`, written in the open note, names it with.
 pub fn link_text(s: &Session, note: &VaultPath) -> String {
-    if s.graph.resolve(note.note_name()) == Some(note) {
-        note.note_name().to_string()
-    } else {
-        note.as_str().strip_suffix(".md").unwrap_or(note.as_str()).to_string()
+    let source = s.tab.path.as_deref().and_then(|p| crate::vault::note_path(s, p));
+    link_text_from(s, note, source.as_ref())
+}
+
+/// The text a link to `note`, written in `source`, names it with: as the New link format
+/// setting says, without `.md`.
+pub(crate) fn link_text_from(s: &Session, note: &VaultPath, source: Option<&VaultPath>) -> String {
+    let path = note.as_str().strip_suffix(".md").unwrap_or(note.as_str());
+    match s.options.new_link_format {
+        LinkFormat::Shortest if s.graph.resolve(note.note_name()) == Some(note) => note.note_name().to_string(),
+        LinkFormat::Shortest | LinkFormat::Absolute => path.to_string(),
+        LinkFormat::Relative => {
+            let dir = source.and_then(VaultPath::parent).map(|f| f.as_str().to_string()).unwrap_or_default();
+            let relative = crate::relink::relative(&dir, path);
+            // Only `./` and `../` are read from the note's folder ([`LinkGraph::wiki_target`]).
+            if dir.is_empty() || relative.starts_with("../") { relative } else { format!("./{relative}") }
+        }
     }
+}
+
+/// A link to `target` (`Note`, `Note#anchor`, `Note|shown`) as the settings write new links.
+pub(crate) fn written_link(s: &Session, target: &str) -> String {
+    if s.options.use_wikilinks {
+        return format!("[[{target}]]");
+    }
+    let (place, alias) = target.split_once('|').map_or((target, None), |(p, a)| (p, Some(a)));
+    let (note, anchor) = place.split_once('#').map_or((place, None), |(n, a)| (n, Some(a)));
+    let name = note.rsplit('/').next().unwrap_or(note);
+    let shown = alias.unwrap_or(if name.is_empty() { anchor.unwrap_or("") } else { name }).replace(['[', ']'], "");
+    let path = if note.is_empty() { String::new() } else { pyrite_formats::percent_encode_path(&format!("{note}.md")) };
+    let anchor = anchor.map_or(String::new(), |a| format!("#{}", pyrite_formats::percent_encode_path(a)));
+    format!("[{shown}]({path}{anchor})")
 }
 
 fn suggest(s: &mut Session, v: Suggest) -> CmdResult {
@@ -237,7 +264,8 @@ pub(crate) fn linked_doc(s: &Session, target: &str) -> Option<(pyrite_model::Doc
     if target.trim().is_empty() {
         return Some((s.tab.doc.clone(), String::new()));
     }
-    let note = s.graph.resolve(target)?.clone();
+    let named = active.as_ref().map_or_else(|| target.to_string(), |a| s.graph.wiki_target(a, target));
+    let note = s.graph.resolve(&named)?.clone();
     if active.as_ref() == Some(&note) {
         return Some((s.tab.doc.clone(), link_text(s, &note)));
     }
@@ -292,8 +320,9 @@ fn complete_wikilink(s: &mut Session, v: Complete) -> CmdResult {
     let at = s.tab.sel.focus;
     let after = s.tab.doc.block(at.block).and_then(|b| b.text.get(at.off..)).unwrap_or("");
     let end = if after.starts_with("]]") { Pos::new(at.block, at.off.saturating_add(2)) } else { at };
-    s.tab.doc.delete_range(start, end)?;
-    let caret = s.tab.doc.insert_text(start, &format!("{target}]]"))?;
+    let open = Pos { off: start.off.saturating_sub(2), ..start };
+    s.tab.doc.delete_range(open, end)?;
+    let caret = s.tab.doc.insert_text(open, &written_link(s, &target))?;
     s.tab.sel = crate::Selection::caret(caret);
     Ok(json!({"caret": caret}))
 }
@@ -345,7 +374,7 @@ fn extract_selection(s: &mut Session, v: Extract) -> CmdResult {
     let _ = crate::io::save_path(&s.access, &target_path, &new_doc)?;
 
     // In current document, replace selected text by wikilink [[title]]
-    let link_text = format!("[[{title}]]");
+    let link_text = written_link(s, title);
     let (a, b) = s.tab.sel.ordered();
     let at = s.tab.doc.delete_range(a, b)?;
     let to = s.tab.doc.insert_text(at, &link_text)?;
@@ -501,14 +530,25 @@ pub fn link_in(
 /// The link a command follows: `target`, else the link at `at` or the caret; whether it is a
 /// web address.
 pub(crate) fn link_target(s: &Session, target: Option<String>, at: Option<Pos>) -> Result<(String, bool), CmdError> {
-    match target {
-        Some(t) => Ok((t, false)),
+    let (target, external) = match target {
+        Some(t) => (t, false),
         None => {
             let at = at.unwrap_or(s.tab.sel.focus);
             s.tab.doc.check(at)?;
-            link_at(s, at).ok_or_else(|| CmdError::Params("no link there (give `target` or `at`)".into()))
+            link_at(s, at).ok_or_else(|| CmdError::Params("no link there (give `target` or `at`)".into()))?
         }
-    }
+    };
+    Ok((if external { target } else { from_the_open_note(s, target) }, external))
+}
+
+/// `target` with a `./` or `../` read from the open note's folder.
+fn from_the_open_note(s: &Session, target: String) -> String {
+    let Some(source) = s.tab.path.as_deref().and_then(|p| crate::vault::note_path(s, p)) else { return target };
+    let split = target.find('#').unwrap_or(target.len());
+    let (note, rest) = (target.get(..split).unwrap_or(""), target.get(split..).unwrap_or(""));
+    let named = s.graph.wiki_target(&source, note);
+    // What leads to no note stays as written: a `..` above the vault is refused later.
+    if s.graph.resolve(&named).is_some() { format!("{named}{rest}") } else { target }
 }
 
 fn follow_link(s: &mut Session, v: Follow) -> CmdResult {

@@ -143,7 +143,7 @@ fn wanted_line(s: &Session, block: Option<usize>) -> Result<usize, CmdError> {
 /// `[[Note#anchor]]` on the clipboard, and answered.
 fn copy_link(s: &mut Session, anchor: &str) -> CmdResult {
     let note = open_note(s).ok_or_else(|| CmdError::Disabled("the note is not in a vault".into()))?;
-    let text = format!("[[{}#{anchor}]]", link_text(s, &note));
+    let text = crate::cmd::links::written_link(s, &format!("{}#{anchor}", link_text(s, &note)));
     s.clipboard.clone_from(&text);
     Ok(json!({"text": text}))
 }

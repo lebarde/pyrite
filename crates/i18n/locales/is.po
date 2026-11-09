@@ -3088,3 +3088,39 @@ msgstr "Afrita tengil á fyrirsögn"
 
 msgid "the note is not in a vault"
 msgstr "minnispunkturinn er ekki í hvelfingu"
+
+msgid "Rename Heading"
+msgstr "Endurnefna fyrirsögn"
+
+msgid "New Link Format"
+msgstr "Snið nýrra tengla"
+
+msgid "Use Wikilinks"
+msgstr "Nota wiki-tengla"
+
+msgid "New link format"
+msgstr "Snið nýrra tengla"
+
+msgid "Shortest path when possible"
+msgstr "Stysta slóð ef hægt er"
+
+msgid "Relative path from the note"
+msgstr "Afstæð slóð frá minnispunkti"
+
+msgid "Absolute path in the vault"
+msgstr "Algild slóð í hvelfingu"
+
+msgid "How a link written for you names its note"
+msgstr "Hvernig tengill skrifaður fyrir þig nefnir minnispunktinn"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Nota [[wiki-tengla]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Slökkt: nýir tenglar eru skrifaðir sem Markdown-tenglar sem önnur verkfæri lesa"
+
+msgid "Rename heading…"
+msgstr "Endurnefna fyrirsögn…"
+
+msgid "the caret is not on a heading"
+msgstr "bendillinn er ekki á fyrirsögn"

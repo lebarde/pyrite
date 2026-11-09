@@ -130,6 +130,9 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
     }
     row(ui, look, "link.copyBlockLink", "Copy link to block", json!({}));
     row(ui, look, "link.copyHeadingLink", "Copy link to heading", json!({}));
+    if s.registry().get("link.renameHeading").is_some_and(|c| (c.enabled)(s).is_none()) {
+        row(ui, look, "link.renameHeading", "Rename heading…", json!({}));
+    }
     ui.separator();
     let mut sub: Option<(&'static str, serde_json::Value)> = None;
     // In a table (a right click there puts the caret in the cell under the pointer): its rows,

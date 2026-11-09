@@ -3087,3 +3087,39 @@ msgstr "Copiar a ligazón ao título"
 
 msgid "the note is not in a vault"
 msgstr "a nota non está nunha caixa"
+
+msgid "Rename Heading"
+msgstr "Renomear o título"
+
+msgid "New Link Format"
+msgstr "Formato das ligazóns novas"
+
+msgid "Use Wikilinks"
+msgstr "Usar wikiligazóns"
+
+msgid "New link format"
+msgstr "Formato das ligazóns novas"
+
+msgid "Shortest path when possible"
+msgstr "Camiño máis curto se é posible"
+
+msgid "Relative path from the note"
+msgstr "Camiño relativo desde a nota"
+
+msgid "Absolute path in the vault"
+msgstr "Camiño absoluto na caixa"
+
+msgid "How a link written for you names its note"
+msgstr "Como unha ligazón escrita por ti nomea a súa nota"
+
+msgid "Use [[Wikilinks]]"
+msgstr "Usar [[wikiligazóns]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Desactivado: as ligazóns novas escríbense como ligazóns Markdown, que len outras ferramentas"
+
+msgid "Rename heading…"
+msgstr "Renomear o título…"
+
+msgid "the caret is not on a heading"
+msgstr "o cursor non está nun título"

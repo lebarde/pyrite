@@ -3085,3 +3085,39 @@ msgstr "Başlığa bağlantıyı kopyala"
 
 msgid "the note is not in a vault"
 msgstr "not bir kasada değil"
+
+msgid "Rename Heading"
+msgstr "Başlığı yeniden adlandır"
+
+msgid "New Link Format"
+msgstr "Yeni bağlantı biçimi"
+
+msgid "Use Wikilinks"
+msgstr "Vikibağlantı kullan"
+
+msgid "New link format"
+msgstr "Yeni bağlantı biçimi"
+
+msgid "Shortest path when possible"
+msgstr "Mümkünse en kısa yol"
+
+msgid "Relative path from the note"
+msgstr "Nottan göreli yol"
+
+msgid "Absolute path in the vault"
+msgstr "Kasada mutlak yol"
+
+msgid "How a link written for you names its note"
+msgstr "Sizin için yazılan bir bağlantının notunu adlandırma şekli"
+
+msgid "Use [[Wikilinks]]"
+msgstr "[[Vikibağlantı]] kullan"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "Kapalı: yeni bağlantılar diğer araçların okuduğu Markdown bağlantıları olarak yazılır"
+
+msgid "Rename heading…"
+msgstr "Başlığı yeniden adlandır…"
+
+msgid "the caret is not on a heading"
+msgstr "imleç bir başlıkta değil"

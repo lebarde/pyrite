@@ -3134,3 +3134,30 @@ msgstr "Athainmnigh ceannteideal…"
 
 msgid "the caret is not on a heading"
 msgstr "níl an cúrsóir ar cheannteideal"
+
+msgid "Links › URI"
+msgstr "Naisc › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Láimhseáil nasc pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Oscail nóta le URI"
+
+msgid "Create a Note by URI"
+msgstr "Cruthaigh nóta le URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Oscail an nóta laethúil le URI"
+
+msgid "Search by URI"
+msgstr "Cuardaigh le URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Ceadaigh aisghlaonna URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Ceadaigh aisghlaonna ó naisc pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Is féidir le nasc seoladh a ainmniú a osclóidh Pyrite ag an deireadh (x-success, x-error)"

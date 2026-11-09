@@ -3124,3 +3124,30 @@ msgstr "Riemërto titullin…"
 
 msgid "the caret is not on a heading"
 msgstr "kursori nuk është mbi një titull"
+
+msgid "Links › URI"
+msgstr "Lidhjet › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Trajto një lidhje pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Hap një shënim me URI"
+
+msgid "Create a Note by URI"
+msgstr "Krijo një shënim me URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Hap shënimin ditor me URI"
+
+msgid "Search by URI"
+msgstr "Kërko me URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Lejo kthimet URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Lejo kthimet nga lidhjet pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Një lidhje mund të tregojë një adresë që Pyrite e hap në fund (x-success, x-error)"

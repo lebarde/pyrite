@@ -3119,3 +3119,30 @@ msgstr "Gi overskrift nytt navn…"
 
 msgid "the caret is not on a heading"
 msgstr "markøren er ikke på en overskrift"
+
+msgid "Links › URI"
+msgstr "Lenker › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Håndter en pyrite://-lenke"
+
+msgid "Open a Note by URI"
+msgstr "Åpne et notat via URI"
+
+msgid "Create a Note by URI"
+msgstr "Opprett et notat via URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Åpne dagens notat via URI"
+
+msgid "Search by URI"
+msgstr "Søk via URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Tillat URI-tilbakekall"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Tillat tilbakekall fra pyrite://-lenker"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "En lenke kan angi en adresse som Pyrite åpner etterpå (x-success, x-error)"

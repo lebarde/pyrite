@@ -3121,3 +3121,30 @@ msgstr "სათაურის გადარქმევა…"
 
 msgid "the caret is not on a heading"
 msgstr "კურსორი სათაურზე არ არის"
+
+msgid "Links › URI"
+msgstr "ბმულები › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "pyrite:// ბმულის დამუშავება"
+
+msgid "Open a Note by URI"
+msgstr "ჩანაწერის გახსნა URI-ით"
+
+msgid "Create a Note by URI"
+msgstr "ჩანაწერის შექმნა URI-ით"
+
+msgid "Open the Daily Note by URI"
+msgstr "დღიური ჩანაწერის გახსნა URI-ით"
+
+msgid "Search by URI"
+msgstr "ძიება URI-ით"
+
+msgid "Allow URI Callbacks"
+msgstr "URI უკუგამოძახებების დაშვება"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "pyrite:// ბმულების უკუგამოძახებების დაშვება"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "ბმულს შეუძლია მიუთითოს მისამართი, რომელსაც Pyrite ბოლოს გახსნის (x-success, x-error)"

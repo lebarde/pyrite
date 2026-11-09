@@ -3129,3 +3129,30 @@ msgstr "Palitan ang pangalan ng heading…"
 
 msgid "the caret is not on a heading"
 msgstr "wala sa heading ang cursor"
+
+msgid "Links › URI"
+msgstr "Mga link › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Asikasuhin ang pyrite:// link"
+
+msgid "Open a Note by URI"
+msgstr "Magbukas ng tala gamit ang URI"
+
+msgid "Create a Note by URI"
+msgstr "Gumawa ng tala gamit ang URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Buksan ang pang-araw-araw na tala gamit ang URI"
+
+msgid "Search by URI"
+msgstr "Maghanap gamit ang URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Payagan ang mga URI callback"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Payagan ang mga callback mula sa pyrite:// link"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Maaaring pangalanan ng link ang address na bubuksan ng Pyrite kapag tapos (x-success, x-error)"

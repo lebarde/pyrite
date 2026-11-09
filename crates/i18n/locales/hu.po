@@ -3125,3 +3125,30 @@ msgstr "Címsor átnevezése…"
 
 msgid "the caret is not on a heading"
 msgstr "a kurzor nincs címsoron"
+
+msgid "Links › URI"
+msgstr "Hivatkozások › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "pyrite:// hivatkozás kezelése"
+
+msgid "Open a Note by URI"
+msgstr "Jegyzet megnyitása URI-val"
+
+msgid "Create a Note by URI"
+msgstr "Jegyzet létrehozása URI-val"
+
+msgid "Open the Daily Note by URI"
+msgstr "Napi jegyzet megnyitása URI-val"
+
+msgid "Search by URI"
+msgstr "Keresés URI-val"
+
+msgid "Allow URI Callbacks"
+msgstr "URI-visszahívások engedélyezése"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "A pyrite:// hivatkozások visszahívásainak engedélyezése"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Egy hivatkozás megadhat egy címet, amelyet a Pyrite a végén megnyit (x-success, x-error)"

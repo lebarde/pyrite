@@ -3120,3 +3120,30 @@ msgstr "Nimeta pealkiri ümber…"
 
 msgid "the caret is not on a heading"
 msgstr "kursor pole pealkirjal"
+
+msgid "Links › URI"
+msgstr "Lingid › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Töötle pyrite://-linki"
+
+msgid "Open a Note by URI"
+msgstr "Ava märge URI kaudu"
+
+msgid "Create a Note by URI"
+msgstr "Loo märge URI kaudu"
+
+msgid "Open the Daily Note by URI"
+msgstr "Ava päevamärge URI kaudu"
+
+msgid "Search by URI"
+msgstr "Otsi URI kaudu"
+
+msgid "Allow URI Callbacks"
+msgstr "Luba URI tagasikutsed"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Luba pyrite://-linkide tagasikutsed"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Link võib nimetada aadressi, mille Pyrite lõpus avab (x-success, x-error)"

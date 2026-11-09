@@ -76,6 +76,9 @@ impl App {
             self.run("link.followLink", json!({"target": target, "newTab": new_tab}));
         }
         self.windows(&ctx);
+        if let Some(url) = self.session.pending_url.take() {
+            ctx.open_url(egui::OpenUrl::new_tab(url));
+        }
         if let Some(text) = self.copied.take() {
             ctx.copy_text(text);
         }

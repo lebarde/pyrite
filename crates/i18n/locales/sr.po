@@ -3125,3 +3125,30 @@ msgstr "Преименуј наслов…"
 
 msgid "the caret is not on a heading"
 msgstr "курсор није на наслову"
+
+msgid "Links › URI"
+msgstr "Везе › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Обради везу pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Отвори белешку преко URI-ја"
+
+msgid "Create a Note by URI"
+msgstr "Направи белешку преко URI-ја"
+
+msgid "Open the Daily Note by URI"
+msgstr "Отвори дневну белешку преко URI-ја"
+
+msgid "Search by URI"
+msgstr "Тражи преко URI-ја"
+
+msgid "Allow URI Callbacks"
+msgstr "Дозволи URI повратне позиве"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Дозволи повратне позиве веза pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Веза може навести адресу коју ће Pyrite отворити на крају (x-success, x-error)"

@@ -3124,3 +3124,30 @@ msgstr "Վերանվանել վերնագիրը…"
 
 msgid "the caret is not on a heading"
 msgstr "կուրսորը վերնագրի վրա չէ"
+
+msgid "Links › URI"
+msgstr "Հղումներ › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Մշակել pyrite:// հղումը"
+
+msgid "Open a Note by URI"
+msgstr "Բացել նշումը URI-ով"
+
+msgid "Create a Note by URI"
+msgstr "Ստեղծել նշում URI-ով"
+
+msgid "Open the Daily Note by URI"
+msgstr "Բացել օրվա նշումը URI-ով"
+
+msgid "Search by URI"
+msgstr "Որոնել URI-ով"
+
+msgid "Allow URI Callbacks"
+msgstr "Թույլատրել URI հետկանչերը"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Թույլատրել pyrite:// հղումների հետկանչերը"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Հղումը կարող է նշել հասցե, որը Pyrite-ը կբացի վերջում (x-success, x-error)"

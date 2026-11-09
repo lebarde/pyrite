@@ -3124,3 +3124,30 @@ msgstr "Zmień nazwę nagłówka…"
 
 msgid "the caret is not on a heading"
 msgstr "kursor nie jest na nagłówku"
+
+msgid "Links › URI"
+msgstr "Łącza › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Obsłuż łącze pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Otwórz notatkę przez URI"
+
+msgid "Create a Note by URI"
+msgstr "Utwórz notatkę przez URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Otwórz notatkę dzienną przez URI"
+
+msgid "Search by URI"
+msgstr "Szukaj przez URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Zezwalaj na wywołania zwrotne URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Zezwalaj na wywołania zwrotne łączy pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Łącze może wskazać adres, który Pyrite otworzy po zakończeniu (x-success, x-error)"

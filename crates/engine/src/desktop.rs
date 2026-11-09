@@ -47,11 +47,11 @@ pub fn entry(exe: &Path) -> Result<String, CmdError> {
          Type=Application\n\
          Name=Pyrite\n\
          Comment=Linked notes in Markdown\n\
-         Exec=\"{exe}\" %F\n\
+         Exec=\"{exe}\" %U\n\
          Icon={APP_ID}\n\
          Terminal=false\n\
          Categories=Office;Utility;TextEditor;\n\
-         MimeType=text/markdown;\n\
+         MimeType=text/markdown;x-scheme-handler/pyrite;\n\
          StartupWMClass={APP_ID}\n"
     ))
 }
@@ -96,7 +96,8 @@ mod tests {
         assert_eq!(written.len(), 2);
         let entry = std::fs::read_to_string(dir.join("applications/pyrite.desktop")).unwrap();
         assert!(entry.starts_with("[Desktop Entry]\n"));
-        assert!(entry.contains("\nExec=\"/opt/my apps/pyrite\" %F\n"));
+        assert!(entry.contains("\nExec=\"/opt/my apps/pyrite\" %U\n"));
+        assert!(entry.contains("x-scheme-handler/pyrite;"), "it receives pyrite:// links");
         assert!(entry.contains("\nIcon=pyrite\n") && entry.contains("\nStartupWMClass=pyrite\n"));
         let icon = std::fs::read_to_string(dir.join("icons/hicolor/scalable/apps/pyrite.svg")).unwrap();
         assert!(icon.starts_with("<svg"));

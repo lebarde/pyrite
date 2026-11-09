@@ -37,6 +37,7 @@ pub mod spell;
 pub mod table;
 pub mod text;
 pub mod tools;
+pub mod uri;
 pub mod workspace;
 
 use crate::{Registry, Session};
@@ -56,6 +57,7 @@ pub fn registry() -> Registry {
     v.extend(nav::specs());
     v.extend(anchors::specs());
     v.extend(heading_rename::specs());
+    v.extend(uri::specs());
     v.extend(canvas_edit::specs());
     v.extend(graph_settings::specs());
     v.extend(spell::specs());

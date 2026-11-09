@@ -81,7 +81,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
-| URI scheme | `open`, `new`, `daily`, `search`, callbacks | Pyrite copies `pyrite://open` links; nothing registers or reads them | `uri.open`, `uri.new`, `uri.daily`, `uri.search`, `uri.setCallbacks` | M |
+| URI scheme, the rest | `overwrite`, `append`; a running window takes the link; Windows and macOS register the scheme | handled: `open`, `new`, `daily`, `search`, callbacks (Linux entry; a new window per link) | `uri.*` | M |
 | After 1.8.10 | `unique`, `choose-vault`, append under a heading | absent | `LATER` | S |
 
 ## Files (gap #28)

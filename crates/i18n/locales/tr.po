@@ -3121,3 +3121,30 @@ msgstr "Başlığı yeniden adlandır…"
 
 msgid "the caret is not on a heading"
 msgstr "imleç bir başlıkta değil"
+
+msgid "Links › URI"
+msgstr "Bağlantılar › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "pyrite:// bağlantısını işle"
+
+msgid "Open a Note by URI"
+msgstr "URI ile not aç"
+
+msgid "Create a Note by URI"
+msgstr "URI ile not oluştur"
+
+msgid "Open the Daily Note by URI"
+msgstr "URI ile günlük notu aç"
+
+msgid "Search by URI"
+msgstr "URI ile ara"
+
+msgid "Allow URI Callbacks"
+msgstr "URI geri çağrılarına izin ver"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "pyrite:// bağlantılarının geri çağrılarına izin ver"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Bir bağlantı, Pyrite'ın sonunda açacağı bir adres belirtebilir (x-success, x-error)"

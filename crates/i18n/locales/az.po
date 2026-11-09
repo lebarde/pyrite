@@ -3120,3 +3120,30 @@ msgstr "Başlığın adını dəyiş…"
 
 msgid "the caret is not on a heading"
 msgstr "kursor başlıqda deyil"
+
+msgid "Links › URI"
+msgstr "Keçidlər › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "pyrite:// keçidini emal et"
+
+msgid "Open a Note by URI"
+msgstr "URI ilə qeyd aç"
+
+msgid "Create a Note by URI"
+msgstr "URI ilə qeyd yarat"
+
+msgid "Open the Daily Note by URI"
+msgstr "URI ilə gündəlik qeydi aç"
+
+msgid "Search by URI"
+msgstr "URI ilə axtar"
+
+msgid "Allow URI Callbacks"
+msgstr "URI geri çağırışlarına icazə ver"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "pyrite:// keçidlərinin geri çağırışlarına icazə ver"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Keçid Pyrite-ın sonda açacağı ünvanı göstərə bilər (x-success, x-error)"

@@ -3124,3 +3124,30 @@ msgstr "Byt namn på rubrik…"
 
 msgid "the caret is not on a heading"
 msgstr "markören är inte på en rubrik"
+
+msgid "Links › URI"
+msgstr "Länkar › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Hantera en pyrite://-länk"
+
+msgid "Open a Note by URI"
+msgstr "Öppna en anteckning via URI"
+
+msgid "Create a Note by URI"
+msgstr "Skapa en anteckning via URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Öppna dagens anteckning via URI"
+
+msgid "Search by URI"
+msgstr "Sök via URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Tillåt URI-återanrop"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Tillåt återanrop från pyrite://-länkar"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "En länk kan ange en adress som Pyrite öppnar när det är klart (x-success, x-error)"

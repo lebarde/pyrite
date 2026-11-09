@@ -3134,3 +3134,30 @@ msgstr "Ailenwi pennawd…"
 
 msgid "the caret is not on a heading"
 msgstr "nid yw'r cyrchwr ar bennawd"
+
+msgid "Links › URI"
+msgstr "Dolenni › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Trin dolen pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Agor nodyn drwy URI"
+
+msgid "Create a Note by URI"
+msgstr "Creu nodyn drwy URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Agor y nodyn dyddiol drwy URI"
+
+msgid "Search by URI"
+msgstr "Chwilio drwy URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Caniatáu galwadau'n ôl URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Caniatáu galwadau'n ôl o ddolenni pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Gall dolen enwi cyfeiriad i Pyrite ei agor ar y diwedd (x-success, x-error)"

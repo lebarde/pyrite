@@ -3122,3 +3122,30 @@ msgstr "Тақырыпты қайта атау…"
 
 msgid "the caret is not on a heading"
 msgstr "курсор тақырыпта емес"
+
+msgid "Links › URI"
+msgstr "Сілтемелер › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "pyrite:// сілтемесін өңдеу"
+
+msgid "Open a Note by URI"
+msgstr "URI арқылы жазбаны ашу"
+
+msgid "Create a Note by URI"
+msgstr "URI арқылы жазба жасау"
+
+msgid "Open the Daily Note by URI"
+msgstr "URI арқылы күнделікті жазбаны ашу"
+
+msgid "Search by URI"
+msgstr "URI арқылы іздеу"
+
+msgid "Allow URI Callbacks"
+msgstr "URI кері шақыруларына рұқсат беру"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "pyrite:// сілтемелерінің кері шақыруларына рұқсат беру"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Сілтеме Pyrite соңында ашатын мекенжайды көрсете алады (x-success, x-error)"

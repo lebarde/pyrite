@@ -3126,3 +3126,30 @@ msgstr "Kop hernoemen…"
 
 msgid "the caret is not on a heading"
 msgstr "de cursor staat niet op een kop"
+
+msgid "Links › URI"
+msgstr "Koppelingen › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Een pyrite://-koppeling verwerken"
+
+msgid "Open a Note by URI"
+msgstr "Notitie openen via URI"
+
+msgid "Create a Note by URI"
+msgstr "Notitie maken via URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Dagnotitie openen via URI"
+
+msgid "Search by URI"
+msgstr "Zoeken via URI"
+
+msgid "Allow URI Callbacks"
+msgstr "URI-callbacks toestaan"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Callbacks van pyrite://-koppelingen toestaan"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Een koppeling kan een adres noemen dat Pyrite daarna opent (x-success, x-error)"

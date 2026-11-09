@@ -3123,3 +3123,30 @@ msgstr "Přejmenovat nadpis…"
 
 msgid "the caret is not on a heading"
 msgstr "kurzor není na nadpisu"
+
+msgid "Links › URI"
+msgstr "Odkazy › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Zpracovat odkaz pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Otevřít poznámku přes URI"
+
+msgid "Create a Note by URI"
+msgstr "Vytvořit poznámku přes URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Otevřít denní poznámku přes URI"
+
+msgid "Search by URI"
+msgstr "Hledat přes URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Povolit zpětná volání URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Povolit zpětná volání odkazů pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Odkaz může uvést adresu, kterou Pyrite po dokončení otevře (x-success, x-error)"

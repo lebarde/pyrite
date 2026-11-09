@@ -3118,3 +3118,30 @@ msgstr "Namakan semula tajuk…"
 
 msgid "the caret is not on a heading"
 msgstr "kursor tiada pada tajuk"
+
+msgid "Links › URI"
+msgstr "Pautan › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Kendalikan pautan pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Buka nota melalui URI"
+
+msgid "Create a Note by URI"
+msgstr "Cipta nota melalui URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Buka nota harian melalui URI"
+
+msgid "Search by URI"
+msgstr "Cari melalui URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Benarkan panggil balik URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Benarkan panggil balik daripada pautan pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Pautan boleh menyebut alamat yang dibuka Pyrite apabila selesai (x-success, x-error)"

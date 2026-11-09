@@ -168,6 +168,7 @@ fn usage_error(message: &str) -> ExitCode {
 /// code when the window shouldn't open (`--help`, `--version`, a bad option).
 fn open_as_asked(session: &mut Session, args: &[String]) -> Result<Option<u16>, ExitCode> {
     let mut control = None;
+    let mut links = Vec::new();
     // Without a vault, a note or the sample named: the last vault opened.
     let mut default_vault = true;
     let mut i = 0;
@@ -213,6 +214,7 @@ fn open_as_asked(session: &mut Session, args: &[String]) -> Result<Option<u16>, 
             }
             "--install-desktop" => return Err(install_desktop()),
             "--completions" => return Err(print_completions(args.get(i + 1).map(String::as_str))),
+            link if link.starts_with("pyrite://") => links.push(link.to_string()),
             flag if flag.starts_with("--") => {
                 let text = pyrite_engine::i18n::tr("error: unknown option `{name}`");
                 return Err(usage_error(&pyrite_engine::i18n::fill(text, &[("name", &flag)])));
@@ -225,7 +227,9 @@ fn open_as_asked(session: &mut Session, args: &[String]) -> Result<Option<u16>, 
                 default_vault = false;
             }
             path => {
-                if let Err(e) = session.run("file.open", &json!({"path": path})) {
+                // Desktops hand files over as `file://` links (the entry's `%U`, for `pyrite://`).
+                let local = pyrite_engine::cmd::uri::file_url_path(path);
+                if let Err(e) = session.run("file.open", &json!({"path": local.as_deref().unwrap_or(path)})) {
                     eprintln!("error: {e}");
                 }
                 default_vault = false;
@@ -237,6 +241,12 @@ fn open_as_asked(session: &mut Session, args: &[String]) -> Result<Option<u16>, 
         match session.run("vault.openLast", &json!({})) {
             Ok(_) | Err(pyrite_engine::CmdError::Disabled(_)) => {}
             Err(e) => eprintln!("error: the last vault: {e}"),
+        }
+    }
+    // After the vault: a link's note is in it, unless the link names another.
+    for uri in links {
+        if let Err(e) = session.run("uri.handle", &json!({"uri": uri})) {
+            eprintln!("error: {uri}: {e}");
         }
     }
     Ok(control)

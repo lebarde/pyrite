@@ -3126,3 +3126,30 @@ msgstr "Aldatu izenburuaren izena…"
 
 msgid "the caret is not on a heading"
 msgstr "kurtsorea ez dago izenburu batean"
+
+msgid "Links › URI"
+msgstr "Estekak › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Prozesatu pyrite:// esteka"
+
+msgid "Open a Note by URI"
+msgstr "Ireki oharra URI bidez"
+
+msgid "Create a Note by URI"
+msgstr "Sortu oharra URI bidez"
+
+msgid "Open the Daily Note by URI"
+msgstr "Ireki eguneko oharra URI bidez"
+
+msgid "Search by URI"
+msgstr "Bilatu URI bidez"
+
+msgid "Allow URI Callbacks"
+msgstr "Baimendu URI itzulerak"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Baimendu pyrite:// esteken itzulerak"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Esteka batek amaitzean Pyritek irekiko duen helbide bat adieraz dezake (x-success, x-error)"

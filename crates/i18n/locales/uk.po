@@ -3124,3 +3124,30 @@ msgstr "Перейменувати заголовок…"
 
 msgid "the caret is not on a heading"
 msgstr "курсор не на заголовку"
+
+msgid "Links › URI"
+msgstr "Посилання › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Обробити посилання pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Відкрити нотатку за URI"
+
+msgid "Create a Note by URI"
+msgstr "Створити нотатку за URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Відкрити щоденну нотатку за URI"
+
+msgid "Search by URI"
+msgstr "Пошук за URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Дозволити зворотні виклики URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Дозволити зворотні виклики посилань pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Посилання може вказати адресу, яку Pyrite відкриє після завершення (x-success, x-error)"

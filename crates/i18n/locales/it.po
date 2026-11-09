@@ -3224,3 +3224,30 @@ msgstr "Rinomina titolo…"
 
 msgid "the caret is not on a heading"
 msgstr "il cursore non è su un titolo"
+
+msgid "Links › URI"
+msgstr "Link › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Gestisci un link pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Apri una nota tramite URI"
+
+msgid "Create a Note by URI"
+msgstr "Crea una nota tramite URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Apri la nota del giorno tramite URI"
+
+msgid "Search by URI"
+msgstr "Cerca tramite URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Consenti callback URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Consenti callback dei link pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Un link può indicare un indirizzo che Pyrite aprirà al termine (x-success, x-error)"

@@ -3129,3 +3129,30 @@ msgstr "Iwwerschrëft ëmbenennen…"
 
 msgid "the caret is not on a heading"
 msgstr "de Cursor ass net op enger Iwwerschrëft"
+
+msgid "Links › URI"
+msgstr "Linken › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "E pyrite://-Link veraarbechten"
+
+msgid "Open a Note by URI"
+msgstr "Notiz per URI opmaachen"
+
+msgid "Create a Note by URI"
+msgstr "Notiz per URI erstellen"
+
+msgid "Open the Daily Note by URI"
+msgstr "Dagesnotiz per URI opmaachen"
+
+msgid "Search by URI"
+msgstr "Per URI sichen"
+
+msgid "Allow URI Callbacks"
+msgstr "URI-Réckriff erlaben"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Réckriff vu pyrite://-Linken erlaben"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "E Link kann eng Adress nennen, déi Pyrite um Enn opmécht (x-success, x-error)"

@@ -3108,3 +3108,30 @@ msgstr "見出しの名前を変更…"
 
 msgid "the caret is not on a heading"
 msgstr "カーソルが見出しの上にありません"
+
+msgid "Links › URI"
+msgstr "リンク › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "pyrite:// リンクを処理"
+
+msgid "Open a Note by URI"
+msgstr "URI でノートを開く"
+
+msgid "Create a Note by URI"
+msgstr "URI でノートを作成"
+
+msgid "Open the Daily Note by URI"
+msgstr "URI でデイリーノートを開く"
+
+msgid "Search by URI"
+msgstr "URI で検索"
+
+msgid "Allow URI Callbacks"
+msgstr "URI コールバックを許可"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "pyrite:// リンクのコールバックを許可"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "リンクは Pyrite が完了後に開くアドレスを指定できます（x-success、x-error）"

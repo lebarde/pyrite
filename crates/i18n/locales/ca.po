@@ -3126,3 +3126,30 @@ msgstr "Canvia el nom de l'encapçalament…"
 
 msgid "the caret is not on a heading"
 msgstr "el cursor no és en un encapçalament"
+
+msgid "Links › URI"
+msgstr "Enllaços › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Processa un enllaç pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Obre una nota per URI"
+
+msgid "Create a Note by URI"
+msgstr "Crea una nota per URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Obre la nota diària per URI"
+
+msgid "Search by URI"
+msgstr "Cerca per URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Permet retorns d'URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Permet retorns d'enllaços pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Un enllaç pot indicar una adreça que Pyrite obrirà en acabar (x-success, x-error)"

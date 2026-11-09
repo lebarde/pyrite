@@ -138,6 +138,7 @@ pub fn describe(s: &Session) -> Value {
             text("attachmentFolder", "Default location for new attachments", "Where dropped or added files go: a folder of the vault, or ./ for the open note's folder", &o.attachment_folder, "files.setAttachmentFolder", "folder", "Vault folder"),
             choice("newLinkFormat", "New link format", "How a link written for you names its note", o.new_link_format.name(), "files.setNewLinkFormat", link_formats),
             {"id": "useWikilinks", "label": "Use [[Wikilinks]]", "doc": "Off: new links are written as Markdown links, which other tools read", "kind": "toggle", "value": o.use_wikilinks, "command": "files.setUseWikilinks", "param": "value"},
+            {"id": "uriCallbacks", "label": "Allow callbacks from pyrite:// links", "doc": "A link may name an address for Pyrite to open when it is done (x-success, x-error)", "kind": "toggle", "value": o.uri_callbacks, "command": "uri.setCallbacks", "param": "value"},
             {"id": "updateLinks", "label": "Automatically update internal links", "doc": "Renaming or moving a note rewrites the links to it", "kind": "toggle", "value": o.update_links, "command": "files.setUpdateLinks", "param": "value"},
         ]},
         {"id": "templates", "label": "Templates", "settings": [

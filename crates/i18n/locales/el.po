@@ -3130,3 +3130,30 @@ msgstr "Μετονομασία επικεφαλίδας…"
 
 msgid "the caret is not on a heading"
 msgstr "ο δρομέας δεν είναι σε επικεφαλίδα"
+
+msgid "Links › URI"
+msgstr "Σύνδεσμοι › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Χειρισμός συνδέσμου pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Άνοιγμα σημείωσης με URI"
+
+msgid "Create a Note by URI"
+msgstr "Δημιουργία σημείωσης με URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Άνοιγμα ημερήσιας σημείωσης με URI"
+
+msgid "Search by URI"
+msgstr "Αναζήτηση με URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Να επιτρέπονται επανακλήσεις URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Να επιτρέπονται επανακλήσεις από συνδέσμους pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Ένας σύνδεσμος μπορεί να ορίσει διεύθυνση που θα ανοίξει το Pyrite στο τέλος (x-success, x-error)"

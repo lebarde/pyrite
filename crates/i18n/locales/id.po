@@ -3120,3 +3120,30 @@ msgstr "Ganti nama judul…"
 
 msgid "the caret is not on a heading"
 msgstr "kursor tidak berada pada judul"
+
+msgid "Links › URI"
+msgstr "Tautan › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Tangani tautan pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Buka catatan lewat URI"
+
+msgid "Create a Note by URI"
+msgstr "Buat catatan lewat URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Buka catatan harian lewat URI"
+
+msgid "Search by URI"
+msgstr "Cari lewat URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Izinkan callback URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Izinkan callback dari tautan pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Tautan dapat menyebut alamat yang dibuka Pyrite setelah selesai (x-success, x-error)"

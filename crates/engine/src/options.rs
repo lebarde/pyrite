@@ -167,6 +167,8 @@ pub struct Options {
     pub new_link_format: LinkFormat,
     /// New links are written `[[Note]]` (else `[Note](Note.md)`).
     pub use_wikilinks: bool,
+    /// A `pyrite://` link may name an address to open when it is done (`x-success`, `x-error`).
+    pub uri_callbacks: bool,
     /// Typing an opening bracket or quote writes its closing one.
     pub auto_pair_brackets: bool,
     /// Typing a Markdown mark over a selection wraps it; `**` and `` ` `` close themselves.
@@ -209,6 +211,7 @@ impl Default for Options {
             strict_line_breaks: false,
             new_link_format: LinkFormat::Shortest,
             use_wikilinks: true,
+            uri_callbacks: false,
             auto_pair_brackets: true,
             auto_pair_markdown: true,
             readable_length: true,

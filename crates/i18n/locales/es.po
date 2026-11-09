@@ -3223,3 +3223,30 @@ msgstr "Renombrar encabezado…"
 
 msgid "the caret is not on a heading"
 msgstr "el cursor no está en un encabezado"
+
+msgid "Links › URI"
+msgstr "Enlaces › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Procesar un enlace pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Abrir una nota por URI"
+
+msgid "Create a Note by URI"
+msgstr "Crear una nota por URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Abrir la nota diaria por URI"
+
+msgid "Search by URI"
+msgstr "Buscar por URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Permitir retornos de URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Permitir retornos de enlaces pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Un enlace puede indicar una dirección que Pyrite abrirá al terminar (x-success, x-error)"

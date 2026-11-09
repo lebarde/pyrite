@@ -3126,3 +3126,30 @@ msgstr "Redenumește titlul…"
 
 msgid "the caret is not on a heading"
 msgstr "cursorul nu este pe un titlu"
+
+msgid "Links › URI"
+msgstr "Linkuri › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Procesează un link pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Deschide o notiță prin URI"
+
+msgid "Create a Note by URI"
+msgstr "Creează o notiță prin URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Deschide notița zilnică prin URI"
+
+msgid "Search by URI"
+msgstr "Caută prin URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Permite apeluri inverse URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Permite apeluri inverse din linkuri pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Un link poate indica o adresă pe care Pyrite o deschide la final (x-success, x-error)"

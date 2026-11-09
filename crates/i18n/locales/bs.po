@@ -3126,3 +3126,30 @@ msgstr "Preimenuj naslov…"
 
 msgid "the caret is not on a heading"
 msgstr "kursor nije na naslovu"
+
+msgid "Links › URI"
+msgstr "Veze › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Obradi vezu pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Otvori bilješku putem URI-ja"
+
+msgid "Create a Note by URI"
+msgstr "Kreiraj bilješku putem URI-ja"
+
+msgid "Open the Daily Note by URI"
+msgstr "Otvori dnevnu bilješku putem URI-ja"
+
+msgid "Search by URI"
+msgstr "Traži putem URI-ja"
+
+msgid "Allow URI Callbacks"
+msgstr "Dozvoli URI povratne pozive"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Dozvoli povratne pozive veza pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Veza može navesti adresu koju će Pyrite otvoriti na kraju (x-success, x-error)"

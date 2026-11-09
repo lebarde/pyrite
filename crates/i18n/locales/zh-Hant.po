@@ -3106,3 +3106,30 @@ msgstr "重新命名標題…"
 
 msgid "the caret is not on a heading"
 msgstr "游標不在標題上"
+
+msgid "Links › URI"
+msgstr "連結 › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "處理 pyrite:// 連結"
+
+msgid "Open a Note by URI"
+msgstr "透過 URI 開啟筆記"
+
+msgid "Create a Note by URI"
+msgstr "透過 URI 建立筆記"
+
+msgid "Open the Daily Note by URI"
+msgstr "透過 URI 開啟每日筆記"
+
+msgid "Search by URI"
+msgstr "透過 URI 搜尋"
+
+msgid "Allow URI Callbacks"
+msgstr "允許 URI 回呼"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "允許 pyrite:// 連結的回呼"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "連結可以指定 Pyrite 完成後開啟的位址（x-success、x-error）"

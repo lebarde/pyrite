@@ -3124,3 +3124,30 @@ msgstr "Endurnefna fyrirsögn…"
 
 msgid "the caret is not on a heading"
 msgstr "bendillinn er ekki á fyrirsögn"
+
+msgid "Links › URI"
+msgstr "Tenglar › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Meðhöndla pyrite://-tengil"
+
+msgid "Open a Note by URI"
+msgstr "Opna minnispunkt með URI"
+
+msgid "Create a Note by URI"
+msgstr "Búa til minnispunkt með URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Opna dagbókarpunkt með URI"
+
+msgid "Search by URI"
+msgstr "Leita með URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Leyfa URI-svörun"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Leyfa svörun frá pyrite://-tenglum"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Tengill getur tilgreint vistfang sem Pyrite opnar að lokum (x-success, x-error)"

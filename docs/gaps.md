@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#26: the first commands) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#26, #27 mostly done) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -19,7 +19,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | 23 | **Code review of 2026-10-23, the rest** | — | measured (`cargo xtask bench`, `cargo xtask stats --comments --functions`) and performance done (R5: every frame within budget on 20,000 notes, 200,000 lines, 10,000 cards, 100 tabs; [performance.md](performance.md)); quick wins done (R6), the eleven longest functions cut (R7), crate narratives and a tour of the code begun (R8, [tour.md](tour.md)); left: the other long functions and the crate boundaries (R7), the rest of the explanations (R8) | the code's shape and its transmission | ~12 | [refactoring.md](refactoring.md) |
 | 22 | **Catalog breadth** | — | widened on 2026-11-09 from public documentation to 209 features (52.2 % covered, `PARITY_FLOOR` lowered with it, as agreed by the owner); left: confirm the rows by black-box observation of Obsidian 1.8.10 | the percentage rests on documentation, not on observation | ~4 | [obsidian-inventory.md](obsidian-inventory.md) |
 | 26 | **Editing commands and editor settings** | — | no smart-list renumbering, pasted HTML conversion, indentation guides, fold settings, focus on new tabs; Vim bindings | everyday writing | ~40 (Vim ~30 of it) | [obsidian-inventory.md](obsidian-inventory.md#editing-gap-26) |
-| 27 | **Links and navigation** | — | no back and forward; no block links created or suggested; one link format; `pyrite://` links can't be opened from outside | moving through a vault | ~20 | [obsidian-inventory.md](obsidian-inventory.md#links-and-navigation-gap-27) |
+| 27 | **Links and navigation** | — | left: a running window doesn't take a `pyrite://` link (each opens a new one), the scheme is registered on Linux only, `overwrite` and `append` are refused on purpose | moving through a vault | ~4 | [obsidian-inventory.md](obsidian-inventory.md#links-and-navigation-gap-27) |
 | 28 | **File explorer and file settings** | — | no drag to move, no multiple selection, no excluded files, one trash | organizing a vault | ~15 | [obsidian-inventory.md](obsidian-inventory.md#files-gap-28) |
 | 25 | **Core plugins left** | — | Note Composer's merge, Workspaces, Unique notes, Slides, Audio recorder, daily note settings, Format converter, plugin switches | what a mainstream user turns on | ~30 | [obsidian-inventory.md](obsidian-inventory.md#core-plugins-left-gap-25) |
 | 29 | **Search options** | — | no sort, explanation, collapse, context, copy or recent searches around the query language | finding notes | ~6 | [obsidian-inventory.md](obsidian-inventory.md#search-gap-29) |

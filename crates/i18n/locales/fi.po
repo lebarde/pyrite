@@ -3127,3 +3127,30 @@ msgstr "Nimeä otsikko uudelleen…"
 
 msgid "the caret is not on a heading"
 msgstr "kohdistin ei ole otsikossa"
+
+msgid "Links › URI"
+msgstr "Linkit › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Käsittele pyrite://-linkki"
+
+msgid "Open a Note by URI"
+msgstr "Avaa muistiinpano URI:lla"
+
+msgid "Create a Note by URI"
+msgstr "Luo muistiinpano URI:lla"
+
+msgid "Open the Daily Note by URI"
+msgstr "Avaa päivän muistiinpano URI:lla"
+
+msgid "Search by URI"
+msgstr "Hae URI:lla"
+
+msgid "Allow URI Callbacks"
+msgstr "Salli URI-takaisinkutsut"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Salli pyrite://-linkkien takaisinkutsut"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Linkki voi nimetä osoitteen, jonka Pyrite avaa lopuksi (x-success, x-error)"

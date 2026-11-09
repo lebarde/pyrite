@@ -3107,3 +3107,30 @@ msgstr "제목 이름 바꾸기…"
 
 msgid "the caret is not on a heading"
 msgstr "커서가 제목에 있지 않습니다"
+
+msgid "Links › URI"
+msgstr "링크 › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "pyrite:// 링크 처리"
+
+msgid "Open a Note by URI"
+msgstr "URI로 노트 열기"
+
+msgid "Create a Note by URI"
+msgstr "URI로 노트 만들기"
+
+msgid "Open the Daily Note by URI"
+msgstr "URI로 일일 노트 열기"
+
+msgid "Search by URI"
+msgstr "URI로 검색"
+
+msgid "Allow URI Callbacks"
+msgstr "URI 콜백 허용"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "pyrite:// 링크의 콜백 허용"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "링크는 Pyrite가 완료 후 열 주소를 지정할 수 있습니다 (x-success, x-error)"

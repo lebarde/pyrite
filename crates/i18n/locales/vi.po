@@ -3116,3 +3116,30 @@ msgstr "Đổi tên tiêu đề…"
 
 msgid "the caret is not on a heading"
 msgstr "con trỏ không ở trên tiêu đề"
+
+msgid "Links › URI"
+msgstr "Liên kết › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Xử lý liên kết pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Mở ghi chú bằng URI"
+
+msgid "Create a Note by URI"
+msgstr "Tạo ghi chú bằng URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Mở ghi chú hằng ngày bằng URI"
+
+msgid "Search by URI"
+msgstr "Tìm bằng URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Cho phép gọi lại URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Cho phép gọi lại từ liên kết pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Liên kết có thể chỉ định địa chỉ để Pyrite mở khi xong (x-success, x-error)"

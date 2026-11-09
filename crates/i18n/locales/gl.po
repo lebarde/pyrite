@@ -3123,3 +3123,30 @@ msgstr "Renomear o título…"
 
 msgid "the caret is not on a heading"
 msgstr "o cursor non está nun título"
+
+msgid "Links › URI"
+msgstr "Ligazóns › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Procesar unha ligazón pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Abrir unha nota por URI"
+
+msgid "Create a Note by URI"
+msgstr "Crear unha nota por URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Abrir a nota diaria por URI"
+
+msgid "Search by URI"
+msgstr "Buscar por URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Permitir retornos de URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Permitir retornos de ligazóns pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Unha ligazón pode indicar un enderezo que Pyrite abrirá ao rematar (x-success, x-error)"

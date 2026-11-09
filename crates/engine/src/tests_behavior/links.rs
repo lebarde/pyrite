@@ -813,3 +813,82 @@ fn only_a_heading_can_be_renamed() {
     let (_d, mut s) = vault_of("rename-not-heading", &[("N.md", "text")]);
     assert!(s.run("link.renameHeading", &json!({"to": "x"})).is_err());
 }
+
+fn link(s: &mut Session, uri: &str) -> Result<serde_json::Value, crate::CmdError> {
+    s.run("uri.handle", &json!({"uri": uri}))
+}
+
+#[test]
+fn a_link_opens_a_note_and_its_place() {
+    let (_d, mut s) = vault_of("uri-open", &[("A.md", ""), ("sub/My Note.md", "x\n# Sec one")]);
+    link(&mut s, "pyrite://open?file=My%20Note%23Sec%20one").unwrap();
+    assert!(s.tab.path.as_ref().unwrap().ends_with("sub/My Note.md"));
+    assert_eq!(s.tab.sel.focus, Pos::new(1, 0));
+}
+
+#[test]
+fn a_link_only_reaches_what_the_vault_lists() {
+    let (dir, mut s) = vault_of("uri-reach", &[("A.md", "a")]);
+    let outside = dir.parent().unwrap().join("pyrite-uri-outside.md");
+    std::fs::write(&outside, "secret").unwrap();
+    for bad in ["../pyrite-uri-outside", "/etc/passwd", "nope"] {
+        let uri = format!("pyrite://open?file={}", crate::cmd::file::percent_encode(bad));
+        assert!(link(&mut s, &uri).is_err(), "{bad}");
+        assert!(s.tab.path.as_ref().unwrap().ends_with("A.md"), "{bad}");
+    }
+    assert!(link(&mut s, "pyrite://open?vault=not-opened-here").is_err());
+    assert!(link(&mut s, "pyrite://format?x=1").is_err());
+    let _ = std::fs::remove_file(outside);
+}
+
+#[test]
+fn a_link_creates_a_new_note_and_never_replaces_one() {
+    let (dir, mut s) = vault_of("uri-new", &[("A.md", "a"), ("Taken.md", "precious")]);
+    let r = link(&mut s, "pyrite://new?name=Taken&content=from%20a%20link&silent=true").unwrap();
+    assert_eq!(r["created"], "Taken 1.md");
+    assert_eq!(std::fs::read_to_string(dir.join("Taken.md")).unwrap(), "precious");
+    assert_eq!(std::fs::read_to_string(dir.join("Taken 1.md")).unwrap(), "from a link");
+    assert!(s.tab.path.as_ref().unwrap().ends_with("A.md"), "silent: nothing opens");
+    assert!(s.graph.resolve("Taken 1").is_some(), "the vault knows it");
+    link(&mut s, "pyrite://new?file=deep/er/Note&content=x").unwrap();
+    assert!(s.tab.path.as_ref().unwrap().ends_with("deep/er/Note.md"));
+    assert!(link(&mut s, "pyrite://new?file=../out").is_err());
+    assert!(!dir.parent().unwrap().join("out.md").exists());
+}
+
+#[test]
+fn a_link_cant_change_a_note() {
+    let (dir, mut s) = vault_of("uri-change", &[("A.md", "a")]);
+    for uri in ["pyrite://new?file=A&content=x&overwrite=true", "pyrite://new?file=A&content=x&append=true"] {
+        assert!(link(&mut s, uri).is_err(), "{uri}");
+    }
+    assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "a");
+}
+
+#[test]
+fn a_link_reaches_a_vault_opened_here_by_name() {
+    let (other, _) = vault_of("uri-other", &[("B.md", "b")]);
+    let (_d, mut s) = vault_of("uri-here", &[("A.md", "a")]);
+    let list = other.parent().unwrap().join(format!("pyrite-uri-vaults-{}.json", std::process::id()));
+    crate::recent::record(&list, &other).unwrap();
+    s.recent_vaults = Some(list.clone());
+    let name = other.file_name().unwrap().to_string_lossy().into_owned();
+    link(&mut s, &format!("pyrite://open?vault={name}&file=B")).unwrap();
+    assert!(s.tab.path.as_ref().unwrap().ends_with("B.md"));
+    let _ = std::fs::remove_file(list);
+}
+
+#[test]
+fn a_callback_runs_only_when_allowed() {
+    let (_d, mut s) = vault_of("uri-callback", &[("A.md", "a")]);
+    let uri = "pyrite://open?file=A&x-success=https%3A%2F%2Fexample.com%2Fok&x-error=app%3A%2F%2Ffail";
+    link(&mut s, uri).unwrap();
+    assert_eq!(s.pending_url, None, "off by default");
+    s.run("uri.setCallbacks", &json!({"value": true})).unwrap();
+    link(&mut s, uri).unwrap();
+    assert_eq!(s.pending_url.take().as_deref(), Some("https://example.com/ok"));
+    assert!(link(&mut s, "pyrite://open?file=nope&x-error=app%3A%2F%2Ffail").is_err());
+    assert_eq!(s.pending_url.take().as_deref(), Some("app://fail"));
+    link(&mut s, "pyrite://open?file=A&x-success=javascript%3Aalert(1)").unwrap();
+    assert_eq!(s.pending_url, None);
+}

@@ -3229,3 +3229,30 @@ msgstr "Überschrift umbenennen…"
 
 msgid "the caret is not on a heading"
 msgstr "der Cursor steht nicht auf einer Überschrift"
+
+msgid "Links › URI"
+msgstr "Links › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "pyrite://-Link verarbeiten"
+
+msgid "Open a Note by URI"
+msgstr "Notiz per URI öffnen"
+
+msgid "Create a Note by URI"
+msgstr "Notiz per URI erstellen"
+
+msgid "Open the Daily Note by URI"
+msgstr "Tagesnotiz per URI öffnen"
+
+msgid "Search by URI"
+msgstr "Per URI suchen"
+
+msgid "Allow URI Callbacks"
+msgstr "URI-Rückrufe erlauben"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Rückrufe von pyrite://-Links erlauben"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Ein Link kann eine Adresse nennen, die Pyrite danach öffnet (x-success, x-error)"

@@ -3131,3 +3131,30 @@ msgstr "Semmi mill-ġdid it-titolu…"
 
 msgid "the caret is not on a heading"
 msgstr "il-kursur mhuwiex fuq titolu"
+
+msgid "Links › URI"
+msgstr "Links › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Ipproċessa link pyrite://"
+
+msgid "Open a Note by URI"
+msgstr "Iftaħ nota b'URI"
+
+msgid "Create a Note by URI"
+msgstr "Oħloq nota b'URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Iftaħ in-nota ta' kuljum b'URI"
+
+msgid "Search by URI"
+msgstr "Fittex b'URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Ippermetti callbacks tal-URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Ippermetti callbacks mil-links pyrite://"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Link jista' jsemmi indirizz li Pyrite jiftaħ fl-aħħar (x-success, x-error)"

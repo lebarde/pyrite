@@ -725,6 +725,7 @@ pub fn for_command(id: &str) -> &'static str {
         "link.suggestBlocks" | "link.suggestVaultHeadings" => "link",
         "link.renameHeading" => "edit",
         "files.setNewLinkFormat" | "files.setUseWikilinks" => "link",
+        "uri.handle" | "uri.open" | "uri.new" | "uri.daily" | "uri.search" | "uri.setCallbacks" => "link",
         "nav.back" => "arrow-left",
         "nav.forward" => "arrow-right",
         "edit.indent" => "arrow-right",

@@ -3126,3 +3126,30 @@ msgstr "Pervadinti antraštę…"
 
 msgid "the caret is not on a heading"
 msgstr "žymeklis ne ant antraštės"
+
+msgid "Links › URI"
+msgstr "Nuorodos › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Apdoroti pyrite:// nuorodą"
+
+msgid "Open a Note by URI"
+msgstr "Atverti užrašą per URI"
+
+msgid "Create a Note by URI"
+msgstr "Sukurti užrašą per URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Atverti dienos užrašą per URI"
+
+msgid "Search by URI"
+msgstr "Ieškoti per URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Leisti URI atgalinius kvietimus"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Leisti pyrite:// nuorodų atgalinius kvietimus"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Nuoroda gali nurodyti adresą, kurį Pyrite atvers pabaigoje (x-success, x-error)"

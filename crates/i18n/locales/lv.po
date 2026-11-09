@@ -3125,3 +3125,30 @@ msgstr "Pārdēvēt virsrakstu…"
 
 msgid "the caret is not on a heading"
 msgstr "kursors nav uz virsraksta"
+
+msgid "Links › URI"
+msgstr "Saites › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "Apstrādāt pyrite:// saiti"
+
+msgid "Open a Note by URI"
+msgstr "Atvērt piezīmi ar URI"
+
+msgid "Create a Note by URI"
+msgstr "Izveidot piezīmi ar URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "Atvērt dienas piezīmi ar URI"
+
+msgid "Search by URI"
+msgstr "Meklēt ar URI"
+
+msgid "Allow URI Callbacks"
+msgstr "Atļaut URI atzvanus"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "Atļaut pyrite:// saišu atzvanus"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "Saite var norādīt adresi, ko Pyrite atvērs beigās (x-success, x-error)"

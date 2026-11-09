@@ -3061,3 +3061,24 @@ msgstr "tiada nota untuk kembali"
 
 msgid "no note to go forward to"
 msgstr "tiada nota untuk ke hadapan"
+
+msgid "Copy Link to Block"
+msgstr "Salin pautan ke blok"
+
+msgid "Copy Link to Heading"
+msgstr "Salin pautan ke tajuk"
+
+msgid "Suggest Blocks"
+msgstr "Cadangkan blok"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Cadangkan tajuk peti besi"
+
+msgid "Copy link to block"
+msgstr "Salin pautan ke blok"
+
+msgid "Copy link to heading"
+msgstr "Salin pautan ke tajuk"
+
+msgid "the note is not in a vault"
+msgstr "nota tiada dalam peti besi"

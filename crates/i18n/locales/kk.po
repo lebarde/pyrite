@@ -3065,3 +3065,24 @@ msgstr "қайтатын жазба жоқ"
 
 msgid "no note to go forward to"
 msgstr "алға өтетін жазба жоқ"
+
+msgid "Copy Link to Block"
+msgstr "Блокқа сілтемені көшіру"
+
+msgid "Copy Link to Heading"
+msgstr "Тақырыпқа сілтемені көшіру"
+
+msgid "Suggest Blocks"
+msgstr "Блоктарды ұсыну"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Қойма тақырыптарын ұсыну"
+
+msgid "Copy link to block"
+msgstr "Блокқа сілтемені көшіру"
+
+msgid "Copy link to heading"
+msgstr "Тақырыпқа сілтемені көшіру"
+
+msgid "the note is not in a vault"
+msgstr "жазба қоймада емес"

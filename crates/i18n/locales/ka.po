@@ -3064,3 +3064,24 @@ msgstr "დასაბრუნებელი ჩანაწერი არ 
 
 msgid "no note to go forward to"
 msgstr "წინ გადასასვლელი ჩანაწერი არ არის"
+
+msgid "Copy Link to Block"
+msgstr "ბლოკის ბმულის კოპირება"
+
+msgid "Copy Link to Heading"
+msgstr "სათაურის ბმულის კოპირება"
+
+msgid "Suggest Blocks"
+msgstr "ბლოკების შეთავაზება"
+
+msgid "Suggest Headings of the Vault"
+msgstr "საცავის სათაურების შეთავაზება"
+
+msgid "Copy link to block"
+msgstr "ბლოკის ბმულის კოპირება"
+
+msgid "Copy link to heading"
+msgstr "სათაურის ბმულის კოპირება"
+
+msgid "the note is not in a vault"
+msgstr "ჩანაწერი საცავში არ არის"

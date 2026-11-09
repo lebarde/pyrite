@@ -85,22 +85,8 @@ fn with_text(mut out: Value, doc: &Document, part: Option<String>) -> Value {
 fn section(doc: &Document, part: Option<&str>) -> Range<usize> {
     let all = 0..doc.blocks.len();
     let Some(part) = part.map(str::trim).filter(|p| !p.is_empty()) else { return all };
-    if let Some(id) = part.strip_prefix('^') {
-        let marker = format!("^{id}");
-        let line = doc.blocks.iter().position(|b| b.text.trim_end().ends_with(&marker));
-        return line.map_or(all, |i| i..i.saturating_add(1));
-    }
-    let of = |b: &pyrite_model::Block| {
-        b.text.trim().trim_start_matches('#').trim().trim_end_matches('#').trim_end().to_string()
-    };
-    let found = doc.blocks.iter().enumerate().find_map(|(i, b)| {
-        let level = b.kind.heading_level()?;
-        of(b).eq_ignore_ascii_case(part).then_some((i, level))
-    });
-    let Some((start, level)) = found else { return all };
-    let after = doc.blocks.iter().enumerate().skip(start.saturating_add(1));
-    let end = after.into_iter().find(|(_, b)| b.kind.heading_level().is_some_and(|l| l <= level)).map(|(i, _)| i);
-    start..end.unwrap_or(doc.blocks.len())
+    let Some(line) = crate::cmd::anchors::anchor_line(doc, part) else { return all };
+    if part.starts_with('^') { line..line.saturating_add(1) } else { crate::cmd::anchors::heading_section(doc, line) }
 }
 
 #[cfg(test)]

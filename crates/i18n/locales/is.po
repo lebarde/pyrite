@@ -3067,3 +3067,24 @@ msgstr "engin minnispunktur til að fara til baka í"
 
 msgid "no note to go forward to"
 msgstr "engin minnispunktur til að fara áfram í"
+
+msgid "Copy Link to Block"
+msgstr "Afrita tengil á blokk"
+
+msgid "Copy Link to Heading"
+msgstr "Afrita tengil á fyrirsögn"
+
+msgid "Suggest Blocks"
+msgstr "Stinga upp á blokkum"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Stinga upp á fyrirsögnum hvelfingar"
+
+msgid "Copy link to block"
+msgstr "Afrita tengil á blokk"
+
+msgid "Copy link to heading"
+msgstr "Afrita tengil á fyrirsögn"
+
+msgid "the note is not in a vault"
+msgstr "minnispunkturinn er ekki í hvelfingu"

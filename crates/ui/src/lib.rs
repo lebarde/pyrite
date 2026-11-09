@@ -357,9 +357,15 @@ impl App {
         }
         if ok {
             match id {
-                "file.copyUrl" | "file.copyPath" | "file.copySystemPath" => {
+                "file.copyUrl"
+                | "file.copyPath"
+                | "file.copySystemPath"
+                | "link.copyBlockLink"
+                | "link.copyHeadingLink" => {
                     self.copied = result.as_ref().ok().and_then(|r| r.get("text")?.as_str().map(String::from));
                 }
+                // The caret is on the place reached: it comes into view.
+                "link.followLink" | "nav.back" | "nav.forward" => self.editor.reveal = true,
                 "workspace.commandPalette" => self.palette = Some(Palette::default()),
                 // The film is of the view being left.
                 "graph.cycleNext" | "graph.cyclePrevious" => self.graph.film = None,
@@ -683,6 +689,7 @@ impl App {
             Action::ToggleTask(block) => self.run("format.toggleTask", json!({"block": block})),
             Action::OpenNote(path, new_tab) => self.run("file.open", json!({"path": path, "newTab": new_tab})),
             Action::FollowLink(at, new_tab) => {
+                self.editor.reveal = true;
                 if let Ok(r) = self.session.run("link.followLink", &json!({"at": at, "newTab": new_tab}))
                     && let Some(url) = r.get("external").and_then(Value::as_str)
                 {

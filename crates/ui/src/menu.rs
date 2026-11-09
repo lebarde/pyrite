@@ -128,6 +128,9 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
         row(ui, look, "link.insertMarkdownLink", "Add external link", json!({}));
         ui.separator();
     }
+    row(ui, look, "link.copyBlockLink", "Copy link to block", json!({}));
+    row(ui, look, "link.copyHeadingLink", "Copy link to heading", json!({}));
+    ui.separator();
     let mut sub: Option<(&'static str, serde_json::Value)> = None;
     // In a table (a right click there puts the caret in the cell under the pointer): its rows,
     // its columns, as in Obsidian and word processors.

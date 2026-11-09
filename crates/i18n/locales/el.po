@@ -3073,3 +3073,24 @@ msgstr "καμία σημείωση για επιστροφή"
 
 msgid "no note to go forward to"
 msgstr "καμία σημείωση για μετάβαση μπροστά"
+
+msgid "Copy Link to Block"
+msgstr "Αντιγραφή συνδέσμου προς μπλοκ"
+
+msgid "Copy Link to Heading"
+msgstr "Αντιγραφή συνδέσμου προς επικεφαλίδα"
+
+msgid "Suggest Blocks"
+msgstr "Πρόταση μπλοκ"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Πρόταση επικεφαλίδων του θησαυροφυλακίου"
+
+msgid "Copy link to block"
+msgstr "Αντιγραφή συνδέσμου προς μπλοκ"
+
+msgid "Copy link to heading"
+msgstr "Αντιγραφή συνδέσμου προς επικεφαλίδα"
+
+msgid "the note is not in a vault"
+msgstr "η σημείωση δεν είναι σε θησαυροφυλάκιο"

@@ -3070,3 +3070,24 @@ msgstr "няма бележка за връщане"
 
 msgid "no note to go forward to"
 msgstr "няма бележка за придвижване напред"
+
+msgid "Copy Link to Block"
+msgstr "Копирай връзка към блок"
+
+msgid "Copy Link to Heading"
+msgstr "Копирай връзка към заглавие"
+
+msgid "Suggest Blocks"
+msgstr "Предлагай блокове"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Предлагай заглавия от трезора"
+
+msgid "Copy link to block"
+msgstr "Копирай връзка към блок"
+
+msgid "Copy link to heading"
+msgstr "Копирай връзка към заглавие"
+
+msgid "the note is not in a vault"
+msgstr "бележката не е в трезор"

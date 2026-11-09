@@ -3069,3 +3069,24 @@ msgstr "nėra užrašo, į kurį grįžti"
 
 msgid "no note to go forward to"
 msgstr "nėra užrašo, į kurį eiti pirmyn"
+
+msgid "Copy Link to Block"
+msgstr "Kopijuoti nuorodą į bloką"
+
+msgid "Copy Link to Heading"
+msgstr "Kopijuoti nuorodą į antraštę"
+
+msgid "Suggest Blocks"
+msgstr "Siūlyti blokus"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Siūlyti saugyklos antraštes"
+
+msgid "Copy link to block"
+msgstr "Kopijuoti nuorodą į bloką"
+
+msgid "Copy link to heading"
+msgstr "Kopijuoti nuorodą į antraštę"
+
+msgid "the note is not in a vault"
+msgstr "užrašas nėra saugykloje"

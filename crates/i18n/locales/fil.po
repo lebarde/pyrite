@@ -3072,3 +3072,24 @@ msgstr "walang talang mababalikan"
 
 msgid "no note to go forward to"
 msgstr "walang talang mapupuntahan"
+
+msgid "Copy Link to Block"
+msgstr "Kopyahin ang link sa block"
+
+msgid "Copy Link to Heading"
+msgstr "Kopyahin ang link sa heading"
+
+msgid "Suggest Blocks"
+msgstr "Magmungkahi ng mga block"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Magmungkahi ng mga heading ng vault"
+
+msgid "Copy link to block"
+msgstr "Kopyahin ang link sa block"
+
+msgid "Copy link to heading"
+msgstr "Kopyahin ang link sa heading"
+
+msgid "the note is not in a vault"
+msgstr "wala sa vault ang tala"

@@ -3164,3 +3164,24 @@ msgstr "nenhuma nota para onde voltar"
 
 msgid "no note to go forward to"
 msgstr "nenhuma nota para onde avançar"
+
+msgid "Copy Link to Block"
+msgstr "Copiar ligação para o bloco"
+
+msgid "Copy Link to Heading"
+msgstr "Copiar ligação para o título"
+
+msgid "Suggest Blocks"
+msgstr "Sugerir blocos"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Sugerir títulos do cofre"
+
+msgid "Copy link to block"
+msgstr "Copiar ligação para o bloco"
+
+msgid "Copy link to heading"
+msgstr "Copiar ligação para o título"
+
+msgid "the note is not in a vault"
+msgstr "a nota não está num cofre"

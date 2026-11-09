@@ -3050,3 +3050,24 @@ msgstr "돌아갈 노트가 없습니다"
 
 msgid "no note to go forward to"
 msgstr "앞으로 갈 노트가 없습니다"
+
+msgid "Copy Link to Block"
+msgstr "블록 링크 복사"
+
+msgid "Copy Link to Heading"
+msgstr "제목 링크 복사"
+
+msgid "Suggest Blocks"
+msgstr "블록 제안"
+
+msgid "Suggest Headings of the Vault"
+msgstr "보관소 제목 제안"
+
+msgid "Copy link to block"
+msgstr "블록 링크 복사"
+
+msgid "Copy link to heading"
+msgstr "제목 링크 복사"
+
+msgid "the note is not in a vault"
+msgstr "노트가 보관소에 없습니다"

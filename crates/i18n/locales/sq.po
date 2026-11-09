@@ -3067,3 +3067,24 @@ msgstr "asnjë shënim për t'u kthyer"
 
 msgid "no note to go forward to"
 msgstr "asnjë shënim për të shkuar përpara"
+
+msgid "Copy Link to Block"
+msgstr "Kopjo lidhjen te blloku"
+
+msgid "Copy Link to Heading"
+msgstr "Kopjo lidhjen te titulli"
+
+msgid "Suggest Blocks"
+msgstr "Sugjero blloqe"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Sugjero titujt e kasafortës"
+
+msgid "Copy link to block"
+msgstr "Kopjo lidhjen te blloku"
+
+msgid "Copy link to heading"
+msgstr "Kopjo lidhjen te titulli"
+
+msgid "the note is not in a vault"
+msgstr "shënimi nuk është në një kasafortë"

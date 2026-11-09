@@ -3077,3 +3077,24 @@ msgstr "níl aon nóta le dul siar air"
 
 msgid "no note to go forward to"
 msgstr "níl aon nóta le dul ar aghaidh chuige"
+
+msgid "Copy Link to Block"
+msgstr "Cóipeáil nasc chuig bloc"
+
+msgid "Copy Link to Heading"
+msgstr "Cóipeáil nasc chuig ceannteideal"
+
+msgid "Suggest Blocks"
+msgstr "Mol blocanna"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Mol ceannteidil an chiste"
+
+msgid "Copy link to block"
+msgstr "Cóipeáil nasc chuig bloc"
+
+msgid "Copy link to heading"
+msgstr "Cóipeáil nasc chuig ceannteideal"
+
+msgid "the note is not in a vault"
+msgstr "níl an nóta i gciste"

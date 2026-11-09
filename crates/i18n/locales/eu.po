@@ -3069,3 +3069,24 @@ msgstr "ez dago atzera itzultzeko oharrik"
 
 msgid "no note to go forward to"
 msgstr "ez dago aurrera joateko oharrik"
+
+msgid "Copy Link to Block"
+msgstr "Kopiatu blokerako esteka"
+
+msgid "Copy Link to Heading"
+msgstr "Kopiatu izenbururako esteka"
+
+msgid "Suggest Blocks"
+msgstr "Iradoki blokeak"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Iradoki kutxaren izenburuak"
+
+msgid "Copy link to block"
+msgstr "Kopiatu blokerako esteka"
+
+msgid "Copy link to heading"
+msgstr "Kopiatu izenbururako esteka"
+
+msgid "the note is not in a vault"
+msgstr "oharra ez dago kutxa batean"

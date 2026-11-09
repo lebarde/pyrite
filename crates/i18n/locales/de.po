@@ -3172,3 +3172,24 @@ msgstr "keine Notiz zum Zurückgehen"
 
 msgid "no note to go forward to"
 msgstr "keine Notiz zum Vorwärtsgehen"
+
+msgid "Copy Link to Block"
+msgstr "Link zum Block kopieren"
+
+msgid "Copy Link to Heading"
+msgstr "Link zur Überschrift kopieren"
+
+msgid "Suggest Blocks"
+msgstr "Blöcke vorschlagen"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Überschriften des Tresors vorschlagen"
+
+msgid "Copy link to block"
+msgstr "Link zum Block kopieren"
+
+msgid "Copy link to heading"
+msgstr "Link zur Überschrift kopieren"
+
+msgid "the note is not in a vault"
+msgstr "die Notiz liegt in keinem Tresor"

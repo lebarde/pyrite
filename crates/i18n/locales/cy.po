@@ -3077,3 +3077,24 @@ msgstr "dim nodyn i fynd yn ôl ato"
 
 msgid "no note to go forward to"
 msgstr "dim nodyn i fynd ymlaen ato"
+
+msgid "Copy Link to Block"
+msgstr "Copïo dolen i floc"
+
+msgid "Copy Link to Heading"
+msgstr "Copïo dolen i bennawd"
+
+msgid "Suggest Blocks"
+msgstr "Awgrymu blociau"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Awgrymu penawdau'r gladdgell"
+
+msgid "Copy link to block"
+msgstr "Copïo dolen i floc"
+
+msgid "Copy link to heading"
+msgstr "Copïo dolen i bennawd"
+
+msgid "the note is not in a vault"
+msgstr "nid yw'r nodyn mewn claddgell"

@@ -3059,3 +3059,24 @@ msgstr "không có ghi chú để quay lại"
 
 msgid "no note to go forward to"
 msgstr "không có ghi chú để đi tới"
+
+msgid "Copy Link to Block"
+msgstr "Sao chép liên kết tới khối"
+
+msgid "Copy Link to Heading"
+msgstr "Sao chép liên kết tới tiêu đề"
+
+msgid "Suggest Blocks"
+msgstr "Gợi ý khối"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Gợi ý tiêu đề của kho"
+
+msgid "Copy link to block"
+msgstr "Sao chép liên kết tới khối"
+
+msgid "Copy link to heading"
+msgstr "Sao chép liên kết tới tiêu đề"
+
+msgid "the note is not in a vault"
+msgstr "ghi chú không nằm trong kho"

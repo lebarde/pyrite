@@ -12,7 +12,7 @@ use crate::Registry;
 
 /// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
 /// when the owner widens the objectives (gap #22): on 2026-11-09, from 100 to this.
-pub const PARITY_FLOOR: f64 = 60.7;
+pub const PARITY_FLOOR: f64 = 62.6;
 
 /// `Area|Group|Feature|command id`
 pub const CATALOG: &str = "\

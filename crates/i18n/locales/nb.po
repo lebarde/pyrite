@@ -3062,3 +3062,24 @@ msgstr "ingen notat å gå tilbake til"
 
 msgid "no note to go forward to"
 msgstr "ingen notat å gå frem til"
+
+msgid "Copy Link to Block"
+msgstr "Kopier lenke til blokk"
+
+msgid "Copy Link to Heading"
+msgstr "Kopier lenke til overskrift"
+
+msgid "Suggest Blocks"
+msgstr "Foreslå blokker"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Foreslå hvelvets overskrifter"
+
+msgid "Copy link to block"
+msgstr "Kopier lenke til blokk"
+
+msgid "Copy link to heading"
+msgstr "Kopier lenke til overskrift"
+
+msgid "the note is not in a vault"
+msgstr "notatet er ikke i et hvelv"

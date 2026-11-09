@@ -3069,3 +3069,24 @@ msgstr "cap nota on tornar"
 
 msgid "no note to go forward to"
 msgstr "cap nota on avançar"
+
+msgid "Copy Link to Block"
+msgstr "Copia l'enllaç al bloc"
+
+msgid "Copy Link to Heading"
+msgstr "Copia l'enllaç a l'encapçalament"
+
+msgid "Suggest Blocks"
+msgstr "Suggereix blocs"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Suggereix encapçalaments de la caixa"
+
+msgid "Copy link to block"
+msgstr "Copia l'enllaç al bloc"
+
+msgid "Copy link to heading"
+msgstr "Copia l'enllaç a l'encapçalament"
+
+msgid "the note is not in a vault"
+msgstr "la nota no és en una caixa"

@@ -3067,3 +3067,24 @@ msgstr "վերադառնալու նշում չկա"
 
 msgid "no note to go forward to"
 msgstr "առաջ գնալու նշում չկա"
+
+msgid "Copy Link to Block"
+msgstr "Պատճենել բլոկի հղումը"
+
+msgid "Copy Link to Heading"
+msgstr "Պատճենել վերնագրի հղումը"
+
+msgid "Suggest Blocks"
+msgstr "Առաջարկել բլոկներ"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Առաջարկել պահոցի վերնագրերը"
+
+msgid "Copy link to block"
+msgstr "Պատճենել բլոկի հղումը"
+
+msgid "Copy link to heading"
+msgstr "Պատճենել վերնագրի հղումը"
+
+msgid "the note is not in a vault"
+msgstr "նշումը պահոցում չէ"

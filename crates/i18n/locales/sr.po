@@ -3068,3 +3068,24 @@ msgstr "нема белешке за повратак"
 
 msgid "no note to go forward to"
 msgstr "нема белешке за одлазак напред"
+
+msgid "Copy Link to Block"
+msgstr "Копирај везу ка блоку"
+
+msgid "Copy Link to Heading"
+msgstr "Копирај везу ка наслову"
+
+msgid "Suggest Blocks"
+msgstr "Предложи блокове"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Предложи наслове трезора"
+
+msgid "Copy link to block"
+msgstr "Копирај везу ка блоку"
+
+msgid "Copy link to heading"
+msgstr "Копирај везу ка наслову"
+
+msgid "the note is not in a vault"
+msgstr "белешка није у трезору"

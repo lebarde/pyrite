@@ -3063,3 +3063,24 @@ msgstr "tidak ada catatan untuk kembali"
 
 msgid "no note to go forward to"
 msgstr "tidak ada catatan untuk maju"
+
+msgid "Copy Link to Block"
+msgstr "Salin tautan ke blok"
+
+msgid "Copy Link to Heading"
+msgstr "Salin tautan ke judul"
+
+msgid "Suggest Blocks"
+msgstr "Sarankan blok"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Sarankan judul brankas"
+
+msgid "Copy link to block"
+msgstr "Salin tautan ke blok"
+
+msgid "Copy link to heading"
+msgstr "Salin tautan ke judul"
+
+msgid "the note is not in a vault"
+msgstr "catatan tidak ada di brankas"

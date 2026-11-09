@@ -3166,3 +3166,24 @@ msgstr "ninguna nota a la que volver"
 
 msgid "no note to go forward to"
 msgstr "ninguna nota a la que avanzar"
+
+msgid "Copy Link to Block"
+msgstr "Copiar enlace al bloque"
+
+msgid "Copy Link to Heading"
+msgstr "Copiar enlace al encabezado"
+
+msgid "Suggest Blocks"
+msgstr "Sugerir bloques"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Sugerir encabezados de la bóveda"
+
+msgid "Copy link to block"
+msgstr "Copiar enlace al bloque"
+
+msgid "Copy link to heading"
+msgstr "Copiar enlace al encabezado"
+
+msgid "the note is not in a vault"
+msgstr "la nota no está en una bóveda"

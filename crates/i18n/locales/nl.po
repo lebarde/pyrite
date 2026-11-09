@@ -3069,3 +3069,24 @@ msgstr "geen notitie om naar terug te gaan"
 
 msgid "no note to go forward to"
 msgstr "geen notitie om naar vooruit te gaan"
+
+msgid "Copy Link to Block"
+msgstr "Link naar blok kopiëren"
+
+msgid "Copy Link to Heading"
+msgstr "Link naar kop kopiëren"
+
+msgid "Suggest Blocks"
+msgstr "Blokken voorstellen"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Koppen van de kluis voorstellen"
+
+msgid "Copy link to block"
+msgstr "Link naar blok kopiëren"
+
+msgid "Copy link to heading"
+msgstr "Link naar kop kopiëren"
+
+msgid "the note is not in a vault"
+msgstr "de notitie staat niet in een kluis"

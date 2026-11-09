@@ -3072,3 +3072,24 @@ msgstr "keng Notiz fir zréckzegoen"
 
 msgid "no note to go forward to"
 msgstr "keng Notiz fir no vir ze goen"
+
+msgid "Copy Link to Block"
+msgstr "Link op de Block kopéieren"
+
+msgid "Copy Link to Heading"
+msgstr "Link op d'Iwwerschrëft kopéieren"
+
+msgid "Suggest Blocks"
+msgstr "Blocke virschloen"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Iwwerschrëfte vum Tresor virschloen"
+
+msgid "Copy link to block"
+msgstr "Link op de Block kopéieren"
+
+msgid "Copy link to heading"
+msgstr "Link op d'Iwwerschrëft kopéieren"
+
+msgid "the note is not in a vault"
+msgstr "d'Notiz ass an kengem Tresor"

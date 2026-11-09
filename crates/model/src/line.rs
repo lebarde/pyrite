@@ -214,6 +214,38 @@ pub const fn canonical_prefix(kind: BlockKind) -> Option<&'static str> {
     })
 }
 
+/// The text of a heading's content: without closing `#`s or the spaces around it.
+pub fn heading_title(content: &str) -> &str {
+    content.trim().trim_end_matches('#').trim_end()
+}
+
+/// The headings of a note's text, outside code fences and its frontmatter.
+pub fn heading_titles(text: &str) -> Vec<String> {
+    let mut lines = text.lines().peekable();
+    if lines.next_if(|l| l.trim_end() == "---").is_some() {
+        lines.find(|l| l.trim_end() == "---");
+    }
+    let mut titles = Vec::new();
+    let mut fence = None;
+    for line in lines {
+        match fence {
+            Some(open) => {
+                if fence_closes(line, open) {
+                    fence = None;
+                }
+            }
+            None => {
+                fence = fence_open(line);
+                let info = classify(line);
+                if fence.is_none() && info.kind.heading_level().is_some() {
+                    titles.push(heading_title(line.get(info.prefix_len..).unwrap_or("")).to_string());
+                }
+            }
+        }
+    }
+    titles
+}
+
 /// The prefix Enter starts the next line with, to continue a list or a quote: same indent and
 /// marker, the next number, an unchecked box. `None` for other kinds.
 pub fn continuation(line: &str) -> Option<String> {

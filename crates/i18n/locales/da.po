@@ -3061,3 +3061,24 @@ msgstr "ingen note at gå tilbage til"
 
 msgid "no note to go forward to"
 msgstr "ingen note at gå frem til"
+
+msgid "Copy Link to Block"
+msgstr "Kopiér link til blok"
+
+msgid "Copy Link to Heading"
+msgstr "Kopiér link til overskrift"
+
+msgid "Suggest Blocks"
+msgstr "Foreslå blokke"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Foreslå boksens overskrifter"
+
+msgid "Copy link to block"
+msgstr "Kopiér link til blok"
+
+msgid "Copy link to heading"
+msgstr "Kopiér link til overskrift"
+
+msgid "the note is not in a vault"
+msgstr "noten er ikke i en boks"

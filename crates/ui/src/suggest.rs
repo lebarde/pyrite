@@ -24,6 +24,8 @@ pub struct Item {
     pub folder: String,
     /// The text the link is written with, or the command's id.
     pub link: String,
+    /// A line of the linked note that needs a block id written when this is chosen.
+    pub block: Option<u64>,
 }
 
 /// The open list: for the link starting at `start` with `query` typed so far.
@@ -73,7 +75,12 @@ impl App {
             .flatten()
             .map(|n| {
                 let s = |k: &str| n.get(k).and_then(Value::as_str).unwrap_or("").to_string();
-                Item { name: s("name"), folder: s("folder"), link: s("link") }
+                Item {
+                    name: s("name"),
+                    folder: s("folder"),
+                    link: s("link"),
+                    block: n.get("block").and_then(Value::as_u64),
+                }
             })
             .collect()
     }
@@ -93,6 +100,7 @@ impl App {
                 name: pyrite_i18n::tr(spec.label).to_string(),
                 folder: crate::bars::key_label(self.session.shortcut(spec)),
                 link: spec.id.to_string(),
+                block: None,
             })
             .collect()
     }
@@ -120,7 +128,7 @@ impl App {
         if self.suggest.commands {
             self.run_slash_command(&item.link);
         } else {
-            self.run("link.completeWikilink", json!({"target": item.link}));
+            self.run("link.completeWikilink", json!({"target": item.link, "block": item.block}));
         }
         self.suggest = Suggest::default();
         self.editor.reveal = true;

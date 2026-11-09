@@ -608,3 +608,89 @@ fn a_note_gone_is_passed_over_and_a_renamed_one_followed() {
     s.run("nav.back", &json!({})).unwrap();
     assert_eq!(shown(&s), "Z.md");
 }
+
+#[test]
+fn copying_a_block_link_gives_the_line_an_id_once() {
+    let (dir, mut s) = vault_with("block-link", &["A.md"]);
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let r = s.run("link.copyBlockLink", &json!({"block": 1})).unwrap();
+    let text = r["text"].as_str().unwrap().to_string();
+    let line = s.tab.doc.block(1).unwrap().text.clone();
+    let id = line.rsplit_once(" ^").unwrap().1.to_string();
+    assert_eq!(id.len(), 6);
+    assert_eq!(text, format!("[[A#^{id}]]"));
+    assert_eq!(s.clipboard, text);
+    let again = s.run("link.copyBlockLink", &json!({"block": 1})).unwrap();
+    assert_eq!(again["text"].as_str().unwrap(), text, "the id already there is used");
+    assert_eq!(s.tab.doc.block(1).unwrap().text, line);
+    s.run("edit.undo", &json!({})).unwrap();
+    assert!(!s.tab.doc.block(1).unwrap().text.contains('^'), "writing the id is one undo step");
+    let _ = dir;
+}
+
+#[test]
+fn a_block_link_on_a_heading_is_the_headings_and_nothing_takes_an_id_in_code() {
+    let (dir, mut s) = vault_with("block-heading", &[]);
+    std::fs::write(dir.join("N.md"), "# Plan: [draft] #1\n\n```\ncode\n```\ntext").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "N.md"})).unwrap();
+    assert_eq!(s.run("link.copyBlockLink", &json!({"block": 0})).unwrap()["text"], "[[N#Plan: draft 1]]");
+    assert_eq!(s.run("link.copyHeadingLink", &json!({"block": 5})).unwrap()["text"], "[[N#Plan: draft 1]]");
+    for line in [1, 3] {
+        assert!(s.run("link.copyBlockLink", &json!({"block": line})).is_err(), "line {line}");
+    }
+    assert!(s.run("link.copyBlockLink", &json!({"block": 99})).is_err());
+}
+
+#[test]
+fn following_a_link_puts_the_caret_on_its_place() {
+    let (dir, mut s) = vault_with("anchor", &[]);
+    std::fs::write(dir.join("T.md"), "x\n# Sec: a\ny\nline ^id-1\n").unwrap();
+    std::fs::write(dir.join("S.md"), "s").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "S.md"})).unwrap();
+    s.run("link.followLink", &json!({"target": "T#^id-1"})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(3, 0));
+    s.run("link.followLink", &json!({"target": "#Sec: a"})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(1, 0), "in the note itself");
+}
+
+fn typing_a_link(s: &mut Session, query: &str) -> serde_json::Value {
+    s.run("text.insert", &json!({"text": format!("[[{query}")})).unwrap();
+    s.run("link.suggest", &json!({})).unwrap()
+}
+
+#[test]
+fn a_block_chosen_from_the_list_gets_its_id_in_its_own_note() {
+    let (dir, mut s) = vault_with("suggest-block", &[]);
+    std::fs::write(dir.join("T.md"), "---\ntitle: x\n---\nalpha line\nbeta line ^kept\n\n```\nnope\n```").unwrap();
+    std::fs::write(dir.join("S.md"), "").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "S.md"})).unwrap();
+    let r = typing_a_link(&mut s, "T#^line");
+    assert_eq!(r["mode"], "block");
+    let notes = r["notes"].as_array().unwrap();
+    assert_eq!(notes.len(), 2, "frontmatter, blanks and code aren't blocks: {notes:?}");
+    let kept = notes.iter().find(|n| n["name"] == "beta line").unwrap();
+    assert_eq!(kept["link"], "T#^kept");
+    let alpha = notes.iter().find(|n| n["name"] == "alpha line").unwrap();
+    s.run("link.completeWikilink", &json!({"target": alpha["link"], "block": alpha["block"]})).unwrap();
+    let written = std::fs::read_to_string(dir.join("T.md")).unwrap();
+    let id = written.lines().nth(3).unwrap().rsplit_once(" ^").unwrap().1.to_string();
+    assert_eq!(s.tab.doc.plain_text(), format!("[[T#^{id}]]"));
+    assert!(written.ends_with("beta line ^kept\n\n```\nnope\n```"), "the rest of the file stays: {written:?}");
+}
+
+#[test]
+fn double_hash_lists_the_headings_of_the_whole_vault() {
+    let (dir, mut s) = vault_with("vault-headings", &[]);
+    std::fs::write(dir.join("One.md"), "# Budget\n```\n# Budget in code\n```").unwrap();
+    std::fs::write(dir.join("Two.md"), "## Budget draft\n# Other").unwrap();
+    std::fs::write(dir.join("S.md"), "").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "S.md"})).unwrap();
+    let r = typing_a_link(&mut s, "##budget");
+    let links: Vec<&str> = r["notes"].as_array().unwrap().iter().map(|n| n["link"].as_str().unwrap()).collect();
+    assert_eq!(links.len(), 2, "{links:?}");
+    assert!(links.contains(&"One#Budget") && links.contains(&"Two#Budget draft"), "{links:?}");
+}

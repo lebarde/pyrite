@@ -3068,3 +3068,24 @@ msgstr "nincs jegyzet, ahová vissza lehetne lépni"
 
 msgid "no note to go forward to"
 msgstr "nincs jegyzet, ahová előre lehetne lépni"
+
+msgid "Copy Link to Block"
+msgstr "Blokkhivatkozás másolása"
+
+msgid "Copy Link to Heading"
+msgstr "Címsorhivatkozás másolása"
+
+msgid "Suggest Blocks"
+msgstr "Blokkok ajánlása"
+
+msgid "Suggest Headings of the Vault"
+msgstr "A széf címsorainak ajánlása"
+
+msgid "Copy link to block"
+msgstr "Blokkhivatkozás másolása"
+
+msgid "Copy link to heading"
+msgstr "Címsorhivatkozás másolása"
+
+msgid "the note is not in a vault"
+msgstr "a jegyzet nincs széfben"

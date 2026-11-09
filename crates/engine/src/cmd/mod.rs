@@ -1,6 +1,7 @@
 //! Command implementations, one module per area. Each module exposes `specs()`.
 //! Command modules never touch the file system: they go through `crate::io` (tested).
 
+pub mod anchors;
 pub mod appearance;
 pub mod bookmarks;
 pub mod canvas;
@@ -52,6 +53,7 @@ pub fn registry() -> Registry {
     v.extend(table::specs());
     v.extend(links::specs());
     v.extend(nav::specs());
+    v.extend(anchors::specs());
     v.extend(canvas_edit::specs());
     v.extend(graph_settings::specs());
     v.extend(spell::specs());

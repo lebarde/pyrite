@@ -3064,3 +3064,24 @@ msgstr "geri dönülecek not yok"
 
 msgid "no note to go forward to"
 msgstr "ileri gidilecek not yok"
+
+msgid "Copy Link to Block"
+msgstr "Bloğa bağlantıyı kopyala"
+
+msgid "Copy Link to Heading"
+msgstr "Başlığa bağlantıyı kopyala"
+
+msgid "Suggest Blocks"
+msgstr "Blok öner"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Kasanın başlıklarını öner"
+
+msgid "Copy link to block"
+msgstr "Bloğa bağlantıyı kopyala"
+
+msgid "Copy link to heading"
+msgstr "Başlığa bağlantıyı kopyala"
+
+msgid "the note is not in a vault"
+msgstr "not bir kasada değil"

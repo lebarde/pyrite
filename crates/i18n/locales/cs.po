@@ -3066,3 +3066,24 @@ msgstr "žádná poznámka, na kterou se vrátit"
 
 msgid "no note to go forward to"
 msgstr "žádná poznámka, na kterou přejít vpřed"
+
+msgid "Copy Link to Block"
+msgstr "Kopírovat odkaz na blok"
+
+msgid "Copy Link to Heading"
+msgstr "Kopírovat odkaz na nadpis"
+
+msgid "Suggest Blocks"
+msgstr "Navrhovat bloky"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Navrhovat nadpisy trezoru"
+
+msgid "Copy link to block"
+msgstr "Kopírovat odkaz na blok"
+
+msgid "Copy link to heading"
+msgstr "Kopírovat odkaz na nadpis"
+
+msgid "the note is not in a vault"
+msgstr "poznámka není v trezoru"

@@ -3069,3 +3069,24 @@ msgstr "nicio notiță la care să revii"
 
 msgid "no note to go forward to"
 msgstr "nicio notiță la care să avansezi"
+
+msgid "Copy Link to Block"
+msgstr "Copiază linkul către bloc"
+
+msgid "Copy Link to Heading"
+msgstr "Copiază linkul către titlu"
+
+msgid "Suggest Blocks"
+msgstr "Sugerează blocuri"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Sugerează titlurile seifului"
+
+msgid "Copy link to block"
+msgstr "Copiază linkul către bloc"
+
+msgid "Copy link to heading"
+msgstr "Copiază linkul către titlu"
+
+msgid "the note is not in a vault"
+msgstr "notița nu este într-un seif"

@@ -3049,3 +3049,24 @@ msgstr "没有可后退到的笔记"
 
 msgid "no note to go forward to"
 msgstr "没有可前进到的笔记"
+
+msgid "Copy Link to Block"
+msgstr "复制块链接"
+
+msgid "Copy Link to Heading"
+msgstr "复制标题链接"
+
+msgid "Suggest Blocks"
+msgstr "建议块"
+
+msgid "Suggest Headings of the Vault"
+msgstr "建议仓库中的标题"
+
+msgid "Copy link to block"
+msgstr "复制块链接"
+
+msgid "Copy link to heading"
+msgstr "复制标题链接"
+
+msgid "the note is not in a vault"
+msgstr "笔记不在仓库中"

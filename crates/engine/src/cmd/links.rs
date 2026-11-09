@@ -80,6 +80,8 @@ params! {
     pub struct Complete {
         /// The link's target, one line.
         target: String,
+        /// With a target ending in `#^`: the line of that note to give an id to.
+        block: Option<usize>,
     }
 }
 
@@ -179,12 +181,25 @@ fn suggest(s: &mut Session, v: Suggest) -> CmdResult {
     };
     let limit = v.limit.unwrap_or(20).min(MAX_SUGGESTIONS);
     let start = typing.as_ref().map(|(p, _)| *p);
+    // `##words`: the headings of the whole vault.
+    if let Some(words) = query.strip_prefix("##") {
+        let items = crate::cmd::anchors::vault_heading_items(s, words, limit);
+        return Ok(
+            json!({"typing": typing.is_some(), "query": query, "start": start, "mode": "heading", "notes": items}),
+        );
+    }
     // `target|alias`: the target's aliases; `target#heading`: its headings.
     if let Some((target, alias)) = query.split_once('|') {
         let target = target.split('#').next().unwrap_or("");
         let items = suggest_aliases(s, target, alias, limit);
         return Ok(
             json!({"typing": typing.is_some(), "query": query, "start": start, "mode": "alias", "notes": items}),
+        );
+    }
+    if let Some((target, words)) = query.split_once("#^") {
+        let items = crate::cmd::anchors::block_items(s, target, words, limit);
+        return Ok(
+            json!({"typing": typing.is_some(), "query": query, "start": start, "mode": "block", "notes": items}),
         );
     }
     if let Some((target, heading)) = query.split_once('#') {
@@ -217,7 +232,7 @@ fn suggest(s: &mut Session, v: Suggest) -> CmdResult {
 
 /// The document a link target names: the open note for `""` or its own name, else the note
 /// read from the vault.
-fn linked_doc(s: &Session, target: &str) -> Option<(pyrite_model::Document, String)> {
+pub(crate) fn linked_doc(s: &Session, target: &str) -> Option<(pyrite_model::Document, String)> {
     let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
     if target.trim().is_empty() {
         return Some((s.tab.doc.clone(), String::new()));
@@ -266,10 +281,13 @@ fn suggest_aliases(s: &Session, target: &str, q: &str, limit: usize) -> Vec<Valu
 /// Accept a suggestion: the query becomes `target]]` (a `]]` already after the caret is
 /// reused), and the caret goes after it.
 fn complete_wikilink(s: &mut Session, v: Complete) -> CmdResult {
-    let target = v.target.as_str();
-    if target.contains(['\n', '\r']) || target.contains("]]") {
+    if v.target.contains(['\n', '\r']) || v.target.contains("]]") {
         return Err(CmdError::Params("`target` is one line without `]]`".into()));
     }
+    let target = match (v.block, v.target.strip_suffix("#^")) {
+        (Some(line), Some(note)) => format!("{note}#^{}", crate::cmd::anchors::write_block_id(s, note, line)?),
+        _ => v.target.clone(),
+    };
     let (start, _) = typing_link(s).ok_or_else(|| CmdError::Params("no link is being typed at the caret".into()))?;
     let at = s.tab.sel.focus;
     let after = s.tab.doc.block(at.block).and_then(|b| b.text.get(at.off..)).unwrap_or("");
@@ -505,6 +523,7 @@ fn follow_link(s: &mut Session, v: Follow) -> CmdResult {
     let note = note.trim();
     if note.is_empty() {
         // `[[#Heading]]`: a place in this note.
+        crate::cmd::anchors::go_to_anchor(s, rest);
         return Ok(json!({"inNote": rest}));
     }
     let mut notes = Vec::new();
@@ -525,6 +544,7 @@ fn follow_link(s: &mut Session, v: Follow) -> CmdResult {
     };
     let opened = created.as_ref().map_or_else(|| json!(path), |p| json!(p));
     s.run("file.open", &json!({"path": opened, "newTab": new_tab}))?;
+    crate::cmd::anchors::go_to_anchor(s, rest);
     let created = created.map(|p| {
         crate::vault::saved(s, &p);
         crate::vault::note_path(s, &p).map_or_else(|| p.display().to_string(), |n| n.as_str().to_string())

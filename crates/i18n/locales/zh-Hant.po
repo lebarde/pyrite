@@ -3049,3 +3049,24 @@ msgstr "沒有可返回的筆記"
 
 msgid "no note to go forward to"
 msgstr "沒有可前往的筆記"
+
+msgid "Copy Link to Block"
+msgstr "複製區塊連結"
+
+msgid "Copy Link to Heading"
+msgstr "複製標題連結"
+
+msgid "Suggest Blocks"
+msgstr "建議區塊"
+
+msgid "Suggest Headings of the Vault"
+msgstr "建議儲存庫中的標題"
+
+msgid "Copy link to block"
+msgstr "複製區塊連結"
+
+msgid "Copy link to heading"
+msgstr "複製標題連結"
+
+msgid "the note is not in a vault"
+msgstr "筆記不在儲存庫中"

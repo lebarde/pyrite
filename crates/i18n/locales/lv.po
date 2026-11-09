@@ -3068,3 +3068,24 @@ msgstr "nav piezīmes, uz kuru atgriezties"
 
 msgid "no note to go forward to"
 msgstr "nav piezīmes, uz kuru pāriet"
+
+msgid "Copy Link to Block"
+msgstr "Kopēt saiti uz bloku"
+
+msgid "Copy Link to Heading"
+msgstr "Kopēt saiti uz virsrakstu"
+
+msgid "Suggest Blocks"
+msgstr "Ieteikt blokus"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Ieteikt glabātuves virsrakstus"
+
+msgid "Copy link to block"
+msgstr "Kopēt saiti uz bloku"
+
+msgid "Copy link to heading"
+msgstr "Kopēt saiti uz virsrakstu"
+
+msgid "the note is not in a vault"
+msgstr "piezīme nav glabātuvē"

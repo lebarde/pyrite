@@ -35,6 +35,8 @@ pub struct LinkGraph {
     note_properties: HashMap<VaultPath, Vec<String>>,
     /// Property name -> the notes that have it.
     pub properties: BTreeMap<String, usize>,
+    /// Each note's headings, outside code and frontmatter (`[[##…`).
+    headings: HashMap<VaultPath, Vec<String>>,
     /// Bumped by every change (a view drawn from the graph knows when to rebuild).
     version: u64,
 }
@@ -193,6 +195,7 @@ impl LinkGraph {
     /// Replace a known note's links and tags with those of `text`.
     fn set_text(&mut self, path: &VaultPath, text: &str) {
         self.clear_links(path);
+        self.headings.insert(path.clone(), pyrite_model::line::heading_titles(text));
         let mut links = extract_wikilinks(text);
         // `[text](path.md)` links count like wikilinks, their target the path they lead to.
         links.extend(markdown_link_spans(text).into_iter().map(|l| WikiLink {
@@ -259,6 +262,7 @@ impl LinkGraph {
         }
         self.version = self.version.wrapping_add(1);
         self.clear_links(path);
+        self.headings.remove(path);
         let [key, name] = keys_of(path);
         self.by_path.remove(&key);
         if let Some(list) = self.by_name.get_mut(&name) {
@@ -269,6 +273,11 @@ impl LinkGraph {
         }
         // Links to it now resolve elsewhere, or nowhere.
         self.notes_changed(path);
+    }
+
+    /// Every heading of the vault, with its note.
+    pub fn all_headings(&self) -> impl Iterator<Item = (&VaultPath, &str)> {
+        self.headings.iter().flat_map(|(note, titles)| titles.iter().map(move |t| (note, t.as_str())))
     }
 
     /// Get incoming backlinks for a note.

@@ -69,9 +69,15 @@ fn set_title(s: &mut Session, a: Title) -> CmdResult {
 
 /// A heading's text without its `#`s, closing `#`s and spaces.
 pub fn heading_text(block: &pyrite_model::Block) -> String {
-    let c = block.content().trim();
-    let c = c.trim_end_matches('#').trim_end();
-    c.to_string()
+    pyrite_model::line::heading_title(block.content()).to_string()
+}
+
+/// A heading's text as a link names it: what a link can't hold (`#`, `|`, `^`, `[`, `]`)
+/// becomes a space, and runs of spaces one.
+pub fn heading_anchor(title: &str) -> String {
+    let spaced: String =
+        title.chars().map(|c| if matches!(c, '#' | '|' | '^' | '[' | ']') { ' ' } else { c }).collect();
+    spaced.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 /// The headings of a document: (level, text, block).

@@ -3069,3 +3069,24 @@ msgstr "нет заметки для возврата"
 
 msgid "no note to go forward to"
 msgstr "нет заметки для перехода вперёд"
+
+msgid "Copy Link to Block"
+msgstr "Копировать ссылку на блок"
+
+msgid "Copy Link to Heading"
+msgstr "Копировать ссылку на заголовок"
+
+msgid "Suggest Blocks"
+msgstr "Предлагать блоки"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Предлагать заголовки хранилища"
+
+msgid "Copy link to block"
+msgstr "Копировать ссылку на блок"
+
+msgid "Copy link to heading"
+msgstr "Копировать ссылку на заголовок"
+
+msgid "the note is not in a vault"
+msgstr "заметка не находится в хранилище"

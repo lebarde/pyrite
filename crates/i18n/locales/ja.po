@@ -3051,3 +3051,24 @@ msgstr "戻れるノートがありません"
 
 msgid "no note to go forward to"
 msgstr "進めるノートがありません"
+
+msgid "Copy Link to Block"
+msgstr "ブロックへのリンクをコピー"
+
+msgid "Copy Link to Heading"
+msgstr "見出しへのリンクをコピー"
+
+msgid "Suggest Blocks"
+msgstr "ブロックを提案"
+
+msgid "Suggest Headings of the Vault"
+msgstr "保管庫の見出しを提案"
+
+msgid "Copy link to block"
+msgstr "ブロックへのリンクをコピー"
+
+msgid "Copy link to heading"
+msgstr "見出しへのリンクをコピー"
+
+msgid "the note is not in a vault"
+msgstr "ノートが保管庫にありません"

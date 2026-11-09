@@ -3067,3 +3067,24 @@ msgstr "ingen anteckning att gå tillbaka till"
 
 msgid "no note to go forward to"
 msgstr "ingen anteckning att gå framåt till"
+
+msgid "Copy Link to Block"
+msgstr "Kopiera länk till block"
+
+msgid "Copy Link to Heading"
+msgstr "Kopiera länk till rubrik"
+
+msgid "Suggest Blocks"
+msgstr "Föreslå block"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Föreslå valvets rubriker"
+
+msgid "Copy link to block"
+msgstr "Kopiera länk till block"
+
+msgid "Copy link to heading"
+msgstr "Kopiera länk till rubrik"
+
+msgid "the note is not in a vault"
+msgstr "anteckningen ligger inte i ett valv"

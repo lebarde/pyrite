@@ -3063,3 +3063,24 @@ msgstr "pole märget, kuhu tagasi minna"
 
 msgid "no note to go forward to"
 msgstr "pole märget, kuhu edasi minna"
+
+msgid "Copy Link to Block"
+msgstr "Kopeeri link plokile"
+
+msgid "Copy Link to Heading"
+msgstr "Kopeeri link pealkirjale"
+
+msgid "Suggest Blocks"
+msgstr "Soovita plokke"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Soovita hoidla pealkirju"
+
+msgid "Copy link to block"
+msgstr "Kopeeri link plokile"
+
+msgid "Copy link to heading"
+msgstr "Kopeeri link pealkirjale"
+
+msgid "the note is not in a vault"
+msgstr "märge pole hoidlas"

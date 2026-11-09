@@ -81,9 +81,6 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
-| Copy a link to a block or heading | from the editor's menu | absent; `Note#^block` is resolved and previewed | `link.copyBlockLink`, `link.copyHeadingLink` | S |
-| Block suggestions | `[[Note#^` lists the blocks, creates the id | absent | `link.suggestBlocks` | M |
-| Vault-wide headings | `[[##` | absent; `#` in a known note works | `link.suggestVaultHeadings` | M |
 | New link format | shortest, relative, absolute | always the shortest | `files.setNewLinkFormat` | M |
 | Use Wikilinks | off: Markdown links | always wikilinks when typing | `files.setUseWikilinks` | S |
 | Rename a heading *(to observe)* | links to it follow | absent | `link.renameHeading` | M |

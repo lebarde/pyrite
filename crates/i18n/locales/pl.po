@@ -3067,3 +3067,24 @@ msgstr "brak notatki, do której można wrócić"
 
 msgid "no note to go forward to"
 msgstr "brak notatki, do której można przejść"
+
+msgid "Copy Link to Block"
+msgstr "Kopiuj łącze do bloku"
+
+msgid "Copy Link to Heading"
+msgstr "Kopiuj łącze do nagłówka"
+
+msgid "Suggest Blocks"
+msgstr "Sugeruj bloki"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Sugeruj nagłówki skarbca"
+
+msgid "Copy link to block"
+msgstr "Kopiuj łącze do bloku"
+
+msgid "Copy link to heading"
+msgstr "Kopiuj łącze do nagłówka"
+
+msgid "the note is not in a vault"
+msgstr "notatka nie jest w skarbcu"

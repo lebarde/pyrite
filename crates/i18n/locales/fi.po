@@ -3070,3 +3070,24 @@ msgstr "ei muistiinpanoa, johon palata"
 
 msgid "no note to go forward to"
 msgstr "ei muistiinpanoa, johon edetä"
+
+msgid "Copy Link to Block"
+msgstr "Kopioi linkki lohkoon"
+
+msgid "Copy Link to Heading"
+msgstr "Kopioi linkki otsikkoon"
+
+msgid "Suggest Blocks"
+msgstr "Ehdota lohkoja"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Ehdota holvin otsikoita"
+
+msgid "Copy link to block"
+msgstr "Kopioi linkki lohkoon"
+
+msgid "Copy link to heading"
+msgstr "Kopioi linkki otsikkoon"
+
+msgid "the note is not in a vault"
+msgstr "muistiinpano ei ole holvissa"

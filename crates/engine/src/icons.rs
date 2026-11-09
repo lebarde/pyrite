@@ -721,6 +721,8 @@ pub fn for_command(id: &str) -> &'static str {
         | "editor.setIndentWidth"
         | "editor.setReadableLength"
         | "editor.setLineNumbers" => "enter",
+        "link.copyBlockLink" | "link.copyHeadingLink" => "link",
+        "link.suggestBlocks" | "link.suggestVaultHeadings" => "link",
         "nav.back" => "arrow-left",
         "nav.forward" => "arrow-right",
         "edit.indent" => "arrow-right",

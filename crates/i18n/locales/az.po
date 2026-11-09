@@ -3063,3 +3063,24 @@ msgstr "geri qayıtmaq üçün qeyd yoxdur"
 
 msgid "no note to go forward to"
 msgstr "irəli getmək üçün qeyd yoxdur"
+
+msgid "Copy Link to Block"
+msgstr "Bloka keçidi kopyala"
+
+msgid "Copy Link to Heading"
+msgstr "Başlığa keçidi kopyala"
+
+msgid "Suggest Blocks"
+msgstr "Bloklar təklif et"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Seyfin başlıqlarını təklif et"
+
+msgid "Copy link to block"
+msgstr "Bloka keçidi kopyala"
+
+msgid "Copy link to heading"
+msgstr "Başlığa keçidi kopyala"
+
+msgid "the note is not in a vault"
+msgstr "qeyd seyfdə deyil"

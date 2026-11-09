@@ -3074,3 +3074,24 @@ msgstr "l-ebda nota biex terġa' lura"
 
 msgid "no note to go forward to"
 msgstr "l-ebda nota biex tmur 'il quddiem"
+
+msgid "Copy Link to Block"
+msgstr "Ikkopja l-link għall-blokk"
+
+msgid "Copy Link to Heading"
+msgstr "Ikkopja l-link għat-titolu"
+
+msgid "Suggest Blocks"
+msgstr "Issuġġerixxi blokki"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Issuġġerixxi t-titoli tal-kaxxaforti"
+
+msgid "Copy link to block"
+msgstr "Ikkopja l-link għall-blokk"
+
+msgid "Copy link to heading"
+msgstr "Ikkopja l-link għat-titolu"
+
+msgid "the note is not in a vault"
+msgstr "in-nota mhijiex f'kaxxaforti"

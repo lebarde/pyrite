@@ -3067,3 +3067,24 @@ msgstr "немає нотатки для повернення"
 
 msgid "no note to go forward to"
 msgstr "немає нотатки для переходу вперед"
+
+msgid "Copy Link to Block"
+msgstr "Копіювати посилання на блок"
+
+msgid "Copy Link to Heading"
+msgstr "Копіювати посилання на заголовок"
+
+msgid "Suggest Blocks"
+msgstr "Пропонувати блоки"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Пропонувати заголовки сховища"
+
+msgid "Copy link to block"
+msgstr "Копіювати посилання на блок"
+
+msgid "Copy link to heading"
+msgstr "Копіювати посилання на заголовок"
+
+msgid "the note is not in a vault"
+msgstr "нотатка не у сховищі"

@@ -3069,3 +3069,24 @@ msgstr "ni zapiska za vrnitev"
 
 msgid "no note to go forward to"
 msgstr "ni zapiska za pot naprej"
+
+msgid "Copy Link to Block"
+msgstr "Kopiraj povezavo do bloka"
+
+msgid "Copy Link to Heading"
+msgstr "Kopiraj povezavo do naslova"
+
+msgid "Suggest Blocks"
+msgstr "Predlagaj bloke"
+
+msgid "Suggest Headings of the Vault"
+msgstr "Predlagaj naslove trezorja"
+
+msgid "Copy link to block"
+msgstr "Kopiraj povezavo do bloka"
+
+msgid "Copy link to heading"
+msgstr "Kopiraj povezavo do naslova"
+
+msgid "the note is not in a vault"
+msgstr "zapisek ni v trezorju"

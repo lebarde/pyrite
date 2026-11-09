@@ -3153,3 +3153,21 @@ msgstr "Baimendu pyrite:// esteken itzulerak"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Esteka batek amaitzean Pyritek irekiko duen helbide bat adieraz dezake (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Zerrenda adimendunak"
+
+msgid "Always Focus New Tabs"
+msgstr "Fokatu beti fitxa berriak"
+
+msgid "Smart lists"
+msgstr "Zerrenda adimendunak"
+
+msgid "Always focus new tabs"
+msgstr "Fokatu beti fitxa berriak"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter-ek zerrenda jarraitzen du eta elementu huts batean amaitzen du; zerrenda zenbakidunek zenbatzen jarraitzen dute"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Fitxa berri batean irekitako esteka berehala agertzen da; desaktibatuta, fitxak atzean itxaroten du"

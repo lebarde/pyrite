@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-10 | #26: numbered lists keep counting (Smart lists), links can open in a tab that waits behind |
 | 2026-11-10 | #27: `pyrite://` links open, create, search and reach the daily note from outside; a link never changes a note |
 | 2026-11-09 | #27: new link format (shortest, relative, absolute), Markdown links instead of wikilinks, Rename Heading with its links; `./` and `../` in wikilinks |
 | 2026-11-09 | #27: links to blocks and headings copied and suggested (`[[Note#^`, `[[##`); a followed link now goes to its place in the note |

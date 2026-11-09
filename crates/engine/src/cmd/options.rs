@@ -160,6 +160,12 @@ pub fn specs() -> Vec<CommandSpec> {
         })
         .example(r#"{"value": true}"#)
         .keeps_document(),
+        editor_toggle("editor.setSmartLists", "Smart Lists", |s, v| {
+            toggled(s, v, "smartLists", |o| &mut o.smart_lists)
+        }),
+        editor_toggle("editor.setFocusNewTabs", "Always Focus New Tabs", |s, v| {
+            toggled(s, v, "focusNewTabs", |o| &mut o.focus_new_tabs)
+        }),
         editor_toggle("editor.setAutoPairBrackets", "Auto-pair Brackets", |s, v| {
             toggled(s, v, "autoPairBrackets", |o| &mut o.auto_pair_brackets)
         }),

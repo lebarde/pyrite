@@ -3150,3 +3150,21 @@ msgstr "Povolit zpětná volání odkazů pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Odkaz může uvést adresu, kterou Pyrite po dokončení otevře (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Chytré seznamy"
+
+msgid "Always Focus New Tabs"
+msgstr "Vždy aktivovat nové karty"
+
+msgid "Smart lists"
+msgstr "Chytré seznamy"
+
+msgid "Always focus new tabs"
+msgstr "Vždy aktivovat nové karty"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter pokračuje v seznamu a ukončí ho na prázdné položce; číslované seznamy počítají dál"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Odkaz otevřený na nové kartě se ukáže hned; vypnuto: karta čeká na pozadí"

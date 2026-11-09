@@ -3161,3 +3161,21 @@ msgstr "Ceadaigh aisghlaonna ó naisc pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Is féidir le nasc seoladh a ainmniú a osclóidh Pyrite ag an deireadh (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Liostaí cliste"
+
+msgid "Always Focus New Tabs"
+msgstr "Dírigh ar chluaisíní nua i gcónaí"
+
+msgid "Smart lists"
+msgstr "Liostaí cliste"
+
+msgid "Always focus new tabs"
+msgstr "Dírigh ar chluaisíní nua i gcónaí"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Leanann Enter ar aghaidh le liosta agus críochnaíonn sé é ar mhír fholamh; leanann liostaí uimhrithe ag comhaireamh"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Taispeántar nasc a osclaítear i gcluaisín nua láithreach; as: fanann an cluaisín taobh thiar"

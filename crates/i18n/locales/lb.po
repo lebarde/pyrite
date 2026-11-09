@@ -3156,3 +3156,21 @@ msgstr "Réckriff vu pyrite://-Linken erlaben"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "E Link kann eng Adress nennen, déi Pyrite um Enn opmécht (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Intelligent Lëschten"
+
+msgid "Always Focus New Tabs"
+msgstr "Nei Tabs ëmmer fokusséieren"
+
+msgid "Smart lists"
+msgstr "Intelligent Lëschten"
+
+msgid "Always focus new tabs"
+msgstr "Nei Tabs ëmmer fokusséieren"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter setzt eng Lëscht weider a schléisst se bei engem eidelen Element of; nummeréiert Lëschten zielen weider"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "E Link an engem neien Tab weist sech direkt; aus: den Tab waart hannendrun"

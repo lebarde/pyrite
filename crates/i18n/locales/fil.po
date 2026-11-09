@@ -3156,3 +3156,21 @@ msgstr "Payagan ang mga callback mula sa pyrite:// link"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Maaaring pangalanan ng link ang address na bubuksan ng Pyrite kapag tapos (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Matatalinong listahan"
+
+msgid "Always Focus New Tabs"
+msgstr "Laging i-focus ang mga bagong tab"
+
+msgid "Smart lists"
+msgstr "Matatalinong listahan"
+
+msgid "Always focus new tabs"
+msgstr "Laging i-focus ang mga bagong tab"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Ipinagpapatuloy ng Enter ang listahan at tinatapos sa walang lamang item; patuloy na nagbibilang ang mga may numerong listahan"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Agad ipinapakita ang link na binuksan sa bagong tab; kapag naka-off, naghihintay ang tab sa likod"

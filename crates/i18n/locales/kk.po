@@ -3149,3 +3149,21 @@ msgstr "pyrite:// сілтемелерінің кері шақыруларына
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Сілтеме Pyrite соңында ашатын мекенжайды көрсете алады (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Ақылды тізімдер"
+
+msgid "Always Focus New Tabs"
+msgstr "Жаңа қойындыларға әрдайым өту"
+
+msgid "Smart lists"
+msgstr "Ақылды тізімдер"
+
+msgid "Always focus new tabs"
+msgstr "Жаңа қойындыларға әрдайым өту"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter тізімді жалғастырады және бос элементте аяқтайды; нөмірленген тізімдер санауды жалғастырады"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Жаңа қойындыда ашылған сілтеме бірден көрсетіледі; өшірулі болса, қойынды артта күтеді"

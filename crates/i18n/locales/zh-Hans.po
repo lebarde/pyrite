@@ -3133,3 +3133,21 @@ msgstr "允许 pyrite:// 链接的回调"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "链接可以指定 Pyrite 完成后打开的地址（x-success、x-error）"
+
+msgid "Smart Lists"
+msgstr "智能列表"
+
+msgid "Always Focus New Tabs"
+msgstr "始终聚焦新标签页"
+
+msgid "Smart lists"
+msgstr "智能列表"
+
+msgid "Always focus new tabs"
+msgstr "始终聚焦新标签页"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "回车继续列表并在空项处结束；编号列表继续计数"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "在新标签页中打开的链接立即显示；关闭时标签页在后台等待"

@@ -3157,3 +3157,21 @@ msgstr "Να επιτρέπονται επανακλήσεις από συνδέ
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Ένας σύνδεσμος μπορεί να ορίσει διεύθυνση που θα ανοίξει το Pyrite στο τέλος (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Έξυπνες λίστες"
+
+msgid "Always Focus New Tabs"
+msgstr "Πάντα εστίαση στις νέες καρτέλες"
+
+msgid "Smart lists"
+msgstr "Έξυπνες λίστες"
+
+msgid "Always focus new tabs"
+msgstr "Πάντα εστίαση στις νέες καρτέλες"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Το Enter συνεχίζει μια λίστα και την τελειώνει σε κενό στοιχείο· οι αριθμημένες λίστες συνεχίζουν να μετρούν"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Ένας σύνδεσμος σε νέα καρτέλα εμφανίζεται αμέσως· ανενεργό, η καρτέλα περιμένει πίσω"

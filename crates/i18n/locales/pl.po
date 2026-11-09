@@ -3151,3 +3151,21 @@ msgstr "Zezwalaj na wywołania zwrotne łączy pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Łącze może wskazać adres, który Pyrite otworzy po zakończeniu (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Inteligentne listy"
+
+msgid "Always Focus New Tabs"
+msgstr "Zawsze aktywuj nowe karty"
+
+msgid "Smart lists"
+msgstr "Inteligentne listy"
+
+msgid "Always focus new tabs"
+msgstr "Zawsze aktywuj nowe karty"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter kontynuuje listę i kończy ją na pustym elemencie; listy numerowane liczą dalej"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Łącze otwarte w nowej karcie pokazuje się od razu; wyłączone: karta czeka w tle"

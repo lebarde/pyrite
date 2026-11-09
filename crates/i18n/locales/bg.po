@@ -3154,3 +3154,21 @@ msgstr "Разреши обратни извиквания от връзки pyr
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Връзката може да посочи адрес, който Pyrite да отвори накрая (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Умни списъци"
+
+msgid "Always Focus New Tabs"
+msgstr "Винаги фокусирай новите раздели"
+
+msgid "Smart lists"
+msgstr "Умни списъци"
+
+msgid "Always focus new tabs"
+msgstr "Винаги фокусирай новите раздели"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter продължава списъка и го завършва при празен елемент; номерираните списъци броят нататък"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Връзка, отворена в нов раздел, се показва веднага; изключено: разделът чака отзад"

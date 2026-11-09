@@ -892,3 +892,15 @@ fn a_callback_runs_only_when_allowed() {
     link(&mut s, "pyrite://open?file=A&x-success=javascript%3Aalert(1)").unwrap();
     assert_eq!(s.pending_url, None);
 }
+
+#[test]
+fn a_link_opened_in_a_new_tab_can_wait_behind() {
+    let (_d, mut s) = vault_of("focus-tabs", &[("A.md", ""), ("B.md", "b"), ("C.md", "c")]);
+    s.run("link.followLink", &json!({"target": "B", "newTab": true})).unwrap();
+    assert_eq!(shown(&s), "B.md", "shown at once by default");
+    s.run("workspace.closeTab", &json!({})).unwrap();
+    s.run("editor.setFocusNewTabs", &json!({"value": false})).unwrap();
+    s.run("link.followLink", &json!({"target": "C", "newTab": true})).unwrap();
+    assert_eq!(shown(&s), "A.md", "the note read stays");
+    assert_eq!(s.tab_count(), 2);
+}

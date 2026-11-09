@@ -3153,3 +3153,21 @@ msgstr "Dovoli povratne klice povezav pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Povezava lahko navede naslov, ki ga Pyrite odpre ob koncu (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Pametni seznami"
+
+msgid "Always Focus New Tabs"
+msgstr "Vedno aktiviraj nove zavihke"
+
+msgid "Smart lists"
+msgstr "Pametni seznami"
+
+msgid "Always focus new tabs"
+msgstr "Vedno aktiviraj nove zavihke"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter nadaljuje seznam in ga konča pri prazni postavki; oštevilčeni seznami štejejo naprej"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Povezava, odprta v novem zavihku, se pokaže takoj; izklopljeno: zavihek čaka v ozadju"

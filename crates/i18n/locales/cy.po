@@ -3161,3 +3161,21 @@ msgstr "Caniatáu galwadau'n ôl o ddolenni pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Gall dolen enwi cyfeiriad i Pyrite ei agor ar y diwedd (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Rhestrau clyfar"
+
+msgid "Always Focus New Tabs"
+msgstr "Ffocysu tabiau newydd bob amser"
+
+msgid "Smart lists"
+msgstr "Rhestrau clyfar"
+
+msgid "Always focus new tabs"
+msgstr "Ffocysu tabiau newydd bob amser"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Mae Enter yn parhau rhestr ac yn ei gorffen ar eitem wag; mae rhestrau rhifog yn dal i gyfrif"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Mae dolen a agorir mewn tab newydd yn ymddangos ar unwaith; i ffwrdd: mae'r tab yn aros y tu ôl"

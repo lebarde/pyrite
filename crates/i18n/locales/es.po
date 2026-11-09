@@ -3250,3 +3250,21 @@ msgstr "Permitir retornos de enlaces pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Un enlace puede indicar una dirección que Pyrite abrirá al terminar (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Listas inteligentes"
+
+msgid "Always Focus New Tabs"
+msgstr "Enfocar siempre las pestañas nuevas"
+
+msgid "Smart lists"
+msgstr "Listas inteligentes"
+
+msgid "Always focus new tabs"
+msgstr "Enfocar siempre las pestañas nuevas"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Intro continúa una lista y la termina en un elemento vacío; las listas numeradas siguen contando"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Un enlace abierto en una pestaña nueva se muestra enseguida; desactivado, la pestaña espera detrás"

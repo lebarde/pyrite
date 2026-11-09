@@ -3248,3 +3248,21 @@ msgstr "Permitir retornos de ligações pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Uma ligação pode indicar um endereço que o Pyrite abrirá ao terminar (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Listas inteligentes"
+
+msgid "Always Focus New Tabs"
+msgstr "Focar sempre os novos separadores"
+
+msgid "Smart lists"
+msgstr "Listas inteligentes"
+
+msgid "Always focus new tabs"
+msgstr "Focar sempre os novos separadores"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter continua uma lista e termina-a num item vazio; as listas numeradas continuam a contar"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Uma ligação aberta num novo separador mostra-se logo; desativado, o separador espera atrás"

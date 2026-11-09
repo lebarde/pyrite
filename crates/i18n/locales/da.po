@@ -3145,3 +3145,21 @@ msgstr "Tillad tilbagekald fra pyrite://-links"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Et link kan angive en adresse, som Pyrite åbner bagefter (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Smarte lister"
+
+msgid "Always Focus New Tabs"
+msgstr "Fokusér altid nye faner"
+
+msgid "Smart lists"
+msgstr "Smarte lister"
+
+msgid "Always focus new tabs"
+msgstr "Fokusér altid nye faner"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter fortsætter en liste og afslutter den ved et tomt punkt; nummererede lister tæller videre"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Et link åbnet i en ny fane vises straks; fra: fanen venter i baggrunden"

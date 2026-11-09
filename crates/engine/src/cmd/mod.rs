@@ -33,6 +33,7 @@ pub mod recovery;
 pub mod replace;
 pub mod search;
 pub mod settings;
+pub(crate) mod smart_lists;
 pub mod spell;
 pub mod table;
 pub mod text;

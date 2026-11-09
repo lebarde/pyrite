@@ -3158,3 +3158,21 @@ msgstr "Ippermetti callbacks mil-links pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Link jista' jsemmi indirizz li Pyrite jiftaħ fl-aħħar (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Listi intelliġenti"
+
+msgid "Always Focus New Tabs"
+msgstr "Dejjem iffoka t-tabs il-ġodda"
+
+msgid "Smart lists"
+msgstr "Listi intelliġenti"
+
+msgid "Always focus new tabs"
+msgstr "Dejjem iffoka t-tabs il-ġodda"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter ikompli lista u jtemmha f'oġġett vojt; il-listi numerati jibqgħu jgħoddu"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Link miftuħ f'tab ġdid jidher mill-ewwel; mitfi, it-tab jistenna wara"

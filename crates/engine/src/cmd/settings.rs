@@ -116,14 +116,16 @@ pub fn describe(s: &Session) -> Value {
         {"id": "editor", "label": "Editor", "settings": [
             choice("view", "Default view", "How notes show when they open: Live Preview hides the Markdown syntax except where the caret is", mode, "workspace.setViewMode", views),
             {"id": "strictLineBreaks", "label": "Strict line breaks", "doc": "Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it", "kind": "toggle", "value": o.strict_line_breaks, "command": "editor.setStrictLineBreaks", "param": "value"},
+            choice("formatBar", "Formatting bar", "The bar of Markdown buttons, in the note's frame", crate::cmd::appearance::format_bar_place(a), "appearance.setFormatBar", bar_places),
+            choice("propertiesDisplay", "Properties in document", "How properties show on top of notes: with their fields, as YAML, or only in the side panel", o.properties_display.name(), "props.setDisplay", displays),
+            {"id": "smartLists", "label": "Smart lists", "doc": "Enter continues a list and ends it on an empty item; numbered lists keep counting", "kind": "toggle", "value": o.smart_lists, "command": "editor.setSmartLists", "param": "value"},
+            {"id": "focusNewTabs", "label": "Always focus new tabs", "doc": "A link opened in a new tab shows at once; off, the tab waits behind", "kind": "toggle", "value": o.focus_new_tabs, "command": "editor.setFocusNewTabs", "param": "value"},
             {"id": "autoPairBrackets", "label": "Auto-pair brackets", "doc": "Typing an opening bracket or quote writes its closing one", "kind": "toggle", "value": o.auto_pair_brackets, "command": "editor.setAutoPairBrackets", "param": "value"},
             {"id": "autoPairMarkdown", "label": "Auto-pair Markdown syntax", "doc": "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves", "kind": "toggle", "value": o.auto_pair_markdown, "command": "editor.setAutoPairMarkdown", "param": "value"},
             {"id": "indentTabs", "label": "Indent using tabs", "doc": "Tab writes a tab character; off, it writes spaces", "kind": "toggle", "value": o.indent_tabs, "command": "editor.setIndentTabs", "param": "value"},
             {"id": "indentWidth", "label": "Indent width", "doc": "The number of spaces in a level of indent", "kind": "number", "value": o.indent_width, "min": 1, "max": crate::options::MAX_INDENT_WIDTH, "command": "editor.setIndentWidth", "param": "width"},
             {"id": "readableLength", "label": "Readable line length", "doc": "Notes keep a comfortable width instead of filling the pane", "kind": "toggle", "value": o.readable_length, "command": "editor.setReadableLength", "param": "value"},
             {"id": "lineNumbers", "label": "Show line numbers", "doc": "The editing views number the note's lines in a margin", "kind": "toggle", "value": o.line_numbers, "command": "editor.setLineNumbers", "param": "value"},
-            choice("formatBar", "Formatting bar", "The bar of Markdown buttons, in the note's frame", crate::cmd::appearance::format_bar_place(a), "appearance.setFormatBar", bar_places),
-            choice("propertiesDisplay", "Properties in document", "How properties show on top of notes: with their fields, as YAML, or only in the side panel", o.properties_display.name(), "props.setDisplay", displays),
         ]},
         {"id": "spell", "label": "Spell check", "settings": spell_settings(s)},
         {"id": "fullscreen", "label": "Full screen", "settings": [

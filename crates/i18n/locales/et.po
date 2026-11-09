@@ -3147,3 +3147,21 @@ msgstr "Luba pyrite://-linkide tagasikutsed"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Link võib nimetada aadressi, mille Pyrite lõpus avab (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Nutikad loendid"
+
+msgid "Always Focus New Tabs"
+msgstr "Fookusta alati uued vahekaardid"
+
+msgid "Smart lists"
+msgstr "Nutikad loendid"
+
+msgid "Always focus new tabs"
+msgstr "Fookusta alati uued vahekaardid"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter jätkab loendit ja lõpetab selle tühja üksuse juures; nummerdatud loendid loevad edasi"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Uuel vahekaardil avatud link kuvatakse kohe; väljas: vahekaart ootab taustal"

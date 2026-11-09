@@ -3134,3 +3134,21 @@ msgstr "pyrite:// 링크의 콜백 허용"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "링크는 Pyrite가 완료 후 열 주소를 지정할 수 있습니다 (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "스마트 목록"
+
+msgid "Always Focus New Tabs"
+msgstr "새 탭에 항상 포커스"
+
+msgid "Smart lists"
+msgstr "스마트 목록"
+
+msgid "Always focus new tabs"
+msgstr "새 탭에 항상 포커스"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter는 목록을 이어 가고 빈 항목에서 끝냅니다. 번호 목록은 계속 번호를 매깁니다"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "새 탭에서 연 링크를 바로 표시합니다. 끄면 탭이 뒤에서 기다립니다"

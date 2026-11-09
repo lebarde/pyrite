@@ -3148,3 +3148,21 @@ msgstr "pyrite:// bağlantılarının geri çağrılarına izin ver"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Bir bağlantı, Pyrite'ın sonunda açacağı bir adres belirtebilir (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Akıllı listeler"
+
+msgid "Always Focus New Tabs"
+msgstr "Yeni sekmelere her zaman odaklan"
+
+msgid "Smart lists"
+msgstr "Akıllı listeler"
+
+msgid "Always focus new tabs"
+msgstr "Yeni sekmelere her zaman odaklan"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter listeyi sürdürür ve boş bir öğede bitirir; numaralı listeler saymaya devam eder"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Yeni sekmede açılan bağlantı hemen gösterilir; kapalıysa sekme arkada bekler"

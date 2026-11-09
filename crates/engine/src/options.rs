@@ -167,6 +167,10 @@ pub struct Options {
     pub new_link_format: LinkFormat,
     /// New links are written `[[Note]]` (else `[Note](Note.md)`).
     pub use_wikilinks: bool,
+    /// Enter continues a list and ends it on an empty item; numbered lists keep counting.
+    pub smart_lists: bool,
+    /// A link opened in a new tab shows at once (off: the tab waits behind).
+    pub focus_new_tabs: bool,
     /// A `pyrite://` link may name an address to open when it is done (`x-success`, `x-error`).
     pub uri_callbacks: bool,
     /// Typing an opening bracket or quote writes its closing one.
@@ -211,6 +215,8 @@ impl Default for Options {
             strict_line_breaks: false,
             new_link_format: LinkFormat::Shortest,
             use_wikilinks: true,
+            smart_lists: true,
+            focus_new_tabs: true,
             uri_callbacks: false,
             auto_pair_brackets: true,
             auto_pair_markdown: true,

@@ -3153,3 +3153,21 @@ msgstr "Leisti pyrite:// nuorodų atgalinius kvietimus"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Nuoroda gali nurodyti adresą, kurį Pyrite atvers pabaigoje (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Išmanieji sąrašai"
+
+msgid "Always Focus New Tabs"
+msgstr "Visada aktyvinti naujus skirtukus"
+
+msgid "Smart lists"
+msgstr "Išmanieji sąrašai"
+
+msgid "Always focus new tabs"
+msgstr "Visada aktyvinti naujus skirtukus"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter tęsia sąrašą ir baigia jį ties tuščiu punktu; numeruoti sąrašai skaičiuoja toliau"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Naujame skirtuke atverta nuoroda rodoma iš karto; išjungta: skirtukas laukia fone"

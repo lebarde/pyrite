@@ -93,7 +93,8 @@ fn enter(s: &mut Session, _: NoParams) -> CmdResult {
         info.kind,
         BlockKind::ListBullet | BlockKind::ListNumbered | BlockKind::ListTask { .. } | BlockKind::Quote
     );
-    if markup && listy && block.content().trim().is_empty() {
+    let smart = listy && s.options.smart_lists;
+    if markup && smart && block.content().trim().is_empty() {
         s.tab.doc.delete_range(Pos::new(at.block, 0), Pos::new(at.block, block.text.len()))?;
         s.tab.sel = Selection::caret(Pos::new(at.block, 0));
         return Ok(json!({"caret": s.tab.sel.focus, "ended": info.kind}));
@@ -104,14 +105,16 @@ fn enter(s: &mut Session, _: NoParams) -> CmdResult {
         k if k.heading_level().is_some() && at.off < block.text.len() => {
             block.text.get(..info.prefix_len).map(str::to_string)
         }
-        _ if listy => line::continuation(&block.text),
+        _ if smart => line::continuation(&block.text),
         _ => None,
     };
     if let Some(prefix) = carry {
         end = s.tab.doc.insert_text(end, &prefix)?;
     }
     s.tab.sel = Selection::caret(end);
-    Ok(json!({"caret": end}))
+    s.tab.doc.reclassify();
+    crate::cmd::smart_lists::renumber(s, end.block, false)?;
+    Ok(json!({"caret": s.tab.sel.focus}))
 }
 
 fn backspace(s: &mut Session, _: NoParams) -> CmdResult {

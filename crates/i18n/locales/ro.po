@@ -3153,3 +3153,21 @@ msgstr "Permite apeluri inverse din linkuri pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Un link poate indica o adresă pe care Pyrite o deschide la final (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Liste inteligente"
+
+msgid "Always Focus New Tabs"
+msgstr "Focalizează mereu filele noi"
+
+msgid "Smart lists"
+msgstr "Liste inteligente"
+
+msgid "Always focus new tabs"
+msgstr "Focalizează mereu filele noi"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter continuă o listă și o încheie la un element gol; listele numerotate continuă numărarea"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Un link deschis într-o filă nouă apare imediat; dezactivat, fila așteaptă în spate"

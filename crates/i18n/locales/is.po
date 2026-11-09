@@ -3151,3 +3151,21 @@ msgstr "Leyfa svörun frá pyrite://-tenglum"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Tengill getur tilgreint vistfang sem Pyrite opnar að lokum (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Snjalllistar"
+
+msgid "Always Focus New Tabs"
+msgstr "Alltaf færa á nýja flipa"
+
+msgid "Smart lists"
+msgstr "Snjalllistar"
+
+msgid "Always focus new tabs"
+msgstr "Alltaf færa á nýja flipa"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter heldur lista áfram og endar hann á tómu atriði; númeraðir listar halda talningu"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Tengill opnaður í nýjum flipa birtist strax; slökkt: flipinn bíður að baki"

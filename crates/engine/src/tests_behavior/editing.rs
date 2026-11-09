@@ -1284,3 +1284,68 @@ fn indent_follows_its_settings() {
     assert!(s.run("editor.setIndentWidth", &json!({"width": 0})).is_err());
     assert!(s.run("editor.setIndentWidth", &json!({"width": 99})).is_err());
 }
+
+fn caret_at(s: &mut Session, block: usize, off: usize) {
+    let p = json!({"block": block, "off": off});
+    s.run("select.set", &json!({"anchor": p, "focus": p})).unwrap();
+}
+
+#[test]
+fn enter_in_a_numbered_list_counts_the_items_after_it_again() {
+    let mut s = session("1. a\n2. b\n3. c");
+    caret_at(&mut s, 0, 4);
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "1. a\n2. \n3. b\n4. c");
+    assert_eq!(s.tab.sel.focus, Pos::new(1, 3));
+}
+
+#[test]
+fn tens_keep_the_caret_on_its_letter() {
+    let mut s = session("9. a\n10. b");
+    caret_at(&mut s, 1, 5);
+    s.run("edit.deleteLine", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "9. a");
+    let mut s = session("9. a\n1. b");
+    caret_at(&mut s, 0, 4);
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "9. a\n10. \n11. b");
+    assert_eq!(s.tab.sel.focus, Pos::new(1, 4));
+}
+
+#[test]
+fn indenting_an_item_starts_a_list_and_closes_the_gap() {
+    let mut s = session("1. a\n2. b\n3. c");
+    caret_at(&mut s, 1, 4);
+    s.run("edit.indent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "1. a\n\t1. b\n2. c");
+    s.run("edit.unindent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "1. a\n2. b\n3. c");
+}
+
+#[test]
+fn deleting_an_item_closes_the_gap_and_sublists_stay_as_they_are() {
+    let mut s = session("1. a\n\t1. x\n\t2. y\n2. b\n3. c");
+    caret_at(&mut s, 3, 1);
+    s.run("edit.deleteLine", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "1. a\n\t1. x\n\t2. y\n2. c");
+}
+
+#[test]
+fn a_list_keeps_its_first_number_and_a_blank_line_ends_it() {
+    let mut s = session("5. a\n6. b\n\n1. other");
+    caret_at(&mut s, 0, 4);
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "5. a\n6. \n7. b\n\n1. other");
+}
+
+#[test]
+fn numbers_typed_by_hand_wait_and_the_setting_turns_it_all_off() {
+    let mut s = session("1. a\n");
+    s.run("text.insert", &json!({"text": "7. b"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "1. a\n7. b", "typing doesn't renumber");
+    let mut s = session("1. a\n2. b");
+    s.run("editor.setSmartLists", &json!({"value": false})).unwrap();
+    caret_at(&mut s, 0, 4);
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "1. a\n\n2. b", "Enter only breaks the line");
+}

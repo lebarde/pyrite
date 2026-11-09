@@ -3143,3 +3143,21 @@ msgstr "Cho phép gọi lại từ liên kết pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Liên kết có thể chỉ định địa chỉ để Pyrite mở khi xong (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Danh sách thông minh"
+
+msgid "Always Focus New Tabs"
+msgstr "Luôn chuyển đến thẻ mới"
+
+msgid "Smart lists"
+msgstr "Danh sách thông minh"
+
+msgid "Always focus new tabs"
+msgstr "Luôn chuyển đến thẻ mới"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter tiếp tục danh sách và kết thúc ở mục trống; danh sách đánh số tiếp tục đếm"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Liên kết mở trong thẻ mới hiện ngay; khi tắt, thẻ chờ phía sau"

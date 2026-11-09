@@ -3151,3 +3151,21 @@ msgstr "Lejo kthimet nga lidhjet pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Një lidhje mund të tregojë një adresë që Pyrite e hap në fund (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Lista të zgjuara"
+
+msgid "Always Focus New Tabs"
+msgstr "Fokuso gjithmonë skedat e reja"
+
+msgid "Smart lists"
+msgstr "Lista të zgjuara"
+
+msgid "Always focus new tabs"
+msgstr "Fokuso gjithmonë skedat e reja"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter vazhdon një listë dhe e mbyll te një element bosh; listat e numëruara vazhdojnë numërimin"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Një lidhje e hapur në skedë të re shfaqet menjëherë; joaktive, skeda pret prapa"

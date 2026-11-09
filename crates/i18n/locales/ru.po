@@ -3153,3 +3153,21 @@ msgstr "Разрешить обратные вызовы ссылок pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Ссылка может указать адрес, который Pyrite откроет по завершении (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Умные списки"
+
+msgid "Always Focus New Tabs"
+msgstr "Всегда переходить на новые вкладки"
+
+msgid "Smart lists"
+msgstr "Умные списки"
+
+msgid "Always focus new tabs"
+msgstr "Всегда переходить на новые вкладки"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter продолжает список и завершает его на пустом пункте; нумерованные списки считают дальше"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Ссылка, открытая в новой вкладке, показывается сразу; если выключено, вкладка ждёт на фоне"

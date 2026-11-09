@@ -583,8 +583,13 @@ fn follow_link(s: &mut Session, v: Follow) -> CmdResult {
         _ => None,
     };
     let opened = created.as_ref().map_or_else(|| json!(path), |p| json!(p));
+    let from = s.active_tab();
     s.run("file.open", &json!({"path": opened, "newTab": new_tab}))?;
     crate::cmd::anchors::go_to_anchor(s, rest);
+    if new_tab && !s.options.focus_new_tabs && s.active_tab() != from {
+        crate::cmd::workspace::leave(s)?;
+        s.switch_tab(from);
+    }
     let created = created.map(|p| {
         crate::vault::saved(s, &p);
         crate::vault::note_path(s, &p).map_or_else(|| p.display().to_string(), |n| n.as_str().to_string())

@@ -3152,3 +3152,21 @@ msgstr "Дозволи повратне позиве веза pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Веза може навести адресу коју ће Pyrite отворити на крају (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Паметне листе"
+
+msgid "Always Focus New Tabs"
+msgstr "Увек фокусирај нове картице"
+
+msgid "Smart lists"
+msgstr "Паметне листе"
+
+msgid "Always focus new tabs"
+msgstr "Увек фокусирај нове картице"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter наставља листу и завршава је на празној ставци; нумерисане листе броје даље"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Веза отворена у новој картици одмах се приказује; искључено: картица чека у позадини"

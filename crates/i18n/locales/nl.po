@@ -3153,3 +3153,21 @@ msgstr "Callbacks van pyrite://-koppelingen toestaan"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Een koppeling kan een adres noemen dat Pyrite daarna opent (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Slimme lijsten"
+
+msgid "Always Focus New Tabs"
+msgstr "Nieuwe tabbladen altijd focussen"
+
+msgid "Smart lists"
+msgstr "Slimme lijsten"
+
+msgid "Always focus new tabs"
+msgstr "Nieuwe tabbladen altijd focussen"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter zet een lijst voort en beëindigt die bij een leeg item; genummerde lijsten blijven tellen"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Een koppeling in een nieuw tabblad verschijnt meteen; uit: het tabblad wacht op de achtergrond"

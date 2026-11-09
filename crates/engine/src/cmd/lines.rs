@@ -6,8 +6,9 @@ use std::ops::Range;
 use pyrite_model::{BlockKind, Pos};
 use serde_json::json;
 
+use crate::cmd::smart_lists::renumber;
 use crate::params::NoParams;
-use crate::{CmdResult, CommandSpec, Selection, Session};
+use crate::{CmdError, CmdResult, CommandSpec, Selection, Session};
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
@@ -70,7 +71,21 @@ fn indent(s: &mut Session, _: NoParams) -> CmdResult {
             move_selection_on(s, line, |off| off.saturating_add(unit.len()));
         }
     }
+    renumber_after_indent(s, lines.clone(), true)?;
     Ok(json!({"lines": [lines.start, lines.end]}))
+}
+
+/// The lists the lines left and joined count again: the levels they moved to, and what follows
+/// where they were.
+fn renumber_after_indent(s: &mut Session, lines: Range<usize>, deeper: bool) -> Result<(), CmdError> {
+    s.tab.doc.reclassify();
+    if let Some(above) = lines.start.checked_sub(1) {
+        renumber(s, above, false)?;
+    }
+    for line in lines.clone() {
+        renumber(s, line, deeper)?;
+    }
+    renumber(s, lines.end, false)
 }
 
 /// Bytes of one level of indent at the start of `text`: a tab, or up to `width` spaces.
@@ -88,6 +103,7 @@ fn unindent(s: &mut Session, _: NoParams) -> CmdResult {
             move_selection_on(s, line, |off| off.saturating_sub(removed));
         }
     }
+    renumber_after_indent(s, lines.clone(), false)?;
     Ok(json!({"lines": [lines.start, lines.end]}))
 }
 
@@ -108,5 +124,8 @@ fn delete_line(s: &mut Session, _: NoParams) -> CmdResult {
     s.tab.doc.delete_range(from, to)?;
     let off = s.tab.doc.block(landing).map_or(0, |b| b.text.floor_char_boundary(column));
     s.tab.sel = Selection::caret(Pos::new(landing, off));
+    s.tab.doc.ensure_nonempty();
+    s.tab.doc.reclassify();
+    renumber(s, landing, false)?;
     Ok(json!({"caret": s.tab.sel.focus}))
 }

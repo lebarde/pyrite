@@ -3147,3 +3147,21 @@ msgstr "Izinkan callback dari tautan pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Tautan dapat menyebut alamat yang dibuka Pyrite setelah selesai (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Daftar pintar"
+
+msgid "Always Focus New Tabs"
+msgstr "Selalu fokus ke tab baru"
+
+msgid "Smart lists"
+msgstr "Daftar pintar"
+
+msgid "Always focus new tabs"
+msgstr "Selalu fokus ke tab baru"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter melanjutkan daftar dan mengakhirinya pada butir kosong; daftar bernomor terus menghitung"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Tautan yang dibuka di tab baru langsung tampil; jika mati, tab menunggu di belakang"

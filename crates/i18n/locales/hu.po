@@ -3152,3 +3152,21 @@ msgstr "A pyrite:// hivatkozások visszahívásainak engedélyezése"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Egy hivatkozás megadhat egy címet, amelyet a Pyrite a végén megnyit (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Okos listák"
+
+msgid "Always Focus New Tabs"
+msgstr "Új lapok mindig előtérbe"
+
+msgid "Smart lists"
+msgstr "Okos listák"
+
+msgid "Always focus new tabs"
+msgstr "Új lapok mindig előtérbe"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Az Enter folytatja a listát, és üres elemnél lezárja; a számozott listák tovább számolnak"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Az új lapon megnyitott hivatkozás azonnal megjelenik; kikapcsolva a lap a háttérben vár"

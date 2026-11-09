@@ -69,9 +69,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
 | Pasted HTML becomes Markdown | setting, on by default | absent | `editor.setConvertHtml` | M |
-| Smart lists | continue, renumber, leave a list | Enter continues a list; no setting, no renumbering seen | `editor.setSmartLists` | M |
 | Vim key bindings | a mode of the editor | absent | `editor.setVim` | XL |
-| Focus new tabs | setting | absent | `editor.setFocusNewTabs` | S |
 | Indentation guides | setting | absent | `editor.setIndentGuides` | S |
 | Fold settings | fold by heading, by indent | headings only, no setting; lists don't fold | `editor.setFolding` | M |
 | Right-to-left | setting | waits for a shaping engine (AGENTS.md § i18n) | `editor.setRtl` | L |

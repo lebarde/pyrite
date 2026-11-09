@@ -3253,3 +3253,21 @@ msgstr "Autoriser les rappels des liens pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Un lien peut indiquer une adresse que Pyrite ouvrira une fois terminé (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Listes intelligentes"
+
+msgid "Always Focus New Tabs"
+msgstr "Toujours afficher les nouveaux onglets"
+
+msgid "Smart lists"
+msgstr "Listes intelligentes"
+
+msgid "Always focus new tabs"
+msgstr "Toujours afficher les nouveaux onglets"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Entrée continue une liste et la termine sur un élément vide ; les listes numérotées restent comptées"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Un lien ouvert dans un nouvel onglet s'affiche aussitôt ; désactivé, l'onglet attend derrière"

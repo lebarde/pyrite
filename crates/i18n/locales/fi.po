@@ -3154,3 +3154,21 @@ msgstr "Salli pyrite://-linkkien takaisinkutsut"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Linkki voi nimetä osoitteen, jonka Pyrite avaa lopuksi (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Älykkäät luettelot"
+
+msgid "Always Focus New Tabs"
+msgstr "Kohdista aina uudet välilehdet"
+
+msgid "Smart lists"
+msgstr "Älykkäät luettelot"
+
+msgid "Always focus new tabs"
+msgstr "Kohdista aina uudet välilehdet"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter jatkaa luetteloa ja päättää sen tyhjään kohtaan; numeroidut luettelot jatkavat laskua"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Uuteen välilehteen avattu linkki näkyy heti; pois: välilehti odottaa taustalla"

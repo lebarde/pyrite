@@ -3133,3 +3133,21 @@ msgstr "允許 pyrite:// 連結的回呼"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "連結可以指定 Pyrite 完成後開啟的位址（x-success、x-error）"
+
+msgid "Smart Lists"
+msgstr "智慧清單"
+
+msgid "Always Focus New Tabs"
+msgstr "一律聚焦新分頁"
+
+msgid "Smart lists"
+msgstr "智慧清單"
+
+msgid "Always focus new tabs"
+msgstr "一律聚焦新分頁"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter 繼續清單並在空項目處結束；編號清單繼續計數"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "在新分頁開啟的連結立即顯示；關閉時分頁在背景等待"

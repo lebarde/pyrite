@@ -3145,3 +3145,21 @@ msgstr "Benarkan panggil balik daripada pautan pyrite://"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "Pautan boleh menyebut alamat yang dibuka Pyrite apabila selesai (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Senarai pintar"
+
+msgid "Always Focus New Tabs"
+msgstr "Sentiasa fokus pada tab baharu"
+
+msgid "Smart lists"
+msgstr "Senarai pintar"
+
+msgid "Always focus new tabs"
+msgstr "Sentiasa fokus pada tab baharu"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter menyambung senarai dan menamatkannya pada item kosong; senarai bernombor terus mengira"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "Pautan yang dibuka dalam tab baharu terus dipaparkan; jika dimatikan, tab menunggu di belakang"

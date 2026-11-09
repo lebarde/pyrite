@@ -3151,3 +3151,21 @@ msgstr "Tillåt återanrop från pyrite://-länkar"
 
 msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
 msgstr "En länk kan ange en adress som Pyrite öppnar när det är klart (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "Smarta listor"
+
+msgid "Always Focus New Tabs"
+msgstr "Fokusera alltid nya flikar"
+
+msgid "Smart lists"
+msgstr "Smarta listor"
+
+msgid "Always focus new tabs"
+msgstr "Fokusera alltid nya flikar"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Retur fortsätter en lista och avslutar den vid ett tomt objekt; numrerade listor fortsätter räkna"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "En länk som öppnas i en ny flik visas direkt; av: fliken väntar i bakgrunden"

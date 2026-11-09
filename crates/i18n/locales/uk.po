@@ -3055,3 +3055,15 @@ msgstr "Нотатки зберігають зручну ширину заміс
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Режими редагування нумерують рядки нотатки на полях"
+
+msgid "Navigate Back"
+msgstr "Перейти назад"
+
+msgid "Navigate Forward"
+msgstr "Перейти вперед"
+
+msgid "no note to go back to"
+msgstr "немає нотатки для повернення"
+
+msgid "no note to go forward to"
+msgstr "немає нотатки для переходу вперед"

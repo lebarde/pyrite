@@ -3039,3 +3039,15 @@ msgstr "ノートはペインいっぱいに広がらず、読みやすい幅を
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "編集ビューではノートの行番号を余白に表示します"
+
+msgid "Navigate Back"
+msgstr "戻る"
+
+msgid "Navigate Forward"
+msgstr "進む"
+
+msgid "no note to go back to"
+msgstr "戻れるノートがありません"
+
+msgid "no note to go forward to"
+msgstr "進めるノートがありません"

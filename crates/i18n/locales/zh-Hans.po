@@ -3037,3 +3037,15 @@ msgstr "笔记保持舒适的宽度，而不是填满窗格"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "编辑视图在页边显示笔记的行号"
+
+msgid "Navigate Back"
+msgstr "后退"
+
+msgid "Navigate Forward"
+msgstr "前进"
+
+msgid "no note to go back to"
+msgstr "没有可后退到的笔记"
+
+msgid "no note to go forward to"
+msgstr "没有可前进到的笔记"

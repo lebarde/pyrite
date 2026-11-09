@@ -81,7 +81,6 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
-| Back and forward | through the notes visited | **absent** | `nav.back`, `nav.forward` | M |
 | Copy a link to a block or heading | from the editor's menu | absent; `Note#^block` is resolved and previewed | `link.copyBlockLink`, `link.copyHeadingLink` | S |
 | Block suggestions | `[[Note#^` lists the blocks, creates the id | absent | `link.suggestBlocks` | M |
 | Vault-wide headings | `[[##` | absent; `#` in a known note works | `link.suggestVaultHeadings` | M |

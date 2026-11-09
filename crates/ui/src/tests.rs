@@ -1863,7 +1863,7 @@ fn the_title_bar_holds_the_tabs_and_the_panel_toggles() {
     assert!((foot.center().x - toggle.center().x).abs() < 1.0 && foot.top() > 400.0, "{foot:?}");
     assert!((h.get_by_label("New Note").rect().center().x - toggle.center().x).abs() < 1.0);
     // The tab follows its pane, now along the ribbon.
-    assert!(tab_of(&h).left() < 100.0);
+    assert!(tab_of(&h).left() < 160.0);
     h.get_by_label("Toggle Left Sidebar").click();
     h.run();
     assert!(h.state().session.workspace.left_sidebar);
@@ -3732,4 +3732,35 @@ fn the_line_numbers_take_a_margin_and_the_readable_width_lets_go() {
     h.run();
     let wide = h.state().editor.lines.first().map(|l| l.origin.x).unwrap();
     assert!(wide < bare, "without the readable width the note starts at the pane's left: {bare} then {wide}");
+}
+
+#[test]
+fn back_and_forward_are_keys_and_buttons() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-road-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("A.md"), "a").unwrap();
+    std::fs::write(dir.join("B.md"), "b").unwrap();
+    let mut s = Session::new(pyrite_engine::model::Document::new());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::ALT, Key::ArrowLeft);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "a");
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::ALT, Key::ArrowRight);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "b");
+    h.event(egui::Event::PointerButton {
+        pos: egui::pos2(500.0, 300.0),
+        button: egui::PointerButton::Extra1,
+        pressed: true,
+        modifiers: Modifiers::NONE,
+    });
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "a");
+    let _ = std::fs::remove_dir_all(&dir);
 }

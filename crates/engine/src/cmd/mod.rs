@@ -22,6 +22,7 @@ pub mod links;
 pub mod marks;
 pub mod mentions;
 pub mod mermaid;
+pub mod nav;
 pub mod options;
 pub(crate) mod pairing;
 pub mod preview;
@@ -50,6 +51,7 @@ pub fn registry() -> Registry {
     v.extend(lines::specs());
     v.extend(table::specs());
     v.extend(links::specs());
+    v.extend(nav::specs());
     v.extend(canvas_edit::specs());
     v.extend(graph_settings::specs());
     v.extend(spell::specs());

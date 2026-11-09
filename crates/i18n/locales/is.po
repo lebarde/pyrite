@@ -3055,3 +3055,15 @@ msgstr "Minnispunktar halda þægilegri breidd í stað þess að fylla svæði�
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Breytingarsýn tölusetur línur í spássíu"
+
+msgid "Navigate Back"
+msgstr "Fara til baka"
+
+msgid "Navigate Forward"
+msgstr "Fara áfram"
+
+msgid "no note to go back to"
+msgstr "engin minnispunktur til að fara til baka í"
+
+msgid "no note to go forward to"
+msgstr "engin minnispunktur til að fara áfram í"

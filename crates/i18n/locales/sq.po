@@ -3055,3 +3055,15 @@ msgstr "Shënimet mbajnë një gjerësi të rehatshme në vend që të mbushin p
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Pamjet e redaktimit numërojnë rreshtat në një kufi"
+
+msgid "Navigate Back"
+msgstr "Shko prapa"
+
+msgid "Navigate Forward"
+msgstr "Shko përpara"
+
+msgid "no note to go back to"
+msgstr "asnjë shënim për t'u kthyer"
+
+msgid "no note to go forward to"
+msgstr "asnjë shënim për të shkuar përpara"

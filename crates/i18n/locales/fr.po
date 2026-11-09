@@ -3157,3 +3157,15 @@ msgstr "Les notes gardent une largeur confortable au lieu de remplir le volet"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Les vues d'édition numérotent les lignes de la note dans une marge"
+
+msgid "Navigate Back"
+msgstr "Revenir en arrière"
+
+msgid "Navigate Forward"
+msgstr "Aller en avant"
+
+msgid "no note to go back to"
+msgstr "aucune note où revenir"
+
+msgid "no note to go forward to"
+msgstr "aucune note où avancer"

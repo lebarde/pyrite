@@ -37,12 +37,26 @@ impl App {
                     }
                     self.last_edit = Some(self.now);
                 }
+                // The mouse's thumb buttons walk the tab's road, as in a browser.
+                egui::Event::PointerButton { button, pressed: true, .. }
+                    if matches!(button, egui::PointerButton::Extra1 | egui::PointerButton::Extra2) =>
+                {
+                    self.walk_the_road(button == egui::PointerButton::Extra1);
+                }
                 // The link suggestions take their keys first while they show.
                 egui::Event::Key { key, pressed: true, modifiers, .. } if !self.suggestion_key(key, modifiers) => {
                     self.key(ctx, key, modifiers)
                 }
                 _ => {}
             }
+        }
+    }
+
+    fn walk_the_road(&mut self, back: bool) {
+        let id = if back { "nav.back" } else { "nav.forward" };
+        if self.session.registry().get(id).is_some_and(|spec| (spec.enabled)(&self.session).is_none()) {
+            self.run(id, json!({}));
+            self.editor.reveal = true;
         }
     }
 

@@ -3057,3 +3057,15 @@ msgstr "Notițele păstrează o lățime confortabilă în loc să umple panoul"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Vizualizările de editare numerotează liniile în margine"
+
+msgid "Navigate Back"
+msgstr "Navighează înapoi"
+
+msgid "Navigate Forward"
+msgstr "Navighează înainte"
+
+msgid "no note to go back to"
+msgstr "nicio notiță la care să revii"
+
+msgid "no note to go forward to"
+msgstr "nicio notiță la care să avansezi"

@@ -3056,3 +3056,15 @@ msgstr "Белешке задржавају удобну ширину умест
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Прикази уређивања нумеришу редове белешке на маргини"
+
+msgid "Navigate Back"
+msgstr "Иди назад"
+
+msgid "Navigate Forward"
+msgstr "Иди напред"
+
+msgid "no note to go back to"
+msgstr "нема белешке за повратак"
+
+msgid "no note to go forward to"
+msgstr "нема белешке за одлазак напред"

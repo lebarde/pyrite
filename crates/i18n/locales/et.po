@@ -3051,3 +3051,15 @@ msgstr "Märkmed hoiavad mugavat laiust, selle asemel et paani täita"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Redigeerimisvaated nummerdavad read veerisel"
+
+msgid "Navigate Back"
+msgstr "Liigu tagasi"
+
+msgid "Navigate Forward"
+msgstr "Liigu edasi"
+
+msgid "no note to go back to"
+msgstr "pole märget, kuhu tagasi minna"
+
+msgid "no note to go forward to"
+msgstr "pole märget, kuhu edasi minna"

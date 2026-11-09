@@ -3057,3 +3057,15 @@ msgstr "Les notes mantenen una amplada còmoda en lloc d'omplir el panell"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Les vistes d'edició numeren les línies de la nota en un marge"
+
+msgid "Navigate Back"
+msgstr "Navega enrere"
+
+msgid "Navigate Forward"
+msgstr "Navega endavant"
+
+msgid "no note to go back to"
+msgstr "cap nota on tornar"
+
+msgid "no note to go forward to"
+msgstr "cap nota on avançar"

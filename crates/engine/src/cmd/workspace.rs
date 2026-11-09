@@ -156,7 +156,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("a new pane under the focused one, with a new tab; at most 16 panes")
             .keeps_document(),
         CommandSpec::new("workspace.focusOtherPane", "Focus Next Pane", "View › Panes", focus_other_pane)
-            .key("Mod+Alt+Right")
+            .key("Mod+Alt+P")
             .note("the pane after the focused one; after the last: the first")
             .when(split_open)
             .keeps_document(),

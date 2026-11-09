@@ -61,10 +61,15 @@ impl App {
     /// Where the tabs may go in the title bar at `full`: between the icon and the buttons at
     /// the right (the view, the right panel's toggle, the window's buttons).
     pub(crate) fn title_room(&mut self, full: Rect) -> (f32, f32) {
-        let lo = full.left() + self.ribbon_width() + 6.0 + Self::icon_side(full.height()) + GAP;
+        let lo = full.left() + self.road_left(full.height()) + 2.0 * (BUTTON + 2.0) + GAP;
         let window = if self.frameless { 3.0 * WINDOW_BUTTON + 6.0 } else { 0.0 };
         let hi = full.right() - window - (BUTTON + 4.0) - (BUTTON + 2.0) - GAP;
         (lo, hi)
+    }
+
+    /// Where the back and forward buttons start, right of Pyrite's icon.
+    fn road_left(&mut self, height: f32) -> f32 {
+        self.ribbon_width() + 6.0 + Self::icon_side(height) + 4.0
     }
 
     /// One of the title bar's buttons at `rect`: the command's icon (or `icon`), its label and
@@ -138,6 +143,17 @@ impl App {
                 Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)),
                 egui::Color32::WHITE,
             );
+        }
+
+        // Back and forward through what the tab has shown.
+        let mut road = full.left() + self.road_left(h);
+        for (id, icon) in [("nav.back", "arrow-left"), ("nav.forward", "arrow-right")] {
+            let r = Rect::from_center_size(pos2(road + BUTTON / 2.0, mid), Vec2::splat(BUTTON));
+            if self.title_button(ui, r, id, Some(icon), &[]) {
+                self.run(id, json!({}));
+                self.editor.reveal = true;
+            }
+            road += BUTTON + 2.0;
         }
 
         // Right, from the edge: the window's buttons, the right panel's toggle, the view.

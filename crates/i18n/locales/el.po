@@ -3061,3 +3061,15 @@ msgstr "Οι σημειώσεις κρατούν άνετο πλάτος αντ�
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Οι προβολές επεξεργασίας αριθμούν τις γραμμές στο περιθώριο"
+
+msgid "Navigate Back"
+msgstr "Πλοήγηση πίσω"
+
+msgid "Navigate Forward"
+msgstr "Πλοήγηση μπροστά"
+
+msgid "no note to go back to"
+msgstr "καμία σημείωση για επιστροφή"
+
+msgid "no note to go forward to"
+msgstr "καμία σημείωση για μετάβαση μπροστά"

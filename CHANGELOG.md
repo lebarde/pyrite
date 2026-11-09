@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-09 | #27: Back and Forward through what a tab has shown (keys, the title bar's arrows, the mouse's thumb buttons) |
 | 2026-11-09 | #26: brackets and Markdown marks close themselves, Settings › Editor gains the indent, readable line length and line numbers |
 | 2026-11-09 | #26: Tab and Shift+Tab indent, Delete Line, Paste Without Formatting, Insert Footnote, Callout, Math Block and Horizontal Rule, Toggle Comment, Clear Formatting |
 | 2026-11-09 | Owner's bug: `pyrite-cli -v` no longer stays among the arguments |

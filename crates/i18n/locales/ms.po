@@ -3049,3 +3049,15 @@ msgstr "Nota mengekalkan lebar yang selesa dan tidak memenuhi panel"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Paparan penyuntingan menomborkan baris di jidar"
+
+msgid "Navigate Back"
+msgstr "Navigasi ke belakang"
+
+msgid "Navigate Forward"
+msgstr "Navigasi ke hadapan"
+
+msgid "no note to go back to"
+msgstr "tiada nota untuk kembali"
+
+msgid "no note to go forward to"
+msgstr "tiada nota untuk ke hadapan"

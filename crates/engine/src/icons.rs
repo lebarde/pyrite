@@ -721,6 +721,8 @@ pub fn for_command(id: &str) -> &'static str {
         | "editor.setIndentWidth"
         | "editor.setReadableLength"
         | "editor.setLineNumbers" => "enter",
+        "nav.back" => "arrow-left",
+        "nav.forward" => "arrow-right",
         "edit.indent" => "arrow-right",
         "edit.unindent" => "arrow-left",
         "edit.deleteLine" => "trash",

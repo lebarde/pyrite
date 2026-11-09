@@ -3047,3 +3047,15 @@ msgstr "Ghi chú giữ độ rộng dễ chịu thay vì lấp đầy ngăn"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Các chế độ chỉnh sửa đánh số dòng ở lề"
+
+msgid "Navigate Back"
+msgstr "Quay lại"
+
+msgid "Navigate Forward"
+msgstr "Đi tới"
+
+msgid "no note to go back to"
+msgstr "không có ghi chú để quay lại"
+
+msgid "no note to go forward to"
+msgstr "không có ghi chú để đi tới"

@@ -3056,3 +3056,15 @@ msgstr "A jegyzetek kényelmes szélességűek maradnak a panel kitöltése hely
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "A szerkesztőnézetek a margón számozzák a sorokat"
+
+msgid "Navigate Back"
+msgstr "Vissza"
+
+msgid "Navigate Forward"
+msgstr "Előre"
+
+msgid "no note to go back to"
+msgstr "nincs jegyzet, ahová vissza lehetne lépni"
+
+msgid "no note to go forward to"
+msgstr "nincs jegyzet, ahová előre lehetne lépni"

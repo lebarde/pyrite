@@ -2,6 +2,7 @@
 //! `[[`, links rewritten on rename and move, mentions, bookmarks, search and the outline.
 
 use super::*;
+use pyrite_model::Pos;
 
 #[test]
 fn link_refactor_and_split_and_global_search_and_workspace_commands() {
@@ -530,4 +531,80 @@ fn a_links_preview_says_what_it_leads_to() {
     s.run("text.insert", &json!({"text": "unsaved"})).unwrap();
     assert!(preview(&mut s, json!({"target": "A"}))["text"].as_str().unwrap().contains("unsaved"));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+fn vault_with(name: &str, notes: &[&str]) -> (std::path::PathBuf, Session) {
+    let (dir, s) = temp_vault(name);
+    for n in notes {
+        std::fs::write(dir.join(n), format!("# {n}\nbody of {n}")).unwrap();
+    }
+    let mut s = s;
+    s.run("vault.refresh", &json!({})).unwrap();
+    (dir, s)
+}
+
+fn shown(s: &Session) -> String {
+    s.tab.path.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()
+}
+
+#[test]
+fn back_and_forward_walk_the_notes_a_tab_showed() {
+    let (_dir, mut s) = vault_with("road", &["A.md", "B.md", "C.md"]);
+    assert_eq!(s.by_shortcut("Mod+Alt+Left").map(|c| c.id), Some("nav.back"));
+    assert_eq!(s.by_shortcut("Mod+Alt+Right").map(|c| c.id), Some("nav.forward"));
+    assert!(s.run("nav.back", &json!({})).is_err(), "nowhere to go yet");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let caret = json!({"block": 1, "off": 3});
+    s.run("select.set", &json!({"anchor": caret, "focus": caret})).unwrap();
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    s.run("file.open", &json!({"path": "C.md"})).unwrap();
+    s.run("nav.back", &json!({})).unwrap();
+    assert_eq!(shown(&s), "B.md");
+    s.run("nav.back", &json!({})).unwrap();
+    assert_eq!(shown(&s), "A.md");
+    assert_eq!(s.tab.sel.focus, Pos::new(1, 3), "the caret comes back where it was");
+    assert!(s.run("nav.back", &json!({})).is_err());
+    s.run("nav.forward", &json!({})).unwrap();
+    s.run("nav.forward", &json!({})).unwrap();
+    assert_eq!(shown(&s), "C.md");
+    assert!(s.run("nav.forward", &json!({})).is_err());
+}
+
+#[test]
+fn opening_something_new_clears_the_way_forward() {
+    let (_dir, mut s) = vault_with("road-new", &["A.md", "B.md", "C.md"]);
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    s.run("nav.back", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "C.md"})).unwrap();
+    assert!(s.run("nav.forward", &json!({})).is_err());
+    s.run("nav.back", &json!({})).unwrap();
+    assert_eq!(shown(&s), "A.md");
+}
+
+#[test]
+fn each_tab_has_its_own_road() {
+    let (_dir, mut s) = vault_with("road-tabs", &["A.md", "B.md", "C.md"]);
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    s.run("file.open", &json!({"path": "C.md", "newTab": true})).unwrap();
+    assert!(s.run("nav.back", &json!({})).is_err(), "a new tab starts with no road");
+    s.run("workspace.prevTab", &json!({})).unwrap();
+    s.run("nav.back", &json!({})).unwrap();
+    assert_eq!(shown(&s), "A.md");
+}
+
+#[test]
+fn a_note_gone_is_passed_over_and_a_renamed_one_followed() {
+    let (dir, mut s) = vault_with("road-gone", &["A.md", "B.md", "C.md"]);
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    s.run("file.open", &json!({"path": "C.md"})).unwrap();
+    std::fs::remove_file(dir.join("B.md")).unwrap();
+    s.run("nav.back", &json!({})).unwrap();
+    assert_eq!(shown(&s), "A.md");
+    s.run("file.rename", &json!({"to": "Z.md"})).unwrap();
+    s.run("file.open", &json!({"path": "C.md"})).unwrap();
+    s.run("nav.back", &json!({})).unwrap();
+    assert_eq!(shown(&s), "Z.md");
 }

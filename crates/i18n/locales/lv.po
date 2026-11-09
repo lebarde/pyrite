@@ -3056,3 +3056,15 @@ msgstr "Piezīmes saglabā ērtu platumu, nevis aizpilda rūti"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Rediģēšanas skati numurē rindas malā"
+
+msgid "Navigate Back"
+msgstr "Pāriet atpakaļ"
+
+msgid "Navigate Forward"
+msgstr "Pāriet uz priekšu"
+
+msgid "no note to go back to"
+msgstr "nav piezīmes, uz kuru atgriezties"
+
+msgid "no note to go forward to"
+msgstr "nav piezīmes, uz kuru pāriet"

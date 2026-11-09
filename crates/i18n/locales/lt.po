@@ -3057,3 +3057,15 @@ msgstr "Užrašai išlaiko patogų plotį, užuot užpildę skydelį"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Redagavimo rodiniai numeruoja eilutes paraštėje"
+
+msgid "Navigate Back"
+msgstr "Eiti atgal"
+
+msgid "Navigate Forward"
+msgstr "Eiti pirmyn"
+
+msgid "no note to go back to"
+msgstr "nėra užrašo, į kurį grįžti"
+
+msgid "no note to go forward to"
+msgstr "nėra užrašo, į kurį eiti pirmyn"

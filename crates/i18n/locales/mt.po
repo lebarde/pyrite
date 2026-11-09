@@ -3062,3 +3062,15 @@ msgstr "In-noti jżommu wisa' komdu minflok jimlew il-pannell"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Il-veduti tal-editjar jinnumeraw il-linji fil-marġni"
+
+msgid "Navigate Back"
+msgstr "Mur lura"
+
+msgid "Navigate Forward"
+msgstr "Mur 'il quddiem"
+
+msgid "no note to go back to"
+msgstr "l-ebda nota biex terġa' lura"
+
+msgid "no note to go forward to"
+msgstr "l-ebda nota biex tmur 'il quddiem"

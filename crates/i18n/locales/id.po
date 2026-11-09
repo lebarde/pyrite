@@ -3051,3 +3051,15 @@ msgstr "Catatan mempertahankan lebar yang nyaman alih-alih memenuhi panel"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Tampilan penyuntingan memberi nomor baris di margin"
+
+msgid "Navigate Back"
+msgstr "Navigasi mundur"
+
+msgid "Navigate Forward"
+msgstr "Navigasi maju"
+
+msgid "no note to go back to"
+msgstr "tidak ada catatan untuk kembali"
+
+msgid "no note to go forward to"
+msgstr "tidak ada catatan untuk maju"

@@ -417,6 +417,11 @@ fn new(s: &mut Session, v: New) -> CmdResult {
 /// changes): opening a note that another tab shows makes that tab active. `newTab` opens it in
 /// a new tab after the active one.
 fn open(s: &mut Session, v: Open) -> CmdResult {
+    crate::cmd::nav::recording(s, |s| open_here(s, v))
+}
+
+/// [`open`], without leaving a trace on the tab's road (`nav.back`, `nav.forward`).
+pub(crate) fn open_here(s: &mut Session, v: Open) -> CmdResult {
     let raw = &*v.path;
     let path = resolve_path(s, raw);
     let new_tab = v.new_tab == Some(true) || s.tab.pinned;

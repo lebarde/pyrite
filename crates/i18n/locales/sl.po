@@ -3057,3 +3057,15 @@ msgstr "Zapiski ohranijo udobno širino, namesto da zapolnijo podokno"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Pogledi za urejanje oštevilčijo vrstice na robu"
+
+msgid "Navigate Back"
+msgstr "Pojdi nazaj"
+
+msgid "Navigate Forward"
+msgstr "Pojdi naprej"
+
+msgid "no note to go back to"
+msgstr "ni zapiska za vrnitev"
+
+msgid "no note to go forward to"
+msgstr "ni zapiska za pot naprej"

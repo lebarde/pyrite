@@ -3049,3 +3049,15 @@ msgstr "Noter beholder en behagelig bredde i stedet for at fylde ruden"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Redigeringsvisningerne nummererer notens linjer i en margen"
+
+msgid "Navigate Back"
+msgstr "Naviger tilbage"
+
+msgid "Navigate Forward"
+msgstr "Naviger frem"
+
+msgid "no note to go back to"
+msgstr "ingen note at gå tilbage til"
+
+msgid "no note to go forward to"
+msgstr "ingen note at gå frem til"

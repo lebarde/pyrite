@@ -3065,3 +3065,15 @@ msgstr "Coinníonn nótaí leithead compordach in ionad an phána a líonadh"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Uimhríonn na hamhairc eagarthóireachta na línte sa chiumhais"
+
+msgid "Navigate Back"
+msgstr "Téigh siar"
+
+msgid "Navigate Forward"
+msgstr "Téigh ar aghaidh"
+
+msgid "no note to go back to"
+msgstr "níl aon nóta le dul siar air"
+
+msgid "no note to go forward to"
+msgstr "níl aon nóta le dul ar aghaidh chuige"

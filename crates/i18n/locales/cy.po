@@ -3065,3 +3065,15 @@ msgstr "Mae nodiadau'n cadw lled cyfforddus yn lle llenwi'r cwarel"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Mae'r golygon golygu yn rhifo'r llinellau mewn ymyl"
+
+msgid "Navigate Back"
+msgstr "Mynd yn ôl"
+
+msgid "Navigate Forward"
+msgstr "Mynd ymlaen"
+
+msgid "no note to go back to"
+msgstr "dim nodyn i fynd yn ôl ato"
+
+msgid "no note to go forward to"
+msgstr "dim nodyn i fynd ymlaen ato"

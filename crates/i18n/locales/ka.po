@@ -3052,3 +3052,15 @@ msgstr "ჩანაწერები ინარჩუნებს კომ�
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "რედაქტირების ხედები ნომრავს ხაზებს აშიაზე"
+
+msgid "Navigate Back"
+msgstr "უკან გადასვლა"
+
+msgid "Navigate Forward"
+msgstr "წინ გადასვლა"
+
+msgid "no note to go back to"
+msgstr "დასაბრუნებელი ჩანაწერი არ არის"
+
+msgid "no note to go forward to"
+msgstr "წინ გადასასვლელი ჩანაწერი არ არის"

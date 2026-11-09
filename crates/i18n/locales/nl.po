@@ -3057,3 +3057,15 @@ msgstr "Notities houden een prettige breedte in plaats van het paneel te vullen"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "De bewerkweergaven nummeren de regels in een marge"
+
+msgid "Navigate Back"
+msgstr "Terug navigeren"
+
+msgid "Navigate Forward"
+msgstr "Vooruit navigeren"
+
+msgid "no note to go back to"
+msgstr "geen notitie om naar terug te gaan"
+
+msgid "no note to go forward to"
+msgstr "geen notitie om naar vooruit te gaan"

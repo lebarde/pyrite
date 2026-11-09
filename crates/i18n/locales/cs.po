@@ -3054,3 +3054,15 @@ msgstr "Poznámky si drží pohodlnou šířku místo vyplnění panelu"
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "Editační zobrazení číslují řádky poznámky na okraji"
+
+msgid "Navigate Back"
+msgstr "Přejít zpět"
+
+msgid "Navigate Forward"
+msgstr "Přejít vpřed"
+
+msgid "no note to go back to"
+msgstr "žádná poznámka, na kterou se vrátit"
+
+msgid "no note to go forward to"
+msgstr "žádná poznámka, na kterou přejít vpřed"

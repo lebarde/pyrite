@@ -41,6 +41,8 @@ pub struct Tab {
     pub(crate) history: Vec<Arc<Snapshot>>,
     pub(crate) redo: Vec<Arc<Snapshot>>,
     pub(crate) typing_open: bool,
+    /// Where it has been ([`crate::cmd::nav`]).
+    pub(crate) visits: crate::cmd::nav::Visits,
     /// The graph view it shows instead of its note (`graph.openGlobal`, `graph.openLocal`).
     pub graph_view: Option<GraphView>,
     /// The canvas it shows (`canvas.*`).
@@ -390,7 +392,9 @@ impl Session {
 
     /// A file or folder moved: the parked tabs showing it (or a note inside it) follow.
     pub(crate) fn tabs_moved(&mut self, from: &Path, to: &Path) {
+        self.tab.visits.moved(from, to);
         for p in &mut self.tabs.others {
+            p.visits.moved(from, to);
             if let Some(new) = p.path.as_deref().and_then(|cur| moved_path(cur, from, to)) {
                 p.path = Some(new);
             }

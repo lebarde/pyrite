@@ -3038,3 +3038,15 @@ msgstr "노트가 창을 채우지 않고 읽기 좋은 너비를 유지합니�
 
 msgid "The editing views number the note's lines in a margin"
 msgstr "편집 보기에서 여백에 노트의 줄 번호를 표시합니다"
+
+msgid "Navigate Back"
+msgstr "뒤로 이동"
+
+msgid "Navigate Forward"
+msgstr "앞으로 이동"
+
+msgid "no note to go back to"
+msgstr "돌아갈 노트가 없습니다"
+
+msgid "no note to go forward to"
+msgstr "앞으로 갈 노트가 없습니다"

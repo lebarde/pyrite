@@ -26,6 +26,15 @@ pub fn verbose_from_env() -> bool {
     std::env::var_os("PYRITE_VERBOSE").is_some_and(|v| !v.is_empty() && v != "0")
 }
 
+/// Whether the command line asks for diagnostics. The options that do so (`--verbose`, `-v`,
+/// anywhere) leave it: nothing else reads them, and what is left is taken for commands, options
+/// and notes to open.
+pub fn take_verbose<S: PartialEq<str>>(args: &mut Vec<S>) -> bool {
+    let before = args.len();
+    args.retain(|a| *a != *"--verbose" && *a != *"-v");
+    args.len() != before
+}
+
 /// One line on standard error, when verbose.
 pub fn debug(msg: &str) {
     if verbose() {
@@ -93,6 +102,20 @@ impl Timer {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// `-v` was seen, then left among the arguments: Pyrite tried to open a note called `-v`,
+    /// and so didn't open the last vault; `pyrite-cli` took it for a command.
+    #[test]
+    fn both_spellings_of_verbose_leave_the_command_line() {
+        for option in ["-v", "--verbose"] {
+            let mut args = vec![option.to_string(), "note.md".to_string()];
+            assert!(take_verbose(&mut args), "{option}");
+            assert_eq!(args, ["note.md"], "{option}");
+        }
+        let mut args = vec!["note.md".to_string()];
+        assert!(!take_verbose(&mut args));
+        assert_eq!(args, ["note.md"]);
+    }
 
     #[test]
     fn lines_are_cut_at_char_boundaries() {

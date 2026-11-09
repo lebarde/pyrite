@@ -86,8 +86,7 @@ enum Failure {
 
 fn main() -> ExitCode {
     let mut args: Vec<OsString> = std::env::args_os().skip(1).collect();
-    let verbose = pyrite_engine::log::verbose_from_env() || args.iter().any(|a| a == "--verbose" || a == "-v");
-    args.retain(|a| a != "--verbose");
+    let verbose = pyrite_engine::log::take_verbose(&mut args) || pyrite_engine::log::verbose_from_env();
     pyrite_engine::log::set_verbose(verbose);
     // The help and messages in the user's language (PYRITE_LANG, the choice made in the
     // window, else the system's); JSON output stays as it is.

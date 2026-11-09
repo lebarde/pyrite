@@ -44,6 +44,17 @@ fn bad_usage_exits_2() {
 }
 
 #[test]
+fn both_spellings_of_verbose_leave_the_command_line() {
+    for option in ["-v", "--verbose"] {
+        for args in [[option, "--version"], ["--version", option]] {
+            let out = cli().args(args).output().unwrap();
+            assert!(out.status.success(), "{args:?}: {}", String::from_utf8_lossy(&out.stderr));
+            assert!(String::from_utf8_lossy(&out.stdout).starts_with("pyrite-cli "), "{args:?}");
+        }
+    }
+}
+
+#[test]
 fn convert_round_trip() {
     let dir = std::env::temp_dir().join(format!("pyrite-cli-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();

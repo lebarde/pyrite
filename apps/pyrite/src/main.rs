@@ -98,7 +98,7 @@ usage: pyrite [options] [NOTE | FOLDER]...
 fn main() -> ExitCode {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     // Diagnostics first, so that opening the vault is logged too.
-    let verbose = take_verbose(&mut args) || pyrite_engine::log::verbose_from_env();
+    let verbose = pyrite_engine::log::take_verbose(&mut args) || pyrite_engine::log::verbose_from_env();
     pyrite_engine::log::set_verbose(verbose);
     let mut session = remembered_session();
     let control = match open_as_asked(&mut session, &args) {
@@ -143,14 +143,6 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
-}
-
-/// Whether the command line asks for diagnostics. The options that do so leave it: nothing else
-/// reads them, and what is left is taken for options and notes to open.
-fn take_verbose(args: &mut Vec<String>) -> bool {
-    let before = args.len();
-    args.retain(|a| a != "--verbose" && a != "-v");
-    args.len() != before
 }
 
 /// A session with what the last ones left: vaults, commands, snapshots, workspace, language
@@ -390,23 +382,4 @@ fn pick_folder(start: Option<&std::path::Path>) -> Option<std::path::PathBuf> {
         dialog = dialog.set_directory(dir);
     }
     dialog.pick_folder()
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    /// `-v` was seen, then left among the arguments: Pyrite tried to open a note called `-v`,
-    /// and so didn't open the last vault.
-    #[test]
-    fn both_spellings_of_verbose_leave_the_command_line() {
-        for option in ["-v", "--verbose"] {
-            let mut args = vec![option.to_string(), "note.md".to_string()];
-            assert!(take_verbose(&mut args), "{option}");
-            assert_eq!(args, ["note.md"], "{option}");
-        }
-        let mut args = vec!["note.md".to_string()];
-        assert!(!take_verbose(&mut args));
-        assert_eq!(args, ["note.md"]);
-    }
 }

@@ -1,6 +1,6 @@
 # Pyrite roadmap
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-09 · **Change:** minor (milestone P begun) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-10 · **Change:** minor (#26 and #27) · **Target:** Obsidian 1.8.10
 
 **Stage: alpha** (version 0.5.0), reached on 2026-11-04 by the owner's call. A new version is decided; see below.
 
@@ -44,19 +44,19 @@ Done: the skeleton and vault model (M0, M1), Markdown editing and rendering (M2)
 |---|---|---|---|
 | M7 | Platforms, packaging, PDF export, 1.0 release (#10, #13) | in progress; the release is the owner's call | ~22 h |
 | R | Refactoring ([refactoring.md](docs/refactoring.md), #23): long functions, crate boundaries, explanations | R1–R6 done, R7 and R8 under way | ~12 h |
-| P | The widened catalog (#25–#31, [inventory](docs/obsidian-inventory.md)) | under way (#26) | ~185 h |
+| P | The widened catalog (#25–#31, [inventory](docs/obsidian-inventory.md)) | under way (#26 and #27 but for Vim and the rest of the URI scheme) | ~165 h |
 | B | Bases (#24) | not started, after the target | ~120 h |
 | X | Extensions and the Obsidian plugin bridge ([extensions.md](docs/extensions.md), #14) | designed | ~465 h |
 
-## Numbers (2026-11-09)
+## Numbers (2026-11-10)
 
 Measured by a tool that can be re-run. Never present an estimate as a measurement.
 
 | Number | Value | Source |
 |---|---|---|
-| Catalog coverage | 59.8 % (125 / 209); the rows come from public documentation, and a covered row says a command exists, not that it matches Obsidian in depth | `cargo xtask parity`, [checklist](docs/parity-checklist.md) |
-| Commands, tests | 303 commands, 664 tests | `cargo xtask stats` |
-| Code | 75,534 lines of Rust, 49,196 of them code outside the tests, in 13 crates | `cargo xtask stats` |
+| Catalog coverage | 68.9 % (144 / 209); the rows come from public documentation, and a covered row says a command exists, not that it matches Obsidian in depth | `cargo xtask parity`, [checklist](docs/parity-checklist.md) |
+| Commands, tests | 319 commands, 716 tests | `cargo xtask stats` |
+| Code | 78,038 lines of Rust, 50,683 of them code outside the tests, in 13 crates | `cargo xtask stats` |
 | Speed | every frame within 16 ms on colossal data | `cargo xtask bench`, [performance.md](docs/performance.md) |
 
 ## Where things are

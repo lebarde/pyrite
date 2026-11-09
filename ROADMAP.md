@@ -2,7 +2,7 @@
 
 **Stage: alpha** (the owner's call, 2026-11-04) · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests and in the owner's hand use since 2026-10-21; the work goes towards beta
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#10: Bash completion) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#22: the catalog widened) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -21,18 +21,19 @@ under Wayland (confirmed by the owner) are done. No known bug blocks beta.
 
 ## Planned next
 
-The catalog is covered; the work now goes into depth, safety and the code's shape. In the
-order of [gaps.md](docs/gaps.md):
+The [inventory](docs/obsidian-inventory.md) of 2026-11-09 widened the catalog: what Obsidian has and Pyrite doesn't is now listed and ranked. In the order of [gaps.md](docs/gaps.md):
 
 1. The owner's bug reports ([bugs/](bugs/)).
 2. Towards beta: the depth gaps are done; other platforms (#10).
 3. Other platforms (#10), then the extension prototype X0 (#14), now that R1–R3 are done.
+4. The widened catalog (milestone P): editing and settings (#26), links and navigation (#27), files (#28), then core plugins (#25), search (#29), canvas (#30), media (#31).
+5. Later: Bases (#24), which Obsidian gained after 1.8.10.
 
 ## Headline numbers (2026-10-22, evening)
 
 | Number | Value | Kind |
 |---|---|---|
-| Catalog coverage | 100% (91 / 91) | measured (`cargo xtask parity`); depth varies: see [gaps.md](docs/gaps.md) |
+| Catalog coverage | 52.2% (109 / 209, widened on 2026-11-09) | measured (`cargo xtask parity`); the catalog's rows come from public documentation; depth varies: see [gaps.md](docs/gaps.md) |
 | Feature depth (weighted) | ~52% | estimated ([method](docs/target-app-parity.md#method)), ±10 points |
 | Ready for real work | ~70% (essentials), ~50% (mainstream) | estimated ([readiness](docs/target-app-parity.md#readiness-numbers)) |
 | Commands / tests / code | 202 commands, 357 tests, 46.7k lines of Rust (11 crates) | measured (`cargo xtask stats`) |
@@ -63,6 +64,8 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-09 | **Catalog widened** (#22): 209 features from public documentation, 52.2 % covered ([inventory](docs/obsidian-inventory.md)); a separate list for what came after 1.8.10, Bases first; gaps #24–#32, milestones P and B |
+| 2026-11-09 | Owner's bug: `Mod+G` and `Mod+Shift+G` walk the note and its two graphs |
 | 2026-11-09 | #10: Bash completion for both command lines (`--completions bash`: options, folders, `pyrite-cli`'s subcommands and command ids; `engine::completions`); the Nix package installs it and now holds `pyrite-cli` |
 | 2026-11-06 | #23: the frame, the palette, the inline and TeX parsers and the graph's frame cut into steps; each main crate opens on its story, `docs/tour.md` follows a key press to the disk, `cargo doc` joins the gate |
 | 2026-11-06 | #12 closed: card and arrow colours in the board's menu, arrows edited, ends dragged to other cards, several cards selected, moved and removed at once |

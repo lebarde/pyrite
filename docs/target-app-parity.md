@@ -33,7 +33,7 @@ a typical user's time in the area (the column sums to 100).
 | Navigation & Search (Quick Switcher, search, palette) | 10 | 55% | ~15 | fuzzy command palette and Quick Switcher, find/replace in the note, search pane with a query language, tags pane, outline, regex and `line:`/`section:`, replace across files, bookmarks and their groups, random note |
 | Visualizations & Properties (Graph, Canvas, YAML) | 10 | 45% | ~30 | typed properties (panel and note), tags pane, global and local graph (filters, animation, SVG export, time-lapse), Canvas (JSON Canvas) · missing: force settings and groups (#11), canvas depth (#12) |
 
-Weighted feature depth: **Σ weight × parity / 100 ≈ 51%** (was ≈ 42% before the search pane, panels, embeds, graph and canvas; ≈ 39% on 2026-10-20, ≈ 9.5% on 2026-10-17). The catalog's 100 % is coverage of 79 listed features, not this depth ([gaps.md](gaps.md) #22).
+Weighted feature depth: **Σ weight × parity / 100 ≈ 51%** (was ≈ 42% before the search pane, panels, embeds, graph and canvas; ≈ 39% on 2026-10-20, ≈ 9.5% on 2026-10-17). The catalog (52.2 % of 209 features since 2026-11-09) measures coverage of listed features, not this depth ([gaps.md](gaps.md) #22).
 
 ## Readiness numbers
 

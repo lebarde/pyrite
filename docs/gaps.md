@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#10: Bash completion) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#22: the catalog widened; #24–#32 added) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -18,17 +18,26 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | 10 | **macOS, Windows and web builds; packaging** | — | Linux built and run; Windows cross-built, its tests passing under Wine, the window not yet tried; macOS type-checked for both architectures, neither linked nor run; a web app (`apps/pyrite-web`, a vault kept in the browser, a few MB) run in Chromium; the application icon is the owner's `assets/pyrite.svg` (`pyrite --install-desktop` gives Wayland desktops its desktop entry), Bash completes both command lines (`--completions bash`, installed by the Nix package), no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
 | 13 | **PDF export, the rest** | — | `file.exportPdf`: A4/Letter, typography of Reading view, fonts embedded, text searchable, code in colour, callouts (with their icons), tasks' boxes, footnotes, math, Mermaid, pictures, page numbers, tables; no margins or landscape setting | sharing | ~2 | [file-format-parity.md](file-format-parity.md) |
 | 23 | **Code review of 2026-10-23, the rest** | — | measured (`cargo xtask bench`, `cargo xtask stats --comments --functions`) and performance done (R5: every frame within budget on 20,000 notes, 200,000 lines, 10,000 cards, 100 tabs; [performance.md](performance.md)); quick wins done (R6), the eleven longest functions cut (R7), crate narratives and a tour of the code begun (R8, [tour.md](tour.md)); left: the other long functions and the crate boundaries (R7), the rest of the explanations (R8) | the code's shape and its transmission | ~12 | [refactoring.md](refactoring.md) |
-| 22 | **Catalog breadth** | — | the catalog lists 79 features, all covered; Obsidian 1.8.10 has many more (the gaps #18–#21 among them). Extending it by black-box observation lowers the coverage percentage and the `PARITY_FLOOR` with it (expected, agreed by the owner) | the 100 % overstates parity | ~4 | [parity-checklist.md](parity-checklist.md) |
+| 22 | **Catalog breadth** | — | widened on 2026-11-09 from public documentation to 209 features (52.2 % covered, `PARITY_FLOOR` lowered with it, as agreed by the owner); left: confirm the rows by black-box observation of Obsidian 1.8.10 | the percentage rests on documentation, not on observation | ~4 | [obsidian-inventory.md](obsidian-inventory.md) |
+| 26 | **Editing commands and editor settings** | — | list items can't be indented with Tab; no delete line, paste as plain text, auto-pairing, insert footnote or callout, readable line length, line numbers; Vim bindings | everyday writing | ~50 (Vim ~30 of it) | [obsidian-inventory.md](obsidian-inventory.md#editing-gap-26) |
+| 27 | **Links and navigation** | — | no back and forward; no block links created or suggested; one link format; `pyrite://` links can't be opened from outside | moving through a vault | ~20 | [obsidian-inventory.md](obsidian-inventory.md#links-and-navigation-gap-27) |
+| 28 | **File explorer and file settings** | — | no drag to move, no multiple selection, no excluded files, one trash | organizing a vault | ~15 | [obsidian-inventory.md](obsidian-inventory.md#files-gap-28) |
+| 25 | **Core plugins left** | — | Note Composer's merge, Workspaces, Unique notes, Slides, Audio recorder, daily note settings, Format converter, plugin switches | what a mainstream user turns on | ~30 | [obsidian-inventory.md](obsidian-inventory.md#core-plugins-left-gap-25) |
+| 29 | **Search options** | — | no sort, explanation, collapse, context, copy or recent searches around the query language | finding notes | ~6 | [obsidian-inventory.md](obsidian-inventory.md#search-gap-29) |
+| 30 | **Canvas, the next layer** | — | no duplicate, align, arrange, snap, card converted to a file, PNG export | boards | ~15 | [obsidian-inventory.md](obsidian-inventory.md#canvas-gap-30) |
+| 31 | **Media in notes** | — | audio, video and PDF are attachments nothing shows; pictures have no tab of their own; external pictures aren't fetched | notes with media | ~60; dependencies are the owner's | [obsidian-inventory.md](obsidian-inventory.md#media-gap-31) |
+| 24 | **Bases** (after 1.8.10; reserved for later, owner's request) | — | absent: `.base` files, table, cards, list and kanban views, filters, formulas, groups, summaries (`LATER` in the catalog, not counted in the percentage) | database-like views, the most visible feature Obsidian gained since the target | ~120 | [obsidian-inventory.md](obsidian-inventory.md#bases-after-1810-owners-request-reserved-for-later) |
+| 32 | **Services around the app** (owner's decisions) | — | Sync, Publish, Web viewer, Importer, Web Clipper, mobile apps: each needs a decision before it is work | users of these services | — | [obsidian-inventory.md](obsidian-inventory.md#services-and-ecosystem-gaps-14-32) |
 | 14 | **Extensions and the Obsidian plugin bridge** | — | designed only ([extensions.md](extensions.md)); R2 and R3 done (#17) | the plugin ecosystem | ~465 | [extensions.md](extensions.md) |
 
 ## By kind
 
 - **Data safety and performance:** none open (#15, #16, #21 closed)
 - **Code health:** #23 (#17 closed)
-- **Editor and Markdown:** none open (#18, #20 closed)
-- **Vault, links and navigation:** none open (#19 closed)
-- **Metadata and visualizations:** none open (#11, #12 closed)
-- **Platform and ecosystem:** #10, #13, #14, #22
+- **Editor and Markdown:** #26, #31 (#18, #20 closed)
+- **Vault, links and navigation:** #27, #28, #29 (#19 closed)
+- **Metadata and visualizations:** #24, #30 (#11, #12 closed)
+- **Platform and ecosystem:** #10, #13, #14, #22, #25, #32
 
 ## Closed
 
@@ -63,6 +72,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-09 | minor | #22: catalog widened from public documentation; #24–#32 added from [the inventory](obsidian-inventory.md), Bases among them |
 | 2026-11-09 | minor | #10 narrowed: Bash completion for `pyrite` and `pyrite-cli` |
 | 2026-11-06 | minor | #23 narrowed: five more functions cut, crate narratives, a tour of the code |
 | 2026-11-06 | minor | #12 closed |

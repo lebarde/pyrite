@@ -1,6 +1,6 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (alpha) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-09 · **Change:** minor (milestones P and B) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
@@ -19,6 +19,7 @@ shape.
 4. **Towards beta:** Markdown rendering (#18: math, Mermaid; callouts, code highlighting and
    footnotes done), then search, settings, properties, panes, navigation and editor depth (#6–#9, #19,
    #20), and a wider catalog (#22).
+6. **P: the widened catalog** (2026-11-09): the [inventory](obsidian-inventory.md) names what Obsidian has and Pyrite doesn't; the coverage is now 52.2 % of 209 features. Everyday writing and navigation first (#26, #27, #28), then the core plugins, search, canvas and media (#25, #29, #30, #31). Bases (#24) are reserved for later.
 5. **X: extensions** (prototype X0 first) when scheduled, after R2 and R3
    ([extensions.md](extensions.md)).
 
@@ -53,12 +54,15 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 | S | Data safety and speed: the vault index in linear time, changes made outside Pyrite detected and never overwritten, file recovery ([gaps.md](gaps.md) #15, #16, #21) | complete (S1–S3, 2026-10-21) | 0 h |
 | R | Refactoring: R1 tabs as values, R2 command traits as flags, R3 typed parameters, R4 long UI functions ([refactoring.md](refactoring.md)) | in progress: R1 and R2 done | ~10 h |
 | T | CSS theming and visual polish: theme vocabulary review, built-in light/dark refinement, theme settings | in progress: coherent CSS subset, vocabulary as data, variable tiers, accent/size/font settings (T1–T4, [theming.md](theming.md)), fonts and appearance in the settings window; left: more bundled fonts, side-by-side comparison (#5) | ~8 h |
+| P | The widened catalog: editing and settings (#26), links and navigation (#27), files (#28), core plugins (#25), search (#29), canvas (#30), media (#31) ([obsidian-inventory.md](obsidian-inventory.md)) | not started | ~195 h |
+| B | Bases (#24): `.base` files, expression language, table, cards, list and kanban views; after the target, reserved for later | not started | ~120 h |
 | X | Extensions (WASM) and the Obsidian plugin bridge: X0 prototype, X1–X2 core, X3–X4 bridge levels 1–2, X5 compatibility campaign ([extensions.md](extensions.md)) | designed; after R2 and R3 | ~465 h |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-09 | minor | Milestones P (the widened catalog) and B (Bases, for later) |
 | 2026-11-04 | minor | Alpha reached (the owner's call) |
 | 2026-10-22 | minor | M2: code highlighting and footnotes |
 | 2026-10-21 | minor | R1 done (pane tree); M5 narrowed |

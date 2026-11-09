@@ -10,8 +10,9 @@ use serde_json::{Value, json};
 
 use crate::Registry;
 
-/// The parity percentage may never fall below this. Raise it when you close gaps; never lower it.
-pub const PARITY_FLOOR: f64 = 100.0;
+/// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
+/// when the catalog widens (gap #22, agreed by the owner): on 2026-11-09, from 100 to this.
+pub const PARITY_FLOOR: f64 = 52.2;
 
 /// `Area|Group|Feature|command id`
 pub const CATALOG: &str = "\
@@ -124,6 +125,172 @@ Tools|Notes|Word Count|tools.wordCount
 Tools|Notes|Insert Template|tools.insertTemplate
 Tools|Notes|Open Daily Note|tools.openDailyNote
 Tools|Agent|Inspect Agent Control|tools.agentControl
+File|Explorer|Expand All|files.expandAll
+File|Explorer|Collapse All|files.collapseAll
+File|Explorer|Auto-reveal the Active File|files.setAutoReveal
+File|Explorer|Select Several Files|files.select
+File|Explorer|Move by Dragging|files.moveDragged
+File|Explorer|Open to the Right|file.openToRight
+File|Explorer|Open in Default App|file.openInDefaultApp
+File|Note Composer|Merge Notes|file.merge
+File|Note Composer|Composer Options|composer.setOptions
+File|Settings|Excluded Files|files.setExcluded
+File|Settings|Deleted Files Location|files.setDeletedLocation
+File|Settings|Confirm File Deletion|files.setConfirmDelete
+File|Settings|Show All File Types|files.setShowAllTypes
+File|Settings|Override Config Folder|files.setConfigFolder
+File|Settings|Rebuild Vault Cache|vault.rebuildCache
+Edit|Lines|Delete Line|edit.deleteLine
+Edit|Lists|Indent List Item|edit.indent
+Edit|Lists|Unindent List Item|edit.unindent
+Edit|Clipboard|Paste Without Formatting|edit.pastePlain
+Edit|Settings|Convert Pasted HTML to Markdown|editor.setConvertHtml
+Edit|Settings|Auto-pair Brackets|editor.setAutoPairBrackets
+Edit|Settings|Auto-pair Markdown Syntax|editor.setAutoPairMarkdown
+Edit|Settings|Smart Lists|editor.setSmartLists
+Edit|Settings|Indent Using Tabs|editor.setIndentTabs
+Edit|Settings|Indent Visual Width|editor.setIndentWidth
+Edit|Settings|Vim Key Bindings|editor.setVim
+Edit|Settings|Always Focus New Tabs|editor.setFocusNewTabs
+Format|Insert|Insert Footnote|format.insertFootnote
+Format|Insert|Insert Callout|format.insertCallout
+Format|Insert|Insert Math Block|format.insertMath
+Format|Insert|Insert Horizontal Rule|format.insertRule
+Format|Inline|Toggle Comment|format.toggleComment
+Format|Inline|Clear Formatting|format.clear
+Links|Navigation|Navigate Back|nav.back
+Links|Navigation|Navigate Forward|nav.forward
+Links|Creation|Copy Link to Block|link.copyBlockLink
+Links|Creation|Copy Link to Heading|link.copyHeadingLink
+Links|Suggestions|Block Links While Typing|link.suggestBlocks
+Links|Suggestions|Headings of the Whole Vault While Typing|link.suggestVaultHeadings
+Links|Settings|New Link Format|files.setNewLinkFormat
+Links|Settings|Use Wikilinks|files.setUseWikilinks
+Links|Refactor|Rename a Heading and Its Links|link.renameHeading
+Links|URI|Open a Note by URI|uri.open
+Links|URI|Create a Note by URI|uri.new
+Links|URI|Open the Daily Note by URI|uri.daily
+Links|URI|Search by URI|uri.search
+Links|URI|Allow URI Callbacks|uri.setCallbacks
+Canvas|Board|Duplicate Cards|canvas.duplicate
+Canvas|Board|Align Cards|canvas.align
+Canvas|Board|Distribute and Arrange Cards|canvas.arrange
+Canvas|Board|Convert a Card to a File|canvas.convertToFile
+Canvas|Board|Swap a Card's File|canvas.swapFile
+Canvas|Board|Narrow a Note Card to a Heading or Block|canvas.narrowCard
+Canvas|Board|Follow a Connection|canvas.followArrow
+Canvas|Board|Group Background Image|canvas.setGroupBackground
+Canvas|Board|Snap to Grid and Objects|canvas.setSnap
+Canvas|Board|Read-only Board|canvas.setReadOnly
+Canvas|Board|Zoom to Selection|canvas.zoomToSelection
+Canvas|Board|Jump to a Group|canvas.jumpToGroup
+Canvas|Board|Export as PNG|canvas.exportPng
+Embeds|Media|Audio Player in a Note|embed.audio
+Embeds|Media|Video Player in a Note|embed.video
+Embeds|Media|PDF Shown in a Note or Tab|embed.pdf
+Embeds|Media|Picture in Its Own Tab|file.openImage
+Embeds|Media|External Pictures|embed.externalImage
+Search|Options|Sort Results|search.setSort
+Search|Options|Explain Search Term|search.setExplain
+Search|Options|Collapse Results|search.setCollapsed
+Search|Options|Show More Context|search.setContext
+Search|Options|Copy Search Results|search.copyResults
+Search|Options|Search the Selected Text|search.selection
+Search|Options|Recent Searches|search.recent
+View|Panes|Open in New Window|workspace.openInWindow
+View|App|Zoom In|app.zoomIn
+View|App|Zoom Out|app.zoomOut
+View|App|Reset Zoom|app.zoomReset
+View|Editor|Readable Line Length|editor.setReadableLength
+View|Editor|Line Numbers|editor.setLineNumbers
+View|Editor|Indentation Guides|editor.setIndentGuides
+View|Editor|Fold Heading and Indent Settings|editor.setFolding
+View|Editor|Right-to-left Text|editor.setRtl
+View|Appearance|Show or Configure the Ribbon|appearance.setRibbon
+View|Appearance|Window Frame Style|appearance.setFrame
+View|Appearance|Translucent Window|appearance.setTranslucent
+View|Appearance|Custom App Icon|appearance.setAppIcon
+View|Hotkeys|Several Keys per Command|hotkeys.add
+View|Settings|Core Plugin Switches|plugins.setCorePlugin
+Tools|Notes|Insert Current Date|tools.insertDate
+Tools|Notes|Insert Current Time|tools.insertTime
+Tools|Notes|New Unique Note|tools.newUniqueNote
+Tools|Notes|Unique Note Settings|tools.setUniqueNote
+Tools|Daily Notes|Daily Note Settings|tools.setDailyNote
+Tools|Daily Notes|Previous Daily Note|tools.previousDailyNote
+Tools|Daily Notes|Next Daily Note|tools.nextDailyNote
+Tools|Workspaces|Save a Layout|workspaces.save
+Tools|Workspaces|Load a Layout|workspaces.load
+Tools|Workspaces|Delete a Layout|workspaces.delete
+Tools|Slides|Start Presentation|slides.start
+Tools|Audio Recorder|Start or Stop Recording|audio.toggleRecording
+Tools|Format Converter|Convert Older Formats|tools.convertFormats
+";
+
+/// What the coverage doesn't count: features Obsidian gained after the target (1.8.10), and
+/// services that wait for the owner. `Area|Group|Feature|planned command id|since`, the version
+/// it came with, or `service`. When one gets its command, it moves to [`CATALOG`] or is removed
+/// (a test says so). Details: docs/obsidian-inventory.md.
+pub const LATER: &str = "\
+Bases|Files|New Base|bases.new|1.9
+Bases|Files|Open a .base File|bases.open|1.9
+Bases|Files|Embed a Base in a Note|bases.embed|1.9
+Bases|Files|Base in a Code Block|bases.renderBlock|1.9
+Bases|Files|Base in a Canvas Card|canvas.addBase|1.9.5
+Bases|Views|Table View|bases.viewTable|1.9
+Bases|Views|Cards View|bases.viewCards|1.9.3
+Bases|Views|List View|bases.viewList|1.10
+Bases|Views|Map View|bases.viewMap|1.10
+Bases|Views|Kanban View|bases.viewKanban|1.14
+Bases|Views|Add a View|bases.addView|1.9.5
+Bases|Views|Choose the Default View|bases.setDefaultView|1.10.1
+Bases|Query|Filters, Global and per View|bases.setFilter|1.9
+Bases|Query|Formulas|bases.setFormula|1.9
+Bases|Query|Formula Editor|bases.editFormula|1.9.5
+Bases|Query|Property Display Names|bases.setDisplayName|1.9.2
+Bases|Query|Choose the Columns|bases.setColumns|1.9
+Bases|Query|Sort|bases.setSort|1.9.3
+Bases|Query|Group By|bases.setGroup|1.10
+Bases|Query|Group Order and Collapse|bases.setGroupOrder|1.14
+Bases|Query|Summaries|bases.setSummary|1.10
+Bases|Query|Result Limit|bases.setLimit|1.9
+Bases|Query|Search the Results|bases.search|1.12
+Bases|Editing|Edit a Property in a Cell|bases.editCell|1.9
+Bases|Editing|Add an Item|bases.addItem|1.9.5
+Bases|Editing|Keyboard Navigation and Selection|bases.select|1.10
+Bases|Editing|Copy and Paste Cells|bases.copyCells|1.10
+Bases|Editing|Undo and Redo|bases.undo|1.10
+Bases|Results|Export as CSV|bases.exportCsv|1.9.4
+Bases|Results|Copy the Results|bases.copyResults|1.9
+Bases|Agents|Query a Base|bases.query|1.12
+Core Plugins|Footnotes|Footnotes View|workspace.showFootnotes|1.9
+Editor|Formatting|Highlight Colours|format.highlightColor|1.14
+Editor|Clipboard|Paste a URL over a Selection|edit.pasteUrl|1.11
+Editor|Pictures|Resize a Picture by Dragging|embed.resizeImage|1.12
+Editor|Pictures|Copy a Picture|embed.copyImage|1.12.2
+Editor|Pictures|Full-screen Picture Viewer|embed.lightbox|1.13.2
+Properties|Metadata|Markdown Links in Properties|props.markdownLinks|1.11
+Properties|Metadata|Delete a Property Everywhere|props.deleteEverywhere|1.10.3
+Files|Settings|Default File to Open|files.setDefaultFile|1.11
+Files|Settings|Delete a Note's Attachments with It|files.setDeleteAttachments|1.12
+Files|Daily Notes|Daily Note Format Picker|tools.pickDailyFormat|1.11
+Files|Canvas|Backlinks from Canvases|canvas.backlinks|1.12
+Interface|Settings|Search the Settings|workspace.searchSettings|1.13
+Interface|Appearance|Increase and Decrease Font Size|appearance.stepFontSize|1.14
+Interface|Bookmarks|Search the Bookmarks|bookmark.search|1.13
+Search|Options|Sort by Relevance|search.sortRelevance|1.15.1
+Search|Options|Ignore Accents|search.setIgnoreAccents|1.15.1
+Links|URI|Append or Prepend under a Heading|uri.appendHeading|1.15
+Links|URI|Unique Note by URI|uri.unique|1.12
+Links|URI|Choose a Vault by URI|uri.chooseVault|1.11.7
+Services|Owner's Decision|Sync|sync.start|service
+Services|Owner's Decision|Publish|publish.start|service
+Services|Owner's Decision|Web Viewer|web.open|1.8.3
+Services|Owner's Decision|Browse Community Themes|appearance.browseThemes|service
+Services|Owner's Decision|Community Plugins|plugins.browse|service
+Services|Owner's Decision|Import from Other Apps|tools.import|service
+Services|Owner's Decision|Web Clipper|tools.webClipper|service
+Services|Owner's Decision|Mobile Apps|app.mobile|service
 ";
 
 /// Catalog entries: (area, group, feature, id).
@@ -133,6 +300,17 @@ pub fn entries() -> Vec<(&'static str, &'static str, &'static str, &'static str)
         .filter_map(|l| {
             let mut it = l.split('|');
             Some((it.next()?, it.next()?, it.next()?, it.next()?))
+        })
+        .collect()
+}
+
+/// [`LATER`]'s entries: (area, group, feature, planned id, since).
+pub fn later() -> Vec<(&'static str, &'static str, &'static str, &'static str, &'static str)> {
+    LATER
+        .lines()
+        .filter_map(|l| {
+            let mut it = l.split('|');
+            Some((it.next()?, it.next()?, it.next()?, it.next()?, it.next()?))
         })
         .collect()
 }
@@ -184,6 +362,7 @@ pub fn parity(reg: &Registry) -> Value {
         "total": p.total,
         "percent": p.percent,
         "areas": p.areas.iter().map(|a| json!({"area": a.name, "live": a.live, "total": a.total, "missing": a.missing})).collect::<Vec<_>>(),
+        "later": later().iter().map(|(area, group, feature, id, since)| json!({"area": area, "group": group, "feature": feature, "id": id, "since": since})).collect::<Vec<_>>(),
     })
 }
 
@@ -213,6 +392,13 @@ pub fn markdown(reg: &Registry) -> String {
         }
         out.push('\n');
     }
+    out.push_str("## Later\n\n");
+    out.push_str("Not counted above: what Obsidian gained after 1.8.10, and services that wait for the owner ");
+    out.push_str("([obsidian-inventory.md](obsidian-inventory.md)).\n\n");
+    out.push_str("| Area | Group | Feature | Planned id | Since |\n|---|---|---|---|---|\n");
+    for (area, group, feature, id, since) in later() {
+        out.push_str(&format!("| {area} | {group} | {feature} | `{id}` | {since} |\n"));
+    }
     out
 }
 
@@ -230,6 +416,19 @@ mod tests {
         let n = keys.len();
         keys.dedup();
         assert_eq!(n, keys.len(), "a feature is listed twice");
+    }
+
+    #[test]
+    fn later_lines_are_well_formed_and_not_built_yet() {
+        let later = later();
+        assert_eq!(later.len(), LATER.lines().count(), "every line has five fields");
+        let registry = crate::cmd::registry();
+        for (_, _, feature, id, _) in &later {
+            assert!(registry.get(id).is_none(), "{feature} has its command: move it to CATALOG");
+        }
+        assert!(later.iter().any(|e| e.0 == "Bases" && e.3 == "bases.viewTable"), "Bases are planned");
+        let catalog: Vec<_> = entries().iter().map(|e| e.3).collect();
+        assert!(later.iter().all(|e| !catalog.contains(&e.3)), "an id is in both lists");
     }
 
     #[test]

@@ -21,7 +21,7 @@
   Not yet: protection against a note changed by another program while open
   ([gaps.md](docs/gaps.md) #16).
 - **Yours to style.** Themes and snippets in CSS ([docs/theming.md](docs/theming.md)).
-- **Open.** MIT OR Apache-2.0; every asset original or openly licensed ([ATTRIBUTION.md](ATTRIBUTION.md)).
+- **Open.** [MIT](LICENSE); every asset original or openly licensed ([ATTRIBUTION.md](ATTRIBUTION.md)).
 
 ## Quick start
 
@@ -62,8 +62,7 @@ instructions: [AGENTS.md](AGENTS.md).
 
 ## Licence
 
-Dual-licensed under MIT or Apache-2.0, at your option. Assets keep their own open licences,
-listed in [ATTRIBUTION.md](ATTRIBUTION.md).
+[MIT](LICENSE). Assets keep their own open licences, listed in [ATTRIBUTION.md](ATTRIBUTION.md).
 
 <sub>Obsidian 1.8.10 is a trademark of its owner. Pyrite is an independent project, not affiliated
 with or endorsed by it; the name is used only to describe the workflow Pyrite is compatible with.</sub>

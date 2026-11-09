@@ -5,8 +5,7 @@
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
 evidence, who it hurts, an agent wall-clock estimate, and which parity document tracks it.
-Agents: pick from the top, check open PRs first, and update this file and the parity doc when a
-gap closes.
+Agents: pick from the top, and update this file and the parity doc when a gap closes.
 
 ## Ranked
 

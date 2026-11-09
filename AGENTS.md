@@ -6,12 +6,8 @@ macOS, Windows and Linux, and on the web via WASM.
 
 ## Start every session here
 
-1. Read `plan/STATUS.md` (current milestone, next task), then that task in
-   `plan/execution-plan.md`. `plan/` is local only (gitignored); if it's missing, start from
-   [`ROADMAP.md`](ROADMAP.md), [`docs/gaps.md`](docs/gaps.md) and
-   [`docs/roadmap.md`](docs/roadmap.md) (Current focus).
-2. Check open pull requests before starting overlapping work (`gh pr list`).
-3. Work autonomously (protocol below). Stop and ask only for decisions that belong to the owner.
+1. Read [`ROADMAP.md`](ROADMAP.md) (stage, what's next), then the open files of [`bugs/`](bugs/) and the top of [`docs/gaps.md`](docs/gaps.md).
+2. Work autonomously (protocol below). Stop and ask only for decisions that belong to the owner.
 
 ## Never crash
 
@@ -105,14 +101,14 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
   [`docs/extensions.md`](docs/extensions.md), not started: don't begin them unscheduled; their
   open decisions belong to the owner.
 - **Rust only** (no handwritten JS/TS). **Never break wasm** (`cargo xtask wasm`).
-- New dependency: pure Rust, permissive licence, actively maintained; say why in the PR.
+- New dependency: pure Rust, permissive licence, actively maintained; say why in the commit.
 
 ## Quality gates
 
 Before every commit: `cargo xtask ci` (fmt, clippy -D warnings, tests, assets, layers, docs,
 i18n, parity, wasm). Commit after every arc of work that builds, with a task id in the message
 (`M2.3: italic`, `G4: atomic save on Windows`). Never commit with a failing gate; never skip a
-gate in CI.
+gate. No hosted CI runs them: this command is the only check.
 
 **Performance** is measured, not guessed: `cargo xtask bench` (colossal generated data; the
 engine's commands and the window's frames, 16 ms a frame) before and after touching a hot
@@ -159,7 +155,7 @@ behave predictably and match Obsidian conventions.
 
 ## Autonomous protocol
 
-1. Pick the top task of `plan/STATUS.md` (or the top unblocked gap of `docs/gaps.md`).
+1. Pick the owner's open bugs first, then the top unblocked gap of `docs/gaps.md`.
 2. Observe the reference behaviour if needed; write what you observed (behaviour doc row).
 3. Write the test first when the behaviour is known; then the command; then the UI binding.
 4. **Clean diagnostics before coding:** On test failure, state exact `(expected, actual)` and the
@@ -169,14 +165,13 @@ behave predictably and match Obsidian conventions.
    in 2 lines of thought, and write the minimal correct implementation from scratch.
 6. **Workspace hygiene:** Work strictly in-tree. Never create `.bak` copies, scratch dumps in `/tmp`
    or external workarounds. Remove temporary debug statements before CI.
-7. `cargo xtask ci`; commit with the task id.
-8. Update the docs: the gap, the parity doc, the progress log in `ROADMAP.md`, each touched
+7. Update the docs: the gap, the parity doc, the progress log in `ROADMAP.md`, each touched
    doc's status line and revision history; regenerate `docs/parity-checklist.md`.
-9. Update `plan/STATUS.md` (done, next, blockers). Continue with the next task.
+8. `cargo xtask ci`; commit with the task id. Continue with the next task.
 
 ## Decisions that belong to the owner
 
 Licensing (validated: MIT), publishing and releases, pushing to new remotes (validated: local only for now),
 secrets and signing keys, spending money, adding a network service or telemetry (validated: zero telemetry),
 accepting a non-permissive dependency, removing a feature users have, and anything irreversible.
-Everything else: decide, write the reason in the commit or the PR, and go on.
+Everything else: decide, write the reason in the commit, and go on.

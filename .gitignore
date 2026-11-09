@@ -4,8 +4,8 @@
 *~
 .DS_Store
 
-# Local-only working notes of the owner and agents (plan, status, observations of the
-# reference application). Never committed: see AGENTS.md § Clean room.
+# Local-only observations of the reference application (`plan/observations/`).
+# Never committed: see AGENTS.md § Clean room.
 /plan/
 
 # Test corpora (real-world files that may not be redistributed). Tests skip when absent.

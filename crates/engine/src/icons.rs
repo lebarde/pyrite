@@ -715,6 +715,13 @@ pub fn for_command(id: &str) -> &'static str {
         | "select.addCursorBelow"
         | "select.addNextOccurrence"
         | "select.clearCursors" => "text-cursor",
+        "edit.indent" => "arrow-right",
+        "edit.unindent" => "arrow-left",
+        "edit.deleteLine" => "trash",
+        "edit.pastePlain" => "paste",
+        "format.insertFootnote" | "format.insertCallout" | "format.insertMath" | "format.insertRule" => "plus",
+        "format.toggleComment" => "edit",
+        "format.clear" => "minus-circle",
         "edit.moveLineUp" => "arrow-up",
         "edit.moveLineDown" => "arrow-down",
         "edit.moveSelection" => "folder-move",

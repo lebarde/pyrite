@@ -2978,3 +2978,33 @@ msgstr "Il-veduta li jmiss tal-graff"
 
 msgid "Previous Graph View"
 msgstr "Il-veduta ta' qabel tal-graff"
+
+msgid "Indent"
+msgstr "Żid l-inċiżjoni"
+
+msgid "Unindent"
+msgstr "Naqqas l-inċiżjoni"
+
+msgid "Delete Line"
+msgstr "Ħassar il-linja"
+
+msgid "Paste Without Formatting"
+msgstr "Waħħal mingħajr ifformattjar"
+
+msgid "Insert Footnote"
+msgstr "Daħħal nota ta' qiegħ il-paġna"
+
+msgid "Insert Callout"
+msgstr "Daħħal kaxxa"
+
+msgid "Insert Math Block"
+msgstr "Daħħal blokk matematiku"
+
+msgid "Insert Horizontal Rule"
+msgstr "Daħħal linja orizzontali"
+
+msgid "Toggle Comment"
+msgstr "Aqleb il-kumment"
+
+msgid "Clear Formatting"
+msgstr "Neħħi l-ifformattjar"

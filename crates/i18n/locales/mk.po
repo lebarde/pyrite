@@ -2972,3 +2972,33 @@ msgstr "Следен приказ на графот"
 
 msgid "Previous Graph View"
 msgstr "Претходен приказ на графот"
+
+msgid "Indent"
+msgstr "Зголеми вовлекување"
+
+msgid "Unindent"
+msgstr "Намали вовлекување"
+
+msgid "Delete Line"
+msgstr "Избриши ред"
+
+msgid "Paste Without Formatting"
+msgstr "Залепи без форматирање"
+
+msgid "Insert Footnote"
+msgstr "Вметни фуснота"
+
+msgid "Insert Callout"
+msgstr "Вметни рамка"
+
+msgid "Insert Math Block"
+msgstr "Вметни математички блок"
+
+msgid "Insert Horizontal Rule"
+msgstr "Вметни хоризонтална линија"
+
+msgid "Toggle Comment"
+msgstr "Вклучи/исклучи коментар"
+
+msgid "Clear Formatting"
+msgstr "Исчисти форматирање"

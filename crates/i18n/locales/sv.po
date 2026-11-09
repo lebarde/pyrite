@@ -2971,3 +2971,33 @@ msgstr "Nästa grafvy"
 
 msgid "Previous Graph View"
 msgstr "Föregående grafvy"
+
+msgid "Indent"
+msgstr "Öka indrag"
+
+msgid "Unindent"
+msgstr "Minska indrag"
+
+msgid "Delete Line"
+msgstr "Ta bort rad"
+
+msgid "Paste Without Formatting"
+msgstr "Klistra in utan formatering"
+
+msgid "Insert Footnote"
+msgstr "Infoga fotnot"
+
+msgid "Insert Callout"
+msgstr "Infoga faktaruta"
+
+msgid "Insert Math Block"
+msgstr "Infoga matematikblock"
+
+msgid "Insert Horizontal Rule"
+msgstr "Infoga horisontell linje"
+
+msgid "Toggle Comment"
+msgstr "Växla kommentar"
+
+msgid "Clear Formatting"
+msgstr "Rensa formatering"

@@ -2955,3 +2955,33 @@ msgstr "次のグラフビュー"
 
 msgid "Previous Graph View"
 msgstr "前のグラフビュー"
+
+msgid "Indent"
+msgstr "インデントを増やす"
+
+msgid "Unindent"
+msgstr "インデントを減らす"
+
+msgid "Delete Line"
+msgstr "行を削除"
+
+msgid "Paste Without Formatting"
+msgstr "書式なしで貼り付け"
+
+msgid "Insert Footnote"
+msgstr "脚注を挿入"
+
+msgid "Insert Callout"
+msgstr "コールアウトを挿入"
+
+msgid "Insert Math Block"
+msgstr "数式ブロックを挿入"
+
+msgid "Insert Horizontal Rule"
+msgstr "水平線を挿入"
+
+msgid "Toggle Comment"
+msgstr "コメントの切り替え"
+
+msgid "Clear Formatting"
+msgstr "書式をクリア"

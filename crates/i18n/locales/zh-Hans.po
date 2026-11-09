@@ -2953,3 +2953,33 @@ msgstr "下一个关系图视图"
 
 msgid "Previous Graph View"
 msgstr "上一个关系图视图"
+
+msgid "Indent"
+msgstr "增加缩进"
+
+msgid "Unindent"
+msgstr "减少缩进"
+
+msgid "Delete Line"
+msgstr "删除行"
+
+msgid "Paste Without Formatting"
+msgstr "无格式粘贴"
+
+msgid "Insert Footnote"
+msgstr "插入脚注"
+
+msgid "Insert Callout"
+msgstr "插入标注框"
+
+msgid "Insert Math Block"
+msgstr "插入数学公式块"
+
+msgid "Insert Horizontal Rule"
+msgstr "插入水平线"
+
+msgid "Toggle Comment"
+msgstr "切换注释"
+
+msgid "Clear Formatting"
+msgstr "清除格式"

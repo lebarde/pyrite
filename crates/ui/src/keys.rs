@@ -18,7 +18,10 @@ impl App {
                     self.typed("text.insert", json!({"text": text}));
                 }
                 // The clipboard commands, with the system clipboard on both ends.
-                egui::Event::Paste(text) => self.typed("edit.paste", json!({"text": text})),
+                egui::Event::Paste(text) => {
+                    let plain = ctx.input(|i| i.modifiers.command && i.modifiers.shift);
+                    self.typed(if plain { "edit.pastePlain" } else { "edit.paste" }, json!({"text": text}))
+                }
                 egui::Event::Copy | egui::Event::Cut => {
                     let id = if matches!(e, egui::Event::Cut) { "edit.cut" } else { "edit.copy" };
                     if self.session.selected_text().is_empty() {
@@ -198,12 +201,16 @@ impl App {
         }
         let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
         // The clipboard keys arrive as Copy, Cut and Paste events too: handled there, once.
-        if matches!(name.as_str(), "Mod+C" | "Mod+X" | "Mod+V") {
+        if matches!(name.as_str(), "Mod+C" | "Mod+X" | "Mod+V" | "Mod+Shift+V") {
             return;
         }
         self.editor.reset_goal();
         if let Some(spec) = self.session.by_shortcut(&name) {
             let (id, example) = (spec.id, spec.example);
+            // Tab is the note's: egui doesn't move the focus to another widget with it.
+            if key == Key::Tab {
+                ctx.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
+            }
             // A key gives no parameters: as from the palette, the command asks for them.
             if params::needs_params(spec.shape.as_ref()) && id != "file.rename" {
                 self.ask_params(id, example);

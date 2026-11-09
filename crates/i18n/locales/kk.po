@@ -2969,3 +2969,33 @@ msgstr "Графтың келесі көрінісі"
 
 msgid "Previous Graph View"
 msgstr "Графтың алдыңғы көрінісі"
+
+msgid "Indent"
+msgstr "Шегіністі үлкейту"
+
+msgid "Unindent"
+msgstr "Шегіністі кішірейту"
+
+msgid "Delete Line"
+msgstr "Жолды жою"
+
+msgid "Paste Without Formatting"
+msgstr "Пішімсіз қою"
+
+msgid "Insert Footnote"
+msgstr "Сілтеме қосу"
+
+msgid "Insert Callout"
+msgstr "Белгіленген блок қосу"
+
+msgid "Insert Math Block"
+msgstr "Математика блогын қосу"
+
+msgid "Insert Horizontal Rule"
+msgstr "Көлденең сызық қосу"
+
+msgid "Toggle Comment"
+msgstr "Түсініктемені ауыстыру"
+
+msgid "Clear Formatting"
+msgstr "Пішімді тазарту"

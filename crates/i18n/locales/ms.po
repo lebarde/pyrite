@@ -2965,3 +2965,33 @@ msgstr "Paparan graf seterusnya"
 
 msgid "Previous Graph View"
 msgstr "Paparan graf sebelumnya"
+
+msgid "Indent"
+msgstr "Tambah inden"
+
+msgid "Unindent"
+msgstr "Kurangkan inden"
+
+msgid "Delete Line"
+msgstr "Padam baris"
+
+msgid "Paste Without Formatting"
+msgstr "Tampal tanpa format"
+
+msgid "Insert Footnote"
+msgstr "Sisipkan nota kaki"
+
+msgid "Insert Callout"
+msgstr "Sisipkan kotak info"
+
+msgid "Insert Math Block"
+msgstr "Sisipkan blok matematik"
+
+msgid "Insert Horizontal Rule"
+msgstr "Sisipkan garis mendatar"
+
+msgid "Toggle Comment"
+msgstr "Togol ulasan"
+
+msgid "Clear Formatting"
+msgstr "Kosongkan format"

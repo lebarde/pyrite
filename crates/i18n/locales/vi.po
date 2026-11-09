@@ -2963,3 +2963,33 @@ msgstr "Chế độ xem đồ thị tiếp theo"
 
 msgid "Previous Graph View"
 msgstr "Chế độ xem đồ thị trước"
+
+msgid "Indent"
+msgstr "Tăng thụt lề"
+
+msgid "Unindent"
+msgstr "Giảm thụt lề"
+
+msgid "Delete Line"
+msgstr "Xóa dòng"
+
+msgid "Paste Without Formatting"
+msgstr "Dán không định dạng"
+
+msgid "Insert Footnote"
+msgstr "Chèn chú thích cuối trang"
+
+msgid "Insert Callout"
+msgstr "Chèn hộp chú ý"
+
+msgid "Insert Math Block"
+msgstr "Chèn khối toán"
+
+msgid "Insert Horizontal Rule"
+msgstr "Chèn đường ngang"
+
+msgid "Toggle Comment"
+msgstr "Bật/tắt bình luận"
+
+msgid "Clear Formatting"
+msgstr "Xóa định dạng"

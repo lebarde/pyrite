@@ -3,6 +3,7 @@
 //! clipboard, and lines a note renders (callouts, footnotes).
 
 use super::*;
+use pyrite_model::Pos;
 
 #[test]
 fn enter_at_the_end_of_a_heading_starts_a_normal_paragraph() {
@@ -971,4 +972,224 @@ fn a_latin_1_dictionary_is_read() {
     assert!(s.spell.is_active(), "{:?}", s.spell.problem());
     assert!(s.spell.knows("été"));
     let _ = std::fs::remove_dir_all(&folder);
+}
+
+#[test]
+fn tab_indents_a_list_item_and_shift_tab_brings_it_back() {
+    let mut s = session("- one\n- two");
+    assert_eq!(s.by_shortcut("Tab").map(|c| c.id), Some("edit.indent"));
+    assert_eq!(s.by_shortcut("Shift+Tab").map(|c| c.id), Some("edit.unindent"));
+    let end = s.tab.sel.focus;
+    s.run("edit.indent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- one\n\t- two");
+    assert_eq!(s.tab.sel.focus, Pos::new(end.block, end.off + 1), "the caret stays on its letter");
+    assert_eq!(kinds(&s), vec![BlockKind::ListBullet, BlockKind::ListBullet]);
+    s.run("edit.unindent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- one\n- two");
+    assert_eq!(s.tab.sel.focus, end);
+    s.run("edit.unindent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- one\n- two", "nothing left to remove");
+}
+
+#[test]
+fn tab_on_a_caret_outside_a_list_types_the_indent() {
+    let mut s = session("ab");
+    s.run("caret.left", &json!({})).unwrap();
+    s.run("edit.indent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "a\tb");
+}
+
+#[test]
+fn indent_takes_every_line_of_the_selection_but_blank_ones() {
+    let mut s = session("a\n\nb\nc");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 1}, "focus": {"block": 3, "off": 0}})).unwrap();
+    s.run("edit.indent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "\ta\n\n\tb\nc", "a selection ending at a line's start leaves it");
+    assert_eq!(s.tab.sel.anchor, Pos::new(0, 2));
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "a\n\nb\nc", "one undo step");
+}
+
+#[test]
+fn unindent_removes_one_level_of_spaces_at_most() {
+    let mut s = session("      deep");
+    s.run("edit.unindent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "  deep");
+    s.run("edit.unindent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "deep", "what indent is left, even short of a level");
+}
+
+#[test]
+fn delete_line_keeps_the_column_on_the_line_that_follows() {
+    let mut s = session("first\nsecond\nthird");
+    assert_eq!(s.by_shortcut("Mod+Shift+K").map(|c| c.id), Some("edit.deleteLine"));
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 3}, "focus": {"block": 1, "off": 3}})).unwrap();
+    s.run("edit.deleteLine", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "first\nthird");
+    assert_eq!(s.tab.sel.focus, Pos::new(1, 3));
+}
+
+#[test]
+fn delete_line_at_the_end_goes_up_and_the_only_line_empties() {
+    let mut s = session("first\nlast");
+    s.run("edit.deleteLine", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "first");
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 4));
+    s.run("edit.deleteLine", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "");
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 0));
+}
+
+#[test]
+fn delete_line_lands_on_a_character_boundary() {
+    let mut s = session("abc\néé");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 3}, "focus": {"block": 0, "off": 3}})).unwrap();
+    s.run("edit.deleteLine", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 2), "column 3 is inside `é`");
+}
+
+#[test]
+fn delete_line_takes_every_line_of_the_selection() {
+    let mut s = session("a\nb\nc\nd");
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 0}, "focus": {"block": 2, "off": 1}})).unwrap();
+    s.run("edit.deleteLine", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "a\nd");
+}
+
+#[test]
+fn a_footnote_takes_the_next_number_and_the_caret_goes_to_its_definition() {
+    let mut s = session("Some text");
+    s.run("format.insertFootnote", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "Some text[^1]\n\n[^1]: ");
+    s.run("text.insert", &json!({"text": "why"})).unwrap();
+    s.run("caret.docStart", &json!({})).unwrap();
+    s.run("format.insertFootnote", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "[^2]Some text[^1]\n\n[^1]: why\n[^2]: ", "definitions stay together");
+    assert_eq!(s.tab.sel.focus, s.tab.doc.end());
+}
+
+#[test]
+fn named_footnotes_take_no_number() {
+    let mut s = session("a[^note] b[^7x]");
+    let r = s.run("format.insertFootnote", &json!({})).unwrap();
+    assert_eq!(r["number"], 1);
+}
+
+#[test]
+fn a_callout_takes_the_selected_lines_in() {
+    let mut s = session("one\ntwo");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 1}, "focus": {"block": 1, "off": 1}})).unwrap();
+    s.run("format.insertCallout", &json!({"kind": "warning"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "> [!warning]\n> one\n> two");
+    assert_eq!(s.tab.sel.anchor, Pos::new(1, 3));
+    assert_eq!(s.tab.sel.focus, Pos::new(2, 3));
+    assert!(s.run("format.insertCallout", &json!({"kind": "a b]"})).is_err());
+}
+
+#[test]
+fn an_empty_callout_leaves_the_caret_ready_to_write() {
+    let mut s = session("");
+    s.run("format.insertCallout", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "body"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "> [!note]\n> body");
+}
+
+#[test]
+fn a_math_block_sits_on_its_own_lines_and_holds_the_selection() {
+    let mut s = session("before after");
+    s.run("select.text", &json!({"text": " "})).unwrap();
+    s.run("format.insertMath", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "before\n$$\n \n$$\nafter");
+    assert_eq!(s.tab.sel.focus, Pos::new(2, 1));
+    let mut s = session("");
+    s.run("format.insertMath", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "x^2"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "$$\nx^2\n$$");
+}
+
+#[test]
+fn a_rule_never_turns_the_text_above_into_a_heading() {
+    let mut s = session("title");
+    s.run("format.insertRule", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "title\n\n---\n");
+    assert_eq!(s.tab.sel.focus, s.tab.doc.end());
+    let mut s = session("a\n\n");
+    s.run("format.insertRule", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "a\n\n---\n", "the blank line is already there");
+    let mut s = session("a\n");
+    s.run("format.insertRule", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "a\n\n---\n");
+}
+
+#[test]
+fn inserts_that_would_break_a_fence_are_disabled_in_code() {
+    let mut s = session("```\ncode\n```");
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 1}, "focus": {"block": 1, "off": 1}})).unwrap();
+    for id in ["format.insertCallout", "format.insertMath", "format.insertRule"] {
+        assert!(s.run(id, &json!({})).is_err(), "{id}");
+    }
+}
+
+#[test]
+fn a_comment_goes_around_the_selection_and_comes_off() {
+    let mut s = session("hello world");
+    s.run("select.text", &json!({"text": "world"})).unwrap();
+    s.run("format.toggleComment", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "hello %%world%%");
+    assert_eq!(s.selected_text(), "world");
+    s.run("format.toggleComment", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "hello world");
+    assert_eq!(s.selected_text(), "world");
+}
+
+#[test]
+fn a_comment_at_the_caret_opens_and_closes_around_it() {
+    let mut s = session("ab");
+    s.run("format.toggleComment", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "ab%%%%");
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 4));
+    s.run("text.insert", &json!({"text": "x"})).unwrap();
+    s.run("format.toggleComment", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "abx");
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 3));
+}
+
+#[test]
+fn a_comment_spans_the_lines_of_a_selection() {
+    let mut s = session("one\ntwo");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 1}, "focus": {"block": 1, "off": 2}})).unwrap();
+    s.run("format.toggleComment", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "o%%ne\ntw%%o");
+    assert_eq!(s.selected_text(), "ne\ntw");
+    s.run("format.toggleComment", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "one\ntwo");
+    assert_eq!(s.selected_text(), "ne\ntw");
+}
+
+#[test]
+fn clear_formatting_removes_the_marks_it_touches() {
+    let mut s = session("a **b** *c* ~~d~~ ==e== `f` [[g]] **h**");
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 33}})).unwrap();
+    s.run("format.clear", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "a b c d e f [[g]] **h**");
+    assert_eq!(s.selected_text(), "a b c d e f [[g]]");
+}
+
+#[test]
+fn clear_formatting_at_the_caret_takes_the_line_and_keeps_its_prefix() {
+    let mut s = session("- **bold** and ***both***");
+    s.run("format.clear", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- bold and both");
+    assert_eq!(s.tab.sel.focus, s.tab.doc.end());
+}
+
+#[test]
+fn clear_formatting_leaves_literal_stars_and_code_blocks() {
+    let mut s = session("2 * 3 * 4");
+    s.run("format.clear", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "2 * 3 * 4");
+    let mut s = session("```\n**x**\n```");
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 1}, "focus": {"block": 1, "off": 1}})).unwrap();
+    s.run("format.clear", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "```\n**x**\n```");
 }

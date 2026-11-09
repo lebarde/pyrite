@@ -2971,3 +2971,33 @@ msgstr "Գրաֆի հաջորդ տեսքը"
 
 msgid "Previous Graph View"
 msgstr "Գրաֆի նախորդ տեսքը"
+
+msgid "Indent"
+msgstr "Մեծացնել խորքը"
+
+msgid "Unindent"
+msgstr "Փոքրացնել խորքը"
+
+msgid "Delete Line"
+msgstr "Ջնջել տողը"
+
+msgid "Paste Without Formatting"
+msgstr "Տեղադրել առանց ձևաչափման"
+
+msgid "Insert Footnote"
+msgstr "Զետեղել ծանոթագրություն"
+
+msgid "Insert Callout"
+msgstr "Զետեղել շրջանակ"
+
+msgid "Insert Math Block"
+msgstr "Զետեղել մաթեմատիկական բլոկ"
+
+msgid "Insert Horizontal Rule"
+msgstr "Զետեղել հորիզոնական գիծ"
+
+msgid "Toggle Comment"
+msgstr "Փոխարկել մեկնաբանությունը"
+
+msgid "Clear Formatting"
+msgstr "Մաքրել ձևաչափումը"

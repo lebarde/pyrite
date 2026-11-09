@@ -2973,3 +2973,33 @@ msgstr "Grafoaren hurrengo ikuspegia"
 
 msgid "Previous Graph View"
 msgstr "Grafoaren aurreko ikuspegia"
+
+msgid "Indent"
+msgstr "Handitu koska"
+
+msgid "Unindent"
+msgstr "Txikitu koska"
+
+msgid "Delete Line"
+msgstr "Ezabatu lerroa"
+
+msgid "Paste Without Formatting"
+msgstr "Itsatsi formaturik gabe"
+
+msgid "Insert Footnote"
+msgstr "Txertatu oin-oharra"
+
+msgid "Insert Callout"
+msgstr "Txertatu koadroa"
+
+msgid "Insert Math Block"
+msgstr "Txertatu matematika-blokea"
+
+msgid "Insert Horizontal Rule"
+msgstr "Txertatu marra horizontala"
+
+msgid "Toggle Comment"
+msgstr "Txandakatu iruzkina"
+
+msgid "Clear Formatting"
+msgstr "Garbitu formatua"

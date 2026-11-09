@@ -2973,3 +2973,33 @@ msgstr "Vizualizarea următoare a grafului"
 
 msgid "Previous Graph View"
 msgstr "Vizualizarea anterioară a grafului"
+
+msgid "Indent"
+msgstr "Mărește indentarea"
+
+msgid "Unindent"
+msgstr "Micșorează indentarea"
+
+msgid "Delete Line"
+msgstr "Șterge linia"
+
+msgid "Paste Without Formatting"
+msgstr "Lipește fără formatare"
+
+msgid "Insert Footnote"
+msgstr "Inserează notă de subsol"
+
+msgid "Insert Callout"
+msgstr "Inserează casetă"
+
+msgid "Insert Math Block"
+msgstr "Inserează bloc matematic"
+
+msgid "Insert Horizontal Rule"
+msgstr "Inserează linie orizontală"
+
+msgid "Toggle Comment"
+msgstr "Comută comentariul"
+
+msgid "Clear Formatting"
+msgstr "Șterge formatarea"

@@ -2976,3 +2976,33 @@ msgstr "Nächst Grafusiicht"
 
 msgid "Previous Graph View"
 msgstr "Vireg Grafusiicht"
+
+msgid "Indent"
+msgstr "Aréckung vergréisseren"
+
+msgid "Unindent"
+msgstr "Aréckung verklengeren"
+
+msgid "Delete Line"
+msgstr "Zeil läschen"
+
+msgid "Paste Without Formatting"
+msgstr "Ouni Formatéierung afügen"
+
+msgid "Insert Footnote"
+msgstr "Foussnot asetzen"
+
+msgid "Insert Callout"
+msgstr "Hiweisblock asetzen"
+
+msgid "Insert Math Block"
+msgstr "Formelblock asetzen"
+
+msgid "Insert Horizontal Rule"
+msgstr "Horizontal Linn asetzen"
+
+msgid "Toggle Comment"
+msgstr "Kommentar ëmschalten"
+
+msgid "Clear Formatting"
+msgstr "Formatéierung ewechhuelen"

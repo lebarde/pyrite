@@ -2972,3 +2972,33 @@ msgstr "Следећи приказ графа"
 
 msgid "Previous Graph View"
 msgstr "Претходни приказ графа"
+
+msgid "Indent"
+msgstr "Повећај увлачење"
+
+msgid "Unindent"
+msgstr "Смањи увлачење"
+
+msgid "Delete Line"
+msgstr "Обриши ред"
+
+msgid "Paste Without Formatting"
+msgstr "Налепи без форматирања"
+
+msgid "Insert Footnote"
+msgstr "Уметни фусноту"
+
+msgid "Insert Callout"
+msgstr "Уметни оквир"
+
+msgid "Insert Math Block"
+msgstr "Уметни математички блок"
+
+msgid "Insert Horizontal Rule"
+msgstr "Уметни водоравну линију"
+
+msgid "Toggle Comment"
+msgstr "Укључи/искључи коментар"
+
+msgid "Clear Formatting"
+msgstr "Очисти форматирање"

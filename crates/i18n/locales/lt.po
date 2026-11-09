@@ -2973,3 +2973,33 @@ msgstr "Kitas grafo rodinys"
 
 msgid "Previous Graph View"
 msgstr "Ankstesnis grafo rodinys"
+
+msgid "Indent"
+msgstr "Didinti įtrauką"
+
+msgid "Unindent"
+msgstr "Mažinti įtrauką"
+
+msgid "Delete Line"
+msgstr "Ištrinti eilutę"
+
+msgid "Paste Without Formatting"
+msgstr "Įklijuoti be formatavimo"
+
+msgid "Insert Footnote"
+msgstr "Įterpti išnašą"
+
+msgid "Insert Callout"
+msgstr "Įterpti paaiškinimo bloką"
+
+msgid "Insert Math Block"
+msgstr "Įterpti matematikos bloką"
+
+msgid "Insert Horizontal Rule"
+msgstr "Įterpti horizontalią liniją"
+
+msgid "Toggle Comment"
+msgstr "Perjungti komentarą"
+
+msgid "Clear Formatting"
+msgstr "Išvalyti formatavimą"

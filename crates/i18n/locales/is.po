@@ -2971,3 +2971,33 @@ msgstr "Næsta grafsýn"
 
 msgid "Previous Graph View"
 msgstr "Fyrri grafsýn"
+
+msgid "Indent"
+msgstr "Auka inndrátt"
+
+msgid "Unindent"
+msgstr "Minnka inndrátt"
+
+msgid "Delete Line"
+msgstr "Eyða línu"
+
+msgid "Paste Without Formatting"
+msgstr "Líma án sniðs"
+
+msgid "Insert Footnote"
+msgstr "Setja inn neðanmálsgrein"
+
+msgid "Insert Callout"
+msgstr "Setja inn athugasemdareit"
+
+msgid "Insert Math Block"
+msgstr "Setja inn stærðfræðiblokk"
+
+msgid "Insert Horizontal Rule"
+msgstr "Setja inn lárétta línu"
+
+msgid "Toggle Comment"
+msgstr "Víxla athugasemd"
+
+msgid "Clear Formatting"
+msgstr "Hreinsa snið"

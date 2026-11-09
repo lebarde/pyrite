@@ -2977,3 +2977,33 @@ msgstr "Επόμενη προβολή γράφου"
 
 msgid "Previous Graph View"
 msgstr "Προηγούμενη προβολή γράφου"
+
+msgid "Indent"
+msgstr "Αύξηση εσοχής"
+
+msgid "Unindent"
+msgstr "Μείωση εσοχής"
+
+msgid "Delete Line"
+msgstr "Διαγραφή γραμμής"
+
+msgid "Paste Without Formatting"
+msgstr "Επικόλληση χωρίς μορφοποίηση"
+
+msgid "Insert Footnote"
+msgstr "Εισαγωγή υποσημείωσης"
+
+msgid "Insert Callout"
+msgstr "Εισαγωγή πλαισίου"
+
+msgid "Insert Math Block"
+msgstr "Εισαγωγή μαθηματικού μπλοκ"
+
+msgid "Insert Horizontal Rule"
+msgstr "Εισαγωγή οριζόντιας γραμμής"
+
+msgid "Toggle Comment"
+msgstr "Εναλλαγή σχολίου"
+
+msgid "Clear Formatting"
+msgstr "Απαλοιφή μορφοποίησης"

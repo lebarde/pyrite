@@ -1,0 +1,112 @@
+//! Commands on whole lines: indent, unindent, delete. They act on every line the selection
+//! touches; Tab on a caret outside a list types the indent instead, as a text editor does.
+
+use std::ops::Range;
+
+use pyrite_model::{BlockKind, Pos};
+use serde_json::json;
+
+use crate::params::NoParams;
+use crate::{CmdResult, CommandSpec, Selection, Session};
+
+pub fn specs() -> Vec<CommandSpec> {
+    vec![
+        CommandSpec::new("edit.indent", "Indent", "Edit › Lines", indent)
+            .at_each_cursor()
+            .key("Tab")
+            .note("the lines of the selection, or the caret's list item; elsewhere the caret types the indent"),
+        CommandSpec::new("edit.unindent", "Unindent", "Edit › Lines", unindent)
+            .at_each_cursor()
+            .key("Shift+Tab")
+            .note("the caret's line, or the lines of the selection"),
+        CommandSpec::new("edit.deleteLine", "Delete Line", "Edit › Lines", delete_line)
+            .key("Mod+Shift+K")
+            .note("the caret's line, or the lines of the selection")
+            .when(crate::cmd::text::deletes),
+    ]
+}
+
+/// The lines the selection touches. A selection ending at a line's very start doesn't hold
+/// that line.
+pub(crate) fn selected_lines(s: &Session) -> Range<usize> {
+    let (from, to) = s.tab.sel.ordered();
+    let end = if to.off == 0 && to.block > from.block { to.block } else { to.block.saturating_add(1) };
+    from.block..end
+}
+
+/// One level of indent, as the settings write it.
+fn indent_unit(s: &Session) -> String {
+    if s.options.indent_tabs { "\t".to_string() } else { " ".repeat(s.options.indent_width) }
+}
+
+fn is_list_item(s: &Session, line: usize) -> bool {
+    s.tab
+        .doc
+        .block(line)
+        .is_some_and(|b| matches!(b.kind, BlockKind::ListBullet | BlockKind::ListNumbered | BlockKind::ListTask { .. }))
+}
+
+/// Apply `f` to the offsets of the selection's ends that are on `line`.
+fn move_selection_on(s: &mut Session, line: usize, f: impl Fn(usize) -> usize) {
+    for p in [&mut s.tab.sel.anchor, &mut s.tab.sel.focus] {
+        if p.block == line {
+            p.off = f(p.off);
+        }
+    }
+}
+
+fn indent(s: &mut Session, _: NoParams) -> CmdResult {
+    let unit = indent_unit(s);
+    if s.tab.sel.is_collapsed() && !is_list_item(s, s.tab.sel.focus.block) {
+        let end = s.tab.doc.insert_text(s.tab.sel.focus, &unit)?;
+        s.tab.sel = Selection::caret(end);
+        return Ok(json!({"caret": end}));
+    }
+    let lines = selected_lines(s);
+    for line in lines.clone() {
+        // A blank line stays empty: an indent there would only be trailing white space.
+        if s.tab.doc.block(line).is_some_and(|b| !b.text.trim().is_empty()) {
+            s.tab.doc.insert_text(Pos::new(line, 0), &unit)?;
+            move_selection_on(s, line, |off| off.saturating_add(unit.len()));
+        }
+    }
+    Ok(json!({"lines": [lines.start, lines.end]}))
+}
+
+/// Bytes of one level of indent at the start of `text`: a tab, or up to `width` spaces.
+fn leading_indent(text: &str, width: usize) -> usize {
+    if text.starts_with('\t') { 1 } else { text.bytes().take(width).take_while(|b| *b == b' ').count() }
+}
+
+fn unindent(s: &mut Session, _: NoParams) -> CmdResult {
+    let width = s.options.indent_width;
+    let lines = selected_lines(s);
+    for line in lines.clone() {
+        let removed = s.tab.doc.block(line).map_or(0, |b| leading_indent(&b.text, width));
+        if removed > 0 {
+            s.tab.doc.delete_range(Pos::new(line, 0), Pos::new(line, removed))?;
+            move_selection_on(s, line, |off| off.saturating_sub(removed));
+        }
+    }
+    Ok(json!({"lines": [lines.start, lines.end]}))
+}
+
+/// The selection's lines go; the caret keeps its column on the line that takes their place.
+fn delete_line(s: &mut Session, _: NoParams) -> CmdResult {
+    let lines = selected_lines(s);
+    let column = s.tab.sel.focus.off;
+    let count = s.tab.doc.blocks.len();
+    let line_end = |s: &Session, line: usize| Pos::new(line, s.tab.doc.block(line).map_or(0, |b| b.text.len()));
+    let (from, to, landing) = if lines.end < count {
+        (Pos::new(lines.start, 0), Pos::new(lines.end, 0), lines.start)
+    } else if lines.start > 0 {
+        let above = lines.start.saturating_sub(1);
+        (line_end(s, above), line_end(s, count.saturating_sub(1)), above)
+    } else {
+        (Pos::new(0, 0), line_end(s, count.saturating_sub(1)), 0)
+    };
+    s.tab.doc.delete_range(from, to)?;
+    let off = s.tab.doc.block(landing).map_or(0, |b| b.text.floor_char_boundary(column));
+    s.tab.sel = Selection::caret(Pos::new(landing, off));
+    Ok(json!({"caret": s.tab.sel.focus}))
+}

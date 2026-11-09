@@ -3668,3 +3668,34 @@ fn a_window_over_the_note_keeps_the_keys_from_it() {
     assert_eq!(h.state().session.tab.doc.plain_text(), before, "Agent Control");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn tab_indents_the_list_item_and_keeps_the_keyboard_in_the_note() {
+    let doc = pyrite_engine::model::Document::from_text("- item").unwrap();
+    let mut s = Session::new(doc);
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 6}, "focus": {"block": 0, "off": 6}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press(Key::Tab);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "\t- item");
+    // A focus moved to a widget by Tab would take the text instead of the note.
+    h.input_mut().events.push(egui::Event::Text("s".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "\t- items");
+    h.key_press_modifiers(Modifiers::SHIFT, Key::Tab);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "- items");
+}
+
+#[test]
+fn tab_does_not_edit_in_reading_view() {
+    let doc = pyrite_engine::model::Document::from_text("- item").unwrap();
+    let mut s = Session::new(doc);
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press(Key::Tab);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "- item");
+}

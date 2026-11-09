@@ -2973,3 +2973,33 @@ msgstr "Volgende grafiekweergave"
 
 msgid "Previous Graph View"
 msgstr "Vorige grafiekweergave"
+
+msgid "Indent"
+msgstr "Inspringen"
+
+msgid "Unindent"
+msgstr "Inspringing verkleinen"
+
+msgid "Delete Line"
+msgstr "Regel verwijderen"
+
+msgid "Paste Without Formatting"
+msgstr "Plakken zonder opmaak"
+
+msgid "Insert Footnote"
+msgstr "Voetnoot invoegen"
+
+msgid "Insert Callout"
+msgstr "Kaderblok invoegen"
+
+msgid "Insert Math Block"
+msgstr "Wiskundeblok invoegen"
+
+msgid "Insert Horizontal Rule"
+msgstr "Horizontale lijn invoegen"
+
+msgid "Toggle Comment"
+msgstr "Opmerking aan/uit"
+
+msgid "Clear Formatting"
+msgstr "Opmaak wissen"

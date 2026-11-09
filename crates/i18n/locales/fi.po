@@ -2974,3 +2974,33 @@ msgstr "Seuraava graafinäkymä"
 
 msgid "Previous Graph View"
 msgstr "Edellinen graafinäkymä"
+
+msgid "Indent"
+msgstr "Suurenna sisennystä"
+
+msgid "Unindent"
+msgstr "Pienennä sisennystä"
+
+msgid "Delete Line"
+msgstr "Poista rivi"
+
+msgid "Paste Without Formatting"
+msgstr "Liitä ilman muotoilua"
+
+msgid "Insert Footnote"
+msgstr "Lisää alaviite"
+
+msgid "Insert Callout"
+msgstr "Lisää huomautuslaatikko"
+
+msgid "Insert Math Block"
+msgstr "Lisää matematiikkalohko"
+
+msgid "Insert Horizontal Rule"
+msgstr "Lisää vaakaviiva"
+
+msgid "Toggle Comment"
+msgstr "Kommentti päälle/pois"
+
+msgid "Clear Formatting"
+msgstr "Poista muotoilu"

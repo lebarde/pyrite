@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-09 | #26: Tab and Shift+Tab indent, Delete Line, Paste Without Formatting, Insert Footnote, Callout, Math Block and Horizontal Rule, Toggle Comment, Clear Formatting |
 | 2026-11-09 | Owner's bug: `pyrite-cli -v` no longer stays among the arguments |
 | 2026-11-09 | Project files tidied: one `ROADMAP.md` (`docs/roadmap.md` and the estimates of `docs/target-app-parity.md` merged or dropped), this changelog, no more revision tables (git keeps them); the Forge method (`doc/`) and `.github/` removed; licence settled on MIT |
 | 2026-11-09 | **A new version decided** (the owner's call; name and number to come): the objectives change, the parity percentage falls with them and starts again from 52.2 % |

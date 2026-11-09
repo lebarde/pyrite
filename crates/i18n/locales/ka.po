@@ -2968,3 +2968,33 @@ msgstr "გრაფის შემდეგი ხედი"
 
 msgid "Previous Graph View"
 msgstr "გრაფის წინა ხედი"
+
+msgid "Indent"
+msgstr "შეწევის გაზრდა"
+
+msgid "Unindent"
+msgstr "შეწევის შემცირება"
+
+msgid "Delete Line"
+msgstr "ხაზის წაშლა"
+
+msgid "Paste Without Formatting"
+msgstr "ჩასმა ფორმატირების გარეშე"
+
+msgid "Insert Footnote"
+msgstr "სქოლიოს ჩასმა"
+
+msgid "Insert Callout"
+msgstr "ჩარჩოს ჩასმა"
+
+msgid "Insert Math Block"
+msgstr "მათემატიკური ბლოკის ჩასმა"
+
+msgid "Insert Horizontal Rule"
+msgstr "ჰორიზონტალური ხაზის ჩასმა"
+
+msgid "Toggle Comment"
+msgstr "კომენტარის გადართვა"
+
+msgid "Clear Formatting"
+msgstr "ფორმატირების გასუფთავება"

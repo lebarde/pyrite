@@ -2973,3 +2973,33 @@ msgstr "Vista de graf següent"
 
 msgid "Previous Graph View"
 msgstr "Vista de graf anterior"
+
+msgid "Indent"
+msgstr "Augmenta el sagnat"
+
+msgid "Unindent"
+msgstr "Redueix el sagnat"
+
+msgid "Delete Line"
+msgstr "Suprimeix la línia"
+
+msgid "Paste Without Formatting"
+msgstr "Enganxa sense format"
+
+msgid "Insert Footnote"
+msgstr "Insereix una nota al peu"
+
+msgid "Insert Callout"
+msgstr "Insereix un requadre"
+
+msgid "Insert Math Block"
+msgstr "Insereix un bloc matemàtic"
+
+msgid "Insert Horizontal Rule"
+msgstr "Insereix una línia horitzontal"
+
+msgid "Toggle Comment"
+msgstr "Commuta el comentari"
+
+msgid "Clear Formatting"
+msgstr "Esborra el format"

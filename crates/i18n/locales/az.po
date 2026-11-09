@@ -2967,3 +2967,33 @@ msgstr "Növbəti qraf görünüşü"
 
 msgid "Previous Graph View"
 msgstr "Əvvəlki qraf görünüşü"
+
+msgid "Indent"
+msgstr "Abzası artır"
+
+msgid "Unindent"
+msgstr "Abzası azalt"
+
+msgid "Delete Line"
+msgstr "Sətri sil"
+
+msgid "Paste Without Formatting"
+msgstr "Formatsız yapışdır"
+
+msgid "Insert Footnote"
+msgstr "Haşiyə əlavə et"
+
+msgid "Insert Callout"
+msgstr "Məlumat qutusu əlavə et"
+
+msgid "Insert Math Block"
+msgstr "Riyaziyyat bloku əlavə et"
+
+msgid "Insert Horizontal Rule"
+msgstr "Üfüqi xətt əlavə et"
+
+msgid "Toggle Comment"
+msgstr "Şərhi aç/bağla"
+
+msgid "Clear Formatting"
+msgstr "Formatı təmizlə"

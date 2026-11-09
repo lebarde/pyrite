@@ -44,6 +44,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .at_each_cursor()
             .key("Mod+V")
             .example(r#"{"text": "pasted"}"#),
+        CommandSpec::new("edit.pastePlain", "Paste Without Formatting", "Edit › Clipboard", paste)
+            .at_each_cursor()
+            .key("Mod+Shift+V")
+            .note("the window pastes text only, so far: what Paste does")
+            .example(r#"{"text": "pasted"}"#),
         CommandSpec::new("edit.moveSelection", "Move Selection", "Edit › Selection", move_selection)
             .note("what a drag of the selection does; the text stays selected at its new place")
             .example(r#"{"to": {"block": 0, "off": 0}, "copy": true}"#)

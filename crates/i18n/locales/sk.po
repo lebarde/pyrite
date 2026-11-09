@@ -2971,3 +2971,33 @@ msgstr "Ďalšie zobrazenie grafu"
 
 msgid "Previous Graph View"
 msgstr "Predchádzajúce zobrazenie grafu"
+
+msgid "Indent"
+msgstr "Zväčšiť odsadenie"
+
+msgid "Unindent"
+msgstr "Zmenšiť odsadenie"
+
+msgid "Delete Line"
+msgstr "Odstrániť riadok"
+
+msgid "Paste Without Formatting"
+msgstr "Prilepiť bez formátovania"
+
+msgid "Insert Footnote"
+msgstr "Vložiť poznámku pod čiarou"
+
+msgid "Insert Callout"
+msgstr "Vložiť rámček"
+
+msgid "Insert Math Block"
+msgstr "Vložiť matematický blok"
+
+msgid "Insert Horizontal Rule"
+msgstr "Vložiť vodorovnú čiaru"
+
+msgid "Toggle Comment"
+msgstr "Prepnúť komentár"
+
+msgid "Clear Formatting"
+msgstr "Vymazať formátovanie"

@@ -154,12 +154,9 @@ fn delete_word_forward(s: &mut Session, _: NoParams) -> CmdResult {
     Ok(json!({"caret": at}))
 }
 
-/// Move the selection's lines one line up or down, the selection with them. A selection
-/// ending at a line's very start doesn't hold that line.
+/// Move the selection's lines one line up or down, the selection with them.
 fn move_lines(s: &mut Session, down: bool) -> CmdResult {
-    let (from, to) = s.tab.sel.ordered();
-    let last = if to.off == 0 && to.block > from.block { to.block } else { to.block.saturating_add(1) };
-    if s.tab.doc.move_lines(from.block..last, down) {
+    if s.tab.doc.move_lines(crate::cmd::lines::selected_lines(s), down) {
         let shift =
             |p: Pos| Pos { block: if down { p.block.saturating_add(1) } else { p.block.saturating_sub(1) }, ..p };
         s.tab.sel = Selection { anchor: shift(s.tab.sel.anchor), focus: shift(s.tab.sel.focus) };

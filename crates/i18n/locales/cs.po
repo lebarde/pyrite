@@ -2970,3 +2970,33 @@ msgstr "Další zobrazení grafu"
 
 msgid "Previous Graph View"
 msgstr "Předchozí zobrazení grafu"
+
+msgid "Indent"
+msgstr "Zvětšit odsazení"
+
+msgid "Unindent"
+msgstr "Zmenšit odsazení"
+
+msgid "Delete Line"
+msgstr "Smazat řádek"
+
+msgid "Paste Without Formatting"
+msgstr "Vložit bez formátování"
+
+msgid "Insert Footnote"
+msgstr "Vložit poznámku pod čarou"
+
+msgid "Insert Callout"
+msgstr "Vložit rámeček"
+
+msgid "Insert Math Block"
+msgstr "Vložit matematický blok"
+
+msgid "Insert Horizontal Rule"
+msgstr "Vložit vodorovnou čáru"
+
+msgid "Toggle Comment"
+msgstr "Přepnout komentář"
+
+msgid "Clear Formatting"
+msgstr "Vymazat formátování"

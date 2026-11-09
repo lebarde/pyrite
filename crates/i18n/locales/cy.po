@@ -2981,3 +2981,33 @@ msgstr "Golwg nesaf y graff"
 
 msgid "Previous Graph View"
 msgstr "Golwg blaenorol y graff"
+
+msgid "Indent"
+msgstr "Cynyddu'r mewnoliad"
+
+msgid "Unindent"
+msgstr "Lleihau'r mewnoliad"
+
+msgid "Delete Line"
+msgstr "Dileu'r llinell"
+
+msgid "Paste Without Formatting"
+msgstr "Gludo heb fformatio"
+
+msgid "Insert Footnote"
+msgstr "Mewnosod troednodyn"
+
+msgid "Insert Callout"
+msgstr "Mewnosod blwch"
+
+msgid "Insert Math Block"
+msgstr "Mewnosod bloc mathemateg"
+
+msgid "Insert Horizontal Rule"
+msgstr "Mewnosod llinell lorweddol"
+
+msgid "Toggle Comment"
+msgstr "Toglo sylw"
+
+msgid "Clear Formatting"
+msgstr "Clirio'r fformatio"

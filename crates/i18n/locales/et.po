@@ -2967,3 +2967,33 @@ msgstr "Järgmine graafivaade"
 
 msgid "Previous Graph View"
 msgstr "Eelmine graafivaade"
+
+msgid "Indent"
+msgstr "Suurenda taanet"
+
+msgid "Unindent"
+msgstr "Vähenda taanet"
+
+msgid "Delete Line"
+msgstr "Kustuta rida"
+
+msgid "Paste Without Formatting"
+msgstr "Kleebi vormindamata"
+
+msgid "Insert Footnote"
+msgstr "Lisa allmärkus"
+
+msgid "Insert Callout"
+msgstr "Lisa esiletõstuplokk"
+
+msgid "Insert Math Block"
+msgstr "Lisa matemaatikaplokk"
+
+msgid "Insert Horizontal Rule"
+msgstr "Lisa horisontaalne joon"
+
+msgid "Toggle Comment"
+msgstr "Lülita kommentaar"
+
+msgid "Clear Formatting"
+msgstr "Eemalda vorming"

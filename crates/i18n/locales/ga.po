@@ -2981,3 +2981,33 @@ msgstr "An chéad amharc eile den ghraf"
 
 msgid "Previous Graph View"
 msgstr "An t-amharc roimhe den ghraf"
+
+msgid "Indent"
+msgstr "Méadaigh an eangú"
+
+msgid "Unindent"
+msgstr "Laghdaigh an eangú"
+
+msgid "Delete Line"
+msgstr "Scrios an líne"
+
+msgid "Paste Without Formatting"
+msgstr "Greamaigh gan fhormáidiú"
+
+msgid "Insert Footnote"
+msgstr "Cuir isteach fonóta"
+
+msgid "Insert Callout"
+msgstr "Cuir isteach bosca"
+
+msgid "Insert Math Block"
+msgstr "Cuir isteach bloc matamaitice"
+
+msgid "Insert Horizontal Rule"
+msgstr "Cuir isteach líne chothrománach"
+
+msgid "Toggle Comment"
+msgstr "Scoránaigh trácht"
+
+msgid "Clear Formatting"
+msgstr "Glan an formáidiú"

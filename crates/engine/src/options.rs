@@ -96,6 +96,10 @@ impl PropertiesDisplay {
 
 /// The name of a new note until the user chooses another (Settings › Files and links).
 pub const DEFAULT_NOTE_NAME: &str = "Untitled";
+/// Spaces in a level of indent unless the user says otherwise (a common editor default).
+pub const DEFAULT_INDENT_WIDTH: usize = 4;
+/// Wider than this, an indent is no longer a level of a list.
+pub const MAX_INDENT_WIDTH: usize = 8;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -136,6 +140,10 @@ pub struct Options {
     /// the exports join a paragraph's lines, as Markdown does; a line ending with two spaces
     /// (or `\\`) breaks, a blank line starts a new paragraph. Off: every line break shows.
     pub strict_line_breaks: bool,
+    /// Tab writes a tab character (else [`Options::indent_width`] spaces).
+    pub indent_tabs: bool,
+    /// How many spaces a level of indent is, written or removed (1 to [`MAX_INDENT_WIDTH`]).
+    pub indent_width: usize,
     /// File recovery: minutes between two snapshots of a note (0: at every save).
     pub snapshot_minutes: u32,
     /// File recovery: days a snapshot is kept.
@@ -164,6 +172,8 @@ impl Default for Options {
             focus_allow_delete: true,
             focus_typewriter: false,
             strict_line_breaks: false,
+            indent_tabs: true,
+            indent_width: DEFAULT_INDENT_WIDTH,
             snapshot_minutes: 5,
             snapshot_days: 7,
             hotkeys: BTreeMap::new(),
@@ -219,6 +229,7 @@ impl Options {
         if name.is_empty() || pyrite_model::forbidden_name_char(name).is_some() || name.starts_with('.') {
             self.new_note_name = DEFAULT_NOTE_NAME.into();
         }
+        self.indent_width = self.indent_width.clamp(1, MAX_INDENT_WIDTH);
         self.local_graph_depth = self.local_graph_depth.clamp(1, crate::graph_view::MAX_DEPTH);
         self.graph = std::mem::take(&mut self.graph).clamped();
         self.snapshot_minutes = self.snapshot_minutes.min(MAX_SNAPSHOT_MINUTES);

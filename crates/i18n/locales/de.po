@@ -3076,3 +3076,33 @@ msgstr "Nächste Graphansicht"
 
 msgid "Previous Graph View"
 msgstr "Vorherige Graphansicht"
+
+msgid "Indent"
+msgstr "Einzug vergrößern"
+
+msgid "Unindent"
+msgstr "Einzug verkleinern"
+
+msgid "Delete Line"
+msgstr "Zeile löschen"
+
+msgid "Paste Without Formatting"
+msgstr "Ohne Formatierung einfügen"
+
+msgid "Insert Footnote"
+msgstr "Fußnote einfügen"
+
+msgid "Insert Callout"
+msgstr "Hinweisblock einfügen"
+
+msgid "Insert Math Block"
+msgstr "Formelblock einfügen"
+
+msgid "Insert Horizontal Rule"
+msgstr "Horizontale Linie einfügen"
+
+msgid "Toggle Comment"
+msgstr "Kommentar umschalten"
+
+msgid "Clear Formatting"
+msgstr "Formatierung entfernen"

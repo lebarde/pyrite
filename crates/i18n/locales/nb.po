@@ -2966,3 +2966,33 @@ msgstr "Neste grafvisning"
 
 msgid "Previous Graph View"
 msgstr "Forrige grafvisning"
+
+msgid "Indent"
+msgstr "Øk innrykk"
+
+msgid "Unindent"
+msgstr "Reduser innrykk"
+
+msgid "Delete Line"
+msgstr "Slett linje"
+
+msgid "Paste Without Formatting"
+msgstr "Lim inn uten formatering"
+
+msgid "Insert Footnote"
+msgstr "Sett inn fotnote"
+
+msgid "Insert Callout"
+msgstr "Sett inn faktaboks"
+
+msgid "Insert Math Block"
+msgstr "Sett inn matteblokk"
+
+msgid "Insert Horizontal Rule"
+msgstr "Sett inn vannrett linje"
+
+msgid "Toggle Comment"
+msgstr "Slå kommentar av/på"
+
+msgid "Clear Formatting"
+msgstr "Fjern formatering"

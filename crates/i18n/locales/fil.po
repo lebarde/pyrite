@@ -2976,3 +2976,33 @@ msgstr "Susunod na graph view"
 
 msgid "Previous Graph View"
 msgstr "Nakaraang graph view"
+
+msgid "Indent"
+msgstr "Dagdagan ang indent"
+
+msgid "Unindent"
+msgstr "Bawasan ang indent"
+
+msgid "Delete Line"
+msgstr "Burahin ang linya"
+
+msgid "Paste Without Formatting"
+msgstr "I-paste nang walang format"
+
+msgid "Insert Footnote"
+msgstr "Maglagay ng footnote"
+
+msgid "Insert Callout"
+msgstr "Maglagay ng callout"
+
+msgid "Insert Math Block"
+msgstr "Maglagay ng math block"
+
+msgid "Insert Horizontal Rule"
+msgstr "Maglagay ng pahalang na linya"
+
+msgid "Toggle Comment"
+msgstr "I-toggle ang komento"
+
+msgid "Clear Formatting"
+msgstr "I-clear ang format"

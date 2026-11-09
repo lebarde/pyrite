@@ -2972,3 +2972,33 @@ msgstr "Nākamais grafa skats"
 
 msgid "Previous Graph View"
 msgstr "Iepriekšējais grafa skats"
+
+msgid "Indent"
+msgstr "Palielināt atkāpi"
+
+msgid "Unindent"
+msgstr "Samazināt atkāpi"
+
+msgid "Delete Line"
+msgstr "Dzēst rindu"
+
+msgid "Paste Without Formatting"
+msgstr "Ielīmēt bez formatējuma"
+
+msgid "Insert Footnote"
+msgstr "Ievietot vēri"
+
+msgid "Insert Callout"
+msgstr "Ievietot izcēluma bloku"
+
+msgid "Insert Math Block"
+msgstr "Ievietot matemātikas bloku"
+
+msgid "Insert Horizontal Rule"
+msgstr "Ievietot horizontālu līniju"
+
+msgid "Toggle Comment"
+msgstr "Pārslēgt komentāru"
+
+msgid "Clear Formatting"
+msgstr "Notīrīt formatējumu"

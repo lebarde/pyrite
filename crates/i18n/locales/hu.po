@@ -2972,3 +2972,33 @@ msgstr "Következő gráfnézet"
 
 msgid "Previous Graph View"
 msgstr "Előző gráfnézet"
+
+msgid "Indent"
+msgstr "Behúzás növelése"
+
+msgid "Unindent"
+msgstr "Behúzás csökkentése"
+
+msgid "Delete Line"
+msgstr "Sor törlése"
+
+msgid "Paste Without Formatting"
+msgstr "Beillesztés formázás nélkül"
+
+msgid "Insert Footnote"
+msgstr "Lábjegyzet beszúrása"
+
+msgid "Insert Callout"
+msgstr "Kiemelt doboz beszúrása"
+
+msgid "Insert Math Block"
+msgstr "Matematikai blokk beszúrása"
+
+msgid "Insert Horizontal Rule"
+msgstr "Vízszintes vonal beszúrása"
+
+msgid "Toggle Comment"
+msgstr "Megjegyzés be/ki"
+
+msgid "Clear Formatting"
+msgstr "Formázás törlése"

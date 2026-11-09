@@ -2971,3 +2971,33 @@ msgstr "Pamja tjetër e grafit"
 
 msgid "Previous Graph View"
 msgstr "Pamja e mëparshme e grafit"
+
+msgid "Indent"
+msgstr "Rrit dhëmbëzimin"
+
+msgid "Unindent"
+msgstr "Zvogëlo dhëmbëzimin"
+
+msgid "Delete Line"
+msgstr "Fshi rreshtin"
+
+msgid "Paste Without Formatting"
+msgstr "Ngjit pa formatim"
+
+msgid "Insert Footnote"
+msgstr "Fut shënim fundfaqeje"
+
+msgid "Insert Callout"
+msgstr "Fut kuadër"
+
+msgid "Insert Math Block"
+msgstr "Fut bllok matematik"
+
+msgid "Insert Horizontal Rule"
+msgstr "Fut vijë horizontale"
+
+msgid "Toggle Comment"
+msgstr "Ndërro komentin"
+
+msgid "Clear Formatting"
+msgstr "Pastro formatimin"

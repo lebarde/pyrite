@@ -2954,3 +2954,33 @@ msgstr "다음 그래프 보기"
 
 msgid "Previous Graph View"
 msgstr "이전 그래프 보기"
+
+msgid "Indent"
+msgstr "들여쓰기"
+
+msgid "Unindent"
+msgstr "내어쓰기"
+
+msgid "Delete Line"
+msgstr "줄 삭제"
+
+msgid "Paste Without Formatting"
+msgstr "서식 없이 붙여넣기"
+
+msgid "Insert Footnote"
+msgstr "각주 삽입"
+
+msgid "Insert Callout"
+msgstr "콜아웃 삽입"
+
+msgid "Insert Math Block"
+msgstr "수식 블록 삽입"
+
+msgid "Insert Horizontal Rule"
+msgstr "가로줄 삽입"
+
+msgid "Toggle Comment"
+msgstr "주석 전환"
+
+msgid "Clear Formatting"
+msgstr "서식 지우기"

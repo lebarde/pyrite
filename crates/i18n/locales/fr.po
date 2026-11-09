@@ -3073,3 +3073,33 @@ msgstr "Vue graphique suivante"
 
 msgid "Previous Graph View"
 msgstr "Vue graphique précédente"
+
+msgid "Indent"
+msgstr "Augmenter le retrait"
+
+msgid "Unindent"
+msgstr "Diminuer le retrait"
+
+msgid "Delete Line"
+msgstr "Supprimer la ligne"
+
+msgid "Paste Without Formatting"
+msgstr "Coller sans mise en forme"
+
+msgid "Insert Footnote"
+msgstr "Insérer une note de bas de page"
+
+msgid "Insert Callout"
+msgstr "Insérer un encadré"
+
+msgid "Insert Math Block"
+msgstr "Insérer un bloc mathématique"
+
+msgid "Insert Horizontal Rule"
+msgstr "Insérer un filet horizontal"
+
+msgid "Toggle Comment"
+msgstr "Activer ou retirer le commentaire"
+
+msgid "Clear Formatting"
+msgstr "Effacer la mise en forme"

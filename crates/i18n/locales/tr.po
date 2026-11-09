@@ -2968,3 +2968,33 @@ msgstr "Sonraki grafik görünümü"
 
 msgid "Previous Graph View"
 msgstr "Önceki grafik görünümü"
+
+msgid "Indent"
+msgstr "Girintiyi artır"
+
+msgid "Unindent"
+msgstr "Girintiyi azalt"
+
+msgid "Delete Line"
+msgstr "Satırı sil"
+
+msgid "Paste Without Formatting"
+msgstr "Biçimlendirmeden yapıştır"
+
+msgid "Insert Footnote"
+msgstr "Dipnot ekle"
+
+msgid "Insert Callout"
+msgstr "Bilgi kutusu ekle"
+
+msgid "Insert Math Block"
+msgstr "Matematik bloğu ekle"
+
+msgid "Insert Horizontal Rule"
+msgstr "Yatay çizgi ekle"
+
+msgid "Toggle Comment"
+msgstr "Yorumu aç/kapat"
+
+msgid "Clear Formatting"
+msgstr "Biçimlendirmeyi temizle"

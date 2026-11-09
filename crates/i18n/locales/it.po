@@ -3071,3 +3071,33 @@ msgstr "Vista a grafo successiva"
 
 msgid "Previous Graph View"
 msgstr "Vista a grafo precedente"
+
+msgid "Indent"
+msgstr "Aumenta rientro"
+
+msgid "Unindent"
+msgstr "Riduci rientro"
+
+msgid "Delete Line"
+msgstr "Elimina riga"
+
+msgid "Paste Without Formatting"
+msgstr "Incolla senza formattazione"
+
+msgid "Insert Footnote"
+msgstr "Inserisci nota a piè di pagina"
+
+msgid "Insert Callout"
+msgstr "Inserisci riquadro"
+
+msgid "Insert Math Block"
+msgstr "Inserisci blocco matematico"
+
+msgid "Insert Horizontal Rule"
+msgstr "Inserisci linea orizzontale"
+
+msgid "Toggle Comment"
+msgstr "Attiva/disattiva commento"
+
+msgid "Clear Formatting"
+msgstr "Cancella formattazione"

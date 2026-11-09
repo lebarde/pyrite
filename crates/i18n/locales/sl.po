@@ -2973,3 +2973,33 @@ msgstr "Naslednji pogled grafa"
 
 msgid "Previous Graph View"
 msgstr "Prejšnji pogled grafa"
+
+msgid "Indent"
+msgstr "Povečaj zamik"
+
+msgid "Unindent"
+msgstr "Zmanjšaj zamik"
+
+msgid "Delete Line"
+msgstr "Izbriši vrstico"
+
+msgid "Paste Without Formatting"
+msgstr "Prilepi brez oblikovanja"
+
+msgid "Insert Footnote"
+msgstr "Vstavi sprotno opombo"
+
+msgid "Insert Callout"
+msgstr "Vstavi okvir"
+
+msgid "Insert Math Block"
+msgstr "Vstavi matematični blok"
+
+msgid "Insert Horizontal Rule"
+msgstr "Vstavi vodoravno črto"
+
+msgid "Toggle Comment"
+msgstr "Preklopi komentar"
+
+msgid "Clear Formatting"
+msgstr "Počisti oblikovanje"

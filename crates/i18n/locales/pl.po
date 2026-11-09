@@ -2971,3 +2971,33 @@ msgstr "Następny widok grafu"
 
 msgid "Previous Graph View"
 msgstr "Poprzedni widok grafu"
+
+msgid "Indent"
+msgstr "Zwiększ wcięcie"
+
+msgid "Unindent"
+msgstr "Zmniejsz wcięcie"
+
+msgid "Delete Line"
+msgstr "Usuń wiersz"
+
+msgid "Paste Without Formatting"
+msgstr "Wklej bez formatowania"
+
+msgid "Insert Footnote"
+msgstr "Wstaw przypis"
+
+msgid "Insert Callout"
+msgstr "Wstaw ramkę"
+
+msgid "Insert Math Block"
+msgstr "Wstaw blok matematyczny"
+
+msgid "Insert Horizontal Rule"
+msgstr "Wstaw linię poziomą"
+
+msgid "Toggle Comment"
+msgstr "Przełącz komentarz"
+
+msgid "Clear Formatting"
+msgstr "Wyczyść formatowanie"

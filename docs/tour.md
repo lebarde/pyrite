@@ -54,9 +54,3 @@ Then `LinkGraph` indexes the note again, and the graph, the backlinks and the se
 | Debts paid and left | [`refactoring.md`](refactoring.md) |
 | What is measured | [`performance.md`](performance.md) |
 | What is missing | [`gaps.md`](gaps.md) |
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-11-06 | major | First version |

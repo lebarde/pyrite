@@ -34,20 +34,3 @@ break), byte order mark, final newline, list markers and indentation, frontmatte
 `unedited_notes_are_written_back_unchanged` and the `markdown_round_trip_is_byte_exact` proptest
 (`crates/formats`), and end to end by `editing_one_line_keeps_every_other_byte_of_the_file`.
 Known normalisation: a CRLF file with stray LF-only lines is written with CRLF throughout.
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-11-05 | minor | Frontmatter: values typed, quoted when needed, order kept |
-| 2026-11-04 | minor | PDF: tables on a grid |
-| 2026-11-04 | minor | PDF: tasks' boxes, bullets and callouts' icons drawn |
-| 2026-10-22 | minor | PDF: pictures, page numbers |
-| 2026-10-22 | minor | Rendering: callouts, footnote definitions, code highlighting |
-| 2026-10-21 | minor | Outside changes detected; file recovery |
-| 2026-10-21 | minor | Outside changes (not detected, can be overwritten) and file recovery listed as missing |
-| 2026-10-21 | minor | Canvas read and written, attachments shown, PDF export |
-| 2026-10-20 | minor | Vault folders (`.obsidian/`, `.pyrite/`, `.trash/`) and attachments listed |
-| 2026-10-20 | minor | G4.5: GFM tables rendered; inline syntax rendered |
-| 2026-10-20 | minor | G4.1: lossless Markdown source (verbatim lines, source style, frontmatter merge) |
-| 2026-10-17 | major | First version |

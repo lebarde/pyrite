@@ -117,9 +117,3 @@ Ranked by what a person would feel first.
 
 Not measured yet: PDF export of a note longer than 2,000 pages (refused by design:
 `MAX_PAGES`), embeds and Mermaid diagrams in bulk, a theme with thousands of rules.
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-10-23 | major | First version: `cargo xtask bench`, the fixtures, results before and after the review's fixes, what to optimize next |

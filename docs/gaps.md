@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#22: the catalog widened; #24–#32 added) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (no pull requests; history left to git) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -66,61 +66,3 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | File recovery (#21) | 2026-10-21 S3: snapshots on save in the user's cache folder, Open Local History, restore as an undoable edit |
 | Performance on colossal data (#23, R5) | 2026-10-23: every frame of the window within 16 ms on a vault of 20,000 notes, a note of 200,000 lines (was 70–100 ms, 5–7 s to open it), a canvas of 10,000 cards, 100 tabs; the file explorer no longer reads the vault at every frame |
 | Renaming a note updates its links | 2026-10-21: `file.rename` and `vault.moveFile` (notes and folders) rewrite the wikilinks and embeds to what moved (`engine::relink`); Markdown links left |
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-11-09 | minor | #22: catalog widened from public documentation; #24–#32 added from [the inventory](obsidian-inventory.md), Bases among them |
-| 2026-11-09 | minor | #10 narrowed: Bash completion for `pyrite` and `pyrite-cli` |
-| 2026-11-06 | minor | #23 narrowed: five more functions cut, crate narratives, a tour of the code |
-| 2026-11-06 | minor | #12 closed |
-| 2026-11-06 | minor | #11 closed |
-| 2026-11-06 | minor | #10 narrowed: Windows under Wine, macOS checked, web app |
-| 2026-11-06 | minor | #18 closed: journey, timeline, mindmap, gitGraph, quadrant, requirement, C4, Sankey, XY |
-| 2026-11-06 | minor | #20 closed: spell check |
-| 2026-11-06 | minor | #20 narrowed: multiple cursors, dragging text |
-| 2026-11-06 | minor | #20 narrowed: slash commands |
-| 2026-11-06 | minor | #20 narrowed: moving lines |
-| 2026-11-06 | minor | #19 closed: page preview, bookmark groups |
-| 2026-11-05 | minor | #9 closed: pinned and stacked tabs, tabs dragged, panes reopened |
-| 2026-11-05 | minor | #8 closed: typed properties, properties in the note |
-| 2026-11-05 | minor | #7 closed: CSS snippets list, hotkeys |
-| 2026-11-05 | minor | #18 narrowed: Mermaid state, class, entity-relationship and Gantt diagrams |
-| 2026-11-05 | minor | #6 closed: replace across the vault, embedded searches |
-| 2026-11-05 | minor | #5 closed: the system's fonts, the explorer's sort orders, the palette's recent commands kept |
-| 2026-11-04 | minor | #5 narrowed: the polish pass (window and PDF); #13: tables and tasks' boxes in the PDF |
-| 2026-11-04 | minor | #1 closed: alpha (the owner's call); #18: `$$` in quotes, callouts and lists, tall inline formulas, a formula previewed while edited; #5: a theme for each scheme |
-| 2026-10-23 | minor | #23 added: the code review of 2026-10-23 (R5 performance done; R6–R8 left) |
-| 2026-10-22 | minor | #17 closed: R3 done (typed command parameters) |
-| 2026-10-22 | minor | #13 narrowed: pictures, page numbers |
-| 2026-10-22 | minor | #18 narrowed: math, Mermaid, fences hidden in Reading view |
-| 2026-10-22 | minor | #12 narrowed: Markdown rendered in text cards |
-| 2026-10-22 | minor | #9 narrowed: panes resized by dragging (`workspace.resizeSplit`) |
-| 2026-10-22 | minor | #18 narrowed: callout icons and folding, footnotes in Reading view, PDF colours |
-| 2026-10-22 | minor | #19 narrowed: bookmarks, random note |
-| 2026-10-22 | minor | #19 narrowed: unlinked mentions, linked mentions with lines |
-| 2026-10-22 | minor | #19 narrowed: Markdown links are links (backlinks, graph, follow, rewritten on rename) |
-| 2026-10-22 | minor | #6 narrowed: regex, OR, groups, scoped and property operators |
-| 2026-10-22 | minor | #18 narrowed: code highlighting, footnotes; #10: the owner's icon |
-| 2026-10-22 | minor | #18 narrowed: callouts |
-| 2026-10-21 | minor | #17: R1 done (pane tree); #9 narrowed (any number of panes, a tab bar each) |
-| 2026-10-21 | minor | #15, #16, #21 closed (milestone S); #17 narrowed (R2 done); #10: application icon |
-| 2026-10-21 | minor | Review after catalog 100%: large vaults (#15) and outside changes (#16) block beta; refactoring (#17), Markdown rendering (#18), navigation (#19), editor (#20), file recovery (#21), catalog breadth (#22) added; re-ranked; "By kind" fixed |
-| 2026-10-21 | minor | #9, #12, #13 narrowed: split panes, canvas, PDF export landed (catalog 100%) |
-| 2026-10-21 | minor | #3 closed (embeds); #6, #7, #8 narrowed (search pane, panels, settings) |
-| 2026-10-21 | minor | #11: time-lapse |
-| 2026-10-21 | minor | #9: tabs reopened with the vault; #11: zoom commands, note menus, graph tabs |
-| 2026-10-21 | minor | #11 graph view landed (the rest: force settings, groups, sidebar local graph) |
-| 2026-10-21 | minor | #2 (`[[` suggestions) and #4 (links follow renames) closed; #7: Files and links, Templates settings |
-| 2026-10-20 | minor | #5 theming: T1–T4 landed, estimate lowered |
-| 2026-10-20 | minor | Settings window landed (#7 now: more settings) |
-| 2026-10-20 | minor | Tabs landed (#9 now: split panes, tabs restored on restart) |
-| 2026-10-20 | minor | Re-ranked after G4–G5: five gaps closed, new ones listed (`[[` suggestions, images, rename links, theming, settings, platforms, extensions) |
-| 2026-10-20 | minor | G5.2: note management, picker |
-| 2026-10-20 | minor | G5.1: explorer, switcher, backlinks done in the desktop app |
-| 2026-10-20 | minor | G4.5: tables |
-| 2026-10-20 | minor | G4.3: rendered editor |
-| 2026-10-20 | minor | G4.2: render runs and CSS themes |
-| 2026-10-20 | minor | G4.1: lossless Markdown source |
-| 2026-10-17 | major | First version |

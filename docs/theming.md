@@ -269,37 +269,3 @@ Source mode) are not saved. Names become file names (other characters turn into 
 ## Not yet
 
 `text-decoration: underline` is drawn at the bottom of the line box, so with a tall `line-height` it sits low under the text; the built-in theme colours links instead. The fonts are the bundled ones (`crates/render/src/fonts.rs`): Liberation Sans, Libertinus Serif and Liberation Mono, chosen in Settings › Appearance or by name in `font-family`; a name Pyrite doesn't bundle falls back by its kind (`serif`, `sans-serif`, `monospace`, or a name with one of those words). Fonts installed on the system aren't offered yet. Compatibility with themes written for the reference application's DOM is a non-goal: their selectors target its HTML structure, and Pyrite's variables have their own names (an alias layer may come with the plugin bridge, [extensions.md](extensions.md)).
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-11-06 | minor | Diagrams: `edge.series-1…6`, `edge.flow-1…6` |
-| 2026-11-06 | minor | `editor span.misspelled` |
-| 2026-11-06 | minor | `popover`, the page preview |
-| 2026-11-05 | minor | `properties`, `span.property-key`, `pill` |
-| 2026-11-05 | minor | The system's fonts in the settings |
-| 2026-11-05 | minor | Mermaid: `shape.terminal`, `.done`, `.crit`, `.band` |
-| 2026-11-04 | minor | `sidebar input` (`:focus`): the search panel's field |
-| 2026-11-04 | minor | Code blocks: `pre.is-first`, `pre.is-last` while their fences are hidden, `span.code-language` |
-| 2026-11-04 | minor | A line's leading shared above and below its text; a callout's last line `.is-last`; inline boxes (`code`, `mark`) around their glyphs, with padding and radius; borders on whole pixels |
-| 2026-11-04 | minor | `switch` (`.is-enabled`): settings and the graph's filters are switches, visible when off |
-| 2026-11-04 | minor | Libertinus Serif in the window (`serif` families paint in serif) |
-| 2026-11-04 | major | #5: a scheme (light, dark, the system's) and a theme for each, as in Zed; `appearance.setSystemScheme`; a theme's schemes from its rules |
-| 2026-10-23 | minor | `titlebar > button` (`.close`, `.is-active`); `toolbar` is the ribbon at the left |
-| 2026-10-22 | minor | Math: `span.math-inline`, `span.math-error`, `div.math-block`, `--math-color` |
-| 2026-10-22 | minor | Mermaid diagrams: `div.mermaid`, `shape`, `edge`, `--mermaid-*` variables |
-| 2026-10-22 | minor | Callout icons and chevrons (`span.callout-icon`, `.callout-fold`), gathered footnotes (`hr.footnotes`, `span.footnote-backref`) |
-| 2026-10-22 | minor | Code tokens (`span.code-*`, `--code-*`), footnotes (`p.footnote-def`), `vertical-align` |
-| 2026-10-22 | minor | Callout classes and `--callout-color` |
-| 2026-10-21 | minor | `canvas`, `card`, `arrow` |
-| 2026-10-21 | minor | `sidebar > button` (the panels' views), `editor > figure` (embeds) |
-| 2026-10-21 | minor | `--focus-dim` |
-| 2026-10-21 | minor | `menu > item` (`.title`, `.danger`), `--text-error` |
-| 2026-10-21 | minor | `graph`, `node`, `link`; variables `--graph-node`, `--graph-line`, `--graph-1` to `--graph-6` |
-| 2026-10-20 | minor | `formatbar` |
-| 2026-10-20 | minor | `tabbar`, `tab` and the empty tab's nodes |
-| 2026-10-20 | minor | T5: built-in dark themes Nocturne and Ember, `appearance.listThemes` |
-| 2026-10-20 | major | T1–T4: property table and CSS-wide keywords, value validation, `calc()`, `color-mix()`, `:is()`/`:where()`/`:not()`, `::selection`, per-side borders; vocabulary as data with warnings; Pyrite variable tiers; accent, size and font settings |
-| 2026-10-20 | minor | G4.6: appearance saved in `.pyrite/`; tables in the style tree |
-| 2026-10-20 | major | First version: CSS subset, style tree, appearance commands |

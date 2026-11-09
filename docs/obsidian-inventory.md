@@ -164,10 +164,3 @@ Listed in `LATER`, because each is a decision of the owner (AGENTS.md § Decisio
 ## What Pyrite has beyond Obsidian
 
 So that the list above isn't read as the whole picture: every command from the command line, the control channel and MCP; a graph time-lapse; replace across the vault; macros; Mermaid drawn without a browser; shortcut hints in the status bar; 50 interface languages.
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-11-09 | patch | Two rows rest on memory, not three |
-| 2026-11-09 | major | First version: the inventory behind the widened catalog |

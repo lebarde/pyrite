@@ -2,7 +2,7 @@
 //! only, never its wording or assets) mapped to our command ids. `parity()` compares it with the
 //! registry; the gap is the work list (`cargo xtask parity` → docs/parity-checklist.md).
 //!
-//! Fill it from black-box observation of Obsidian 1.8.10 (docs/target-app-parity.md § Method):
+//! Fill it from black-box observation of Obsidian 1.8.10 (docs/obsidian-inventory.md § Method):
 //! one line per feature, `Area|Group|Feature|command.id`. Add features as you discover them;
 //! a new line without a command lowers the percentage — that is the point: the number is honest.
 

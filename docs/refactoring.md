@@ -317,19 +317,3 @@ turned on crate by crate, the algorithmic code first (`render::math`, `render::m
   `engine::graph` (S1, 2026-10-21).
 - **Static `fn` pointers in the registry** are known and planned in
   [extensions.md](extensions.md). R2 and R3 prepare the ground.
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-11-07 | minor | R8 on hold: the owner will specify the documentation work |
-| 2026-11-06 | minor | R7: ten more functions cut, none left above 150 lines but a table; R8 begun, `missing_docs` on the lower crates |
-| 2026-10-23 | minor | R7 under way: `pdf::export`, `show_view`, the two Mermaid layouts, the highlighter, the canvas pane cut; what is next |
-| 2026-10-23 | minor | R6 done: lints in one place, fences paired in one place, `.keeps_document()`, `find.find` offsets |
-| 2026-10-23 | major | The review of 2026-10-23: R5 (performance) done; R6 (quick wins), R7 (long functions, crate boundaries), R8 (transmission) planned |
-| 2026-10-23 | minor | R4: the seven longest files split |
-| 2026-10-22 | minor | R3 done: typed parameters, their schema in commands, MCP, the palette and the hostile test |
-| 2026-10-21 | minor | R1 done: panes as a tree, a tab bar per pane |
-| 2026-10-21 | minor | R1 first half: tabs as values, whole-tab rollback |
-| 2026-10-21 | minor | R2 done; the quadratic index fixed |
-| 2026-10-21 | major | First version: review after catalog parity 100 %; R1–R4 |

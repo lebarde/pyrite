@@ -63,13 +63,3 @@ can read and correct.
 
 `--author "Agent (copyedit)"` records the agent's name on its changes so reviewers can tell
 them from people's.
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-10-22 | minor | R3: parameter schemas in `list_commands` (filters `command`, `area`), unknown parameters refused |
-| 2026-10-21 | minor | The session starts in the last vault opened; `--vault` |
-| 2026-10-20 | minor | T1–T4: theme settings, vocabulary, checkTheme warnings |
-| 2026-10-20 | minor | What an agent can drive: vault, editing, links, looks |
-| 2026-10-17 | major | First version |

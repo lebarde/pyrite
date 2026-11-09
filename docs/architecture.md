@@ -115,19 +115,3 @@ hostile test all come from the shape ([refactoring.md](refactoring.md), R3).
   window (frames) on generated colossal data (`engine::synthetic`), timed in release
   ([performance.md](performance.md)).
 - `cargo xtask ci` before every commit.
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-10-23 | minor | The editor lays out only what is in view (structure, heights); benchmarks |
-| 2026-10-22 | minor | Command parameters: typed, with their schema (R3) |
-| 2026-10-21 | minor | Session and tabs: the pane tree |
-| 2026-10-21 | minor | Vault index linear; outside changes (`disk`); snapshots (`recovery`) |
-| 2026-10-21 | minor | Review: vault index limits (quadratic open, outside changes), save without a date check, session and tabs, link to the refactoring plan |
-| 2026-10-21 | minor | Recent vaults: the apps start in the last vault opened |
-| 2026-10-20 | minor | T1–T4: property table and vocabulary in `style` |
-| 2026-10-20 | minor | G4.3–G5.2: L6 and apps, vault index, editor pipeline, open/save rules |
-| 2026-10-20 | minor | G4.2: `style` (CSS themes on a style tree) and `render` (styled runs) crates |
-| 2026-10-20 | minor | G4.1: blocks are verbatim source lines, kinds derived, lossless Markdown |
-| 2026-10-17 | major | First version |

@@ -165,8 +165,8 @@ behave predictably and match Obsidian conventions.
    in 2 lines of thought, and write the minimal correct implementation from scratch.
 6. **Workspace hygiene:** Work strictly in-tree. Never create `.bak` copies, scratch dumps in `/tmp`
    or external workarounds. Remove temporary debug statements before CI.
-7. Update the docs: the gap, the parity doc, the progress log in `ROADMAP.md`, each touched
-   doc's status line and revision history; regenerate `docs/parity-checklist.md`.
+7. Update the docs: the gap, the parity doc, a line in `CHANGELOG.md`, each touched doc's status
+   line; regenerate `docs/parity-checklist.md`.
 8. `cargo xtask ci`; commit with the task id. Continue with the next task.
 
 ## Decisions that belong to the owner

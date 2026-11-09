@@ -2,7 +2,7 @@
 
 **A fast, open-source, clean-room application in pure Rust, with the workflow of Obsidian 1.8.10.**
 
-> Stage: **alpha** (the owner's call, 2026-11-04), on the way to beta · [Roadmap](ROADMAP.md) ·
+> Stage: **alpha**, a new version in preparation · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) ·
 > [Where we fall short](docs/gaps.md) · [Feature checklist](docs/parity-checklist.md)
 
 ## Why Pyrite
@@ -11,15 +11,13 @@
 - **Your files.** Plain Markdown in a folder, saved byte for byte: Pyrite never rewrites what you
   didn't edit. Deleted notes go to the vault's `.trash/`.
 - **Fast.** Native Rust, no browser engine; the editor paints a frame in well under a millisecond
-  for typical notes (first measurements in the [roadmap](ROADMAP.md); benchmarks to come).
-  Opening large vaults is still slow (a known bug: [gaps.md](docs/gaps.md) #15).
+  for typical notes, and stays within a frame on very large vaults ([measurements](docs/performance.md)).
 - **Everywhere (goal).** One Rust codebase for Linux, macOS, Windows and the web; today it is
-  built and run on Linux, and the core compiles for WebAssembly.
+  built and run on Linux and in a browser; Windows and macOS are only built so far ([gaps.md](docs/gaps.md) #10).
 - **Built for agents.** Every action is a command with an id: the same commands drive the UI,
   the shortcuts, the command palette, a CLI, a JSON control channel and an MCP server.
-- **Never loses your work.** No panic paths, atomic saves, a guard that restores the document.
-  Not yet: protection against a note changed by another program while open
-  ([gaps.md](docs/gaps.md) #16).
+- **Never loses your work.** No panic paths, atomic saves, a guard that restores the document;
+  a note changed by another program while open is never overwritten.
 - **Yours to style.** Themes and snippets in CSS ([docs/theming.md](docs/theming.md)).
 - **Open.** [MIT](LICENSE); every asset original or openly licensed ([ATTRIBUTION.md](ATTRIBUTION.md)).
 
@@ -57,7 +55,7 @@ Tools: `list_commands`, `execute`, `batch`, `get_text`, `inspect_document`, `ope
 New here? [A tour of the code](docs/tour.md) follows a key press from the window to the disk.
 
 See [docs/architecture.md](docs/architecture.md). `cargo xtask ci` runs formatting, clippy,
-tests, asset attribution, layering, docs, parity and wasm checks. Contributor and agent
+tests, asset attribution, layering, docs, translations, parity and wasm checks. Contributor and agent
 instructions: [AGENTS.md](AGENTS.md).
 
 ## Licence

@@ -202,9 +202,3 @@ webview panel on desktop (system webview, not pure Rust) or a real `iframe` in t
 
 Value at each step: X1–X2 already give Pyrite its own ecosystem (and agents can drive
 extension commands through MCP); the bridge adds to it, it is not a prerequisite.
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-10-20 | major | First version: WASM extension system, Obsidian plugin bridge, compatibility levels, open decisions |

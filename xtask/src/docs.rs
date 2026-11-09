@@ -1,10 +1,8 @@
 //! `cargo xtask docs`: the progress-docs standard, checked.
 //!
 //! - every progress doc (ROADMAP.md and docs/*.md, except generated ones) starts with a status
-//!   line `> **Last reviewed:** … · **Last updated:** … · **Change:** …` and ends with a
-//!   `## Revision history` table;
-//! - every relative Markdown link in README.md, AGENTS.md, ROADMAP.md, ATTRIBUTION.md and docs/
-//!   points to a file that exists.
+//!   line `> **Last reviewed:** … · **Last updated:** … · **Change:** …`;
+//! - every relative Markdown link in the root's documents and docs/ points to a file that exists.
 
 use std::path::{Path, PathBuf};
 
@@ -27,9 +25,6 @@ pub fn status_problems(rel: &str, text: &str) -> Vec<String> {
                 }
             }
         }
-    }
-    if !text.lines().any(|l| l.trim() == "## Revision history") {
-        out.push(format!("{rel}: no `## Revision history` section"));
     }
     out
 }
@@ -63,7 +58,7 @@ pub fn relative_links(text: &str) -> Vec<String> {
 }
 
 fn md_files(root: &Path) -> Vec<PathBuf> {
-    let mut files: Vec<PathBuf> = ["README.md", "AGENTS.md", "ROADMAP.md", "ATTRIBUTION.md"]
+    let mut files: Vec<PathBuf> = ["README.md", "AGENTS.md", "ROADMAP.md", "CHANGELOG.md", "ATTRIBUTION.md"]
         .iter()
         .map(|f| root.join(f))
         .filter(|p| p.exists())
@@ -94,7 +89,7 @@ pub fn run(root: &Path) -> Result<(), String> {
         }
     }
     if problems.is_empty() {
-        println!("docs: {} file(s) checked, status lines, histories and links OK", files.len());
+        println!("docs: {} file(s) checked, status lines and links OK", files.len());
         Ok(())
     } else {
         Err(format!("{} docs problem(s):\n  {}", problems.len(), problems.join("\n  ")))
@@ -106,10 +101,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn status_line_and_history_are_required() {
-        let ok = "# T\n\n> **Last reviewed:** 2026-01-01 · **Last updated:** 2026-01-02 · **Change:** minor (x)\n\n## Revision history\n";
+    fn status_line_is_required() {
+        let ok = "# T\n\n> **Last reviewed:** 2026-01-01 · **Last updated:** 2026-01-02 · **Change:** minor (x)\n";
         assert!(status_problems("docs/x.md", ok).is_empty());
-        assert_eq!(status_problems("docs/x.md", "# T\n").len(), 2);
+        assert_eq!(status_problems("docs/x.md", "# T\n").len(), 1);
         assert!(status_problems("docs/parity-checklist.md", "# generated").is_empty());
     }
 

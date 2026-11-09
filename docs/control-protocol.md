@@ -37,11 +37,3 @@ connection; a connection must authenticate within 30 s.
 
 Any other method name is a command id: `{"method": "format.bold"}` works. With the desktop
 app, requests are answered on the window's thread, so the window shows what the agent does.
-
-## Revision history
-
-| Date | Change | Summary |
-|---|---|---|
-| 2026-10-22 | minor | R3: `schema` in `engine.commands`; unknown or mistyped parameters are errors |
-| 2026-10-20 | minor | Reviewed against the code: still accurate; desktop threading noted |
-| 2026-10-17 | major | First version |

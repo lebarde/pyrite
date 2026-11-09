@@ -140,6 +140,14 @@ pub struct Options {
     /// the exports join a paragraph's lines, as Markdown does; a line ending with two spaces
     /// (or `\\`) breaks, a blank line starts a new paragraph. Off: every line break shows.
     pub strict_line_breaks: bool,
+    /// Typing an opening bracket or quote writes its closing one.
+    pub auto_pair_brackets: bool,
+    /// Typing a Markdown mark over a selection wraps it; `**` and `` ` `` close themselves.
+    pub auto_pair_markdown: bool,
+    /// Notes keep the theme's width (`--line-width`) instead of filling the pane.
+    pub readable_length: bool,
+    /// The editing views number the note's lines in a margin.
+    pub line_numbers: bool,
     /// Tab writes a tab character (else [`Options::indent_width`] spaces).
     pub indent_tabs: bool,
     /// How many spaces a level of indent is, written or removed (1 to [`MAX_INDENT_WIDTH`]).
@@ -172,6 +180,10 @@ impl Default for Options {
             focus_allow_delete: true,
             focus_typewriter: false,
             strict_line_breaks: false,
+            auto_pair_brackets: true,
+            auto_pair_markdown: true,
+            readable_length: true,
+            line_numbers: false,
             indent_tabs: true,
             indent_width: DEFAULT_INDENT_WIDTH,
             snapshot_minutes: 5,

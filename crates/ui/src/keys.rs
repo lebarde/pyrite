@@ -15,7 +15,7 @@ impl App {
         for e in events {
             match e {
                 egui::Event::Text(text) | egui::Event::Ime(egui::ImeEvent::Commit(text)) if !text.is_empty() => {
-                    self.typed("text.insert", json!({"text": text}));
+                    self.typed("text.insert", json!({"text": text, "autoPair": true}));
                 }
                 // The clipboard commands, with the system clipboard on both ends.
                 egui::Event::Paste(text) => {

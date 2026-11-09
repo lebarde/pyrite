@@ -3003,3 +3003,57 @@ msgstr "Uključi/isključi komentar"
 
 msgid "Clear Formatting"
 msgstr "Očisti oblikovanje"
+
+msgid "Auto-pair Brackets"
+msgstr "Automatski zatvaraj zagrade"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Automatski zatvaraj Markdown sintaksu"
+
+msgid "Indent Using Tabs"
+msgstr "Uvlači tabulatorima"
+
+msgid "Indent Width"
+msgstr "Širina uvlake"
+
+msgid "Readable Line Length"
+msgstr "Čitljiva duljina retka"
+
+msgid "Show Line Numbers"
+msgstr "Prikaži brojeve redaka"
+
+msgid "Auto-pair brackets"
+msgstr "Automatski zatvaraj zagrade"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Automatski zatvaraj Markdown sintaksu"
+
+msgid "Indent using tabs"
+msgstr "Uvlači tabulatorima"
+
+msgid "Indent width"
+msgstr "Širina uvlake"
+
+msgid "Readable line length"
+msgstr "Čitljiva duljina retka"
+
+msgid "Show line numbers"
+msgstr "Prikaži brojeve redaka"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Upis otvorene zagrade ili navodnika dopisuje i zatvarajući"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Upis * _ ` ~ ili = na odabir ga okružuje; ** i ` zatvaraju se sami"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab upisuje tabulator; isključeno: razmake"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Broj razmaka jedne razine uvlake"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Bilješke zadržavaju ugodnu širinu umjesto da ispune okno"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Prikazi uređivanja numeriraju retke bilješke na margini"

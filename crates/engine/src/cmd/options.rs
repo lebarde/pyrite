@@ -4,7 +4,7 @@
 use pyrite_model::VaultPath;
 use serde_json::{Value, json};
 
-use crate::options::{FileSort, MAX_SETTING, NewNoteLocation};
+use crate::options::{FileSort, MAX_INDENT_WIDTH, MAX_SETTING, NewNoteLocation};
 use crate::params::Toggle;
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
@@ -87,6 +87,13 @@ params! {
     }
 }
 
+params! {
+    pub struct IndentWidth {
+        /// Spaces in a level of indent.
+        width: usize,
+    }
+}
+
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("files.setSort", "Sort Files", "Settings › Files and links", set_sort)
@@ -125,6 +132,24 @@ pub fn specs() -> Vec<CommandSpec> {
         .note("Reading view and the exports join a paragraph's lines (two spaces at a line's end break it)")
         .example(r#"{"value": true}"#)
         .keeps_document(),
+        editor_toggle("editor.setAutoPairBrackets", "Auto-pair Brackets", |s, v| {
+            toggled(s, v, "autoPairBrackets", |o| &mut o.auto_pair_brackets)
+        }),
+        editor_toggle("editor.setAutoPairMarkdown", "Auto-pair Markdown Syntax", |s, v| {
+            toggled(s, v, "autoPairMarkdown", |o| &mut o.auto_pair_markdown)
+        }),
+        editor_toggle("editor.setIndentTabs", "Indent Using Tabs", |s, v| {
+            toggled(s, v, "indentTabs", |o| &mut o.indent_tabs)
+        }),
+        editor_toggle("editor.setReadableLength", "Readable Line Length", |s, v| {
+            toggled(s, v, "readableLength", |o| &mut o.readable_length)
+        }),
+        editor_toggle("editor.setLineNumbers", "Show Line Numbers", |s, v| {
+            toggled(s, v, "lineNumbers", |o| &mut o.line_numbers)
+        }),
+        CommandSpec::new("editor.setIndentWidth", "Indent Width", "Settings › Editor", set_indent_width)
+            .example(r#"{"width": 4}"#)
+            .keeps_document(),
         CommandSpec::new("files.setNewNoteName", "Name of New Notes", "Settings › Files and links", set_new_note_name)
             .example(r#"{"name": "Note"}"#)
             .keeps_document(),
@@ -151,6 +176,31 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"format": "HH:mm"}"#)
             .keeps_document(),
     ]
+}
+
+/// One of the editor's on/off settings: it changes no note.
+fn editor_toggle(
+    id: &'static str,
+    label: &'static str,
+    run: impl Fn(&mut Session, Toggle) -> CmdResult + Send + Sync + 'static,
+) -> CommandSpec {
+    CommandSpec::new(id, label, "Settings › Editor", run).example(r#"{"value": true}"#).keeps_document()
+}
+
+/// Flip or set the option `field` picks, save, and answer with it under `name`.
+fn toggled(s: &mut Session, v: Toggle, name: &str, field: fn(&mut crate::options::Options) -> &mut bool) -> CmdResult {
+    let option = field(&mut s.options);
+    *option = v.value.unwrap_or(!*option);
+    let value = *option;
+    done(s, json!({ name: value }))
+}
+
+fn set_indent_width(s: &mut Session, v: IndentWidth) -> CmdResult {
+    if !(1..=MAX_INDENT_WIDTH).contains(&v.width) {
+        return Err(CmdError::Params(format!("`width` is 1 to {MAX_INDENT_WIDTH}")));
+    }
+    s.options.indent_width = v.width;
+    done(s, json!({"width": v.width}))
 }
 
 /// The command's result, with whether the vault's options were saved.

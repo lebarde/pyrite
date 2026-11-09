@@ -9,7 +9,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use pyrite_model::Document;
+use pyrite_model::{Document, Pos};
 use serde::Serialize;
 
 use crate::cmd::graph::GraphView;
@@ -32,6 +32,9 @@ pub struct Tab {
     pub sel: Selection,
     /// The other cursors ([`crate::cursors`]).
     pub others: Vec<Selection>,
+    /// Where the caret was left between a pair auto-pairing just opened: Backspace there
+    /// takes both characters.
+    pub paired: Option<Pos>,
     /// The file the note was opened from or last saved to.
     pub path: Option<PathBuf>,
     pub dirty: bool,

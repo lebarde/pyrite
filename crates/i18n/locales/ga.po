@@ -3011,3 +3011,57 @@ msgstr "Scoránaigh trácht"
 
 msgid "Clear Formatting"
 msgstr "Glan an formáidiú"
+
+msgid "Auto-pair Brackets"
+msgstr "Dún lúibíní go huathoibríoch"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Dún comhréir Markdown go huathoibríoch"
+
+msgid "Indent Using Tabs"
+msgstr "Eangaigh le táib"
+
+msgid "Indent Width"
+msgstr "Leithead an eangaithe"
+
+msgid "Readable Line Length"
+msgstr "Fad líne inléite"
+
+msgid "Show Line Numbers"
+msgstr "Taispeáin uimhreacha líne"
+
+msgid "Auto-pair brackets"
+msgstr "Dún lúibíní go huathoibríoch"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Dún comhréir Markdown go huathoibríoch"
+
+msgid "Indent using tabs"
+msgstr "Eangaigh le táib"
+
+msgid "Indent width"
+msgstr "Leithead an eangaithe"
+
+msgid "Readable line length"
+msgstr "Fad líne inléite"
+
+msgid "Show line numbers"
+msgstr "Taispeáin uimhreacha líne"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Scríobhann lúibín nó comhartha athfhriotail oscailte an ceann deiridh freisin"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Timpeallaíonn * _ ` ~ nó = roghnúchán; dúnann ** agus ` iad féin"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Scríobhann Tab carachtar táib; as: spásanna"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Líon na spásanna i leibhéal eangaithe"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Coinníonn nótaí leithead compordach in ionad an phána a líonadh"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Uimhríonn na hamhairc eagarthóireachta na línte sa chiumhais"

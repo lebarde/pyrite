@@ -2985,3 +2985,57 @@ msgstr "コメントの切り替え"
 
 msgid "Clear Formatting"
 msgstr "書式をクリア"
+
+msgid "Auto-pair Brackets"
+msgstr "括弧を自動で閉じる"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Markdown 構文を自動で閉じる"
+
+msgid "Indent Using Tabs"
+msgstr "タブでインデント"
+
+msgid "Indent Width"
+msgstr "インデント幅"
+
+msgid "Readable Line Length"
+msgstr "読みやすい行の長さ"
+
+msgid "Show Line Numbers"
+msgstr "行番号を表示"
+
+msgid "Auto-pair brackets"
+msgstr "括弧を自動で閉じる"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Markdown 構文を自動で閉じる"
+
+msgid "Indent using tabs"
+msgstr "タブでインデント"
+
+msgid "Indent width"
+msgstr "インデント幅"
+
+msgid "Readable line length"
+msgstr "読みやすい行の長さ"
+
+msgid "Show line numbers"
+msgstr "行番号を表示"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "開き括弧や引用符を入力すると閉じる記号も書き込みます"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "選択範囲に * _ ` ~ = を入力すると囲みます。** と ` は自動で閉じます"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab はタブ文字を書き込みます。オフの場合はスペース"
+
+msgid "The number of spaces in a level of indent"
+msgstr "インデント 1 段のスペース数"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "ノートはペインいっぱいに広がらず、読みやすい幅を保ちます"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "編集ビューではノートの行番号を余白に表示します"

@@ -3001,3 +3001,57 @@ msgstr "Уключыць/выключыць каментарый"
 
 msgid "Clear Formatting"
 msgstr "Ачысціць фарматаванне"
+
+msgid "Auto-pair Brackets"
+msgstr "Аўтаматычна закрываць дужкі"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Аўтаматычна закрываць разметку Markdown"
+
+msgid "Indent Using Tabs"
+msgstr "Водступы табуляцыяй"
+
+msgid "Indent Width"
+msgstr "Шырыня водступу"
+
+msgid "Readable Line Length"
+msgstr "Зручная даўжыня радка"
+
+msgid "Show Line Numbers"
+msgstr "Паказваць нумары радкоў"
+
+msgid "Auto-pair brackets"
+msgstr "Аўтаматычна закрываць дужкі"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Аўтаматычна закрываць разметку Markdown"
+
+msgid "Indent using tabs"
+msgstr "Водступы табуляцыяй"
+
+msgid "Indent width"
+msgstr "Шырыня водступу"
+
+msgid "Readable line length"
+msgstr "Зручная даўжыня радка"
+
+msgid "Show line numbers"
+msgstr "Паказваць нумары радкоў"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Адкрывальная дужка ці двукоссе адразу дадае закрывальнае"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Увод * _ ` ~ ці = над вылучэннем абрамляе яго; ** і ` закрываюцца самі"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab уводзіць табуляцыю; калі выключана — прагалы"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Колькасць прагалаў у адным узроўні водступу"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Нататкі захоўваюць зручную шырыню замест запаўнення панэлі"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Рэжымы рэдагавання нумаруюць радкі нататкі на палях"

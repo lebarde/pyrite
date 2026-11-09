@@ -3003,3 +3003,57 @@ msgstr "Preklopi komentar"
 
 msgid "Clear Formatting"
 msgstr "Počisti oblikovanje"
+
+msgid "Auto-pair Brackets"
+msgstr "Samodejno zapiraj oklepaje"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Samodejno zapiraj skladnjo Markdown"
+
+msgid "Indent Using Tabs"
+msgstr "Zamikaj s tabulatorji"
+
+msgid "Indent Width"
+msgstr "Širina zamika"
+
+msgid "Readable Line Length"
+msgstr "Berljiva dolžina vrstice"
+
+msgid "Show Line Numbers"
+msgstr "Pokaži številke vrstic"
+
+msgid "Auto-pair brackets"
+msgstr "Samodejno zapiraj oklepaje"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Samodejno zapiraj skladnjo Markdown"
+
+msgid "Indent using tabs"
+msgstr "Zamikaj s tabulatorji"
+
+msgid "Indent width"
+msgstr "Širina zamika"
+
+msgid "Readable line length"
+msgstr "Berljiva dolžina vrstice"
+
+msgid "Show line numbers"
+msgstr "Pokaži številke vrstic"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Vnos uklepaja ali narekovaja doda tudi zaklepnega"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Vnos * _ ` ~ ali = na izbor ga obda; ** in ` se zapreta sama"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab vnese tabulator; izklopljeno: presledke"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Število presledkov ravni zamika"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Zapiski ohranijo udobno širino, namesto da zapolnijo podokno"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Pogledi za urejanje oštevilčijo vrstice na robu"

@@ -10,6 +10,9 @@ params! {
     pub struct Text {
         /// What to type (it replaces the selection).
         text: String,
+        /// Follow the auto-pairing settings, as typing in the window does (default: no; the
+        /// text is written as given).
+        auto_pair: Option<bool>,
     }
 }
 
@@ -66,6 +69,11 @@ pub(crate) fn delete_selection(s: &mut Session) -> CmdResult {
 
 fn insert(s: &mut Session, a: Text) -> CmdResult {
     let text = a.text.as_str();
+    if a.auto_pair == Some(true)
+        && let Some(done) = crate::cmd::pairing::typed(s, text)?
+    {
+        return Ok(done);
+    }
     delete_selection(s)?;
     let end = s.tab.doc.insert_text(s.tab.sel.focus, text)?;
     s.tab.sel = Selection::caret(end);
@@ -107,6 +115,9 @@ fn enter(s: &mut Session, _: NoParams) -> CmdResult {
 }
 
 fn backspace(s: &mut Session, _: NoParams) -> CmdResult {
+    if crate::cmd::pairing::delete_empty_pair(s)? {
+        return Ok(json!({"caret": s.tab.sel.focus}));
+    }
     if !s.tab.sel.is_collapsed() {
         return delete_selection(s);
     }

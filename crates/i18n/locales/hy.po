@@ -3001,3 +3001,57 @@ msgstr "Փոխարկել մեկնաբանությունը"
 
 msgid "Clear Formatting"
 msgstr "Մաքրել ձևաչափումը"
+
+msgid "Auto-pair Brackets"
+msgstr "Ինքնաշխատ փակել փակագծերը"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Ինքնաշխատ փակել Markdown շարահյուսությունը"
+
+msgid "Indent Using Tabs"
+msgstr "Խորք տաբուլյացիայով"
+
+msgid "Indent Width"
+msgstr "Խորքի լայնություն"
+
+msgid "Readable Line Length"
+msgstr "Ընթեռնելի տողի երկարություն"
+
+msgid "Show Line Numbers"
+msgstr "Ցույց տալ տողերի համարները"
+
+msgid "Auto-pair brackets"
+msgstr "Ինքնաշխատ փակել փակագծերը"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Ինքնաշխատ փակել Markdown շարահյուսությունը"
+
+msgid "Indent using tabs"
+msgstr "Խորք տաբուլյացիայով"
+
+msgid "Indent width"
+msgstr "Խորքի լայնություն"
+
+msgid "Readable line length"
+msgstr "Ընթեռնելի տողի երկարություն"
+
+msgid "Show line numbers"
+msgstr "Ցույց տալ տողերի համարները"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Բացվող փակագիծ կամ չակերտ գրելիս գրվում է նաև փակվողը"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "* _ ` ~ կամ = ընտրության վրա գրելը շրջապատում է այն. ** և ` փակվում են ինքնուրույն"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab-ը գրում է տաբուլյացիա. անջատված՝ բացատներ"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Բացատների թիվը խորքի մեկ մակարդակում"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Նշումները պահպանում են հարմար լայնություն՝ վահանակը լցնելու փոխարեն"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Խմբագրման տեսքերը համարակալում են տողերը լուսանցքում"

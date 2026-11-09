@@ -1193,3 +1193,94 @@ fn clear_formatting_leaves_literal_stars_and_code_blocks() {
     s.run("format.clear", &json!({})).unwrap();
     assert_eq!(s.tab.doc.plain_text(), "```\n**x**\n```");
 }
+
+fn type_keys(s: &mut Session, keys: &str) {
+    for k in keys.chars() {
+        s.run("text.insert", &json!({"text": k.to_string(), "autoPair": true})).unwrap();
+    }
+}
+
+#[test]
+fn typing_a_bracket_closes_it_and_typing_the_closer_steps_over() {
+    let mut s = session("");
+    type_keys(&mut s, "(a");
+    assert_eq!(s.tab.doc.plain_text(), "(a)");
+    type_keys(&mut s, ")b");
+    assert_eq!(s.tab.doc.plain_text(), "(a)b");
+}
+
+#[test]
+fn a_wikilink_typed_with_pairing_is_one_link() {
+    let mut s = session("");
+    type_keys(&mut s, "[[note]]");
+    assert_eq!(s.tab.doc.plain_text(), "[[note]]");
+    assert_eq!(s.tab.sel.focus, s.tab.doc.end());
+}
+
+#[test]
+fn backspace_right_after_a_pair_opened_takes_both() {
+    let mut s = session("");
+    type_keys(&mut s, "(");
+    s.run("text.backspace", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "");
+    // Once something was written and removed, the pair is the writer's own.
+    type_keys(&mut s, "(x");
+    s.run("text.backspace", &json!({})).unwrap();
+    s.run("text.backspace", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), ")");
+}
+
+#[test]
+fn typing_a_mark_over_a_selection_wraps_it_and_twice_makes_bold() {
+    let mut s = session("a word");
+    s.run("select.text", &json!({"text": "word"})).unwrap();
+    type_keys(&mut s, "*");
+    assert_eq!(s.tab.doc.plain_text(), "a *word*");
+    assert_eq!(s.selected_text(), "word");
+    type_keys(&mut s, "*");
+    assert_eq!(s.tab.doc.plain_text(), "a **word**");
+}
+
+#[test]
+fn stars_close_as_bold_and_step_over_at_the_end() {
+    let mut s = session("");
+    type_keys(&mut s, "**b**c");
+    assert_eq!(s.tab.doc.plain_text(), "**b**c");
+}
+
+#[test]
+fn an_agents_text_is_written_as_given_and_the_settings_turn_pairing_off() {
+    let mut s = session("");
+    s.run("text.insert", &json!({"text": "("})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "(", "no autoPair: as given");
+    let mut s = session("");
+    s.run("editor.setAutoPairBrackets", &json!({"value": false})).unwrap();
+    type_keys(&mut s, "(");
+    assert_eq!(s.tab.doc.plain_text(), "(");
+    s.run("editor.setAutoPairMarkdown", &json!({"value": false})).unwrap();
+    type_keys(&mut s, "`");
+    assert_eq!(s.tab.doc.plain_text(), "(`");
+}
+
+#[test]
+fn no_markdown_pairing_in_a_code_block_but_brackets_still() {
+    let mut s = session("```\n\n```");
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 0}, "focus": {"block": 1, "off": 0}})).unwrap();
+    type_keys(&mut s, "`");
+    assert_eq!(s.tab.doc.plain_text(), "```\n`\n```");
+    type_keys(&mut s, "(");
+    assert_eq!(s.tab.doc.plain_text(), "```\n`()\n```");
+}
+
+#[test]
+fn indent_follows_its_settings() {
+    let mut s = session("- a");
+    s.run("editor.setIndentTabs", &json!({"value": false})).unwrap();
+    s.run("editor.setIndentWidth", &json!({"width": 2})).unwrap();
+    s.run("edit.indent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "  - a");
+    s.run("edit.unindent", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "- a");
+    assert!(s.run("editor.setIndentWidth", &json!({"width": 0})).is_err());
+    assert!(s.run("editor.setIndentWidth", &json!({"width": 99})).is_err());
+}

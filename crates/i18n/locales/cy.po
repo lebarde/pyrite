@@ -3011,3 +3011,57 @@ msgstr "Toglo sylw"
 
 msgid "Clear Formatting"
 msgstr "Clirio'r fformatio"
+
+msgid "Auto-pair Brackets"
+msgstr "Cau cromfachau'n awtomatig"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Cau cystrawen Markdown yn awtomatig"
+
+msgid "Indent Using Tabs"
+msgstr "Mewnoli â thabiau"
+
+msgid "Indent Width"
+msgstr "Lled y mewnoliad"
+
+msgid "Readable Line Length"
+msgstr "Hyd llinell darllenadwy"
+
+msgid "Show Line Numbers"
+msgstr "Dangos rhifau llinell"
+
+msgid "Auto-pair brackets"
+msgstr "Cau cromfachau'n awtomatig"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Cau cystrawen Markdown yn awtomatig"
+
+msgid "Indent using tabs"
+msgstr "Mewnoli â thabiau"
+
+msgid "Indent width"
+msgstr "Lled y mewnoliad"
+
+msgid "Readable line length"
+msgstr "Hyd llinell darllenadwy"
+
+msgid "Show line numbers"
+msgstr "Dangos rhifau llinell"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Mae teipio cromfach neu ddyfynnod agor hefyd yn ysgrifennu'r un cau"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Mae teipio * _ ` ~ neu = dros ddetholiad yn ei amgylchynu; mae ** a ` yn cau eu hunain"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Mae Tab yn ysgrifennu nod tab; i ffwrdd: bylchau"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Nifer y bylchau mewn lefel mewnoliad"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Mae nodiadau'n cadw lled cyfforddus yn lle llenwi'r cwarel"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Mae'r golygon golygu yn rhifo'r llinellau mewn ymyl"

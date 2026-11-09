@@ -276,11 +276,16 @@ impl Editor {
             ui,
             |ui, viewport| {
                 let full = ui.available_width();
-                let width = editor_style.max_width.filter(|_| !view.preview).map_or(full, |m| m.min(full));
+                let readable = !view.preview && s.options.readable_length;
+                let width = editor_style.max_width.filter(|_| readable).map_or(full, |m| m.min(full));
                 let pad = if view.preview { Default::default() } else { editor_style.padding };
                 let top = ui.max_rect().top();
-                let left = ui.max_rect().left() + ((full - width) / 2.0).max(0.0) + pad.left;
-                let wrap = (width - pad.left - pad.right).max(80.0);
+                let numbers = (s.options.line_numbers && !view.preview && mode != Mode::Reading)
+                    .then(|| look.style(&[EDITOR, Node::with("span", &["line-number"])]));
+                let number_font = numbers.as_ref().map(|n| look.font(n));
+                let gutter = number_font.as_ref().map_or(0.0, |f| paint::gutter_width(ui, f, view.doc.blocks.len()));
+                let left = ui.max_rect().left() + ((full - width) / 2.0).max(0.0) + pad.left + gutter;
+                let wrap = (width - pad.left - pad.right - gutter).max(80.0);
                 // Typewriter scrolling: half a view of room above and below, so the first and
                 // last lines can sit in the middle too.
                 let room = if self.typewriter { self.viewport_h * 0.5 } else { 0.0 };
@@ -340,6 +345,9 @@ impl Editor {
                 }
                 let misspelled = look.style(&[EDITOR, Node::with("span", &["misspelled"])]);
                 self.paint(ui, &lines, view, &editor_style, tint(misspelled.color, &misspelled));
+                if let (Some(style), Some(font)) = (&numbers, number_font) {
+                    paint::paint_line_numbers(ui, &lines, left, font, tint(style.color, style));
+                }
                 // A table's `+` under it and at its right (Live Preview, the pointer over it).
                 if view.active
                     && mode == Mode::LivePreview

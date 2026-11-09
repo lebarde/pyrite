@@ -2995,3 +2995,57 @@ msgstr "Slå kommentar til/fra"
 
 msgid "Clear Formatting"
 msgstr "Ryd formatering"
+
+msgid "Auto-pair Brackets"
+msgstr "Luk parenteser automatisk"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Luk Markdown-syntaks automatisk"
+
+msgid "Indent Using Tabs"
+msgstr "Indryk med tabulatorer"
+
+msgid "Indent Width"
+msgstr "Indrykningsbredde"
+
+msgid "Readable Line Length"
+msgstr "Læsbar linjelængde"
+
+msgid "Show Line Numbers"
+msgstr "Vis linjenumre"
+
+msgid "Auto-pair brackets"
+msgstr "Luk parenteser automatisk"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Luk Markdown-syntaks automatisk"
+
+msgid "Indent using tabs"
+msgstr "Indryk med tabulatorer"
+
+msgid "Indent width"
+msgstr "Indrykningsbredde"
+
+msgid "Readable line length"
+msgstr "Læsbar linjelængde"
+
+msgid "Show line numbers"
+msgstr "Vis linjenumre"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "En åbnende parentes eller et anførselstegn skriver også det lukkende"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "At skrive * _ ` ~ eller = over en markering omslutter den; ** og ` lukker sig selv"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab skriver et tabulatortegn; fra: mellemrum"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Antallet af mellemrum i et indrykningsniveau"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Noter beholder en behagelig bredde i stedet for at fylde ruden"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Redigeringsvisningerne nummererer notens linjer i en margen"

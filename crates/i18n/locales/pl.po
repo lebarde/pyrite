@@ -3001,3 +3001,57 @@ msgstr "Przełącz komentarz"
 
 msgid "Clear Formatting"
 msgstr "Wyczyść formatowanie"
+
+msgid "Auto-pair Brackets"
+msgstr "Automatycznie zamykaj nawiasy"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Automatycznie zamykaj składnię Markdown"
+
+msgid "Indent Using Tabs"
+msgstr "Wcinaj tabulatorami"
+
+msgid "Indent Width"
+msgstr "Szerokość wcięcia"
+
+msgid "Readable Line Length"
+msgstr "Czytelna długość wiersza"
+
+msgid "Show Line Numbers"
+msgstr "Pokaż numery wierszy"
+
+msgid "Auto-pair brackets"
+msgstr "Automatycznie zamykaj nawiasy"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Automatycznie zamykaj składnię Markdown"
+
+msgid "Indent using tabs"
+msgstr "Wcinaj tabulatorami"
+
+msgid "Indent width"
+msgstr "Szerokość wcięcia"
+
+msgid "Readable line length"
+msgstr "Czytelna długość wiersza"
+
+msgid "Show line numbers"
+msgstr "Pokaż numery wierszy"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Wpisanie nawiasu lub cudzysłowu otwierającego dopisuje też zamykający"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Wpisanie * _ ` ~ lub = na zaznaczeniu otacza je; ** i ` zamykają się same"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab wpisuje znak tabulacji; wyłączone: spacje"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Liczba spacji poziomu wcięcia"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Notatki zachowują wygodną szerokość zamiast wypełniać panel"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Widoki edycji numerują wiersze notatki na marginesie"

@@ -3003,3 +3003,57 @@ msgstr "Opmerking aan/uit"
 
 msgid "Clear Formatting"
 msgstr "Opmaak wissen"
+
+msgid "Auto-pair Brackets"
+msgstr "Haakjes automatisch sluiten"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Markdown-syntaxis automatisch sluiten"
+
+msgid "Indent Using Tabs"
+msgstr "Inspringen met tabs"
+
+msgid "Indent Width"
+msgstr "Inspringbreedte"
+
+msgid "Readable Line Length"
+msgstr "Leesbare regellengte"
+
+msgid "Show Line Numbers"
+msgstr "Regelnummers tonen"
+
+msgid "Auto-pair brackets"
+msgstr "Haakjes automatisch sluiten"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Markdown-syntaxis automatisch sluiten"
+
+msgid "Indent using tabs"
+msgstr "Inspringen met tabs"
+
+msgid "Indent width"
+msgstr "Inspringbreedte"
+
+msgid "Readable line length"
+msgstr "Leesbare regellengte"
+
+msgid "Show line numbers"
+msgstr "Regelnummers tonen"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Een openend haakje of aanhalingsteken schrijft ook het sluitende"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "* _ ` ~ of = typen over een selectie omsluit die; ** en ` sluiten zichzelf"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab schrijft een tabteken; uit: spaties"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Het aantal spaties van een inspringniveau"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Notities houden een prettige breedte in plaats van het paneel te vullen"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "De bewerkweergaven nummeren de regels in een marge"

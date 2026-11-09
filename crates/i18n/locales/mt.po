@@ -3008,3 +3008,57 @@ msgstr "Aqleb il-kumment"
 
 msgid "Clear Formatting"
 msgstr "Neħħi l-ifformattjar"
+
+msgid "Auto-pair Brackets"
+msgstr "Agħlaq il-parentesi awtomatikament"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Agħlaq is-sintassi Markdown awtomatikament"
+
+msgid "Indent Using Tabs"
+msgstr "Inċiżjoni bit-tabs"
+
+msgid "Indent Width"
+msgstr "Wisa' tal-inċiżjoni"
+
+msgid "Readable Line Length"
+msgstr "Tul tal-linja li jinqara"
+
+msgid "Show Line Numbers"
+msgstr "Uri n-numri tal-linji"
+
+msgid "Auto-pair brackets"
+msgstr "Agħlaq il-parentesi awtomatikament"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Agħlaq is-sintassi Markdown awtomatikament"
+
+msgid "Indent using tabs"
+msgstr "Inċiżjoni bit-tabs"
+
+msgid "Indent width"
+msgstr "Wisa' tal-inċiżjoni"
+
+msgid "Readable line length"
+msgstr "Tul tal-linja li jinqara"
+
+msgid "Show line numbers"
+msgstr "Uri n-numri tal-linji"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Il-parentesi jew il-virgoletti tal-ftuħ jiktbu wkoll dawk tal-għeluq"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "It-tajp ta' * _ ` ~ jew = fuq għażla jdawwarha; ** u ` jingħalqu waħedhom"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab jikteb tab; mitfi: spazji"
+
+msgid "The number of spaces in a level of indent"
+msgstr "In-numru ta' spazji f'livell ta' inċiżjoni"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "In-noti jżommu wisa' komdu minflok jimlew il-pannell"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Il-veduti tal-editjar jinnumeraw il-linji fil-marġni"

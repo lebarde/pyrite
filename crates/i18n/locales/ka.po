@@ -2998,3 +2998,57 @@ msgstr "კომენტარის გადართვა"
 
 msgid "Clear Formatting"
 msgstr "ფორმატირების გასუფთავება"
+
+msgid "Auto-pair Brackets"
+msgstr "ფრჩხილების ავტომატური დახურვა"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Markdown სინტაქსის ავტომატური დახურვა"
+
+msgid "Indent Using Tabs"
+msgstr "შეწევა ტაბულაციით"
+
+msgid "Indent Width"
+msgstr "შეწევის სიგანე"
+
+msgid "Readable Line Length"
+msgstr "კითხვადი ხაზის სიგრძე"
+
+msgid "Show Line Numbers"
+msgstr "ხაზების ნომრების ჩვენება"
+
+msgid "Auto-pair brackets"
+msgstr "ფრჩხილების ავტომატური დახურვა"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Markdown სინტაქსის ავტომატური დახურვა"
+
+msgid "Indent using tabs"
+msgstr "შეწევა ტაბულაციით"
+
+msgid "Indent width"
+msgstr "შეწევის სიგანე"
+
+msgid "Readable line length"
+msgstr "კითხვადი ხაზის სიგრძე"
+
+msgid "Show line numbers"
+msgstr "ხაზების ნომრების ჩვენება"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "გამხსნელი ფრჩხილის ან ბრჭყალის აკრეფა დამხურავსაც წერს"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "მონიშვნაზე * _ ` ~ ან = აკრეფა მას აკრავს; ** და ` თავად იხურება"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab წერს ტაბულაციას; გამორთული: გამოტოვებები"
+
+msgid "The number of spaces in a level of indent"
+msgstr "გამოტოვებების რაოდენობა შეწევის ერთ დონეში"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "ჩანაწერები ინარჩუნებს კომფორტულ სიგანეს პანელის შევსების ნაცვლად"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "რედაქტირების ხედები ნომრავს ხაზებს აშიაზე"

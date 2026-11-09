@@ -3001,3 +3001,57 @@ msgstr "Växla kommentar"
 
 msgid "Clear Formatting"
 msgstr "Rensa formatering"
+
+msgid "Auto-pair Brackets"
+msgstr "Stäng parenteser automatiskt"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Stäng Markdown-syntax automatiskt"
+
+msgid "Indent Using Tabs"
+msgstr "Indrag med tabbar"
+
+msgid "Indent Width"
+msgstr "Indragsbredd"
+
+msgid "Readable Line Length"
+msgstr "Läsbar radlängd"
+
+msgid "Show Line Numbers"
+msgstr "Visa radnummer"
+
+msgid "Auto-pair brackets"
+msgstr "Stäng parenteser automatiskt"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Stäng Markdown-syntax automatiskt"
+
+msgid "Indent using tabs"
+msgstr "Indrag med tabbar"
+
+msgid "Indent width"
+msgstr "Indragsbredd"
+
+msgid "Readable line length"
+msgstr "Läsbar radlängd"
+
+msgid "Show line numbers"
+msgstr "Visa radnummer"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "En öppnande parentes eller citattecken skriver även den stängande"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Att skriva * _ ` ~ eller = över en markering omsluter den; ** och ` stänger sig själva"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tabb skriver ett tabbtecken; av: blanksteg"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Antalet blanksteg i en indragsnivå"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Anteckningar behåller en bekväm bredd i stället för att fylla rutan"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Redigeringsvyerna numrerar anteckningens rader i en marginal"

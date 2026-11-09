@@ -2995,3 +2995,57 @@ msgstr "Togol ulasan"
 
 msgid "Clear Formatting"
 msgstr "Kosongkan format"
+
+msgid "Auto-pair Brackets"
+msgstr "Tutup kurungan secara automatik"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Tutup sintaks Markdown secara automatik"
+
+msgid "Indent Using Tabs"
+msgstr "Inden dengan tab"
+
+msgid "Indent Width"
+msgstr "Lebar inden"
+
+msgid "Readable Line Length"
+msgstr "Panjang baris mudah dibaca"
+
+msgid "Show Line Numbers"
+msgstr "Tunjukkan nombor baris"
+
+msgid "Auto-pair brackets"
+msgstr "Tutup kurungan secara automatik"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Tutup sintaks Markdown secara automatik"
+
+msgid "Indent using tabs"
+msgstr "Inden dengan tab"
+
+msgid "Indent width"
+msgstr "Lebar inden"
+
+msgid "Readable line length"
+msgstr "Panjang baris mudah dibaca"
+
+msgid "Show line numbers"
+msgstr "Tunjukkan nombor baris"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Menaip kurungan atau petikan pembuka juga menulis penutupnya"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Menaip * _ ` ~ atau = pada pilihan akan mengapitnya; ** dan ` menutup sendiri"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab menulis aksara tab; jika dimatikan, ruang"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Bilangan ruang dalam satu tahap inden"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Nota mengekalkan lebar yang selesa dan tidak memenuhi panel"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Paparan penyuntingan menomborkan baris di jidar"

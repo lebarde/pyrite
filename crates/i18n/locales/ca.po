@@ -3003,3 +3003,57 @@ msgstr "Commuta el comentari"
 
 msgid "Clear Formatting"
 msgstr "Esborra el format"
+
+msgid "Auto-pair Brackets"
+msgstr "Tanca els parèntesis automàticament"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Tanca la sintaxi Markdown automàticament"
+
+msgid "Indent Using Tabs"
+msgstr "Sagna amb tabulacions"
+
+msgid "Indent Width"
+msgstr "Amplada del sagnat"
+
+msgid "Readable Line Length"
+msgstr "Longitud de línia llegible"
+
+msgid "Show Line Numbers"
+msgstr "Mostra els números de línia"
+
+msgid "Auto-pair brackets"
+msgstr "Tanca els parèntesis automàticament"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Tanca la sintaxi Markdown automàticament"
+
+msgid "Indent using tabs"
+msgstr "Sagna amb tabulacions"
+
+msgid "Indent width"
+msgstr "Amplada del sagnat"
+
+msgid "Readable line length"
+msgstr "Longitud de línia llegible"
+
+msgid "Show line numbers"
+msgstr "Mostra els números de línia"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Escriure un parèntesi o una cometa d'obertura també escriu el de tancament"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Escriure * _ ` ~ o = sobre una selecció l'envolta; ** i ` es tanquen sols"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab escriu una tabulació; desactivat, espais"
+
+msgid "The number of spaces in a level of indent"
+msgstr "El nombre d'espais d'un nivell de sagnat"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Les notes mantenen una amplada còmoda en lloc d'omplir el panell"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Les vistes d'edició numeren les línies de la nota en un marge"

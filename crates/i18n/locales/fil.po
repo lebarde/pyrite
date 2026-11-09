@@ -3006,3 +3006,57 @@ msgstr "I-toggle ang komento"
 
 msgid "Clear Formatting"
 msgstr "I-clear ang format"
+
+msgid "Auto-pair Brackets"
+msgstr "Awtomatikong isara ang mga bracket"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Awtomatikong isara ang Markdown syntax"
+
+msgid "Indent Using Tabs"
+msgstr "Mag-indent gamit ang tab"
+
+msgid "Indent Width"
+msgstr "Lapad ng indent"
+
+msgid "Readable Line Length"
+msgstr "Nababasang haba ng linya"
+
+msgid "Show Line Numbers"
+msgstr "Ipakita ang mga numero ng linya"
+
+msgid "Auto-pair brackets"
+msgstr "Awtomatikong isara ang mga bracket"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Awtomatikong isara ang Markdown syntax"
+
+msgid "Indent using tabs"
+msgstr "Mag-indent gamit ang tab"
+
+msgid "Indent width"
+msgstr "Lapad ng indent"
+
+msgid "Readable line length"
+msgstr "Nababasang haba ng linya"
+
+msgid "Show line numbers"
+msgstr "Ipakita ang mga numero ng linya"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Kapag nag-type ng pambukas na bracket o quote, isinusulat din ang pansara"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Binabalot ng * _ ` ~ o = ang napili; kusang nagsasara ang ** at `"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab ang nagsusulat ng tab character; kapag naka-off, mga espasyo"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Bilang ng espasyo sa isang antas ng indent"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Pinapanatili ng mga tala ang komportableng lapad sa halip na punuin ang pane"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Binibilang ng mga editing view ang mga linya sa margin"

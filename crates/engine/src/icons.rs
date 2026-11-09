@@ -715,6 +715,12 @@ pub fn for_command(id: &str) -> &'static str {
         | "select.addCursorBelow"
         | "select.addNextOccurrence"
         | "select.clearCursors" => "text-cursor",
+        "editor.setAutoPairBrackets"
+        | "editor.setAutoPairMarkdown"
+        | "editor.setIndentTabs"
+        | "editor.setIndentWidth"
+        | "editor.setReadableLength"
+        | "editor.setLineNumbers" => "enter",
         "edit.indent" => "arrow-right",
         "edit.unindent" => "arrow-left",
         "edit.deleteLine" => "trash",

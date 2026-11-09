@@ -3007,3 +3007,57 @@ msgstr "Εναλλαγή σχολίου"
 
 msgid "Clear Formatting"
 msgstr "Απαλοιφή μορφοποίησης"
+
+msgid "Auto-pair Brackets"
+msgstr "Αυτόματο κλείσιμο αγκυλών"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Αυτόματο κλείσιμο σύνταξης Markdown"
+
+msgid "Indent Using Tabs"
+msgstr "Εσοχή με στηλοθέτες"
+
+msgid "Indent Width"
+msgstr "Πλάτος εσοχής"
+
+msgid "Readable Line Length"
+msgstr "Ευανάγνωστο μήκος γραμμής"
+
+msgid "Show Line Numbers"
+msgstr "Εμφάνιση αριθμών γραμμής"
+
+msgid "Auto-pair brackets"
+msgstr "Αυτόματο κλείσιμο αγκυλών"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Αυτόματο κλείσιμο σύνταξης Markdown"
+
+msgid "Indent using tabs"
+msgstr "Εσοχή με στηλοθέτες"
+
+msgid "Indent width"
+msgstr "Πλάτος εσοχής"
+
+msgid "Readable line length"
+msgstr "Ευανάγνωστο μήκος γραμμής"
+
+msgid "Show line numbers"
+msgstr "Εμφάνιση αριθμών γραμμής"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Μια αγκύλη ή ένα εισαγωγικό ανοίγματος γράφει και το κλείσιμό του"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Το * _ ` ~ ή = πάνω σε επιλογή την περικλείει· τα ** και ` κλείνουν μόνα τους"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Το Tab γράφει στηλοθέτη· ανενεργό, κενά"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Το πλήθος των κενών ενός επιπέδου εσοχής"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Οι σημειώσεις κρατούν άνετο πλάτος αντί να γεμίζουν το πλαίσιο"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Οι προβολές επεξεργασίας αριθμούν τις γραμμές στο περιθώριο"

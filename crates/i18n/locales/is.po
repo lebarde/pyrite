@@ -3001,3 +3001,57 @@ msgstr "Víxla athugasemd"
 
 msgid "Clear Formatting"
 msgstr "Hreinsa snið"
+
+msgid "Auto-pair Brackets"
+msgstr "Loka svigum sjálfkrafa"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Loka Markdown-setningu sjálfkrafa"
+
+msgid "Indent Using Tabs"
+msgstr "Draga inn með dálkastoppum"
+
+msgid "Indent Width"
+msgstr "Breidd inndráttar"
+
+msgid "Readable Line Length"
+msgstr "Læsileg línulengd"
+
+msgid "Show Line Numbers"
+msgstr "Sýna línunúmer"
+
+msgid "Auto-pair brackets"
+msgstr "Loka svigum sjálfkrafa"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Loka Markdown-setningu sjálfkrafa"
+
+msgid "Indent using tabs"
+msgstr "Draga inn með dálkastoppum"
+
+msgid "Indent width"
+msgstr "Breidd inndráttar"
+
+msgid "Readable line length"
+msgstr "Læsileg línulengd"
+
+msgid "Show line numbers"
+msgstr "Sýna línunúmer"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Opnandi svigi eða gæsalöpp skrifar einnig þann lokandi"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Að slá * _ ` ~ eða = yfir val umlykur það; ** og ` loka sér sjálf"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab skrifar dálkastopp; slökkt: bil"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Fjöldi bila í inndráttarstigi"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Minnispunktar halda þægilegri breidd í stað þess að fylla svæðið"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Breytingarsýn tölusetur línur í spássíu"

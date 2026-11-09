@@ -3000,3 +3000,57 @@ msgstr "Alternar comentario"
 
 msgid "Clear Formatting"
 msgstr "Borrar o formato"
+
+msgid "Auto-pair Brackets"
+msgstr "Pechar parénteses automaticamente"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Pechar sintaxe Markdown automaticamente"
+
+msgid "Indent Using Tabs"
+msgstr "Sangrar con tabulacións"
+
+msgid "Indent Width"
+msgstr "Largura da sangría"
+
+msgid "Readable Line Length"
+msgstr "Lonxitude de liña lexible"
+
+msgid "Show Line Numbers"
+msgstr "Mostrar números de liña"
+
+msgid "Auto-pair brackets"
+msgstr "Pechar parénteses automaticamente"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Pechar sintaxe Markdown automaticamente"
+
+msgid "Indent using tabs"
+msgstr "Sangrar con tabulacións"
+
+msgid "Indent width"
+msgstr "Largura da sangría"
+
+msgid "Readable line length"
+msgstr "Lonxitude de liña lexible"
+
+msgid "Show line numbers"
+msgstr "Mostrar números de liña"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Escribir unha paréntese ou aspa de apertura escribe tamén a de peche"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Escribir * _ ` ~ ou = sobre unha selección envólvea; ** e ` péchanse sós"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab escribe unha tabulación; desactivado, espazos"
+
+msgid "The number of spaces in a level of indent"
+msgstr "O número de espazos dun nivel de sangría"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "As notas manteñen unha largura cómoda en vez de encher o panel"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "As vistas de edición numeran as liñas da nota nunha marxe"

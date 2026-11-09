@@ -171,7 +171,7 @@ pub struct Line {
     /// Shared with the cache: placing a line costs no copy.
     pub(super) layout: Arc<Layout>,
     /// Where the galley's top-left is on screen.
-    pub(super) origin: Pos2,
+    pub(crate) origin: Pos2,
     /// The line's box (background, border), on screen.
     pub(super) frame: Rect,
     /// Its Markdown syntax is hidden: links and boxes react to a plain click.

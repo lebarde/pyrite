@@ -3003,3 +3003,57 @@ msgstr "Включить/выключить комментарий"
 
 msgid "Clear Formatting"
 msgstr "Очистить форматирование"
+
+msgid "Auto-pair Brackets"
+msgstr "Автоматически закрывать скобки"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Автоматически закрывать разметку Markdown"
+
+msgid "Indent Using Tabs"
+msgstr "Отступы табуляцией"
+
+msgid "Indent Width"
+msgstr "Ширина отступа"
+
+msgid "Readable Line Length"
+msgstr "Удобная длина строки"
+
+msgid "Show Line Numbers"
+msgstr "Показывать номера строк"
+
+msgid "Auto-pair brackets"
+msgstr "Автоматически закрывать скобки"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Автоматически закрывать разметку Markdown"
+
+msgid "Indent using tabs"
+msgstr "Отступы табуляцией"
+
+msgid "Indent width"
+msgstr "Ширина отступа"
+
+msgid "Readable line length"
+msgstr "Удобная длина строки"
+
+msgid "Show line numbers"
+msgstr "Показывать номера строк"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Открывающая скобка или кавычка сразу добавляет закрывающую"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Ввод * _ ` ~ или = при выделении обрамляет его; ** и ` закрываются сами"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab вводит табуляцию; если выключено — пробелы"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Число пробелов в одном уровне отступа"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Заметки сохраняют удобную ширину вместо заполнения панели"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Режимы редактирования нумеруют строки заметки на полях"

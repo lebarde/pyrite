@@ -3699,3 +3699,37 @@ fn tab_does_not_edit_in_reading_view() {
     h.run();
     assert_eq!(h.state().session.tab.doc.plain_text(), "- item");
 }
+
+#[test]
+fn typing_in_the_window_pairs_brackets() {
+    let mut h = harness(Session::new(pyrite_engine::model::Document::new()));
+    h.run();
+    h.input_mut().events.push(egui::Event::Text("(".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "()");
+}
+
+#[test]
+fn the_line_numbers_take_a_margin_and_the_readable_width_lets_go() {
+    let doc = pyrite_engine::model::Document::from_text("first\nsecond").unwrap();
+    // Wide enough that the readable width is narrower than the pane.
+    let mut h = Harness::builder().with_size(egui::vec2(1800.0, 600.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(Session::new(doc)),
+    );
+    h.run();
+    let bare = h.state().editor.lines.first().map(|l| l.origin.x).unwrap();
+    h.state_mut().run("editor.setLineNumbers", json!({"value": true}));
+    h.run();
+    let numbered = h.state().editor.lines.first().map(|l| l.origin.x).unwrap();
+    assert!(numbered > bare, "the text moves right of the numbers: {bare} then {numbered}");
+    h.state_mut().run("editor.setLineNumbers", json!({"value": false}));
+    h.state_mut().run("editor.setReadableLength", json!({"value": false}));
+    h.run();
+    let wide = h.state().editor.lines.first().map(|l| l.origin.x).unwrap();
+    assert!(wide < bare, "without the readable width the note starts at the pane's left: {bare} then {wide}");
+}

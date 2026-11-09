@@ -3002,3 +3002,57 @@ msgstr "Pārslēgt komentāru"
 
 msgid "Clear Formatting"
 msgstr "Notīrīt formatējumu"
+
+msgid "Auto-pair Brackets"
+msgstr "Automātiski aizvērt iekavas"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Automātiski aizvērt Markdown sintaksi"
+
+msgid "Indent Using Tabs"
+msgstr "Atkāpes ar tabulatoriem"
+
+msgid "Indent Width"
+msgstr "Atkāpes platums"
+
+msgid "Readable Line Length"
+msgstr "Lasāms rindas garums"
+
+msgid "Show Line Numbers"
+msgstr "Rādīt rindu numurus"
+
+msgid "Auto-pair brackets"
+msgstr "Automātiski aizvērt iekavas"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Automātiski aizvērt Markdown sintaksi"
+
+msgid "Indent using tabs"
+msgstr "Atkāpes ar tabulatoriem"
+
+msgid "Indent width"
+msgstr "Atkāpes platums"
+
+msgid "Readable line length"
+msgstr "Lasāms rindas garums"
+
+msgid "Show line numbers"
+msgstr "Rādīt rindu numurus"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Atverošas iekavas vai pēdiņas ievade pievieno arī aizverošo"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "* _ ` ~ vai = ievade virs atlases to apņem; ** un ` aizveras paši"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab ieraksta tabulatoru; izslēgts: atstarpes"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Atstarpju skaits vienā atkāpes līmenī"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Piezīmes saglabā ērtu platumu, nevis aizpilda rūti"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Rediģēšanas skati numurē rindas malā"

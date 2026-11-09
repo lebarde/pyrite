@@ -3001,3 +3001,57 @@ msgstr "Ndërro komentin"
 
 msgid "Clear Formatting"
 msgstr "Pastro formatimin"
+
+msgid "Auto-pair Brackets"
+msgstr "Mbyll automatikisht kllapat"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Mbyll automatikisht sintaksën Markdown"
+
+msgid "Indent Using Tabs"
+msgstr "Dhëmbëzo me tabulatorë"
+
+msgid "Indent Width"
+msgstr "Gjerësia e dhëmbëzimit"
+
+msgid "Readable Line Length"
+msgstr "Gjatësi e lexueshme e rreshtit"
+
+msgid "Show Line Numbers"
+msgstr "Shfaq numrat e rreshtave"
+
+msgid "Auto-pair brackets"
+msgstr "Mbyll automatikisht kllapat"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Mbyll automatikisht sintaksën Markdown"
+
+msgid "Indent using tabs"
+msgstr "Dhëmbëzo me tabulatorë"
+
+msgid "Indent width"
+msgstr "Gjerësia e dhëmbëzimit"
+
+msgid "Readable line length"
+msgstr "Gjatësi e lexueshme e rreshtit"
+
+msgid "Show line numbers"
+msgstr "Shfaq numrat e rreshtave"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Shkrimi i një kllape ose thonjëze hapëse shkruan edhe atë mbyllëse"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Shkrimi i * _ ` ~ ose = mbi një përzgjedhje e rrethon; ** dhe ` mbyllen vetë"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab shkruan një tabulator; joaktiv: hapësira"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Numri i hapësirave në një nivel dhëmbëzimi"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Shënimet mbajnë një gjerësi të rehatshme në vend që të mbushin panelin"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Pamjet e redaktimit numërojnë rreshtat në një kufi"

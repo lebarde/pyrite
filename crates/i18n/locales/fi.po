@@ -3004,3 +3004,57 @@ msgstr "Kommentti päälle/pois"
 
 msgid "Clear Formatting"
 msgstr "Poista muotoilu"
+
+msgid "Auto-pair Brackets"
+msgstr "Sulje sulkeet automaattisesti"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Sulje Markdown-syntaksi automaattisesti"
+
+msgid "Indent Using Tabs"
+msgstr "Sisennä sarkaimilla"
+
+msgid "Indent Width"
+msgstr "Sisennyksen leveys"
+
+msgid "Readable Line Length"
+msgstr "Luettava rivinpituus"
+
+msgid "Show Line Numbers"
+msgstr "Näytä rivinumerot"
+
+msgid "Auto-pair brackets"
+msgstr "Sulje sulkeet automaattisesti"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Sulje Markdown-syntaksi automaattisesti"
+
+msgid "Indent using tabs"
+msgstr "Sisennä sarkaimilla"
+
+msgid "Indent width"
+msgstr "Sisennyksen leveys"
+
+msgid "Readable line length"
+msgstr "Luettava rivinpituus"
+
+msgid "Show line numbers"
+msgstr "Näytä rivinumerot"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Aloittavan sulkeen tai lainausmerkin kirjoittaminen kirjoittaa myös lopettavan"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "* _ ` ~ tai = valinnan päällä ympäröi sen; ** ja ` sulkeutuvat itsestään"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Sarkain kirjoittaa sarkainmerkin; pois: välilyöntejä"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Välilyöntien määrä sisennystasolla"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Muistiinpanot säilyttävät mukavan leveyden ruudun täyttämisen sijaan"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Muokkausnäkymät numeroivat rivit marginaaliin"

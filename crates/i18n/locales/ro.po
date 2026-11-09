@@ -3003,3 +3003,57 @@ msgstr "Comută comentariul"
 
 msgid "Clear Formatting"
 msgstr "Șterge formatarea"
+
+msgid "Auto-pair Brackets"
+msgstr "Închide automat parantezele"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Închide automat sintaxa Markdown"
+
+msgid "Indent Using Tabs"
+msgstr "Indentează cu tabulatoare"
+
+msgid "Indent Width"
+msgstr "Lățimea indentării"
+
+msgid "Readable Line Length"
+msgstr "Lungime de linie lizibilă"
+
+msgid "Show Line Numbers"
+msgstr "Afișează numerele liniilor"
+
+msgid "Auto-pair brackets"
+msgstr "Închide automat parantezele"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Închide automat sintaxa Markdown"
+
+msgid "Indent using tabs"
+msgstr "Indentează cu tabulatoare"
+
+msgid "Indent width"
+msgstr "Lățimea indentării"
+
+msgid "Readable line length"
+msgstr "Lungime de linie lizibilă"
+
+msgid "Show line numbers"
+msgstr "Afișează numerele liniilor"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "O paranteză sau ghilimea de deschidere o scrie și pe cea de închidere"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Tastarea * _ ` ~ sau = peste o selecție o încadrează; ** și ` se închid singure"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab scrie un tabulator; dezactivat, spații"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Numărul de spații dintr-un nivel de indentare"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Notițele păstrează o lățime confortabilă în loc să umple panoul"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Vizualizările de editare numerotează liniile în margine"

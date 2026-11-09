@@ -2984,3 +2984,57 @@ msgstr "주석 전환"
 
 msgid "Clear Formatting"
 msgstr "서식 지우기"
+
+msgid "Auto-pair Brackets"
+msgstr "괄호 자동 닫기"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Markdown 구문 자동 닫기"
+
+msgid "Indent Using Tabs"
+msgstr "탭으로 들여쓰기"
+
+msgid "Indent Width"
+msgstr "들여쓰기 너비"
+
+msgid "Readable Line Length"
+msgstr "읽기 좋은 줄 길이"
+
+msgid "Show Line Numbers"
+msgstr "줄 번호 표시"
+
+msgid "Auto-pair brackets"
+msgstr "괄호 자동 닫기"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Markdown 구문 자동 닫기"
+
+msgid "Indent using tabs"
+msgstr "탭으로 들여쓰기"
+
+msgid "Indent width"
+msgstr "들여쓰기 너비"
+
+msgid "Readable line length"
+msgstr "읽기 좋은 줄 길이"
+
+msgid "Show line numbers"
+msgstr "줄 번호 표시"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "여는 괄호나 따옴표를 입력하면 닫는 기호도 입력합니다"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "선택 영역에 * _ ` ~ = 를 입력하면 감쌉니다. ** 와 ` 는 자동으로 닫힙니다"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab은 탭 문자를 입력합니다. 끄면 공백을 입력합니다"
+
+msgid "The number of spaces in a level of indent"
+msgstr "들여쓰기 한 단계의 공백 수"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "노트가 창을 채우지 않고 읽기 좋은 너비를 유지합니다"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "편집 보기에서 여백에 노트의 줄 번호를 표시합니다"

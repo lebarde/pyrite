@@ -3000,3 +3000,57 @@ msgstr "Přepnout komentář"
 
 msgid "Clear Formatting"
 msgstr "Vymazat formátování"
+
+msgid "Auto-pair Brackets"
+msgstr "Automaticky uzavírat závorky"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Automaticky uzavírat syntaxi Markdown"
+
+msgid "Indent Using Tabs"
+msgstr "Odsazovat tabulátory"
+
+msgid "Indent Width"
+msgstr "Šířka odsazení"
+
+msgid "Readable Line Length"
+msgstr "Čitelná délka řádku"
+
+msgid "Show Line Numbers"
+msgstr "Zobrazit čísla řádků"
+
+msgid "Auto-pair brackets"
+msgstr "Automaticky uzavírat závorky"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Automaticky uzavírat syntaxi Markdown"
+
+msgid "Indent using tabs"
+msgstr "Odsazovat tabulátory"
+
+msgid "Indent width"
+msgstr "Šířka odsazení"
+
+msgid "Readable line length"
+msgstr "Čitelná délka řádku"
+
+msgid "Show line numbers"
+msgstr "Zobrazit čísla řádků"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Napsání otevírací závorky nebo uvozovky doplní i uzavírací"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Napsání * _ ` ~ nebo = na výběr jej obalí; ** a ` se uzavřou samy"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab píše tabulátor; vypnuto: mezery"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Počet mezer jedné úrovně odsazení"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Poznámky si drží pohodlnou šířku místo vyplnění panelu"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Editační zobrazení číslují řádky poznámky na okraji"

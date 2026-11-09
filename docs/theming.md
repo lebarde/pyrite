@@ -34,6 +34,7 @@ app (:root, .theme-light | .theme-dark)
   palette > input, item (.is-selected :hover :disabled) > kbd, span.location
   popover                                                         a link's page preview
   editor > span.misspelled                                       the wavy line under a misspelled word
+  editor > span.line-number                                      a line's number in the margin
   switch (.is-enabled :hover)                                     an on/off setting: its track, its knob
   menu > item (.title .danger :hover :disabled)                   a context menu: icon and label
   editor > item (.action :hover), span.hint                       an empty tab: what to do

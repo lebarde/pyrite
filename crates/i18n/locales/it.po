@@ -3101,3 +3101,57 @@ msgstr "Attiva/disattiva commento"
 
 msgid "Clear Formatting"
 msgstr "Cancella formattazione"
+
+msgid "Auto-pair Brackets"
+msgstr "Chiudi automaticamente le parentesi"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Chiudi automaticamente la sintassi Markdown"
+
+msgid "Indent Using Tabs"
+msgstr "Rientra con tabulazioni"
+
+msgid "Indent Width"
+msgstr "Larghezza del rientro"
+
+msgid "Readable Line Length"
+msgstr "Lunghezza di riga leggibile"
+
+msgid "Show Line Numbers"
+msgstr "Mostra numeri di riga"
+
+msgid "Auto-pair brackets"
+msgstr "Chiudi automaticamente le parentesi"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Chiudi automaticamente la sintassi Markdown"
+
+msgid "Indent using tabs"
+msgstr "Rientra con tabulazioni"
+
+msgid "Indent width"
+msgstr "Larghezza del rientro"
+
+msgid "Readable line length"
+msgstr "Lunghezza di riga leggibile"
+
+msgid "Show line numbers"
+msgstr "Mostra numeri di riga"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Digitare una parentesi o virgoletta di apertura scrive anche quella di chiusura"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Digitare * _ ` ~ o = su una selezione la racchiude; ** e ` si chiudono da soli"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab scrive una tabulazione; disattivato, spazi"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Il numero di spazi di un livello di rientro"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Le note mantengono una larghezza comoda invece di riempire il riquadro"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Le viste di modifica numerano le righe della nota in un margine"

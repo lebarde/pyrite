@@ -3106,3 +3106,57 @@ msgstr "Kommentar umschalten"
 
 msgid "Clear Formatting"
 msgstr "Formatierung entfernen"
+
+msgid "Auto-pair Brackets"
+msgstr "Klammern automatisch schließen"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Markdown-Syntax automatisch schließen"
+
+msgid "Indent Using Tabs"
+msgstr "Mit Tabulatoren einrücken"
+
+msgid "Indent Width"
+msgstr "Einzugsbreite"
+
+msgid "Readable Line Length"
+msgstr "Lesbare Zeilenlänge"
+
+msgid "Show Line Numbers"
+msgstr "Zeilennummern anzeigen"
+
+msgid "Auto-pair brackets"
+msgstr "Klammern automatisch schließen"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Markdown-Syntax automatisch schließen"
+
+msgid "Indent using tabs"
+msgstr "Mit Tabulatoren einrücken"
+
+msgid "Indent width"
+msgstr "Einzugsbreite"
+
+msgid "Readable line length"
+msgstr "Lesbare Zeilenlänge"
+
+msgid "Show line numbers"
+msgstr "Zeilennummern anzeigen"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Eine öffnende Klammer oder ein Anführungszeichen schreibt auch das schließende"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "* _ ` ~ oder = über einer Auswahl umschließt sie; ** und ` schließen sich selbst"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab schreibt ein Tabulatorzeichen; aus: Leerzeichen"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Die Anzahl der Leerzeichen einer Einzugsebene"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Notizen behalten eine angenehme Breite, statt den Bereich zu füllen"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Die Bearbeitungsansichten nummerieren die Zeilen am Rand"

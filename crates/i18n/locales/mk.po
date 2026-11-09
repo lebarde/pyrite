@@ -3002,3 +3002,57 @@ msgstr "Вклучи/исклучи коментар"
 
 msgid "Clear Formatting"
 msgstr "Исчисти форматирање"
+
+msgid "Auto-pair Brackets"
+msgstr "Автоматски затворај загради"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Автоматски затворај Markdown синтакса"
+
+msgid "Indent Using Tabs"
+msgstr "Вовлекувај со табулатори"
+
+msgid "Indent Width"
+msgstr "Ширина на вовлекување"
+
+msgid "Readable Line Length"
+msgstr "Читлива должина на ред"
+
+msgid "Show Line Numbers"
+msgstr "Прикажи броеви на редови"
+
+msgid "Auto-pair brackets"
+msgstr "Автоматски затворај загради"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Автоматски затворај Markdown синтакса"
+
+msgid "Indent using tabs"
+msgstr "Вовлекувај со табулатори"
+
+msgid "Indent width"
+msgstr "Ширина на вовлекување"
+
+msgid "Readable line length"
+msgstr "Читлива должина на ред"
+
+msgid "Show line numbers"
+msgstr "Прикажи броеви на редови"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Внесувањето отворена заграда или наводник ја допишува и затворачката"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Внесување * _ ` ~ или = врз избор го опкружува; ** и ` се затвораат сами"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Таб внесува табулатор; исклучено: празни места"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Бројот на празни места во едно ниво на вовлекување"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Белешките задржуваат удобна ширина наместо да го пополнат панелот"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Приказите за уредување ги нумерираат редовите на маргината"

@@ -2983,3 +2983,57 @@ msgstr "切換註解"
 
 msgid "Clear Formatting"
 msgstr "清除格式"
+
+msgid "Auto-pair Brackets"
+msgstr "自動配對括號"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "自動配對 Markdown 語法"
+
+msgid "Indent Using Tabs"
+msgstr "使用定位字元縮排"
+
+msgid "Indent Width"
+msgstr "縮排寬度"
+
+msgid "Readable Line Length"
+msgstr "可讀行寬"
+
+msgid "Show Line Numbers"
+msgstr "顯示行號"
+
+msgid "Auto-pair brackets"
+msgstr "自動配對括號"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "自動配對 Markdown 語法"
+
+msgid "Indent using tabs"
+msgstr "使用定位字元縮排"
+
+msgid "Indent width"
+msgstr "縮排寬度"
+
+msgid "Readable line length"
+msgstr "可讀行寬"
+
+msgid "Show line numbers"
+msgstr "顯示行號"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "輸入左括號或引號時同時寫入對應的右側符號"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "在選取範圍上輸入 * _ ` ~ 或 = 會將其包圍；** 和 ` 會自動閉合"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab 寫入定位字元；關閉時寫入空格"
+
+msgid "The number of spaces in a level of indent"
+msgstr "一層縮排的空格數"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "筆記保持舒適的寬度，而不是填滿窗格"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "編輯檢視在頁邊顯示筆記的行號"

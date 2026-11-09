@@ -3006,3 +3006,57 @@ msgstr "Kommentar ëmschalten"
 
 msgid "Clear Formatting"
 msgstr "Formatéierung ewechhuelen"
+
+msgid "Auto-pair Brackets"
+msgstr "Klameren automatesch zoumaachen"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Markdown-Syntax automatesch zoumaachen"
+
+msgid "Indent Using Tabs"
+msgstr "Mat Tabulatoren aréckelen"
+
+msgid "Indent Width"
+msgstr "Breet vun der Aréckung"
+
+msgid "Readable Line Length"
+msgstr "Liesbar Zeilelängt"
+
+msgid "Show Line Numbers"
+msgstr "Zeilennummeren uweisen"
+
+msgid "Auto-pair brackets"
+msgstr "Klameren automatesch zoumaachen"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Markdown-Syntax automatesch zoumaachen"
+
+msgid "Indent using tabs"
+msgstr "Mat Tabulatoren aréckelen"
+
+msgid "Indent width"
+msgstr "Breet vun der Aréckung"
+
+msgid "Readable line length"
+msgstr "Liesbar Zeilelängt"
+
+msgid "Show line numbers"
+msgstr "Zeilennummeren uweisen"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Eng opmaachend Klamer oder Gänseféisercher schreift och déi zoumaachend"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "* _ ` ~ oder = iwwer enger Auswiel ëmschléisst se; ** an ` maache sech selwer zou"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab schreift en Tabulator; aus: Espacen"
+
+msgid "The number of spaces in a level of indent"
+msgstr "D'Zuel vun den Espacen an engem Aréckungsniveau"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Notizen halen eng agreabel Breet amplaz d'Feld auszefëllen"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "D'Beaarbechtungsusiichten nummeréieren d'Zeilen am Rand"

@@ -2997,3 +2997,57 @@ msgstr "Şərhi aç/bağla"
 
 msgid "Clear Formatting"
 msgstr "Formatı təmizlə"
+
+msgid "Auto-pair Brackets"
+msgstr "Mötərizələri avtomatik bağla"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Markdown sintaksisini avtomatik bağla"
+
+msgid "Indent Using Tabs"
+msgstr "Tabulyasiya ilə abzas"
+
+msgid "Indent Width"
+msgstr "Abzasın eni"
+
+msgid "Readable Line Length"
+msgstr "Oxunaqlı sətir uzunluğu"
+
+msgid "Show Line Numbers"
+msgstr "Sətir nömrələrini göstər"
+
+msgid "Auto-pair brackets"
+msgstr "Mötərizələri avtomatik bağla"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Markdown sintaksisini avtomatik bağla"
+
+msgid "Indent using tabs"
+msgstr "Tabulyasiya ilə abzas"
+
+msgid "Indent width"
+msgstr "Abzasın eni"
+
+msgid "Readable line length"
+msgstr "Oxunaqlı sətir uzunluğu"
+
+msgid "Show line numbers"
+msgstr "Sətir nömrələrini göstər"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Açılan mötərizə və ya dırnaq yazmaq bağlananı da yazır"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Seçimin üzərinə * _ ` ~ və ya = yazmaq onu əhatə edir; ** və ` özü bağlanır"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab tabulyasiya yazır; söndürülübsə, boşluqlar"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Bir abzas səviyyəsindəki boşluqların sayı"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Qeydlər paneli doldurmaq əvəzinə rahat en saxlayır"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Redaktə görünüşləri sətirləri kənarda nömrələyir"

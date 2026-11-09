@@ -142,6 +142,33 @@ pub(super) fn bullet_center(line: &Line, b: &Bullet) -> Pos2 {
     pos2(r0.left() + 1.0 + size / 2.0, y) + line.origin.to_vec2()
 }
 
+/// Room the line numbers keep between the digits and the text, in pixels.
+const GUTTER_GAP: f32 = 12.0;
+
+/// The margin that holds the numbers of a note of `lines` lines.
+pub(super) fn gutter_width(ui: &egui::Ui, font: &egui::FontId, lines: usize) -> f32 {
+    let digits = lines.max(1).ilog10().saturating_add(1) as f32;
+    digits * ui.fonts_mut(|f| f.glyph_width(font, '0')) + GUTTER_GAP
+}
+
+/// Each line's number, right-aligned against the text.
+pub(super) fn paint_line_numbers(
+    ui: &egui::Ui,
+    lines: &[Line],
+    text_left: f32,
+    font: egui::FontId,
+    color: egui::Color32,
+) {
+    let right = text_left - GUTTER_GAP;
+    for line in lines.iter().filter(|l| l.frame.intersects(ui.clip_rect())) {
+        let number = line.block.saturating_add(1).to_string();
+        // In the middle of the first row, whatever the size of the line's text.
+        let first_row = line.galley().rows.first().map_or(0.0, |r| r.rect().center().y);
+        let at = pos2(right, line.origin.y + first_row);
+        ui.painter().text(at, egui::Align2::RIGHT_CENTER, number, font.clone(), color);
+    }
+}
+
 pub(super) fn paint_bullet(painter: &egui::Painter, line: &Line, b: &Bullet) {
     let r = (b.style.font_size * BULLET_RADIUS).max(2.0);
     painter.circle_filled(bullet_center(line, b), r, color(b.style.color));

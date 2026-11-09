@@ -2997,3 +2997,57 @@ msgstr "Alihkan komentar"
 
 msgid "Clear Formatting"
 msgstr "Hapus format"
+
+msgid "Auto-pair Brackets"
+msgstr "Tutup tanda kurung otomatis"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Tutup sintaks Markdown otomatis"
+
+msgid "Indent Using Tabs"
+msgstr "Indentasi dengan tab"
+
+msgid "Indent Width"
+msgstr "Lebar indentasi"
+
+msgid "Readable Line Length"
+msgstr "Panjang baris yang mudah dibaca"
+
+msgid "Show Line Numbers"
+msgstr "Tampilkan nomor baris"
+
+msgid "Auto-pair brackets"
+msgstr "Tutup tanda kurung otomatis"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Tutup sintaks Markdown otomatis"
+
+msgid "Indent using tabs"
+msgstr "Indentasi dengan tab"
+
+msgid "Indent width"
+msgstr "Lebar indentasi"
+
+msgid "Readable line length"
+msgstr "Panjang baris yang mudah dibaca"
+
+msgid "Show line numbers"
+msgstr "Tampilkan nomor baris"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Mengetik kurung atau kutip pembuka juga menulis penutupnya"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Mengetik * _ ` ~ atau = pada pilihan akan mengapitnya; ** dan ` menutup sendiri"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab menulis karakter tab; jika mati, spasi"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Jumlah spasi dalam satu tingkat indentasi"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Catatan mempertahankan lebar yang nyaman alih-alih memenuhi panel"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Tampilan penyuntingan memberi nomor baris di margin"

@@ -23,6 +23,7 @@ pub mod marks;
 pub mod mentions;
 pub mod mermaid;
 pub mod options;
+pub(crate) mod pairing;
 pub mod preview;
 pub mod props;
 pub mod recovery;

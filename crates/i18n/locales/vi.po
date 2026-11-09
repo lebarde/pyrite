@@ -2993,3 +2993,57 @@ msgstr "Bật/tắt bình luận"
 
 msgid "Clear Formatting"
 msgstr "Xóa định dạng"
+
+msgid "Auto-pair Brackets"
+msgstr "Tự động đóng ngoặc"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Tự động đóng cú pháp Markdown"
+
+msgid "Indent Using Tabs"
+msgstr "Thụt lề bằng tab"
+
+msgid "Indent Width"
+msgstr "Độ rộng thụt lề"
+
+msgid "Readable Line Length"
+msgstr "Độ dài dòng dễ đọc"
+
+msgid "Show Line Numbers"
+msgstr "Hiện số dòng"
+
+msgid "Auto-pair brackets"
+msgstr "Tự động đóng ngoặc"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Tự động đóng cú pháp Markdown"
+
+msgid "Indent using tabs"
+msgstr "Thụt lề bằng tab"
+
+msgid "Indent width"
+msgstr "Độ rộng thụt lề"
+
+msgid "Readable line length"
+msgstr "Độ dài dòng dễ đọc"
+
+msgid "Show line numbers"
+msgstr "Hiện số dòng"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Gõ ngoặc hoặc dấu nháy mở sẽ viết luôn dấu đóng"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Gõ * _ ` ~ hoặc = trên vùng chọn sẽ bao quanh nó; ** và ` tự đóng"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab viết ký tự tab; khi tắt, viết dấu cách"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Số dấu cách của một mức thụt lề"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Ghi chú giữ độ rộng dễ chịu thay vì lấp đầy ngăn"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Các chế độ chỉnh sửa đánh số dòng ở lề"

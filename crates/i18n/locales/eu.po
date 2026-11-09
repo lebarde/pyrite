@@ -3003,3 +3003,57 @@ msgstr "Txandakatu iruzkina"
 
 msgid "Clear Formatting"
 msgstr "Garbitu formatua"
+
+msgid "Auto-pair Brackets"
+msgstr "Itxi parentesiak automatikoki"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Itxi Markdown sintaxia automatikoki"
+
+msgid "Indent Using Tabs"
+msgstr "Koskatu tabulazioekin"
+
+msgid "Indent Width"
+msgstr "Koskaren zabalera"
+
+msgid "Readable Line Length"
+msgstr "Lerro-luzera irakurgarria"
+
+msgid "Show Line Numbers"
+msgstr "Erakutsi lerro-zenbakiak"
+
+msgid "Auto-pair brackets"
+msgstr "Itxi parentesiak automatikoki"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Itxi Markdown sintaxia automatikoki"
+
+msgid "Indent using tabs"
+msgstr "Koskatu tabulazioekin"
+
+msgid "Indent width"
+msgstr "Koskaren zabalera"
+
+msgid "Readable line length"
+msgstr "Lerro-luzera irakurgarria"
+
+msgid "Show line numbers"
+msgstr "Erakutsi lerro-zenbakiak"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Irekiera-parentesia edo komatxoa idazteak itxiera ere idazten du"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "* _ ` ~ edo = hautapen baten gainean idazteak inguratu egiten du; ** eta ` berez ixten dira"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab-ek tabulazioa idazten du; desaktibatuta, zuriuneak"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Koska-maila bateko zuriune kopurua"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Oharrek zabalera erosoa mantentzen dute panela bete beharrean"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Edizio-ikuspegiek oharraren lerroak zenbakitzen dituzte marjinan"

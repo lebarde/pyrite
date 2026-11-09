@@ -2998,3 +2998,57 @@ msgstr "Yorumu aç/kapat"
 
 msgid "Clear Formatting"
 msgstr "Biçimlendirmeyi temizle"
+
+msgid "Auto-pair Brackets"
+msgstr "Parantezleri otomatik kapat"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "Markdown söz dizimini otomatik kapat"
+
+msgid "Indent Using Tabs"
+msgstr "Sekmelerle girintile"
+
+msgid "Indent Width"
+msgstr "Girinti genişliği"
+
+msgid "Readable Line Length"
+msgstr "Okunabilir satır uzunluğu"
+
+msgid "Show Line Numbers"
+msgstr "Satır numaralarını göster"
+
+msgid "Auto-pair brackets"
+msgstr "Parantezleri otomatik kapat"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "Markdown söz dizimini otomatik kapat"
+
+msgid "Indent using tabs"
+msgstr "Sekmelerle girintile"
+
+msgid "Indent width"
+msgstr "Girinti genişliği"
+
+msgid "Readable line length"
+msgstr "Okunabilir satır uzunluğu"
+
+msgid "Show line numbers"
+msgstr "Satır numaralarını göster"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "Açılış parantezi veya tırnağı yazmak kapanışını da yazar"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "Seçimin üzerine * _ ` ~ veya = yazmak onu sarar; ** ve ` kendiliğinden kapanır"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab sekme karakteri yazar; kapalıysa boşluk"
+
+msgid "The number of spaces in a level of indent"
+msgstr "Bir girinti düzeyindeki boşluk sayısı"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "Notlar bölmeyi doldurmak yerine rahat bir genişlikte kalır"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "Düzenleme görünümleri satırları kenar boşluğunda numaralandırır"

@@ -61,6 +61,7 @@ pub mod canvas;
 pub mod catalog;
 pub mod clock;
 pub mod cmd;
+pub mod completions;
 pub mod cursors;
 pub mod desktop;
 pub mod dictionaries;

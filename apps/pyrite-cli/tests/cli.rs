@@ -159,3 +159,38 @@ fn commands_list_one_per_line_and_json_on_request() {
 
     assert_eq!(cli().args(["commands", "--bogus"]).output().unwrap().status.code(), Some(2));
 }
+
+/// The long options named in a text.
+fn long_options(text: &str) -> std::collections::BTreeSet<String> {
+    text.split(|c: char| !(c.is_ascii_lowercase() || c == '-'))
+        .filter(|word| word.starts_with("--") && word.len() > 2)
+        .map(String::from)
+        .collect()
+}
+
+#[test]
+fn completions_offer_exactly_the_options_of_the_help() {
+    let script = cli().args(["--completions", "bash"]).output().unwrap();
+    assert!(script.status.success(), "{}", String::from_utf8_lossy(&script.stderr));
+    let script = String::from_utf8_lossy(&script.stdout).into_owned();
+    let mut documented = long_options(&String::from_utf8_lossy(&cli().arg("--help").output().unwrap().stdout));
+    // The help doesn't name itself.
+    documented.insert("--help".to_string());
+    assert_eq!(long_options(&script), documented);
+}
+
+#[test]
+fn completions_know_the_commands_of_this_build() {
+    let out = cli().args(["--completions", "bash"]).output().unwrap();
+    let script = String::from_utf8_lossy(&out.stdout).into_owned();
+    assert!(script.contains("-F _pyrite_cli pyrite-cli"), "{script}");
+    for word in ["file.open", "caret.docEnd"] {
+        assert!(script.contains(word), "{word} is missing");
+    }
+}
+
+#[test]
+fn completions_for_another_shell_are_a_usage_error() {
+    assert_eq!(cli().args(["--completions", "tcsh"]).output().unwrap().status.code(), Some(2));
+    assert_eq!(cli().arg("--completions").output().unwrap().status.code(), Some(2));
+}

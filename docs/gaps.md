@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (#23: R7 goes on, R8 begun) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#10: Bash completion) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -15,7 +15,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
-| 10 | **macOS, Windows and web builds; packaging** | — | Linux built and run; Windows cross-built, its tests passing under Wine, the window not yet tried; macOS type-checked for both architectures, neither linked nor run; a web app (`apps/pyrite-web`, a vault kept in the browser, a few MB) run in Chromium; the application icon is the owner's `assets/pyrite.svg` (`pyrite --install-desktop` gives Wayland desktops its desktop entry), no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
+| 10 | **macOS, Windows and web builds; packaging** | — | Linux built and run; Windows cross-built, its tests passing under Wine, the window not yet tried; macOS type-checked for both architectures, neither linked nor run; a web app (`apps/pyrite-web`, a vault kept in the browser, a few MB) run in Chromium; the application icon is the owner's `assets/pyrite.svg` (`pyrite --install-desktop` gives Wayland desktops its desktop entry), Bash completes both command lines (`--completions bash`, installed by the Nix package), no package, no release (owner's call) | users on other platforms | ~20 | [ROADMAP.md](../ROADMAP.md) |
 | 13 | **PDF export, the rest** | — | `file.exportPdf`: A4/Letter, typography of Reading view, fonts embedded, text searchable, code in colour, callouts (with their icons), tasks' boxes, footnotes, math, Mermaid, pictures, page numbers, tables; no margins or landscape setting | sharing | ~2 | [file-format-parity.md](file-format-parity.md) |
 | 23 | **Code review of 2026-10-23, the rest** | — | measured (`cargo xtask bench`, `cargo xtask stats --comments --functions`) and performance done (R5: every frame within budget on 20,000 notes, 200,000 lines, 10,000 cards, 100 tabs; [performance.md](performance.md)); quick wins done (R6), the eleven longest functions cut (R7), crate narratives and a tour of the code begun (R8, [tour.md](tour.md)); left: the other long functions and the crate boundaries (R7), the rest of the explanations (R8) | the code's shape and its transmission | ~12 | [refactoring.md](refactoring.md) |
 | 22 | **Catalog breadth** | — | the catalog lists 79 features, all covered; Obsidian 1.8.10 has many more (the gaps #18–#21 among them). Extending it by black-box observation lowers the coverage percentage and the `PARITY_FLOOR` with it (expected, agreed by the owner) | the 100 % overstates parity | ~4 | [parity-checklist.md](parity-checklist.md) |
@@ -63,6 +63,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-09 | minor | #10 narrowed: Bash completion for `pyrite` and `pyrite-cli` |
 | 2026-11-06 | minor | #23 narrowed: five more functions cut, crate narratives, a tour of the code |
 | 2026-11-06 | minor | #12 closed |
 | 2026-11-06 | minor | #11 closed |

@@ -1,6 +1,7 @@
 # Nix / NixOS: `nix build` makes a Pyrite that finds its windowing libraries (they are opened at
 # run time, so the binary needs them in its rpath), `nix develop` a shell to hack on it.
-# Then `result/bin/pyrite --install-desktop` puts it in the applications menu.
+# Then `result/bin/pyrite --install-desktop` puts it in the applications menu. The package also
+# holds `pyrite-cli` and both programs' Bash completion, which Bash finds once it is installed.
 #
 # crane builds the dependencies in a derivation of their own, kept while `Cargo.lock` doesn't
 # change: a `nix build` then compiles only Pyrite's crates. The source is the files the build
@@ -33,14 +34,18 @@
                 ];
               };
               strictDeps = true;
-              cargoExtraArgs = "-p pyrite";
+              cargoExtraArgs = "-p pyrite -p pyrite-cli";
               doCheck = false;
-              nativeBuildInputs = [ pkgs.pkg-config ];
+              nativeBuildInputs = [ pkgs.pkg-config pkgs.installShellFiles ];
               buildInputs = [ pkgs.alsa-lib ];
             };
           in
           craneLib.buildPackage (common // {
             cargoArtifacts = craneLib.buildDepsOnly common;
+            postInstall = ''
+              installShellCompletion --cmd pyrite --bash <($out/bin/pyrite --completions bash)
+              installShellCompletion --cmd pyrite-cli --bash <($out/bin/pyrite-cli --completions bash)
+            '';
             postFixup = ''
               patchelf --add-rpath ${pkgs.lib.makeLibraryPath (runtime pkgs)} $out/bin/pyrite
             '';

@@ -90,6 +90,8 @@ usage: pyrite [options] [NOTE | FOLDER]...
                    Wayland desktops show, e.g. GNOME's Alt-Tab), then quit
   --verbose        print diagnostics on standard error: each command (time, result), the
                    window's state (or set PYRITE_VERBOSE=1)
+  --completions bash
+                   print the Bash completion script
   --version
 ";
 
@@ -218,6 +220,7 @@ fn open_as_asked(session: &mut Session, args: &[String]) -> Result<Option<u16>, 
                 return Err(ExitCode::SUCCESS);
             }
             "--install-desktop" => return Err(install_desktop()),
+            "--completions" => return Err(print_completions(args.get(i + 1).map(String::as_str))),
             flag if flag.starts_with("--") => {
                 let text = pyrite_engine::i18n::tr("error: unknown option `{name}`");
                 return Err(usage_error(&pyrite_engine::i18n::fill(text, &[("name", &flag)])));
@@ -296,6 +299,30 @@ fn window_handler(tx: Sender<ControlRequest>, ctx: egui::Context) -> pyrite_agen
             .recv_timeout(Duration::from_secs(30))
             .unwrap_or_else(|_| json!({"ok": false, "error": "the window didn't answer"}))
     })
+}
+
+/// `--completions bash`: the script that teaches Bash this command line.
+fn print_completions(shell: Option<&str>) -> ExitCode {
+    use pyrite_engine::completions::Takes::{Anything, Folder, Nothing, OneOf};
+    use pyrite_engine::completions::{Flag, Program};
+    if shell != Some("bash") {
+        let text = pyrite_engine::i18n::tr("error: unknown option `{name}`");
+        return usage_error(&pyrite_engine::i18n::fill(text, &[("name", &shell.unwrap_or("--completions"))]));
+    }
+    let flags = [
+        Flag("--vault", Folder),
+        Flag("--vault-here", Nothing),
+        Flag("--no-vault", Nothing),
+        Flag("--sample", Nothing),
+        Flag("--control", Anything),
+        Flag("--install-desktop", Nothing),
+        Flag("--verbose", Nothing),
+        Flag("--completions", OneOf(&["bash"])),
+        Flag("--version", Nothing),
+        Flag("--help", Nothing),
+    ];
+    print!("{}", Program { name: "pyrite", flags: &flags, subcommands: &[] }.bash());
+    ExitCode::SUCCESS
 }
 
 /// `--install-desktop`: the desktop entry and the icon in the user's data folder.

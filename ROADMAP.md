@@ -2,7 +2,7 @@
 
 **Stage: alpha** (the owner's call, 2026-11-04) · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests and in the owner's hand use since 2026-10-21; the work goes towards beta
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-06 · **Change:** minor (#19 closed) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#10: Bash completion) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -63,6 +63,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-09 | #10: Bash completion for both command lines (`--completions bash`: options, folders, `pyrite-cli`'s subcommands and command ids; `engine::completions`); the Nix package installs it and now holds `pyrite-cli` |
 | 2026-11-06 | #23: the frame, the palette, the inline and TeX parsers and the graph's frame cut into steps; each main crate opens on its story, `docs/tour.md` follows a key press to the disk, `cargo doc` joins the gate |
 | 2026-11-06 | #12 closed: card and arrow colours in the board's menu, arrows edited, ends dragged to other cards, several cards selected, moved and removed at once |
 | 2026-11-06 | #11 closed: the graph's forces and display, colour groups by search, arrows, a local graph in the right panel |

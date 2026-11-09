@@ -41,6 +41,8 @@ shell that provides them: `nix develop` gives that shell; `nix build` makes a Py
 them alone, for the applications menu (`result/bin/pyrite --install-desktop`, again after each
 build: the entry names that build).
 
+Bash completes both programs. After a cargo build, add `source <(pyrite --completions bash)` to `~/.bashrc`, and the same for `pyrite-cli`, with the programs on your `PATH`. The package made by `nix build` holds `pyrite-cli` and the two scripts, which Bash finds once the package is installed (`nix profile install`, `environment.systemPackages`).
+
 ## For agents
 
 ```sh

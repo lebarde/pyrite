@@ -1,5 +1,7 @@
 //! `pyrite-cli`: every engine command from the shell.
 
+mod completions;
+
 use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -25,6 +27,7 @@ usage: pyrite-cli <command> [options]
   mcp [--read-root D] [--write-root D] [--author NAME] [VAULT]
                                  MCP server on stdio (confined to the roots if given)
   serve --control PORT [VAULT]   headless control channel on 127.0.0.1:PORT
+  --completions bash             print the Bash completion script
   --version
 
   --verbose (anywhere)           print diagnostics on standard error: each command run, its
@@ -147,6 +150,14 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
         }
         "-h" | "--help" | "help" => {
             print!("{}", tr(USAGE));
+            Ok(())
+        }
+        "--completions" => {
+            let shell = utf8(value_of(args, &mut 0, "--completions")?)?;
+            if shell != "bash" {
+                return Err(Failure::Usage(fill(tr("unknown option `{name}`"), &[("name", &shell)])));
+            }
+            print!("{}", completions::bash());
             Ok(())
         }
         "commands" => {

@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 use crate::Registry;
 
 /// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
-/// when the catalog widens (gap #22, agreed by the owner): on 2026-11-09, from 100 to this.
+/// when the owner widens the objectives (gap #22): on 2026-11-09, from 100 to this.
 pub const PARITY_FLOOR: f64 = 52.2;
 
 /// `Area|Group|Feature|command id`
@@ -434,7 +434,7 @@ mod tests {
     #[test]
     fn parity_floor() {
         let pct = compute(&crate::cmd::registry()).percent;
-        // The floor only ever rises: raise PARITY_FLOOR when you close gaps.
+        // A shortfall here is a regression: raise PARITY_FLOOR when you close gaps.
         assert!(pct >= PARITY_FLOOR, "parity {pct}% fell below the floor {PARITY_FLOOR}%");
     }
 }

@@ -1,15 +1,15 @@
 # Pyrite roadmap: milestones and what's next
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-09 · **Change:** minor (milestones P and B) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-09 · **Change:** minor (the owner's decision: a new version) · **Target:** Obsidian 1.8.10
 
 Forward-looking plan. The summary is [`ROADMAP.md`](../ROADMAP.md); the ranked work list is
 [`gaps.md`](gaps.md); the numbers are in [`target-app-parity.md`](target-app-parity.md).
 
 ## Current focus
 
-The catalog is covered (79 / 79, 2026-10-21). The review that followed found two bugs that block
-beta and a few structural debts; the focus moves from breadth to safety, depth and the code's
-shape.
+The catalog of 79 features was covered on 2026-10-21. The review that followed found two bugs that blocked beta and a few structural debts, and the focus moved from breadth to safety, depth and the code's shape.
+
+On 2026-11-09 the catalog widened to 209 features and the owner decided on a new version, whose name and number are still to be chosen: the objectives change, and the parity percentage restarts from 52.2 % ([`ROADMAP.md`](../ROADMAP.md#a-new-version-the-owners-decision-2026-11-09)). The work then goes back to breadth, with milestone P.
 
 1. **Alpha: reached on 2026-11-04** (the owner's call): every row of the gate below passes in automated tests and in the owner's hand use of the desktop app since 2026-10-21; what breaks is filed in [bugs/](../bugs/).
 2. **S: data safety and speed** — done on 2026-10-21 (S1 linear index, S2 outside changes, S3
@@ -19,8 +19,8 @@ shape.
 4. **Towards beta:** Markdown rendering (#18: math, Mermaid; callouts, code highlighting and
    footnotes done), then search, settings, properties, panes, navigation and editor depth (#6–#9, #19,
    #20), and a wider catalog (#22).
-6. **P: the widened catalog** (2026-11-09): the [inventory](obsidian-inventory.md) names what Obsidian has and Pyrite doesn't; the coverage is now 52.2 % of 209 features. Everyday writing and navigation first (#26, #27, #28), then the core plugins, search, canvas and media (#25, #29, #30, #31). Bases (#24) are reserved for later.
-5. **X: extensions** (prototype X0 first) when scheduled, after R2 and R3
+5. **P: the widened catalog** (2026-11-09): the [inventory](obsidian-inventory.md) names what Obsidian has and Pyrite doesn't; the coverage is now 52.2 % of 209 features. Everyday writing and navigation first (#26, #27, #28), then the core plugins, search, canvas and media (#25, #29, #30, #31). Bases (#24) are reserved for later.
+6. **X: extensions** (prototype X0 first) when scheduled, after R2 and R3
    ([extensions.md](extensions.md)).
 
 ## Alpha gate (core workflows)
@@ -62,6 +62,7 @@ including save and reopen. Alpha when every row passes (partial = rough but comp
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-09 | minor | The owner's decision: a new version, the parity percentage restarts from the widened catalog |
 | 2026-11-09 | minor | Milestones P (the widened catalog) and B (Bases, for later) |
 | 2026-11-04 | minor | Alpha reached (the owner's call) |
 | 2026-10-22 | minor | M2: code highlighting and footnotes |

@@ -1,6 +1,6 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-09 · **Change:** major (first version) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-09 · **Change:** patch (two rows from memory, not three) · **Target:** Obsidian 1.8.10
 
 The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
@@ -8,7 +8,7 @@ The inventory behind the widened catalog: every feature of Obsidian found missin
 
 - **Obsidian's side:** its public documentation and changelog, read on 2026-11-09 (help pages for the core plugins, links, embeds, file formats, URIs, settings and hotkeys; the changelog from 1.15.1 back to 1.8.2). Feature names only, in our own words (AGENTS.md § Clean room). No Obsidian window was observed for this inventory.
 - **Pyrite's side:** the 290 commands of the registry, the settings' code, and a search of the sources for each feature. "Absent" means no command and no code doing it; where a neighbouring feature exists, the row says so.
-- **Which version:** the changelog dates what came after 1.8.10. A feature it doesn't date is taken to exist at 1.8.10, as the help describes today's Obsidian. Three rows rest on memory and are marked *(to observe)*.
+- **Which version:** the changelog dates what came after 1.8.10. A feature it doesn't date is taken to exist at 1.8.10, as the help describes today's Obsidian. Two rows rest on memory and are marked *(to observe)*.
 - **Two lists.** `CATALOG` holds Obsidian 1.8.10's features and counts in the coverage. `LATER` holds what came after 1.8.10, or what is a service rather than a feature of the app: it is listed apart and doesn't count, because the target is 1.8.10. Bases are in `LATER`.
 - **A row is a unit of work, not a promise of equal size.** Vim bindings and a date insertion are one row each. Sizes: S (hours), M (a day or two), L (several days), XL (weeks); all estimated.
 
@@ -169,4 +169,5 @@ So that the list above isn't read as the whole picture: every command from the c
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-09 | patch | Two rows rest on memory, not three |
 | 2026-11-09 | major | First version: the inventory behind the widened catalog |

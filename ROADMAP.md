@@ -2,7 +2,7 @@
 
 **Stage: alpha** (the owner's call, 2026-11-04) · every row of [the alpha gate](docs/roadmap.md#alpha-gate-core-workflows) passes in automated tests and in the owner's hand use since 2026-10-21; the work goes towards beta
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#22: the catalog widened) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (the owner's decision: a new version) · **Target:** Obsidian 1.8.10
 
 Pyrite aims for complete parity with Obsidian 1.8.10, then goes further on speed, openness and
 agent control. This page is the summary; the assessment is
@@ -18,6 +18,14 @@ is renamed `CORRIGÉ_…` in the commit that fixes it (cause and regression test
 (the owner's `assets/pyrite.svg`), the system's folder dialog and the window kept maximized
 under Wayland (confirmed by the owner) are done. No known bug blocks beta.
 
+
+## A new version (the owner's decision, 2026-11-09)
+
+The objectives change, so Pyrite moves to a new version. Its name and number (alpha, beta or another stage) are the owner's call and are not chosen yet: until then the workspace stays at 0.5.0, stage alpha.
+
+The parity percentage falls with this change, and that is intended: 100 % measured a catalog of 79 features, 52.2 % measures one of 209. It is the new baseline, and `PARITY_FLOOR` rises again from there.
+
+Once the project is ready, the owner starts a new working session from a clean context, to implement the features of the [inventory](docs/obsidian-inventory.md). That session starts from [`AGENTS.md`](AGENTS.md), this page and [gaps.md](docs/gaps.md). Still open for the owner: the version's name and number, and the order below, which is the agent's proposal and has not been confirmed.
 
 ## Planned next
 
@@ -64,6 +72,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | What landed |
 |---|---|
+| 2026-11-09 | **A new version decided** (the owner's call; name and number to come): the objectives change, the parity percentage falls with them and starts again from 52.2 % |
 | 2026-11-09 | **Catalog widened** (#22): 209 features from public documentation, 52.2 % covered ([inventory](docs/obsidian-inventory.md)); a separate list for what came after 1.8.10, Bases first; gaps #24–#32, milestones P and B |
 | 2026-11-09 | Owner's bug: `Mod+G` and `Mod+Shift+G` walk the note and its two graphs |
 | 2026-11-09 | #10: Bash completion for both command lines (`--completions bash`: options, folders, `pyrite-cli`'s subcommands and command ids; `engine::completions`); the Nix package installs it and now holds `pyrite-cli` |
@@ -153,6 +162,7 @@ estimated. Never present an estimate as a measurement.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-09 | minor | The owner's decision: a new version, the parity percentage restarts from the widened catalog |
 | 2026-11-05 | minor | Mermaid: more diagram types |
 | 2026-11-04 | minor | Alpha; temporary vaults, settings window |
 | 2026-11-03 | minor | i18n step 3: 50 languages |

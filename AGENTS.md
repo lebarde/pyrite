@@ -95,7 +95,7 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
   - Modifying or re-prefixing block $A$ never shifts or changes offsets in block $B \neq A$.
     Cumulative inter-block offset sums (`(lo..hi).sum()`) are a design error and strictly forbidden.
 - **Parity is measured:** `crates/engine/src/catalog.rs` lists Obsidian 1.8.10's features with
-  command ids. `cargo xtask parity` writes `docs/parity-checklist.md`; `PARITY_FLOOR` only rises.
+  command ids. `cargo xtask parity` writes `docs/parity-checklist.md`. `PARITY_FLOOR` rises as features land; it falls only when the owner widens the objectives (as on 2026-11-09: a wider catalog, a new version; see [`ROADMAP.md`](ROADMAP.md)), never to let a regression through.
 - **Layering** is enforced by `cargo xtask layers`. Nothing below L6 depends on a UI toolkit.
   The UI is thin: it reads `Session` state and runs commands; every colour, font and spacing
   comes from the CSS theme (`Session::appearance`, [`docs/theming.md`](docs/theming.md)), never a literal.

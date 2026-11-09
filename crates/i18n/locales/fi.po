@@ -2968,3 +2968,9 @@ msgstr "Nuoli lopussa"
 
 msgid "Reverse arrow"
 msgstr "Käännä nuoli"
+
+msgid "Next Graph View"
+msgstr "Seuraava graafinäkymä"
+
+msgid "Previous Graph View"
+msgstr "Edellinen graafinäkymä"

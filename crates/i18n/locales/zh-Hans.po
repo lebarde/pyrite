@@ -2947,3 +2947,9 @@ msgstr "终点箭头"
 
 msgid "Reverse arrow"
 msgstr "反转箭头"
+
+msgid "Next Graph View"
+msgstr "下一个关系图视图"
+
+msgid "Previous Graph View"
+msgstr "上一个关系图视图"

@@ -2967,3 +2967,9 @@ msgstr "Strelica na kraju"
 
 msgid "Reverse arrow"
 msgstr "Obrni strelicu"
+
+msgid "Next Graph View"
+msgstr "Sljedeći prikaz grafa"
+
+msgid "Previous Graph View"
+msgstr "Prethodni prikaz grafa"

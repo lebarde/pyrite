@@ -2965,3 +2965,9 @@ msgstr "Shigjetë në fund"
 
 msgid "Reverse arrow"
 msgstr "Përmbys shigjetën"
+
+msgid "Next Graph View"
+msgstr "Pamja tjetër e grafit"
+
+msgid "Previous Graph View"
+msgstr "Pamja e mëparshme e grafit"

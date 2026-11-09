@@ -2970,3 +2970,9 @@ msgstr "Feil um Enn"
 
 msgid "Reverse arrow"
 msgstr "Feil ëmdréinen"
+
+msgid "Next Graph View"
+msgstr "Nächst Grafusiicht"
+
+msgid "Previous Graph View"
+msgstr "Vireg Grafusiicht"

@@ -2962,3 +2962,9 @@ msgstr "Sonda ok"
 
 msgid "Reverse arrow"
 msgstr "Oku ters çevir"
+
+msgid "Next Graph View"
+msgstr "Sonraki grafik görünümü"
+
+msgid "Previous Graph View"
+msgstr "Önceki grafik görünümü"

@@ -2959,3 +2959,9 @@ msgstr "Pil ved slut"
 
 msgid "Reverse arrow"
 msgstr "Vend pil"
+
+msgid "Next Graph View"
+msgstr "Næste grafvisning"
+
+msgid "Previous Graph View"
+msgstr "Forrige grafvisning"

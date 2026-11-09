@@ -2966,3 +2966,9 @@ msgstr "Стрелица на крају"
 
 msgid "Reverse arrow"
 msgstr "Обрни стрелицу"
+
+msgid "Next Graph View"
+msgstr "Следећи приказ графа"
+
+msgid "Previous Graph View"
+msgstr "Претходни приказ графа"

@@ -269,6 +269,23 @@ fn the_time_lapse_plays_pauses_and_ends() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// bugs: moving on in the graph cycle stops the time-lapse of the view being left.
+#[test]
+fn the_graph_cycle_stops_the_time_lapse() {
+    let (dir, s) = vault("film-cycle");
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Open Graph").click();
+    h.run_steps(3);
+    h.get_by_label("Play Time-lapse").click();
+    h.run_steps(10);
+    assert!(h.state().graph.film.is_some(), "the film plays");
+    h.key_press_modifiers(egui::Modifiers::COMMAND, Key::G);
+    h.run_steps(3);
+    assert!(h.state().graph.film.is_none(), "the film stops");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// BUGS.md: without a vault the graph view shows what it will be, and offers to open one.
 #[test]
 fn the_graph_view_without_a_vault_explains_itself() {

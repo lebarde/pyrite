@@ -2965,3 +2965,9 @@ msgstr "Šípka na konci"
 
 msgid "Reverse arrow"
 msgstr "Otočiť šípku"
+
+msgid "Next Graph View"
+msgstr "Ďalšie zobrazenie grafu"
+
+msgid "Previous Graph View"
+msgstr "Predchádzajúce zobrazenie grafu"

@@ -2970,3 +2970,9 @@ msgstr "Palaso sa dulo"
 
 msgid "Reverse arrow"
 msgstr "Baligtarin ang palaso"
+
+msgid "Next Graph View"
+msgstr "Susunod na graph view"
+
+msgid "Previous Graph View"
+msgstr "Nakaraang graph view"

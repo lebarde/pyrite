@@ -175,7 +175,6 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("graph.openGlobal", "Open Graph View", "View › Graph", open_global)
             .note("the filters stay until changed")
-            .key("Mod+G")
             .example(r#"{"tags": true}"#)
             .keeps_document(),
         CommandSpec::new("graph.openLocal", "Open Local Graph", "View › Graph", open_local)
@@ -185,8 +184,15 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("graph.toggleScope", "Toggle Vault / This Note", "View › Graph", toggle_scope)
             .note("the graph shown: the whole vault's, or the active note's local graph")
-            .key("Mod+Shift+G")
             .when(|s| if s.tab.graph_view.is_some() && active_note(s).is_some() { None } else { Some("open the graph view over a note first") })
+            .keeps_document(),
+        CommandSpec::new("graph.cycleNext", "Next Graph View", "View › Graph", cycle_next)
+            .note("in the tab: the note, then the whole vault's graph, then the note's local graph, then the note; without a note, the view and the whole vault's graph")
+            .key("Mod+G")
+            .keeps_document(),
+        CommandSpec::new("graph.cyclePrevious", "Previous Graph View", "View › Graph", cycle_previous)
+            .note("the same cycle the other way")
+            .key("Mod+Shift+G")
             .keeps_document(),
         CommandSpec::new("graph.close", "Close Graph View", "View › Graph", close)
             .when(shown)
@@ -283,8 +289,59 @@ fn open_global(s: &mut Session, v: OpenGlobal) -> CmdResult {
         crate::cmd::workspace::leave(s)?;
         s.push_tab();
     }
+    show_vault_graph(s, query)
+}
+
+/// The whole vault's graph in the active tab.
+fn show_vault_graph(s: &mut Session, query: GraphQuery) -> CmdResult {
     s.graph_filters = query.clone();
     opened(s, GraphView { local: false, query, ..GraphView::default() })
+}
+
+/// A step of the graph cycle (`Mod+G`, `Mod+Shift+G`): what a tab shows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CycleView {
+    Note,
+    VaultGraph,
+    NoteGraph,
+}
+
+/// Where the cycle goes from what the tab shows, forward or back. Three views put each one a
+/// single key from the other two. Without a note there is no local graph: the cycle is the view
+/// and the vault's graph.
+pub fn cycle_target(s: &Session, forward: bool) -> CycleView {
+    use CycleView::{Note, NoteGraph, VaultGraph};
+    let shown = match &s.tab.graph_view {
+        None => Note,
+        Some(view) if view.local => NoteGraph,
+        Some(_) => VaultGraph,
+    };
+    if active_note(s).is_none() {
+        return if shown == Note { VaultGraph } else { Note };
+    }
+    match (shown, forward) {
+        (Note, true) | (NoteGraph, false) => VaultGraph,
+        (VaultGraph, true) | (Note, false) => NoteGraph,
+        (NoteGraph, true) | (VaultGraph, false) => Note,
+    }
+}
+
+/// One step of the cycle, always in the tab: a graph lies over the tab's note, so a new tab (what
+/// `graph.openGlobal` opens from a pinned one) would have no note to come back to.
+fn cycle(s: &mut Session, forward: bool) -> CmdResult {
+    match cycle_target(s, forward) {
+        CycleView::Note => s.run("graph.close", &json!({})),
+        CycleView::VaultGraph => show_vault_graph(s, base_query(s)),
+        CycleView::NoteGraph => s.run("graph.openLocal", &json!({})),
+    }
+}
+
+fn cycle_next(s: &mut Session, _: NoParams) -> CmdResult {
+    cycle(s, true)
+}
+
+fn cycle_previous(s: &mut Session, _: NoParams) -> CmdResult {
+    cycle(s, false)
 }
 
 /// Over the graph view: the whole vault's graph becomes the note's local graph, and back.

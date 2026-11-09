@@ -2965,3 +2965,9 @@ msgstr "Strzałka na końcu"
 
 msgid "Reverse arrow"
 msgstr "Odwróć strzałkę"
+
+msgid "Next Graph View"
+msgstr "Następny widok grafu"
+
+msgid "Previous Graph View"
+msgstr "Poprzedni widok grafu"

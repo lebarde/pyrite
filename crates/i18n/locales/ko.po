@@ -2948,3 +2948,9 @@ msgstr "끝 화살표"
 
 msgid "Reverse arrow"
 msgstr "화살표 뒤집기"
+
+msgid "Next Graph View"
+msgstr "다음 그래프 보기"
+
+msgid "Previous Graph View"
+msgstr "이전 그래프 보기"

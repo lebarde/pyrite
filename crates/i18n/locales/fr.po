@@ -3067,3 +3067,9 @@ msgstr "Flèche à la fin"
 
 msgid "Reverse arrow"
 msgstr "Inverser la flèche"
+
+msgid "Next Graph View"
+msgstr "Vue graphique suivante"
+
+msgid "Previous Graph View"
+msgstr "Vue graphique précédente"

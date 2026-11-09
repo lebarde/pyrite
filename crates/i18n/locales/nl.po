@@ -2967,3 +2967,9 @@ msgstr "Pijl aan het einde"
 
 msgid "Reverse arrow"
 msgstr "Pijl omkeren"
+
+msgid "Next Graph View"
+msgstr "Volgende grafiekweergave"
+
+msgid "Previous Graph View"
+msgstr "Vorige grafiekweergave"

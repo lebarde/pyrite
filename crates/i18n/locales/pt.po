@@ -3062,3 +3062,9 @@ msgstr "Seta no fim"
 
 msgid "Reverse arrow"
 msgstr "Inverter seta"
+
+msgid "Next Graph View"
+msgstr "Visualização em grafo seguinte"
+
+msgid "Previous Graph View"
+msgstr "Visualização em grafo anterior"

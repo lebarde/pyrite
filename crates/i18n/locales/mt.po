@@ -2972,3 +2972,9 @@ msgstr "Vleġġa fl-aħħar"
 
 msgid "Reverse arrow"
 msgstr "Aqleb il-vleġġa"
+
+msgid "Next Graph View"
+msgstr "Il-veduta li jmiss tal-graff"
+
+msgid "Previous Graph View"
+msgstr "Il-veduta ta' qabel tal-graff"

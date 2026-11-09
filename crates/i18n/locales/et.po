@@ -2961,3 +2961,9 @@ msgstr "Nool lõpus"
 
 msgid "Reverse arrow"
 msgstr "Pööra nool ümber"
+
+msgid "Next Graph View"
+msgstr "Järgmine graafivaade"
+
+msgid "Previous Graph View"
+msgstr "Eelmine graafivaade"

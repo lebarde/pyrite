@@ -2967,3 +2967,9 @@ msgstr "Săgeată la sfârșit"
 
 msgid "Reverse arrow"
 msgstr "Inversează săgeata"
+
+msgid "Next Graph View"
+msgstr "Vizualizarea următoare a grafului"
+
+msgid "Previous Graph View"
+msgstr "Vizualizarea anterioară a grafului"

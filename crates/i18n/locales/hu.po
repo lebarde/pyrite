@@ -2966,3 +2966,9 @@ msgstr "Nyíl a végén"
 
 msgid "Reverse arrow"
 msgstr "Nyíl megfordítása"
+
+msgid "Next Graph View"
+msgstr "Következő gráfnézet"
+
+msgid "Previous Graph View"
+msgstr "Előző gráfnézet"

@@ -2967,3 +2967,9 @@ msgstr "Puščica na koncu"
 
 msgid "Reverse arrow"
 msgstr "Obrni puščico"
+
+msgid "Next Graph View"
+msgstr "Naslednji pogled grafa"
+
+msgid "Previous Graph View"
+msgstr "Prejšnji pogled grafa"

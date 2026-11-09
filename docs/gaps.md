@@ -52,7 +52,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | Images and embeds in the editor (#3) | G6: pictures (`\|width`), embedded notes and sections, missing names; attachments folder, drop to attach |
 | File explorer sidebar | G5.1 (tree), G5.2 (create, rename, delete) |
 | `[[` suggestions while typing | 2026-10-21: `link.suggest`, `link.completeWikilink`, the list under the caret; headings and aliases after `#` / `\|` left |
-| Graph view (global and local) | 2026-10-21: `graph.openGlobal` (`Mod+G`), `graph.openLocal`, `graph.data`, `graph.exportSvg`; force layout in `engine::graph_view`, drawn live in the app |
+| Graph view (global and local) | 2026-10-21: `graph.openGlobal`, `graph.openLocal`, the cycle `graph.cycleNext` (`Mod+G`), `graph.data`, `graph.exportSvg`; force layout in `engine::graph_view`, drawn live in the app |
 | Large vaults (#15) | 2026-10-21 S1: incremental index, every note known before links resolve; 5,000 notes open in 0.49 s (were 5 min 43 s) |
 | Changes made outside Pyrite (#16) | 2026-10-21 S2: file stamps, a save never overwrites an outside change (`file.resolveConflict`: mine, disk, both), `vault.refresh` when the window gets the focus back |
 | File recovery (#21) | 2026-10-21 S3: snapshots on save in the user's cache folder, Open Local History, restore as an undoable edit |

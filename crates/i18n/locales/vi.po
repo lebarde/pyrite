@@ -2957,3 +2957,9 @@ msgstr "Mũi tên ở cuối"
 
 msgid "Reverse arrow"
 msgstr "Đảo mũi tên"
+
+msgid "Next Graph View"
+msgstr "Chế độ xem đồ thị tiếp theo"
+
+msgid "Previous Graph View"
+msgstr "Chế độ xem đồ thị trước"

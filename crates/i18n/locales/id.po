@@ -2961,3 +2961,9 @@ msgstr "Panah di akhir"
 
 msgid "Reverse arrow"
 msgstr "Balik panah"
+
+msgid "Next Graph View"
+msgstr "Tampilan grafik berikutnya"
+
+msgid "Previous Graph View"
+msgstr "Tampilan grafik sebelumnya"

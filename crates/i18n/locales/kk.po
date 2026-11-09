@@ -2963,3 +2963,9 @@ msgstr "Соңындағы көрсеткі"
 
 msgid "Reverse arrow"
 msgstr "Көрсеткіні аудару"
+
+msgid "Next Graph View"
+msgstr "Графтың келесі көрінісі"
+
+msgid "Previous Graph View"
+msgstr "Графтың алдыңғы көрінісі"

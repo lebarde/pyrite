@@ -2975,3 +2975,9 @@ msgstr "Saeth ar y diwedd"
 
 msgid "Reverse arrow"
 msgstr "Gwrthdroi’r saeth"
+
+msgid "Next Graph View"
+msgstr "Golwg nesaf y graff"
+
+msgid "Previous Graph View"
+msgstr "Golwg blaenorol y graff"

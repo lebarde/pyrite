@@ -2968,3 +2968,9 @@ msgstr "Стрелка в края"
 
 msgid "Reverse arrow"
 msgstr "Обръщане на стрелката"
+
+msgid "Next Graph View"
+msgstr "Следващ изглед на графа"
+
+msgid "Previous Graph View"
+msgstr "Предишен изглед на графа"

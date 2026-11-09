@@ -2967,3 +2967,9 @@ msgstr "Rodyklė pabaigoje"
 
 msgid "Reverse arrow"
 msgstr "Apversti rodyklę"
+
+msgid "Next Graph View"
+msgstr "Kitas grafo rodinys"
+
+msgid "Previous Graph View"
+msgstr "Ankstesnis grafo rodinys"

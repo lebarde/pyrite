@@ -2949,3 +2949,9 @@ msgstr "終点の矢印"
 
 msgid "Reverse arrow"
 msgstr "矢印を反転"
+
+msgid "Next Graph View"
+msgstr "次のグラフビュー"
+
+msgid "Previous Graph View"
+msgstr "前のグラフビュー"

@@ -482,6 +482,77 @@ fn shortcut_hints_follow_the_context() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// What the tab shows, for the graph cycle's tests.
+fn graph_shown(s: &Session) -> &'static str {
+    match &s.tab.graph_view {
+        None => "note",
+        Some(view) if view.local => "local",
+        Some(_) => "vault",
+    }
+}
+
+/// bugs: one key walks the three views, Shift the other way, each view one key from the others.
+#[test]
+fn the_graph_cycle_walks_the_three_views_both_ways() {
+    let (dir, mut s) = temp_vault("graph-cycle");
+    std::fs::write(dir.join("A.md"), "alpha").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    assert_eq!(s.registry().get("graph.cycleNext").unwrap().shortcut, "Mod+G");
+    assert_eq!(s.registry().get("graph.cyclePrevious").unwrap().shortcut, "Mod+Shift+G");
+    for expected in ["vault", "local", "note", "vault"] {
+        s.run("graph.cycleNext", &json!({})).unwrap();
+        assert_eq!(graph_shown(&s), expected);
+    }
+    for expected in ["note", "local", "vault", "note"] {
+        s.run("graph.cyclePrevious", &json!({})).unwrap();
+        assert_eq!(graph_shown(&s), expected);
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Without a note there is no local graph: the cycle is the view and the vault's graph, and the
+/// status bar doesn't say the same thing twice.
+#[test]
+fn without_a_note_the_graph_cycle_has_two_views() {
+    let (dir, mut s) = temp_vault("graph-cycle-empty");
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    for command in ["graph.cycleNext", "graph.cyclePrevious"] {
+        s.run(command, &json!({})).unwrap();
+        assert_eq!(graph_shown(&s), "vault", "{command}");
+        let hints = s.run("workspace.hints", &json!({})).unwrap();
+        let backs = hints["hints"].as_array().unwrap().iter().filter(|h| h["label"] == "Back to the note").count();
+        assert_eq!(backs, 1, "{hints}");
+        s.run(command, &json!({})).unwrap();
+        assert_eq!(graph_shown(&s), "note", "{command}");
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A graph lies over the tab's note: from a pinned tab the cycle stays there and comes back, and
+/// the filters follow it from one graph to the other.
+#[test]
+fn the_graph_cycle_stays_in_a_pinned_tab_and_keeps_the_filters() {
+    let (dir, mut s) = temp_vault("graph-cycle-pinned");
+    std::fs::write(dir.join("A.md"), "alpha").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.tab.pinned = true;
+    let tabs = s.tab_count();
+    s.run("graph.cycleNext", &json!({})).unwrap();
+    s.run("graph.openLocal", &json!({"tags": true, "search": "alp"})).unwrap();
+    s.run("graph.cyclePrevious", &json!({})).unwrap();
+    let view = s.tab.graph_view.as_ref().unwrap();
+    assert!(!view.local && view.query.tags && view.query.search == "alp", "{view:?}");
+    s.run("graph.cycleNext", &json!({})).unwrap();
+    let view = s.tab.graph_view.as_ref().unwrap();
+    assert!(view.local && view.query.tags && view.query.search == "alp", "{view:?}");
+    s.run("graph.cycleNext", &json!({})).unwrap();
+    assert_eq!(graph_shown(&s), "note");
+    assert_eq!(s.tab_count(), tabs, "the cycle stays in the tab");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A command's key can change: the key then runs it, the former one stops, the hints follow,
 /// and it comes back with the vault.
 #[test]

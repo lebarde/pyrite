@@ -2965,3 +2965,9 @@ msgstr "Стрэлка ў канцы"
 
 msgid "Reverse arrow"
 msgstr "Перавярнуць стрэлку"
+
+msgid "Next Graph View"
+msgstr "Наступны выгляд графа"
+
+msgid "Previous Graph View"
+msgstr "Папярэдні выгляд графа"

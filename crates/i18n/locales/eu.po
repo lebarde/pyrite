@@ -2967,3 +2967,9 @@ msgstr "Gezia amaieran"
 
 msgid "Reverse arrow"
 msgstr "Alderantzikatu gezia"
+
+msgid "Next Graph View"
+msgstr "Grafoaren hurrengo ikuspegia"
+
+msgid "Previous Graph View"
+msgstr "Grafoaren aurreko ikuspegia"

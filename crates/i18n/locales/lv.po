@@ -2966,3 +2966,9 @@ msgstr "Bulta beigās"
 
 msgid "Reverse arrow"
 msgstr "Apgriezt bultu"
+
+msgid "Next Graph View"
+msgstr "Nākamais grafa skats"
+
+msgid "Previous Graph View"
+msgstr "Iepriekšējais grafa skats"

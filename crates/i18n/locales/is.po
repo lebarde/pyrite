@@ -2965,3 +2965,9 @@ msgstr "Ör í lokin"
 
 msgid "Reverse arrow"
 msgstr "Snúa ör við"
+
+msgid "Next Graph View"
+msgstr "Næsta grafsýn"
+
+msgid "Previous Graph View"
+msgstr "Fyrri grafsýn"

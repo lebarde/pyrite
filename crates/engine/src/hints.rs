@@ -11,6 +11,7 @@
 use serde::Serialize;
 
 use crate::Session;
+use crate::cmd::graph::CycleView;
 use crate::render::Mode;
 
 /// One hint: the keys to press, what they do.
@@ -88,6 +89,7 @@ pub fn context(s: &Session) -> Context {
 
 /// The hints for where the user is, most useful first, at most [`MAX_HINTS`].
 pub fn hints(s: &Session) -> Vec<Hint> {
+    let (next_view, previous_view) = (cycle_label(s, true), cycle_label(s, false));
     // (command, label): the command's shortcut is the key; `None` names a key the window
     // handles itself in that view.
     let wanted: &[(Result<&'static str, &'static str>, &'static str)] = match context(s) {
@@ -103,9 +105,9 @@ pub fn hints(s: &Session) -> Vec<Hint> {
             (Ok("graph.openGlobal"), "Graph view"),
             (Ok("workspace.commandPalette"), "Commands"),
         ],
-        Context::Graph { local } => &[
-            (Err("Escape"), "Back to the note"),
-            (Ok("graph.toggleScope"), if local { "Whole vault" } else { "This note" }),
+        Context::Graph { .. } => &[
+            (Ok("graph.cycleNext"), next_view),
+            (Ok("graph.cyclePrevious"), previous_view),
             (Ok("graph.zoomIn"), "Zoom in"),
             (Ok("graph.zoomOut"), "Zoom out"),
             (Ok("graph.zoomToFit"), "Fit"),
@@ -161,7 +163,7 @@ pub fn hints(s: &Session) -> Vec<Hint> {
         ],
     };
     let reg = s.registry();
-    wanted
+    let mut shown: Vec<Hint> = wanted
         .iter()
         .filter_map(|(key, label)| match key {
             Ok(id) => {
@@ -171,5 +173,17 @@ pub fn hints(s: &Session) -> Vec<Hint> {
             Err(keys) => Some(Hint { keys: (*keys).to_string(), label, command: None }),
         })
         .take(MAX_HINTS)
-        .collect()
+        .collect();
+    // Without a note, both directions of the graph cycle lead to the same view.
+    shown.dedup_by_key(|hint| hint.label);
+    shown
+}
+
+/// What `Mod+G` (`forward`) or `Mod+Shift+G` shows next, for the status bar.
+fn cycle_label(s: &Session, forward: bool) -> &'static str {
+    match crate::cmd::graph::cycle_target(s, forward) {
+        CycleView::Note => "Back to the note",
+        CycleView::VaultGraph => "Whole vault",
+        CycleView::NoteGraph => "This note",
+    }
 }

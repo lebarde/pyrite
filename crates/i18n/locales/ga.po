@@ -2975,3 +2975,9 @@ msgstr "Saighead ag an deireadh"
 
 msgid "Reverse arrow"
 msgstr "Aisiompaigh an tsaighead"
+
+msgid "Next Graph View"
+msgstr "An chéad amharc eile den ghraf"
+
+msgid "Previous Graph View"
+msgstr "An t-amharc roimhe den ghraf"

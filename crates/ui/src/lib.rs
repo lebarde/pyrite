@@ -361,6 +361,8 @@ impl App {
                     self.copied = result.as_ref().ok().and_then(|r| r.get("text")?.as_str().map(String::from));
                 }
                 "workspace.commandPalette" => self.palette = Some(Palette::default()),
+                // The film is of the view being left.
+                "graph.cycleNext" | "graph.cyclePrevious" => self.graph.film = None,
                 "workspace.showSearch" => self.search.focus(),
                 "tools.agentControl" => self.agent_window = true,
                 "recovery.list" => self.history = result.as_ref().ok().map(History::new),

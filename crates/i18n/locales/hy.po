@@ -2965,3 +2965,9 @@ msgstr "Սլաք վերջում"
 
 msgid "Reverse arrow"
 msgstr "Շրջել սլաքը"
+
+msgid "Next Graph View"
+msgstr "Գրաֆի հաջորդ տեսքը"
+
+msgid "Previous Graph View"
+msgstr "Գրաֆի նախորդ տեսքը"

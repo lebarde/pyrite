@@ -3070,3 +3070,9 @@ msgstr "Pfeil am Ende"
 
 msgid "Reverse arrow"
 msgstr "Pfeil umkehren"
+
+msgid "Next Graph View"
+msgstr "Nächste Graphansicht"
+
+msgid "Previous Graph View"
+msgstr "Vorherige Graphansicht"

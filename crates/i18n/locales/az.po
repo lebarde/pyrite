@@ -2961,3 +2961,9 @@ msgstr "Sonda ox"
 
 msgid "Reverse arrow"
 msgstr "Oxu tərsinə çevir"
+
+msgid "Next Graph View"
+msgstr "Növbəti qraf görünüşü"
+
+msgid "Previous Graph View"
+msgstr "Əvvəlki qraf görünüşü"

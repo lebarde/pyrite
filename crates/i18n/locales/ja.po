@@ -3186,3 +3186,138 @@ msgstr "貼り付けた HTML を Markdown に変換"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "ウェブやオフィスソフトから貼り付けたリッチテキストを Markdown にします"
+
+msgid "Auto-reveal current file"
+msgstr "現在のファイルを自動で表示"
+
+msgid "Auto-reveal the Active File"
+msgstr "アクティブなファイルを自動で表示"
+
+msgid "Collapse All"
+msgstr "すべて折りたたむ"
+
+msgid "Confirm file deletion"
+msgstr "ファイル削除を確認"
+
+msgid "Confirm File Deletion"
+msgstr "ファイル削除を確認"
+
+msgid "Deleted files"
+msgstr "削除したファイル"
+
+msgid "Deleted Files"
+msgstr "削除したファイル"
+
+msgid "Delete for good"
+msgstr "完全に削除"
+
+msgid "Deleting a file asks first"
+msgstr "ファイルを削除する前に確認します"
+
+msgid "Excluded files"
+msgstr "除外するファイル"
+
+msgid "Excluded Files"
+msgstr "除外するファイル"
+
+msgid "Expand All"
+msgstr "すべて展開"
+
+msgid "File › Explorer"
+msgstr "ファイル › ファイルエクスプローラー"
+
+msgid "Fold or Unfold Folder"
+msgstr "フォルダーを折りたたむ／展開"
+
+msgid "Move Files into Folder"
+msgstr "ファイルをフォルダーへ移動"
+
+msgid "Move to system trash"
+msgstr "システムのごみ箱へ移動"
+
+msgid "Move to the vault's .trash folder"
+msgstr "保管庫の .trash フォルダーへ移動"
+
+msgid "Open in Default App"
+msgstr "既定のアプリで開く"
+
+msgid "Open to the Right"
+msgstr "右に開く"
+
+msgid "Override config folder"
+msgstr "設定フォルダーを上書き"
+
+msgid "Override Config Folder"
+msgstr "設定フォルダーを上書き"
+
+msgid "Rebuild"
+msgstr "再構築"
+
+msgid "Rebuild vault cache"
+msgstr "保管庫のキャッシュを再構築"
+
+msgid "Rebuild Vault Cache"
+msgstr "保管庫のキャッシュを再構築"
+
+msgid "Select Several Files"
+msgstr "複数のファイルを選択"
+
+msgid "Show all file types"
+msgstr "すべてのファイル形式を表示"
+
+msgid "Show All File Types"
+msgstr "すべてのファイル形式を表示"
+
+msgid "Where a deleted file goes"
+msgstr "削除したファイルの移動先"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "検索、グラフ、未リンクの言及から除外され、候補では最後に表示されます。1 行に 1 つ：パスの先頭（Archive/）、または /正規表現/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "各ノートをファイルから読み直します：リンク、タグ、見出し"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "エクスプローラーはすべてのファイルを表示します。オフではノート、キャンバス、画像、メディアのみ"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "エクスプローラーは開いたノートのフォルダーを開き、そこまでスクロールします"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "このデバイスは .pyrite の代わりにこのフォルダー（名前はドットで始まる）から保管庫の設定を読みます。空欄：.pyrite"
+
+msgid "Delete files"
+msgstr "ファイルを削除"
+
+msgid "Delete folder"
+msgstr "フォルダーを削除"
+
+msgid "Delete {n} files?"
+msgstr "{n} 個のファイルを削除しますか？"
+
+msgid "Move files to…"
+msgstr "ファイルの移動先…"
+
+msgid "Move folder to…"
+msgstr "フォルダーの移動先…"
+
+msgid "{n} files"
+msgstr "{n} 個のファイル"
+
+msgid "Show in system explorer"
+msgstr "システムのファイルマネージャーで表示"
+
+msgid "Open to the right"
+msgstr "右に開く"
+
+msgid "Open in default app"
+msgstr "既定のアプリで開く"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Pyrite のキャッシュフォルダーから復元できます。"
+
+msgid "It goes to the system's trash."
+msgstr "システムのごみ箱に移動します。"
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "完全に削除され、復元できません。"

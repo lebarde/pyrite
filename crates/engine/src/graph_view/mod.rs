@@ -51,11 +51,22 @@ pub struct GraphQuery {
     pub orphans: bool,
     /// Only notes whose path contains this (case-insensitive); empty: every note.
     pub search: String,
+    /// The vault's excluded files ([`crate::excluded`]), left out.
+    #[serde(skip)]
+    pub excluded: Vec<String>,
 }
 
 impl Default for GraphQuery {
     fn default() -> Self {
-        GraphQuery { center: None, depth: 1, tags: false, unresolved: true, orphans: true, search: String::new() }
+        GraphQuery {
+            center: None,
+            depth: 1,
+            tags: false,
+            unresolved: true,
+            orphans: true,
+            search: String::new(),
+            excluded: Vec::new(),
+        }
     }
 }
 
@@ -155,7 +166,8 @@ pub fn build(graph: &LinkGraph, q: &GraphQuery) -> GraphData {
         index.insert(id.to_string(), i);
         Some(i)
     };
-    let shown = |path: &str| search.is_empty() || path.to_lowercase().contains(&search);
+    let excluded = crate::excluded::Filter::new(&q.excluded);
+    let shown = |path: &str| !excluded.hides(path) && (search.is_empty() || path.to_lowercase().contains(&search));
     for note in graph.notes().filter(|n| shown(n.as_str())) {
         add(&mut data, &mut index, note.as_str(), NodeKind::Note);
     }

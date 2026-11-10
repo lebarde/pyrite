@@ -28,8 +28,12 @@ pub enum Ask {
     Rename(String),
     /// Choose a folder to move this note into.
     Move(String),
-    /// Delete (after the app asks to confirm).
+    /// Choose a folder to move these files and folders into.
+    MoveMany(Vec<String>),
+    /// Delete (after the app asks to confirm, if the setting says so).
     Delete(String),
+    /// Delete these files and folders (likewise).
+    DeleteMany(Vec<String>),
     /// Run a command (copy a path, change a property, switch a panel's view).
     Run(&'static str, serde_json::Value),
     /// Ask for a command's parameters, filled from this JSON, in its form.
@@ -40,6 +44,8 @@ pub enum Ask {
     Caret(usize),
     /// Replace what this query finds with this text (after the app shows how much).
     Replace(String, String),
+    /// One, then the other.
+    Then(Box<Ask>, Box<Ask>),
 }
 
 impl Ask {
@@ -54,6 +60,9 @@ impl Ask {
             NoteAsk::Copy(id) => Ask::Run(id, json!({"path": path})),
             NoteAsk::History => Ask::Run("recovery.list", json!({"path": path})),
             NoteAsk::Bookmark => Ask::Run("bookmark.toggleFile", json!({"path": path})),
+            NoteAsk::OpenToRight => Ask::Run("file.openToRight", json!({"path": path})),
+            NoteAsk::DefaultApp => Ask::Run("file.openInDefaultApp", json!({"path": path})),
+            NoteAsk::SystemExplorer => Ask::Run("file.showInSystemExplorer", json!({"path": path})),
         }
     }
 }
@@ -68,15 +77,16 @@ const SORTS: &[(&str, &str)] = &[
     ("Created (oldest first)", "createdOld"),
 ];
 
-/// The file explorer's state: the vault tree (reloaded when files change) and the folders
-/// the user collapsed.
+/// The file explorer's state: the vault tree (reloaded when files change). The folded folders
+/// and the selection are the session's ([`pyrite_engine::cmd::explorer::Explorer`]).
 #[derive(Default)]
 pub struct Explorer {
     /// Shared, so a frame reads it without copying 20,000 rows.
     tree: Option<std::sync::Arc<VaultItem>>,
     /// `Session::files_version` the tree was read at.
     version: Option<u64>,
-    collapsed: BTreeSet<String>,
+    /// The row Shift+click selects from: the last one clicked.
+    anchor: Option<String>,
     /// The height a row of each kind ([`row_kind`]) took when last drawn, margins and spacing
     /// included: what a row out of view is skipped by.
     pitch: std::collections::HashMap<&'static str, f32>,
@@ -86,6 +96,11 @@ pub struct Explorer {
 
 /// A row's height before one of its kind was drawn (corrected at the first one drawn).
 const ESTIMATED_PITCH: f32 = 26.0;
+
+/// What a row being dragged carries: the vault paths it moves (the selection, when the row is
+/// in it).
+#[derive(Clone, Debug)]
+struct Dragged(Vec<String>);
 
 /// Rows of one kind share a height: they have the same style.
 fn row_kind(item: &VaultItem, current: Option<&str>) -> &'static str {
@@ -112,6 +127,22 @@ pub fn row(
     hint: &str,
     chevron: Option<bool>,
 ) -> egui::Response {
+    row_sensing(ui, look, panel, classes, indent, label, hint, chevron, Sense::click())
+}
+
+/// [`row`], sensing `sense` (the explorer's rows are dragged too).
+#[allow(clippy::too_many_arguments)]
+fn row_sensing(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    panel: Node<'static>,
+    classes: &[&str],
+    indent: f32,
+    label: &str,
+    hint: &str,
+    chevron: Option<bool>,
+    sense: Sense,
+) -> egui::Response {
     let w = ui.available_width();
     let base = look.style(&[panel, Node::with("item", classes)]);
     if base.hidden {
@@ -120,7 +151,7 @@ pub fn row(
     let (pad, border) = (base.padding, base.border_width);
     let h = base.font_size * base.line_height + pad.top + pad.bottom + border.top + border.bottom;
     ui.add_space(base.margin.top);
-    let (full, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
+    let (full, resp) = ui.allocate_exact_size(vec2(w, h), sense);
     let rect =
         egui::Rect::from_min_max(full.min + vec2(base.margin.left, 0.0), full.max - vec2(base.margin.right, 0.0));
     ui.add_space(base.margin.bottom);
@@ -190,6 +221,12 @@ impl Explorer {
         if self.current.as_ref().is_none_or(|(p, _)| *p != s.tab.path) {
             let rel =
                 s.tab.path.clone().and_then(|p| pyrite_engine::vault::note_path(s, &p)).map(|p| p.as_str().to_string());
+            // Auto-reveal: the explorer follows the note opened, without taking the sidebar.
+            if s.options.auto_reveal
+                && let Some(rel) = &rel
+            {
+                let _ = s.run("file.revealInNavigation", &json!({"path": rel, "show": false}));
+            }
             self.current = Some((s.tab.path.clone(), rel));
         }
         if self.version == Some(s.files_version) {
@@ -233,7 +270,7 @@ impl Explorer {
         let name = if s.vault_temporary { fill(tr("{name} (temporary)"), &[("name", &name)]) } else { name };
         // The vault's name, and at its right: new note, new folder, fold or unfold every folder.
         let folders = folder_paths(&tree);
-        let all_folded = !folders.is_empty() && folders.iter().all(|f| self.collapsed.contains(f));
+        let all_folded = !folders.is_empty() && folders.iter().all(|f| s.explorer.collapsed.contains(f));
         // (Its margins above and below; a long name is cut short before the buttons.)
         let h2 = look.style(&[EXPLORER, Node::new("h2")]);
         ui.add_space(h2.margin.top);
@@ -245,11 +282,8 @@ impl Explorer {
                 if !folders.is_empty()
                     && crate::panels::icon_button(ui, look, EXPLORER, icon, label, "", None).clicked()
                 {
-                    if all_folded {
-                        self.collapsed.clear();
-                    } else {
-                        self.collapsed.extend(folders.iter().cloned());
-                    }
+                    let id = if all_folded { "files.expandAll" } else { "files.collapseAll" };
+                    ask = Some(Ask::Run(id, json!({})));
                 }
                 let button = crate::panels::icon_button(ui, look, EXPLORER, "sort", tr("Sort Files"), "", None);
                 let current = s.options.file_sort.name();
@@ -258,6 +292,10 @@ impl Explorer {
                         if ui.selectable_label(*order == current, tr(label)).clicked() {
                             sort = Some(*order);
                         }
+                    }
+                    ui.separator();
+                    if ui.selectable_label(s.options.auto_reveal, tr("Auto-reveal current file")).clicked() {
+                        ask = Some(Ask::Run("files.setAutoReveal", json!({"value": !s.options.auto_reveal})));
                     }
                 });
                 let key = |id: &str| s.registry().get(id).map_or("", |c| s.shortcut(c));
@@ -297,12 +335,27 @@ impl Explorer {
         // drew every row each frame: 70 ms).
         let mut rows = Vec::new();
         if let VaultItem::Folder { children, .. } = &*tree {
-            self.visible_rows(children, 0, &mut rows);
+            visible_rows(&s.explorer.collapsed, children, 0, &mut rows);
         }
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show_viewport(ui, |ui, view| {
+        let paths: Vec<&str> = rows.iter().map(|(_, item)| item.path().as_str()).collect();
+        // A row revealed (Reveal in Navigation, Auto-reveal) scrolls into view: its place is
+        // the pitches of the rows above it.
+        let mut area = egui::ScrollArea::vertical().auto_shrink([false, false]);
+        if let Some(target) = s.explorer.revealed.take()
+            && let Some(i) = rows.iter().position(|(_, item)| item.path().as_str() == target)
+        {
+            let above: f32 = rows
+                .iter()
+                .take(i)
+                .map(|(_, item)| self.pitch.get(row_kind(item, current.as_deref())).copied().unwrap_or(ESTIMATED_PITCH))
+                .sum();
+            let height = ui.available_height();
+            area = area.vertical_scroll_offset((above - height / 3.0).max(0.0));
+        }
+        area.show_viewport(ui, |ui, view| {
             let mut y = 0.0f32;
             let mut skipped = 0.0f32;
-            for (depth, item) in rows {
+            for (depth, item) in rows.iter().copied() {
                 let kind = row_kind(item, current.as_deref());
                 let pitch = self.pitch.get(kind).copied().unwrap_or(ESTIMATED_PITCH);
                 if y + pitch < view.min.y || y > view.max.y {
@@ -315,7 +368,7 @@ impl Explorer {
                     skipped = 0.0;
                 }
                 let top = ui.cursor().min.y;
-                self.item(ui, look, s, item, depth, current.as_deref(), &mut ask);
+                self.item(ui, look, s, item, depth, current.as_deref(), &paths, &mut ask);
                 let drawn = ui.cursor().min.y - top;
                 self.pitch.insert(kind, drawn);
                 y += drawn;
@@ -323,23 +376,75 @@ impl Explorer {
             if skipped > 0.0 {
                 ui.add_space(skipped);
             }
+            // Below the rows: the vault's root, to drop rows on, and to clear the selection.
+            let rest = ui.available_height().max(ESTIMATED_PITCH);
+            let (_, zone) = ui.allocate_exact_size(vec2(ui.available_width(), rest), Sense::click());
+            if let Some(dropped) = zone.dnd_release_payload::<Dragged>() {
+                ask = Some(Ask::Run("files.moveDragged", json!({"paths": dropped.0, "folder": ""})));
+            } else if zone.dnd_hover_payload::<Dragged>().is_some() {
+                ui.painter().rect_filled(zone.rect, 2.0, ui.visuals().selection.bg_fill.gamma_multiply(0.25));
+            }
+            if zone.clicked() && !s.explorer.selected.is_empty() {
+                ask = Some(Ask::Run("files.select", json!({"mode": "clear"})));
+            }
         });
         ask
     }
 
-    /// The rows the tree shows (inside open folders), with their depth, in order.
-    fn visible_rows<'t>(&self, items: &'t [VaultItem], depth: usize, out: &mut Vec<(usize, &'t VaultItem)>) {
-        for item in items {
-            out.push((depth, item));
-            if let VaultItem::Folder { path, children, .. } = item
-                && !self.collapsed.contains(path.as_str())
+    /// What a click on the row `path` selects (Alt+click: in or out of the selection;
+    /// Shift+click: the rows from the last one clicked), as `files.select`'s parameters; `None`
+    /// for a plain click, which opens.
+    fn selecting(&mut self, ui: &egui::Ui, s: &Session, path: &str, rows: &[&str]) -> Option<Ask> {
+        let m = ui.input(|i| i.modifiers);
+        if m.shift {
+            let from = self.anchor.as_deref().and_then(|a| rows.iter().position(|r| *r == a));
+            let to = rows.iter().position(|r| *r == path)?;
+            let (a, b) = from.map_or((to, to), |f| (f.min(to), f.max(to)));
+            let range: Vec<&str> = rows.get(a..=b).map(<[&str]>::to_vec).unwrap_or_default();
+            return Some(Ask::Run("files.select", json!({"paths": range, "mode": "set"})));
+        }
+        self.anchor = Some(path.to_string());
+        if m.alt {
+            // The open note joins the selection with the first Alt+click, as a starting point.
+            let mut paths = vec![path.to_string()];
+            if s.explorer.selected.is_empty()
+                && let Some(current) = self.current().filter(|c| *c != path)
             {
-                self.visible_rows(children, depth.saturating_add(1), out);
+                paths.push(current.to_string());
             }
+            return Some(Ask::Run("files.select", json!({"paths": paths, "mode": "toggle"})));
+        }
+        None
+    }
+
+    /// What dragging the row `path` carries: the selection when the row is in it.
+    fn dragged(s: &Session, path: &str) -> Dragged {
+        if s.explorer.selected.contains(path) {
+            Dragged(s.explorer.selected.iter().cloned().collect())
+        } else {
+            Dragged(vec![path.to_string()])
         }
     }
 
-    /// One row: a folder (a click opens or closes it) or a note.
+    /// Several rows selected: the menu acts on them all.
+    fn selection_menu(ui: &mut egui::Ui, look: &mut Look, s: &Session, ask: &mut Option<Ask>) {
+        let picked: Vec<String> = s.explorer.selected.iter().cloned().collect();
+        let n = picked.len().to_string();
+        crate::menu::title(ui, look, "file-text", &fill(tr("{n} files"), &[("n", &n)]));
+        ui.separator();
+        if crate::menu::command(ui, look, s, "files.moveDragged", Some(tr("Move files to…"))) {
+            *ask = Some(Ask::MoveMany(picked.clone()));
+            ui.close();
+        }
+        ui.separator();
+        if crate::menu::command_with(ui, look, s, "file.delete", Some(tr("Delete files")), &["danger"]) {
+            *ask = Some(Ask::DeleteMany(picked));
+            ui.close();
+        }
+    }
+
+    /// One row: a folder (a click opens or closes it) or a note. Rows are dragged onto a folder
+    /// (or a note, for its folder) to move them; Alt+click and Shift+click select.
     #[allow(clippy::too_many_arguments)]
     fn item(
         &mut self,
@@ -349,15 +454,61 @@ impl Explorer {
         item: &VaultItem,
         depth: usize,
         current: Option<&str>,
+        rows: &[&str],
         ask: &mut Option<Ask>,
     ) {
         let indent = 14.0 * depth.min(16) as f32;
+        let key = item.path().as_str().to_string();
+        let selected = s.explorer.selected.contains(&key);
+        // Where a row dropped here goes: this folder, or this note's folder.
+        let into = match item {
+            VaultItem::Folder { .. } => key.clone(),
+            VaultItem::Note { .. } => key.rsplit_once('/').map_or(String::new(), |(f, _)| f.to_string()),
+        };
+        let hovered_drop = ui.ctx().dragged_id().is_some()
+            && egui::DragAndDrop::has_payload_of_type::<Dragged>(ui.ctx())
+            && ui.rect_contains_pointer(egui::Rect::from_min_size(
+                ui.cursor().min,
+                vec2(ui.available_width(), self.pitch.get(row_kind(item, current)).copied().unwrap_or(ESTIMATED_PITCH)),
+            ));
+        let mut classes: Vec<&str> = Vec::with_capacity(3);
+        let (label, chevron) = match item {
+            VaultItem::Folder { name, .. } => {
+                classes.push("folder");
+                (name.as_str(), Some(!s.explorer.collapsed.contains(&key)))
+            }
+            VaultItem::Note { name, .. } => {
+                classes.push("note");
+                if current == Some(key.as_str()) {
+                    classes.push("is-active");
+                }
+                (name.strip_suffix(".md").unwrap_or(name), None)
+            }
+        };
+        if selected {
+            classes.push("is-selected");
+        }
+        if hovered_drop && matches!(item, VaultItem::Folder { .. }) {
+            classes.push("is-drop-target");
+        }
+        let indent = if chevron.is_some() { indent } else { indent + 14.0 };
+        let resp = row_sensing(ui, look, EXPLORER, &classes, indent, label, "", chevron, Sense::click_and_drag());
+        if resp.drag_started() {
+            resp.dnd_set_drag_payload(Self::dragged(s, &key));
+        }
+        if let Some(dropped) = resp.dnd_release_payload::<Dragged>() {
+            *ask = Some(Ask::Run("files.moveDragged", json!({"paths": dropped.0, "folder": into})));
+            return;
+        }
+        // Several rows selected, and this one among them: its menu acts on them all.
+        let many = selected && s.explorer.selected.len() > 1;
         match item {
-            VaultItem::Folder { path, name, .. } => {
-                let key = path.as_str().to_string();
-                let open = !self.collapsed.contains(&key);
-                let resp = row(ui, look, EXPLORER, &["folder"], indent, name, "", Some(open));
+            VaultItem::Folder { name, .. } => {
                 resp.context_menu(|ui| {
+                    if many {
+                        Self::selection_menu(ui, look, s, ask);
+                        return;
+                    }
                     crate::menu::title(ui, look, "folder", name);
                     ui.separator();
                     if crate::menu::command(ui, look, s, "file.new", Some(tr("New note"))) {
@@ -372,43 +523,86 @@ impl Explorer {
                         *ask = Some(Ask::Rename(key.clone()));
                         ui.close();
                     }
+                    if crate::menu::command(ui, look, s, "files.moveDragged", Some(tr("Move folder to…"))) {
+                        *ask = Some(Ask::MoveMany(vec![key.clone()]));
+                        ui.close();
+                    }
+                    if crate::menu::command(
+                        ui,
+                        look,
+                        s,
+                        "file.showInSystemExplorer",
+                        Some(tr("Show in system explorer")),
+                    ) {
+                        *ask = Some(Ask::Run("file.showInSystemExplorer", json!({"path": key})));
+                        ui.close();
+                    }
+                    ui.separator();
+                    if crate::menu::command_with(ui, look, s, "file.delete", Some(tr("Delete folder")), &["danger"]) {
+                        *ask = Some(Ask::DeleteMany(vec![key.clone()]));
+                        ui.close();
+                    }
                 });
                 if resp.clicked() {
-                    if open {
-                        self.collapsed.insert(key);
-                    } else {
-                        self.collapsed.remove(&key);
-                    }
+                    *ask = self.selecting(ui, s, &key, rows).or_else(|| {
+                        Some(Ask::Run("files.toggleFolder", json!({"path": key, "open": chevron != Some(true)})))
+                    });
                 }
             }
-            VaultItem::Note { path, name, .. } => {
-                let active = current == Some(path.as_str());
-                let classes: &[&str] = if active { &["note", "is-active"] } else { &["note"] };
-                let label = name.strip_suffix(".md").unwrap_or(name);
-                let resp = row(ui, look, EXPLORER, classes, indent + 14.0, label, "", None);
-                let p = path.as_str().to_string();
+            VaultItem::Note { .. } => {
                 resp.context_menu(|ui| {
-                    if let Some(a) = crate::menu::note(ui, look, s, label) {
-                        *ask = Some(Ask::from_note(a, p.clone()));
+                    if many {
+                        Self::selection_menu(ui, look, s, ask);
+                    } else if let Some(a) = crate::menu::note(ui, look, s, label) {
+                        *ask = Some(Ask::from_note(a, key.clone()));
                     }
                 });
-                if let Some(a) = open_ask(ui, &resp, p) {
+                if resp.clicked()
+                    && let Some(a) = self.selecting(ui, s, &key, rows)
+                {
                     *ask = Some(a);
+                } else if let Some(a) = open_ask(ui, &resp, key.clone()) {
+                    // A plain click opens the note and ends a selection.
+                    if !s.explorer.selected.is_empty() {
+                        *ask =
+                            Some(Ask::Then(Box::new(Ask::Run("files.select", json!({"mode": "clear"}))), Box::new(a)));
+                    } else {
+                        *ask = Some(a);
+                    }
+                    self.anchor = Some(key);
                 }
             }
         }
     }
 }
 
-/// Every folder of the tree, by path.
+/// The rows the tree shows (inside open folders), with their depth, in order.
+fn visible_rows<'t>(
+    collapsed: &BTreeSet<String>,
+    items: &'t [VaultItem],
+    depth: usize,
+    out: &mut Vec<(usize, &'t VaultItem)>,
+) {
+    for item in items {
+        out.push((depth, item));
+        if let VaultItem::Folder { path, children, .. } = item
+            && !collapsed.contains(path.as_str())
+        {
+            visible_rows(collapsed, children, depth.saturating_add(1), out);
+        }
+    }
+}
+
+/// Every folder of the tree, by path (the vault's root left out).
 fn folder_paths(tree: &VaultItem) -> Vec<String> {
     let mut out = Vec::new();
-    let mut stack = vec![tree];
+    let mut stack: Vec<&VaultItem> = match tree {
+        VaultItem::Folder { children, .. } => children.iter().collect(),
+        VaultItem::Note { .. } => Vec::new(),
+    };
     while let Some(item) = stack.pop() {
         if let VaultItem::Folder { path, children, .. } = item {
-            if !path.as_str().is_empty() {
-                out.push(path.as_str().to_string());
-            }
+            out.push(path.as_str().to_string());
             stack.extend(children.iter());
         }
     }

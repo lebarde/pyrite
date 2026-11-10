@@ -3304,3 +3304,138 @@ msgstr "Convertir le HTML collé en Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Le texte enrichi collé depuis le web ou une suite bureautique devient du Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Révéler automatiquement le fichier actif"
+
+msgid "Auto-reveal the Active File"
+msgstr "Révéler automatiquement le fichier actif"
+
+msgid "Collapse All"
+msgstr "Tout replier"
+
+msgid "Confirm file deletion"
+msgstr "Confirmer la suppression des fichiers"
+
+msgid "Confirm File Deletion"
+msgstr "Confirmer la suppression des fichiers"
+
+msgid "Deleted files"
+msgstr "Fichiers supprimés"
+
+msgid "Deleted Files"
+msgstr "Fichiers supprimés"
+
+msgid "Delete for good"
+msgstr "Supprimer définitivement"
+
+msgid "Deleting a file asks first"
+msgstr "Supprimer un fichier demande d'abord confirmation"
+
+msgid "Excluded files"
+msgstr "Fichiers exclus"
+
+msgid "Excluded Files"
+msgstr "Fichiers exclus"
+
+msgid "Expand All"
+msgstr "Tout déplier"
+
+msgid "File › Explorer"
+msgstr "Fichier › Explorateur"
+
+msgid "Fold or Unfold Folder"
+msgstr "Plier ou déplier le dossier"
+
+msgid "Move Files into Folder"
+msgstr "Déplacer des fichiers dans un dossier"
+
+msgid "Move to system trash"
+msgstr "Placer dans la corbeille du système"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Placer dans le dossier .trash du coffre"
+
+msgid "Open in Default App"
+msgstr "Ouvrir dans l'application par défaut"
+
+msgid "Open to the Right"
+msgstr "Ouvrir à droite"
+
+msgid "Override config folder"
+msgstr "Remplacer le dossier de configuration"
+
+msgid "Override Config Folder"
+msgstr "Remplacer le dossier de configuration"
+
+msgid "Rebuild"
+msgstr "Reconstruire"
+
+msgid "Rebuild vault cache"
+msgstr "Reconstruire le cache du coffre"
+
+msgid "Rebuild Vault Cache"
+msgstr "Reconstruire le cache du coffre"
+
+msgid "Select Several Files"
+msgstr "Sélectionner plusieurs fichiers"
+
+msgid "Show all file types"
+msgstr "Afficher tous les types de fichiers"
+
+msgid "Show All File Types"
+msgstr "Afficher tous les types de fichiers"
+
+msgid "Where a deleted file goes"
+msgstr "Où va un fichier supprimé"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Exclus de la recherche, du graphe et des mentions non liées, placés en dernier dans les suggestions. Un par ligne : le début d'un chemin (Archive/), ou /une expression régulière/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Relire chaque note depuis son fichier : liens, tags, titres"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "L'explorateur liste tous les fichiers ; désactivé, seulement les notes, canevas, images et médias"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "L'explorateur ouvre les dossiers de la note ouverte et la fait défiler à l'écran"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Cet appareil lit les réglages du coffre dans ce dossier (son nom commence par un point) au lieu de .pyrite ; vide : .pyrite"
+
+msgid "Delete files"
+msgstr "Supprimer les fichiers"
+
+msgid "Delete folder"
+msgstr "Supprimer le dossier"
+
+msgid "Delete {n} files?"
+msgstr "Supprimer {n} fichiers ?"
+
+msgid "Move files to…"
+msgstr "Déplacer les fichiers vers…"
+
+msgid "Move folder to…"
+msgstr "Déplacer le dossier vers…"
+
+msgid "{n} files"
+msgstr "{n} fichiers"
+
+msgid "Show in system explorer"
+msgstr "Afficher dans l'explorateur du système"
+
+msgid "Open to the right"
+msgstr "Ouvrir à droite"
+
+msgid "Open in default app"
+msgstr "Ouvrir dans l'application par défaut"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "On peut le récupérer dans le dossier de cache de Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Il va dans la corbeille du système."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Il est supprimé définitivement : impossible de le récupérer."

@@ -3184,3 +3184,138 @@ msgstr "将粘贴的 HTML 转换为 Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "从网页或办公套件粘贴的富文本会变成 Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "自动定位当前文件"
+
+msgid "Auto-reveal the Active File"
+msgstr "自动定位当前文件"
+
+msgid "Collapse All"
+msgstr "全部折叠"
+
+msgid "Confirm file deletion"
+msgstr "确认删除文件"
+
+msgid "Confirm File Deletion"
+msgstr "确认删除文件"
+
+msgid "Deleted files"
+msgstr "已删除的文件"
+
+msgid "Deleted Files"
+msgstr "已删除的文件"
+
+msgid "Delete for good"
+msgstr "永久删除"
+
+msgid "Deleting a file asks first"
+msgstr "删除文件前先询问"
+
+msgid "Excluded files"
+msgstr "排除的文件"
+
+msgid "Excluded Files"
+msgstr "排除的文件"
+
+msgid "Expand All"
+msgstr "全部展开"
+
+msgid "File › Explorer"
+msgstr "文件 › 文件列表"
+
+msgid "Fold or Unfold Folder"
+msgstr "折叠或展开文件夹"
+
+msgid "Move Files into Folder"
+msgstr "将文件移到文件夹"
+
+msgid "Move to system trash"
+msgstr "移到系统回收站"
+
+msgid "Move to the vault's .trash folder"
+msgstr "移到仓库的 .trash 文件夹"
+
+msgid "Open in Default App"
+msgstr "用默认应用打开"
+
+msgid "Open to the Right"
+msgstr "在右侧打开"
+
+msgid "Override config folder"
+msgstr "覆盖配置文件夹"
+
+msgid "Override Config Folder"
+msgstr "覆盖配置文件夹"
+
+msgid "Rebuild"
+msgstr "重建"
+
+msgid "Rebuild vault cache"
+msgstr "重建仓库缓存"
+
+msgid "Rebuild Vault Cache"
+msgstr "重建仓库缓存"
+
+msgid "Select Several Files"
+msgstr "选择多个文件"
+
+msgid "Show all file types"
+msgstr "显示所有文件类型"
+
+msgid "Show All File Types"
+msgstr "显示所有文件类型"
+
+msgid "Where a deleted file goes"
+msgstr "删除的文件去向"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "不出现在搜索、关系图和未链接提及中，在建议中排在最后。每行一项：路径开头（Archive/），或 /正则表达式/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "从文件重新读取每条笔记：链接、标签、标题"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "文件列表显示所有文件；关闭时只显示笔记、白板、图片和媒体"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "文件列表展开所打开笔记的文件夹并滚动到它"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "本设备从此文件夹（名称以点开头）而不是 .pyrite 读取仓库设置；留空：.pyrite"
+
+msgid "Delete files"
+msgstr "删除文件"
+
+msgid "Delete folder"
+msgstr "删除文件夹"
+
+msgid "Delete {n} files?"
+msgstr "删除 {n} 个文件？"
+
+msgid "Move files to…"
+msgstr "将文件移到…"
+
+msgid "Move folder to…"
+msgstr "将文件夹移到…"
+
+msgid "{n} files"
+msgstr "{n} 个文件"
+
+msgid "Show in system explorer"
+msgstr "在系统文件管理器中显示"
+
+msgid "Open to the right"
+msgstr "在右侧打开"
+
+msgid "Open in default app"
+msgstr "用默认应用打开"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "可以从 Pyrite 的缓存文件夹中恢复。"
+
+msgid "It goes to the system's trash."
+msgstr "它会进入系统回收站。"
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "它将被永久删除，无法恢复。"

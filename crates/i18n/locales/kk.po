@@ -3200,3 +3200,138 @@ msgstr "Қойылған HTML-ді Markdown-ға түрлендіру"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Вебтен не кеңсе топтамасынан қойылған пішімделген мәтін Markdown болады"
+
+msgid "Auto-reveal current file"
+msgstr "Белсенді файлды автоматты түрде көрсету"
+
+msgid "Auto-reveal the Active File"
+msgstr "Белсенді файлды автоматты түрде көрсету"
+
+msgid "Collapse All"
+msgstr "Барлығын жию"
+
+msgid "Confirm file deletion"
+msgstr "Файлдарды жоюды растау"
+
+msgid "Confirm File Deletion"
+msgstr "Файлдарды жоюды растау"
+
+msgid "Deleted files"
+msgstr "Жойылған файлдар"
+
+msgid "Deleted Files"
+msgstr "Жойылған файлдар"
+
+msgid "Delete for good"
+msgstr "Біржола жою"
+
+msgid "Deleting a file asks first"
+msgstr "Файлды жою алдында растау сұралады"
+
+msgid "Excluded files"
+msgstr "Шығарылған файлдар"
+
+msgid "Excluded Files"
+msgstr "Шығарылған файлдар"
+
+msgid "Expand All"
+msgstr "Барлығын жаю"
+
+msgid "File › Explorer"
+msgstr "Файл › Шолғыш"
+
+msgid "Fold or Unfold Folder"
+msgstr "Буманы жию немесе жаю"
+
+msgid "Move Files into Folder"
+msgstr "Файлдарды бумаға жылжыту"
+
+msgid "Move to system trash"
+msgstr "Жүйе себетіне жылжыту"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Қойманың .trash бумасына жылжыту"
+
+msgid "Open in Default App"
+msgstr "Әдепкі қолданбада ашу"
+
+msgid "Open to the Right"
+msgstr "Оң жақта ашу"
+
+msgid "Override config folder"
+msgstr "Баптаулар бумасын алмастыру"
+
+msgid "Override Config Folder"
+msgstr "Баптаулар бумасын алмастыру"
+
+msgid "Rebuild"
+msgstr "Қайта құру"
+
+msgid "Rebuild vault cache"
+msgstr "Қойма кэшін қайта құру"
+
+msgid "Rebuild Vault Cache"
+msgstr "Қойма кэшін қайта құру"
+
+msgid "Select Several Files"
+msgstr "Бірнеше файлды таңдау"
+
+msgid "Show all file types"
+msgstr "Барлық файл түрлерін көрсету"
+
+msgid "Show All File Types"
+msgstr "Барлық файл түрлерін көрсету"
+
+msgid "Where a deleted file goes"
+msgstr "Жойылған файл қайда барады"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Іздеуден, графтан және байланыссыз аталымдардан тыс, ұсыныстарда соңғы. Әр жолға біреу: жолдың басы (Archive/) немесе /тұрақты өрнек/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Әр жазбаны өз файлынан қайта оқу: сілтемелер, тегтер, тақырыптар"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Шолғыш барлық файлды көрсетеді; өшірулі болса, тек жазбалар, кенептер, суреттер және медиа"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Шолғыш ашылған жазбаның бумаларын ашып, оған дейін айналдырады"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Бұл құрылғы қойма баптауларын .pyrite орнына осы бумадан оқиды (аты нүктеден басталады); бос: .pyrite"
+
+msgid "Delete files"
+msgstr "Файлдарды жою"
+
+msgid "Delete folder"
+msgstr "Буманы жою"
+
+msgid "Delete {n} files?"
+msgstr "{n} файлды жою керек пе?"
+
+msgid "Move files to…"
+msgstr "Файлдарды жылжыту…"
+
+msgid "Move folder to…"
+msgstr "Буманы жылжыту…"
+
+msgid "{n} files"
+msgstr "{n} файл"
+
+msgid "Show in system explorer"
+msgstr "Жүйенің файл шолғышында көрсету"
+
+msgid "Open to the right"
+msgstr "Оң жақта ашу"
+
+msgid "Open in default app"
+msgstr "Әдепкі қолданбада ашу"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Оны Pyrite кэш бумасынан қалпына келтіруге болады."
+
+msgid "It goes to the system's trash."
+msgstr "Ол жүйе себетіне түседі."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Ол біржола жойылады, қалпына келтіру мүмкін емес."

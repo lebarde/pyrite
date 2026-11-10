@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-10 | #28 closed: several files selected and dragged onto a folder, Expand and Collapse All, Auto-reveal, Open to the Right, Open in Default App; Settings › Files and links: excluded files, deleted files (the system's trash too), confirm deletion, all file types, this device's settings folder, Rebuild Vault Cache. Fixed on the way: Show in System Explorer and Reveal in Navigation did nothing visible in the window |
 | 2026-11-10 | #26: HTML pasted as Markdown, list items fold, indentation guides, fold settings |
 | 2026-11-10 | #26: numbered lists keep counting (Smart lists), links can open in a tab that waits behind |
 | 2026-11-10 | #27: `pyrite://` links open, create, search and reach the daily note from outside; a link never changes a note |

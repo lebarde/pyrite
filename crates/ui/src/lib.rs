@@ -119,7 +119,7 @@ pub struct App {
     /// The settings window, while it is open.
     settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
-    confirm_delete: Option<String>,
+    confirm_delete: Option<Vec<String>>,
     /// A replace across the vault waiting for the user to confirm it.
     confirm_replace: Option<dialogs::ReplacePlan>,
     /// The Rename dialog, while it is open.
@@ -378,7 +378,9 @@ impl App {
                 "nav.quickSwitcher" => self.open_switcher(),
                 "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
                 "workspace.openHelp" => self.help = result.as_ref().ok().cloned(),
-                "appearance.snippetsFolder" => self.show_folder(result.as_ref().ok()),
+                "appearance.snippetsFolder" => self.show_folder(result.as_ref().ok(), "path"),
+                "file.showInSystemExplorer" => self.show_folder(result.as_ref().ok(), "folder"),
+                "file.openInDefaultApp" => self.show_folder(result.as_ref().ok(), "path"),
                 "canvas.addMedia" if params.get("file").is_none() => {
                     let items = result.as_ref().ok().map(media_list).unwrap_or_default();
                     self.choose_media(items, json!({}));
@@ -466,7 +468,13 @@ impl App {
                 self.ask_params("vault.newFolder", &json!({"path": path}).to_string());
             }
             Ask::Rename(path) => self.rename = Some(Rename::new(&path)),
-            Ask::Delete(path) => self.confirm_delete = Some(path),
+            Ask::Delete(path) => self.delete(vec![path]),
+            Ask::DeleteMany(paths) => self.delete(paths),
+            Ask::MoveMany(paths) => self.ask_move_many(paths),
+            Ask::Then(first, then) => {
+                self.panel_ask(*first);
+                self.panel_ask(*then);
+            }
             Ask::Replace(query, with) => self.ask_replace(query, with),
             Ask::Move(path) => self.ask_move(path),
             Ask::Run(id, params) => self.run(id, params),
@@ -538,11 +546,25 @@ impl App {
         }
     }
 
-    /// Open in the file manager the folder a command named (the engine only names it).
-    fn show_folder(&mut self, result: Option<&Value>) {
-        let Some(path) = result.and_then(|r| r.get("path")?.as_str()) else { return };
+    /// Open with the system what a command named under `key` (the engine only names it): a
+    /// folder in the file manager, a file in its program.
+    fn show_folder(&mut self, result: Option<&Value>, key: &str) {
+        let Some(path) = result.and_then(|r| r.get(key)?.as_str()) else { return };
         if let Err(e) = pyrite_engine::desktop::open_folder(std::path::Path::new(path)) {
             self.session.status = e.to_string();
+        }
+    }
+
+    /// Delete these files and folders: at once when the setting doesn't ask, else after the
+    /// dialog.
+    fn delete(&mut self, paths: Vec<String>) {
+        if paths.is_empty() {
+            return;
+        }
+        if self.session.options.confirm_delete {
+            self.confirm_delete = Some(paths);
+        } else {
+            self.run("file.delete", json!({"paths": paths}));
         }
     }
 

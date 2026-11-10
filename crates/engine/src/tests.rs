@@ -624,6 +624,7 @@ fn command_traits_are_flags_matching_their_areas() {
             "vault.recent",
             "file.revealInNavigation",
             "file.showInSystemExplorer",
+            "file.openInDefaultApp",
             "file.copyUrl",
             "file.copyPath",
             "file.copySystemPath",

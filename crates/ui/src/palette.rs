@@ -188,6 +188,28 @@ impl App {
         self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
     }
 
+    /// Choose a folder to move several files and folders into (`files.moveDragged`).
+    pub(crate) fn ask_move_many(&mut self, paths: Vec<String>) {
+        let items = self
+            .session
+            .run("vault.folders", &json!({}))
+            .ok()
+            .and_then(|r| r.get("folders").and_then(Value::as_array).cloned())
+            .unwrap_or_default()
+            .iter()
+            .filter_map(|f| f.as_str().map(String::from))
+            .collect();
+        let choices = Choices {
+            command: "files.moveDragged",
+            param: "folder",
+            hint: "Move to a folder…",
+            items,
+            base: json!({"paths": paths}),
+            folders: true,
+        };
+        self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
+    }
+
     /// Choose a medium of the vault to put on the canvas (`canvas.addMedia`), at `base`'s place.
     pub(crate) fn choose_media(&mut self, items: Vec<String>, base: Value) {
         let choices = Choices {

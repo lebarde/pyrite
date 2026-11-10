@@ -3184,3 +3184,138 @@ msgstr "將貼上的 HTML 轉換為 Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "從網頁或辦公室套件貼上的 RTF 文字會變成 Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "自動定位目前檔案"
+
+msgid "Auto-reveal the Active File"
+msgstr "自動定位目前檔案"
+
+msgid "Collapse All"
+msgstr "全部摺疊"
+
+msgid "Confirm file deletion"
+msgstr "確認刪除檔案"
+
+msgid "Confirm File Deletion"
+msgstr "確認刪除檔案"
+
+msgid "Deleted files"
+msgstr "已刪除的檔案"
+
+msgid "Deleted Files"
+msgstr "已刪除的檔案"
+
+msgid "Delete for good"
+msgstr "永久刪除"
+
+msgid "Deleting a file asks first"
+msgstr "刪除檔案前先詢問"
+
+msgid "Excluded files"
+msgstr "排除的檔案"
+
+msgid "Excluded Files"
+msgstr "排除的檔案"
+
+msgid "Expand All"
+msgstr "全部展開"
+
+msgid "File › Explorer"
+msgstr "檔案 › 檔案列表"
+
+msgid "Fold or Unfold Folder"
+msgstr "摺疊或展開資料夾"
+
+msgid "Move Files into Folder"
+msgstr "將檔案移到資料夾"
+
+msgid "Move to system trash"
+msgstr "移到系統資源回收筒"
+
+msgid "Move to the vault's .trash folder"
+msgstr "移到儲存庫的 .trash 資料夾"
+
+msgid "Open in Default App"
+msgstr "以預設應用程式開啟"
+
+msgid "Open to the Right"
+msgstr "在右側開啟"
+
+msgid "Override config folder"
+msgstr "覆寫設定資料夾"
+
+msgid "Override Config Folder"
+msgstr "覆寫設定資料夾"
+
+msgid "Rebuild"
+msgstr "重建"
+
+msgid "Rebuild vault cache"
+msgstr "重建儲存庫快取"
+
+msgid "Rebuild Vault Cache"
+msgstr "重建儲存庫快取"
+
+msgid "Select Several Files"
+msgstr "選取多個檔案"
+
+msgid "Show all file types"
+msgstr "顯示所有檔案類型"
+
+msgid "Show All File Types"
+msgstr "顯示所有檔案類型"
+
+msgid "Where a deleted file goes"
+msgstr "刪除的檔案去向"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "不出現在搜尋、關係圖和未連結提及中，在建議中排在最後。每行一項：路徑開頭（Archive/），或 /正規表示式/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "從檔案重新讀取每則筆記：連結、標籤、標題"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "檔案列表顯示所有檔案；關閉時只顯示筆記、白板、圖片和媒體"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "檔案列表展開所開啟筆記的資料夾並捲動到它"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "本裝置從此資料夾（名稱以點開頭）而非 .pyrite 讀取儲存庫設定；留空：.pyrite"
+
+msgid "Delete files"
+msgstr "刪除檔案"
+
+msgid "Delete folder"
+msgstr "刪除資料夾"
+
+msgid "Delete {n} files?"
+msgstr "刪除 {n} 個檔案？"
+
+msgid "Move files to…"
+msgstr "將檔案移到…"
+
+msgid "Move folder to…"
+msgstr "將資料夾移到…"
+
+msgid "{n} files"
+msgstr "{n} 個檔案"
+
+msgid "Show in system explorer"
+msgstr "在系統檔案總管中顯示"
+
+msgid "Open to the right"
+msgstr "在右側開啟"
+
+msgid "Open in default app"
+msgstr "以預設應用程式開啟"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "可以從 Pyrite 的快取資料夾中復原。"
+
+msgid "It goes to the system's trash."
+msgstr "它會進入系統資源回收筒。"
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "它將被永久刪除，無法復原。"

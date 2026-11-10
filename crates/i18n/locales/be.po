@@ -3202,3 +3202,138 @@ msgstr "Пераўтвараць устаўлены HTML у Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Фарматаваны тэкст з інтэрнэту ці афіснага пакета становіцца Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Аўтаматычна паказваць актыўны файл"
+
+msgid "Auto-reveal the Active File"
+msgstr "Аўтаматычна паказваць актыўны файл"
+
+msgid "Collapse All"
+msgstr "Згарнуць усё"
+
+msgid "Confirm file deletion"
+msgstr "Пацвярджаць выдаленне файлаў"
+
+msgid "Confirm File Deletion"
+msgstr "Пацвярджаць выдаленне файлаў"
+
+msgid "Deleted files"
+msgstr "Выдаленыя файлы"
+
+msgid "Deleted Files"
+msgstr "Выдаленыя файлы"
+
+msgid "Delete for good"
+msgstr "Выдаляць назаўсёды"
+
+msgid "Deleting a file asks first"
+msgstr "Перад выдаленнем файла запытваецца пацверджанне"
+
+msgid "Excluded files"
+msgstr "Выключаныя файлы"
+
+msgid "Excluded Files"
+msgstr "Выключаныя файлы"
+
+msgid "Expand All"
+msgstr "Разгарнуць усё"
+
+msgid "File › Explorer"
+msgstr "Файл › Праваднік"
+
+msgid "Fold or Unfold Folder"
+msgstr "Згарнуць або разгарнуць папку"
+
+msgid "Move Files into Folder"
+msgstr "Перамясціць файлы ў папку"
+
+msgid "Move to system trash"
+msgstr "Перамяшчаць у сістэмны кошык"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Перамяшчаць у папку .trash сховішча"
+
+msgid "Open in Default App"
+msgstr "Адкрыць у праграме па змаўчанні"
+
+msgid "Open to the Right"
+msgstr "Адкрыць справа"
+
+msgid "Override config folder"
+msgstr "Перавызначыць папку налад"
+
+msgid "Override Config Folder"
+msgstr "Перавызначыць папку налад"
+
+msgid "Rebuild"
+msgstr "Перабудаваць"
+
+msgid "Rebuild vault cache"
+msgstr "Перабудаваць кэш сховішча"
+
+msgid "Rebuild Vault Cache"
+msgstr "Перабудаваць кэш сховішча"
+
+msgid "Select Several Files"
+msgstr "Выбраць некалькі файлаў"
+
+msgid "Show all file types"
+msgstr "Паказваць усе тыпы файлаў"
+
+msgid "Show All File Types"
+msgstr "Паказваць усе тыпы файлаў"
+
+msgid "Where a deleted file goes"
+msgstr "Куды трапляе выдалены файл"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Не ўдзельнічаюць у пошуку, графе і незвязаных згадках, апошнія ў падказках. Па адным у радку: пачатак шляху (Archive/) або /рэгулярны выраз/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Перачытаць кожную нататку з яе файла: спасылкі, тэгі, загалоўкі"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Праваднік паказвае ўсе файлы; выкл.: толькі нататкі, палотны, выявы і медыя"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Праваднік разгортвае папкі адкрытай нататкі і пракручвае да яе"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Гэта прылада чытае налады сховішча з гэтай папкі (назва пачынаецца з кропкі) замест .pyrite; пуста: .pyrite"
+
+msgid "Delete files"
+msgstr "Выдаліць файлы"
+
+msgid "Delete folder"
+msgstr "Выдаліць папку"
+
+msgid "Delete {n} files?"
+msgstr "Выдаліць файлы ({n})?"
+
+msgid "Move files to…"
+msgstr "Перамясціць файлы ў…"
+
+msgid "Move folder to…"
+msgstr "Перамясціць папку ў…"
+
+msgid "{n} files"
+msgstr "Файлаў: {n}"
+
+msgid "Show in system explorer"
+msgstr "Паказаць у правадніку сістэмы"
+
+msgid "Open to the right"
+msgstr "Адкрыць справа"
+
+msgid "Open in default app"
+msgstr "Адкрыць у праграме па змаўчанні"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Яго можна аднавіць з папкі кэшу Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Ён трапляе ў сістэмны кошык."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Ён выдаляецца назаўсёды, аднавіць яго нельга."

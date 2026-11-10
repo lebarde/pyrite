@@ -3207,3 +3207,138 @@ msgstr "Agesate HTML a Markdown ëmwandelen"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Formatéierten Text aus dem Web oder engem Office-Pak gëtt Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Aktiv Datei automatesch weisen"
+
+msgid "Auto-reveal the Active File"
+msgstr "Aktiv Datei automatesch weisen"
+
+msgid "Collapse All"
+msgstr "Alles zesummeklappen"
+
+msgid "Confirm file deletion"
+msgstr "Läsche vu Fichiere bestätegen"
+
+msgid "Confirm File Deletion"
+msgstr "Läsche vu Fichiere bestätegen"
+
+msgid "Deleted files"
+msgstr "Geläschte Fichieren"
+
+msgid "Deleted Files"
+msgstr "Geläschte Fichieren"
+
+msgid "Delete for good"
+msgstr "Definitiv läschen"
+
+msgid "Deleting a file asks first"
+msgstr "Virum Läsche vun engem Fichier gëtt nogefrot"
+
+msgid "Excluded files"
+msgstr "Ausgeschlossen Fichieren"
+
+msgid "Excluded Files"
+msgstr "Ausgeschlossen Fichieren"
+
+msgid "Expand All"
+msgstr "Alles opklappen"
+
+msgid "File › Explorer"
+msgstr "Fichier › Explorer"
+
+msgid "Fold or Unfold Folder"
+msgstr "Dossier zesummen- oder opklappen"
+
+msgid "Move Files into Folder"
+msgstr "Fichieren an en Dossier réckelen"
+
+msgid "Move to system trash"
+msgstr "An de Pabeierkuerf vum System réckelen"
+
+msgid "Move to the vault's .trash folder"
+msgstr "An den .trash-Dossier vum Tresor réckelen"
+
+msgid "Open in Default App"
+msgstr "An der Standard-App opmaachen"
+
+msgid "Open to the Right"
+msgstr "Riets opmaachen"
+
+msgid "Override config folder"
+msgstr "Konfiguratiounsdossier ersetzen"
+
+msgid "Override Config Folder"
+msgstr "Konfiguratiounsdossier ersetzen"
+
+msgid "Rebuild"
+msgstr "Nei opbauen"
+
+msgid "Rebuild vault cache"
+msgstr "Cache vum Tresor nei opbauen"
+
+msgid "Rebuild Vault Cache"
+msgstr "Cache vum Tresor nei opbauen"
+
+msgid "Select Several Files"
+msgstr "Méi Fichieren auswielen"
+
+msgid "Show all file types"
+msgstr "All Fichierstypen weisen"
+
+msgid "Show All File Types"
+msgstr "All Fichierstypen weisen"
+
+msgid "Where a deleted file goes"
+msgstr "Wouhi e geläschte Fichier kënnt"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Ausserhalb vun der Sich, dem Graph an net verlinkten Ernimmungen, als lescht bei de Virschléi. Ee pro Zeil: den Ufank vun engem Pfad (Archive/), oder /e reguläre Ausdrock/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "All Notiz nach eng Kéier aus hirem Fichier liesen: Linken, Tags, Iwwerschrëften"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Den Explorer weist all Fichieren; aus: nëmmen Notizen, Canvassen, Biller a Medien"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Den Explorer mécht d'Dossiere vun der opgemaachter Notiz op a scrollt dohin"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Dësen Apparat liest d'Astellunge vum Tresor aus dësem Dossier (den Numm fänkt mat engem Punkt un) amplaz aus .pyrite; eidel: .pyrite"
+
+msgid "Delete files"
+msgstr "Fichieren läschen"
+
+msgid "Delete folder"
+msgstr "Dossier läschen"
+
+msgid "Delete {n} files?"
+msgstr "{n} Fichieren läschen?"
+
+msgid "Move files to…"
+msgstr "Fichieren réckelen an…"
+
+msgid "Move folder to…"
+msgstr "Dossier réckelen an…"
+
+msgid "{n} files"
+msgstr "{n} Fichieren"
+
+msgid "Show in system explorer"
+msgstr "Am Dateimanager vum System weisen"
+
+msgid "Open to the right"
+msgstr "Riets opmaachen"
+
+msgid "Open in default app"
+msgstr "An der Standard-App opmaachen"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "E kann aus dem Cache-Dossier vu Pyrite erëmgeholl ginn."
+
+msgid "It goes to the system's trash."
+msgstr "E kënnt an de Pabeierkuerf vum System."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "E gëtt definitiv geläscht a kann net erëmgeholl ginn."

@@ -3202,3 +3202,138 @@ msgstr "Konvertera inklistrad HTML till Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Formaterad text från webben eller ett kontorspaket blir Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Visa aktiv fil automatiskt"
+
+msgid "Auto-reveal the Active File"
+msgstr "Visa aktiv fil automatiskt"
+
+msgid "Collapse All"
+msgstr "Fäll ihop alla"
+
+msgid "Confirm file deletion"
+msgstr "Bekräfta borttagning av filer"
+
+msgid "Confirm File Deletion"
+msgstr "Bekräfta borttagning av filer"
+
+msgid "Deleted files"
+msgstr "Borttagna filer"
+
+msgid "Deleted Files"
+msgstr "Borttagna filer"
+
+msgid "Delete for good"
+msgstr "Ta bort permanent"
+
+msgid "Deleting a file asks first"
+msgstr "Att ta bort en fil kräver bekräftelse först"
+
+msgid "Excluded files"
+msgstr "Exkluderade filer"
+
+msgid "Excluded Files"
+msgstr "Exkluderade filer"
+
+msgid "Expand All"
+msgstr "Fäll ut alla"
+
+msgid "File › Explorer"
+msgstr "Arkiv › Utforskare"
+
+msgid "Fold or Unfold Folder"
+msgstr "Fäll ihop eller ut mapp"
+
+msgid "Move Files into Folder"
+msgstr "Flytta filer till mapp"
+
+msgid "Move to system trash"
+msgstr "Flytta till systemets papperskorg"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Flytta till valvets .trash-mapp"
+
+msgid "Open in Default App"
+msgstr "Öppna i standardappen"
+
+msgid "Open to the Right"
+msgstr "Öppna till höger"
+
+msgid "Override config folder"
+msgstr "Åsidosätt konfigurationsmapp"
+
+msgid "Override Config Folder"
+msgstr "Åsidosätt konfigurationsmapp"
+
+msgid "Rebuild"
+msgstr "Bygg om"
+
+msgid "Rebuild vault cache"
+msgstr "Bygg om valvets cache"
+
+msgid "Rebuild Vault Cache"
+msgstr "Bygg om valvets cache"
+
+msgid "Select Several Files"
+msgstr "Markera flera filer"
+
+msgid "Show all file types"
+msgstr "Visa alla filtyper"
+
+msgid "Show All File Types"
+msgstr "Visa alla filtyper"
+
+msgid "Where a deleted file goes"
+msgstr "Vart en borttagen fil hamnar"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Utanför sökning, grafen och olänkade omnämnanden, sist bland förslag. En per rad: början av en sökväg (Archive/), eller /ett reguljärt uttryck/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Läs om varje anteckning från dess fil: länkar, taggar, rubriker"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Utforskaren listar alla filer; av: bara anteckningar, canvas, bilder och media"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Utforskaren öppnar mapparna för den öppnade anteckningen och rullar till den"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Den här enheten läser valvets inställningar från den här mappen (namnet börjar med punkt) i stället för .pyrite; tomt: .pyrite"
+
+msgid "Delete files"
+msgstr "Ta bort filer"
+
+msgid "Delete folder"
+msgstr "Ta bort mapp"
+
+msgid "Delete {n} files?"
+msgstr "Ta bort {n} filer?"
+
+msgid "Move files to…"
+msgstr "Flytta filer till…"
+
+msgid "Move folder to…"
+msgstr "Flytta mapp till…"
+
+msgid "{n} files"
+msgstr "{n} filer"
+
+msgid "Show in system explorer"
+msgstr "Visa i systemets filhanterare"
+
+msgid "Open to the right"
+msgstr "Öppna till höger"
+
+msgid "Open in default app"
+msgstr "Öppna i standardappen"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Den kan återställas från Pyrites cachemapp."
+
+msgid "It goes to the system's trash."
+msgstr "Den hamnar i systemets papperskorg."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Den tas bort permanent och kan inte återställas."

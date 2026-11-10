@@ -3202,3 +3202,138 @@ msgstr "Breyta límdu HTML í Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Sniðinn texti af vefnum eða úr skrifstofuhugbúnaði verður Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Sýna virka skrá sjálfkrafa"
+
+msgid "Auto-reveal the Active File"
+msgstr "Sýna virka skrá sjálfkrafa"
+
+msgid "Collapse All"
+msgstr "Fella allt saman"
+
+msgid "Confirm file deletion"
+msgstr "Staðfesta eyðingu skráa"
+
+msgid "Confirm File Deletion"
+msgstr "Staðfesta eyðingu skráa"
+
+msgid "Deleted files"
+msgstr "Eyddar skrár"
+
+msgid "Deleted Files"
+msgstr "Eyddar skrár"
+
+msgid "Delete for good"
+msgstr "Eyða endanlega"
+
+msgid "Deleting a file asks first"
+msgstr "Beðið er um staðfestingu áður en skrá er eytt"
+
+msgid "Excluded files"
+msgstr "Útilokaðar skrár"
+
+msgid "Excluded Files"
+msgstr "Útilokaðar skrár"
+
+msgid "Expand All"
+msgstr "Fella allt út"
+
+msgid "File › Explorer"
+msgstr "Skrá › Vafri"
+
+msgid "Fold or Unfold Folder"
+msgstr "Fella möppu saman eða út"
+
+msgid "Move Files into Folder"
+msgstr "Færa skrár í möppu"
+
+msgid "Move to system trash"
+msgstr "Færa í ruslafötu kerfisins"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Færa í .trash-möppu hvelfingarinnar"
+
+msgid "Open in Default App"
+msgstr "Opna í sjálfgefnu forriti"
+
+msgid "Open to the Right"
+msgstr "Opna til hægri"
+
+msgid "Override config folder"
+msgstr "Hnekkja stillingamöppu"
+
+msgid "Override Config Folder"
+msgstr "Hnekkja stillingamöppu"
+
+msgid "Rebuild"
+msgstr "Endurbyggja"
+
+msgid "Rebuild vault cache"
+msgstr "Endurbyggja skyndiminni hvelfingar"
+
+msgid "Rebuild Vault Cache"
+msgstr "Endurbyggja skyndiminni hvelfingar"
+
+msgid "Select Several Files"
+msgstr "Velja margar skrár"
+
+msgid "Show all file types"
+msgstr "Sýna allar skráartegundir"
+
+msgid "Show All File Types"
+msgstr "Sýna allar skráartegundir"
+
+msgid "Where a deleted file goes"
+msgstr "Hvert eydd skrá fer"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Utan leitar, grafsins og ótengdra tilvísana, síðast í tillögum. Ein í línu: upphaf slóðar (Archive/), eða /reglulegri segð/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Lesa hverja færslu aftur úr skrá sinni: tenglar, merki, fyrirsagnir"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Vafrinn sýnir allar skrár; slökkt: aðeins færslur, striga, myndir og miðla"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Vafrinn opnar möppur opnu færslunnar og skrunar að henni"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Þetta tæki les stillingar hvelfingarinnar úr þessari möppu (heitið byrjar á punkti) í stað .pyrite; tómt: .pyrite"
+
+msgid "Delete files"
+msgstr "Eyða skrám"
+
+msgid "Delete folder"
+msgstr "Eyða möppu"
+
+msgid "Delete {n} files?"
+msgstr "Eyða {n} skrám?"
+
+msgid "Move files to…"
+msgstr "Færa skrár í…"
+
+msgid "Move folder to…"
+msgstr "Færa möppu í…"
+
+msgid "{n} files"
+msgstr "{n} skrár"
+
+msgid "Show in system explorer"
+msgstr "Sýna í skráavafra kerfisins"
+
+msgid "Open to the right"
+msgstr "Opna til hægri"
+
+msgid "Open in default app"
+msgstr "Opna í sjálfgefnu forriti"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Hægt er að endurheimta hana úr skyndiminnismöppu Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Hún fer í ruslafötu kerfisins."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Henni er eytt endanlega og ekki hægt að endurheimta hana."

@@ -3299,3 +3299,138 @@ msgstr "Converter HTML colado em Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "O texto formatado colado da web ou de um pacote de escritório torna-se Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Revelar automaticamente o arquivo atual"
+
+msgid "Auto-reveal the Active File"
+msgstr "Revelar automaticamente o arquivo ativo"
+
+msgid "Collapse All"
+msgstr "Recolher tudo"
+
+msgid "Confirm file deletion"
+msgstr "Confirmar a exclusão de arquivos"
+
+msgid "Confirm File Deletion"
+msgstr "Confirmar a exclusão de arquivos"
+
+msgid "Deleted files"
+msgstr "Arquivos excluídos"
+
+msgid "Deleted Files"
+msgstr "Arquivos excluídos"
+
+msgid "Delete for good"
+msgstr "Excluir definitivamente"
+
+msgid "Deleting a file asks first"
+msgstr "Excluir um arquivo pede confirmação antes"
+
+msgid "Excluded files"
+msgstr "Arquivos ignorados"
+
+msgid "Excluded Files"
+msgstr "Arquivos ignorados"
+
+msgid "Expand All"
+msgstr "Expandir tudo"
+
+msgid "File › Explorer"
+msgstr "Arquivo › Explorador"
+
+msgid "Fold or Unfold Folder"
+msgstr "Recolher ou expandir pasta"
+
+msgid "Move Files into Folder"
+msgstr "Mover arquivos para uma pasta"
+
+msgid "Move to system trash"
+msgstr "Mover para a lixeira do sistema"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Mover para a pasta .trash do cofre"
+
+msgid "Open in Default App"
+msgstr "Abrir no aplicativo padrão"
+
+msgid "Open to the Right"
+msgstr "Abrir à direita"
+
+msgid "Override config folder"
+msgstr "Substituir a pasta de configuração"
+
+msgid "Override Config Folder"
+msgstr "Substituir a pasta de configuração"
+
+msgid "Rebuild"
+msgstr "Reconstruir"
+
+msgid "Rebuild vault cache"
+msgstr "Reconstruir o cache do cofre"
+
+msgid "Rebuild Vault Cache"
+msgstr "Reconstruir o cache do cofre"
+
+msgid "Select Several Files"
+msgstr "Selecionar vários arquivos"
+
+msgid "Show all file types"
+msgstr "Mostrar todos os tipos de arquivo"
+
+msgid "Show All File Types"
+msgstr "Mostrar todos os tipos de arquivo"
+
+msgid "Where a deleted file goes"
+msgstr "Para onde vai um arquivo excluído"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Fora da pesquisa, do grafo e das menções não vinculadas, por último nas sugestões. Um por linha: o início de um caminho (Archive/), ou /uma expressão regular/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Ler de novo cada nota do seu arquivo: links, tags, títulos"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "O explorador lista todos os arquivos; desligado, só notas, telas, imagens e mídia"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "O explorador abre as pastas da nota aberta e rola até ela"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Este dispositivo lê as configurações do cofre desta pasta (o nome começa com ponto) em vez de .pyrite; vazio: .pyrite"
+
+msgid "Delete files"
+msgstr "Excluir arquivos"
+
+msgid "Delete folder"
+msgstr "Excluir pasta"
+
+msgid "Delete {n} files?"
+msgstr "Excluir {n} arquivos?"
+
+msgid "Move files to…"
+msgstr "Mover arquivos para…"
+
+msgid "Move folder to…"
+msgstr "Mover pasta para…"
+
+msgid "{n} files"
+msgstr "{n} arquivos"
+
+msgid "Show in system explorer"
+msgstr "Mostrar no explorador do sistema"
+
+msgid "Open to the right"
+msgstr "Abrir à direita"
+
+msgid "Open in default app"
+msgstr "Abrir no aplicativo padrão"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Pode ser recuperado na pasta de cache do Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Vai para a lixeira do sistema."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "É excluído definitivamente: não pode ser recuperado."

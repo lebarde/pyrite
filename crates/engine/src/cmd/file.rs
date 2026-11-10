@@ -81,8 +81,20 @@ params! {
     pub struct Delete {
         /// Default: the open note.
         path: Option<FilePath>,
-        /// Outside a vault: required.
+        /// Several files or folders of the vault at once, instead of `path`.
+        paths: Option<Vec<String>>,
+        /// Deleted for good, whatever the setting. Outside a vault: required.
         permanent: Option<bool>,
+    }
+}
+
+params! {
+    pub struct Reveal {
+        /// Default: the open note.
+        path: Option<FilePath>,
+        /// Show the file explorer in the left sidebar (default: true; the explorer's
+        /// Auto-reveal passes false: it follows the note without taking over the sidebar).
+        show: Option<bool>,
     }
 }
 
@@ -218,7 +230,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .key("F2")
             .example(r#"{"from": "old.md", "to": "renamed.md"}"#),
         CommandSpec::new("file.delete", "Delete File", "File › Operations", delete).files()
-            .note("a vault's file goes to its .trash folder")
+            .note("a vault's file goes where Settings › Files and links › Deleted files says: its .trash folder, the system's trash, or nowhere")
             .example(r#"{"path": "old.md"}"#),
         CommandSpec::new("file.revealInNavigation", "Reveal in Navigation", "File › Operations", reveal_in_navigation)
             .example(r#"{"path": "example.md"}"#)
@@ -542,40 +554,104 @@ fn rename(s: &mut Session, v: Rename) -> CmdResult {
 }
 
 fn delete(s: &mut Session, v: Delete) -> CmdResult {
+    let permanent = v.permanent == Some(true);
+    if let Some(paths) = v.paths {
+        if v.path.is_some() {
+            return Err(CmdError::Params("give `path` or `paths`, not both".into()));
+        }
+        let paths = paths.iter().map(|p| VaultPathText::clean(p)).collect::<Result<Vec<_>, _>>()?;
+        let mut deleted = Vec::new();
+        for p in crate::cmd::explorer::outermost(paths) {
+            let target = resolve_path(s, &p);
+            deleted.push(delete_one(s, &target, permanent)?);
+        }
+        s.explorer.selected.clear();
+        return Ok(json!({"deleted": deleted}));
+    }
     let target = match v.path.as_deref() {
         Some(p) => resolve_path(s, p),
         None => {
             s.tab.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?
         }
     };
+    delete_one(s, &target, permanent)
+}
 
-    s.access.check_write(&target)?;
-    // In a vault, a deleted file goes to `<vault>/.trash/` (recoverable, like Obsidian's
-    // option), a temporary vault's to `trash/` in the user's cache folder (nothing is written
-    // in its folder); elsewhere it is removed only when asked for explicitly.
-    let in_vault = s.vault_root.as_ref().and_then(|root| io::vault_relative(root, &target).map(|_| root.clone()));
-    let trash = match &in_vault {
-        Some(_) if s.vault_temporary => s.trash.clone(),
-        Some(root) => Some(root.join(".trash")),
-        None => None,
+/// A vault path as typed in a list (`/` around it trimmed), checked.
+struct VaultPathText;
+
+impl VaultPathText {
+    fn clean(raw: &str) -> Result<String, CmdError> {
+        Ok(pyrite_model::VaultPath::new(raw.trim().trim_matches('/'))?.as_str().to_string())
+    }
+}
+
+/// Where a vault's deleted file goes.
+enum Bin {
+    /// A folder: the vault's `.trash`, or a temporary vault's in the user's cache folder.
+    Folder(PathBuf),
+    /// The system's trash, at this root.
+    System(PathBuf),
+    /// Nowhere: deleted for good.
+    Gone,
+}
+
+/// Where `target` goes, by the setting (a temporary vault writes nothing in its folder: its
+/// "vault" trash is in the user's cache folder); `None` outside a vault.
+fn bin(s: &Session, target: &Path, permanent: bool) -> Result<Option<Bin>, CmdError> {
+    let Some(root) = s.vault_root.as_ref().filter(|root| io::vault_relative(root, target).is_some()) else {
+        return Ok(None);
     };
-    let trashed = match trash {
-        Some(trash) => {
+    if permanent {
+        return Ok(Some(Bin::Gone));
+    }
+    Ok(Some(match s.options.deleted_location {
+        crate::options::DeletedLocation::Permanent => Bin::Gone,
+        crate::options::DeletedLocation::System => match &s.system_trash {
+            Some(t) => Bin::System(t.clone()),
+            None => {
+                return Err(CmdError::Disabled(
+                    "this session can't reach the system's trash: choose the vault's .trash folder in Settings › Files and links".into(),
+                ));
+            }
+        },
+        crate::options::DeletedLocation::Vault if s.vault_temporary => match &s.trash {
+            Some(t) => Bin::Folder(t.clone()),
+            None => {
+                return Err(CmdError::Params(
+                    "this session keeps no trash for a temporary vault: the file would be deleted for good: pass \"permanent\": true".into(),
+                ));
+            }
+        },
+        crate::options::DeletedLocation::Vault => Bin::Folder(root.join(".trash")),
+    }))
+}
+
+/// Delete one file or folder: to the trash the setting names, or for good.
+fn delete_one(s: &mut Session, target: &Path, permanent: bool) -> CmdResult {
+    s.access.check_write(target)?;
+    let place = bin(s, target, permanent)?;
+    // The index forgets it while its path still resolves; a folder's notes are read again after.
+    let folder = io::is_folder(&s.access, target);
+    if place.is_some() {
+        crate::vault::removed(s, target);
+    }
+    let trashed = match place {
+        Some(Bin::Folder(trash)) => {
             let name = target.file_name().and_then(|n| n.to_str()).unwrap_or("deleted");
             let (stem, ext) = name.rsplit_once('.').unwrap_or((name, ""));
             io::ensure_folder(&s.access, &trash)?;
             let to = io::free_name(&trash, stem, ext);
-            crate::vault::removed(s, &target);
-            Some(io::move_path(&s.access, &target, &to)?)
+            Some(io::move_path(&s.access, target, &to)?)
         }
-        None if v.permanent == Some(true) => {
-            io::delete_file(&s.access, &target)?;
+        Some(Bin::System(trash)) => Some(crate::system_trash::put(&s.access, &trash, target)?),
+        Some(Bin::Gone) => {
+            io::delete_path(&s.access, target)?;
             None
         }
-        None if in_vault.is_some() => {
-            return Err(CmdError::Params(
-                "this session keeps no trash for a temporary vault: the file would be deleted for good: pass \"permanent\": true".into(),
-            ));
+        None if permanent => {
+            io::delete_path(&s.access, target)?;
+            None
         }
         None => {
             return Err(CmdError::Params(
@@ -583,18 +659,21 @@ fn delete(s: &mut Session, v: Delete) -> CmdResult {
             ));
         }
     };
+    if folder && s.vault_root.is_some() {
+        crate::vault::reindex(s);
+    }
     // The tabs showing the deleted note (or a note in the deleted folder) close.
-    s.tabs_removed(&target);
-    if s.tab.path.as_ref().is_some_and(|p| p.starts_with(&target))
-        || s.tab.canvas.as_ref().is_some_and(|c| c.path.starts_with(&target))
+    s.tabs_removed(target);
+    if s.tab.path.as_ref().is_some_and(|p| p.starts_with(target))
+        || s.tab.canvas.as_ref().is_some_and(|c| c.path.starts_with(target))
     {
         s.drop_active_tab();
-        s.tabs_removed(&target);
+        s.tabs_removed(target);
     }
     Ok(json!({"deleted": target, "trash": trashed}))
 }
 
-fn reveal_in_navigation(s: &mut Session, v: OptPath) -> CmdResult {
+fn reveal_in_navigation(s: &mut Session, v: Reveal) -> CmdResult {
     let target = match v.path.as_deref() {
         Some(p) => resolve_path(s, p),
         None => {
@@ -602,7 +681,16 @@ fn reveal_in_navigation(s: &mut Session, v: OptPath) -> CmdResult {
         }
     };
     let canon = s.access.check_read(&target)?;
-    Ok(json!({"revealed": canon}))
+    // The explorer unfolds the folders holding it, and scrolls to it.
+    let rel = s.vault_root.as_ref().and_then(|r| io::vault_relative(r, &canon));
+    if let Some(rel) = &rel {
+        crate::cmd::explorer::reveal(s, rel);
+        if v.show != Some(false) {
+            s.workspace.left_view = crate::LeftView::Files;
+            s.workspace.left_sidebar = true;
+        }
+    }
+    Ok(json!({"revealed": canon, "path": rel}))
 }
 
 fn show_in_system_explorer(s: &mut Session, v: OptPath) -> CmdResult {
@@ -625,23 +713,20 @@ fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
     if s.vault_root.as_ref().is_some_and(|r| *r != resolved) {
         leave_vault(s, v.discard == Some(true))?;
     }
+    if s.vault_root.as_ref() != Some(&resolved) {
+        s.explorer = crate::cmd::explorer::Explorer::default();
+    }
     s.vault_root = Some(resolved.clone());
     let temporary = v.temporary == Some(true);
     s.vault_temporary = temporary;
+    // This device's settings folder for the vault, when it chose another than `.pyrite`.
+    s.config_folder = s
+        .config_folders_file
+        .as_deref()
+        .and_then(|f| crate::recent::read_config_folders(f).remove(&resolved))
+        .filter(|_| !temporary);
     let index = crate::vault::reindex(s);
-    // The vault's appearance (`.pyrite/appearance.json`, themes, snippets) and options apply;
-    // a temporary vault has none (it starts from the defaults).
-    let (appearance, options, options_report) = match s.settings_dir() {
-        Some(dir) => {
-            let appearance = s.appearance.load(&s.access, &dir);
-            let (options, report) = crate::options::Options::load(&s.access, &dir);
-            (appearance, options, report)
-        }
-        None => (json!({"loaded": false}), crate::options::Options::default(), json!({"loaded": false})),
-    };
-    s.options = options;
-    s.property_types = crate::properties::load(&s.access, &resolved, s.settings_dir().as_deref());
-    s.appearance.scan_snippets(&s.access, s.settings_dir().as_deref());
+    let settings = load_settings(s);
     // Best effort: a list that can't be saved never keeps the vault from opening. A temporary
     // vault isn't listed (opened again from the list, it would be an ordinary vault).
     let remembered =
@@ -657,8 +742,28 @@ fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
         }
     }
     Ok(
-        json!({"vault": resolved, "temporary": temporary, "tree": tree, "index": index, "appearance": appearance, "options": options_report, "remembered": remembered, "tabs": tabs}),
+        json!({"vault": resolved, "temporary": temporary, "tree": tree, "index": index, "appearance": settings.get("appearance"), "options": settings.get("options"), "remembered": remembered, "tabs": tabs}),
     )
+}
+
+/// Read the vault's settings from its settings folder: the appearance (themes, snippets), the
+/// options, the property types. A temporary vault has none: it starts from the defaults.
+pub(crate) fn load_settings(s: &mut Session) -> Value {
+    let (appearance, options, options_report) = match s.settings_dir() {
+        Some(dir) => {
+            let appearance = s.appearance.load(&s.access, &dir);
+            let (options, report) = crate::options::Options::load(&s.access, &dir);
+            (appearance, options, report)
+        }
+        None => (json!({"loaded": false}), crate::options::Options::default(), json!({"loaded": false})),
+    };
+    s.options = options;
+    if let Some(root) = s.vault_root.clone() {
+        s.property_types = crate::properties::load(&s.access, &root, s.settings_dir().as_deref());
+    }
+    s.appearance.scan_snippets(&s.access, s.settings_dir().as_deref());
+    s.files_version = s.files_version.wrapping_add(1);
+    json!({"appearance": appearance, "options": options_report})
 }
 
 /// Another vault opens: the open one's notes close, so that none seems to belong to the new
@@ -794,6 +899,7 @@ fn complete_folder(s: &mut Session, v: CompleteFolder) -> CmdResult {
 fn vault_tree(s: &mut Session, _: NoParams) -> CmdResult {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
     let tree = io::scan_vault_sorted(&s.access, &root, s.options.file_sort)?;
+    let tree = if s.options.show_all_types { Some(tree) } else { crate::cmd::explorer::known_only(tree) };
     Ok(json!({"vault": root, "tree": tree}))
 }
 

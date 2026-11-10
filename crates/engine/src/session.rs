@@ -172,6 +172,16 @@ pub struct Session {
     /// this session keeps them ([`Session::keep_snapshots`]). `None` (the default): they can
     /// only be deleted for good.
     pub trash: Option<PathBuf>,
+    /// The system's trash, when this session may use it ([`Session::keep_snapshots`],
+    /// [`crate::system_trash`]). `None` (the default): Deleted files › System trash is refused.
+    pub system_trash: Option<PathBuf>,
+    /// The file explorer's folded folders, selection, and the row to show.
+    pub explorer: crate::cmd::explorer::Explorer,
+    /// This device's name for the vault's settings folder instead of `.pyrite` (Obsidian's
+    /// "Override config folder"), and the user's file of them, when this session keeps it
+    /// ([`Session::remember_vaults`]).
+    pub config_folder: Option<String>,
+    pub(crate) config_folders_file: Option<PathBuf>,
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
@@ -230,6 +240,10 @@ impl Session {
             system_language: None,
             snapshots: None,
             trash: None,
+            system_trash: None,
+            explorer: crate::cmd::explorer::Explorer::default(),
+            config_folder: None,
+            config_folders_file: None,
             files_version: 0,
             disk: crate::disk::Disk::default(),
             clipboard: String::new(),
@@ -249,15 +263,17 @@ impl Session {
         }
     }
 
-    /// The folder of the vault's own settings (`<vault>/.pyrite`): none without a vault, or
-    /// for a temporary vault, whose settings are never written.
+    /// The folder of the vault's own settings (`<vault>/.pyrite`, or this device's override):
+    /// none without a vault, or for a temporary vault, whose settings are never written.
     pub fn settings_dir(&self) -> Option<PathBuf> {
-        self.vault_root.as_ref().filter(|_| !self.vault_temporary).map(|r| r.join(crate::appearance::SETTINGS_DIR))
+        let name = self.config_folder.as_deref().unwrap_or(crate::appearance::SETTINGS_DIR);
+        self.vault_root.as_ref().filter(|_| !self.vault_temporary).map(|r| r.join(name))
     }
 
     /// Keep the user's list of recent vaults (the app and the CLI do; see [`crate::recent`]).
     pub fn remember_vaults(&mut self) {
         self.recent_vaults = crate::io::cache_dir().map(|d| d.join(crate::recent::FILE));
+        self.config_folders_file = crate::io::cache_dir().map(|d| d.join(crate::recent::CONFIG_FOLDERS_FILE));
     }
 
     /// Keep the commands run lately from the palette between sessions (the desktop app does).
@@ -288,6 +304,7 @@ impl Session {
     pub fn keep_snapshots(&mut self) {
         self.snapshots = crate::io::cache_dir().map(|d| d.join(crate::recovery::DIR));
         self.trash = crate::io::cache_dir().map(|d| d.join(crate::cmd::file::TEMPORARY_TRASH));
+        self.system_trash = crate::system_trash::home_trash();
     }
 
     /// Save the vault's open tabs as they change, and reopen them when the vault opens (the

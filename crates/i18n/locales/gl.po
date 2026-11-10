@@ -3201,3 +3201,138 @@ msgstr "Converter en Markdown o HTML pegado"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "O texto con formato pegado da web ou dunha suite ofimática convértese en Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Mostrar automaticamente o ficheiro activo"
+
+msgid "Auto-reveal the Active File"
+msgstr "Mostrar automaticamente o ficheiro activo"
+
+msgid "Collapse All"
+msgstr "Contraer todo"
+
+msgid "Confirm file deletion"
+msgstr "Confirmar a eliminación de ficheiros"
+
+msgid "Confirm File Deletion"
+msgstr "Confirmar a eliminación de ficheiros"
+
+msgid "Deleted files"
+msgstr "Ficheiros eliminados"
+
+msgid "Deleted Files"
+msgstr "Ficheiros eliminados"
+
+msgid "Delete for good"
+msgstr "Eliminar definitivamente"
+
+msgid "Deleting a file asks first"
+msgstr "Eliminar un ficheiro pide confirmación antes"
+
+msgid "Excluded files"
+msgstr "Ficheiros excluídos"
+
+msgid "Excluded Files"
+msgstr "Ficheiros excluídos"
+
+msgid "Expand All"
+msgstr "Expandir todo"
+
+msgid "File › Explorer"
+msgstr "Ficheiro › Explorador"
+
+msgid "Fold or Unfold Folder"
+msgstr "Contraer ou expandir cartafol"
+
+msgid "Move Files into Folder"
+msgstr "Mover ficheiros a un cartafol"
+
+msgid "Move to system trash"
+msgstr "Mover ao lixo do sistema"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Mover ao cartafol .trash da caixa forte"
+
+msgid "Open in Default App"
+msgstr "Abrir na aplicación predeterminada"
+
+msgid "Open to the Right"
+msgstr "Abrir á dereita"
+
+msgid "Override config folder"
+msgstr "Substituír o cartafol de configuración"
+
+msgid "Override Config Folder"
+msgstr "Substituír o cartafol de configuración"
+
+msgid "Rebuild"
+msgstr "Reconstruír"
+
+msgid "Rebuild vault cache"
+msgstr "Reconstruír a caché da caixa forte"
+
+msgid "Rebuild Vault Cache"
+msgstr "Reconstruír a caché da caixa forte"
+
+msgid "Select Several Files"
+msgstr "Seleccionar varios ficheiros"
+
+msgid "Show all file types"
+msgstr "Mostrar todos os tipos de ficheiro"
+
+msgid "Show All File Types"
+msgstr "Mostrar todos os tipos de ficheiro"
+
+msgid "Where a deleted file goes"
+msgstr "Onde vai un ficheiro eliminado"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Fóra da busca, do grafo e das mencións sen ligar, ao final das suxestións. Un por liña: o inicio dunha ruta (Archive/), ou /unha expresión regular/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Volver ler cada nota do seu ficheiro: ligazóns, etiquetas, títulos"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "O explorador mostra todos os ficheiros; desactivado, só notas, lenzos, imaxes e multimedia"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "O explorador abre os cartafoles da nota aberta e desprázase ata ela"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Este dispositivo le a configuración da caixa forte deste cartafol (o nome comeza por un punto) en vez de .pyrite; baleiro: .pyrite"
+
+msgid "Delete files"
+msgstr "Eliminar ficheiros"
+
+msgid "Delete folder"
+msgstr "Eliminar cartafol"
+
+msgid "Delete {n} files?"
+msgstr "Eliminar {n} ficheiros?"
+
+msgid "Move files to…"
+msgstr "Mover ficheiros a…"
+
+msgid "Move folder to…"
+msgstr "Mover cartafol a…"
+
+msgid "{n} files"
+msgstr "{n} ficheiros"
+
+msgid "Show in system explorer"
+msgstr "Mostrar no explorador do sistema"
+
+msgid "Open to the right"
+msgstr "Abrir á dereita"
+
+msgid "Open in default app"
+msgstr "Abrir na aplicación predeterminada"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Pódese recuperar do cartafol de caché de Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Vai ao lixo do sistema."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Elimínase definitivamente e non se pode recuperar."

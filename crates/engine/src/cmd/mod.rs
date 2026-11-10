@@ -10,6 +10,7 @@ pub mod caret;
 pub mod cursors;
 pub mod document;
 pub mod edit;
+pub mod explorer;
 pub mod file;
 pub mod format;
 pub mod graph;
@@ -72,6 +73,7 @@ pub fn registry() -> Registry {
     v.extend(replace::specs());
     v.extend(document::specs());
     v.extend(file::specs());
+    v.extend(explorer::specs());
     v.extend(tools::specs());
     v.extend(workspace::specs());
     v.extend(appearance::specs());

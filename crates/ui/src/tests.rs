@@ -2328,14 +2328,14 @@ fn confirmations_have_their_default_button_focused() {
     let (dir, s) = vault("confirmfocus");
     let mut h = harness(s);
     h.run();
-    h.state_mut().confirm_delete = Some("A.md".into());
+    h.state_mut().confirm_delete = Some(vec!["A.md".into()]);
     h.run();
     h.key_press(Key::Tab);
     h.run();
     h.key_press(Key::Enter);
     h.run();
     assert!(h.state().confirm_delete.is_none() && dir.join("A.md").exists(), "Tab, Enter: Cancel");
-    h.state_mut().confirm_delete = Some("A.md".into());
+    h.state_mut().confirm_delete = Some(vec!["A.md".into()]);
     h.run();
     h.key_press(Key::Enter);
     h.run();
@@ -3788,4 +3788,34 @@ fn the_clipboard_html_goes_with_a_paste_but_not_a_plain_one() {
     h.event_modifiers(egui::Event::Paste("x".into()), Modifiers::COMMAND | Modifiers::SHIFT);
     h.run();
     assert_eq!(h.state().session.tab.doc.plain_text(), "x");
+}
+
+/// The explorer (#28): Alt+click selects, a row dragged onto a folder moves into it (with the
+/// rows selected with it), deleting asks only when the setting says so.
+#[test]
+fn explorer_rows_are_selected_dragged_and_deleted() {
+    let (dir, mut s) = vault("explorer-drag");
+    std::fs::write(dir.join("C.md"), "").unwrap();
+    s.run("vault.rebuildCache", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    for name in ["A", "C"] {
+        h.get_by_label(name).click_modifiers(Modifiers::ALT);
+        h.run();
+    }
+    let selected: Vec<String> = h.state().session.explorer.selected.iter().cloned().collect();
+    assert_eq!(selected, ["A.md", "C.md"]);
+    // Dragged onto `sub`: both go.
+    let (from, to) = (h.get_by_label("A").rect().center(), h.get_by_label("sub").rect().center());
+    drag(&mut h, from, to);
+    h.run();
+    assert!(dir.join("sub/A.md").exists() && dir.join("sub/C.md").exists(), "moved into sub/");
+    assert!(h.state().session.explorer.selected.is_empty());
+
+    // Without confirmation, at once.
+    h.state_mut().session.run("files.setConfirmDelete", &json!({"value": false})).unwrap();
+    h.state_mut().panel_ask(crate::shell::Ask::Delete("sub/C.md".into()));
+    h.run();
+    assert!(h.state().confirm_delete.is_none() && dir.join(".trash/C.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
 }

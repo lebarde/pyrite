@@ -117,6 +117,33 @@ impl PropertiesDisplay {
     }
 }
 
+/// Where a deleted file goes (Obsidian's "Deleted files").
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum DeletedLocation {
+    /// The system's trash ([`crate::system_trash`]).
+    System,
+    /// The vault's `.trash` folder (Pyrite's default since its first version; Obsidian's is the
+    /// system's trash).
+    #[default]
+    Vault,
+    /// Deleted for good.
+    Permanent,
+}
+
+impl DeletedLocation {
+    pub fn name(self) -> &'static str {
+        match self {
+            DeletedLocation::System => "system",
+            DeletedLocation::Vault => "vault",
+            DeletedLocation::Permanent => "permanent",
+        }
+    }
+}
+
+/// The most entries of the excluded files.
+pub const MAX_EXCLUDED: usize = 100;
+
 /// The name of a new note until the user chooses another (Settings › Files and links).
 pub const DEFAULT_NOTE_NAME: &str = "Untitled";
 /// Spaces in a level of indent unless the user says otherwise (a common editor default).
@@ -199,6 +226,18 @@ pub struct Options {
     pub snapshot_days: u32,
     /// The commands whose key differs from the default, by id, with their key (`""`: none).
     pub hotkeys: BTreeMap<String, String>,
+    /// The file explorer shows the active note: its folders open, its row scrolled to.
+    pub auto_reveal: bool,
+    /// Deleting a file asks first.
+    pub confirm_delete: bool,
+    /// The file explorer lists every file (off: only those Pyrite opens or shows).
+    pub show_all_types: bool,
+    /// Where a deleted file goes.
+    pub deleted_location: DeletedLocation,
+    /// Files kept out of search, the graph and unlinked mentions, and put last among
+    /// suggestions: a path's start (`Archive/`), or a `/regular expression/`
+    /// ([`crate::excluded`]).
+    pub excluded: Vec<String>,
 }
 
 impl Default for Options {
@@ -239,6 +278,12 @@ impl Default for Options {
             snapshot_minutes: 5,
             snapshot_days: 7,
             hotkeys: BTreeMap::new(),
+            auto_reveal: false,
+            confirm_delete: true,
+            // Pyrite listed every file before the setting existed (Obsidian's default is off).
+            show_all_types: true,
+            deleted_location: DeletedLocation::Vault,
+            excluded: Vec::new(),
         }
     }
 }
@@ -291,6 +336,9 @@ impl Options {
         if name.is_empty() || pyrite_model::forbidden_name_char(name).is_some() || name.starts_with('.') {
             self.new_note_name = DEFAULT_NOTE_NAME.into();
         }
+        // An entry that can't be read is dropped, the others keep working.
+        let excluded = std::mem::take(&mut self.excluded).into_iter().take(MAX_EXCLUDED);
+        self.excluded = excluded.filter(|e| crate::excluded::check(e).is_ok()).collect();
         self.indent_width = self.indent_width.clamp(1, MAX_INDENT_WIDTH);
         self.local_graph_depth = self.local_graph_depth.clamp(1, crate::graph_view::MAX_DEPTH);
         self.graph = std::mem::take(&mut self.graph).clamped();

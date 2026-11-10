@@ -225,7 +225,9 @@ fn mentions(s: &mut Session, v: Mentions) -> CmdResult {
     if v.unlinked.unwrap_or(true) {
         let names = names_of(s, &target);
         let linking: std::collections::BTreeSet<VaultPath> = s.graph.backlinks(&target).into_iter().collect();
-        let notes: Vec<&VaultPath> = s.graph.notes().filter(|n| **n != target && !linking.contains(*n)).collect();
+        let excluded = crate::excluded::Filter::of(s);
+        let notes: Vec<&VaultPath> =
+            s.graph.notes().filter(|n| **n != target && !linking.contains(*n) && !excluded.hides(n.as_str())).collect();
         // Every other note is read: in batches shared out between the cores, kept in the
         // vault's order (the first notes found are the same as one by one), stopping once
         // there are enough.
@@ -317,8 +319,13 @@ fn outgoing(s: &mut Session, v: Outgoing) -> CmdResult {
     if let Some(doc) = load(s, &source) {
         let linked: std::collections::BTreeSet<&VaultPath> =
             s.graph.outgoing.get(&source).into_iter().flatten().filter_map(|l| s.graph.resolve(&l.target)).collect();
+        let excluded = crate::excluded::Filter::of(s);
         for note in s.graph.notes() {
-            if *note == source || linked.contains(note) || mentions.len() >= MAX_MENTION_NOTES {
+            if *note == source
+                || linked.contains(note)
+                || excluded.hides(note.as_str())
+                || mentions.len() >= MAX_MENTION_NOTES
+            {
                 continue;
             }
             let name = note.note_name();

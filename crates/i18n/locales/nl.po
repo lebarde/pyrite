@@ -3204,3 +3204,138 @@ msgstr "Geplakte HTML omzetten naar Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Opgemaakte tekst van het web of uit een kantoorpakket wordt Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Actief bestand automatisch tonen"
+
+msgid "Auto-reveal the Active File"
+msgstr "Actief bestand automatisch tonen"
+
+msgid "Collapse All"
+msgstr "Alles inklappen"
+
+msgid "Confirm file deletion"
+msgstr "Verwijderen van bestanden bevestigen"
+
+msgid "Confirm File Deletion"
+msgstr "Verwijderen van bestanden bevestigen"
+
+msgid "Deleted files"
+msgstr "Verwijderde bestanden"
+
+msgid "Deleted Files"
+msgstr "Verwijderde bestanden"
+
+msgid "Delete for good"
+msgstr "Definitief verwijderen"
+
+msgid "Deleting a file asks first"
+msgstr "Een bestand verwijderen vraagt eerst om bevestiging"
+
+msgid "Excluded files"
+msgstr "Uitgesloten bestanden"
+
+msgid "Excluded Files"
+msgstr "Uitgesloten bestanden"
+
+msgid "Expand All"
+msgstr "Alles uitklappen"
+
+msgid "File › Explorer"
+msgstr "Bestand › Verkenner"
+
+msgid "Fold or Unfold Folder"
+msgstr "Map in- of uitklappen"
+
+msgid "Move Files into Folder"
+msgstr "Bestanden naar map verplaatsen"
+
+msgid "Move to system trash"
+msgstr "Naar de prullenbak van het systeem"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Naar de map .trash van de kluis"
+
+msgid "Open in Default App"
+msgstr "Openen in standaardapp"
+
+msgid "Open to the Right"
+msgstr "Rechts openen"
+
+msgid "Override config folder"
+msgstr "Configuratiemap vervangen"
+
+msgid "Override Config Folder"
+msgstr "Configuratiemap vervangen"
+
+msgid "Rebuild"
+msgstr "Opnieuw opbouwen"
+
+msgid "Rebuild vault cache"
+msgstr "Kluiscache opnieuw opbouwen"
+
+msgid "Rebuild Vault Cache"
+msgstr "Kluiscache opnieuw opbouwen"
+
+msgid "Select Several Files"
+msgstr "Meerdere bestanden selecteren"
+
+msgid "Show all file types"
+msgstr "Alle bestandstypen tonen"
+
+msgid "Show All File Types"
+msgstr "Alle bestandstypen tonen"
+
+msgid "Where a deleted file goes"
+msgstr "Waar een verwijderd bestand heen gaat"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Buiten zoeken, de graaf en niet-gelinkte vermeldingen, als laatste in suggesties. Eén per regel: het begin van een pad (Archive/), of /een reguliere expressie/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Elke notitie opnieuw uit haar bestand lezen: links, tags, koppen"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "De verkenner toont elk bestand; uit: alleen notities, canvassen, afbeeldingen en media"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "De verkenner opent de mappen van de geopende notitie en scrolt ernaartoe"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Dit apparaat leest de instellingen van de kluis uit deze map (naam begint met een punt) in plaats van .pyrite; leeg: .pyrite"
+
+msgid "Delete files"
+msgstr "Bestanden verwijderen"
+
+msgid "Delete folder"
+msgstr "Map verwijderen"
+
+msgid "Delete {n} files?"
+msgstr "{n} bestanden verwijderen?"
+
+msgid "Move files to…"
+msgstr "Bestanden verplaatsen naar…"
+
+msgid "Move folder to…"
+msgstr "Map verplaatsen naar…"
+
+msgid "{n} files"
+msgstr "{n} bestanden"
+
+msgid "Show in system explorer"
+msgstr "Tonen in systeemverkenner"
+
+msgid "Open to the right"
+msgstr "Rechts openen"
+
+msgid "Open in default app"
+msgstr "Openen in standaardapp"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Het is terug te halen uit de cachemap van Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Het gaat naar de prullenbak van het systeem."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Het wordt definitief verwijderd en is niet terug te halen."

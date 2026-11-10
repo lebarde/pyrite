@@ -3205,3 +3205,138 @@ msgstr "Преобразувай поставения HTML в Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Форматиран текст, поставен от уеб или офис пакет, става Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Автоматично показване на активния файл"
+
+msgid "Auto-reveal the Active File"
+msgstr "Автоматично показване на активния файл"
+
+msgid "Collapse All"
+msgstr "Свиване на всички"
+
+msgid "Confirm file deletion"
+msgstr "Потвърждаване на изтриването на файлове"
+
+msgid "Confirm File Deletion"
+msgstr "Потвърждаване на изтриването на файлове"
+
+msgid "Deleted files"
+msgstr "Изтрити файлове"
+
+msgid "Deleted Files"
+msgstr "Изтрити файлове"
+
+msgid "Delete for good"
+msgstr "Изтриване завинаги"
+
+msgid "Deleting a file asks first"
+msgstr "Изтриването на файл първо иска потвърждение"
+
+msgid "Excluded files"
+msgstr "Изключени файлове"
+
+msgid "Excluded Files"
+msgstr "Изключени файлове"
+
+msgid "Expand All"
+msgstr "Разгъване на всички"
+
+msgid "File › Explorer"
+msgstr "Файл › Изследовател"
+
+msgid "Fold or Unfold Folder"
+msgstr "Свиване или разгъване на папка"
+
+msgid "Move Files into Folder"
+msgstr "Преместване на файлове в папка"
+
+msgid "Move to system trash"
+msgstr "Преместване в системното кошче"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Преместване в папката .trash на хранилището"
+
+msgid "Open in Default App"
+msgstr "Отваряне в приложението по подразбиране"
+
+msgid "Open to the Right"
+msgstr "Отваряне вдясно"
+
+msgid "Override config folder"
+msgstr "Замяна на папката с настройки"
+
+msgid "Override Config Folder"
+msgstr "Замяна на папката с настройки"
+
+msgid "Rebuild"
+msgstr "Повторно изграждане"
+
+msgid "Rebuild vault cache"
+msgstr "Повторно изграждане на кеша на хранилището"
+
+msgid "Rebuild Vault Cache"
+msgstr "Повторно изграждане на кеша на хранилището"
+
+msgid "Select Several Files"
+msgstr "Избиране на няколко файла"
+
+msgid "Show all file types"
+msgstr "Показване на всички типове файлове"
+
+msgid "Show All File Types"
+msgstr "Показване на всички типове файлове"
+
+msgid "Where a deleted file goes"
+msgstr "Къде отива изтрит файл"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Изключени от търсенето, графа и несвързаните споменавания, последни в предложенията. По един на ред: началото на път (Archive/) или /регулярен израз/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Повторно прочитане на всяка бележка от файла ѝ: връзки, етикети, заглавия"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Изследователят показва всички файлове; изключено: само бележки, платна, изображения и медия"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Изследователят отваря папките на отворената бележка и превърта до нея"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Това устройство чете настройките на хранилището от тази папка (името започва с точка) вместо от .pyrite; празно: .pyrite"
+
+msgid "Delete files"
+msgstr "Изтриване на файловете"
+
+msgid "Delete folder"
+msgstr "Изтриване на папката"
+
+msgid "Delete {n} files?"
+msgstr "Да се изтрият ли {n} файла?"
+
+msgid "Move files to…"
+msgstr "Преместване на файловете в…"
+
+msgid "Move folder to…"
+msgstr "Преместване на папката в…"
+
+msgid "{n} files"
+msgstr "{n} файла"
+
+msgid "Show in system explorer"
+msgstr "Показване във файловия мениджър на системата"
+
+msgid "Open to the right"
+msgstr "Отваряне вдясно"
+
+msgid "Open in default app"
+msgstr "Отваряне в приложението по подразбиране"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Може да се възстанови от кеш папката на Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Отива в системното кошче."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Изтрива се завинаги и не може да се възстанови."

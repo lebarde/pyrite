@@ -3196,3 +3196,138 @@ msgstr "Tukar HTML yang ditampal kepada Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Teks berformat dari web atau suite pejabat menjadi Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Tunjukkan fail aktif secara automatik"
+
+msgid "Auto-reveal the Active File"
+msgstr "Tunjukkan fail aktif secara automatik"
+
+msgid "Collapse All"
+msgstr "Kuncupkan semua"
+
+msgid "Confirm file deletion"
+msgstr "Sahkan pemadaman fail"
+
+msgid "Confirm File Deletion"
+msgstr "Sahkan pemadaman fail"
+
+msgid "Deleted files"
+msgstr "Fail yang dipadam"
+
+msgid "Deleted Files"
+msgstr "Fail yang dipadam"
+
+msgid "Delete for good"
+msgstr "Padam secara kekal"
+
+msgid "Deleting a file asks first"
+msgstr "Memadam fail meminta pengesahan dahulu"
+
+msgid "Excluded files"
+msgstr "Fail yang dikecualikan"
+
+msgid "Excluded Files"
+msgstr "Fail yang dikecualikan"
+
+msgid "Expand All"
+msgstr "Kembangkan semua"
+
+msgid "File › Explorer"
+msgstr "Fail › Penjelajah"
+
+msgid "Fold or Unfold Folder"
+msgstr "Kuncupkan atau kembangkan folder"
+
+msgid "Move Files into Folder"
+msgstr "Alihkan fail ke folder"
+
+msgid "Move to system trash"
+msgstr "Alihkan ke tong sampah sistem"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Alihkan ke folder .trash brankas"
+
+msgid "Open in Default App"
+msgstr "Buka dalam aplikasi lalai"
+
+msgid "Open to the Right"
+msgstr "Buka di sebelah kanan"
+
+msgid "Override config folder"
+msgstr "Gantikan folder konfigurasi"
+
+msgid "Override Config Folder"
+msgstr "Gantikan folder konfigurasi"
+
+msgid "Rebuild"
+msgstr "Bina semula"
+
+msgid "Rebuild vault cache"
+msgstr "Bina semula cache brankas"
+
+msgid "Rebuild Vault Cache"
+msgstr "Bina semula cache brankas"
+
+msgid "Select Several Files"
+msgstr "Pilih beberapa fail"
+
+msgid "Show all file types"
+msgstr "Tunjukkan semua jenis fail"
+
+msgid "Show All File Types"
+msgstr "Tunjukkan semua jenis fail"
+
+msgid "Where a deleted file goes"
+msgstr "Ke mana fail yang dipadam pergi"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Dikecualikan daripada carian, graf dan sebutan tanpa pautan, terakhir dalam cadangan. Satu setiap baris: permulaan laluan (Archive/), atau /ungkapan nalar/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Baca semula setiap nota daripada failnya: pautan, tag, tajuk"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Penjelajah menyenaraikan semua fail; jika dimatikan, hanya nota, kanvas, gambar dan media"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Penjelajah membuka folder nota yang anda buka dan menatal kepadanya"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Peranti ini membaca tetapan brankas daripada folder ini (namanya bermula dengan titik) dan bukan .pyrite; kosong: .pyrite"
+
+msgid "Delete files"
+msgstr "Padam fail"
+
+msgid "Delete folder"
+msgstr "Padam folder"
+
+msgid "Delete {n} files?"
+msgstr "Padam {n} fail?"
+
+msgid "Move files to…"
+msgstr "Alihkan fail ke…"
+
+msgid "Move folder to…"
+msgstr "Alihkan folder ke…"
+
+msgid "{n} files"
+msgstr "{n} fail"
+
+msgid "Show in system explorer"
+msgstr "Tunjukkan dalam penjelajah fail sistem"
+
+msgid "Open to the right"
+msgstr "Buka di sebelah kanan"
+
+msgid "Open in default app"
+msgstr "Buka dalam aplikasi lalai"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Ia boleh dipulihkan daripada folder cache Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Ia pergi ke tong sampah sistem."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Ia dipadam secara kekal dan tidak boleh dipulihkan."

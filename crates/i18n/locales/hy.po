@@ -3202,3 +3202,138 @@ msgstr "Փոխարկել տեղադրված HTML-ը Markdown-ի"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Վեբից կամ գրասենյակային փաթեթից տեղադրված ձևաչափված տեքստը դառնում է Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Ինքնաբար ցույց տալ ակտիվ ֆայլը"
+
+msgid "Auto-reveal the Active File"
+msgstr "Ինքնաբար ցույց տալ ակտիվ ֆայլը"
+
+msgid "Collapse All"
+msgstr "Ծալել բոլորը"
+
+msgid "Confirm file deletion"
+msgstr "Հաստատել ֆայլերի ջնջումը"
+
+msgid "Confirm File Deletion"
+msgstr "Հաստատել ֆայլերի ջնջումը"
+
+msgid "Deleted files"
+msgstr "Ջնջված ֆայլեր"
+
+msgid "Deleted Files"
+msgstr "Ջնջված ֆայլեր"
+
+msgid "Delete for good"
+msgstr "Ջնջել ընդմիշտ"
+
+msgid "Deleting a file asks first"
+msgstr "Ֆայլը ջնջելուց առաջ հաստատում է պահանջվում"
+
+msgid "Excluded files"
+msgstr "Բացառված ֆայլեր"
+
+msgid "Excluded Files"
+msgstr "Բացառված ֆայլեր"
+
+msgid "Expand All"
+msgstr "Բացել բոլորը"
+
+msgid "File › Explorer"
+msgstr "Ֆայլ › Զննիչ"
+
+msgid "Fold or Unfold Folder"
+msgstr "Ծալել կամ բացել թղթապանակը"
+
+msgid "Move Files into Folder"
+msgstr "Տեղափոխել ֆայլերը թղթապանակ"
+
+msgid "Move to system trash"
+msgstr "Տեղափոխել համակարգի աղբարկղ"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Տեղափոխել պահոցի .trash թղթապանակ"
+
+msgid "Open in Default App"
+msgstr "Բացել լռելյայն հավելվածում"
+
+msgid "Open to the Right"
+msgstr "Բացել աջում"
+
+msgid "Override config folder"
+msgstr "Փոխարինել կարգավորումների թղթապանակը"
+
+msgid "Override Config Folder"
+msgstr "Փոխարինել կարգավորումների թղթապանակը"
+
+msgid "Rebuild"
+msgstr "Վերակառուցել"
+
+msgid "Rebuild vault cache"
+msgstr "Վերակառուցել պահոցի քեշը"
+
+msgid "Rebuild Vault Cache"
+msgstr "Վերակառուցել պահոցի քեշը"
+
+msgid "Select Several Files"
+msgstr "Ընտրել մի քանի ֆայլ"
+
+msgid "Show all file types"
+msgstr "Ցույց տալ ֆայլերի բոլոր տեսակները"
+
+msgid "Show All File Types"
+msgstr "Ցույց տալ ֆայլերի բոլոր տեսակները"
+
+msgid "Where a deleted file goes"
+msgstr "Ուր է գնում ջնջված ֆայլը"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Դուրս են որոնումից, գրաֆից և չկապված հիշատակումներից, վերջինն են առաջարկներում։ Մեկը մեկ տողում՝ ուղու սկիզբ (Archive/) կամ /կանոնավոր արտահայտություն/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Կրկին կարդալ յուրաքանչյուր նշում իր ֆայլից՝ հղումներ, պիտակներ, վերնագրեր"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Զննիչը ցույց է տալիս բոլոր ֆայլերը. անջատված՝ միայն նշումներ, կտավներ, պատկերներ և մեդիա"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Զննիչը բացում է բացված նշման թղթապանակները և ոլորում դեպի այն"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Այս սարքը պահոցի կարգավորումները կարդում է այս թղթապանակից (անունը սկսվում է կետով)՝ .pyrite-ի փոխարեն. դատարկ՝ .pyrite"
+
+msgid "Delete files"
+msgstr "Ջնջել ֆայլերը"
+
+msgid "Delete folder"
+msgstr "Ջնջել թղթապանակը"
+
+msgid "Delete {n} files?"
+msgstr "Ջնջե՞լ {n} ֆայլ"
+
+msgid "Move files to…"
+msgstr "Տեղափոխել ֆայլերը…"
+
+msgid "Move folder to…"
+msgstr "Տեղափոխել թղթապանակը…"
+
+msgid "{n} files"
+msgstr "{n} ֆայլ"
+
+msgid "Show in system explorer"
+msgstr "Ցույց տալ համակարգի ֆայլային զննիչում"
+
+msgid "Open to the right"
+msgstr "Բացել աջում"
+
+msgid "Open in default app"
+msgstr "Բացել լռելյայն հավելվածում"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Այն կարելի է վերականգնել Pyrite-ի քեշի թղթապանակից։"
+
+msgid "It goes to the system's trash."
+msgstr "Այն գնում է համակարգի աղբարկղ։"
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Այն ջնջվում է ընդմիշտ և չի կարող վերականգնվել։"

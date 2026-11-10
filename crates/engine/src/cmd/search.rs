@@ -163,6 +163,9 @@ pub fn search(s: &Session, raw: &str, case_sensitive: bool, limit: usize) -> Cmd
     let limit = limit.clamp(1, MAX_SEARCH_RESULTS);
     let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
     let mut notes = vault_notes(s);
+    // Excluded files stay out of search.
+    let excluded = crate::excluded::Filter::of(s);
+    notes.retain(|n| !excluded.hides(n.as_str()));
     if notes.is_empty() && s.vault_root.is_none() {
         // No vault: the open document alone.
         notes.push(
@@ -412,7 +415,15 @@ fn quick_switcher(s: &mut Session, v: Switcher) -> CmdResult {
             fuzzy.score_named(n.note_name(), full).map(|sc| (sc, n))
         })
         .collect();
-    found.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.as_str().cmp(b.1.as_str())));
+    // Excluded files come last.
+    let excluded = crate::excluded::Filter::of(s);
+    found.sort_by(|a, b| {
+        excluded
+            .hides(a.1.as_str())
+            .cmp(&excluded.hides(b.1.as_str()))
+            .then_with(|| b.0.cmp(&a.0))
+            .then_with(|| a.1.as_str().cmp(b.1.as_str()))
+    });
     let filtered: Vec<String> = found.iter().map(|(_, p)| p.as_str().to_string()).collect();
     Ok(json!({
         "query": query,

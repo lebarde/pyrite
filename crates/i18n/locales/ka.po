@@ -3199,3 +3199,138 @@ msgstr "ჩასმული HTML-ის Markdown-ად გარდაქმ�
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "ვებიდან ან საოფისე პაკეტიდან ჩასმული ფორმატირებული ტექსტი ხდება Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "აქტიური ფაილის ავტომატური ჩვენება"
+
+msgid "Auto-reveal the Active File"
+msgstr "აქტიური ფაილის ავტომატური ჩვენება"
+
+msgid "Collapse All"
+msgstr "ყველას აკეცვა"
+
+msgid "Confirm file deletion"
+msgstr "ფაილების წაშლის დადასტურება"
+
+msgid "Confirm File Deletion"
+msgstr "ფაილების წაშლის დადასტურება"
+
+msgid "Deleted files"
+msgstr "წაშლილი ფაილები"
+
+msgid "Deleted Files"
+msgstr "წაშლილი ფაილები"
+
+msgid "Delete for good"
+msgstr "სამუდამოდ წაშლა"
+
+msgid "Deleting a file asks first"
+msgstr "ფაილის წაშლამდე დადასტურება მოითხოვება"
+
+msgid "Excluded files"
+msgstr "გამორიცხული ფაილები"
+
+msgid "Excluded Files"
+msgstr "გამორიცხული ფაილები"
+
+msgid "Expand All"
+msgstr "ყველას გაშლა"
+
+msgid "File › Explorer"
+msgstr "ფაილი › მკვლევარი"
+
+msgid "Fold or Unfold Folder"
+msgstr "საქაღალდის აკეცვა ან გაშლა"
+
+msgid "Move Files into Folder"
+msgstr "ფაილების გადატანა საქაღალდეში"
+
+msgid "Move to system trash"
+msgstr "სისტემის ნაგავში გადატანა"
+
+msgid "Move to the vault's .trash folder"
+msgstr "საცავის .trash საქაღალდეში გადატანა"
+
+msgid "Open in Default App"
+msgstr "ნაგულისხმევ აპში გახსნა"
+
+msgid "Open to the Right"
+msgstr "მარჯვნივ გახსნა"
+
+msgid "Override config folder"
+msgstr "პარამეტრების საქაღალდის ჩანაცვლება"
+
+msgid "Override Config Folder"
+msgstr "პარამეტრების საქაღალდის ჩანაცვლება"
+
+msgid "Rebuild"
+msgstr "ხელახლა აგება"
+
+msgid "Rebuild vault cache"
+msgstr "საცავის ქეშის ხელახლა აგება"
+
+msgid "Rebuild Vault Cache"
+msgstr "საცავის ქეშის ხელახლა აგება"
+
+msgid "Select Several Files"
+msgstr "რამდენიმე ფაილის არჩევა"
+
+msgid "Show all file types"
+msgstr "ყველა ტიპის ფაილის ჩვენება"
+
+msgid "Show All File Types"
+msgstr "ყველა ტიპის ფაილის ჩვენება"
+
+msgid "Where a deleted file goes"
+msgstr "სად მიდის წაშლილი ფაილი"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "გამორიცხულია ძიებიდან, გრაფიდან და დაუკავშირებელი ხსენებებიდან, ბოლოა შეთავაზებებში. თითო ხაზზე: ბილიკის დასაწყისი (Archive/) ან /რეგულარული გამოსახულება/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "ყოველი ჩანაწერის ხელახლა წაკითხვა მისი ფაილიდან: ბმულები, ტეგები, სათაურები"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "მკვლევარი ყველა ფაილს აჩვენებს; გამორთულისას მხოლოდ ჩანაწერებს, ტილოებს, სურათებსა და მედიას"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "მკვლევარი ხსნის გახსნილი ჩანაწერის საქაღალდეებს და გადაახვევს მასთან"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "ეს მოწყობილობა საცავის პარამეტრებს .pyrite-ის ნაცვლად ამ საქაღალდიდან კითხულობს (სახელი წერტილით იწყება); ცარიელი: .pyrite"
+
+msgid "Delete files"
+msgstr "ფაილების წაშლა"
+
+msgid "Delete folder"
+msgstr "საქაღალდის წაშლა"
+
+msgid "Delete {n} files?"
+msgstr "წაიშალოს {n} ფაილი?"
+
+msgid "Move files to…"
+msgstr "ფაილების გადატანა…"
+
+msgid "Move folder to…"
+msgstr "საქაღალდის გადატანა…"
+
+msgid "{n} files"
+msgstr "{n} ფაილი"
+
+msgid "Show in system explorer"
+msgstr "სისტემის ფაილ-მკვლევარში ჩვენება"
+
+msgid "Open to the right"
+msgstr "მარჯვნივ გახსნა"
+
+msgid "Open in default app"
+msgstr "ნაგულისხმევ აპში გახსნა"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "მისი აღდგენა შესაძლებელია Pyrite-ის ქეშის საქაღალდიდან."
+
+msgid "It goes to the system's trash."
+msgstr "ის სისტემის ნაგავში გადადის."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "ის სამუდამოდ იშლება და მისი აღდგენა შეუძლებელია."

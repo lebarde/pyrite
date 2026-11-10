@@ -3209,3 +3209,138 @@ msgstr "Ikkonverti l-HTML imwaħħal f'Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Test ifformattjat mill-web jew minn suite tal-uffiċċju jsir Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Uri awtomatikament il-fajl attiv"
+
+msgid "Auto-reveal the Active File"
+msgstr "Uri awtomatikament il-fajl attiv"
+
+msgid "Collapse All"
+msgstr "Ikkollassa kollox"
+
+msgid "Confirm file deletion"
+msgstr "Ikkonferma t-tħassir tal-fajls"
+
+msgid "Confirm File Deletion"
+msgstr "Ikkonferma t-tħassir tal-fajls"
+
+msgid "Deleted files"
+msgstr "Fajls imħassra"
+
+msgid "Deleted Files"
+msgstr "Fajls imħassra"
+
+msgid "Delete for good"
+msgstr "Ħassar għal kollox"
+
+msgid "Deleting a file asks first"
+msgstr "It-tħassir ta' fajl jitlob konferma l-ewwel"
+
+msgid "Excluded files"
+msgstr "Fajls esklużi"
+
+msgid "Excluded Files"
+msgstr "Fajls esklużi"
+
+msgid "Expand All"
+msgstr "Espandi kollox"
+
+msgid "File › Explorer"
+msgstr "Fajl › Esploratur"
+
+msgid "Fold or Unfold Folder"
+msgstr "Ikkollassa jew espandi l-folder"
+
+msgid "Move Files into Folder"
+msgstr "Mexxi l-fajls f'folder"
+
+msgid "Move to system trash"
+msgstr "Mexxi fil-landa tal-iskart tas-sistema"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Mexxi fil-folder .trash tal-kaxxaforti"
+
+msgid "Open in Default App"
+msgstr "Iftaħ fl-app awtomatika"
+
+msgid "Open to the Right"
+msgstr "Iftaħ fuq il-lemin"
+
+msgid "Override config folder"
+msgstr "Issostitwixxi l-folder tal-konfigurazzjoni"
+
+msgid "Override Config Folder"
+msgstr "Issostitwixxi l-folder tal-konfigurazzjoni"
+
+msgid "Rebuild"
+msgstr "Erġa' ibni"
+
+msgid "Rebuild vault cache"
+msgstr "Erġa' ibni l-cache tal-kaxxaforti"
+
+msgid "Rebuild Vault Cache"
+msgstr "Erġa' ibni l-cache tal-kaxxaforti"
+
+msgid "Select Several Files"
+msgstr "Agħżel diversi fajls"
+
+msgid "Show all file types"
+msgstr "Uri t-tipi kollha ta' fajls"
+
+msgid "Show All File Types"
+msgstr "Uri t-tipi kollha ta' fajls"
+
+msgid "Where a deleted file goes"
+msgstr "Fejn imur fajl imħassar"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Barra mit-tfittxija, mill-graff u mill-imsemmija mhux marbuta, l-aħħar fis-suġġerimenti. Wieħed għal kull linja: il-bidu ta' mogħdija (Archive/), jew /espressjoni regolari/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Erġa' aqra kull nota mill-fajl tagħha: links, tags, intestaturi"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "L-esploratur juri kull fajl; mitfi: noti, kanvas, stampi u midja biss"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "L-esploratur jiftaħ il-folders tan-nota li tiftaħ u jiskrollja sa fejnha"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Dan l-apparat jaqra s-settings tal-kaxxaforti minn dan il-folder (ismu jibda b'tikka) minflok .pyrite; vojt: .pyrite"
+
+msgid "Delete files"
+msgstr "Ħassar il-fajls"
+
+msgid "Delete folder"
+msgstr "Ħassar il-folder"
+
+msgid "Delete {n} files?"
+msgstr "Tħassar {n} fajls?"
+
+msgid "Move files to…"
+msgstr "Mexxi l-fajls lejn…"
+
+msgid "Move folder to…"
+msgstr "Mexxi l-folder lejn…"
+
+msgid "{n} files"
+msgstr "{n} fajls"
+
+msgid "Show in system explorer"
+msgstr "Uri fl-esploratur tas-sistema"
+
+msgid "Open to the right"
+msgstr "Iftaħ fuq il-lemin"
+
+msgid "Open in default app"
+msgstr "Iftaħ fl-app awtomatika"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Jista' jiġi rkuprat mill-folder tal-cache ta' Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Imur fil-landa tal-iskart tas-sistema."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Jitħassar għal kollox u ma jistax jiġi rkuprat."

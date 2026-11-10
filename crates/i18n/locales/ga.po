@@ -3212,3 +3212,138 @@ msgstr "Tiontaigh HTML greamaithe go Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Éiríonn téacs formáidithe ón ngréasán nó ó shraith oifige ina Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Taispeáin an comhad gníomhach go huathoibríoch"
+
+msgid "Auto-reveal the Active File"
+msgstr "Taispeáin an comhad gníomhach go huathoibríoch"
+
+msgid "Collapse All"
+msgstr "Laghdaigh gach rud"
+
+msgid "Confirm file deletion"
+msgstr "Deimhnigh scriosadh comhad"
+
+msgid "Confirm File Deletion"
+msgstr "Deimhnigh scriosadh comhad"
+
+msgid "Deleted files"
+msgstr "Comhaid scriosta"
+
+msgid "Deleted Files"
+msgstr "Comhaid scriosta"
+
+msgid "Delete for good"
+msgstr "Scrios go buan"
+
+msgid "Deleting a file asks first"
+msgstr "Iarrtar deimhniú sula scriostar comhad"
+
+msgid "Excluded files"
+msgstr "Comhaid eisiata"
+
+msgid "Excluded Files"
+msgstr "Comhaid eisiata"
+
+msgid "Expand All"
+msgstr "Leathnaigh gach rud"
+
+msgid "File › Explorer"
+msgstr "Comhad › Taiscéalaí"
+
+msgid "Fold or Unfold Folder"
+msgstr "Laghdaigh nó leathnaigh an fillteán"
+
+msgid "Move Files into Folder"
+msgstr "Bog comhaid isteach i bhfillteán"
+
+msgid "Move to system trash"
+msgstr "Bog go bruscar an chórais"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Bog go fillteán .trash an chruinneacháin"
+
+msgid "Open in Default App"
+msgstr "Oscail san aip réamhshocraithe"
+
+msgid "Open to the Right"
+msgstr "Oscail ar dheis"
+
+msgid "Override config folder"
+msgstr "Sáraigh an fillteán cumraíochta"
+
+msgid "Override Config Folder"
+msgstr "Sáraigh an fillteán cumraíochta"
+
+msgid "Rebuild"
+msgstr "Atóg"
+
+msgid "Rebuild vault cache"
+msgstr "Atóg taisce an chruinneacháin"
+
+msgid "Rebuild Vault Cache"
+msgstr "Atóg taisce an chruinneacháin"
+
+msgid "Select Several Files"
+msgstr "Roghnaigh roinnt comhad"
+
+msgid "Show all file types"
+msgstr "Taispeáin gach cineál comhaid"
+
+msgid "Show All File Types"
+msgstr "Taispeáin gach cineál comhaid"
+
+msgid "Where a deleted file goes"
+msgstr "Cá dtéann comhad scriosta"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Fágtha as an gcuardach, as an ngraf agus as luanna gan nasc, deireanach sna moltaí. Ceann in aghaidh an líne: tús conaire (Archive/), nó /slonn ionadaíochta/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Léigh gach nóta arís óna chomhad: naisc, clibeanna, ceannteidil"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Taispeánann an taiscéalaí gach comhad; as: nótaí, canbháis, pictiúir agus meáin amháin"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Osclaíonn an taiscéalaí fillteáin an nóta a osclaíonn tú agus scrollaíonn sé chuige"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Léann an gléas seo socruithe an chruinneacháin ón bhfillteán seo (tosaíonn a ainm le ponc) in ionad .pyrite; folamh: .pyrite"
+
+msgid "Delete files"
+msgstr "Scrios na comhaid"
+
+msgid "Delete folder"
+msgstr "Scrios an fillteán"
+
+msgid "Delete {n} files?"
+msgstr "{n} comhad a scriosadh?"
+
+msgid "Move files to…"
+msgstr "Bog na comhaid go…"
+
+msgid "Move folder to…"
+msgstr "Bog an fillteán go…"
+
+msgid "{n} files"
+msgstr "{n} comhad"
+
+msgid "Show in system explorer"
+msgstr "Taispeáin i dtaiscéalaí an chórais"
+
+msgid "Open to the right"
+msgstr "Oscail ar dheis"
+
+msgid "Open in default app"
+msgstr "Oscail san aip réamhshocraithe"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Is féidir é a aisghabháil ó fhillteán taisce Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Téann sé go bruscar an chórais."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Scriostar go buan é agus ní féidir é a aisghabháil."

@@ -340,7 +340,12 @@ fn every_setting_is_a_command_that_accepts_its_values() {
                 "number" => vec![json!({ param: set["max"] }), json!({ param: set["min"] })],
                 // A folder takes a path; a note's name can't.
                 "text" if param == "name" => vec![json!({ param: "Idée" }), json!({ param: "" })],
+                // The settings folder is a name starting with a dot.
+                "text" if param == "folder" && set["id"] == json!("configFolder") => {
+                    vec![json!({ param: ".pyrite-test" }), json!({ param: "" })]
+                }
                 "text" => vec![json!({ param: "Notes/Sub" }), json!({ param: "" })],
+                "lines" => vec![json!({ param: ["Archive/", "/\\.tmp$/"] }), json!({ param: [] })],
                 k => panic!("unknown kind {k}"),
             };
             for t in tries {

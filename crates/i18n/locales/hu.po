@@ -3203,3 +3203,138 @@ msgstr "Beillesztett HTML átalakítása Markdownná"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "A webről vagy irodai programból beillesztett formázott szöveg Markdown lesz"
+
+msgid "Auto-reveal current file"
+msgstr "Aktív fájl automatikus megjelenítése"
+
+msgid "Auto-reveal the Active File"
+msgstr "Aktív fájl automatikus megjelenítése"
+
+msgid "Collapse All"
+msgstr "Összes összecsukása"
+
+msgid "Confirm file deletion"
+msgstr "Fájltörlés megerősítése"
+
+msgid "Confirm File Deletion"
+msgstr "Fájltörlés megerősítése"
+
+msgid "Deleted files"
+msgstr "Törölt fájlok"
+
+msgid "Deleted Files"
+msgstr "Törölt fájlok"
+
+msgid "Delete for good"
+msgstr "Végleges törlés"
+
+msgid "Deleting a file asks first"
+msgstr "Fájl törlése előtt megerősítést kér"
+
+msgid "Excluded files"
+msgstr "Kizárt fájlok"
+
+msgid "Excluded Files"
+msgstr "Kizárt fájlok"
+
+msgid "Expand All"
+msgstr "Összes kibontása"
+
+msgid "File › Explorer"
+msgstr "Fájl › Böngésző"
+
+msgid "Fold or Unfold Folder"
+msgstr "Mappa összecsukása vagy kibontása"
+
+msgid "Move Files into Folder"
+msgstr "Fájlok áthelyezése mappába"
+
+msgid "Move to system trash"
+msgstr "Áthelyezés a rendszer kukájába"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Áthelyezés a széf .trash mappájába"
+
+msgid "Open in Default App"
+msgstr "Megnyitás az alapértelmezett alkalmazásban"
+
+msgid "Open to the Right"
+msgstr "Megnyitás jobbra"
+
+msgid "Override config folder"
+msgstr "Konfigurációs mappa felülbírálása"
+
+msgid "Override Config Folder"
+msgstr "Konfigurációs mappa felülbírálása"
+
+msgid "Rebuild"
+msgstr "Újraépítés"
+
+msgid "Rebuild vault cache"
+msgstr "A széf gyorsítótárának újraépítése"
+
+msgid "Rebuild Vault Cache"
+msgstr "A széf gyorsítótárának újraépítése"
+
+msgid "Select Several Files"
+msgstr "Több fájl kijelölése"
+
+msgid "Show all file types"
+msgstr "Minden fájltípus megjelenítése"
+
+msgid "Show All File Types"
+msgstr "Minden fájltípus megjelenítése"
+
+msgid "Where a deleted file goes"
+msgstr "Hová kerül a törölt fájl"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Kimaradnak a keresésből, a gráfból és a nem hivatkozott említésekből, a javaslatokban utolsók. Soronként egy: egy útvonal eleje (Archive/) vagy /reguláris kifejezés/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Minden jegyzet újraolvasása a fájljából: hivatkozások, címkék, címsorok"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "A böngésző minden fájlt mutat; kikapcsolva csak jegyzeteket, vásznakat, képeket és médiát"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "A böngésző kinyitja a megnyitott jegyzet mappáit és odagörget"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Ez az eszköz ebből a mappából olvassa a széf beállításait (neve ponttal kezdődik) a .pyrite helyett; üres: .pyrite"
+
+msgid "Delete files"
+msgstr "Fájlok törlése"
+
+msgid "Delete folder"
+msgstr "Mappa törlése"
+
+msgid "Delete {n} files?"
+msgstr "Törlöd a(z) {n} fájlt?"
+
+msgid "Move files to…"
+msgstr "Fájlok áthelyezése ide…"
+
+msgid "Move folder to…"
+msgstr "Mappa áthelyezése ide…"
+
+msgid "{n} files"
+msgstr "{n} fájl"
+
+msgid "Show in system explorer"
+msgstr "Megjelenítés a rendszer fájlkezelőjében"
+
+msgid "Open to the right"
+msgstr "Megnyitás jobbra"
+
+msgid "Open in default app"
+msgstr "Megnyitás az alapértelmezett alkalmazásban"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Visszaállítható a Pyrite gyorsítótár-mappájából."
+
+msgid "It goes to the system's trash."
+msgstr "A rendszer kukájába kerül."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Véglegesen törlődik, nem állítható vissza."

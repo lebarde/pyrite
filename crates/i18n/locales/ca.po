@@ -3204,3 +3204,138 @@ msgstr "Converteix l'HTML enganxat a Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "El text amb format enganxat del web o d'una suite ofimàtica esdevé Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Mostra automàticament el fitxer actiu"
+
+msgid "Auto-reveal the Active File"
+msgstr "Mostra automàticament el fitxer actiu"
+
+msgid "Collapse All"
+msgstr "Replega-ho tot"
+
+msgid "Confirm file deletion"
+msgstr "Confirma la supressió de fitxers"
+
+msgid "Confirm File Deletion"
+msgstr "Confirma la supressió de fitxers"
+
+msgid "Deleted files"
+msgstr "Fitxers suprimits"
+
+msgid "Deleted Files"
+msgstr "Fitxers suprimits"
+
+msgid "Delete for good"
+msgstr "Suprimeix definitivament"
+
+msgid "Deleting a file asks first"
+msgstr "Suprimir un fitxer demana confirmació abans"
+
+msgid "Excluded files"
+msgstr "Fitxers exclosos"
+
+msgid "Excluded Files"
+msgstr "Fitxers exclosos"
+
+msgid "Expand All"
+msgstr "Desplega-ho tot"
+
+msgid "File › Explorer"
+msgstr "Fitxer › Explorador"
+
+msgid "Fold or Unfold Folder"
+msgstr "Replega o desplega la carpeta"
+
+msgid "Move Files into Folder"
+msgstr "Mou fitxers a una carpeta"
+
+msgid "Move to system trash"
+msgstr "Mou a la paperera del sistema"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Mou a la carpeta .trash de la caixa forta"
+
+msgid "Open in Default App"
+msgstr "Obre a l'aplicació per defecte"
+
+msgid "Open to the Right"
+msgstr "Obre a la dreta"
+
+msgid "Override config folder"
+msgstr "Substitueix la carpeta de configuració"
+
+msgid "Override Config Folder"
+msgstr "Substitueix la carpeta de configuració"
+
+msgid "Rebuild"
+msgstr "Reconstrueix"
+
+msgid "Rebuild vault cache"
+msgstr "Reconstrueix la memòria cau de la caixa forta"
+
+msgid "Rebuild Vault Cache"
+msgstr "Reconstrueix la memòria cau de la caixa forta"
+
+msgid "Select Several Files"
+msgstr "Selecciona diversos fitxers"
+
+msgid "Show all file types"
+msgstr "Mostra tots els tipus de fitxer"
+
+msgid "Show All File Types"
+msgstr "Mostra tots els tipus de fitxer"
+
+msgid "Where a deleted file goes"
+msgstr "On va un fitxer suprimit"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Fora de la cerca, el graf i les mencions sense enllaç, al final dels suggeriments. Un per línia: l'inici d'un camí (Archive/), o /una expressió regular/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Torna a llegir cada nota del seu fitxer: enllaços, etiquetes, encapçalaments"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "L'explorador mostra tots els fitxers; desactivat, només notes, llenços, imatges i multimèdia"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "L'explorador obre les carpetes de la nota oberta i s'hi desplaça"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Aquest dispositiu llegeix la configuració de la caixa forta d'aquesta carpeta (el nom comença amb un punt) en lloc de .pyrite; buit: .pyrite"
+
+msgid "Delete files"
+msgstr "Suprimeix els fitxers"
+
+msgid "Delete folder"
+msgstr "Suprimeix la carpeta"
+
+msgid "Delete {n} files?"
+msgstr "Voleu suprimir {n} fitxers?"
+
+msgid "Move files to…"
+msgstr "Mou els fitxers a…"
+
+msgid "Move folder to…"
+msgstr "Mou la carpeta a…"
+
+msgid "{n} files"
+msgstr "{n} fitxers"
+
+msgid "Show in system explorer"
+msgstr "Mostra a l'explorador del sistema"
+
+msgid "Open to the right"
+msgstr "Obre a la dreta"
+
+msgid "Open in default app"
+msgstr "Obre a l'aplicació per defecte"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Es pot recuperar de la carpeta de memòria cau de Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Va a la paperera del sistema."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Se suprimeix definitivament i no es pot recuperar."

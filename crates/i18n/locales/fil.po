@@ -3207,3 +3207,138 @@ msgstr "I-convert sa Markdown ang na-paste na HTML"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Nagiging Markdown ang rich text na na-paste mula sa web o office suite"
+
+msgid "Auto-reveal current file"
+msgstr "Awtomatikong ipakita ang aktibong file"
+
+msgid "Auto-reveal the Active File"
+msgstr "Awtomatikong ipakita ang aktibong file"
+
+msgid "Collapse All"
+msgstr "I-collapse lahat"
+
+msgid "Confirm file deletion"
+msgstr "Kumpirmahin ang pagbura ng file"
+
+msgid "Confirm File Deletion"
+msgstr "Kumpirmahin ang pagbura ng file"
+
+msgid "Deleted files"
+msgstr "Mga binurang file"
+
+msgid "Deleted Files"
+msgstr "Mga binurang file"
+
+msgid "Delete for good"
+msgstr "Burahin nang tuluyan"
+
+msgid "Deleting a file asks first"
+msgstr "Humihingi muna ng kumpirmasyon bago magbura ng file"
+
+msgid "Excluded files"
+msgstr "Mga hindi isinamang file"
+
+msgid "Excluded Files"
+msgstr "Mga hindi isinamang file"
+
+msgid "Expand All"
+msgstr "I-expand lahat"
+
+msgid "File › Explorer"
+msgstr "File › Explorer"
+
+msgid "Fold or Unfold Folder"
+msgstr "I-collapse o i-expand ang folder"
+
+msgid "Move Files into Folder"
+msgstr "Ilipat ang mga file sa folder"
+
+msgid "Move to system trash"
+msgstr "Ilipat sa basurahan ng system"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Ilipat sa .trash na folder ng vault"
+
+msgid "Open in Default App"
+msgstr "Buksan sa default na app"
+
+msgid "Open to the Right"
+msgstr "Buksan sa kanan"
+
+msgid "Override config folder"
+msgstr "Palitan ang folder ng config"
+
+msgid "Override Config Folder"
+msgstr "Palitan ang folder ng config"
+
+msgid "Rebuild"
+msgstr "Buuin muli"
+
+msgid "Rebuild vault cache"
+msgstr "Buuin muli ang cache ng vault"
+
+msgid "Rebuild Vault Cache"
+msgstr "Buuin muli ang cache ng vault"
+
+msgid "Select Several Files"
+msgstr "Pumili ng maraming file"
+
+msgid "Show all file types"
+msgstr "Ipakita ang lahat ng uri ng file"
+
+msgid "Show All File Types"
+msgstr "Ipakita ang lahat ng uri ng file"
+
+msgid "Where a deleted file goes"
+msgstr "Saan napupunta ang binurang file"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Hindi kasama sa paghahanap, graph at mga banggit na walang link, huli sa mga mungkahi. Isa bawat linya: simula ng path (Archive/), o /isang regular expression/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Basahin muli ang bawat tala mula sa file nito: mga link, tag, heading"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Ipinapakita ng explorer ang lahat ng file; kapag naka-off, mga tala, canvas, larawan at media lang"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Binubuksan ng explorer ang mga folder ng talang binuksan mo at nag-i-scroll dito"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Binabasa ng device na ito ang mga setting ng vault mula sa folder na ito (nagsisimula sa tuldok ang pangalan) sa halip na .pyrite; walang laman: .pyrite"
+
+msgid "Delete files"
+msgstr "Burahin ang mga file"
+
+msgid "Delete folder"
+msgstr "Burahin ang folder"
+
+msgid "Delete {n} files?"
+msgstr "Burahin ang {n} file?"
+
+msgid "Move files to…"
+msgstr "Ilipat ang mga file sa…"
+
+msgid "Move folder to…"
+msgstr "Ilipat ang folder sa…"
+
+msgid "{n} files"
+msgstr "{n} file"
+
+msgid "Show in system explorer"
+msgstr "Ipakita sa explorer ng system"
+
+msgid "Open to the right"
+msgstr "Buksan sa kanan"
+
+msgid "Open in default app"
+msgstr "Buksan sa default na app"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Mababawi ito mula sa cache folder ng Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Napupunta ito sa basurahan ng system."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Buburahin ito nang tuluyan at hindi na mababawi."

@@ -3197,3 +3197,138 @@ msgstr "Konverter limt inn HTML til Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Formatert tekst fra nettet eller en kontorpakke blir Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Vis aktiv fil automatisk"
+
+msgid "Auto-reveal the Active File"
+msgstr "Vis aktiv fil automatisk"
+
+msgid "Collapse All"
+msgstr "Slå sammen alle"
+
+msgid "Confirm file deletion"
+msgstr "Bekreft sletting av filer"
+
+msgid "Confirm File Deletion"
+msgstr "Bekreft sletting av filer"
+
+msgid "Deleted files"
+msgstr "Slettede filer"
+
+msgid "Deleted Files"
+msgstr "Slettede filer"
+
+msgid "Delete for good"
+msgstr "Slett permanent"
+
+msgid "Deleting a file asks first"
+msgstr "Sletting av en fil krever bekreftelse først"
+
+msgid "Excluded files"
+msgstr "Ekskluderte filer"
+
+msgid "Excluded Files"
+msgstr "Ekskluderte filer"
+
+msgid "Expand All"
+msgstr "Utvid alle"
+
+msgid "File › Explorer"
+msgstr "Fil › Utforsker"
+
+msgid "Fold or Unfold Folder"
+msgstr "Slå sammen eller utvid mappe"
+
+msgid "Move Files into Folder"
+msgstr "Flytt filer til mappe"
+
+msgid "Move to system trash"
+msgstr "Flytt til systemets papirkurv"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Flytt til hvelvets .trash-mappe"
+
+msgid "Open in Default App"
+msgstr "Åpne i standardappen"
+
+msgid "Open to the Right"
+msgstr "Åpne til høyre"
+
+msgid "Override config folder"
+msgstr "Overstyr konfigurasjonsmappe"
+
+msgid "Override Config Folder"
+msgstr "Overstyr konfigurasjonsmappe"
+
+msgid "Rebuild"
+msgstr "Bygg på nytt"
+
+msgid "Rebuild vault cache"
+msgstr "Bygg hvelvets hurtigbuffer på nytt"
+
+msgid "Rebuild Vault Cache"
+msgstr "Bygg hvelvets hurtigbuffer på nytt"
+
+msgid "Select Several Files"
+msgstr "Velg flere filer"
+
+msgid "Show all file types"
+msgstr "Vis alle filtyper"
+
+msgid "Show All File Types"
+msgstr "Vis alle filtyper"
+
+msgid "Where a deleted file goes"
+msgstr "Hvor en slettet fil havner"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Utenfor søk, grafen og ulenkede omtaler, sist i forslag. Én per linje: starten av en sti (Archive/), eller /et regulært uttrykk/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Les hvert notat på nytt fra filen: lenker, tagger, overskrifter"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Utforskeren viser alle filer; av: bare notater, lerreter, bilder og medier"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Utforskeren åpner mappene til notatet du åpner og ruller til det"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Denne enheten leser hvelvets innstillinger fra denne mappen (navnet starter med punktum) i stedet for .pyrite; tom: .pyrite"
+
+msgid "Delete files"
+msgstr "Slett filer"
+
+msgid "Delete folder"
+msgstr "Slett mappe"
+
+msgid "Delete {n} files?"
+msgstr "Slette {n} filer?"
+
+msgid "Move files to…"
+msgstr "Flytt filer til…"
+
+msgid "Move folder to…"
+msgstr "Flytt mappe til…"
+
+msgid "{n} files"
+msgstr "{n} filer"
+
+msgid "Show in system explorer"
+msgstr "Vis i systemets filutforsker"
+
+msgid "Open to the right"
+msgstr "Åpne til høyre"
+
+msgid "Open in default app"
+msgstr "Åpne i standardappen"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Den kan gjenopprettes fra Pyrites hurtigbuffermappe."
+
+msgid "It goes to the system's trash."
+msgstr "Den havner i systemets papirkurv."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Den slettes permanent og kan ikke gjenopprettes."

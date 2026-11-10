@@ -3301,3 +3301,138 @@ msgstr "Convertir HTML pegado a Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "El texto enriquecido pegado desde la web o una suite ofimática se convierte en Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Mostrar automáticamente el archivo actual"
+
+msgid "Auto-reveal the Active File"
+msgstr "Mostrar automáticamente el archivo activo"
+
+msgid "Collapse All"
+msgstr "Contraer todo"
+
+msgid "Confirm file deletion"
+msgstr "Confirmar la eliminación de archivos"
+
+msgid "Confirm File Deletion"
+msgstr "Confirmar la eliminación de archivos"
+
+msgid "Deleted files"
+msgstr "Archivos eliminados"
+
+msgid "Deleted Files"
+msgstr "Archivos eliminados"
+
+msgid "Delete for good"
+msgstr "Eliminar definitivamente"
+
+msgid "Deleting a file asks first"
+msgstr "Eliminar un archivo pide confirmación antes"
+
+msgid "Excluded files"
+msgstr "Archivos excluidos"
+
+msgid "Excluded Files"
+msgstr "Archivos excluidos"
+
+msgid "Expand All"
+msgstr "Expandir todo"
+
+msgid "File › Explorer"
+msgstr "Archivo › Explorador"
+
+msgid "Fold or Unfold Folder"
+msgstr "Plegar o desplegar carpeta"
+
+msgid "Move Files into Folder"
+msgstr "Mover archivos a una carpeta"
+
+msgid "Move to system trash"
+msgstr "Mover a la papelera del sistema"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Mover a la carpeta .trash de la bóveda"
+
+msgid "Open in Default App"
+msgstr "Abrir en la aplicación predeterminada"
+
+msgid "Open to the Right"
+msgstr "Abrir a la derecha"
+
+msgid "Override config folder"
+msgstr "Sustituir la carpeta de configuración"
+
+msgid "Override Config Folder"
+msgstr "Sustituir la carpeta de configuración"
+
+msgid "Rebuild"
+msgstr "Reconstruir"
+
+msgid "Rebuild vault cache"
+msgstr "Reconstruir la caché de la bóveda"
+
+msgid "Rebuild Vault Cache"
+msgstr "Reconstruir la caché de la bóveda"
+
+msgid "Select Several Files"
+msgstr "Seleccionar varios archivos"
+
+msgid "Show all file types"
+msgstr "Mostrar todos los tipos de archivo"
+
+msgid "Show All File Types"
+msgstr "Mostrar todos los tipos de archivo"
+
+msgid "Where a deleted file goes"
+msgstr "Adónde va un archivo eliminado"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Fuera de la búsqueda, el grafo y las menciones sin enlazar, al final de las sugerencias. Uno por línea: el inicio de una ruta (Archive/), o /una expresión regular/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Volver a leer cada nota desde su archivo: enlaces, etiquetas, encabezados"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "El explorador muestra todos los archivos; desactivado, solo notas, lienzos, imágenes y multimedia"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "El explorador abre las carpetas de la nota que abres y se desplaza hasta ella"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Este dispositivo lee los ajustes de la bóveda de esta carpeta (su nombre empieza por un punto) en lugar de .pyrite; vacío: .pyrite"
+
+msgid "Delete files"
+msgstr "Eliminar archivos"
+
+msgid "Delete folder"
+msgstr "Eliminar carpeta"
+
+msgid "Delete {n} files?"
+msgstr "¿Eliminar {n} archivos?"
+
+msgid "Move files to…"
+msgstr "Mover archivos a…"
+
+msgid "Move folder to…"
+msgstr "Mover carpeta a…"
+
+msgid "{n} files"
+msgstr "{n} archivos"
+
+msgid "Show in system explorer"
+msgstr "Mostrar en el explorador del sistema"
+
+msgid "Open to the right"
+msgstr "Abrir a la derecha"
+
+msgid "Open in default app"
+msgstr "Abrir en la aplicación predeterminada"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Se puede recuperar en la carpeta de caché de Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Va a la papelera del sistema."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Se elimina definitivamente: no se puede recuperar."

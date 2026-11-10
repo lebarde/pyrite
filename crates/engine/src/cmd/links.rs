@@ -237,8 +237,13 @@ fn suggest(s: &mut Session, v: Suggest) -> CmdResult {
     }
     let q = query.trim().to_lowercase();
     let mut found: Vec<(u8, &VaultPath)> = s.graph.notes().filter_map(|n| rank(n, &q).map(|r| (r, n))).collect();
+    // Excluded files come last.
+    let excluded = crate::excluded::Filter::of(s);
     found.sort_by(|a, b| {
-        a.0.cmp(&b.0)
+        excluded
+            .hides(a.1.as_str())
+            .cmp(&excluded.hides(b.1.as_str()))
+            .then_with(|| a.0.cmp(&b.0))
             .then_with(|| a.1.note_name().len().cmp(&b.1.note_name().len()))
             .then_with(|| a.1.as_str().to_lowercase().cmp(&b.1.as_str().to_lowercase()))
     });

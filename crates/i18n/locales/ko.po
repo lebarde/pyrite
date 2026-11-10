@@ -3185,3 +3185,138 @@ msgstr "붙여넣은 HTML을 Markdown으로 변환"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "웹이나 오피스 제품에서 붙여넣은 서식 있는 텍스트가 Markdown이 됩니다"
+
+msgid "Auto-reveal current file"
+msgstr "현재 파일 자동 표시"
+
+msgid "Auto-reveal the Active File"
+msgstr "활성 파일 자동 표시"
+
+msgid "Collapse All"
+msgstr "모두 접기"
+
+msgid "Confirm file deletion"
+msgstr "파일 삭제 확인"
+
+msgid "Confirm File Deletion"
+msgstr "파일 삭제 확인"
+
+msgid "Deleted files"
+msgstr "삭제된 파일"
+
+msgid "Deleted Files"
+msgstr "삭제된 파일"
+
+msgid "Delete for good"
+msgstr "영구 삭제"
+
+msgid "Deleting a file asks first"
+msgstr "파일을 삭제하기 전에 확인합니다"
+
+msgid "Excluded files"
+msgstr "제외된 파일"
+
+msgid "Excluded Files"
+msgstr "제외된 파일"
+
+msgid "Expand All"
+msgstr "모두 펼치기"
+
+msgid "File › Explorer"
+msgstr "파일 › 파일 탐색기"
+
+msgid "Fold or Unfold Folder"
+msgstr "폴더 접기 또는 펼치기"
+
+msgid "Move Files into Folder"
+msgstr "파일을 폴더로 이동"
+
+msgid "Move to system trash"
+msgstr "시스템 휴지통으로 이동"
+
+msgid "Move to the vault's .trash folder"
+msgstr "보관함의 .trash 폴더로 이동"
+
+msgid "Open in Default App"
+msgstr "기본 앱에서 열기"
+
+msgid "Open to the Right"
+msgstr "오른쪽에 열기"
+
+msgid "Override config folder"
+msgstr "설정 폴더 재정의"
+
+msgid "Override Config Folder"
+msgstr "설정 폴더 재정의"
+
+msgid "Rebuild"
+msgstr "다시 빌드"
+
+msgid "Rebuild vault cache"
+msgstr "보관함 캐시 다시 빌드"
+
+msgid "Rebuild Vault Cache"
+msgstr "보관함 캐시 다시 빌드"
+
+msgid "Select Several Files"
+msgstr "여러 파일 선택"
+
+msgid "Show all file types"
+msgstr "모든 파일 형식 표시"
+
+msgid "Show All File Types"
+msgstr "모든 파일 형식 표시"
+
+msgid "Where a deleted file goes"
+msgstr "삭제된 파일이 가는 곳"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "검색, 그래프, 연결되지 않은 언급에서 제외되고 제안에서는 맨 뒤에 표시됩니다. 한 줄에 하나: 경로의 시작(Archive/) 또는 /정규 표현식/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "각 노트를 파일에서 다시 읽기: 링크, 태그, 제목"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "파일 탐색기는 모든 파일을 표시합니다. 끄면 노트, 캔버스, 그림, 미디어만 표시"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "파일 탐색기가 연 노트의 폴더를 펼치고 노트까지 스크롤합니다"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "이 기기는 .pyrite 대신 이 폴더(이름이 점으로 시작)에서 보관함 설정을 읽습니다. 비우면 .pyrite"
+
+msgid "Delete files"
+msgstr "파일 삭제"
+
+msgid "Delete folder"
+msgstr "폴더 삭제"
+
+msgid "Delete {n} files?"
+msgstr "파일 {n}개를 삭제할까요?"
+
+msgid "Move files to…"
+msgstr "파일 이동 위치…"
+
+msgid "Move folder to…"
+msgstr "폴더 이동 위치…"
+
+msgid "{n} files"
+msgstr "파일 {n}개"
+
+msgid "Show in system explorer"
+msgstr "시스템 파일 탐색기에서 보기"
+
+msgid "Open to the right"
+msgstr "오른쪽에 열기"
+
+msgid "Open in default app"
+msgstr "기본 앱에서 열기"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Pyrite의 캐시 폴더에서 복구할 수 있습니다."
+
+msgid "It goes to the system's trash."
+msgstr "시스템 휴지통으로 이동합니다."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "영구 삭제되며 복구할 수 없습니다."

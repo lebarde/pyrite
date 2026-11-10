@@ -3198,3 +3198,138 @@ msgstr "Ubah HTML yang ditempel menjadi Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Teks berformat dari web atau paket kantor menjadi Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Tampilkan berkas aktif secara otomatis"
+
+msgid "Auto-reveal the Active File"
+msgstr "Tampilkan berkas aktif secara otomatis"
+
+msgid "Collapse All"
+msgstr "Ciutkan semua"
+
+msgid "Confirm file deletion"
+msgstr "Konfirmasi penghapusan berkas"
+
+msgid "Confirm File Deletion"
+msgstr "Konfirmasi penghapusan berkas"
+
+msgid "Deleted files"
+msgstr "Berkas yang dihapus"
+
+msgid "Deleted Files"
+msgstr "Berkas yang dihapus"
+
+msgid "Delete for good"
+msgstr "Hapus permanen"
+
+msgid "Deleting a file asks first"
+msgstr "Menghapus berkas meminta konfirmasi dulu"
+
+msgid "Excluded files"
+msgstr "Berkas yang dikecualikan"
+
+msgid "Excluded Files"
+msgstr "Berkas yang dikecualikan"
+
+msgid "Expand All"
+msgstr "Bentangkan semua"
+
+msgid "File › Explorer"
+msgstr "Berkas › Penjelajah"
+
+msgid "Fold or Unfold Folder"
+msgstr "Ciutkan atau bentangkan folder"
+
+msgid "Move Files into Folder"
+msgstr "Pindahkan berkas ke folder"
+
+msgid "Move to system trash"
+msgstr "Pindahkan ke tempat sampah sistem"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Pindahkan ke folder .trash brankas"
+
+msgid "Open in Default App"
+msgstr "Buka di aplikasi bawaan"
+
+msgid "Open to the Right"
+msgstr "Buka di kanan"
+
+msgid "Override config folder"
+msgstr "Ganti folder konfigurasi"
+
+msgid "Override Config Folder"
+msgstr "Ganti folder konfigurasi"
+
+msgid "Rebuild"
+msgstr "Bangun ulang"
+
+msgid "Rebuild vault cache"
+msgstr "Bangun ulang cache brankas"
+
+msgid "Rebuild Vault Cache"
+msgstr "Bangun ulang cache brankas"
+
+msgid "Select Several Files"
+msgstr "Pilih beberapa berkas"
+
+msgid "Show all file types"
+msgstr "Tampilkan semua jenis berkas"
+
+msgid "Show All File Types"
+msgstr "Tampilkan semua jenis berkas"
+
+msgid "Where a deleted file goes"
+msgstr "Ke mana berkas yang dihapus pergi"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Dikecualikan dari pencarian, grafik, dan sebutan tanpa tautan, terakhir dalam saran. Satu per baris: awal jalur (Archive/), atau /ekspresi reguler/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Baca ulang setiap catatan dari berkasnya: tautan, tag, judul"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Penjelajah menampilkan semua berkas; jika mati, hanya catatan, kanvas, gambar, dan media"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Penjelajah membuka folder catatan yang Anda buka dan menggulir ke sana"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Perangkat ini membaca pengaturan brankas dari folder ini (namanya diawali titik) alih-alih .pyrite; kosong: .pyrite"
+
+msgid "Delete files"
+msgstr "Hapus berkas"
+
+msgid "Delete folder"
+msgstr "Hapus folder"
+
+msgid "Delete {n} files?"
+msgstr "Hapus {n} berkas?"
+
+msgid "Move files to…"
+msgstr "Pindahkan berkas ke…"
+
+msgid "Move folder to…"
+msgstr "Pindahkan folder ke…"
+
+msgid "{n} files"
+msgstr "{n} berkas"
+
+msgid "Show in system explorer"
+msgstr "Tampilkan di penjelajah berkas sistem"
+
+msgid "Open to the right"
+msgstr "Buka di kanan"
+
+msgid "Open in default app"
+msgstr "Buka di aplikasi bawaan"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Dapat dipulihkan dari folder cache Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Berkas masuk ke tempat sampah sistem."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Berkas dihapus permanen dan tidak dapat dipulihkan."

@@ -421,27 +421,33 @@ impl App {
             .unwrap_or_default();
     }
 
-    /// Confirm before a note goes to the vault's trash.
+    /// Confirm before files go where Deleted files says (the trash, or nowhere).
     pub(crate) fn confirm_delete(&mut self, ctx: &egui::Context) {
-        let Some(path) = self.confirm_delete.clone() else { return };
+        let Some(paths) = self.confirm_delete.clone() else { return };
         let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
-        egui::Window::new(tr("Delete note"))
+        let title = if paths.len() > 1 { tr("Delete files") } else { tr("Delete note") };
+        egui::Window::new(title)
+            .id(egui::Id::new("confirm-delete"))
             .collapsible(false)
             .resizable(false)
             .anchor(Align2::CENTER_TOP, [0.0, 80.0])
             .show(ctx, |ui| {
-                // A note's name, without `.md` (implicit everywhere).
-                ui.label(fill(tr("Delete “{name}”?"), &[("name", &path.strip_suffix(".md").unwrap_or(&path))]));
-                // A temporary vault has no `.trash` (its deleted notes go to the cache folder).
-                if !self.session.vault_temporary {
-                    ui.label(tr("It goes to the vault's .trash folder, where it can be recovered."));
+                match paths.as_slice() {
+                    // A note's name, without `.md` (implicit everywhere).
+                    [path] => {
+                        ui.label(fill(tr("Delete “{name}”?"), &[("name", &path.strip_suffix(".md").unwrap_or(path))]));
+                    }
+                    _ => {
+                        ui.label(fill(tr("Delete {n} files?"), &[("n", &paths.len().to_string())]));
+                    }
                 }
+                ui.label(tr(where_deleted(&self.session)));
                 ui.horizontal(|ui| {
                     // Delete has the focus: Enter confirms, Tab goes to Cancel, Escape cancels.
                     let delete = ui.button(tr("Delete"));
                     self.dialog_focus.default_button("delete", &delete);
                     if delete.clicked() {
-                        let _ = self.session.run("file.delete", &json!({"path": path}));
+                        self.run("file.delete", json!({"paths": paths}));
                         done = true;
                     }
                     if ui.button(tr("Cancel")).clicked() {
@@ -749,4 +755,16 @@ fn picker_buttons(
             }
         }
     });
+}
+
+/// Where a deleted file goes, said in the confirmation.
+fn where_deleted(s: &pyrite_engine::Session) -> &'static str {
+    use pyrite_engine::options::DeletedLocation;
+    match s.options.deleted_location {
+        // A temporary vault's go to the user's cache folder.
+        DeletedLocation::Vault if s.vault_temporary => "It can be recovered from Pyrite's cache folder.",
+        DeletedLocation::Vault => "It goes to the vault's .trash folder, where it can be recovered.",
+        DeletedLocation::System => "It goes to the system's trash.",
+        DeletedLocation::Permanent => "It is deleted for good: it can't be recovered.",
+    }
 }

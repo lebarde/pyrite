@@ -3196,3 +3196,138 @@ msgstr "Konvertér indsat HTML til Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Formateret tekst fra nettet eller en kontorpakke bliver til Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Vis aktiv fil automatisk"
+
+msgid "Auto-reveal the Active File"
+msgstr "Vis aktiv fil automatisk"
+
+msgid "Collapse All"
+msgstr "Fold alle sammen"
+
+msgid "Confirm file deletion"
+msgstr "Bekræft sletning af filer"
+
+msgid "Confirm File Deletion"
+msgstr "Bekræft sletning af filer"
+
+msgid "Deleted files"
+msgstr "Slettede filer"
+
+msgid "Deleted Files"
+msgstr "Slettede filer"
+
+msgid "Delete for good"
+msgstr "Slet permanent"
+
+msgid "Deleting a file asks first"
+msgstr "Sletning af en fil kræver bekræftelse først"
+
+msgid "Excluded files"
+msgstr "Udelukkede filer"
+
+msgid "Excluded Files"
+msgstr "Udelukkede filer"
+
+msgid "Expand All"
+msgstr "Fold alle ud"
+
+msgid "File › Explorer"
+msgstr "Fil › Stifinder"
+
+msgid "Fold or Unfold Folder"
+msgstr "Fold mappe sammen eller ud"
+
+msgid "Move Files into Folder"
+msgstr "Flyt filer til mappe"
+
+msgid "Move to system trash"
+msgstr "Flyt til systemets papirkurv"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Flyt til boksens .trash-mappe"
+
+msgid "Open in Default App"
+msgstr "Åbn i standardappen"
+
+msgid "Open to the Right"
+msgstr "Åbn til højre"
+
+msgid "Override config folder"
+msgstr "Tilsidesæt konfigurationsmappe"
+
+msgid "Override Config Folder"
+msgstr "Tilsidesæt konfigurationsmappe"
+
+msgid "Rebuild"
+msgstr "Genopbyg"
+
+msgid "Rebuild vault cache"
+msgstr "Genopbyg boksens cache"
+
+msgid "Rebuild Vault Cache"
+msgstr "Genopbyg boksens cache"
+
+msgid "Select Several Files"
+msgstr "Vælg flere filer"
+
+msgid "Show all file types"
+msgstr "Vis alle filtyper"
+
+msgid "Show All File Types"
+msgstr "Vis alle filtyper"
+
+msgid "Where a deleted file goes"
+msgstr "Hvor en slettet fil havner"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Uden for søgning, grafen og ulinkede omtaler, sidst i forslag. Én pr. linje: starten af en sti (Archive/), eller /et regulært udtryk/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Læs hver note igen fra dens fil: links, tags, overskrifter"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Stifinderen viser alle filer; slået fra: kun noter, lærreder, billeder og medier"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Stifinderen åbner mapperne for den åbnede note og ruller til den"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Denne enhed læser boksens indstillinger fra denne mappe (navnet starter med punktum) i stedet for .pyrite; tom: .pyrite"
+
+msgid "Delete files"
+msgstr "Slet filer"
+
+msgid "Delete folder"
+msgstr "Slet mappe"
+
+msgid "Delete {n} files?"
+msgstr "Slet {n} filer?"
+
+msgid "Move files to…"
+msgstr "Flyt filer til…"
+
+msgid "Move folder to…"
+msgstr "Flyt mappe til…"
+
+msgid "{n} files"
+msgstr "{n} filer"
+
+msgid "Show in system explorer"
+msgstr "Vis i systemets stifinder"
+
+msgid "Open to the right"
+msgstr "Åbn til højre"
+
+msgid "Open in default app"
+msgstr "Åbn i standardappen"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Den kan gendannes fra Pyrites cachemappe."
+
+msgid "It goes to the system's trash."
+msgstr "Den havner i systemets papirkurv."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Den slettes permanent og kan ikke gendannes."

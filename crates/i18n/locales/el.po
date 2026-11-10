@@ -3208,3 +3208,138 @@ msgstr "Μετατροπή επικολλημένου HTML σε Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Το μορφοποιημένο κείμενο από τον ιστό ή σουίτα γραφείου γίνεται Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Αυτόματη εμφάνιση του ενεργού αρχείου"
+
+msgid "Auto-reveal the Active File"
+msgstr "Αυτόματη εμφάνιση του ενεργού αρχείου"
+
+msgid "Collapse All"
+msgstr "Σύμπτυξη όλων"
+
+msgid "Confirm file deletion"
+msgstr "Επιβεβαίωση διαγραφής αρχείων"
+
+msgid "Confirm File Deletion"
+msgstr "Επιβεβαίωση διαγραφής αρχείων"
+
+msgid "Deleted files"
+msgstr "Διαγραμμένα αρχεία"
+
+msgid "Deleted Files"
+msgstr "Διαγραμμένα αρχεία"
+
+msgid "Delete for good"
+msgstr "Οριστική διαγραφή"
+
+msgid "Deleting a file asks first"
+msgstr "Η διαγραφή αρχείου ζητά πρώτα επιβεβαίωση"
+
+msgid "Excluded files"
+msgstr "Εξαιρεμένα αρχεία"
+
+msgid "Excluded Files"
+msgstr "Εξαιρεμένα αρχεία"
+
+msgid "Expand All"
+msgstr "Ανάπτυξη όλων"
+
+msgid "File › Explorer"
+msgstr "Αρχείο › Εξερευνητής"
+
+msgid "Fold or Unfold Folder"
+msgstr "Σύμπτυξη ή ανάπτυξη φακέλου"
+
+msgid "Move Files into Folder"
+msgstr "Μετακίνηση αρχείων σε φάκελο"
+
+msgid "Move to system trash"
+msgstr "Μετακίνηση στον κάδο του συστήματος"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Μετακίνηση στον φάκελο .trash του θησαυροφυλακίου"
+
+msgid "Open in Default App"
+msgstr "Άνοιγμα στην προεπιλεγμένη εφαρμογή"
+
+msgid "Open to the Right"
+msgstr "Άνοιγμα δεξιά"
+
+msgid "Override config folder"
+msgstr "Παράκαμψη φακέλου ρυθμίσεων"
+
+msgid "Override Config Folder"
+msgstr "Παράκαμψη φακέλου ρυθμίσεων"
+
+msgid "Rebuild"
+msgstr "Αναδόμηση"
+
+msgid "Rebuild vault cache"
+msgstr "Αναδόμηση της κρυφής μνήμης του θησαυροφυλακίου"
+
+msgid "Rebuild Vault Cache"
+msgstr "Αναδόμηση της κρυφής μνήμης του θησαυροφυλακίου"
+
+msgid "Select Several Files"
+msgstr "Επιλογή πολλών αρχείων"
+
+msgid "Show all file types"
+msgstr "Εμφάνιση όλων των τύπων αρχείων"
+
+msgid "Show All File Types"
+msgstr "Εμφάνιση όλων των τύπων αρχείων"
+
+msgid "Where a deleted file goes"
+msgstr "Πού πηγαίνει ένα διαγραμμένο αρχείο"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Εκτός αναζήτησης, γραφήματος και μη συνδεδεμένων αναφορών, τελευταία στις προτάσεις. Ένα ανά γραμμή: η αρχή μιας διαδρομής (Archive/) ή /μια κανονική έκφραση/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Ανάγνωση κάθε σημείωσης ξανά από το αρχείο της: σύνδεσμοι, ετικέτες, επικεφαλίδες"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Ο εξερευνητής δείχνει όλα τα αρχεία· όταν είναι ανενεργό, μόνο σημειώσεις, καμβάδες, εικόνες και πολυμέσα"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Ο εξερευνητής ανοίγει τους φακέλους της σημείωσης που ανοίγετε και κυλά ως αυτήν"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Αυτή η συσκευή διαβάζει τις ρυθμίσεις του θησαυροφυλακίου από αυτόν τον φάκελο (το όνομα αρχίζει με τελεία) αντί για .pyrite· κενό: .pyrite"
+
+msgid "Delete files"
+msgstr "Διαγραφή αρχείων"
+
+msgid "Delete folder"
+msgstr "Διαγραφή φακέλου"
+
+msgid "Delete {n} files?"
+msgstr "Διαγραφή {n} αρχείων;"
+
+msgid "Move files to…"
+msgstr "Μετακίνηση αρχείων σε…"
+
+msgid "Move folder to…"
+msgstr "Μετακίνηση φακέλου σε…"
+
+msgid "{n} files"
+msgstr "{n} αρχεία"
+
+msgid "Show in system explorer"
+msgstr "Εμφάνιση στον εξερευνητή του συστήματος"
+
+msgid "Open to the right"
+msgstr "Άνοιγμα δεξιά"
+
+msgid "Open in default app"
+msgstr "Άνοιγμα στην προεπιλεγμένη εφαρμογή"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Μπορεί να ανακτηθεί από τον φάκελο προσωρινής μνήμης του Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Πηγαίνει στον κάδο του συστήματος."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Διαγράφεται οριστικά και δεν μπορεί να ανακτηθεί."

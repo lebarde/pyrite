@@ -85,7 +85,10 @@ fn count(doc: &Document, q: &Query) -> (usize, usize) {
 /// Each note the query matches, with what [`count`] finds in it (notes with nothing to change
 /// are left out). The notes are read in parallel: a query reads the whole vault.
 fn plan(s: &Session, q: &Query) -> Vec<(VaultPath, usize, usize)> {
-    let notes = vault_notes(s);
+    // What search leaves out (excluded files), replace leaves alone.
+    let excluded = crate::excluded::Filter::of(s);
+    let mut notes = vault_notes(s);
+    notes.retain(|n| !excluded.hides(n.as_str()));
     let root = s.vault_root.clone();
     let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
     let (access, tab_doc, graph) = (&s.access, &s.tab.doc, &s.graph);

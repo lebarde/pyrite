@@ -3212,3 +3212,138 @@ msgstr "Trosi HTML wedi'i ludo i Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Daw testun fformatiedig o'r we neu gyfres swyddfa yn Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Dangos y ffeil weithredol yn awtomatig"
+
+msgid "Auto-reveal the Active File"
+msgstr "Dangos y ffeil weithredol yn awtomatig"
+
+msgid "Collapse All"
+msgstr "Cwympo'r cyfan"
+
+msgid "Confirm file deletion"
+msgstr "Cadarnhau dileu ffeiliau"
+
+msgid "Confirm File Deletion"
+msgstr "Cadarnhau dileu ffeiliau"
+
+msgid "Deleted files"
+msgstr "Ffeiliau wedi'u dileu"
+
+msgid "Deleted Files"
+msgstr "Ffeiliau wedi'u dileu"
+
+msgid "Delete for good"
+msgstr "Dileu am byth"
+
+msgid "Deleting a file asks first"
+msgstr "Mae dileu ffeil yn gofyn am gadarnhad yn gyntaf"
+
+msgid "Excluded files"
+msgstr "Ffeiliau wedi'u heithrio"
+
+msgid "Excluded Files"
+msgstr "Ffeiliau wedi'u heithrio"
+
+msgid "Expand All"
+msgstr "Ehangu'r cyfan"
+
+msgid "File › Explorer"
+msgstr "Ffeil › Archwiliwr"
+
+msgid "Fold or Unfold Folder"
+msgstr "Cwympo neu ehangu ffolder"
+
+msgid "Move Files into Folder"
+msgstr "Symud ffeiliau i ffolder"
+
+msgid "Move to system trash"
+msgstr "Symud i fin sbwriel y system"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Symud i ffolder .trash y coffr"
+
+msgid "Open in Default App"
+msgstr "Agor yn yr ap rhagosodedig"
+
+msgid "Open to the Right"
+msgstr "Agor ar y dde"
+
+msgid "Override config folder"
+msgstr "Diystyru'r ffolder ffurfweddu"
+
+msgid "Override Config Folder"
+msgstr "Diystyru'r ffolder ffurfweddu"
+
+msgid "Rebuild"
+msgstr "Ailadeiladu"
+
+msgid "Rebuild vault cache"
+msgstr "Ailadeiladu storfa'r coffr"
+
+msgid "Rebuild Vault Cache"
+msgstr "Ailadeiladu storfa'r coffr"
+
+msgid "Select Several Files"
+msgstr "Dewis sawl ffeil"
+
+msgid "Show all file types"
+msgstr "Dangos pob math o ffeil"
+
+msgid "Show All File Types"
+msgstr "Dangos pob math o ffeil"
+
+msgid "Where a deleted file goes"
+msgstr "I ble mae ffeil wedi'i dileu yn mynd"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Allan o'r chwilio, y graff a chyfeiriadau heb ddolen, olaf mewn awgrymiadau. Un i bob llinell: dechrau llwybr (Archive/), neu /mynegiad rheolaidd/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Darllen pob nodyn eto o'i ffeil: dolenni, tagiau, penawdau"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Mae'r archwiliwr yn rhestru pob ffeil; i ffwrdd: nodiadau, cynfasau, lluniau a chyfryngau yn unig"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Mae'r archwiliwr yn agor ffolderi'r nodyn rydych yn ei agor ac yn sgrolio ato"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Mae'r ddyfais hon yn darllen gosodiadau'r coffr o'r ffolder hon (mae ei henw'n dechrau gyda dot) yn lle .pyrite; gwag: .pyrite"
+
+msgid "Delete files"
+msgstr "Dileu ffeiliau"
+
+msgid "Delete folder"
+msgstr "Dileu ffolder"
+
+msgid "Delete {n} files?"
+msgstr "Dileu {n} ffeil?"
+
+msgid "Move files to…"
+msgstr "Symud ffeiliau i…"
+
+msgid "Move folder to…"
+msgstr "Symud ffolder i…"
+
+msgid "{n} files"
+msgstr "{n} ffeil"
+
+msgid "Show in system explorer"
+msgstr "Dangos yn archwiliwr y system"
+
+msgid "Open to the right"
+msgstr "Agor ar y dde"
+
+msgid "Open in default app"
+msgstr "Agor yn yr ap rhagosodedig"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Gellir ei adfer o ffolder storfa Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Mae'n mynd i fin sbwriel y system."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Mae'n cael ei ddileu am byth ac ni ellir ei adfer."

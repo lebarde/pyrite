@@ -3202,3 +3202,138 @@ msgstr "Konverto HTML-në e ngjitur në Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Teksti i formatuar i ngjitur nga uebi ose një paketë zyre bëhet Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Shfaq automatikisht skedarin aktiv"
+
+msgid "Auto-reveal the Active File"
+msgstr "Shfaq automatikisht skedarin aktiv"
+
+msgid "Collapse All"
+msgstr "Palos të gjitha"
+
+msgid "Confirm file deletion"
+msgstr "Konfirmo fshirjen e skedarëve"
+
+msgid "Confirm File Deletion"
+msgstr "Konfirmo fshirjen e skedarëve"
+
+msgid "Deleted files"
+msgstr "Skedarët e fshirë"
+
+msgid "Deleted Files"
+msgstr "Skedarët e fshirë"
+
+msgid "Delete for good"
+msgstr "Fshi përgjithmonë"
+
+msgid "Deleting a file asks first"
+msgstr "Fshirja e një skedari kërkon fillimisht konfirmim"
+
+msgid "Excluded files"
+msgstr "Skedarë të përjashtuar"
+
+msgid "Excluded Files"
+msgstr "Skedarë të përjashtuar"
+
+msgid "Expand All"
+msgstr "Hap të gjitha"
+
+msgid "File › Explorer"
+msgstr "Skedar › Eksplorues"
+
+msgid "Fold or Unfold Folder"
+msgstr "Palos ose hap dosjen"
+
+msgid "Move Files into Folder"
+msgstr "Zhvendos skedarët në dosje"
+
+msgid "Move to system trash"
+msgstr "Zhvendos në koshin e sistemit"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Zhvendos në dosjen .trash të kasafortës"
+
+msgid "Open in Default App"
+msgstr "Hape në aplikacionin e parazgjedhur"
+
+msgid "Open to the Right"
+msgstr "Hape djathtas"
+
+msgid "Override config folder"
+msgstr "Zëvendëso dosjen e konfigurimit"
+
+msgid "Override Config Folder"
+msgstr "Zëvendëso dosjen e konfigurimit"
+
+msgid "Rebuild"
+msgstr "Rindërto"
+
+msgid "Rebuild vault cache"
+msgstr "Rindërto memorien e përkohshme të kasafortës"
+
+msgid "Rebuild Vault Cache"
+msgstr "Rindërto memorien e përkohshme të kasafortës"
+
+msgid "Select Several Files"
+msgstr "Zgjidh disa skedarë"
+
+msgid "Show all file types"
+msgstr "Shfaq të gjitha llojet e skedarëve"
+
+msgid "Show All File Types"
+msgstr "Shfaq të gjitha llojet e skedarëve"
+
+msgid "Where a deleted file goes"
+msgstr "Ku shkon një skedar i fshirë"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Jashtë kërkimit, grafit dhe përmendjeve pa lidhje, të fundit në sugjerime. Një për rresht: fillimi i një shtegu (Archive/), ose /një shprehje e rregullt/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Rilexo çdo shënim nga skedari i tij: lidhje, etiketa, tituj"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Eksploruesi shfaq çdo skedar; joaktiv: vetëm shënime, kanavacë, figura dhe media"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Eksploruesi hap dosjet e shënimit të hapur dhe rrotullon deri te ai"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Kjo pajisje lexon cilësimet e kasafortës nga kjo dosje (emri fillon me pikë) në vend të .pyrite; bosh: .pyrite"
+
+msgid "Delete files"
+msgstr "Fshi skedarët"
+
+msgid "Delete folder"
+msgstr "Fshi dosjen"
+
+msgid "Delete {n} files?"
+msgstr "Të fshihen {n} skedarë?"
+
+msgid "Move files to…"
+msgstr "Zhvendos skedarët te…"
+
+msgid "Move folder to…"
+msgstr "Zhvendos dosjen te…"
+
+msgid "{n} files"
+msgstr "{n} skedarë"
+
+msgid "Show in system explorer"
+msgstr "Shfaq në eksploruesin e sistemit"
+
+msgid "Open to the right"
+msgstr "Hape djathtas"
+
+msgid "Open in default app"
+msgstr "Hape në aplikacionin e parazgjedhur"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Mund të rikthehet nga dosja e memories së përkohshme të Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Shkon në koshin e sistemit."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Fshihet përgjithmonë dhe nuk mund të rikthehet."

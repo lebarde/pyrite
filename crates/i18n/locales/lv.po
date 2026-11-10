@@ -3203,3 +3203,138 @@ msgstr "Pārvērst ielīmēto HTML par Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "No tīmekļa vai biroja komplekta ielīmēts formatēts teksts kļūst par Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Automātiski rādīt aktīvo failu"
+
+msgid "Auto-reveal the Active File"
+msgstr "Automātiski rādīt aktīvo failu"
+
+msgid "Collapse All"
+msgstr "Sakļaut visu"
+
+msgid "Confirm file deletion"
+msgstr "Apstiprināt failu dzēšanu"
+
+msgid "Confirm File Deletion"
+msgstr "Apstiprināt failu dzēšanu"
+
+msgid "Deleted files"
+msgstr "Dzēstie faili"
+
+msgid "Deleted Files"
+msgstr "Dzēstie faili"
+
+msgid "Delete for good"
+msgstr "Dzēst neatgriezeniski"
+
+msgid "Deleting a file asks first"
+msgstr "Pirms faila dzēšanas tiek prasīts apstiprinājums"
+
+msgid "Excluded files"
+msgstr "Izslēgtie faili"
+
+msgid "Excluded Files"
+msgstr "Izslēgtie faili"
+
+msgid "Expand All"
+msgstr "Izvērst visu"
+
+msgid "File › Explorer"
+msgstr "Fails › Pārlūks"
+
+msgid "Fold or Unfold Folder"
+msgstr "Sakļaut vai izvērst mapi"
+
+msgid "Move Files into Folder"
+msgstr "Pārvietot failus uz mapi"
+
+msgid "Move to system trash"
+msgstr "Pārvietot uz sistēmas atkritni"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Pārvietot uz glabātuves .trash mapi"
+
+msgid "Open in Default App"
+msgstr "Atvērt noklusējuma lietotnē"
+
+msgid "Open to the Right"
+msgstr "Atvērt pa labi"
+
+msgid "Override config folder"
+msgstr "Aizstāt iestatījumu mapi"
+
+msgid "Override Config Folder"
+msgstr "Aizstāt iestatījumu mapi"
+
+msgid "Rebuild"
+msgstr "Pārbūvēt"
+
+msgid "Rebuild vault cache"
+msgstr "Pārbūvēt glabātuves kešatmiņu"
+
+msgid "Rebuild Vault Cache"
+msgstr "Pārbūvēt glabātuves kešatmiņu"
+
+msgid "Select Several Files"
+msgstr "Atlasīt vairākus failus"
+
+msgid "Show all file types"
+msgstr "Rādīt visus failu tipus"
+
+msgid "Show All File Types"
+msgstr "Rādīt visus failu tipus"
+
+msgid "Where a deleted file goes"
+msgstr "Kur nonāk dzēsts fails"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Izslēgti no meklēšanas, grafa un nesaistītajām pieminēšanām, pēdējie ieteikumos. Viens rindā: ceļa sākums (Archive/) vai /regulārā izteiksme/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Vēlreiz nolasīt katru piezīmi no tās faila: saites, birkas, virsrakstus"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Pārlūks rāda visus failus; izslēgts: tikai piezīmes, audeklus, attēlus un multividi"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Pārlūks atver atvērtās piezīmes mapes un ritina līdz tai"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Šī ierīce lasa glabātuves iestatījumus no šīs mapes (nosaukums sākas ar punktu) .pyrite vietā; tukšs: .pyrite"
+
+msgid "Delete files"
+msgstr "Dzēst failus"
+
+msgid "Delete folder"
+msgstr "Dzēst mapi"
+
+msgid "Delete {n} files?"
+msgstr "Dzēst {n} failus?"
+
+msgid "Move files to…"
+msgstr "Pārvietot failus uz…"
+
+msgid "Move folder to…"
+msgstr "Pārvietot mapi uz…"
+
+msgid "{n} files"
+msgstr "{n} faili"
+
+msgid "Show in system explorer"
+msgstr "Rādīt sistēmas failu pārlūkā"
+
+msgid "Open to the right"
+msgstr "Atvērt pa labi"
+
+msgid "Open in default app"
+msgstr "Atvērt noklusējuma lietotnē"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "To var atgūt no Pyrite kešatmiņas mapes."
+
+msgid "It goes to the system's trash."
+msgstr "Tas nonāk sistēmas atkritnē."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Tas tiek dzēsts neatgriezeniski un to nevar atgūt."

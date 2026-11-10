@@ -3201,3 +3201,138 @@ msgstr "Převést vložené HTML na Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Formátovaný text vložený z webu nebo kancelářského balíku se změní na Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Automaticky zobrazit aktivní soubor"
+
+msgid "Auto-reveal the Active File"
+msgstr "Automaticky zobrazit aktivní soubor"
+
+msgid "Collapse All"
+msgstr "Sbalit vše"
+
+msgid "Confirm file deletion"
+msgstr "Potvrzovat mazání souborů"
+
+msgid "Confirm File Deletion"
+msgstr "Potvrzovat mazání souborů"
+
+msgid "Deleted files"
+msgstr "Smazané soubory"
+
+msgid "Deleted Files"
+msgstr "Smazané soubory"
+
+msgid "Delete for good"
+msgstr "Smazat natrvalo"
+
+msgid "Deleting a file asks first"
+msgstr "Smazání souboru nejprve vyžaduje potvrzení"
+
+msgid "Excluded files"
+msgstr "Vyloučené soubory"
+
+msgid "Excluded Files"
+msgstr "Vyloučené soubory"
+
+msgid "Expand All"
+msgstr "Rozbalit vše"
+
+msgid "File › Explorer"
+msgstr "Soubor › Průzkumník"
+
+msgid "Fold or Unfold Folder"
+msgstr "Sbalit nebo rozbalit složku"
+
+msgid "Move Files into Folder"
+msgstr "Přesunout soubory do složky"
+
+msgid "Move to system trash"
+msgstr "Přesunout do systémového koše"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Přesunout do složky .trash trezoru"
+
+msgid "Open in Default App"
+msgstr "Otevřít ve výchozí aplikaci"
+
+msgid "Open to the Right"
+msgstr "Otevřít vpravo"
+
+msgid "Override config folder"
+msgstr "Přepsat složku konfigurace"
+
+msgid "Override Config Folder"
+msgstr "Přepsat složku konfigurace"
+
+msgid "Rebuild"
+msgstr "Znovu sestavit"
+
+msgid "Rebuild vault cache"
+msgstr "Znovu sestavit mezipaměť trezoru"
+
+msgid "Rebuild Vault Cache"
+msgstr "Znovu sestavit mezipaměť trezoru"
+
+msgid "Select Several Files"
+msgstr "Vybrat více souborů"
+
+msgid "Show all file types"
+msgstr "Zobrazit všechny typy souborů"
+
+msgid "Show All File Types"
+msgstr "Zobrazit všechny typy souborů"
+
+msgid "Where a deleted file goes"
+msgstr "Kam jde smazaný soubor"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Vynechány z hledání, grafu a nepropojených zmínek, poslední v návrzích. Jeden na řádek: začátek cesty (Archive/), nebo /regulární výraz/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Znovu načíst každou poznámku ze souboru: odkazy, štítky, nadpisy"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Průzkumník ukazuje všechny soubory; vypnuto: jen poznámky, plátna, obrázky a média"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Průzkumník otevře složky otevřené poznámky a posune se k ní"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Toto zařízení čte nastavení trezoru z této složky (název začíná tečkou) místo .pyrite; prázdné: .pyrite"
+
+msgid "Delete files"
+msgstr "Smazat soubory"
+
+msgid "Delete folder"
+msgstr "Smazat složku"
+
+msgid "Delete {n} files?"
+msgstr "Smazat {n} souborů?"
+
+msgid "Move files to…"
+msgstr "Přesunout soubory do…"
+
+msgid "Move folder to…"
+msgstr "Přesunout složku do…"
+
+msgid "{n} files"
+msgstr "{n} souborů"
+
+msgid "Show in system explorer"
+msgstr "Zobrazit ve správci souborů systému"
+
+msgid "Open to the right"
+msgstr "Otevřít vpravo"
+
+msgid "Open in default app"
+msgstr "Otevřít ve výchozí aplikaci"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Lze jej obnovit ze složky mezipaměti Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Jde do systémového koše."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Smaže se natrvalo a nelze jej obnovit."

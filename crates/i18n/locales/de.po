@@ -3307,3 +3307,138 @@ msgstr "Eingefügtes HTML in Markdown umwandeln"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Aus dem Web oder einer Office-Suite eingefügter Text wird zu Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Aktive Datei automatisch anzeigen"
+
+msgid "Auto-reveal the Active File"
+msgstr "Aktive Datei automatisch anzeigen"
+
+msgid "Collapse All"
+msgstr "Alle einklappen"
+
+msgid "Confirm file deletion"
+msgstr "Löschen von Dateien bestätigen"
+
+msgid "Confirm File Deletion"
+msgstr "Löschen von Dateien bestätigen"
+
+msgid "Deleted files"
+msgstr "Gelöschte Dateien"
+
+msgid "Deleted Files"
+msgstr "Gelöschte Dateien"
+
+msgid "Delete for good"
+msgstr "Endgültig löschen"
+
+msgid "Deleting a file asks first"
+msgstr "Vor dem Löschen einer Datei wird nachgefragt"
+
+msgid "Excluded files"
+msgstr "Ausgeschlossene Dateien"
+
+msgid "Excluded Files"
+msgstr "Ausgeschlossene Dateien"
+
+msgid "Expand All"
+msgstr "Alle ausklappen"
+
+msgid "File › Explorer"
+msgstr "Datei › Explorer"
+
+msgid "Fold or Unfold Folder"
+msgstr "Ordner ein- oder ausklappen"
+
+msgid "Move Files into Folder"
+msgstr "Dateien in Ordner verschieben"
+
+msgid "Move to system trash"
+msgstr "In den Papierkorb des Systems verschieben"
+
+msgid "Move to the vault's .trash folder"
+msgstr "In den .trash-Ordner des Tresors verschieben"
+
+msgid "Open in Default App"
+msgstr "In Standard-App öffnen"
+
+msgid "Open to the Right"
+msgstr "Rechts öffnen"
+
+msgid "Override config folder"
+msgstr "Konfigurationsordner überschreiben"
+
+msgid "Override Config Folder"
+msgstr "Konfigurationsordner überschreiben"
+
+msgid "Rebuild"
+msgstr "Neu aufbauen"
+
+msgid "Rebuild vault cache"
+msgstr "Tresor-Cache neu aufbauen"
+
+msgid "Rebuild Vault Cache"
+msgstr "Tresor-Cache neu aufbauen"
+
+msgid "Select Several Files"
+msgstr "Mehrere Dateien auswählen"
+
+msgid "Show all file types"
+msgstr "Alle Dateitypen anzeigen"
+
+msgid "Show All File Types"
+msgstr "Alle Dateitypen anzeigen"
+
+msgid "Where a deleted file goes"
+msgstr "Wohin eine gelöschte Datei kommt"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Aus Suche, Graph und unverlinkten Erwähnungen ausgenommen, in Vorschlägen zuletzt. Eine pro Zeile: der Anfang eines Pfads (Archive/) oder /ein regulärer Ausdruck/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Jede Notiz neu aus ihrer Datei lesen: Links, Tags, Überschriften"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Der Explorer listet alle Dateien; aus: nur Notizen, Canvas, Bilder und Medien"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Der Explorer öffnet die Ordner der geöffneten Notiz und scrollt zu ihr"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Dieses Gerät liest die Einstellungen des Tresors aus diesem Ordner (Name beginnt mit einem Punkt) statt aus .pyrite; leer: .pyrite"
+
+msgid "Delete files"
+msgstr "Dateien löschen"
+
+msgid "Delete folder"
+msgstr "Ordner löschen"
+
+msgid "Delete {n} files?"
+msgstr "{n} Dateien löschen?"
+
+msgid "Move files to…"
+msgstr "Dateien verschieben nach…"
+
+msgid "Move folder to…"
+msgstr "Ordner verschieben nach…"
+
+msgid "{n} files"
+msgstr "{n} Dateien"
+
+msgid "Show in system explorer"
+msgstr "Im Dateimanager des Systems zeigen"
+
+msgid "Open to the right"
+msgstr "Rechts öffnen"
+
+msgid "Open in default app"
+msgstr "In Standard-App öffnen"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Sie lässt sich aus dem Cache-Ordner von Pyrite wiederherstellen."
+
+msgid "It goes to the system's trash."
+msgstr "Sie kommt in den Papierkorb des Systems."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Sie wird endgültig gelöscht und lässt sich nicht wiederherstellen."

@@ -3203,3 +3203,138 @@ msgstr "Претвори залепен HTML во Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Форматиран текст залепен од веб или канцелариски пакет станува Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Автоматски прикажи ја активната датотека"
+
+msgid "Auto-reveal the Active File"
+msgstr "Автоматски прикажи ја активната датотека"
+
+msgid "Collapse All"
+msgstr "Собери ги сите"
+
+msgid "Confirm file deletion"
+msgstr "Потврди бришење датотеки"
+
+msgid "Confirm File Deletion"
+msgstr "Потврди бришење датотеки"
+
+msgid "Deleted files"
+msgstr "Избришани датотеки"
+
+msgid "Deleted Files"
+msgstr "Избришани датотеки"
+
+msgid "Delete for good"
+msgstr "Избриши трајно"
+
+msgid "Deleting a file asks first"
+msgstr "Бришењето датотека прво бара потврда"
+
+msgid "Excluded files"
+msgstr "Исклучени датотеки"
+
+msgid "Excluded Files"
+msgstr "Исклучени датотеки"
+
+msgid "Expand All"
+msgstr "Прошири ги сите"
+
+msgid "File › Explorer"
+msgstr "Датотека › Прелистувач"
+
+msgid "Fold or Unfold Folder"
+msgstr "Собери или прошири папка"
+
+msgid "Move Files into Folder"
+msgstr "Премести датотеки во папка"
+
+msgid "Move to system trash"
+msgstr "Премести во корпата на системот"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Премести во папката .trash на трезорот"
+
+msgid "Open in Default App"
+msgstr "Отвори во стандардната апликација"
+
+msgid "Open to the Right"
+msgstr "Отвори десно"
+
+msgid "Override config folder"
+msgstr "Замени папка со поставки"
+
+msgid "Override Config Folder"
+msgstr "Замени папка со поставки"
+
+msgid "Rebuild"
+msgstr "Повторно изгради"
+
+msgid "Rebuild vault cache"
+msgstr "Повторно изгради кеш на трезорот"
+
+msgid "Rebuild Vault Cache"
+msgstr "Повторно изгради кеш на трезорот"
+
+msgid "Select Several Files"
+msgstr "Избери повеќе датотеки"
+
+msgid "Show all file types"
+msgstr "Прикажи ги сите видови датотеки"
+
+msgid "Show All File Types"
+msgstr "Прикажи ги сите видови датотеки"
+
+msgid "Where a deleted file goes"
+msgstr "Каде оди избришана датотека"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Изоставени од пребарувањето, графот и неповрзаните спомнувања, последни во предлозите. Една по ред: почеток на патека (Archive/) или /регуларен израз/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Повторно прочитај ја секоја белешка од нејзината датотека: врски, ознаки, наслови"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Прелистувачот ги прикажува сите датотеки; исклучено: само белешки, платна, слики и медиуми"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Прелистувачот ги отвора папките на отворената белешка и се лизга до неа"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Овој уред ги чита поставките на трезорот од оваа папка (името почнува со точка) наместо од .pyrite; празно: .pyrite"
+
+msgid "Delete files"
+msgstr "Избриши датотеки"
+
+msgid "Delete folder"
+msgstr "Избриши папка"
+
+msgid "Delete {n} files?"
+msgstr "Да се избришат {n} датотеки?"
+
+msgid "Move files to…"
+msgstr "Премести датотеки во…"
+
+msgid "Move folder to…"
+msgstr "Премести папка во…"
+
+msgid "{n} files"
+msgstr "{n} датотеки"
+
+msgid "Show in system explorer"
+msgstr "Прикажи во системскиот прелистувач"
+
+msgid "Open to the right"
+msgstr "Отвори десно"
+
+msgid "Open in default app"
+msgstr "Отвори во стандардната апликација"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Може да се врати од кеш-папката на Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Оди во корпата на системот."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Се брише трајно и не може да се врати."

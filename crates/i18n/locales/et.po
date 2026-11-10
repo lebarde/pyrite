@@ -3198,3 +3198,138 @@ msgstr "Teisenda kleebitud HTML Markdowniks"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Veebist või kontoritarkvarast kleebitud vormindatud tekst muutub Markdowniks"
+
+msgid "Auto-reveal current file"
+msgstr "Näita aktiivset faili automaatselt"
+
+msgid "Auto-reveal the Active File"
+msgstr "Näita aktiivset faili automaatselt"
+
+msgid "Collapse All"
+msgstr "Ahenda kõik"
+
+msgid "Confirm file deletion"
+msgstr "Kinnita failide kustutamine"
+
+msgid "Confirm File Deletion"
+msgstr "Kinnita failide kustutamine"
+
+msgid "Deleted files"
+msgstr "Kustutatud failid"
+
+msgid "Deleted Files"
+msgstr "Kustutatud failid"
+
+msgid "Delete for good"
+msgstr "Kustuta jäädavalt"
+
+msgid "Deleting a file asks first"
+msgstr "Faili kustutamine küsib enne kinnitust"
+
+msgid "Excluded files"
+msgstr "Välistatud failid"
+
+msgid "Excluded Files"
+msgstr "Välistatud failid"
+
+msgid "Expand All"
+msgstr "Laienda kõik"
+
+msgid "File › Explorer"
+msgstr "Fail › Sirvija"
+
+msgid "Fold or Unfold Folder"
+msgstr "Ahenda või laienda kausta"
+
+msgid "Move Files into Folder"
+msgstr "Teisalda failid kausta"
+
+msgid "Move to system trash"
+msgstr "Teisalda süsteemi prügikasti"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Teisalda hoidla .trash-kausta"
+
+msgid "Open in Default App"
+msgstr "Ava vaikerakenduses"
+
+msgid "Open to the Right"
+msgstr "Ava paremal"
+
+msgid "Override config folder"
+msgstr "Asenda seadete kaust"
+
+msgid "Override Config Folder"
+msgstr "Asenda seadete kaust"
+
+msgid "Rebuild"
+msgstr "Ehita uuesti"
+
+msgid "Rebuild vault cache"
+msgstr "Ehita hoidla vahemälu uuesti"
+
+msgid "Rebuild Vault Cache"
+msgstr "Ehita hoidla vahemälu uuesti"
+
+msgid "Select Several Files"
+msgstr "Vali mitu faili"
+
+msgid "Show all file types"
+msgstr "Näita kõiki failitüüpe"
+
+msgid "Show All File Types"
+msgstr "Näita kõiki failitüüpe"
+
+msgid "Where a deleted file goes"
+msgstr "Kuhu kustutatud fail läheb"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Otsingust, graafist ja linkimata mainimistest välja jäetud, soovitustes viimased. Üks rea kohta: tee algus (Archive/) või /regulaaravaldis/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Loe iga märge failist uuesti: lingid, sildid, pealkirjad"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Sirvija näitab kõiki faile; väljas: ainult märkmeid, lõuendeid, pilte ja meediat"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Sirvija avab avatud märkme kaustad ja kerib selleni"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "See seade loeb hoidla seadeid sellest kaustast (nimi algab punktiga) .pyrite asemel; tühi: .pyrite"
+
+msgid "Delete files"
+msgstr "Kustuta failid"
+
+msgid "Delete folder"
+msgstr "Kustuta kaust"
+
+msgid "Delete {n} files?"
+msgstr "Kas kustutada {n} faili?"
+
+msgid "Move files to…"
+msgstr "Teisalda failid…"
+
+msgid "Move folder to…"
+msgstr "Teisalda kaust…"
+
+msgid "{n} files"
+msgstr "{n} faili"
+
+msgid "Show in system explorer"
+msgstr "Näita süsteemi failihalduris"
+
+msgid "Open to the right"
+msgstr "Ava paremal"
+
+msgid "Open in default app"
+msgstr "Ava vaikerakenduses"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Selle saab taastada Pyrite'i vahemälu kaustast."
+
+msgid "It goes to the system's trash."
+msgstr "See läheb süsteemi prügikasti."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "See kustutatakse jäädavalt ja seda ei saa taastada."

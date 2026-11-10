@@ -3205,3 +3205,138 @@ msgstr "Muunna liitetty HTML Markdowniksi"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Verkosta tai toimisto-ohjelmasta liitetty muotoiltu teksti muuttuu Markdowniksi"
+
+msgid "Auto-reveal current file"
+msgstr "Näytä aktiivinen tiedosto automaattisesti"
+
+msgid "Auto-reveal the Active File"
+msgstr "Näytä aktiivinen tiedosto automaattisesti"
+
+msgid "Collapse All"
+msgstr "Kutista kaikki"
+
+msgid "Confirm file deletion"
+msgstr "Vahvista tiedostojen poisto"
+
+msgid "Confirm File Deletion"
+msgstr "Vahvista tiedostojen poisto"
+
+msgid "Deleted files"
+msgstr "Poistetut tiedostot"
+
+msgid "Deleted Files"
+msgstr "Poistetut tiedostot"
+
+msgid "Delete for good"
+msgstr "Poista pysyvästi"
+
+msgid "Deleting a file asks first"
+msgstr "Tiedoston poisto kysyy ensin vahvistusta"
+
+msgid "Excluded files"
+msgstr "Ohitetut tiedostot"
+
+msgid "Excluded Files"
+msgstr "Ohitetut tiedostot"
+
+msgid "Expand All"
+msgstr "Laajenna kaikki"
+
+msgid "File › Explorer"
+msgstr "Tiedosto › Selain"
+
+msgid "Fold or Unfold Folder"
+msgstr "Kutista tai laajenna kansio"
+
+msgid "Move Files into Folder"
+msgstr "Siirrä tiedostot kansioon"
+
+msgid "Move to system trash"
+msgstr "Siirrä järjestelmän roskakoriin"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Siirrä holvin .trash-kansioon"
+
+msgid "Open in Default App"
+msgstr "Avaa oletussovelluksessa"
+
+msgid "Open to the Right"
+msgstr "Avaa oikealle"
+
+msgid "Override config folder"
+msgstr "Ohita asetuskansio"
+
+msgid "Override Config Folder"
+msgstr "Ohita asetuskansio"
+
+msgid "Rebuild"
+msgstr "Rakenna uudelleen"
+
+msgid "Rebuild vault cache"
+msgstr "Rakenna holvin välimuisti uudelleen"
+
+msgid "Rebuild Vault Cache"
+msgstr "Rakenna holvin välimuisti uudelleen"
+
+msgid "Select Several Files"
+msgstr "Valitse useita tiedostoja"
+
+msgid "Show all file types"
+msgstr "Näytä kaikki tiedostotyypit"
+
+msgid "Show All File Types"
+msgstr "Näytä kaikki tiedostotyypit"
+
+msgid "Where a deleted file goes"
+msgstr "Minne poistettu tiedosto menee"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Pois hausta, graafista ja linkittämättömistä maininnoista, viimeisinä ehdotuksissa. Yksi riville: polun alku (Archive/) tai /säännöllinen lauseke/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Lue jokainen muistiinpano uudelleen tiedostostaan: linkit, tunnisteet, otsikot"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Selain näyttää kaikki tiedostot; pois päältä vain muistiinpanot, kankaat, kuvat ja media"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Selain avaa avatun muistiinpanon kansiot ja vierittää siihen"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Tämä laite lukee holvin asetukset tästä kansiosta (nimi alkaa pisteellä) .pyrite-kansion sijaan; tyhjä: .pyrite"
+
+msgid "Delete files"
+msgstr "Poista tiedostot"
+
+msgid "Delete folder"
+msgstr "Poista kansio"
+
+msgid "Delete {n} files?"
+msgstr "Poistetaanko {n} tiedostoa?"
+
+msgid "Move files to…"
+msgstr "Siirrä tiedostot kohteeseen…"
+
+msgid "Move folder to…"
+msgstr "Siirrä kansio kohteeseen…"
+
+msgid "{n} files"
+msgstr "{n} tiedostoa"
+
+msgid "Show in system explorer"
+msgstr "Näytä järjestelmän tiedostonhallinnassa"
+
+msgid "Open to the right"
+msgstr "Avaa oikealle"
+
+msgid "Open in default app"
+msgstr "Avaa oletussovelluksessa"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Sen voi palauttaa Pyriten välimuistikansiosta."
+
+msgid "It goes to the system's trash."
+msgstr "Se menee järjestelmän roskakoriin."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Se poistetaan pysyvästi eikä sitä voi palauttaa."

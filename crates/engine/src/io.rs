@@ -367,6 +367,14 @@ pub fn delete_file(access: &FileAccess, p: &Path) -> Result<(), CmdError> {
     fs::remove_file(&path).map_err(|e| CmdError::Failed(format!("couldn't delete {}: {e}", p.display())))
 }
 
+/// Delete a file, or a folder and what it holds, for good.
+pub fn delete_path(access: &FileAccess, p: &Path) -> Result<(), CmdError> {
+    let path = access.check_write(p)?;
+    let meta = fs::symlink_metadata(&path).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?;
+    if meta.is_dir() { fs::remove_dir_all(&path) } else { fs::remove_file(&path) }
+        .map_err(|e| CmdError::Failed(format!("couldn't delete {}: {e}", p.display())))
+}
+
 /// Create a directory inside the vault.
 pub fn create_folder(access: &FileAccess, p: &Path) -> Result<PathBuf, CmdError> {
     let path = access.check_write(p)?;

@@ -4,7 +4,9 @@
 //! ([`crate::Session::remember_vaults`]): tests and embedders leave the user's list alone.
 //!
 //! The commands run lately from the palette live beside it, in `commands.json`
-//! ([`crate::Session::remember_commands`]).
+//! ([`crate::Session::remember_commands`]), and this device's settings folder for each vault
+//! that has another than `.pyrite`, in `config-folders.json` (Override config folder: the
+//! choice belongs to the device, not to the vault, whose other devices keep theirs).
 
 use std::path::{Path, PathBuf};
 
@@ -21,6 +23,10 @@ const MAX_BYTES: usize = 64 * 1024;
 pub const COMMANDS_FILE: &str = "commands.json";
 /// At most this many commands are remembered: those the palette lists first.
 pub const MAX_COMMANDS: usize = 5;
+/// The file of the vaults' settings folders on this device, in the cache folder.
+pub const CONFIG_FOLDERS_FILE: &str = "config-folders.json";
+/// At most this many vaults keep a settings folder of their own.
+const MAX_CONFIG_FOLDERS: usize = 200;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -95,6 +101,34 @@ pub fn read_commands(file: &Path) -> Vec<String> {
 pub fn write_commands(file: &Path, commands: &[String]) -> Result<(), CmdError> {
     let text = serde_json::to_string_pretty(&Commands { commands: commands.to_vec() })
         .map_err(|e| CmdError::Failed(format!("couldn't write the recent commands: {e}")))?;
+    io::write_text(&FileAccess::Unrestricted, file, &text).map(|_| ())
+}
+
+/// Each vault's settings folder on this device, when it isn't `.pyrite`. Only a convenience:
+/// a missing or unreadable file is an empty map.
+pub fn read_config_folders(file: &Path) -> std::collections::BTreeMap<PathBuf, String> {
+    let access = FileAccess::Unrestricted;
+    let Ok(text) = io::read_text(&access, file, MAX_BYTES) else { return Default::default() };
+    let map: std::collections::BTreeMap<PathBuf, String> = serde_json::from_str(&text).unwrap_or_default();
+    map.into_iter().filter(|(_, f)| crate::cmd::explorer::config_folder_name(f).is_ok()).collect()
+}
+
+/// `vault`'s settings folder becomes `folder` (`None`: `.pyrite` again).
+pub fn write_config_folder(file: &Path, vault: &Path, folder: Option<&str>) -> Result<(), CmdError> {
+    let mut map = read_config_folders(file);
+    match folder {
+        Some(f) => {
+            map.insert(vault.to_path_buf(), f.to_string());
+        }
+        None => {
+            map.remove(vault);
+        }
+    }
+    if map.len() > MAX_CONFIG_FOLDERS {
+        return Err(CmdError::Failed(format!("at most {MAX_CONFIG_FOLDERS} vaults have their own settings folder")));
+    }
+    let text = serde_json::to_string_pretty(&map)
+        .map_err(|e| CmdError::Failed(format!("couldn't write the settings folders: {e}")))?;
     io::write_text(&FileAccess::Unrestricted, file, &text).map(|_| ())
 }
 

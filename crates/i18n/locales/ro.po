@@ -3204,3 +3204,138 @@ msgstr "Convertește HTML-ul lipit în Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Textul formatat lipit de pe web sau dintr-o suită de birou devine Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Afișează automat fișierul activ"
+
+msgid "Auto-reveal the Active File"
+msgstr "Afișează automat fișierul activ"
+
+msgid "Collapse All"
+msgstr "Restrânge tot"
+
+msgid "Confirm file deletion"
+msgstr "Confirmă ștergerea fișierelor"
+
+msgid "Confirm File Deletion"
+msgstr "Confirmă ștergerea fișierelor"
+
+msgid "Deleted files"
+msgstr "Fișiere șterse"
+
+msgid "Deleted Files"
+msgstr "Fișiere șterse"
+
+msgid "Delete for good"
+msgstr "Șterge definitiv"
+
+msgid "Deleting a file asks first"
+msgstr "Ștergerea unui fișier cere mai întâi confirmare"
+
+msgid "Excluded files"
+msgstr "Fișiere excluse"
+
+msgid "Excluded Files"
+msgstr "Fișiere excluse"
+
+msgid "Expand All"
+msgstr "Extinde tot"
+
+msgid "File › Explorer"
+msgstr "Fișier › Explorator"
+
+msgid "Fold or Unfold Folder"
+msgstr "Restrânge sau extinde dosarul"
+
+msgid "Move Files into Folder"
+msgstr "Mută fișierele într-un dosar"
+
+msgid "Move to system trash"
+msgstr "Mută în coșul sistemului"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Mută în dosarul .trash al seifului"
+
+msgid "Open in Default App"
+msgstr "Deschide în aplicația implicită"
+
+msgid "Open to the Right"
+msgstr "Deschide în dreapta"
+
+msgid "Override config folder"
+msgstr "Înlocuiește dosarul de configurare"
+
+msgid "Override Config Folder"
+msgstr "Înlocuiește dosarul de configurare"
+
+msgid "Rebuild"
+msgstr "Reconstruiește"
+
+msgid "Rebuild vault cache"
+msgstr "Reconstruiește memoria cache a seifului"
+
+msgid "Rebuild Vault Cache"
+msgstr "Reconstruiește memoria cache a seifului"
+
+msgid "Select Several Files"
+msgstr "Selectează mai multe fișiere"
+
+msgid "Show all file types"
+msgstr "Afișează toate tipurile de fișiere"
+
+msgid "Show All File Types"
+msgstr "Afișează toate tipurile de fișiere"
+
+msgid "Where a deleted file goes"
+msgstr "Unde ajunge un fișier șters"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Excluse din căutare, graf și mențiunile nelegate, ultimele în sugestii. Câte unul pe linie: începutul unei căi (Archive/) sau /o expresie regulată/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Recitește fiecare notiță din fișierul ei: linkuri, etichete, titluri"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Exploratorul listează toate fișierele; dezactivat: doar notițe, planșe, imagini și media"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Exploratorul deschide dosarele notiței deschise și derulează până la ea"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Acest dispozitiv citește setările seifului din acest dosar (numele începe cu punct) în loc de .pyrite; gol: .pyrite"
+
+msgid "Delete files"
+msgstr "Șterge fișierele"
+
+msgid "Delete folder"
+msgstr "Șterge dosarul"
+
+msgid "Delete {n} files?"
+msgstr "Ștergi {n} fișiere?"
+
+msgid "Move files to…"
+msgstr "Mută fișierele în…"
+
+msgid "Move folder to…"
+msgstr "Mută dosarul în…"
+
+msgid "{n} files"
+msgstr "{n} fișiere"
+
+msgid "Show in system explorer"
+msgstr "Afișează în exploratorul sistemului"
+
+msgid "Open to the right"
+msgstr "Deschide în dreapta"
+
+msgid "Open in default app"
+msgstr "Deschide în aplicația implicită"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Poate fi recuperat din dosarul cache al Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Ajunge în coșul sistemului."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Este șters definitiv și nu mai poate fi recuperat."

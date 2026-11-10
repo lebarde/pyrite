@@ -3194,3 +3194,138 @@ msgstr "Chuyển HTML đã dán thành Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Văn bản định dạng dán từ web hoặc bộ văn phòng trở thành Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Tự động hiện tệp hiện tại"
+
+msgid "Auto-reveal the Active File"
+msgstr "Tự động hiện tệp đang mở"
+
+msgid "Collapse All"
+msgstr "Thu gọn tất cả"
+
+msgid "Confirm file deletion"
+msgstr "Xác nhận khi xoá tệp"
+
+msgid "Confirm File Deletion"
+msgstr "Xác nhận khi xoá tệp"
+
+msgid "Deleted files"
+msgstr "Tệp đã xoá"
+
+msgid "Deleted Files"
+msgstr "Tệp đã xoá"
+
+msgid "Delete for good"
+msgstr "Xoá vĩnh viễn"
+
+msgid "Deleting a file asks first"
+msgstr "Xoá một tệp sẽ hỏi trước"
+
+msgid "Excluded files"
+msgstr "Tệp bị loại trừ"
+
+msgid "Excluded Files"
+msgstr "Tệp bị loại trừ"
+
+msgid "Expand All"
+msgstr "Mở rộng tất cả"
+
+msgid "File › Explorer"
+msgstr "Tệp › Trình duyệt tệp"
+
+msgid "Fold or Unfold Folder"
+msgstr "Thu gọn hoặc mở rộng thư mục"
+
+msgid "Move Files into Folder"
+msgstr "Di chuyển tệp vào thư mục"
+
+msgid "Move to system trash"
+msgstr "Chuyển vào thùng rác hệ thống"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Chuyển vào thư mục .trash của kho"
+
+msgid "Open in Default App"
+msgstr "Mở bằng ứng dụng mặc định"
+
+msgid "Open to the Right"
+msgstr "Mở bên phải"
+
+msgid "Override config folder"
+msgstr "Thay thư mục cấu hình"
+
+msgid "Override Config Folder"
+msgstr "Thay thư mục cấu hình"
+
+msgid "Rebuild"
+msgstr "Xây dựng lại"
+
+msgid "Rebuild vault cache"
+msgstr "Xây dựng lại bộ nhớ đệm của kho"
+
+msgid "Rebuild Vault Cache"
+msgstr "Xây dựng lại bộ nhớ đệm của kho"
+
+msgid "Select Several Files"
+msgstr "Chọn nhiều tệp"
+
+msgid "Show all file types"
+msgstr "Hiện mọi loại tệp"
+
+msgid "Show All File Types"
+msgstr "Hiện mọi loại tệp"
+
+msgid "Where a deleted file goes"
+msgstr "Nơi tệp đã xoá được chuyển đến"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Bị loại khỏi tìm kiếm, đồ thị và nhắc đến chưa liên kết, xếp cuối trong gợi ý. Mỗi dòng một mục: phần đầu của đường dẫn (Archive/), hoặc /biểu thức chính quy/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Đọc lại mỗi ghi chú từ tệp của nó: liên kết, thẻ, tiêu đề"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Trình duyệt tệp liệt kê mọi tệp; khi tắt, chỉ ghi chú, canvas, hình ảnh và đa phương tiện"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Trình duyệt tệp mở các thư mục của ghi chú bạn mở và cuộn tới nó"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Thiết bị này đọc cài đặt của kho từ thư mục này (tên bắt đầu bằng dấu chấm) thay cho .pyrite; để trống: .pyrite"
+
+msgid "Delete files"
+msgstr "Xoá các tệp"
+
+msgid "Delete folder"
+msgstr "Xoá thư mục"
+
+msgid "Delete {n} files?"
+msgstr "Xoá {n} tệp?"
+
+msgid "Move files to…"
+msgstr "Di chuyển tệp đến…"
+
+msgid "Move folder to…"
+msgstr "Di chuyển thư mục đến…"
+
+msgid "{n} files"
+msgstr "{n} tệp"
+
+msgid "Show in system explorer"
+msgstr "Hiện trong trình quản lý tệp của hệ thống"
+
+msgid "Open to the right"
+msgstr "Mở bên phải"
+
+msgid "Open in default app"
+msgstr "Mở bằng ứng dụng mặc định"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Có thể khôi phục từ thư mục bộ nhớ đệm của Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Nó được chuyển vào thùng rác hệ thống."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Nó bị xoá vĩnh viễn và không thể khôi phục."

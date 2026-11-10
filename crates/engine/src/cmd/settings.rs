@@ -96,6 +96,17 @@ pub fn describe(s: &Session) -> Value {
     .into_iter()
     .map(|(v, l)| (v.to_string(), l.to_string(), json!({"format": v})))
     .collect();
+    // The system's trash, where Pyrite can reach it.
+    let deleted_places = [
+        ("system", "Move to system trash"),
+        ("vault", "Move to the vault's .trash folder"),
+        ("permanent", "Delete for good"),
+    ]
+    .into_iter()
+    .filter(|(v, _)| *v != "system" || crate::system_trash::supported())
+    .map(|(v, l)| (v.to_string(), l.to_string(), json!({"location": v})))
+    .collect();
+    let config_folder = s.config_folder.clone().unwrap_or_default();
     let bar_places = [("top", "Above the note"), ("bottom", "Under the note"), ("hidden", "Hidden")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"position": v})))
@@ -146,6 +157,13 @@ pub fn describe(s: &Session) -> Value {
             {"id": "useWikilinks", "label": "Use [[Wikilinks]]", "doc": "Off: new links are written as Markdown links, which other tools read", "kind": "toggle", "value": o.use_wikilinks, "command": "files.setUseWikilinks", "param": "value"},
             {"id": "uriCallbacks", "label": "Allow callbacks from pyrite:// links", "doc": "A link may name an address for Pyrite to open when it is done (x-success, x-error)", "kind": "toggle", "value": o.uri_callbacks, "command": "uri.setCallbacks", "param": "value"},
             {"id": "updateLinks", "label": "Automatically update internal links", "doc": "Renaming or moving a note rewrites the links to it", "kind": "toggle", "value": o.update_links, "command": "files.setUpdateLinks", "param": "value"},
+            {"id": "confirmDelete", "label": "Confirm file deletion", "doc": "Deleting a file asks first", "kind": "toggle", "value": o.confirm_delete, "command": "files.setConfirmDelete", "param": "value"},
+            choice("deletedLocation", "Deleted files", "Where a deleted file goes", o.deleted_location.name(), "files.setDeletedLocation", deleted_places),
+            {"id": "autoReveal", "label": "Auto-reveal current file", "doc": "The file explorer opens the folders of the note you open and scrolls to it", "kind": "toggle", "value": o.auto_reveal, "command": "files.setAutoReveal", "param": "value"},
+            {"id": "showAllTypes", "label": "Show all file types", "doc": "The file explorer lists every file; off, only notes, canvases, pictures and media", "kind": "toggle", "value": o.show_all_types, "command": "files.setShowAllTypes", "param": "value"},
+            {"id": "excluded", "label": "Excluded files", "doc": "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/", "kind": "lines", "value": o.excluded, "command": "files.setExcluded", "param": "paths"},
+            text("configFolder", "Override config folder", "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite", &config_folder, "files.setConfigFolder", "folder", ".pyrite"),
+            {"id": "rebuildCache", "label": "Rebuild vault cache", "kind": "actions", "doc": "Read every note again from its file: links, tags, headings", "actions": [{"label": "Rebuild", "command": "vault.rebuildCache", "enabled": s.vault_root.is_some()}]},
         ]},
         {"id": "templates", "label": "Templates", "settings": [
             text("templatesFolder", "Template folder location", "Insert Template offers the notes of this folder", &o.templates_folder, "templates.setFolder", "folder", "Templates"),

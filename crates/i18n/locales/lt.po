@@ -3204,3 +3204,138 @@ msgstr "Konvertuoti įklijuotą HTML į Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Formatuotas tekstas iš žiniatinklio ar biuro paketo tampa Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Automatiškai rodyti aktyvų failą"
+
+msgid "Auto-reveal the Active File"
+msgstr "Automatiškai rodyti aktyvų failą"
+
+msgid "Collapse All"
+msgstr "Sutraukti viską"
+
+msgid "Confirm file deletion"
+msgstr "Patvirtinti failų šalinimą"
+
+msgid "Confirm File Deletion"
+msgstr "Patvirtinti failų šalinimą"
+
+msgid "Deleted files"
+msgstr "Pašalinti failai"
+
+msgid "Deleted Files"
+msgstr "Pašalinti failai"
+
+msgid "Delete for good"
+msgstr "Šalinti visam laikui"
+
+msgid "Deleting a file asks first"
+msgstr "Prieš šalinant failą prašoma patvirtinimo"
+
+msgid "Excluded files"
+msgstr "Neįtraukti failai"
+
+msgid "Excluded Files"
+msgstr "Neįtraukti failai"
+
+msgid "Expand All"
+msgstr "Išskleisti viską"
+
+msgid "File › Explorer"
+msgstr "Failas › Naršyklė"
+
+msgid "Fold or Unfold Folder"
+msgstr "Sutraukti arba išskleisti aplanką"
+
+msgid "Move Files into Folder"
+msgstr "Perkelti failus į aplanką"
+
+msgid "Move to system trash"
+msgstr "Perkelti į sistemos šiukšlinę"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Perkelti į saugyklos .trash aplanką"
+
+msgid "Open in Default App"
+msgstr "Atidaryti numatytąja programa"
+
+msgid "Open to the Right"
+msgstr "Atidaryti dešinėje"
+
+msgid "Override config folder"
+msgstr "Pakeisti nustatymų aplanką"
+
+msgid "Override Config Folder"
+msgstr "Pakeisti nustatymų aplanką"
+
+msgid "Rebuild"
+msgstr "Perkurti"
+
+msgid "Rebuild vault cache"
+msgstr "Perkurti saugyklos podėlį"
+
+msgid "Rebuild Vault Cache"
+msgstr "Perkurti saugyklos podėlį"
+
+msgid "Select Several Files"
+msgstr "Pasirinkti kelis failus"
+
+msgid "Show all file types"
+msgstr "Rodyti visų tipų failus"
+
+msgid "Show All File Types"
+msgstr "Rodyti visų tipų failus"
+
+msgid "Where a deleted file goes"
+msgstr "Kur patenka pašalintas failas"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Neįtraukti į paiešką, grafą ir nesusietus paminėjimus, paskutiniai pasiūlymuose. Po vieną eilutėje: kelio pradžia (Archive/) arba /reguliarioji išraiška/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Iš naujo perskaityti kiekvieną užrašą iš jo failo: nuorodas, žymes, antraštes"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Naršyklė rodo visus failus; išjungus – tik užrašus, drobes, paveikslėlius ir mediją"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Naršyklė atveria atidaryto užrašo aplankus ir slenka iki jo"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Šis įrenginys skaito saugyklos nustatymus iš šio aplanko (pavadinimas prasideda tašku) vietoj .pyrite; tuščia: .pyrite"
+
+msgid "Delete files"
+msgstr "Šalinti failus"
+
+msgid "Delete folder"
+msgstr "Šalinti aplanką"
+
+msgid "Delete {n} files?"
+msgstr "Šalinti {n} failus?"
+
+msgid "Move files to…"
+msgstr "Perkelti failus į…"
+
+msgid "Move folder to…"
+msgstr "Perkelti aplanką į…"
+
+msgid "{n} files"
+msgstr "Failų: {n}"
+
+msgid "Show in system explorer"
+msgstr "Rodyti sistemos failų naršyklėje"
+
+msgid "Open to the right"
+msgstr "Atidaryti dešinėje"
+
+msgid "Open in default app"
+msgstr "Atidaryti numatytąja programa"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Jį galima atkurti iš Pyrite podėlio aplanko."
+
+msgid "It goes to the system's trash."
+msgstr "Jis patenka į sistemos šiukšlinę."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Jis pašalinamas visam laikui ir jo atkurti nebegalima."

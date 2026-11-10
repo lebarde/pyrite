@@ -256,7 +256,8 @@ impl Session {
     pub fn side_graph_query(&self) -> Option<GraphQuery> {
         let center = Some(active_note(self)?);
         let depth = self.options.local_graph_depth.clamp(1, MAX_DEPTH);
-        Some(GraphQuery { center, depth, search: String::new(), ..self.graph_filters.clone() })
+        let excluded = self.options.excluded.clone();
+        Some(GraphQuery { center, depth, search: String::new(), excluded, ..self.graph_filters.clone() })
     }
 
     /// What the graph view shows now: its filters, centred on the active note if local.
@@ -264,6 +265,7 @@ impl Session {
         let view = self.tab.graph_view.as_ref()?;
         let mut q = view.query.clone();
         q.center = if view.local { Some(active_note(self).unwrap_or_default()) } else { None };
+        q.excluded.clone_from(&self.options.excluded);
         Some(q)
     }
 }
@@ -414,6 +416,7 @@ fn asked(
     layout: bool,
 ) -> Result<(GraphQuery, GraphData, Option<Layout>), CmdError> {
     let mut q = filters(s.graph_query().unwrap_or_default(), v)?;
+    q.excluded.clone_from(&s.options.excluded);
     if let Some(note) = note {
         let n = s.graph.resolve(note).ok_or_else(|| CmdError::Params(format!("no note `{note}` in the vault")))?;
         q.center = Some(n.as_str().to_string());

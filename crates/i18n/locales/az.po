@@ -3198,3 +3198,138 @@ msgstr "Yapışdırılan HTML-i Markdown-a çevir"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Vebdən və ya ofis paketindən yapışdırılan formatlı mətn Markdown olur"
+
+msgid "Auto-reveal current file"
+msgstr "Aktiv faylı avtomatik göstər"
+
+msgid "Auto-reveal the Active File"
+msgstr "Aktiv faylı avtomatik göstər"
+
+msgid "Collapse All"
+msgstr "Hamısını yığ"
+
+msgid "Confirm file deletion"
+msgstr "Faylların silinməsini təsdiqlə"
+
+msgid "Confirm File Deletion"
+msgstr "Faylların silinməsini təsdiqlə"
+
+msgid "Deleted files"
+msgstr "Silinmiş fayllar"
+
+msgid "Deleted Files"
+msgstr "Silinmiş fayllar"
+
+msgid "Delete for good"
+msgstr "Həmişəlik sil"
+
+msgid "Deleting a file asks first"
+msgstr "Faylı silməzdən əvvəl təsdiq istənilir"
+
+msgid "Excluded files"
+msgstr "İstisna edilən fayllar"
+
+msgid "Excluded Files"
+msgstr "İstisna edilən fayllar"
+
+msgid "Expand All"
+msgstr "Hamısını aç"
+
+msgid "File › Explorer"
+msgstr "Fayl › Bələdçi"
+
+msgid "Fold or Unfold Folder"
+msgstr "Qovluğu yığ və ya aç"
+
+msgid "Move Files into Folder"
+msgstr "Faylları qovluğa köçür"
+
+msgid "Move to system trash"
+msgstr "Sistemin zibil qutusuna köçür"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Anbarın .trash qovluğuna köçür"
+
+msgid "Open in Default App"
+msgstr "Standart tətbiqdə aç"
+
+msgid "Open to the Right"
+msgstr "Sağda aç"
+
+msgid "Override config folder"
+msgstr "Konfiqurasiya qovluğunu əvəz et"
+
+msgid "Override Config Folder"
+msgstr "Konfiqurasiya qovluğunu əvəz et"
+
+msgid "Rebuild"
+msgstr "Yenidən qur"
+
+msgid "Rebuild vault cache"
+msgstr "Anbarın keşini yenidən qur"
+
+msgid "Rebuild Vault Cache"
+msgstr "Anbarın keşini yenidən qur"
+
+msgid "Select Several Files"
+msgstr "Bir neçə fayl seç"
+
+msgid "Show all file types"
+msgstr "Bütün fayl növlərini göstər"
+
+msgid "Show All File Types"
+msgstr "Bütün fayl növlərini göstər"
+
+msgid "Where a deleted file goes"
+msgstr "Silinmiş faylın getdiyi yer"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Axtarışdan, qrafdan və bağlantısız qeydlərdən kənarda, təkliflərdə sonuncu. Hər sətirdə bir: yolun başlanğıcı (Archive/) və ya /müntəzəm ifadə/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Hər qeydi faylından yenidən oxu: keçidlər, teqlər, başlıqlar"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Bələdçi bütün faylları göstərir; söndürüləndə yalnız qeydlər, kətanlar, şəkillər və media"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Bələdçi açdığınız qeydin qovluqlarını açır və ona qədər sürüşdürür"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Bu cihaz anbarın ayarlarını .pyrite əvəzinə bu qovluqdan oxuyur (adı nöqtə ilə başlayır); boş: .pyrite"
+
+msgid "Delete files"
+msgstr "Faylları sil"
+
+msgid "Delete folder"
+msgstr "Qovluğu sil"
+
+msgid "Delete {n} files?"
+msgstr "{n} fayl silinsin?"
+
+msgid "Move files to…"
+msgstr "Faylları buraya köçür…"
+
+msgid "Move folder to…"
+msgstr "Qovluğu buraya köçür…"
+
+msgid "{n} files"
+msgstr "{n} fayl"
+
+msgid "Show in system explorer"
+msgstr "Sistemin fayl bələdçisində göstər"
+
+msgid "Open to the right"
+msgstr "Sağda aç"
+
+msgid "Open in default app"
+msgstr "Standart tətbiqdə aç"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Onu Pyrite-ın keş qovluğundan bərpa etmək olar."
+
+msgid "It goes to the system's trash."
+msgstr "Sistemin zibil qutusuna gedir."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Həmişəlik silinir və bərpa edilə bilməz."

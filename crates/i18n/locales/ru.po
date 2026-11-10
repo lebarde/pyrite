@@ -3204,3 +3204,138 @@ msgstr "Преобразовывать вставленный HTML в Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Форматированный текст из интернета или офисного пакета становится Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Автоматически показывать активный файл"
+
+msgid "Auto-reveal the Active File"
+msgstr "Автоматически показывать активный файл"
+
+msgid "Collapse All"
+msgstr "Свернуть всё"
+
+msgid "Confirm file deletion"
+msgstr "Подтверждать удаление файлов"
+
+msgid "Confirm File Deletion"
+msgstr "Подтверждать удаление файлов"
+
+msgid "Deleted files"
+msgstr "Удалённые файлы"
+
+msgid "Deleted Files"
+msgstr "Удалённые файлы"
+
+msgid "Delete for good"
+msgstr "Удалять навсегда"
+
+msgid "Deleting a file asks first"
+msgstr "Перед удалением файла запрашивается подтверждение"
+
+msgid "Excluded files"
+msgstr "Исключённые файлы"
+
+msgid "Excluded Files"
+msgstr "Исключённые файлы"
+
+msgid "Expand All"
+msgstr "Развернуть всё"
+
+msgid "File › Explorer"
+msgstr "Файл › Проводник"
+
+msgid "Fold or Unfold Folder"
+msgstr "Свернуть или развернуть папку"
+
+msgid "Move Files into Folder"
+msgstr "Переместить файлы в папку"
+
+msgid "Move to system trash"
+msgstr "Перемещать в системную корзину"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Перемещать в папку .trash хранилища"
+
+msgid "Open in Default App"
+msgstr "Открыть в приложении по умолчанию"
+
+msgid "Open to the Right"
+msgstr "Открыть справа"
+
+msgid "Override config folder"
+msgstr "Переопределить папку настроек"
+
+msgid "Override Config Folder"
+msgstr "Переопределить папку настроек"
+
+msgid "Rebuild"
+msgstr "Перестроить"
+
+msgid "Rebuild vault cache"
+msgstr "Перестроить кэш хранилища"
+
+msgid "Rebuild Vault Cache"
+msgstr "Перестроить кэш хранилища"
+
+msgid "Select Several Files"
+msgstr "Выбрать несколько файлов"
+
+msgid "Show all file types"
+msgstr "Показывать все типы файлов"
+
+msgid "Show All File Types"
+msgstr "Показывать все типы файлов"
+
+msgid "Where a deleted file goes"
+msgstr "Куда попадает удалённый файл"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Не участвуют в поиске, графе и несвязанных упоминаниях, последние в подсказках. По одному в строке: начало пути (Archive/) или /регулярное выражение/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Перечитать каждую заметку из её файла: ссылки, теги, заголовки"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Проводник показывает все файлы; выкл.: только заметки, холсты, изображения и медиа"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Проводник раскрывает папки открытой заметки и прокручивает к ней"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Это устройство читает настройки хранилища из этой папки (имя начинается с точки) вместо .pyrite; пусто: .pyrite"
+
+msgid "Delete files"
+msgstr "Удалить файлы"
+
+msgid "Delete folder"
+msgstr "Удалить папку"
+
+msgid "Delete {n} files?"
+msgstr "Удалить файлы ({n})?"
+
+msgid "Move files to…"
+msgstr "Переместить файлы в…"
+
+msgid "Move folder to…"
+msgstr "Переместить папку в…"
+
+msgid "{n} files"
+msgstr "Файлов: {n}"
+
+msgid "Show in system explorer"
+msgstr "Показать в проводнике системы"
+
+msgid "Open to the right"
+msgstr "Открыть справа"
+
+msgid "Open in default app"
+msgstr "Открыть в приложении по умолчанию"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Его можно восстановить из папки кэша Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Он попадает в системную корзину."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Он удаляется навсегда, восстановить его нельзя."

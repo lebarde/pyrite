@@ -120,6 +120,7 @@ fn control_width(kind: Option<&str>, ui: &egui::Ui) -> f32 {
     let sp = &ui.style().spacing;
     match kind {
         Some("choice" | "text") => 180.0 + 2.0 * sp.button_padding.x,
+        Some("lines") => 240.0 + 2.0 * sp.button_padding.x,
         Some("number") => sp.slider_width + 3.0 * sp.interact_size.x + 2.0 * sp.item_spacing.x,
         Some("color") => 2.0 * sp.interact_size.x + 2.0 * sp.item_spacing.x,
         Some("toggle") => 2.0 * sp.interact_size.y,
@@ -231,6 +232,25 @@ fn setting(
                     dialog.editing = None;
                     if Some(text.as_str()) != value.as_str() {
                         runs.push((command, json!({ param: text })));
+                    }
+                } else if resp.has_focus() {
+                    dialog.editing = Some((id, text));
+                }
+            }
+            Some("lines") => {
+                // One entry a line; the command runs when the field loses focus.
+                let shown =
+                    || value.as_array().into_iter().flatten().filter_map(Value::as_str).collect::<Vec<_>>().join("\n");
+                let mut text = match &dialog.editing {
+                    Some((d, t)) if *d == id => t.clone(),
+                    _ => shown(),
+                };
+                let resp = ui.add(egui::TextEdit::multiline(&mut text).desired_rows(3).desired_width(240.0));
+                if resp.lost_focus() {
+                    dialog.editing = None;
+                    if text != shown() {
+                        let lines: Vec<&str> = text.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
+                        runs.push((command, json!({ param: lines })));
                     }
                 } else if resp.has_focus() {
                     dialog.editing = Some((id, text));

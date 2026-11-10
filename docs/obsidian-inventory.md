@@ -1,6 +1,6 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-09 · **Change:** minor (#26 and #27 landed; Vim and right-to-left left) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-10 · **Change:** minor (#28 landed) · **Target:** Obsidian 1.8.10
 
 The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
@@ -81,19 +81,11 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 
 ## Files (gap #28)
 
+Closed on 2026-11-10: dragging rows onto a folder (`files.moveDragged`), Alt+click and Shift+click (`files.select`), Expand and Collapse All, Auto-reveal, Open to the Right, Open in Default App, excluded files, deleted files (the system's trash on Linux and macOS, the vault's `.trash`, or for good), confirming deletion, the file types listed, this device's settings folder, Rebuild Vault Cache ([gaps.md](gaps.md#closed)). Left:
+
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
-| Move by dragging | files and folders in the explorer | **absent**; `vault.moveFile` from a menu or the palette | `files.moveDragged` | M |
-| Select several | Alt+click, Shift+click | absent | `files.select` | M |
-| Expand, collapse all | buttons | absent | `files.expandAll`, `files.collapseAll` | S |
-| Auto-reveal | follows the active note | `file.revealInNavigation` on demand | `files.setAutoReveal` | S |
-| Open to the right, in the default app | file menu | new tab only (`link.openInSplit` for links) | `file.openToRight`, `file.openInDefaultApp` | S |
-| Excluded files | hidden from search, graph and suggestions | absent | `files.setExcluded` | M |
-| Deleted files | system trash, `.trash`, permanent | always `.trash` | `files.setDeletedLocation` | S |
-| Confirm deletion | setting | always asked | `files.setConfirmDelete` | S |
-| Show all file types | setting | absent | `files.setShowAllTypes` | S |
-| Override config folder | setting | `.pyrite/` | `files.setConfigFolder` | M |
-| Rebuild the cache | button | `vault.refresh` | `vault.rebuildCache` | S |
+| Windows' Recycle Bin | Deleted files › system trash | refused on Windows (the system's API isn't bound) | `files.setDeletedLocation` | S |
 | After 1.8.10 | default file to open (1.11), attachments deleted with the note (1.12); Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | absent | `LATER` | S |
 
 ## Search (gap #29)

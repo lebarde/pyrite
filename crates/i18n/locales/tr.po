@@ -3199,3 +3199,138 @@ msgstr "Yapıştırılan HTML'yi Markdown'a dönüştür"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Web'den veya ofis paketinden yapıştırılan biçimli metin Markdown olur"
+
+msgid "Auto-reveal current file"
+msgstr "Etkin dosyayı otomatik göster"
+
+msgid "Auto-reveal the Active File"
+msgstr "Etkin dosyayı otomatik göster"
+
+msgid "Collapse All"
+msgstr "Tümünü daralt"
+
+msgid "Confirm file deletion"
+msgstr "Dosya silmeyi onayla"
+
+msgid "Confirm File Deletion"
+msgstr "Dosya silmeyi onayla"
+
+msgid "Deleted files"
+msgstr "Silinen dosyalar"
+
+msgid "Deleted Files"
+msgstr "Silinen dosyalar"
+
+msgid "Delete for good"
+msgstr "Kalıcı olarak sil"
+
+msgid "Deleting a file asks first"
+msgstr "Bir dosyayı silmeden önce onay istenir"
+
+msgid "Excluded files"
+msgstr "Hariç tutulan dosyalar"
+
+msgid "Excluded Files"
+msgstr "Hariç tutulan dosyalar"
+
+msgid "Expand All"
+msgstr "Tümünü genişlet"
+
+msgid "File › Explorer"
+msgstr "Dosya › Gezgin"
+
+msgid "Fold or Unfold Folder"
+msgstr "Klasörü daralt veya genişlet"
+
+msgid "Move Files into Folder"
+msgstr "Dosyaları klasöre taşı"
+
+msgid "Move to system trash"
+msgstr "Sistem çöp kutusuna taşı"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Kasanın .trash klasörüne taşı"
+
+msgid "Open in Default App"
+msgstr "Varsayılan uygulamada aç"
+
+msgid "Open to the Right"
+msgstr "Sağda aç"
+
+msgid "Override config folder"
+msgstr "Yapılandırma klasörünü geçersiz kıl"
+
+msgid "Override Config Folder"
+msgstr "Yapılandırma klasörünü geçersiz kıl"
+
+msgid "Rebuild"
+msgstr "Yeniden oluştur"
+
+msgid "Rebuild vault cache"
+msgstr "Kasa önbelleğini yeniden oluştur"
+
+msgid "Rebuild Vault Cache"
+msgstr "Kasa önbelleğini yeniden oluştur"
+
+msgid "Select Several Files"
+msgstr "Birden çok dosya seç"
+
+msgid "Show all file types"
+msgstr "Tüm dosya türlerini göster"
+
+msgid "Show All File Types"
+msgstr "Tüm dosya türlerini göster"
+
+msgid "Where a deleted file goes"
+msgstr "Silinen dosyanın gittiği yer"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Aramanın, grafiğin ve bağlantısız bahsetmelerin dışında, önerilerde en sonda. Her satıra bir tane: bir yolun başı (Archive/) veya /bir düzenli ifade/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Her notu dosyasından yeniden oku: bağlantılar, etiketler, başlıklar"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Gezgin tüm dosyaları listeler; kapalıyken yalnızca notlar, tuvaller, resimler ve medya"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Gezgin açtığınız notun klasörlerini açar ve ona kaydırır"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Bu cihaz kasanın ayarlarını .pyrite yerine bu klasörden okur (adı nokta ile başlar); boş: .pyrite"
+
+msgid "Delete files"
+msgstr "Dosyaları sil"
+
+msgid "Delete folder"
+msgstr "Klasörü sil"
+
+msgid "Delete {n} files?"
+msgstr "{n} dosya silinsin mi?"
+
+msgid "Move files to…"
+msgstr "Dosyaları şuraya taşı…"
+
+msgid "Move folder to…"
+msgstr "Klasörü şuraya taşı…"
+
+msgid "{n} files"
+msgstr "{n} dosya"
+
+msgid "Show in system explorer"
+msgstr "Sistemin dosya gezgininde göster"
+
+msgid "Open to the right"
+msgstr "Sağda aç"
+
+msgid "Open in default app"
+msgstr "Varsayılan uygulamada aç"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Pyrite'ın önbellek klasöründen geri alınabilir."
+
+msgid "It goes to the system's trash."
+msgstr "Sistem çöp kutusuna gider."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Kalıcı olarak silinir ve geri alınamaz."

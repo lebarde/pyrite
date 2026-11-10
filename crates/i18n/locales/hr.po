@@ -3204,3 +3204,138 @@ msgstr "Pretvori zalijepljeni HTML u Markdown"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Oblikovani tekst zalijepljen s weba ili iz uredskog paketa postaje Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "Automatski prikaži aktivnu datoteku"
+
+msgid "Auto-reveal the Active File"
+msgstr "Automatski prikaži aktivnu datoteku"
+
+msgid "Collapse All"
+msgstr "Sažmi sve"
+
+msgid "Confirm file deletion"
+msgstr "Potvrdi brisanje datoteka"
+
+msgid "Confirm File Deletion"
+msgstr "Potvrdi brisanje datoteka"
+
+msgid "Deleted files"
+msgstr "Izbrisane datoteke"
+
+msgid "Deleted Files"
+msgstr "Izbrisane datoteke"
+
+msgid "Delete for good"
+msgstr "Izbriši trajno"
+
+msgid "Deleting a file asks first"
+msgstr "Brisanje datoteke najprije traži potvrdu"
+
+msgid "Excluded files"
+msgstr "Isključene datoteke"
+
+msgid "Excluded Files"
+msgstr "Isključene datoteke"
+
+msgid "Expand All"
+msgstr "Proširi sve"
+
+msgid "File › Explorer"
+msgstr "Datoteka › Preglednik"
+
+msgid "Fold or Unfold Folder"
+msgstr "Sažmi ili proširi mapu"
+
+msgid "Move Files into Folder"
+msgstr "Premjesti datoteke u mapu"
+
+msgid "Move to system trash"
+msgstr "Premjesti u koš sustava"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Premjesti u mapu .trash trezora"
+
+msgid "Open in Default App"
+msgstr "Otvori u zadanoj aplikaciji"
+
+msgid "Open to the Right"
+msgstr "Otvori desno"
+
+msgid "Override config folder"
+msgstr "Zamijeni mapu postavki"
+
+msgid "Override Config Folder"
+msgstr "Zamijeni mapu postavki"
+
+msgid "Rebuild"
+msgstr "Ponovno izgradi"
+
+msgid "Rebuild vault cache"
+msgstr "Ponovno izgradi predmemoriju trezora"
+
+msgid "Rebuild Vault Cache"
+msgstr "Ponovno izgradi predmemoriju trezora"
+
+msgid "Select Several Files"
+msgstr "Odaberi više datoteka"
+
+msgid "Show all file types"
+msgstr "Prikaži sve vrste datoteka"
+
+msgid "Show All File Types"
+msgstr "Prikaži sve vrste datoteka"
+
+msgid "Where a deleted file goes"
+msgstr "Kamo ide izbrisana datoteka"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Izostavljene iz pretraživanja, grafa i nepovezanih spominjanja, posljednje u prijedlozima. Jedna po retku: početak putanje (Archive/) ili /regularni izraz/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Ponovno pročitaj svaku bilješku iz njezine datoteke: poveznice, oznake, naslove"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Preglednik prikazuje sve datoteke; isključeno: samo bilješke, platna, slike i medije"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Preglednik otvara mape otvorene bilješke i pomiče se do nje"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Ovaj uređaj čita postavke trezora iz ove mape (naziv počinje točkom) umjesto iz .pyrite; prazno: .pyrite"
+
+msgid "Delete files"
+msgstr "Izbriši datoteke"
+
+msgid "Delete folder"
+msgstr "Izbriši mapu"
+
+msgid "Delete {n} files?"
+msgstr "Izbrisati {n} datoteka?"
+
+msgid "Move files to…"
+msgstr "Premjesti datoteke u…"
+
+msgid "Move folder to…"
+msgstr "Premjesti mapu u…"
+
+msgid "{n} files"
+msgstr "{n} datoteka"
+
+msgid "Show in system explorer"
+msgstr "Prikaži u pregledniku datoteka sustava"
+
+msgid "Open to the right"
+msgstr "Otvori desno"
+
+msgid "Open in default app"
+msgstr "Otvori u zadanoj aplikaciji"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Može se vratiti iz mape predmemorije Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "Ide u koš sustava."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Briše se trajno i ne može se vratiti."

@@ -284,6 +284,12 @@ pub enum NoteAsk {
     History,
     /// Bookmark it, or remove its bookmark (`bookmark.toggleFile`).
     Bookmark,
+    /// In a new pane at the right (`file.openToRight`).
+    OpenToRight,
+    /// With the system's program for its type (`file.openInDefaultApp`).
+    DefaultApp,
+    /// Its folder in the system's file manager (`file.showInSystemExplorer`).
+    SystemExplorer,
 }
 
 /// A note's context menu (the file explorer, the graph view): its name on top, then open,
@@ -295,6 +301,16 @@ pub fn note(ui: &mut egui::Ui, look: &mut Look, s: &Session, title_text: &str) -
     if item(ui, look, "tab-plus", tr("Open in new tab"), "", &[], true).clicked() {
         ask = Some(NoteAsk::OpenInNewTab);
     }
+    if command(ui, look, s, "file.openToRight", Some("Open to the right")) {
+        ask = Some(NoteAsk::OpenToRight);
+    }
+    if command(ui, look, s, "file.openInDefaultApp", Some("Open in default app")) {
+        ask = Some(NoteAsk::DefaultApp);
+    }
+    if command(ui, look, s, "file.showInSystemExplorer", Some("Show in system explorer")) {
+        ask = Some(NoteAsk::SystemExplorer);
+    }
+    ui.separator();
     if command(ui, look, s, "file.rename", Some("Rename…")) {
         ask = Some(NoteAsk::Rename);
     }

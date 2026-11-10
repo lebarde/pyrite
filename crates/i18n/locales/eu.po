@@ -3204,3 +3204,138 @@ msgstr "Bihurtu itsatsitako HTML Markdown-era"
 
 msgid "Rich text pasted from the web or an office suite becomes Markdown"
 msgstr "Webetik edo bulegotika-suite batetik itsatsitako testu aberatsa Markdown bihurtzen da"
+
+msgid "Auto-reveal current file"
+msgstr "Erakutsi fitxategi aktiboa automatikoki"
+
+msgid "Auto-reveal the Active File"
+msgstr "Erakutsi fitxategi aktiboa automatikoki"
+
+msgid "Collapse All"
+msgstr "Tolestu dena"
+
+msgid "Confirm file deletion"
+msgstr "Berretsi fitxategiak ezabatzea"
+
+msgid "Confirm File Deletion"
+msgstr "Berretsi fitxategiak ezabatzea"
+
+msgid "Deleted files"
+msgstr "Ezabatutako fitxategiak"
+
+msgid "Deleted Files"
+msgstr "Ezabatutako fitxategiak"
+
+msgid "Delete for good"
+msgstr "Ezabatu betiko"
+
+msgid "Deleting a file asks first"
+msgstr "Fitxategi bat ezabatu aurretik berrespena eskatzen da"
+
+msgid "Excluded files"
+msgstr "Baztertutako fitxategiak"
+
+msgid "Excluded Files"
+msgstr "Baztertutako fitxategiak"
+
+msgid "Expand All"
+msgstr "Zabaldu dena"
+
+msgid "File › Explorer"
+msgstr "Fitxategia › Arakatzailea"
+
+msgid "Fold or Unfold Folder"
+msgstr "Tolestu edo zabaldu karpeta"
+
+msgid "Move Files into Folder"
+msgstr "Eraman fitxategiak karpeta batera"
+
+msgid "Move to system trash"
+msgstr "Eraman sistemaren zakarrontzira"
+
+msgid "Move to the vault's .trash folder"
+msgstr "Eraman kutxa gotorraren .trash karpetara"
+
+msgid "Open in Default App"
+msgstr "Ireki aplikazio lehenetsian"
+
+msgid "Open to the Right"
+msgstr "Ireki eskuinean"
+
+msgid "Override config folder"
+msgstr "Ordeztu konfigurazio-karpeta"
+
+msgid "Override Config Folder"
+msgstr "Ordeztu konfigurazio-karpeta"
+
+msgid "Rebuild"
+msgstr "Berreraiki"
+
+msgid "Rebuild vault cache"
+msgstr "Berreraiki kutxa gotorraren cachea"
+
+msgid "Rebuild Vault Cache"
+msgstr "Berreraiki kutxa gotorraren cachea"
+
+msgid "Select Several Files"
+msgstr "Hautatu hainbat fitxategi"
+
+msgid "Show all file types"
+msgstr "Erakutsi fitxategi mota guztiak"
+
+msgid "Show All File Types"
+msgstr "Erakutsi fitxategi mota guztiak"
+
+msgid "Where a deleted file goes"
+msgstr "Nora doan ezabatutako fitxategi bat"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "Bilaketatik, grafotik eta estekarik gabeko aipamenetatik kanpo, azkenak iradokizunetan. Bat lerroko: bide baten hasiera (Archive/), edo /adierazpen erregular bat/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "Irakurri berriro ohar bakoitza bere fitxategitik: estekak, etiketak, izenburuak"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "Arakatzaileak fitxategi guztiak erakusten ditu; desaktibatuta, oharrak, oihalak, irudiak eta multimedia soilik"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "Arakatzaileak irekitako oharraren karpetak irekitzen ditu eta harengana korritzen du"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "Gailu honek kutxa gotorraren ezarpenak karpeta honetatik irakurtzen ditu (izena puntuz hasten da) .pyrite-ren ordez; hutsik: .pyrite"
+
+msgid "Delete files"
+msgstr "Ezabatu fitxategiak"
+
+msgid "Delete folder"
+msgstr "Ezabatu karpeta"
+
+msgid "Delete {n} files?"
+msgstr "{n} fitxategi ezabatu?"
+
+msgid "Move files to…"
+msgstr "Eraman fitxategiak hona…"
+
+msgid "Move folder to…"
+msgstr "Eraman karpeta hona…"
+
+msgid "{n} files"
+msgstr "{n} fitxategi"
+
+msgid "Show in system explorer"
+msgstr "Erakutsi sistemaren arakatzailean"
+
+msgid "Open to the right"
+msgstr "Ireki eskuinean"
+
+msgid "Open in default app"
+msgstr "Ireki aplikazio lehenetsian"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "Pyrite-ren cache-karpetatik berreskura daiteke."
+
+msgid "It goes to the system's trash."
+msgstr "Sistemaren zakarrontzira doa."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "Betiko ezabatzen da eta ezin da berreskuratu."

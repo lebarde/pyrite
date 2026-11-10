@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-09 · **Change:** minor (#26, #27 mostly done) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-10 · **Change:** minor (#28 closed) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -10,7 +10,7 @@ Agents: pick from the top, and update this file and the parity doc when a gap cl
 ## Ranked
 
 The order is the work order. Numbers are stable ids, not ranks: closed gaps keep their number
-(#1, #2, #3, #4, #5, #6, #7, #8, #9, #11, #12, #18, #19, #20 are closed) and new ones take the next free number.
+(#1, #2, #3, #4, #5, #6, #7, #8, #9, #11, #12, #18, #19, #20, #28 are closed) and new ones take the next free number.
 
 | # | Gap | B | Evidence | Impact | Hours | Doc |
 |---|---|---|---|---|---|---|
@@ -20,7 +20,6 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | 22 | **Catalog breadth** | — | widened on 2026-11-09 from public documentation to 209 features (52.2 % covered, `PARITY_FLOOR` lowered with it, as agreed by the owner); left: confirm the rows by black-box observation of Obsidian 1.8.10 | the percentage rests on documentation, not on observation | ~4 | [obsidian-inventory.md](obsidian-inventory.md) |
 | 26 | **Editing commands and editor settings** | — | left: Vim bindings; right-to-left text waits for a shaping engine; folds have no arrows in the margin | everyday writing | ~32 (Vim ~30 of it) | [obsidian-inventory.md](obsidian-inventory.md#editing-gap-26) |
 | 27 | **Links and navigation** | — | left: a running window doesn't take a `pyrite://` link (each opens a new one), the scheme is registered on Linux only, `overwrite` and `append` are refused on purpose | moving through a vault | ~4 | [obsidian-inventory.md](obsidian-inventory.md#links-and-navigation-gap-27) |
-| 28 | **File explorer and file settings** | — | no drag to move, no multiple selection, no excluded files, one trash | organizing a vault | ~15 | [obsidian-inventory.md](obsidian-inventory.md#files-gap-28) |
 | 25 | **Core plugins left** | — | Note Composer's merge, Workspaces, Unique notes, Slides, Audio recorder, daily note settings, Format converter, plugin switches | what a mainstream user turns on | ~30 | [obsidian-inventory.md](obsidian-inventory.md#core-plugins-left-gap-25) |
 | 29 | **Search options** | — | no sort, explanation, collapse, context, copy or recent searches around the query language | finding notes | ~6 | [obsidian-inventory.md](obsidian-inventory.md#search-gap-29) |
 | 30 | **Canvas, the next layer** | — | no duplicate, align, arrange, snap, card converted to a file, PNG export | boards | ~15 | [obsidian-inventory.md](obsidian-inventory.md#canvas-gap-30) |
@@ -34,7 +33,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 - **Data safety and performance:** none open (#15, #16, #21 closed)
 - **Code health:** #23 (#17 closed)
 - **Editor and Markdown:** #26, #31 (#18, #20 closed)
-- **Vault, links and navigation:** #27, #28, #29 (#19 closed)
+- **Vault, links and navigation:** #27, #29 (#19, #28 closed)
 - **Metadata and visualizations:** #24, #30 (#11, #12 closed)
 - **Platform and ecosystem:** #10, #13, #14, #22, #25, #32
 
@@ -42,6 +41,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 
 | Gap | Closed by |
 |---|---|
+| File explorer and file settings (#28) | 2026-11-10: several files selected (Alt+click, Shift+click; `files.select`) and dragged onto a folder (`files.moveDragged`, their links following), Expand and Collapse All, Auto-reveal, Open to the Right, Open in Default App, Show in System Explorer from the window, excluded files (out of search, the graph, unlinked mentions and replace; last in the Quick Switcher and link suggestions), Deleted files (the vault's `.trash`, the system's trash, for good), Confirm file deletion, Show all file types, Override config folder (this device's, kept in the user's cache folder), Rebuild Vault Cache. Left out: Windows' Recycle Bin (refused there); on macOS the Finder's Put Back doesn't know Pyrite's deleted files |
 | Canvas, the rest (#12) | 2026-11-06: a card's or an arrow's colour in the board's menu (`canvas.setColor`), arrows edited (label, ends, direction, an end dragged to another card: `canvas.editArrow`), several cards selected (Shift+click, Shift+drag a box), moved and removed at once as one undo step. Left out: web pages can't be embedded, egui has no browser engine: a link card stays a link that opens in the browser |
 | Graph view, the rest (#11) | 2026-11-06: forces and display (node size, link thickness, text fade, arrows) kept with the vault, colour groups by search (the search pane's language, the first group wins), a local graph in the right panel. Left out: a tag's dot takes no group colour; the local graph in the panel has no filters of its own |
 | Markdown rendering, the rest (#18) | 2026-11-06: the rest of Mermaid: user journeys, timelines, mind maps, Git graphs, quadrant charts, requirement, C4, Sankey and XY charts, in Live Preview, Reading view, the PDF and SVG. Left out: Git graphs and XY charts always drawn one way (`TB`, `horizontal`), C4's layout hints (`Rel_U`…) and styling, icons in mind maps |

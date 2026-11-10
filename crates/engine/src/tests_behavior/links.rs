@@ -904,3 +904,22 @@ fn a_link_opened_in_a_new_tab_can_wait_behind() {
     assert_eq!(shown(&s), "A.md", "the note read stays");
     assert_eq!(s.tab_count(), 2);
 }
+
+/// A nested tag counts toward its parents, each note once however many of its tags the parent
+/// gathers.
+#[test]
+fn a_parent_tag_counts_each_of_its_notes_once() {
+    let (dir, mut s) = temp_vault("tag-parents");
+    std::fs::write(dir.join("One.md"), "#a/b #a/c").unwrap();
+    std::fs::write(dir.join("Two.md"), "#a #a/b").unwrap();
+    std::fs::write(dir.join("Three.md"), "#d").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    let t = s.run("search.tags", &json!({})).unwrap();
+    let counts = t["counts"].as_array().unwrap();
+    let count = |tag: &str| counts.iter().find(|c| c["tag"] == json!(tag)).map(|c| c["count"].clone());
+    assert_eq!(count("a"), Some(json!(2)));
+    assert_eq!(count("a/b"), Some(json!(2)));
+    assert_eq!(count("a/c"), Some(json!(1)));
+    assert_eq!(count("d"), Some(json!(1)));
+    let _ = std::fs::remove_dir_all(&dir);
+}

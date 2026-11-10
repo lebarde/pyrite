@@ -37,6 +37,7 @@ pub mod embeds;
 pub mod film;
 pub mod graph;
 pub mod icons;
+mod lines;
 pub mod look;
 pub mod menu;
 pub mod mermaid;

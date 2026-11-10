@@ -19,6 +19,7 @@ use pyrite_engine::canvas::{Canvas, Card, Edge};
 use pyrite_engine::style::{ComputedStyle, Node, State};
 use serde_json::{Value, json};
 
+use crate::lines::LineBatch;
 use crate::look::{Look, color, paint_box, tint};
 
 pub const CANVAS: Node<'static> = Node::new("canvas");
@@ -684,30 +685,57 @@ impl CanvasPane {
     ) {
         let arrow = look.style(&[CANVAS, Node::new("arrow")]);
         let arrow_sel = look.style(&[CANVAS, Node::with("arrow", &["is-selected"])]);
-        for e in &board.edges {
-            let Some(pts) = self.curve(r, cards, e) else { continue };
+        // With many arrows in view (a board seen from afar: thousands), they go into one mesh,
+        // in the place of the arrows, as a few straight pieces each: egui's curves cost their
+        // tessellation each (5,000 arrows: 9 ms a frame). Close up, the curves are egui's.
+        let in_view: Vec<(&Edge, [Pos2; 4])> = board
+            .edges
+            .iter()
+            .filter_map(|e| Some((e, self.curve(r, cards, e)?)))
             // An arrow lies within its control points: off screen, nothing to draw.
-            let reach = Rect::from_points(&pts).expand(16.0);
-            if !reach.intersects(r) {
-                continue;
-            }
+            .filter(|(_, pts)| Rect::from_points(pts).expand(16.0).intersects(r))
+            .collect();
+        let many = in_view.len() > MANY_ARROWS;
+        let batch_at = painter.add(Shape::Noop);
+        let mut batch = LineBatch::default();
+        for (e, pts) in in_view {
             let sel = self.selected == Some(Selected::Arrow(e.id.clone()));
             let st = if sel { &arrow_sel } else { &arrow };
             let c = if sel { tint(st.border_color.top, st) } else { self.arrow_colour(look, e, st) };
             let w = (st.border_width.top * self.zoom.sqrt()).max(1.0);
-            painter.add(CubicBezierShape::from_points_stroke(pts, false, Color32::TRANSPARENT, Stroke::new(w, c)));
+            let tiny = many && !sel;
+            if tiny {
+                // Pieces of about ten points along the curve's hull.
+                let hull = pts[0].distance(pts[1]) + pts[1].distance(pts[2]) + pts[2].distance(pts[3]);
+                let steps = ((hull / 10.0) as usize).clamp(2, 24);
+                let mut from = pts[0];
+                for k in 1..=steps {
+                    let to = bezier(&pts, k as f32 / steps as f32);
+                    batch.add(from, to, w, c);
+                    from = to;
+                }
+            } else {
+                painter.add(CubicBezierShape::from_points_stroke(pts, false, Color32::TRANSPARENT, Stroke::new(w, c)));
+            }
             let head = |tip: Pos2, from: Pos2| {
                 let dir = (tip - from).normalized();
                 let side = vec2(-dir.y, dir.x);
                 let size = (10.0 * self.zoom.sqrt()).clamp(5.0, 16.0);
-                let points = vec![tip, tip - dir * size + side * size * 0.5, tip - dir * size - side * size * 0.5];
-                Shape::convex_polygon(points, c, Stroke::NONE)
+                [tip, tip - dir * size + side * size * 0.5, tip - dir * size - side * size * 0.5]
             };
+            let mut heads = Vec::with_capacity(2);
             if e.to_end.as_deref() != Some("none") {
-                painter.add(head(pts[3], pts[2]));
+                heads.push(head(pts[3], pts[2]));
             }
             if e.from_end.as_deref() == Some("arrow") {
-                painter.add(head(pts[0], pts[1]));
+                heads.push(head(pts[0], pts[1]));
+            }
+            for h in heads {
+                if tiny {
+                    batch.triangle(h, c);
+                } else {
+                    painter.add(Shape::convex_polygon(h.to_vec(), c, Stroke::NONE));
+                }
             }
             if let Some(label) = &e.label {
                 let mid =
@@ -718,6 +746,9 @@ impl CanvasPane {
                 painter.rect_filled(lr, 3.0, color(bg.background));
                 painter.galley(lr.min + vec2(4.0, 2.0), galley, Color32::PLACEHOLDER);
             }
+        }
+        if !batch.is_empty() {
+            painter.set(batch_at, batch.into_shape());
         }
     }
 
@@ -979,4 +1010,30 @@ const BOARD_BUTTON: f32 = 64.0;
 fn icon_button(ui: &mut egui::Ui, look: &mut Look, icon: &str, tip: &str, enabled: bool, side: f32) -> egui::Response {
     let button = crate::button::IconButton::new(Node::new("toolbar"), icon, tip, side);
     button.inset(side / 8.0).enabled(enabled).show(ui, look)
+}
+
+/// More arrows in view than this are drawn as straight pieces in one mesh ([`LineBatch`]).
+const MANY_ARROWS: usize = 300;
+
+/// The point at `t` (0 to 1) of a cubic Bézier curve.
+fn bezier(p: &[Pos2; 4], t: f32) -> Pos2 {
+    let u = 1.0 - t;
+    let (a, b, c, d) = (u * u * u, 3.0 * u * u * t, 3.0 * u * t * t, t * t * t);
+    pos2(a * p[0].x + b * p[1].x + c * p[2].x + d * p[3].x, a * p[0].y + b * p[1].y + c * p[2].y + d * p[3].y)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The straight pieces of a batched arrow start and end where its curve does, and follow
+    /// it in between.
+    #[test]
+    fn a_batched_arrow_follows_its_curve() {
+        let p = [pos2(0.0, 0.0), pos2(0.0, 10.0), pos2(10.0, 10.0), pos2(10.0, 0.0)];
+        assert_eq!(bezier(&p, 0.0), p[0]);
+        assert_eq!(bezier(&p, 1.0), p[3]);
+        let mid = bezier(&p, 0.5);
+        assert!((mid.x - 5.0).abs() < 1e-4 && (mid.y - 7.5).abs() < 1e-4, "{mid:?}");
+    }
 }

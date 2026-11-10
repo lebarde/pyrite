@@ -24,6 +24,7 @@ use pyrite_engine::graph_view::{self, GraphData, GraphLook, GraphQuery, Layout, 
 use pyrite_engine::style::{ComputedStyle, Node, State};
 use serde_json::{Value, json};
 
+use crate::lines::LineBatch;
 use crate::look::{Look, color, paint_box, tint};
 
 pub const GRAPH: Node<'static> = Node::new("graph");
@@ -731,10 +732,10 @@ impl GraphPane {
             if arrows && film.is_none() {
                 let way = self.data.ways.get(k).copied().unwrap_or(0);
                 if way & graph_view::FORWARD != 0 {
-                    lines.arrow(pa, pb, self.radius_of(scene, b), c);
+                    arrow_head(&mut lines, pa, pb, self.radius_of(scene, b), c);
                 }
                 if way & graph_view::BACKWARD != 0 {
-                    lines.arrow(pb, pa, self.radius_of(scene, a), c);
+                    arrow_head(&mut lines, pb, pa, self.radius_of(scene, a), c);
                 }
             }
         }
@@ -1157,48 +1158,16 @@ fn lerp_color(a: egui::Color32, b: egui::Color32, t: f32) -> egui::Color32 {
     egui::Color32::from_rgba_premultiplied(mix(a.r(), b.r()), mix(a.g(), b.g()), mix(a.b(), b.b()), mix(a.a(), b.a()))
 }
 
-/// Many straight lines drawn as one mesh: each a quad of its width, or, under a pixel wide,
-/// a pixel-wide quad made fainter in proportion (as egui draws thin lines). No anti-aliased
-/// edges: at the widths a graph's links have, they don't show.
-#[derive(Default)]
-struct LineBatch(egui::Mesh);
-
-impl LineBatch {
-    fn add(&mut self, a: Pos2, b: Pos2, width: f32, c: egui::Color32) {
-        let d = b - a;
-        let len = d.length();
-        if !(len.is_finite() && len > 0.0) {
-            return;
-        }
-        let (w, c) = if width < 1.0 { (1.0, c.gamma_multiply(width.max(0.0))) } else { (width, c) };
-        let n = vec2(-d.y, d.x) * (w * 0.5 / len);
-        let Ok(i) = u32::try_from(self.0.vertices.len()) else { return };
-        for p in [a + n, a - n, b - n, b + n] {
-            self.0.colored_vertex(p, c);
-        }
-        self.0.add_triangle(i, i + 1, i + 2);
-        self.0.add_triangle(i, i + 2, i + 3);
+/// An arrow head on the line from `a` to `b`, stopping `gap` short of `b` (its dot).
+fn arrow_head(lines: &mut LineBatch, a: Pos2, b: Pos2, gap: f32, c: egui::Color32) {
+    let d = b - a;
+    let len = d.length();
+    if !(len.is_finite() && len > gap + ARROW_SIZE) {
+        return;
     }
-
-    /// An arrow head on the line from `a` to `b`, stopping `gap` short of `b` (its dot).
-    fn arrow(&mut self, a: Pos2, b: Pos2, gap: f32, c: egui::Color32) {
-        let d = b - a;
-        let len = d.length();
-        if !(len.is_finite() && len > gap + ARROW_SIZE) {
-            return;
-        }
-        let along = d / len;
-        let side = vec2(-along.y, along.x) * (ARROW_SIZE * 0.45);
-        let tip = b - along * gap;
-        let back = tip - along * ARROW_SIZE;
-        let Ok(i) = u32::try_from(self.0.vertices.len()) else { return };
-        for p in [tip, back + side, back - side] {
-            self.0.colored_vertex(p, c);
-        }
-        self.0.add_triangle(i, i + 1, i + 2);
-    }
-
-    fn into_shape(self) -> egui::Shape {
-        egui::Shape::mesh(self.0)
-    }
+    let along = d / len;
+    let side = vec2(-along.y, along.x) * (ARROW_SIZE * 0.45);
+    let tip = b - along * gap;
+    let back = tip - along * ARROW_SIZE;
+    lines.triangle([tip, back + side, back - side], c);
 }

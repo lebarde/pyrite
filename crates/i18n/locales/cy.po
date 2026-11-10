@@ -3398,3 +3398,123 @@ msgstr "Bloc gweledol"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Amnewid"
+
+msgid "Duplicate Cards"
+msgstr "Dyblygu cardiau"
+
+msgid "Align Cards"
+msgstr "Alinio cardiau"
+
+msgid "Arrange Cards"
+msgstr "Trefnu cardiau"
+
+msgid "Snap to Grid and Cards"
+msgstr "Snapio i’r grid ac i gardiau"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Toglo’r cynfas darllen yn unig"
+
+msgid "Zoom to Selection"
+msgstr "Chwyddo i’r dewis"
+
+msgid "Jump to Group"
+msgstr "Neidio i grŵp"
+
+msgid "Follow Arrow"
+msgstr "Dilyn y saeth"
+
+msgid "Convert to File"
+msgstr "Trosi’n ffeil"
+
+msgid "Swap File"
+msgstr "Cyfnewid y ffeil"
+
+msgid "Show Part of Note"
+msgstr "Dangos rhan o’r nodyn"
+
+msgid "Set Group Background"
+msgstr "Gosod cefndir y grŵp"
+
+msgid "Export as Image"
+msgstr "Allforio fel delwedd"
+
+msgid "Left edges"
+msgstr "Ymylon chwith"
+
+msgid "Right edges"
+msgstr "Ymylon de"
+
+msgid "Top edges"
+msgstr "Ymylon uchaf"
+
+msgid "Bottom edges"
+msgstr "Ymylon isaf"
+
+msgid "Horizontal centres"
+msgstr "Canolau llorweddol"
+
+msgid "Vertical centres"
+msgstr "Canolau fertigol"
+
+msgid "Space evenly across"
+msgstr "Bylchau cyfartal ar draws"
+
+msgid "Space evenly down"
+msgstr "Bylchau cyfartal i lawr"
+
+msgid "In a row"
+msgstr "Mewn rhes"
+
+msgid "In a column"
+msgstr "Mewn colofn"
+
+msgid "In a grid"
+msgstr "Mewn grid"
+
+msgid "Cover the group"
+msgstr "Gorchuddio’r grŵp"
+
+msgid "Whole picture"
+msgstr "Y llun cyfan"
+
+msgid "Tiled"
+msgstr "Teils"
+
+msgid "Show Whole Note"
+msgstr "Dangos y nodyn cyfan"
+
+msgid "Background Fill"
+msgstr "Llenwi’r cefndir"
+
+msgid "Remove Background"
+msgstr "Tynnu’r cefndir"
+
+msgid "Go to Target"
+msgstr "Mynd i’r targed"
+
+msgid "Go to Source"
+msgstr "Mynd i’r ffynhonnell"
+
+msgid "Snap to Grid"
+msgstr "Snapio i’r grid"
+
+msgid "Snap to Cards"
+msgstr "Snapio i gardiau"
+
+msgid "Read-only"
+msgstr "Darllen yn unig"
+
+msgid "Choose a picture of the vault…"
+msgstr "Dewiswch lun o’r coffr…"
+
+msgid "Choose a file of the vault…"
+msgstr "Dewiswch ffeil o’r coffr…"
+
+msgid "Choose a heading or a block…"
+msgstr "Dewiswch bennawd neu floc…"
+
+msgid "Choose a group…"
+msgstr "Dewiswch grŵp…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "darllen yn unig yw’r cynfas hwn (canvas.setReadOnly)"

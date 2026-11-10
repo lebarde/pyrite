@@ -3389,3 +3389,123 @@ msgstr "Vizuālais bloka"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Aizstāšana"
+
+msgid "Duplicate Cards"
+msgstr "Dublēt kartītes"
+
+msgid "Align Cards"
+msgstr "Līdzināt kartītes"
+
+msgid "Arrange Cards"
+msgstr "Izkārtot kartītes"
+
+msgid "Snap to Grid and Cards"
+msgstr "Piesaistīt režģim un kartītēm"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Pārslēgt audeklu tikai lasīšanai"
+
+msgid "Zoom to Selection"
+msgstr "Tālummainīt uz atlasi"
+
+msgid "Jump to Group"
+msgstr "Pāriet uz grupu"
+
+msgid "Follow Arrow"
+msgstr "Sekot bultai"
+
+msgid "Convert to File"
+msgstr "Pārvērst par failu"
+
+msgid "Swap File"
+msgstr "Nomainīt failu"
+
+msgid "Show Part of Note"
+msgstr "Rādīt piezīmes daļu"
+
+msgid "Set Group Background"
+msgstr "Iestatīt grupas fonu"
+
+msgid "Export as Image"
+msgstr "Eksportēt kā attēlu"
+
+msgid "Left edges"
+msgstr "Kreisās malas"
+
+msgid "Right edges"
+msgstr "Labās malas"
+
+msgid "Top edges"
+msgstr "Augšējās malas"
+
+msgid "Bottom edges"
+msgstr "Apakšējās malas"
+
+msgid "Horizontal centres"
+msgstr "Horizontālie centri"
+
+msgid "Vertical centres"
+msgstr "Vertikālie centri"
+
+msgid "Space evenly across"
+msgstr "Vienmērīgi horizontāli"
+
+msgid "Space evenly down"
+msgstr "Vienmērīgi vertikāli"
+
+msgid "In a row"
+msgstr "Rindā"
+
+msgid "In a column"
+msgstr "Kolonnā"
+
+msgid "In a grid"
+msgstr "Režģī"
+
+msgid "Cover the group"
+msgstr "Pārklāt grupu"
+
+msgid "Whole picture"
+msgstr "Viss attēls"
+
+msgid "Tiled"
+msgstr "Flīzēts"
+
+msgid "Show Whole Note"
+msgstr "Rādīt visu piezīmi"
+
+msgid "Background Fill"
+msgstr "Fona aizpildījums"
+
+msgid "Remove Background"
+msgstr "Noņemt fonu"
+
+msgid "Go to Target"
+msgstr "Pāriet uz mērķi"
+
+msgid "Go to Source"
+msgstr "Pāriet uz avotu"
+
+msgid "Snap to Grid"
+msgstr "Piesaistīt režģim"
+
+msgid "Snap to Cards"
+msgstr "Piesaistīt kartītēm"
+
+msgid "Read-only"
+msgstr "Tikai lasīšanai"
+
+msgid "Choose a picture of the vault…"
+msgstr "Izvēlieties attēlu no glabātuves…"
+
+msgid "Choose a file of the vault…"
+msgstr "Izvēlieties failu no glabātuves…"
+
+msgid "Choose a heading or a block…"
+msgstr "Izvēlieties virsrakstu vai bloku…"
+
+msgid "Choose a group…"
+msgstr "Izvēlieties grupu…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "šis audekls ir tikai lasīšanai (canvas.setReadOnly)"

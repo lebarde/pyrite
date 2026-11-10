@@ -58,8 +58,30 @@ pub enum Dialog {
 pub enum List {
     /// The answer's `templates`.
     Templates,
-    /// The vault's media, as the answer lists them.
+    /// The vault's media, as the answer lists them (`media`).
     Media,
+    /// The vault's pictures (`pictures`).
+    Pictures,
+    /// The vault's files (`files`).
+    Files,
+    /// A note's headings and blocks (`subpaths`).
+    Parts,
+    /// A canvas's groups (`groups`).
+    Groups,
+}
+
+impl List {
+    /// The answer's key holding the list.
+    pub fn key(self) -> &'static str {
+        match self {
+            List::Templates => "templates",
+            List::Media => "media",
+            List::Pictures => "pictures",
+            List::Files => "files",
+            List::Parts => "subpaths",
+            List::Groups => "groups",
+        }
+    }
 }
 
 impl Shows {

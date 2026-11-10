@@ -1,5 +1,7 @@
-//! The board's context menu: the colour of the selected cards or of an arrow, and an arrow's
-//! label, ends and direction. Each choice is a command, as everywhere on the board.
+//! The board's context menus. On cards: duplicate, line up and set out, a card's file and part
+//! of a note, a group's background, colours, remove. On an arrow: its label, ends, direction,
+//! the cards at its ends. On the board: a group to jump to, snapping, read-only, the picture.
+//! Each choice is a command, as everywhere on the board.
 
 use egui::{Color32, Sense, Stroke, vec2};
 use pyrite_engine::style::Node;
@@ -55,25 +57,57 @@ fn colours(ui: &mut egui::Ui, look: &mut Look, ids: &[String]) -> Option<CanvasA
     chosen.map(|color| CanvasAsk::Run("canvas.setColor", json!({"ids": ids, "color": color})))
 }
 
+/// How cards line up: the parameter and the row's name.
+const ALIGN: [(&str, &str, &str); 6] = [
+    ("left", "line-start", "Left edges"),
+    ("right", "line-end", "Right edges"),
+    ("top", "arrow-up", "Top edges"),
+    ("bottom", "arrow-down", "Bottom edges"),
+    ("centerX", "chevrons-right", "Horizontal centres"),
+    ("centerY", "chevrons-down", "Vertical centres"),
+];
+
+/// How cards are set out: the parameter, the row's name, and how many cards it needs.
+const ARRANGE: [(&str, &str, &str, usize); 5] = [
+    ("spreadX", "chevrons-right", "Space evenly across", 3),
+    ("spreadY", "chevrons-down", "Space evenly down", 3),
+    ("row", "arrow-right", "In a row", 2),
+    ("column", "arrow-down", "In a column", 2),
+    ("grid", "table", "In a grid", 2),
+];
+
+/// How a group's picture fills it.
+const FILLS: [(&str, &str); 3] = [("cover", "Cover the group"), ("ratio", "Whole picture"), ("repeat", "Tiled")];
+
 impl CanvasPane {
-    /// The menu of what was right-clicked, kept selected.
+    /// The menu of what was right-clicked, kept selected; the board's own when nothing is.
     pub(crate) fn menu(
         &mut self,
         ui: &mut egui::Ui,
         look: &mut Look,
+        s: &pyrite_engine::Session,
         board: &pyrite_engine::canvas::Canvas,
     ) -> Option<CanvasAsk> {
-        let ask = match self.selected.clone()? {
-            Selected::Card(_) => {
+        let read_only = s.tab.canvas.as_ref().is_some_and(|c| c.read_only);
+        let ask = match self.selected.clone() {
+            Some(Selected::Card(_)) => {
                 let ids = self.selected_cards();
-                let remove = crate::menu::item(ui, look, "minus-circle", tr("Remove Cards"), "", &["danger"], true);
-                let removed = remove.clicked().then(|| CanvasAsk::Run("canvas.removeCards", json!({"ids": ids})));
-                colours(ui, look, &ids).or(removed)
+                let mut ask = self.cards_menu(ui, look, board, &ids, read_only);
+                if !read_only {
+                    ask = colours(ui, look, &ids).or(ask);
+                }
+                let remove =
+                    crate::menu::item(ui, look, "minus-circle", tr("Remove Cards"), "", &["danger"], !read_only);
+                if remove.clicked() {
+                    ask = Some(CanvasAsk::Run("canvas.removeCards", json!({"ids": ids})));
+                }
+                ask
             }
-            Selected::Arrow(id) => {
+            Some(Selected::Arrow(id)) => {
                 let edge = board.edges.iter().find(|e| e.id == id)?.clone();
-                self.arrow_menu(ui, look, &edge)
+                self.arrow_menu(ui, look, &edge, read_only)
             }
+            None => board_menu(ui, look, s),
         };
         if ask.is_some() {
             ui.close();
@@ -81,10 +115,116 @@ impl CanvasPane {
         ask
     }
 
-    fn arrow_menu(&mut self, ui: &mut egui::Ui, look: &mut Look, e: &pyrite_engine::canvas::Edge) -> Option<CanvasAsk> {
+    /// What acts on the selected cards `ids` (a card alone: its file, its part, its picture).
+    fn cards_menu(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        board: &pyrite_engine::canvas::Canvas,
+        ids: &[String],
+        read_only: bool,
+    ) -> Option<CanvasAsk> {
+        let mut ask = None;
+        let run = |id: &'static str, params| Some(CanvasAsk::Run(id, params));
+        let key = |k: &str| crate::bars::key_label(k);
+        if crate::menu::item(ui, look, "copy", tr("Duplicate Cards"), &key("Mod+D"), &[], !read_only).clicked() {
+            ask = run("canvas.duplicate", json!({"ids": ids}));
+        }
+        if crate::menu::item(ui, look, "zoom-in", tr("Zoom to Selection"), &key("Shift+2"), &[], true).clicked() {
+            ask = run("canvas.zoomToSelection", json!({"ids": ids}));
+        }
+        if ids.len() >= 2 && !read_only {
+            let lined = crate::menu::submenu(ui, look, "line-start", tr("Align Cards"), |ui, look| {
+                ALIGN.iter().find_map(|(to, icon, name)| {
+                    crate::menu::item(ui, look, icon, tr(name), "", &[], true).clicked().then_some(*to)
+                })
+            });
+            if let Some(to) = lined.flatten() {
+                ask = run("canvas.align", json!({"ids": ids, "to": to}));
+            }
+            let set = crate::menu::submenu(ui, look, "table", tr("Arrange Cards"), |ui, look| {
+                ARRANGE.iter().find_map(|(how, icon, name, least)| {
+                    let can = ids.len() >= *least;
+                    crate::menu::item(ui, look, icon, tr(name), "", &[], can).clicked().then_some(*how)
+                })
+            });
+            if let Some(how) = set.flatten() {
+                ask = run("canvas.arrange", json!({"ids": ids, "how": how}));
+            }
+        }
+        let [only] = ids else { return ask };
+        let Some(card) = board.card(only) else { return ask };
+        let choose = |id: &'static str, params| Some(CanvasAsk::Choose(id, params));
+        match card.kind.as_str() {
+            "text" if !read_only => {
+                if crate::menu::item(ui, look, "file-text", tr("Convert to File"), "", &[], true).clicked() {
+                    ask = run("canvas.convertToFile", json!({"id": only}));
+                }
+            }
+            "file" if !read_only => {
+                if crate::menu::item(ui, look, "refresh", tr("Swap File"), "…", &[], true).clicked() {
+                    ask = choose("canvas.swapFile", json!({"id": only}));
+                }
+                let note = card.file.as_deref().is_some_and(|f| f.to_ascii_lowercase().ends_with(".md"));
+                if note && crate::menu::item(ui, look, "heading", tr("Show Part of Note"), "…", &[], true).clicked() {
+                    ask = choose("canvas.narrowCard", json!({"id": only}));
+                }
+                if card.subpath.is_some()
+                    && crate::menu::item(ui, look, "file-text", tr("Show Whole Note"), "", &[], true).clicked()
+                {
+                    ask = run("canvas.narrowCard", json!({"id": only, "subpath": ""}));
+                }
+            }
+            "group" if !read_only => {
+                if crate::menu::item(ui, look, "image", tr("Set Group Background"), "…", &[], true).clicked() {
+                    ask = choose("canvas.setGroupBackground", json!({"id": only}));
+                }
+                if let Some(bg) = card.background.clone() {
+                    let now = card.background_style.clone().unwrap_or_else(|| "cover".into());
+                    let fill = crate::menu::submenu(ui, look, "fit", tr("Background Fill"), |ui, look| {
+                        FILLS.iter().find_map(|(how, name)| {
+                            let icon = if *how == now { "check" } else { "" };
+                            crate::menu::item(ui, look, icon, tr(name), "", &[], true).clicked().then_some(*how)
+                        })
+                    });
+                    if let Some(how) = fill.flatten() {
+                        ask = run("canvas.setGroupBackground", json!({"id": only, "file": bg, "fill": how}));
+                    }
+                    if crate::menu::item(ui, look, "x", tr("Remove Background"), "", &[], true).clicked() {
+                        ask = run("canvas.setGroupBackground", json!({"id": only, "file": ""}));
+                    }
+                }
+            }
+            _ => {}
+        }
+        if board.edges.iter().any(|e| e.from_node == *only)
+            && crate::menu::item(ui, look, "arrow-right", tr("Follow Arrow"), "", &[], true).clicked()
+        {
+            ask = run("canvas.followArrow", json!({"id": only}));
+        }
+        ask
+    }
+
+    fn arrow_menu(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        e: &pyrite_engine::canvas::Edge,
+        read_only: bool,
+    ) -> Option<CanvasAsk> {
         let id = e.id.as_str();
         let run = |params| Some(CanvasAsk::Run("canvas.editArrow", params));
         let mut ask = None;
+        let follow = |toward: &str| Some(CanvasAsk::Run("canvas.followArrow", json!({"id": id, "toward": toward})));
+        if crate::menu::item(ui, look, "arrow-right", tr("Go to Target"), "", &[], true).clicked() {
+            ask = follow("to");
+        }
+        if crate::menu::item(ui, look, "arrow-left", tr("Go to Source"), "", &[], true).clicked() {
+            ask = follow("from");
+        }
+        if read_only {
+            return ask;
+        }
         let field = ui.add(egui::TextEdit::singleline(&mut self.arrow_label).hint_text(tr("Label")));
         if field.lost_focus() && self.arrow_label != e.label.clone().unwrap_or_default() {
             ask = run(json!({"id": id, "label": self.arrow_label}));
@@ -111,4 +251,34 @@ impl CanvasPane {
         }
         ask.or(colour)
     }
+}
+
+/// The board's own menu (nothing selected): a group to jump to, the whole board in view,
+/// snapping, read-only, the picture.
+fn board_menu(ui: &mut egui::Ui, look: &mut Look, s: &pyrite_engine::Session) -> Option<CanvasAsk> {
+    let mut ask = None;
+    let has_groups = s.tab.canvas.as_ref().is_some_and(|c| c.canvas.nodes.iter().any(|n| n.kind == "group"));
+    if crate::menu::item(ui, look, "stack", tr("Jump to Group"), "…", &[], has_groups).clicked() {
+        ask = Some(CanvasAsk::Choose("canvas.jumpToGroup", json!({})));
+    }
+    let fit_key = crate::bars::key_label("Shift+1");
+    if crate::menu::item(ui, look, "fit", tr("Zoom to fit"), &fit_key, &[], true).clicked() {
+        ask = Some(CanvasAsk::Run("canvas.zoomToSelection", json!({})));
+    }
+    let check = |on: bool| if on { "check" } else { "" };
+    let (grid, objects) = (s.options.canvas_snap_grid, s.options.canvas_snap_objects);
+    if crate::menu::item(ui, look, check(grid), tr("Snap to Grid"), "", &[], true).clicked() {
+        ask = Some(CanvasAsk::Run("canvas.setSnap", json!({"grid": !grid})));
+    }
+    if crate::menu::item(ui, look, check(objects), tr("Snap to Cards"), "", &[], true).clicked() {
+        ask = Some(CanvasAsk::Run("canvas.setSnap", json!({"objects": !objects})));
+    }
+    let read_only = s.tab.canvas.as_ref().is_some_and(|c| c.read_only);
+    if crate::menu::item(ui, look, check(read_only), tr("Read-only"), "", &[], true).clicked() {
+        ask = Some(CanvasAsk::Run("canvas.setReadOnly", json!({})));
+    }
+    if crate::menu::command(ui, look, s, "canvas.exportPng", None) {
+        ask = Some(CanvasAsk::Run("canvas.exportPng", json!({})));
+    }
+    ask
 }

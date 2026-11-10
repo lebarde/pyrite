@@ -3388,3 +3388,123 @@ msgstr "Տեսողական բլոկ"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Փոխարինում"
+
+msgid "Duplicate Cards"
+msgstr "Կրկնօրինակել քարտերը"
+
+msgid "Align Cards"
+msgstr "Հավասարեցնել քարտերը"
+
+msgid "Arrange Cards"
+msgstr "Դասավորել քարտերը"
+
+msgid "Snap to Grid and Cards"
+msgstr "Կպցնել ցանցին և քարտերին"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Փոխարկել կտավը միայն կարդալու"
+
+msgid "Zoom to Selection"
+msgstr "Մոտեցնել ընտրվածին"
+
+msgid "Jump to Group"
+msgstr "Անցնել խմբին"
+
+msgid "Follow Arrow"
+msgstr "Հետևել սլաքին"
+
+msgid "Convert to File"
+msgstr "Փոխարկել ֆայլի"
+
+msgid "Swap File"
+msgstr "Փոխել ֆայլը"
+
+msgid "Show Part of Note"
+msgstr "Ցույց տալ նշումի մի մասը"
+
+msgid "Set Group Background"
+msgstr "Սահմանել խմբի ֆոնը"
+
+msgid "Export as Image"
+msgstr "Արտահանել որպես պատկեր"
+
+msgid "Left edges"
+msgstr "Ձախ եզրեր"
+
+msgid "Right edges"
+msgstr "Աջ եզրեր"
+
+msgid "Top edges"
+msgstr "Վերին եզրեր"
+
+msgid "Bottom edges"
+msgstr "Ստորին եզրեր"
+
+msgid "Horizontal centres"
+msgstr "Հորիզոնական կենտրոններ"
+
+msgid "Vertical centres"
+msgstr "Ուղղահայաց կենտրոններ"
+
+msgid "Space evenly across"
+msgstr "Հավասար հորիզոնականով"
+
+msgid "Space evenly down"
+msgstr "Հավասար ուղղահայացով"
+
+msgid "In a row"
+msgstr "Տողով"
+
+msgid "In a column"
+msgstr "Սյունակով"
+
+msgid "In a grid"
+msgstr "Ցանցով"
+
+msgid "Cover the group"
+msgstr "Ծածկել խումբը"
+
+msgid "Whole picture"
+msgstr "Ամբողջ պատկերը"
+
+msgid "Tiled"
+msgstr "Սալիկներով"
+
+msgid "Show Whole Note"
+msgstr "Ցույց տալ ամբողջ նշումը"
+
+msgid "Background Fill"
+msgstr "Ֆոնի լցոնում"
+
+msgid "Remove Background"
+msgstr "Հեռացնել ֆոնը"
+
+msgid "Go to Target"
+msgstr "Անցնել նպատակին"
+
+msgid "Go to Source"
+msgstr "Անցնել աղբյուրին"
+
+msgid "Snap to Grid"
+msgstr "Կպցնել ցանցին"
+
+msgid "Snap to Cards"
+msgstr "Կպցնել քարտերին"
+
+msgid "Read-only"
+msgstr "Միայն կարդալու"
+
+msgid "Choose a picture of the vault…"
+msgstr "Ընտրեք նկար պահոցից…"
+
+msgid "Choose a file of the vault…"
+msgstr "Ընտրեք ֆայլ պահոցից…"
+
+msgid "Choose a heading or a block…"
+msgstr "Ընտրեք վերնագիր կամ բլոկ…"
+
+msgid "Choose a group…"
+msgstr "Ընտրեք խումբ…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "այս կտավը միայն կարդալու է (canvas.setReadOnly)"

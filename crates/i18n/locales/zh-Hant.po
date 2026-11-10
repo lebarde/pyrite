@@ -3370,3 +3370,123 @@ msgstr "視覺區塊"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "取代"
+
+msgid "Duplicate Cards"
+msgstr "複製卡片"
+
+msgid "Align Cards"
+msgstr "對齊卡片"
+
+msgid "Arrange Cards"
+msgstr "排列卡片"
+
+msgid "Snap to Grid and Cards"
+msgstr "貼齊格線與卡片"
+
+msgid "Toggle Read-only Canvas"
+msgstr "切換畫布唯讀"
+
+msgid "Zoom to Selection"
+msgstr "縮放至所選內容"
+
+msgid "Jump to Group"
+msgstr "跳至分組"
+
+msgid "Follow Arrow"
+msgstr "沿箭頭前往"
+
+msgid "Convert to File"
+msgstr "轉換為檔案"
+
+msgid "Swap File"
+msgstr "替換檔案"
+
+msgid "Show Part of Note"
+msgstr "顯示筆記的一部分"
+
+msgid "Set Group Background"
+msgstr "設定分組背景"
+
+msgid "Export as Image"
+msgstr "匯出為圖片"
+
+msgid "Left edges"
+msgstr "左邊緣"
+
+msgid "Right edges"
+msgstr "右邊緣"
+
+msgid "Top edges"
+msgstr "上邊緣"
+
+msgid "Bottom edges"
+msgstr "下邊緣"
+
+msgid "Horizontal centres"
+msgstr "水平置中"
+
+msgid "Vertical centres"
+msgstr "垂直置中"
+
+msgid "Space evenly across"
+msgstr "水平等距分佈"
+
+msgid "Space evenly down"
+msgstr "垂直等距分佈"
+
+msgid "In a row"
+msgstr "排成一列"
+
+msgid "In a column"
+msgstr "排成一欄"
+
+msgid "In a grid"
+msgstr "排成格線"
+
+msgid "Cover the group"
+msgstr "鋪滿分組"
+
+msgid "Whole picture"
+msgstr "完整圖片"
+
+msgid "Tiled"
+msgstr "並排"
+
+msgid "Show Whole Note"
+msgstr "顯示整篇筆記"
+
+msgid "Background Fill"
+msgstr "背景填滿方式"
+
+msgid "Remove Background"
+msgstr "移除背景"
+
+msgid "Go to Target"
+msgstr "前往終點"
+
+msgid "Go to Source"
+msgstr "前往起點"
+
+msgid "Snap to Grid"
+msgstr "貼齊格線"
+
+msgid "Snap to Cards"
+msgstr "貼齊卡片"
+
+msgid "Read-only"
+msgstr "唯讀"
+
+msgid "Choose a picture of the vault…"
+msgstr "選擇儲存庫中的圖片…"
+
+msgid "Choose a file of the vault…"
+msgstr "選擇儲存庫中的檔案…"
+
+msgid "Choose a heading or a block…"
+msgstr "選擇標題或區塊…"
+
+msgid "Choose a group…"
+msgstr "選擇分組…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "此畫布為唯讀（canvas.setReadOnly）"

@@ -3390,3 +3390,123 @@ msgstr "Vizuelni blok"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Zamjena"
+
+msgid "Duplicate Cards"
+msgstr "Dupliciraj kartice"
+
+msgid "Align Cards"
+msgstr "Poravnaj kartice"
+
+msgid "Arrange Cards"
+msgstr "Rasporedi kartice"
+
+msgid "Snap to Grid and Cards"
+msgstr "Prianjanje uz mrežu i kartice"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Uključi/isključi platno samo za čitanje"
+
+msgid "Zoom to Selection"
+msgstr "Zumiraj na odabir"
+
+msgid "Jump to Group"
+msgstr "Idi na grupu"
+
+msgid "Follow Arrow"
+msgstr "Prati strelicu"
+
+msgid "Convert to File"
+msgstr "Pretvori u datoteku"
+
+msgid "Swap File"
+msgstr "Zamijeni datoteku"
+
+msgid "Show Part of Note"
+msgstr "Prikaži dio bilješke"
+
+msgid "Set Group Background"
+msgstr "Postavi pozadinu grupe"
+
+msgid "Export as Image"
+msgstr "Izvezi kao sliku"
+
+msgid "Left edges"
+msgstr "Lijeve ivice"
+
+msgid "Right edges"
+msgstr "Desne ivice"
+
+msgid "Top edges"
+msgstr "Gornje ivice"
+
+msgid "Bottom edges"
+msgstr "Donje ivice"
+
+msgid "Horizontal centres"
+msgstr "Vodoravna središta"
+
+msgid "Vertical centres"
+msgstr "Okomita središta"
+
+msgid "Space evenly across"
+msgstr "Ravnomjerno vodoravno"
+
+msgid "Space evenly down"
+msgstr "Ravnomjerno okomito"
+
+msgid "In a row"
+msgstr "U redu"
+
+msgid "In a column"
+msgstr "U koloni"
+
+msgid "In a grid"
+msgstr "U mreži"
+
+msgid "Cover the group"
+msgstr "Prekrij grupu"
+
+msgid "Whole picture"
+msgstr "Cijela slika"
+
+msgid "Tiled"
+msgstr "Popločano"
+
+msgid "Show Whole Note"
+msgstr "Prikaži cijelu bilješku"
+
+msgid "Background Fill"
+msgstr "Ispuna pozadine"
+
+msgid "Remove Background"
+msgstr "Ukloni pozadinu"
+
+msgid "Go to Target"
+msgstr "Idi na odredište"
+
+msgid "Go to Source"
+msgstr "Idi na izvor"
+
+msgid "Snap to Grid"
+msgstr "Prianjanje uz mrežu"
+
+msgid "Snap to Cards"
+msgstr "Prianjanje uz kartice"
+
+msgid "Read-only"
+msgstr "Samo za čitanje"
+
+msgid "Choose a picture of the vault…"
+msgstr "Odaberite sliku iz trezora…"
+
+msgid "Choose a file of the vault…"
+msgstr "Odaberite datoteku iz trezora…"
+
+msgid "Choose a heading or a block…"
+msgstr "Odaberite naslov ili blok…"
+
+msgid "Choose a group…"
+msgstr "Odaberite grupu…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "ovo platno je samo za čitanje (canvas.setReadOnly)"

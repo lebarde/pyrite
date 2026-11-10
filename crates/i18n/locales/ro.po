@@ -3390,3 +3390,123 @@ msgstr "Vizual pe bloc"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Înlocuire"
+
+msgid "Duplicate Cards"
+msgstr "Duplică cardurile"
+
+msgid "Align Cards"
+msgstr "Aliniază cardurile"
+
+msgid "Arrange Cards"
+msgstr "Aranjează cardurile"
+
+msgid "Snap to Grid and Cards"
+msgstr "Lipire de grilă și de carduri"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Comută pânza doar în citire"
+
+msgid "Zoom to Selection"
+msgstr "Mărește la selecție"
+
+msgid "Jump to Group"
+msgstr "Salt la un grup"
+
+msgid "Follow Arrow"
+msgstr "Urmează săgeata"
+
+msgid "Convert to File"
+msgstr "Transformă în fișier"
+
+msgid "Swap File"
+msgstr "Schimbă fișierul"
+
+msgid "Show Part of Note"
+msgstr "Arată o parte din notiță"
+
+msgid "Set Group Background"
+msgstr "Setează fundalul grupului"
+
+msgid "Export as Image"
+msgstr "Exportă ca imagine"
+
+msgid "Left edges"
+msgstr "Marginile din stânga"
+
+msgid "Right edges"
+msgstr "Marginile din dreapta"
+
+msgid "Top edges"
+msgstr "Marginile de sus"
+
+msgid "Bottom edges"
+msgstr "Marginile de jos"
+
+msgid "Horizontal centres"
+msgstr "Centrele orizontale"
+
+msgid "Vertical centres"
+msgstr "Centrele verticale"
+
+msgid "Space evenly across"
+msgstr "Spațiere egală pe orizontală"
+
+msgid "Space evenly down"
+msgstr "Spațiere egală pe verticală"
+
+msgid "In a row"
+msgstr "Pe un rând"
+
+msgid "In a column"
+msgstr "Pe o coloană"
+
+msgid "In a grid"
+msgstr "Într-o grilă"
+
+msgid "Cover the group"
+msgstr "Acoperă grupul"
+
+msgid "Whole picture"
+msgstr "Toată imaginea"
+
+msgid "Tiled"
+msgstr "În mozaic"
+
+msgid "Show Whole Note"
+msgstr "Arată toată notița"
+
+msgid "Background Fill"
+msgstr "Umplerea fundalului"
+
+msgid "Remove Background"
+msgstr "Elimină fundalul"
+
+msgid "Go to Target"
+msgstr "Salt la destinație"
+
+msgid "Go to Source"
+msgstr "Salt la sursă"
+
+msgid "Snap to Grid"
+msgstr "Lipire de grilă"
+
+msgid "Snap to Cards"
+msgstr "Lipire de carduri"
+
+msgid "Read-only"
+msgstr "Doar citire"
+
+msgid "Choose a picture of the vault…"
+msgstr "Alege o imagine din seif…"
+
+msgid "Choose a file of the vault…"
+msgstr "Alege un fișier din seif…"
+
+msgid "Choose a heading or a block…"
+msgstr "Alege un titlu sau un bloc…"
+
+msgid "Choose a group…"
+msgstr "Alege un grup…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "această pânză este doar pentru citire (canvas.setReadOnly)"

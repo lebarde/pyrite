@@ -3371,3 +3371,123 @@ msgstr "비주얼 블록"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "바꾸기"
+
+msgid "Duplicate Cards"
+msgstr "카드 복제"
+
+msgid "Align Cards"
+msgstr "카드 정렬"
+
+msgid "Arrange Cards"
+msgstr "카드 배치"
+
+msgid "Snap to Grid and Cards"
+msgstr "격자와 카드에 맞추기"
+
+msgid "Toggle Read-only Canvas"
+msgstr "읽기 전용 캔버스 전환"
+
+msgid "Zoom to Selection"
+msgstr "선택 영역으로 확대"
+
+msgid "Jump to Group"
+msgstr "그룹으로 이동"
+
+msgid "Follow Arrow"
+msgstr "화살표 따라가기"
+
+msgid "Convert to File"
+msgstr "파일로 변환"
+
+msgid "Swap File"
+msgstr "파일 바꾸기"
+
+msgid "Show Part of Note"
+msgstr "노트의 일부 표시"
+
+msgid "Set Group Background"
+msgstr "그룹 배경 설정"
+
+msgid "Export as Image"
+msgstr "이미지로 내보내기"
+
+msgid "Left edges"
+msgstr "왼쪽 가장자리"
+
+msgid "Right edges"
+msgstr "오른쪽 가장자리"
+
+msgid "Top edges"
+msgstr "위쪽 가장자리"
+
+msgid "Bottom edges"
+msgstr "아래쪽 가장자리"
+
+msgid "Horizontal centres"
+msgstr "가로 중앙"
+
+msgid "Vertical centres"
+msgstr "세로 중앙"
+
+msgid "Space evenly across"
+msgstr "가로로 같은 간격"
+
+msgid "Space evenly down"
+msgstr "세로로 같은 간격"
+
+msgid "In a row"
+msgstr "한 행으로"
+
+msgid "In a column"
+msgstr "한 열로"
+
+msgid "In a grid"
+msgstr "격자로"
+
+msgid "Cover the group"
+msgstr "그룹 채우기"
+
+msgid "Whole picture"
+msgstr "이미지 전체"
+
+msgid "Tiled"
+msgstr "바둑판식"
+
+msgid "Show Whole Note"
+msgstr "노트 전체 표시"
+
+msgid "Background Fill"
+msgstr "배경 채우기"
+
+msgid "Remove Background"
+msgstr "배경 제거"
+
+msgid "Go to Target"
+msgstr "대상으로 이동"
+
+msgid "Go to Source"
+msgstr "원본으로 이동"
+
+msgid "Snap to Grid"
+msgstr "격자에 맞추기"
+
+msgid "Snap to Cards"
+msgstr "카드에 맞추기"
+
+msgid "Read-only"
+msgstr "읽기 전용"
+
+msgid "Choose a picture of the vault…"
+msgstr "보관함의 이미지를 고르세요…"
+
+msgid "Choose a file of the vault…"
+msgstr "보관함의 파일을 고르세요…"
+
+msgid "Choose a heading or a block…"
+msgstr "제목이나 블록을 고르세요…"
+
+msgid "Choose a group…"
+msgstr "그룹을 고르세요…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "이 캔버스는 읽기 전용입니다(canvas.setReadOnly)"

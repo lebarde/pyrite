@@ -3390,3 +3390,123 @@ msgstr "Визуальный блочный"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Замена"
+
+msgid "Duplicate Cards"
+msgstr "Дублировать карточки"
+
+msgid "Align Cards"
+msgstr "Выровнять карточки"
+
+msgid "Arrange Cards"
+msgstr "Расположить карточки"
+
+msgid "Snap to Grid and Cards"
+msgstr "Привязка к сетке и карточкам"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Переключить холст только для чтения"
+
+msgid "Zoom to Selection"
+msgstr "Приблизить к выделенному"
+
+msgid "Jump to Group"
+msgstr "Перейти к группе"
+
+msgid "Follow Arrow"
+msgstr "Перейти по стрелке"
+
+msgid "Convert to File"
+msgstr "Преобразовать в файл"
+
+msgid "Swap File"
+msgstr "Заменить файл"
+
+msgid "Show Part of Note"
+msgstr "Показать часть заметки"
+
+msgid "Set Group Background"
+msgstr "Задать фон группы"
+
+msgid "Export as Image"
+msgstr "Экспортировать как изображение"
+
+msgid "Left edges"
+msgstr "Левые края"
+
+msgid "Right edges"
+msgstr "Правые края"
+
+msgid "Top edges"
+msgstr "Верхние края"
+
+msgid "Bottom edges"
+msgstr "Нижние края"
+
+msgid "Horizontal centres"
+msgstr "Центры по горизонтали"
+
+msgid "Vertical centres"
+msgstr "Центры по вертикали"
+
+msgid "Space evenly across"
+msgstr "Равномерно по горизонтали"
+
+msgid "Space evenly down"
+msgstr "Равномерно по вертикали"
+
+msgid "In a row"
+msgstr "В строку"
+
+msgid "In a column"
+msgstr "В столбец"
+
+msgid "In a grid"
+msgstr "Сеткой"
+
+msgid "Cover the group"
+msgstr "Заполнить группу"
+
+msgid "Whole picture"
+msgstr "Изображение целиком"
+
+msgid "Tiled"
+msgstr "Плиткой"
+
+msgid "Show Whole Note"
+msgstr "Показать всю заметку"
+
+msgid "Background Fill"
+msgstr "Заполнение фона"
+
+msgid "Remove Background"
+msgstr "Удалить фон"
+
+msgid "Go to Target"
+msgstr "Перейти к цели"
+
+msgid "Go to Source"
+msgstr "Перейти к источнику"
+
+msgid "Snap to Grid"
+msgstr "Привязка к сетке"
+
+msgid "Snap to Cards"
+msgstr "Привязка к карточкам"
+
+msgid "Read-only"
+msgstr "Только для чтения"
+
+msgid "Choose a picture of the vault…"
+msgstr "Выберите изображение из хранилища…"
+
+msgid "Choose a file of the vault…"
+msgstr "Выберите файл из хранилища…"
+
+msgid "Choose a heading or a block…"
+msgstr "Выберите заголовок или блок…"
+
+msgid "Choose a group…"
+msgstr "Выберите группу…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "этот холст только для чтения (canvas.setReadOnly)"

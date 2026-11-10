@@ -46,7 +46,20 @@ pub enum CanvasAsk {
     PickNote(i64, i64),
     /// Choose a medium of the vault (picture, PDF, sound, video) to put there.
     PickMedia(i64, i64),
+    /// Run a command that lists what to choose from (`Shows::Picks`), with these parameters,
+    /// then again with the one chosen.
+    Choose(&'static str, Value),
 }
+
+/// What the board allows while dragging: snapping, and changes at all.
+#[derive(Clone, Copy, Debug, Default)]
+struct Rules {
+    snap: pyrite_engine::canvas::layout::Snap,
+    read_only: bool,
+}
+
+/// Pixels on screen within which a dragged card snaps to another's edge.
+const SNAP_SLOP: f32 = 8.0;
 
 #[derive(Clone, Debug, PartialEq)]
 enum Drag {
@@ -126,6 +139,8 @@ pub struct CanvasPane {
     previews_for: u64,
     embeds: crate::embeds::Embeds,
     rect: Rect,
+    /// The last place a command asked to show ([`pyrite_engine::canvas::Focus`]), shown once.
+    seen_focus: Option<u64>,
 }
 
 impl Default for CanvasPane {
@@ -149,6 +164,7 @@ impl Default for CanvasPane {
             previews_for: u64::MAX,
             embeds: crate::embeds::Embeds::default(),
             rect: Rect::NOTHING,
+            seen_focus: None,
         }
     }
 }
@@ -243,6 +259,11 @@ impl CanvasPane {
         }
     }
 
+    /// Where the board was last drawn, on screen.
+    pub fn view_rect(&self) -> Rect {
+        self.rect
+    }
+
     /// Everything in view again.
     pub fn fit_next(&mut self) {
         self.fitted = false;
@@ -262,11 +283,17 @@ impl CanvasPane {
 
     fn fit(&mut self, r: Rect, c: &Canvas) {
         self.fitted = true;
-        let Some((x0, y0, x1, y1)) = c.bounds() else {
-            self.center = Vec2::ZERO;
-            self.zoom = 1.0;
-            return;
-        };
+        match c.bounds() {
+            Some(b) => self.fit_to(r, b),
+            None => {
+                self.center = Vec2::ZERO;
+                self.zoom = 1.0;
+            }
+        }
+    }
+
+    /// `b` (board units) whole in view, no closer than its own size.
+    fn fit_to(&mut self, r: Rect, (x0, y0, x1, y1): pyrite_engine::canvas::layout::Bounds) {
         let (w, h) = ((x1 - x0) as f32 + 120.0, (y1 - y0) as f32 + 120.0);
         self.zoom = (r.width() / w.max(1.0)).min(r.height() / h.max(1.0)).clamp(ZOOM.0, 1.0);
         self.center = vec2((x0 + x1) as f32 / 2.0, (y0 + y1) as f32 / 2.0);
@@ -301,21 +328,32 @@ impl CanvasPane {
         Some(p)
     }
 
-    fn preview(&mut self, s: &Session, file: &str) -> String {
+    /// The first lines of the note `file`, or of its part `subpath` (`#Heading`, `#^block`).
+    fn preview(&mut self, s: &Session, file: &str, subpath: Option<&str>) -> String {
         if self.previews_for != s.files_version {
             self.previews_for = s.files_version;
             self.previews.clear();
         }
-        if let Some(t) = self.previews.get(file) {
+        let key = format!("{file}{}", subpath.unwrap_or(""));
+        if let Some(t) = self.previews.get(&key) {
             return t.clone();
         }
+        let part = subpath.map(|p| p.trim_start_matches('#'));
         let text = s
             .vault_root
             .as_ref()
             .and_then(|root| pyrite_engine::io::open_path(&s.access, &root.join(file)).ok())
-            .map(|(doc, _)| doc.blocks.iter().take(40).map(|b| b.content().to_string()).collect::<Vec<_>>().join("\n"))
+            .map(|(doc, _)| {
+                let lines = pyrite_engine::cmd::preview::section(&doc, part);
+                lines
+                    .take(40)
+                    .filter_map(|i| doc.block(i))
+                    .map(|b| b.content().to_string())
+                    .collect::<Vec<_>>()
+                    .join("\n")
+            })
             .unwrap_or_else(|| pyrite_i18n::fill(tr("“{file}” is not in the vault"), &[("file", &file)]));
-        self.previews.insert(file.to_string(), text.clone());
+        self.previews.insert(key, text.clone());
         text
     }
 
@@ -333,6 +371,7 @@ impl CanvasPane {
             self.editing = None;
             self.drag = None;
             self.live = None;
+            self.seen_focus = None;
         }
         let board = &view.canvas;
         let cards: HashMap<&str, &Card> = board.nodes.iter().map(|n| (n.id.as_str(), n)).collect();
@@ -341,13 +380,24 @@ impl CanvasPane {
         if !self.fitted {
             self.fit(r, board);
         }
+        // A command asked to show a place or select cards (a group, the copies just made).
+        if let Some(f) = view.focus.as_ref().filter(|f| self.seen_focus != Some(f.serial)) {
+            self.seen_focus = Some(f.serial);
+            if let Some(b) = f.bounds {
+                self.fit_to(r, b);
+            }
+            if !f.select.is_empty() {
+                self.set_selection(f.select.iter().filter(|id| cards.contains_key(id.as_str())).cloned().collect());
+            }
+        }
+        let rules = Rules { snap: pyrite_engine::cmd::canvas_arrange::snap(s), read_only: view.read_only };
         let resp = ui.allocate_rect(r, Sense::click_and_drag());
         let painter = ui.painter().with_clip_rect(r);
         let bg = look.style(&[CANVAS]);
         paint_box(&painter, r, &bg);
         self.paint_plane(&painter, r, &bg);
         let at = self.point(ui, &resp, r, board, &cards);
-        let mut ask = self.mouse(ui, &resp, r, board, &cards, &at);
+        let mut ask = self.mouse(ui, &resp, r, board, &cards, &at, rules);
 
         // Groups, arrows, cards.
         let font_scale = self.zoom.clamp(0.0, 2.5);
@@ -361,13 +411,13 @@ impl CanvasPane {
         }
         self.paint_handles(&painter, look, &resp, r, board, &cards, &at, &bg);
         let mut menu_ask = None;
-        resp.context_menu(|ui| menu_ask = self.menu(ui, look, board));
+        resp.context_menu(|ui| menu_ask = self.menu(ui, look, s, board));
         ask = ask.or(menu_ask);
         if let Some(edited) = self.write_in_card(ui, r, &cards) {
             ask = Some(edited);
         }
         // The board's buttons, at the bottom.
-        let bar = self.buttons(ui, look, s, r);
+        let bar = self.buttons(ui, look, s, r, rules.read_only);
         ask.or(bar)
     }
 
@@ -453,9 +503,10 @@ impl CanvasPane {
         board: &Canvas,
         cards: &HashMap<&str, &Card>,
         at: &Pointer,
+        rules: Rules,
     ) -> Option<CanvasAsk> {
         let shift = ui.input(|i| i.modifiers.shift);
-        let mut ask = self.drag(resp, r, board, cards, at, shift);
+        let mut ask = self.drag(resp, r, board, cards, at, shift, rules);
         if resp.clicked() && self.editing.is_none() {
             if let (true, Some(id)) = (shift, &at.hovered) {
                 self.toggle(id);
@@ -476,10 +527,13 @@ impl CanvasPane {
         }
         if resp.double_clicked() && self.editing.is_none() {
             match at.hovered.as_deref().and_then(|id| cards.get(id)) {
+                // A read-only board opens its cards, and writes nothing.
+                Some(c) if c.kind == "text" && rules.read_only => {}
                 Some(c) if c.kind == "text" => self.start_edit(c.id.clone(), c.text.clone().unwrap_or_default()),
                 Some(c) if c.kind == "file" => ask = c.file.clone().map(CanvasAsk::Open),
                 Some(c) if c.kind == "link" => ask = c.url.clone().map(CanvasAsk::Url),
                 Some(_) => {}
+                None if rules.read_only => {}
                 None => {
                     if let Some(p) = at.at {
                         ask = Some(CanvasAsk::AddAndEdit((p.x - 125.0).round() as i64, (p.y - 30.0).round() as i64));
@@ -499,7 +553,11 @@ impl CanvasPane {
                 self.center += before.to_vec2() - after.to_vec2();
             }
         }
-        if at.on_side.is_some() || at.on_corner {
+        if rules.read_only {
+            if at.hovered.is_some() {
+                ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+            }
+        } else if at.on_side.is_some() || at.on_corner {
             let icon = if at.on_corner { egui::CursorIcon::ResizeSouthEast } else { egui::CursorIcon::Crosshair };
             ui.ctx().set_cursor_icon(icon);
         } else if at.hovered.is_some() {
@@ -546,9 +604,13 @@ impl CanvasPane {
         cards: &HashMap<&str, &Card>,
         at: &Pointer,
         shift: bool,
+        rules: Rules,
     ) -> Option<CanvasAsk> {
         let mut ask = None;
-        if resp.drag_started() && self.editing.is_none() {
+        // A read-only board pans and selects; nothing on it moves.
+        if resp.drag_started() && self.editing.is_none() && rules.read_only {
+            self.drag = Some(if shift { Drag::Band { from: at.at.unwrap_or_default() } } else { Drag::Pan });
+        } else if resp.drag_started() && self.editing.is_none() {
             let arrow = match &self.selected {
                 Some(Selected::Arrow(id)) => Some(id.clone()),
                 _ => None,
@@ -583,15 +645,35 @@ impl CanvasPane {
                 }
                 (Some(Drag::Move { id, grab }), Some(p)) => {
                     if let Some(c) = cards.get(id.as_str()) {
-                        self.offset = (p - *grab) - card_rect(c).min;
-                        self.live = Some((id.clone(), Rect::from_min_size(p - *grab, card_rect(c).size())));
+                        // Whole units, as the command moves them: what snaps is where it lands.
+                        let mut offset = ((p - *grab) - card_rect(c).min).round();
+                        // Snapped: the cards carried, as one, onto the grid or another card's edge.
+                        let moving = self.carried.iter().filter_map(|id| cards.get(id.as_str()));
+                        let bounds = pyrite_engine::canvas::layout::union(moving.map(|c| {
+                            let m = card_rect(c).translate(offset);
+                            (m.left() as i64, m.top() as i64, m.right() as i64, m.bottom() as i64)
+                        }));
+                        if let Some(b) = bounds.filter(|_| rules.snap.grid || rules.snap.objects) {
+                            let slop = (SNAP_SLOP / self.zoom).round().max(1.0) as i64;
+                            let (dx, dy) =
+                                pyrite_engine::canvas::layout::snap_move(board, &self.carried, b, rules.snap, slop);
+                            offset += vec2(dx as f32, dy as f32);
+                        }
+                        self.offset = offset;
+                        self.live = Some((id.clone(), card_rect(c).translate(offset)));
                     }
                 }
                 (Some(Drag::Band { .. }), Some(p)) => self.band_to = Some(p),
                 (Some(Drag::Resize { id }), Some(p)) => {
                     if let Some(c) = cards.get(id.as_str()) {
                         let min = card_rect(c).min;
-                        let size = (p - min).max(vec2(40.0, 30.0));
+                        let mut size = (p - min).max(vec2(40.0, 30.0)).round();
+                        if rules.snap.grid || rules.snap.objects {
+                            let sized = (min.x as i64, min.y as i64, (min.x + size.x) as i64, (min.y + size.y) as i64);
+                            let slop = (SNAP_SLOP / self.zoom).round().max(1.0) as i64;
+                            let (dw, dh) = pyrite_engine::canvas::layout::snap_size(board, id, sized, rules.snap, slop);
+                            size = (size + vec2(dw as f32, dh as f32)).max(vec2(40.0, 30.0));
+                        }
                         self.live = Some((id.clone(), Rect::from_min_size(min, size)));
                     }
                 }
@@ -898,6 +980,9 @@ impl CanvasPane {
         };
         match c.kind.as_str() {
             "group" => {
+                if let Some(bg) = c.background.as_deref() {
+                    self.paint_background(ui, look, s, &clip, sr, bg, c.background_style.as_deref());
+                }
                 if let Some(label) = &c.label {
                     let g = painter.layout_no_wrap(label.clone(), font, fg);
                     painter.galley(sr.min - vec2(0.0, g.size().y + 4.0), g, fg);
@@ -923,7 +1008,7 @@ impl CanvasPane {
                         clip.image(tex, ir, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
                     }
                 } else {
-                    let text = self.preview(s, &file);
+                    let text = self.preview(s, &file, c.subpath.as_deref());
                     let g = ui.fonts_mut(|f| f.layout_job(text_job(&text, font, fg.gamma_multiply(0.8))));
                     clip.galley(body.min, g, fg);
                 }
@@ -948,8 +1033,60 @@ impl CanvasPane {
         }
     }
 
+    /// A group's picture: covering it (`cover`, the default), whole within it (`ratio`), or
+    /// tiled at its own size (`repeat`).
+    #[allow(clippy::too_many_arguments)]
+    fn paint_background(
+        &mut self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        clip: &egui::Painter,
+        sr: Rect,
+        file: &str,
+        style: Option<&str>,
+    ) {
+        let Some(crate::embeds::Shown::Image(tex, size)) = self.embeds.show(ui, look, s, file, f32::MAX) else {
+            return;
+        };
+        if size.x < 1.0 || size.y < 1.0 {
+            return;
+        }
+        let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+        match style {
+            Some("repeat") => {
+                let tile = size * self.zoom;
+                let (cols, rows) = ((sr.width() / tile.x).ceil() as usize, (sr.height() / tile.y).ceil() as usize);
+                if tile.x < 2.0 || tile.y < 2.0 || cols.saturating_mul(rows) > 2000 {
+                    return;
+                }
+                for row in 0..rows {
+                    for col in 0..cols {
+                        let at = sr.min + vec2(col as f32 * tile.x, row as f32 * tile.y);
+                        clip.image(tex, Rect::from_min_size(at, tile), uv, Color32::WHITE);
+                    }
+                }
+            }
+            Some("ratio") => {
+                let k = (sr.width() / size.x).min(sr.height() / size.y);
+                clip.image(tex, Rect::from_center_size(sr.center(), size * k), uv, Color32::WHITE);
+            }
+            _ => {
+                let k = (sr.width() / size.x).max(sr.height() / size.y);
+                clip.image(tex, Rect::from_center_size(sr.center(), size * k), uv, Color32::WHITE);
+            }
+        }
+    }
+
     /// The buttons under the board: a card, a note, a medium of the vault, fit, undo, redo.
-    fn buttons(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, r: Rect) -> Option<CanvasAsk> {
+    fn buttons(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        r: Rect,
+        read_only: bool,
+    ) -> Option<CanvasAsk> {
         let frame_style = look.style(&[Node::new("palette")]);
         let pad = frame_style.padding.left + frame_style.padding.right + frame_style.border_width.left * 2.0;
         let gap = ui.spacing().item_spacing.x;
@@ -972,8 +1109,9 @@ impl CanvasPane {
                         ("redo", "Redo (Mod+Y)", 4),
                     ] {
                         let enabled = match what {
-                            3 => s.tab.canvas.as_ref().is_some_and(|c| !c.undo.is_empty()),
-                            4 => s.tab.canvas.as_ref().is_some_and(|c| !c.redo.is_empty()),
+                            0 | 1 | 5 => !read_only,
+                            3 => s.tab.canvas.as_ref().is_some_and(|c| !c.undo.is_empty() && !read_only),
+                            4 => s.tab.canvas.as_ref().is_some_and(|c| !c.redo.is_empty() && !read_only),
                             _ => true,
                         };
                         if icon_button(ui, look, icon, tr(tip), enabled, side).clicked() && enabled {

@@ -3390,3 +3390,123 @@ msgstr "Visueel blok"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Vervangen"
+
+msgid "Duplicate Cards"
+msgstr "Kaarten dupliceren"
+
+msgid "Align Cards"
+msgstr "Kaarten uitlijnen"
+
+msgid "Arrange Cards"
+msgstr "Kaarten schikken"
+
+msgid "Snap to Grid and Cards"
+msgstr "Uitlijnen op raster en kaarten"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Alleen-lezen-canvas aan/uit"
+
+msgid "Zoom to Selection"
+msgstr "Inzoomen op selectie"
+
+msgid "Jump to Group"
+msgstr "Naar groep gaan"
+
+msgid "Follow Arrow"
+msgstr "Pijl volgen"
+
+msgid "Convert to File"
+msgstr "Omzetten naar bestand"
+
+msgid "Swap File"
+msgstr "Bestand wisselen"
+
+msgid "Show Part of Note"
+msgstr "Deel van notitie tonen"
+
+msgid "Set Group Background"
+msgstr "Groepsachtergrond instellen"
+
+msgid "Export as Image"
+msgstr "Exporteren als afbeelding"
+
+msgid "Left edges"
+msgstr "Linkerranden"
+
+msgid "Right edges"
+msgstr "Rechterranden"
+
+msgid "Top edges"
+msgstr "Bovenranden"
+
+msgid "Bottom edges"
+msgstr "Onderranden"
+
+msgid "Horizontal centres"
+msgstr "Horizontale middens"
+
+msgid "Vertical centres"
+msgstr "Verticale middens"
+
+msgid "Space evenly across"
+msgstr "Gelijk verdelen in de breedte"
+
+msgid "Space evenly down"
+msgstr "Gelijk verdelen in de hoogte"
+
+msgid "In a row"
+msgstr "Op een rij"
+
+msgid "In a column"
+msgstr "In een kolom"
+
+msgid "In a grid"
+msgstr "In een raster"
+
+msgid "Cover the group"
+msgstr "Groep bedekken"
+
+msgid "Whole picture"
+msgstr "Hele afbeelding"
+
+msgid "Tiled"
+msgstr "Getegeld"
+
+msgid "Show Whole Note"
+msgstr "Hele notitie tonen"
+
+msgid "Background Fill"
+msgstr "Achtergrondvulling"
+
+msgid "Remove Background"
+msgstr "Achtergrond verwijderen"
+
+msgid "Go to Target"
+msgstr "Naar doel gaan"
+
+msgid "Go to Source"
+msgstr "Naar bron gaan"
+
+msgid "Snap to Grid"
+msgstr "Uitlijnen op raster"
+
+msgid "Snap to Cards"
+msgstr "Uitlijnen op kaarten"
+
+msgid "Read-only"
+msgstr "Alleen-lezen"
+
+msgid "Choose a picture of the vault…"
+msgstr "Kies een afbeelding uit de kluis…"
+
+msgid "Choose a file of the vault…"
+msgstr "Kies een bestand uit de kluis…"
+
+msgid "Choose a heading or a block…"
+msgstr "Kies een kop of een blok…"
+
+msgid "Choose a group…"
+msgstr "Kies een groep…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "dit canvas is alleen-lezen (canvas.setReadOnly)"

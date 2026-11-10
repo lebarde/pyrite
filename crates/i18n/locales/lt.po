@@ -3390,3 +3390,123 @@ msgstr "Vaizdinis bloko"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Keitimas"
+
+msgid "Duplicate Cards"
+msgstr "Dubliuoti korteles"
+
+msgid "Align Cards"
+msgstr "Lygiuoti korteles"
+
+msgid "Arrange Cards"
+msgstr "Išdėstyti korteles"
+
+msgid "Snap to Grid and Cards"
+msgstr "Pritraukti prie tinklelio ir kortelių"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Perjungti drobę tik skaitymui"
+
+msgid "Zoom to Selection"
+msgstr "Priartinti iki pasirinkimo"
+
+msgid "Jump to Group"
+msgstr "Pereiti į grupę"
+
+msgid "Follow Arrow"
+msgstr "Sekti rodyklę"
+
+msgid "Convert to File"
+msgstr "Paversti failu"
+
+msgid "Swap File"
+msgstr "Pakeisti failą"
+
+msgid "Show Part of Note"
+msgstr "Rodyti pastabos dalį"
+
+msgid "Set Group Background"
+msgstr "Nustatyti grupės foną"
+
+msgid "Export as Image"
+msgstr "Eksportuoti kaip paveikslėlį"
+
+msgid "Left edges"
+msgstr "Kairieji kraštai"
+
+msgid "Right edges"
+msgstr "Dešinieji kraštai"
+
+msgid "Top edges"
+msgstr "Viršutiniai kraštai"
+
+msgid "Bottom edges"
+msgstr "Apatiniai kraštai"
+
+msgid "Horizontal centres"
+msgstr "Horizontalūs centrai"
+
+msgid "Vertical centres"
+msgstr "Vertikalūs centrai"
+
+msgid "Space evenly across"
+msgstr "Tolygiai horizontaliai"
+
+msgid "Space evenly down"
+msgstr "Tolygiai vertikaliai"
+
+msgid "In a row"
+msgstr "Eilute"
+
+msgid "In a column"
+msgstr "Stulpeliu"
+
+msgid "In a grid"
+msgstr "Tinkleliu"
+
+msgid "Cover the group"
+msgstr "Uždengti grupę"
+
+msgid "Whole picture"
+msgstr "Visas paveikslėlis"
+
+msgid "Tiled"
+msgstr "Išklotinė"
+
+msgid "Show Whole Note"
+msgstr "Rodyti visą pastabą"
+
+msgid "Background Fill"
+msgstr "Fono užpildymas"
+
+msgid "Remove Background"
+msgstr "Pašalinti foną"
+
+msgid "Go to Target"
+msgstr "Eiti į tikslą"
+
+msgid "Go to Source"
+msgstr "Eiti į šaltinį"
+
+msgid "Snap to Grid"
+msgstr "Pritraukti prie tinklelio"
+
+msgid "Snap to Cards"
+msgstr "Pritraukti prie kortelių"
+
+msgid "Read-only"
+msgstr "Tik skaityti"
+
+msgid "Choose a picture of the vault…"
+msgstr "Pasirinkite paveikslėlį iš saugyklos…"
+
+msgid "Choose a file of the vault…"
+msgstr "Pasirinkite failą iš saugyklos…"
+
+msgid "Choose a heading or a block…"
+msgstr "Pasirinkite antraštę ar bloką…"
+
+msgid "Choose a group…"
+msgstr "Pasirinkite grupę…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "ši drobė skirta tik skaityti (canvas.setReadOnly)"

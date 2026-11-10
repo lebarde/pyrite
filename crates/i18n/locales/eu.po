@@ -3390,3 +3390,123 @@ msgstr "Bloke bisuala"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Ordezkatzea"
+
+msgid "Duplicate Cards"
+msgstr "Bikoiztu txartelak"
+
+msgid "Align Cards"
+msgstr "Lerrokatu txartelak"
+
+msgid "Arrange Cards"
+msgstr "Antolatu txartelak"
+
+msgid "Snap to Grid and Cards"
+msgstr "Atxiki saretari eta txartelei"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Txandakatu irakurtzeko soilik mihisea"
+
+msgid "Zoom to Selection"
+msgstr "Zooma hautapenera"
+
+msgid "Jump to Group"
+msgstr "Joan talde batera"
+
+msgid "Follow Arrow"
+msgstr "Jarraitu geziari"
+
+msgid "Convert to File"
+msgstr "Bihurtu fitxategi"
+
+msgid "Swap File"
+msgstr "Aldatu fitxategia"
+
+msgid "Show Part of Note"
+msgstr "Erakutsi oharraren zati bat"
+
+msgid "Set Group Background"
+msgstr "Ezarri taldearen atzeko planoa"
+
+msgid "Export as Image"
+msgstr "Esportatu irudi gisa"
+
+msgid "Left edges"
+msgstr "Ezkerreko ertzak"
+
+msgid "Right edges"
+msgstr "Eskuineko ertzak"
+
+msgid "Top edges"
+msgstr "Goiko ertzak"
+
+msgid "Bottom edges"
+msgstr "Beheko ertzak"
+
+msgid "Horizontal centres"
+msgstr "Erdigune horizontalak"
+
+msgid "Vertical centres"
+msgstr "Erdigune bertikalak"
+
+msgid "Space evenly across"
+msgstr "Banatu berdin horizontalki"
+
+msgid "Space evenly down"
+msgstr "Banatu berdin bertikalki"
+
+msgid "In a row"
+msgstr "Errenkada batean"
+
+msgid "In a column"
+msgstr "Zutabe batean"
+
+msgid "In a grid"
+msgstr "Sareta batean"
+
+msgid "Cover the group"
+msgstr "Estali taldea"
+
+msgid "Whole picture"
+msgstr "Irudi osoa"
+
+msgid "Tiled"
+msgstr "Lauza moduan"
+
+msgid "Show Whole Note"
+msgstr "Erakutsi ohar osoa"
+
+msgid "Background Fill"
+msgstr "Atzeko planoaren betegarria"
+
+msgid "Remove Background"
+msgstr "Kendu atzeko planoa"
+
+msgid "Go to Target"
+msgstr "Joan helburura"
+
+msgid "Go to Source"
+msgstr "Joan jatorrira"
+
+msgid "Snap to Grid"
+msgstr "Atxiki saretari"
+
+msgid "Snap to Cards"
+msgstr "Atxiki txartelei"
+
+msgid "Read-only"
+msgstr "Irakurtzeko soilik"
+
+msgid "Choose a picture of the vault…"
+msgstr "Aukeratu kutxa gotorreko irudi bat…"
+
+msgid "Choose a file of the vault…"
+msgstr "Aukeratu kutxa gotorreko fitxategi bat…"
+
+msgid "Choose a heading or a block…"
+msgstr "Aukeratu izenburu edo bloke bat…"
+
+msgid "Choose a group…"
+msgstr "Aukeratu talde bat…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "mihise hau irakurtzeko soilik da (canvas.setReadOnly)"

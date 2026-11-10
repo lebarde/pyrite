@@ -11,6 +11,9 @@ use serde_json::{Map, Value};
 
 use crate::{CmdError, FileAccess, io};
 
+pub mod layout;
+pub mod png;
+
 /// Largest canvas file read.
 pub const MAX_BYTES: usize = 16 * 1024 * 1024;
 /// Most cards and arrows on one canvas.
@@ -57,6 +60,12 @@ pub struct Card {
     pub url: Option<String>,
     #[serde(default, skip_serializing_if = "is_none")]
     pub label: Option<String>,
+    /// A group's picture (a file of the vault), under its cards.
+    #[serde(default, skip_serializing_if = "is_none")]
+    pub background: Option<String>,
+    /// How the picture fills the group: `cover` (the default), `ratio`, `repeat`.
+    #[serde(default, rename = "backgroundStyle", skip_serializing_if = "is_none")]
+    pub background_style: Option<String>,
     /// Fields this version doesn't know, kept as they were.
     #[serde(flatten)]
     pub extra: Map<String, Value>,
@@ -204,6 +213,18 @@ impl Canvas {
     }
 }
 
+/// What a command asks the window to show and select ([`CanvasView::show`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Focus {
+    /// What comes into view, whole (left, top, right, bottom); `None`: the view stays.
+    pub bounds: Option<layout::Bounds>,
+    /// The cards then selected (a group jumped to, the card an arrow leads to, the copies just
+    /// made); none: the selection stays.
+    pub select: Vec<String>,
+    /// Bumped by each request: the window shows a request once.
+    pub serial: u64,
+}
+
 /// A canvas open in a tab: its file, its board, and its undo and redo steps.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CanvasView {
@@ -213,7 +234,14 @@ pub struct CanvasView {
     pub redo: Vec<Canvas>,
     /// Bumped by every change (a window redraws, an id seed).
     pub version: u64,
+    /// Nothing on it changes (`canvas.setReadOnly`); it pans, zooms and opens cards still.
+    pub read_only: bool,
+    /// The place last asked to be shown.
+    pub focus: Option<Focus>,
 }
+
+/// Why a read-only board refuses a change.
+pub const READ_ONLY: &str = "this canvas is read-only (canvas.setReadOnly)";
 
 impl CanvasView {
     pub fn open(access: &FileAccess, path: &Path) -> Result<CanvasView, CmdError> {
@@ -233,6 +261,9 @@ impl CanvasView {
         access: &FileAccess,
         f: impl FnOnce(&mut Canvas) -> Result<T, CmdError>,
     ) -> Result<T, CmdError> {
+        if self.read_only {
+            return Err(CmdError::Disabled(READ_ONLY.into()));
+        }
         let before = self.canvas.clone();
         let out = match f(&mut self.canvas) {
             Ok(v) => v,
@@ -260,12 +291,21 @@ impl CanvasView {
 
     /// Undo (`back`) or redo the last change; whether there was one.
     pub fn step(&mut self, access: &FileAccess, back: bool) -> Result<bool, CmdError> {
+        if self.read_only {
+            return Err(CmdError::Disabled(READ_ONLY.into()));
+        }
         let (from, to) = if back { (&mut self.undo, &mut self.redo) } else { (&mut self.redo, &mut self.undo) };
         let Some(prev) = from.pop() else { return Ok(false) };
         to.push(std::mem::replace(&mut self.canvas, prev));
         self.version = self.version.wrapping_add(1);
         self.save(access)?;
         Ok(true)
+    }
+
+    /// Ask the window to show `bounds` and select `select`.
+    pub fn show(&mut self, bounds: Option<layout::Bounds>, select: Vec<String>) {
+        let serial = self.focus.as_ref().map_or(1, |f| f.serial.wrapping_add(1));
+        self.focus = Some(Focus { bounds, select, serial });
     }
 }
 

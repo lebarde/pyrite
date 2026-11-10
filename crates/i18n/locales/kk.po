@@ -3386,3 +3386,123 @@ msgstr "Көрнекі блок"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Ауыстыру"
+
+msgid "Duplicate Cards"
+msgstr "Карталардың көшірмесін жасау"
+
+msgid "Align Cards"
+msgstr "Карталарды туралау"
+
+msgid "Arrange Cards"
+msgstr "Карталарды орналастыру"
+
+msgid "Snap to Grid and Cards"
+msgstr "Торға және карталарға жабыстыру"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Кенепті тек оқу үшін ауыстыру"
+
+msgid "Zoom to Selection"
+msgstr "Таңдалғанға жақындату"
+
+msgid "Jump to Group"
+msgstr "Топқа өту"
+
+msgid "Follow Arrow"
+msgstr "Көрсеткі бойынша өту"
+
+msgid "Convert to File"
+msgstr "Файлға түрлендіру"
+
+msgid "Swap File"
+msgstr "Файлды ауыстыру"
+
+msgid "Show Part of Note"
+msgstr "Жазбаның бөлігін көрсету"
+
+msgid "Set Group Background"
+msgstr "Топтың фонын орнату"
+
+msgid "Export as Image"
+msgstr "Сурет ретінде экспорттау"
+
+msgid "Left edges"
+msgstr "Сол жиектер"
+
+msgid "Right edges"
+msgstr "Оң жиектер"
+
+msgid "Top edges"
+msgstr "Жоғарғы жиектер"
+
+msgid "Bottom edges"
+msgstr "Төменгі жиектер"
+
+msgid "Horizontal centres"
+msgstr "Көлденең орталар"
+
+msgid "Vertical centres"
+msgstr "Тік орталар"
+
+msgid "Space evenly across"
+msgstr "Көлденеңінен бірдей аралық"
+
+msgid "Space evenly down"
+msgstr "Тігінен бірдей аралық"
+
+msgid "In a row"
+msgstr "Жолға"
+
+msgid "In a column"
+msgstr "Бағанға"
+
+msgid "In a grid"
+msgstr "Торға"
+
+msgid "Cover the group"
+msgstr "Топты жабу"
+
+msgid "Whole picture"
+msgstr "Бүкіл сурет"
+
+msgid "Tiled"
+msgstr "Плиткамен"
+
+msgid "Show Whole Note"
+msgstr "Бүкіл жазбаны көрсету"
+
+msgid "Background Fill"
+msgstr "Фонды толтыру"
+
+msgid "Remove Background"
+msgstr "Фонды жою"
+
+msgid "Go to Target"
+msgstr "Мақсатқа өту"
+
+msgid "Go to Source"
+msgstr "Бастауға өту"
+
+msgid "Snap to Grid"
+msgstr "Торға жабыстыру"
+
+msgid "Snap to Cards"
+msgstr "Карталарға жабыстыру"
+
+msgid "Read-only"
+msgstr "Тек оқу үшін"
+
+msgid "Choose a picture of the vault…"
+msgstr "Қоймадан сурет таңдаңыз…"
+
+msgid "Choose a file of the vault…"
+msgstr "Қоймадан файл таңдаңыз…"
+
+msgid "Choose a heading or a block…"
+msgstr "Тақырып немесе блок таңдаңыз…"
+
+msgid "Choose a group…"
+msgstr "Топ таңдаңыз…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "бұл кенеп тек оқу үшін (canvas.setReadOnly)"

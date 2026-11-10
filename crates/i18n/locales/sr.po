@@ -3389,3 +3389,123 @@ msgstr "Визуелни блок"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Замена"
+
+msgid "Duplicate Cards"
+msgstr "Дуплирај картице"
+
+msgid "Align Cards"
+msgstr "Поравнај картице"
+
+msgid "Arrange Cards"
+msgstr "Распореди картице"
+
+msgid "Snap to Grid and Cards"
+msgstr "Пријањање уз мрежу и картице"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Укључи/искључи платно само за читање"
+
+msgid "Zoom to Selection"
+msgstr "Зумирај на избор"
+
+msgid "Jump to Group"
+msgstr "Иди на групу"
+
+msgid "Follow Arrow"
+msgstr "Прати стрелицу"
+
+msgid "Convert to File"
+msgstr "Претвори у датотеку"
+
+msgid "Swap File"
+msgstr "Замени датотеку"
+
+msgid "Show Part of Note"
+msgstr "Прикажи део белешке"
+
+msgid "Set Group Background"
+msgstr "Постави позадину групе"
+
+msgid "Export as Image"
+msgstr "Извези као слику"
+
+msgid "Left edges"
+msgstr "Леве ивице"
+
+msgid "Right edges"
+msgstr "Десне ивице"
+
+msgid "Top edges"
+msgstr "Горње ивице"
+
+msgid "Bottom edges"
+msgstr "Доње ивице"
+
+msgid "Horizontal centres"
+msgstr "Водоравна средишта"
+
+msgid "Vertical centres"
+msgstr "Усправна средишта"
+
+msgid "Space evenly across"
+msgstr "Равномерно водоравно"
+
+msgid "Space evenly down"
+msgstr "Равномерно усправно"
+
+msgid "In a row"
+msgstr "У ред"
+
+msgid "In a column"
+msgstr "У колону"
+
+msgid "In a grid"
+msgstr "У мрежу"
+
+msgid "Cover the group"
+msgstr "Прекриј групу"
+
+msgid "Whole picture"
+msgstr "Цела слика"
+
+msgid "Tiled"
+msgstr "Поплочано"
+
+msgid "Show Whole Note"
+msgstr "Прикажи целу белешку"
+
+msgid "Background Fill"
+msgstr "Испуна позадине"
+
+msgid "Remove Background"
+msgstr "Уклони позадину"
+
+msgid "Go to Target"
+msgstr "Иди на одредиште"
+
+msgid "Go to Source"
+msgstr "Иди на извор"
+
+msgid "Snap to Grid"
+msgstr "Пријањање уз мрежу"
+
+msgid "Snap to Cards"
+msgstr "Пријањање уз картице"
+
+msgid "Read-only"
+msgstr "Само за читање"
+
+msgid "Choose a picture of the vault…"
+msgstr "Изаберите слику из трезора…"
+
+msgid "Choose a file of the vault…"
+msgstr "Изаберите датотеку из трезора…"
+
+msgid "Choose a heading or a block…"
+msgstr "Изаберите наслов или блок…"
+
+msgid "Choose a group…"
+msgstr "Изаберите групу…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "ово платно је само за читање (canvas.setReadOnly)"

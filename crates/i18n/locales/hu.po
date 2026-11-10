@@ -3389,3 +3389,123 @@ msgstr "Vizuális blokk"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Felülírás"
+
+msgid "Duplicate Cards"
+msgstr "Kártyák másolása"
+
+msgid "Align Cards"
+msgstr "Kártyák igazítása"
+
+msgid "Arrange Cards"
+msgstr "Kártyák elrendezése"
+
+msgid "Snap to Grid and Cards"
+msgstr "Illesztés a rácshoz és a kártyákhoz"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Csak olvasható vászon be/ki"
+
+msgid "Zoom to Selection"
+msgstr "Nagyítás a kijelölésre"
+
+msgid "Jump to Group"
+msgstr "Ugrás egy csoporthoz"
+
+msgid "Follow Arrow"
+msgstr "Nyíl követése"
+
+msgid "Convert to File"
+msgstr "Átalakítás fájllá"
+
+msgid "Swap File"
+msgstr "Fájl cseréje"
+
+msgid "Show Part of Note"
+msgstr "A jegyzet egy részének megjelenítése"
+
+msgid "Set Group Background"
+msgstr "Csoport hátterének beállítása"
+
+msgid "Export as Image"
+msgstr "Exportálás képként"
+
+msgid "Left edges"
+msgstr "Bal szélek"
+
+msgid "Right edges"
+msgstr "Jobb szélek"
+
+msgid "Top edges"
+msgstr "Felső szélek"
+
+msgid "Bottom edges"
+msgstr "Alsó szélek"
+
+msgid "Horizontal centres"
+msgstr "Vízszintes középpontok"
+
+msgid "Vertical centres"
+msgstr "Függőleges középpontok"
+
+msgid "Space evenly across"
+msgstr "Egyenletes elosztás vízszintesen"
+
+msgid "Space evenly down"
+msgstr "Egyenletes elosztás függőlegesen"
+
+msgid "In a row"
+msgstr "Sorba"
+
+msgid "In a column"
+msgstr "Oszlopba"
+
+msgid "In a grid"
+msgstr "Rácsba"
+
+msgid "Cover the group"
+msgstr "A csoport kitöltése"
+
+msgid "Whole picture"
+msgstr "A teljes kép"
+
+msgid "Tiled"
+msgstr "Mozaikszerűen"
+
+msgid "Show Whole Note"
+msgstr "Teljes jegyzet megjelenítése"
+
+msgid "Background Fill"
+msgstr "Háttér kitöltése"
+
+msgid "Remove Background"
+msgstr "Háttér eltávolítása"
+
+msgid "Go to Target"
+msgstr "Ugrás a célhoz"
+
+msgid "Go to Source"
+msgstr "Ugrás a forráshoz"
+
+msgid "Snap to Grid"
+msgstr "Illesztés a rácshoz"
+
+msgid "Snap to Cards"
+msgstr "Illesztés a kártyákhoz"
+
+msgid "Read-only"
+msgstr "Csak olvasható"
+
+msgid "Choose a picture of the vault…"
+msgstr "Válassz képet a széfből…"
+
+msgid "Choose a file of the vault…"
+msgstr "Válassz fájlt a széfből…"
+
+msgid "Choose a heading or a block…"
+msgstr "Válassz címsort vagy blokkot…"
+
+msgid "Choose a group…"
+msgstr "Válassz csoportot…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "ez a vászon csak olvasható (canvas.setReadOnly)"

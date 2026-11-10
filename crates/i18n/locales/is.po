@@ -3388,3 +3388,123 @@ msgstr "Sjónræn blokk"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Skipta út"
+
+msgid "Duplicate Cards"
+msgstr "Tvöfalda spjöld"
+
+msgid "Align Cards"
+msgstr "Jafna spjöld"
+
+msgid "Arrange Cards"
+msgstr "Raða spjöldum"
+
+msgid "Snap to Grid and Cards"
+msgstr "Grípa í hnitanet og spjöld"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Víxla striga sem aðeins er lesinn"
+
+msgid "Zoom to Selection"
+msgstr "Þysja að vali"
+
+msgid "Jump to Group"
+msgstr "Fara í hóp"
+
+msgid "Follow Arrow"
+msgstr "Fylgja ör"
+
+msgid "Convert to File"
+msgstr "Breyta í skrá"
+
+msgid "Swap File"
+msgstr "Skipta um skrá"
+
+msgid "Show Part of Note"
+msgstr "Sýna hluta minnismiðans"
+
+msgid "Set Group Background"
+msgstr "Setja bakgrunn hóps"
+
+msgid "Export as Image"
+msgstr "Flytja út sem mynd"
+
+msgid "Left edges"
+msgstr "Vinstri brúnir"
+
+msgid "Right edges"
+msgstr "Hægri brúnir"
+
+msgid "Top edges"
+msgstr "Efri brúnir"
+
+msgid "Bottom edges"
+msgstr "Neðri brúnir"
+
+msgid "Horizontal centres"
+msgstr "Láréttar miðjur"
+
+msgid "Vertical centres"
+msgstr "Lóðréttar miðjur"
+
+msgid "Space evenly across"
+msgstr "Jafnt bil lárétt"
+
+msgid "Space evenly down"
+msgstr "Jafnt bil lóðrétt"
+
+msgid "In a row"
+msgstr "Í röð"
+
+msgid "In a column"
+msgstr "Í dálk"
+
+msgid "In a grid"
+msgstr "Í hnitaneti"
+
+msgid "Cover the group"
+msgstr "Þekja hópinn"
+
+msgid "Whole picture"
+msgstr "Öll myndin"
+
+msgid "Tiled"
+msgstr "Flísalagt"
+
+msgid "Show Whole Note"
+msgstr "Sýna allan minnismiðann"
+
+msgid "Background Fill"
+msgstr "Fylling bakgrunns"
+
+msgid "Remove Background"
+msgstr "Fjarlægja bakgrunn"
+
+msgid "Go to Target"
+msgstr "Fara að marki"
+
+msgid "Go to Source"
+msgstr "Fara að uppruna"
+
+msgid "Snap to Grid"
+msgstr "Grípa í hnitanet"
+
+msgid "Snap to Cards"
+msgstr "Grípa í spjöld"
+
+msgid "Read-only"
+msgstr "Aðeins lesið"
+
+msgid "Choose a picture of the vault…"
+msgstr "Veldu mynd úr hvelfingunni…"
+
+msgid "Choose a file of the vault…"
+msgstr "Veldu skrá úr hvelfingunni…"
+
+msgid "Choose a heading or a block…"
+msgstr "Veldu fyrirsögn eða bálk…"
+
+msgid "Choose a group…"
+msgstr "Veldu hóp…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "þessi strigi er aðeins til lestrar (canvas.setReadOnly)"

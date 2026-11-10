@@ -3382,3 +3382,123 @@ msgstr "Visual blok"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Ganti"
+
+msgid "Duplicate Cards"
+msgstr "Duplikasi kad"
+
+msgid "Align Cards"
+msgstr "Jajarkan kad"
+
+msgid "Arrange Cards"
+msgstr "Susun kad"
+
+msgid "Snap to Grid and Cards"
+msgstr "Lekat pada grid dan kad"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Togol kanvas baca sahaja"
+
+msgid "Zoom to Selection"
+msgstr "Zum ke pilihan"
+
+msgid "Jump to Group"
+msgstr "Lompat ke grup"
+
+msgid "Follow Arrow"
+msgstr "Ikut anak panah"
+
+msgid "Convert to File"
+msgstr "Tukar kepada fail"
+
+msgid "Swap File"
+msgstr "Tukar fail"
+
+msgid "Show Part of Note"
+msgstr "Tunjukkan sebahagian nota"
+
+msgid "Set Group Background"
+msgstr "Tetapkan latar grup"
+
+msgid "Export as Image"
+msgstr "Eksport sebagai imej"
+
+msgid "Left edges"
+msgstr "Tepi kiri"
+
+msgid "Right edges"
+msgstr "Tepi kanan"
+
+msgid "Top edges"
+msgstr "Tepi atas"
+
+msgid "Bottom edges"
+msgstr "Tepi bawah"
+
+msgid "Horizontal centres"
+msgstr "Pusat mendatar"
+
+msgid "Vertical centres"
+msgstr "Pusat menegak"
+
+msgid "Space evenly across"
+msgstr "Jarakkan sama rata mendatar"
+
+msgid "Space evenly down"
+msgstr "Jarakkan sama rata menegak"
+
+msgid "In a row"
+msgstr "Dalam baris"
+
+msgid "In a column"
+msgstr "Dalam lajur"
+
+msgid "In a grid"
+msgstr "Dalam grid"
+
+msgid "Cover the group"
+msgstr "Tutup grup"
+
+msgid "Whole picture"
+msgstr "Seluruh imej"
+
+msgid "Tiled"
+msgstr "Berjubin"
+
+msgid "Show Whole Note"
+msgstr "Tunjukkan seluruh nota"
+
+msgid "Background Fill"
+msgstr "Isian latar"
+
+msgid "Remove Background"
+msgstr "Buang latar"
+
+msgid "Go to Target"
+msgstr "Pergi ke sasaran"
+
+msgid "Go to Source"
+msgstr "Pergi ke sumber"
+
+msgid "Snap to Grid"
+msgstr "Lekat pada grid"
+
+msgid "Snap to Cards"
+msgstr "Lekat pada kad"
+
+msgid "Read-only"
+msgstr "Baca sahaja"
+
+msgid "Choose a picture of the vault…"
+msgstr "Pilih imej dari brankas…"
+
+msgid "Choose a file of the vault…"
+msgstr "Pilih fail dari brankas…"
+
+msgid "Choose a heading or a block…"
+msgstr "Pilih tajuk atau blok…"
+
+msgid "Choose a group…"
+msgstr "Pilih grup…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "kanvas ini baca sahaja (canvas.setReadOnly)"

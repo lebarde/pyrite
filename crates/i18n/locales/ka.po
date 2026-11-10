@@ -3385,3 +3385,123 @@ msgstr "ვიზუალური ბლოკი"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "ჩანაცვლება"
+
+msgid "Duplicate Cards"
+msgstr "ბარათების დუბლირება"
+
+msgid "Align Cards"
+msgstr "ბარათების გასწორება"
+
+msgid "Arrange Cards"
+msgstr "ბარათების განლაგება"
+
+msgid "Snap to Grid and Cards"
+msgstr "ბადესა და ბარათებზე მიმაგრება"
+
+msgid "Toggle Read-only Canvas"
+msgstr "ტილოს მხოლოდ წასაკითხად გადართვა"
+
+msgid "Zoom to Selection"
+msgstr "არჩეულზე მიახლოება"
+
+msgid "Jump to Group"
+msgstr "ჯგუფზე გადასვლა"
+
+msgid "Follow Arrow"
+msgstr "ისრის მიყოლა"
+
+msgid "Convert to File"
+msgstr "ფაილად გადაქცევა"
+
+msgid "Swap File"
+msgstr "ფაილის შეცვლა"
+
+msgid "Show Part of Note"
+msgstr "ჩანაწერის ნაწილის ჩვენება"
+
+msgid "Set Group Background"
+msgstr "ჯგუფის ფონის დაყენება"
+
+msgid "Export as Image"
+msgstr "სურათად ექსპორტი"
+
+msgid "Left edges"
+msgstr "მარცხენა კიდეები"
+
+msgid "Right edges"
+msgstr "მარჯვენა კიდეები"
+
+msgid "Top edges"
+msgstr "ზედა კიდეები"
+
+msgid "Bottom edges"
+msgstr "ქვედა კიდეები"
+
+msgid "Horizontal centres"
+msgstr "ჰორიზონტალური ცენტრები"
+
+msgid "Vertical centres"
+msgstr "ვერტიკალური ცენტრები"
+
+msgid "Space evenly across"
+msgstr "თანაბრად ჰორიზონტალურად"
+
+msgid "Space evenly down"
+msgstr "თანაბრად ვერტიკალურად"
+
+msgid "In a row"
+msgstr "მწკრივად"
+
+msgid "In a column"
+msgstr "სვეტად"
+
+msgid "In a grid"
+msgstr "ბადედ"
+
+msgid "Cover the group"
+msgstr "ჯგუფის დაფარვა"
+
+msgid "Whole picture"
+msgstr "მთელი სურათი"
+
+msgid "Tiled"
+msgstr "ფილებად"
+
+msgid "Show Whole Note"
+msgstr "მთელი ჩანაწერის ჩვენება"
+
+msgid "Background Fill"
+msgstr "ფონის შევსება"
+
+msgid "Remove Background"
+msgstr "ფონის წაშლა"
+
+msgid "Go to Target"
+msgstr "სამიზნეზე გადასვლა"
+
+msgid "Go to Source"
+msgstr "წყაროზე გადასვლა"
+
+msgid "Snap to Grid"
+msgstr "ბადეზე მიმაგრება"
+
+msgid "Snap to Cards"
+msgstr "ბარათებზე მიმაგრება"
+
+msgid "Read-only"
+msgstr "მხოლოდ წასაკითხად"
+
+msgid "Choose a picture of the vault…"
+msgstr "აირჩიეთ სურათი საცავიდან…"
+
+msgid "Choose a file of the vault…"
+msgstr "აირჩიეთ ფაილი საცავიდან…"
+
+msgid "Choose a heading or a block…"
+msgstr "აირჩიეთ სათაური ან ბლოკი…"
+
+msgid "Choose a group…"
+msgstr "აირჩიეთ ჯგუფი…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "ეს ტილო მხოლოდ წასაკითხადაა (canvas.setReadOnly)"

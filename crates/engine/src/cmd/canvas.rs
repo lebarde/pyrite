@@ -195,54 +195,55 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("canvas.addCard", "Add Card to Canvas", "Canvas", add_card)
             .example(r##"{"text": "An idea"}"##)
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.addNote", "Add Note to Canvas", "Canvas", add_note)
             .example(r##"{"file": "Notes/A.md"}"##)
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.addMedia", "Add Media from Vault to Canvas", "Canvas", add_media)
             .shows(Shows::Picks("file", List::Media))
             .example(r##"{"file": "pictures/photo.png"}"##)
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.addLink", "Add Web Page to Canvas", "Canvas", add_link)
             .example(r##"{"url": "https://example.org"}"##)
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.addGroup", "Add Group to Canvas", "Canvas", add_group)
             .example(r##"{"label": "Ideas"}"##)
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.editCard", "Edit Card", "Canvas", edit_card)
             .example(r#"{"id": "card1", "text": "Changed"}"#)
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.moveCard", "Move Card", "Canvas", move_card)
             .example(r#"{"id": "card1", "x": 0, "y": 0}"#)
             .note("a group takes the cards inside it along")
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.resizeCard", "Resize Card", "Canvas", resize_card)
             .example(r#"{"id": "card1", "width": 300, "height": 200}"#)
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.removeCard", "Remove Card", "Canvas", remove_card)
             .example(r#"{"id": "card1"}"#)
             .note("its arrows go too")
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.connect", "Connect Cards", "Canvas", connect)
             .example(r#"{"from": "card1", "to": "card2"}"#)
             .note("an arrow")
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.disconnect", "Remove Arrow", "Canvas", disconnect)
             .example(r#"{"id": "arrow1"}"#)
-            .when(open)
+            .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.undo", "Undo Canvas Change", "Canvas", undo)
             .when(|s| match &s.tab.canvas {
+                Some(c) if c.read_only => Some(crate::canvas::READ_ONLY),
                 Some(c) if !c.undo.is_empty() => None,
                 Some(_) => Some("nothing to undo on this canvas"),
                 None => Some("no canvas is open"),
@@ -250,6 +251,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("canvas.redo", "Redo Canvas Change", "Canvas", redo)
             .when(|s| match &s.tab.canvas {
+                Some(c) if c.read_only => Some(crate::canvas::READ_ONLY),
                 Some(c) if !c.redo.is_empty() => None,
                 Some(_) => Some("nothing to redo on this canvas"),
                 None => Some("no canvas is open"),
@@ -380,7 +382,7 @@ fn add(s: &mut Session, v: Place, kind: &str, size: (i64, i64), make: impl FnOnc
     Ok(json!({"id": id, "cards": s.tab.canvas.as_ref().map_or(0, |c| c.canvas.nodes.len())}))
 }
 
-fn now_seed() -> u64 {
+pub(crate) fn now_seed() -> u64 {
     crate::clock::system_now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() as u64)
 }
 

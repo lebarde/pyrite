@@ -432,23 +432,28 @@ impl App {
                     return;
                 }
                 match list {
-                    List::Media => self.choose_media(media_list(answer), json!({})),
-                    List::Templates => {
-                        let templates = answer.get("templates").and_then(Value::as_array);
-                        let items = templates.into_iter().flatten().filter_map(|t| t.as_str().map(String::from));
-                        let choices = Choices {
-                            command: id,
-                            param,
-                            hint: "Type a template name…",
-                            items: items.collect(),
-                            base: json!({}),
-                            folders: false,
-                        };
-                        self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
-                    }
+                    List::Media => self.choose_media(media_list(answer), params.clone()),
+                    _ => self.choose_from(id, param, list, params, answer),
                 }
             }
         }
+    }
+
+    /// Let the user choose `param` of the command `id` among the answer's list (`list`), then
+    /// run it again with it and the other `params`.
+    fn choose_from(&mut self, id: &'static str, param: &'static str, list: List, params: &Value, answer: &Value) {
+        let found = answer.get(list.key()).and_then(Value::as_array);
+        let items: Vec<String> = found.into_iter().flatten().filter_map(|t| t.as_str().map(String::from)).collect();
+        let hint = match list {
+            List::Templates => "Type a template name…",
+            List::Pictures => "Choose a picture of the vault…",
+            List::Files => "Choose a file of the vault…",
+            List::Parts => "Choose a heading or a block…",
+            List::Groups => "Choose a group…",
+            List::Media => "Choose a picture, PDF, sound or video of the vault…",
+        };
+        let choices = Choices { command: id, param, hint, items, base: params.clone(), folders: false };
+        self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
     }
 
     /// Reading view refuses an edit from the window: the status bar says how to make one.
@@ -628,6 +633,18 @@ impl App {
             canvas::CanvasAsk::Open(file) => self.run("file.open", json!({"path": file, "newTab": true})),
             canvas::CanvasAsk::Url(url) => {
                 ctx.open_url(egui::OpenUrl::new_tab(pyrite_engine::cmd::links::web_address(&url)));
+            }
+            // A command that lists what to choose from: its list, then the command again.
+            canvas::CanvasAsk::Choose(id, params) => {
+                let Some(pyrite_engine::shows::Shows::Picks(param, list)) =
+                    self.session.registry().get(id).and_then(|spec| spec.shows)
+                else {
+                    return self.run(id, params);
+                };
+                match self.session.run(id, &params) {
+                    Ok(answer) => self.choose_from(id, param, list, &params, &answer),
+                    Err(e) => self.session.status = e.to_string(),
+                }
             }
             canvas::CanvasAsk::PickMedia(x, y) => {
                 let items = self.session.run("canvas.addMedia", &json!({})).ok().as_ref().map(media_list);

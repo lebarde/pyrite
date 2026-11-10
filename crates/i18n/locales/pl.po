@@ -3388,3 +3388,123 @@ msgstr "Wizualny blokowy"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Zastępowanie"
+
+msgid "Duplicate Cards"
+msgstr "Duplikuj karty"
+
+msgid "Align Cards"
+msgstr "Wyrównaj karty"
+
+msgid "Arrange Cards"
+msgstr "Rozmieść karty"
+
+msgid "Snap to Grid and Cards"
+msgstr "Przyciągaj do siatki i kart"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Przełącz płótno tylko do odczytu"
+
+msgid "Zoom to Selection"
+msgstr "Powiększ do zaznaczenia"
+
+msgid "Jump to Group"
+msgstr "Przejdź do grupy"
+
+msgid "Follow Arrow"
+msgstr "Podążaj za strzałką"
+
+msgid "Convert to File"
+msgstr "Przekształć w plik"
+
+msgid "Swap File"
+msgstr "Zamień plik"
+
+msgid "Show Part of Note"
+msgstr "Pokaż część notatki"
+
+msgid "Set Group Background"
+msgstr "Ustaw tło grupy"
+
+msgid "Export as Image"
+msgstr "Eksportuj jako obraz"
+
+msgid "Left edges"
+msgstr "Lewe krawędzie"
+
+msgid "Right edges"
+msgstr "Prawe krawędzie"
+
+msgid "Top edges"
+msgstr "Górne krawędzie"
+
+msgid "Bottom edges"
+msgstr "Dolne krawędzie"
+
+msgid "Horizontal centres"
+msgstr "Środki w poziomie"
+
+msgid "Vertical centres"
+msgstr "Środki w pionie"
+
+msgid "Space evenly across"
+msgstr "Równe odstępy w poziomie"
+
+msgid "Space evenly down"
+msgstr "Równe odstępy w pionie"
+
+msgid "In a row"
+msgstr "W wierszu"
+
+msgid "In a column"
+msgstr "W kolumnie"
+
+msgid "In a grid"
+msgstr "W siatce"
+
+msgid "Cover the group"
+msgstr "Wypełnij grupę"
+
+msgid "Whole picture"
+msgstr "Cały obraz"
+
+msgid "Tiled"
+msgstr "Sąsiadująco"
+
+msgid "Show Whole Note"
+msgstr "Pokaż całą notatkę"
+
+msgid "Background Fill"
+msgstr "Wypełnienie tła"
+
+msgid "Remove Background"
+msgstr "Usuń tło"
+
+msgid "Go to Target"
+msgstr "Przejdź do celu"
+
+msgid "Go to Source"
+msgstr "Przejdź do źródła"
+
+msgid "Snap to Grid"
+msgstr "Przyciągaj do siatki"
+
+msgid "Snap to Cards"
+msgstr "Przyciągaj do kart"
+
+msgid "Read-only"
+msgstr "Tylko do odczytu"
+
+msgid "Choose a picture of the vault…"
+msgstr "Wybierz obraz z sejfu…"
+
+msgid "Choose a file of the vault…"
+msgstr "Wybierz plik z sejfu…"
+
+msgid "Choose a heading or a block…"
+msgstr "Wybierz nagłówek lub blok…"
+
+msgid "Choose a group…"
+msgstr "Wybierz grupę…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "to płótno jest tylko do odczytu (canvas.setReadOnly)"

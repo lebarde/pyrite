@@ -3652,6 +3652,60 @@ fn several_cards_are_selected_moved_and_removed() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A dragged card snaps to the grid and to the other cards' edges (on by default); Mod+D
+/// duplicates the selection and selects the copies; a read-only board moves nothing; a command
+/// that asks to show a place (a group jumped to) brings it into view and selects it.
+#[test]
+fn the_board_snaps_duplicates_and_turns_read_only() {
+    let (dir, mut h, [a, b, _]) = board("board-snap");
+    let card = |h: &Harness<'static, App>, id: &str| {
+        h.state().session.tab.canvas.as_ref().unwrap().canvas.card(id).unwrap().clone()
+    };
+    let zoom = h.state().board.screen_rect(&h.state().session, &a).unwrap().width() / 120.0;
+    let pa = h.state().board.screen_rect(&h.state().session, &a).unwrap().center();
+    // Down by 33 units: onto the grid (40), not 33.
+    h.state_mut().run("canvas.setSnap", json!({"objects": false}));
+    drag_with(&mut h, pa, pa + egui::vec2(0.0, 33.0 * zoom), Modifiers::NONE);
+    h.run();
+    assert_eq!(card(&h, &a).y % 20, 0, "on the grid: {}", card(&h, &a).y);
+    // Right by 75 units: its right edge (195) onto B's left edge (200), 5 away.
+    h.state_mut().run("canvas.setSnap", json!({"objects": true, "grid": false}));
+    let pa = h.state().board.screen_rect(&h.state().session, &a).unwrap().center();
+    drag_with(&mut h, pa, pa + egui::vec2(75.0 * zoom, 0.0), Modifiers::NONE);
+    h.run();
+    assert_eq!(card(&h, &a).x + 120, card(&h, &b).x, "onto B's edge");
+
+    h.state_mut().board.clear_selection();
+    let pb = h.state().board.screen_rect(&h.state().session, &b).unwrap().center();
+    press(&mut h, pb, egui::PointerButton::Primary, Modifiers::NONE);
+    h.key_press_modifiers(Modifiers::COMMAND, Key::D);
+    h.run();
+    let nodes = h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.len();
+    assert_eq!(nodes, 4);
+    let copy = h.state().board.selected_cards();
+    assert!(copy.len() == 1 && copy[0] != b, "the copy is selected: {copy:?}");
+
+    h.state_mut().run("canvas.setReadOnly", json!({"on": true}));
+    h.run();
+    let before = card(&h, &b).x;
+    let pb = h.state().board.screen_rect(&h.state().session, &b).unwrap().center();
+    drag_with(&mut h, pb, pb + egui::vec2(0.0, 100.0), Modifiers::NONE);
+    h.run();
+    assert_eq!(card(&h, &b).x, before);
+    assert_eq!(card(&h, &b).y, 0, "nothing moves on a read-only board");
+
+    h.state_mut().run("canvas.setReadOnly", json!({"on": false}));
+    h.state_mut().run("canvas.addGroup", json!({"label": "Far", "x": 5000, "y": 5000, "width": 200, "height": 100}));
+    h.state_mut().run("canvas.jumpToGroup", json!({"group": "Far"}));
+    h.run();
+    let g = h.state().board.selected_cards();
+    assert_eq!(g.len(), 1);
+    let shown = h.state().board.screen_rect(&h.state().session, &g[0]).unwrap();
+    let view = h.state().board.view_rect();
+    assert!(view.contains_rect(shown), "{shown:?} in {view:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Shift and a drag on the board draw a box: the cards all inside it are selected.
 #[test]
 fn a_box_selects_the_cards_inside_it() {

@@ -3393,3 +3393,123 @@ msgstr "Visual Block"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Replace"
+
+msgid "Duplicate Cards"
+msgstr "I-duplicate ang mga card"
+
+msgid "Align Cards"
+msgstr "I-align ang mga card"
+
+msgid "Arrange Cards"
+msgstr "Ayusin ang mga card"
+
+msgid "Snap to Grid and Cards"
+msgstr "Idikit sa grid at sa mga card"
+
+msgid "Toggle Read-only Canvas"
+msgstr "I-toggle ang read-only na canvas"
+
+msgid "Zoom to Selection"
+msgstr "Mag-zoom sa pinili"
+
+msgid "Jump to Group"
+msgstr "Pumunta sa grupo"
+
+msgid "Follow Arrow"
+msgstr "Sundan ang arrow"
+
+msgid "Convert to File"
+msgstr "I-convert sa file"
+
+msgid "Swap File"
+msgstr "Palitan ang file"
+
+msgid "Show Part of Note"
+msgstr "Ipakita ang bahagi ng tala"
+
+msgid "Set Group Background"
+msgstr "Itakda ang background ng grupo"
+
+msgid "Export as Image"
+msgstr "I-export bilang larawan"
+
+msgid "Left edges"
+msgstr "Mga kaliwang gilid"
+
+msgid "Right edges"
+msgstr "Mga kanang gilid"
+
+msgid "Top edges"
+msgstr "Mga itaas na gilid"
+
+msgid "Bottom edges"
+msgstr "Mga ibabang gilid"
+
+msgid "Horizontal centres"
+msgstr "Mga pahalang na gitna"
+
+msgid "Vertical centres"
+msgstr "Mga patayong gitna"
+
+msgid "Space evenly across"
+msgstr "Pantay na pagitan nang pahalang"
+
+msgid "Space evenly down"
+msgstr "Pantay na pagitan nang patayo"
+
+msgid "In a row"
+msgstr "Sa isang hanay"
+
+msgid "In a column"
+msgstr "Sa isang kolum"
+
+msgid "In a grid"
+msgstr "Sa isang grid"
+
+msgid "Cover the group"
+msgstr "Takpan ang grupo"
+
+msgid "Whole picture"
+msgstr "Buong larawan"
+
+msgid "Tiled"
+msgstr "Naka-tile"
+
+msgid "Show Whole Note"
+msgstr "Ipakita ang buong tala"
+
+msgid "Background Fill"
+msgstr "Pagpuno ng background"
+
+msgid "Remove Background"
+msgstr "Alisin ang background"
+
+msgid "Go to Target"
+msgstr "Pumunta sa target"
+
+msgid "Go to Source"
+msgstr "Pumunta sa pinagmulan"
+
+msgid "Snap to Grid"
+msgstr "Idikit sa grid"
+
+msgid "Snap to Cards"
+msgstr "Idikit sa mga card"
+
+msgid "Read-only"
+msgstr "Read-only"
+
+msgid "Choose a picture of the vault…"
+msgstr "Pumili ng larawan mula sa vault…"
+
+msgid "Choose a file of the vault…"
+msgstr "Pumili ng file mula sa vault…"
+
+msgid "Choose a heading or a block…"
+msgstr "Pumili ng heading o block…"
+
+msgid "Choose a group…"
+msgstr "Pumili ng grupo…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "read-only ang canvas na ito (canvas.setReadOnly)"

@@ -3388,3 +3388,123 @@ msgstr "Pamore me blloqe"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Zëvendësim"
+
+msgid "Duplicate Cards"
+msgstr "Dyfisho kartat"
+
+msgid "Align Cards"
+msgstr "Rreshto kartat"
+
+msgid "Arrange Cards"
+msgstr "Rregullo kartat"
+
+msgid "Snap to Grid and Cards"
+msgstr "Ngjit te rrjeta dhe te kartat"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Ndrysho kanavacën vetëm për lexim"
+
+msgid "Zoom to Selection"
+msgstr "Zmadho te përzgjedhja"
+
+msgid "Jump to Group"
+msgstr "Shko te një grup"
+
+msgid "Follow Arrow"
+msgstr "Ndiq shigjetën"
+
+msgid "Convert to File"
+msgstr "Shndërroje në skedar"
+
+msgid "Swap File"
+msgstr "Ndërro skedarin"
+
+msgid "Show Part of Note"
+msgstr "Shfaq një pjesë të shënimit"
+
+msgid "Set Group Background"
+msgstr "Cakto sfondin e grupit"
+
+msgid "Export as Image"
+msgstr "Eksporto si figurë"
+
+msgid "Left edges"
+msgstr "Skajet e majta"
+
+msgid "Right edges"
+msgstr "Skajet e djathta"
+
+msgid "Top edges"
+msgstr "Skajet e sipërme"
+
+msgid "Bottom edges"
+msgstr "Skajet e poshtme"
+
+msgid "Horizontal centres"
+msgstr "Qendrat horizontale"
+
+msgid "Vertical centres"
+msgstr "Qendrat vertikale"
+
+msgid "Space evenly across"
+msgstr "Hapësirë e barabartë horizontalisht"
+
+msgid "Space evenly down"
+msgstr "Hapësirë e barabartë vertikalisht"
+
+msgid "In a row"
+msgstr "Në rresht"
+
+msgid "In a column"
+msgstr "Në kolonë"
+
+msgid "In a grid"
+msgstr "Në rrjetë"
+
+msgid "Cover the group"
+msgstr "Mbulo grupin"
+
+msgid "Whole picture"
+msgstr "Figura e plotë"
+
+msgid "Tiled"
+msgstr "Si pllaka"
+
+msgid "Show Whole Note"
+msgstr "Shfaq gjithë shënimin"
+
+msgid "Background Fill"
+msgstr "Mbushja e sfondit"
+
+msgid "Remove Background"
+msgstr "Hiq sfondin"
+
+msgid "Go to Target"
+msgstr "Shko te objektivi"
+
+msgid "Go to Source"
+msgstr "Shko te burimi"
+
+msgid "Snap to Grid"
+msgstr "Ngjit te rrjeta"
+
+msgid "Snap to Cards"
+msgstr "Ngjit te kartat"
+
+msgid "Read-only"
+msgstr "Vetëm për lexim"
+
+msgid "Choose a picture of the vault…"
+msgstr "Zgjidhni një figurë nga kasaforta…"
+
+msgid "Choose a file of the vault…"
+msgstr "Zgjidhni një skedar nga kasaforta…"
+
+msgid "Choose a heading or a block…"
+msgstr "Zgjidhni një titull ose një bllok…"
+
+msgid "Choose a group…"
+msgstr "Zgjidhni një grup…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "kjo kanavacë është vetëm për lexim (canvas.setReadOnly)"

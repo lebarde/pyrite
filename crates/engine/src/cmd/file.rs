@@ -368,7 +368,7 @@ fn copy_system_path(s: &mut Session, v: OptPath) -> CmdResult {
     copied(s, canon.display().to_string())
 }
 
-fn resolve_path(s: &Session, p: &str) -> PathBuf {
+pub(crate) fn resolve_path(s: &Session, p: &str) -> PathBuf {
     let pb = PathBuf::from(p);
     if pb.is_absolute() {
         pb

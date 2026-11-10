@@ -3370,3 +3370,123 @@ msgstr "可视块"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "替换"
+
+msgid "Duplicate Cards"
+msgstr "复制卡片"
+
+msgid "Align Cards"
+msgstr "对齐卡片"
+
+msgid "Arrange Cards"
+msgstr "排列卡片"
+
+msgid "Snap to Grid and Cards"
+msgstr "吸附到网格和卡片"
+
+msgid "Toggle Read-only Canvas"
+msgstr "切换画布只读"
+
+msgid "Zoom to Selection"
+msgstr "缩放到所选内容"
+
+msgid "Jump to Group"
+msgstr "跳转到分组"
+
+msgid "Follow Arrow"
+msgstr "沿箭头前往"
+
+msgid "Convert to File"
+msgstr "转换为文件"
+
+msgid "Swap File"
+msgstr "替换文件"
+
+msgid "Show Part of Note"
+msgstr "显示笔记的一部分"
+
+msgid "Set Group Background"
+msgstr "设置分组背景"
+
+msgid "Export as Image"
+msgstr "导出为图片"
+
+msgid "Left edges"
+msgstr "左边缘"
+
+msgid "Right edges"
+msgstr "右边缘"
+
+msgid "Top edges"
+msgstr "上边缘"
+
+msgid "Bottom edges"
+msgstr "下边缘"
+
+msgid "Horizontal centres"
+msgstr "水平居中"
+
+msgid "Vertical centres"
+msgstr "垂直居中"
+
+msgid "Space evenly across"
+msgstr "水平等距分布"
+
+msgid "Space evenly down"
+msgstr "垂直等距分布"
+
+msgid "In a row"
+msgstr "排成一行"
+
+msgid "In a column"
+msgstr "排成一列"
+
+msgid "In a grid"
+msgstr "排成网格"
+
+msgid "Cover the group"
+msgstr "铺满分组"
+
+msgid "Whole picture"
+msgstr "完整图片"
+
+msgid "Tiled"
+msgstr "平铺"
+
+msgid "Show Whole Note"
+msgstr "显示整篇笔记"
+
+msgid "Background Fill"
+msgstr "背景填充方式"
+
+msgid "Remove Background"
+msgstr "移除背景"
+
+msgid "Go to Target"
+msgstr "前往终点"
+
+msgid "Go to Source"
+msgstr "前往起点"
+
+msgid "Snap to Grid"
+msgstr "吸附到网格"
+
+msgid "Snap to Cards"
+msgstr "吸附到卡片"
+
+msgid "Read-only"
+msgstr "只读"
+
+msgid "Choose a picture of the vault…"
+msgstr "选择仓库中的图片…"
+
+msgid "Choose a file of the vault…"
+msgstr "选择仓库中的文件…"
+
+msgid "Choose a heading or a block…"
+msgstr "选择标题或块…"
+
+msgid "Choose a group…"
+msgstr "选择分组…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "此画布为只读（canvas.setReadOnly）"

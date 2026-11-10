@@ -3485,3 +3485,123 @@ msgstr "Visual de bloco"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Substituição"
+
+msgid "Duplicate Cards"
+msgstr "Duplicar cartões"
+
+msgid "Align Cards"
+msgstr "Alinhar cartões"
+
+msgid "Arrange Cards"
+msgstr "Organizar cartões"
+
+msgid "Snap to Grid and Cards"
+msgstr "Ajustar à grade e aos cartões"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Alternar tela somente leitura"
+
+msgid "Zoom to Selection"
+msgstr "Ampliar para a seleção"
+
+msgid "Jump to Group"
+msgstr "Ir para um grupo"
+
+msgid "Follow Arrow"
+msgstr "Seguir a seta"
+
+msgid "Convert to File"
+msgstr "Converter em arquivo"
+
+msgid "Swap File"
+msgstr "Trocar arquivo"
+
+msgid "Show Part of Note"
+msgstr "Mostrar parte da nota"
+
+msgid "Set Group Background"
+msgstr "Definir o fundo do grupo"
+
+msgid "Export as Image"
+msgstr "Exportar como imagem"
+
+msgid "Left edges"
+msgstr "Bordas esquerdas"
+
+msgid "Right edges"
+msgstr "Bordas direitas"
+
+msgid "Top edges"
+msgstr "Bordas superiores"
+
+msgid "Bottom edges"
+msgstr "Bordas inferiores"
+
+msgid "Horizontal centres"
+msgstr "Centros horizontais"
+
+msgid "Vertical centres"
+msgstr "Centros verticais"
+
+msgid "Space evenly across"
+msgstr "Espaçar igualmente na horizontal"
+
+msgid "Space evenly down"
+msgstr "Espaçar igualmente na vertical"
+
+msgid "In a row"
+msgstr "Em uma linha"
+
+msgid "In a column"
+msgstr "Em uma coluna"
+
+msgid "In a grid"
+msgstr "Em uma grade"
+
+msgid "Cover the group"
+msgstr "Cobrir o grupo"
+
+msgid "Whole picture"
+msgstr "Imagem inteira"
+
+msgid "Tiled"
+msgstr "Lado a lado"
+
+msgid "Show Whole Note"
+msgstr "Mostrar a nota inteira"
+
+msgid "Background Fill"
+msgstr "Preenchimento do fundo"
+
+msgid "Remove Background"
+msgstr "Remover o fundo"
+
+msgid "Go to Target"
+msgstr "Ir para o destino"
+
+msgid "Go to Source"
+msgstr "Ir para a origem"
+
+msgid "Snap to Grid"
+msgstr "Ajustar à grade"
+
+msgid "Snap to Cards"
+msgstr "Ajustar aos cartões"
+
+msgid "Read-only"
+msgstr "Somente leitura"
+
+msgid "Choose a picture of the vault…"
+msgstr "Escolha uma imagem do cofre…"
+
+msgid "Choose a file of the vault…"
+msgstr "Escolha um arquivo do cofre…"
+
+msgid "Choose a heading or a block…"
+msgstr "Escolha um título ou um bloco…"
+
+msgid "Choose a group…"
+msgstr "Escolha um grupo…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "esta tela é somente leitura (canvas.setReadOnly)"

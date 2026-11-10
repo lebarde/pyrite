@@ -3382,3 +3382,123 @@ msgstr "Visuel blok"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Erstat"
+
+msgid "Duplicate Cards"
+msgstr "Dupliker kort"
+
+msgid "Align Cards"
+msgstr "Justér kort"
+
+msgid "Arrange Cards"
+msgstr "Arrangér kort"
+
+msgid "Snap to Grid and Cards"
+msgstr "Fastgør til gitter og kort"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Slå skrivebeskyttet lærred til/fra"
+
+msgid "Zoom to Selection"
+msgstr "Zoom til markering"
+
+msgid "Jump to Group"
+msgstr "Gå til gruppe"
+
+msgid "Follow Arrow"
+msgstr "Følg pil"
+
+msgid "Convert to File"
+msgstr "Konvertér til fil"
+
+msgid "Swap File"
+msgstr "Udskift fil"
+
+msgid "Show Part of Note"
+msgstr "Vis en del af noten"
+
+msgid "Set Group Background"
+msgstr "Angiv gruppens baggrund"
+
+msgid "Export as Image"
+msgstr "Eksportér som billede"
+
+msgid "Left edges"
+msgstr "Venstre kanter"
+
+msgid "Right edges"
+msgstr "Højre kanter"
+
+msgid "Top edges"
+msgstr "Øverste kanter"
+
+msgid "Bottom edges"
+msgstr "Nederste kanter"
+
+msgid "Horizontal centres"
+msgstr "Vandrette midter"
+
+msgid "Vertical centres"
+msgstr "Lodrette midter"
+
+msgid "Space evenly across"
+msgstr "Fordel jævnt vandret"
+
+msgid "Space evenly down"
+msgstr "Fordel jævnt lodret"
+
+msgid "In a row"
+msgstr "I en række"
+
+msgid "In a column"
+msgstr "I en kolonne"
+
+msgid "In a grid"
+msgstr "I et gitter"
+
+msgid "Cover the group"
+msgstr "Dæk gruppen"
+
+msgid "Whole picture"
+msgstr "Hele billedet"
+
+msgid "Tiled"
+msgstr "Fliselagt"
+
+msgid "Show Whole Note"
+msgstr "Vis hele noten"
+
+msgid "Background Fill"
+msgstr "Baggrundsudfyldning"
+
+msgid "Remove Background"
+msgstr "Fjern baggrund"
+
+msgid "Go to Target"
+msgstr "Gå til mål"
+
+msgid "Go to Source"
+msgstr "Gå til kilde"
+
+msgid "Snap to Grid"
+msgstr "Fastgør til gitter"
+
+msgid "Snap to Cards"
+msgstr "Fastgør til kort"
+
+msgid "Read-only"
+msgstr "Skrivebeskyttet"
+
+msgid "Choose a picture of the vault…"
+msgstr "Vælg et billede i boksen…"
+
+msgid "Choose a file of the vault…"
+msgstr "Vælg en fil i boksen…"
+
+msgid "Choose a heading or a block…"
+msgstr "Vælg en overskrift eller en blok…"
+
+msgid "Choose a group…"
+msgstr "Vælg en gruppe…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "dette lærred er skrivebeskyttet (canvas.setReadOnly)"

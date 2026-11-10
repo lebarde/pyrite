@@ -3380,3 +3380,123 @@ msgstr "Trực quan theo khối"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Thay thế"
+
+msgid "Duplicate Cards"
+msgstr "Nhân bản thẻ"
+
+msgid "Align Cards"
+msgstr "Căn chỉnh thẻ"
+
+msgid "Arrange Cards"
+msgstr "Sắp xếp thẻ"
+
+msgid "Snap to Grid and Cards"
+msgstr "Bám vào lưới và thẻ"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Bật/tắt bảng vẽ chỉ đọc"
+
+msgid "Zoom to Selection"
+msgstr "Thu phóng vào vùng chọn"
+
+msgid "Jump to Group"
+msgstr "Đi tới nhóm"
+
+msgid "Follow Arrow"
+msgstr "Theo mũi tên"
+
+msgid "Convert to File"
+msgstr "Chuyển thành tệp"
+
+msgid "Swap File"
+msgstr "Đổi tệp"
+
+msgid "Show Part of Note"
+msgstr "Hiện một phần ghi chú"
+
+msgid "Set Group Background"
+msgstr "Đặt nền cho nhóm"
+
+msgid "Export as Image"
+msgstr "Xuất thành ảnh"
+
+msgid "Left edges"
+msgstr "Cạnh trái"
+
+msgid "Right edges"
+msgstr "Cạnh phải"
+
+msgid "Top edges"
+msgstr "Cạnh trên"
+
+msgid "Bottom edges"
+msgstr "Cạnh dưới"
+
+msgid "Horizontal centres"
+msgstr "Tâm ngang"
+
+msgid "Vertical centres"
+msgstr "Tâm dọc"
+
+msgid "Space evenly across"
+msgstr "Giãn đều theo chiều ngang"
+
+msgid "Space evenly down"
+msgstr "Giãn đều theo chiều dọc"
+
+msgid "In a row"
+msgstr "Thành hàng"
+
+msgid "In a column"
+msgstr "Thành cột"
+
+msgid "In a grid"
+msgstr "Thành lưới"
+
+msgid "Cover the group"
+msgstr "Phủ kín nhóm"
+
+msgid "Whole picture"
+msgstr "Toàn bộ ảnh"
+
+msgid "Tiled"
+msgstr "Lát gạch"
+
+msgid "Show Whole Note"
+msgstr "Hiện toàn bộ ghi chú"
+
+msgid "Background Fill"
+msgstr "Cách lấp nền"
+
+msgid "Remove Background"
+msgstr "Xóa nền"
+
+msgid "Go to Target"
+msgstr "Đi tới đích"
+
+msgid "Go to Source"
+msgstr "Đi tới nguồn"
+
+msgid "Snap to Grid"
+msgstr "Bám vào lưới"
+
+msgid "Snap to Cards"
+msgstr "Bám vào thẻ"
+
+msgid "Read-only"
+msgstr "Chỉ đọc"
+
+msgid "Choose a picture of the vault…"
+msgstr "Chọn một ảnh của kho…"
+
+msgid "Choose a file of the vault…"
+msgstr "Chọn một tệp của kho…"
+
+msgid "Choose a heading or a block…"
+msgstr "Chọn một tiêu đề hoặc khối…"
+
+msgid "Choose a group…"
+msgstr "Chọn một nhóm…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "bảng vẽ này chỉ đọc (canvas.setReadOnly)"

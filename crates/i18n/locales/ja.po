@@ -3372,3 +3372,123 @@ msgstr "ビジュアル矩形"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "置換"
+
+msgid "Duplicate Cards"
+msgstr "カードを複製"
+
+msgid "Align Cards"
+msgstr "カードを整列"
+
+msgid "Arrange Cards"
+msgstr "カードを配置"
+
+msgid "Snap to Grid and Cards"
+msgstr "グリッドとカードに吸着"
+
+msgid "Toggle Read-only Canvas"
+msgstr "キャンバスの読み取り専用を切り替え"
+
+msgid "Zoom to Selection"
+msgstr "選択範囲にズーム"
+
+msgid "Jump to Group"
+msgstr "グループへ移動"
+
+msgid "Follow Arrow"
+msgstr "矢印をたどる"
+
+msgid "Convert to File"
+msgstr "ファイルに変換"
+
+msgid "Swap File"
+msgstr "ファイルを差し替え"
+
+msgid "Show Part of Note"
+msgstr "ノートの一部を表示"
+
+msgid "Set Group Background"
+msgstr "グループの背景を設定"
+
+msgid "Export as Image"
+msgstr "画像として書き出す"
+
+msgid "Left edges"
+msgstr "左端"
+
+msgid "Right edges"
+msgstr "右端"
+
+msgid "Top edges"
+msgstr "上端"
+
+msgid "Bottom edges"
+msgstr "下端"
+
+msgid "Horizontal centres"
+msgstr "水平方向の中央"
+
+msgid "Vertical centres"
+msgstr "垂直方向の中央"
+
+msgid "Space evenly across"
+msgstr "横に等間隔"
+
+msgid "Space evenly down"
+msgstr "縦に等間隔"
+
+msgid "In a row"
+msgstr "横一列"
+
+msgid "In a column"
+msgstr "縦一列"
+
+msgid "In a grid"
+msgstr "グリッド状"
+
+msgid "Cover the group"
+msgstr "グループを覆う"
+
+msgid "Whole picture"
+msgstr "画像全体"
+
+msgid "Tiled"
+msgstr "タイル状"
+
+msgid "Show Whole Note"
+msgstr "ノート全体を表示"
+
+msgid "Background Fill"
+msgstr "背景の塗り方"
+
+msgid "Remove Background"
+msgstr "背景を削除"
+
+msgid "Go to Target"
+msgstr "終点へ移動"
+
+msgid "Go to Source"
+msgstr "始点へ移動"
+
+msgid "Snap to Grid"
+msgstr "グリッドに吸着"
+
+msgid "Snap to Cards"
+msgstr "カードに吸着"
+
+msgid "Read-only"
+msgstr "読み取り専用"
+
+msgid "Choose a picture of the vault…"
+msgstr "保管庫の画像を選んでください…"
+
+msgid "Choose a file of the vault…"
+msgstr "保管庫のファイルを選んでください…"
+
+msgid "Choose a heading or a block…"
+msgstr "見出しかブロックを選んでください…"
+
+msgid "Choose a group…"
+msgstr "グループを選んでください…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "このキャンバスは読み取り専用です（canvas.setReadOnly）"

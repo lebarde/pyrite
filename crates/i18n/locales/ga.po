@@ -3398,3 +3398,123 @@ msgstr "Amhairc bloc"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Ionadú"
+
+msgid "Duplicate Cards"
+msgstr "Dúblaigh na cártaí"
+
+msgid "Align Cards"
+msgstr "Ailínigh na cártaí"
+
+msgid "Arrange Cards"
+msgstr "Socraigh na cártaí"
+
+msgid "Snap to Grid and Cards"
+msgstr "Snap leis an ngreille agus leis na cártaí"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Scoránaigh canbhás inléite amháin"
+
+msgid "Zoom to Selection"
+msgstr "Zúmáil chuig an rogha"
+
+msgid "Jump to Group"
+msgstr "Léim chuig grúpa"
+
+msgid "Follow Arrow"
+msgstr "Lean an tsaighead"
+
+msgid "Convert to File"
+msgstr "Tiontaigh go comhad"
+
+msgid "Swap File"
+msgstr "Malartaigh an comhad"
+
+msgid "Show Part of Note"
+msgstr "Taispeáin cuid den nóta"
+
+msgid "Set Group Background"
+msgstr "Socraigh cúlra an ghrúpa"
+
+msgid "Export as Image"
+msgstr "Easpórtáil mar íomhá"
+
+msgid "Left edges"
+msgstr "Imill chlé"
+
+msgid "Right edges"
+msgstr "Imill dheasa"
+
+msgid "Top edges"
+msgstr "Imill uachtair"
+
+msgid "Bottom edges"
+msgstr "Imill íochtair"
+
+msgid "Horizontal centres"
+msgstr "Láir chothrománacha"
+
+msgid "Vertical centres"
+msgstr "Láir ingearacha"
+
+msgid "Space evenly across"
+msgstr "Spás cothrom trasna"
+
+msgid "Space evenly down"
+msgstr "Spás cothrom síos"
+
+msgid "In a row"
+msgstr "I ró"
+
+msgid "In a column"
+msgstr "I gcolún"
+
+msgid "In a grid"
+msgstr "I ngreille"
+
+msgid "Cover the group"
+msgstr "Clúdaigh an grúpa"
+
+msgid "Whole picture"
+msgstr "An pictiúr ar fad"
+
+msgid "Tiled"
+msgstr "Tíleáilte"
+
+msgid "Show Whole Note"
+msgstr "Taispeáin an nóta ar fad"
+
+msgid "Background Fill"
+msgstr "Líonadh an chúlra"
+
+msgid "Remove Background"
+msgstr "Bain an cúlra"
+
+msgid "Go to Target"
+msgstr "Téigh chuig an sprioc"
+
+msgid "Go to Source"
+msgstr "Téigh chuig an bhfoinse"
+
+msgid "Snap to Grid"
+msgstr "Snap leis an ngreille"
+
+msgid "Snap to Cards"
+msgstr "Snap leis na cártaí"
+
+msgid "Read-only"
+msgstr "Inléite amháin"
+
+msgid "Choose a picture of the vault…"
+msgstr "Roghnaigh pictiúr ón gcruinneachán…"
+
+msgid "Choose a file of the vault…"
+msgstr "Roghnaigh comhad ón gcruinneachán…"
+
+msgid "Choose a heading or a block…"
+msgstr "Roghnaigh ceannteideal nó bloc…"
+
+msgid "Choose a group…"
+msgstr "Roghnaigh grúpa…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "tá an canbhás seo inléite amháin (canvas.setReadOnly)"

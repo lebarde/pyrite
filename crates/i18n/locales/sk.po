@@ -3388,3 +3388,123 @@ msgstr "Vizuálny blokový"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Nahrádzanie"
+
+msgid "Duplicate Cards"
+msgstr "Duplikovať karty"
+
+msgid "Align Cards"
+msgstr "Zarovnať karty"
+
+msgid "Arrange Cards"
+msgstr "Usporiadať karty"
+
+msgid "Snap to Grid and Cards"
+msgstr "Prichytávať k mriežke a kartám"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Prepnúť plátno len na čítanie"
+
+msgid "Zoom to Selection"
+msgstr "Priblížiť na výber"
+
+msgid "Jump to Group"
+msgstr "Prejsť na skupinu"
+
+msgid "Follow Arrow"
+msgstr "Sledovať šípku"
+
+msgid "Convert to File"
+msgstr "Previesť na súbor"
+
+msgid "Swap File"
+msgstr "Vymeniť súbor"
+
+msgid "Show Part of Note"
+msgstr "Zobraziť časť poznámky"
+
+msgid "Set Group Background"
+msgstr "Nastaviť pozadie skupiny"
+
+msgid "Export as Image"
+msgstr "Exportovať ako obrázok"
+
+msgid "Left edges"
+msgstr "Ľavé okraje"
+
+msgid "Right edges"
+msgstr "Pravé okraje"
+
+msgid "Top edges"
+msgstr "Horné okraje"
+
+msgid "Bottom edges"
+msgstr "Dolné okraje"
+
+msgid "Horizontal centres"
+msgstr "Vodorovné stredy"
+
+msgid "Vertical centres"
+msgstr "Zvislé stredy"
+
+msgid "Space evenly across"
+msgstr "Rovnomerne vodorovne"
+
+msgid "Space evenly down"
+msgstr "Rovnomerne zvisle"
+
+msgid "In a row"
+msgstr "Do riadka"
+
+msgid "In a column"
+msgstr "Do stĺpca"
+
+msgid "In a grid"
+msgstr "Do mriežky"
+
+msgid "Cover the group"
+msgstr "Pokryť skupinu"
+
+msgid "Whole picture"
+msgstr "Celý obrázok"
+
+msgid "Tiled"
+msgstr "Dlaždicovo"
+
+msgid "Show Whole Note"
+msgstr "Zobraziť celú poznámku"
+
+msgid "Background Fill"
+msgstr "Vyplnenie pozadia"
+
+msgid "Remove Background"
+msgstr "Odstrániť pozadie"
+
+msgid "Go to Target"
+msgstr "Prejsť na cieľ"
+
+msgid "Go to Source"
+msgstr "Prejsť na zdroj"
+
+msgid "Snap to Grid"
+msgstr "Prichytávať k mriežke"
+
+msgid "Snap to Cards"
+msgstr "Prichytávať ku kartám"
+
+msgid "Read-only"
+msgstr "Len na čítanie"
+
+msgid "Choose a picture of the vault…"
+msgstr "Vyberte obrázok z trezoru…"
+
+msgid "Choose a file of the vault…"
+msgstr "Vyberte súbor z trezoru…"
+
+msgid "Choose a heading or a block…"
+msgstr "Vyberte nadpis alebo blok…"
+
+msgid "Choose a group…"
+msgstr "Vyberte skupinu…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "toto plátno je len na čítanie (canvas.setReadOnly)"

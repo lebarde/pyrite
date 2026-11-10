@@ -3391,3 +3391,123 @@ msgstr "Visuaalinen lohko"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Korvaus"
+
+msgid "Duplicate Cards"
+msgstr "Monista kortit"
+
+msgid "Align Cards"
+msgstr "Tasaa kortit"
+
+msgid "Arrange Cards"
+msgstr "Järjestä kortit"
+
+msgid "Snap to Grid and Cards"
+msgstr "Kiinnitä ruudukkoon ja kortteihin"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Vaihda piirtoalusta vain luku -tilaan"
+
+msgid "Zoom to Selection"
+msgstr "Zoomaa valintaan"
+
+msgid "Jump to Group"
+msgstr "Siirry ryhmään"
+
+msgid "Follow Arrow"
+msgstr "Seuraa nuolta"
+
+msgid "Convert to File"
+msgstr "Muunna tiedostoksi"
+
+msgid "Swap File"
+msgstr "Vaihda tiedosto"
+
+msgid "Show Part of Note"
+msgstr "Näytä osa muistiinpanosta"
+
+msgid "Set Group Background"
+msgstr "Aseta ryhmän tausta"
+
+msgid "Export as Image"
+msgstr "Vie kuvana"
+
+msgid "Left edges"
+msgstr "Vasemmat reunat"
+
+msgid "Right edges"
+msgstr "Oikeat reunat"
+
+msgid "Top edges"
+msgstr "Yläreunat"
+
+msgid "Bottom edges"
+msgstr "Alareunat"
+
+msgid "Horizontal centres"
+msgstr "Vaakasuorat keskikohdat"
+
+msgid "Vertical centres"
+msgstr "Pystysuorat keskikohdat"
+
+msgid "Space evenly across"
+msgstr "Tasavälein vaakasuunnassa"
+
+msgid "Space evenly down"
+msgstr "Tasavälein pystysuunnassa"
+
+msgid "In a row"
+msgstr "Riviin"
+
+msgid "In a column"
+msgstr "Sarakkeeseen"
+
+msgid "In a grid"
+msgstr "Ruudukkoon"
+
+msgid "Cover the group"
+msgstr "Peitä ryhmä"
+
+msgid "Whole picture"
+msgstr "Koko kuva"
+
+msgid "Tiled"
+msgstr "Laatoitettu"
+
+msgid "Show Whole Note"
+msgstr "Näytä koko muistiinpano"
+
+msgid "Background Fill"
+msgstr "Taustan täyttö"
+
+msgid "Remove Background"
+msgstr "Poista tausta"
+
+msgid "Go to Target"
+msgstr "Siirry kohteeseen"
+
+msgid "Go to Source"
+msgstr "Siirry lähteeseen"
+
+msgid "Snap to Grid"
+msgstr "Kiinnitä ruudukkoon"
+
+msgid "Snap to Cards"
+msgstr "Kiinnitä kortteihin"
+
+msgid "Read-only"
+msgstr "Vain luku"
+
+msgid "Choose a picture of the vault…"
+msgstr "Valitse holvista kuva…"
+
+msgid "Choose a file of the vault…"
+msgstr "Valitse holvista tiedosto…"
+
+msgid "Choose a heading or a block…"
+msgstr "Valitse otsikko tai lohko…"
+
+msgid "Choose a group…"
+msgstr "Valitse ryhmä…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "tämä piirtoalusta on vain luku -tilassa (canvas.setReadOnly)"

@@ -3493,3 +3493,123 @@ msgstr "Visueller Block"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Ersetzen"
+
+msgid "Duplicate Cards"
+msgstr "Karten duplizieren"
+
+msgid "Align Cards"
+msgstr "Karten ausrichten"
+
+msgid "Arrange Cards"
+msgstr "Karten anordnen"
+
+msgid "Snap to Grid and Cards"
+msgstr "Am Raster und an Karten einrasten"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Leinwand schreibgeschützt umschalten"
+
+msgid "Zoom to Selection"
+msgstr "Auf Auswahl zoomen"
+
+msgid "Jump to Group"
+msgstr "Zu Gruppe springen"
+
+msgid "Follow Arrow"
+msgstr "Pfeil folgen"
+
+msgid "Convert to File"
+msgstr "In Datei umwandeln"
+
+msgid "Swap File"
+msgstr "Datei austauschen"
+
+msgid "Show Part of Note"
+msgstr "Teil der Notiz anzeigen"
+
+msgid "Set Group Background"
+msgstr "Gruppenhintergrund festlegen"
+
+msgid "Export as Image"
+msgstr "Als Bild exportieren"
+
+msgid "Left edges"
+msgstr "Linke Kanten"
+
+msgid "Right edges"
+msgstr "Rechte Kanten"
+
+msgid "Top edges"
+msgstr "Obere Kanten"
+
+msgid "Bottom edges"
+msgstr "Untere Kanten"
+
+msgid "Horizontal centres"
+msgstr "Horizontale Mitten"
+
+msgid "Vertical centres"
+msgstr "Vertikale Mitten"
+
+msgid "Space evenly across"
+msgstr "Waagerecht gleichmäßig verteilen"
+
+msgid "Space evenly down"
+msgstr "Senkrecht gleichmäßig verteilen"
+
+msgid "In a row"
+msgstr "In einer Reihe"
+
+msgid "In a column"
+msgstr "In einer Spalte"
+
+msgid "In a grid"
+msgstr "In einem Raster"
+
+msgid "Cover the group"
+msgstr "Gruppe ausfüllen"
+
+msgid "Whole picture"
+msgstr "Ganzes Bild"
+
+msgid "Tiled"
+msgstr "Gekachelt"
+
+msgid "Show Whole Note"
+msgstr "Ganze Notiz anzeigen"
+
+msgid "Background Fill"
+msgstr "Hintergrundfüllung"
+
+msgid "Remove Background"
+msgstr "Hintergrund entfernen"
+
+msgid "Go to Target"
+msgstr "Zum Ziel"
+
+msgid "Go to Source"
+msgstr "Zur Quelle"
+
+msgid "Snap to Grid"
+msgstr "Am Raster einrasten"
+
+msgid "Snap to Cards"
+msgstr "An Karten einrasten"
+
+msgid "Read-only"
+msgstr "Schreibgeschützt"
+
+msgid "Choose a picture of the vault…"
+msgstr "Wähle ein Bild aus dem Tresor…"
+
+msgid "Choose a file of the vault…"
+msgstr "Wähle eine Datei aus dem Tresor…"
+
+msgid "Choose a heading or a block…"
+msgstr "Wähle eine Überschrift oder einen Block…"
+
+msgid "Choose a group…"
+msgstr "Wähle eine Gruppe…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "diese Leinwand ist schreibgeschützt (canvas.setReadOnly)"

@@ -88,6 +88,7 @@ pub mod params;
 pub mod pdf;
 pub mod properties;
 pub mod query;
+pub mod raster;
 pub mod recent;
 pub mod recovery;
 pub mod relink;

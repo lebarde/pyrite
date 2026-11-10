@@ -1,6 +1,6 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-10 · **Change:** minor (Vim done) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-10 · **Change:** minor (Canvas done) · **Target:** Obsidian 1.8.10
 
 The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
@@ -104,7 +104,7 @@ The query language is covered (operators, property searches, regex, `query` bloc
 
 ## Canvas (gap #30)
 
-Pyrite has cards, media, links, groups, colours, arrows, several cards selected and undo. Missing: duplicate (`canvas.duplicate`), align (`canvas.align`), distribute and arrange (`canvas.arrange`), a card made a file (`canvas.convertToFile`), a card's file swapped (`canvas.swapFile`), a card narrowed to a heading or block (`canvas.narrowCard`), following a connection (`canvas.followArrow`), a group's background picture (`canvas.setGroupBackground`), snapping (`canvas.setSnap`), read-only (`canvas.setReadOnly`), zoom to selection (`canvas.zoomToSelection`), jump to a group (`canvas.jumpToGroup`), export as PNG (`canvas.exportPng`). Each is S to M. Web pages as cards stay out: egui has no browser engine (gap #12). After 1.8.10: backlinks from canvases (1.12), a base as a card (1.9.5).
+Done on 2026-11-10: duplicate (`canvas.duplicate`), align (`canvas.align`), distribute and arrange (`canvas.arrange`), a card made a file (`canvas.convertToFile`), a card's file swapped (`canvas.swapFile`), a card narrowed to a heading or block (`canvas.narrowCard`), following a connection (`canvas.followArrow`), a group's background picture (`canvas.setGroupBackground`), snapping (`canvas.setSnap`), read-only (`canvas.setReadOnly`), zoom to selection (`canvas.zoomToSelection`), jump to a group (`canvas.jumpToGroup`), export as PNG (`canvas.exportPng`). Each follows Obsidian's documentation and memory of it; the menus' wording and the keys (Mod+D, Shift+1, Shift+2) wait to be confirmed by observation. Web pages as cards stay out: egui has no browser engine (gap #12). After 1.8.10: backlinks from canvases (1.12), a base as a card (1.9.5).
 
 ## Media (gap #31)
 

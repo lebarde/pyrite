@@ -3384,3 +3384,123 @@ msgstr "Visuaalne plokk"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Asendamine"
+
+msgid "Duplicate Cards"
+msgstr "Kopeeri kaardid"
+
+msgid "Align Cards"
+msgstr "Joonda kaardid"
+
+msgid "Arrange Cards"
+msgstr "Paiguta kaardid"
+
+msgid "Snap to Grid and Cards"
+msgstr "Haaku ruudustiku ja kaartidega"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Lülita lõuend kirjutuskaitstuks"
+
+msgid "Zoom to Selection"
+msgstr "Suumi valikule"
+
+msgid "Jump to Group"
+msgstr "Mine rühma juurde"
+
+msgid "Follow Arrow"
+msgstr "Järgi noolt"
+
+msgid "Convert to File"
+msgstr "Teisenda failiks"
+
+msgid "Swap File"
+msgstr "Vaheta fail"
+
+msgid "Show Part of Note"
+msgstr "Näita märkme osa"
+
+msgid "Set Group Background"
+msgstr "Määra rühma taust"
+
+msgid "Export as Image"
+msgstr "Ekspordi pildina"
+
+msgid "Left edges"
+msgstr "Vasakud servad"
+
+msgid "Right edges"
+msgstr "Paremad servad"
+
+msgid "Top edges"
+msgstr "Ülemised servad"
+
+msgid "Bottom edges"
+msgstr "Alumised servad"
+
+msgid "Horizontal centres"
+msgstr "Rõhtkeskkohad"
+
+msgid "Vertical centres"
+msgstr "Püstkeskkohad"
+
+msgid "Space evenly across"
+msgstr "Võrdselt horisontaalselt"
+
+msgid "Space evenly down"
+msgstr "Võrdselt vertikaalselt"
+
+msgid "In a row"
+msgstr "Reas"
+
+msgid "In a column"
+msgstr "Veerus"
+
+msgid "In a grid"
+msgstr "Ruudustikus"
+
+msgid "Cover the group"
+msgstr "Kata rühm"
+
+msgid "Whole picture"
+msgstr "Terve pilt"
+
+msgid "Tiled"
+msgstr "Plaaditud"
+
+msgid "Show Whole Note"
+msgstr "Näita kogu märget"
+
+msgid "Background Fill"
+msgstr "Tausta täide"
+
+msgid "Remove Background"
+msgstr "Eemalda taust"
+
+msgid "Go to Target"
+msgstr "Mine sihtkohta"
+
+msgid "Go to Source"
+msgstr "Mine allikasse"
+
+msgid "Snap to Grid"
+msgstr "Haaku ruudustikuga"
+
+msgid "Snap to Cards"
+msgstr "Haaku kaartidega"
+
+msgid "Read-only"
+msgstr "Kirjutuskaitstud"
+
+msgid "Choose a picture of the vault…"
+msgstr "Vali hoidlast pilt…"
+
+msgid "Choose a file of the vault…"
+msgstr "Vali hoidlast fail…"
+
+msgid "Choose a heading or a block…"
+msgstr "Vali pealkiri või plokk…"
+
+msgid "Choose a group…"
+msgstr "Vali rühm…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "see lõuend on kirjutuskaitstud (canvas.setReadOnly)"

@@ -3487,3 +3487,123 @@ msgstr "Visual de bloque"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Reemplazo"
+
+msgid "Duplicate Cards"
+msgstr "Duplicar tarjetas"
+
+msgid "Align Cards"
+msgstr "Alinear tarjetas"
+
+msgid "Arrange Cards"
+msgstr "Organizar tarjetas"
+
+msgid "Snap to Grid and Cards"
+msgstr "Ajustar a la cuadrícula y a las tarjetas"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Alternar lienzo de solo lectura"
+
+msgid "Zoom to Selection"
+msgstr "Ampliar a la selección"
+
+msgid "Jump to Group"
+msgstr "Ir a un grupo"
+
+msgid "Follow Arrow"
+msgstr "Seguir la flecha"
+
+msgid "Convert to File"
+msgstr "Convertir en archivo"
+
+msgid "Swap File"
+msgstr "Cambiar el archivo"
+
+msgid "Show Part of Note"
+msgstr "Mostrar parte de la nota"
+
+msgid "Set Group Background"
+msgstr "Definir el fondo del grupo"
+
+msgid "Export as Image"
+msgstr "Exportar como imagen"
+
+msgid "Left edges"
+msgstr "Bordes izquierdos"
+
+msgid "Right edges"
+msgstr "Bordes derechos"
+
+msgid "Top edges"
+msgstr "Bordes superiores"
+
+msgid "Bottom edges"
+msgstr "Bordes inferiores"
+
+msgid "Horizontal centres"
+msgstr "Centros horizontales"
+
+msgid "Vertical centres"
+msgstr "Centros verticales"
+
+msgid "Space evenly across"
+msgstr "Espaciar por igual en horizontal"
+
+msgid "Space evenly down"
+msgstr "Espaciar por igual en vertical"
+
+msgid "In a row"
+msgstr "En una fila"
+
+msgid "In a column"
+msgstr "En una columna"
+
+msgid "In a grid"
+msgstr "En una cuadrícula"
+
+msgid "Cover the group"
+msgstr "Cubrir el grupo"
+
+msgid "Whole picture"
+msgstr "Imagen entera"
+
+msgid "Tiled"
+msgstr "En mosaico"
+
+msgid "Show Whole Note"
+msgstr "Mostrar toda la nota"
+
+msgid "Background Fill"
+msgstr "Relleno del fondo"
+
+msgid "Remove Background"
+msgstr "Quitar el fondo"
+
+msgid "Go to Target"
+msgstr "Ir al destino"
+
+msgid "Go to Source"
+msgstr "Ir al origen"
+
+msgid "Snap to Grid"
+msgstr "Ajustar a la cuadrícula"
+
+msgid "Snap to Cards"
+msgstr "Ajustar a las tarjetas"
+
+msgid "Read-only"
+msgstr "Solo lectura"
+
+msgid "Choose a picture of the vault…"
+msgstr "Elige una imagen de la bóveda…"
+
+msgid "Choose a file of the vault…"
+msgstr "Elige un archivo de la bóveda…"
+
+msgid "Choose a heading or a block…"
+msgstr "Elige un encabezado o un bloque…"
+
+msgid "Choose a group…"
+msgstr "Elige un grupo…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "este lienzo es de solo lectura (canvas.setReadOnly)"

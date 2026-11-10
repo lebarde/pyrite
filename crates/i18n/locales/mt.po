@@ -3395,3 +3395,123 @@ msgstr "Viżwali bil-blokk"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Ibdel"
+
+msgid "Duplicate Cards"
+msgstr "Ikkopja l-kards"
+
+msgid "Align Cards"
+msgstr "Allinja l-kards"
+
+msgid "Arrange Cards"
+msgstr "Irranġa l-kards"
+
+msgid "Snap to Grid and Cards"
+msgstr "Waħħal mal-grilja u mal-kards"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Ixgħel jew itfi l-kanvas għall-qari biss"
+
+msgid "Zoom to Selection"
+msgstr "Żum fuq l-għażla"
+
+msgid "Jump to Group"
+msgstr "Mur għal grupp"
+
+msgid "Follow Arrow"
+msgstr "Segwi l-vleġġa"
+
+msgid "Convert to File"
+msgstr "Ibdel f’fajl"
+
+msgid "Swap File"
+msgstr "Ibdel il-fajl"
+
+msgid "Show Part of Note"
+msgstr "Uri parti min-nota"
+
+msgid "Set Group Background"
+msgstr "Issettja l-isfond tal-grupp"
+
+msgid "Export as Image"
+msgstr "Esporta bħala stampa"
+
+msgid "Left edges"
+msgstr "Truf tax-xellug"
+
+msgid "Right edges"
+msgstr "Truf tal-lemin"
+
+msgid "Top edges"
+msgstr "Truf ta’ fuq"
+
+msgid "Bottom edges"
+msgstr "Truf t’isfel"
+
+msgid "Horizontal centres"
+msgstr "Ċentri orizzontali"
+
+msgid "Vertical centres"
+msgstr "Ċentri vertikali"
+
+msgid "Space evenly across"
+msgstr "Spazju ugwali mal-wisa’"
+
+msgid "Space evenly down"
+msgstr "Spazju ugwali mal-għoli"
+
+msgid "In a row"
+msgstr "F’ringiela"
+
+msgid "In a column"
+msgstr "F’kolonna"
+
+msgid "In a grid"
+msgstr "Fi grilja"
+
+msgid "Cover the group"
+msgstr "Kopri l-grupp"
+
+msgid "Whole picture"
+msgstr "L-istampa kollha"
+
+msgid "Tiled"
+msgstr "Madum"
+
+msgid "Show Whole Note"
+msgstr "Uri n-nota kollha"
+
+msgid "Background Fill"
+msgstr "Mili tal-isfond"
+
+msgid "Remove Background"
+msgstr "Neħħi l-isfond"
+
+msgid "Go to Target"
+msgstr "Mur għad-destinazzjoni"
+
+msgid "Go to Source"
+msgstr "Mur għas-sors"
+
+msgid "Snap to Grid"
+msgstr "Waħħal mal-grilja"
+
+msgid "Snap to Cards"
+msgstr "Waħħal mal-kards"
+
+msgid "Read-only"
+msgstr "Għall-qari biss"
+
+msgid "Choose a picture of the vault…"
+msgstr "Agħżel stampa mill-kaxxaforti…"
+
+msgid "Choose a file of the vault…"
+msgstr "Agħżel fajl mill-kaxxaforti…"
+
+msgid "Choose a heading or a block…"
+msgstr "Agħżel intestatura jew blokk…"
+
+msgid "Choose a group…"
+msgstr "Agħżel grupp…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "dan il-kanvas huwa għall-qari biss (canvas.setReadOnly)"

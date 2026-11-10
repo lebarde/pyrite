@@ -3394,3 +3394,123 @@ msgstr "Οπτική μπλοκ"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Αντικατάσταση"
+
+msgid "Duplicate Cards"
+msgstr "Αντιγραφή καρτών"
+
+msgid "Align Cards"
+msgstr "Στοίχιση καρτών"
+
+msgid "Arrange Cards"
+msgstr "Τακτοποίηση καρτών"
+
+msgid "Snap to Grid and Cards"
+msgstr "Προσκόλληση στο πλέγμα και στις κάρτες"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Εναλλαγή καμβά μόνο για ανάγνωση"
+
+msgid "Zoom to Selection"
+msgstr "Εστίαση στην επιλογή"
+
+msgid "Jump to Group"
+msgstr "Μετάβαση σε ομάδα"
+
+msgid "Follow Arrow"
+msgstr "Ακολούθηση βέλους"
+
+msgid "Convert to File"
+msgstr "Μετατροπή σε αρχείο"
+
+msgid "Swap File"
+msgstr "Αλλαγή αρχείου"
+
+msgid "Show Part of Note"
+msgstr "Εμφάνιση μέρους της σημείωσης"
+
+msgid "Set Group Background"
+msgstr "Ορισμός φόντου ομάδας"
+
+msgid "Export as Image"
+msgstr "Εξαγωγή ως εικόνα"
+
+msgid "Left edges"
+msgstr "Αριστερές άκρες"
+
+msgid "Right edges"
+msgstr "Δεξιές άκρες"
+
+msgid "Top edges"
+msgstr "Πάνω άκρες"
+
+msgid "Bottom edges"
+msgstr "Κάτω άκρες"
+
+msgid "Horizontal centres"
+msgstr "Οριζόντια κέντρα"
+
+msgid "Vertical centres"
+msgstr "Κάθετα κέντρα"
+
+msgid "Space evenly across"
+msgstr "Ίση απόσταση οριζόντια"
+
+msgid "Space evenly down"
+msgstr "Ίση απόσταση κάθετα"
+
+msgid "In a row"
+msgstr "Σε σειρά"
+
+msgid "In a column"
+msgstr "Σε στήλη"
+
+msgid "In a grid"
+msgstr "Σε πλέγμα"
+
+msgid "Cover the group"
+msgstr "Κάλυψη της ομάδας"
+
+msgid "Whole picture"
+msgstr "Ολόκληρη η εικόνα"
+
+msgid "Tiled"
+msgstr "Σε παράθεση"
+
+msgid "Show Whole Note"
+msgstr "Εμφάνιση ολόκληρης της σημείωσης"
+
+msgid "Background Fill"
+msgstr "Γέμισμα φόντου"
+
+msgid "Remove Background"
+msgstr "Αφαίρεση φόντου"
+
+msgid "Go to Target"
+msgstr "Μετάβαση στον προορισμό"
+
+msgid "Go to Source"
+msgstr "Μετάβαση στην πηγή"
+
+msgid "Snap to Grid"
+msgstr "Προσκόλληση στο πλέγμα"
+
+msgid "Snap to Cards"
+msgstr "Προσκόλληση στις κάρτες"
+
+msgid "Read-only"
+msgstr "Μόνο για ανάγνωση"
+
+msgid "Choose a picture of the vault…"
+msgstr "Επιλέξτε εικόνα από το θησαυροφυλάκιο…"
+
+msgid "Choose a file of the vault…"
+msgstr "Επιλέξτε αρχείο από το θησαυροφυλάκιο…"
+
+msgid "Choose a heading or a block…"
+msgstr "Επιλέξτε επικεφαλίδα ή μπλοκ…"
+
+msgid "Choose a group…"
+msgstr "Επιλέξτε ομάδα…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "αυτός ο καμβάς είναι μόνο για ανάγνωση (canvas.setReadOnly)"

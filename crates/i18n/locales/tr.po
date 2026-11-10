@@ -3385,3 +3385,123 @@ msgstr "Görsel blok"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Değiştirme"
+
+msgid "Duplicate Cards"
+msgstr "Kartları çoğalt"
+
+msgid "Align Cards"
+msgstr "Kartları hizala"
+
+msgid "Arrange Cards"
+msgstr "Kartları düzenle"
+
+msgid "Snap to Grid and Cards"
+msgstr "Izgaraya ve kartlara yasla"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Salt okunur tuvali aç/kapat"
+
+msgid "Zoom to Selection"
+msgstr "Seçime yakınlaştır"
+
+msgid "Jump to Group"
+msgstr "Bir gruba git"
+
+msgid "Follow Arrow"
+msgstr "Oku izle"
+
+msgid "Convert to File"
+msgstr "Dosyaya dönüştür"
+
+msgid "Swap File"
+msgstr "Dosyayı değiştir"
+
+msgid "Show Part of Note"
+msgstr "Notun bir bölümünü göster"
+
+msgid "Set Group Background"
+msgstr "Grubun arka planını ayarla"
+
+msgid "Export as Image"
+msgstr "Resim olarak dışa aktar"
+
+msgid "Left edges"
+msgstr "Sol kenarlar"
+
+msgid "Right edges"
+msgstr "Sağ kenarlar"
+
+msgid "Top edges"
+msgstr "Üst kenarlar"
+
+msgid "Bottom edges"
+msgstr "Alt kenarlar"
+
+msgid "Horizontal centres"
+msgstr "Yatay merkezler"
+
+msgid "Vertical centres"
+msgstr "Dikey merkezler"
+
+msgid "Space evenly across"
+msgstr "Yatayda eşit aralıkla"
+
+msgid "Space evenly down"
+msgstr "Dikeyde eşit aralıkla"
+
+msgid "In a row"
+msgstr "Bir satırda"
+
+msgid "In a column"
+msgstr "Bir sütunda"
+
+msgid "In a grid"
+msgstr "Bir ızgarada"
+
+msgid "Cover the group"
+msgstr "Grubu kapla"
+
+msgid "Whole picture"
+msgstr "Resmin tamamı"
+
+msgid "Tiled"
+msgstr "Döşeli"
+
+msgid "Show Whole Note"
+msgstr "Notun tamamını göster"
+
+msgid "Background Fill"
+msgstr "Arka plan dolgusu"
+
+msgid "Remove Background"
+msgstr "Arka planı kaldır"
+
+msgid "Go to Target"
+msgstr "Hedefe git"
+
+msgid "Go to Source"
+msgstr "Kaynağa git"
+
+msgid "Snap to Grid"
+msgstr "Izgaraya yasla"
+
+msgid "Snap to Cards"
+msgstr "Kartlara yasla"
+
+msgid "Read-only"
+msgstr "Salt okunur"
+
+msgid "Choose a picture of the vault…"
+msgstr "Kasadan bir resim seçin…"
+
+msgid "Choose a file of the vault…"
+msgstr "Kasadan bir dosya seçin…"
+
+msgid "Choose a heading or a block…"
+msgstr "Bir başlık ya da blok seçin…"
+
+msgid "Choose a group…"
+msgstr "Bir grup seçin…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "bu tuval salt okunur (canvas.setReadOnly)"

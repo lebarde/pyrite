@@ -3388,3 +3388,123 @@ msgstr "Візуальны блокавы"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Замена"
+
+msgid "Duplicate Cards"
+msgstr "Дубляваць карткі"
+
+msgid "Align Cards"
+msgstr "Выраўнаваць карткі"
+
+msgid "Arrange Cards"
+msgstr "Размясціць карткі"
+
+msgid "Snap to Grid and Cards"
+msgstr "Прыцягваць да сеткі і картак"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Пераключыць палатно толькі для чытання"
+
+msgid "Zoom to Selection"
+msgstr "Наблізіць да вылучанага"
+
+msgid "Jump to Group"
+msgstr "Перайсці да групы"
+
+msgid "Follow Arrow"
+msgstr "Перайсці па стрэлцы"
+
+msgid "Convert to File"
+msgstr "Пераўтварыць у файл"
+
+msgid "Swap File"
+msgstr "Замяніць файл"
+
+msgid "Show Part of Note"
+msgstr "Паказаць частку нататкі"
+
+msgid "Set Group Background"
+msgstr "Задаць фон групы"
+
+msgid "Export as Image"
+msgstr "Экспартаваць як выяву"
+
+msgid "Left edges"
+msgstr "Левыя краі"
+
+msgid "Right edges"
+msgstr "Правыя краі"
+
+msgid "Top edges"
+msgstr "Верхнія краі"
+
+msgid "Bottom edges"
+msgstr "Ніжнія краі"
+
+msgid "Horizontal centres"
+msgstr "Цэнтры па гарызанталі"
+
+msgid "Vertical centres"
+msgstr "Цэнтры па вертыкалі"
+
+msgid "Space evenly across"
+msgstr "Роўна па гарызанталі"
+
+msgid "Space evenly down"
+msgstr "Роўна па вертыкалі"
+
+msgid "In a row"
+msgstr "У радок"
+
+msgid "In a column"
+msgstr "У слупок"
+
+msgid "In a grid"
+msgstr "Сеткай"
+
+msgid "Cover the group"
+msgstr "Пакрыць групу"
+
+msgid "Whole picture"
+msgstr "Уся выява"
+
+msgid "Tiled"
+msgstr "Пліткай"
+
+msgid "Show Whole Note"
+msgstr "Паказаць усю нататку"
+
+msgid "Background Fill"
+msgstr "Запаўненне фону"
+
+msgid "Remove Background"
+msgstr "Выдаліць фон"
+
+msgid "Go to Target"
+msgstr "Перайсці да мэты"
+
+msgid "Go to Source"
+msgstr "Перайсці да крыніцы"
+
+msgid "Snap to Grid"
+msgstr "Прыцягваць да сеткі"
+
+msgid "Snap to Cards"
+msgstr "Прыцягваць да картак"
+
+msgid "Read-only"
+msgstr "Толькі для чытання"
+
+msgid "Choose a picture of the vault…"
+msgstr "Выберыце відарыс са сховішча…"
+
+msgid "Choose a file of the vault…"
+msgstr "Выберыце файл са сховішча…"
+
+msgid "Choose a heading or a block…"
+msgstr "Выберыце загаловак або блок…"
+
+msgid "Choose a group…"
+msgstr "Выберыце групу…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "гэта палатно толькі для чытання (canvas.setReadOnly)"

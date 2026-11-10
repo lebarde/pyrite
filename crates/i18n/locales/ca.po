@@ -3390,3 +3390,123 @@ msgstr "Visual de bloc"
 msgctxt "keymap mode"
 msgid "Replace"
 msgstr "Substitució"
+
+msgid "Duplicate Cards"
+msgstr "Duplica les targetes"
+
+msgid "Align Cards"
+msgstr "Alinea les targetes"
+
+msgid "Arrange Cards"
+msgstr "Disposa les targetes"
+
+msgid "Snap to Grid and Cards"
+msgstr "Ajusta a la quadrícula i a les targetes"
+
+msgid "Toggle Read-only Canvas"
+msgstr "Commuta el llenç només de lectura"
+
+msgid "Zoom to Selection"
+msgstr "Amplia fins a la selecció"
+
+msgid "Jump to Group"
+msgstr "Ves a un grup"
+
+msgid "Follow Arrow"
+msgstr "Segueix la fletxa"
+
+msgid "Convert to File"
+msgstr "Converteix en fitxer"
+
+msgid "Swap File"
+msgstr "Canvia el fitxer"
+
+msgid "Show Part of Note"
+msgstr "Mostra una part de la nota"
+
+msgid "Set Group Background"
+msgstr "Defineix el fons del grup"
+
+msgid "Export as Image"
+msgstr "Exporta com a imatge"
+
+msgid "Left edges"
+msgstr "Vores esquerres"
+
+msgid "Right edges"
+msgstr "Vores dretes"
+
+msgid "Top edges"
+msgstr "Vores superiors"
+
+msgid "Bottom edges"
+msgstr "Vores inferiors"
+
+msgid "Horizontal centres"
+msgstr "Centres horitzontals"
+
+msgid "Vertical centres"
+msgstr "Centres verticals"
+
+msgid "Space evenly across"
+msgstr "Espaia uniformement en horitzontal"
+
+msgid "Space evenly down"
+msgstr "Espaia uniformement en vertical"
+
+msgid "In a row"
+msgstr "En una fila"
+
+msgid "In a column"
+msgstr "En una columna"
+
+msgid "In a grid"
+msgstr "En una quadrícula"
+
+msgid "Cover the group"
+msgstr "Cobreix el grup"
+
+msgid "Whole picture"
+msgstr "Imatge sencera"
+
+msgid "Tiled"
+msgstr "En mosaic"
+
+msgid "Show Whole Note"
+msgstr "Mostra tota la nota"
+
+msgid "Background Fill"
+msgstr "Emplenament del fons"
+
+msgid "Remove Background"
+msgstr "Treu el fons"
+
+msgid "Go to Target"
+msgstr "Ves a la destinació"
+
+msgid "Go to Source"
+msgstr "Ves a l’origen"
+
+msgid "Snap to Grid"
+msgstr "Ajusta a la quadrícula"
+
+msgid "Snap to Cards"
+msgstr "Ajusta a les targetes"
+
+msgid "Read-only"
+msgstr "Només de lectura"
+
+msgid "Choose a picture of the vault…"
+msgstr "Tria una imatge de la caixa forta…"
+
+msgid "Choose a file of the vault…"
+msgstr "Tria un fitxer de la caixa forta…"
+
+msgid "Choose a heading or a block…"
+msgstr "Tria un títol o un bloc…"
+
+msgid "Choose a group…"
+msgstr "Tria un grup…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "aquest llenç és només de lectura (canvas.setReadOnly)"

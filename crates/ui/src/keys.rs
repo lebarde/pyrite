@@ -169,6 +169,19 @@ impl App {
                     self.board.clear_selection();
                     return;
                 }
+                "Mod+D" => {
+                    let ids = self.board.selected_cards();
+                    if !ids.is_empty() {
+                        self.run("canvas.duplicate", json!({"ids": ids}));
+                    }
+                    return;
+                }
+                // Obsidian's keys: the whole board, the selection.
+                "Shift+1" => return self.run("canvas.zoomToSelection", json!({})),
+                "Shift+2" => {
+                    let ids = self.board.selected_cards();
+                    return self.run("canvas.zoomToSelection", json!({"ids": ids}));
+                }
                 "Mod+Z" => return self.run("canvas.undo", json!({})),
                 "Mod+Y" | "Mod+Shift+Z" => return self.run("canvas.redo", json!({})),
                 _ if !modifiers.command && key != Key::F11 => return,

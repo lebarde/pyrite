@@ -184,6 +184,10 @@ pub struct Options {
     /// The way of typing in the editor (Obsidian's "Vim key bindings", and Pyrite's other
     /// keymaps: `docs/keymaps.md`).
     pub keymap: crate::keymap::Keymap,
+    /// A card dragged or resized on a canvas snaps to the grid.
+    pub canvas_snap_grid: bool,
+    /// … and to the other cards' edges and centres.
+    pub canvas_snap_objects: bool,
 }
 
 impl Default for Options {
@@ -231,6 +235,8 @@ impl Default for Options {
             deleted_location: DeletedLocation::Vault,
             excluded: Vec::new(),
             keymap: crate::keymap::Keymap::Default,
+            canvas_snap_grid: true,
+            canvas_snap_objects: true,
         }
     }
 }

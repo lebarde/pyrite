@@ -84,7 +84,7 @@ fn with_text(mut out: Value, doc: &Document, part: Option<String>) -> Value {
 
 /// The lines `part` names: a heading and what is under it (to the next heading as high), or
 /// the line ending with a `^block` id. A part the note doesn't have, or none: the whole note.
-fn section(doc: &Document, part: Option<&str>) -> Range<usize> {
+pub fn section(doc: &Document, part: Option<&str>) -> Range<usize> {
     let all = 0..doc.blocks.len();
     let Some(part) = part.map(str::trim).filter(|p| !p.is_empty()) else { return all };
     let Some(line) = crate::cmd::anchors::anchor_line(doc, part) else { return all };

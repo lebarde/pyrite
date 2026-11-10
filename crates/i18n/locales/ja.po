@@ -3492,3 +3492,349 @@ msgstr "グループを選んでください…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "このキャンバスは読み取り専用です（canvas.setReadOnly）"
+
+msgid "Add Base to Canvas"
+msgstr "ベースをキャンバスに追加"
+
+msgid "Add View"
+msgstr "ビューを追加"
+
+msgid "Bases"
+msgstr "ベース"
+
+msgid "Check Formula"
+msgstr "数式をチェック"
+
+msgid "Choose Properties"
+msgstr "プロパティを選択"
+
+msgid "Copy Cells"
+msgstr "セルをコピー"
+
+msgid "Copy Results"
+msgstr "結果をコピー"
+
+msgid "Delete View"
+msgstr "ビューを削除"
+
+msgid "Edit Cell"
+msgstr "セルを編集"
+
+msgid "Embed Base"
+msgstr "ベースを埋め込む"
+
+msgid "Export as CSV"
+msgstr "CSVとしてエクスポート"
+
+msgid "Fold Group"
+msgstr "グループを折りたたむ"
+
+msgid "Group By"
+msgstr "グループ化"
+
+msgid "Insert Base Block"
+msgstr "ベースブロックを挿入"
+
+msgid "Limit Results"
+msgstr "結果を制限"
+
+msgid "Make Default View"
+msgstr "既定のビューにする"
+
+msgid "New Base"
+msgstr "新しいベース"
+
+msgid "New Item"
+msgstr "新しい項目"
+
+msgid "Open Base"
+msgstr "ベースを開く"
+
+msgid "Order Groups"
+msgstr "グループの順序"
+
+msgid "Paste Cells"
+msgstr "セルを貼り付け"
+
+msgid "Query Base"
+msgstr "ベースを照会"
+
+msgid "Rename View"
+msgstr "ビューの名前を変更"
+
+msgid "Resize Column"
+msgstr "列の幅を変更"
+
+msgid "Search Results"
+msgstr "結果を検索"
+
+msgid "Select Cells"
+msgstr "セルを選択"
+
+msgid "Set Filter"
+msgstr "フィルターを設定"
+
+msgid "Set Formula"
+msgstr "数式を設定"
+
+msgid "Show as Board"
+msgstr "ボードとして表示"
+
+msgid "Show as Cards"
+msgstr "カードとして表示"
+
+msgid "Show as List"
+msgstr "リストとして表示"
+
+msgid "Show as Table"
+msgstr "テーブルとして表示"
+
+msgid "Show View"
+msgstr "ビューを表示"
+
+msgid "Sort"
+msgstr "並べ替え"
+
+msgid "Summarize"
+msgstr "集計"
+
+msgid "View Options"
+msgstr "ビューのオプション"
+
+msgid "File name"
+msgstr "ファイル名"
+
+msgid "File base name"
+msgstr "ファイルの基本名"
+
+msgid "File path"
+msgstr "ファイルのパス"
+
+msgid "Extension"
+msgstr "拡張子"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Created"
+msgstr "作成日時"
+
+msgid "Modified"
+msgstr "更新日時"
+
+msgid "Embeds"
+msgstr "埋め込み"
+
+msgid "This base can't be read: {error}"
+msgstr "このベースを読み込めません: {error}"
+
+msgid "Views"
+msgstr "ビュー"
+
+msgid " (limit {n})"
+msgstr " (上限 {n})"
+
+msgid "Filter"
+msgstr "フィルター"
+
+msgid "Properties"
+msgstr "プロパティ"
+
+msgid "Layout"
+msgstr "レイアウト"
+
+msgid "Row Height"
+msgstr "行の高さ"
+
+msgid "Duplicate View"
+msgstr "ビューを複製"
+
+msgid "Picture Property"
+msgstr "画像プロパティ"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Card Size"
+msgstr "カードのサイズ"
+
+msgid "Picture Fit"
+msgstr "画像の合わせ方"
+
+msgid "Picture Shape"
+msgstr "画像の形"
+
+msgid "Add Sort"
+msgstr "並べ替えを追加"
+
+msgid "Clear Sort"
+msgstr "並べ替えを解除"
+
+msgid "Reverse Group Order"
+msgstr "グループの順序を逆にする"
+
+msgid "Add Formula"
+msgstr "数式を追加"
+
+msgid "Edit formula {name}"
+msgstr "数式 {name} を編集"
+
+msgid "Sort Ascending"
+msgstr "昇順で並べ替え"
+
+msgid "Sort Descending"
+msgstr "降順で並べ替え"
+
+msgid "Group by This"
+msgstr "これでグループ化"
+
+msgid "Edit Formula"
+msgstr "数式を編集"
+
+msgid "Hide Property"
+msgstr "プロパティを隠す"
+
+msgid "No value"
+msgstr "値なし"
+
+msgid "Open in New Tab"
+msgstr "新しいタブで開く"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "ボードはプロパティの値ごとに列を表示します。グループ化するプロパティを選んでください。"
+
+msgid "Most rows shown; empty for all."
+msgstr "表示する最大行数。空欄ですべて表示。"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "このビュー"
+
+msgid "All views"
+msgstr "すべてのビュー"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "このフィルターは条件のグループを入れ子にしています。ここで保存すると置き換えられます。"
+
+msgid "All of these are true"
+msgstr "すべて真"
+
+msgid "Any of these is true"
+msgstr "いずれかが真"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Add Condition"
+msgstr "条件を追加"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "例: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "数式"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Names and functions"
+msgstr "名前と関数"
+
+msgid "Average"
+msgstr "平均"
+
+msgid "Min"
+msgstr "最小"
+
+msgid "Max"
+msgstr "最大"
+
+msgid "Sum"
+msgstr "合計"
+
+msgid "Range"
+msgstr "範囲"
+
+msgid "Median"
+msgstr "中央値"
+
+msgid "Standard deviation"
+msgstr "標準偏差"
+
+msgid "Earliest"
+msgstr "最も早い"
+
+msgid "Latest"
+msgstr "最も遅い"
+
+msgid "Checked"
+msgstr "チェック済み"
+
+msgid "Unchecked"
+msgstr "未チェック"
+
+msgid "Empty"
+msgstr "空"
+
+msgid "Filled"
+msgstr "入力済み"
+
+msgid "Unique"
+msgstr "一意"
+
+msgid "Base — click to show it here"
+msgstr "ベース — クリックしてここに表示"
+
+msgid "Table"
+msgstr "テーブル"
+
+msgid "Cards"
+msgstr "カード"
+
+msgid "Board"
+msgstr "ボード"
+
+msgid "Short"
+msgstr "低い"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Tall"
+msgstr "高い"
+
+msgid "Extra tall"
+msgstr "とても高い"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Cover"
+msgstr "カバー"
+
+msgid "Contain"
+msgstr "全体を表示"
+
+msgid "Wide"
+msgstr "横長"
+
+msgid "Landscape"
+msgstr "横向き"
+
+msgid "Square"
+msgstr "正方形"
+
+msgid "Portrait"
+msgstr "縦向き"
+
+msgid "Add Base…"
+msgstr "ベースを追加…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} 件の結果"

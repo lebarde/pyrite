@@ -3608,3 +3608,350 @@ msgstr "Scegli un gruppo…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "questa tela è in sola lettura (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Aggiungi base alla tela"
+
+msgid "Add View"
+msgstr "Aggiungi vista"
+
+msgid "Bases"
+msgstr "Basi"
+
+msgid "Check Formula"
+msgstr "Verifica formula"
+
+msgid "Choose Properties"
+msgstr "Scegli proprietà"
+
+msgid "Copy Cells"
+msgstr "Copia celle"
+
+msgid "Copy Results"
+msgstr "Copia risultati"
+
+msgid "Delete View"
+msgstr "Elimina vista"
+
+msgid "Edit Cell"
+msgstr "Modifica cella"
+
+msgid "Embed Base"
+msgstr "Incorpora base"
+
+msgid "Export as CSV"
+msgstr "Esporta come CSV"
+
+msgid "Fold Group"
+msgstr "Comprimi gruppo"
+
+msgid "Group By"
+msgstr "Raggruppa per"
+
+msgid "Insert Base Block"
+msgstr "Inserisci blocco base"
+
+msgid "Limit Results"
+msgstr "Limita risultati"
+
+msgid "Make Default View"
+msgstr "Rendi vista predefinita"
+
+msgid "New Base"
+msgstr "Nuova base"
+
+msgid "New Item"
+msgstr "Nuovo elemento"
+
+msgid "Open Base"
+msgstr "Apri base"
+
+msgid "Order Groups"
+msgstr "Ordina gruppi"
+
+msgid "Paste Cells"
+msgstr "Incolla celle"
+
+msgid "Query Base"
+msgstr "Interroga base"
+
+msgid "Rename View"
+msgstr "Rinomina vista"
+
+msgid "Resize Column"
+msgstr "Ridimensiona colonna"
+
+msgid "Search Results"
+msgstr "Cerca nei risultati"
+
+msgid "Select Cells"
+msgstr "Seleziona celle"
+
+msgid "Set Filter"
+msgstr "Imposta filtro"
+
+msgid "Set Formula"
+msgstr "Imposta formula"
+
+msgid "Show as Board"
+msgstr "Mostra come bacheca"
+
+msgid "Show as Cards"
+msgstr "Mostra come schede"
+
+msgid "Show as List"
+msgstr "Mostra come elenco"
+
+msgid "Show as Table"
+msgstr "Mostra come tabella"
+
+msgid "Show View"
+msgstr "Mostra vista"
+
+msgid "Sort"
+msgstr "Ordina"
+
+msgid "Summarize"
+msgstr "Riepiloga"
+
+msgid "View Options"
+msgstr "Opzioni vista"
+
+msgid "File name"
+msgstr "Nome del file"
+
+msgid "File base name"
+msgstr "Nome base del file"
+
+msgid "File path"
+msgstr "Percorso del file"
+
+msgid "Extension"
+msgstr "Estensione"
+
+msgid "Size"
+msgstr "Dimensione"
+
+msgid "Created"
+msgstr "Creato"
+
+msgid "Modified"
+msgstr "Modificato"
+
+msgid "Embeds"
+msgstr "Incorporamenti"
+
+msgid "This base can't be read: {error}"
+msgstr "Impossibile leggere questa base: {error}"
+
+msgid "Views"
+msgstr "Viste"
+
+msgid " (limit {n})"
+msgstr " (limite {n})"
+
+msgid "Filter"
+msgstr "Filtro"
+
+msgid "Properties"
+msgstr "Proprietà"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Row Height"
+msgstr "Altezza riga"
+
+msgid "Duplicate View"
+msgstr "Duplica vista"
+
+msgid "Picture Property"
+msgstr "Proprietà immagine"
+
+msgid "None"
+msgstr "Nessuna"
+
+msgid "Card Size"
+msgstr "Dimensione scheda"
+
+msgid "Picture Fit"
+msgstr "Adattamento immagine"
+
+msgid "Picture Shape"
+msgstr "Forma immagine"
+
+msgid "Add Sort"
+msgstr "Aggiungi ordinamento"
+
+msgid "Clear Sort"
+msgstr "Rimuovi ordinamento"
+
+msgid "Reverse Group Order"
+msgstr "Inverti ordine dei gruppi"
+
+msgid "Add Formula"
+msgstr "Aggiungi formula"
+
+msgid "Edit formula {name}"
+msgstr "Modifica formula {name}"
+
+msgid "Sort Ascending"
+msgstr "Ordine crescente"
+
+msgid "Sort Descending"
+msgstr "Ordine decrescente"
+
+msgid "Group by This"
+msgstr "Raggruppa per questa"
+
+msgid "Edit Formula"
+msgstr "Modifica formula"
+
+msgid "Hide Property"
+msgstr "Nascondi proprietà"
+
+msgid "No value"
+msgstr "Nessun valore"
+
+msgid "Open in New Tab"
+msgstr "Apri in una nuova scheda"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Una bacheca mostra una colonna per ogni valore di una proprietà: scegline una per raggruppare."
+
+msgid "Most rows shown; empty for all."
+msgstr "Numero massimo di righe mostrate; vuoto per tutte."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Questa vista"
+
+msgid "All views"
+msgstr "Tutte le viste"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Questo filtro annida gruppi di condizioni: viene sostituito se lo salvi qui."
+
+msgid "All of these are true"
+msgstr "Sono tutte vere"
+
+msgid "Any of these is true"
+msgstr "Almeno una è vera"
+
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgid "Add Condition"
+msgstr "Aggiungi condizione"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Esempi: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Names and functions"
+msgstr "Nomi e funzioni"
+
+msgid "Average"
+msgstr "Media"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Sum"
+msgstr "Somma"
+
+msgid "Range"
+msgstr "Intervallo"
+
+msgid "Median"
+msgstr "Mediana"
+
+msgid "Standard deviation"
+msgstr "Deviazione standard"
+
+msgid "Earliest"
+msgstr "Più vecchia"
+
+msgid "Latest"
+msgstr "Più recente"
+
+msgid "Checked"
+msgstr "Spuntate"
+
+msgid "Unchecked"
+msgstr "Non spuntate"
+
+msgid "Empty"
+msgstr "Vuote"
+
+msgid "Filled"
+msgstr "Compilate"
+
+msgid "Unique"
+msgstr "Uniche"
+
+msgid "Base — click to show it here"
+msgstr "Base — fai clic per mostrarla qui"
+
+msgid "Table"
+msgstr "Tabella"
+
+msgid "Cards"
+msgstr "Schede"
+
+msgid "Board"
+msgstr "Bacheca"
+
+msgid "Short"
+msgstr "Bassa"
+
+msgid "Medium"
+msgstr "Media"
+
+msgid "Tall"
+msgstr "Alta"
+
+msgid "Extra tall"
+msgstr "Molto alta"
+
+msgid "Small"
+msgstr "Piccola"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Cover"
+msgstr "Copri"
+
+msgid "Contain"
+msgstr "Contieni"
+
+msgid "Wide"
+msgstr "Larga"
+
+msgid "Landscape"
+msgstr "Orizzontale"
+
+msgid "Square"
+msgstr "Quadrata"
+
+msgid "Portrait"
+msgstr "Verticale"
+
+msgid "Add Base…"
+msgstr "Aggiungi base…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} risultato"
+msgstr[1] "{n} risultati"

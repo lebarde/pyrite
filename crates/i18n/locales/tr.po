@@ -3505,3 +3505,350 @@ msgstr "Bir grup seçin…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "bu tuval salt okunur (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Tuvale tabanı ekle"
+
+msgid "Add View"
+msgstr "Görünüm ekle"
+
+msgid "Bases"
+msgstr "Tabanlar"
+
+msgid "Check Formula"
+msgstr "Formülü denetle"
+
+msgid "Choose Properties"
+msgstr "Özellikleri seç"
+
+msgid "Copy Cells"
+msgstr "Hücreleri kopyala"
+
+msgid "Copy Results"
+msgstr "Sonuçları kopyala"
+
+msgid "Delete View"
+msgstr "Görünümü sil"
+
+msgid "Edit Cell"
+msgstr "Hücreyi düzenle"
+
+msgid "Embed Base"
+msgstr "Tabanı yerleştir"
+
+msgid "Export as CSV"
+msgstr "CSV olarak dışa aktar"
+
+msgid "Fold Group"
+msgstr "Grubu daralt"
+
+msgid "Group By"
+msgstr "Şuna göre grupla"
+
+msgid "Insert Base Block"
+msgstr "Taban bloğu ekle"
+
+msgid "Limit Results"
+msgstr "Sonuçları sınırla"
+
+msgid "Make Default View"
+msgstr "Varsayılan görünüm yap"
+
+msgid "New Base"
+msgstr "Yeni taban"
+
+msgid "New Item"
+msgstr "Yeni öğe"
+
+msgid "Open Base"
+msgstr "Tabanı aç"
+
+msgid "Order Groups"
+msgstr "Grupları sırala"
+
+msgid "Paste Cells"
+msgstr "Hücreleri yapıştır"
+
+msgid "Query Base"
+msgstr "Tabanı sorgula"
+
+msgid "Rename View"
+msgstr "Görünümü yeniden adlandır"
+
+msgid "Resize Column"
+msgstr "Sütun genişliğini değiştir"
+
+msgid "Search Results"
+msgstr "Sonuçlarda ara"
+
+msgid "Select Cells"
+msgstr "Hücreleri seç"
+
+msgid "Set Filter"
+msgstr "Filtreyi ayarla"
+
+msgid "Set Formula"
+msgstr "Formülü ayarla"
+
+msgid "Show as Board"
+msgstr "Pano olarak göster"
+
+msgid "Show as Cards"
+msgstr "Kart olarak göster"
+
+msgid "Show as List"
+msgstr "Liste olarak göster"
+
+msgid "Show as Table"
+msgstr "Tablo olarak göster"
+
+msgid "Show View"
+msgstr "Görünümü göster"
+
+msgid "Sort"
+msgstr "Sırala"
+
+msgid "Summarize"
+msgstr "Özetle"
+
+msgid "View Options"
+msgstr "Görünüm seçenekleri"
+
+msgid "File name"
+msgstr "Dosya adı"
+
+msgid "File base name"
+msgstr "Dosyanın temel adı"
+
+msgid "File path"
+msgstr "Dosya yolu"
+
+msgid "Extension"
+msgstr "Uzantı"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Created"
+msgstr "Oluşturulma"
+
+msgid "Modified"
+msgstr "Değiştirilme"
+
+msgid "Embeds"
+msgstr "Yerleştirmeler"
+
+msgid "This base can't be read: {error}"
+msgstr "Bu taban okunamıyor: {error}"
+
+msgid "Views"
+msgstr "Görünümler"
+
+msgid " (limit {n})"
+msgstr " (sınır {n})"
+
+msgid "Filter"
+msgstr "Filtre"
+
+msgid "Properties"
+msgstr "Özellikler"
+
+msgid "Layout"
+msgstr "Düzen"
+
+msgid "Row Height"
+msgstr "Satır yüksekliği"
+
+msgid "Duplicate View"
+msgstr "Görünümü çoğalt"
+
+msgid "Picture Property"
+msgstr "Resim özelliği"
+
+msgid "None"
+msgstr "Hiçbiri"
+
+msgid "Card Size"
+msgstr "Kart boyutu"
+
+msgid "Picture Fit"
+msgstr "Resim sığdırma"
+
+msgid "Picture Shape"
+msgstr "Resim biçimi"
+
+msgid "Add Sort"
+msgstr "Sıralama ekle"
+
+msgid "Clear Sort"
+msgstr "Sıralamayı temizle"
+
+msgid "Reverse Group Order"
+msgstr "Grup sırasını ters çevir"
+
+msgid "Add Formula"
+msgstr "Formül ekle"
+
+msgid "Edit formula {name}"
+msgstr "{name} formülünü düzenle"
+
+msgid "Sort Ascending"
+msgstr "Artan sırala"
+
+msgid "Sort Descending"
+msgstr "Azalan sırala"
+
+msgid "Group by This"
+msgstr "Buna göre grupla"
+
+msgid "Edit Formula"
+msgstr "Formülü düzenle"
+
+msgid "Hide Property"
+msgstr "Özelliği gizle"
+
+msgid "No value"
+msgstr "Değer yok"
+
+msgid "Open in New Tab"
+msgstr "Yeni sekmede aç"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Pano, bir özelliğin her değeri için bir sütun gösterir: gruplamak için birini seçin."
+
+msgid "Most rows shown; empty for all."
+msgstr "Gösterilen en fazla satır; tümü için boş."
+
+msgid "OK"
+msgstr "Tamam"
+
+msgid "This view"
+msgstr "Bu görünüm"
+
+msgid "All views"
+msgstr "Tüm görünümler"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Bu filtre koşul gruplarını iç içe kullanır: burada kaydederseniz değiştirilir."
+
+msgid "All of these are true"
+msgstr "Hepsi doğru"
+
+msgid "Any of these is true"
+msgstr "Herhangi biri doğru"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Add Condition"
+msgstr "Koşul ekle"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Örnekler: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formül"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Names and functions"
+msgstr "Adlar ve işlevler"
+
+msgid "Average"
+msgstr "Ortalama"
+
+msgid "Min"
+msgstr "En az"
+
+msgid "Max"
+msgstr "En çok"
+
+msgid "Sum"
+msgstr "Toplam"
+
+msgid "Range"
+msgstr "Aralık"
+
+msgid "Median"
+msgstr "Ortanca"
+
+msgid "Standard deviation"
+msgstr "Standart sapma"
+
+msgid "Earliest"
+msgstr "En erken"
+
+msgid "Latest"
+msgstr "En geç"
+
+msgid "Checked"
+msgstr "İşaretli"
+
+msgid "Unchecked"
+msgstr "İşaretsiz"
+
+msgid "Empty"
+msgstr "Boş"
+
+msgid "Filled"
+msgstr "Dolu"
+
+msgid "Unique"
+msgstr "Benzersiz"
+
+msgid "Base — click to show it here"
+msgstr "Taban — burada göstermek için tıklayın"
+
+msgid "Table"
+msgstr "Tablo"
+
+msgid "Cards"
+msgstr "Kartlar"
+
+msgid "Board"
+msgstr "Pano"
+
+msgid "Short"
+msgstr "Kısa"
+
+msgid "Medium"
+msgstr "Orta"
+
+msgid "Tall"
+msgstr "Uzun"
+
+msgid "Extra tall"
+msgstr "Çok uzun"
+
+msgid "Small"
+msgstr "Küçük"
+
+msgid "Large"
+msgstr "Büyük"
+
+msgid "Cover"
+msgstr "Kapla"
+
+msgid "Contain"
+msgstr "Sığdır"
+
+msgid "Wide"
+msgstr "Geniş"
+
+msgid "Landscape"
+msgstr "Yatay"
+
+msgid "Square"
+msgstr "Kare"
+
+msgid "Portrait"
+msgstr "Dikey"
+
+msgid "Add Base…"
+msgstr "Taban ekle…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} sonuç"
+msgstr[1] "{n} sonuç"

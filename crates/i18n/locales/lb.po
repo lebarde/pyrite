@@ -3513,3 +3513,350 @@ msgstr "Wielt e Grupp…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "dës Leinwand ass nëmme liesbar (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Basis op d'Leinwand derbäisetzen"
+
+msgid "Add View"
+msgstr "Usiicht derbäisetzen"
+
+msgid "Bases"
+msgstr "Basen"
+
+msgid "Check Formula"
+msgstr "Formel kontrolléieren"
+
+msgid "Choose Properties"
+msgstr "Eegeschafte wielen"
+
+msgid "Copy Cells"
+msgstr "Zelle kopéieren"
+
+msgid "Copy Results"
+msgstr "Resultater kopéieren"
+
+msgid "Delete View"
+msgstr "Usiicht läschen"
+
+msgid "Edit Cell"
+msgstr "Zell änneren"
+
+msgid "Embed Base"
+msgstr "Basis abetten"
+
+msgid "Export as CSV"
+msgstr "Als CSV exportéieren"
+
+msgid "Fold Group"
+msgstr "Grupp zesummeklappen"
+
+msgid "Group By"
+msgstr "Gruppéiere no"
+
+msgid "Insert Base Block"
+msgstr "Basis-Block asetzen"
+
+msgid "Limit Results"
+msgstr "Resultater limitéieren"
+
+msgid "Make Default View"
+msgstr "Als Standardusiicht setzen"
+
+msgid "New Base"
+msgstr "Nei Basis"
+
+msgid "New Item"
+msgstr "Neien Element"
+
+msgid "Open Base"
+msgstr "Basis opmaachen"
+
+msgid "Order Groups"
+msgstr "Gruppen uerdnen"
+
+msgid "Paste Cells"
+msgstr "Zellen apechen"
+
+msgid "Query Base"
+msgstr "Basis ofroen"
+
+msgid "Rename View"
+msgstr "Usiicht ëmbenennen"
+
+msgid "Resize Column"
+msgstr "Kolonnebreet änneren"
+
+msgid "Search Results"
+msgstr "An de Resultater sichen"
+
+msgid "Select Cells"
+msgstr "Zelle wielen"
+
+msgid "Set Filter"
+msgstr "Filter setzen"
+
+msgid "Set Formula"
+msgstr "Formel setzen"
+
+msgid "Show as Board"
+msgstr "Als Tafel weisen"
+
+msgid "Show as Cards"
+msgstr "Als Kaarte weisen"
+
+msgid "Show as List"
+msgstr "Als Lëscht weisen"
+
+msgid "Show as Table"
+msgstr "Als Tabell weisen"
+
+msgid "Show View"
+msgstr "Usiicht weisen"
+
+msgid "Sort"
+msgstr "Sortéieren"
+
+msgid "Summarize"
+msgstr "Zesummefaassen"
+
+msgid "View Options"
+msgstr "Usiichtsoptiounen"
+
+msgid "File name"
+msgstr "Dateinumm"
+
+msgid "File base name"
+msgstr "Basisnumm vum Fichier"
+
+msgid "File path"
+msgstr "Dateiwee"
+
+msgid "Extension"
+msgstr "Extensioun"
+
+msgid "Size"
+msgstr "Gréisst"
+
+msgid "Created"
+msgstr "Erstallt"
+
+msgid "Modified"
+msgstr "Geännert"
+
+msgid "Embeds"
+msgstr "Abettungen"
+
+msgid "This base can't be read: {error}"
+msgstr "Dës Basis kann net gelies ginn: {error}"
+
+msgid "Views"
+msgstr "Usiichten"
+
+msgid " (limit {n})"
+msgstr " (Limit {n})"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Properties"
+msgstr "Eegeschaften"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Row Height"
+msgstr "Zeilenhéicht"
+
+msgid "Duplicate View"
+msgstr "Usiicht duplizéieren"
+
+msgid "Picture Property"
+msgstr "Biller-Eegeschaft"
+
+msgid "None"
+msgstr "Keng"
+
+msgid "Card Size"
+msgstr "Kaartegréisst"
+
+msgid "Picture Fit"
+msgstr "Bild upassen"
+
+msgid "Picture Shape"
+msgstr "Bildform"
+
+msgid "Add Sort"
+msgstr "Sortéierung derbäisetzen"
+
+msgid "Clear Sort"
+msgstr "Sortéierung läschen"
+
+msgid "Reverse Group Order"
+msgstr "Gruppenuerdnung ëmdréinen"
+
+msgid "Add Formula"
+msgstr "Formel derbäisetzen"
+
+msgid "Edit formula {name}"
+msgstr "Formel {name} änneren"
+
+msgid "Sort Ascending"
+msgstr "Opsteigend sortéieren"
+
+msgid "Sort Descending"
+msgstr "Ofsteigend sortéieren"
+
+msgid "Group by This"
+msgstr "No dësem gruppéieren"
+
+msgid "Edit Formula"
+msgstr "Formel änneren"
+
+msgid "Hide Property"
+msgstr "Eegeschaft verstoppen"
+
+msgid "No value"
+msgstr "Kee Wäert"
+
+msgid "Open in New Tab"
+msgstr "An neiem Tab opmaachen"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Eng Tafel weist eng Kolonn fir all Wäert vun enger Eegeschaft: wielt eng fir ze gruppéieren."
+
+msgid "Most rows shown; empty for all."
+msgstr "Héchstzuel vu gewisene Reien; eidel fir all."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Dës Usiicht"
+
+msgid "All views"
+msgstr "All Usiichten"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Dëse Filter schachtelt Gruppe vu Konditiounen: e gëtt ersat, wann Dir en hei späichert."
+
+msgid "All of these are true"
+msgstr "All sinn wouer"
+
+msgid "Any of these is true"
+msgstr "Eng ass wouer"
+
+msgid "Remove"
+msgstr "Ewechhuelen"
+
+msgid "Add Condition"
+msgstr "Konditioun derbäisetzen"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Beispiller: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formel"
+
+msgid "Name"
+msgstr "Numm"
+
+msgid "Names and functions"
+msgstr "Nimm a Funktiounen"
+
+msgid "Average"
+msgstr "Duerchschnëtt"
+
+msgid "Min"
+msgstr "Min."
+
+msgid "Max"
+msgstr "Max."
+
+msgid "Sum"
+msgstr "Zomm"
+
+msgid "Range"
+msgstr "Spann"
+
+msgid "Median"
+msgstr "Median"
+
+msgid "Standard deviation"
+msgstr "Standardofwäichung"
+
+msgid "Earliest"
+msgstr "Fréist"
+
+msgid "Latest"
+msgstr "Lescht"
+
+msgid "Checked"
+msgstr "Ugekräizt"
+
+msgid "Unchecked"
+msgstr "Net ugekräizt"
+
+msgid "Empty"
+msgstr "Eidel"
+
+msgid "Filled"
+msgstr "Ausgefëllt"
+
+msgid "Unique"
+msgstr "Eendeiteg"
+
+msgid "Base — click to show it here"
+msgstr "Basis – klickt, fir se hei ze weisen"
+
+msgid "Table"
+msgstr "Tabell"
+
+msgid "Cards"
+msgstr "Kaarten"
+
+msgid "Board"
+msgstr "Tafel"
+
+msgid "Short"
+msgstr "Niddreg"
+
+msgid "Medium"
+msgstr "Mëttel"
+
+msgid "Tall"
+msgstr "Héich"
+
+msgid "Extra tall"
+msgstr "Ganz héich"
+
+msgid "Small"
+msgstr "Kleng"
+
+msgid "Large"
+msgstr "Grouss"
+
+msgid "Cover"
+msgstr "Ausfëllen"
+
+msgid "Contain"
+msgstr "Upassen"
+
+msgid "Wide"
+msgstr "Breet"
+
+msgid "Landscape"
+msgstr "Queeformat"
+
+msgid "Square"
+msgstr "Quadratesch"
+
+msgid "Portrait"
+msgstr "Héichformat"
+
+msgid "Add Base…"
+msgstr "Basis derbäisetzen…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} Resultat"
+msgstr[1] "{n} Resultater"

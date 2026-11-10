@@ -3510,3 +3510,350 @@ msgstr "Aukeratu talde bat…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "mihise hau irakurtzeko soilik da (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Gehitu oinarria oihalera"
+
+msgid "Add View"
+msgstr "Gehitu ikuspegia"
+
+msgid "Bases"
+msgstr "Oinarriak"
+
+msgid "Check Formula"
+msgstr "Egiaztatu formula"
+
+msgid "Choose Properties"
+msgstr "Aukeratu propietateak"
+
+msgid "Copy Cells"
+msgstr "Kopiatu gelaxkak"
+
+msgid "Copy Results"
+msgstr "Kopiatu emaitzak"
+
+msgid "Delete View"
+msgstr "Ezabatu ikuspegia"
+
+msgid "Edit Cell"
+msgstr "Editatu gelaxka"
+
+msgid "Embed Base"
+msgstr "Txertatu oinarria"
+
+msgid "Export as CSV"
+msgstr "Esportatu CSV gisa"
+
+msgid "Fold Group"
+msgstr "Tolestu taldea"
+
+msgid "Group By"
+msgstr "Taldekatu honen arabera"
+
+msgid "Insert Base Block"
+msgstr "Txertatu oinarri-blokea"
+
+msgid "Limit Results"
+msgstr "Mugatu emaitzak"
+
+msgid "Make Default View"
+msgstr "Egin ikuspegi lehenetsia"
+
+msgid "New Base"
+msgstr "Oinarri berria"
+
+msgid "New Item"
+msgstr "Elementu berria"
+
+msgid "Open Base"
+msgstr "Ireki oinarria"
+
+msgid "Order Groups"
+msgstr "Ordenatu taldeak"
+
+msgid "Paste Cells"
+msgstr "Itsatsi gelaxkak"
+
+msgid "Query Base"
+msgstr "Kontsultatu oinarria"
+
+msgid "Rename View"
+msgstr "Aldatu ikuspegiaren izena"
+
+msgid "Resize Column"
+msgstr "Aldatu zutabearen zabalera"
+
+msgid "Search Results"
+msgstr "Bilatu emaitzetan"
+
+msgid "Select Cells"
+msgstr "Hautatu gelaxkak"
+
+msgid "Set Filter"
+msgstr "Ezarri iragazkia"
+
+msgid "Set Formula"
+msgstr "Ezarri formula"
+
+msgid "Show as Board"
+msgstr "Erakutsi taula gisa"
+
+msgid "Show as Cards"
+msgstr "Erakutsi txartel gisa"
+
+msgid "Show as List"
+msgstr "Erakutsi zerrenda gisa"
+
+msgid "Show as Table"
+msgstr "Erakutsi taula gisa"
+
+msgid "Show View"
+msgstr "Erakutsi ikuspegia"
+
+msgid "Sort"
+msgstr "Ordenatu"
+
+msgid "Summarize"
+msgstr "Laburtu"
+
+msgid "View Options"
+msgstr "Ikuspegiaren aukerak"
+
+msgid "File name"
+msgstr "Fitxategiaren izena"
+
+msgid "File base name"
+msgstr "Fitxategiaren oinarri-izena"
+
+msgid "File path"
+msgstr "Fitxategiaren bidea"
+
+msgid "Extension"
+msgstr "Luzapena"
+
+msgid "Size"
+msgstr "Tamaina"
+
+msgid "Created"
+msgstr "Sortua"
+
+msgid "Modified"
+msgstr "Aldatua"
+
+msgid "Embeds"
+msgstr "Txertaketak"
+
+msgid "This base can't be read: {error}"
+msgstr "Ezin da oinarri hau irakurri: {error}"
+
+msgid "Views"
+msgstr "Ikuspegiak"
+
+msgid " (limit {n})"
+msgstr " (muga {n})"
+
+msgid "Filter"
+msgstr "Iragazkia"
+
+msgid "Properties"
+msgstr "Propietateak"
+
+msgid "Layout"
+msgstr "Diseinua"
+
+msgid "Row Height"
+msgstr "Errenkadaren altuera"
+
+msgid "Duplicate View"
+msgstr "Bikoiztu ikuspegia"
+
+msgid "Picture Property"
+msgstr "Irudiaren propietatea"
+
+msgid "None"
+msgstr "Bat ere ez"
+
+msgid "Card Size"
+msgstr "Txartelaren tamaina"
+
+msgid "Picture Fit"
+msgstr "Irudiaren doikuntza"
+
+msgid "Picture Shape"
+msgstr "Irudiaren forma"
+
+msgid "Add Sort"
+msgstr "Gehitu ordena"
+
+msgid "Clear Sort"
+msgstr "Garbitu ordena"
+
+msgid "Reverse Group Order"
+msgstr "Alderantzikatu taldeen ordena"
+
+msgid "Add Formula"
+msgstr "Gehitu formula"
+
+msgid "Edit formula {name}"
+msgstr "Editatu {name} formula"
+
+msgid "Sort Ascending"
+msgstr "Ordenatu goranzko"
+
+msgid "Sort Descending"
+msgstr "Ordenatu beheranzko"
+
+msgid "Group by This"
+msgstr "Taldekatu honen arabera"
+
+msgid "Edit Formula"
+msgstr "Editatu formula"
+
+msgid "Hide Property"
+msgstr "Ezkutatu propietatea"
+
+msgid "No value"
+msgstr "Baliorik ez"
+
+msgid "Open in New Tab"
+msgstr "Ireki fitxa berrian"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Taula batek zutabe bat erakusten du propietate baten balio bakoitzeko: aukeratu bat taldekatzeko."
+
+msgid "Most rows shown; empty for all."
+msgstr "Erakutsitako errenkaden gehienezko kopurua; hutsik guztientzat."
+
+msgid "OK"
+msgstr "Ados"
+
+msgid "This view"
+msgstr "Ikuspegi hau"
+
+msgid "All views"
+msgstr "Ikuspegi guztiak"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Iragazki honek baldintza-taldeak habiaratzen ditu: hemen gordetzen baduzu, ordeztu egingo da."
+
+msgid "All of these are true"
+msgstr "Guztiak egiazkoak dira"
+
+msgid "Any of these is true"
+msgstr "Bat egiazkoa da"
+
+msgid "Remove"
+msgstr "Kendu"
+
+msgid "Add Condition"
+msgstr "Gehitu baldintza"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Adibideak: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "Name"
+msgstr "Izena"
+
+msgid "Names and functions"
+msgstr "Izenak eta funtzioak"
+
+msgid "Average"
+msgstr "Batez bestekoa"
+
+msgid "Min"
+msgstr "Min."
+
+msgid "Max"
+msgstr "Max."
+
+msgid "Sum"
+msgstr "Batura"
+
+msgid "Range"
+msgstr "Heina"
+
+msgid "Median"
+msgstr "Mediana"
+
+msgid "Standard deviation"
+msgstr "Desbideratze estandarra"
+
+msgid "Earliest"
+msgstr "Zaharrena"
+
+msgid "Latest"
+msgstr "Berriena"
+
+msgid "Checked"
+msgstr "Markatuak"
+
+msgid "Unchecked"
+msgstr "Markatu gabeak"
+
+msgid "Empty"
+msgstr "Hutsak"
+
+msgid "Filled"
+msgstr "Beteak"
+
+msgid "Unique"
+msgstr "Bakarrak"
+
+msgid "Base — click to show it here"
+msgstr "Oinarria — egin klik hemen erakusteko"
+
+msgid "Table"
+msgstr "Taula"
+
+msgid "Cards"
+msgstr "Txartelak"
+
+msgid "Board"
+msgstr "Taula-panela"
+
+msgid "Short"
+msgstr "Baxua"
+
+msgid "Medium"
+msgstr "Ertaina"
+
+msgid "Tall"
+msgstr "Altua"
+
+msgid "Extra tall"
+msgstr "Oso altua"
+
+msgid "Small"
+msgstr "Txikia"
+
+msgid "Large"
+msgstr "Handia"
+
+msgid "Cover"
+msgstr "Estali"
+
+msgid "Contain"
+msgstr "Barnean sartu"
+
+msgid "Wide"
+msgstr "Zabala"
+
+msgid "Landscape"
+msgstr "Horizontala"
+
+msgid "Square"
+msgstr "Karratua"
+
+msgid "Portrait"
+msgstr "Bertikala"
+
+msgid "Add Base…"
+msgstr "Gehitu oinarria…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} emaitza"
+msgstr[1] "{n} emaitza"

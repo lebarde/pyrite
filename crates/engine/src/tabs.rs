@@ -47,6 +47,8 @@ pub struct Tab {
     pub graph_view: Option<GraphView>,
     /// The canvas it shows (`canvas.*`).
     pub canvas: Option<crate::canvas::CanvasView>,
+    /// The base it shows (`bases.*`).
+    pub base: Option<crate::bases::BaseView>,
 }
 
 impl Tab {
@@ -54,11 +56,16 @@ impl Tab {
         Tab { id, ..Tab::default() }
     }
 
+    /// The file a canvas or a base it shows is read from.
+    fn view_file(&self) -> Option<&PathBuf> {
+        self.canvas.as_ref().map(|c| &c.path).or(self.base.as_ref().map(|b| &b.path))
+    }
+
     /// How a tab bar shows it.
     fn info(&self, active: bool) -> TabInfo {
         let graph = self.graph_view.as_ref();
         let canvas = self.canvas.as_ref().map(|c| &c.path);
-        let path = canvas.or(self.path.as_ref());
+        let path = self.view_file().or(self.path.as_ref());
         let blank = is_blank(&self.doc, path, self.dirty);
         TabInfo {
             id: self.id,
@@ -70,6 +77,7 @@ impl Tab {
             empty: blank && graph.is_none(),
             graph: graph_kind(graph),
             canvas: canvas.is_some(),
+            base: self.base.is_some(),
             sel: self.sel,
         }
     }
@@ -102,6 +110,8 @@ pub struct TabInfo {
     pub graph: Option<&'static str>,
     /// The tab shows a canvas (its file is `path`).
     pub canvas: bool,
+    /// The tab shows a base (its file is `path`).
+    pub base: bool,
     /// Where its caret and selection are.
     pub sel: Selection,
 }
@@ -193,6 +203,7 @@ impl Session {
     pub fn tab_is_empty(&self) -> bool {
         self.tab.graph_view.is_none()
             && self.tab.canvas.is_none()
+            && self.tab.base.is_none()
             && is_blank(&self.tab.doc, self.tab.path.as_ref(), self.tab.dirty)
     }
 
@@ -403,11 +414,21 @@ impl Session {
             {
                 c.path = new;
             }
+            if let Some(b) = p.base.as_mut()
+                && let Some(new) = moved_path(&b.path, from, to)
+            {
+                b.path = new;
+            }
         }
         if let Some(c) = self.tab.canvas.as_mut()
             && let Some(new) = moved_path(&c.path, from, to)
         {
             c.path = new;
+        }
+        if let Some(b) = self.tab.base.as_mut()
+            && let Some(new) = moved_path(&b.path, from, to)
+        {
+            b.path = new;
         }
         for c in &mut self.tabs.closed {
             if let Some(new) = moved_path(c, from, to) {
@@ -422,13 +443,15 @@ impl Session {
     }
 
     /// What a tab other than the active one shows: its note and selection, or what it is
-    /// instead of a note (`"graph"`, `"canvas"`, `"empty"`); the second pane of a split paints it.
+    /// instead of a note (`"graph"`, `"canvas"`, `"base"`, `"empty"`); the second pane of a split paints it.
     pub fn parked_view(&self, id: u64) -> Option<(&Document, Selection, Option<&'static str>)> {
         let p = self.tabs.others.iter().find(|p| p.id == id)?;
         let other = if p.graph_view.is_some() {
             Some("graph")
         } else if p.canvas.is_some() {
             Some("canvas")
+        } else if p.base.is_some() {
+            Some("base")
         } else if is_blank(&p.doc, p.path.as_ref(), p.dirty) {
             Some("empty")
         } else {
@@ -453,14 +476,17 @@ impl Session {
 
     /// The files of the parked tabs that show a note.
     pub(crate) fn parked_files(&self) -> Vec<PathBuf> {
-        self.tabs.others.iter().filter(|p| p.canvas.is_none() && !p.dirty).filter_map(|p| p.path.clone()).collect()
+        self.tabs
+            .others
+            .iter()
+            .filter(|p| p.canvas.is_none() && p.base.is_none() && !p.dirty)
+            .filter_map(|p| p.path.clone())
+            .collect()
     }
 
     /// A file or folder was deleted: the parked tabs showing it (or a note inside it) close.
     pub(crate) fn tabs_removed(&mut self, gone: &Path) {
-        let hit = |p: &Tab| {
-            p.canvas.as_ref().map(|c| c.path.as_path()).or(p.path.as_deref()).is_some_and(|p| p.starts_with(gone))
-        };
+        let hit = |p: &Tab| p.view_file().or(p.path.as_ref()).is_some_and(|p| p.starts_with(gone));
         let ids: Vec<u64> = self.tabs.others.iter().filter(|p| hit(p)).map(|p| p.id).collect();
         for id in ids {
             self.take_parked(id);

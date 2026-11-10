@@ -3510,3 +3510,351 @@ msgstr "Odaberite grupu…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "ovo platno je samo za čitanje (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Dodaj bazu na platno"
+
+msgid "Add View"
+msgstr "Dodaj prikaz"
+
+msgid "Bases"
+msgstr "Baze"
+
+msgid "Check Formula"
+msgstr "Provjeri formulu"
+
+msgid "Choose Properties"
+msgstr "Odaberi svojstva"
+
+msgid "Copy Cells"
+msgstr "Kopiraj ćelije"
+
+msgid "Copy Results"
+msgstr "Kopiraj rezultate"
+
+msgid "Delete View"
+msgstr "Izbriši prikaz"
+
+msgid "Edit Cell"
+msgstr "Uredi ćeliju"
+
+msgid "Embed Base"
+msgstr "Ugradi bazu"
+
+msgid "Export as CSV"
+msgstr "Izvezi kao CSV"
+
+msgid "Fold Group"
+msgstr "Sažmi grupu"
+
+msgid "Group By"
+msgstr "Grupiraj po"
+
+msgid "Insert Base Block"
+msgstr "Umetni blok baze"
+
+msgid "Limit Results"
+msgstr "Ograniči rezultate"
+
+msgid "Make Default View"
+msgstr "Postavi kao zadani prikaz"
+
+msgid "New Base"
+msgstr "Nova baza"
+
+msgid "New Item"
+msgstr "Nova stavka"
+
+msgid "Open Base"
+msgstr "Otvori bazu"
+
+msgid "Order Groups"
+msgstr "Poredaj grupe"
+
+msgid "Paste Cells"
+msgstr "Zalijepi ćelije"
+
+msgid "Query Base"
+msgstr "Upitaj bazu"
+
+msgid "Rename View"
+msgstr "Preimenuj prikaz"
+
+msgid "Resize Column"
+msgstr "Promijeni širinu stupca"
+
+msgid "Search Results"
+msgstr "Traži u rezultatima"
+
+msgid "Select Cells"
+msgstr "Odaberi ćelije"
+
+msgid "Set Filter"
+msgstr "Postavi filtar"
+
+msgid "Set Formula"
+msgstr "Postavi formulu"
+
+msgid "Show as Board"
+msgstr "Prikaži kao ploču"
+
+msgid "Show as Cards"
+msgstr "Prikaži kao kartice"
+
+msgid "Show as List"
+msgstr "Prikaži kao popis"
+
+msgid "Show as Table"
+msgstr "Prikaži kao tablicu"
+
+msgid "Show View"
+msgstr "Prikaži prikaz"
+
+msgid "Sort"
+msgstr "Poredaj"
+
+msgid "Summarize"
+msgstr "Sažmi"
+
+msgid "View Options"
+msgstr "Mogućnosti prikaza"
+
+msgid "File name"
+msgstr "Naziv datoteke"
+
+msgid "File base name"
+msgstr "Osnovni naziv datoteke"
+
+msgid "File path"
+msgstr "Putanja datoteke"
+
+msgid "Extension"
+msgstr "Nastavak"
+
+msgid "Size"
+msgstr "Veličina"
+
+msgid "Created"
+msgstr "Stvoreno"
+
+msgid "Modified"
+msgstr "Izmijenjeno"
+
+msgid "Embeds"
+msgstr "Ugradnje"
+
+msgid "This base can't be read: {error}"
+msgstr "Ova se baza ne može pročitati: {error}"
+
+msgid "Views"
+msgstr "Prikazi"
+
+msgid " (limit {n})"
+msgstr " (ograničenje {n})"
+
+msgid "Filter"
+msgstr "Filtar"
+
+msgid "Properties"
+msgstr "Svojstva"
+
+msgid "Layout"
+msgstr "Raspored"
+
+msgid "Row Height"
+msgstr "Visina retka"
+
+msgid "Duplicate View"
+msgstr "Dupliciraj prikaz"
+
+msgid "Picture Property"
+msgstr "Svojstvo slike"
+
+msgid "None"
+msgstr "Nijedna"
+
+msgid "Card Size"
+msgstr "Veličina kartice"
+
+msgid "Picture Fit"
+msgstr "Prilagodba slike"
+
+msgid "Picture Shape"
+msgstr "Oblik slike"
+
+msgid "Add Sort"
+msgstr "Dodaj poredak"
+
+msgid "Clear Sort"
+msgstr "Očisti poredak"
+
+msgid "Reverse Group Order"
+msgstr "Obrni redoslijed grupa"
+
+msgid "Add Formula"
+msgstr "Dodaj formulu"
+
+msgid "Edit formula {name}"
+msgstr "Uredi formulu {name}"
+
+msgid "Sort Ascending"
+msgstr "Poredaj uzlazno"
+
+msgid "Sort Descending"
+msgstr "Poredaj silazno"
+
+msgid "Group by This"
+msgstr "Grupiraj po ovome"
+
+msgid "Edit Formula"
+msgstr "Uredi formulu"
+
+msgid "Hide Property"
+msgstr "Sakrij svojstvo"
+
+msgid "No value"
+msgstr "Bez vrijednosti"
+
+msgid "Open in New Tab"
+msgstr "Otvori u novoj kartici"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Ploča prikazuje stupac za svaku vrijednost svojstva: odaberite jedno za grupiranje."
+
+msgid "Most rows shown; empty for all."
+msgstr "Najviše prikazanih redaka; prazno za sve."
+
+msgid "OK"
+msgstr "U redu"
+
+msgid "This view"
+msgstr "Ovaj prikaz"
+
+msgid "All views"
+msgstr "Svi prikazi"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Ovaj filtar ugnježđuje grupe uvjeta: bit će zamijenjen ako ga spremite ovdje."
+
+msgid "All of these are true"
+msgstr "Svi su istiniti"
+
+msgid "Any of these is true"
+msgstr "Neki je istinit"
+
+msgid "Remove"
+msgstr "Ukloni"
+
+msgid "Add Condition"
+msgstr "Dodaj uvjet"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Primjeri: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "Name"
+msgstr "Naziv"
+
+msgid "Names and functions"
+msgstr "Nazivi i funkcije"
+
+msgid "Average"
+msgstr "Prosjek"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Maks"
+
+msgid "Sum"
+msgstr "Zbroj"
+
+msgid "Range"
+msgstr "Raspon"
+
+msgid "Median"
+msgstr "Medijan"
+
+msgid "Standard deviation"
+msgstr "Standardna devijacija"
+
+msgid "Earliest"
+msgstr "Najranije"
+
+msgid "Latest"
+msgstr "Najkasnije"
+
+msgid "Checked"
+msgstr "Označeno"
+
+msgid "Unchecked"
+msgstr "Neoznačeno"
+
+msgid "Empty"
+msgstr "Prazno"
+
+msgid "Filled"
+msgstr "Popunjeno"
+
+msgid "Unique"
+msgstr "Jedinstveno"
+
+msgid "Base — click to show it here"
+msgstr "Baza — kliknite da je prikažete ovdje"
+
+msgid "Table"
+msgstr "Tablica"
+
+msgid "Cards"
+msgstr "Kartice"
+
+msgid "Board"
+msgstr "Ploča"
+
+msgid "Short"
+msgstr "Niska"
+
+msgid "Medium"
+msgstr "Srednja"
+
+msgid "Tall"
+msgstr "Visoka"
+
+msgid "Extra tall"
+msgstr "Vrlo visoka"
+
+msgid "Small"
+msgstr "Mala"
+
+msgid "Large"
+msgstr "Velika"
+
+msgid "Cover"
+msgstr "Pokrij"
+
+msgid "Contain"
+msgstr "Obuhvati"
+
+msgid "Wide"
+msgstr "Širok"
+
+msgid "Landscape"
+msgstr "Položeno"
+
+msgid "Square"
+msgstr "Kvadrat"
+
+msgid "Portrait"
+msgstr "Uspravno"
+
+msgid "Add Base…"
+msgstr "Dodaj bazu…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} rezultat"
+msgstr[1] "{n} rezultata"
+msgstr[2] "{n} rezultata"

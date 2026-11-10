@@ -3514,3 +3514,350 @@ msgstr "Επιλέξτε ομάδα…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "αυτός ο καμβάς είναι μόνο για ανάγνωση (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Προσθήκη βάσης στον καμβά"
+
+msgid "Add View"
+msgstr "Προσθήκη προβολής"
+
+msgid "Bases"
+msgstr "Βάσεις"
+
+msgid "Check Formula"
+msgstr "Έλεγχος τύπου"
+
+msgid "Choose Properties"
+msgstr "Επιλογή ιδιοτήτων"
+
+msgid "Copy Cells"
+msgstr "Αντιγραφή κελιών"
+
+msgid "Copy Results"
+msgstr "Αντιγραφή αποτελεσμάτων"
+
+msgid "Delete View"
+msgstr "Διαγραφή προβολής"
+
+msgid "Edit Cell"
+msgstr "Επεξεργασία κελιού"
+
+msgid "Embed Base"
+msgstr "Ενσωμάτωση βάσης"
+
+msgid "Export as CSV"
+msgstr "Εξαγωγή ως CSV"
+
+msgid "Fold Group"
+msgstr "Σύμπτυξη ομάδας"
+
+msgid "Group By"
+msgstr "Ομαδοποίηση κατά"
+
+msgid "Insert Base Block"
+msgstr "Εισαγωγή μπλοκ βάσης"
+
+msgid "Limit Results"
+msgstr "Περιορισμός αποτελεσμάτων"
+
+msgid "Make Default View"
+msgstr "Ορισμός ως προεπιλεγμένης προβολής"
+
+msgid "New Base"
+msgstr "Νέα βάση"
+
+msgid "New Item"
+msgstr "Νέο στοιχείο"
+
+msgid "Open Base"
+msgstr "Άνοιγμα βάσης"
+
+msgid "Order Groups"
+msgstr "Ταξινόμηση ομάδων"
+
+msgid "Paste Cells"
+msgstr "Επικόλληση κελιών"
+
+msgid "Query Base"
+msgstr "Ερώτημα στη βάση"
+
+msgid "Rename View"
+msgstr "Μετονομασία προβολής"
+
+msgid "Resize Column"
+msgstr "Αλλαγή πλάτους στήλης"
+
+msgid "Search Results"
+msgstr "Αναζήτηση στα αποτελέσματα"
+
+msgid "Select Cells"
+msgstr "Επιλογή κελιών"
+
+msgid "Set Filter"
+msgstr "Ορισμός φίλτρου"
+
+msgid "Set Formula"
+msgstr "Ορισμός τύπου"
+
+msgid "Show as Board"
+msgstr "Εμφάνιση ως πίνακα εργασιών"
+
+msgid "Show as Cards"
+msgstr "Εμφάνιση ως κάρτες"
+
+msgid "Show as List"
+msgstr "Εμφάνιση ως λίστα"
+
+msgid "Show as Table"
+msgstr "Εμφάνιση ως πίνακας"
+
+msgid "Show View"
+msgstr "Εμφάνιση προβολής"
+
+msgid "Sort"
+msgstr "Ταξινόμηση"
+
+msgid "Summarize"
+msgstr "Σύνοψη"
+
+msgid "View Options"
+msgstr "Επιλογές προβολής"
+
+msgid "File name"
+msgstr "Όνομα αρχείου"
+
+msgid "File base name"
+msgstr "Βασικό όνομα αρχείου"
+
+msgid "File path"
+msgstr "Διαδρομή αρχείου"
+
+msgid "Extension"
+msgstr "Επέκταση"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Created"
+msgstr "Δημιουργήθηκε"
+
+msgid "Modified"
+msgstr "Τροποποιήθηκε"
+
+msgid "Embeds"
+msgstr "Ενσωματώσεις"
+
+msgid "This base can't be read: {error}"
+msgstr "Αυτή η βάση δεν μπορεί να διαβαστεί: {error}"
+
+msgid "Views"
+msgstr "Προβολές"
+
+msgid " (limit {n})"
+msgstr " (όριο {n})"
+
+msgid "Filter"
+msgstr "Φίλτρο"
+
+msgid "Properties"
+msgstr "Ιδιότητες"
+
+msgid "Layout"
+msgstr "Διάταξη"
+
+msgid "Row Height"
+msgstr "Ύψος γραμμής"
+
+msgid "Duplicate View"
+msgstr "Αντίγραφο προβολής"
+
+msgid "Picture Property"
+msgstr "Ιδιότητα εικόνας"
+
+msgid "None"
+msgstr "Καμία"
+
+msgid "Card Size"
+msgstr "Μέγεθος κάρτας"
+
+msgid "Picture Fit"
+msgstr "Προσαρμογή εικόνας"
+
+msgid "Picture Shape"
+msgstr "Σχήμα εικόνας"
+
+msgid "Add Sort"
+msgstr "Προσθήκη ταξινόμησης"
+
+msgid "Clear Sort"
+msgstr "Απαλοιφή ταξινόμησης"
+
+msgid "Reverse Group Order"
+msgstr "Αντιστροφή σειράς ομάδων"
+
+msgid "Add Formula"
+msgstr "Προσθήκη τύπου"
+
+msgid "Edit formula {name}"
+msgstr "Επεξεργασία τύπου {name}"
+
+msgid "Sort Ascending"
+msgstr "Αύξουσα ταξινόμηση"
+
+msgid "Sort Descending"
+msgstr "Φθίνουσα ταξινόμηση"
+
+msgid "Group by This"
+msgstr "Ομαδοποίηση κατά αυτό"
+
+msgid "Edit Formula"
+msgstr "Επεξεργασία τύπου"
+
+msgid "Hide Property"
+msgstr "Απόκρυψη ιδιότητας"
+
+msgid "No value"
+msgstr "Χωρίς τιμή"
+
+msgid "Open in New Tab"
+msgstr "Άνοιγμα σε νέα καρτέλα"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Ο πίνακας εργασιών δείχνει μια στήλη για κάθε τιμή μιας ιδιότητας: επιλέξτε μία για ομαδοποίηση."
+
+msgid "Most rows shown; empty for all."
+msgstr "Μέγιστο πλήθος γραμμών· κενό για όλες."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Αυτή η προβολή"
+
+msgid "All views"
+msgstr "Όλες οι προβολές"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Αυτό το φίλτρο εμφωλεύει ομάδες συνθηκών: θα αντικατασταθεί αν το αποθηκεύσετε εδώ."
+
+msgid "All of these are true"
+msgstr "Όλες είναι αληθείς"
+
+msgid "Any of these is true"
+msgstr "Κάποια είναι αληθής"
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgid "Add Condition"
+msgstr "Προσθήκη συνθήκης"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Παραδείγματα: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Τύπος"
+
+msgid "Name"
+msgstr "Όνομα"
+
+msgid "Names and functions"
+msgstr "Ονόματα και συναρτήσεις"
+
+msgid "Average"
+msgstr "Μέσος όρος"
+
+msgid "Min"
+msgstr "Ελάχ."
+
+msgid "Max"
+msgstr "Μέγ."
+
+msgid "Sum"
+msgstr "Άθροισμα"
+
+msgid "Range"
+msgstr "Εύρος"
+
+msgid "Median"
+msgstr "Διάμεσος"
+
+msgid "Standard deviation"
+msgstr "Τυπική απόκλιση"
+
+msgid "Earliest"
+msgstr "Παλαιότερη"
+
+msgid "Latest"
+msgstr "Νεότερη"
+
+msgid "Checked"
+msgstr "Επιλεγμένα"
+
+msgid "Unchecked"
+msgstr "Μη επιλεγμένα"
+
+msgid "Empty"
+msgstr "Κενά"
+
+msgid "Filled"
+msgstr "Συμπληρωμένα"
+
+msgid "Unique"
+msgstr "Μοναδικά"
+
+msgid "Base — click to show it here"
+msgstr "Βάση — κάντε κλικ για να εμφανιστεί εδώ"
+
+msgid "Table"
+msgstr "Πίνακας"
+
+msgid "Cards"
+msgstr "Κάρτες"
+
+msgid "Board"
+msgstr "Πίνακας εργασιών"
+
+msgid "Short"
+msgstr "Χαμηλό"
+
+msgid "Medium"
+msgstr "Μεσαίο"
+
+msgid "Tall"
+msgstr "Ψηλό"
+
+msgid "Extra tall"
+msgstr "Πολύ ψηλό"
+
+msgid "Small"
+msgstr "Μικρό"
+
+msgid "Large"
+msgstr "Μεγάλο"
+
+msgid "Cover"
+msgstr "Κάλυψη"
+
+msgid "Contain"
+msgstr "Προσαρμογή"
+
+msgid "Wide"
+msgstr "Φαρδύ"
+
+msgid "Landscape"
+msgstr "Οριζόντιο"
+
+msgid "Square"
+msgstr "Τετράγωνο"
+
+msgid "Portrait"
+msgstr "Κατακόρυφο"
+
+msgid "Add Base…"
+msgstr "Προσθήκη βάσης…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} αποτέλεσμα"
+msgstr[1] "{n} αποτελέσματα"

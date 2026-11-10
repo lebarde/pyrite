@@ -3518,3 +3518,353 @@ msgstr "Roghnaigh grúpa…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "tá an canbhás seo inléite amháin (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Cuir bonn leis an gcanbhás"
+
+msgid "Add View"
+msgstr "Cuir amharc leis"
+
+msgid "Bases"
+msgstr "Boinn"
+
+msgid "Check Formula"
+msgstr "Seiceáil an fhoirmle"
+
+msgid "Choose Properties"
+msgstr "Roghnaigh airíonna"
+
+msgid "Copy Cells"
+msgstr "Cóipeáil cealla"
+
+msgid "Copy Results"
+msgstr "Cóipeáil torthaí"
+
+msgid "Delete View"
+msgstr "Scrios an t-amharc"
+
+msgid "Edit Cell"
+msgstr "Cuir an chill in eagar"
+
+msgid "Embed Base"
+msgstr "Leabaigh bonn"
+
+msgid "Export as CSV"
+msgstr "Easpórtáil mar CSV"
+
+msgid "Fold Group"
+msgstr "Laghdaigh an grúpa"
+
+msgid "Group By"
+msgstr "Grúpáil de réir"
+
+msgid "Insert Base Block"
+msgstr "Ionsáigh bloc boinn"
+
+msgid "Limit Results"
+msgstr "Teorannaigh na torthaí"
+
+msgid "Make Default View"
+msgstr "Déan réamhamharc de"
+
+msgid "New Base"
+msgstr "Bonn nua"
+
+msgid "New Item"
+msgstr "Mír nua"
+
+msgid "Open Base"
+msgstr "Oscail bonn"
+
+msgid "Order Groups"
+msgstr "Ordaigh na grúpaí"
+
+msgid "Paste Cells"
+msgstr "Greamaigh cealla"
+
+msgid "Query Base"
+msgstr "Fiosraigh an bonn"
+
+msgid "Rename View"
+msgstr "Athainmnigh an t-amharc"
+
+msgid "Resize Column"
+msgstr "Athraigh leithead an cholúin"
+
+msgid "Search Results"
+msgstr "Cuardaigh sna torthaí"
+
+msgid "Select Cells"
+msgstr "Roghnaigh cealla"
+
+msgid "Set Filter"
+msgstr "Socraigh scagaire"
+
+msgid "Set Formula"
+msgstr "Socraigh foirmle"
+
+msgid "Show as Board"
+msgstr "Taispeáin mar chlár"
+
+msgid "Show as Cards"
+msgstr "Taispeáin mar chártaí"
+
+msgid "Show as List"
+msgstr "Taispeáin mar liosta"
+
+msgid "Show as Table"
+msgstr "Taispeáin mar tábla"
+
+msgid "Show View"
+msgstr "Taispeáin an t-amharc"
+
+msgid "Sort"
+msgstr "Sórtáil"
+
+msgid "Summarize"
+msgstr "Achoimrigh"
+
+msgid "View Options"
+msgstr "Roghanna amhairc"
+
+msgid "File name"
+msgstr "Ainm an chomhaid"
+
+msgid "File base name"
+msgstr "Bunainm an chomhaid"
+
+msgid "File path"
+msgstr "Conair an chomhaid"
+
+msgid "Extension"
+msgstr "Iarmhír"
+
+msgid "Size"
+msgstr "Méid"
+
+msgid "Created"
+msgstr "Cruthaithe"
+
+msgid "Modified"
+msgstr "Athraithe"
+
+msgid "Embeds"
+msgstr "Leabuithe"
+
+msgid "This base can't be read: {error}"
+msgstr "Ní féidir an bonn seo a léamh: {error}"
+
+msgid "Views"
+msgstr "Amhairc"
+
+msgid " (limit {n})"
+msgstr " (teorainn {n})"
+
+msgid "Filter"
+msgstr "Scagaire"
+
+msgid "Properties"
+msgstr "Airíonna"
+
+msgid "Layout"
+msgstr "Leagan amach"
+
+msgid "Row Height"
+msgstr "Airde na sraithe"
+
+msgid "Duplicate View"
+msgstr "Dúblaigh an t-amharc"
+
+msgid "Picture Property"
+msgstr "Airí pictiúir"
+
+msgid "None"
+msgstr "Dada"
+
+msgid "Card Size"
+msgstr "Méid an chárta"
+
+msgid "Picture Fit"
+msgstr "Oiriúint an phictiúir"
+
+msgid "Picture Shape"
+msgstr "Cruth an phictiúir"
+
+msgid "Add Sort"
+msgstr "Cuir sórtáil leis"
+
+msgid "Clear Sort"
+msgstr "Glan an sórtáil"
+
+msgid "Reverse Group Order"
+msgstr "Droim ar ais ord na ngrúpaí"
+
+msgid "Add Formula"
+msgstr "Cuir foirmle leis"
+
+msgid "Edit formula {name}"
+msgstr "Cuir foirmle {name} in eagar"
+
+msgid "Sort Ascending"
+msgstr "Sórtáil in ord ardaitheach"
+
+msgid "Sort Descending"
+msgstr "Sórtáil in ord íslitheach"
+
+msgid "Group by This"
+msgstr "Grúpáil de réir seo"
+
+msgid "Edit Formula"
+msgstr "Cuir foirmle in eagar"
+
+msgid "Hide Property"
+msgstr "Folaigh an t-airí"
+
+msgid "No value"
+msgstr "Gan luach"
+
+msgid "Open in New Tab"
+msgstr "Oscail i gcluaisín nua"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Taispeánann clár colún do gach luach d’airí: roghnaigh ceann le grúpáil."
+
+msgid "Most rows shown; empty for all."
+msgstr "An líon is mó sraitheanna; folamh do gach ceann."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "An t-amharc seo"
+
+msgid "All views"
+msgstr "Gach amharc"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Neadaíonn an scagaire seo grúpaí coinníollacha: cuirfear ceann eile ina áit má shábhálann tú anseo é."
+
+msgid "All of these are true"
+msgstr "Tá siad uile fíor"
+
+msgid "Any of these is true"
+msgstr "Tá ceann acu fíor"
+
+msgid "Remove"
+msgstr "Bain"
+
+msgid "Add Condition"
+msgstr "Cuir coinníoll leis"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Samplaí: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Foirmle"
+
+msgid "Name"
+msgstr "Ainm"
+
+msgid "Names and functions"
+msgstr "Ainmneacha agus feidhmeanna"
+
+msgid "Average"
+msgstr "Meán"
+
+msgid "Min"
+msgstr "Íos."
+
+msgid "Max"
+msgstr "Uas."
+
+msgid "Sum"
+msgstr "Suim"
+
+msgid "Range"
+msgstr "Raon"
+
+msgid "Median"
+msgstr "Airmheán"
+
+msgid "Standard deviation"
+msgstr "Diall caighdeánach"
+
+msgid "Earliest"
+msgstr "Is luaithe"
+
+msgid "Latest"
+msgstr "Is déanaí"
+
+msgid "Checked"
+msgstr "Ticeáilte"
+
+msgid "Unchecked"
+msgstr "Gan ticeáil"
+
+msgid "Empty"
+msgstr "Folamh"
+
+msgid "Filled"
+msgstr "Líonta"
+
+msgid "Unique"
+msgstr "Uathúil"
+
+msgid "Base — click to show it here"
+msgstr "Bonn — cliceáil chun é a thaispeáint anseo"
+
+msgid "Table"
+msgstr "Tábla"
+
+msgid "Cards"
+msgstr "Cártaí"
+
+msgid "Board"
+msgstr "Clár"
+
+msgid "Short"
+msgstr "Íseal"
+
+msgid "Medium"
+msgstr "Meánach"
+
+msgid "Tall"
+msgstr "Ard"
+
+msgid "Extra tall"
+msgstr "An-ard"
+
+msgid "Small"
+msgstr "Beag"
+
+msgid "Large"
+msgstr "Mór"
+
+msgid "Cover"
+msgstr "Clúdaigh"
+
+msgid "Contain"
+msgstr "Coinnigh istigh"
+
+msgid "Wide"
+msgstr "Leathan"
+
+msgid "Landscape"
+msgstr "Tírdhreach"
+
+msgid "Square"
+msgstr "Cearnach"
+
+msgid "Portrait"
+msgstr "Portráid"
+
+msgid "Add Base…"
+msgstr "Cuir bonn leis…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} toradh"
+msgstr[1] "{n} thoradh"
+msgstr[2] "{n} thoradh"
+msgstr[3] "{n} dtoradh"
+msgstr[4] "{n} toradh"

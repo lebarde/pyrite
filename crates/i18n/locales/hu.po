@@ -3509,3 +3509,350 @@ msgstr "Válassz csoportot…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "ez a vászon csak olvasható (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Bázis hozzáadása a vászonhoz"
+
+msgid "Add View"
+msgstr "Nézet hozzáadása"
+
+msgid "Bases"
+msgstr "Bázisok"
+
+msgid "Check Formula"
+msgstr "Képlet ellenőrzése"
+
+msgid "Choose Properties"
+msgstr "Tulajdonságok kiválasztása"
+
+msgid "Copy Cells"
+msgstr "Cellák másolása"
+
+msgid "Copy Results"
+msgstr "Eredmények másolása"
+
+msgid "Delete View"
+msgstr "Nézet törlése"
+
+msgid "Edit Cell"
+msgstr "Cella szerkesztése"
+
+msgid "Embed Base"
+msgstr "Bázis beágyazása"
+
+msgid "Export as CSV"
+msgstr "Exportálás CSV-ként"
+
+msgid "Fold Group"
+msgstr "Csoport összecsukása"
+
+msgid "Group By"
+msgstr "Csoportosítás"
+
+msgid "Insert Base Block"
+msgstr "Bázisblokk beszúrása"
+
+msgid "Limit Results"
+msgstr "Eredmények korlátozása"
+
+msgid "Make Default View"
+msgstr "Alapértelmezett nézet"
+
+msgid "New Base"
+msgstr "Új bázis"
+
+msgid "New Item"
+msgstr "Új elem"
+
+msgid "Open Base"
+msgstr "Bázis megnyitása"
+
+msgid "Order Groups"
+msgstr "Csoportok sorrendje"
+
+msgid "Paste Cells"
+msgstr "Cellák beillesztése"
+
+msgid "Query Base"
+msgstr "Bázis lekérdezése"
+
+msgid "Rename View"
+msgstr "Nézet átnevezése"
+
+msgid "Resize Column"
+msgstr "Oszlopszélesség"
+
+msgid "Search Results"
+msgstr "Keresés az eredményekben"
+
+msgid "Select Cells"
+msgstr "Cellák kijelölése"
+
+msgid "Set Filter"
+msgstr "Szűrő beállítása"
+
+msgid "Set Formula"
+msgstr "Képlet beállítása"
+
+msgid "Show as Board"
+msgstr "Megjelenítés táblaként"
+
+msgid "Show as Cards"
+msgstr "Megjelenítés kártyaként"
+
+msgid "Show as List"
+msgstr "Megjelenítés listaként"
+
+msgid "Show as Table"
+msgstr "Megjelenítés táblázatként"
+
+msgid "Show View"
+msgstr "Nézet megjelenítése"
+
+msgid "Sort"
+msgstr "Rendezés"
+
+msgid "Summarize"
+msgstr "Összegzés"
+
+msgid "View Options"
+msgstr "Nézet beállításai"
+
+msgid "File name"
+msgstr "Fájlnév"
+
+msgid "File base name"
+msgstr "Fájl alapneve"
+
+msgid "File path"
+msgstr "Fájl elérési útja"
+
+msgid "Extension"
+msgstr "Kiterjesztés"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Created"
+msgstr "Létrehozva"
+
+msgid "Modified"
+msgstr "Módosítva"
+
+msgid "Embeds"
+msgstr "Beágyazások"
+
+msgid "This base can't be read: {error}"
+msgstr "Ez a bázis nem olvasható: {error}"
+
+msgid "Views"
+msgstr "Nézetek"
+
+msgid " (limit {n})"
+msgstr " (korlát: {n})"
+
+msgid "Filter"
+msgstr "Szűrő"
+
+msgid "Properties"
+msgstr "Tulajdonságok"
+
+msgid "Layout"
+msgstr "Elrendezés"
+
+msgid "Row Height"
+msgstr "Sormagasság"
+
+msgid "Duplicate View"
+msgstr "Nézet másolása"
+
+msgid "Picture Property"
+msgstr "Kép tulajdonság"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "Card Size"
+msgstr "Kártyaméret"
+
+msgid "Picture Fit"
+msgstr "Kép illesztése"
+
+msgid "Picture Shape"
+msgstr "Kép alakja"
+
+msgid "Add Sort"
+msgstr "Rendezés hozzáadása"
+
+msgid "Clear Sort"
+msgstr "Rendezés törlése"
+
+msgid "Reverse Group Order"
+msgstr "Csoportsorrend megfordítása"
+
+msgid "Add Formula"
+msgstr "Képlet hozzáadása"
+
+msgid "Edit formula {name}"
+msgstr "{name} képlet szerkesztése"
+
+msgid "Sort Ascending"
+msgstr "Rendezés növekvően"
+
+msgid "Sort Descending"
+msgstr "Rendezés csökkenően"
+
+msgid "Group by This"
+msgstr "Csoportosítás e szerint"
+
+msgid "Edit Formula"
+msgstr "Képlet szerkesztése"
+
+msgid "Hide Property"
+msgstr "Tulajdonság elrejtése"
+
+msgid "No value"
+msgstr "Nincs érték"
+
+msgid "Open in New Tab"
+msgstr "Megnyitás új lapon"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "A tábla egy tulajdonság minden értékéhez oszlopot mutat: válasszon egyet a csoportosításhoz."
+
+msgid "Most rows shown; empty for all."
+msgstr "A megjelenített sorok legnagyobb száma; üres: mind."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Ez a nézet"
+
+msgid "All views"
+msgstr "Minden nézet"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Ez a szűrő feltételcsoportokat ágyaz egymásba: ha itt menti, lecserélődik."
+
+msgid "All of these are true"
+msgstr "Mind igaz"
+
+msgid "Any of these is true"
+msgstr "Valamelyik igaz"
+
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgid "Add Condition"
+msgstr "Feltétel hozzáadása"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Példák: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Képlet"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Names and functions"
+msgstr "Nevek és függvények"
+
+msgid "Average"
+msgstr "Átlag"
+
+msgid "Min"
+msgstr "Min."
+
+msgid "Max"
+msgstr "Max."
+
+msgid "Sum"
+msgstr "Összeg"
+
+msgid "Range"
+msgstr "Terjedelem"
+
+msgid "Median"
+msgstr "Medián"
+
+msgid "Standard deviation"
+msgstr "Szórás"
+
+msgid "Earliest"
+msgstr "Legkorábbi"
+
+msgid "Latest"
+msgstr "Legkésőbbi"
+
+msgid "Checked"
+msgstr "Bejelölt"
+
+msgid "Unchecked"
+msgstr "Nem bejelölt"
+
+msgid "Empty"
+msgstr "Üres"
+
+msgid "Filled"
+msgstr "Kitöltött"
+
+msgid "Unique"
+msgstr "Egyedi"
+
+msgid "Base — click to show it here"
+msgstr "Bázis – kattintson, hogy itt jelenjen meg"
+
+msgid "Table"
+msgstr "Táblázat"
+
+msgid "Cards"
+msgstr "Kártyák"
+
+msgid "Board"
+msgstr "Tábla"
+
+msgid "Short"
+msgstr "Alacsony"
+
+msgid "Medium"
+msgstr "Közepes"
+
+msgid "Tall"
+msgstr "Magas"
+
+msgid "Extra tall"
+msgstr "Nagyon magas"
+
+msgid "Small"
+msgstr "Kicsi"
+
+msgid "Large"
+msgstr "Nagy"
+
+msgid "Cover"
+msgstr "Kitöltés"
+
+msgid "Contain"
+msgstr "Beillesztés"
+
+msgid "Wide"
+msgstr "Széles"
+
+msgid "Landscape"
+msgstr "Fekvő"
+
+msgid "Square"
+msgstr "Négyzet"
+
+msgid "Portrait"
+msgstr "Álló"
+
+msgid "Add Base…"
+msgstr "Bázis hozzáadása…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} találat"
+msgstr[1] "{n} találat"

@@ -3513,3 +3513,350 @@ msgstr "Pumili ng grupo…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "read-only ang canvas na ito (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Idagdag ang base sa canvas"
+
+msgid "Add View"
+msgstr "Magdagdag ng view"
+
+msgid "Bases"
+msgstr "Mga base"
+
+msgid "Check Formula"
+msgstr "Suriin ang formula"
+
+msgid "Choose Properties"
+msgstr "Pumili ng mga property"
+
+msgid "Copy Cells"
+msgstr "Kopyahin ang mga cell"
+
+msgid "Copy Results"
+msgstr "Kopyahin ang mga resulta"
+
+msgid "Delete View"
+msgstr "Burahin ang view"
+
+msgid "Edit Cell"
+msgstr "I-edit ang cell"
+
+msgid "Embed Base"
+msgstr "I-embed ang base"
+
+msgid "Export as CSV"
+msgstr "I-export bilang CSV"
+
+msgid "Fold Group"
+msgstr "I-collapse ang grupo"
+
+msgid "Group By"
+msgstr "Igrupo ayon sa"
+
+msgid "Insert Base Block"
+msgstr "Magsingit ng base block"
+
+msgid "Limit Results"
+msgstr "Limitahan ang mga resulta"
+
+msgid "Make Default View"
+msgstr "Gawing default na view"
+
+msgid "New Base"
+msgstr "Bagong base"
+
+msgid "New Item"
+msgstr "Bagong item"
+
+msgid "Open Base"
+msgstr "Buksan ang base"
+
+msgid "Order Groups"
+msgstr "Ayusin ang mga grupo"
+
+msgid "Paste Cells"
+msgstr "I-paste ang mga cell"
+
+msgid "Query Base"
+msgstr "I-query ang base"
+
+msgid "Rename View"
+msgstr "Palitan ang pangalan ng view"
+
+msgid "Resize Column"
+msgstr "Baguhin ang lapad ng column"
+
+msgid "Search Results"
+msgstr "Maghanap sa mga resulta"
+
+msgid "Select Cells"
+msgstr "Pumili ng mga cell"
+
+msgid "Set Filter"
+msgstr "Itakda ang filter"
+
+msgid "Set Formula"
+msgstr "Itakda ang formula"
+
+msgid "Show as Board"
+msgstr "Ipakita bilang board"
+
+msgid "Show as Cards"
+msgstr "Ipakita bilang mga card"
+
+msgid "Show as List"
+msgstr "Ipakita bilang listahan"
+
+msgid "Show as Table"
+msgstr "Ipakita bilang table"
+
+msgid "Show View"
+msgstr "Ipakita ang view"
+
+msgid "Sort"
+msgstr "Ayusin"
+
+msgid "Summarize"
+msgstr "Ibuod"
+
+msgid "View Options"
+msgstr "Mga opsyon ng view"
+
+msgid "File name"
+msgstr "Pangalan ng file"
+
+msgid "File base name"
+msgstr "Base name ng file"
+
+msgid "File path"
+msgstr "Path ng file"
+
+msgid "Extension"
+msgstr "Extension"
+
+msgid "Size"
+msgstr "Laki"
+
+msgid "Created"
+msgstr "Ginawa"
+
+msgid "Modified"
+msgstr "Binago"
+
+msgid "Embeds"
+msgstr "Mga embed"
+
+msgid "This base can't be read: {error}"
+msgstr "Hindi mabasa ang base na ito: {error}"
+
+msgid "Views"
+msgstr "Mga view"
+
+msgid " (limit {n})"
+msgstr " (limitasyon {n})"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Properties"
+msgstr "Mga property"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Row Height"
+msgstr "Taas ng row"
+
+msgid "Duplicate View"
+msgstr "Doblehin ang view"
+
+msgid "Picture Property"
+msgstr "Property ng larawan"
+
+msgid "None"
+msgstr "Wala"
+
+msgid "Card Size"
+msgstr "Laki ng card"
+
+msgid "Picture Fit"
+msgstr "Pagkakasya ng larawan"
+
+msgid "Picture Shape"
+msgstr "Hugis ng larawan"
+
+msgid "Add Sort"
+msgstr "Magdagdag ng pagkakasunod"
+
+msgid "Clear Sort"
+msgstr "I-clear ang pagkakasunod"
+
+msgid "Reverse Group Order"
+msgstr "Baligtarin ang ayos ng mga grupo"
+
+msgid "Add Formula"
+msgstr "Magdagdag ng formula"
+
+msgid "Edit formula {name}"
+msgstr "I-edit ang formula {name}"
+
+msgid "Sort Ascending"
+msgstr "Ayusin pataas"
+
+msgid "Sort Descending"
+msgstr "Ayusin pababa"
+
+msgid "Group by This"
+msgstr "Igrupo ayon dito"
+
+msgid "Edit Formula"
+msgstr "I-edit ang formula"
+
+msgid "Hide Property"
+msgstr "Itago ang property"
+
+msgid "No value"
+msgstr "Walang halaga"
+
+msgid "Open in New Tab"
+msgstr "Buksan sa bagong tab"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Nagpapakita ang board ng column para sa bawat halaga ng isang property: pumili ng isa para sa pagpapangkat."
+
+msgid "Most rows shown; empty for all."
+msgstr "Pinakamaraming row na ipapakita; walang laman para sa lahat."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Ang view na ito"
+
+msgid "All views"
+msgstr "Lahat ng view"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Ang filter na ito ay may nakapaloob na mga grupo ng kondisyon: mapapalitan ito kung ise-save mo rito."
+
+msgid "All of these are true"
+msgstr "Totoo lahat"
+
+msgid "Any of these is true"
+msgstr "Totoo ang isa"
+
+msgid "Remove"
+msgstr "Alisin"
+
+msgid "Add Condition"
+msgstr "Magdagdag ng kondisyon"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Mga halimbawa: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "Name"
+msgstr "Pangalan"
+
+msgid "Names and functions"
+msgstr "Mga pangalan at function"
+
+msgid "Average"
+msgstr "Average"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Sum"
+msgstr "Kabuuan"
+
+msgid "Range"
+msgstr "Saklaw"
+
+msgid "Median"
+msgstr "Median"
+
+msgid "Standard deviation"
+msgstr "Standard deviation"
+
+msgid "Earliest"
+msgstr "Pinakamaaga"
+
+msgid "Latest"
+msgstr "Pinakahuli"
+
+msgid "Checked"
+msgstr "May tsek"
+
+msgid "Unchecked"
+msgstr "Walang tsek"
+
+msgid "Empty"
+msgstr "Walang laman"
+
+msgid "Filled"
+msgstr "May laman"
+
+msgid "Unique"
+msgstr "Natatangi"
+
+msgid "Base — click to show it here"
+msgstr "Base — i-click para ipakita ito rito"
+
+msgid "Table"
+msgstr "Table"
+
+msgid "Cards"
+msgstr "Mga card"
+
+msgid "Board"
+msgstr "Board"
+
+msgid "Short"
+msgstr "Maikli"
+
+msgid "Medium"
+msgstr "Katamtaman"
+
+msgid "Tall"
+msgstr "Mataas"
+
+msgid "Extra tall"
+msgstr "Napakataas"
+
+msgid "Small"
+msgstr "Maliit"
+
+msgid "Large"
+msgstr "Malaki"
+
+msgid "Cover"
+msgstr "Takpan"
+
+msgid "Contain"
+msgstr "Ipaloob"
+
+msgid "Wide"
+msgstr "Malapad"
+
+msgid "Landscape"
+msgstr "Landscape"
+
+msgid "Square"
+msgstr "Parisukat"
+
+msgid "Portrait"
+msgstr "Portrait"
+
+msgid "Add Base…"
+msgstr "Magdagdag ng base…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} resulta"
+msgstr[1] "{n} na resulta"

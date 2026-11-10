@@ -3490,3 +3490,349 @@ msgstr "选择分组…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "此画布为只读（canvas.setReadOnly）"
+
+msgid "Add Base to Canvas"
+msgstr "将数据库添加到画布"
+
+msgid "Add View"
+msgstr "添加视图"
+
+msgid "Bases"
+msgstr "数据库"
+
+msgid "Check Formula"
+msgstr "检查公式"
+
+msgid "Choose Properties"
+msgstr "选择属性"
+
+msgid "Copy Cells"
+msgstr "复制单元格"
+
+msgid "Copy Results"
+msgstr "复制结果"
+
+msgid "Delete View"
+msgstr "删除视图"
+
+msgid "Edit Cell"
+msgstr "编辑单元格"
+
+msgid "Embed Base"
+msgstr "嵌入数据库"
+
+msgid "Export as CSV"
+msgstr "导出为 CSV"
+
+msgid "Fold Group"
+msgstr "折叠分组"
+
+msgid "Group By"
+msgstr "分组依据"
+
+msgid "Insert Base Block"
+msgstr "插入数据库代码块"
+
+msgid "Limit Results"
+msgstr "限制结果"
+
+msgid "Make Default View"
+msgstr "设为默认视图"
+
+msgid "New Base"
+msgstr "新建数据库"
+
+msgid "New Item"
+msgstr "新建条目"
+
+msgid "Open Base"
+msgstr "打开数据库"
+
+msgid "Order Groups"
+msgstr "排列分组"
+
+msgid "Paste Cells"
+msgstr "粘贴单元格"
+
+msgid "Query Base"
+msgstr "查询数据库"
+
+msgid "Rename View"
+msgstr "重命名视图"
+
+msgid "Resize Column"
+msgstr "调整列宽"
+
+msgid "Search Results"
+msgstr "在结果中搜索"
+
+msgid "Select Cells"
+msgstr "选择单元格"
+
+msgid "Set Filter"
+msgstr "设置筛选"
+
+msgid "Set Formula"
+msgstr "设置公式"
+
+msgid "Show as Board"
+msgstr "显示为看板"
+
+msgid "Show as Cards"
+msgstr "显示为卡片"
+
+msgid "Show as List"
+msgstr "显示为列表"
+
+msgid "Show as Table"
+msgstr "显示为表格"
+
+msgid "Show View"
+msgstr "显示视图"
+
+msgid "Sort"
+msgstr "排序"
+
+msgid "Summarize"
+msgstr "汇总"
+
+msgid "View Options"
+msgstr "视图选项"
+
+msgid "File name"
+msgstr "文件名"
+
+msgid "File base name"
+msgstr "文件基本名"
+
+msgid "File path"
+msgstr "文件路径"
+
+msgid "Extension"
+msgstr "扩展名"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Created"
+msgstr "创建时间"
+
+msgid "Modified"
+msgstr "修改时间"
+
+msgid "Embeds"
+msgstr "嵌入"
+
+msgid "This base can't be read: {error}"
+msgstr "无法读取此数据库：{error}"
+
+msgid "Views"
+msgstr "视图"
+
+msgid " (limit {n})"
+msgstr "（上限 {n}）"
+
+msgid "Filter"
+msgstr "筛选"
+
+msgid "Properties"
+msgstr "属性"
+
+msgid "Layout"
+msgstr "布局"
+
+msgid "Row Height"
+msgstr "行高"
+
+msgid "Duplicate View"
+msgstr "复制视图"
+
+msgid "Picture Property"
+msgstr "图片属性"
+
+msgid "None"
+msgstr "无"
+
+msgid "Card Size"
+msgstr "卡片大小"
+
+msgid "Picture Fit"
+msgstr "图片适应"
+
+msgid "Picture Shape"
+msgstr "图片形状"
+
+msgid "Add Sort"
+msgstr "添加排序"
+
+msgid "Clear Sort"
+msgstr "清除排序"
+
+msgid "Reverse Group Order"
+msgstr "反转分组顺序"
+
+msgid "Add Formula"
+msgstr "添加公式"
+
+msgid "Edit formula {name}"
+msgstr "编辑公式 {name}"
+
+msgid "Sort Ascending"
+msgstr "升序排列"
+
+msgid "Sort Descending"
+msgstr "降序排列"
+
+msgid "Group by This"
+msgstr "按此分组"
+
+msgid "Edit Formula"
+msgstr "编辑公式"
+
+msgid "Hide Property"
+msgstr "隐藏属性"
+
+msgid "No value"
+msgstr "无值"
+
+msgid "Open in New Tab"
+msgstr "在新标签页中打开"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "看板为属性的每个值显示一列：请选择一个属性来分组。"
+
+msgid "Most rows shown; empty for all."
+msgstr "最多显示的行数；留空则全部显示。"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "This view"
+msgstr "此视图"
+
+msgid "All views"
+msgstr "所有视图"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "此筛选嵌套了条件组：如果在此保存，它将被替换。"
+
+msgid "All of these are true"
+msgstr "全部为真"
+
+msgid "Any of these is true"
+msgstr "任一为真"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Add Condition"
+msgstr "添加条件"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "示例：status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "公式"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Names and functions"
+msgstr "名称和函数"
+
+msgid "Average"
+msgstr "平均值"
+
+msgid "Min"
+msgstr "最小值"
+
+msgid "Max"
+msgstr "最大值"
+
+msgid "Sum"
+msgstr "求和"
+
+msgid "Range"
+msgstr "范围"
+
+msgid "Median"
+msgstr "中位数"
+
+msgid "Standard deviation"
+msgstr "标准差"
+
+msgid "Earliest"
+msgstr "最早"
+
+msgid "Latest"
+msgstr "最晚"
+
+msgid "Checked"
+msgstr "已勾选"
+
+msgid "Unchecked"
+msgstr "未勾选"
+
+msgid "Empty"
+msgstr "空"
+
+msgid "Filled"
+msgstr "已填写"
+
+msgid "Unique"
+msgstr "唯一值"
+
+msgid "Base — click to show it here"
+msgstr "数据库 — 点击以在此显示"
+
+msgid "Table"
+msgstr "表格"
+
+msgid "Cards"
+msgstr "卡片"
+
+msgid "Board"
+msgstr "看板"
+
+msgid "Short"
+msgstr "矮"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Tall"
+msgstr "高"
+
+msgid "Extra tall"
+msgstr "特高"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Cover"
+msgstr "填满"
+
+msgid "Contain"
+msgstr "适应"
+
+msgid "Wide"
+msgstr "宽幅"
+
+msgid "Landscape"
+msgstr "横向"
+
+msgid "Square"
+msgstr "正方形"
+
+msgid "Portrait"
+msgstr "纵向"
+
+msgid "Add Base…"
+msgstr "添加数据库…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} 个结果"

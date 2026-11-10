@@ -3500,3 +3500,349 @@ msgstr "Chọn một nhóm…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "bảng vẽ này chỉ đọc (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Thêm cơ sở vào canvas"
+
+msgid "Add View"
+msgstr "Thêm chế độ xem"
+
+msgid "Bases"
+msgstr "Cơ sở"
+
+msgid "Check Formula"
+msgstr "Kiểm tra công thức"
+
+msgid "Choose Properties"
+msgstr "Chọn thuộc tính"
+
+msgid "Copy Cells"
+msgstr "Sao chép ô"
+
+msgid "Copy Results"
+msgstr "Sao chép kết quả"
+
+msgid "Delete View"
+msgstr "Xóa chế độ xem"
+
+msgid "Edit Cell"
+msgstr "Sửa ô"
+
+msgid "Embed Base"
+msgstr "Nhúng cơ sở"
+
+msgid "Export as CSV"
+msgstr "Xuất dưới dạng CSV"
+
+msgid "Fold Group"
+msgstr "Thu gọn nhóm"
+
+msgid "Group By"
+msgstr "Nhóm theo"
+
+msgid "Insert Base Block"
+msgstr "Chèn khối cơ sở"
+
+msgid "Limit Results"
+msgstr "Giới hạn kết quả"
+
+msgid "Make Default View"
+msgstr "Đặt làm chế độ xem mặc định"
+
+msgid "New Base"
+msgstr "Cơ sở mới"
+
+msgid "New Item"
+msgstr "Mục mới"
+
+msgid "Open Base"
+msgstr "Mở cơ sở"
+
+msgid "Order Groups"
+msgstr "Sắp xếp nhóm"
+
+msgid "Paste Cells"
+msgstr "Dán ô"
+
+msgid "Query Base"
+msgstr "Truy vấn cơ sở"
+
+msgid "Rename View"
+msgstr "Đổi tên chế độ xem"
+
+msgid "Resize Column"
+msgstr "Đổi độ rộng cột"
+
+msgid "Search Results"
+msgstr "Tìm trong kết quả"
+
+msgid "Select Cells"
+msgstr "Chọn ô"
+
+msgid "Set Filter"
+msgstr "Đặt bộ lọc"
+
+msgid "Set Formula"
+msgstr "Đặt công thức"
+
+msgid "Show as Board"
+msgstr "Hiển thị dạng bảng"
+
+msgid "Show as Cards"
+msgstr "Hiển thị dạng thẻ"
+
+msgid "Show as List"
+msgstr "Hiển thị dạng danh sách"
+
+msgid "Show as Table"
+msgstr "Hiển thị dạng bảng tính"
+
+msgid "Show View"
+msgstr "Hiển thị chế độ xem"
+
+msgid "Sort"
+msgstr "Sắp xếp"
+
+msgid "Summarize"
+msgstr "Tóm tắt"
+
+msgid "View Options"
+msgstr "Tùy chọn chế độ xem"
+
+msgid "File name"
+msgstr "Tên tệp"
+
+msgid "File base name"
+msgstr "Tên gốc của tệp"
+
+msgid "File path"
+msgstr "Đường dẫn tệp"
+
+msgid "Extension"
+msgstr "Phần mở rộng"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Created"
+msgstr "Đã tạo"
+
+msgid "Modified"
+msgstr "Đã sửa"
+
+msgid "Embeds"
+msgstr "Nội dung nhúng"
+
+msgid "This base can't be read: {error}"
+msgstr "Không đọc được cơ sở này: {error}"
+
+msgid "Views"
+msgstr "Chế độ xem"
+
+msgid " (limit {n})"
+msgstr " (giới hạn {n})"
+
+msgid "Filter"
+msgstr "Bộ lọc"
+
+msgid "Properties"
+msgstr "Thuộc tính"
+
+msgid "Layout"
+msgstr "Bố cục"
+
+msgid "Row Height"
+msgstr "Chiều cao hàng"
+
+msgid "Duplicate View"
+msgstr "Nhân bản chế độ xem"
+
+msgid "Picture Property"
+msgstr "Thuộc tính ảnh"
+
+msgid "None"
+msgstr "Không có"
+
+msgid "Card Size"
+msgstr "Kích thước thẻ"
+
+msgid "Picture Fit"
+msgstr "Căn chỉnh ảnh"
+
+msgid "Picture Shape"
+msgstr "Hình dạng ảnh"
+
+msgid "Add Sort"
+msgstr "Thêm sắp xếp"
+
+msgid "Clear Sort"
+msgstr "Xóa sắp xếp"
+
+msgid "Reverse Group Order"
+msgstr "Đảo thứ tự nhóm"
+
+msgid "Add Formula"
+msgstr "Thêm công thức"
+
+msgid "Edit formula {name}"
+msgstr "Sửa công thức {name}"
+
+msgid "Sort Ascending"
+msgstr "Sắp xếp tăng dần"
+
+msgid "Sort Descending"
+msgstr "Sắp xếp giảm dần"
+
+msgid "Group by This"
+msgstr "Nhóm theo mục này"
+
+msgid "Edit Formula"
+msgstr "Sửa công thức"
+
+msgid "Hide Property"
+msgstr "Ẩn thuộc tính"
+
+msgid "No value"
+msgstr "Không có giá trị"
+
+msgid "Open in New Tab"
+msgstr "Mở trong thẻ mới"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Bảng hiển thị một cột cho mỗi giá trị của một thuộc tính: hãy chọn một thuộc tính để nhóm."
+
+msgid "Most rows shown; empty for all."
+msgstr "Số hàng tối đa hiển thị; để trống cho tất cả."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Chế độ xem này"
+
+msgid "All views"
+msgstr "Mọi chế độ xem"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Bộ lọc này lồng các nhóm điều kiện: nó sẽ bị thay thế nếu bạn lưu ở đây."
+
+msgid "All of these are true"
+msgstr "Tất cả đều đúng"
+
+msgid "Any of these is true"
+msgstr "Có một điều đúng"
+
+msgid "Remove"
+msgstr "Gỡ bỏ"
+
+msgid "Add Condition"
+msgstr "Thêm điều kiện"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Ví dụ: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Công thức"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Names and functions"
+msgstr "Tên và hàm"
+
+msgid "Average"
+msgstr "Trung bình"
+
+msgid "Min"
+msgstr "Nhỏ nhất"
+
+msgid "Max"
+msgstr "Lớn nhất"
+
+msgid "Sum"
+msgstr "Tổng"
+
+msgid "Range"
+msgstr "Khoảng"
+
+msgid "Median"
+msgstr "Trung vị"
+
+msgid "Standard deviation"
+msgstr "Độ lệch chuẩn"
+
+msgid "Earliest"
+msgstr "Sớm nhất"
+
+msgid "Latest"
+msgstr "Muộn nhất"
+
+msgid "Checked"
+msgstr "Đã đánh dấu"
+
+msgid "Unchecked"
+msgstr "Chưa đánh dấu"
+
+msgid "Empty"
+msgstr "Trống"
+
+msgid "Filled"
+msgstr "Đã điền"
+
+msgid "Unique"
+msgstr "Duy nhất"
+
+msgid "Base — click to show it here"
+msgstr "Cơ sở — nhấp để hiển thị ở đây"
+
+msgid "Table"
+msgstr "Bảng tính"
+
+msgid "Cards"
+msgstr "Thẻ"
+
+msgid "Board"
+msgstr "Bảng"
+
+msgid "Short"
+msgstr "Thấp"
+
+msgid "Medium"
+msgstr "Vừa"
+
+msgid "Tall"
+msgstr "Cao"
+
+msgid "Extra tall"
+msgstr "Rất cao"
+
+msgid "Small"
+msgstr "Nhỏ"
+
+msgid "Large"
+msgstr "Lớn"
+
+msgid "Cover"
+msgstr "Phủ kín"
+
+msgid "Contain"
+msgstr "Vừa khung"
+
+msgid "Wide"
+msgstr "Rộng"
+
+msgid "Landscape"
+msgstr "Ngang"
+
+msgid "Square"
+msgstr "Vuông"
+
+msgid "Portrait"
+msgstr "Dọc"
+
+msgid "Add Base…"
+msgstr "Thêm cơ sở…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} kết quả"

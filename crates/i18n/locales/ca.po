@@ -3510,3 +3510,350 @@ msgstr "Tria un grup…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "aquest llenç és només de lectura (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Afegeix una base al llenç"
+
+msgid "Add View"
+msgstr "Afegeix una vista"
+
+msgid "Bases"
+msgstr "Bases"
+
+msgid "Check Formula"
+msgstr "Comprova la fórmula"
+
+msgid "Choose Properties"
+msgstr "Tria les propietats"
+
+msgid "Copy Cells"
+msgstr "Copia les cel·les"
+
+msgid "Copy Results"
+msgstr "Copia els resultats"
+
+msgid "Delete View"
+msgstr "Suprimeix la vista"
+
+msgid "Edit Cell"
+msgstr "Edita la cel·la"
+
+msgid "Embed Base"
+msgstr "Incrusta la base"
+
+msgid "Export as CSV"
+msgstr "Exporta com a CSV"
+
+msgid "Fold Group"
+msgstr "Plega el grup"
+
+msgid "Group By"
+msgstr "Agrupa per"
+
+msgid "Insert Base Block"
+msgstr "Insereix un bloc de base"
+
+msgid "Limit Results"
+msgstr "Limita els resultats"
+
+msgid "Make Default View"
+msgstr "Fes-la la vista per defecte"
+
+msgid "New Base"
+msgstr "Base nova"
+
+msgid "New Item"
+msgstr "Element nou"
+
+msgid "Open Base"
+msgstr "Obre la base"
+
+msgid "Order Groups"
+msgstr "Ordena els grups"
+
+msgid "Paste Cells"
+msgstr "Enganxa les cel·les"
+
+msgid "Query Base"
+msgstr "Consulta la base"
+
+msgid "Rename View"
+msgstr "Canvia el nom de la vista"
+
+msgid "Resize Column"
+msgstr "Canvia l'amplada de la columna"
+
+msgid "Search Results"
+msgstr "Cerca als resultats"
+
+msgid "Select Cells"
+msgstr "Selecciona cel·les"
+
+msgid "Set Filter"
+msgstr "Defineix el filtre"
+
+msgid "Set Formula"
+msgstr "Defineix la fórmula"
+
+msgid "Show as Board"
+msgstr "Mostra com a tauler"
+
+msgid "Show as Cards"
+msgstr "Mostra com a targetes"
+
+msgid "Show as List"
+msgstr "Mostra com a llista"
+
+msgid "Show as Table"
+msgstr "Mostra com a taula"
+
+msgid "Show View"
+msgstr "Mostra la vista"
+
+msgid "Sort"
+msgstr "Ordena"
+
+msgid "Summarize"
+msgstr "Resumeix"
+
+msgid "View Options"
+msgstr "Opcions de la vista"
+
+msgid "File name"
+msgstr "Nom del fitxer"
+
+msgid "File base name"
+msgstr "Nom base del fitxer"
+
+msgid "File path"
+msgstr "Camí del fitxer"
+
+msgid "Extension"
+msgstr "Extensió"
+
+msgid "Size"
+msgstr "Mida"
+
+msgid "Created"
+msgstr "Creat"
+
+msgid "Modified"
+msgstr "Modificat"
+
+msgid "Embeds"
+msgstr "Incrustacions"
+
+msgid "This base can't be read: {error}"
+msgstr "No es pot llegir aquesta base: {error}"
+
+msgid "Views"
+msgstr "Vistes"
+
+msgid " (limit {n})"
+msgstr " (límit {n})"
+
+msgid "Filter"
+msgstr "Filtre"
+
+msgid "Properties"
+msgstr "Propietats"
+
+msgid "Layout"
+msgstr "Disposició"
+
+msgid "Row Height"
+msgstr "Alçada de fila"
+
+msgid "Duplicate View"
+msgstr "Duplica la vista"
+
+msgid "Picture Property"
+msgstr "Propietat d’imatge"
+
+msgid "None"
+msgstr "Cap"
+
+msgid "Card Size"
+msgstr "Mida de targeta"
+
+msgid "Picture Fit"
+msgstr "Ajust de la imatge"
+
+msgid "Picture Shape"
+msgstr "Forma de la imatge"
+
+msgid "Add Sort"
+msgstr "Afegeix una ordenació"
+
+msgid "Clear Sort"
+msgstr "Esborra l’ordenació"
+
+msgid "Reverse Group Order"
+msgstr "Inverteix l’ordre dels grups"
+
+msgid "Add Formula"
+msgstr "Afegeix una fórmula"
+
+msgid "Edit formula {name}"
+msgstr "Edita la fórmula {name}"
+
+msgid "Sort Ascending"
+msgstr "Ordena ascendentment"
+
+msgid "Sort Descending"
+msgstr "Ordena descendentment"
+
+msgid "Group by This"
+msgstr "Agrupa per aquesta"
+
+msgid "Edit Formula"
+msgstr "Edita la fórmula"
+
+msgid "Hide Property"
+msgstr "Amaga la propietat"
+
+msgid "No value"
+msgstr "Sense valor"
+
+msgid "Open in New Tab"
+msgstr "Obre en una pestanya nova"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Un tauler mostra una columna per a cada valor d’una propietat: tria’n una per agrupar."
+
+msgid "Most rows shown; empty for all."
+msgstr "Màxim de files mostrades; buit per a totes."
+
+msgid "OK"
+msgstr "D’acord"
+
+msgid "This view"
+msgstr "Aquesta vista"
+
+msgid "All views"
+msgstr "Totes les vistes"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Aquest filtre imbrica grups de condicions: se substituirà si el deses aquí."
+
+msgid "All of these are true"
+msgstr "Totes són certes"
+
+msgid "Any of these is true"
+msgstr "Alguna és certa"
+
+msgid "Remove"
+msgstr "Elimina"
+
+msgid "Add Condition"
+msgstr "Afegeix una condició"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Exemples: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Fórmula"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Names and functions"
+msgstr "Noms i funcions"
+
+msgid "Average"
+msgstr "Mitjana"
+
+msgid "Min"
+msgstr "Mín."
+
+msgid "Max"
+msgstr "Màx."
+
+msgid "Sum"
+msgstr "Suma"
+
+msgid "Range"
+msgstr "Rang"
+
+msgid "Median"
+msgstr "Mediana"
+
+msgid "Standard deviation"
+msgstr "Desviació estàndard"
+
+msgid "Earliest"
+msgstr "Més antiga"
+
+msgid "Latest"
+msgstr "Més recent"
+
+msgid "Checked"
+msgstr "Marcades"
+
+msgid "Unchecked"
+msgstr "Sense marcar"
+
+msgid "Empty"
+msgstr "Buides"
+
+msgid "Filled"
+msgstr "Plenes"
+
+msgid "Unique"
+msgstr "Úniques"
+
+msgid "Base — click to show it here"
+msgstr "Base: feu clic per mostrar-la aquí"
+
+msgid "Table"
+msgstr "Taula"
+
+msgid "Cards"
+msgstr "Targetes"
+
+msgid "Board"
+msgstr "Tauler"
+
+msgid "Short"
+msgstr "Baixa"
+
+msgid "Medium"
+msgstr "Mitjana"
+
+msgid "Tall"
+msgstr "Alta"
+
+msgid "Extra tall"
+msgstr "Molt alta"
+
+msgid "Small"
+msgstr "Petita"
+
+msgid "Large"
+msgstr "Gran"
+
+msgid "Cover"
+msgstr "Cobreix"
+
+msgid "Contain"
+msgstr "Encabeix"
+
+msgid "Wide"
+msgstr "Panoràmica"
+
+msgid "Landscape"
+msgstr "Horitzontal"
+
+msgid "Square"
+msgstr "Quadrada"
+
+msgid "Portrait"
+msgstr "Vertical"
+
+msgid "Add Base…"
+msgstr "Afegeix una base…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} resultat"
+msgstr[1] "{n} resultats"

@@ -3510,3 +3510,351 @@ msgstr "Pasirinkite grupę…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "ši drobė skirta tik skaityti (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Pridėti bazę į drobę"
+
+msgid "Add View"
+msgstr "Pridėti rodinį"
+
+msgid "Bases"
+msgstr "Bazės"
+
+msgid "Check Formula"
+msgstr "Tikrinti formulę"
+
+msgid "Choose Properties"
+msgstr "Pasirinkti ypatybes"
+
+msgid "Copy Cells"
+msgstr "Kopijuoti langelius"
+
+msgid "Copy Results"
+msgstr "Kopijuoti rezultatus"
+
+msgid "Delete View"
+msgstr "Ištrinti rodinį"
+
+msgid "Edit Cell"
+msgstr "Redaguoti langelį"
+
+msgid "Embed Base"
+msgstr "Įterpti bazę"
+
+msgid "Export as CSV"
+msgstr "Eksportuoti kaip CSV"
+
+msgid "Fold Group"
+msgstr "Suskleisti grupę"
+
+msgid "Group By"
+msgstr "Grupuoti pagal"
+
+msgid "Insert Base Block"
+msgstr "Įterpti bazės bloką"
+
+msgid "Limit Results"
+msgstr "Riboti rezultatus"
+
+msgid "Make Default View"
+msgstr "Padaryti numatytuoju rodiniu"
+
+msgid "New Base"
+msgstr "Nauja bazė"
+
+msgid "New Item"
+msgstr "Naujas elementas"
+
+msgid "Open Base"
+msgstr "Atidaryti bazę"
+
+msgid "Order Groups"
+msgstr "Rikiuoti grupes"
+
+msgid "Paste Cells"
+msgstr "Įklijuoti langelius"
+
+msgid "Query Base"
+msgstr "Užklausti bazės"
+
+msgid "Rename View"
+msgstr "Pervadinti rodinį"
+
+msgid "Resize Column"
+msgstr "Keisti stulpelio plotį"
+
+msgid "Search Results"
+msgstr "Ieškoti rezultatuose"
+
+msgid "Select Cells"
+msgstr "Žymėti langelius"
+
+msgid "Set Filter"
+msgstr "Nustatyti filtrą"
+
+msgid "Set Formula"
+msgstr "Nustatyti formulę"
+
+msgid "Show as Board"
+msgstr "Rodyti kaip lentą"
+
+msgid "Show as Cards"
+msgstr "Rodyti kaip korteles"
+
+msgid "Show as List"
+msgstr "Rodyti kaip sąrašą"
+
+msgid "Show as Table"
+msgstr "Rodyti kaip lentelę"
+
+msgid "Show View"
+msgstr "Rodyti rodinį"
+
+msgid "Sort"
+msgstr "Rikiuoti"
+
+msgid "Summarize"
+msgstr "Apibendrinti"
+
+msgid "View Options"
+msgstr "Rodinio parinktys"
+
+msgid "File name"
+msgstr "Failo pavadinimas"
+
+msgid "File base name"
+msgstr "Failo bazinis pavadinimas"
+
+msgid "File path"
+msgstr "Failo kelias"
+
+msgid "Extension"
+msgstr "Plėtinys"
+
+msgid "Size"
+msgstr "Dydis"
+
+msgid "Created"
+msgstr "Sukurta"
+
+msgid "Modified"
+msgstr "Pakeista"
+
+msgid "Embeds"
+msgstr "Įterpiniai"
+
+msgid "This base can't be read: {error}"
+msgstr "Šios bazės nepavyksta perskaityti: {error}"
+
+msgid "Views"
+msgstr "Rodiniai"
+
+msgid " (limit {n})"
+msgstr " (riba {n})"
+
+msgid "Filter"
+msgstr "Filtras"
+
+msgid "Properties"
+msgstr "Ypatybės"
+
+msgid "Layout"
+msgstr "Išdėstymas"
+
+msgid "Row Height"
+msgstr "Eilutės aukštis"
+
+msgid "Duplicate View"
+msgstr "Dubliuoti rodinį"
+
+msgid "Picture Property"
+msgstr "Paveikslėlio ypatybė"
+
+msgid "None"
+msgstr "Nėra"
+
+msgid "Card Size"
+msgstr "Kortelės dydis"
+
+msgid "Picture Fit"
+msgstr "Paveikslėlio talpinimas"
+
+msgid "Picture Shape"
+msgstr "Paveikslėlio forma"
+
+msgid "Add Sort"
+msgstr "Pridėti rikiavimą"
+
+msgid "Clear Sort"
+msgstr "Išvalyti rikiavimą"
+
+msgid "Reverse Group Order"
+msgstr "Apversti grupių tvarką"
+
+msgid "Add Formula"
+msgstr "Pridėti formulę"
+
+msgid "Edit formula {name}"
+msgstr "Redaguoti formulę {name}"
+
+msgid "Sort Ascending"
+msgstr "Rikiuoti didėjimo tvarka"
+
+msgid "Sort Descending"
+msgstr "Rikiuoti mažėjimo tvarka"
+
+msgid "Group by This"
+msgstr "Grupuoti pagal tai"
+
+msgid "Edit Formula"
+msgstr "Redaguoti formulę"
+
+msgid "Hide Property"
+msgstr "Slėpti ypatybę"
+
+msgid "No value"
+msgstr "Nėra reikšmės"
+
+msgid "Open in New Tab"
+msgstr "Atidaryti naujoje kortelėje"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Lenta rodo stulpelį kiekvienai ypatybės reikšmei: pasirinkite vieną grupavimui."
+
+msgid "Most rows shown; empty for all."
+msgstr "Daugiausia rodomų eilučių; tuščia – visos."
+
+msgid "OK"
+msgstr "Gerai"
+
+msgid "This view"
+msgstr "Šis rodinys"
+
+msgid "All views"
+msgstr "Visi rodiniai"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Šis filtras įdeda sąlygų grupes: jis bus pakeistas, jei išsaugosite jį čia."
+
+msgid "All of these are true"
+msgstr "Visos teisingos"
+
+msgid "Any of these is true"
+msgstr "Kuri nors teisinga"
+
+msgid "Remove"
+msgstr "Pašalinti"
+
+msgid "Add Condition"
+msgstr "Pridėti sąlygą"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Pavyzdžiai: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formulė"
+
+msgid "Name"
+msgstr "Pavadinimas"
+
+msgid "Names and functions"
+msgstr "Pavadinimai ir funkcijos"
+
+msgid "Average"
+msgstr "Vidurkis"
+
+msgid "Min"
+msgstr "Min."
+
+msgid "Max"
+msgstr "Maks."
+
+msgid "Sum"
+msgstr "Suma"
+
+msgid "Range"
+msgstr "Intervalas"
+
+msgid "Median"
+msgstr "Mediana"
+
+msgid "Standard deviation"
+msgstr "Standartinis nuokrypis"
+
+msgid "Earliest"
+msgstr "Anksčiausia"
+
+msgid "Latest"
+msgstr "Vėliausia"
+
+msgid "Checked"
+msgstr "Pažymėti"
+
+msgid "Unchecked"
+msgstr "Nepažymėti"
+
+msgid "Empty"
+msgstr "Tušti"
+
+msgid "Filled"
+msgstr "Užpildyti"
+
+msgid "Unique"
+msgstr "Unikalūs"
+
+msgid "Base — click to show it here"
+msgstr "Bazė — spustelėkite, kad ją matytumėte čia"
+
+msgid "Table"
+msgstr "Lentelė"
+
+msgid "Cards"
+msgstr "Kortelės"
+
+msgid "Board"
+msgstr "Lenta"
+
+msgid "Short"
+msgstr "Žema"
+
+msgid "Medium"
+msgstr "Vidutinė"
+
+msgid "Tall"
+msgstr "Aukšta"
+
+msgid "Extra tall"
+msgstr "Labai aukšta"
+
+msgid "Small"
+msgstr "Mažas"
+
+msgid "Large"
+msgstr "Didelis"
+
+msgid "Cover"
+msgstr "Uždengti"
+
+msgid "Contain"
+msgstr "Sutalpinti"
+
+msgid "Wide"
+msgstr "Platus"
+
+msgid "Landscape"
+msgstr "Gulsčias"
+
+msgid "Square"
+msgstr "Kvadratas"
+
+msgid "Portrait"
+msgstr "Stačias"
+
+msgid "Add Base…"
+msgstr "Pridėti bazę…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} rezultatas"
+msgstr[1] "{n} rezultatai"
+msgstr[2] "{n} rezultatų"

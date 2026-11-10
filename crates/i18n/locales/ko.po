@@ -3491,3 +3491,349 @@ msgstr "그룹을 고르세요…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "이 캔버스는 읽기 전용입니다(canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "캔버스에 베이스 추가"
+
+msgid "Add View"
+msgstr "보기 추가"
+
+msgid "Bases"
+msgstr "베이스"
+
+msgid "Check Formula"
+msgstr "수식 확인"
+
+msgid "Choose Properties"
+msgstr "속성 선택"
+
+msgid "Copy Cells"
+msgstr "셀 복사"
+
+msgid "Copy Results"
+msgstr "결과 복사"
+
+msgid "Delete View"
+msgstr "보기 삭제"
+
+msgid "Edit Cell"
+msgstr "셀 편집"
+
+msgid "Embed Base"
+msgstr "베이스 삽입"
+
+msgid "Export as CSV"
+msgstr "CSV로 내보내기"
+
+msgid "Fold Group"
+msgstr "그룹 접기"
+
+msgid "Group By"
+msgstr "그룹화 기준"
+
+msgid "Insert Base Block"
+msgstr "베이스 블록 삽입"
+
+msgid "Limit Results"
+msgstr "결과 제한"
+
+msgid "Make Default View"
+msgstr "기본 보기로 지정"
+
+msgid "New Base"
+msgstr "새 베이스"
+
+msgid "New Item"
+msgstr "새 항목"
+
+msgid "Open Base"
+msgstr "베이스 열기"
+
+msgid "Order Groups"
+msgstr "그룹 순서"
+
+msgid "Paste Cells"
+msgstr "셀 붙여넣기"
+
+msgid "Query Base"
+msgstr "베이스 조회"
+
+msgid "Rename View"
+msgstr "보기 이름 바꾸기"
+
+msgid "Resize Column"
+msgstr "열 너비 변경"
+
+msgid "Search Results"
+msgstr "결과에서 검색"
+
+msgid "Select Cells"
+msgstr "셀 선택"
+
+msgid "Set Filter"
+msgstr "필터 설정"
+
+msgid "Set Formula"
+msgstr "수식 설정"
+
+msgid "Show as Board"
+msgstr "보드로 보기"
+
+msgid "Show as Cards"
+msgstr "카드로 보기"
+
+msgid "Show as List"
+msgstr "목록으로 보기"
+
+msgid "Show as Table"
+msgstr "표로 보기"
+
+msgid "Show View"
+msgstr "보기 표시"
+
+msgid "Sort"
+msgstr "정렬"
+
+msgid "Summarize"
+msgstr "요약"
+
+msgid "View Options"
+msgstr "보기 옵션"
+
+msgid "File name"
+msgstr "파일 이름"
+
+msgid "File base name"
+msgstr "파일 기본 이름"
+
+msgid "File path"
+msgstr "파일 경로"
+
+msgid "Extension"
+msgstr "확장자"
+
+msgid "Size"
+msgstr "크기"
+
+msgid "Created"
+msgstr "만든 날짜"
+
+msgid "Modified"
+msgstr "수정한 날짜"
+
+msgid "Embeds"
+msgstr "삽입 항목"
+
+msgid "This base can't be read: {error}"
+msgstr "이 베이스를 읽을 수 없습니다: {error}"
+
+msgid "Views"
+msgstr "보기"
+
+msgid " (limit {n})"
+msgstr " (제한 {n})"
+
+msgid "Filter"
+msgstr "필터"
+
+msgid "Properties"
+msgstr "속성"
+
+msgid "Layout"
+msgstr "레이아웃"
+
+msgid "Row Height"
+msgstr "행 높이"
+
+msgid "Duplicate View"
+msgstr "보기 복제"
+
+msgid "Picture Property"
+msgstr "이미지 속성"
+
+msgid "None"
+msgstr "없음"
+
+msgid "Card Size"
+msgstr "카드 크기"
+
+msgid "Picture Fit"
+msgstr "이미지 맞춤"
+
+msgid "Picture Shape"
+msgstr "이미지 모양"
+
+msgid "Add Sort"
+msgstr "정렬 추가"
+
+msgid "Clear Sort"
+msgstr "정렬 지우기"
+
+msgid "Reverse Group Order"
+msgstr "그룹 순서 반대로"
+
+msgid "Add Formula"
+msgstr "수식 추가"
+
+msgid "Edit formula {name}"
+msgstr "수식 {name} 편집"
+
+msgid "Sort Ascending"
+msgstr "오름차순 정렬"
+
+msgid "Sort Descending"
+msgstr "내림차순 정렬"
+
+msgid "Group by This"
+msgstr "이것으로 그룹화"
+
+msgid "Edit Formula"
+msgstr "수식 편집"
+
+msgid "Hide Property"
+msgstr "속성 숨기기"
+
+msgid "No value"
+msgstr "값 없음"
+
+msgid "Open in New Tab"
+msgstr "새 탭에서 열기"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "보드는 속성의 값마다 열을 하나씩 보여 줍니다. 그룹화할 속성을 선택하세요."
+
+msgid "Most rows shown; empty for all."
+msgstr "표시할 최대 행 수입니다. 비워 두면 모두 표시합니다."
+
+msgid "OK"
+msgstr "확인"
+
+msgid "This view"
+msgstr "이 보기"
+
+msgid "All views"
+msgstr "모든 보기"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "이 필터는 조건 그룹이 중첩되어 있습니다. 여기서 저장하면 대체됩니다."
+
+msgid "All of these are true"
+msgstr "모두 참"
+
+msgid "Any of these is true"
+msgstr "하나라도 참"
+
+msgid "Remove"
+msgstr "제거"
+
+msgid "Add Condition"
+msgstr "조건 추가"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "예: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "수식"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Names and functions"
+msgstr "이름과 함수"
+
+msgid "Average"
+msgstr "평균"
+
+msgid "Min"
+msgstr "최소"
+
+msgid "Max"
+msgstr "최대"
+
+msgid "Sum"
+msgstr "합계"
+
+msgid "Range"
+msgstr "범위"
+
+msgid "Median"
+msgstr "중앙값"
+
+msgid "Standard deviation"
+msgstr "표준 편차"
+
+msgid "Earliest"
+msgstr "가장 이른"
+
+msgid "Latest"
+msgstr "가장 늦은"
+
+msgid "Checked"
+msgstr "체크됨"
+
+msgid "Unchecked"
+msgstr "체크 안 됨"
+
+msgid "Empty"
+msgstr "비어 있음"
+
+msgid "Filled"
+msgstr "채워짐"
+
+msgid "Unique"
+msgstr "고유"
+
+msgid "Base — click to show it here"
+msgstr "베이스 — 클릭하면 여기에 표시"
+
+msgid "Table"
+msgstr "표"
+
+msgid "Cards"
+msgstr "카드"
+
+msgid "Board"
+msgstr "보드"
+
+msgid "Short"
+msgstr "낮음"
+
+msgid "Medium"
+msgstr "보통"
+
+msgid "Tall"
+msgstr "높음"
+
+msgid "Extra tall"
+msgstr "매우 높음"
+
+msgid "Small"
+msgstr "작게"
+
+msgid "Large"
+msgstr "크게"
+
+msgid "Cover"
+msgstr "채우기"
+
+msgid "Contain"
+msgstr "맞추기"
+
+msgid "Wide"
+msgstr "와이드"
+
+msgid "Landscape"
+msgstr "가로"
+
+msgid "Square"
+msgstr "정사각형"
+
+msgid "Portrait"
+msgstr "세로"
+
+msgid "Add Base…"
+msgstr "베이스 추가…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "결과 {n}개"

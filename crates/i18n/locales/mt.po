@@ -3515,3 +3515,352 @@ msgstr "Agħżel grupp…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "dan il-kanvas huwa għall-qari biss (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Żid bażi mal-kanvas"
+
+msgid "Add View"
+msgstr "Żid veduta"
+
+msgid "Bases"
+msgstr "Bażijiet"
+
+msgid "Check Formula"
+msgstr "Iċċekkja l-formula"
+
+msgid "Choose Properties"
+msgstr "Agħżel il-proprjetajiet"
+
+msgid "Copy Cells"
+msgstr "Ikkopja ċ-ċelloli"
+
+msgid "Copy Results"
+msgstr "Ikkopja r-riżultati"
+
+msgid "Delete View"
+msgstr "Ħassar il-veduta"
+
+msgid "Edit Cell"
+msgstr "Editja ċ-ċellola"
+
+msgid "Embed Base"
+msgstr "Inkorpora bażi"
+
+msgid "Export as CSV"
+msgstr "Esporta bħala CSV"
+
+msgid "Fold Group"
+msgstr "Ikkollassa l-grupp"
+
+msgid "Group By"
+msgstr "Iggruppa skont"
+
+msgid "Insert Base Block"
+msgstr "Daħħal blokk ta' bażi"
+
+msgid "Limit Results"
+msgstr "Illimita r-riżultati"
+
+msgid "Make Default View"
+msgstr "Agħmilha l-veduta default"
+
+msgid "New Base"
+msgstr "Bażi ġdida"
+
+msgid "New Item"
+msgstr "Oġġett ġdid"
+
+msgid "Open Base"
+msgstr "Iftaħ bażi"
+
+msgid "Order Groups"
+msgstr "Ordna l-gruppi"
+
+msgid "Paste Cells"
+msgstr "Waħħal iċ-ċelloli"
+
+msgid "Query Base"
+msgstr "Staqsi lill-bażi"
+
+msgid "Rename View"
+msgstr "Semmi mill-ġdid il-veduta"
+
+msgid "Resize Column"
+msgstr "Ibdel il-wisa' tal-kolonna"
+
+msgid "Search Results"
+msgstr "Fittex fir-riżultati"
+
+msgid "Select Cells"
+msgstr "Agħżel ċelloli"
+
+msgid "Set Filter"
+msgstr "Issettja filtru"
+
+msgid "Set Formula"
+msgstr "Issettja formula"
+
+msgid "Show as Board"
+msgstr "Uri bħala bord"
+
+msgid "Show as Cards"
+msgstr "Uri bħala karti"
+
+msgid "Show as List"
+msgstr "Uri bħala lista"
+
+msgid "Show as Table"
+msgstr "Uri bħala tabella"
+
+msgid "Show View"
+msgstr "Uri l-veduta"
+
+msgid "Sort"
+msgstr "Issortja"
+
+msgid "Summarize"
+msgstr "Agħti sommarju"
+
+msgid "View Options"
+msgstr "Għażliet tal-veduta"
+
+msgid "File name"
+msgstr "Isem il-fajl"
+
+msgid "File base name"
+msgstr "Isem bażi tal-fajl"
+
+msgid "File path"
+msgstr "Mogħdija tal-fajl"
+
+msgid "Extension"
+msgstr "Estensjoni"
+
+msgid "Size"
+msgstr "Daqs"
+
+msgid "Created"
+msgstr "Maħluq"
+
+msgid "Modified"
+msgstr "Mibdul"
+
+msgid "Embeds"
+msgstr "Inkorporazzjonijiet"
+
+msgid "This base can't be read: {error}"
+msgstr "Din il-bażi ma tistax tinqara: {error}"
+
+msgid "Views"
+msgstr "Vedut"
+
+msgid " (limit {n})"
+msgstr " (limitu {n})"
+
+msgid "Filter"
+msgstr "Filtru"
+
+msgid "Properties"
+msgstr "Proprjetajiet"
+
+msgid "Layout"
+msgstr "Tqassim"
+
+msgid "Row Height"
+msgstr "Għoli tar-ringiela"
+
+msgid "Duplicate View"
+msgstr "Iddupplika l-veduta"
+
+msgid "Picture Property"
+msgstr "Proprjetà tal-istampa"
+
+msgid "None"
+msgstr "Xejn"
+
+msgid "Card Size"
+msgstr "Daqs tal-karta"
+
+msgid "Picture Fit"
+msgstr "Tqegħid tal-istampa"
+
+msgid "Picture Shape"
+msgstr "Forma tal-istampa"
+
+msgid "Add Sort"
+msgstr "Żid issortjar"
+
+msgid "Clear Sort"
+msgstr "Neħħi l-issortjar"
+
+msgid "Reverse Group Order"
+msgstr "Aqleb l-ordni tal-gruppi"
+
+msgid "Add Formula"
+msgstr "Żid formula"
+
+msgid "Edit formula {name}"
+msgstr "Editja l-formula {name}"
+
+msgid "Sort Ascending"
+msgstr "Issortja axxendenti"
+
+msgid "Sort Descending"
+msgstr "Issortja dixxendenti"
+
+msgid "Group by This"
+msgstr "Iggruppa skont din"
+
+msgid "Edit Formula"
+msgstr "Editja l-formula"
+
+msgid "Hide Property"
+msgstr "Aħbi l-proprjetà"
+
+msgid "No value"
+msgstr "L-ebda valur"
+
+msgid "Open in New Tab"
+msgstr "Iftaħ f'tab ġdida"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Bord juri kolonna għal kull valur ta' proprjetà: agħżel waħda biex tiggruppa."
+
+msgid "Most rows shown; empty for all."
+msgstr "L-ogħla numru ta' ringieli murija; vojt għal kollha."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Din il-veduta"
+
+msgid "All views"
+msgstr "Il-vedut kollha"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Dan il-filtru jdaħħal gruppi ta' kundizzjonijiet ġo xulxin: jiġi sostitwit jekk issalvah hawn."
+
+msgid "All of these are true"
+msgstr "Kollha veri"
+
+msgid "Any of these is true"
+msgstr "Waħda minnhom vera"
+
+msgid "Remove"
+msgstr "Neħħi"
+
+msgid "Add Condition"
+msgstr "Żid kundizzjoni"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Eżempji: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "Name"
+msgstr "Isem"
+
+msgid "Names and functions"
+msgstr "Ismijiet u funzjonijiet"
+
+msgid "Average"
+msgstr "Medja"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Mass"
+
+msgid "Sum"
+msgstr "Somma"
+
+msgid "Range"
+msgstr "Medda"
+
+msgid "Median"
+msgstr "Medjan"
+
+msgid "Standard deviation"
+msgstr "Devjazzjoni standard"
+
+msgid "Earliest"
+msgstr "L-eqdem"
+
+msgid "Latest"
+msgstr "L-aħħar"
+
+msgid "Checked"
+msgstr "Immarkati"
+
+msgid "Unchecked"
+msgstr "Mhux immarkati"
+
+msgid "Empty"
+msgstr "Vojta"
+
+msgid "Filled"
+msgstr "Mimlija"
+
+msgid "Unique"
+msgstr "Uniċi"
+
+msgid "Base — click to show it here"
+msgstr "Bażi — ikklikkja biex turiha hawn"
+
+msgid "Table"
+msgstr "Tabella"
+
+msgid "Cards"
+msgstr "Karti"
+
+msgid "Board"
+msgstr "Bord"
+
+msgid "Short"
+msgstr "Baxx"
+
+msgid "Medium"
+msgstr "Medju"
+
+msgid "Tall"
+msgstr "Għoli"
+
+msgid "Extra tall"
+msgstr "Għoli ħafna"
+
+msgid "Small"
+msgstr "Żgħir"
+
+msgid "Large"
+msgstr "Kbir"
+
+msgid "Cover"
+msgstr "Għatti"
+
+msgid "Contain"
+msgstr "Ikkontjeni"
+
+msgid "Wide"
+msgstr "Wiesa'"
+
+msgid "Landscape"
+msgstr "Orizzontali"
+
+msgid "Square"
+msgstr "Kwadru"
+
+msgid "Portrait"
+msgstr "Vertikali"
+
+msgid "Add Base…"
+msgstr "Żid bażi…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} riżultat"
+msgstr[1] "{n} riżultati"
+msgstr[2] "{n} riżultati"
+msgstr[3] "{n} riżultat"

@@ -3505,3 +3505,350 @@ msgstr "აირჩიეთ ჯგუფი…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "ეს ტილო მხოლოდ წასაკითხადაა (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "ბაზის დამატება ტილოზე"
+
+msgid "Add View"
+msgstr "ხედის დამატება"
+
+msgid "Bases"
+msgstr "ბაზები"
+
+msgid "Check Formula"
+msgstr "ფორმულის შემოწმება"
+
+msgid "Choose Properties"
+msgstr "თვისებების არჩევა"
+
+msgid "Copy Cells"
+msgstr "უჯრების კოპირება"
+
+msgid "Copy Results"
+msgstr "შედეგების კოპირება"
+
+msgid "Delete View"
+msgstr "ხედის წაშლა"
+
+msgid "Edit Cell"
+msgstr "უჯრის რედაქტირება"
+
+msgid "Embed Base"
+msgstr "ბაზის ჩასმა"
+
+msgid "Export as CSV"
+msgstr "CSV-ად ექსპორტი"
+
+msgid "Fold Group"
+msgstr "ჯგუფის აკეცვა"
+
+msgid "Group By"
+msgstr "დაჯგუფება"
+
+msgid "Insert Base Block"
+msgstr "ბაზის ბლოკის ჩასმა"
+
+msgid "Limit Results"
+msgstr "შედეგების შეზღუდვა"
+
+msgid "Make Default View"
+msgstr "ნაგულისხმევ ხედად ქცევა"
+
+msgid "New Base"
+msgstr "ახალი ბაზა"
+
+msgid "New Item"
+msgstr "ახალი ელემენტი"
+
+msgid "Open Base"
+msgstr "ბაზის გახსნა"
+
+msgid "Order Groups"
+msgstr "ჯგუფების დალაგება"
+
+msgid "Paste Cells"
+msgstr "უჯრების ჩასმა"
+
+msgid "Query Base"
+msgstr "ბაზის მოთხოვნა"
+
+msgid "Rename View"
+msgstr "ხედის გადარქმევა"
+
+msgid "Resize Column"
+msgstr "სვეტის სიგანის შეცვლა"
+
+msgid "Search Results"
+msgstr "შედეგებში ძიება"
+
+msgid "Select Cells"
+msgstr "უჯრების მონიშვნა"
+
+msgid "Set Filter"
+msgstr "ფილტრის დაყენება"
+
+msgid "Set Formula"
+msgstr "ფორმულის დაყენება"
+
+msgid "Show as Board"
+msgstr "დაფად ჩვენება"
+
+msgid "Show as Cards"
+msgstr "ბარათებად ჩვენება"
+
+msgid "Show as List"
+msgstr "სიად ჩვენება"
+
+msgid "Show as Table"
+msgstr "ცხრილად ჩვენება"
+
+msgid "Show View"
+msgstr "ხედის ჩვენება"
+
+msgid "Sort"
+msgstr "დალაგება"
+
+msgid "Summarize"
+msgstr "შეჯამება"
+
+msgid "View Options"
+msgstr "ხედის პარამეტრები"
+
+msgid "File name"
+msgstr "ფაილის სახელი"
+
+msgid "File base name"
+msgstr "ფაილის საბაზო სახელი"
+
+msgid "File path"
+msgstr "ფაილის გზა"
+
+msgid "Extension"
+msgstr "გაფართოება"
+
+msgid "Size"
+msgstr "ზომა"
+
+msgid "Created"
+msgstr "შექმნილი"
+
+msgid "Modified"
+msgstr "შეცვლილი"
+
+msgid "Embeds"
+msgstr "ჩასმები"
+
+msgid "This base can't be read: {error}"
+msgstr "ამ ბაზის წაკითხვა შეუძლებელია: {error}"
+
+msgid "Views"
+msgstr "ხედები"
+
+msgid " (limit {n})"
+msgstr " (ლიმიტი {n})"
+
+msgid "Filter"
+msgstr "ფილტრი"
+
+msgid "Properties"
+msgstr "თვისებები"
+
+msgid "Layout"
+msgstr "განლაგება"
+
+msgid "Row Height"
+msgstr "მწკრივის სიმაღლე"
+
+msgid "Duplicate View"
+msgstr "ხედის დუბლირება"
+
+msgid "Picture Property"
+msgstr "სურათის თვისება"
+
+msgid "None"
+msgstr "არცერთი"
+
+msgid "Card Size"
+msgstr "ბარათის ზომა"
+
+msgid "Picture Fit"
+msgstr "სურათის მორგება"
+
+msgid "Picture Shape"
+msgstr "სურათის ფორმა"
+
+msgid "Add Sort"
+msgstr "დალაგების დამატება"
+
+msgid "Clear Sort"
+msgstr "დალაგების გასუფთავება"
+
+msgid "Reverse Group Order"
+msgstr "ჯგუფების რიგის შებრუნება"
+
+msgid "Add Formula"
+msgstr "ფორმულის დამატება"
+
+msgid "Edit formula {name}"
+msgstr "ფორმულის {name} რედაქტირება"
+
+msgid "Sort Ascending"
+msgstr "ზრდადობით დალაგება"
+
+msgid "Sort Descending"
+msgstr "კლებადობით დალაგება"
+
+msgid "Group by This"
+msgstr "ამით დაჯგუფება"
+
+msgid "Edit Formula"
+msgstr "ფორმულის რედაქტირება"
+
+msgid "Hide Property"
+msgstr "თვისების დამალვა"
+
+msgid "No value"
+msgstr "მნიშვნელობის გარეშე"
+
+msgid "Open in New Tab"
+msgstr "ახალ ჩანართში გახსნა"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "დაფა აჩვენებს სვეტს თვისების თითოეული მნიშვნელობისთვის: აირჩიეთ ერთი დასაჯგუფებლად."
+
+msgid "Most rows shown; empty for all."
+msgstr "ნაჩვენები მწკრივების მაქსიმუმი; ცარიელი — ყველა."
+
+msgid "OK"
+msgstr "კარგი"
+
+msgid "This view"
+msgstr "ეს ხედი"
+
+msgid "All views"
+msgstr "ყველა ხედი"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "ეს ფილტრი შეიცავს ჩადგმულ პირობათა ჯგუფებს: აქ შენახვისას ის ჩანაცვლდება."
+
+msgid "All of these are true"
+msgstr "ყველა ჭეშმარიტია"
+
+msgid "Any of these is true"
+msgstr "ერთ-ერთი ჭეშმარიტია"
+
+msgid "Remove"
+msgstr "მოცილება"
+
+msgid "Add Condition"
+msgstr "პირობის დამატება"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "მაგალითები: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "ფორმულა"
+
+msgid "Name"
+msgstr "სახელი"
+
+msgid "Names and functions"
+msgstr "სახელები და ფუნქციები"
+
+msgid "Average"
+msgstr "საშუალო"
+
+msgid "Min"
+msgstr "მინ."
+
+msgid "Max"
+msgstr "მაქს."
+
+msgid "Sum"
+msgstr "ჯამი"
+
+msgid "Range"
+msgstr "დიაპაზონი"
+
+msgid "Median"
+msgstr "მედიანა"
+
+msgid "Standard deviation"
+msgstr "სტანდარტული გადახრა"
+
+msgid "Earliest"
+msgstr "ყველაზე ადრეული"
+
+msgid "Latest"
+msgstr "ყველაზე გვიანი"
+
+msgid "Checked"
+msgstr "მონიშნული"
+
+msgid "Unchecked"
+msgstr "მოუნიშნავი"
+
+msgid "Empty"
+msgstr "ცარიელი"
+
+msgid "Filled"
+msgstr "შევსებული"
+
+msgid "Unique"
+msgstr "უნიკალური"
+
+msgid "Base — click to show it here"
+msgstr "ბაზა — დააწკაპუნეთ აქ საჩვენებლად"
+
+msgid "Table"
+msgstr "ცხრილი"
+
+msgid "Cards"
+msgstr "ბარათები"
+
+msgid "Board"
+msgstr "დაფა"
+
+msgid "Short"
+msgstr "დაბალი"
+
+msgid "Medium"
+msgstr "საშუალო"
+
+msgid "Tall"
+msgstr "მაღალი"
+
+msgid "Extra tall"
+msgstr "ძალიან მაღალი"
+
+msgid "Small"
+msgstr "პატარა"
+
+msgid "Large"
+msgstr "დიდი"
+
+msgid "Cover"
+msgstr "დაფარვა"
+
+msgid "Contain"
+msgstr "ჩატევა"
+
+msgid "Wide"
+msgstr "განიერი"
+
+msgid "Landscape"
+msgstr "ჰორიზონტალური"
+
+msgid "Square"
+msgstr "კვადრატი"
+
+msgid "Portrait"
+msgstr "ვერტიკალური"
+
+msgid "Add Base…"
+msgstr "ბაზის დამატება…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} შედეგი"
+msgstr[1] "{n} შედეგი"

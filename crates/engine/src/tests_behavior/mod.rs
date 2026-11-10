@@ -5,6 +5,7 @@
 //! The tests are grouped by what they exercise: `canvas`, `editing`, `files`, `keymaps`, `links`, `replace`, `vault`, `views`,
 //! `workspace`.
 
+mod bases;
 mod canvas;
 mod editing;
 mod files;

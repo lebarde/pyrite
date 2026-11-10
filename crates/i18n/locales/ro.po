@@ -3510,3 +3510,351 @@ msgstr "Alege un grup…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "această pânză este doar pentru citire (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Adaugă baza pe pânză"
+
+msgid "Add View"
+msgstr "Adaugă vizualizare"
+
+msgid "Bases"
+msgstr "Baze"
+
+msgid "Check Formula"
+msgstr "Verifică formula"
+
+msgid "Choose Properties"
+msgstr "Alege proprietățile"
+
+msgid "Copy Cells"
+msgstr "Copiază celulele"
+
+msgid "Copy Results"
+msgstr "Copiază rezultatele"
+
+msgid "Delete View"
+msgstr "Șterge vizualizarea"
+
+msgid "Edit Cell"
+msgstr "Editează celula"
+
+msgid "Embed Base"
+msgstr "Încorporează baza"
+
+msgid "Export as CSV"
+msgstr "Exportă ca CSV"
+
+msgid "Fold Group"
+msgstr "Restrânge grupul"
+
+msgid "Group By"
+msgstr "Grupează după"
+
+msgid "Insert Base Block"
+msgstr "Inserează bloc de bază"
+
+msgid "Limit Results"
+msgstr "Limitează rezultatele"
+
+msgid "Make Default View"
+msgstr "Fă vizualizarea implicită"
+
+msgid "New Base"
+msgstr "Bază nouă"
+
+msgid "New Item"
+msgstr "Element nou"
+
+msgid "Open Base"
+msgstr "Deschide baza"
+
+msgid "Order Groups"
+msgstr "Ordonează grupurile"
+
+msgid "Paste Cells"
+msgstr "Lipește celulele"
+
+msgid "Query Base"
+msgstr "Interoghează baza"
+
+msgid "Rename View"
+msgstr "Redenumește vizualizarea"
+
+msgid "Resize Column"
+msgstr "Redimensionează coloana"
+
+msgid "Search Results"
+msgstr "Caută în rezultate"
+
+msgid "Select Cells"
+msgstr "Selectează celule"
+
+msgid "Set Filter"
+msgstr "Setează filtrul"
+
+msgid "Set Formula"
+msgstr "Setează formula"
+
+msgid "Show as Board"
+msgstr "Arată ca panou"
+
+msgid "Show as Cards"
+msgstr "Arată ca fișe"
+
+msgid "Show as List"
+msgstr "Arată ca listă"
+
+msgid "Show as Table"
+msgstr "Arată ca tabel"
+
+msgid "Show View"
+msgstr "Arată vizualizarea"
+
+msgid "Sort"
+msgstr "Sortează"
+
+msgid "Summarize"
+msgstr "Rezumă"
+
+msgid "View Options"
+msgstr "Opțiuni de vizualizare"
+
+msgid "File name"
+msgstr "Numele fișierului"
+
+msgid "File base name"
+msgstr "Numele de bază al fișierului"
+
+msgid "File path"
+msgstr "Calea fișierului"
+
+msgid "Extension"
+msgstr "Extensie"
+
+msgid "Size"
+msgstr "Dimensiune"
+
+msgid "Created"
+msgstr "Creat"
+
+msgid "Modified"
+msgstr "Modificat"
+
+msgid "Embeds"
+msgstr "Încorporări"
+
+msgid "This base can't be read: {error}"
+msgstr "Această bază nu poate fi citită: {error}"
+
+msgid "Views"
+msgstr "Vizualizări"
+
+msgid " (limit {n})"
+msgstr " (limită {n})"
+
+msgid "Filter"
+msgstr "Filtru"
+
+msgid "Properties"
+msgstr "Proprietăți"
+
+msgid "Layout"
+msgstr "Aspect"
+
+msgid "Row Height"
+msgstr "Înălțimea rândului"
+
+msgid "Duplicate View"
+msgstr "Duplică vizualizarea"
+
+msgid "Picture Property"
+msgstr "Proprietatea imaginii"
+
+msgid "None"
+msgstr "Niciuna"
+
+msgid "Card Size"
+msgstr "Dimensiunea fișei"
+
+msgid "Picture Fit"
+msgstr "Potrivirea imaginii"
+
+msgid "Picture Shape"
+msgstr "Forma imaginii"
+
+msgid "Add Sort"
+msgstr "Adaugă sortare"
+
+msgid "Clear Sort"
+msgstr "Șterge sortarea"
+
+msgid "Reverse Group Order"
+msgstr "Inversează ordinea grupurilor"
+
+msgid "Add Formula"
+msgstr "Adaugă formulă"
+
+msgid "Edit formula {name}"
+msgstr "Editează formula {name}"
+
+msgid "Sort Ascending"
+msgstr "Sortează crescător"
+
+msgid "Sort Descending"
+msgstr "Sortează descrescător"
+
+msgid "Group by This"
+msgstr "Grupează după aceasta"
+
+msgid "Edit Formula"
+msgstr "Editează formula"
+
+msgid "Hide Property"
+msgstr "Ascunde proprietatea"
+
+msgid "No value"
+msgstr "Fără valoare"
+
+msgid "Open in New Tab"
+msgstr "Deschide într-o filă nouă"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Un panou arată o coloană pentru fiecare valoare a unei proprietăți: alege una pentru grupare."
+
+msgid "Most rows shown; empty for all."
+msgstr "Numărul maxim de rânduri afișate; gol pentru toate."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Această vizualizare"
+
+msgid "All views"
+msgstr "Toate vizualizările"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Acest filtru imbrică grupuri de condiții: va fi înlocuit dacă îl salvezi aici."
+
+msgid "All of these are true"
+msgstr "Toate sunt adevărate"
+
+msgid "Any of these is true"
+msgstr "Oricare este adevărată"
+
+msgid "Remove"
+msgstr "Elimină"
+
+msgid "Add Condition"
+msgstr "Adaugă condiție"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Exemple: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formulă"
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "Names and functions"
+msgstr "Nume și funcții"
+
+msgid "Average"
+msgstr "Medie"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Sum"
+msgstr "Sumă"
+
+msgid "Range"
+msgstr "Interval"
+
+msgid "Median"
+msgstr "Mediană"
+
+msgid "Standard deviation"
+msgstr "Abatere standard"
+
+msgid "Earliest"
+msgstr "Cea mai veche"
+
+msgid "Latest"
+msgstr "Cea mai recentă"
+
+msgid "Checked"
+msgstr "Bifate"
+
+msgid "Unchecked"
+msgstr "Nebifate"
+
+msgid "Empty"
+msgstr "Goale"
+
+msgid "Filled"
+msgstr "Completate"
+
+msgid "Unique"
+msgstr "Unice"
+
+msgid "Base — click to show it here"
+msgstr "Bază — dă clic pentru a o afișa aici"
+
+msgid "Table"
+msgstr "Tabel"
+
+msgid "Cards"
+msgstr "Fișe"
+
+msgid "Board"
+msgstr "Panou"
+
+msgid "Short"
+msgstr "Joasă"
+
+msgid "Medium"
+msgstr "Medie"
+
+msgid "Tall"
+msgstr "Înaltă"
+
+msgid "Extra tall"
+msgstr "Foarte înaltă"
+
+msgid "Small"
+msgstr "Mică"
+
+msgid "Large"
+msgstr "Mare"
+
+msgid "Cover"
+msgstr "Acoperă"
+
+msgid "Contain"
+msgstr "Încadrează"
+
+msgid "Wide"
+msgstr "Lată"
+
+msgid "Landscape"
+msgstr "Peisaj"
+
+msgid "Square"
+msgstr "Pătrată"
+
+msgid "Portrait"
+msgstr "Portret"
+
+msgid "Add Base…"
+msgstr "Adaugă bază…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} rezultat"
+msgstr[1] "{n} rezultate"
+msgstr[2] "{n} de rezultate"

@@ -3,6 +3,7 @@
 
 pub mod anchors;
 pub mod appearance;
+pub mod bases;
 pub mod bookmarks;
 pub mod canvas;
 pub mod canvas_arrange;
@@ -67,6 +68,7 @@ pub fn registry() -> Registry {
     v.extend(canvas_edit::specs());
     v.extend(canvas_arrange::specs());
     v.extend(canvas_files::specs());
+    v.extend(bases::specs());
     v.extend(graph_settings::specs());
     v.extend(spell::specs());
     v.extend(cursors::specs());

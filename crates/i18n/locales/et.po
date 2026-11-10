@@ -3504,3 +3504,350 @@ msgstr "Vali rühm…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "see lõuend on kirjutuskaitstud (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Lisa baas lõuendile"
+
+msgid "Add View"
+msgstr "Lisa vaade"
+
+msgid "Bases"
+msgstr "Baasid"
+
+msgid "Check Formula"
+msgstr "Kontrolli valemit"
+
+msgid "Choose Properties"
+msgstr "Vali omadused"
+
+msgid "Copy Cells"
+msgstr "Kopeeri lahtrid"
+
+msgid "Copy Results"
+msgstr "Kopeeri tulemused"
+
+msgid "Delete View"
+msgstr "Kustuta vaade"
+
+msgid "Edit Cell"
+msgstr "Muuda lahtrit"
+
+msgid "Embed Base"
+msgstr "Põimi baas"
+
+msgid "Export as CSV"
+msgstr "Ekspordi CSV-na"
+
+msgid "Fold Group"
+msgstr "Ahenda rühm"
+
+msgid "Group By"
+msgstr "Rühmita"
+
+msgid "Insert Base Block"
+msgstr "Lisa baasiplokk"
+
+msgid "Limit Results"
+msgstr "Piira tulemusi"
+
+msgid "Make Default View"
+msgstr "Tee vaikevaateks"
+
+msgid "New Base"
+msgstr "Uus baas"
+
+msgid "New Item"
+msgstr "Uus kirje"
+
+msgid "Open Base"
+msgstr "Ava baas"
+
+msgid "Order Groups"
+msgstr "Järjesta rühmad"
+
+msgid "Paste Cells"
+msgstr "Kleebi lahtrid"
+
+msgid "Query Base"
+msgstr "Päri baasist"
+
+msgid "Rename View"
+msgstr "Nimeta vaade ümber"
+
+msgid "Resize Column"
+msgstr "Muuda veeru laiust"
+
+msgid "Search Results"
+msgstr "Otsi tulemustest"
+
+msgid "Select Cells"
+msgstr "Vali lahtrid"
+
+msgid "Set Filter"
+msgstr "Määra filter"
+
+msgid "Set Formula"
+msgstr "Määra valem"
+
+msgid "Show as Board"
+msgstr "Näita tahvlina"
+
+msgid "Show as Cards"
+msgstr "Näita kaartidena"
+
+msgid "Show as List"
+msgstr "Näita loendina"
+
+msgid "Show as Table"
+msgstr "Näita tabelina"
+
+msgid "Show View"
+msgstr "Näita vaadet"
+
+msgid "Sort"
+msgstr "Sordi"
+
+msgid "Summarize"
+msgstr "Võta kokku"
+
+msgid "View Options"
+msgstr "Vaate valikud"
+
+msgid "File name"
+msgstr "Faili nimi"
+
+msgid "File base name"
+msgstr "Faili põhinimi"
+
+msgid "File path"
+msgstr "Faili tee"
+
+msgid "Extension"
+msgstr "Laiend"
+
+msgid "Size"
+msgstr "Suurus"
+
+msgid "Created"
+msgstr "Loodud"
+
+msgid "Modified"
+msgstr "Muudetud"
+
+msgid "Embeds"
+msgstr "Põimingud"
+
+msgid "This base can't be read: {error}"
+msgstr "Seda baasi ei saa lugeda: {error}"
+
+msgid "Views"
+msgstr "Vaated"
+
+msgid " (limit {n})"
+msgstr " (piir {n})"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Properties"
+msgstr "Omadused"
+
+msgid "Layout"
+msgstr "Paigutus"
+
+msgid "Row Height"
+msgstr "Rea kõrgus"
+
+msgid "Duplicate View"
+msgstr "Kloonu vaade"
+
+msgid "Picture Property"
+msgstr "Pildi omadus"
+
+msgid "None"
+msgstr "Puudub"
+
+msgid "Card Size"
+msgstr "Kaardi suurus"
+
+msgid "Picture Fit"
+msgstr "Pildi sobitamine"
+
+msgid "Picture Shape"
+msgstr "Pildi kuju"
+
+msgid "Add Sort"
+msgstr "Lisa sortimine"
+
+msgid "Clear Sort"
+msgstr "Tühjenda sortimine"
+
+msgid "Reverse Group Order"
+msgstr "Pööra rühmade järjestus"
+
+msgid "Add Formula"
+msgstr "Lisa valem"
+
+msgid "Edit formula {name}"
+msgstr "Muuda valemit {name}"
+
+msgid "Sort Ascending"
+msgstr "Sordi kasvavalt"
+
+msgid "Sort Descending"
+msgstr "Sordi kahanevalt"
+
+msgid "Group by This"
+msgstr "Rühmita selle järgi"
+
+msgid "Edit Formula"
+msgstr "Muuda valemit"
+
+msgid "Hide Property"
+msgstr "Peida omadus"
+
+msgid "No value"
+msgstr "Väärtus puudub"
+
+msgid "Open in New Tab"
+msgstr "Ava uuel vahekaardil"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Tahvel näitab veergu omaduse iga väärtuse kohta: vali üks rühmitamiseks."
+
+msgid "Most rows shown; empty for all."
+msgstr "Näidatavate ridade suurim arv; tühi kõigi jaoks."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "See vaade"
+
+msgid "All views"
+msgstr "Kõik vaated"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "See filter pesastab tingimuste rühmi: see asendatakse, kui salvestad selle siin."
+
+msgid "All of these are true"
+msgstr "Kõik on tõesed"
+
+msgid "Any of these is true"
+msgstr "Mõni on tõene"
+
+msgid "Remove"
+msgstr "Eemalda"
+
+msgid "Add Condition"
+msgstr "Lisa tingimus"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Näited: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Valem"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Names and functions"
+msgstr "Nimed ja funktsioonid"
+
+msgid "Average"
+msgstr "Keskmine"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Sum"
+msgstr "Summa"
+
+msgid "Range"
+msgstr "Vahemik"
+
+msgid "Median"
+msgstr "Mediaan"
+
+msgid "Standard deviation"
+msgstr "Standardhälve"
+
+msgid "Earliest"
+msgstr "Varaseim"
+
+msgid "Latest"
+msgstr "Hiliseim"
+
+msgid "Checked"
+msgstr "Märgitud"
+
+msgid "Unchecked"
+msgstr "Märkimata"
+
+msgid "Empty"
+msgstr "Tühjad"
+
+msgid "Filled"
+msgstr "Täidetud"
+
+msgid "Unique"
+msgstr "Unikaalsed"
+
+msgid "Base — click to show it here"
+msgstr "Baas – klõpsa, et näha seda siin"
+
+msgid "Table"
+msgstr "Tabel"
+
+msgid "Cards"
+msgstr "Kaardid"
+
+msgid "Board"
+msgstr "Tahvel"
+
+msgid "Short"
+msgstr "Madal"
+
+msgid "Medium"
+msgstr "Keskmine"
+
+msgid "Tall"
+msgstr "Kõrge"
+
+msgid "Extra tall"
+msgstr "Väga kõrge"
+
+msgid "Small"
+msgstr "Väike"
+
+msgid "Large"
+msgstr "Suur"
+
+msgid "Cover"
+msgstr "Kata"
+
+msgid "Contain"
+msgstr "Mahuta"
+
+msgid "Wide"
+msgstr "Lai"
+
+msgid "Landscape"
+msgstr "Rõhtpaigutus"
+
+msgid "Square"
+msgstr "Ruut"
+
+msgid "Portrait"
+msgstr "Püstpaigutus"
+
+msgid "Add Base…"
+msgstr "Lisa baas…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} tulemus"
+msgstr[1] "{n} tulemust"

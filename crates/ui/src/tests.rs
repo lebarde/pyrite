@@ -4017,3 +4017,54 @@ fn vim_block_and_replace_modes_from_the_keyboard() {
     assert_eq!(h.state().session.tab.doc.plain_text(), "xbc\ndef", "replace mode types over");
     assert!(h.state().status_parts().iter().any(|p| p == "Replace"));
 }
+
+/// A base in its tab: the arrows select cells (`bases.select`'s keys), Enter edits one, typing
+/// and Enter write the note; every layout draws, with nodes of the theme's vocabulary.
+#[test]
+fn a_base_is_edited_from_the_keyboard_and_drawn_in_each_layout() {
+    let (dir, mut s) = vault("base-keys");
+    std::fs::create_dir_all(dir.join("Books")).unwrap();
+    for (t, status) in [("Dune", "done"), ("Ubik", "todo")] {
+        std::fs::write(dir.join(format!("Books/{t}.md")), format!("---\nstatus: {status}\ndone: false\n---\n# {t}\n"))
+            .unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("bases.new", &json!({"name": "Library", "folder": ""})).unwrap();
+    s.run("bases.setFilter", &json!({"filter": "file.inFolder(\"Books\")", "global": true})).unwrap();
+    s.run("bases.setColumns", &json!({"columns": ["file.name", "status", "done"]})).unwrap();
+    s.run("bases.setSummary", &json!({"property": "done", "summary": "Checked"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("bases.select", json!({"row": 0, "col": 0}));
+    h.key_press(Key::ArrowRight);
+    h.key_press(Key::ArrowDown);
+    h.run();
+    let cursor = h.state().session.tab.base.as_ref().unwrap().cursor.unwrap();
+    assert_eq!((cursor.row, cursor.col), (1, 1), "on Ubik's status");
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().base_view.is_typing());
+    h.event(egui::Event::Key {
+        key: Key::A,
+        physical_key: None,
+        pressed: true,
+        repeat: false,
+        modifiers: Modifiers::COMMAND,
+    });
+    h.event(egui::Event::Text("reading".into()));
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    let ubik = std::fs::read_to_string(dir.join("Books/Ubik.md")).unwrap();
+    assert!(ubik.contains("status: reading"), "{ubik}");
+    assert!(!h.state().base_view.is_typing());
+    for layout in ["bases.viewCards", "bases.viewList", "bases.viewKanban", "bases.viewTable"] {
+        h.state_mut().run(layout, json!({}));
+        h.run();
+    }
+    h.state_mut().run("bases.setGroup", json!({"property": "status"}));
+    h.state_mut().run("bases.viewKanban", json!({}));
+    h.run();
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}

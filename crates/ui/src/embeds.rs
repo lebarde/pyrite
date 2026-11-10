@@ -55,6 +55,8 @@ impl Shown {
 
 enum Loaded {
     Picture(egui::TextureHandle),
+    /// A `.base` file, and the view named after `#`.
+    Base(std::path::PathBuf, Option<String>),
     Note(String),
     Missing(String),
 }
@@ -63,6 +65,8 @@ enum Loaded {
 #[derive(Default)]
 pub struct Embeds {
     cache: HashMap<String, Loaded>,
+    /// Embedded bases' rows.
+    bases: crate::query_block::Queries,
     version: Option<(u64, u64)>,
 }
 
@@ -125,6 +129,10 @@ impl Embeds {
                     Ok((doc, _)) => Loaded::Note(note_text(&doc, heading.as_deref())),
                     Err(e) => Loaded::Missing(e.to_string()),
                 },
+                Some(Embedded::File(p)) if pyrite_engine::bases::is_base(&p) => {
+                    let view = attachments::split_target(target).1.filter(|v| !v.is_empty());
+                    Loaded::Base(p, view)
+                }
                 Some(Embedded::File(p)) => Loaded::Missing(pyrite_i18n::fill(
                     tr("{name} (this kind of file isn't shown yet)"),
                     &[("name", &p.file_name().map(|n| n.to_string_lossy()).unwrap_or_default())],
@@ -159,7 +167,13 @@ impl Embeds {
             };
             (ui.fonts_mut(|f| f.layout_job(job)), st)
         };
+        if let Some(Loaded::Base(p, view)) = self.load(&ctx, s, target) {
+            let (p, view) = (p.clone(), view.clone());
+            let rows = self.bases.base(ui, look, s, crate::query_block::BaseSource::File(&p), view.as_deref(), width);
+            return Some(Shown::Query(rows, width));
+        }
         Some(match self.load(&ctx, s, target)? {
+            Loaded::Base(..) => return None,
             Loaded::Picture(tex) => {
                 let [w, h] = tex.size();
                 let (w, h) = (w as f32, h as f32);

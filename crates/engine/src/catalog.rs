@@ -12,9 +12,10 @@ use crate::Registry;
 
 /// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
 /// when the owner widens the objectives (gap #22): on 2026-11-09, from 100 to this.
-pub const PARITY_FLOOR: f64 = 81.8;
+pub const PARITY_FLOOR: f64 = 84.1;
 
-/// `Area|Group|Feature|command id`
+/// `Area|Group|Feature|command id`. The `Bases` rows came after 1.8.10: built and counted at the
+/// owner's request (2026-11-10), their map view left in [`LATER`].
 pub const CATALOG: &str = "\
 File|Operations|New Note|file.new
 File|Operations|Open Note|file.open
@@ -225,6 +226,36 @@ Tools|Workspaces|Delete a Layout|workspaces.delete
 Tools|Slides|Start Presentation|slides.start
 Tools|Audio Recorder|Start or Stop Recording|audio.toggleRecording
 Tools|Format Converter|Convert Older Formats|tools.convertFormats
+Bases|Files|New Base|bases.new
+Bases|Files|Open a .base File|bases.open
+Bases|Files|Embed a Base in a Note|bases.embed
+Bases|Files|Base in a Code Block|bases.renderBlock
+Bases|Files|Base in a Canvas Card|canvas.addBase
+Bases|Views|Table View|bases.viewTable
+Bases|Views|Cards View|bases.viewCards
+Bases|Views|List View|bases.viewList
+Bases|Views|Kanban View|bases.viewKanban
+Bases|Views|Add a View|bases.addView
+Bases|Views|Choose the Default View|bases.setDefaultView
+Bases|Query|Filters, Global and per View|bases.setFilter
+Bases|Query|Formulas|bases.setFormula
+Bases|Query|Formula Editor|bases.editFormula
+Bases|Query|Property Display Names|bases.setDisplayName
+Bases|Query|Choose the Columns|bases.setColumns
+Bases|Query|Sort|bases.setSort
+Bases|Query|Group By|bases.setGroup
+Bases|Query|Group Order and Collapse|bases.setGroupOrder
+Bases|Query|Summaries|bases.setSummary
+Bases|Query|Result Limit|bases.setLimit
+Bases|Query|Search the Results|bases.search
+Bases|Editing|Edit a Property in a Cell|bases.editCell
+Bases|Editing|Add an Item|bases.addItem
+Bases|Editing|Keyboard Navigation and Selection|bases.select
+Bases|Editing|Copy and Paste Cells|bases.copyCells
+Bases|Editing|Undo and Redo|bases.undo
+Bases|Results|Export as CSV|bases.exportCsv
+Bases|Results|Copy the Results|bases.copyResults
+Bases|Agents|Query a Base|bases.query
 ";
 
 /// What the coverage doesn't count: features Obsidian gained after the target (1.8.10), and
@@ -232,37 +263,7 @@ Tools|Format Converter|Convert Older Formats|tools.convertFormats
 /// it came with, or `service`. When one gets its command, it moves to [`CATALOG`] or is removed
 /// (a test says so). Details: docs/obsidian-inventory.md.
 pub const LATER: &str = "\
-Bases|Files|New Base|bases.new|1.9
-Bases|Files|Open a .base File|bases.open|1.9
-Bases|Files|Embed a Base in a Note|bases.embed|1.9
-Bases|Files|Base in a Code Block|bases.renderBlock|1.9
-Bases|Files|Base in a Canvas Card|canvas.addBase|1.9.5
-Bases|Views|Table View|bases.viewTable|1.9
-Bases|Views|Cards View|bases.viewCards|1.9.3
-Bases|Views|List View|bases.viewList|1.10
 Bases|Views|Map View|bases.viewMap|1.10
-Bases|Views|Kanban View|bases.viewKanban|1.14
-Bases|Views|Add a View|bases.addView|1.9.5
-Bases|Views|Choose the Default View|bases.setDefaultView|1.10.1
-Bases|Query|Filters, Global and per View|bases.setFilter|1.9
-Bases|Query|Formulas|bases.setFormula|1.9
-Bases|Query|Formula Editor|bases.editFormula|1.9.5
-Bases|Query|Property Display Names|bases.setDisplayName|1.9.2
-Bases|Query|Choose the Columns|bases.setColumns|1.9
-Bases|Query|Sort|bases.setSort|1.9.3
-Bases|Query|Group By|bases.setGroup|1.10
-Bases|Query|Group Order and Collapse|bases.setGroupOrder|1.14
-Bases|Query|Summaries|bases.setSummary|1.10
-Bases|Query|Result Limit|bases.setLimit|1.9
-Bases|Query|Search the Results|bases.search|1.12
-Bases|Editing|Edit a Property in a Cell|bases.editCell|1.9
-Bases|Editing|Add an Item|bases.addItem|1.9.5
-Bases|Editing|Keyboard Navigation and Selection|bases.select|1.10
-Bases|Editing|Copy and Paste Cells|bases.copyCells|1.10
-Bases|Editing|Undo and Redo|bases.undo|1.10
-Bases|Results|Export as CSV|bases.exportCsv|1.9.4
-Bases|Results|Copy the Results|bases.copyResults|1.9
-Bases|Agents|Query a Base|bases.query|1.12
 Core Plugins|Footnotes|Footnotes View|workspace.showFootnotes|1.9
 Editor|Formatting|Highlight Colours|format.highlightColor|1.14
 Editor|Clipboard|Paste a URL over a Selection|edit.pasteUrl|1.11
@@ -426,7 +427,7 @@ mod tests {
         for (_, _, feature, id, _) in &later {
             assert!(registry.get(id).is_none(), "{feature} has its command: move it to CATALOG");
         }
-        assert!(later.iter().any(|e| e.0 == "Bases" && e.3 == "bases.viewTable"), "Bases are planned");
+        assert!(later.iter().any(|e| e.0 == "Bases" && e.3 == "bases.viewMap"), "the map view waits");
         let catalog: Vec<_> = entries().iter().map(|e| e.3).collect();
         assert!(later.iter().all(|e| !catalog.contains(&e.3)), "an id is in both lists");
     }

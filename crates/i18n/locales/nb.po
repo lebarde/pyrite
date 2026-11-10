@@ -3503,3 +3503,350 @@ msgstr "Velg en gruppe…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "dette lerretet er skrivebeskyttet (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Legg til base på lerretet"
+
+msgid "Add View"
+msgstr "Legg til visning"
+
+msgid "Bases"
+msgstr "Baser"
+
+msgid "Check Formula"
+msgstr "Kontroller formel"
+
+msgid "Choose Properties"
+msgstr "Velg egenskaper"
+
+msgid "Copy Cells"
+msgstr "Kopier celler"
+
+msgid "Copy Results"
+msgstr "Kopier resultater"
+
+msgid "Delete View"
+msgstr "Slett visning"
+
+msgid "Edit Cell"
+msgstr "Rediger celle"
+
+msgid "Embed Base"
+msgstr "Bygg inn base"
+
+msgid "Export as CSV"
+msgstr "Eksporter som CSV"
+
+msgid "Fold Group"
+msgstr "Fold sammen gruppe"
+
+msgid "Group By"
+msgstr "Grupper etter"
+
+msgid "Insert Base Block"
+msgstr "Sett inn baseblokk"
+
+msgid "Limit Results"
+msgstr "Begrens resultater"
+
+msgid "Make Default View"
+msgstr "Gjør til standardvisning"
+
+msgid "New Base"
+msgstr "Ny base"
+
+msgid "New Item"
+msgstr "Nytt element"
+
+msgid "Open Base"
+msgstr "Åpne base"
+
+msgid "Order Groups"
+msgstr "Ordne grupper"
+
+msgid "Paste Cells"
+msgstr "Lim inn celler"
+
+msgid "Query Base"
+msgstr "Spør base"
+
+msgid "Rename View"
+msgstr "Gi nytt navn til visning"
+
+msgid "Resize Column"
+msgstr "Endre kolonnebredde"
+
+msgid "Search Results"
+msgstr "Søk i resultatene"
+
+msgid "Select Cells"
+msgstr "Merk celler"
+
+msgid "Set Filter"
+msgstr "Angi filter"
+
+msgid "Set Formula"
+msgstr "Angi formel"
+
+msgid "Show as Board"
+msgstr "Vis som tavle"
+
+msgid "Show as Cards"
+msgstr "Vis som kort"
+
+msgid "Show as List"
+msgstr "Vis som liste"
+
+msgid "Show as Table"
+msgstr "Vis som tabell"
+
+msgid "Show View"
+msgstr "Vis visning"
+
+msgid "Sort"
+msgstr "Sorter"
+
+msgid "Summarize"
+msgstr "Oppsummer"
+
+msgid "View Options"
+msgstr "Visningsvalg"
+
+msgid "File name"
+msgstr "Filnavn"
+
+msgid "File base name"
+msgstr "Filens basisnavn"
+
+msgid "File path"
+msgstr "Filbane"
+
+msgid "Extension"
+msgstr "Filtype"
+
+msgid "Size"
+msgstr "Størrelse"
+
+msgid "Created"
+msgstr "Opprettet"
+
+msgid "Modified"
+msgstr "Endret"
+
+msgid "Embeds"
+msgstr "Innbygginger"
+
+msgid "This base can't be read: {error}"
+msgstr "Basen kan ikke leses: {error}"
+
+msgid "Views"
+msgstr "Visninger"
+
+msgid " (limit {n})"
+msgstr " (grense {n})"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Properties"
+msgstr "Egenskaper"
+
+msgid "Layout"
+msgstr "Oppsett"
+
+msgid "Row Height"
+msgstr "Radhøyde"
+
+msgid "Duplicate View"
+msgstr "Dupliser visning"
+
+msgid "Picture Property"
+msgstr "Bildeegenskap"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Card Size"
+msgstr "Kortstørrelse"
+
+msgid "Picture Fit"
+msgstr "Bildetilpasning"
+
+msgid "Picture Shape"
+msgstr "Bildeform"
+
+msgid "Add Sort"
+msgstr "Legg til sortering"
+
+msgid "Clear Sort"
+msgstr "Fjern sortering"
+
+msgid "Reverse Group Order"
+msgstr "Snu gruppenes rekkefølge"
+
+msgid "Add Formula"
+msgstr "Legg til formel"
+
+msgid "Edit formula {name}"
+msgstr "Rediger formel {name}"
+
+msgid "Sort Ascending"
+msgstr "Sorter stigende"
+
+msgid "Sort Descending"
+msgstr "Sorter synkende"
+
+msgid "Group by This"
+msgstr "Grupper etter denne"
+
+msgid "Edit Formula"
+msgstr "Rediger formel"
+
+msgid "Hide Property"
+msgstr "Skjul egenskap"
+
+msgid "No value"
+msgstr "Ingen verdi"
+
+msgid "Open in New Tab"
+msgstr "Åpne i ny fane"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "En tavle viser en kolonne for hver verdi av en egenskap: velg en å gruppere etter."
+
+msgid "Most rows shown; empty for all."
+msgstr "Høyeste antall viste rader; tomt for alle."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Denne visningen"
+
+msgid "All views"
+msgstr "Alle visninger"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Filteret nøster grupper av betingelser: det erstattes hvis du lagrer det her."
+
+msgid "All of these are true"
+msgstr "Alle er sanne"
+
+msgid "Any of these is true"
+msgstr "Én av dem er sann"
+
+msgid "Remove"
+msgstr "Fjern"
+
+msgid "Add Condition"
+msgstr "Legg til betingelse"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Eksempler: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formel"
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "Names and functions"
+msgstr "Navn og funksjoner"
+
+msgid "Average"
+msgstr "Gjennomsnitt"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Maks"
+
+msgid "Sum"
+msgstr "Sum"
+
+msgid "Range"
+msgstr "Spenn"
+
+msgid "Median"
+msgstr "Median"
+
+msgid "Standard deviation"
+msgstr "Standardavvik"
+
+msgid "Earliest"
+msgstr "Tidligste"
+
+msgid "Latest"
+msgstr "Seneste"
+
+msgid "Checked"
+msgstr "Avkrysset"
+
+msgid "Unchecked"
+msgstr "Ikke avkrysset"
+
+msgid "Empty"
+msgstr "Tomme"
+
+msgid "Filled"
+msgstr "Utfylte"
+
+msgid "Unique"
+msgstr "Unike"
+
+msgid "Base — click to show it here"
+msgstr "Base – klikk for å vise den her"
+
+msgid "Table"
+msgstr "Tabell"
+
+msgid "Cards"
+msgstr "Kort"
+
+msgid "Board"
+msgstr "Tavle"
+
+msgid "Short"
+msgstr "Lav"
+
+msgid "Medium"
+msgstr "Middels"
+
+msgid "Tall"
+msgstr "Høy"
+
+msgid "Extra tall"
+msgstr "Ekstra høy"
+
+msgid "Small"
+msgstr "Liten"
+
+msgid "Large"
+msgstr "Stor"
+
+msgid "Cover"
+msgstr "Dekk"
+
+msgid "Contain"
+msgstr "Tilpass"
+
+msgid "Wide"
+msgstr "Bred"
+
+msgid "Landscape"
+msgstr "Liggende"
+
+msgid "Square"
+msgstr "Kvadratisk"
+
+msgid "Portrait"
+msgstr "Stående"
+
+msgid "Add Base…"
+msgstr "Legg til base…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} resultat"
+msgstr[1] "{n} resultater"

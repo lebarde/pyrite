@@ -3509,3 +3509,351 @@ msgstr "Izvēlieties grupu…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "šis audekls ir tikai lasīšanai (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Pievienot bāzi audeklam"
+
+msgid "Add View"
+msgstr "Pievienot skatu"
+
+msgid "Bases"
+msgstr "Bāzes"
+
+msgid "Check Formula"
+msgstr "Pārbaudīt formulu"
+
+msgid "Choose Properties"
+msgstr "Izvēlēties rekvizītus"
+
+msgid "Copy Cells"
+msgstr "Kopēt šūnas"
+
+msgid "Copy Results"
+msgstr "Kopēt rezultātus"
+
+msgid "Delete View"
+msgstr "Dzēst skatu"
+
+msgid "Edit Cell"
+msgstr "Rediģēt šūnu"
+
+msgid "Embed Base"
+msgstr "Iegult bāzi"
+
+msgid "Export as CSV"
+msgstr "Eksportēt kā CSV"
+
+msgid "Fold Group"
+msgstr "Sakļaut grupu"
+
+msgid "Group By"
+msgstr "Grupēt pēc"
+
+msgid "Insert Base Block"
+msgstr "Ievietot bāzes bloku"
+
+msgid "Limit Results"
+msgstr "Ierobežot rezultātus"
+
+msgid "Make Default View"
+msgstr "Padarīt par noklusējuma skatu"
+
+msgid "New Base"
+msgstr "Jauna bāze"
+
+msgid "New Item"
+msgstr "Jauns vienums"
+
+msgid "Open Base"
+msgstr "Atvērt bāzi"
+
+msgid "Order Groups"
+msgstr "Kārtot grupas"
+
+msgid "Paste Cells"
+msgstr "Ielīmēt šūnas"
+
+msgid "Query Base"
+msgstr "Vaicāt bāzei"
+
+msgid "Rename View"
+msgstr "Pārdēvēt skatu"
+
+msgid "Resize Column"
+msgstr "Mainīt kolonnas platumu"
+
+msgid "Search Results"
+msgstr "Meklēt rezultātos"
+
+msgid "Select Cells"
+msgstr "Atlasīt šūnas"
+
+msgid "Set Filter"
+msgstr "Iestatīt filtru"
+
+msgid "Set Formula"
+msgstr "Iestatīt formulu"
+
+msgid "Show as Board"
+msgstr "Rādīt kā dēli"
+
+msgid "Show as Cards"
+msgstr "Rādīt kā kartītes"
+
+msgid "Show as List"
+msgstr "Rādīt kā sarakstu"
+
+msgid "Show as Table"
+msgstr "Rādīt kā tabulu"
+
+msgid "Show View"
+msgstr "Rādīt skatu"
+
+msgid "Sort"
+msgstr "Kārtot"
+
+msgid "Summarize"
+msgstr "Apkopot"
+
+msgid "View Options"
+msgstr "Skata opcijas"
+
+msgid "File name"
+msgstr "Faila nosaukums"
+
+msgid "File base name"
+msgstr "Faila pamatnosaukums"
+
+msgid "File path"
+msgstr "Faila ceļš"
+
+msgid "Extension"
+msgstr "Paplašinājums"
+
+msgid "Size"
+msgstr "Izmērs"
+
+msgid "Created"
+msgstr "Izveidots"
+
+msgid "Modified"
+msgstr "Mainīts"
+
+msgid "Embeds"
+msgstr "Iegulumi"
+
+msgid "This base can't be read: {error}"
+msgstr "Šo bāzi nevar nolasīt: {error}"
+
+msgid "Views"
+msgstr "Skati"
+
+msgid " (limit {n})"
+msgstr " (ierobežojums {n})"
+
+msgid "Filter"
+msgstr "Filtrs"
+
+msgid "Properties"
+msgstr "Rekvizīti"
+
+msgid "Layout"
+msgstr "Izkārtojums"
+
+msgid "Row Height"
+msgstr "Rindas augstums"
+
+msgid "Duplicate View"
+msgstr "Dublēt skatu"
+
+msgid "Picture Property"
+msgstr "Attēla rekvizīts"
+
+msgid "None"
+msgstr "Nav"
+
+msgid "Card Size"
+msgstr "Kartītes izmērs"
+
+msgid "Picture Fit"
+msgstr "Attēla pielāgošana"
+
+msgid "Picture Shape"
+msgstr "Attēla forma"
+
+msgid "Add Sort"
+msgstr "Pievienot kārtošanu"
+
+msgid "Clear Sort"
+msgstr "Notīrīt kārtošanu"
+
+msgid "Reverse Group Order"
+msgstr "Apgriezt grupu secību"
+
+msgid "Add Formula"
+msgstr "Pievienot formulu"
+
+msgid "Edit formula {name}"
+msgstr "Rediģēt formulu {name}"
+
+msgid "Sort Ascending"
+msgstr "Kārtot augošā secībā"
+
+msgid "Sort Descending"
+msgstr "Kārtot dilstošā secībā"
+
+msgid "Group by This"
+msgstr "Grupēt pēc šī"
+
+msgid "Edit Formula"
+msgstr "Rediģēt formulu"
+
+msgid "Hide Property"
+msgstr "Paslēpt rekvizītu"
+
+msgid "No value"
+msgstr "Nav vērtības"
+
+msgid "Open in New Tab"
+msgstr "Atvērt jaunā cilnē"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Dēlis rāda kolonnu katrai rekvizīta vērtībai: izvēlieties vienu grupēšanai."
+
+msgid "Most rows shown; empty for all."
+msgstr "Lielākais rādāmo rindu skaits; tukšs — visas."
+
+msgid "OK"
+msgstr "Labi"
+
+msgid "This view"
+msgstr "Šis skats"
+
+msgid "All views"
+msgstr "Visi skati"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Šis filtrs ietver ligzdotas nosacījumu grupas: tas tiks aizstāts, ja to saglabāsiet šeit."
+
+msgid "All of these are true"
+msgstr "Visi ir patiesi"
+
+msgid "Any of these is true"
+msgstr "Kāds ir patiess"
+
+msgid "Remove"
+msgstr "Noņemt"
+
+msgid "Add Condition"
+msgstr "Pievienot nosacījumu"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Piemēri: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "Name"
+msgstr "Nosaukums"
+
+msgid "Names and functions"
+msgstr "Nosaukumi un funkcijas"
+
+msgid "Average"
+msgstr "Vidējais"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Maks"
+
+msgid "Sum"
+msgstr "Summa"
+
+msgid "Range"
+msgstr "Diapazons"
+
+msgid "Median"
+msgstr "Mediāna"
+
+msgid "Standard deviation"
+msgstr "Standartnovirze"
+
+msgid "Earliest"
+msgstr "Agrākais"
+
+msgid "Latest"
+msgstr "Vēlākais"
+
+msgid "Checked"
+msgstr "Atzīmēti"
+
+msgid "Unchecked"
+msgstr "Neatzīmēti"
+
+msgid "Empty"
+msgstr "Tukši"
+
+msgid "Filled"
+msgstr "Aizpildīti"
+
+msgid "Unique"
+msgstr "Unikāli"
+
+msgid "Base — click to show it here"
+msgstr "Bāze — noklikšķiniet, lai to rādītu šeit"
+
+msgid "Table"
+msgstr "Tabula"
+
+msgid "Cards"
+msgstr "Kartītes"
+
+msgid "Board"
+msgstr "Dēlis"
+
+msgid "Short"
+msgstr "Zema"
+
+msgid "Medium"
+msgstr "Vidēja"
+
+msgid "Tall"
+msgstr "Augsta"
+
+msgid "Extra tall"
+msgstr "Ļoti augsta"
+
+msgid "Small"
+msgstr "Mazs"
+
+msgid "Large"
+msgstr "Liels"
+
+msgid "Cover"
+msgstr "Pārklāt"
+
+msgid "Contain"
+msgstr "Ietilpināt"
+
+msgid "Wide"
+msgstr "Plats"
+
+msgid "Landscape"
+msgstr "Ainava"
+
+msgid "Square"
+msgstr "Kvadrāts"
+
+msgid "Portrait"
+msgstr "Portrets"
+
+msgid "Add Base…"
+msgstr "Pievienot bāzi…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} rezultātu"
+msgstr[1] "{n} rezultāts"
+msgstr[2] "{n} rezultāti"

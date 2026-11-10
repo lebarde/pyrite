@@ -339,6 +339,11 @@ impl CanvasPane {
             return t.clone();
         }
         let part = subpath.map(|p| p.trim_start_matches('#'));
+        if file.to_ascii_lowercase().ends_with(".base") {
+            let text = crate::query_block::base_text(s, file, part.filter(|p| !p.is_empty()));
+            self.previews.insert(key, text.clone());
+            return text;
+        }
         let text = s
             .vault_root
             .as_ref()

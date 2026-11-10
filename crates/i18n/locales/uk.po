@@ -3508,3 +3508,351 @@ msgstr "Виберіть групу…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "це полотно лише для читання (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Додати базу на полотно"
+
+msgid "Add View"
+msgstr "Додати вигляд"
+
+msgid "Bases"
+msgstr "Бази"
+
+msgid "Check Formula"
+msgstr "Перевірити формулу"
+
+msgid "Choose Properties"
+msgstr "Вибрати властивості"
+
+msgid "Copy Cells"
+msgstr "Копіювати клітинки"
+
+msgid "Copy Results"
+msgstr "Копіювати результати"
+
+msgid "Delete View"
+msgstr "Видалити вигляд"
+
+msgid "Edit Cell"
+msgstr "Редагувати клітинку"
+
+msgid "Embed Base"
+msgstr "Вбудувати базу"
+
+msgid "Export as CSV"
+msgstr "Експорт у CSV"
+
+msgid "Fold Group"
+msgstr "Згорнути групу"
+
+msgid "Group By"
+msgstr "Групувати за"
+
+msgid "Insert Base Block"
+msgstr "Вставити блок бази"
+
+msgid "Limit Results"
+msgstr "Обмежити результати"
+
+msgid "Make Default View"
+msgstr "Зробити виглядом за замовчуванням"
+
+msgid "New Base"
+msgstr "Нова база"
+
+msgid "New Item"
+msgstr "Новий елемент"
+
+msgid "Open Base"
+msgstr "Відкрити базу"
+
+msgid "Order Groups"
+msgstr "Упорядкувати групи"
+
+msgid "Paste Cells"
+msgstr "Вставити клітинки"
+
+msgid "Query Base"
+msgstr "Запит до бази"
+
+msgid "Rename View"
+msgstr "Перейменувати вигляд"
+
+msgid "Resize Column"
+msgstr "Змінити ширину стовпця"
+
+msgid "Search Results"
+msgstr "Шукати в результатах"
+
+msgid "Select Cells"
+msgstr "Виділити клітинки"
+
+msgid "Set Filter"
+msgstr "Задати фільтр"
+
+msgid "Set Formula"
+msgstr "Задати формулу"
+
+msgid "Show as Board"
+msgstr "Показати як дошку"
+
+msgid "Show as Cards"
+msgstr "Показати як картки"
+
+msgid "Show as List"
+msgstr "Показати як список"
+
+msgid "Show as Table"
+msgstr "Показати як таблицю"
+
+msgid "Show View"
+msgstr "Показати вигляд"
+
+msgid "Sort"
+msgstr "Сортувати"
+
+msgid "Summarize"
+msgstr "Підсумувати"
+
+msgid "View Options"
+msgstr "Параметри вигляду"
+
+msgid "File name"
+msgstr "Ім’я файлу"
+
+msgid "File base name"
+msgstr "Базове ім’я файлу"
+
+msgid "File path"
+msgstr "Шлях до файлу"
+
+msgid "Extension"
+msgstr "Розширення"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Created"
+msgstr "Створено"
+
+msgid "Modified"
+msgstr "Змінено"
+
+msgid "Embeds"
+msgstr "Вбудовування"
+
+msgid "This base can't be read: {error}"
+msgstr "Не вдається прочитати цю базу: {error}"
+
+msgid "Views"
+msgstr "Вигляди"
+
+msgid " (limit {n})"
+msgstr " (обмеження {n})"
+
+msgid "Filter"
+msgstr "Фільтр"
+
+msgid "Properties"
+msgstr "Властивості"
+
+msgid "Layout"
+msgstr "Макет"
+
+msgid "Row Height"
+msgstr "Висота рядка"
+
+msgid "Duplicate View"
+msgstr "Дублювати вигляд"
+
+msgid "Picture Property"
+msgstr "Властивість зображення"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Card Size"
+msgstr "Розмір картки"
+
+msgid "Picture Fit"
+msgstr "Припасування зображення"
+
+msgid "Picture Shape"
+msgstr "Форма зображення"
+
+msgid "Add Sort"
+msgstr "Додати сортування"
+
+msgid "Clear Sort"
+msgstr "Скинути сортування"
+
+msgid "Reverse Group Order"
+msgstr "Обернений порядок груп"
+
+msgid "Add Formula"
+msgstr "Додати формулу"
+
+msgid "Edit formula {name}"
+msgstr "Редагувати формулу {name}"
+
+msgid "Sort Ascending"
+msgstr "Сортувати за зростанням"
+
+msgid "Sort Descending"
+msgstr "Сортувати за спаданням"
+
+msgid "Group by This"
+msgstr "Групувати за цим"
+
+msgid "Edit Formula"
+msgstr "Редагувати формулу"
+
+msgid "Hide Property"
+msgstr "Приховати властивість"
+
+msgid "No value"
+msgstr "Без значення"
+
+msgid "Open in New Tab"
+msgstr "Відкрити в новій вкладці"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Дошка показує стовпець для кожного значення властивості: виберіть властивість для групування."
+
+msgid "Most rows shown; empty for all."
+msgstr "Найбільша кількість рядків; порожньо — усі."
+
+msgid "OK"
+msgstr "Гаразд"
+
+msgid "This view"
+msgstr "Цей вигляд"
+
+msgid "All views"
+msgstr "Усі вигляди"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Цей фільтр має вкладені групи умов: його буде замінено, якщо зберегти тут."
+
+msgid "All of these are true"
+msgstr "Усі істинні"
+
+msgid "Any of these is true"
+msgstr "Хоча б одна істинна"
+
+msgid "Remove"
+msgstr "Вилучити"
+
+msgid "Add Condition"
+msgstr "Додати умову"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Приклади: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Формула"
+
+msgid "Name"
+msgstr "Ім’я"
+
+msgid "Names and functions"
+msgstr "Імена та функції"
+
+msgid "Average"
+msgstr "Середнє"
+
+msgid "Min"
+msgstr "Мін."
+
+msgid "Max"
+msgstr "Макс."
+
+msgid "Sum"
+msgstr "Сума"
+
+msgid "Range"
+msgstr "Розмах"
+
+msgid "Median"
+msgstr "Медіана"
+
+msgid "Standard deviation"
+msgstr "Стандартне відхилення"
+
+msgid "Earliest"
+msgstr "Найраніша"
+
+msgid "Latest"
+msgstr "Найпізніша"
+
+msgid "Checked"
+msgstr "Позначені"
+
+msgid "Unchecked"
+msgstr "Непозначені"
+
+msgid "Empty"
+msgstr "Порожні"
+
+msgid "Filled"
+msgstr "Заповнені"
+
+msgid "Unique"
+msgstr "Унікальні"
+
+msgid "Base — click to show it here"
+msgstr "База — клацніть, щоб показати її тут"
+
+msgid "Table"
+msgstr "Таблиця"
+
+msgid "Cards"
+msgstr "Картки"
+
+msgid "Board"
+msgstr "Дошка"
+
+msgid "Short"
+msgstr "Низька"
+
+msgid "Medium"
+msgstr "Середня"
+
+msgid "Tall"
+msgstr "Висока"
+
+msgid "Extra tall"
+msgstr "Дуже висока"
+
+msgid "Small"
+msgstr "Малий"
+
+msgid "Large"
+msgstr "Великий"
+
+msgid "Cover"
+msgstr "Заповнити"
+
+msgid "Contain"
+msgstr "Вписати"
+
+msgid "Wide"
+msgstr "Широкий"
+
+msgid "Landscape"
+msgstr "Альбомний"
+
+msgid "Square"
+msgstr "Квадрат"
+
+msgid "Portrait"
+msgstr "Портретний"
+
+msgid "Add Base…"
+msgstr "Додати базу…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} результат"
+msgstr[1] "{n} результати"
+msgstr[2] "{n} результатів"

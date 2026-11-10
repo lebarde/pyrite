@@ -3509,3 +3509,351 @@ msgstr "Изаберите групу…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "ово платно је само за читање (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Додај базу на платно"
+
+msgid "Add View"
+msgstr "Додај приказ"
+
+msgid "Bases"
+msgstr "Базе"
+
+msgid "Check Formula"
+msgstr "Провери формулу"
+
+msgid "Choose Properties"
+msgstr "Изабери својства"
+
+msgid "Copy Cells"
+msgstr "Копирај ћелије"
+
+msgid "Copy Results"
+msgstr "Копирај резултате"
+
+msgid "Delete View"
+msgstr "Обриши приказ"
+
+msgid "Edit Cell"
+msgstr "Уреди ћелију"
+
+msgid "Embed Base"
+msgstr "Угради базу"
+
+msgid "Export as CSV"
+msgstr "Извези као CSV"
+
+msgid "Fold Group"
+msgstr "Скупи групу"
+
+msgid "Group By"
+msgstr "Групиши по"
+
+msgid "Insert Base Block"
+msgstr "Уметни блок базе"
+
+msgid "Limit Results"
+msgstr "Ограничи резултате"
+
+msgid "Make Default View"
+msgstr "Постави као подразумевани приказ"
+
+msgid "New Base"
+msgstr "Нова база"
+
+msgid "New Item"
+msgstr "Нова ставка"
+
+msgid "Open Base"
+msgstr "Отвори базу"
+
+msgid "Order Groups"
+msgstr "Поређај групе"
+
+msgid "Paste Cells"
+msgstr "Налепи ћелије"
+
+msgid "Query Base"
+msgstr "Упитај базу"
+
+msgid "Rename View"
+msgstr "Преименуј приказ"
+
+msgid "Resize Column"
+msgstr "Промени ширину колоне"
+
+msgid "Search Results"
+msgstr "Тражи у резултатима"
+
+msgid "Select Cells"
+msgstr "Изабери ћелије"
+
+msgid "Set Filter"
+msgstr "Постави филтер"
+
+msgid "Set Formula"
+msgstr "Постави формулу"
+
+msgid "Show as Board"
+msgstr "Прикажи као таблу"
+
+msgid "Show as Cards"
+msgstr "Прикажи као картице"
+
+msgid "Show as List"
+msgstr "Прикажи као листу"
+
+msgid "Show as Table"
+msgstr "Прикажи као табелу"
+
+msgid "Show View"
+msgstr "Прикажи приказ"
+
+msgid "Sort"
+msgstr "Поређај"
+
+msgid "Summarize"
+msgstr "Сажми"
+
+msgid "View Options"
+msgstr "Опције приказа"
+
+msgid "File name"
+msgstr "Назив датотеке"
+
+msgid "File base name"
+msgstr "Основни назив датотеке"
+
+msgid "File path"
+msgstr "Путања датотеке"
+
+msgid "Extension"
+msgstr "Екстензија"
+
+msgid "Size"
+msgstr "Величина"
+
+msgid "Created"
+msgstr "Направљено"
+
+msgid "Modified"
+msgstr "Измењено"
+
+msgid "Embeds"
+msgstr "Уградње"
+
+msgid "This base can't be read: {error}"
+msgstr "Ова база не може да се прочита: {error}"
+
+msgid "Views"
+msgstr "Прикази"
+
+msgid " (limit {n})"
+msgstr " (ограничење {n})"
+
+msgid "Filter"
+msgstr "Филтер"
+
+msgid "Properties"
+msgstr "Својства"
+
+msgid "Layout"
+msgstr "Распоред"
+
+msgid "Row Height"
+msgstr "Висина реда"
+
+msgid "Duplicate View"
+msgstr "Дуплирај приказ"
+
+msgid "Picture Property"
+msgstr "Својство слике"
+
+msgid "None"
+msgstr "Ниједна"
+
+msgid "Card Size"
+msgstr "Величина картице"
+
+msgid "Picture Fit"
+msgstr "Прилагођавање слике"
+
+msgid "Picture Shape"
+msgstr "Облик слике"
+
+msgid "Add Sort"
+msgstr "Додај поредак"
+
+msgid "Clear Sort"
+msgstr "Очисти поредак"
+
+msgid "Reverse Group Order"
+msgstr "Обрни редослед група"
+
+msgid "Add Formula"
+msgstr "Додај формулу"
+
+msgid "Edit formula {name}"
+msgstr "Уреди формулу {name}"
+
+msgid "Sort Ascending"
+msgstr "Поређај растуће"
+
+msgid "Sort Descending"
+msgstr "Поређај опадајуће"
+
+msgid "Group by This"
+msgstr "Групиши по овоме"
+
+msgid "Edit Formula"
+msgstr "Уреди формулу"
+
+msgid "Hide Property"
+msgstr "Сакриј својство"
+
+msgid "No value"
+msgstr "Без вредности"
+
+msgid "Open in New Tab"
+msgstr "Отвори у новој картици"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Табла приказује колону за сваку вредност својства: изаберите једно за груписање."
+
+msgid "Most rows shown; empty for all."
+msgstr "Највише приказаних редова; празно за све."
+
+msgid "OK"
+msgstr "У реду"
+
+msgid "This view"
+msgstr "Овај приказ"
+
+msgid "All views"
+msgstr "Сви прикази"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Овај филтер угњеждава групе услова: биће замењен ако га сачувате овде."
+
+msgid "All of these are true"
+msgstr "Сви су тачни"
+
+msgid "Any of these is true"
+msgstr "Неки је тачан"
+
+msgid "Remove"
+msgstr "Уклони"
+
+msgid "Add Condition"
+msgstr "Додај услов"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Примери: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Формула"
+
+msgid "Name"
+msgstr "Назив"
+
+msgid "Names and functions"
+msgstr "Називи и функције"
+
+msgid "Average"
+msgstr "Просек"
+
+msgid "Min"
+msgstr "Мин"
+
+msgid "Max"
+msgstr "Макс"
+
+msgid "Sum"
+msgstr "Збир"
+
+msgid "Range"
+msgstr "Распон"
+
+msgid "Median"
+msgstr "Медијана"
+
+msgid "Standard deviation"
+msgstr "Стандардна девијација"
+
+msgid "Earliest"
+msgstr "Најраније"
+
+msgid "Latest"
+msgstr "Најкасније"
+
+msgid "Checked"
+msgstr "Означено"
+
+msgid "Unchecked"
+msgstr "Неозначено"
+
+msgid "Empty"
+msgstr "Празно"
+
+msgid "Filled"
+msgstr "Попуњено"
+
+msgid "Unique"
+msgstr "Јединствено"
+
+msgid "Base — click to show it here"
+msgstr "База — кликните да је прикажете овде"
+
+msgid "Table"
+msgstr "Табела"
+
+msgid "Cards"
+msgstr "Картице"
+
+msgid "Board"
+msgstr "Табла"
+
+msgid "Short"
+msgstr "Ниска"
+
+msgid "Medium"
+msgstr "Средња"
+
+msgid "Tall"
+msgstr "Висока"
+
+msgid "Extra tall"
+msgstr "Врло висока"
+
+msgid "Small"
+msgstr "Мала"
+
+msgid "Large"
+msgstr "Велика"
+
+msgid "Cover"
+msgstr "Покриј"
+
+msgid "Contain"
+msgstr "Обухвати"
+
+msgid "Wide"
+msgstr "Широк"
+
+msgid "Landscape"
+msgstr "Положено"
+
+msgid "Square"
+msgstr "Квадрат"
+
+msgid "Portrait"
+msgstr "Усправно"
+
+msgid "Add Base…"
+msgstr "Додај базу…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} резултат"
+msgstr[1] "{n} резултата"
+msgstr[2] "{n} резултата"

@@ -73,6 +73,12 @@ impl App {
         if self.session.tab.graph_view.is_some() {
             return (self.graph.show(ui, &mut self.look, &self.session), None);
         }
+        if self.session.tab.base.is_some() {
+            for ask in self.base_view.show(ui, &mut self.look, &self.session) {
+                self.base_ask(ask);
+            }
+            return (None, None);
+        }
         if self.session.tab.canvas.is_some() {
             if let Some(ask) = self.board.show(ui, &mut self.look, &self.session) {
                 self.canvas_ask(ctx, ask);
@@ -255,7 +261,9 @@ impl App {
     /// (not in Reading view, where none of its buttons can act).
     pub(crate) fn pane_formatbar(&mut self, ui: &mut egui::Ui, pane: u64) {
         let a = &self.session.appearance;
-        let note = self.session.tab.graph_view.is_none() && self.session.tab.canvas.is_none();
+        let note = self.session.tab.graph_view.is_none()
+            && self.session.tab.canvas.is_none()
+            && self.session.tab.base.is_none();
         let reading = a.mode == pyrite_engine::render::Mode::Reading;
         if !a.format_bar || !note || reading || self.shows_empty_tab() {
             return;
@@ -282,6 +290,7 @@ impl App {
             let text = match kind {
                 "graph" => tr("Graph view — click to show it here"),
                 "canvas" => tr("Canvas — click to show it here"),
+                "base" => tr("Base — click to show it here"),
                 _ => tr("New tab — click to use it"),
             };
             ui.painter().text(r.center(), Align2::CENTER_CENTER, text, self.look.font(&hint), color(hint.color));

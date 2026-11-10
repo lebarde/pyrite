@@ -1,6 +1,6 @@
 # Pyrite roadmap
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-10 · **Change:** minor (#28) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-10 · **Change:** minor (#24: Bases) · **Target:** Obsidian 1.8.10
 
 **Stage: alpha** (version 0.5.0), reached on 2026-11-04 by the owner's call. A new version is decided; see below.
 
@@ -33,7 +33,7 @@ The parity percentage is not part of the gate: it counts features, whatever thei
 1. The owner's bugs ([`bugs/`](bugs/)).
 2. What is left of earlier work: platforms and packaging (#10), PDF export (#13), the code review (#23).
 3. Milestone P, the widened catalog: editing (#26), links and navigation (#27), files (#28), then core plugins (#25), search (#29), canvas (#30), media (#31).
-4. Bases (#24), which Obsidian gained after 1.8.10.
+4. Bases (#24), which Obsidian gained after 1.8.10: done on 2026-11-10 but for the map view.
 5. Extensions (#14), prototype X0 first.
 
 ## Milestones
@@ -45,7 +45,7 @@ Done: the skeleton and vault model (M0, M1), Markdown editing and rendering (M2)
 | M7 | Platforms, packaging, PDF export, 1.0 release (#10, #13) | in progress: the packages and the GitHub workflows made ([packaging.md](docs/packaging.md)); the release is the owner's call | ~10 h |
 | R | Refactoring ([refactoring.md](docs/refactoring.md), #23): long functions, crate boundaries, explanations | R1–R6 done, R7 and R8 under way | ~12 h |
 | P | The widened catalog (#25–#31, [inventory](docs/obsidian-inventory.md)) | under way (#26, #27 but for Vim and the rest of the URI scheme; #28 done) | ~150 h |
-| B | Bases (#24) | not started, after the target | ~120 h |
+| B | Bases (#24) | done on 2026-11-10 (the map view waits: map tiles need the network, the owner's call) | — |
 | X | Extensions and the Obsidian plugin bridge ([extensions.md](docs/extensions.md), #14) | designed | ~465 h |
 
 ## Numbers (2026-11-10)

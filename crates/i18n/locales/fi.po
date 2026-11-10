@@ -3511,3 +3511,350 @@ msgstr "Valitse ryhmä…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "tämä piirtoalusta on vain luku -tilassa (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Lisää base piirtoalustalle"
+
+msgid "Add View"
+msgstr "Lisää näkymä"
+
+msgid "Bases"
+msgstr "Baset"
+
+msgid "Check Formula"
+msgstr "Tarkista kaava"
+
+msgid "Choose Properties"
+msgstr "Valitse ominaisuudet"
+
+msgid "Copy Cells"
+msgstr "Kopioi solut"
+
+msgid "Copy Results"
+msgstr "Kopioi tulokset"
+
+msgid "Delete View"
+msgstr "Poista näkymä"
+
+msgid "Edit Cell"
+msgstr "Muokkaa solua"
+
+msgid "Embed Base"
+msgstr "Upota base"
+
+msgid "Export as CSV"
+msgstr "Vie CSV-muodossa"
+
+msgid "Fold Group"
+msgstr "Kutista ryhmä"
+
+msgid "Group By"
+msgstr "Ryhmittele"
+
+msgid "Insert Base Block"
+msgstr "Lisää base-lohko"
+
+msgid "Limit Results"
+msgstr "Rajoita tuloksia"
+
+msgid "Make Default View"
+msgstr "Tee oletusnäkymäksi"
+
+msgid "New Base"
+msgstr "Uusi base"
+
+msgid "New Item"
+msgstr "Uusi kohde"
+
+msgid "Open Base"
+msgstr "Avaa base"
+
+msgid "Order Groups"
+msgstr "Järjestä ryhmät"
+
+msgid "Paste Cells"
+msgstr "Liitä solut"
+
+msgid "Query Base"
+msgstr "Kysy basesta"
+
+msgid "Rename View"
+msgstr "Nimeä näkymä uudelleen"
+
+msgid "Resize Column"
+msgstr "Muuta sarakkeen leveyttä"
+
+msgid "Search Results"
+msgstr "Hae tuloksista"
+
+msgid "Select Cells"
+msgstr "Valitse soluja"
+
+msgid "Set Filter"
+msgstr "Aseta suodatin"
+
+msgid "Set Formula"
+msgstr "Aseta kaava"
+
+msgid "Show as Board"
+msgstr "Näytä tauluna"
+
+msgid "Show as Cards"
+msgstr "Näytä kortteina"
+
+msgid "Show as List"
+msgstr "Näytä luettelona"
+
+msgid "Show as Table"
+msgstr "Näytä taulukkona"
+
+msgid "Show View"
+msgstr "Näytä näkymä"
+
+msgid "Sort"
+msgstr "Lajittele"
+
+msgid "Summarize"
+msgstr "Tiivistä"
+
+msgid "View Options"
+msgstr "Näkymän asetukset"
+
+msgid "File name"
+msgstr "Tiedostonimi"
+
+msgid "File base name"
+msgstr "Tiedoston perusnimi"
+
+msgid "File path"
+msgstr "Tiedostopolku"
+
+msgid "Extension"
+msgstr "Tiedostopääte"
+
+msgid "Size"
+msgstr "Koko"
+
+msgid "Created"
+msgstr "Luotu"
+
+msgid "Modified"
+msgstr "Muokattu"
+
+msgid "Embeds"
+msgstr "Upotukset"
+
+msgid "This base can't be read: {error}"
+msgstr "Tätä basea ei voi lukea: {error}"
+
+msgid "Views"
+msgstr "Näkymät"
+
+msgid " (limit {n})"
+msgstr " (raja {n})"
+
+msgid "Filter"
+msgstr "Suodatin"
+
+msgid "Properties"
+msgstr "Ominaisuudet"
+
+msgid "Layout"
+msgstr "Asettelu"
+
+msgid "Row Height"
+msgstr "Rivin korkeus"
+
+msgid "Duplicate View"
+msgstr "Monista näkymä"
+
+msgid "Picture Property"
+msgstr "Kuvan ominaisuus"
+
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "Card Size"
+msgstr "Kortin koko"
+
+msgid "Picture Fit"
+msgstr "Kuvan sovitus"
+
+msgid "Picture Shape"
+msgstr "Kuvan muoto"
+
+msgid "Add Sort"
+msgstr "Lisää lajittelu"
+
+msgid "Clear Sort"
+msgstr "Tyhjennä lajittelu"
+
+msgid "Reverse Group Order"
+msgstr "Käännä ryhmien järjestys"
+
+msgid "Add Formula"
+msgstr "Lisää kaava"
+
+msgid "Edit formula {name}"
+msgstr "Muokkaa kaavaa {name}"
+
+msgid "Sort Ascending"
+msgstr "Lajittele nousevasti"
+
+msgid "Sort Descending"
+msgstr "Lajittele laskevasti"
+
+msgid "Group by This"
+msgstr "Ryhmittele tämän mukaan"
+
+msgid "Edit Formula"
+msgstr "Muokkaa kaavaa"
+
+msgid "Hide Property"
+msgstr "Piilota ominaisuus"
+
+msgid "No value"
+msgstr "Ei arvoa"
+
+msgid "Open in New Tab"
+msgstr "Avaa uudessa välilehdessä"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Taulu näyttää sarakkeen ominaisuuden jokaiselle arvolle: valitse ryhmittelevä ominaisuus."
+
+msgid "Most rows shown; empty for all."
+msgstr "Näytettävien rivien enimmäismäärä; tyhjä kaikille."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Tämä näkymä"
+
+msgid "All views"
+msgstr "Kaikki näkymät"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Suodatin sisältää ehtoryhmiä: se korvataan, jos tallennat sen tässä."
+
+msgid "All of these are true"
+msgstr "Kaikki ovat tosia"
+
+msgid "Any of these is true"
+msgstr "Jokin on tosi"
+
+msgid "Remove"
+msgstr "Poista"
+
+msgid "Add Condition"
+msgstr "Lisää ehto"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Esimerkkejä: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Kaava"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Names and functions"
+msgstr "Nimet ja funktiot"
+
+msgid "Average"
+msgstr "Keskiarvo"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Sum"
+msgstr "Summa"
+
+msgid "Range"
+msgstr "Vaihteluväli"
+
+msgid "Median"
+msgstr "Mediaani"
+
+msgid "Standard deviation"
+msgstr "Keskihajonta"
+
+msgid "Earliest"
+msgstr "Varhaisin"
+
+msgid "Latest"
+msgstr "Viimeisin"
+
+msgid "Checked"
+msgstr "Valitut"
+
+msgid "Unchecked"
+msgstr "Valitsemattomat"
+
+msgid "Empty"
+msgstr "Tyhjät"
+
+msgid "Filled"
+msgstr "Täytetyt"
+
+msgid "Unique"
+msgstr "Yksilölliset"
+
+msgid "Base — click to show it here"
+msgstr "Base – näytä se tässä napsauttamalla"
+
+msgid "Table"
+msgstr "Taulukko"
+
+msgid "Cards"
+msgstr "Kortit"
+
+msgid "Board"
+msgstr "Taulu"
+
+msgid "Short"
+msgstr "Matala"
+
+msgid "Medium"
+msgstr "Keskikokoinen"
+
+msgid "Tall"
+msgstr "Korkea"
+
+msgid "Extra tall"
+msgstr "Erittäin korkea"
+
+msgid "Small"
+msgstr "Pieni"
+
+msgid "Large"
+msgstr "Suuri"
+
+msgid "Cover"
+msgstr "Peitä"
+
+msgid "Contain"
+msgstr "Sovita"
+
+msgid "Wide"
+msgstr "Leveä"
+
+msgid "Landscape"
+msgstr "Vaaka"
+
+msgid "Square"
+msgstr "Neliö"
+
+msgid "Portrait"
+msgstr "Pysty"
+
+msgid "Add Base…"
+msgstr "Lisää base…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} tulos"
+msgstr[1] "{n} tulosta"

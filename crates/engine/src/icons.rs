@@ -446,6 +446,16 @@ pub const ICONS: &[(&str, &str)] = &[
     ("split-h", "M3 4h18v16H3z M3 12h18"),
     // Three cards joined by arrows: a canvas.
     ("canvas", "M3 4h7v5H3z M14 4h7v5h-7z M8 15h8v5H8z M10 6.5h4 M6.5 9v3.5h3 M17.5 9v3.5h-3"),
+    // A table under a header row: a base.
+    ("base", "M3 4h18v16H3z M3 9h18 M3 14.5h18 M9 9v11"),
+    // Four cards on a grid.
+    ("cards", "M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z"),
+    // Three columns of cards of different heights: a board.
+    ("kanban", "M3 4h5v12H3z M9.5 4h5v7h-5z M16 4h5v16h-5z"),
+    // A funnel.
+    ("filter", "M3 4h18l-7 8v7l-4 2v-9z"),
+    // A summation sign.
+    ("sigma", "M18 5H6l6 7-6 7h12"),
     ("card-plus", "M3 5h14v10H3z M19 15v6 M16 18h6 M6 9h8 M6 12h5"),
     // An arrow out of a sheet: a new note from the selection.
     ("file-export", "M6 3h8l4 4v4 M18 17v4H6V3 M14 3v4h4 M10 14h11 M18 11l3 3-3 3"),
@@ -588,6 +598,34 @@ pub fn for_command(id: &str) -> &'static str {
         "canvas.jumpToGroup" => "stack",
         "canvas.followArrow" => "arrow-right",
         "canvas.convertToFile" => "file-text",
+        "bases.new" | "bases.open" | "bases.embed" | "bases.renderBlock" | "canvas.addBase" | "bases.viewTable" => {
+            "base"
+        }
+        "bases.query" => "terminal",
+        "bases.viewCards" => "cards",
+        "bases.viewList" => "bullet-list",
+        "bases.viewKanban" => "kanban",
+        "bases.addView" | "bases.addItem" => "plus",
+        "bases.selectView" => "eye",
+        "bases.renameView" | "bases.setDisplayName" => "rename",
+        "bases.removeView" => "trash",
+        "bases.setDefaultView" => "pin",
+        "bases.setFilter" => "filter",
+        "bases.setFormula" | "bases.editFormula" => "code",
+        "bases.setColumns" | "bases.resizeColumn" | "bases.setCardOptions" => "table",
+        "bases.setSort" => "sort",
+        "bases.setGroup" | "bases.setGroupOrder" => "stack",
+        "bases.toggleGroup" => "fold",
+        "bases.setSummary" => "sigma",
+        "bases.setLimit" => "tally",
+        "bases.search" => "search",
+        "bases.editCell" => "edit",
+        "bases.select" => "text-cursor",
+        "bases.copyCells" | "bases.copyResults" => "copy",
+        "bases.pasteCells" => "paste",
+        "bases.undo" => "undo",
+        "bases.redo" => "redo",
+        "bases.exportCsv" => "download",
         "canvas.swapFile" => "refresh",
         "canvas.narrowCard" => "heading",
         "canvas.setGroupBackground" => "image",

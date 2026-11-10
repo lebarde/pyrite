@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use pyrite_formats::{extract_tags, extract_wikilinks, markdown_link_spans, text_properties};
+use pyrite_formats::{extract_tags, markdown_link_spans, text_properties};
 use pyrite_model::{VaultPath, WikiLink};
 
 /// The vault's notes and how wikilinks resolve to them, plus the links and tags of each note.
@@ -37,6 +37,10 @@ pub struct LinkGraph {
     pub properties: BTreeMap<String, usize>,
     /// Each note's headings, outside code and frontmatter (`[[##…`).
     headings: HashMap<VaultPath, Vec<String>>,
+    /// Each note's properties with their values (what a base reads).
+    values: HashMap<VaultPath, BTreeMap<String, pyrite_model::PropValue>>,
+    /// The targets each note embeds (`![[…]]`, `![…](…)`), as written.
+    embeds: HashMap<VaultPath, Vec<String>>,
     /// Bumped by every change (a view drawn from the graph knows when to rebuild).
     version: u64,
 }
@@ -49,8 +53,10 @@ pub struct NoteText {
     headings: Vec<String>,
     wikilinks: Vec<WikiLink>,
     markdown_links: Vec<pyrite_formats::MarkdownLink>,
-    /// The note's property names.
-    properties: Vec<String>,
+    /// The note's properties, with their values.
+    values: BTreeMap<String, pyrite_model::PropValue>,
+    /// What it embeds (`![[…]]`, `![…](…)`): the targets as written.
+    embeds: Vec<String>,
     /// Its tags, those of its `tags` property included.
     tags: BTreeSet<String>,
 }
@@ -65,13 +71,36 @@ pub fn read_note(text: &str) -> NoteText {
         let words = items.iter().flat_map(|t| t.split_whitespace());
         tags.extend(words.map(|t| t.strip_prefix('#').unwrap_or(t).to_string()).filter(|t| !t.is_empty()));
     }
+    let wikilinks = pyrite_formats::wikilink_spans(text);
+    let markdown_links = markdown_link_spans(text);
+    let embeds = wikilinks
+        .iter()
+        .filter(|(r, _)| is_embed(text, r.start, "[["))
+        .map(|(_, l)| l.target.clone())
+        .chain(markdown_links.iter().filter(|l| is_embed(text, l.range.start, "](")).map(|l| l.path.clone()))
+        .collect();
     NoteText {
         headings: pyrite_model::line::heading_titles(text),
-        wikilinks: extract_wikilinks(text),
-        markdown_links: markdown_link_spans(text),
-        properties: properties.into_keys().collect(),
+        wikilinks: wikilinks.into_iter().map(|(_, l)| l).collect(),
+        markdown_links,
+        values: properties,
+        embeds,
         tags,
     }
+}
+
+/// Whether the link whose target starts at `at` is an embed: `![[…` for a wikilink (`open`
+/// `[[`), `![…](…` for a Markdown link (`open` `](`).
+fn is_embed(text: &str, at: usize, open: &str) -> bool {
+    let Some(before) = text.get(..at) else { return false };
+    let Some(i) = before.rfind(open) else { return false };
+    let head = before.get(..i).unwrap_or("");
+    if open == "[[" {
+        return head.ends_with('!');
+    }
+    // A Markdown link: the `[` that opens its text, on the same line.
+    let line = head.rsplit('\n').next().unwrap_or(head);
+    line.rfind('[').is_some_and(|j| line.get(..j).is_some_and(|h| h.ends_with('!')))
 }
 
 /// The key a link target is resolved by.
@@ -252,12 +281,20 @@ impl LinkGraph {
         for link in &links {
             self.by_key.entry(link_key(&link.target).to_string()).or_default().insert(path.clone());
         }
-        for name in &read.properties {
+        for name in read.values.keys() {
             let count = self.properties.entry(name.clone()).or_default();
             *count = count.saturating_add(1);
         }
-        if !read.properties.is_empty() {
-            self.note_properties.insert(path.clone(), read.properties);
+        if read.values.is_empty() {
+            self.values.remove(path);
+        } else {
+            self.note_properties.insert(path.clone(), read.values.keys().cloned().collect());
+            self.values.insert(path.clone(), read.values);
+        }
+        if read.embeds.is_empty() {
+            self.embeds.remove(path);
+        } else {
+            self.embeds.insert(path.clone(), read.embeds);
         }
         for tag in &read.tags {
             self.tags.entry(tag.clone()).or_default().insert(path.clone());
@@ -307,6 +344,8 @@ impl LinkGraph {
         self.version = self.version.wrapping_add(1);
         self.clear_links(path);
         self.headings.remove(path);
+        self.values.remove(path);
+        self.embeds.remove(path);
         let [key, name] = keys_of(path);
         self.by_path.remove(&key);
         if let Some(list) = self.by_name.get_mut(&name) {
@@ -343,6 +382,16 @@ impl LinkGraph {
     /// The tags of a note, sorted.
     pub fn tags_of(&self, note: &VaultPath) -> Vec<String> {
         self.note_tags.get(note).map_or(Vec::new(), |t| t.iter().cloned().collect())
+    }
+
+    /// A note's properties with their values, as its file holds them.
+    pub fn values_of(&self, note: &VaultPath) -> Option<&BTreeMap<String, pyrite_model::PropValue>> {
+        self.values.get(note)
+    }
+
+    /// What a note embeds, the targets as written.
+    pub fn embeds_of(&self, note: &VaultPath) -> &[String] {
+        self.embeds.get(note).map(Vec::as_slice).unwrap_or_default()
     }
 
     pub fn notes_with_tag(&self, tag: &str) -> Vec<VaultPath> {

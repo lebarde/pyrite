@@ -298,6 +298,7 @@ pub fn open_path(s: &mut Session, path: &Path, new_tab: bool) -> CmdResult {
         s.tab.redo.clear();
     }
     s.tab.graph_view = None;
+    s.tab.base = None;
     let cards = view.canvas.nodes.len();
     let path = view.path.clone();
     s.tab.canvas = Some(view);

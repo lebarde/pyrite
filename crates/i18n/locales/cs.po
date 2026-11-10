@@ -3507,3 +3507,351 @@ msgstr "Vyberte skupinu…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "toto plátno je jen pro čtení (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Přidat bázi na plátno"
+
+msgid "Add View"
+msgstr "Přidat zobrazení"
+
+msgid "Bases"
+msgstr "Báze"
+
+msgid "Check Formula"
+msgstr "Zkontrolovat vzorec"
+
+msgid "Choose Properties"
+msgstr "Vybrat vlastnosti"
+
+msgid "Copy Cells"
+msgstr "Kopírovat buňky"
+
+msgid "Copy Results"
+msgstr "Kopírovat výsledky"
+
+msgid "Delete View"
+msgstr "Smazat zobrazení"
+
+msgid "Edit Cell"
+msgstr "Upravit buňku"
+
+msgid "Embed Base"
+msgstr "Vložit bázi"
+
+msgid "Export as CSV"
+msgstr "Exportovat jako CSV"
+
+msgid "Fold Group"
+msgstr "Sbalit skupinu"
+
+msgid "Group By"
+msgstr "Seskupit podle"
+
+msgid "Insert Base Block"
+msgstr "Vložit blok báze"
+
+msgid "Limit Results"
+msgstr "Omezit výsledky"
+
+msgid "Make Default View"
+msgstr "Nastavit jako výchozí zobrazení"
+
+msgid "New Base"
+msgstr "Nová báze"
+
+msgid "New Item"
+msgstr "Nová položka"
+
+msgid "Open Base"
+msgstr "Otevřít bázi"
+
+msgid "Order Groups"
+msgstr "Seřadit skupiny"
+
+msgid "Paste Cells"
+msgstr "Vložit buňky"
+
+msgid "Query Base"
+msgstr "Dotázat se báze"
+
+msgid "Rename View"
+msgstr "Přejmenovat zobrazení"
+
+msgid "Resize Column"
+msgstr "Změnit šířku sloupce"
+
+msgid "Search Results"
+msgstr "Hledat ve výsledcích"
+
+msgid "Select Cells"
+msgstr "Vybrat buňky"
+
+msgid "Set Filter"
+msgstr "Nastavit filtr"
+
+msgid "Set Formula"
+msgstr "Nastavit vzorec"
+
+msgid "Show as Board"
+msgstr "Zobrazit jako tabuli"
+
+msgid "Show as Cards"
+msgstr "Zobrazit jako karty"
+
+msgid "Show as List"
+msgstr "Zobrazit jako seznam"
+
+msgid "Show as Table"
+msgstr "Zobrazit jako tabulku"
+
+msgid "Show View"
+msgstr "Zobrazit zobrazení"
+
+msgid "Sort"
+msgstr "Seřadit"
+
+msgid "Summarize"
+msgstr "Shrnout"
+
+msgid "View Options"
+msgstr "Možnosti zobrazení"
+
+msgid "File name"
+msgstr "Název souboru"
+
+msgid "File base name"
+msgstr "Základní název souboru"
+
+msgid "File path"
+msgstr "Cesta k souboru"
+
+msgid "Extension"
+msgstr "Přípona"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Created"
+msgstr "Vytvořeno"
+
+msgid "Modified"
+msgstr "Změněno"
+
+msgid "Embeds"
+msgstr "Vložení"
+
+msgid "This base can't be read: {error}"
+msgstr "Tuto bázi nelze přečíst: {error}"
+
+msgid "Views"
+msgstr "Zobrazení"
+
+msgid " (limit {n})"
+msgstr " (limit {n})"
+
+msgid "Filter"
+msgstr "Filtr"
+
+msgid "Properties"
+msgstr "Vlastnosti"
+
+msgid "Layout"
+msgstr "Rozvržení"
+
+msgid "Row Height"
+msgstr "Výška řádku"
+
+msgid "Duplicate View"
+msgstr "Duplikovat zobrazení"
+
+msgid "Picture Property"
+msgstr "Vlastnost obrázku"
+
+msgid "None"
+msgstr "Žádná"
+
+msgid "Card Size"
+msgstr "Velikost karty"
+
+msgid "Picture Fit"
+msgstr "Přizpůsobení obrázku"
+
+msgid "Picture Shape"
+msgstr "Tvar obrázku"
+
+msgid "Add Sort"
+msgstr "Přidat řazení"
+
+msgid "Clear Sort"
+msgstr "Zrušit řazení"
+
+msgid "Reverse Group Order"
+msgstr "Obrátit pořadí skupin"
+
+msgid "Add Formula"
+msgstr "Přidat vzorec"
+
+msgid "Edit formula {name}"
+msgstr "Upravit vzorec {name}"
+
+msgid "Sort Ascending"
+msgstr "Seřadit vzestupně"
+
+msgid "Sort Descending"
+msgstr "Seřadit sestupně"
+
+msgid "Group by This"
+msgstr "Seskupit podle této"
+
+msgid "Edit Formula"
+msgstr "Upravit vzorec"
+
+msgid "Hide Property"
+msgstr "Skrýt vlastnost"
+
+msgid "No value"
+msgstr "Bez hodnoty"
+
+msgid "Open in New Tab"
+msgstr "Otevřít v nové kartě"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Tabule ukazuje sloupec pro každou hodnotu vlastnosti: vyberte jednu pro seskupení."
+
+msgid "Most rows shown; empty for all."
+msgstr "Nejvyšší počet zobrazených řádků; prázdné pro všechny."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Toto zobrazení"
+
+msgid "All views"
+msgstr "Všechna zobrazení"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Tento filtr vnořuje skupiny podmínek: pokud jej uložíte zde, bude nahrazen."
+
+msgid "All of these are true"
+msgstr "Všechny platí"
+
+msgid "Any of these is true"
+msgstr "Některá platí"
+
+msgid "Remove"
+msgstr "Odebrat"
+
+msgid "Add Condition"
+msgstr "Přidat podmínku"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Příklady: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Vzorec"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Names and functions"
+msgstr "Názvy a funkce"
+
+msgid "Average"
+msgstr "Průměr"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Sum"
+msgstr "Součet"
+
+msgid "Range"
+msgstr "Rozpětí"
+
+msgid "Median"
+msgstr "Medián"
+
+msgid "Standard deviation"
+msgstr "Směrodatná odchylka"
+
+msgid "Earliest"
+msgstr "Nejdřívější"
+
+msgid "Latest"
+msgstr "Nejpozdější"
+
+msgid "Checked"
+msgstr "Zaškrtnuté"
+
+msgid "Unchecked"
+msgstr "Nezaškrtnuté"
+
+msgid "Empty"
+msgstr "Prázdné"
+
+msgid "Filled"
+msgstr "Vyplněné"
+
+msgid "Unique"
+msgstr "Jedinečné"
+
+msgid "Base — click to show it here"
+msgstr "Báze — klikněte pro zobrazení zde"
+
+msgid "Table"
+msgstr "Tabulka"
+
+msgid "Cards"
+msgstr "Karty"
+
+msgid "Board"
+msgstr "Tabule"
+
+msgid "Short"
+msgstr "Nízká"
+
+msgid "Medium"
+msgstr "Střední"
+
+msgid "Tall"
+msgstr "Vysoká"
+
+msgid "Extra tall"
+msgstr "Velmi vysoká"
+
+msgid "Small"
+msgstr "Malá"
+
+msgid "Large"
+msgstr "Velká"
+
+msgid "Cover"
+msgstr "Vyplnit"
+
+msgid "Contain"
+msgstr "Přizpůsobit"
+
+msgid "Wide"
+msgstr "Široký"
+
+msgid "Landscape"
+msgstr "Na šířku"
+
+msgid "Square"
+msgstr "Čtverec"
+
+msgid "Portrait"
+msgstr "Na výšku"
+
+msgid "Add Base…"
+msgstr "Přidat bázi…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} výsledek"
+msgstr[1] "{n} výsledky"
+msgstr[2] "{n} výsledků"

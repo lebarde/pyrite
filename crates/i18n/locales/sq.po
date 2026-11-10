@@ -3508,3 +3508,350 @@ msgstr "Zgjidhni një grup…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "kjo kanavacë është vetëm për lexim (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Shto bazë në kanavacë"
+
+msgid "Add View"
+msgstr "Shto pamje"
+
+msgid "Bases"
+msgstr "Baza"
+
+msgid "Check Formula"
+msgstr "Kontrollo formulën"
+
+msgid "Choose Properties"
+msgstr "Zgjidh vetitë"
+
+msgid "Copy Cells"
+msgstr "Kopjo qelizat"
+
+msgid "Copy Results"
+msgstr "Kopjo rezultatet"
+
+msgid "Delete View"
+msgstr "Fshi pamjen"
+
+msgid "Edit Cell"
+msgstr "Ndrysho qelizën"
+
+msgid "Embed Base"
+msgstr "Ngulit bazën"
+
+msgid "Export as CSV"
+msgstr "Eksporto si CSV"
+
+msgid "Fold Group"
+msgstr "Palos grupin"
+
+msgid "Group By"
+msgstr "Grupo sipas"
+
+msgid "Insert Base Block"
+msgstr "Fut bllok baze"
+
+msgid "Limit Results"
+msgstr "Kufizo rezultatet"
+
+msgid "Make Default View"
+msgstr "Bëje pamje të parazgjedhur"
+
+msgid "New Base"
+msgstr "Bazë e re"
+
+msgid "New Item"
+msgstr "Element i ri"
+
+msgid "Open Base"
+msgstr "Hap bazën"
+
+msgid "Order Groups"
+msgstr "Rendit grupet"
+
+msgid "Paste Cells"
+msgstr "Ngjit qelizat"
+
+msgid "Query Base"
+msgstr "Pyet bazën"
+
+msgid "Rename View"
+msgstr "Riemërto pamjen"
+
+msgid "Resize Column"
+msgstr "Ndrysho gjerësinë e kolonës"
+
+msgid "Search Results"
+msgstr "Kërko në rezultate"
+
+msgid "Select Cells"
+msgstr "Përzgjidh qeliza"
+
+msgid "Set Filter"
+msgstr "Cakto filtrin"
+
+msgid "Set Formula"
+msgstr "Cakto formulën"
+
+msgid "Show as Board"
+msgstr "Shfaq si tabelë"
+
+msgid "Show as Cards"
+msgstr "Shfaq si karta"
+
+msgid "Show as List"
+msgstr "Shfaq si listë"
+
+msgid "Show as Table"
+msgstr "Shfaq si tabelë"
+
+msgid "Show View"
+msgstr "Shfaq pamjen"
+
+msgid "Sort"
+msgstr "Rendit"
+
+msgid "Summarize"
+msgstr "Përmblidh"
+
+msgid "View Options"
+msgstr "Opsionet e pamjes"
+
+msgid "File name"
+msgstr "Emri i skedarit"
+
+msgid "File base name"
+msgstr "Emri bazë i skedarit"
+
+msgid "File path"
+msgstr "Shtegu i skedarit"
+
+msgid "Extension"
+msgstr "Prapashtesa"
+
+msgid "Size"
+msgstr "Madhësia"
+
+msgid "Created"
+msgstr "Krijuar"
+
+msgid "Modified"
+msgstr "Ndryshuar"
+
+msgid "Embeds"
+msgstr "Ngulitje"
+
+msgid "This base can't be read: {error}"
+msgstr "Kjo bazë nuk mund të lexohet: {error}"
+
+msgid "Views"
+msgstr "Pamje"
+
+msgid " (limit {n})"
+msgstr " (kufi {n})"
+
+msgid "Filter"
+msgstr "Filtër"
+
+msgid "Properties"
+msgstr "Vetitë"
+
+msgid "Layout"
+msgstr "Paraqitja"
+
+msgid "Row Height"
+msgstr "Lartësia e rreshtit"
+
+msgid "Duplicate View"
+msgstr "Dyfisho pamjen"
+
+msgid "Picture Property"
+msgstr "Vetia e figurës"
+
+msgid "None"
+msgstr "Asnjë"
+
+msgid "Card Size"
+msgstr "Madhësia e kartës"
+
+msgid "Picture Fit"
+msgstr "Përshtatja e figurës"
+
+msgid "Picture Shape"
+msgstr "Forma e figurës"
+
+msgid "Add Sort"
+msgstr "Shto renditje"
+
+msgid "Clear Sort"
+msgstr "Pastro renditjen"
+
+msgid "Reverse Group Order"
+msgstr "Përmbys rendin e grupeve"
+
+msgid "Add Formula"
+msgstr "Shto formulë"
+
+msgid "Edit formula {name}"
+msgstr "Ndrysho formulën {name}"
+
+msgid "Sort Ascending"
+msgstr "Rendit në rritje"
+
+msgid "Sort Descending"
+msgstr "Rendit në zbritje"
+
+msgid "Group by This"
+msgstr "Grupo sipas kësaj"
+
+msgid "Edit Formula"
+msgstr "Ndrysho formulën"
+
+msgid "Hide Property"
+msgstr "Fshih vetinë"
+
+msgid "No value"
+msgstr "Pa vlerë"
+
+msgid "Open in New Tab"
+msgstr "Hape në skedë të re"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Një tabelë tregon një kolonë për çdo vlerë të një vetie: zgjidhni një për grupim."
+
+msgid "Most rows shown; empty for all."
+msgstr "Numri më i madh i rreshtave; bosh për të gjithë."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Kjo pamje"
+
+msgid "All views"
+msgstr "Të gjitha pamjet"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Ky filtër fut grupe kushtesh brenda njëri-tjetrit: zëvendësohet nëse e ruani këtu."
+
+msgid "All of these are true"
+msgstr "Të gjitha janë të vërteta"
+
+msgid "Any of these is true"
+msgstr "Ndonjëra është e vërtetë"
+
+msgid "Remove"
+msgstr "Hiq"
+
+msgid "Add Condition"
+msgstr "Shto kusht"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Shembuj: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "Name"
+msgstr "Emri"
+
+msgid "Names and functions"
+msgstr "Emra dhe funksione"
+
+msgid "Average"
+msgstr "Mesatarja"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Maks"
+
+msgid "Sum"
+msgstr "Shuma"
+
+msgid "Range"
+msgstr "Shtrirja"
+
+msgid "Median"
+msgstr "Mediana"
+
+msgid "Standard deviation"
+msgstr "Devijimi standard"
+
+msgid "Earliest"
+msgstr "Më e hershmja"
+
+msgid "Latest"
+msgstr "Më e fundit"
+
+msgid "Checked"
+msgstr "Të shënuara"
+
+msgid "Unchecked"
+msgstr "Të pashënuara"
+
+msgid "Empty"
+msgstr "Bosh"
+
+msgid "Filled"
+msgstr "Të plotësuara"
+
+msgid "Unique"
+msgstr "Unike"
+
+msgid "Base — click to show it here"
+msgstr "Bazë — klikoni për ta shfaqur këtu"
+
+msgid "Table"
+msgstr "Tabelë"
+
+msgid "Cards"
+msgstr "Karta"
+
+msgid "Board"
+msgstr "Tabelë detyrash"
+
+msgid "Short"
+msgstr "E ulët"
+
+msgid "Medium"
+msgstr "Mesatare"
+
+msgid "Tall"
+msgstr "E lartë"
+
+msgid "Extra tall"
+msgstr "Shumë e lartë"
+
+msgid "Small"
+msgstr "E vogël"
+
+msgid "Large"
+msgstr "E madhe"
+
+msgid "Cover"
+msgstr "Mbulo"
+
+msgid "Contain"
+msgstr "Përmbaj"
+
+msgid "Wide"
+msgstr "E gjerë"
+
+msgid "Landscape"
+msgstr "Horizontale"
+
+msgid "Square"
+msgstr "Katror"
+
+msgid "Portrait"
+msgstr "Vertikale"
+
+msgid "Add Base…"
+msgstr "Shto bazë…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} rezultat"
+msgstr[1] "{n} rezultate"

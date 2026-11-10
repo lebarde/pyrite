@@ -3504,3 +3504,349 @@ msgstr "Pilih grup…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "kanvas ini hanya-baca (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Tambahkan basis ke kanvas"
+
+msgid "Add View"
+msgstr "Tambahkan tampilan"
+
+msgid "Bases"
+msgstr "Basis"
+
+msgid "Check Formula"
+msgstr "Periksa rumus"
+
+msgid "Choose Properties"
+msgstr "Pilih properti"
+
+msgid "Copy Cells"
+msgstr "Salin sel"
+
+msgid "Copy Results"
+msgstr "Salin hasil"
+
+msgid "Delete View"
+msgstr "Hapus tampilan"
+
+msgid "Edit Cell"
+msgstr "Edit sel"
+
+msgid "Embed Base"
+msgstr "Sematkan basis"
+
+msgid "Export as CSV"
+msgstr "Ekspor sebagai CSV"
+
+msgid "Fold Group"
+msgstr "Ciutkan grup"
+
+msgid "Group By"
+msgstr "Kelompokkan menurut"
+
+msgid "Insert Base Block"
+msgstr "Sisipkan blok basis"
+
+msgid "Limit Results"
+msgstr "Batasi hasil"
+
+msgid "Make Default View"
+msgstr "Jadikan tampilan bawaan"
+
+msgid "New Base"
+msgstr "Basis baru"
+
+msgid "New Item"
+msgstr "Item baru"
+
+msgid "Open Base"
+msgstr "Buka basis"
+
+msgid "Order Groups"
+msgstr "Urutkan grup"
+
+msgid "Paste Cells"
+msgstr "Tempel sel"
+
+msgid "Query Base"
+msgstr "Kueri basis"
+
+msgid "Rename View"
+msgstr "Ganti nama tampilan"
+
+msgid "Resize Column"
+msgstr "Ubah lebar kolom"
+
+msgid "Search Results"
+msgstr "Cari di hasil"
+
+msgid "Select Cells"
+msgstr "Pilih sel"
+
+msgid "Set Filter"
+msgstr "Atur filter"
+
+msgid "Set Formula"
+msgstr "Atur rumus"
+
+msgid "Show as Board"
+msgstr "Tampilkan sebagai papan"
+
+msgid "Show as Cards"
+msgstr "Tampilkan sebagai kartu"
+
+msgid "Show as List"
+msgstr "Tampilkan sebagai daftar"
+
+msgid "Show as Table"
+msgstr "Tampilkan sebagai tabel"
+
+msgid "Show View"
+msgstr "Tampilkan tampilan"
+
+msgid "Sort"
+msgstr "Urutkan"
+
+msgid "Summarize"
+msgstr "Ringkas"
+
+msgid "View Options"
+msgstr "Opsi tampilan"
+
+msgid "File name"
+msgstr "Nama berkas"
+
+msgid "File base name"
+msgstr "Nama dasar berkas"
+
+msgid "File path"
+msgstr "Jalur berkas"
+
+msgid "Extension"
+msgstr "Ekstensi"
+
+msgid "Size"
+msgstr "Ukuran"
+
+msgid "Created"
+msgstr "Dibuat"
+
+msgid "Modified"
+msgstr "Diubah"
+
+msgid "Embeds"
+msgstr "Sematan"
+
+msgid "This base can't be read: {error}"
+msgstr "Basis ini tidak dapat dibaca: {error}"
+
+msgid "Views"
+msgstr "Tampilan"
+
+msgid " (limit {n})"
+msgstr " (batas {n})"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Properties"
+msgstr "Properti"
+
+msgid "Layout"
+msgstr "Tata letak"
+
+msgid "Row Height"
+msgstr "Tinggi baris"
+
+msgid "Duplicate View"
+msgstr "Duplikat tampilan"
+
+msgid "Picture Property"
+msgstr "Properti gambar"
+
+msgid "None"
+msgstr "Tidak ada"
+
+msgid "Card Size"
+msgstr "Ukuran kartu"
+
+msgid "Picture Fit"
+msgstr "Penyesuaian gambar"
+
+msgid "Picture Shape"
+msgstr "Bentuk gambar"
+
+msgid "Add Sort"
+msgstr "Tambahkan urutan"
+
+msgid "Clear Sort"
+msgstr "Hapus urutan"
+
+msgid "Reverse Group Order"
+msgstr "Balik urutan grup"
+
+msgid "Add Formula"
+msgstr "Tambahkan rumus"
+
+msgid "Edit formula {name}"
+msgstr "Edit rumus {name}"
+
+msgid "Sort Ascending"
+msgstr "Urutkan naik"
+
+msgid "Sort Descending"
+msgstr "Urutkan turun"
+
+msgid "Group by This"
+msgstr "Kelompokkan menurut ini"
+
+msgid "Edit Formula"
+msgstr "Edit rumus"
+
+msgid "Hide Property"
+msgstr "Sembunyikan properti"
+
+msgid "No value"
+msgstr "Tanpa nilai"
+
+msgid "Open in New Tab"
+msgstr "Buka di tab baru"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Papan menampilkan kolom untuk setiap nilai properti: pilih satu untuk mengelompokkan."
+
+msgid "Most rows shown; empty for all."
+msgstr "Jumlah baris terbanyak yang ditampilkan; kosong untuk semua."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Tampilan ini"
+
+msgid "All views"
+msgstr "Semua tampilan"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Filter ini menyarangkan grup kondisi: filter akan diganti jika Anda menyimpannya di sini."
+
+msgid "All of these are true"
+msgstr "Semua benar"
+
+msgid "Any of these is true"
+msgstr "Salah satu benar"
+
+msgid "Remove"
+msgstr "Hapus"
+
+msgid "Add Condition"
+msgstr "Tambahkan kondisi"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Contoh: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Rumus"
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Names and functions"
+msgstr "Nama dan fungsi"
+
+msgid "Average"
+msgstr "Rata-rata"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Maks"
+
+msgid "Sum"
+msgstr "Jumlah"
+
+msgid "Range"
+msgstr "Rentang"
+
+msgid "Median"
+msgstr "Median"
+
+msgid "Standard deviation"
+msgstr "Simpangan baku"
+
+msgid "Earliest"
+msgstr "Paling awal"
+
+msgid "Latest"
+msgstr "Paling akhir"
+
+msgid "Checked"
+msgstr "Dicentang"
+
+msgid "Unchecked"
+msgstr "Tidak dicentang"
+
+msgid "Empty"
+msgstr "Kosong"
+
+msgid "Filled"
+msgstr "Terisi"
+
+msgid "Unique"
+msgstr "Unik"
+
+msgid "Base — click to show it here"
+msgstr "Basis — klik untuk menampilkannya di sini"
+
+msgid "Table"
+msgstr "Tabel"
+
+msgid "Cards"
+msgstr "Kartu"
+
+msgid "Board"
+msgstr "Papan"
+
+msgid "Short"
+msgstr "Pendek"
+
+msgid "Medium"
+msgstr "Sedang"
+
+msgid "Tall"
+msgstr "Tinggi"
+
+msgid "Extra tall"
+msgstr "Sangat tinggi"
+
+msgid "Small"
+msgstr "Kecil"
+
+msgid "Large"
+msgstr "Besar"
+
+msgid "Cover"
+msgstr "Tutupi"
+
+msgid "Contain"
+msgstr "Muat"
+
+msgid "Wide"
+msgstr "Lebar"
+
+msgid "Landscape"
+msgstr "Lanskap"
+
+msgid "Square"
+msgstr "Persegi"
+
+msgid "Portrait"
+msgstr "Potret"
+
+msgid "Add Base…"
+msgstr "Tambahkan basis…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} hasil"

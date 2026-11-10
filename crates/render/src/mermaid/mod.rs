@@ -918,6 +918,8 @@ pub enum FenceKind {
     Diagram,
     /// An embedded search.
     Query,
+    /// A base (`bases`), its YAML in the fence.
+    Base,
 }
 
 /// What a fence's info string names, if it is shown as something else than code.
@@ -928,6 +930,8 @@ fn kind_of(open_line: &str) -> Option<FenceKind> {
         Some(FenceKind::Diagram)
     } else if word.eq_ignore_ascii_case("query") {
         Some(FenceKind::Query)
+    } else if word.eq_ignore_ascii_case("base") {
+        Some(FenceKind::Base)
     } else {
         None
     }

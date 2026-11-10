@@ -22,6 +22,11 @@ impl App {
                     self.typed("text.insert", json!({"text": text, "autoPair": true}));
                 }
                 // The clipboard commands, with the system clipboard on both ends.
+                // On a base: its cells.
+                egui::Event::Paste(text) if self.session.tab.base.is_some() => {
+                    self.run("bases.pasteCells", json!({"text": text}));
+                }
+                egui::Event::Copy if self.session.tab.base.is_some() => self.run("bases.copyCells", json!({})),
                 egui::Event::Paste(text) => {
                     let plain = ctx.input(|i| i.modifiers.command && i.modifiers.shift);
                     let html = self.clipboard_html.filter(|_| !plain).and_then(|read| read());
@@ -92,6 +97,7 @@ impl App {
             && !self.shows_empty_tab()
             && self.session.tab.graph_view.is_none()
             && self.session.tab.canvas.is_none()
+            && self.session.tab.base.is_none()
     }
 
     /// A keymap other than the editor's own takes the note's keys first ([`Keymap`],
@@ -154,6 +160,22 @@ impl App {
 
     pub(crate) fn key(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers) {
         let (key, modifiers) = mac_keys(key, modifiers);
+        // On a base: Enter edits the selected cell; Delete empties the selection; other keys
+        // without Mod are the table's (`bases.select`'s bindings) or nothing.
+        if self.session.tab.base.is_some() && self.session.tab.graph_view.is_none() {
+            let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
+            match name.as_str() {
+                "Enter" | "F2" => return self.base_view.edit_selected(&self.session),
+                "Delete" | "Backspace" => return self.run("bases.pasteCells", json!({"text": ""})),
+                _ => {}
+            }
+            if let Some((id, params)) = self.session.bound_key(&name) {
+                return self.run(id, params);
+            }
+            if !modifiers.command && key != Key::F11 {
+                return;
+            }
+        }
         // On a canvas: Delete removes what is selected, Mod+Z and Mod+Y undo and redo its
         // changes; other keys without Mod do nothing (there is no note to type in).
         if self.session.tab.canvas.is_some() && self.session.tab.graph_view.is_none() {

@@ -629,6 +629,9 @@ impl Editor {
             match of {
                 FenceKind::Diagram => Figure::Diagram(self.diagrams.get(ui, look, &src, w)),
                 FenceKind::Query => Figure::Query(self.queries.get(ui, look, s, &src, w)),
+                FenceKind::Base => {
+                    Figure::Query(self.queries.base(ui, look, s, crate::query_block::BaseSource::Yaml(&src), None, w))
+                }
             }
         });
         // In place of the fence's code, or under it while it is edited.

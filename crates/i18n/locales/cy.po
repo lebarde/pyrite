@@ -3518,3 +3518,354 @@ msgstr "Dewiswch grŵp…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "darllen yn unig yw’r cynfas hwn (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Ychwanegu sylfaen i'r cynfas"
+
+msgid "Add View"
+msgstr "Ychwanegu golwg"
+
+msgid "Bases"
+msgstr "Sylfeini"
+
+msgid "Check Formula"
+msgstr "Gwirio'r fformiwla"
+
+msgid "Choose Properties"
+msgstr "Dewis priodweddau"
+
+msgid "Copy Cells"
+msgstr "Copïo celloedd"
+
+msgid "Copy Results"
+msgstr "Copïo canlyniadau"
+
+msgid "Delete View"
+msgstr "Dileu golwg"
+
+msgid "Edit Cell"
+msgstr "Golygu cell"
+
+msgid "Embed Base"
+msgstr "Mewnosod sylfaen"
+
+msgid "Export as CSV"
+msgstr "Allforio fel CSV"
+
+msgid "Fold Group"
+msgstr "Plygu grŵp"
+
+msgid "Group By"
+msgstr "Grwpio yn ôl"
+
+msgid "Insert Base Block"
+msgstr "Mewnosod bloc sylfaen"
+
+msgid "Limit Results"
+msgstr "Cyfyngu ar ganlyniadau"
+
+msgid "Make Default View"
+msgstr "Gwneud yn olwg diofyn"
+
+msgid "New Base"
+msgstr "Sylfaen newydd"
+
+msgid "New Item"
+msgstr "Eitem newydd"
+
+msgid "Open Base"
+msgstr "Agor sylfaen"
+
+msgid "Order Groups"
+msgstr "Trefnu grwpiau"
+
+msgid "Paste Cells"
+msgstr "Gludo celloedd"
+
+msgid "Query Base"
+msgstr "Holi sylfaen"
+
+msgid "Rename View"
+msgstr "Ailenwi golwg"
+
+msgid "Resize Column"
+msgstr "Newid lled colofn"
+
+msgid "Search Results"
+msgstr "Chwilio yn y canlyniadau"
+
+msgid "Select Cells"
+msgstr "Dewis celloedd"
+
+msgid "Set Filter"
+msgstr "Gosod hidlydd"
+
+msgid "Set Formula"
+msgstr "Gosod fformiwla"
+
+msgid "Show as Board"
+msgstr "Dangos fel bwrdd"
+
+msgid "Show as Cards"
+msgstr "Dangos fel cardiau"
+
+msgid "Show as List"
+msgstr "Dangos fel rhestr"
+
+msgid "Show as Table"
+msgstr "Dangos fel tabl"
+
+msgid "Show View"
+msgstr "Dangos golwg"
+
+msgid "Sort"
+msgstr "Trefnu"
+
+msgid "Summarize"
+msgstr "Crynhoi"
+
+msgid "View Options"
+msgstr "Dewisiadau golwg"
+
+msgid "File name"
+msgstr "Enw ffeil"
+
+msgid "File base name"
+msgstr "Enw sylfaen ffeil"
+
+msgid "File path"
+msgstr "Llwybr ffeil"
+
+msgid "Extension"
+msgstr "Estyniad"
+
+msgid "Size"
+msgstr "Maint"
+
+msgid "Created"
+msgstr "Crëwyd"
+
+msgid "Modified"
+msgstr "Newidiwyd"
+
+msgid "Embeds"
+msgstr "Mewnosodiadau"
+
+msgid "This base can't be read: {error}"
+msgstr "Nid oes modd darllen y sylfaen hon: {error}"
+
+msgid "Views"
+msgstr "Golygon"
+
+msgid " (limit {n})"
+msgstr " (terfyn {n})"
+
+msgid "Filter"
+msgstr "Hidlydd"
+
+msgid "Properties"
+msgstr "Priodweddau"
+
+msgid "Layout"
+msgstr "Cynllun"
+
+msgid "Row Height"
+msgstr "Uchder rhes"
+
+msgid "Duplicate View"
+msgstr "Dyblygu golwg"
+
+msgid "Picture Property"
+msgstr "Priodwedd llun"
+
+msgid "None"
+msgstr "Dim"
+
+msgid "Card Size"
+msgstr "Maint cerdyn"
+
+msgid "Picture Fit"
+msgstr "Ffitio llun"
+
+msgid "Picture Shape"
+msgstr "Siâp llun"
+
+msgid "Add Sort"
+msgstr "Ychwanegu trefn"
+
+msgid "Clear Sort"
+msgstr "Clirio trefn"
+
+msgid "Reverse Group Order"
+msgstr "Gwrthdroi trefn y grwpiau"
+
+msgid "Add Formula"
+msgstr "Ychwanegu fformiwla"
+
+msgid "Edit formula {name}"
+msgstr "Golygu fformiwla {name}"
+
+msgid "Sort Ascending"
+msgstr "Trefnu yn esgynnol"
+
+msgid "Sort Descending"
+msgstr "Trefnu yn ddisgynnol"
+
+msgid "Group by This"
+msgstr "Grwpio yn ôl hon"
+
+msgid "Edit Formula"
+msgstr "Golygu fformiwla"
+
+msgid "Hide Property"
+msgstr "Cuddio priodwedd"
+
+msgid "No value"
+msgstr "Dim gwerth"
+
+msgid "Open in New Tab"
+msgstr "Agor mewn tab newydd"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Mae bwrdd yn dangos colofn ar gyfer pob gwerth priodwedd: dewiswch un i grwpio."
+
+msgid "Most rows shown; empty for all."
+msgstr "Uchafswm y rhesi a ddangosir; gwag i bob un."
+
+msgid "OK"
+msgstr "Iawn"
+
+msgid "This view"
+msgstr "Y golwg hon"
+
+msgid "All views"
+msgstr "Pob golwg"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Mae'r hidlydd hwn yn nythu grwpiau o amodau: caiff ei ddisodli os byddwch yn ei gadw yma."
+
+msgid "All of these are true"
+msgstr "Mae pob un yn wir"
+
+msgid "Any of these is true"
+msgstr "Mae un yn wir"
+
+msgid "Remove"
+msgstr "Tynnu"
+
+msgid "Add Condition"
+msgstr "Ychwanegu amod"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Enghreifftiau: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Fformiwla"
+
+msgid "Name"
+msgstr "Enw"
+
+msgid "Names and functions"
+msgstr "Enwau a ffwythiannau"
+
+msgid "Average"
+msgstr "Cyfartaledd"
+
+msgid "Min"
+msgstr "Lleiaf"
+
+msgid "Max"
+msgstr "Mwyaf"
+
+msgid "Sum"
+msgstr "Swm"
+
+msgid "Range"
+msgstr "Amrediad"
+
+msgid "Median"
+msgstr "Canolrif"
+
+msgid "Standard deviation"
+msgstr "Gwyriad safonol"
+
+msgid "Earliest"
+msgstr "Cynharaf"
+
+msgid "Latest"
+msgstr "Diweddaraf"
+
+msgid "Checked"
+msgstr "Wedi'u ticio"
+
+msgid "Unchecked"
+msgstr "Heb eu ticio"
+
+msgid "Empty"
+msgstr "Gwag"
+
+msgid "Filled"
+msgstr "Wedi'u llenwi"
+
+msgid "Unique"
+msgstr "Unigryw"
+
+msgid "Base — click to show it here"
+msgstr "Sylfaen — cliciwch i'w dangos yma"
+
+msgid "Table"
+msgstr "Tabl"
+
+msgid "Cards"
+msgstr "Cardiau"
+
+msgid "Board"
+msgstr "Bwrdd"
+
+msgid "Short"
+msgstr "Isel"
+
+msgid "Medium"
+msgstr "Canolig"
+
+msgid "Tall"
+msgstr "Uchel"
+
+msgid "Extra tall"
+msgstr "Uchel iawn"
+
+msgid "Small"
+msgstr "Bach"
+
+msgid "Large"
+msgstr "Mawr"
+
+msgid "Cover"
+msgstr "Gorchuddio"
+
+msgid "Contain"
+msgstr "Cynnwys"
+
+msgid "Wide"
+msgstr "Llydan"
+
+msgid "Landscape"
+msgstr "Tirlun"
+
+msgid "Square"
+msgstr "Sgwâr"
+
+msgid "Portrait"
+msgstr "Portread"
+
+msgid "Add Base…"
+msgstr "Ychwanegu sylfaen…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} canlyniad"
+msgstr[1] "{n} canlyniad"
+msgstr[2] "{n} ganlyniad"
+msgstr[3] "{n} chanlyniad"
+msgstr[4] "{n} canlyniad"
+msgstr[5] "{n} canlyniad"

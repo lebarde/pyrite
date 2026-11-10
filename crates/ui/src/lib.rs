@@ -28,6 +28,7 @@
 //! theme's tree.
 
 pub mod bars;
+pub mod bases;
 mod bookmarks;
 pub mod button;
 pub mod canvas;
@@ -119,6 +120,8 @@ pub struct App {
     /// The local graph of the right panel.
     side_graph: graph::GraphPane,
     pub board: canvas::CanvasPane,
+    /// The base view (shown while the active tab has a base).
+    pub base_view: bases::BasePane,
     /// The settings window, while it is open.
     settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
@@ -225,6 +228,7 @@ impl App {
             properties: panels::PropertiesPane::default(),
             graph: graph::GraphPane::default(),
             board: canvas::CanvasPane::default(),
+            base_view: bases::BasePane::default(),
             settings: None,
             pick_folder: None,
             clipboard_html: None,
@@ -282,7 +286,7 @@ impl App {
     pub(crate) fn status_parts(&self) -> Vec<String> {
         let mut parts = Vec::new();
         let tab = &self.session.tab;
-        if tab.graph_view.is_none() && tab.canvas.is_none() && !self.shows_empty_tab() {
+        if tab.graph_view.is_none() && tab.canvas.is_none() && tab.base.is_none() && !self.shows_empty_tab() {
             // A keymap's mode, and the keys of a command typed only in part (`d2`).
             if self.session.options.keymap != pyrite_engine::keymap::Keymap::Default {
                 let keys = &self.session.keys;
@@ -617,6 +621,14 @@ impl App {
             self.confirm_delete = Some(paths);
         } else {
             self.run("file.delete", json!({"paths": paths}));
+        }
+    }
+
+    /// Run what the base view asked for.
+    fn base_ask(&mut self, ask: bases::BaseAsk) {
+        match ask {
+            bases::BaseAsk::Run(id, params) => self.run(id, params),
+            bases::BaseAsk::Open(path, new_tab) => self.run("file.open", json!({"path": path, "newTab": new_tab})),
         }
     }
 

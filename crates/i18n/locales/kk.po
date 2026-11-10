@@ -3506,3 +3506,350 @@ msgstr "Топ таңдаңыз…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "бұл кенеп тек оқу үшін (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Базаны кенепке қосу"
+
+msgid "Add View"
+msgstr "Көрініс қосу"
+
+msgid "Bases"
+msgstr "Базалар"
+
+msgid "Check Formula"
+msgstr "Формуланы тексеру"
+
+msgid "Choose Properties"
+msgstr "Қасиеттерді таңдау"
+
+msgid "Copy Cells"
+msgstr "Ұяшықтарды көшіру"
+
+msgid "Copy Results"
+msgstr "Нәтижелерді көшіру"
+
+msgid "Delete View"
+msgstr "Көріністі жою"
+
+msgid "Edit Cell"
+msgstr "Ұяшықты өңдеу"
+
+msgid "Embed Base"
+msgstr "Базаны ендіру"
+
+msgid "Export as CSV"
+msgstr "CSV ретінде экспорттау"
+
+msgid "Fold Group"
+msgstr "Топты жию"
+
+msgid "Group By"
+msgstr "Топтау"
+
+msgid "Insert Base Block"
+msgstr "База блогын кірістіру"
+
+msgid "Limit Results"
+msgstr "Нәтижелерді шектеу"
+
+msgid "Make Default View"
+msgstr "Әдепкі көрініс ету"
+
+msgid "New Base"
+msgstr "Жаңа база"
+
+msgid "New Item"
+msgstr "Жаңа элемент"
+
+msgid "Open Base"
+msgstr "Базаны ашу"
+
+msgid "Order Groups"
+msgstr "Топтарды реттеу"
+
+msgid "Paste Cells"
+msgstr "Ұяшықтарды қою"
+
+msgid "Query Base"
+msgstr "Базаға сұрау"
+
+msgid "Rename View"
+msgstr "Көріністің атын өзгерту"
+
+msgid "Resize Column"
+msgstr "Баған енін өзгерту"
+
+msgid "Search Results"
+msgstr "Нәтижелерден іздеу"
+
+msgid "Select Cells"
+msgstr "Ұяшықтарды таңдау"
+
+msgid "Set Filter"
+msgstr "Сүзгіні орнату"
+
+msgid "Set Formula"
+msgstr "Формуланы орнату"
+
+msgid "Show as Board"
+msgstr "Тақта ретінде көрсету"
+
+msgid "Show as Cards"
+msgstr "Карточкалар ретінде көрсету"
+
+msgid "Show as List"
+msgstr "Тізім ретінде көрсету"
+
+msgid "Show as Table"
+msgstr "Кесте ретінде көрсету"
+
+msgid "Show View"
+msgstr "Көріністі көрсету"
+
+msgid "Sort"
+msgstr "Сұрыптау"
+
+msgid "Summarize"
+msgstr "Қорыту"
+
+msgid "View Options"
+msgstr "Көрініс параметрлері"
+
+msgid "File name"
+msgstr "Файл аты"
+
+msgid "File base name"
+msgstr "Файлдың негізгі аты"
+
+msgid "File path"
+msgstr "Файл жолы"
+
+msgid "Extension"
+msgstr "Кеңейтім"
+
+msgid "Size"
+msgstr "Өлшемі"
+
+msgid "Created"
+msgstr "Жасалған"
+
+msgid "Modified"
+msgstr "Өзгертілген"
+
+msgid "Embeds"
+msgstr "Ендірулер"
+
+msgid "This base can't be read: {error}"
+msgstr "Бұл базаны оқу мүмкін емес: {error}"
+
+msgid "Views"
+msgstr "Көріністер"
+
+msgid " (limit {n})"
+msgstr " (шек {n})"
+
+msgid "Filter"
+msgstr "Сүзгі"
+
+msgid "Properties"
+msgstr "Қасиеттер"
+
+msgid "Layout"
+msgstr "Орналасу"
+
+msgid "Row Height"
+msgstr "Жол биіктігі"
+
+msgid "Duplicate View"
+msgstr "Көріністі көшірмелеу"
+
+msgid "Picture Property"
+msgstr "Сурет қасиеті"
+
+msgid "None"
+msgstr "Жоқ"
+
+msgid "Card Size"
+msgstr "Карточка өлшемі"
+
+msgid "Picture Fit"
+msgstr "Суретті сыйдыру"
+
+msgid "Picture Shape"
+msgstr "Сурет пішіні"
+
+msgid "Add Sort"
+msgstr "Сұрыптау қосу"
+
+msgid "Clear Sort"
+msgstr "Сұрыптауды тазалау"
+
+msgid "Reverse Group Order"
+msgstr "Топтар ретін кері ету"
+
+msgid "Add Formula"
+msgstr "Формула қосу"
+
+msgid "Edit formula {name}"
+msgstr "{name} формуласын өңдеу"
+
+msgid "Sort Ascending"
+msgstr "Өсу бойынша сұрыптау"
+
+msgid "Sort Descending"
+msgstr "Кему бойынша сұрыптау"
+
+msgid "Group by This"
+msgstr "Осы бойынша топтау"
+
+msgid "Edit Formula"
+msgstr "Формуланы өңдеу"
+
+msgid "Hide Property"
+msgstr "Қасиетті жасыру"
+
+msgid "No value"
+msgstr "Мәні жоқ"
+
+msgid "Open in New Tab"
+msgstr "Жаңа қойындыда ашу"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Тақта қасиеттің әр мәні үшін баған көрсетеді: топтау үшін біреуін таңдаңыз."
+
+msgid "Most rows shown; empty for all."
+msgstr "Көрсетілетін ең көп жол; бос — барлығы."
+
+msgid "OK"
+msgstr "Жарайды"
+
+msgid "This view"
+msgstr "Осы көрініс"
+
+msgid "All views"
+msgstr "Барлық көріністер"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Бұл сүзгі шарттар топтарын кірістіреді: осында сақтасаңыз, ол ауыстырылады."
+
+msgid "All of these are true"
+msgstr "Барлығы ақиқат"
+
+msgid "Any of these is true"
+msgstr "Біреуі ақиқат"
+
+msgid "Remove"
+msgstr "Алып тастау"
+
+msgid "Add Condition"
+msgstr "Шарт қосу"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Мысалдар: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Формула"
+
+msgid "Name"
+msgstr "Аты"
+
+msgid "Names and functions"
+msgstr "Аттар мен функциялар"
+
+msgid "Average"
+msgstr "Орташа"
+
+msgid "Min"
+msgstr "Ең аз"
+
+msgid "Max"
+msgstr "Ең көп"
+
+msgid "Sum"
+msgstr "Қосынды"
+
+msgid "Range"
+msgstr "Ауқым"
+
+msgid "Median"
+msgstr "Медиана"
+
+msgid "Standard deviation"
+msgstr "Стандартты ауытқу"
+
+msgid "Earliest"
+msgstr "Ең ерте"
+
+msgid "Latest"
+msgstr "Ең кеш"
+
+msgid "Checked"
+msgstr "Белгіленген"
+
+msgid "Unchecked"
+msgstr "Белгіленбеген"
+
+msgid "Empty"
+msgstr "Бос"
+
+msgid "Filled"
+msgstr "Толтырылған"
+
+msgid "Unique"
+msgstr "Бірегей"
+
+msgid "Base — click to show it here"
+msgstr "База — осында көрсету үшін басыңыз"
+
+msgid "Table"
+msgstr "Кесте"
+
+msgid "Cards"
+msgstr "Карточкалар"
+
+msgid "Board"
+msgstr "Тақта"
+
+msgid "Short"
+msgstr "Төмен"
+
+msgid "Medium"
+msgstr "Орташа"
+
+msgid "Tall"
+msgstr "Биік"
+
+msgid "Extra tall"
+msgstr "Өте биік"
+
+msgid "Small"
+msgstr "Кіші"
+
+msgid "Large"
+msgstr "Үлкен"
+
+msgid "Cover"
+msgstr "Жабу"
+
+msgid "Contain"
+msgstr "Сыйдыру"
+
+msgid "Wide"
+msgstr "Кең"
+
+msgid "Landscape"
+msgstr "Көлденең"
+
+msgid "Square"
+msgstr "Шаршы"
+
+msgid "Portrait"
+msgstr "Тік"
+
+msgid "Add Base…"
+msgstr "База қосу…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} нәтиже"
+msgstr[1] "{n} нәтиже"

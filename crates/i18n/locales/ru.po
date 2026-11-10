@@ -3510,3 +3510,351 @@ msgstr "Выберите группу…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "этот холст только для чтения (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Добавить базу на холст"
+
+msgid "Add View"
+msgstr "Добавить вид"
+
+msgid "Bases"
+msgstr "Базы"
+
+msgid "Check Formula"
+msgstr "Проверить формулу"
+
+msgid "Choose Properties"
+msgstr "Выбрать свойства"
+
+msgid "Copy Cells"
+msgstr "Копировать ячейки"
+
+msgid "Copy Results"
+msgstr "Копировать результаты"
+
+msgid "Delete View"
+msgstr "Удалить вид"
+
+msgid "Edit Cell"
+msgstr "Изменить ячейку"
+
+msgid "Embed Base"
+msgstr "Встроить базу"
+
+msgid "Export as CSV"
+msgstr "Экспорт в CSV"
+
+msgid "Fold Group"
+msgstr "Свернуть группу"
+
+msgid "Group By"
+msgstr "Группировать по"
+
+msgid "Insert Base Block"
+msgstr "Вставить блок базы"
+
+msgid "Limit Results"
+msgstr "Ограничить результаты"
+
+msgid "Make Default View"
+msgstr "Сделать видом по умолчанию"
+
+msgid "New Base"
+msgstr "Новая база"
+
+msgid "New Item"
+msgstr "Новый элемент"
+
+msgid "Open Base"
+msgstr "Открыть базу"
+
+msgid "Order Groups"
+msgstr "Упорядочить группы"
+
+msgid "Paste Cells"
+msgstr "Вставить ячейки"
+
+msgid "Query Base"
+msgstr "Запросить базу"
+
+msgid "Rename View"
+msgstr "Переименовать вид"
+
+msgid "Resize Column"
+msgstr "Изменить ширину столбца"
+
+msgid "Search Results"
+msgstr "Искать в результатах"
+
+msgid "Select Cells"
+msgstr "Выделить ячейки"
+
+msgid "Set Filter"
+msgstr "Задать фильтр"
+
+msgid "Set Formula"
+msgstr "Задать формулу"
+
+msgid "Show as Board"
+msgstr "Показать как доску"
+
+msgid "Show as Cards"
+msgstr "Показать как карточки"
+
+msgid "Show as List"
+msgstr "Показать как список"
+
+msgid "Show as Table"
+msgstr "Показать как таблицу"
+
+msgid "Show View"
+msgstr "Показать вид"
+
+msgid "Sort"
+msgstr "Сортировать"
+
+msgid "Summarize"
+msgstr "Подвести итог"
+
+msgid "View Options"
+msgstr "Параметры вида"
+
+msgid "File name"
+msgstr "Имя файла"
+
+msgid "File base name"
+msgstr "Базовое имя файла"
+
+msgid "File path"
+msgstr "Путь к файлу"
+
+msgid "Extension"
+msgstr "Расширение"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Created"
+msgstr "Создан"
+
+msgid "Modified"
+msgstr "Изменён"
+
+msgid "Embeds"
+msgstr "Встраивания"
+
+msgid "This base can't be read: {error}"
+msgstr "Не удаётся прочитать эту базу: {error}"
+
+msgid "Views"
+msgstr "Виды"
+
+msgid " (limit {n})"
+msgstr " (лимит {n})"
+
+msgid "Filter"
+msgstr "Фильтр"
+
+msgid "Properties"
+msgstr "Свойства"
+
+msgid "Layout"
+msgstr "Макет"
+
+msgid "Row Height"
+msgstr "Высота строки"
+
+msgid "Duplicate View"
+msgstr "Дублировать вид"
+
+msgid "Picture Property"
+msgstr "Свойство изображения"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Card Size"
+msgstr "Размер карточки"
+
+msgid "Picture Fit"
+msgstr "Подгонка изображения"
+
+msgid "Picture Shape"
+msgstr "Форма изображения"
+
+msgid "Add Sort"
+msgstr "Добавить сортировку"
+
+msgid "Clear Sort"
+msgstr "Сбросить сортировку"
+
+msgid "Reverse Group Order"
+msgstr "Обратный порядок групп"
+
+msgid "Add Formula"
+msgstr "Добавить формулу"
+
+msgid "Edit formula {name}"
+msgstr "Изменить формулу {name}"
+
+msgid "Sort Ascending"
+msgstr "Сортировать по возрастанию"
+
+msgid "Sort Descending"
+msgstr "Сортировать по убыванию"
+
+msgid "Group by This"
+msgstr "Группировать по этому"
+
+msgid "Edit Formula"
+msgstr "Изменить формулу"
+
+msgid "Hide Property"
+msgstr "Скрыть свойство"
+
+msgid "No value"
+msgstr "Без значения"
+
+msgid "Open in New Tab"
+msgstr "Открыть в новой вкладке"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Доска показывает столбец для каждого значения свойства: выберите свойство для группировки."
+
+msgid "Most rows shown; empty for all."
+msgstr "Наибольшее число строк; пусто — все."
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "This view"
+msgstr "Этот вид"
+
+msgid "All views"
+msgstr "Все виды"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Этот фильтр содержит вложенные группы условий: он будет заменён, если сохранить его здесь."
+
+msgid "All of these are true"
+msgstr "Все верны"
+
+msgid "Any of these is true"
+msgstr "Хотя бы одно верно"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Add Condition"
+msgstr "Добавить условие"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Примеры: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Формула"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Names and functions"
+msgstr "Имена и функции"
+
+msgid "Average"
+msgstr "Среднее"
+
+msgid "Min"
+msgstr "Мин."
+
+msgid "Max"
+msgstr "Макс."
+
+msgid "Sum"
+msgstr "Сумма"
+
+msgid "Range"
+msgstr "Размах"
+
+msgid "Median"
+msgstr "Медиана"
+
+msgid "Standard deviation"
+msgstr "Стандартное отклонение"
+
+msgid "Earliest"
+msgstr "Самая ранняя"
+
+msgid "Latest"
+msgstr "Самая поздняя"
+
+msgid "Checked"
+msgstr "Отмеченные"
+
+msgid "Unchecked"
+msgstr "Неотмеченные"
+
+msgid "Empty"
+msgstr "Пустые"
+
+msgid "Filled"
+msgstr "Заполненные"
+
+msgid "Unique"
+msgstr "Уникальные"
+
+msgid "Base — click to show it here"
+msgstr "База — щёлкните, чтобы показать её здесь"
+
+msgid "Table"
+msgstr "Таблица"
+
+msgid "Cards"
+msgstr "Карточки"
+
+msgid "Board"
+msgstr "Доска"
+
+msgid "Short"
+msgstr "Низкая"
+
+msgid "Medium"
+msgstr "Средняя"
+
+msgid "Tall"
+msgstr "Высокая"
+
+msgid "Extra tall"
+msgstr "Очень высокая"
+
+msgid "Small"
+msgstr "Маленький"
+
+msgid "Large"
+msgstr "Большой"
+
+msgid "Cover"
+msgstr "Заполнить"
+
+msgid "Contain"
+msgstr "Вписать"
+
+msgid "Wide"
+msgstr "Широкий"
+
+msgid "Landscape"
+msgstr "Альбомный"
+
+msgid "Square"
+msgstr "Квадрат"
+
+msgid "Portrait"
+msgstr "Портретный"
+
+msgid "Add Base…"
+msgstr "Добавить базу…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} результат"
+msgstr[1] "{n} результата"
+msgstr[2] "{n} результатов"

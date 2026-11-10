@@ -415,13 +415,14 @@ fn rebuild_cache(s: &mut Session, _: NoParams) -> CmdResult {
 }
 
 /// Whether the explorer lists a file whose name is `name` when only the types Pyrite knows are
-/// shown: notes, canvases, the formats it opens, pictures and the media a canvas holds.
+/// shown: notes, canvases, bases, the formats it opens, pictures and the media a canvas holds.
 pub fn known_type(name: &str) -> bool {
     let ext = pyrite_model::split_extension(name).1.to_ascii_lowercase();
     if ext.is_empty() {
         return false;
     }
     ext == "canvas"
+        || ext == "base"
         || crate::attachments::MEDIA.contains(&ext.as_str())
         || pyrite_formats::Format::from_extension(&ext).is_ok()
 }

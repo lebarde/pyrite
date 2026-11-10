@@ -3610,3 +3610,350 @@ msgstr "Choisissez un groupe…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "ce canevas est en lecture seule (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Ajouter une base au canevas"
+
+msgid "Add View"
+msgstr "Ajouter une vue"
+
+msgid "Bases"
+msgstr "Bases"
+
+msgid "Check Formula"
+msgstr "Vérifier la formule"
+
+msgid "Choose Properties"
+msgstr "Choisir les propriétés"
+
+msgid "Copy Cells"
+msgstr "Copier les cellules"
+
+msgid "Copy Results"
+msgstr "Copier les résultats"
+
+msgid "Delete View"
+msgstr "Supprimer la vue"
+
+msgid "Edit Cell"
+msgstr "Modifier la cellule"
+
+msgid "Embed Base"
+msgstr "Intégrer la base"
+
+msgid "Export as CSV"
+msgstr "Exporter en CSV"
+
+msgid "Fold Group"
+msgstr "Replier le groupe"
+
+msgid "Group By"
+msgstr "Grouper par"
+
+msgid "Insert Base Block"
+msgstr "Insérer un bloc de base"
+
+msgid "Limit Results"
+msgstr "Limiter les résultats"
+
+msgid "Make Default View"
+msgstr "Faire de la vue celle par défaut"
+
+msgid "New Base"
+msgstr "Nouvelle base"
+
+msgid "New Item"
+msgstr "Nouvel élément"
+
+msgid "Open Base"
+msgstr "Ouvrir la base"
+
+msgid "Order Groups"
+msgstr "Ordonner les groupes"
+
+msgid "Paste Cells"
+msgstr "Coller les cellules"
+
+msgid "Query Base"
+msgstr "Interroger la base"
+
+msgid "Rename View"
+msgstr "Renommer la vue"
+
+msgid "Resize Column"
+msgstr "Redimensionner la colonne"
+
+msgid "Search Results"
+msgstr "Rechercher dans les résultats"
+
+msgid "Select Cells"
+msgstr "Sélectionner des cellules"
+
+msgid "Set Filter"
+msgstr "Définir le filtre"
+
+msgid "Set Formula"
+msgstr "Définir la formule"
+
+msgid "Show as Board"
+msgstr "Afficher en tableau kanban"
+
+msgid "Show as Cards"
+msgstr "Afficher en cartes"
+
+msgid "Show as List"
+msgstr "Afficher en liste"
+
+msgid "Show as Table"
+msgstr "Afficher en tableau"
+
+msgid "Show View"
+msgstr "Afficher la vue"
+
+msgid "Sort"
+msgstr "Trier"
+
+msgid "Summarize"
+msgstr "Résumer"
+
+msgid "View Options"
+msgstr "Options de la vue"
+
+msgid "File name"
+msgstr "Nom du fichier"
+
+msgid "File base name"
+msgstr "Nom de base du fichier"
+
+msgid "File path"
+msgstr "Chemin du fichier"
+
+msgid "Extension"
+msgstr "Extension"
+
+msgid "Size"
+msgstr "Taille"
+
+msgid "Created"
+msgstr "Créé"
+
+msgid "Modified"
+msgstr "Modifié"
+
+msgid "Embeds"
+msgstr "Intégrations"
+
+msgid "This base can't be read: {error}"
+msgstr "Cette base ne peut pas être lue : {error}"
+
+msgid "Views"
+msgstr "Vues"
+
+msgid " (limit {n})"
+msgstr " (limite {n})"
+
+msgid "Filter"
+msgstr "Filtre"
+
+msgid "Properties"
+msgstr "Propriétés"
+
+msgid "Layout"
+msgstr "Disposition"
+
+msgid "Row Height"
+msgstr "Hauteur des lignes"
+
+msgid "Duplicate View"
+msgstr "Dupliquer la vue"
+
+msgid "Picture Property"
+msgstr "Propriété de l’image"
+
+msgid "None"
+msgstr "Aucune"
+
+msgid "Card Size"
+msgstr "Taille des cartes"
+
+msgid "Picture Fit"
+msgstr "Ajustement de l’image"
+
+msgid "Picture Shape"
+msgstr "Forme de l’image"
+
+msgid "Add Sort"
+msgstr "Ajouter un tri"
+
+msgid "Clear Sort"
+msgstr "Effacer le tri"
+
+msgid "Reverse Group Order"
+msgstr "Inverser l’ordre des groupes"
+
+msgid "Add Formula"
+msgstr "Ajouter une formule"
+
+msgid "Edit formula {name}"
+msgstr "Modifier la formule {name}"
+
+msgid "Sort Ascending"
+msgstr "Trier par ordre croissant"
+
+msgid "Sort Descending"
+msgstr "Trier par ordre décroissant"
+
+msgid "Group by This"
+msgstr "Grouper par cette propriété"
+
+msgid "Edit Formula"
+msgstr "Modifier la formule"
+
+msgid "Hide Property"
+msgstr "Masquer la propriété"
+
+msgid "No value"
+msgstr "Sans valeur"
+
+msgid "Open in New Tab"
+msgstr "Ouvrir dans un nouvel onglet"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Un tableau kanban montre une colonne pour chaque valeur d’une propriété : choisissez-en une pour grouper."
+
+msgid "Most rows shown; empty for all."
+msgstr "Nombre maximal de lignes affichées ; vide pour toutes."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Cette vue"
+
+msgid "All views"
+msgstr "Toutes les vues"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Ce filtre imbrique des groupes de conditions : il est remplacé si vous l’enregistrez ici."
+
+msgid "All of these are true"
+msgstr "Toutes ces conditions sont vraies"
+
+msgid "Any of these is true"
+msgstr "L’une de ces conditions est vraie"
+
+msgid "Remove"
+msgstr "Retirer"
+
+msgid "Add Condition"
+msgstr "Ajouter une condition"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Exemples : status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formule"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Names and functions"
+msgstr "Noms et fonctions"
+
+msgid "Average"
+msgstr "Moyenne"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Sum"
+msgstr "Somme"
+
+msgid "Range"
+msgstr "Étendue"
+
+msgid "Median"
+msgstr "Médiane"
+
+msgid "Standard deviation"
+msgstr "Écart type"
+
+msgid "Earliest"
+msgstr "Plus ancienne"
+
+msgid "Latest"
+msgstr "Plus récente"
+
+msgid "Checked"
+msgstr "Cochées"
+
+msgid "Unchecked"
+msgstr "Non cochées"
+
+msgid "Empty"
+msgstr "Vides"
+
+msgid "Filled"
+msgstr "Remplies"
+
+msgid "Unique"
+msgstr "Uniques"
+
+msgid "Base — click to show it here"
+msgstr "Base — cliquez pour l’afficher ici"
+
+msgid "Table"
+msgstr "Tableau"
+
+msgid "Cards"
+msgstr "Cartes"
+
+msgid "Board"
+msgstr "Kanban"
+
+msgid "Short"
+msgstr "Courte"
+
+msgid "Medium"
+msgstr "Moyenne"
+
+msgid "Tall"
+msgstr "Haute"
+
+msgid "Extra tall"
+msgstr "Très haute"
+
+msgid "Small"
+msgstr "Petite"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Cover"
+msgstr "Couvrir"
+
+msgid "Contain"
+msgstr "Contenir"
+
+msgid "Wide"
+msgstr "Large"
+
+msgid "Landscape"
+msgstr "Paysage"
+
+msgid "Square"
+msgstr "Carrée"
+
+msgid "Portrait"
+msgstr "Portrait"
+
+msgid "Add Base…"
+msgstr "Ajouter une base…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} résultat"
+msgstr[1] "{n} résultats"

@@ -211,6 +211,22 @@ card.is-selected { border: 2px solid var(--accent); }
 arrow { border: 2px solid color-mix(in srgb, var(--text) 40%, transparent); }
 arrow.is-selected { border-color: var(--accent); }
 
+base { background: var(--background); color: var(--text); font-family: var(--font-interface); font-size: var(--font-size-interface); line-height: 1.5; }
+base bar { background: var(--background); padding: 6px 10px; border-bottom: 1px solid var(--border); }
+base th { color: var(--text-muted); background: var(--background-secondary); padding: 4px 8px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); font-weight: bold; }
+base th:hover { background: var(--background-hover); }
+base tr { border-bottom: 1px solid var(--border); }
+base tr:hover { background: var(--background-hover); }
+base td { color: var(--text); padding: 4px 8px; border-right: 1px solid var(--border); }
+base td.is-selected { background: var(--selection); border: 1px solid var(--accent); }
+base a { color: var(--link); }
+base group { color: var(--text-muted); background: var(--background-secondary); padding: 4px 8px; font-weight: bold; }
+base group.error { color: var(--text-error); }
+base summary { color: var(--text-muted); padding: 4px 8px; border-top: 1px solid var(--border); }
+base card { color: var(--text); background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+base card:hover { border-color: color-mix(in srgb, var(--text) 35%, transparent); }
+base column { color: var(--text-muted); background: var(--background-secondary); border-radius: 8px; padding: 8px; font-weight: bold; }
+
 tabbar { background: var(--background-secondary); padding: 4px 6px 0 6px; border-bottom: 1px solid var(--border); }
 tab { color: var(--text-muted); padding: 5px 6px 5px 10px; border-radius: var(--radius); max-width: 200px; }
 tab:hover { background: var(--background-hover); }

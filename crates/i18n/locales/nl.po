@@ -3510,3 +3510,350 @@ msgstr "Kies een groep…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "dit canvas is alleen-lezen (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Base aan canvas toevoegen"
+
+msgid "Add View"
+msgstr "Weergave toevoegen"
+
+msgid "Bases"
+msgstr "Bases"
+
+msgid "Check Formula"
+msgstr "Formule controleren"
+
+msgid "Choose Properties"
+msgstr "Eigenschappen kiezen"
+
+msgid "Copy Cells"
+msgstr "Cellen kopiëren"
+
+msgid "Copy Results"
+msgstr "Resultaten kopiëren"
+
+msgid "Delete View"
+msgstr "Weergave verwijderen"
+
+msgid "Edit Cell"
+msgstr "Cel bewerken"
+
+msgid "Embed Base"
+msgstr "Base insluiten"
+
+msgid "Export as CSV"
+msgstr "Exporteren als CSV"
+
+msgid "Fold Group"
+msgstr "Groep inklappen"
+
+msgid "Group By"
+msgstr "Groeperen op"
+
+msgid "Insert Base Block"
+msgstr "Base-blok invoegen"
+
+msgid "Limit Results"
+msgstr "Resultaten beperken"
+
+msgid "Make Default View"
+msgstr "Als standaardweergave instellen"
+
+msgid "New Base"
+msgstr "Nieuwe base"
+
+msgid "New Item"
+msgstr "Nieuw item"
+
+msgid "Open Base"
+msgstr "Base openen"
+
+msgid "Order Groups"
+msgstr "Groepen ordenen"
+
+msgid "Paste Cells"
+msgstr "Cellen plakken"
+
+msgid "Query Base"
+msgstr "Base bevragen"
+
+msgid "Rename View"
+msgstr "Weergave hernoemen"
+
+msgid "Resize Column"
+msgstr "Kolombreedte wijzigen"
+
+msgid "Search Results"
+msgstr "Zoeken in resultaten"
+
+msgid "Select Cells"
+msgstr "Cellen selecteren"
+
+msgid "Set Filter"
+msgstr "Filter instellen"
+
+msgid "Set Formula"
+msgstr "Formule instellen"
+
+msgid "Show as Board"
+msgstr "Als bord tonen"
+
+msgid "Show as Cards"
+msgstr "Als kaarten tonen"
+
+msgid "Show as List"
+msgstr "Als lijst tonen"
+
+msgid "Show as Table"
+msgstr "Als tabel tonen"
+
+msgid "Show View"
+msgstr "Weergave tonen"
+
+msgid "Sort"
+msgstr "Sorteren"
+
+msgid "Summarize"
+msgstr "Samenvatten"
+
+msgid "View Options"
+msgstr "Weergaveopties"
+
+msgid "File name"
+msgstr "Bestandsnaam"
+
+msgid "File base name"
+msgstr "Basisnaam van bestand"
+
+msgid "File path"
+msgstr "Bestandspad"
+
+msgid "Extension"
+msgstr "Extensie"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Created"
+msgstr "Aangemaakt"
+
+msgid "Modified"
+msgstr "Gewijzigd"
+
+msgid "Embeds"
+msgstr "Insluitingen"
+
+msgid "This base can't be read: {error}"
+msgstr "Deze base kan niet worden gelezen: {error}"
+
+msgid "Views"
+msgstr "Weergaven"
+
+msgid " (limit {n})"
+msgstr " (limiet {n})"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Properties"
+msgstr "Eigenschappen"
+
+msgid "Layout"
+msgstr "Indeling"
+
+msgid "Row Height"
+msgstr "Rijhoogte"
+
+msgid "Duplicate View"
+msgstr "Weergave dupliceren"
+
+msgid "Picture Property"
+msgstr "Afbeeldingseigenschap"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Card Size"
+msgstr "Kaartgrootte"
+
+msgid "Picture Fit"
+msgstr "Afbeelding passen"
+
+msgid "Picture Shape"
+msgstr "Afbeeldingsvorm"
+
+msgid "Add Sort"
+msgstr "Sortering toevoegen"
+
+msgid "Clear Sort"
+msgstr "Sortering wissen"
+
+msgid "Reverse Group Order"
+msgstr "Groepsvolgorde omkeren"
+
+msgid "Add Formula"
+msgstr "Formule toevoegen"
+
+msgid "Edit formula {name}"
+msgstr "Formule {name} bewerken"
+
+msgid "Sort Ascending"
+msgstr "Oplopend sorteren"
+
+msgid "Sort Descending"
+msgstr "Aflopend sorteren"
+
+msgid "Group by This"
+msgstr "Hierop groeperen"
+
+msgid "Edit Formula"
+msgstr "Formule bewerken"
+
+msgid "Hide Property"
+msgstr "Eigenschap verbergen"
+
+msgid "No value"
+msgstr "Geen waarde"
+
+msgid "Open in New Tab"
+msgstr "Openen in nieuw tabblad"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Een bord toont een kolom voor elke waarde van een eigenschap: kies er een om op te groeperen."
+
+msgid "Most rows shown; empty for all."
+msgstr "Maximaal aantal getoonde rijen; leeg voor alle."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Deze weergave"
+
+msgid "All views"
+msgstr "Alle weergaven"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Dit filter nest groepen voorwaarden: het wordt vervangen als je het hier opslaat."
+
+msgid "All of these are true"
+msgstr "Alle zijn waar"
+
+msgid "Any of these is true"
+msgstr "Eén ervan is waar"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Add Condition"
+msgstr "Voorwaarde toevoegen"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Voorbeelden: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formule"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Names and functions"
+msgstr "Namen en functies"
+
+msgid "Average"
+msgstr "Gemiddelde"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Sum"
+msgstr "Som"
+
+msgid "Range"
+msgstr "Bereik"
+
+msgid "Median"
+msgstr "Mediaan"
+
+msgid "Standard deviation"
+msgstr "Standaardafwijking"
+
+msgid "Earliest"
+msgstr "Vroegste"
+
+msgid "Latest"
+msgstr "Laatste"
+
+msgid "Checked"
+msgstr "Aangevinkt"
+
+msgid "Unchecked"
+msgstr "Niet aangevinkt"
+
+msgid "Empty"
+msgstr "Leeg"
+
+msgid "Filled"
+msgstr "Ingevuld"
+
+msgid "Unique"
+msgstr "Uniek"
+
+msgid "Base — click to show it here"
+msgstr "Base — klik om hier te tonen"
+
+msgid "Table"
+msgstr "Tabel"
+
+msgid "Cards"
+msgstr "Kaarten"
+
+msgid "Board"
+msgstr "Bord"
+
+msgid "Short"
+msgstr "Laag"
+
+msgid "Medium"
+msgstr "Gemiddeld"
+
+msgid "Tall"
+msgstr "Hoog"
+
+msgid "Extra tall"
+msgstr "Extra hoog"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Large"
+msgstr "Groot"
+
+msgid "Cover"
+msgstr "Bedekken"
+
+msgid "Contain"
+msgstr "Passend"
+
+msgid "Wide"
+msgstr "Breed"
+
+msgid "Landscape"
+msgstr "Liggend"
+
+msgid "Square"
+msgstr "Vierkant"
+
+msgid "Portrait"
+msgstr "Staand"
+
+msgid "Add Base…"
+msgstr "Base toevoegen…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} resultaat"
+msgstr[1] "{n} resultaten"

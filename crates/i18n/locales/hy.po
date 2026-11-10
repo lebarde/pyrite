@@ -3508,3 +3508,350 @@ msgstr "Ընտրեք խումբ…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "այս կտավը միայն կարդալու է (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Ավելացնել բազան կտավին"
+
+msgid "Add View"
+msgstr "Ավելացնել տեսք"
+
+msgid "Bases"
+msgstr "Բազաներ"
+
+msgid "Check Formula"
+msgstr "Ստուգել բանաձևը"
+
+msgid "Choose Properties"
+msgstr "Ընտրել հատկությունները"
+
+msgid "Copy Cells"
+msgstr "Պատճենել բջիջները"
+
+msgid "Copy Results"
+msgstr "Պատճենել արդյունքները"
+
+msgid "Delete View"
+msgstr "Ջնջել տեսքը"
+
+msgid "Edit Cell"
+msgstr "Խմբագրել բջիջը"
+
+msgid "Embed Base"
+msgstr "Ներդնել բազան"
+
+msgid "Export as CSV"
+msgstr "Արտահանել որպես CSV"
+
+msgid "Fold Group"
+msgstr "Ծալել խումբը"
+
+msgid "Group By"
+msgstr "Խմբավորել ըստ"
+
+msgid "Insert Base Block"
+msgstr "Տեղադրել բազայի բլոկ"
+
+msgid "Limit Results"
+msgstr "Սահմանափակել արդյունքները"
+
+msgid "Make Default View"
+msgstr "Դարձնել լռելյայն տեսք"
+
+msgid "New Base"
+msgstr "Նոր բազա"
+
+msgid "New Item"
+msgstr "Նոր տարր"
+
+msgid "Open Base"
+msgstr "Բացել բազան"
+
+msgid "Order Groups"
+msgstr "Դասավորել խմբերը"
+
+msgid "Paste Cells"
+msgstr "Տեղադրել բջիջները"
+
+msgid "Query Base"
+msgstr "Հարցում բազային"
+
+msgid "Rename View"
+msgstr "Վերանվանել տեսքը"
+
+msgid "Resize Column"
+msgstr "Փոխել սյան լայնությունը"
+
+msgid "Search Results"
+msgstr "Որոնել արդյունքներում"
+
+msgid "Select Cells"
+msgstr "Ընտրել բջիջներ"
+
+msgid "Set Filter"
+msgstr "Սահմանել զտիչ"
+
+msgid "Set Formula"
+msgstr "Սահմանել բանաձև"
+
+msgid "Show as Board"
+msgstr "Ցույց տալ որպես տախտակ"
+
+msgid "Show as Cards"
+msgstr "Ցույց տալ որպես քարտեր"
+
+msgid "Show as List"
+msgstr "Ցույց տալ որպես ցանկ"
+
+msgid "Show as Table"
+msgstr "Ցույց տալ որպես աղյուսակ"
+
+msgid "Show View"
+msgstr "Ցույց տալ տեսքը"
+
+msgid "Sort"
+msgstr "Տեսակավորել"
+
+msgid "Summarize"
+msgstr "Ամփոփել"
+
+msgid "View Options"
+msgstr "Տեսքի ընտրանքներ"
+
+msgid "File name"
+msgstr "Ֆայլի անուն"
+
+msgid "File base name"
+msgstr "Ֆայլի հիմնական անուն"
+
+msgid "File path"
+msgstr "Ֆայլի ուղի"
+
+msgid "Extension"
+msgstr "Ընդլայնում"
+
+msgid "Size"
+msgstr "Չափ"
+
+msgid "Created"
+msgstr "Ստեղծված"
+
+msgid "Modified"
+msgstr "Փոփոխված"
+
+msgid "Embeds"
+msgstr "Ներդրումներ"
+
+msgid "This base can't be read: {error}"
+msgstr "Այս բազան չի կարող կարդացվել: {error}"
+
+msgid "Views"
+msgstr "Տեսքեր"
+
+msgid " (limit {n})"
+msgstr " (սահման {n})"
+
+msgid "Filter"
+msgstr "Զտիչ"
+
+msgid "Properties"
+msgstr "Հատկություններ"
+
+msgid "Layout"
+msgstr "Դասավորություն"
+
+msgid "Row Height"
+msgstr "Տողի բարձրություն"
+
+msgid "Duplicate View"
+msgstr "Կրկնօրինակել տեսքը"
+
+msgid "Picture Property"
+msgstr "Պատկերի հատկություն"
+
+msgid "None"
+msgstr "Ոչ մեկը"
+
+msgid "Card Size"
+msgstr "Քարտի չափ"
+
+msgid "Picture Fit"
+msgstr "Պատկերի տեղավորում"
+
+msgid "Picture Shape"
+msgstr "Պատկերի ձև"
+
+msgid "Add Sort"
+msgstr "Ավելացնել տեսակավորում"
+
+msgid "Clear Sort"
+msgstr "Մաքրել տեսակավորումը"
+
+msgid "Reverse Group Order"
+msgstr "Շրջել խմբերի հերթականությունը"
+
+msgid "Add Formula"
+msgstr "Ավելացնել բանաձև"
+
+msgid "Edit formula {name}"
+msgstr "Խմբագրել {name} բանաձևը"
+
+msgid "Sort Ascending"
+msgstr "Տեսակավորել աճման կարգով"
+
+msgid "Sort Descending"
+msgstr "Տեսակավորել նվազման կարգով"
+
+msgid "Group by This"
+msgstr "Խմբավորել ըստ սրա"
+
+msgid "Edit Formula"
+msgstr "Խմբագրել բանաձևը"
+
+msgid "Hide Property"
+msgstr "Թաքցնել հատկությունը"
+
+msgid "No value"
+msgstr "Արժեք չկա"
+
+msgid "Open in New Tab"
+msgstr "Բացել նոր ներդիրում"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Տախտակը ցույց է տալիս սյունակ հատկության յուրաքանչյուր արժեքի համար. ընտրեք մեկը՝ խմբավորելու համար։"
+
+msgid "Most rows shown; empty for all."
+msgstr "Ցուցադրվող տողերի առավելագույն քանակը. դատարկ՝ բոլորի համար։"
+
+msgid "OK"
+msgstr "Լավ"
+
+msgid "This view"
+msgstr "Այս տեսքը"
+
+msgid "All views"
+msgstr "Բոլոր տեսքերը"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Այս զտիչը ներդնում է պայմանների խմբեր. այն կփոխարինվի, եթե պահեք այստեղ։"
+
+msgid "All of these are true"
+msgstr "Բոլորը ճիշտ են"
+
+msgid "Any of these is true"
+msgstr "Որևէ մեկը ճիշտ է"
+
+msgid "Remove"
+msgstr "Հեռացնել"
+
+msgid "Add Condition"
+msgstr "Ավելացնել պայման"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Օրինակներ՝ status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Բանաձև"
+
+msgid "Name"
+msgstr "Անուն"
+
+msgid "Names and functions"
+msgstr "Անուններ և ֆունկցիաներ"
+
+msgid "Average"
+msgstr "Միջին"
+
+msgid "Min"
+msgstr "Նվազ."
+
+msgid "Max"
+msgstr "Առավ."
+
+msgid "Sum"
+msgstr "Գումար"
+
+msgid "Range"
+msgstr "Ընդգրկույթ"
+
+msgid "Median"
+msgstr "Մեդիան"
+
+msgid "Standard deviation"
+msgstr "Ստանդարտ շեղում"
+
+msgid "Earliest"
+msgstr "Ամենավաղ"
+
+msgid "Latest"
+msgstr "Ամենաուշ"
+
+msgid "Checked"
+msgstr "Նշված"
+
+msgid "Unchecked"
+msgstr "Չնշված"
+
+msgid "Empty"
+msgstr "Դատարկ"
+
+msgid "Filled"
+msgstr "Լրացված"
+
+msgid "Unique"
+msgstr "Եզակի"
+
+msgid "Base — click to show it here"
+msgstr "Բազա — սեղմեք՝ այստեղ ցույց տալու համար"
+
+msgid "Table"
+msgstr "Աղյուսակ"
+
+msgid "Cards"
+msgstr "Քարտեր"
+
+msgid "Board"
+msgstr "Տախտակ"
+
+msgid "Short"
+msgstr "Ցածր"
+
+msgid "Medium"
+msgstr "Միջին"
+
+msgid "Tall"
+msgstr "Բարձր"
+
+msgid "Extra tall"
+msgstr "Շատ բարձր"
+
+msgid "Small"
+msgstr "Փոքր"
+
+msgid "Large"
+msgstr "Մեծ"
+
+msgid "Cover"
+msgstr "Ծածկել"
+
+msgid "Contain"
+msgstr "Տեղավորել"
+
+msgid "Wide"
+msgstr "Լայն"
+
+msgid "Landscape"
+msgstr "Հորիզոնական"
+
+msgid "Square"
+msgstr "Քառակուսի"
+
+msgid "Portrait"
+msgstr "Ուղղահայաց"
+
+msgid "Add Base…"
+msgstr "Ավելացնել բազա…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} արդյունք"
+msgstr[1] "{n} արդյունք"

@@ -3613,3 +3613,350 @@ msgstr "Wähle eine Gruppe…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "diese Leinwand ist schreibgeschützt (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Base zur Leinwand hinzufügen"
+
+msgid "Add View"
+msgstr "Ansicht hinzufügen"
+
+msgid "Bases"
+msgstr "Bases"
+
+msgid "Check Formula"
+msgstr "Formel prüfen"
+
+msgid "Choose Properties"
+msgstr "Eigenschaften wählen"
+
+msgid "Copy Cells"
+msgstr "Zellen kopieren"
+
+msgid "Copy Results"
+msgstr "Ergebnisse kopieren"
+
+msgid "Delete View"
+msgstr "Ansicht löschen"
+
+msgid "Edit Cell"
+msgstr "Zelle bearbeiten"
+
+msgid "Embed Base"
+msgstr "Base einbetten"
+
+msgid "Export as CSV"
+msgstr "Als CSV exportieren"
+
+msgid "Fold Group"
+msgstr "Gruppe einklappen"
+
+msgid "Group By"
+msgstr "Gruppieren nach"
+
+msgid "Insert Base Block"
+msgstr "Base-Block einfügen"
+
+msgid "Limit Results"
+msgstr "Ergebnisse begrenzen"
+
+msgid "Make Default View"
+msgstr "Als Standardansicht festlegen"
+
+msgid "New Base"
+msgstr "Neue Base"
+
+msgid "New Item"
+msgstr "Neuer Eintrag"
+
+msgid "Open Base"
+msgstr "Base öffnen"
+
+msgid "Order Groups"
+msgstr "Gruppen anordnen"
+
+msgid "Paste Cells"
+msgstr "Zellen einfügen"
+
+msgid "Query Base"
+msgstr "Base abfragen"
+
+msgid "Rename View"
+msgstr "Ansicht umbenennen"
+
+msgid "Resize Column"
+msgstr "Spaltenbreite ändern"
+
+msgid "Search Results"
+msgstr "In Ergebnissen suchen"
+
+msgid "Select Cells"
+msgstr "Zellen auswählen"
+
+msgid "Set Filter"
+msgstr "Filter festlegen"
+
+msgid "Set Formula"
+msgstr "Formel festlegen"
+
+msgid "Show as Board"
+msgstr "Als Board anzeigen"
+
+msgid "Show as Cards"
+msgstr "Als Karten anzeigen"
+
+msgid "Show as List"
+msgstr "Als Liste anzeigen"
+
+msgid "Show as Table"
+msgstr "Als Tabelle anzeigen"
+
+msgid "Show View"
+msgstr "Ansicht anzeigen"
+
+msgid "Sort"
+msgstr "Sortieren"
+
+msgid "Summarize"
+msgstr "Zusammenfassen"
+
+msgid "View Options"
+msgstr "Ansichtsoptionen"
+
+msgid "File name"
+msgstr "Dateiname"
+
+msgid "File base name"
+msgstr "Dateiname ohne Endung"
+
+msgid "File path"
+msgstr "Dateipfad"
+
+msgid "Extension"
+msgstr "Endung"
+
+msgid "Size"
+msgstr "Größe"
+
+msgid "Created"
+msgstr "Erstellt"
+
+msgid "Modified"
+msgstr "Geändert"
+
+msgid "Embeds"
+msgstr "Einbettungen"
+
+msgid "This base can't be read: {error}"
+msgstr "Diese Base kann nicht gelesen werden: {error}"
+
+msgid "Views"
+msgstr "Ansichten"
+
+msgid " (limit {n})"
+msgstr " (Limit {n})"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Properties"
+msgstr "Eigenschaften"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Row Height"
+msgstr "Zeilenhöhe"
+
+msgid "Duplicate View"
+msgstr "Ansicht duplizieren"
+
+msgid "Picture Property"
+msgstr "Bildeigenschaft"
+
+msgid "None"
+msgstr "Keine"
+
+msgid "Card Size"
+msgstr "Kartengröße"
+
+msgid "Picture Fit"
+msgstr "Bildeinpassung"
+
+msgid "Picture Shape"
+msgstr "Bildform"
+
+msgid "Add Sort"
+msgstr "Sortierung hinzufügen"
+
+msgid "Clear Sort"
+msgstr "Sortierung entfernen"
+
+msgid "Reverse Group Order"
+msgstr "Gruppenreihenfolge umkehren"
+
+msgid "Add Formula"
+msgstr "Formel hinzufügen"
+
+msgid "Edit formula {name}"
+msgstr "Formel {name} bearbeiten"
+
+msgid "Sort Ascending"
+msgstr "Aufsteigend sortieren"
+
+msgid "Sort Descending"
+msgstr "Absteigend sortieren"
+
+msgid "Group by This"
+msgstr "Danach gruppieren"
+
+msgid "Edit Formula"
+msgstr "Formel bearbeiten"
+
+msgid "Hide Property"
+msgstr "Eigenschaft ausblenden"
+
+msgid "No value"
+msgstr "Kein Wert"
+
+msgid "Open in New Tab"
+msgstr "In neuem Tab öffnen"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Ein Board zeigt eine Spalte für jeden Wert einer Eigenschaft: Wähle eine zum Gruppieren."
+
+msgid "Most rows shown; empty for all."
+msgstr "Höchstens so viele Zeilen; leer für alle."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "This view"
+msgstr "Diese Ansicht"
+
+msgid "All views"
+msgstr "Alle Ansichten"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Dieser Filter verschachtelt Bedingungsgruppen: Er wird ersetzt, wenn du ihn hier speicherst."
+
+msgid "All of these are true"
+msgstr "Alle davon sind wahr"
+
+msgid "Any of these is true"
+msgstr "Eine davon ist wahr"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Add Condition"
+msgstr "Bedingung hinzufügen"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Beispiele: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formel"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Names and functions"
+msgstr "Namen und Funktionen"
+
+msgid "Average"
+msgstr "Durchschnitt"
+
+msgid "Min"
+msgstr "Min."
+
+msgid "Max"
+msgstr "Max."
+
+msgid "Sum"
+msgstr "Summe"
+
+msgid "Range"
+msgstr "Spannweite"
+
+msgid "Median"
+msgstr "Median"
+
+msgid "Standard deviation"
+msgstr "Standardabweichung"
+
+msgid "Earliest"
+msgstr "Früheste"
+
+msgid "Latest"
+msgstr "Späteste"
+
+msgid "Checked"
+msgstr "Abgehakt"
+
+msgid "Unchecked"
+msgstr "Nicht abgehakt"
+
+msgid "Empty"
+msgstr "Leer"
+
+msgid "Filled"
+msgstr "Ausgefüllt"
+
+msgid "Unique"
+msgstr "Eindeutig"
+
+msgid "Base — click to show it here"
+msgstr "Base – klicken, um sie hier zu zeigen"
+
+msgid "Table"
+msgstr "Tabelle"
+
+msgid "Cards"
+msgstr "Karten"
+
+msgid "Board"
+msgstr "Board"
+
+msgid "Short"
+msgstr "Niedrig"
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "Tall"
+msgstr "Hoch"
+
+msgid "Extra tall"
+msgstr "Sehr hoch"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Large"
+msgstr "Groß"
+
+msgid "Cover"
+msgstr "Ausfüllen"
+
+msgid "Contain"
+msgstr "Einpassen"
+
+msgid "Wide"
+msgstr "Breit"
+
+msgid "Landscape"
+msgstr "Querformat"
+
+msgid "Square"
+msgstr "Quadratisch"
+
+msgid "Portrait"
+msgstr "Hochformat"
+
+msgid "Add Base…"
+msgstr "Base hinzufügen …"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} Ergebnis"
+msgstr[1] "{n} Ergebnisse"

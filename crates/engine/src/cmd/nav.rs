@@ -65,7 +65,13 @@ pub fn specs() -> Vec<CommandSpec> {
 
 /// What the tab shows that it can come back to: a board, else a note with a file.
 fn here(s: &Session) -> Option<Visit> {
-    let path = s.tab.canvas.as_ref().map(|c| c.path.clone()).or_else(|| s.tab.path.clone())?;
+    let path = s
+        .tab
+        .canvas
+        .as_ref()
+        .map(|c| c.path.clone())
+        .or_else(|| s.tab.base.as_ref().map(|b| b.path.clone()))
+        .or_else(|| s.tab.path.clone())?;
     Some(Visit { path, sel: s.tab.sel })
 }
 

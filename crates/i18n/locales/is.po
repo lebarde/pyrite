@@ -3508,3 +3508,350 @@ msgstr "Veldu hóp…"
 
 msgid "this canvas is read-only (canvas.setReadOnly)"
 msgstr "þessi strigi er aðeins til lestrar (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "Bæta grunni á striga"
+
+msgid "Add View"
+msgstr "Bæta við yfirliti"
+
+msgid "Bases"
+msgstr "Grunnar"
+
+msgid "Check Formula"
+msgstr "Athuga formúlu"
+
+msgid "Choose Properties"
+msgstr "Velja eiginleika"
+
+msgid "Copy Cells"
+msgstr "Afrita reiti"
+
+msgid "Copy Results"
+msgstr "Afrita niðurstöður"
+
+msgid "Delete View"
+msgstr "Eyða yfirliti"
+
+msgid "Edit Cell"
+msgstr "Breyta reit"
+
+msgid "Embed Base"
+msgstr "Fella inn grunn"
+
+msgid "Export as CSV"
+msgstr "Flytja út sem CSV"
+
+msgid "Fold Group"
+msgstr "Fella saman hóp"
+
+msgid "Group By"
+msgstr "Flokka eftir"
+
+msgid "Insert Base Block"
+msgstr "Setja inn grunnblokk"
+
+msgid "Limit Results"
+msgstr "Takmarka niðurstöður"
+
+msgid "Make Default View"
+msgstr "Gera að sjálfgefnu yfirliti"
+
+msgid "New Base"
+msgstr "Nýr grunnur"
+
+msgid "New Item"
+msgstr "Nýtt atriði"
+
+msgid "Open Base"
+msgstr "Opna grunn"
+
+msgid "Order Groups"
+msgstr "Raða hópum"
+
+msgid "Paste Cells"
+msgstr "Líma reiti"
+
+msgid "Query Base"
+msgstr "Spyrja grunn"
+
+msgid "Rename View"
+msgstr "Endurnefna yfirlit"
+
+msgid "Resize Column"
+msgstr "Breyta breidd dálks"
+
+msgid "Search Results"
+msgstr "Leita í niðurstöðum"
+
+msgid "Select Cells"
+msgstr "Velja reiti"
+
+msgid "Set Filter"
+msgstr "Setja síu"
+
+msgid "Set Formula"
+msgstr "Setja formúlu"
+
+msgid "Show as Board"
+msgstr "Sýna sem töflu"
+
+msgid "Show as Cards"
+msgstr "Sýna sem spjöld"
+
+msgid "Show as List"
+msgstr "Sýna sem lista"
+
+msgid "Show as Table"
+msgstr "Sýna sem töflu"
+
+msgid "Show View"
+msgstr "Sýna yfirlit"
+
+msgid "Sort"
+msgstr "Raða"
+
+msgid "Summarize"
+msgstr "Taka saman"
+
+msgid "View Options"
+msgstr "Valkostir yfirlits"
+
+msgid "File name"
+msgstr "Skráarheiti"
+
+msgid "File base name"
+msgstr "Grunnheiti skráar"
+
+msgid "File path"
+msgstr "Slóð skráar"
+
+msgid "Extension"
+msgstr "Skráarending"
+
+msgid "Size"
+msgstr "Stærð"
+
+msgid "Created"
+msgstr "Búið til"
+
+msgid "Modified"
+msgstr "Breytt"
+
+msgid "Embeds"
+msgstr "Ívafningar"
+
+msgid "This base can't be read: {error}"
+msgstr "Ekki er hægt að lesa þennan grunn: {error}"
+
+msgid "Views"
+msgstr "Yfirlit"
+
+msgid " (limit {n})"
+msgstr " (hámark {n})"
+
+msgid "Filter"
+msgstr "Sía"
+
+msgid "Properties"
+msgstr "Eiginleikar"
+
+msgid "Layout"
+msgstr "Útlit"
+
+msgid "Row Height"
+msgstr "Línuhæð"
+
+msgid "Duplicate View"
+msgstr "Tvöfalda yfirlit"
+
+msgid "Picture Property"
+msgstr "Myndaeiginleiki"
+
+msgid "None"
+msgstr "Ekkert"
+
+msgid "Card Size"
+msgstr "Stærð spjalda"
+
+msgid "Picture Fit"
+msgstr "Aðlögun myndar"
+
+msgid "Picture Shape"
+msgstr "Lögun myndar"
+
+msgid "Add Sort"
+msgstr "Bæta við röðun"
+
+msgid "Clear Sort"
+msgstr "Hreinsa röðun"
+
+msgid "Reverse Group Order"
+msgstr "Snúa röð hópa við"
+
+msgid "Add Formula"
+msgstr "Bæta við formúlu"
+
+msgid "Edit formula {name}"
+msgstr "Breyta formúlu {name}"
+
+msgid "Sort Ascending"
+msgstr "Raða hækkandi"
+
+msgid "Sort Descending"
+msgstr "Raða lækkandi"
+
+msgid "Group by This"
+msgstr "Flokka eftir þessu"
+
+msgid "Edit Formula"
+msgstr "Breyta formúlu"
+
+msgid "Hide Property"
+msgstr "Fela eiginleika"
+
+msgid "No value"
+msgstr "Ekkert gildi"
+
+msgid "Open in New Tab"
+msgstr "Opna í nýjum flipa"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "Tafla sýnir dálk fyrir hvert gildi eiginleika: veldu einn til að flokka eftir."
+
+msgid "Most rows shown; empty for all."
+msgstr "Hámarksfjöldi lína; autt fyrir allar."
+
+msgid "OK"
+msgstr "Í lagi"
+
+msgid "This view"
+msgstr "Þetta yfirlit"
+
+msgid "All views"
+msgstr "Öll yfirlit"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "Þessi sía hreiðrar hópa skilyrða: henni er skipt út ef þú vistar hana hér."
+
+msgid "All of these are true"
+msgstr "Öll eru sönn"
+
+msgid "Any of these is true"
+msgstr "Eitthvert er satt"
+
+msgid "Remove"
+msgstr "Fjarlægja"
+
+msgid "Add Condition"
+msgstr "Bæta við skilyrði"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "Dæmi: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "Formúla"
+
+msgid "Name"
+msgstr "Heiti"
+
+msgid "Names and functions"
+msgstr "Heiti og föll"
+
+msgid "Average"
+msgstr "Meðaltal"
+
+msgid "Min"
+msgstr "Lágm."
+
+msgid "Max"
+msgstr "Hám."
+
+msgid "Sum"
+msgstr "Summa"
+
+msgid "Range"
+msgstr "Spönn"
+
+msgid "Median"
+msgstr "Miðgildi"
+
+msgid "Standard deviation"
+msgstr "Staðalfrávik"
+
+msgid "Earliest"
+msgstr "Elst"
+
+msgid "Latest"
+msgstr "Nýjast"
+
+msgid "Checked"
+msgstr "Merkt"
+
+msgid "Unchecked"
+msgstr "Ómerkt"
+
+msgid "Empty"
+msgstr "Tóm"
+
+msgid "Filled"
+msgstr "Útfyllt"
+
+msgid "Unique"
+msgstr "Einstök"
+
+msgid "Base — click to show it here"
+msgstr "Grunnur — smelltu til að sýna hann hér"
+
+msgid "Table"
+msgstr "Tafla"
+
+msgid "Cards"
+msgstr "Spjöld"
+
+msgid "Board"
+msgstr "Tafla verkefna"
+
+msgid "Short"
+msgstr "Lág"
+
+msgid "Medium"
+msgstr "Miðlungs"
+
+msgid "Tall"
+msgstr "Há"
+
+msgid "Extra tall"
+msgstr "Mjög há"
+
+msgid "Small"
+msgstr "Lítil"
+
+msgid "Large"
+msgstr "Stór"
+
+msgid "Cover"
+msgstr "Þekja"
+
+msgid "Contain"
+msgstr "Rúma"
+
+msgid "Wide"
+msgstr "Breið"
+
+msgid "Landscape"
+msgstr "Lárétt"
+
+msgid "Square"
+msgstr "Ferningur"
+
+msgid "Portrait"
+msgstr "Lóðrétt"
+
+msgid "Add Base…"
+msgstr "Bæta við grunni…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} niðurstaða"
+msgstr[1] "{n} niðurstöður"

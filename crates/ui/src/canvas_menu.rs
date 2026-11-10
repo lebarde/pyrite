@@ -277,6 +277,9 @@ fn board_menu(ui: &mut egui::Ui, look: &mut Look, s: &pyrite_engine::Session) ->
     if crate::menu::item(ui, look, check(read_only), tr("Read-only"), "", &[], true).clicked() {
         ask = Some(CanvasAsk::Run("canvas.setReadOnly", json!({})));
     }
+    if crate::menu::command(ui, look, s, "canvas.addBase", Some("Add Base…")) {
+        ask = Some(CanvasAsk::Choose("canvas.addBase", json!({})));
+    }
     if crate::menu::command(ui, look, s, "canvas.exportPng", None) {
         ask = Some(CanvasAsk::Run("canvas.exportPng", json!({})));
     }

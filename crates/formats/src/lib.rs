@@ -11,6 +11,8 @@
 //! and the frontmatter's properties. A file that can't be read is an error, never a panic
 //! (`hostile_files_are_errors_not_panics`).
 
+pub mod yaml;
+
 use std::collections::BTreeMap;
 use std::sync::Arc;
 

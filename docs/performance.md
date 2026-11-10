@@ -1,6 +1,6 @@
 # Performance
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-10-23 · **Change:** major (first version: benchmarks, the review's results) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-10 · **Change:** major (second pass, profiled with `perf`: idle frames, typing in big notes, the vault on every core) · **Target:** Obsidian 1.8.10
 
 How fast Pyrite is on colossal data, how that is measured, and what to optimize next. From the
 code review of 2026-10-23 ([refactoring.md](refactoring.md), R5).
@@ -26,41 +26,54 @@ and after any change to a hot path, and update the tables below when they move.
   a vault 2 s. `PYRITE_BENCH_SCALE=0.1` runs everything ten times smaller (quick check), `=5`
   looks for the next wall.
 
-Results below: AMD Ryzen 9 9900X (12 cores), 62 GB, Linux, release build, scale 1.
+Results below: AMD Ryzen 9 9900X (12 cores), 62 GB, Linux, release build, scale 1. The
+second pass (2026-11-10) ran on a machine busy with other work (load ~5): where a number moved
+little, both versions were run side by side (`git worktree` of the version before) rather
+than compared with the first pass's table.
+
+**Profiling.** `perf` (`nix shell nixpkgs#perf`) on the benchmark binaries, built in their
+own folder with symbols and frame pointers:
+`RUSTFLAGS="-C force-frame-pointers=yes" CARGO_TARGET_DIR=target/prof
+CARGO_PROFILE_RELEASE_DEBUG=line-tables-only cargo test --release -p pyrite-ui --lib --no-run`,
+then `perf record -g` on one benchmark (`--ignored --exact bench::…`) and `perf report
+--children` for who calls what.
 
 ## The window: a frame
 
-| Frame | Before the review | Now |
-|---|---|---|
-| Note of 200,000 lines: first frames (opening it) | 4,700–7,100 ms | 48 ms |
-| Note of 200,000 lines: idle, scrolling | 70–93 ms | 6–7 ms |
-| Note of 200,000 lines: typing in a paragraph | 74–96 ms | 10–11 ms |
-| Note of 200,000 lines: Enter in a paragraph | 74–96 ms | 12–13 ms |
-| Vault of 20,000 notes, file explorer shown, idle | 73 ms | 0.35 ms |
-| 100 tabs, idle | 73 ms | 0.5 ms |
-| Search pane: a keystroke in its query | 264 ms | 1.5 ms (searches once typing pauses, 0.25 s) |
-| Search pane: the search itself | 91 ms | 24 ms |
-| Quick Switcher: opening it (every note listed) | 95 ms | 10 ms |
-| Graph of 20,000 notes and 170,000 links, settling | 100 ms | 13 ms |
-| Canvas of 10,000 cards, idle or scrolling | 81–85 ms | 12 ms |
+| Frame | Before the review | 2026-10-23 | 2026-11-10 |
+|---|---|---|---|
+| Note of 200,000 lines: first frames (opening it) | 4,700–7,100 ms | 48 ms | 40 ms |
+| Note of 200,000 lines: idle, scrolling | 70–93 ms | 6–8 ms | 0.4–0.5 ms |
+| Note of 200,000 lines: typing in a paragraph | 74–96 ms | 10–15 ms | 3.7–4 ms |
+| Note of 200,000 lines: Enter in a paragraph | 74–96 ms | 12–18 ms | 3.6 ms |
+| Vault of 20,000 notes, file explorer shown, idle | 73 ms | 0.35 ms | 0.45 ms |
+| 100 tabs, idle | 73 ms | 0.5 ms | 0.5 ms |
+| Tags pane: its first frame | — | 45 ms | 1.1 ms |
+| Search pane: idle, or a keystroke in its query | 264 ms | 10.5 ms | 0.6 ms |
+| Search pane: the search itself | 91 ms | 24–41 ms | 10 ms |
+| Quick Switcher: opening it (every note listed) | 95 ms | 10 ms | 7 ms |
+| Graph of 20,000 notes and 170,000 links, settling | 100 ms | 13 ms | 15–16 ms (busy machine; the version before: 15–17) |
+| Canvas of 10,000 cards, idle or scrolling | 81–85 ms | 12 ms | 5.5 ms |
 
 ## The engine: a command
 
-| Command | Before | Now |
-|---|---|---|
-| `vault.open` (20,000 notes) | 470 ms | 500 ms |
-| `search.global`, a common word (first 200 notes found) | 88 ms | 7 ms |
-| `search.global`, no match (every note read) | not measured | 27 ms |
-| `nav.quickSwitcher`, a keystroke | 22 ms | 5.5 ms |
-| `link.mentions` with unlinked mentions (every note read) | 790 ms | 95 ms |
-| graph tick (the simulation's step, once per frame) | 16.4 ms | 6.9 ms |
-| `graph.data` (300 ticks of layout, then JSON) | 5,000 ms | 2,060 ms |
-| `text.insert` in a note of 200,000 lines | 2.8 ms | 3.0 ms |
-| `edit.undo` in a note of 200,000 lines | 5.4 ms | 5.7 ms |
-| `find.replace` all, 200,000 lines | 12 ms | 12 ms |
-| `file.save`, 200,000 lines, atomic | 9.5 ms | 8.6 ms |
-| `file.exportPdf`, 10,000 lines | 167 ms | 177 ms |
-| `canvas.moveCard`, 10,000 cards (saved) | 5.3 ms | 5.3 ms |
+| Command | Before | 2026-10-23 | 2026-11-10 |
+|---|---|---|---|
+| `vault.open` (20,000 notes) | 470 ms | 500 ms | 215 ms |
+| `vault.refresh`, nothing changed (each time the window gets the focus) | — | 47 ms | 7.8 ms |
+| `search.global`, a common word (first 200 notes found) | 88 ms | 7 ms | 6.8 ms |
+| `search.global`, no match (every note read) | not measured | 27 ms | 25 ms |
+| `nav.quickSwitcher`, a keystroke | 22 ms | 5.5 ms | 4 ms |
+| `link.mentions` with unlinked mentions (every note read) | 790 ms | 95 ms | 85–91 ms |
+| graph tick (the simulation's step, once per frame) | 16.4 ms | 6.9 ms | 6.9 ms |
+| `graph.data` (300 ticks of layout, then JSON) | 5,000 ms | 2,060 ms | 2,000 ms |
+| `text.insert` in a note of 200,000 lines | 2.8 ms | 3.0 ms | 1.7 ms |
+| `text.enter` in a note of 200,000 lines | — | 5.5 ms | 1.2 ms |
+| `edit.undo` in a note of 200,000 lines | 5.4 ms | 5.7 ms | 2.9 ms |
+| `find.replace` all, 200,000 lines | 12 ms | 12 ms | 11 ms |
+| `file.save`, 200,000 lines, atomic | 9.5 ms | 8.6 ms | 10–19 ms (the disk was busy: noise) |
+| `file.exportPdf`, 10,000 lines | 167 ms | 177 ms | 182 ms |
+| `canvas.moveCard`, 10,000 cards (saved) | 5.3 ms | 5.3 ms | 5.5–11 ms (the disk; the version before as much) |
 
 ## What was found and fixed
 
@@ -89,31 +102,60 @@ Results below: AMD Ryzen 9 9900X (12 cores), 62 GB, Linux, release build, scale 
 8. **The graph's repulsion** allocated a stack per dot and ran on one core: one stack per
    thread, the dots shared out between the cores (bit-identical results).
 
+## What the second pass found and fixed (2026-11-10)
+
+9. **The status bar counted every word of the note at every frame** (58 % of an idle frame
+   on 200,000 lines): `model::WordCounter` keeps each line's count and counts again only the
+   lines that changed (found by their blocks' addresses, as the editor's structure is kept).
+10. **The table commands' state read every table of the note at every frame** (to know
+   whether the caret is in one): `render::table::table_at` reads around the line only; a
+   proptest checks it answers what the full scan does.
+11. **`Session::run` classified every line after every command, Enter twice**:
+   `Document::reclassify_changed` classifies the lines that changed and what a fence opened or
+   closed there reaches (proptest against the full pass). The rollback and the undo step share
+   one copy of the note, and undo and redo move the notes instead of copying them twice.
+12. **The search pane laid out every result's lines at every frame** (1,600 snippets, each
+   parsed as Markdown and styled): only those in view, the others keep their measured place.
+13. **A style asked for again cascaded a default style** (allocating its font list and
+   variables) and looked each ancestor up with SipHash: one lookup, a fast hash, no
+   allocation (`StyleCache::get_under`). The font of a text run no longer allocates either.
+14. **A vault was read on one core**: its notes are read and parsed on every core
+   (`graph::read_note`, then indexed in the vault's order), its folders listed on every core,
+   each file's stamp taken from the listing; a note's path is shared in the index
+   (`VaultPath` holds an `Arc<str>`).
+15. **The tags pane merged the notes of every tag** into its parents' sets: only a parent of
+   several needs it.
+16. **A board seen from afar drew 5,000 egui curves**: with more than 300 arrows in view they
+   are one mesh of straight pieces (`ui::lines::LineBatch`, the graph's).
+
+Tried and dropped (measured, no gain): the graph's link pass with each dot's position and
+speed side by side; inserting the quadtree's dots in Z order; summing the centres of mass
+instead of averaging them as they come. The quadtree's build (about 3.7 ms of the 6.9 ms
+tick) is bound by reading its cells, not by these.
+
 ## What to optimize next
 
 Ranked by what a person would feel first.
 
-1. **`graph.data` and `graph.exportSvg` lay the graph out for 300 ticks** before answering:
+1. **The graph's frame** (15–16 ms on a busy machine, the budget is 16) is mostly the
+   simulation's tick (6.9 ms, of which the quadtree's build 3.7 ms on one core) and its
+   170,000 lines. Building the quadtree on every core (one subtree per quadrant), or ticking
+   on a thread of its own while the frame draws the last positions, would leave room.
+2. **`graph.data` and `graph.exportSvg` lay the graph out for 300 ticks** before answering:
    2 s on 20,000 notes. An agent asking for the data waits. Options: answer the positions of
-   the window's layout when one is open; fewer ticks for big graphs (the picture is already
-   readable after ~100); a coarser repulsion (θ) while hot.
-2. **The first frame of the graph** (144 ms) builds the data and the first layout on the UI
-   thread; the canvas frame (12 ms) paints each visible card's Markdown again at every frame
-   (no layout cache per card, as the editor has).
-3. **Every command on a note of 200,000 lines costs 3–6 ms** (`Session::run` copies the tab
-   for the rollback, `reclassify` reads every line, the undo snapshot): fine today, linear
-   all the same. `reclassify` could start at the first changed block and stop once the kinds
-   agree again.
-4. **Typing in a callout, a table, a code block or a `$$` block of a note of 200,000 lines**
-   makes the structure again (10 ms a keystroke): following those edits too (the structure
-   around the edited line only) would bring them to the cost of a paragraph.
-5. **`vault.open` (0.5 s) and `vault.refresh` (52 ms) read the files one by one** on one core:
-   `engine::parallel` would divide them. `vault.refresh` runs each time the window gets the
-   focus back.
-6. **`link.mentions` still reads every note** (95 ms on 20,000): a word index (name → notes),
-   kept with the link index, would answer without reading.
-7. **Memory** is not measured yet (the editor keeps the layouts of the lines laid out, the
-   index every note's links and tags). A benchmark should report the process's peak.
+   the window's layout when one is open; fewer ticks for big graphs; the tick above.
+3. **Every command on a note of 200,000 lines still copies the list of its lines** once (the
+   rollback; 40 % of what typing costs there): a list in shared chunks (copying a chunk
+   only when one of its lines changes) would make the copy nearly free. `Document::blocks` is
+   used in 200 places: a type of its own first.
+4. **`insert_text` adds up the note's length** to check the size limit (0.3 ms on 200,000
+   lines): a length kept as the note changes would answer at once, once `blocks` is private.
+5. **`link.mentions` still reads every note** (85–90 ms on 20,000, only while the unlinked
+   mentions are open): a word index (name → notes), kept with the link index, would answer
+   without reading.
+6. **The first frame of the graph** (130 ms) builds the data and the first layout on the UI
+   thread.
+7. **Memory** is not measured yet. A benchmark should report the process's peak.
 
 Not measured yet: PDF export of a note longer than 2,000 pages (refused by design:
 `MAX_PAGES`), embeds and Mermaid diagrams in bulk, a theme with thousands of rules.

@@ -11,6 +11,9 @@ use egui::{Pos2, vec2};
 pub(crate) struct LineBatch(egui::Mesh);
 
 impl LineBatch {
+    // (Called 170,000 times a frame by the graph: inlined there, as it was when it lived in
+    // the graph's module.)
+    #[inline]
     pub(crate) fn add(&mut self, a: Pos2, b: Pos2, width: f32, c: egui::Color32) {
         let d = b - a;
         let len = d.length();
@@ -28,6 +31,7 @@ impl LineBatch {
     }
 
     /// A filled triangle (an arrow's head).
+    #[inline]
     pub(crate) fn triangle(&mut self, points: [Pos2; 3], c: egui::Color32) {
         let Ok(i) = u32::try_from(self.0.vertices.len()) else { return };
         for p in points {

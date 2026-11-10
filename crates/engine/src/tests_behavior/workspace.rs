@@ -747,3 +747,44 @@ fn a_workspace_without_panes_opens_in_one() {
     again.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     assert_eq!(pane_titles(&again), [["OldA", "OldB"]]);
 }
+
+/// A view's keys are the registry's: Escape keeps one cursor first, then leaves Focus Mode,
+/// then closes the graph; Mod+1 to Mod+9 go to a tab; the graph's + - 0 zoom only over it.
+#[test]
+fn the_keys_of_a_view_follow_where_they_are_pressed() {
+    let (_dir, mut s) = temp_vault("view-keys");
+    let key = |s: &Session, k: &str| s.bound_key(k);
+    assert_eq!(key(&s, "Escape"), None);
+    assert_eq!(key(&s, "-"), None, "the editor types a minus");
+    assert_eq!(key(&s, "Mod+1"), Some(("workspace.goToTab", json!({"index": 0}))));
+    assert_eq!(key(&s, "Mod+9"), Some(("workspace.goToTab", json!({"last": true}))));
+    s.run("text.insert", &json!({"text": "two words"})).unwrap();
+    s.run("workspace.toggleFocusMode", &json!({"value": true})).unwrap();
+    assert_eq!(key(&s, "Escape"), Some(("workspace.toggleFocusMode", json!({"value": false}))));
+    s.run("select.addCursor", &json!({"at": {"block": 0, "off": 1}})).unwrap();
+    assert_eq!(key(&s, "Escape"), Some(("select.clearCursors", json!({}))));
+    s.run("select.clearCursors", &json!({})).unwrap();
+    s.run("workspace.toggleFocusMode", &json!({"value": false})).unwrap();
+    s.run("graph.openGlobal", &json!({})).unwrap();
+    assert_eq!(key(&s, "Escape"), Some(("graph.close", json!({}))));
+    assert_eq!(key(&s, "="), Some(("graph.zoomIn", json!({}))));
+    assert_eq!(key(&s, "0"), Some(("graph.zoomToFit", json!({}))));
+    // Told where the command is shown, when they run it as it is.
+    let close = s.registry().get("graph.close").unwrap();
+    assert_eq!(s.key_shown(close), "Escape");
+    assert_eq!(s.key_shown(s.registry().get("workspace.goToTab").unwrap()), "");
+    // They are the view's: the user can't give them to a command.
+    assert_eq!(s.key_problem("format.bold", "Mod+3"), Some(crate::hotkeys::KeyProblem::Reserved));
+}
+
+/// Each key a view gives a command runs it with parameters it takes.
+#[test]
+fn a_views_keys_carry_parameters_their_command_takes() {
+    let reg = crate::cmd::registry();
+    for spec in reg.all() {
+        for b in spec.bindings {
+            let params: serde_json::Value = serde_json::from_str(b.params).unwrap();
+            assert!((spec.check)(&params).is_ok(), "{} {}: {}", spec.id, b.key, b.params);
+        }
+    }
+}

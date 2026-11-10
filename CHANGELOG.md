@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-10 | Refactoring (C): a view's keys are declared on their commands (`Binding`: Escape keeps one cursor, leaves Focus Mode or closes the graph; the graph's + − 0; Mod+1…9 go to a tab), found by `Session::bound_key`, listed for agents (`viewKeys`) and shown in the menus and the palette (Close Graph View: Esc); the window kept them in `ui::keys` |
 | 2026-11-10 | Refactoring (B): what the window does around a command (the palette, the settings, a dialog asking for what is missing, the clipboard, the system's file manager…) is declared on the command (`.shows(Shows::…)`, `engine::shows`) instead of being matched on its id in the window; a command renamed can no longer lose its dialog |
 | 2026-11-10 | Refactoring (E): a setting's command takes the setting's own type: `choice!` declares `FileSort`, `NewNoteLocation`, `LinkFormat`, `PropertiesDisplay`, `DeletedLocation` and `SchemeMode` (with `default`, `ALL`, `parse`), and their copies for the parameters, matched by hand, are gone |
 | 2026-11-10 | Refactoring (D): the vault's tree is walked by `VaultItem::walk`, `notes` and `folders` (six recursive copies gone), paths are cut by `split_folder`, `split_extension`, `VaultPath::folder` and `file_name` instead of `rsplit_once` here and there |

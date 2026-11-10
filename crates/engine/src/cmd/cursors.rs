@@ -5,13 +5,20 @@ use serde_json::json;
 
 use crate::cursors;
 use crate::params::NoParams;
-use crate::{CmdResult, CommandSpec, Selection, Session, params};
+use crate::{Binding, CmdResult, CommandSpec, Selection, Session, params};
 
 params! {
     pub struct At {
         /// Where: a cursor already there goes away.
         at: Pos,
     }
+}
+
+/// Escape goes back to one cursor before anything else it does.
+const ONE_CURSOR_KEYS: &[Binding] = &[Binding::only("Escape", "{}", several_cursors)];
+
+fn several_cursors(s: &Session) -> Option<&'static str> {
+    if s.tab.others.is_empty() { Some("there is one cursor") } else { None }
 }
 
 pub fn specs() -> Vec<CommandSpec> {
@@ -43,7 +50,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .caret()
             .keeps_document(),
         CommandSpec::new("select.clearCursors", "Keep One Cursor", "Edit › Selection", clear)
-            .note("Escape in the window")
+            .bindings(ONE_CURSOR_KEYS)
             .keep_cursors()
             .caret()
             .keeps_document(),

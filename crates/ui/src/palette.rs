@@ -330,7 +330,7 @@ impl App {
             .map(|spec| Item {
                 label: tr(spec.label).to_string(),
                 location: tr(spec.location).to_string(),
-                shortcut: self.session.shortcut(spec).to_string(),
+                shortcut: self.session.key_shown(spec).to_string(),
                 example: spec.example,
                 params: params::needs_params(spec.shape.as_ref()),
                 enabled: (spec.enabled)(&self.session).is_none(),

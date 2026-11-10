@@ -82,7 +82,8 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
   dispatch by id through `Session::run`. Programmatic calls never open dialogs. What the window
   does around a command (a view it opens, a dialog it asks with, the clipboard) is declared on it,
   `.shows(Shows::…)` (`engine::shows`), never matched on its id in `pyrite-ui`; the window runs
-  every command through `App::run_with`, which applies it.
+  every command through `App::run_with`, which applies it. A view's keys (Escape closes the graph, `Mod+1` goes to the first tab) are
+  declared on their commands too, `.bindings(…)` (`engine::Binding`), not matched in `ui::keys`.
 - **Vault integrity:** notes are plain files in the vault. Pyrite never corrupts or alters notes
   outside explicit user/command edits; saving is always atomic.
 - **Model invariants (`pyrite-model`):**

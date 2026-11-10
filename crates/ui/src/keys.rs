@@ -132,35 +132,23 @@ impl App {
                 _ => {}
             }
         }
-        // Escape goes back to one cursor, before anything else it does.
-        if key == Key::Escape && !self.session.tab.others.is_empty() {
-            self.run("select.clearCursors", json!({}));
+        let graph_keys = self.session.tab.graph_view.is_some() && !modifiers.command && !modifiers.alt;
+        // The time-lapse's keys, the window's own: Space plays or pauses it, Escape stops it.
+        if graph_keys && key == Key::Space && self.graph.toggle_film() {
             return;
         }
-        // Escape leaves Focus Mode.
-        if key == Key::Escape && self.session.focus_mode() {
-            self.run("workspace.toggleFocusMode", json!({"value": false}));
+        if graph_keys && key == Key::Escape && self.graph.film.take().is_some() {
             return;
         }
-        // Over the graph, Escape closes it (or stops its time-lapse), Space plays or pauses the
-        // time-lapse, + - 0 zoom, and the note's editing keys do nothing.
-        if self.session.tab.graph_view.is_some() && !modifiers.command && !modifiers.alt && key != Key::F11 {
-            if key == Key::Space && self.graph.toggle_film() {
-                return;
-            }
-            if key == Key::Escape && self.graph.film.take().is_some() {
-                return;
-            }
-            let id = match key {
-                Key::Escape => Some("graph.close"),
-                Key::Plus | Key::Equals => Some("graph.zoomIn"),
-                Key::Minus => Some("graph.zoomOut"),
-                Key::Num0 => Some("graph.zoomToFit"),
-                _ => None,
-            };
-            if let Some(id) = id {
-                self.run(id, json!({}));
-            }
+        // A view's keys, declared on their commands: Escape keeps one cursor, leaves Focus Mode
+        // or closes the graph; + - 0 zoom the graph; Mod+1…9 go to a tab.
+        let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
+        if let Some((id, params)) = self.session.bound_key(&name) {
+            self.run(id, params);
+            return;
+        }
+        // Over the graph, the note's editing keys do nothing.
+        if graph_keys && key != Key::F11 {
             return;
         }
         // In a table (Live Preview shows it as one): Tab and Shift+Tab go from cell to cell,
@@ -192,23 +180,11 @@ impl App {
             return;
         }
         // Ctrl+Tab and Ctrl+Shift+Tab (Control on macOS too) cycle tabs, besides their
-        // registry shortcuts; Mod+1…8 go to a tab, Mod+9 to the last.
+        // registry shortcuts.
         if modifiers.ctrl && !modifiers.alt && key == Key::Tab {
             self.run(if modifiers.shift { "workspace.prevTab" } else { "workspace.nextTab" }, json!({}));
             return;
         }
-        if modifiers.command && !modifiers.alt && !modifiers.shift {
-            let digit =
-                [Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5, Key::Num6, Key::Num7, Key::Num8, Key::Num9]
-                    .iter()
-                    .position(|k| *k == key);
-            match digit {
-                Some(8) => return self.run("workspace.goToTab", json!({"last": true})),
-                Some(i) => return self.run("workspace.goToTab", json!({"index": i})),
-                None => {}
-            }
-        }
-        let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
         // The clipboard keys arrive as Copy, Cut and Paste events too: handled there, once.
         if matches!(name.as_str(), "Mod+C" | "Mod+X" | "Mod+V" | "Mod+Shift+V") {
             return;

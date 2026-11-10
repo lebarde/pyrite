@@ -155,6 +155,31 @@ pub type RunFn = Arc<dyn Fn(&mut Session, &Value) -> CmdResult + Send + Sync>;
 /// Checks parameters without running the command (examples, forms, recorded macros).
 pub type CheckFn = fn(&Value) -> Result<(), CmdError>;
 
+/// A key a view gives a command, with the parameters it runs it with ([`CommandSpec::bindings`]):
+/// Escape closes the graph, `Mod+1` goes to the first tab. It works while the command is
+/// enabled and `when` allows, before any command's own shortcut, and isn't the user's to change.
+#[derive(Clone, Copy, Debug)]
+pub struct Binding {
+    /// The key, as the registry writes it (`Escape`, `Mod+1`, `+`).
+    pub key: &'static str,
+    /// The parameters, a JSON object.
+    pub params: &'static str,
+    /// Where it applies, besides the command being enabled (`None`: wherever it is).
+    pub when: Option<EnabledFn>,
+}
+
+impl Binding {
+    /// `key` runs the command with `params` wherever the command is enabled.
+    pub const fn new(key: &'static str, params: &'static str) -> Binding {
+        Binding { key, params, when: None }
+    }
+
+    /// `key` runs the command with `params` only where `when` allows.
+    pub const fn only(key: &'static str, params: &'static str, when: EnabledFn) -> Binding {
+        Binding { key, params, when: Some(when) }
+    }
+}
+
 /// A registered command.
 #[derive(Clone)]
 pub struct CommandSpec {
@@ -202,6 +227,8 @@ pub struct CommandSpec {
     /// What the desktop window does around it besides running it (a view it opens, a dialog it
     /// asks with): [`shows::Shows`].
     pub shows: Option<shows::Shows>,
+    /// The keys a view gives it, with their parameters ([`Binding`]).
+    pub bindings: &'static [Binding],
     pub enabled: EnabledFn,
     pub run: RunFn,
 }
@@ -260,9 +287,15 @@ impl CommandSpec {
             joins_typing: false,
             cursors: cursors::Cursors::One,
             shows: None,
+            bindings: &[],
             enabled: always,
             run: Arc::new(run),
         }
+    }
+    /// The keys a view gives it ([`Binding`]).
+    pub fn bindings(mut self, bindings: &'static [Binding]) -> Self {
+        self.bindings = bindings;
+        self
     }
     /// What the window does around it ([`shows::Shows`]).
     pub fn shows(mut self, shows: shows::Shows) -> Self {
@@ -407,7 +440,7 @@ impl Registry {
                 .iter()
                 .map(|s| {
                     serde_json::json!({
-                        "id": s.id, "label": s.label, "location": s.location, "shortcut": s.shortcut,
+                        "id": s.id, "label": s.label, "location": s.location, "shortcut": s.shortcut, "viewKeys": s.bindings.iter().map(|b| b.key).collect::<Vec<_>>(),
                         "params": s.params, "schema": s.schema(), "example": s.example, "mutates": s.mutates, "icon": s.icon,
                         "touchesFiles": s.touches_files, "movesCaret": s.moves_caret,
                     })

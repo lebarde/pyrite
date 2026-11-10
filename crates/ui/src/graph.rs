@@ -1033,7 +1033,7 @@ fn icon_button(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str) -> egu
     let side = ui.spacing().interact_size.y;
     let Some(spec) = s.registry().get(id) else { return ui.allocate_exact_size(vec2(side, side), Sense::hover()).1 };
     let button = crate::button::IconButton::new(Node::new("toolbar"), spec.icon, tr(spec.label), side);
-    button.key(s.shortcut(spec)).inset(4.0).show(ui, look)
+    button.key(s.key_shown(spec)).inset(4.0).show(ui, look)
 }
 
 /// The graph view without a vault: what it will show, drawn in code (a constellation, not

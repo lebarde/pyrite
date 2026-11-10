@@ -13,9 +13,9 @@ pub const KEY_LOCATIONS: &[&str] = &["Keyboard", "Agents"];
 /// The clipboard's keys arrive as events of their own, which carry the system's clipboard: the
 /// window handles them, a command run by another key would miss it.
 const CLIPBOARD: &[&str] = &["edit.copy", "edit.cut", "edit.paste"];
-/// The keys the window handles itself, whichever command has them (the tabs).
-const WINDOW_KEYS: &[&str] =
-    &["Mod+1", "Mod+2", "Mod+3", "Mod+4", "Mod+5", "Mod+6", "Mod+7", "Mod+8", "Mod+9", "Mod+Tab", "Mod+Shift+Tab"];
+/// The keys the window handles itself, whichever command has them (Ctrl+Tab, which is Control
+/// on macOS too). A view's keys are kept from the user's choices as well ([`crate::Binding`]).
+const WINDOW_KEYS: &[&str] = &["Mod+Tab", "Mod+Shift+Tab"];
 /// The longest name of a key (`ArrowRight`, `PageDown`).
 const MAX_KEY_NAME: usize = 16;
 /// Most changed keys kept: more than there are commands.
@@ -97,6 +97,17 @@ impl Session {
         self.keys_of(spec).0
     }
 
+    /// The key a person is told runs a command (menus, the palette, tooltips): its shortcut,
+    /// else a view's key that runs it as it is ([`crate::Binding`] without parameters: Escape
+    /// for Close Graph View), else none.
+    pub fn key_shown<'a>(&'a self, spec: &'a CommandSpec) -> &'a str {
+        let own = self.shortcut(spec);
+        if !own.is_empty() {
+            return own;
+        }
+        spec.bindings.iter().find(|b| b.params == "{}" && b.when.is_none()).map_or("", |b| b.key)
+    }
+
     /// The command a key runs now. A key the user gave goes first, for a default one that
     /// stayed on another command (a settings file edited by hand).
     pub fn by_shortcut(&self, key: &str) -> Option<&CommandSpec> {
@@ -106,6 +117,19 @@ impl Session {
                 let (first, others) = self.keys_of(spec);
                 same_key(first, key) || others.iter().any(|k| same_key(k, key))
             })
+        })
+    }
+
+    /// The command a view's key runs where it is pressed now, with its parameters
+    /// ([`crate::Binding`]): the first, in the registry's order, whose command is enabled and
+    /// whose `when` allows. `None`: the key is the commands' shortcuts' ([`Self::by_shortcut`]).
+    pub fn bound_key(&self, key: &str) -> Option<(&'static str, serde_json::Value)> {
+        self.registry().all().iter().find_map(|spec| {
+            let binding = spec
+                .bindings
+                .iter()
+                .find(|b| same_key(b.key, key) && b.when.is_none_or(|when| when(self).is_none()))?;
+            (spec.enabled)(self).is_none().then(|| (spec.id, serde_json::from_str(binding.params).unwrap_or_default()))
         })
     }
 
@@ -126,7 +150,8 @@ impl Session {
     /// Why `command` can't take `key` as it stands (`None`: it can).
     pub fn key_problem(&self, command: &str, key: &str) -> Option<KeyProblem> {
         let Some(key) = canonical(key) else { return Some(KeyProblem::Reserved) };
-        if WINDOW_KEYS.iter().any(|k| same_key(k, &key)) || self.extends_selection(&key) {
+        let bound = self.registry().all().iter().flat_map(|s| s.bindings).any(|b| same_key(b.key, &key));
+        if bound || WINDOW_KEYS.iter().any(|k| same_key(k, &key)) || self.extends_selection(&key) {
             return Some(KeyProblem::Reserved);
         }
         match self.by_shortcut(&key) {

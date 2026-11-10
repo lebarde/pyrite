@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 
 use crate::graph_view::{self, GraphData, GraphQuery, Layout, MAX_DEPTH, SETTLE_TICKS};
 use crate::params::{FilePath, NoParams};
-use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
+use crate::{Binding, CmdError, CmdResult, CommandSpec, Session, io, params};
 
 params! {
     pub struct Open {
@@ -167,6 +167,12 @@ pub const ZOOM_STEP: f32 = 1.4;
 /// Most ticks `graph.data` and `graph.exportSvg` run.
 const MAX_TICKS: usize = 2000;
 
+/// The graph's keys while it shows (the note's editing keys do nothing there).
+const CLOSE_KEYS: &[Binding] = &[Binding::new("Escape", "{}")];
+const ZOOM_IN_KEYS: &[Binding] = &[Binding::new("+", "{}"), Binding::new("=", "{}")];
+const ZOOM_OUT_KEYS: &[Binding] = &[Binding::new("-", "{}")];
+const FIT_KEYS: &[Binding] = &[Binding::new("0", "{}")];
+
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("graph.open", "Open Graph", "View › Graph", open)
@@ -196,10 +202,23 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("graph.close", "Close Graph View", "View › Graph", close)
             .when(shown)
+            .bindings(CLOSE_KEYS)
             .keeps_document(),
-        CommandSpec::new("graph.zoomIn", "Zoom In", "View › Graph", zoom_in).key("Mod+=").when(shown).keeps_document(),
-        CommandSpec::new("graph.zoomOut", "Zoom Out", "View › Graph", zoom_out).key("Mod+-").when(shown).keeps_document(),
-        CommandSpec::new("graph.zoomToFit", "Zoom to Fit", "View › Graph", zoom_fit).key("Mod+0").when(shown).keeps_document(),
+        CommandSpec::new("graph.zoomIn", "Zoom In", "View › Graph", zoom_in)
+            .key("Mod+=")
+            .bindings(ZOOM_IN_KEYS)
+            .when(shown)
+            .keeps_document(),
+        CommandSpec::new("graph.zoomOut", "Zoom Out", "View › Graph", zoom_out)
+            .key("Mod+-")
+            .bindings(ZOOM_OUT_KEYS)
+            .when(shown)
+            .keeps_document(),
+        CommandSpec::new("graph.zoomToFit", "Zoom to Fit", "View › Graph", zoom_fit)
+            .key("Mod+0")
+            .bindings(FIT_KEYS)
+            .when(shown)
+            .keeps_document(),
         CommandSpec::new("graph.timelapse", "Play Time-lapse", "View › Graph", timelapse)
             .note("the vault growing note after note, by each note's `created` or `date` property, else its file's date: the graph view plays it; the answer lists the dots in the order they appear")
             .example(r#"{}"#)

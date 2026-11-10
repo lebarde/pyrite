@@ -5,7 +5,7 @@ use serde_json::{Value, json};
 
 use crate::panes::Side;
 use crate::params::{NoParams, Toggle};
-use crate::{CmdError, CmdResult, CommandSpec, Session, params};
+use crate::{Binding, CmdError, CmdResult, CommandSpec, Session, params};
 
 params! {
     pub struct Query {
@@ -72,6 +72,26 @@ params! {
     }
 }
 
+/// The tabs' keys, as in Obsidian: Mod+1 to Mod+8 go to a tab, Mod+9 to the last.
+const TAB_KEYS: &[Binding] = &[
+    Binding::new("Mod+1", r#"{"index": 0}"#),
+    Binding::new("Mod+2", r#"{"index": 1}"#),
+    Binding::new("Mod+3", r#"{"index": 2}"#),
+    Binding::new("Mod+4", r#"{"index": 3}"#),
+    Binding::new("Mod+5", r#"{"index": 4}"#),
+    Binding::new("Mod+6", r#"{"index": 5}"#),
+    Binding::new("Mod+7", r#"{"index": 6}"#),
+    Binding::new("Mod+8", r#"{"index": 7}"#),
+    Binding::new("Mod+9", r#"{"last": true}"#),
+];
+
+/// Escape leaves Focus Mode (and only does that there).
+const LEAVE_FOCUS_KEYS: &[Binding] = &[Binding::only("Escape", r#"{"value": false}"#, in_focus_mode)];
+
+fn in_focus_mode(s: &Session) -> Option<&'static str> {
+    if s.focus_mode() { None } else { Some("Focus Mode is off") }
+}
+
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.commandPalette", "Open Command Palette", "View › Command Palette", command_palette)
@@ -112,6 +132,7 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.toggleFocusMode", "Toggle Focus Mode", "View › Full Screen", toggle_focus_mode)
             .key("Mod+F11")
             .also_keys(&["Shift+F11", "Mod+Shift+F11"])
+            .bindings(LEAVE_FOCUS_KEYS)
             .note("full screen with only the note, as Settings › Full screen says; leaving it leaves full screen")
             .example(r#"{"value": true}"#)
             .keeps_document(),
@@ -191,6 +212,8 @@ pub fn specs() -> Vec<CommandSpec> {
             .key("Mod+PageUp")
             .keeps_document(),
         CommandSpec::new("workspace.goToTab", "Go to Tab", "View › Tabs", go_to_tab)
+            .note("Mod+1 to Mod+8 go to the first eight tabs, Mod+9 to the last")
+            .bindings(TAB_KEYS)
             .example(r#"{"index": 0}"#)
             .keeps_document(),
         CommandSpec::new("workspace.reopenClosedTab", "Reopen Closed Tab", "View › Tabs", reopen_closed_tab)

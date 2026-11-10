@@ -3368,3 +3368,8 @@ msgstr "Visuell"
 msgctxt "keymap mode"
 msgid "Visual Line"
 msgstr "Visuell linje"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "Tar opp @{register}"

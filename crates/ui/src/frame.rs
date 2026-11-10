@@ -106,6 +106,7 @@ impl App {
         let focus = self.session.focus_mode();
         self.editor.dim = focus && self.session.options.focus_dim;
         self.editor.typewriter = focus && self.session.options.focus_typewriter;
+        self.session.keys.view_rows = self.editor.rows_in_view();
         self.editor.block_caret = self.session.options.keymap != pyrite_engine::keymap::Keymap::Default
             && self.session.keys.mode == pyrite_engine::keymap::Mode::Normal;
     }

@@ -1,6 +1,6 @@
 # Keymaps: Vim, then Helix and Emacs
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-10 · **Change:** major (first version: the design, and Vim's first layer) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-10 · **Change:** minor (Vim's second layer: search, command line, marks, macros) · **Target:** Obsidian 1.8.10
 
 Obsidian 1.8.10 has one setting for this, Settings › Editor › Vim key bindings (CodeMirror's Vim mode). The owner asked for Vim first, and for Helix and maybe Emacs after it (2026-11-10): a keymap is a way of typing, chosen in the settings, and the three share most of their parts. This page is the design and what is done of it ([gaps.md](gaps.md) #26).
 
@@ -22,6 +22,7 @@ One `keys.press` is one step of undo when it changes the note (`dw`, `3dd`, `p`)
 | `keymap::object` | the range of a text object: a word, a quoted string, a bracketed group, a paragraph, inner or around | `iw` `a(` | `mi` `ma` | — |
 | `keymap::edit` | what an operator does to a range, by character or by line: delete, change, yank, indent, unindent, case | `d` `c` `y` `>` `g~` | `d` `c` `y` `>` `~` | `C-w` `M-w` |
 | `keymap::registers` | where yanked and deleted text goes, whole lines or not: the unnamed register, `a` to `z`, `0`, `+` (the clipboard) | yes | yes | the kill ring |
+| `query::regex` | a regular expression compiled within Pyrite's limits (size, memory), shared with the search pane | its patterns, translated (`vim::pattern`) | yes | yes |
 | `keymap::State` | the mode (normal, insert, visual, visual line), the keys waiting, the count, the column a vertical motion keeps, the last change (for `.`) | yes | normal, insert, select | one mode |
 
 What differs is the **grammar**, one file each:
@@ -42,15 +43,25 @@ Done, first layer (2026-11-10):
 - **Undo and repeat:** `u`, `<C-r>`, `.` (the last change, with what was typed in insert mode after it).
 - **The window:** a block caret in normal and visual modes, the mode and the waiting keys in the status bar.
 
+Done, second layer (2026-11-10):
+
+- **Search:** `/` `?` with Vim's patterns (`vim::pattern`: `\(…\)`, `\|`, `\<…\>`, `\c`; parentheses and `+` are plain characters, as in Vim), `n` `N` `*` `#`, with counts; round the note's end; as an operator's motion (`d/foo<CR>`). The line being typed shows in the status bar.
+- **The command line:** `:{n}`, `:w`, `:q`, `:wq` (`:x`), `:s/…/…/[g][i]` with `&` and `\1`, `\r`; `:d`, `:y`, `:noh`; ranges `%`, `.`, `$`, `5`, `.,+2`, `'a`, `'<,'>` (`:` from visual mode starts with it).
+- **Marks:** `m{a-z}`, `'a` (the line) and `` `a `` (the place), as motions for operators; `''` and ``` `` ``` back before the last jump; `gv` the last visual selection.
+- **Macros:** `q{a-z}` … `q` (`qA` adds), `@a`, `@@`, `@:`; what insert mode typed is recorded. A macro may call another, eight deep; one `keys.press` runs at most 100,000 keys, replays included.
+- **`<C-d>` `<C-u>`:** half the rows the window shows.
+
 Next, in this order:
 
-1. **Search** (`/` `?` `n` `N` `*` `#`) and the command line (`:w`, `:q`, `:s/…/…/`, `:{n}`): a line typed at the bottom, as Vim's.
-2. **Marks and jumps** (`m` `'` `` ` ``, `<C-o>` `<C-i>`), **macros** (`q` `@`), `<C-d>` `<C-u>` (half a page: the window's height), `H` `M` `L`, `gj` `gk` (the rows on screen).
-3. **Replace mode** (`R`), **visual block** (`<C-v>`, with the editor's several cursors), `:map` in a `.vimrc` of the vault (Obsidian's plugins read `.obsidian.vimrc`).
+1. **Jumps** (`<C-o>` `<C-i>`), `H` `M` `L`, `gj` `gk` (the rows on screen), search highlighting.
+2. **Replace mode** (`R`), **visual block** (`<C-v>`, with the editor's several cursors), `:map` in a `.vimrc` of the vault (Obsidian's plugins read `.obsidian.vimrc`).
 4. **Helix**, then **Emacs**, on these parts.
 
-Known limits of the first layer:
+Known limits:
 
 - An insert after a change (`cwfoo<Esc>`) is two steps of undo (the change, then the typing), where Vim makes one.
 - `j` and `k` go by the note's lines, not the rows a long line wraps into (`gj` `gk` will).
 - Counts are capped (`keymap::MAX_COUNT`), as a hostile caller could ask for a billion.
+- Marks stay where they were set when lines are added or removed above them (Vim moves them).
+- In normal mode `<C-d>` is Vim's (half a page): the editor's Mod+D (add the next occurrence) works in insert mode.
+- A macro records the keys pressed and what insert mode typed, not the caret's moves inside insert mode.

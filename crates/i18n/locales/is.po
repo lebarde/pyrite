@@ -3373,3 +3373,8 @@ msgstr "Sjónrænn"
 msgctxt "keymap mode"
 msgid "Visual Line"
 msgstr "Sjónræn lína"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "Tekur upp @{register}"

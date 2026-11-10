@@ -286,6 +286,9 @@ impl App {
             // A keymap's mode, and the keys of a command typed only in part (`d2`).
             if self.session.options.keymap != pyrite_engine::keymap::Keymap::Default {
                 let keys = &self.session.keys;
+                if let Some(register) = pyrite_engine::keymap::vim::recording(keys) {
+                    parts.push(fill(trc("keymap mode", "Recording @{register}"), &[("register", &register)]));
+                }
                 let mode = match keys.mode {
                     KeyMode::Normal => trc("keymap mode", "Normal"),
                     KeyMode::Insert => trc("keymap mode", "Insert"),
@@ -294,7 +297,12 @@ impl App {
                 }
                 .to_string();
                 let waiting = pyrite_engine::keymap::keys::notation(&keys.pending);
-                parts.push(if waiting.is_empty() { mode } else { format!("{mode} {waiting}") });
+                // The line being typed at the bottom (`/foo`, `:s/a/b/`) takes the mode's place.
+                parts.push(match pyrite_engine::keymap::vim::prompt(keys) {
+                    Some(line) => line,
+                    None if waiting.is_empty() => mode,
+                    None => format!("{mode} {waiting}"),
+                });
             }
             let words = self.words.borrow_mut().count(&tab.doc);
             parts.push(fill(trn("{n} word", "{n} words", words as u64), &[("n", &words)]));

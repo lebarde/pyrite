@@ -3380,3 +3380,8 @@ msgstr "Viżwali"
 msgctxt "keymap mode"
 msgid "Visual Line"
 msgstr "Viżwali bil-linji"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "Qed jirreġistra @{register}"

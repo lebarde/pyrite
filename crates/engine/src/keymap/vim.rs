@@ -5,6 +5,11 @@
 //! What Vim does is the reference: its own documentation (`:help motion.txt`,
 //! `:help change.txt`), not Obsidian's code. `docs/keymaps.md` lists what is done.
 
+mod ex;
+mod pattern;
+
+use std::collections::BTreeMap;
+
 use pyrite_model::Pos;
 use serde_json::{Value, json};
 
@@ -21,6 +26,15 @@ use crate::{CmdError, Selection, Session};
 const STEP: &str = "Press Keys";
 /// The most text typed in insert mode that `.` repeats (more is not kept for it).
 const MAX_REPEATED_TEXT: usize = keys::MAX_KEYS;
+/// The most keys one `keys.press` runs, those `.` and macros replay included: `9999@a` of a
+/// macro calling others would otherwise run for hours.
+const KEY_BUDGET: usize = 100_000;
+/// How deep macros may call macros (`@a` holding `@b`…).
+const MAX_PLAY_DEPTH: u8 = 8;
+/// The most marks kept (`a` to `z` in each tab, the oldest tabs' go first).
+const MAX_MARKS: usize = 26 * 64;
+/// The rows `<C-d>` scrolls half of, when the window hasn't said how many it shows.
+const DEFAULT_VIEW_ROWS: usize = 30;
 
 /// What Vim remembers between commands besides the mode.
 #[derive(Clone, Debug, Default)]
@@ -40,6 +54,87 @@ pub(crate) struct Memory {
     insert: Option<Insert>,
     /// `.` is replaying: its keys are no new change.
     replaying: bool,
+    /// The last `/` or `?`, for `n`, `N` and `:s//`.
+    last_search: Option<Search>,
+    /// The line typed at the bottom (`/`, `?`, `:`), until Enter or Escape.
+    prompt: Option<Prompt>,
+    /// `ma`: the marks, by tab and name.
+    marks: BTreeMap<(u64, char), Pos>,
+    /// Where the last jump left from (`''` goes back), in which tab.
+    jumped_from: Option<(u64, Pos)>,
+    /// The last visual selection (`gv`, `'<`, `'>`): its tab, ends and mode.
+    last_visual: Option<(u64, Pos, Pos, Mode)>,
+    /// `qa`: the macro being recorded, and the keys so far.
+    recording: Option<(char, Vec<Key>)>,
+    /// The last macro played (`@@`) and the last command line (`@:`).
+    last_macro: Option<char>,
+    last_ex: String,
+    /// How deep macros are playing.
+    playing: u8,
+    /// The keys this `keys.press` may still run ([`KEY_BUDGET`]).
+    budget: usize,
+}
+
+/// The last search: its pattern (Vim's syntax) and its way.
+#[derive(Clone, Debug)]
+struct Search {
+    pattern: String,
+    forward: bool,
+}
+
+/// What the line at the bottom is for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum PromptKind {
+    Search { forward: bool },
+    Ex,
+}
+
+/// The line being typed at the bottom, and the command it ends (`d/foo<CR>` deletes up to the
+/// match).
+#[derive(Clone, Debug)]
+struct Prompt {
+    kind: PromptKind,
+    text: String,
+    count: Option<usize>,
+    register: Option<char>,
+    op: Option<Op>,
+    /// The keys that opened it (`d/`), for `.`.
+    keys: Vec<Key>,
+}
+
+impl Memory {
+    /// Where mark `name` is in the active tab: `a` to `z`, `'` and `` ` `` (before the last
+    /// jump), `<` and `>` (the last visual selection's ends).
+    fn mark(&self, s: &Session, name: char) -> Option<Pos> {
+        let tab = s.tab.id;
+        let at = match name {
+            'a'..='z' => self.marks.get(&(tab, name)).copied(),
+            '\'' | '`' => self.jumped_from.filter(|(t, _)| *t == tab).map(|(_, p)| p),
+            '<' => self.last_visual.filter(|v| v.0 == tab).map(|v| v.1.min(v.2)),
+            '>' => self.last_visual.filter(|v| v.0 == tab).map(|v| v.1.max(v.2)),
+            _ => None,
+        }?;
+        Some(s.tab.doc.clamp(at))
+    }
+}
+
+/// Where a motion goes: one of the shared motions, or a place only Vim's memory knows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Move {
+    Plain(Motion),
+    /// `'a` (to its line) or `` `a `` (`exact`: to its place).
+    Mark {
+        name: char,
+        exact: bool,
+    },
+    /// `n`, `N` (`reverse`): the last search again.
+    Next {
+        reverse: bool,
+    },
+    /// `*`, `#`: the word under the caret, searched.
+    Word {
+        forward: bool,
+    },
 }
 
 #[derive(Clone, Debug)]
@@ -63,10 +158,14 @@ enum Op {
 /// What an operator acts on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Target {
-    Motion(Motion),
+    Motion(Move),
     Object(Object, bool),
     /// The operator doubled (`dd`): `count` lines.
     Lines,
+    /// `d/`, `d?`: up to the match of a pattern typed next.
+    Search {
+        forward: bool,
+    },
 }
 
 /// How insert mode is entered.
@@ -89,7 +188,7 @@ enum Entry {
 /// A command of normal or visual mode, read from its keys.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Act {
-    Move(Motion),
+    Move(Move),
     Operate(Op, Target),
     Insert(Entry),
     Visual(Mode),
@@ -107,6 +206,20 @@ enum Act {
     OtherEnd,
     /// Visual mode: `i` or `a` and an object: the selection becomes it.
     Select(Object, bool),
+    /// `/`, `?`, `:`: a line to type at the bottom.
+    Prompt(PromptKind),
+    /// `ma`
+    SetMark(char),
+    /// `qa`: record a macro (`q` again stops).
+    Record(char),
+    /// `@a`, `@@`, `@:`
+    Play(char),
+    /// `<C-d>`, `<C-u>`: half the window's rows down or up.
+    Scroll {
+        down: bool,
+    },
+    /// `gv`: the last visual selection again.
+    Reselect,
     Escape,
 }
 
@@ -149,9 +262,9 @@ fn times(a: Option<usize>, b: Option<usize>) -> Option<usize> {
 }
 
 /// The motion `keys` start with, and how many keys it took.
-fn motion_of(keys: &[Key]) -> Result<(Motion, usize), Parsed> {
+fn motion_of(keys: &[Key]) -> Result<(Move, usize), Parsed> {
     let Some(&first) = keys.first() else { return Err(Parsed::More) };
-    let one = |m| Ok((m, 1));
+    let one = |m| Ok((Move::Plain(m), 1));
     match first {
         Key::Char('h') | Key::Left => one(Motion::Left),
         Key::Char('l') | Key::Right => one(Motion::Right),
@@ -176,18 +289,28 @@ fn motion_of(keys: &[Key]) -> Result<(Motion, usize), Parsed> {
         Key::Char('%') => one(Motion::MatchBracket),
         Key::Char('{') => one(Motion::ParagraphBack),
         Key::Char('}') => one(Motion::ParagraphForward),
+        Key::Char('n') => Ok((Move::Next { reverse: false }, 1)),
+        Key::Char('N') => Ok((Move::Next { reverse: true }, 1)),
+        Key::Char('*') => Ok((Move::Word { forward: true }, 1)),
+        Key::Char('#') => Ok((Move::Word { forward: false }, 1)),
+        Key::Char(c @ ('\'' | '`')) => match keys.get(1) {
+            None => Err(Parsed::More),
+            Some(Key::Char(name)) => Ok((Move::Mark { name: *name, exact: c == '`' }, 2)),
+            Some(_) => Err(Parsed::Bad),
+        },
         Key::Char(c @ ('f' | 'F' | 't' | 'T')) => match keys.get(1) {
             None => Err(Parsed::More),
-            Some(Key::Char(ch)) => {
-                Ok((Motion::Find(Find { ch: *ch, forward: c.is_lowercase(), till: c == 't' || c == 'T' }), 2))
-            }
+            Some(Key::Char(ch)) => Ok((
+                Move::Plain(Motion::Find(Find { ch: *ch, forward: c.is_lowercase(), till: c == 't' || c == 'T' })),
+                2,
+            )),
             Some(_) => Err(Parsed::Bad),
         },
         Key::Char('g') => match keys.get(1) {
             None => Err(Parsed::More),
-            Some(Key::Char('g')) => Ok((Motion::FirstLine, 2)),
-            Some(Key::Char('e')) => Ok((Motion::WordEndBack { big: false }, 2)),
-            Some(Key::Char('E')) => Ok((Motion::WordEndBack { big: true }, 2)),
+            Some(Key::Char('g')) => Ok((Move::Plain(Motion::FirstLine), 2)),
+            Some(Key::Char('e')) => Ok((Move::Plain(Motion::WordEndBack { big: false }), 2)),
+            Some(Key::Char('E')) => Ok((Move::Plain(Motion::WordEndBack { big: true }), 2)),
             Some(_) => Err(Parsed::Bad),
         },
         _ => Err(Parsed::Bad),
@@ -236,7 +359,22 @@ fn parse(keys: &[Key], mode: Mode) -> Parsed {
     if let Some(act) = if mode.is_visual() { visual_key(key) } else { normal_key(key) } {
         return done(first_count, act);
     }
+    let named = |pick: fn(char) -> Option<Act>| match rest.get(1) {
+        None => Parsed::More,
+        Some(Key::Char(c)) => pick(*c).map_or(Parsed::Bad, |act| done(first_count, act)),
+        Some(_) => Parsed::Bad,
+    };
     match key {
+        Key::Char('m') if !mode.is_visual() => return named(|c| c.is_ascii_lowercase().then_some(Act::SetMark(c))),
+        Key::Char('q') if !mode.is_visual() => {
+            return named(|c| c.is_ascii_alphabetic().then_some(Act::Record(c)));
+        }
+        Key::Char('@') if !mode.is_visual() => {
+            return named(|c| (c.is_ascii_alphabetic() || matches!(c, '@' | ':' | '"')).then_some(Act::Play(c)));
+        }
+        Key::Char('g') if rest.get(1) == Some(&Key::Char('v')) && !mode.is_visual() => {
+            return done(first_count, Act::Reselect);
+        }
         Key::Char('r') => {
             return match rest.get(1) {
                 None => Parsed::More,
@@ -284,6 +422,9 @@ fn parse(keys: &[Key], mode: Mode) -> Parsed {
         if after.first().is_some_and(|k| k.escapes()) {
             return Parsed::Bad;
         }
+        if let Some(Key::Char(c @ ('/' | '?'))) = after.first() {
+            return done(n, Act::Operate(op, Target::Search { forward: *c == '/' }));
+        }
         return match motion_of(after) {
             Ok((m, _)) => done(n, Act::Operate(op, Target::Motion(m))),
             Err(p) => p,
@@ -297,7 +438,7 @@ fn parse(keys: &[Key], mode: Mode) -> Parsed {
 
 /// The one-key commands of normal mode.
 fn normal_key(key: Key) -> Option<Act> {
-    let short = |op, m| Some(Act::Operate(op, Target::Motion(m)));
+    let short = |op, m| Some(Act::Operate(op, Target::Motion(Move::Plain(m))));
     match key {
         Key::Char('i') => Some(Act::Insert(Entry::Before)),
         Key::Char('a') => Some(Act::Insert(Entry::After)),
@@ -321,6 +462,18 @@ fn normal_key(key: Key) -> Option<Act> {
         Key::Char('u') => Some(Act::Undo),
         Key::Ctrl('r') => Some(Act::Redo),
         Key::Char('.') => Some(Act::Repeat),
+        _ => line_key(key),
+    }
+}
+
+/// The keys both normal and visual modes take: the line at the bottom, scrolling.
+fn line_key(key: Key) -> Option<Act> {
+    match key {
+        Key::Char('/') => Some(Act::Prompt(PromptKind::Search { forward: true })),
+        Key::Char('?') => Some(Act::Prompt(PromptKind::Search { forward: false })),
+        Key::Char(':') => Some(Act::Prompt(PromptKind::Ex)),
+        Key::Ctrl('d') => Some(Act::Scroll { down: true }),
+        Key::Ctrl('u') => Some(Act::Scroll { down: false }),
         _ => None,
     }
 }
@@ -342,7 +495,7 @@ fn visual_key(key: Key) -> Option<Act> {
         Key::Char('o') => Some(Act::OtherEnd),
         Key::Char('v') => Some(Act::Visual(Mode::Visual)),
         Key::Char('V') => Some(Act::Visual(Mode::VisualLine)),
-        _ => None,
+        _ => line_key(key),
     }
 }
 
@@ -357,11 +510,33 @@ pub struct Pressed {
 
 /// Press `keys` in Vim, one after the other.
 pub fn press(s: &mut Session, st: &mut State, keys: &[Key]) -> Result<Pressed, CmdError> {
+    st.vim.budget = KEY_BUDGET;
+    st.vim.playing = 0;
+    st.vim.replaying = false;
+    feed(s, st, keys)
+}
+
+/// Run `keys`: those pressed, or those `.` and macros replay.
+fn feed(s: &mut Session, st: &mut State, keys: &[Key]) -> Result<Pressed, CmdError> {
     let mut out = Pressed { handled: true, copied: None };
     for key in keys {
         out.handled = true;
+        st.vim.budget =
+            st.vim.budget.checked_sub(1).ok_or_else(|| {
+                CmdError::Failed(format!("more than {KEY_BUDGET} keys at once (a macro or a repeat)"))
+            })?;
         if st.mode == Mode::Insert {
             insert_key(s, st, *key)?;
+            settle(s, st);
+            continue;
+        }
+        if record_key(st, *key) {
+            continue;
+        }
+        if st.vim.prompt.is_some() {
+            if let Some(text) = prompt_key(s, st, *key)? {
+                out.copied = Some(text);
+            }
             settle(s, st);
             continue;
         }
@@ -426,6 +601,7 @@ fn settle(s: &mut Session, st: &mut State) {
             };
             s.tab.sel = sel;
             st.vim.shown = Some(sel);
+            st.vim.last_visual = Some((s.tab.id, a, h, st.mode));
         }
         Mode::Insert => {}
     }
@@ -472,11 +648,21 @@ fn leave_insert(s: &mut Session, st: &mut State) -> Result<(), CmdError> {
                 Ok(())
             })?;
         }
+        let typed_keys: Vec<Key> = typed.chars().map(|c| if c == '\n' { Key::Enter } else { Key::Char(c) }).collect();
         if !st.vim.replaying && typed.len() <= MAX_REPEATED_TEXT {
             let mut change = ins.keys;
-            change.extend(typed.chars().map(|c| if c == '\n' { Key::Enter } else { Key::Char(c) }));
+            change.extend(typed_keys.iter().copied());
             change.push(Key::Esc);
             st.vim.last_change = change;
+        }
+        // A macro being recorded gets what was typed (the window types it, not `keys.press`).
+        if st.vim.playing == 0
+            && !st.vim.replaying
+            && let Some((_, rec)) = st.vim.recording.as_mut()
+        {
+            rec.extend(typed_keys);
+            rec.push(Key::Esc);
+            rec.truncate(keys::MAX_KEYS);
         }
     }
     let p = s.tab.sel.focus;
@@ -495,7 +681,7 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
     if changes && !st.vim.replaying && !st.mode.is_visual() {
         st.vim.last_change = typed.to_vec();
     }
-    let keeps_column = matches!(cmd.act, Act::Move(m) if m.keeps_column() || m == Motion::LineEnd);
+    let keeps_column = matches!(cmd.act, Act::Move(Move::Plain(m)) if m.keeps_column() || m == Motion::LineEnd);
     let copied = match cmd.act {
         Act::Escape => {
             if st.mode.is_visual() {
@@ -504,10 +690,14 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             st.mode = Mode::Normal;
             None
         }
-        Act::Move(m) => {
+        Act::Move(mv) => {
             let from = if st.mode.is_visual() { st.vim.head } else { s.tab.sel.focus };
+            let m = resolve(s, st, mv, from, cmd.count)?;
             let land = motion::go(&s.tab.doc, from, m, context(st, cmd.count, false));
             remember_find(st, m);
+            if m.jumps() && land.at != from {
+                st.vim.jumped_from = Some((s.tab.id, from));
+            }
             st.vim.column = Some(land.column);
             if st.mode.is_visual() {
                 st.vim.head = land.at;
@@ -516,7 +706,17 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             }
             None
         }
+        Act::Operate(op, Target::Search { forward }) => {
+            open_prompt(st, PromptKind::Search { forward }, cmd, Some(op), typed);
+            None
+        }
         Act::Operate(op, target) => {
+            let target = match target {
+                Target::Motion(mv) if !st.mode.is_visual() => {
+                    Target::Motion(Move::Plain(resolve(s, st, mv, s.tab.sel.focus, cmd.count)?))
+                }
+                other => other,
+            };
             let Some(span) = target_span(s, st, op, target, cmd.count) else { return Ok(None) };
             // Visual mode's operators leave the caret where the selection began.
             let origin = if st.mode.is_visual() { st.vim.anchor.min(st.vim.head) } else { s.tab.sel.focus };
@@ -610,6 +810,46 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             None
         }
         Act::Repeat => repeat(s, st, cmd.count)?,
+        Act::Prompt(kind) => {
+            open_prompt(st, kind, cmd, None, typed);
+            None
+        }
+        Act::SetMark(name) => {
+            let at = if st.mode.is_visual() { st.vim.head } else { s.tab.sel.focus };
+            if st.vim.marks.len() >= MAX_MARKS {
+                st.vim.marks.pop_first();
+            }
+            st.vim.marks.insert((s.tab.id, name), at);
+            None
+        }
+        Act::Record(name) => {
+            st.vim.recording = Some((name, Vec::new()));
+            None
+        }
+        Act::Play(name) => play(s, st, name, n)?,
+        Act::Scroll { down } => {
+            let rows = if st.view_rows == 0 { DEFAULT_VIEW_ROWS } else { st.view_rows };
+            let m = if down { Motion::NextLineStart } else { Motion::PrevLineStart };
+            let from = if st.mode.is_visual() { st.vim.head } else { s.tab.sel.focus };
+            let cx = Context { count: Some((rows / 2).max(1)), ..Context::default() };
+            let at = motion::go(&s.tab.doc, from, m, cx).at;
+            if st.mode.is_visual() {
+                st.vim.head = at;
+            } else {
+                s.tab.sel = Selection::caret(at);
+            }
+            None
+        }
+        Act::Reselect => {
+            if let Some((tab, anchor, head, mode)) = st.vim.last_visual
+                && tab == s.tab.id
+            {
+                st.vim.anchor = anchor;
+                st.vim.head = head;
+                st.mode = mode;
+            }
+            None
+        }
     };
     if !keeps_column {
         st.vim.column = None;
@@ -644,7 +884,7 @@ fn target_span(s: &Session, st: &mut State, op: Op, target: Target, count: Optio
             Some(Span { start: Pos::new(caret.block, 0), end: Pos::new(end, 0), lines: true })
         }
         Target::Object(obj, inner) => object::span(doc, caret, obj, inner),
-        Target::Motion(m) => {
+        Target::Motion(Move::Plain(m)) => {
             remember_find(st, m);
             // `cw` on a word changes to its end, without the blanks after it (`:help cw`).
             let on_word = !matches!(
@@ -681,7 +921,186 @@ fn target_span(s: &Session, st: &mut State, op: Op, target: Target, count: Optio
             };
             Some(span)
         }
+        // Resolved before (`run`), or a prompt's.
+        Target::Motion(_) | Target::Search { .. } => None,
     }
+}
+
+/// The motion `mv` makes from `from`: a mark's place, a search's match, or the motion itself.
+fn resolve(s: &Session, st: &mut State, mv: Move, from: Pos, count: Option<usize>) -> Result<Motion, CmdError> {
+    match mv {
+        Move::Plain(m) => Ok(m),
+        Move::Mark { name, exact } => st
+            .vim
+            .mark(s, name)
+            .map(|at| Motion::To { at, lines: !exact })
+            .ok_or_else(|| CmdError::Failed(format!("no mark {name}"))),
+        Move::Next { reverse } => {
+            let last =
+                st.vim.last_search.clone().ok_or_else(|| CmdError::Failed("no pattern searched before".into()))?;
+            found(s, &last.pattern, from, last.forward != reverse, count)
+        }
+        Move::Word { forward } => {
+            let (pattern, start) = pattern::word_under(&s.tab.doc, from)
+                .ok_or_else(|| CmdError::Failed("no word under the caret".into()))?;
+            st.vim.last_search = Some(Search { pattern: pattern.clone(), forward });
+            // `#` looks before the word's start: the word itself is no match before the caret.
+            found(s, &pattern, if forward { from } else { start }, forward, count)
+        }
+    }
+}
+
+/// The `count`th match of `pattern` from `from`. Matches come round once the note's end is
+/// passed: past the first again, the count is taken within that round.
+fn found(s: &Session, pattern: &str, from: Pos, forward: bool, count: Option<usize>) -> Result<Motion, CmdError> {
+    let re = pattern::compile(pattern).map_err(|e| CmdError::Failed(e.0))?;
+    let not_found = || CmdError::Failed(format!("pattern not found: {}", pattern.chars().take(60).collect::<String>()));
+    let n = count.unwrap_or(1).max(1);
+    let mut round: Vec<Pos> = Vec::new();
+    let mut at = from;
+    while round.len() < n {
+        at = pattern::find(&s.tab.doc, at, &re, forward).ok_or_else(not_found)?;
+        if round.first() == Some(&at) {
+            break;
+        }
+        round.push(at);
+    }
+    let at = round.get((n - 1) % round.len().max(1)).copied().ok_or_else(not_found)?;
+    Ok(Motion::To { at, lines: false })
+}
+
+/// Open the line at the bottom for `kind`. From visual mode, `:` starts with its lines
+/// (`'<,'>`); with a count, with as many lines from the caret's (`.,.+2`).
+fn open_prompt(st: &mut State, kind: PromptKind, cmd: Cmd, op: Option<Op>, typed: &[Key]) {
+    let text = match (kind, cmd.count) {
+        (PromptKind::Ex, _) if st.mode.is_visual() => "'<,'>".to_string(),
+        (PromptKind::Ex, Some(n)) if n > 1 => format!(".,.+{}", n - 1),
+        _ => String::new(),
+    };
+    let count = if kind == PromptKind::Ex { None } else { cmd.count };
+    st.vim.prompt = Some(Prompt { kind, text, count, register: cmd.register, op, keys: typed.to_vec() });
+}
+
+/// A key while the line at the bottom is open: typed into it, Backspace takes back (and
+/// closes it when empty), Escape closes it, Enter runs it.
+fn prompt_key(s: &mut Session, st: &mut State, key: Key) -> Result<Option<String>, CmdError> {
+    let Some(prompt) = st.vim.prompt.as_mut() else { return Ok(None) };
+    if key.escapes() {
+        st.vim.prompt = None;
+        return Ok(None);
+    }
+    match key {
+        Key::Backspace => {
+            if prompt.text.pop().is_none() {
+                st.vim.prompt = None;
+            }
+        }
+        Key::Char(c) if prompt.text.len().saturating_add(c.len_utf8()) <= ex::MAX_LINE => prompt.text.push(c),
+        Key::Enter => {
+            if let Some(prompt) = st.vim.prompt.take() {
+                return submit(s, st, prompt);
+            }
+        }
+        _ => {}
+    }
+    Ok(None)
+}
+
+/// Enter on the line at the bottom: the search moves (or ends its operator), the command line
+/// runs.
+fn submit(s: &mut Session, st: &mut State, prompt: Prompt) -> Result<Option<String>, CmdError> {
+    match prompt.kind {
+        PromptKind::Ex => {
+            st.mode = Mode::Normal;
+            st.vim.last_ex = prompt.text.clone();
+            ex::run(s, st, &prompt.text)?;
+            Ok(None)
+        }
+        PromptKind::Search { forward } => {
+            let pattern = if prompt.text.is_empty() {
+                st.vim
+                    .last_search
+                    .as_ref()
+                    .map(|l| l.pattern.clone())
+                    .ok_or_else(|| CmdError::Failed("no pattern searched before".into()))?
+            } else {
+                prompt.text.clone()
+            };
+            pattern::compile(&pattern).map_err(|e| CmdError::Failed(e.0))?;
+            st.vim.last_search = Some(Search { pattern, forward });
+            let next = Move::Next { reverse: false };
+            let act = match prompt.op {
+                Some(op) => Act::Operate(op, Target::Motion(next)),
+                None => Act::Move(next),
+            };
+            let mut typed = prompt.keys;
+            typed.extend(prompt.text.chars().map(Key::Char));
+            typed.push(Key::Enter);
+            run(s, st, Cmd { register: prompt.register, count: prompt.count, act }, &typed)
+        }
+    }
+}
+
+/// While a macro is recorded (`qa`), each key of normal and visual modes goes into it, until
+/// `q` stops it there. Whether the key was that `q`.
+fn record_key(st: &mut State, key: Key) -> bool {
+    if st.vim.playing > 0 || st.vim.replaying {
+        return false;
+    }
+    let idle = st.pending.is_empty() && st.vim.prompt.is_none();
+    let Some((name, keys)) = st.vim.recording.as_mut() else { return false };
+    if key == Key::Char('q') && idle {
+        let (name, text) = (*name, keys::notation(keys));
+        st.vim.recording = None;
+        st.registers.record(name, text);
+        return true;
+    }
+    if keys.len() < keys::MAX_KEYS {
+        keys.push(key);
+    }
+    false
+}
+
+/// `@a`: the keys register `a` holds, pressed again `n` times; `@@` the last macro again, `@:`
+/// the last command line.
+fn play(s: &mut Session, st: &mut State, name: char, n: usize) -> Result<Option<String>, CmdError> {
+    let name = if name == '@' {
+        st.vim.last_macro.ok_or_else(|| CmdError::Failed("no macro played before".into()))?
+    } else {
+        name
+    };
+    st.vim.last_macro = Some(name);
+    if name == ':' {
+        let line = st.vim.last_ex.clone();
+        if line.is_empty() {
+            return Err(CmdError::Failed("no command line before".into()));
+        }
+        for _ in 0..n {
+            st.vim.budget =
+                st.vim.budget.checked_sub(1).ok_or_else(|| CmdError::Failed("too many commands at once".into()))?;
+            ex::run(s, st, &line)?;
+        }
+        return Ok(None);
+    }
+    let text = st.registers.get(Some(name), &s.clipboard).text;
+    let keys = keys::parse(&text).map_err(|e| CmdError::Failed(format!("register {name}: {e}")))?;
+    if st.vim.playing >= MAX_PLAY_DEPTH {
+        return Err(CmdError::Failed(format!("macros call each other more than {MAX_PLAY_DEPTH} deep")));
+    }
+    st.vim.playing += 1;
+    let mut copied = None;
+    let mut outcome = Ok(());
+    for _ in 0..n {
+        match feed(s, st, &keys) {
+            Ok(p) => copied = p.copied.or(copied),
+            Err(e) => {
+                outcome = Err(e);
+                break;
+            }
+        }
+    }
+    st.vim.playing -= 1;
+    outcome.map(|()| copied)
 }
 
 /// `cw`: from the caret to the end of the `count`th word (the caret on a word's last
@@ -874,14 +1293,37 @@ fn repeat(s: &mut Session, st: &mut State, new_count: Option<usize>) -> Result<O
         keys.splice(start..end, n.to_string().chars().map(Key::Char));
     }
     st.vim.replaying = true;
-    let done = press(s, st, &keys);
+    let done = feed(s, st, &keys);
     st.vim.replaying = false;
     done.map(|p| p.copied)
 }
 
-/// The state `keys.press` answers: the mode, and the keys still waiting.
+/// The line being typed at the bottom, with its leader (`/foo`, `:s/a/b/`).
+pub fn prompt(st: &State) -> Option<String> {
+    st.vim.prompt.as_ref().map(|p| {
+        let leader = match p.kind {
+            PromptKind::Search { forward: true } => '/',
+            PromptKind::Search { forward: false } => '?',
+            PromptKind::Ex => ':',
+        };
+        format!("{leader}{}", p.text)
+    })
+}
+
+/// The register a macro is being recorded into.
+pub fn recording(st: &State) -> Option<char> {
+    st.vim.recording.as_ref().map(|r| r.0)
+}
+
+/// The state `keys.press` answers: the mode, the keys still waiting, the line at the bottom,
+/// the macro being recorded.
 pub fn status(st: &State) -> Value {
-    json!({"mode": st.mode, "pending": keys::notation(&st.pending)})
+    json!({
+        "mode": st.mode,
+        "pending": keys::notation(&st.pending),
+        "prompt": prompt(st),
+        "recording": recording(st).map(String::from),
+    })
 }
 
 #[cfg(test)]
@@ -897,7 +1339,7 @@ mod tests {
         assert_eq!(normal("d2"), Parsed::More);
         assert_eq!(
             normal("2d3w"),
-            cmd(None, Some(6), Act::Operate(Op::Delete, Target::Motion(Motion::WordStart { big: false })))
+            cmd(None, Some(6), Act::Operate(Op::Delete, Target::Motion(Move::Plain(Motion::WordStart { big: false }))))
         );
         assert_eq!(normal("\"add"), cmd(Some('a'), None, Act::Operate(Op::Delete, Target::Lines)));
         assert_eq!(normal("g~~"), cmd(None, None, Act::Operate(Op::Case(Case::Toggle), Target::Lines)));
@@ -913,16 +1355,19 @@ mod tests {
             cmd(
                 None,
                 None,
-                Act::Operate(Op::Delete, Target::Motion(Motion::Find(Find { ch: 'x', forward: true, till: false })))
+                Act::Operate(
+                    Op::Delete,
+                    Target::Motion(Move::Plain(Motion::Find(Find { ch: 'x', forward: true, till: false })))
+                )
             )
         );
-        assert_eq!(normal("0"), cmd(None, None, Act::Move(Motion::LineStart)));
-        assert_eq!(normal("10j"), cmd(None, Some(10), Act::Move(Motion::Down)));
+        assert_eq!(normal("0"), cmd(None, None, Act::Move(Move::Plain(Motion::LineStart))));
+        assert_eq!(normal("10j"), cmd(None, Some(10), Act::Move(Move::Plain(Motion::Down))));
         assert_eq!(
             normal("99999999999x"),
-            cmd(None, Some(MAX_COUNT), Act::Operate(Op::Delete, Target::Motion(Motion::Right)))
+            cmd(None, Some(MAX_COUNT), Act::Operate(Op::Delete, Target::Motion(Move::Plain(Motion::Right))))
         );
-        assert_eq!(normal("gg"), cmd(None, None, Act::Move(Motion::FirstLine)));
+        assert_eq!(normal("gg"), cmd(None, None, Act::Move(Move::Plain(Motion::FirstLine))));
         assert_eq!(normal("gq"), Parsed::Bad);
         assert_eq!(normal("Q"), Parsed::Bad);
         assert_eq!(normal("d<Esc>"), Parsed::Bad);

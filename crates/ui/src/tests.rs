@@ -3908,3 +3908,29 @@ fn vim_keys_are_commands_in_normal_mode_and_text_in_insert_mode() {
     h.run();
     assert!(h.state().palette.is_some(), "Mod+P is still the palette");
 }
+
+/// Vim's line at the bottom: `/` opens it in the status bar, what is typed goes into it, Enter
+/// searches; `Ctrl+D` goes down half the view.
+#[test]
+fn vim_search_line_shows_in_the_status_bar() {
+    let text = (0..60).map(|i| format!("line {i}")).collect::<Vec<_>>().join("\n");
+    let mut s = Session::new(pyrite_engine::model::Document::from_text(&text).unwrap());
+    s.run("editor.setKeymap", &json!({"keymap": "vim"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    for (key, t) in [(Key::Slash, "/"), (Key::Num4, "4"), (Key::Num2, "2")] {
+        h.key_press(key);
+        h.input_mut().events.push(egui::Event::Text(t.into()));
+        h.run();
+    }
+    assert!(h.state().status_parts().iter().any(|p| p == "/42"), "{:?}", h.state().status_parts());
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(h.state().session.tab.sel.focus, pyrite_engine::model::Pos::new(42, 5));
+    assert!(h.state().session.keys.view_rows > 0, "the window says how many rows it shows");
+    let before = h.state().session.tab.sel.focus.block;
+    h.key_press_modifiers(Modifiers::CTRL, Key::D);
+    h.run();
+    assert_eq!(h.state().session.tab.sel.focus.block, before + h.state().session.keys.view_rows / 2);
+}

@@ -75,5 +75,8 @@ pub struct State {
     /// The keys of a command typed only in part (`d2`, `"a`, `g`).
     pub pending: Vec<keys::Key>,
     pub registers: registers::Registers,
+    /// How many rows of the note the window shows (`<C-d>` scrolls half of them); 0 when
+    /// unknown.
+    pub view_rows: usize,
     pub(crate) vim: vim::Memory,
 }

@@ -3369,3 +3369,8 @@ msgstr "Vizual"
 msgctxt "keymap mode"
 msgid "Visual Line"
 msgstr "Vizual sətir"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "Yazılır @{register}"

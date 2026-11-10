@@ -148,6 +148,8 @@ pub struct Editor {
     dragging_text: bool,
     /// The visible height (for Page Up / Page Down).
     viewport_h: f32,
+    /// The caret's row's height at the last frame (how many rows the view holds).
+    row_h: f32,
     /// The height of all the text, at the last frame.
     content_h: f32,
     /// Layouts by block address (see [`Cached`]).
@@ -806,6 +808,12 @@ impl Editor {
         }
     }
 
+    /// About how many rows of the note the view shows (0 before the first frame): a keymap's
+    /// `<C-d>` scrolls half of them.
+    pub fn rows_in_view(&self) -> usize {
+        if self.row_h < 1.0 { 0 } else { (self.viewport_h / self.row_h) as usize }
+    }
+
     /// The caret (the active pane, outside Reading view): painted, brought into view when
     /// asked ([`Editor::reveal`]), and told to the input method (where its window goes).
     fn caret(&mut self, ui: &egui::Ui, lines: &[Line], view: View<'_>, content: Rect, editor_style: &ComputedStyle) {
@@ -814,6 +822,7 @@ impl Editor {
         let caret_width = editor_style.var_length("--caret-width").unwrap_or(2.0).clamp(1.0, 8.0);
         let text = view.doc.block(line.block).map_or("", |b| b.text.as_str());
         let r = line.caret_rect(text, focus.off);
+        self.row_h = r.height();
         let ls = &line.layout.style;
         if self.block_caret && view.sel.is_collapsed() {
             // Over the character, which shows through: as wide as it is (half the row's height

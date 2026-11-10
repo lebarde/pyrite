@@ -223,3 +223,102 @@ fn vim_is_off_until_chosen_and_hostile_keys_change_nothing() {
     assert_eq!(s.tab.doc.blocks.len(), 10_000);
     assert_eq!(s.keys.mode, crate::keymap::Mode::Normal);
 }
+
+#[test]
+fn vim_searches_forward_back_and_round_the_note() {
+    check("|one cat\ntwo cat\nthree", "/cat<CR>", "one |cat\ntwo cat\nthree");
+    check("|one cat\ntwo cat\nthree", "/cat<CR>n", "one cat\ntwo |cat\nthree");
+    check("|one cat\ntwo cat\nthree", "/cat<CR>nn", "one |cat\ntwo cat\nthree");
+    check("one cat\ntwo cat\nthr|ee", "?cat<CR>", "one cat\ntwo |cat\nthree");
+    check("one cat\ntwo cat\nthr|ee", "?cat<CR>N", "one |cat\ntwo cat\nthree");
+    check("|one cat\ntwo cat", "3/cat<CR>", "one |cat\ntwo cat");
+    check("|f(x) f(y)", "/f(y<CR>", "f(x) |f(y)");
+    check("c|at concat cat", "*", "cat concat |cat");
+    check("cat concat c|at", "#", "|cat concat cat");
+    check("|one two three", "d/thr<CR>", "|three");
+    check("|a\nb", "/b<CR>/<CR>", "a\n|b");
+    let mut s = vim("|text");
+    assert!(s.run("keys.press", &json!({"keys": "/zzz<CR>"})).is_err(), "not found: said");
+    assert!(s.run("keys.press", &json!({"keys": "/[<CR>"})).is_err(), "a bad pattern: said");
+    assert_eq!(s.keys.mode, crate::keymap::Mode::Normal);
+}
+
+#[test]
+fn vim_shows_the_line_being_typed() {
+    let mut s = vim("|one");
+    let answer = press(&mut s, "/on");
+    assert_eq!(answer["prompt"], "/on");
+    press(&mut s, "<BS><BS><BS>");
+    assert_eq!(press(&mut s, "")["prompt"], serde_json::Value::Null, "Backspace on an empty line closes it");
+    press(&mut s, ":abc<Esc>");
+    assert_eq!(press(&mut s, "")["prompt"], serde_json::Value::Null);
+    assert_eq!(s.tab.doc.plain_text(), "one");
+}
+
+#[test]
+fn vim_command_line_goes_to_lines_and_substitutes() {
+    check("|a\nb\nc", ":3<CR>", "a\nb\n|c");
+    check("|a b a\na", ":s/a/x/<CR>", "|x b a\na");
+    check("|a b a\na", ":s/a/x/g<CR>", "|x b x\na");
+    check("|a b a\na", ":%s/a/x/g<CR>", "x b x\n|x");
+    check("|a b\nc d", ":%s/\\(\\w\\) \\(\\w\\)/\\2 \\1<CR>", "b a\n|d c");
+    check("|key=val", ":s/=/ & /<CR>", "|key = val");
+    check("|one two", ":s/ /\\r/<CR>", "|one\ntwo");
+    check("a\n|b\nc\nd", ":.,+1d<CR>", "a\n|d");
+    check("a\nb\nc\n|d", "kVk:s/^/- /<CR>", "a\n- b\n|- c\nd");
+    let mut s = vim("|a");
+    assert!(s.run("keys.press", &json!({"keys": ":frobnicate<CR>"})).is_err());
+    assert!(s.run("keys.press", &json!({"keys": ":s/zzz/y/<CR>"})).is_err());
+    press(&mut s, ":s/a/b/<CR>");
+    press(&mut s, "u");
+    assert_eq!(s.tab.doc.plain_text(), "a", "one step of undo");
+}
+
+#[test]
+fn vim_marks_and_jumps() {
+    check("o|ne\ntwo\nthree", "majj'a", "|one\ntwo\nthree");
+    check("o|ne\ntwo\nthree", "majj`a", "o|ne\ntwo\nthree");
+    check("o|ne\ntwo\nthree", "majjd'a", "|");
+    check("o|ne\ntwo\nthree", "G''", "|one\ntwo\nthree");
+    check("o|ne\ntwo\nthree", "G``", "o|ne\ntwo\nthree");
+    let mut s = vim("|text");
+    assert!(s.run("keys.press", &json!({"keys": "'z"})).is_err(), "a mark never set");
+}
+
+#[test]
+fn vim_records_and_plays_macros() {
+    let mut s = vim("|a\nb\nc\nd");
+    let answer = press(&mut s, "qqA!<Esc>j");
+    assert_eq!(answer["recording"], "q");
+    press(&mut s, "q");
+    assert_eq!(press(&mut s, "")["recording"], serde_json::Value::Null);
+    press(&mut s, "@q");
+    press(&mut s, "@@");
+    assert_eq!(s.tab.doc.plain_text(), "a!\nb!\nc!\nd");
+    press(&mut s, "u");
+    assert_eq!(s.tab.doc.plain_text(), "a!\nb!\nc\nd");
+    let mut s = vim("|x");
+    press(&mut s, ":s/x/xx/<CR>2@:");
+    assert_eq!(s.tab.doc.plain_text(), "xxxx", "@: the command line again");
+    let mut s = vim("|x");
+    press(&mut s, "qa@aq");
+    assert!(s.run("keys.press", &json!({"keys": "@a"})).is_err(), "a macro calling itself stops");
+    let mut s = vim("|x");
+    press(&mut s, "qbylpq");
+    assert!(s.run("keys.press", &json!({"keys": "9999@b"})).is_ok());
+    assert!(s.run("keys.press", &json!({"keys": "qcqqc9999@bq9999@c"})).is_err(), "the key budget holds");
+}
+
+#[test]
+fn vim_scrolls_half_the_view_and_reselects() {
+    let text = (0..40).map(|i| format!("line {i}")).collect::<Vec<_>>().join("\n");
+    let mut s = vim(&format!("|{text}"));
+    s.keys.view_rows = 10;
+    press(&mut s, "<C-d>");
+    assert_eq!(s.tab.sel.focus.block, 5);
+    press(&mut s, "<C-u>");
+    assert_eq!(s.tab.sel.focus.block, 0);
+    press(&mut s, "vjj<Esc>gv");
+    assert_eq!(s.keys.mode, crate::keymap::Mode::Visual);
+    assert_eq!(s.selected_text(), "line 0\nline 1\nl");
+}

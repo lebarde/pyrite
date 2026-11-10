@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-10 · **Change:** minor (Vim's first layer) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-10 · **Change:** minor (Vim's second layer) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
@@ -153,6 +153,9 @@ Obsidian's Vim key bindings are CodeMirror's emulation of Vim: Vim's own documen
 | `x` `X` `D` `r` `~` `J` `>>`; `p` `P` by characters or lines; `"a`…`"z`, `"+` | as Vim; `"+` is the clipboard | `vim_short_commands`, `vim_yank_and_put_by_characters_and_lines`, `vim_named_registers_and_the_clipboard` |
 | `v` `V`, then motions, objects, `o`, an operator | the selection grows by characters or lines; the operator acts on it and the caret goes back where it began | `vim_visual_mode_selects_then_acts` |
 | `i` `a` `I` `A` `o` `O`, typing, `<Esc>`; `.`; `u` `<C-r>` | Escape steps back a character; `.` repeats the change with what was typed; one step of undo per command | `vim_insert_mode_types_and_escape_steps_back`, `vim_undo_redo_and_one_step_per_command` |
+| `/` `?` `n` `N` `*` `#`, `d/foo<CR>` | Vim's patterns; round the note's end; a match not found or a bad pattern is said and changes nothing | `vim_searches_forward_back_and_round_the_note`, `vim_shows_the_line_being_typed` |
+| `:5`, `:s/a/b/g`, `:%s`, `:.,+1d`, `:'<,'>s`, `:w`, `:q` | as Vim; one step of undo; an unknown command is refused with its name | `vim_command_line_goes_to_lines_and_substitutes` |
+| `ma`, `'a`, `` `a ``, `d'a`, `''`; `qa`…`q`, `@a`, `@@`, `@:`; `<C-d>` `<C-u>`, `gv` | as Vim; a macro calling itself stops | `vim_marks_and_jumps`, `vim_records_and_plays_macros`, `vim_scrolls_half_the_view_and_reselects` |
 | The window: keys in normal mode, `Mod+P` | the keys typed are commands, a key with Mod still runs its shortcut, the caret is a block, the status bar shows the mode and the keys waiting | `vim_keys_are_commands_in_normal_mode_and_text_in_insert_mode` (window) |
 
 ## Known differences

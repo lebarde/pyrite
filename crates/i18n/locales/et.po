@@ -3369,3 +3369,8 @@ msgstr "Visuaalne"
 msgctxt "keymap mode"
 msgid "Visual Line"
 msgstr "Visuaalne rida"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "Salvestamine @{register}"

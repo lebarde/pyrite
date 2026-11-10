@@ -3383,3 +3383,8 @@ msgstr "Amhairc"
 msgctxt "keymap mode"
 msgid "Visual Line"
 msgstr "Amhairc líne"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "Ag taifeadadh @{register}"

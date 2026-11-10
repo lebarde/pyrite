@@ -89,6 +89,22 @@ impl Registers {
     }
 }
 
+impl Registers {
+    /// A macro recorded into register `name` (`qa`; `qA` adds to it): the unnamed register
+    /// keeps what it holds, as in Vim.
+    pub fn record(&mut self, name: char, text: String) {
+        let lower = name.to_ascii_lowercase();
+        let held = self.named.entry(lower).or_default();
+        if name.is_ascii_uppercase() {
+            if held.text.len().saturating_add(text.len()) <= MAX_REGISTER {
+                held.text.push_str(&text);
+            }
+        } else {
+            *held = Register { text, lines: false };
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

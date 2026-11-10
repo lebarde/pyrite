@@ -257,6 +257,9 @@ fn keymap_name(key: Key, m: Modifiers) -> Option<&'static str> {
     if m.ctrl && !m.alt && !m.mac_cmd {
         return match key {
             Key::R => Some("<C-r>"),
+            // Half a page, as in Vim (in insert mode Mod+D adds the next occurrence still).
+            Key::D => Some("<C-d>"),
+            Key::U => Some("<C-u>"),
             Key::OpenBracket => Some("<C-[>"),
             _ => None,
         };

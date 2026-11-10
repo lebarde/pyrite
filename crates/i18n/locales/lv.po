@@ -3374,3 +3374,8 @@ msgstr "Vizuālais"
 msgctxt "keymap mode"
 msgid "Visual Line"
 msgstr "Vizuālais rindu"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "Ieraksta @{register}"

@@ -29,6 +29,22 @@ pub const MAX_REGEX: usize = 512;
 /// Most memory a compiled regular expression may take.
 const REGEX_SIZE: usize = 1 << 20;
 
+/// A regular expression (the `regex` crate's syntax) compiled within Pyrite's limits: at most
+/// [`MAX_REGEX`] bytes, and a megabyte of memory once compiled, as a hostile
+/// pattern can ask for a lot. The search pane's `/…/` terms and the keymaps' searches both
+/// build theirs here.
+pub fn regex(pattern: &str, case_insensitive: bool) -> Result<regex::Regex, String> {
+    if pattern.len() > MAX_REGEX {
+        return Err(format!("a regular expression is longer than {MAX_REGEX} bytes"));
+    }
+    regex::RegexBuilder::new(pattern)
+        .case_insensitive(case_insensitive)
+        .size_limit(REGEX_SIZE)
+        .dfa_size_limit(REGEX_SIZE)
+        .build()
+        .map_err(|e| format!("/{pattern}/ is not a valid regular expression: {e}"))
+}
+
 /// Where a term looks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Field {
@@ -336,24 +352,13 @@ impl Parser {
                 Some(Expr::Property { name: fold(&name, false), value })
             }
             Tok::Phrase(t) | Tok::Word(t) => self.term(sc, Pat::Text(t)),
-            Tok::Regex(r) => {
-                if r.len() > MAX_REGEX {
-                    self.error = Some(format!("a regular expression is longer than {MAX_REGEX} bytes"));
-                    return None;
+            Tok::Regex(r) => match regex(&r, !sc.case_sensitive) {
+                Ok(re) => self.term(sc, Pat::Regex(re)),
+                Err(e) => {
+                    self.error = Some(e);
+                    None
                 }
-                match regex::RegexBuilder::new(&r)
-                    .case_insensitive(!sc.case_sensitive)
-                    .size_limit(REGEX_SIZE)
-                    .dfa_size_limit(REGEX_SIZE)
-                    .build()
-                {
-                    Ok(re) => self.term(sc, Pat::Regex(re)),
-                    Err(e) => {
-                        self.error = Some(format!("/{r}/ is not a valid regular expression: {e}"));
-                        None
-                    }
-                }
-            }
+            },
         }
     }
 

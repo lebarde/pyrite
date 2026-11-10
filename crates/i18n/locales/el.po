@@ -3379,3 +3379,8 @@ msgstr "Οπτική"
 msgctxt "keymap mode"
 msgid "Visual Line"
 msgstr "Οπτική γραμμής"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "Εγγραφή @{register}"

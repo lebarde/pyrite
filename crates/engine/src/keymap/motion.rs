@@ -55,6 +55,9 @@ pub enum Motion {
     ParagraphBack,
     /// `}`: on to the blank line after the paragraph.
     ParagraphForward,
+    /// To a place the keymap found itself (a mark, a search's match), by characters or, for
+    /// `lines`, as whole lines for an operator (`'a`).
+    To { at: Pos, lines: bool },
 }
 
 /// `f`, `F`, `t` or `T` with its character.
@@ -83,7 +86,7 @@ impl Motion {
     pub fn reach(self) -> Reach {
         use Motion::*;
         match self {
-            Up | Down | NextLineStart | PrevLineStart | FirstLine | LastLine => Reach::Lines,
+            Up | Down | NextLineStart | PrevLineStart | FirstLine | LastLine | To { lines: true, .. } => Reach::Lines,
             WordEnd { .. } | WordEndBack { .. } | LineEnd | MatchBracket => Reach::Inclusive,
             Find(f) => {
                 if f.forward {
@@ -95,6 +98,13 @@ impl Motion {
             RepeatFind { .. } => Reach::Inclusive,
             _ => Reach::Exclusive,
         }
+    }
+
+    /// Whether the motion is a jump (`:help jump-motions`): the place it left is remembered
+    /// (`''` goes back to it).
+    pub fn jumps(self) -> bool {
+        use Motion::*;
+        matches!(self, FirstLine | LastLine | MatchBracket | ParagraphBack | ParagraphForward | To { .. })
     }
 
     /// Whether the motion keeps the column vertical motions go back to (`j`, `k`).
@@ -186,6 +196,10 @@ pub fn go(doc: &Document, from: Pos, motion: Motion, cx: Context) -> Landing {
         Motion::MatchBracket => match_bracket(doc, from).unwrap_or(from),
         Motion::ParagraphBack => repeat(n, from, |p| paragraph(doc, p, false)),
         Motion::ParagraphForward => repeat(n, from, |p| paragraph(doc, p, true)),
+        Motion::To { at, lines } => {
+            let at = doc.clamp(at);
+            if lines { first_non_blank(doc, at.block) } else { at }
+        }
     };
     Landing { at, column: column_of(doc, at) }
 }

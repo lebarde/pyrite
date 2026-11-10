@@ -3472,3 +3472,8 @@ msgstr "Visual"
 msgctxt "keymap mode"
 msgid "Visual Line"
 msgstr "Visual de línea"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "Grabando @{register}"

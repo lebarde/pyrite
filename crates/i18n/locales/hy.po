@@ -3373,3 +3373,8 @@ msgstr "Տեսողական"
 msgctxt "keymap mode"
 msgid "Visual Line"
 msgstr "Տեսողական տողային"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "Ձայնագրում @{register}"

@@ -111,7 +111,7 @@ fn choice_items(c: &Choices, q: &str) -> Vec<Item> {
         let (folder, name) = if c.folders {
             ("", if t.is_empty() { "/" } else { t.as_str() })
         } else {
-            t.rsplit_once('/').unwrap_or(("", t))
+            pyrite_engine::model::split_folder(t)
         };
         Item { label: name.to_string(), location: folder.to_string(), ..Item::new(icon, Pick::Choice(t.clone())) }
     };
@@ -313,7 +313,7 @@ impl App {
         notes
             .iter()
             .map(|path| {
-                let (folder, name) = path.rsplit_once('/').unwrap_or(("", path));
+                let (folder, name) = pyrite_engine::model::split_folder(path);
                 Item {
                     label: name.strip_suffix(".md").unwrap_or(name).to_string(),
                     location: folder.to_string(),

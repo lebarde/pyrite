@@ -639,7 +639,7 @@ fn delete_one(s: &mut Session, target: &Path, permanent: bool) -> CmdResult {
     let trashed = match place {
         Some(Bin::Folder(trash)) => {
             let name = target.file_name().and_then(|n| n.to_str()).unwrap_or("deleted");
-            let (stem, ext) = name.rsplit_once('.').unwrap_or((name, ""));
+            let (stem, ext) = pyrite_model::split_extension(name);
             io::ensure_folder(&s.access, &trash)?;
             let to = io::free_name(&trash, stem, ext);
             Some(io::move_path(&s.access, target, &to)?)
@@ -906,18 +906,8 @@ fn vault_tree(s: &mut Session, _: NoParams) -> CmdResult {
 fn vault_folders(s: &mut Session, _: NoParams) -> CmdResult {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
     let tree = io::scan_vault(&s.access, &root)?;
-    let mut folders = vec![String::new()];
-    fn walk(item: &pyrite_model::VaultItem, out: &mut Vec<String>, top: bool) {
-        if let pyrite_model::VaultItem::Folder { path, children, .. } = item {
-            if !top {
-                out.push(path.as_str().to_string());
-            }
-            for c in children {
-                walk(c, out, false);
-            }
-        }
-    }
-    walk(&tree, &mut folders, true);
+    let below = tree.folders().map(|f| f.as_str().to_string());
+    let folders: Vec<String> = std::iter::once(String::new()).chain(below).collect();
     Ok(json!({"folders": folders}))
 }
 
@@ -978,7 +968,7 @@ fn add_attachment(s: &mut Session, v: Attachment) -> CmdResult {
         .file_name()
         .and_then(|n| n.to_str())
         .ok_or_else(|| CmdError::Params("`source` has no file name".into()))?;
-    let (stem, ext) = name.rsplit_once('.').unwrap_or((name, ""));
+    let (stem, ext) = pyrite_model::split_extension(name);
     io::ensure_folder(&s.access, &dir)?;
     let dest = io::free_name(&dir, &crate::appearance::file_name(stem), ext);
     if io::vault_relative(&root, &dest).is_none() {

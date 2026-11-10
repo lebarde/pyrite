@@ -112,7 +112,7 @@ impl LinkGraph {
         if let Some(abs) = link.strip_prefix('/') {
             return (normalize(abs), false);
         }
-        let dir = source.as_str().rsplit_once('/').map_or("", |(d, _)| d);
+        let dir = source.folder();
         let joined = normalize(&if dir.is_empty() { link.to_string() } else { format!("{dir}/{link}") });
         let explicit = link.starts_with("./") || link.starts_with("../");
         if dir.is_empty() || explicit || self.by_path.contains_key(link_key(&joined)) {

@@ -1,6 +1,6 @@
 //! Search and navigation commands: find in file, replace, tag search, and quick switcher.
 
-use pyrite_model::{Document, Pos, VaultItem, VaultPath};
+use pyrite_model::{Document, Pos, VaultPath};
 use serde_json::{Value, json};
 
 use crate::query::Query;
@@ -430,17 +430,4 @@ fn quick_switcher(s: &mut Session, v: Switcher) -> CmdResult {
         "count": filtered.len(),
         "notes": filtered,
     }))
-}
-
-pub(crate) fn collect_notes(item: &VaultItem, out: &mut Vec<VaultPath>) {
-    match item {
-        VaultItem::Folder { children, .. } => {
-            for child in children {
-                collect_notes(child, out);
-            }
-        }
-        VaultItem::Note { path, .. } => {
-            out.push(path.clone());
-        }
-    }
 }

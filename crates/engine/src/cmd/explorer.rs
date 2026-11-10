@@ -171,17 +171,7 @@ fn vault_path(raw: &str) -> Result<String, CmdError> {
 /// Every folder of the vault, by path (the root left out).
 fn folders(s: &Session) -> Result<Vec<String>, CmdError> {
     let tree = io::scan_vault(&s.access, &root(s)?)?;
-    let mut out = Vec::new();
-    let mut stack: Vec<&VaultItem> = match &tree {
-        VaultItem::Folder { children, .. } => children.iter().collect(),
-        VaultItem::Note { .. } => Vec::new(),
-    };
-    while let Some(item) = stack.pop() {
-        if let VaultItem::Folder { path, children, .. } = item {
-            out.push(path.as_str().to_string());
-            stack.extend(children.iter());
-        }
-    }
+    let mut out: Vec<String> = tree.folders().map(|f| f.as_str().to_string()).collect();
     out.sort();
     Ok(out)
 }
@@ -283,7 +273,7 @@ fn move_dragged(s: &mut Session, v: MoveMany) -> CmdResult {
     let (mut moved, mut failed, mut links) = (Vec::new(), Vec::new(), 0u64);
     let count = |r: &Value| r.get("linksUpdated").and_then(|l| l.get("links")).and_then(Value::as_u64).unwrap_or(0);
     for path in outermost(wanted) {
-        let parent = path.rsplit_once('/').map_or("", |(p, _)| p);
+        let parent = pyrite_model::split_folder(&path).0;
         if parent == folder {
             continue;
         }
@@ -441,8 +431,10 @@ fn rebuild_cache(s: &mut Session, _: NoParams) -> CmdResult {
 /// Whether the explorer lists a file whose name is `name` when only the types Pyrite knows are
 /// shown: notes, canvases, the formats it opens, pictures and the media a canvas holds.
 pub fn known_type(name: &str) -> bool {
-    let Some((_, ext)) = name.rsplit_once('.') else { return false };
-    let ext = ext.to_ascii_lowercase();
+    let ext = pyrite_model::split_extension(name).1.to_ascii_lowercase();
+    if ext.is_empty() {
+        return false;
+    }
     ext == "canvas"
         || crate::attachments::MEDIA.contains(&ext.as_str())
         || pyrite_formats::Format::from_extension(&ext).is_ok()

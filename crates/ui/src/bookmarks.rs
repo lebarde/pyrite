@@ -55,7 +55,7 @@ impl Row<'_> {
             "search" => tr("Search"),
             "folder" => tr("Folder"),
             "group" => "",
-            _ => self.field("path").rsplit_once('/').map_or("", |(folder, _)| folder),
+            _ => pyrite_engine::model::split_folder(self.field("path")).0,
         }
     }
 }

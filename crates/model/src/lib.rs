@@ -299,6 +299,16 @@ impl VaultPath {
         self.0.ends_with(".md")
     }
 
+    /// The folder it is in, `/` separated (`""` at the vault's root).
+    pub fn folder(&self) -> &str {
+        split_folder(&self.0).0
+    }
+
+    /// Its file's name, extension included (`Note.md`).
+    pub fn file_name(&self) -> &str {
+        split_folder(&self.0).1
+    }
+
     /// Parent folder path, or `None` if this path is at the vault root.
     pub fn parent(&self) -> Option<VaultPath> {
         let idx = self.0.rfind('/')?;
@@ -310,6 +320,21 @@ impl VaultPath {
 impl std::fmt::Display for VaultPath {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.0)
+    }
+}
+
+/// A `/` separated path cut before its last name: `("a/b", "Note.md")`; `("", "Note.md")` at
+/// the vault's root.
+pub fn split_folder(path: &str) -> (&str, &str) {
+    path.rsplit_once('/').unwrap_or(("", path))
+}
+
+/// A file's name cut before its extension: `("Note", "md")`; `("README", "")` without one. A
+/// leading dot starts a hidden file's name (`.env`), not its extension.
+pub fn split_extension(name: &str) -> (&str, &str) {
+    match name.rsplit_once('.') {
+        Some((stem, ext)) if !stem.is_empty() && !ext.is_empty() => (stem, ext),
+        _ => (name, ""),
     }
 }
 
@@ -421,6 +446,35 @@ impl VaultItem {
         match self {
             VaultItem::Folder { name, .. } | VaultItem::Note { name, .. } => name.as_str(),
         }
+    }
+
+    /// This entry, then everything below it, depth first in the explorer's order. Without
+    /// recursion: a tree of any depth can't overflow the stack.
+    pub fn walk(&self) -> impl Iterator<Item = &VaultItem> {
+        let mut stack = vec![self];
+        std::iter::from_fn(move || {
+            let item = stack.pop()?;
+            if let VaultItem::Folder { children, .. } = item {
+                stack.extend(children.iter().rev());
+            }
+            Some(item)
+        })
+    }
+
+    /// The files below (notes, and the other files the scan kept), in [`VaultItem::walk`]'s order.
+    pub fn notes(&self) -> impl Iterator<Item = &VaultPath> {
+        self.walk().filter_map(|i| match i {
+            VaultItem::Note { path, .. } => Some(path),
+            VaultItem::Folder { .. } => None,
+        })
+    }
+
+    /// The folders below this one (itself left out), in [`VaultItem::walk`]'s order.
+    pub fn folders(&self) -> impl Iterator<Item = &VaultPath> {
+        self.walk().skip(1).filter_map(|i| match i {
+            VaultItem::Folder { path, .. } => Some(path),
+            VaultItem::Note { .. } => None,
+        })
     }
 }
 
@@ -842,6 +896,41 @@ mod tests {
         let json_str = serde_json::to_string(&d).unwrap();
         let back: Document = serde_json::from_str(&json_str).unwrap();
         assert_eq!(d, back);
+    }
+
+    #[test]
+    fn a_vault_path_names_its_folder_and_its_file() {
+        let p = VaultPath::new("a/b/Note.md").unwrap();
+        assert_eq!((p.folder(), p.file_name()), ("a/b", "Note.md"));
+        let top = VaultPath::new("Note.md").unwrap();
+        assert_eq!((top.folder(), top.file_name()), ("", "Note.md"));
+        assert_eq!(split_folder("a/b/Note.md"), ("a/b", "Note.md"));
+        assert_eq!(split_folder("Note.md"), ("", "Note.md"));
+        assert_eq!(split_extension("Note.md"), ("Note", "md"));
+        assert_eq!(split_extension("archive.tar.gz"), ("archive.tar", "gz"));
+        assert_eq!(split_extension("README"), ("README", ""));
+        // A leading dot starts a hidden file's name, not its extension.
+        assert_eq!(split_extension(".env"), (".env", ""));
+        assert_eq!(split_extension("trailing."), ("trailing.", ""));
+    }
+
+    #[test]
+    fn walking_a_tree_meets_each_entry_in_the_explorers_order() {
+        let path = |p: &str| VaultPath::new(p).unwrap();
+        let note =
+            |p: &str| VaultItem::Note { path: path(p), name: p.rsplit('/').next().unwrap().into(), size_bytes: 0 };
+        let folder = |p: &str, children| VaultItem::Folder { path: path(p), name: p.into(), children };
+        let tree = VaultItem::Folder {
+            path: VaultPath::default(),
+            name: String::new(),
+            children: vec![folder("a", vec![note("a/1.md"), folder("a/b", vec![note("a/b/2.md")])]), note("3.md")],
+        };
+        let seen: Vec<&str> = tree.walk().skip(1).map(|i| i.path().as_str()).collect();
+        assert_eq!(seen, ["a", "a/1.md", "a/b", "a/b/2.md", "3.md"]);
+        let notes: Vec<&str> = tree.notes().map(VaultPath::as_str).collect();
+        assert_eq!(notes, ["a/1.md", "a/b/2.md", "3.md"]);
+        let folders: Vec<&str> = tree.folders().map(VaultPath::as_str).collect();
+        assert_eq!(folders, ["a", "a/b"]);
     }
 
     #[test]

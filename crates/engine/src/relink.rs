@@ -128,7 +128,7 @@ pub(crate) fn relative(from: &str, to: &str) -> String {
 fn markdown_path(s: &Session, source: &VaultPath, target: &VaultPath, l: &MdLink) -> String {
     let full = target.as_str();
     let mut path = match l.spelling {
-        Spelling::Relative => relative(source.as_str().rsplit_once('/').map_or("", |(d, _)| d), full),
+        Spelling::Relative => relative(source.folder(), full),
         Spelling::Absolute { rooted } => format!("{}{full}", if rooted { "/" } else { "" }),
         Spelling::Name => {
             let file = full.rsplit('/').next().unwrap_or(full);

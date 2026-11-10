@@ -463,7 +463,7 @@ impl Explorer {
         // Where a row dropped here goes: this folder, or this note's folder.
         let into = match item {
             VaultItem::Folder { .. } => key.clone(),
-            VaultItem::Note { .. } => key.rsplit_once('/').map_or(String::new(), |(f, _)| f.to_string()),
+            VaultItem::Note { .. } => pyrite_engine::model::split_folder(&key).0.to_string(),
         };
         let hovered_drop = ui.ctx().dragged_id().is_some()
             && egui::DragAndDrop::has_payload_of_type::<Dragged>(ui.ctx())
@@ -595,18 +595,7 @@ fn visible_rows<'t>(
 
 /// Every folder of the tree, by path (the vault's root left out).
 fn folder_paths(tree: &VaultItem) -> Vec<String> {
-    let mut out = Vec::new();
-    let mut stack: Vec<&VaultItem> = match tree {
-        VaultItem::Folder { children, .. } => children.iter().collect(),
-        VaultItem::Note { .. } => Vec::new(),
-    };
-    while let Some(item) = stack.pop() {
-        if let VaultItem::Folder { path, children, .. } = item {
-            out.push(path.as_str().to_string());
-            stack.extend(children.iter());
-        }
-    }
-    out
+    tree.folders().map(|f| f.as_str().to_string()).collect()
 }
 
 /// The open note's backlinks with their lines (`link.mentions`), read again when the note or
@@ -628,7 +617,7 @@ fn mention_list(s: &mut Session, path: &str, unlinked: bool, key: &str) -> Vec<s
 }
 
 fn split_name(path: &str) -> (String, String) {
-    let (folder, name) = path.rsplit_once('/').unwrap_or(("", path));
+    let (folder, name) = pyrite_engine::model::split_folder(path);
     (folder.to_string(), name.strip_suffix(".md").unwrap_or(name).to_string())
 }
 

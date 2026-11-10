@@ -194,10 +194,8 @@ fn reindex_changed(s: &mut Session) -> IndexChanges {
     let mut out = IndexChanges::default();
     let Some(root) = s.vault_root.clone() else { return out };
     let Ok(tree) = io::scan_vault(&s.access, &root) else { return out };
-    let mut notes = Vec::new();
-    crate::cmd::search::collect_notes(&tree, &mut notes);
     let mut present = HashSet::new();
-    for note in notes.into_iter().filter(VaultPath::is_markdown).take(crate::vault::MAX_NOTES) {
+    for note in tree.notes().filter(|n| n.is_markdown()).take(crate::vault::MAX_NOTES).cloned() {
         let file = root.join(note.as_str());
         let now = io::stamp(&s.access, &file);
         let known = s.disk.notes.get(&note).copied();

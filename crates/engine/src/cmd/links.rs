@@ -585,12 +585,8 @@ fn follow_link(s: &mut Session, v: Follow) -> CmdResult {
         crate::cmd::anchors::go_to_anchor(s, rest);
         return Ok(json!({"inNote": rest}));
     }
-    let mut notes = Vec::new();
-    if let Some(root) = s.vault_root.clone()
-        && let Ok(tree) = crate::io::scan_vault(&s.access, &root)
-    {
-        crate::cmd::search::collect_notes(&tree, &mut notes);
-    }
+    let tree = s.vault_root.clone().and_then(|root| crate::io::scan_vault(&s.access, &root).ok());
+    let notes: Vec<VaultPath> = tree.iter().flat_map(|t| t.notes().cloned()).collect();
     let path = match pyrite_formats::resolve_wikilink(note, &notes) {
         Some(p) => p.as_str().to_string(),
         None if note.ends_with(".md") => note.to_string(),

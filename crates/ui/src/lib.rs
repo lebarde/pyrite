@@ -311,8 +311,7 @@ impl App {
         if id == "file.rename" && params.get("to").is_none() {
             let from = params.get("from").and_then(Value::as_str).map(String::from).or_else(|| {
                 let p = self.session.tab.path.as_deref()?;
-                let root = self.session.vault_root.as_deref()?;
-                Some(p.strip_prefix(root).ok()?.to_string_lossy().replace('\\', "/"))
+                pyrite_engine::io::vault_relative(self.session.vault_root.as_deref()?, p)
             });
             if let Some(from) = from {
                 self.rename = Some(Rename::new(&from));

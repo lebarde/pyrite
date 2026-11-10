@@ -23,10 +23,8 @@ pub fn note_path(s: &Session, p: &Path) -> Option<VaultPath> {
 /// Read every note of the vault and index it (on `vault.open`).
 pub fn reindex(s: &mut Session) -> Value {
     let Some(root) = s.vault_root.clone() else { return json!({"notes": 0}) };
-    let mut notes = Vec::new();
-    if let Ok(tree) = io::scan_vault(&s.access, &root) {
-        crate::cmd::search::collect_notes(&tree, &mut notes);
-    }
+    let tree = io::scan_vault(&s.access, &root).ok();
+    let notes: Vec<VaultPath> = tree.iter().flat_map(|t| t.notes().cloned()).collect();
     let notes: Vec<&VaultPath> = notes.iter().filter(|n| n.is_markdown()).take(MAX_NOTES).collect();
     // Every note known first: indexing is then linear in the vault's links.
     let mut graph = LinkGraph::with_notes(notes.iter().copied());

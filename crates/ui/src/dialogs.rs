@@ -32,12 +32,11 @@ pub(crate) struct Rename {
 }
 impl Rename {
     pub(crate) fn new(from: &str) -> Rename {
-        let (folder, file) = match from.rsplit_once('/') {
-            Some((dir, file)) => (format!("{dir}/"), file),
-            None => (String::new(), from),
-        };
-        let (name, ext) = match file.rsplit_once('.') {
-            Some((stem, ext)) if !stem.is_empty() && matches!(ext, "md" | "canvas") => (stem, format!(".{ext}")),
+        let (dir, file) = pyrite_engine::model::split_folder(from);
+        let folder = if dir.is_empty() { String::new() } else { format!("{dir}/") };
+        // The extension is kept apart only for notes and boards: another file's is part of its name.
+        let (name, ext) = match pyrite_engine::model::split_extension(file) {
+            (stem, ext @ ("md" | "canvas")) => (stem, format!(".{ext}")),
             _ => (file, String::new()),
         };
         Rename {

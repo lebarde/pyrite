@@ -29,25 +29,8 @@ pub fn is_media(name: &str) -> bool {
 
 /// The vault's media files, by their path in it, sorted (at most `max`).
 pub fn media(tree: &VaultItem, max: usize) -> Vec<String> {
-    fn walk(item: &VaultItem, out: &mut Vec<String>, max: usize) {
-        match item {
-            VaultItem::Folder { children, .. } => {
-                for c in children {
-                    if out.len() >= max {
-                        return;
-                    }
-                    walk(c, out, max);
-                }
-            }
-            VaultItem::Note { path, name, .. } => {
-                if is_media(name) && out.len() < max {
-                    out.push(path.as_str().to_string());
-                }
-            }
-        }
-    }
-    let mut out = Vec::new();
-    walk(tree, &mut out, max);
+    let found = tree.notes().filter(|p| is_media(p.file_name())).take(max);
+    let mut out: Vec<String> = found.map(|p| p.as_str().to_string()).collect();
     out.sort();
     out
 }
@@ -99,22 +82,7 @@ fn percent_decode(s: &str) -> String {
 }
 
 fn ext_of(name: &str) -> String {
-    name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase()).unwrap_or_default()
-}
-
-fn walk(item: &VaultItem, name: &str, out: &mut Vec<String>) {
-    match item {
-        VaultItem::Folder { children, .. } => {
-            for c in children {
-                walk(c, name, out);
-            }
-        }
-        VaultItem::Note { path, name: n, .. } => {
-            if n.eq_ignore_ascii_case(name) {
-                out.push(path.as_str().to_string());
-            }
-        }
-    }
+    pyrite_model::split_extension(name).1.to_ascii_lowercase()
 }
 
 /// The file an embed names, and what it shows. Never outside the vault.
@@ -152,10 +120,9 @@ pub fn resolve(s: &Session, target: &str) -> Option<Embedded> {
     // A file name anywhere in the vault: the shortest path.
     let name = path.rsplit('/').next().unwrap_or(&path);
     let tree = io::scan_vault(&s.access, root).ok()?;
-    let mut found = Vec::new();
-    walk(&tree, name, &mut found);
-    found.sort_by_key(|p| (p.len(), p.clone()));
-    found.first().map(|p| kind(root.join(p)))
+    let found = tree.notes().filter(|p| p.file_name().eq_ignore_ascii_case(name));
+    let shortest = found.min_by_key(|p| (p.as_str().len(), p.as_str()))?;
+    Some(kind(root.join(shortest.as_str())))
 }
 
 /// The bytes of an attachment (for a picture).

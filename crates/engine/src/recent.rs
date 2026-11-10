@@ -38,12 +38,7 @@ struct List {
 /// The remembered vaults, most recent first. A missing file is an empty list; an unreadable
 /// one is an error (it is never overwritten blindly: see [`record`]).
 pub fn read(file: &Path) -> Result<Vec<PathBuf>, CmdError> {
-    let access = FileAccess::Unrestricted;
-    if !io::exists(&access, file) {
-        return Ok(Vec::new());
-    }
-    let text = io::read_text(&access, file, MAX_BYTES)?;
-    let list: List = serde_json::from_str(&text).map_err(|e| CmdError::Failed(format!("{}: {e}", file.display())))?;
+    let list: List = io::read_json(&FileAccess::Unrestricted, file, MAX_BYTES)?.unwrap_or_default();
     let mut out: Vec<PathBuf> = Vec::new();
     for v in list.vaults.into_iter().filter(|v| v.is_absolute()) {
         if !out.contains(&v) && out.len() < MAX_RECENT {
@@ -54,12 +49,11 @@ pub fn read(file: &Path) -> Result<Vec<PathBuf>, CmdError> {
 }
 
 fn write(file: &Path, vaults: Vec<PathBuf>) -> Result<(), CmdError> {
-    let text = serde_json::to_string_pretty(&List { vaults })
-        .map_err(|e| CmdError::Failed(format!("couldn't write the recent vaults: {e}")))?;
-    io::write_text(&FileAccess::Unrestricted, file, &text).map(|_| ())
+    io::write_json::<List>(&FileAccess::Unrestricted, file, MAX_BYTES, &List { vaults }).map(|_| ())
 }
 
-/// `vault` becomes the most recent. An unreadable list starts over (it only held paths).
+/// `vault` becomes the most recent. An unreadable list starts over, set aside
+/// ([`io::write_json`]).
 pub fn record(file: &Path, vault: &Path) -> Result<(), CmdError> {
     let mut vaults = read(file).unwrap_or_default();
     vaults.retain(|v| v != vault);
@@ -88,28 +82,27 @@ struct Commands {
 }
 
 /// The commands remembered, most recent first. Only a convenience: a missing or unreadable
-/// file is an empty list.
+/// file is an empty list (an unreadable one is set aside before it is written again).
 pub fn read_commands(file: &Path) -> Vec<String> {
-    let access = FileAccess::Unrestricted;
-    let Ok(text) = io::read_text(&access, file, MAX_BYTES) else { return Vec::new() };
-    let mut list = serde_json::from_str::<Commands>(&text).map_or_else(|_| Vec::new(), |c| c.commands);
+    let read = io::read_json::<Commands>(&FileAccess::Unrestricted, file, MAX_BYTES);
+    let mut list = read.ok().flatten().unwrap_or_default().commands;
     list.truncate(MAX_COMMANDS);
     list
 }
 
 /// Save the commands remembered, most recent first.
 pub fn write_commands(file: &Path, commands: &[String]) -> Result<(), CmdError> {
-    let text = serde_json::to_string_pretty(&Commands { commands: commands.to_vec() })
-        .map_err(|e| CmdError::Failed(format!("couldn't write the recent commands: {e}")))?;
-    io::write_text(&FileAccess::Unrestricted, file, &text).map(|_| ())
+    let list = Commands { commands: commands.to_vec() };
+    io::write_json::<Commands>(&FileAccess::Unrestricted, file, MAX_BYTES, &list).map(|_| ())
 }
 
-/// Each vault's settings folder on this device, when it isn't `.pyrite`. Only a convenience:
-/// a missing or unreadable file is an empty map.
-pub fn read_config_folders(file: &Path) -> std::collections::BTreeMap<PathBuf, String> {
-    let access = FileAccess::Unrestricted;
-    let Ok(text) = io::read_text(&access, file, MAX_BYTES) else { return Default::default() };
-    let map: std::collections::BTreeMap<PathBuf, String> = serde_json::from_str(&text).unwrap_or_default();
+type ConfigFolders = std::collections::BTreeMap<PathBuf, String>;
+
+/// Each vault's settings folder on this device, when it isn't `.pyrite`. A missing or
+/// unreadable file is an empty map (an unreadable one is set aside before it is written again).
+pub fn read_config_folders(file: &Path) -> ConfigFolders {
+    let read = io::read_json::<ConfigFolders>(&FileAccess::Unrestricted, file, MAX_BYTES);
+    let map = read.ok().flatten().unwrap_or_default();
     map.into_iter().filter(|(_, f)| crate::cmd::explorer::config_folder_name(f).is_ok()).collect()
 }
 
@@ -127,9 +120,7 @@ pub fn write_config_folder(file: &Path, vault: &Path, folder: Option<&str>) -> R
     if map.len() > MAX_CONFIG_FOLDERS {
         return Err(CmdError::Failed(format!("at most {MAX_CONFIG_FOLDERS} vaults have their own settings folder")));
     }
-    let text = serde_json::to_string_pretty(&map)
-        .map_err(|e| CmdError::Failed(format!("couldn't write the settings folders: {e}")))?;
-    io::write_text(&FileAccess::Unrestricted, file, &text).map(|_| ())
+    io::write_json::<ConfigFolders>(&FileAccess::Unrestricted, file, MAX_BYTES, &map).map(|_| ())
 }
 
 #[cfg(test)]

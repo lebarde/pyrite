@@ -566,8 +566,7 @@ pub mod saved {
 
     fn write(s: &mut Session, key: (std::path::PathBuf, SavedTabs)) {
         let Some(f) = file(s) else { return };
-        let text = serde_json::to_string_pretty(&current(s, true)).unwrap_or_default();
-        if io::write_text(&s.access, &f, &text).is_ok() {
+        if io::write_json::<SavedTabs>(&s.access, &f, MAX_BYTES, &current(s, true)).is_ok() {
             s.saved_tabs = Some(key);
         }
     }
@@ -577,12 +576,8 @@ pub mod saved {
         if s.vault_root.is_none() {
             return Err(CmdError::Disabled("no vault is open".into()));
         }
-        let Some(f) = file(s).filter(|f| io::exists(&s.access, f)) else {
-            return Ok(SavedTabs::default());
-        };
-        let text = io::read_text(&s.access, &f, MAX_BYTES)?;
-        let mut saved: SavedTabs =
-            serde_json::from_str(&text).map_err(|e| CmdError::Failed(format!("{}: {e}", f.display())))?;
+        let Some(f) = file(s) else { return Ok(SavedTabs::default()) };
+        let mut saved: SavedTabs = io::read_json(&s.access, &f, MAX_BYTES)?.unwrap_or_default();
         saved.tabs.truncate(MAX_TABS);
         Ok(saved)
     }

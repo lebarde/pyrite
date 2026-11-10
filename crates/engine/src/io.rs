@@ -182,6 +182,47 @@ pub fn write_text(access: &FileAccess, p: &Path, text: &str) -> Result<PathBuf, 
     Ok(path)
 }
 
+/// Read a JSON settings file of at most `max` bytes: `None` when there is none; an error when
+/// it can't be read, or isn't a `T`.
+pub fn read_json<T: serde::de::DeserializeOwned>(
+    access: &FileAccess,
+    p: &Path,
+    max: usize,
+) -> Result<Option<T>, CmdError> {
+    if !exists(access, p) {
+        return Ok(None);
+    }
+    let text = read_text(access, p, max)?;
+    serde_json::from_str(&text).map(Some).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))
+}
+
+/// Write `value` as a JSON settings file, atomically, creating its folders. A file already
+/// there that [`read_json`] can't read back as a `T` (the user's typo, a newer version's) is
+/// the user's: it is set aside as `NAME.unreadable.json` first, never overwritten. Nothing is
+/// written when `value` can't be put in JSON.
+pub fn write_json<T: serde::de::DeserializeOwned>(
+    access: &FileAccess,
+    p: &Path,
+    max: usize,
+    value: &impl serde::Serialize,
+) -> Result<PathBuf, CmdError> {
+    let text = serde_json::to_string_pretty(value)
+        .map_err(|e| CmdError::Failed(format!("couldn't write {}: {e}", p.display())))?;
+    if let Err(e) = read_json::<T>(access, p, max) {
+        let aside = unreadable_name(p);
+        crate::log::debug(&format!("setting aside {} as {}: {e}", p.display(), aside.display()));
+        rename_file(access, p, &aside)?;
+    }
+    write_text(access, p, &text)
+}
+
+/// Where [`write_json`] puts a settings file it can't read: `NAME.unreadable.json`, beside it.
+pub fn unreadable_name(p: &Path) -> PathBuf {
+    let stem = p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+    let ext = p.extension().map(|e| format!(".{}", e.to_string_lossy())).unwrap_or_default();
+    p.with_file_name(format!("{stem}.unreadable{ext}"))
+}
+
 /// The first `max` bytes of a file, as text (a cut UTF-8 character at the end is dropped).
 pub fn read_head(access: &FileAccess, p: &Path, max: usize) -> Result<String, CmdError> {
     let path = access.check_read(p)?;
@@ -546,6 +587,54 @@ mod tests {
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         d
+    }
+
+    #[derive(Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+    struct Prefs {
+        size: u32,
+    }
+
+    #[test]
+    fn a_settings_file_reads_back_what_was_written() {
+        let d = temp_dir("json-round");
+        let any = FileAccess::Unrestricted;
+        let f = d.join("deep/prefs.json");
+        assert_eq!(read_json::<Prefs>(&any, &f, 1024).unwrap(), None);
+        write_json::<Prefs>(&any, &f, 1024, &Prefs { size: 3 }).unwrap();
+        assert_eq!(read_json::<Prefs>(&any, &f, 1024).unwrap(), Some(Prefs { size: 3 }));
+        assert!(!d.join("deep/prefs.unreadable.json").exists());
+    }
+
+    #[test]
+    fn a_settings_file_that_cant_be_read_is_set_aside_never_overwritten() {
+        let d = temp_dir("json-aside");
+        let any = FileAccess::Unrestricted;
+        let f = d.join("prefs.json");
+        // A typo, a field of the wrong type, a file too large: each is the user's, kept whole.
+        for (i, mine) in ["{\"size\": 3,}", "{\"size\": \"big\"}", "{\"size\": 30000000000}"].iter().enumerate() {
+            fs::write(&f, mine).unwrap();
+            assert!(read_json::<Prefs>(&any, &f, 1024).is_err(), "{mine}");
+            write_json::<Prefs>(&any, &f, 1024, &Prefs { size: i as u32 }).unwrap();
+            assert_eq!(std::fs::read_to_string(d.join("prefs.unreadable.json")).unwrap(), *mine);
+            assert_eq!(read_json::<Prefs>(&any, &f, 1024).unwrap(), Some(Prefs { size: i as u32 }));
+        }
+        let big = format!("{{\"size\": 1{}}}", " ".repeat(2000));
+        fs::write(&f, &big).unwrap();
+        assert!(read_json::<Prefs>(&any, &f, 1024).is_err());
+        write_json::<Prefs>(&any, &f, 1024, &Prefs { size: 9 }).unwrap();
+        assert_eq!(std::fs::read_to_string(d.join("prefs.unreadable.json")).unwrap(), big);
+    }
+
+    #[test]
+    fn what_cant_be_written_as_json_leaves_the_file_alone() {
+        let d = temp_dir("json-fail");
+        let any = FileAccess::Unrestricted;
+        let f = d.join("map.json");
+        fs::write(&f, "{\"kept\": 1}").unwrap();
+        // JSON's keys are strings: a map keyed by numbers pairs can't be written.
+        let bad: std::collections::BTreeMap<(u8, u8), u8> = [((1, 2), 3)].into();
+        assert!(write_json::<serde_json::Value>(&any, &f, 1024, &bad).is_err());
+        assert_eq!(std::fs::read_to_string(&f).unwrap(), "{\"kept\": 1}");
     }
 
     #[test]

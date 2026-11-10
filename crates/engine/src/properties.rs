@@ -169,11 +169,8 @@ impl Session {
 pub fn load(access: &FileAccess, root: &Path, settings: Option<&Path>) -> BTreeMap<String, PropType> {
     let ours = settings.map(|d| d.join(FILE)).filter(|f| io::exists(access, f));
     let file = ours.unwrap_or_else(|| root.join(OBSIDIAN_FILE));
-    if !io::exists(access, &file) {
-        return BTreeMap::new();
-    }
-    let Ok(text) = io::read_text(access, &file, MAX_BYTES) else { return BTreeMap::new() };
-    let Ok(v) = serde_json::from_str::<Value>(&text) else { return BTreeMap::new() };
+    // An unreadable file: none, and it is set aside before the types are saved ([`io::write_json`]).
+    let Ok(Some(v)) = io::read_json::<Value>(access, &file, MAX_BYTES) else { return BTreeMap::new() };
     let Some(types) = v.get("types").and_then(Value::as_object) else { return BTreeMap::new() };
     types.iter().filter_map(|(k, t)| Some((k.to_lowercase(), PropType::parse(t.as_str()?)?))).take(MAX_TYPES).collect()
 }
@@ -182,10 +179,7 @@ pub fn load(access: &FileAccess, root: &Path, settings: Option<&Path>) -> BTreeM
 pub fn save(s: &Session) -> Result<Value, crate::CmdError> {
     let Some(dir) = s.settings_dir() else { return Ok(json!({"saved": false, "reason": NOT_SAVED})) };
     let types: BTreeMap<&str, &str> = s.property_types.iter().map(|(k, t)| (k.as_str(), t.name())).collect();
-    let text =
-        serde_json::to_string_pretty(&json!({"types": types})).map_err(|e| crate::CmdError::Failed(e.to_string()))?;
-    let path = dir.join(FILE);
-    io::write_text(&s.access, &path, &text)?;
+    io::write_json::<Value>(&s.access, &dir.join(FILE), MAX_BYTES, &json!({"types": types}))?;
     Ok(json!({"saved": true}))
 }
 

@@ -293,8 +293,7 @@ impl Options {
     /// the change is made either way; the report says whether it was saved.
     pub fn save(&self, access: &FileAccess, settings: Option<&Path>) -> Value {
         let Some(root) = settings else { return json!({"saved": false, "reason": NOT_SAVED}) };
-        let text = serde_json::to_string_pretty(self).unwrap_or_default();
-        match io::write_text(access, &root.join(FILE), &text) {
+        match io::write_json::<Options>(access, &root.join(FILE), MAX_BYTES, self) {
             Ok(_) => json!({"saved": true}),
             Err(e) => json!({"saved": false, "reason": e.to_string()}),
         }
@@ -303,15 +302,9 @@ impl Options {
     /// The vault's options, from its settings folder (the defaults when it has none, or for
     /// what can't be read).
     pub fn load(access: &FileAccess, root: &Path) -> (Options, Value) {
-        let file = root.join(FILE);
-        if !io::exists(access, &file) {
-            return (Options::default(), json!({"loaded": false}));
-        }
-        let read = io::read_text(access, &file, MAX_BYTES).and_then(|t| {
-            serde_json::from_str::<Options>(&t).map_err(|e| crate::CmdError::Failed(format!("{}: {e}", file.display())))
-        });
-        match read {
-            Ok(o) => (o.clamped(), json!({"loaded": true})),
+        match io::read_json::<Options>(access, &root.join(FILE), MAX_BYTES) {
+            Ok(Some(o)) => (o.clamped(), json!({"loaded": true})),
+            Ok(None) => (Options::default(), json!({"loaded": false})),
             Err(e) => (Options::default(), json!({"loaded": false, "problems": [e.to_string()]})),
         }
     }

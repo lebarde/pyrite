@@ -484,18 +484,16 @@ impl Appearance {
     /// effort: the change is made either way; the report says whether it was saved.
     pub fn save(&self, access: &FileAccess, settings: Option<&Path>) -> Value {
         let Some(root) = settings else { return json!({"saved": false, "reason": NOT_SAVED}) };
-        let mut files: Vec<(PathBuf, String)> = Vec::new();
-        for t in self.themes.distinct().filter(|t| !t.builtin) {
-            files.push((sheet_path(root, "themes", &t.name), t.css.clone()));
+        let mut themes = self.themes.distinct().filter(|t| !t.builtin);
+        let written = themes
+            .try_for_each(|t| io::write_text(access, &sheet_path(root, "themes", &t.name), &t.css).map(|_| ()))
+            .and_then(|()| {
+                io::write_json::<Settings>(access, &root.join(SETTINGS_FILE), MAX_SETTINGS_BYTES, &self.settings())
+            });
+        match written {
+            Ok(_) => json!({"saved": true}),
+            Err(e) => json!({"saved": false, "reason": e.to_string()}),
         }
-        let json = serde_json::to_string_pretty(&self.settings()).unwrap_or_default();
-        files.push((root.join(SETTINGS_FILE), json));
-        for (path, text) in &files {
-            if let Err(e) = io::write_text(access, path, text) {
-                return json!({"saved": false, "reason": e.to_string()});
-            }
-        }
-        json!({"saved": true})
     }
 
     /// Look again at which snippets the vault's folder holds.
@@ -531,14 +529,9 @@ impl Appearance {
     /// Load the vault's settings from its settings folder, if it has any. Missing or
     /// unreadable pieces are skipped and reported; what loads applies.
     pub fn load(&mut self, access: &FileAccess, root: &Path) -> Value {
-        let file = root.join(SETTINGS_FILE);
-        if !io::exists(access, &file) {
-            return json!({"loaded": false});
-        }
-        let settings: Settings = match io::read_text(access, &file, MAX_SETTINGS_BYTES).and_then(|t| {
-            serde_json::from_str(&t).map_err(|e| crate::CmdError::Failed(format!("{}: {e}", file.display())))
-        }) {
-            Ok(s) => s,
+        let settings: Settings = match io::read_json(access, &root.join(SETTINGS_FILE), MAX_SETTINGS_BYTES) {
+            Ok(Some(s)) => s,
+            Ok(None) => return json!({"loaded": false}),
             Err(e) => return json!({"loaded": false, "problems": [e.to_string()]}),
         };
         let mut problems: Vec<String> = Vec::new();

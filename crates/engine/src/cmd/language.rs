@@ -49,22 +49,17 @@ struct Saved {
 
 /// The saved choice (`auto` when there is none or it can't be read).
 pub fn read(file: &Path) -> String {
-    let access = FileAccess::Unrestricted;
-    if !io::exists(&access, file) {
-        return "auto".into();
-    }
-    io::read_text(&access, file, MAX_BYTES)
+    io::read_json::<Saved>(&FileAccess::Unrestricted, file, MAX_BYTES)
         .ok()
-        .and_then(|t| serde_json::from_str::<Saved>(&t).ok())
+        .flatten()
         .map(|s| s.language)
         .filter(|l| l == "auto" || Lang::from_code(l).is_some())
         .unwrap_or_else(|| "auto".into())
 }
 
 fn write(file: &Path, choice: &str) -> Result<(), CmdError> {
-    let text = serde_json::to_string_pretty(&Saved { language: choice.to_string() })
-        .map_err(|e| CmdError::Failed(format!("couldn't write the language: {e}")))?;
-    io::write_text(&FileAccess::Unrestricted, file, &text).map(|_| ())
+    let saved = Saved { language: choice.to_string() };
+    io::write_json::<Saved>(&FileAccess::Unrestricted, file, MAX_BYTES, &saved).map(|_| ())
 }
 
 /// The language shown: `PYRITE_LANG`, else the choice, else the system's, else English.

@@ -103,18 +103,11 @@ impl WindowState {
 
 /// The window as it was left; `None` when there is no file or it can't be used.
 pub fn read(file: &Path) -> Option<WindowState> {
-    let access = FileAccess::Unrestricted;
-    if !io::exists(&access, file) {
-        return None;
-    }
-    let text = io::read_text(&access, file, MAX_BYTES).ok()?;
-    serde_json::from_str::<WindowState>(&text).ok()?.checked()
+    io::read_json::<WindowState>(&FileAccess::Unrestricted, file, MAX_BYTES).ok()??.checked()
 }
 
 pub fn write(file: &Path, state: &WindowState) -> Result<(), CmdError> {
-    let text = serde_json::to_string_pretty(state)
-        .map_err(|e| CmdError::Failed(format!("couldn't write the window's place: {e}")))?;
-    io::write_text(&FileAccess::Unrestricted, file, &text).map(|_| ())
+    io::write_json::<WindowState>(&FileAccess::Unrestricted, file, MAX_BYTES, state).map(|_| ())
 }
 
 /// The file in the user's cache folder, if there is one.

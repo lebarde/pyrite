@@ -30,6 +30,8 @@ pub const DICTIONARIES: &str = "dictionaries";
 const MAX_DICTIONARY_BYTES: usize = 128 * 1024 * 1024;
 /// Biggest file of added words read.
 const MAX_WORDS_BYTES: usize = 4 * 1024 * 1024;
+/// The largest settings file read (`spelling.json`).
+const MAX_SETTINGS_BYTES: usize = 64 * 1024;
 /// Longest word looked at: a run of letters longer than any word costs the most to suggest for.
 pub const MAX_WORD_BYTES: usize = 128;
 
@@ -256,8 +258,8 @@ impl Spell {
 
     fn save(&self) -> Result<(), CmdError> {
         let Some(home) = &self.home else { return Ok(()) };
-        let text = serde_json::to_string_pretty(&self.settings).map_err(|e| CmdError::Failed(e.to_string()))?;
-        io::write_text(&FileAccess::Unrestricted, &home.join(SETTINGS_FILE), &text).map(|_| ())
+        let file = home.join(SETTINGS_FILE);
+        io::write_json::<Settings>(&FileAccess::Unrestricted, &file, MAX_SETTINGS_BYTES, &self.settings).map(|_| ())
     }
 
     fn save_words(&self) -> Result<(), CmdError> {
@@ -327,9 +329,9 @@ impl Session {
             let read = |name: &str, max| {
                 Some(h.join(name)).filter(|f| io::exists(&access, f)).map(|f| io::read_text(&access, &f, max))
             };
-            if let Some(Ok(text)) = read(SETTINGS_FILE, 64 * 1024) {
-                self.spell.settings = serde_json::from_str(&text).unwrap_or_default();
-            }
+            // An unreadable file: the defaults, and the file is set aside when they are saved.
+            let settings = io::read_json(&access, &h.join(SETTINGS_FILE), MAX_SETTINGS_BYTES);
+            self.spell.settings = settings.ok().flatten().unwrap_or_default();
             if let Some(Ok(text)) = read(WORDS_FILE, MAX_WORDS_BYTES) {
                 self.spell.words = text.lines().map(str::trim).filter(|l| !l.is_empty()).map(String::from).collect();
             }

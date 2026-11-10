@@ -778,3 +778,21 @@ fn snippets_are_files_turned_on_and_off() {
     assert!(e.is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_settings_file_pyrite_cant_read_is_kept_aside_not_overwritten() {
+    let (dir, mut s) = temp_vault("unreadable-settings");
+    let file = dir.join(".pyrite/options.json");
+    std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+    // The user's own file, with a typo: Pyrite opens the vault with the defaults and says so.
+    let mine = "{\"updateLinks\": false,\n \"newNoteFolder\": \"Inbox\",}";
+    std::fs::write(&file, mine).unwrap();
+    let r = s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(r["options"]["problems"].as_array().map(Vec::len), Some(1), "{r}");
+    // A setting changed: saved, and the user's file kept beside it, whole.
+    let r = s.run("files.setUpdateLinks", &json!({"value": true})).unwrap();
+    assert_eq!(r["settings"]["saved"], json!(true), "{r}");
+    assert_eq!(std::fs::read_to_string(dir.join(".pyrite/options.unreadable.json")).unwrap(), mine);
+    let saved: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+    assert_eq!(saved["updateLinks"], json!(true));
+}

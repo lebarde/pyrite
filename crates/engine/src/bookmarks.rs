@@ -191,13 +191,9 @@ impl Bookmarks {
     pub fn load(access: &FileAccess, root: &Path, settings: Option<PathBuf>) -> Bookmarks {
         let ours = settings.as_ref().map(|d| d.join(FILE)).filter(|f| io::exists(access, f));
         let file = ours.unwrap_or_else(|| root.join(OBSIDIAN_FILE));
-        let mut items = Vec::new();
-        if io::exists(access, &file)
-            && let Ok(text) = io::read_text(access, &file, MAX_BYTES)
-            && let Ok(v) = serde_json::from_str::<Value>(&text)
-        {
-            items = read_list(&v);
-        }
+        // An unreadable file: none, and it is set aside before the list is saved ([`io::write_json`]).
+        let items =
+            io::read_json::<Value>(access, &file, MAX_BYTES).ok().flatten().map(|v| read_list(&v)).unwrap_or_default();
         Bookmarks { items, root: Some(root.to_path_buf()), settings }
     }
 
@@ -207,9 +203,7 @@ impl Bookmarks {
         }
         // A temporary vault's bookmarks stay in memory.
         let Some(dir) = &self.settings else { return Ok(()) };
-        let text = serde_json::to_string_pretty(&FileOut { items: &self.items })
-            .map_err(|e| CmdError::Failed(e.to_string()))?;
-        io::write_text(access, &dir.join(FILE), &text).map(|_| ())
+        io::write_json::<Value>(access, &dir.join(FILE), MAX_BYTES, &FileOut { items: &self.items }).map(|_| ())
     }
 
     /// The list in reading order, each item with its `index`, `depth` and `label`; a group

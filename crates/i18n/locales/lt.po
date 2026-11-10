@@ -3858,3 +3858,99 @@ msgid_plural "{n} results"
 msgstr[0] "{n} rezultatas"
 msgstr[1] "{n} rezultatai"
 msgstr[2] "{n} rezultatų"
+
+msgid "Actual Size"
+msgstr "Tikrasis dydis"
+
+msgid "Find Next"
+msgstr "Rasti kitą"
+
+msgid "Find Previous"
+msgstr "Rasti ankstesnį"
+
+msgid "Find in PDF"
+msgstr "Ieškoti PDF"
+
+msgid "Next Page"
+msgstr "Kitas puslapis"
+
+msgid "No results"
+msgstr "Rezultatų nėra"
+
+msgid "Previous Page"
+msgstr "Ankstesnis puslapis"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite dar neatkuria garsų ir vaizdo įrašų: atidarykite juos sistemos programoje."
+
+msgid "Rotate"
+msgstr "Pasukti"
+
+msgid "Sound file"
+msgstr "Garso failas"
+
+msgid "Video file"
+msgstr "Vaizdo failas"
+
+msgid "of {n}"
+msgstr "iš {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} iš {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: garsas, kurio Pyrite dar neatkuria (atidarykite jį iš jo kortelės)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: vaizdo įrašas, kurio Pyrite dar neatkuria (atidarykite jį iš jo kortelės)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Šis failas nėra PDF, kurį Pyrite moka perskaityti."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Šis PDF apsaugotas slaptažodžiu, kurio Pyrite dar nemoka atidaryti."
+
+msgid "This PDF has no pages."
+msgstr "Šiame PDF nėra puslapių."
+
+msgid "This PDF couldn't be read."
+msgstr "Nepavyko perskaityti šio PDF."
+
+msgid "This file can't be shown: {why}"
+msgstr "Šio failo negalima parodyti: {why}"
+
+msgid "First Page"
+msgstr "Pirmas puslapis"
+
+msgid "Go to Page"
+msgstr "Eiti į puslapį"
+
+msgid "Last Page"
+msgstr "Paskutinis puslapis"
+
+msgid "Media"
+msgstr "Medija"
+
+msgid "Media Info"
+msgstr "Medijos informacija"
+
+msgid "Open Media"
+msgstr "Atidaryti mediją"
+
+msgid "PDF Text"
+msgstr "PDF tekstas"
+
+msgid "Copy Page Text"
+msgstr "Kopijuoti puslapio tekstą"

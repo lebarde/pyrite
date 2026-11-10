@@ -71,6 +71,7 @@ fn here(s: &Session) -> Option<Visit> {
         .as_ref()
         .map(|c| c.path.clone())
         .or_else(|| s.tab.base.as_ref().map(|b| b.path.clone()))
+        .or_else(|| s.tab.media.as_ref().map(|m| m.path.clone()))
         .or_else(|| s.tab.path.clone())?;
     Some(Visit { path, sel: s.tab.sel })
 }

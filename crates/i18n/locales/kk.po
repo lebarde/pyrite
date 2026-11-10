@@ -3853,3 +3853,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} нәтиже"
 msgstr[1] "{n} нәтиже"
+
+msgid "Actual Size"
+msgstr "Нақты өлшемі"
+
+msgid "Find Next"
+msgstr "Келесіні табу"
+
+msgid "Find Previous"
+msgstr "Алдыңғыны табу"
+
+msgid "Find in PDF"
+msgstr "PDF ішінен іздеу"
+
+msgid "Next Page"
+msgstr "Келесі бет"
+
+msgid "No results"
+msgstr "Нәтиже жоқ"
+
+msgid "Previous Page"
+msgstr "Алдыңғы бет"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite әзірге дыбыстар мен бейнелерді ойнатпайды: оларды жүйенің бағдарламасында ашыңыз."
+
+msgid "Rotate"
+msgstr "Бұру"
+
+msgid "Sound file"
+msgstr "Дыбыс файлы"
+
+msgid "Video file"
+msgstr "Бейне файлы"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: Pyrite әзірге ойнатпайтын дыбыс (оны өз қойындысынан ашыңыз)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: Pyrite әзірге ойнатпайтын бейне (оны өз қойындысынан ашыңыз)"
+
+msgid "{n} B"
+msgstr "{n} Б"
+
+msgid "{n} GB"
+msgstr "{n} ГБ"
+
+msgid "{n} KB"
+msgstr "{n} КБ"
+
+msgid "{n} MB"
+msgstr "{n} МБ"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Бұл файл Pyrite оқи алатын PDF емес."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Бұл PDF құпиясөзбен қорғалған, Pyrite оны әзірге аша алмайды."
+
+msgid "This PDF has no pages."
+msgstr "Бұл PDF-те беттер жоқ."
+
+msgid "This PDF couldn't be read."
+msgstr "Бұл PDF оқылмады."
+
+msgid "This file can't be shown: {why}"
+msgstr "Бұл файлды көрсету мүмкін емес: {why}"
+
+msgid "First Page"
+msgstr "Бірінші бет"
+
+msgid "Go to Page"
+msgstr "Бетке өту"
+
+msgid "Last Page"
+msgstr "Соңғы бет"
+
+msgid "Media"
+msgstr "Медиа"
+
+msgid "Media Info"
+msgstr "Медиа туралы ақпарат"
+
+msgid "Open Media"
+msgstr "Медианы ашу"
+
+msgid "PDF Text"
+msgstr "PDF мәтіні"
+
+msgid "Copy Page Text"
+msgstr "Бет мәтінін көшіру"

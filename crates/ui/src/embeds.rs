@@ -13,6 +13,7 @@ use egui::epaint::text::{LayoutJob, TextWrapping};
 use egui::{Galley, Vec2, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::attachments::{self, Embedded};
+use pyrite_engine::media::MediaKind;
 use pyrite_engine::render::inline::{Kind, LinkSpan};
 use pyrite_engine::style::{ComputedStyle, Node};
 
@@ -24,6 +25,9 @@ const MAX_SIDE: u32 = 2048;
 const MAX_PER_LINE: usize = 4;
 /// Most lines of an embedded note shown.
 const MAX_NOTE_LINES: usize = 24;
+/// An embedded PDF page's width in points, rasterized at twice that in pixels (sharp on a
+/// high-density screen); a narrower line scales it down.
+const PDF_WIDTH: f32 = 700.0;
 
 /// What an embed shows, sized for the line's width.
 #[derive(Clone)]
@@ -133,6 +137,26 @@ impl Embeds {
                     let view = attachments::split_target(target).1.filter(|v| !v.is_empty());
                     Loaded::Base(p, view)
                 }
+                Some(Embedded::File(p)) if pyrite_engine::media::kind_of(&p) == Some(MediaKind::Pdf) => {
+                    let fragment = attachments::split_target(target).1.unwrap_or_default();
+                    match pdf_page(s, &p, &fragment) {
+                        Ok(img) => {
+                            Loaded::Picture(ctx.load_texture(format!("embed:{key}"), img, egui::TextureOptions::LINEAR))
+                        }
+                        Err(e) => Loaded::Missing(format!("{name}: {e}")),
+                    }
+                }
+                Some(Embedded::File(p))
+                    if matches!(pyrite_engine::media::kind_of(&p), Some(MediaKind::Audio | MediaKind::Video)) =>
+                {
+                    let file = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+                    let what = if pyrite_engine::media::kind_of(&p) == Some(MediaKind::Audio) {
+                        tr("{name}: a sound, which Pyrite doesn't play yet (open it from its tab)")
+                    } else {
+                        tr("{name}: a video, which Pyrite doesn't play yet (open it from its tab)")
+                    };
+                    Loaded::Note(pyrite_i18n::fill(what, &[("name", &file)]))
+                }
                 Some(Embedded::File(p)) => Loaded::Missing(pyrite_i18n::fill(
                     tr("{name} (this kind of file isn't shown yet)"),
                     &[("name", &p.file_name().map(|n| n.to_string_lossy()).unwrap_or_default())],
@@ -193,6 +217,22 @@ impl Embeds {
             }
         })
     }
+}
+
+/// An embedded PDF's page (`#page=3`, from 1; the first by default), cut to `#height=` points.
+fn pdf_page(s: &Session, p: &std::path::Path, fragment: &str) -> Result<egui::ColorImage, String> {
+    let (page, height) = pyrite_engine::media::pdf_fragment(fragment);
+    let pdf = pyrite_engine::media::read_pdf(&s.access, p)?;
+    let page = page.unwrap_or(1).min(pdf.pages()).saturating_sub(1);
+    let (w, _) = pdf.page_size(page).ok_or("no such page")?;
+    let scale = 2.0 * PDF_WIDTH / w.max(1.0);
+    let r = pdf.render(page, scale)?;
+    // The page shows `PDF_WIDTH` points wide at two pixels a point: a height in points is twice
+    // as many rows.
+    let rows = height.map_or(r.height, |h| ((h * 2.0) as u32).min(r.height));
+    let rows = rows.max(1) as usize;
+    let size = [r.width as usize, rows];
+    Ok(egui::ColorImage::from_rgba_premultiplied(size, r.rgba.get(..r.width as usize * 4 * rows).unwrap_or(&r.rgba)))
 }
 
 /// The text an embedded note shows: from its heading (to the next one as high), else all of

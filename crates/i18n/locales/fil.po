@@ -3860,3 +3860,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} resulta"
 msgstr[1] "{n} na resulta"
+
+msgid "Actual Size"
+msgstr "Totoong laki"
+
+msgid "Find Next"
+msgstr "Hanapin ang susunod"
+
+msgid "Find Previous"
+msgstr "Hanapin ang nauna"
+
+msgid "Find in PDF"
+msgstr "Maghanap sa PDF"
+
+msgid "Next Page"
+msgstr "Susunod na pahina"
+
+msgid "No results"
+msgstr "Walang resulta"
+
+msgid "Previous Page"
+msgstr "Nakaraang pahina"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Hindi pa nagpapatugtog ang Pyrite ng mga tunog at video: buksan ang mga ito sa programa ng sistema."
+
+msgid "Rotate"
+msgstr "I-rotate"
+
+msgid "Sound file"
+msgstr "File ng tunog"
+
+msgid "Video file"
+msgstr "File ng video"
+
+msgid "of {n}"
+msgstr "ng {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} ng {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: isang tunog na hindi pa pinapatugtog ng Pyrite (buksan ito mula sa tab nito)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: isang video na hindi pa pinapatugtog ng Pyrite (buksan ito mula sa tab nito)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Ang file na ito ay hindi PDF na kayang basahin ng Pyrite."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Ang PDF na ito ay protektado ng password na hindi pa kayang buksan ng Pyrite."
+
+msgid "This PDF has no pages."
+msgstr "Walang pahina ang PDF na ito."
+
+msgid "This PDF couldn't be read."
+msgstr "Hindi mabasa ang PDF na ito."
+
+msgid "This file can't be shown: {why}"
+msgstr "Hindi maipakita ang file na ito: {why}"
+
+msgid "First Page"
+msgstr "Unang pahina"
+
+msgid "Go to Page"
+msgstr "Pumunta sa pahina"
+
+msgid "Last Page"
+msgstr "Huling pahina"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Media Info"
+msgstr "Impormasyon ng media"
+
+msgid "Open Media"
+msgstr "Buksan ang media"
+
+msgid "PDF Text"
+msgstr "Teksto ng PDF"
+
+msgid "Copy Page Text"
+msgstr "Kopyahin ang teksto ng pahina"

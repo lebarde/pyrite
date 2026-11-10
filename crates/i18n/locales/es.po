@@ -3954,3 +3954,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} resultado"
 msgstr[1] "{n} resultados"
+
+msgid "Actual Size"
+msgstr "Tamaño real"
+
+msgid "Find Next"
+msgstr "Buscar siguiente"
+
+msgid "Find Previous"
+msgstr "Buscar anterior"
+
+msgid "Find in PDF"
+msgstr "Buscar en el PDF"
+
+msgid "Next Page"
+msgstr "Página siguiente"
+
+msgid "No results"
+msgstr "Sin resultados"
+
+msgid "Previous Page"
+msgstr "Página anterior"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite aún no reproduce sonidos ni vídeos: ábrelos en el programa del sistema."
+
+msgid "Rotate"
+msgstr "Girar"
+
+msgid "Sound file"
+msgstr "Archivo de sonido"
+
+msgid "Video file"
+msgstr "Archivo de vídeo"
+
+msgid "of {n}"
+msgstr "de {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} de {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: un sonido, que Pyrite aún no reproduce (ábrelo desde su pestaña)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: un vídeo, que Pyrite aún no reproduce (ábrelo desde su pestaña)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Este archivo no es un PDF que Pyrite pueda leer."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Este PDF está protegido con contraseña, que Pyrite aún no puede abrir."
+
+msgid "This PDF has no pages."
+msgstr "Este PDF no tiene páginas."
+
+msgid "This PDF couldn't be read."
+msgstr "No se pudo leer este PDF."
+
+msgid "This file can't be shown: {why}"
+msgstr "Este archivo no se puede mostrar: {why}"
+
+msgid "First Page"
+msgstr "Primera página"
+
+msgid "Go to Page"
+msgstr "Ir a la página"
+
+msgid "Last Page"
+msgstr "Última página"
+
+msgid "Media"
+msgstr "Multimedia"
+
+msgid "Media Info"
+msgstr "Información del archivo multimedia"
+
+msgid "Open Media"
+msgstr "Abrir archivo multimedia"
+
+msgid "PDF Text"
+msgstr "Texto del PDF"
+
+msgid "Copy Page Text"
+msgstr "Copiar el texto de la página"

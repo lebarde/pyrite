@@ -454,6 +454,9 @@ pub(crate) fn open_here(s: &mut Session, v: Open) -> CmdResult {
     if crate::bases::is_base(&path) {
         return crate::cmd::bases::open_path(s, &path, new_tab, None);
     }
+    if crate::media::kind_of(&path).is_some() {
+        return crate::cmd::media::open_path(s, &path, new_tab, None);
+    }
     let (doc, resolved) = io::open_path(&s.access, &path)?;
     match s.tab_with(&resolved) {
         Some(i) if i != s.active_tab() => {
@@ -500,6 +503,7 @@ pub(crate) fn open_here(s: &mut Session, v: Open) -> CmdResult {
     s.loaded = true;
     s.tab.canvas = None;
     s.tab.base = None;
+    s.tab.media = None;
     Ok(
         json!({"blocks": s.tab.doc.blocks.len(), "title": s.tab.doc.title, "savedPrevious": saved, "tab": s.active_tab()}),
     )
@@ -682,6 +686,7 @@ fn delete_one(s: &mut Session, target: &Path, permanent: bool) -> CmdResult {
     if s.tab.path.as_ref().is_some_and(|p| p.starts_with(target))
         || s.tab.canvas.as_ref().is_some_and(|c| c.path.starts_with(target))
         || s.tab.base.as_ref().is_some_and(|b| b.path.starts_with(target))
+        || s.tab.media.as_ref().is_some_and(|m| m.path.starts_with(target))
     {
         s.drop_active_tab();
         s.tabs_removed(target);

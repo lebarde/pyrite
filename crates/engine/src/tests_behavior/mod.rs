@@ -11,6 +11,7 @@ mod editing;
 mod files;
 mod keymaps;
 mod links;
+mod media;
 mod replace;
 mod vault;
 mod views;

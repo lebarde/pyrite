@@ -3861,3 +3861,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} αποτέλεσμα"
 msgstr[1] "{n} αποτελέσματα"
+
+msgid "Actual Size"
+msgstr "Πραγματικό μέγεθος"
+
+msgid "Find Next"
+msgstr "Εύρεση επόμενου"
+
+msgid "Find Previous"
+msgstr "Εύρεση προηγούμενου"
+
+msgid "Find in PDF"
+msgstr "Εύρεση στο PDF"
+
+msgid "Next Page"
+msgstr "Επόμενη σελίδα"
+
+msgid "No results"
+msgstr "Κανένα αποτέλεσμα"
+
+msgid "Previous Page"
+msgstr "Προηγούμενη σελίδα"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Το Pyrite δεν αναπαράγει ακόμη ήχους και βίντεο: ανοίξτε τα στο πρόγραμμα του συστήματος."
+
+msgid "Rotate"
+msgstr "Περιστροφή"
+
+msgid "Sound file"
+msgstr "Αρχείο ήχου"
+
+msgid "Video file"
+msgstr "Αρχείο βίντεο"
+
+msgid "of {n}"
+msgstr "από {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} από {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: ένας ήχος, που το Pyrite δεν αναπαράγει ακόμη (ανοίξτε τον από την καρτέλα του)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: ένα βίντεο, που το Pyrite δεν αναπαράγει ακόμη (ανοίξτε το από την καρτέλα του)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Αυτό το αρχείο δεν είναι PDF που μπορεί να διαβάσει το Pyrite."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Αυτό το PDF προστατεύεται με κωδικό, που το Pyrite δεν μπορεί ακόμη να ανοίξει."
+
+msgid "This PDF has no pages."
+msgstr "Αυτό το PDF δεν έχει σελίδες."
+
+msgid "This PDF couldn't be read."
+msgstr "Δεν ήταν δυνατή η ανάγνωση αυτού του PDF."
+
+msgid "This file can't be shown: {why}"
+msgstr "Αυτό το αρχείο δεν μπορεί να εμφανιστεί: {why}"
+
+msgid "First Page"
+msgstr "Πρώτη σελίδα"
+
+msgid "Go to Page"
+msgstr "Μετάβαση στη σελίδα"
+
+msgid "Last Page"
+msgstr "Τελευταία σελίδα"
+
+msgid "Media"
+msgstr "Πολυμέσα"
+
+msgid "Media Info"
+msgstr "Πληροφορίες πολυμέσου"
+
+msgid "Open Media"
+msgstr "Άνοιγμα πολυμέσου"
+
+msgid "PDF Text"
+msgstr "Κείμενο PDF"
+
+msgid "Copy Page Text"
+msgstr "Αντιγραφή κειμένου σελίδας"

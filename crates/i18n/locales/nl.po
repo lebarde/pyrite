@@ -3857,3 +3857,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} resultaat"
 msgstr[1] "{n} resultaten"
+
+msgid "Actual Size"
+msgstr "Werkelijke grootte"
+
+msgid "Find Next"
+msgstr "Volgende zoeken"
+
+msgid "Find Previous"
+msgstr "Vorige zoeken"
+
+msgid "Find in PDF"
+msgstr "Zoeken in pdf"
+
+msgid "Next Page"
+msgstr "Volgende pagina"
+
+msgid "No results"
+msgstr "Geen resultaten"
+
+msgid "Previous Page"
+msgstr "Vorige pagina"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite speelt nog geen geluid en video af: open ze in het programma van het systeem."
+
+msgid "Rotate"
+msgstr "Draaien"
+
+msgid "Sound file"
+msgstr "Geluidsbestand"
+
+msgid "Video file"
+msgstr "Videobestand"
+
+msgid "of {n}"
+msgstr "van {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} van {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: een geluid, dat Pyrite nog niet afspeelt (open het vanuit zijn tabblad)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: een video, die Pyrite nog niet afspeelt (open hem vanuit zijn tabblad)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Dit bestand is geen pdf die Pyrite kan lezen."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Deze pdf is beveiligd met een wachtwoord, dat Pyrite nog niet kan openen."
+
+msgid "This PDF has no pages."
+msgstr "Deze pdf heeft geen pagina's."
+
+msgid "This PDF couldn't be read."
+msgstr "Deze pdf kon niet worden gelezen."
+
+msgid "This file can't be shown: {why}"
+msgstr "Dit bestand kan niet worden getoond: {why}"
+
+msgid "First Page"
+msgstr "Eerste pagina"
+
+msgid "Go to Page"
+msgstr "Ga naar pagina"
+
+msgid "Last Page"
+msgstr "Laatste pagina"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Media Info"
+msgstr "Media-info"
+
+msgid "Open Media"
+msgstr "Media openen"
+
+msgid "PDF Text"
+msgstr "Pdf-tekst"
+
+msgid "Copy Page Text"
+msgstr "Paginatekst kopiëren"

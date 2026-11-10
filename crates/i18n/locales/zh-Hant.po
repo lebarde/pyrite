@@ -3836,3 +3836,99 @@ msgstr "新增資料庫…"
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} 個結果"
+
+msgid "Actual Size"
+msgstr "實際大小"
+
+msgid "Find Next"
+msgstr "尋找下一個"
+
+msgid "Find Previous"
+msgstr "尋找上一個"
+
+msgid "Find in PDF"
+msgstr "在 PDF 中尋找"
+
+msgid "Next Page"
+msgstr "下一頁"
+
+msgid "No results"
+msgstr "無結果"
+
+msgid "Previous Page"
+msgstr "上一頁"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite 尚不播放聲音和影片：請在系統的程式中開啟。"
+
+msgid "Rotate"
+msgstr "旋轉"
+
+msgid "Sound file"
+msgstr "聲音檔案"
+
+msgid "Video file"
+msgstr "影片檔案"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}：Pyrite 尚不播放的聲音（從其分頁開啟）"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}：Pyrite 尚不播放的影片（從其分頁開啟）"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "此檔案不是 Pyrite 能讀取的 PDF。"
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "此 PDF 受密碼保護，Pyrite 暫時無法開啟。"
+
+msgid "This PDF has no pages."
+msgstr "此 PDF 沒有頁面。"
+
+msgid "This PDF couldn't be read."
+msgstr "無法讀取此 PDF。"
+
+msgid "This file can't be shown: {why}"
+msgstr "無法顯示此檔案：{why}"
+
+msgid "First Page"
+msgstr "第一頁"
+
+msgid "Go to Page"
+msgstr "前往頁面"
+
+msgid "Last Page"
+msgstr "最後一頁"
+
+msgid "Media"
+msgstr "媒體"
+
+msgid "Media Info"
+msgstr "媒體資訊"
+
+msgid "Open Media"
+msgstr "開啟媒體"
+
+msgid "PDF Text"
+msgstr "PDF 文字"
+
+msgid "Copy Page Text"
+msgstr "複製頁面文字"

@@ -12,7 +12,7 @@ use crate::Registry;
 
 /// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
 /// when the owner widens the objectives (gap #22): on 2026-11-09, from 100 to this.
-pub const PARITY_FLOOR: f64 = 84.1;
+pub const PARITY_FLOOR: f64 = 84.8;
 
 /// `Area|Group|Feature|command id`. The `Bases` rows came after 1.8.10: built and counted at the
 /// owner's request (2026-11-10), their map view left in [`LATER`].
@@ -188,8 +188,12 @@ Canvas|Board|Jump to a Group|canvas.jumpToGroup
 Canvas|Board|Export as PNG|canvas.exportPng
 Embeds|Media|Audio Player in a Note|embed.audio
 Embeds|Media|Video Player in a Note|embed.video
-Embeds|Media|PDF Shown in a Note or Tab|embed.pdf
-Embeds|Media|Picture in Its Own Tab|file.openImage
+Embeds|Media|PDF Shown in a Note or Tab|media.goToPage
+Embeds|Media|Picture in Its Own Tab|media.open
+Embeds|Media|Find in a PDF|media.find
+Embeds|Media|Zoom and Rotate a Picture or a PDF|media.rotate
+Embeds|Media|Copy a PDF Page's Text|media.copyText
+Embeds|Media|PDF Thumbnails and Outline|media.showOutline
 Embeds|Media|External Pictures|embed.externalImage
 Search|Options|Sort Results|search.setSort
 Search|Options|Explain Search Term|search.setExplain

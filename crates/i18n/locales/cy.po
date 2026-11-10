@@ -3869,3 +3869,99 @@ msgstr[2] "{n} ganlyniad"
 msgstr[3] "{n} chanlyniad"
 msgstr[4] "{n} canlyniad"
 msgstr[5] "{n} canlyniad"
+
+msgid "Actual Size"
+msgstr "Maint go iawn"
+
+msgid "Find Next"
+msgstr "Canfod y nesaf"
+
+msgid "Find Previous"
+msgstr "Canfod y blaenorol"
+
+msgid "Find in PDF"
+msgstr "Chwilio yn y PDF"
+
+msgid "Next Page"
+msgstr "Tudalen nesaf"
+
+msgid "No results"
+msgstr "Dim canlyniadau"
+
+msgid "Previous Page"
+msgstr "Tudalen flaenorol"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Nid yw Pyrite yn chwarae seiniau a fideos eto: agorwch nhw yn rhaglen y system."
+
+msgid "Rotate"
+msgstr "Cylchdroi"
+
+msgid "Sound file"
+msgstr "Ffeil sain"
+
+msgid "Video file"
+msgstr "Ffeil fideo"
+
+msgid "of {n}"
+msgstr "o {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} o {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: sain, nad yw Pyrite yn ei chwarae eto (agorwch hi o'i thab)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: fideo, nad yw Pyrite yn ei chwarae eto (agorwch ef o'i dab)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Nid yw'r ffeil hon yn PDF y gall Pyrite ei darllen."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Mae'r PDF hwn wedi'i ddiogelu gan gyfrinair, na all Pyrite ei agor eto."
+
+msgid "This PDF has no pages."
+msgstr "Nid oes tudalennau yn y PDF hwn."
+
+msgid "This PDF couldn't be read."
+msgstr "Nid oedd modd darllen y PDF hwn."
+
+msgid "This file can't be shown: {why}"
+msgstr "Nid oes modd dangos y ffeil hon: {why}"
+
+msgid "First Page"
+msgstr "Tudalen gyntaf"
+
+msgid "Go to Page"
+msgstr "Mynd i dudalen"
+
+msgid "Last Page"
+msgstr "Tudalen olaf"
+
+msgid "Media"
+msgstr "Cyfryngau"
+
+msgid "Media Info"
+msgstr "Gwybodaeth am y cyfrwng"
+
+msgid "Open Media"
+msgstr "Agor cyfrwng"
+
+msgid "PDF Text"
+msgstr "Testun y PDF"
+
+msgid "Copy Page Text"
+msgstr "Copïo testun y dudalen"

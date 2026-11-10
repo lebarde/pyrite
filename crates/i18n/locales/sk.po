@@ -3856,3 +3856,99 @@ msgid_plural "{n} results"
 msgstr[0] "{n} výsledok"
 msgstr[1] "{n} výsledky"
 msgstr[2] "{n} výsledkov"
+
+msgid "Actual Size"
+msgstr "Skutočná veľkosť"
+
+msgid "Find Next"
+msgstr "Nájsť ďalší"
+
+msgid "Find Previous"
+msgstr "Nájsť predchádzajúci"
+
+msgid "Find in PDF"
+msgstr "Hľadať v PDF"
+
+msgid "Next Page"
+msgstr "Ďalšia strana"
+
+msgid "No results"
+msgstr "Žiadne výsledky"
+
+msgid "Previous Page"
+msgstr "Predchádzajúca strana"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite zatiaľ neprehráva zvuky ani videá: otvorte ich v programe systému."
+
+msgid "Rotate"
+msgstr "Otočiť"
+
+msgid "Sound file"
+msgstr "Zvukový súbor"
+
+msgid "Video file"
+msgstr "Videosúbor"
+
+msgid "of {n}"
+msgstr "z {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} z {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: zvuk, ktorý Pyrite zatiaľ neprehráva (otvorte ho z jeho karty)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: video, ktoré Pyrite zatiaľ neprehráva (otvorte ho z jeho karty)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Tento súbor nie je PDF, ktoré Pyrite vie prečítať."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Toto PDF je chránené heslom, ktoré Pyrite zatiaľ nevie otvoriť."
+
+msgid "This PDF has no pages."
+msgstr "Toto PDF nemá žiadne strany."
+
+msgid "This PDF couldn't be read."
+msgstr "Toto PDF sa nepodarilo prečítať."
+
+msgid "This file can't be shown: {why}"
+msgstr "Tento súbor sa nedá zobraziť: {why}"
+
+msgid "First Page"
+msgstr "Prvá strana"
+
+msgid "Go to Page"
+msgstr "Prejsť na stranu"
+
+msgid "Last Page"
+msgstr "Posledná strana"
+
+msgid "Media"
+msgstr "Médiá"
+
+msgid "Media Info"
+msgstr "Informácie o médiu"
+
+msgid "Open Media"
+msgstr "Otvoriť médium"
+
+msgid "PDF Text"
+msgstr "Text PDF"
+
+msgid "Copy Page Text"
+msgstr "Kopírovať text strany"

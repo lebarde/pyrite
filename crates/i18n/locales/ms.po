@@ -3848,3 +3848,99 @@ msgstr "Tambah pangkalan…"
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} keputusan"
+
+msgid "Actual Size"
+msgstr "Saiz sebenar"
+
+msgid "Find Next"
+msgstr "Cari seterusnya"
+
+msgid "Find Previous"
+msgstr "Cari sebelumnya"
+
+msgid "Find in PDF"
+msgstr "Cari dalam PDF"
+
+msgid "Next Page"
+msgstr "Halaman seterusnya"
+
+msgid "No results"
+msgstr "Tiada hasil"
+
+msgid "Previous Page"
+msgstr "Halaman sebelumnya"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite belum memainkan bunyi dan video: buka dalam program sistem."
+
+msgid "Rotate"
+msgstr "Putar"
+
+msgid "Sound file"
+msgstr "Fail bunyi"
+
+msgid "Video file"
+msgstr "Fail video"
+
+msgid "of {n}"
+msgstr "daripada {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} daripada {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: bunyi yang belum dimainkan oleh Pyrite (buka dari tabnya)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: video yang belum dimainkan oleh Pyrite (buka dari tabnya)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Fail ini bukan PDF yang boleh dibaca oleh Pyrite."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "PDF ini dilindungi kata laluan yang belum boleh dibuka oleh Pyrite."
+
+msgid "This PDF has no pages."
+msgstr "PDF ini tiada halaman."
+
+msgid "This PDF couldn't be read."
+msgstr "PDF ini tidak dapat dibaca."
+
+msgid "This file can't be shown: {why}"
+msgstr "Fail ini tidak dapat dipaparkan: {why}"
+
+msgid "First Page"
+msgstr "Halaman pertama"
+
+msgid "Go to Page"
+msgstr "Pergi ke halaman"
+
+msgid "Last Page"
+msgstr "Halaman terakhir"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Media Info"
+msgstr "Maklumat media"
+
+msgid "Open Media"
+msgstr "Buka media"
+
+msgid "PDF Text"
+msgstr "Teks PDF"
+
+msgid "Copy Page Text"
+msgstr "Salin teks halaman"

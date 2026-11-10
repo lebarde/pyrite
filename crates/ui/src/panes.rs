@@ -79,6 +79,12 @@ impl App {
             }
             return (None, None);
         }
+        if self.session.tab.media.is_some() {
+            for crate::media::MediaAsk::Run(id, params) in self.media_view.show(ui, &mut self.look, &self.session) {
+                self.run(id, params);
+            }
+            return (None, None);
+        }
         if self.session.tab.canvas.is_some() {
             if let Some(ask) = self.board.show(ui, &mut self.look, &self.session) {
                 self.canvas_ask(ctx, ask);
@@ -263,7 +269,8 @@ impl App {
         let a = &self.session.appearance;
         let note = self.session.tab.graph_view.is_none()
             && self.session.tab.canvas.is_none()
-            && self.session.tab.base.is_none();
+            && self.session.tab.base.is_none()
+            && self.session.tab.media.is_none();
         let reading = a.mode == pyrite_engine::render::Mode::Reading;
         if !a.format_bar || !note || reading || self.shows_empty_tab() {
             return;

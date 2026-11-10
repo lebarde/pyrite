@@ -40,6 +40,7 @@ pub mod graph;
 pub mod icons;
 mod lines;
 pub mod look;
+pub mod media;
 pub mod menu;
 pub mod mermaid;
 pub mod panels;
@@ -122,6 +123,7 @@ pub struct App {
     pub board: canvas::CanvasPane,
     /// The base view (shown while the active tab has a base).
     pub base_view: bases::BasePane,
+    pub media_view: media::MediaPane,
     /// The settings window, while it is open.
     settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
@@ -229,6 +231,7 @@ impl App {
             graph: graph::GraphPane::default(),
             board: canvas::CanvasPane::default(),
             base_view: bases::BasePane::default(),
+            media_view: media::MediaPane::default(),
             settings: None,
             pick_folder: None,
             clipboard_html: None,
@@ -286,7 +289,12 @@ impl App {
     pub(crate) fn status_parts(&self) -> Vec<String> {
         let mut parts = Vec::new();
         let tab = &self.session.tab;
-        if tab.graph_view.is_none() && tab.canvas.is_none() && tab.base.is_none() && !self.shows_empty_tab() {
+        if tab.graph_view.is_none()
+            && tab.canvas.is_none()
+            && tab.base.is_none()
+            && tab.media.is_none()
+            && !self.shows_empty_tab()
+        {
             // A keymap's mode, and the keys of a command typed only in part (`d2`).
             if self.session.options.keymap != pyrite_engine::keymap::Keymap::Default {
                 let keys = &self.session.keys;

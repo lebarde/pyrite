@@ -3851,3 +3851,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} tulemus"
 msgstr[1] "{n} tulemust"
+
+msgid "Actual Size"
+msgstr "Tegelik suurus"
+
+msgid "Find Next"
+msgstr "Otsi järgmist"
+
+msgid "Find Previous"
+msgstr "Otsi eelmist"
+
+msgid "Find in PDF"
+msgstr "Otsi PDF-ist"
+
+msgid "Next Page"
+msgstr "Järgmine leht"
+
+msgid "No results"
+msgstr "Tulemusi pole"
+
+msgid "Previous Page"
+msgstr "Eelmine leht"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite ei esita veel helisid ega videoid: avage need süsteemi programmis."
+
+msgid "Rotate"
+msgstr "Pööra"
+
+msgid "Sound file"
+msgstr "Helifail"
+
+msgid "Video file"
+msgstr "Videofail"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: heli, mida Pyrite veel ei esita (avage see selle vahekaardilt)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: video, mida Pyrite veel ei esita (avage see selle vahekaardilt)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "See fail ei ole PDF, mida Pyrite oskab lugeda."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "See PDF on kaitstud parooliga, mida Pyrite veel avada ei oska."
+
+msgid "This PDF has no pages."
+msgstr "Selles PDF-is pole lehti."
+
+msgid "This PDF couldn't be read."
+msgstr "Seda PDF-i ei õnnestunud lugeda."
+
+msgid "This file can't be shown: {why}"
+msgstr "Seda faili ei saa näidata: {why}"
+
+msgid "First Page"
+msgstr "Esimene leht"
+
+msgid "Go to Page"
+msgstr "Mine lehele"
+
+msgid "Last Page"
+msgstr "Viimane leht"
+
+msgid "Media"
+msgstr "Meedia"
+
+msgid "Media Info"
+msgstr "Meedia teave"
+
+msgid "Open Media"
+msgstr "Ava meedia"
+
+msgid "PDF Text"
+msgstr "PDF-i tekst"
+
+msgid "Copy Page Text"
+msgstr "Kopeeri lehe tekst"

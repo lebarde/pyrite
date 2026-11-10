@@ -3851,3 +3851,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} nəticə"
 msgstr[1] "{n} nəticə"
+
+msgid "Actual Size"
+msgstr "Həqiqi ölçü"
+
+msgid "Find Next"
+msgstr "Növbətini tap"
+
+msgid "Find Previous"
+msgstr "Əvvəlkini tap"
+
+msgid "Find in PDF"
+msgstr "PDF-də axtar"
+
+msgid "Next Page"
+msgstr "Növbəti səhifə"
+
+msgid "No results"
+msgstr "Nəticə yoxdur"
+
+msgid "Previous Page"
+msgstr "Əvvəlki səhifə"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite hələ səs və video oynatmır: onları sistemin proqramında açın."
+
+msgid "Rotate"
+msgstr "Döndər"
+
+msgid "Sound file"
+msgstr "Səs faylı"
+
+msgid "Video file"
+msgstr "Video faylı"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: Pyrite-ın hələ oynatmadığı bir səs (onu öz tabından açın)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: Pyrite-ın hələ oynatmadığı bir video (onu öz tabından açın)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Bu fayl Pyrite-ın oxuya bildiyi PDF deyil."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Bu PDF parol ilə qorunur, Pyrite onu hələ aça bilmir."
+
+msgid "This PDF has no pages."
+msgstr "Bu PDF-də səhifə yoxdur."
+
+msgid "This PDF couldn't be read."
+msgstr "Bu PDF oxuna bilmədi."
+
+msgid "This file can't be shown: {why}"
+msgstr "Bu fayl göstərilə bilmir: {why}"
+
+msgid "First Page"
+msgstr "İlk səhifə"
+
+msgid "Go to Page"
+msgstr "Səhifəyə keç"
+
+msgid "Last Page"
+msgstr "Son səhifə"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Media Info"
+msgstr "Media məlumatı"
+
+msgid "Open Media"
+msgstr "Medianı aç"
+
+msgid "PDF Text"
+msgstr "PDF mətni"
+
+msgid "Copy Page Text"
+msgstr "Səhifə mətnini kopyala"

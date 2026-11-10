@@ -3856,3 +3856,99 @@ msgid_plural "{n} results"
 msgstr[0] "{n} вынік"
 msgstr[1] "{n} вынікі"
 msgstr[2] "{n} вынікаў"
+
+msgid "Actual Size"
+msgstr "Сапраўдны памер"
+
+msgid "Find Next"
+msgstr "Знайсці далей"
+
+msgid "Find Previous"
+msgstr "Знайсці раней"
+
+msgid "Find in PDF"
+msgstr "Шукаць у PDF"
+
+msgid "Next Page"
+msgstr "Наступная старонка"
+
+msgid "No results"
+msgstr "Няма вынікаў"
+
+msgid "Previous Page"
+msgstr "Папярэдняя старонка"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite пакуль не прайграе гукі і відэа: адкрыйце іх у праграме сістэмы."
+
+msgid "Rotate"
+msgstr "Павярнуць"
+
+msgid "Sound file"
+msgstr "Гукавы файл"
+
+msgid "Video file"
+msgstr "Відэафайл"
+
+msgid "of {n}"
+msgstr "з {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} з {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: гук, які Pyrite пакуль не прайграе (адкрыйце яго з яго ўкладкі)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: відэа, якое Pyrite пакуль не прайграе (адкрыйце яго з яго ўкладкі)"
+
+msgid "{n} B"
+msgstr "{n} Б"
+
+msgid "{n} GB"
+msgstr "{n} ГБ"
+
+msgid "{n} KB"
+msgstr "{n} КБ"
+
+msgid "{n} MB"
+msgstr "{n} МБ"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Гэты файл не з'яўляецца PDF, які Pyrite умее чытаць."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Гэты PDF абаронены паролем, які Pyrite пакуль не ўмее адкрываць."
+
+msgid "This PDF has no pages."
+msgstr "У гэтым PDF няма старонак."
+
+msgid "This PDF couldn't be read."
+msgstr "Не ўдалося прачытаць гэты PDF."
+
+msgid "This file can't be shown: {why}"
+msgstr "Гэты файл немагчыма паказаць: {why}"
+
+msgid "First Page"
+msgstr "Першая старонка"
+
+msgid "Go to Page"
+msgstr "Перайсці да старонкі"
+
+msgid "Last Page"
+msgstr "Апошняя старонка"
+
+msgid "Media"
+msgstr "Медыя"
+
+msgid "Media Info"
+msgstr "Звесткі пра медыяфайл"
+
+msgid "Open Media"
+msgstr "Адкрыць медыяфайл"
+
+msgid "PDF Text"
+msgstr "Тэкст PDF"
+
+msgid "Copy Page Text"
+msgstr "Скапіяваць тэкст старонкі"

@@ -3855,3 +3855,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} արդյունք"
 msgstr[1] "{n} արդյունք"
+
+msgid "Actual Size"
+msgstr "Իրական չափ"
+
+msgid "Find Next"
+msgstr "Գտնել հաջորդը"
+
+msgid "Find Previous"
+msgstr "Գտնել նախորդը"
+
+msgid "Find in PDF"
+msgstr "Որոնել PDF-ում"
+
+msgid "Next Page"
+msgstr "Հաջորդ էջ"
+
+msgid "No results"
+msgstr "Արդյունքներ չկան"
+
+msgid "Previous Page"
+msgstr "Նախորդ էջ"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite-ը դեռ չի նվագարկում ձայներ և տեսանյութեր. բացեք դրանք համակարգի ծրագրում։"
+
+msgid "Rotate"
+msgstr "Պտտել"
+
+msgid "Sound file"
+msgstr "Ձայնային ֆայլ"
+
+msgid "Video file"
+msgstr "Տեսաֆայլ"
+
+msgid "of {n}"
+msgstr "{n}-ից"
+
+msgid "{i} of {n}"
+msgstr "{i}՝ {n}-ից"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}. ձայն, որը Pyrite-ը դեռ չի նվագարկում (բացեք այն իր ներդիրից)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}. տեսանյութ, որը Pyrite-ը դեռ չի նվագարկում (բացեք այն իր ներդիրից)"
+
+msgid "{n} B"
+msgstr "{n} Բ"
+
+msgid "{n} GB"
+msgstr "{n} ԳԲ"
+
+msgid "{n} KB"
+msgstr "{n} ԿԲ"
+
+msgid "{n} MB"
+msgstr "{n} ՄԲ"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Այս ֆայլը PDF չէ, որը Pyrite-ը կարող է կարդալ։"
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Այս PDF-ը պաշտպանված է գաղտնաբառով, որը Pyrite-ը դեռ չի կարող բացել։"
+
+msgid "This PDF has no pages."
+msgstr "Այս PDF-ում էջեր չկան։"
+
+msgid "This PDF couldn't be read."
+msgstr "Չհաջողվեց կարդալ այս PDF-ը։"
+
+msgid "This file can't be shown: {why}"
+msgstr "Այս ֆայլը հնարավոր չէ ցուցադրել. {why}"
+
+msgid "First Page"
+msgstr "Առաջին էջ"
+
+msgid "Go to Page"
+msgstr "Անցնել էջին"
+
+msgid "Last Page"
+msgstr "Վերջին էջ"
+
+msgid "Media"
+msgstr "Մեդիա"
+
+msgid "Media Info"
+msgstr "Մեդիայի տվյալներ"
+
+msgid "Open Media"
+msgstr "Բացել մեդիա"
+
+msgid "PDF Text"
+msgstr "PDF-ի տեքստ"
+
+msgid "Copy Page Text"
+msgstr "Պատճենել էջի տեքստը"

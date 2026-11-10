@@ -79,6 +79,7 @@ pub mod icons;
 pub mod io;
 pub mod keymap;
 pub mod log;
+pub mod media;
 #[cfg(any(target_arch = "wasm32", test))]
 pub mod memfs;
 pub mod mermaid;

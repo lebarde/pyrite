@@ -180,3 +180,17 @@ fn a_base_is_embedded_in_a_note_and_on_a_canvas() {
     assert!(s.tab.base.is_some());
     let _ = dir;
 }
+
+#[test]
+fn a_base_or_a_canvas_opened_over_a_note_leaves_it_unchanged() {
+    let (dir, mut s) = books("bases-over-note");
+    s.run("file.open", &json!({"path": "Books/Dune.md"})).unwrap();
+    s.run("bases.new", &json!({"name": "Shelf"})).unwrap();
+    s.run("file.open", &json!({"path": "Books/Dune.md"})).unwrap();
+    s.run("file.open", &json!({"path": "Shelf.base"})).unwrap();
+    assert!(!s.tab.dirty, "a view shown is no edit");
+    std::fs::write(dir.join("Board.canvas"), "{}").unwrap();
+    s.run("file.open", &json!({"path": "Board.canvas"})).unwrap();
+    assert!(!s.tab.dirty);
+    s.run("file.open", &json!({"path": "Books/Ubik.md"})).unwrap();
+}

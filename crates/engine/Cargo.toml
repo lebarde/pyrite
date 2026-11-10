@@ -28,6 +28,10 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 # Spell checking: reads Hunspell dictionaries (pure Rust, MPL-2.0, the Helix editor's; the
 # alternative binds Hunspell's C++). Measured on French before choosing it: docs/gaps.md #20.
 spellbook = "0.4"
+# PDFs shown in a tab and in notes: pages rasterized on the CPU (pure Rust, `forbid(unsafe_code)`,
+# MIT/Apache-2.0, Laurenz Stampfl's; the most complete pure-Rust PDF renderer, tested on pdf.js's
+# and PDFBox's files). Its dependencies are all MIT, Apache-2.0, BSD or Zlib.
+hayro = "0.9"
 
 [lints]
 workspace = true

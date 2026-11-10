@@ -1,0 +1,486 @@
+//! A media tab ([`pyrite_engine::media`]): a picture as big as fits (or zoomed, turned, dragged
+//! around), a PDF's pages one under the other (rasterized by the engine's `hayro` reader, a few
+//! a frame, kept as textures near the pages shown; the bar turns the pages, zooms, turns, finds),
+//! a sound or a video as a card that opens it in the system's program. Thin: every change is a
+//! `media.*` command; this keeps the textures and the scroll position.
+
+use std::collections::HashMap;
+use std::path::PathBuf;
+
+use egui::{Color32, Rect, Sense, TextureHandle, pos2, vec2};
+use pyrite_engine::Session;
+use pyrite_engine::media::pdf::PdfFile;
+use pyrite_engine::media::{MediaKind, MediaView, Zoom};
+use pyrite_engine::style::Node;
+use pyrite_i18n::{fill, tr};
+use serde_json::{Value, json};
+
+use crate::look::{Look, color, paint_box, tint};
+
+pub const MEDIA: Node<'static> = Node::new("media");
+/// Pages rasterized in one frame at most (each takes tens of milliseconds); the rest next frame.
+const RENDERS_PER_FRAME: usize = 2;
+/// Pages kept as textures: those shown and their neighbours.
+const KEPT_PAGES: usize = 12;
+/// A page is rasterized again when its scale on screen differs by this factor (resizing the
+/// window while fitting doesn't rasterize at every frame).
+const SCALE_BUCKET: f32 = 1.15;
+/// The margin around a picture or the pages.
+const MARGIN: f32 = 16.0;
+/// Largest side of a decoded picture, in pixels.
+const MAX_SIDE: u32 = 8192;
+
+/// What the tab asks the window to do.
+pub enum MediaAsk {
+    Run(&'static str, Value),
+}
+
+/// A page's texture and the scale it was rasterized at.
+struct PageTex {
+    tex: TextureHandle,
+    scale: f32,
+}
+
+/// What a media tab keeps between frames, for the file it shows.
+#[derive(Default)]
+pub struct MediaPane {
+    /// The file and the vault's files' version the rest was read for.
+    key: Option<(PathBuf, u64)>,
+    picture: Option<Result<TextureHandle, String>>,
+    pdf: Option<Result<PdfFile, String>>,
+    sizes: Vec<(f32, f32)>,
+    pages: HashMap<usize, PageTex>,
+    /// The view's version the scroll position follows.
+    followed: Option<u64>,
+    /// A page the scroll reached on its own: the engine is told, the view doesn't jump to it.
+    scrolled_to: Option<usize>,
+    /// The scroll offset of the last frame: a change the window didn't make is the reader's.
+    offset: Option<f32>,
+    /// The scale the content is shown at (pixels per point), for a zoom step.
+    pub shown_scale: f32,
+    page_field: String,
+    page_field_for: Option<usize>,
+    find_field: String,
+}
+
+fn quantized(scale: f32) -> f32 {
+    let steps = (scale.max(0.01).ln() / SCALE_BUCKET.ln()).ceil();
+    SCALE_BUCKET.powf(steps)
+}
+
+/// Paint a texture into `rect`, turned clockwise by `turns` quarter turns.
+fn paint_turned(painter: &egui::Painter, tex: egui::TextureId, rect: Rect, turns: u8) {
+    let mut mesh = egui::Mesh::with_texture(tex);
+    // The texture's corners, clockwise from its top left; the rectangle's corners take them
+    // shifted by the turns.
+    let uv = [pos2(0.0, 0.0), pos2(1.0, 0.0), pos2(1.0, 1.0), pos2(0.0, 1.0)];
+    let at = [rect.left_top(), rect.right_top(), rect.right_bottom(), rect.left_bottom()];
+    for (i, p) in at.iter().enumerate() {
+        let from = (i + 4 - usize::from(turns % 4)) % 4;
+        let t = uv.get(from).copied().unwrap_or_default();
+        mesh.vertices.push(egui::epaint::Vertex { pos: *p, uv: t, color: Color32::WHITE });
+    }
+    mesh.indices.extend_from_slice(&[0, 1, 2, 0, 2, 3]);
+    painter.add(egui::Shape::mesh(mesh));
+}
+
+fn turned(size: (f32, f32), turns: u8) -> (f32, f32) {
+    if turns % 2 == 1 { (size.1, size.0) } else { size }
+}
+
+impl MediaPane {
+    pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Vec<MediaAsk> {
+        let mut asks = Vec::new();
+        let Some(m) = s.tab.media.as_ref() else { return asks };
+        self.load(ui.ctx(), s, m);
+        let class = match m.kind {
+            MediaKind::Image => "image",
+            MediaKind::Pdf => "pdf",
+            MediaKind::Audio => "audio",
+            MediaKind::Video => "video",
+        };
+        let root = look.style(&[Node::with("media", &[class])]);
+        let rect = ui.available_rect_before_wrap();
+        ui.painter().rect_filled(rect, 0.0, color(root.background));
+        match m.kind {
+            MediaKind::Image | MediaKind::Pdf => {
+                let unreadable = matches!(self.picture, Some(Err(_))) || matches!(self.pdf, Some(Err(_)));
+                if !unreadable {
+                    self.toolbar(ui, look, m, &mut asks);
+                }
+                if m.kind == MediaKind::Image {
+                    self.picture(ui, look, m, &mut asks);
+                } else {
+                    self.document(ui, look, m, &mut asks);
+                }
+            }
+            MediaKind::Audio | MediaKind::Video => self.card(ui, look, m, &mut asks),
+        }
+        asks
+    }
+
+    /// Read the file again when another one is shown, or the vault's files changed.
+    fn load(&mut self, ctx: &egui::Context, s: &Session, m: &MediaView) {
+        let key = (m.path.clone(), s.files_version);
+        if self.key.as_ref() == Some(&key) {
+            return;
+        }
+        let same_file = self.key.as_ref().is_some_and(|k| k.0 == m.path);
+        *self = MediaPane { key: Some(key), find_field: m.find.clone(), ..MediaPane::default() };
+        if same_file {
+            // The same file read again: the scroll stays.
+            self.followed = Some(m.version);
+        }
+        match m.kind {
+            MediaKind::Image => {
+                let read = pyrite_engine::attachments::read(s, &m.path).map_err(|e| e.to_string());
+                self.picture = Some(read.and_then(|b| decode(&b)).map(|img| {
+                    ctx.load_texture(format!("media:{}", m.path.display()), img, egui::TextureOptions::LINEAR)
+                }));
+            }
+            MediaKind::Pdf => {
+                let read = pyrite_engine::media::read_pdf(&s.access, &m.path);
+                if let Ok(pdf) = &read {
+                    self.sizes = (0..pdf.pages()).map(|p| pdf.page_size(p).unwrap_or((595.0, 842.0))).collect();
+                }
+                self.pdf = Some(read);
+            }
+            MediaKind::Audio | MediaKind::Video => {}
+        }
+    }
+
+    fn toolbar(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, asks: &mut Vec<MediaAsk>) {
+        let bar = look.style(&[MEDIA, Node::new("bar")]);
+        let button = |ui: &mut egui::Ui, look: &mut Look, icon: &str, label: &str| {
+            crate::button::IconButton::new(MEDIA, icon, label, 26.0).show(ui, look).clicked()
+        };
+        crate::look::frame(&bar).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal_wrapped(|ui| {
+                ui.style_mut().visuals.override_text_color = Some(tint(bar.color, &bar));
+                if m.kind == MediaKind::Pdf && m.pages > 0 {
+                    if button(ui, look, "arrow-left", tr("Previous Page")) {
+                        asks.push(MediaAsk::Run("media.previousPage", json!({})));
+                    }
+                    if self.page_field_for != Some(m.page) {
+                        self.page_field = (m.page + 1).to_string();
+                        self.page_field_for = Some(m.page);
+                    }
+                    let field = ui.add(egui::TextEdit::singleline(&mut self.page_field).desired_width(36.0));
+                    if field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+                        match self.page_field.trim().parse::<usize>() {
+                            Ok(p) if p >= 1 && p <= m.pages => {
+                                asks.push(MediaAsk::Run("media.goToPage", json!({"page": p})))
+                            }
+                            _ => self.page_field_for = None,
+                        }
+                    }
+                    ui.label(fill(tr("of {n}"), &[("n", &m.pages)]));
+                    if button(ui, look, "arrow-right", tr("Next Page")) {
+                        asks.push(MediaAsk::Run("media.nextPage", json!({})));
+                    }
+                    ui.separator();
+                }
+                let from = f64::from(self.shown_scale.max(0.01));
+                if button(ui, look, "zoom-out", tr("Zoom Out")) {
+                    asks.push(MediaAsk::Run("media.zoomOut", json!({"from": from})));
+                }
+                let percent = format!("{:.0} %", self.shown_scale * 100.0);
+                if ui.button(percent).on_hover_text(tr("Actual Size")).clicked() {
+                    asks.push(MediaAsk::Run("media.setZoom", json!({"scale": 1})));
+                }
+                if button(ui, look, "zoom-in", tr("Zoom In")) {
+                    asks.push(MediaAsk::Run("media.zoomIn", json!({"from": from})));
+                }
+                let fitting = m.zoom == Zoom::Fit;
+                if crate::button::IconButton::new(MEDIA, "fit", tr("Zoom to Fit"), 26.0)
+                    .on(Some(fitting))
+                    .show(ui, look)
+                    .clicked()
+                {
+                    asks.push(MediaAsk::Run("media.setZoom", json!({})));
+                }
+                if button(ui, look, "rotate", tr("Rotate")) {
+                    asks.push(MediaAsk::Run("media.rotate", json!({})));
+                }
+                if m.kind == MediaKind::Pdf && m.pages > 0 && button(ui, look, "copy", tr("Copy Page Text")) {
+                    asks.push(MediaAsk::Run("media.copyText", json!({})));
+                }
+                if m.kind == MediaKind::Pdf && m.pages > 0 {
+                    ui.separator();
+                    let field = ui.add(
+                        egui::TextEdit::singleline(&mut self.find_field)
+                            .hint_text(tr("Find in PDF"))
+                            .desired_width(160.0),
+                    );
+                    if field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+                        let back = ui.input(|i| i.modifiers.shift);
+                        let same = self.find_field.trim() == m.find && !m.find.is_empty();
+                        let ask = match (same, back) {
+                            (true, false) => MediaAsk::Run("media.findNext", json!({})),
+                            (true, true) => MediaAsk::Run("media.findPrevious", json!({})),
+                            (false, _) => MediaAsk::Run("media.find", json!({"text": self.find_field.trim()})),
+                        };
+                        asks.push(ask);
+                        field.request_focus();
+                    }
+                    if !m.find.is_empty() {
+                        let n = m.matches.len();
+                        let text = if n == 0 {
+                            tr("No results").to_string()
+                        } else {
+                            fill(tr("{i} of {n}"), &[("i", &(m.found + 1)), ("n", &n)])
+                        };
+                        ui.label(text);
+                        if n > 0 {
+                            if button(ui, look, "arrow-up", tr("Find Previous")) {
+                                asks.push(MediaAsk::Run("media.findPrevious", json!({})));
+                            }
+                            if button(ui, look, "arrow-down", tr("Find Next")) {
+                                asks.push(MediaAsk::Run("media.findNext", json!({})));
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    }
+
+    /// Mod and the wheel, or a pinch: a zoom around the scale shown.
+    fn pinch(&self, ui: &egui::Ui, asks: &mut Vec<MediaAsk>) {
+        let delta = ui.input(|i| i.zoom_delta());
+        if (delta - 1.0).abs() > 0.001 && ui.ui_contains_pointer() {
+            let scale = f64::from(self.shown_scale * delta)
+                .clamp(pyrite_engine::media::MIN_ZOOM, pyrite_engine::media::MAX_ZOOM);
+            asks.push(MediaAsk::Run("media.setZoom", json!({"scale": scale})));
+        }
+    }
+
+    fn picture(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, asks: &mut Vec<MediaAsk>) {
+        let tex = match self.picture.as_ref() {
+            Some(Ok(t)) => t.clone(),
+            Some(Err(e)) => {
+                let e = e.clone();
+                return self.failed(ui, look, m, &e, asks);
+            }
+            None => return,
+        };
+        let [w, h] = tex.size();
+        let size = turned((w as f32, h as f32), m.turns);
+        let room = ui.available_size() - vec2(MARGIN * 2.0, MARGIN * 2.0);
+        let fit = (room.x / size.0.max(1.0)).min(room.y / size.1.max(1.0)).clamp(0.01, 1.0);
+        // A pixel of the picture is a point of the screen at 100 %.
+        self.shown_scale = match m.zoom {
+            Zoom::Fit => fit,
+            Zoom::Scale(z) => z as f32,
+        };
+        self.pinch(ui, asks);
+        let shown = vec2(size.0 * self.shown_scale, size.1 * self.shown_scale);
+        egui::ScrollArea::both().id_salt(("media", &m.path)).auto_shrink([false, false]).show(ui, |ui| {
+            let room = ui.available_size();
+            let outer = vec2(
+                shown.x.max(room.x - MARGIN * 2.0) + MARGIN * 2.0,
+                shown.y.max(room.y - MARGIN * 2.0) + MARGIN * 2.0,
+            );
+            let (rect, _) = ui.allocate_exact_size(outer, Sense::hover());
+            let at = Rect::from_center_size(rect.center(), shown);
+            paint_turned(ui.painter(), tex.id(), at, m.turns);
+        });
+    }
+
+    /// The PDF's pages, one under the other; the page at the view's middle is the current one.
+    fn document(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, asks: &mut Vec<MediaAsk>) {
+        let pdf = match self.pdf.as_ref() {
+            Some(Ok(p)) => p.clone(),
+            Some(Err(e)) => {
+                let e = e.clone();
+                return self.failed(ui, look, m, &e, asks);
+            }
+            None => return,
+        };
+        let page_style = look.style(&[MEDIA, Node::new("page")]);
+        let current_style = look.style(&[MEDIA, Node::with("page", &["is-current"])]);
+        let found_style = look.style(&[MEDIA, Node::new("found")]);
+        let here_style = look.style(&[MEDIA, Node::with("found", &["is-current"])]);
+        let gap = page_style.margin.bottom.max(4.0);
+        let widest = self.sizes.iter().map(|s| turned(*s, m.turns).0).fold(1.0_f32, f32::max);
+        let room = ui.available_width() - MARGIN * 2.0;
+        let fit = (room / widest).max(0.05);
+        self.shown_scale = match m.zoom {
+            Zoom::Fit => fit,
+            Zoom::Scale(z) => z as f32,
+        };
+        self.pinch(ui, asks);
+        let scale = self.shown_scale;
+        // Each page's top, from the top of the pages.
+        let mut tops = Vec::with_capacity(self.sizes.len());
+        let mut y = MARGIN;
+        for s in &self.sizes {
+            tops.push(y);
+            y += turned(*s, m.turns).1 * scale + gap;
+        }
+        let total = vec2(widest * scale + MARGIN * 2.0, y + MARGIN);
+        let mut area = egui::ScrollArea::both().id_salt(("media", &m.path)).auto_shrink([false, false]);
+        let mut jumped = false;
+        if self.followed != Some(m.version) {
+            self.followed = Some(m.version);
+            if self.scrolled_to.take() != Some(m.page)
+                && let Some(top) = tops.get(m.page)
+            {
+                area = area.vertical_scroll_offset((top - MARGIN).max(0.0));
+                jumped = true;
+            }
+        }
+        let ppp = ui.ctx().pixels_per_point();
+        let mut rendered = 0;
+        let mut wanted: Vec<usize> = Vec::new();
+        let out = area.show_viewport(ui, |ui, viewport| {
+            let width = total.x.max(ui.available_width());
+            let (rect, _) = ui.allocate_exact_size(vec2(width, total.y), Sense::hover());
+            let painter = ui.painter();
+            for (i, size) in self.sizes.iter().enumerate() {
+                let (w, h) = turned(*size, m.turns);
+                let top = tops.get(i).copied().unwrap_or(0.0);
+                let local = Rect::from_min_size(pos2((width - w * scale) / 2.0, top), vec2(w * scale, h * scale));
+                if local.bottom() < viewport.top() - 200.0 || local.top() > viewport.bottom() + 200.0 {
+                    continue;
+                }
+                wanted.push(i);
+                let at = local.translate(rect.min.to_vec2());
+                painter.rect_filled(at, 0.0, Color32::WHITE);
+                let goal = quantized(scale * ppp);
+                let stale = self.pages.get(&i).is_none_or(|p| (p.scale - goal).abs() > f32::EPSILON);
+                if stale && rendered < RENDERS_PER_FRAME {
+                    rendered += 1;
+                    if let Ok(r) = pdf.render(i, goal) {
+                        let img =
+                            egui::ColorImage::from_rgba_premultiplied([r.width as usize, r.height as usize], &r.rgba);
+                        let tex = ui.ctx().load_texture(
+                            format!("pdf:{}:{i}", m.path.display()),
+                            img,
+                            egui::TextureOptions::LINEAR,
+                        );
+                        self.pages.insert(i, PageTex { tex, scale: goal });
+                    }
+                } else if stale {
+                    ui.ctx().request_repaint();
+                }
+                if let Some(p) = self.pages.get(&i) {
+                    paint_turned(painter, p.tex.id(), at, m.turns);
+                }
+                let st = if i == m.page { &current_style } else { &page_style };
+                let mut frame = (**st).clone();
+                frame.background.a = 0;
+                paint_box(painter, at, &frame);
+                // The places found on this page, over it.
+                for (n, (_, r)) in m.matches.iter().enumerate().filter(|(_, (p, _))| *p == i) {
+                    let box_ = Rect::from_min_max(pos2(r[0], r[1]), pos2(r[2], r[3]));
+                    let box_ = turn_box(box_, *size, m.turns);
+                    let on =
+                        Rect::from_min_max(at.min + box_.min.to_vec2() * scale, at.min + box_.max.to_vec2() * scale);
+                    let st = if n == m.found { &here_style } else { &found_style };
+                    paint_box(painter, on, st);
+                }
+            }
+            viewport
+        });
+        // Textures far from what shows go.
+        if self.pages.len() > KEPT_PAGES {
+            let lo = wanted.first().copied().unwrap_or(0).saturating_sub(2);
+            let hi = wanted.last().copied().unwrap_or(0) + 2;
+            self.pages.retain(|p, _| (lo..=hi).contains(p));
+        }
+        // Scrolled by the reader: the page at the middle of the view is the current one.
+        let offset = out.state.offset.y;
+        let moved = self.offset.is_some_and(|o| (o - offset).abs() > 0.5);
+        self.offset = Some(offset);
+        let middle = out.inner.center().y;
+        let at = tops.iter().rposition(|t| *t <= middle).unwrap_or(0);
+        if moved && !jumped && at != m.page {
+            self.scrolled_to = Some(at);
+            asks.push(MediaAsk::Run("media.goToPage", json!({"page": at + 1})));
+        }
+    }
+
+    /// A file it can't show: why, and a way to open it elsewhere.
+    fn failed(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, why: &str, asks: &mut Vec<MediaAsk>) {
+        let st = look.style(&[MEDIA, Node::with("group", &["error"])]);
+        ui.add_space(MARGIN * 2.0);
+        ui.vertical_centered(|ui| {
+            ui.colored_label(tint(st.color, &st), reason(why));
+            ui.add_space(8.0);
+            if ui.button(tr("Open in Default App")).clicked() {
+                asks.push(MediaAsk::Run("file.openInDefaultApp", json!({"path": m.path})));
+            }
+        });
+    }
+
+    /// A sound or a video: what it is, and the system's program to play it.
+    fn card(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, asks: &mut Vec<MediaAsk>) {
+        let st = look.style(&[MEDIA]);
+        let name = m.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        let (icon, what) =
+            if m.kind == MediaKind::Audio { ("music", tr("Sound file")) } else { ("film", tr("Video file")) };
+        ui.add_space(MARGIN * 3.0);
+        ui.vertical_centered(|ui| {
+            let (r, _) = ui.allocate_exact_size(vec2(48.0, 48.0), Sense::hover());
+            crate::icons::paint(icon, ui.painter(), r, tint(st.color, &st));
+            ui.add_space(8.0);
+            ui.heading(&name);
+            ui.label(format!("{what} · {}", size_text(m.bytes)));
+            ui.add_space(8.0);
+            ui.label(tr("Pyrite doesn't play sounds and videos yet: open it in the system's program."));
+            ui.add_space(8.0);
+            if ui.button(tr("Open in Default App")).clicked() {
+                asks.push(MediaAsk::Run("file.openInDefaultApp", json!({"path": m.path})));
+            }
+        });
+    }
+}
+
+/// Why a file can't be shown, in the interface's language.
+pub fn reason(why: &str) -> String {
+    use pyrite_engine::media::pdf;
+    match why {
+        pdf::NOT_A_PDF => tr("This file isn't a PDF Pyrite can read.").to_string(),
+        pdf::PROTECTED => tr("This PDF is protected by a password, which Pyrite can't open yet.").to_string(),
+        pdf::NO_PAGES => tr("This PDF has no pages.").to_string(),
+        pdf::UNREADABLE => tr("This PDF couldn't be read.").to_string(),
+        other => fill(tr("This file can't be shown: {why}"), &[("why", &other)]),
+    }
+}
+
+/// A box on an upright page of `size`, where it is once the page is turned.
+fn turn_box(r: Rect, size: (f32, f32), turns: u8) -> Rect {
+    let (w, h) = size;
+    let map = |p: egui::Pos2| match turns % 4 {
+        1 => pos2(h - p.y, p.x),
+        2 => pos2(w - p.x, h - p.y),
+        3 => pos2(p.y, w - p.x),
+        _ => p,
+    };
+    Rect::from_two_pos(map(r.min), map(r.max))
+}
+
+/// A size in bytes as people read it.
+pub fn size_text(bytes: u64) -> String {
+    const KB: f64 = 1024.0;
+    let b = bytes as f64;
+    if b < KB {
+        fill(tr("{n} B"), &[("n", &bytes)])
+    } else if b < KB * KB {
+        fill(tr("{n} KB"), &[("n", &format!("{:.1}", b / KB))])
+    } else if b < KB * KB * KB {
+        fill(tr("{n} MB"), &[("n", &format!("{:.1}", b / KB / KB))])
+    } else {
+        fill(tr("{n} GB"), &[("n", &format!("{:.1}", b / KB / KB / KB))])
+    }
+}
+
+fn decode(bytes: &[u8]) -> Result<egui::ColorImage, String> {
+    let img = image::load_from_memory(bytes).map_err(|e| e.to_string())?;
+    let img = if img.width() > MAX_SIDE || img.height() > MAX_SIDE { img.thumbnail(MAX_SIDE, MAX_SIDE) } else { img };
+    let rgba = img.to_rgba8();
+    let size = [rgba.width() as usize, rgba.height() as usize];
+    Ok(egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw()))
+}

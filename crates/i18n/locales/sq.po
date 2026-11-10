@@ -3855,3 +3855,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} rezultat"
 msgstr[1] "{n} rezultate"
+
+msgid "Actual Size"
+msgstr "Madhësia reale"
+
+msgid "Find Next"
+msgstr "Gjej tjetrin"
+
+msgid "Find Previous"
+msgstr "Gjej të mëparshmin"
+
+msgid "Find in PDF"
+msgstr "Kërko në PDF"
+
+msgid "Next Page"
+msgstr "Faqja tjetër"
+
+msgid "No results"
+msgstr "Asnjë rezultat"
+
+msgid "Previous Page"
+msgstr "Faqja e mëparshme"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite ende nuk luan tinguj dhe video: hapini në programin e sistemit."
+
+msgid "Rotate"
+msgstr "Rrotullo"
+
+msgid "Sound file"
+msgstr "Skedar zanor"
+
+msgid "Video file"
+msgstr "Skedar video"
+
+msgid "of {n}"
+msgstr "nga {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} nga {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: një tingull, që Pyrite ende nuk e luan (hapeni nga skeda e tij)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: një video, që Pyrite ende nuk e luan (hapeni nga skeda e saj)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Ky skedar nuk është një PDF që Pyrite di ta lexojë."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Ky PDF është i mbrojtur me fjalëkalim, që Pyrite ende nuk di ta hapë."
+
+msgid "This PDF has no pages."
+msgstr "Ky PDF nuk ka faqe."
+
+msgid "This PDF couldn't be read."
+msgstr "Ky PDF nuk mund të lexohej."
+
+msgid "This file can't be shown: {why}"
+msgstr "Ky skedar nuk mund të shfaqet: {why}"
+
+msgid "First Page"
+msgstr "Faqja e parë"
+
+msgid "Go to Page"
+msgstr "Shko te faqja"
+
+msgid "Last Page"
+msgstr "Faqja e fundit"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Media Info"
+msgstr "Të dhëna për median"
+
+msgid "Open Media"
+msgstr "Hap median"
+
+msgid "PDF Text"
+msgstr "Teksti i PDF-së"
+
+msgid "Copy Page Text"
+msgstr "Kopjo tekstin e faqes"

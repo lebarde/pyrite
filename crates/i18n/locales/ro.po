@@ -3858,3 +3858,99 @@ msgid_plural "{n} results"
 msgstr[0] "{n} rezultat"
 msgstr[1] "{n} rezultate"
 msgstr[2] "{n} de rezultate"
+
+msgid "Actual Size"
+msgstr "Dimensiune reală"
+
+msgid "Find Next"
+msgstr "Găsește următorul"
+
+msgid "Find Previous"
+msgstr "Găsește anteriorul"
+
+msgid "Find in PDF"
+msgstr "Caută în PDF"
+
+msgid "Next Page"
+msgstr "Pagina următoare"
+
+msgid "No results"
+msgstr "Niciun rezultat"
+
+msgid "Previous Page"
+msgstr "Pagina anterioară"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite nu redă încă sunete și videoclipuri: deschideți-le în programul sistemului."
+
+msgid "Rotate"
+msgstr "Rotește"
+
+msgid "Sound file"
+msgstr "Fișier audio"
+
+msgid "Video file"
+msgstr "Fișier video"
+
+msgid "of {n}"
+msgstr "din {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} din {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: un sunet, pe care Pyrite nu îl redă încă (deschideți-l din fila lui)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: un videoclip, pe care Pyrite nu îl redă încă (deschideți-l din fila lui)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Acest fișier nu este un PDF pe care Pyrite îl poate citi."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Acest PDF este protejat cu o parolă, pe care Pyrite nu o poate deschide încă."
+
+msgid "This PDF has no pages."
+msgstr "Acest PDF nu are pagini."
+
+msgid "This PDF couldn't be read."
+msgstr "Acest PDF nu a putut fi citit."
+
+msgid "This file can't be shown: {why}"
+msgstr "Acest fișier nu poate fi afișat: {why}"
+
+msgid "First Page"
+msgstr "Prima pagină"
+
+msgid "Go to Page"
+msgstr "Salt la pagina"
+
+msgid "Last Page"
+msgstr "Ultima pagină"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Media Info"
+msgstr "Informații despre media"
+
+msgid "Open Media"
+msgstr "Deschide media"
+
+msgid "PDF Text"
+msgstr "Textul PDF"
+
+msgid "Copy Page Text"
+msgstr "Copiază textul paginii"

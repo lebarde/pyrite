@@ -225,6 +225,11 @@ base group.error { color: var(--text-error); }
 base summary { color: var(--text-muted); padding: 4px 8px; border-top: 1px solid var(--border); }
 base card { color: var(--text); background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
 base card:hover { border-color: color-mix(in srgb, var(--text) 35%, transparent); }
+media { background: var(--background-secondary); color: var(--text); font-family: var(--font-interface); font-size: var(--font-size-interface); line-height: 1.5; }
+media bar { background: var(--background); padding: 6px 10px; border-bottom: 1px solid var(--border); }
+media page { border: 1px solid var(--border); margin: 0 0 12px 0; }
+media found { background: var(--highlight); }
+media found.is-current { background: var(--selection); border: 1px solid var(--accent); }
 base column { color: var(--text-muted); background: var(--background-secondary); border-radius: 8px; padding: 8px; font-weight: bold; }
 
 tabbar { background: var(--background-secondary); padding: 4px 6px 0 6px; border-bottom: 1px solid var(--border); }

@@ -3838,3 +3838,99 @@ msgstr "ベースを追加…"
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} 件の結果"
+
+msgid "Actual Size"
+msgstr "実際のサイズ"
+
+msgid "Find Next"
+msgstr "次を検索"
+
+msgid "Find Previous"
+msgstr "前を検索"
+
+msgid "Find in PDF"
+msgstr "PDF 内を検索"
+
+msgid "Next Page"
+msgstr "次のページ"
+
+msgid "No results"
+msgstr "結果なし"
+
+msgid "Previous Page"
+msgstr "前のページ"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite はまだ音声や動画を再生できません。システムのプログラムで開いてください。"
+
+msgid "Rotate"
+msgstr "回転"
+
+msgid "Sound file"
+msgstr "音声ファイル"
+
+msgid "Video file"
+msgstr "動画ファイル"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}：Pyrite がまだ再生できない音声（タブから開いてください）"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}：Pyrite がまだ再生できない動画（タブから開いてください）"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "このファイルは Pyrite が読める PDF ではありません。"
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "この PDF はパスワードで保護されており、Pyrite はまだ開けません。"
+
+msgid "This PDF has no pages."
+msgstr "この PDF にはページがありません。"
+
+msgid "This PDF couldn't be read."
+msgstr "この PDF を読み込めませんでした。"
+
+msgid "This file can't be shown: {why}"
+msgstr "このファイルは表示できません：{why}"
+
+msgid "First Page"
+msgstr "最初のページ"
+
+msgid "Go to Page"
+msgstr "ページへ移動"
+
+msgid "Last Page"
+msgstr "最後のページ"
+
+msgid "Media"
+msgstr "メディア"
+
+msgid "Media Info"
+msgstr "メディア情報"
+
+msgid "Open Media"
+msgstr "メディアを開く"
+
+msgid "PDF Text"
+msgstr "PDF のテキスト"
+
+msgid "Copy Page Text"
+msgstr "ページのテキストをコピー"

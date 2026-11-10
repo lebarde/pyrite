@@ -3855,3 +3855,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} resultat"
 msgstr[1] "{n} resultat"
+
+msgid "Actual Size"
+msgstr "Verklig storlek"
+
+msgid "Find Next"
+msgstr "Sök nästa"
+
+msgid "Find Previous"
+msgstr "Sök föregående"
+
+msgid "Find in PDF"
+msgstr "Sök i PDF"
+
+msgid "Next Page"
+msgstr "Nästa sida"
+
+msgid "No results"
+msgstr "Inga resultat"
+
+msgid "Previous Page"
+msgstr "Föregående sida"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite spelar ännu inte upp ljud och video: öppna dem i systemets program."
+
+msgid "Rotate"
+msgstr "Rotera"
+
+msgid "Sound file"
+msgstr "Ljudfil"
+
+msgid "Video file"
+msgstr "Videofil"
+
+msgid "of {n}"
+msgstr "av {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} av {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: ett ljud, som Pyrite ännu inte spelar upp (öppna det från dess flik)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: en video, som Pyrite ännu inte spelar upp (öppna den från dess flik)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Den här filen är inte en PDF som Pyrite kan läsa."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Den här PDF:en är skyddad med ett lösenord, som Pyrite ännu inte kan öppna."
+
+msgid "This PDF has no pages."
+msgstr "Den här PDF:en har inga sidor."
+
+msgid "This PDF couldn't be read."
+msgstr "Den här PDF:en kunde inte läsas."
+
+msgid "This file can't be shown: {why}"
+msgstr "Den här filen kan inte visas: {why}"
+
+msgid "First Page"
+msgstr "Första sidan"
+
+msgid "Go to Page"
+msgstr "Gå till sida"
+
+msgid "Last Page"
+msgstr "Sista sidan"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Media Info"
+msgstr "Mediainfo"
+
+msgid "Open Media"
+msgstr "Öppna media"
+
+msgid "PDF Text"
+msgstr "PDF-text"
+
+msgid "Copy Page Text"
+msgstr "Kopiera sidans text"

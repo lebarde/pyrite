@@ -3856,3 +3856,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} találat"
 msgstr[1] "{n} találat"
+
+msgid "Actual Size"
+msgstr "Tényleges méret"
+
+msgid "Find Next"
+msgstr "Következő keresése"
+
+msgid "Find Previous"
+msgstr "Előző keresése"
+
+msgid "Find in PDF"
+msgstr "Keresés a PDF-ben"
+
+msgid "Next Page"
+msgstr "Következő oldal"
+
+msgid "No results"
+msgstr "Nincs találat"
+
+msgid "Previous Page"
+msgstr "Előző oldal"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "A Pyrite még nem játssza le a hangokat és videókat: nyissa meg őket a rendszer programjában."
+
+msgid "Rotate"
+msgstr "Elforgatás"
+
+msgid "Sound file"
+msgstr "Hangfájl"
+
+msgid "Video file"
+msgstr "Videófájl"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: hang, amelyet a Pyrite még nem játszik le (nyissa meg a lapjáról)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: videó, amelyet a Pyrite még nem játszik le (nyissa meg a lapjáról)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Ez a fájl nem olyan PDF, amelyet a Pyrite el tud olvasni."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Ez a PDF jelszóval védett, amelyet a Pyrite még nem tud megnyitni."
+
+msgid "This PDF has no pages."
+msgstr "Ennek a PDF-nek nincsenek oldalai."
+
+msgid "This PDF couldn't be read."
+msgstr "Ezt a PDF-et nem sikerült beolvasni."
+
+msgid "This file can't be shown: {why}"
+msgstr "Ez a fájl nem jeleníthető meg: {why}"
+
+msgid "First Page"
+msgstr "Első oldal"
+
+msgid "Go to Page"
+msgstr "Ugrás oldalra"
+
+msgid "Last Page"
+msgstr "Utolsó oldal"
+
+msgid "Media"
+msgstr "Média"
+
+msgid "Media Info"
+msgstr "Média adatai"
+
+msgid "Open Media"
+msgstr "Média megnyitása"
+
+msgid "PDF Text"
+msgstr "PDF szövege"
+
+msgid "Copy Page Text"
+msgstr "Oldal szövegének másolása"

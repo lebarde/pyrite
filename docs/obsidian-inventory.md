@@ -110,10 +110,14 @@ Done on 2026-11-10: duplicate (`canvas.duplicate`), align (`canvas.align`), dist
 
 | Feature | Pyrite today | Id | Size |
 |---|---|---|---|
-| Audio and video in a note | their files are attachments; nothing plays them | `embed.audio`, `embed.video` | L, needs pure-Rust decoders; a dependency decision |
-| PDF in a note or a tab (`#page=`, `#height=`) | Pyrite writes PDFs but doesn't show them | `embed.pdf` | XL, no pure-Rust renderer known to be ready |
-| A picture in its own tab | shown only embedded | `file.openImage` | S |
+| Audio and video in a note | a tab and an embed say what the file is and open it in the system's program; nothing plays them: the system's sound output needs the C ALSA library on Linux (`cpal`'s backend), and no pure-Rust H.264 or VP9 decoder is ready | `embed.audio`, `embed.video` | L, the owner's decision (a system library linked) |
+| PDF in a note or a tab (`#page=`, `#height=`) | done (2026-11-10): drawn by `hayro` (pure Rust, MIT/Apache-2.0), pages one under the other, the bar's page field, zoom, rotation, find with the places highlighted; `![[x.pdf#page=3&height=400]]` shows the page in a note (the height in points at a 700-point width) | `media.goToPage`, `media.find`, `media.rotate` | done |
+| A PDF's text | a page's text copied (`media.copyText`), every page's for agents (`media.pdfText`); not selected by dragging | `media.copyText` | S for the selection |
+| A PDF's thumbnails and outline (pdf.js's sidebar) | missing | `media.showOutline` | M |
+| A picture in its own tab | done (2026-11-10): as big as fits (never bigger than its size), zoomed (the bar, + − 0 1, Mod and the wheel), turned (R), dragged around | `media.open` | done |
 | External pictures (`![](https://…)`) | not fetched: only `engine::dictionaries` goes on the network | `embed.externalImage` | M, owner's decision |
+
+To observe in Obsidian 1.8.10: whether `#height=` counts screen pixels of the embed's frame (Pyrite takes points at a 700-point page width), and the PDF viewer's keys (Pyrite: Page Up and Down, the arrows, J K N P, Home, End, F3).
 
 ## Window and appearance
 

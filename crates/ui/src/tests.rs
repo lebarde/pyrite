@@ -4068,3 +4068,57 @@ fn a_base_is_edited_from_the_keyboard_and_drawn_in_each_layout() {
     assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A PDF in its tab: its pages drawn, Page Down and the arrows turn them (`media.*`'s keys),
+/// a search highlights; a picture fits, zooms from the scale shown; a sound shows its card;
+/// a PDF embedded in a note shows its page. Nodes of the theme's vocabulary only.
+#[test]
+fn media_tabs_draw_and_take_their_keys() {
+    let (dir, mut s) = vault("media-keys");
+    let long: String = (0..140).map(|i| format!("Line {i} of the paper.\n\n")).collect();
+    let doc = pyrite_engine::model::Document::from_text(&format!("# Paper\n\nentropy\n\n{long}")).unwrap();
+    let (pdf, _) = pyrite_engine::pdf::export(&doc, &pyrite_engine::pdf::Options::default()).unwrap();
+    std::fs::write(dir.join("paper.pdf"), pdf).unwrap();
+    let img = image::RgbaImage::from_pixel(400, 300, image::Rgba([10, 120, 200, 255]));
+    img.save(dir.join("pic.png")).unwrap();
+    std::fs::write(dir.join("song.mp3"), b"ID3").unwrap();
+    std::fs::write(dir.join("Note.md"), "See:\n\n![[paper.pdf#page=2&height=200]]\n\n![[song.mp3]]\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "paper.pdf"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.run();
+    assert!(!h.state().media_view.shown_scale.is_nan() && h.state().media_view.shown_scale > 0.0);
+    h.key_press(Key::PageDown);
+    h.run();
+    assert_eq!(h.state().session.tab.media.as_ref().unwrap().page, 1);
+    h.key_press(Key::ArrowLeft);
+    h.run();
+    assert_eq!(h.state().session.tab.media.as_ref().unwrap().page, 0);
+    h.key_press(Key::End);
+    h.run();
+    h.run();
+    let m = h.state().session.tab.media.as_ref().unwrap();
+    assert_eq!(m.page + 1, m.pages, "End: the last page, and the scroll doesn't take it back");
+    h.state_mut().run("media.find", json!({"text": "entropy"}));
+    h.run();
+    assert_eq!(h.state().session.tab.media.as_ref().unwrap().matches.len(), 1);
+    h.state_mut().run("media.rotate", json!({}));
+    h.run();
+    // A picture: as big as fits, never bigger than its size; a zoom step from there.
+    h.state_mut().run("file.open", json!({"path": "pic.png"}));
+    h.run();
+    let fit = h.state().media_view.shown_scale;
+    assert!(fit > 0.0 && fit <= 1.0, "{fit}");
+    h.key_press(Key::Equals);
+    h.run();
+    let z = h.state().session.tab.media.as_ref().unwrap().zoom;
+    assert_eq!(z, pyrite_engine::media::Zoom::Scale(f64::from(fit) * 1.25));
+    h.state_mut().run("file.open", json!({"path": "song.mp3"}));
+    h.run();
+    h.state_mut().run("file.open", json!({"path": "Note.md"}));
+    h.run();
+    h.run();
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}

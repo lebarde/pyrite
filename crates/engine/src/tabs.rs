@@ -49,6 +49,8 @@ pub struct Tab {
     pub canvas: Option<crate::canvas::CanvasView>,
     /// The base it shows (`bases.*`).
     pub base: Option<crate::bases::BaseView>,
+    /// The picture, PDF, sound or video it shows (`media.*`).
+    pub media: Option<crate::media::MediaView>,
 }
 
 impl Tab {
@@ -56,9 +58,13 @@ impl Tab {
         Tab { id, ..Tab::default() }
     }
 
-    /// The file a canvas or a base it shows is read from.
+    /// The file a canvas, a base or a media file it shows is read from.
     fn view_file(&self) -> Option<&PathBuf> {
-        self.canvas.as_ref().map(|c| &c.path).or(self.base.as_ref().map(|b| &b.path))
+        self.canvas
+            .as_ref()
+            .map(|c| &c.path)
+            .or(self.base.as_ref().map(|b| &b.path))
+            .or(self.media.as_ref().map(|m| &m.path))
     }
 
     /// How a tab bar shows it.
@@ -78,6 +84,7 @@ impl Tab {
             graph: graph_kind(graph),
             canvas: canvas.is_some(),
             base: self.base.is_some(),
+            media: self.media.as_ref().map(|m| m.kind),
             sel: self.sel,
         }
     }
@@ -112,6 +119,8 @@ pub struct TabInfo {
     pub canvas: bool,
     /// The tab shows a base (its file is `path`).
     pub base: bool,
+    /// The tab shows a picture, a PDF, a sound or a video (its file is `path`).
+    pub media: Option<crate::media::MediaKind>,
     /// Where its caret and selection are.
     pub sel: Selection,
 }
@@ -204,6 +213,7 @@ impl Session {
         self.tab.graph_view.is_none()
             && self.tab.canvas.is_none()
             && self.tab.base.is_none()
+            && self.tab.media.is_none()
             && is_blank(&self.tab.doc, self.tab.path.as_ref(), self.tab.dirty)
     }
 
@@ -419,6 +429,11 @@ impl Session {
             {
                 b.path = new;
             }
+            if let Some(m) = p.media.as_mut()
+                && let Some(new) = moved_path(&m.path, from, to)
+            {
+                m.path = new;
+            }
         }
         if let Some(c) = self.tab.canvas.as_mut()
             && let Some(new) = moved_path(&c.path, from, to)
@@ -429,6 +444,11 @@ impl Session {
             && let Some(new) = moved_path(&b.path, from, to)
         {
             b.path = new;
+        }
+        if let Some(m) = self.tab.media.as_mut()
+            && let Some(new) = moved_path(&m.path, from, to)
+        {
+            m.path = new;
         }
         for c in &mut self.tabs.closed {
             if let Some(new) = moved_path(c, from, to) {
@@ -443,7 +463,7 @@ impl Session {
     }
 
     /// What a tab other than the active one shows: its note and selection, or what it is
-    /// instead of a note (`"graph"`, `"canvas"`, `"base"`, `"empty"`); the second pane of a split paints it.
+    /// instead of a note (`"graph"`, `"canvas"`, `"base"`, `"media"`, `"empty"`); the second pane of a split paints it.
     pub fn parked_view(&self, id: u64) -> Option<(&Document, Selection, Option<&'static str>)> {
         let p = self.tabs.others.iter().find(|p| p.id == id)?;
         let other = if p.graph_view.is_some() {
@@ -452,6 +472,8 @@ impl Session {
             Some("canvas")
         } else if p.base.is_some() {
             Some("base")
+        } else if p.media.is_some() {
+            Some("media")
         } else if is_blank(&p.doc, p.path.as_ref(), p.dirty) {
             Some("empty")
         } else {
@@ -479,7 +501,7 @@ impl Session {
         self.tabs
             .others
             .iter()
-            .filter(|p| p.canvas.is_none() && p.base.is_none() && !p.dirty)
+            .filter(|p| p.canvas.is_none() && p.base.is_none() && p.media.is_none() && !p.dirty)
             .filter_map(|p| p.path.clone())
             .collect()
     }

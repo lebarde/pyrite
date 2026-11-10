@@ -27,6 +27,7 @@ pub mod layout;
 pub mod lines;
 pub mod links;
 pub mod marks;
+pub mod media;
 pub mod mentions;
 pub mod mermaid;
 pub mod nav;
@@ -69,6 +70,7 @@ pub fn registry() -> Registry {
     v.extend(canvas_arrange::specs());
     v.extend(canvas_files::specs());
     v.extend(bases::specs());
+    v.extend(media::specs());
     v.extend(graph_settings::specs());
     v.extend(spell::specs());
     v.extend(cursors::specs());

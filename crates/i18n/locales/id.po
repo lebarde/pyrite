@@ -3850,3 +3850,99 @@ msgstr "Tambahkan basis…"
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} hasil"
+
+msgid "Actual Size"
+msgstr "Ukuran sebenarnya"
+
+msgid "Find Next"
+msgstr "Cari berikutnya"
+
+msgid "Find Previous"
+msgstr "Cari sebelumnya"
+
+msgid "Find in PDF"
+msgstr "Cari di PDF"
+
+msgid "Next Page"
+msgstr "Halaman berikutnya"
+
+msgid "No results"
+msgstr "Tidak ada hasil"
+
+msgid "Previous Page"
+msgstr "Halaman sebelumnya"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite belum memutar suara dan video: buka di program sistem."
+
+msgid "Rotate"
+msgstr "Putar"
+
+msgid "Sound file"
+msgstr "Berkas suara"
+
+msgid "Video file"
+msgstr "Berkas video"
+
+msgid "of {n}"
+msgstr "dari {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} dari {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: suara yang belum diputar Pyrite (buka dari tabnya)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: video yang belum diputar Pyrite (buka dari tabnya)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Berkas ini bukan PDF yang dapat dibaca Pyrite."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "PDF ini dilindungi kata sandi yang belum dapat dibuka Pyrite."
+
+msgid "This PDF has no pages."
+msgstr "PDF ini tidak memiliki halaman."
+
+msgid "This PDF couldn't be read."
+msgstr "PDF ini tidak dapat dibaca."
+
+msgid "This file can't be shown: {why}"
+msgstr "Berkas ini tidak dapat ditampilkan: {why}"
+
+msgid "First Page"
+msgstr "Halaman pertama"
+
+msgid "Go to Page"
+msgstr "Buka halaman"
+
+msgid "Last Page"
+msgstr "Halaman terakhir"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Media Info"
+msgstr "Info media"
+
+msgid "Open Media"
+msgstr "Buka media"
+
+msgid "PDF Text"
+msgstr "Teks PDF"
+
+msgid "Copy Page Text"
+msgstr "Salin teks halaman"

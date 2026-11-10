@@ -3857,3 +3857,99 @@ msgid_plural "{n} results"
 msgstr[0] "{n} rezultātu"
 msgstr[1] "{n} rezultāts"
 msgstr[2] "{n} rezultāti"
+
+msgid "Actual Size"
+msgstr "Faktiskais izmērs"
+
+msgid "Find Next"
+msgstr "Atrast nākamo"
+
+msgid "Find Previous"
+msgstr "Atrast iepriekšējo"
+
+msgid "Find in PDF"
+msgstr "Meklēt PDF"
+
+msgid "Next Page"
+msgstr "Nākamā lapa"
+
+msgid "No results"
+msgstr "Nav rezultātu"
+
+msgid "Previous Page"
+msgstr "Iepriekšējā lapa"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite vēl neatskaņo skaņas un video: atveriet tos sistēmas programmā."
+
+msgid "Rotate"
+msgstr "Pagriezt"
+
+msgid "Sound file"
+msgstr "Skaņas fails"
+
+msgid "Video file"
+msgstr "Video fails"
+
+msgid "of {n}"
+msgstr "no {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} no {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: skaņa, ko Pyrite vēl neatskaņo (atveriet to no tās cilnes)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: video, ko Pyrite vēl neatskaņo (atveriet to no tā cilnes)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Šis fails nav PDF, ko Pyrite prot nolasīt."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Šis PDF ir aizsargāts ar paroli, ko Pyrite vēl neprot atvērt."
+
+msgid "This PDF has no pages."
+msgstr "Šim PDF nav lapu."
+
+msgid "This PDF couldn't be read."
+msgstr "Šo PDF neizdevās nolasīt."
+
+msgid "This file can't be shown: {why}"
+msgstr "Šo failu nevar parādīt: {why}"
+
+msgid "First Page"
+msgstr "Pirmā lapa"
+
+msgid "Go to Page"
+msgstr "Pāriet uz lapu"
+
+msgid "Last Page"
+msgstr "Pēdējā lapa"
+
+msgid "Media"
+msgstr "Multivide"
+
+msgid "Media Info"
+msgstr "Informācija par multividi"
+
+msgid "Open Media"
+msgstr "Atvērt multividi"
+
+msgid "PDF Text"
+msgstr "PDF teksts"
+
+msgid "Copy Page Text"
+msgstr "Kopēt lapas tekstu"

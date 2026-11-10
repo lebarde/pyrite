@@ -3857,3 +3857,99 @@ msgid_plural "{n} results"
 msgstr[0] "{n} резултат"
 msgstr[1] "{n} резултата"
 msgstr[2] "{n} резултата"
+
+msgid "Actual Size"
+msgstr "Стварна величина"
+
+msgid "Find Next"
+msgstr "Пронађи следеће"
+
+msgid "Find Previous"
+msgstr "Пронађи претходно"
+
+msgid "Find in PDF"
+msgstr "Тражи у PDF-у"
+
+msgid "Next Page"
+msgstr "Следећа страница"
+
+msgid "No results"
+msgstr "Нема резултата"
+
+msgid "Previous Page"
+msgstr "Претходна страница"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite још не пушта звукове ни видео-записе: отворите их у програму система."
+
+msgid "Rotate"
+msgstr "Ротирај"
+
+msgid "Sound file"
+msgstr "Звучна датотека"
+
+msgid "Video file"
+msgstr "Видео-датотека"
+
+msgid "of {n}"
+msgstr "од {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} од {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: звук, који Pyrite још не пушта (отворите га из његове картице)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: видео-запис, који Pyrite још не пушта (отворите га из његове картице)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Ова датотека није PDF који Pyrite уме да прочита."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Овај PDF је заштићен лозинком, коју Pyrite још не уме да отвори."
+
+msgid "This PDF has no pages."
+msgstr "Овај PDF нема страница."
+
+msgid "This PDF couldn't be read."
+msgstr "Овај PDF није могуће прочитати."
+
+msgid "This file can't be shown: {why}"
+msgstr "Ова датотека не може да се прикаже: {why}"
+
+msgid "First Page"
+msgstr "Прва страница"
+
+msgid "Go to Page"
+msgstr "Иди на страницу"
+
+msgid "Last Page"
+msgstr "Последња страница"
+
+msgid "Media"
+msgstr "Медији"
+
+msgid "Media Info"
+msgstr "Подаци о медију"
+
+msgid "Open Media"
+msgstr "Отвори медиј"
+
+msgid "PDF Text"
+msgstr "Текст PDF-а"
+
+msgid "Copy Page Text"
+msgstr "Копирај текст странице"

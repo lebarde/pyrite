@@ -3850,3 +3850,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} resultat"
 msgstr[1] "{n} resultater"
+
+msgid "Actual Size"
+msgstr "Faktisk størrelse"
+
+msgid "Find Next"
+msgstr "Finn neste"
+
+msgid "Find Previous"
+msgstr "Finn forrige"
+
+msgid "Find in PDF"
+msgstr "Søk i PDF"
+
+msgid "Next Page"
+msgstr "Neste side"
+
+msgid "No results"
+msgstr "Ingen resultater"
+
+msgid "Previous Page"
+msgstr "Forrige side"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite spiller ennå ikke av lyd og video: åpne dem i systemets program."
+
+msgid "Rotate"
+msgstr "Roter"
+
+msgid "Sound file"
+msgstr "Lydfil"
+
+msgid "Video file"
+msgstr "Videofil"
+
+msgid "of {n}"
+msgstr "av {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} av {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: en lyd, som Pyrite ennå ikke spiller av (åpne den fra fanen dens)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: en video, som Pyrite ennå ikke spiller av (åpne den fra fanen dens)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Denne filen er ikke en PDF som Pyrite kan lese."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Denne PDF-en er beskyttet med et passord, som Pyrite ennå ikke kan åpne."
+
+msgid "This PDF has no pages."
+msgstr "Denne PDF-en har ingen sider."
+
+msgid "This PDF couldn't be read."
+msgstr "Denne PDF-en kunne ikke leses."
+
+msgid "This file can't be shown: {why}"
+msgstr "Denne filen kan ikke vises: {why}"
+
+msgid "First Page"
+msgstr "Første side"
+
+msgid "Go to Page"
+msgstr "Gå til side"
+
+msgid "Last Page"
+msgstr "Siste side"
+
+msgid "Media"
+msgstr "Medier"
+
+msgid "Media Info"
+msgstr "Medieinfo"
+
+msgid "Open Media"
+msgstr "Åpne medie"
+
+msgid "PDF Text"
+msgstr "PDF-tekst"
+
+msgid "Copy Page Text"
+msgstr "Kopier sidens tekst"

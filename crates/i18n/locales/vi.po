@@ -3846,3 +3846,99 @@ msgstr "Thêm cơ sở…"
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} kết quả"
+
+msgid "Actual Size"
+msgstr "Kích thước thật"
+
+msgid "Find Next"
+msgstr "Tìm tiếp"
+
+msgid "Find Previous"
+msgstr "Tìm trước"
+
+msgid "Find in PDF"
+msgstr "Tìm trong PDF"
+
+msgid "Next Page"
+msgstr "Trang sau"
+
+msgid "No results"
+msgstr "Không có kết quả"
+
+msgid "Previous Page"
+msgstr "Trang trước"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite chưa phát được âm thanh và video: hãy mở chúng bằng chương trình của hệ thống."
+
+msgid "Rotate"
+msgstr "Xoay"
+
+msgid "Sound file"
+msgstr "Tệp âm thanh"
+
+msgid "Video file"
+msgstr "Tệp video"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: một âm thanh mà Pyrite chưa phát được (mở từ thẻ của nó)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: một video mà Pyrite chưa phát được (mở từ thẻ của nó)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Tệp này không phải là PDF mà Pyrite đọc được."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "PDF này được bảo vệ bằng mật khẩu mà Pyrite chưa mở được."
+
+msgid "This PDF has no pages."
+msgstr "PDF này không có trang nào."
+
+msgid "This PDF couldn't be read."
+msgstr "Không đọc được PDF này."
+
+msgid "This file can't be shown: {why}"
+msgstr "Không thể hiển thị tệp này: {why}"
+
+msgid "First Page"
+msgstr "Trang đầu"
+
+msgid "Go to Page"
+msgstr "Đi tới trang"
+
+msgid "Last Page"
+msgstr "Trang cuối"
+
+msgid "Media"
+msgstr "Phương tiện"
+
+msgid "Media Info"
+msgstr "Thông tin phương tiện"
+
+msgid "Open Media"
+msgstr "Mở phương tiện"
+
+msgid "PDF Text"
+msgstr "Văn bản PDF"
+
+msgid "Copy Page Text"
+msgstr "Sao chép văn bản của trang"

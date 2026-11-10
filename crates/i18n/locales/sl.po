@@ -3859,3 +3859,99 @@ msgstr[0] "{n} rezultat"
 msgstr[1] "{n} rezultata"
 msgstr[2] "{n} rezultati"
 msgstr[3] "{n} rezultatov"
+
+msgid "Actual Size"
+msgstr "Dejanska velikost"
+
+msgid "Find Next"
+msgstr "Najdi naslednje"
+
+msgid "Find Previous"
+msgstr "Najdi prejšnje"
+
+msgid "Find in PDF"
+msgstr "Išči v PDF"
+
+msgid "Next Page"
+msgstr "Naslednja stran"
+
+msgid "No results"
+msgstr "Ni rezultatov"
+
+msgid "Previous Page"
+msgstr "Prejšnja stran"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite še ne predvaja zvokov in videov: odprite jih v programu sistema."
+
+msgid "Rotate"
+msgstr "Zavrti"
+
+msgid "Sound file"
+msgstr "Zvočna datoteka"
+
+msgid "Video file"
+msgstr "Videodatoteka"
+
+msgid "of {n}"
+msgstr "od {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} od {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: zvok, ki ga Pyrite še ne predvaja (odprite ga z njegovega zavihka)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: video, ki ga Pyrite še ne predvaja (odprite ga z njegovega zavihka)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Ta datoteka ni PDF, ki bi ga Pyrite znal prebrati."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Ta PDF je zaščiten z geslom, ki ga Pyrite še ne zna odpreti."
+
+msgid "This PDF has no pages."
+msgstr "Ta PDF nima strani."
+
+msgid "This PDF couldn't be read."
+msgstr "Tega PDF ni bilo mogoče prebrati."
+
+msgid "This file can't be shown: {why}"
+msgstr "Te datoteke ni mogoče prikazati: {why}"
+
+msgid "First Page"
+msgstr "Prva stran"
+
+msgid "Go to Page"
+msgstr "Pojdi na stran"
+
+msgid "Last Page"
+msgstr "Zadnja stran"
+
+msgid "Media"
+msgstr "Mediji"
+
+msgid "Media Info"
+msgstr "Podatki o mediju"
+
+msgid "Open Media"
+msgstr "Odpri medij"
+
+msgid "PDF Text"
+msgstr "Besedilo PDF"
+
+msgid "Copy Page Text"
+msgstr "Kopiraj besedilo strani"

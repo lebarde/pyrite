@@ -1,0 +1,98 @@
+//! Media in a tab (docs/behavior-parity.md, « Media »): a picture or a PDF opened from the
+//! vault shows in a tab of its own; zoomed, turned; a PDF's pages turned and searched, its text
+//! read; a sound or a video opens in a tab that says what it is.
+
+use serde_json::json;
+
+use super::temp_vault;
+
+fn pdf_of(text: &str) -> Vec<u8> {
+    let doc = pyrite_model::Document::from_text(text).unwrap();
+    let opts = crate::pdf::Options::default();
+    crate::pdf::export(&doc, &opts).unwrap().0
+}
+
+#[test]
+fn a_pdf_opens_in_a_tab_and_is_paged_zoomed_and_searched() {
+    let (dir, mut s) = temp_vault("media-pdf");
+    // Three pages: page breaks from a long note.
+    let long: String = (0..140).map(|i| format!("Line {i} of the paper.\n\n")).collect();
+    let body = format!("# Paper\n\nThe entropy rises.\n\n{long}At the end, entropy again.");
+    std::fs::write(dir.join("notes/paper.pdf"), pdf_of(&body)).unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let r = s.run("file.open", &json!({"path": "notes/paper.pdf"})).unwrap();
+    assert_eq!(r["kind"], "pdf");
+    let pages = r["pages"].as_u64().unwrap();
+    assert!(pages >= 2, "{r}");
+    assert!(s.tabs().iter().any(|t| t.media == Some(crate::media::MediaKind::Pdf) && t.title == "paper"));
+    assert!(s.run("media.previousPage", &json!({})).unwrap()["page"] == 1, "never before the first");
+    assert_eq!(s.run("media.nextPage", &json!({})).unwrap()["page"], 2);
+    assert_eq!(s.run("media.lastPage", &json!({})).unwrap()["page"], pages);
+    assert_eq!(s.run("media.nextPage", &json!({})).unwrap()["page"], pages, "never past the last");
+    assert!(s.run("media.goToPage", &json!({"page": 0})).is_err());
+    assert_eq!(s.run("media.goToPage", &json!({"page": 1})).unwrap()["page"], 1);
+    // Zoom: in from the fitted scale, set, back to fit.
+    assert_eq!(s.run("media.zoomIn", &json!({})).unwrap()["zoom"]["value"], 1.25);
+    assert_eq!(s.run("media.zoomOut", &json!({"from": 0.5})).unwrap()["zoom"]["value"], 0.4);
+    assert_eq!(s.run("media.setZoom", &json!({"scale": 100})).unwrap()["zoom"]["value"], 8.0);
+    assert_eq!(s.run("media.setZoom", &json!({})).unwrap()["zoom"]["mode"], "fit");
+    assert_eq!(s.run("media.rotate", &json!({"counterclockwise": true})).unwrap()["rotation"], 270);
+    // Searched: both places, the first page then the last.
+    let f = s.run("media.find", &json!({"text": "ENTROPY"})).unwrap();
+    assert_eq!(f["matches"], 2, "{f}");
+    assert_eq!(f["page"], 1);
+    let n = s.run("media.findNext", &json!({})).unwrap();
+    assert_eq!(n["page"], pages);
+    assert_eq!(s.run("media.findNext", &json!({})).unwrap()["current"], 1, "round again");
+    assert_eq!(s.run("media.find", &json!({"text": ""})).unwrap()["matches"], 0);
+    assert!(s.run("media.findNext", &json!({})).is_err());
+    // A page's text to the clipboard.
+    let c = s.run("media.copyText", &json!({"page": 1})).unwrap();
+    assert!(c["text"].as_str().unwrap().starts_with("Paper"), "{c}");
+    assert!(s.run("media.copyText", &json!({"page": 99})).is_err());
+    // Its text for agents.
+    let t = s.run("media.pdfText", &json!({"page": 1})).unwrap();
+    assert!(t["text"][0]["text"].as_str().unwrap().contains("The entropy rises."), "{t}");
+    // Back to a note: the tab shows it, no media left.
+    std::fs::write(dir.join("notes/a.md"), "Hello").unwrap();
+    s.run("file.open", &json!({"path": "notes/a.md"})).unwrap();
+    assert!(s.tab.media.is_none());
+    assert!(s.run("media.nextPage", &json!({})).is_err());
+    // nav.back returns to the PDF.
+    s.run("nav.back", &json!({})).unwrap();
+    assert!(s.tab.media.is_some());
+}
+
+#[test]
+fn a_picture_a_sound_and_a_broken_pdf_open_in_tabs() {
+    let (dir, mut s) = temp_vault("media-kinds");
+    let png = {
+        let img = image::RgbaImage::from_pixel(4, 3, image::Rgba([200, 10, 10, 255]));
+        let mut out = std::io::Cursor::new(Vec::new());
+        img.write_to(&mut out, image::ImageFormat::Png).unwrap();
+        out.into_inner()
+    };
+    std::fs::write(dir.join("notes/pic.png"), &png).unwrap();
+    std::fs::write(dir.join("notes/song.mp3"), b"ID3").unwrap();
+    std::fs::write(dir.join("notes/bad.pdf"), b"%PDF-1.7 nothing").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let r = s.run("file.open", &json!({"path": "notes/pic.png"})).unwrap();
+    assert_eq!(r["kind"], "image");
+    assert!(s.run("media.nextPage", &json!({})).is_err(), "a picture has no pages");
+    assert!(s.run("media.zoomOut", &json!({})).is_ok());
+    let r = s.run("file.open", &json!({"path": "notes/song.mp3", "newTab": true})).unwrap();
+    assert_eq!(r["kind"], "audio");
+    assert_eq!(r["bytes"], 3);
+    assert!(s.run("media.zoomIn", &json!({})).is_err(), "a sound has no zoom");
+    let r = s.run("file.open", &json!({"path": "notes/bad.pdf", "newTab": true})).unwrap();
+    assert!(r["error"].is_string(), "{r}");
+    assert!(s.run("media.find", &json!({"text": "x"})).is_err());
+    assert_eq!(s.tabs().len(), 3);
+    // Opened again: the tab showing it comes forward.
+    s.run("file.open", &json!({"path": "notes/pic.png"})).unwrap();
+    assert_eq!(s.tabs().len(), 3);
+    assert_eq!(s.tab.media.as_ref().unwrap().kind, crate::media::MediaKind::Image);
+    // Renamed: the tab follows; deleted: it closes.
+    s.run("file.rename", &json!({"from": "notes/pic.png", "to": "notes/photo.png"})).unwrap();
+    assert!(s.tab.media.as_ref().unwrap().path.ends_with("photo.png"));
+}

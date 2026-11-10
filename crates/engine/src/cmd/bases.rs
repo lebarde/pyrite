@@ -590,9 +590,12 @@ pub fn open_path(s: &mut Session, path: &Path, new_tab: bool, view: Option<&str>
         s.tab.dirty = false;
         s.tab.history.clear();
         s.tab.redo.clear();
+        // A new view in this tab, not an edit of its note.
+        s.loaded = true;
     }
     s.tab.graph_view = None;
     s.tab.canvas = None;
+    s.tab.media = None;
     let path = opened.path.clone();
     let error = opened.error.clone();
     let views: Vec<String> = opened.base.views.iter().map(|v| v.name.clone()).collect();

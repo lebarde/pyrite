@@ -456,6 +456,12 @@ pub const ICONS: &[(&str, &str)] = &[
     ("filter", "M3 4h18l-7 8v7l-4 2v-9z"),
     // A summation sign.
     ("sigma", "M18 5H6l6 7-6 7h12"),
+    // An arc of three quarters, its arrow at the end: a turn clockwise.
+    ("rotate", "M20 12a8 8 0 1 1 -3 -6.2 M17 2v4h-4"),
+    // A quaver: a sound.
+    ("music", "M9 18V5l11-2v13 M3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M14 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"),
+    // A strip of film: a video.
+    ("film", "M4 3h16v18H4z M8 3v18 M16 3v18 M4 8h4 M4 12h4 M4 16h4 M16 8h4 M16 12h4 M16 16h4"),
     ("card-plus", "M3 5h14v10H3z M19 15v6 M16 18h6 M6 9h8 M6 12h5"),
     // An arrow out of a sheet: a new note from the selection.
     ("file-export", "M6 3h8l4 4v4 M18 17v4H6V3 M14 3v4h4 M10 14h11 M18 11l3 3-3 3"),
@@ -602,6 +608,19 @@ pub fn for_command(id: &str) -> &'static str {
             "base"
         }
         "bases.query" => "terminal",
+        "media.open" | "media.info" => "image",
+        "media.zoomIn" => "zoom-in",
+        "media.zoomOut" => "zoom-out",
+        "media.setZoom" => "fit",
+        "media.rotate" => "rotate",
+        "media.goToPage" => "doc-start",
+        "media.nextPage" => "arrow-right",
+        "media.previousPage" => "arrow-left",
+        "media.firstPage" => "doc-start",
+        "media.lastPage" => "doc-end",
+        "media.find" | "media.findNext" | "media.findPrevious" => "search",
+        "media.pdfText" => "terminal",
+        "media.copyText" => "copy",
         "bases.viewCards" => "cards",
         "bases.viewList" => "bullet-list",
         "bases.viewKanban" => "kanban",

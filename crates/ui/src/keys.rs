@@ -98,6 +98,7 @@ impl App {
             && self.session.tab.graph_view.is_none()
             && self.session.tab.canvas.is_none()
             && self.session.tab.base.is_none()
+            && self.session.tab.media.is_none()
     }
 
     /// A keymap other than the editor's own takes the note's keys first ([`Keymap`],
@@ -170,6 +171,22 @@ impl App {
                 _ => {}
             }
             if let Some((id, params)) = self.session.bound_key(&name) {
+                return self.run(id, params);
+            }
+            if !modifiers.command && key != Key::F11 {
+                return;
+            }
+        }
+        // On a picture or a PDF: its keys (`media.*`'s bindings); a zoom step starts from the
+        // scale shown. Other keys without Mod do nothing.
+        if self.session.tab.media.is_some() && self.session.tab.graph_view.is_none() {
+            let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
+            if let Some((id, mut params)) = self.session.bound_key(&name) {
+                if matches!(id, "media.zoomIn" | "media.zoomOut")
+                    && let Some(o) = params.as_object_mut()
+                {
+                    o.insert("from".into(), json!(self.media_view.shown_scale));
+                }
                 return self.run(id, params);
             }
             if !modifiers.command && key != Key::F11 {

@@ -3855,3 +3855,99 @@ msgid_plural "{n} results"
 msgstr[0] "{n} výsledek"
 msgstr[1] "{n} výsledky"
 msgstr[2] "{n} výsledků"
+
+msgid "Actual Size"
+msgstr "Skutečná velikost"
+
+msgid "Find Next"
+msgstr "Najít další"
+
+msgid "Find Previous"
+msgstr "Najít předchozí"
+
+msgid "Find in PDF"
+msgstr "Hledat v PDF"
+
+msgid "Next Page"
+msgstr "Další stránka"
+
+msgid "No results"
+msgstr "Žádné výsledky"
+
+msgid "Previous Page"
+msgstr "Předchozí stránka"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite zatím nepřehrává zvuky ani videa: otevřete je v programu systému."
+
+msgid "Rotate"
+msgstr "Otočit"
+
+msgid "Sound file"
+msgstr "Zvukový soubor"
+
+msgid "Video file"
+msgstr "Videosoubor"
+
+msgid "of {n}"
+msgstr "z {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} z {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: zvuk, který Pyrite zatím nepřehrává (otevřete jej z jeho karty)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: video, které Pyrite zatím nepřehrává (otevřete jej z jeho karty)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Tento soubor není PDF, které Pyrite umí přečíst."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Toto PDF je chráněno heslem, které Pyrite zatím neumí otevřít."
+
+msgid "This PDF has no pages."
+msgstr "Toto PDF nemá žádné stránky."
+
+msgid "This PDF couldn't be read."
+msgstr "Toto PDF se nepodařilo přečíst."
+
+msgid "This file can't be shown: {why}"
+msgstr "Tento soubor nelze zobrazit: {why}"
+
+msgid "First Page"
+msgstr "První stránka"
+
+msgid "Go to Page"
+msgstr "Přejít na stránku"
+
+msgid "Last Page"
+msgstr "Poslední stránka"
+
+msgid "Media"
+msgstr "Média"
+
+msgid "Media Info"
+msgstr "Informace o médiu"
+
+msgid "Open Media"
+msgstr "Otevřít médium"
+
+msgid "PDF Text"
+msgstr "Text PDF"
+
+msgid "Copy Page Text"
+msgstr "Kopírovat text stránky"

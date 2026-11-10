@@ -296,9 +296,12 @@ pub fn open_path(s: &mut Session, path: &Path, new_tab: bool) -> CmdResult {
         s.tab.dirty = false;
         s.tab.history.clear();
         s.tab.redo.clear();
+        // A new view in this tab, not an edit of its note.
+        s.loaded = true;
     }
     s.tab.graph_view = None;
     s.tab.base = None;
+    s.tab.media = None;
     let cards = view.canvas.nodes.len();
     let path = view.path.clone();
     s.tab.canvas = Some(view);

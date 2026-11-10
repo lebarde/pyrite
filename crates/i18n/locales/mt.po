@@ -3864,3 +3864,99 @@ msgstr[0] "{n} riżultat"
 msgstr[1] "{n} riżultati"
 msgstr[2] "{n} riżultati"
 msgstr[3] "{n} riżultat"
+
+msgid "Actual Size"
+msgstr "Daqs reali"
+
+msgid "Find Next"
+msgstr "Sib li jmiss"
+
+msgid "Find Previous"
+msgstr "Sib ta' qabel"
+
+msgid "Find in PDF"
+msgstr "Fittex fil-PDF"
+
+msgid "Next Page"
+msgstr "Il-paġna li jmiss"
+
+msgid "No results"
+msgstr "L-ebda riżultat"
+
+msgid "Previous Page"
+msgstr "Il-paġna ta' qabel"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite għadu ma jdoqqx ħsejjes u vidjows: iftaħhom fil-programm tas-sistema."
+
+msgid "Rotate"
+msgstr "Dawwar"
+
+msgid "Sound file"
+msgstr "Fajl tal-ħoss"
+
+msgid "Video file"
+msgstr "Fajl tal-vidjo"
+
+msgid "of {n}"
+msgstr "minn {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} minn {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: ħoss, li Pyrite għadu ma jdoqqx (iftaħu mit-tab tiegħu)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: vidjo, li Pyrite għadu ma jdoqqx (iftaħu mit-tab tiegħu)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Dan il-fajl mhuwiex PDF li Pyrite jaf jaqra."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Dan il-PDF huwa protett b'password, li Pyrite għadu ma jafx jiftaħ."
+
+msgid "This PDF has no pages."
+msgstr "Dan il-PDF m'għandux paġni."
+
+msgid "This PDF couldn't be read."
+msgstr "Dan il-PDF ma setax jinqara."
+
+msgid "This file can't be shown: {why}"
+msgstr "Dan il-fajl ma jistax jintwera: {why}"
+
+msgid "First Page"
+msgstr "L-ewwel paġna"
+
+msgid "Go to Page"
+msgstr "Mur għall-paġna"
+
+msgid "Last Page"
+msgstr "L-aħħar paġna"
+
+msgid "Media"
+msgstr "Midja"
+
+msgid "Media Info"
+msgstr "Informazzjoni dwar il-midja"
+
+msgid "Open Media"
+msgstr "Iftaħ midja"
+
+msgid "PDF Text"
+msgstr "Test tal-PDF"
+
+msgid "Copy Page Text"
+msgstr "Ikkopja t-test tal-paġna"

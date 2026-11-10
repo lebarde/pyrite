@@ -3852,3 +3852,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} sonuç"
 msgstr[1] "{n} sonuç"
+
+msgid "Actual Size"
+msgstr "Gerçek boyut"
+
+msgid "Find Next"
+msgstr "Sonrakini bul"
+
+msgid "Find Previous"
+msgstr "Öncekini bul"
+
+msgid "Find in PDF"
+msgstr "PDF'de bul"
+
+msgid "Next Page"
+msgstr "Sonraki sayfa"
+
+msgid "No results"
+msgstr "Sonuç yok"
+
+msgid "Previous Page"
+msgstr "Önceki sayfa"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite henüz ses ve video oynatmıyor: bunları sistemin programında açın."
+
+msgid "Rotate"
+msgstr "Döndür"
+
+msgid "Sound file"
+msgstr "Ses dosyası"
+
+msgid "Video file"
+msgstr "Video dosyası"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: Pyrite'ın henüz oynatmadığı bir ses (sekmesinden açın)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: Pyrite'ın henüz oynatmadığı bir video (sekmesinden açın)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Bu dosya Pyrite'ın okuyabildiği bir PDF değil."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Bu PDF, Pyrite'ın henüz açamadığı bir parolayla korunuyor."
+
+msgid "This PDF has no pages."
+msgstr "Bu PDF'de sayfa yok."
+
+msgid "This PDF couldn't be read."
+msgstr "Bu PDF okunamadı."
+
+msgid "This file can't be shown: {why}"
+msgstr "Bu dosya gösterilemiyor: {why}"
+
+msgid "First Page"
+msgstr "İlk sayfa"
+
+msgid "Go to Page"
+msgstr "Sayfaya git"
+
+msgid "Last Page"
+msgstr "Son sayfa"
+
+msgid "Media"
+msgstr "Medya"
+
+msgid "Media Info"
+msgstr "Medya bilgisi"
+
+msgid "Open Media"
+msgstr "Medya aç"
+
+msgid "PDF Text"
+msgstr "PDF metni"
+
+msgid "Copy Page Text"
+msgstr "Sayfa metnini kopyala"

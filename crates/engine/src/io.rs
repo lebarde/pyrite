@@ -255,6 +255,12 @@ pub fn write_bytes(access: &FileAccess, p: &Path, bytes: &[u8]) -> Result<PathBu
     Ok(dest)
 }
 
+/// A file's size in bytes.
+pub fn file_len(access: &FileAccess, p: &Path) -> Result<u64, CmdError> {
+    let path = access.check_read(p)?;
+    Ok(fs::metadata(&path).map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?.len())
+}
+
 /// Read a whole file of at most `max` bytes (images, attachments).
 pub fn read_bytes(access: &FileAccess, p: &Path, max: usize) -> Result<Vec<u8>, CmdError> {
     let path = access.check_read(p)?;

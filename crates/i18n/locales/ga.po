@@ -3868,3 +3868,99 @@ msgstr[1] "{n} thoradh"
 msgstr[2] "{n} thoradh"
 msgstr[3] "{n} dtoradh"
 msgstr[4] "{n} toradh"
+
+msgid "Actual Size"
+msgstr "Fíormhéid"
+
+msgid "Find Next"
+msgstr "Aimsigh an chéad cheann eile"
+
+msgid "Find Previous"
+msgstr "Aimsigh an ceann roimhe"
+
+msgid "Find in PDF"
+msgstr "Aimsigh sa PDF"
+
+msgid "Next Page"
+msgstr "An chéad leathanach eile"
+
+msgid "No results"
+msgstr "Níl aon torthaí"
+
+msgid "Previous Page"
+msgstr "An leathanach roimhe"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Ní sheinneann Pyrite fuaimeanna ná físeáin fós: oscail iad i ríomhchlár an chórais."
+
+msgid "Rotate"
+msgstr "Rothlaigh"
+
+msgid "Sound file"
+msgstr "Comhad fuaime"
+
+msgid "Video file"
+msgstr "Comhad físe"
+
+msgid "of {n}"
+msgstr "as {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} as {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: fuaim, nach seinneann Pyrite fós (oscail í óna cluaisín)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: físeán, nach seinneann Pyrite fós (oscail é óna chluaisín)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Ní PDF é an comhad seo is féidir le Pyrite a léamh."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Tá an PDF seo cosanta ag pasfhocal, nach féidir le Pyrite a oscailt fós."
+
+msgid "This PDF has no pages."
+msgstr "Níl aon leathanach sa PDF seo."
+
+msgid "This PDF couldn't be read."
+msgstr "Níorbh fhéidir an PDF seo a léamh."
+
+msgid "This file can't be shown: {why}"
+msgstr "Ní féidir an comhad seo a thaispeáint: {why}"
+
+msgid "First Page"
+msgstr "An chéad leathanach"
+
+msgid "Go to Page"
+msgstr "Téigh go leathanach"
+
+msgid "Last Page"
+msgstr "An leathanach deireanach"
+
+msgid "Media"
+msgstr "Meáin"
+
+msgid "Media Info"
+msgstr "Faisnéis faoin meán"
+
+msgid "Open Media"
+msgstr "Oscail meán"
+
+msgid "PDF Text"
+msgstr "Téacs an PDF"
+
+msgid "Copy Page Text"
+msgstr "Cóipeáil téacs an leathanaigh"

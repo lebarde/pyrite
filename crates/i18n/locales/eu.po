@@ -3857,3 +3857,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} emaitza"
 msgstr[1] "{n} emaitza"
+
+msgid "Actual Size"
+msgstr "Benetako tamaina"
+
+msgid "Find Next"
+msgstr "Bilatu hurrengoa"
+
+msgid "Find Previous"
+msgstr "Bilatu aurrekoa"
+
+msgid "Find in PDF"
+msgstr "Bilatu PDFan"
+
+msgid "Next Page"
+msgstr "Hurrengo orria"
+
+msgid "No results"
+msgstr "Emaitzarik ez"
+
+msgid "Previous Page"
+msgstr "Aurreko orria"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyritek ez ditu oraindik soinuak eta bideoak erreproduzitzen: ireki itzazu sistemaren programan."
+
+msgid "Rotate"
+msgstr "Biratu"
+
+msgid "Sound file"
+msgstr "Soinu-fitxategia"
+
+msgid "Video file"
+msgstr "Bideo-fitxategia"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: soinu bat, Pyritek oraindik erreproduzitzen ez duena (ireki bere fitxatik)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: bideo bat, Pyritek oraindik erreproduzitzen ez duena (ireki bere fitxatik)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Fitxategi hau ez da Pyritek irakur dezakeen PDF bat."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "PDF hau pasahitz batez babestuta dago, eta Pyritek ezin du oraindik ireki."
+
+msgid "This PDF has no pages."
+msgstr "PDF honek ez du orririk."
+
+msgid "This PDF couldn't be read."
+msgstr "Ezin izan da PDF hau irakurri."
+
+msgid "This file can't be shown: {why}"
+msgstr "Fitxategi hau ezin da erakutsi: {why}"
+
+msgid "First Page"
+msgstr "Lehen orria"
+
+msgid "Go to Page"
+msgstr "Joan orrira"
+
+msgid "Last Page"
+msgstr "Azken orria"
+
+msgid "Media"
+msgstr "Multimedia"
+
+msgid "Media Info"
+msgstr "Multimedia-fitxategiaren informazioa"
+
+msgid "Open Media"
+msgstr "Ireki multimedia-fitxategia"
+
+msgid "PDF Text"
+msgstr "PDFaren testua"
+
+msgid "Copy Page Text"
+msgstr "Kopiatu orriaren testua"

@@ -3857,3 +3857,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} resultat"
 msgstr[1] "{n} resultats"
+
+msgid "Actual Size"
+msgstr "Mida real"
+
+msgid "Find Next"
+msgstr "Cerca el següent"
+
+msgid "Find Previous"
+msgstr "Cerca l'anterior"
+
+msgid "Find in PDF"
+msgstr "Cerca al PDF"
+
+msgid "Next Page"
+msgstr "Pàgina següent"
+
+msgid "No results"
+msgstr "Cap resultat"
+
+msgid "Previous Page"
+msgstr "Pàgina anterior"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite encara no reprodueix sons ni vídeos: obriu-los al programa del sistema."
+
+msgid "Rotate"
+msgstr "Gira"
+
+msgid "Sound file"
+msgstr "Fitxer de so"
+
+msgid "Video file"
+msgstr "Fitxer de vídeo"
+
+msgid "of {n}"
+msgstr "de {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} de {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: un so, que Pyrite encara no reprodueix (obriu-lo des de la seva pestanya)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: un vídeo, que Pyrite encara no reprodueix (obriu-lo des de la seva pestanya)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Aquest fitxer no és un PDF que Pyrite pugui llegir."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Aquest PDF està protegit amb una contrasenya, que Pyrite encara no pot obrir."
+
+msgid "This PDF has no pages."
+msgstr "Aquest PDF no té pàgines."
+
+msgid "This PDF couldn't be read."
+msgstr "No s'ha pogut llegir aquest PDF."
+
+msgid "This file can't be shown: {why}"
+msgstr "Aquest fitxer no es pot mostrar: {why}"
+
+msgid "First Page"
+msgstr "Primera pàgina"
+
+msgid "Go to Page"
+msgstr "Vés a la pàgina"
+
+msgid "Last Page"
+msgstr "Última pàgina"
+
+msgid "Media"
+msgstr "Multimèdia"
+
+msgid "Media Info"
+msgstr "Informació del fitxer multimèdia"
+
+msgid "Open Media"
+msgstr "Obre un fitxer multimèdia"
+
+msgid "PDF Text"
+msgstr "Text del PDF"
+
+msgid "Copy Page Text"
+msgstr "Copia el text de la pàgina"

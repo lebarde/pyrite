@@ -3858,3 +3858,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} tulos"
 msgstr[1] "{n} tulosta"
+
+msgid "Actual Size"
+msgstr "Todellinen koko"
+
+msgid "Find Next"
+msgstr "Etsi seuraava"
+
+msgid "Find Previous"
+msgstr "Etsi edellinen"
+
+msgid "Find in PDF"
+msgstr "Etsi PDF:stä"
+
+msgid "Next Page"
+msgstr "Seuraava sivu"
+
+msgid "No results"
+msgstr "Ei tuloksia"
+
+msgid "Previous Page"
+msgstr "Edellinen sivu"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite ei vielä toista ääniä eikä videoita: avaa ne järjestelmän ohjelmassa."
+
+msgid "Rotate"
+msgstr "Kierrä"
+
+msgid "Sound file"
+msgstr "Äänitiedosto"
+
+msgid "Video file"
+msgstr "Videotiedosto"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: ääni, jota Pyrite ei vielä toista (avaa se sen välilehdeltä)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: video, jota Pyrite ei vielä toista (avaa se sen välilehdeltä)"
+
+msgid "{n} B"
+msgstr "{n} t"
+
+msgid "{n} GB"
+msgstr "{n} Gt"
+
+msgid "{n} KB"
+msgstr "{n} kt"
+
+msgid "{n} MB"
+msgstr "{n} Mt"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "Tämä tiedosto ei ole PDF, jota Pyrite osaa lukea."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "Tämä PDF on suojattu salasanalla, jota Pyrite ei vielä osaa avata."
+
+msgid "This PDF has no pages."
+msgstr "Tässä PDF:ssä ei ole sivuja."
+
+msgid "This PDF couldn't be read."
+msgstr "Tätä PDF:ää ei voitu lukea."
+
+msgid "This file can't be shown: {why}"
+msgstr "Tätä tiedostoa ei voi näyttää: {why}"
+
+msgid "First Page"
+msgstr "Ensimmäinen sivu"
+
+msgid "Go to Page"
+msgstr "Siirry sivulle"
+
+msgid "Last Page"
+msgstr "Viimeinen sivu"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Media Info"
+msgstr "Median tiedot"
+
+msgid "Open Media"
+msgstr "Avaa media"
+
+msgid "PDF Text"
+msgstr "PDF:n teksti"
+
+msgid "Copy Page Text"
+msgstr "Kopioi sivun teksti"

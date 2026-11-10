@@ -3852,3 +3852,99 @@ msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} შედეგი"
 msgstr[1] "{n} შედეგი"
+
+msgid "Actual Size"
+msgstr "ნამდვილი ზომა"
+
+msgid "Find Next"
+msgstr "შემდეგის პოვნა"
+
+msgid "Find Previous"
+msgstr "წინას პოვნა"
+
+msgid "Find in PDF"
+msgstr "ძებნა PDF-ში"
+
+msgid "Next Page"
+msgstr "შემდეგი გვერდი"
+
+msgid "No results"
+msgstr "შედეგები არ არის"
+
+msgid "Previous Page"
+msgstr "წინა გვერდი"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite ჯერ არ უკრავს ხმებს და ვიდეოებს: გახსენით ისინი სისტემის პროგრამაში."
+
+msgid "Rotate"
+msgstr "შემობრუნება"
+
+msgid "Sound file"
+msgstr "ხმოვანი ფაილი"
+
+msgid "Video file"
+msgstr "ვიდეოფაილი"
+
+msgid "of {n}"
+msgstr "{n}-დან"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: ხმა, რომელსაც Pyrite ჯერ არ უკრავს (გახსენით მისი ჩანართიდან)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: ვიდეო, რომელსაც Pyrite ჯერ არ უკრავს (გახსენით მისი ჩანართიდან)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "ეს ფაილი არ არის PDF, რომლის წაკითხვაც Pyrite-ს შეუძლია."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "ეს PDF დაცულია პაროლით, რომლის გახსნაც Pyrite-ს ჯერ არ შეუძლია."
+
+msgid "This PDF has no pages."
+msgstr "ამ PDF-ს გვერდები არ აქვს."
+
+msgid "This PDF couldn't be read."
+msgstr "ამ PDF-ის წაკითხვა ვერ მოხერხდა."
+
+msgid "This file can't be shown: {why}"
+msgstr "ამ ფაილის ჩვენება შეუძლებელია: {why}"
+
+msgid "First Page"
+msgstr "პირველი გვერდი"
+
+msgid "Go to Page"
+msgstr "გვერდზე გადასვლა"
+
+msgid "Last Page"
+msgstr "ბოლო გვერდი"
+
+msgid "Media"
+msgstr "მედია"
+
+msgid "Media Info"
+msgstr "მედიის ინფორმაცია"
+
+msgid "Open Media"
+msgstr "მედიის გახსნა"
+
+msgid "PDF Text"
+msgstr "PDF-ის ტექსტი"
+
+msgid "Copy Page Text"
+msgstr "გვერდის ტექსტის კოპირება"

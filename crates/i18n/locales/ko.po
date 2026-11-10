@@ -3837,3 +3837,99 @@ msgstr "베이스 추가…"
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "결과 {n}개"
+
+msgid "Actual Size"
+msgstr "실제 크기"
+
+msgid "Find Next"
+msgstr "다음 찾기"
+
+msgid "Find Previous"
+msgstr "이전 찾기"
+
+msgid "Find in PDF"
+msgstr "PDF에서 찾기"
+
+msgid "Next Page"
+msgstr "다음 페이지"
+
+msgid "No results"
+msgstr "결과 없음"
+
+msgid "Previous Page"
+msgstr "이전 페이지"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite는 아직 소리와 동영상을 재생하지 않습니다. 시스템의 프로그램에서 여세요."
+
+msgid "Rotate"
+msgstr "회전"
+
+msgid "Sound file"
+msgstr "소리 파일"
+
+msgid "Video file"
+msgstr "동영상 파일"
+
+msgid "of {n}"
+msgstr "/ {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} / {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: Pyrite가 아직 재생하지 않는 소리 (탭에서 여세요)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: Pyrite가 아직 재생하지 않는 동영상 (탭에서 여세요)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "이 파일은 Pyrite가 읽을 수 있는 PDF가 아닙니다."
+
+msgid "This PDF is protected by a password, which Pyrite can't open yet."
+msgstr "이 PDF는 암호로 보호되어 있어 Pyrite가 아직 열 수 없습니다."
+
+msgid "This PDF has no pages."
+msgstr "이 PDF에는 페이지가 없습니다."
+
+msgid "This PDF couldn't be read."
+msgstr "이 PDF를 읽을 수 없습니다."
+
+msgid "This file can't be shown: {why}"
+msgstr "이 파일을 표시할 수 없습니다: {why}"
+
+msgid "First Page"
+msgstr "첫 페이지"
+
+msgid "Go to Page"
+msgstr "페이지로 이동"
+
+msgid "Last Page"
+msgstr "마지막 페이지"
+
+msgid "Media"
+msgstr "미디어"
+
+msgid "Media Info"
+msgstr "미디어 정보"
+
+msgid "Open Media"
+msgstr "미디어 열기"
+
+msgid "PDF Text"
+msgstr "PDF 텍스트"
+
+msgid "Copy Page Text"
+msgstr "페이지 텍스트 복사"

@@ -1,0 +1,13 @@
+[package]
+name = "pyrite-icon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L0: the application icon drawn from assets/pyrite.svg, and its files (PNG, ICO, ICNS)"
+
+[dependencies]
+# PNG encoding (pure Rust, MIT OR Apache-2.0; already in the tree through `image`).
+png = "0.18"
+
+[lints]
+workspace = true

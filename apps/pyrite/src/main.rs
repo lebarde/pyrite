@@ -261,11 +261,11 @@ fn open_as_asked(session: &mut Session, args: &[String]) -> Result<Option<u16>, 
 
 /// The window, which opens as it was left: maximized, full screen (noted in the session), or at
 /// its place and size. Pyrite's own icon (Alt-Tab, task bar), `assets/pyrite.svg` drawn by
-/// `app_icon`; the app id names the window's class for the window manager. No system title
+/// `pyrite_icon`; the app id names the window's class for the window manager. No system title
 /// bar: Pyrite's own holds the tabs, the side panels' toggles and the window's buttons
 /// (`pyrite_ui::titlebar`).
 fn viewport(saved: Option<&WindowState>, session: &mut Session) -> egui::ViewportBuilder {
-    let (rgba, size) = pyrite_ui::app_icon::rgba(256);
+    let (rgba, size) = pyrite_icon::rgba(256);
     let icon = egui::IconData { rgba, width: size, height: size };
     let mut viewport = egui::ViewportBuilder::default()
         .with_title("Pyrite")

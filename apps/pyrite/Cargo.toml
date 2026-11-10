@@ -8,6 +8,7 @@ description = "Pyrite desktop application"
 [dependencies]
 pyrite-engine = { workspace = true }
 pyrite-agent = { workspace = true }
+pyrite-icon = { workspace = true }
 pyrite-ui = { path = "../../crates/ui" }
 eframe = { version = "0.36", default-features = false, features = ["default_fonts", "glow", "accesskit", "wayland", "x11"] }
 egui = "0.36"

@@ -12,6 +12,7 @@ rust-version = "1.88"
 # internal crates, one per layer (see xtask/src/layers.rs)
 pyrite-geom = { path = "crates/geom" }
 pyrite-i18n = { path = "crates/i18n" }
+pyrite-icon = { path = "crates/icon" }
 pyrite-model = { path = "crates/model" }
 pyrite-formats = { path = "crates/formats" }
 pyrite-style = { path = "crates/style" }

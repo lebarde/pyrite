@@ -1,5 +1,5 @@
-//! Pyrite's application icon: `assets/pyrite.svg`, the owner's design, drawn by a tiny
-//! rasterizer for the few SVG shapes it uses (a rounded `rect`, `polygon`s with `fill-opacity`,
+//! The icon drawn: `assets/pyrite.svg`, the owner's design, by a tiny rasterizer for the few
+//! SVG shapes it may use (a rounded `rect`, `polygon`s with `fill-opacity`,
 //! `line`s in a `g` that gives their stroke, `circle`s) on its 64 × 64 view box. The window
 //! manager shows it (Alt-Tab, task bar). Each pixel takes 4 × 4 samples; shapes are composited
 //! in order, "source over".
@@ -8,7 +8,7 @@
 const SVG: &str = include_str!("../../../assets/pyrite.svg");
 /// The view box's side.
 const GRID: f32 = 64.0;
-/// The most shapes read from the source (it has 44).
+/// The most shapes read from the source (it has 43).
 const MAX_SHAPES: usize = 1024;
 /// The largest icon drawn.
 pub const MAX_SIZE: u32 = 512;
@@ -205,17 +205,10 @@ fn sample(shapes: &[Shape], p: Pt) -> [f32; 4] {
     px
 }
 
-/// The icon as RGBA pixels, `size` × `size` (clamped to 16..=[`MAX_SIZE`]).
+/// The icon as RGBA pixels, `size` × `size` (clamped to 16..=[`MAX_SIZE`]): the crystal on a
+/// transparent ground (the owner's choice: a dark square around it looked black under GNOME).
 pub fn rgba(size: u32) -> (Vec<u8>, u32) {
     raster(&shapes(SVG), size)
-}
-
-/// The crystal alone, on a transparent ground (no rounded square): the window's title bar
-/// shows it on the theme's colour.
-pub fn glyph(size: u32) -> (Vec<u8>, u32) {
-    let crystal: Vec<Shape> =
-        shapes(SVG).into_iter().filter(|s| !matches!(s.geometry, Geometry::Rect { .. })).collect();
-    raster(&crystal, size)
 }
 
 fn raster(shapes: &[Shape], size: u32) -> (Vec<u8>, u32) {
@@ -259,16 +252,19 @@ mod tests {
     fn the_source_svg_is_read_whole() {
         let s = shapes(SVG);
         let count = |f: fn(&Geometry) -> bool| s.iter().filter(|s| f(&s.geometry)).count();
-        assert_eq!(count(|g| matches!(g, Geometry::Rect { .. })), 1);
+        assert_eq!(count(|g| matches!(g, Geometry::Rect { .. })), 0);
         assert_eq!(count(|g| matches!(g, Geometry::Polygon(p) if p.len() == 5)), 6);
         assert_eq!(count(|g| matches!(g, Geometry::Line { width, .. } if *width == 1.5)), 21);
         assert_eq!(count(|g| matches!(g, Geometry::Circle { .. })), 16);
-        assert_eq!(s.first().map(|s| s.color), Some([0x1A, 0x1F, 0x27]));
+        assert_eq!(s.first().map(|s| s.color), Some([0x94, 0x9A, 0xA2]));
         assert!(s.iter().any(|s| s.opacity == 0.5));
     }
 
+    /// Owner's bug (2026-11-10): GNOME showed the dark square around the crystal as black. The
+    /// icon is the crystal alone, on a transparent ground (the title bar shows it on the theme's
+    /// colour too).
     #[test]
-    fn the_icon_is_the_owners_crystal_on_a_rounded_dark_square() {
+    fn the_icon_is_the_owners_crystal_on_a_transparent_ground() {
         let (px, size) = rgba(64);
         assert_eq!(size, 64);
         assert_eq!(px.len(), 64 * 64 * 4);
@@ -276,29 +272,15 @@ mod tests {
             let i = (y * 64 + x) * 4;
             [px[i], px[i + 1], px[i + 2], px[i + 3]]
         };
-        // Rounded corners are transparent; the edge of the square is the dark ground.
-        assert_eq!(at(0, 0)[3], 0);
-        assert_eq!(at(3, 32), [0x1A, 0x1F, 0x27, 255]);
+        // Around the crystal, nothing: no corner, no square.
+        for (x, y) in [(0, 0), (3, 32), (32, 3), (63, 63), (60, 32)] {
+            assert_eq!(at(x, y)[3], 0, "({x}, {y})");
+        }
         // The middle dot is white.
         assert_eq!(at(32, 32), [0xFF, 0xFF, 0xFF, 255]);
         // Out-of-range sizes are clamped.
         assert_eq!(rgba(0).1, 16);
         assert_eq!(rgba(100_000).1, MAX_SIZE);
-    }
-
-    /// Bug "Barre supérieure fusionnée": in the title bar the icon has no ground of its own.
-    #[test]
-    fn the_glyph_has_a_transparent_ground() {
-        let (px, size) = glyph(64);
-        assert_eq!(size, 64);
-        let at = |x: usize, y: usize| {
-            let i = (y * 64 + x) * 4;
-            [px[i], px[i + 1], px[i + 2], px[i + 3]]
-        };
-        // Where the square was dark, nothing; the crystal's middle dot stays white.
-        assert_eq!(at(3, 32)[3], 0);
-        assert_eq!(at(0, 0)[3], 0);
-        assert_eq!(at(32, 32), [0xFF, 0xFF, 0xFF, 255]);
     }
 
     #[test]

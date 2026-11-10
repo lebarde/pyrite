@@ -27,7 +27,6 @@
 //! code. `the_ui_only_paints_nodes_of_the_vocabulary` refuses a colour that doesn't come from the
 //! theme's tree.
 
-pub mod app_icon;
 pub mod bars;
 mod bookmarks;
 pub mod canvas;

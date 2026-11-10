@@ -2447,6 +2447,7 @@ dependencies = [
  "egui",
  "pyrite-agent",
  "pyrite-engine",
+ "pyrite-icon",
  "pyrite-ui",
  "rfd",
  "serde_json",
@@ -2518,6 +2519,13 @@ name = "pyrite-i18n"
 version = "0.5.0"
 
 [[package]]
+name = "pyrite-icon"
+version = "0.5.0"
+dependencies = [
+ "png",
+]
+
+[[package]]
 name = "pyrite-model"
 version = "0.5.0"
 dependencies = [
@@ -2555,6 +2563,7 @@ dependencies = [
  "image",
  "pyrite-engine",
  "pyrite-i18n",
+ "pyrite-icon",
  "serde_json",
 ]
 

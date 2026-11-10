@@ -24,6 +24,7 @@ pub const TABLE: &[(&str, Class)] = &[
     // L0: foundations (units, geometry, small pure helpers)
     ("geom", Class::Layer(0)),
     ("i18n", Class::Layer(0)),
+    ("icon", Class::Layer(0)),
     // L1: the document model and its edit primitives
     ("model", Class::Layer(1)),
     // L2: algorithms and file formats (layout, import/export)

@@ -214,7 +214,7 @@ impl App {
     /// Pyrite's icon on a transparent ground, made once.
     fn icon_texture(&mut self, ctx: &egui::Context) -> Option<egui::TextureHandle> {
         if self.icon.is_none() {
-            let (rgba, size) = crate::app_icon::glyph(64);
+            let (rgba, size) = pyrite_icon::rgba(64);
             let side = size as usize;
             let image = egui::ColorImage::from_rgba_unmultiplied([side, side], &rgba);
             self.icon = Some(ctx.load_texture("pyrite-icon", image, egui::TextureOptions::LINEAR));

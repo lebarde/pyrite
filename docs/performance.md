@@ -26,10 +26,12 @@ and after any change to a hot path, and update the tables below when they move.
   a vault 2 s. `PYRITE_BENCH_SCALE=0.1` runs everything ten times smaller (quick check), `=5`
   looks for the next wall.
 
-Results below: AMD Ryzen 9 9900X (12 cores), 62 GB, Linux, release build, scale 1. The
-second pass (2026-11-10) ran on a machine busy with other work (load ~5): where a number moved
+Results below: AMD Ryzen 9 9900X (12 cores), 62 GB, Linux, release build, scale 1. In the
+second pass (2026-11-10) the numbers varied from one run to the next, most of all those that
+write to the disk (`file.save`, the canvas's commands, which save): where a number moved
 little, both versions were run side by side (`git worktree` of the version before) rather
-than compared with the first pass's table.
+than compared with the first pass's table. (The load average then read about 5: the
+benchmarks' own threads and the builds between them, nothing else running.)
 
 **Profiling.** `perf` (`nix shell nixpkgs#perf`) on the benchmark binaries, built in their
 own folder with symbols and frame pointers:
@@ -52,7 +54,7 @@ then `perf record -g` on one benchmark (`--ignored --exact bench::…`) and `per
 | Search pane: idle, or a keystroke in its query | 264 ms | 10.5 ms | 0.6 ms |
 | Search pane: the search itself | 91 ms | 24–41 ms | 10 ms |
 | Quick Switcher: opening it (every note listed) | 95 ms | 10 ms | 7 ms |
-| Graph of 20,000 notes and 170,000 links, settling | 100 ms | 13 ms | 15–16 ms (busy machine; the version before: 15–17) |
+| Graph of 20,000 notes and 170,000 links, settling | 100 ms | 13 ms | 15–16 ms (the version before, run alongside: 15–17) |
 | Canvas of 10,000 cards, idle or scrolling | 81–85 ms | 12 ms | 5.5 ms |
 
 ## The engine: a command
@@ -71,9 +73,9 @@ then `perf record -g` on one benchmark (`--ignored --exact bench::…`) and `per
 | `text.enter` in a note of 200,000 lines | — | 5.5 ms | 1.2 ms |
 | `edit.undo` in a note of 200,000 lines | 5.4 ms | 5.7 ms | 2.9 ms |
 | `find.replace` all, 200,000 lines | 12 ms | 12 ms | 11 ms |
-| `file.save`, 200,000 lines, atomic | 9.5 ms | 8.6 ms | 10–19 ms (the disk was busy: noise) |
+| `file.save`, 200,000 lines, atomic | 9.5 ms | 8.6 ms | 10–19 ms (varies from run to run: the disk) |
 | `file.exportPdf`, 10,000 lines | 167 ms | 177 ms | 182 ms |
-| `canvas.moveCard`, 10,000 cards (saved) | 5.3 ms | 5.3 ms | 5.5–11 ms (the disk; the version before as much) |
+| `canvas.moveCard`, 10,000 cards (saved) | 5.3 ms | 5.3 ms | 5.5–11 ms (varies with the disk; the version before as much) |
 
 ## What was found and fixed
 
@@ -137,7 +139,7 @@ tick) is bound by reading its cells, not by these.
 
 Ranked by what a person would feel first.
 
-1. **The graph's frame** (15–16 ms on a busy machine, the budget is 16) is mostly the
+1. **The graph's frame** (15–16 ms, the budget is 16) is mostly the
    simulation's tick (6.9 ms, of which the quadtree's build 3.7 ms on one core) and its
    170,000 lines. Building the quadtree on every core (one subtree per quadrant), or ticking
    on a thread of its own while the frame draws the last positions, would leave room.

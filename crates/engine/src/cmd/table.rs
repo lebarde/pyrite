@@ -137,7 +137,7 @@ fn cell_of(text: &str, off: usize) -> Option<usize> {
 /// The table cell the caret is in (not on a delimiter row).
 fn at(s: &Session) -> Option<At> {
     let pos = s.tab.sel.focus;
-    let t = table::tables(&s.tab.doc).into_iter().find(|t| t.blocks.contains(&pos.block))?;
+    let t = table::table_at(&s.tab.doc, pos.block)?;
     if t.role(pos.block) == Some(Role::Delimiter) {
         return None;
     }
@@ -518,10 +518,7 @@ fn align_column(s: &mut Session, v: AlignColumn) -> CmdResult {
 /// The table holding `block` (default: the caret's line).
 fn table_of(s: &Session, block: Option<usize>) -> Result<Table, CmdError> {
     let b = block.unwrap_or(s.tab.sel.focus.block);
-    table::tables(&s.tab.doc)
-        .into_iter()
-        .find(|t| t.blocks.contains(&b))
-        .ok_or_else(|| CmdError::Disabled(format!("line {b} is not in a table")))
+    table::table_at(&s.tab.doc, b).ok_or_else(|| CmdError::Disabled(format!("line {b} is not in a table")))
 }
 
 fn add_row_at_end(s: &mut Session, v: AtEnd) -> CmdResult {
@@ -564,7 +561,7 @@ fn delete_table(s: &mut Session, _: NoParams) -> CmdResult {
 /// The cell a position falls in, as `(row block, cell)`, when it is in a table's row: the
 /// window snaps a click on the syntax between cells into a cell.
 pub fn snap(s: &Session, p: Pos) -> Option<Pos> {
-    let t = table::tables(&s.tab.doc).into_iter().find(|t| t.blocks.contains(&p.block))?;
+    let t = table::table_at(&s.tab.doc, p.block)?;
     if t.role(p.block) == Some(Role::Delimiter) {
         return None;
     }

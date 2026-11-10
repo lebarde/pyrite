@@ -141,8 +141,48 @@ fn is_row(doc: &Document, i: usize) -> bool {
 /// Every table of the document, in order.
 pub fn tables(doc: &Document) -> Vec<Table> {
     let mut out = Vec::new();
+    scan(doc, 0, |t| {
+        out.push(t);
+        true
+    });
+    out
+}
+
+/// The table holding `block`, if any: [`tables`]' answer for it without reading the whole
+/// note (asked at every frame, for the commands' state, on notes of 200,000 lines). The scan
+/// starts after the last two lines before `block` that are not rows: no table holds them (a
+/// table is a header row, its delimiter, then rows), so what follows doesn't depend on what
+/// came before.
+pub fn table_at(doc: &Document, block: usize) -> Option<Table> {
+    if block >= doc.blocks.len() {
+        return None;
+    }
+    let mut from = block;
+    while from >= 2 && (is_row(doc, from - 1) || is_row(doc, from - 2)) {
+        from -= 1;
+    }
+    if from == 1 && is_row(doc, 0) {
+        from = 0;
+    }
+    let mut found = None;
+    scan(doc, from, |t| {
+        if t.blocks.start > block {
+            return false;
+        }
+        if t.blocks.contains(&block) {
+            found = Some(t);
+            return false;
+        }
+        true
+    });
+    found
+}
+
+/// The tables from line `from` on, in order, to `each` until it answers `false`. Stops too
+/// once past every line `each` could want: callers that look for one line stop themselves.
+fn scan(doc: &Document, from: usize, mut each: impl FnMut(Table) -> bool) {
     let n = doc.blocks.len();
-    let mut i = 0usize;
+    let mut i = from;
     while i.saturating_add(1) < n {
         let header = doc.block(i).map(|b| b.text.as_str()).unwrap_or("");
         let next = i.saturating_add(1);
@@ -159,14 +199,34 @@ pub fn tables(doc: &Document) -> Vec<Table> {
         while end < n && is_row(doc, end) {
             end = end.saturating_add(1);
         }
-        out.push(Table { blocks: i..end, aligns });
+        if !each(Table { blocks: i..end, aligns }) {
+            return;
+        }
         i = end;
     }
-    out
 }
 
 #[cfg(test)]
 mod tests {
+
+    proptest! {
+        /// The table around one line is the one the whole note's scan finds there.
+        #[test]
+        fn the_table_at_a_line_is_the_one_the_full_scan_finds(
+            lines in proptest::collection::vec(prop_oneof![
+                Just("| a | b |"), Just("|---|---|"), Just("| - |"), Just("a | b"), Just("x"), Just(""),
+                Just("```"), Just("|:-|-:|"), Just("| 1 | 2 |"),
+            ], 0..24)
+        ) {
+            let d = Document::from_text(&lines.join("\n")).unwrap_or_default();
+            let all = tables(&d);
+            for b in 0..d.blocks.len() + 1 {
+                let want = all.iter().find(|t| t.blocks.contains(&b)).cloned();
+                prop_assert_eq!(table_at(&d, b), want, "line {}", b);
+            }
+        }
+    }
+
     use super::*;
     use proptest::prelude::*;
 

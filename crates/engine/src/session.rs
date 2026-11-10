@@ -94,10 +94,11 @@ impl Default for Workspace {
 }
 
 /// One undo step: the state *before* a command. Shared, so cloning the stacks is cheap.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub(crate) struct Snapshot {
     pub label: &'static str,
-    pub doc: Document,
+    /// Shared with the rollback of the command that took it (one copy of the note, not two).
+    pub doc: Arc<Document>,
     pub sel: Selection,
     pub others: Vec<Selection>,
 }
@@ -105,7 +106,9 @@ pub(crate) struct Snapshot {
 /// Everything a failed command must put back: the active tab whole (note, selection, undo,
 /// graph, canvas) and the window's layout.
 struct Rollback {
+    /// The tab without its note (`doc` is it).
     tab: crate::tabs::Tab,
+    doc: Arc<Document>,
     workspace: Workspace,
 }
 
@@ -350,7 +353,14 @@ impl Session {
         if self.depth >= MAX_DEPTH {
             return Err(CmdError::Failed(format!("{id}: commands nested too deep")));
         }
-        let rollback = spec.mutates.then(|| Rollback { tab: self.tab.clone(), workspace: self.workspace });
+        // The note is copied once (its lines are shared, the list of them is not): for the
+        // rollback and the undo step both. On a note of 200,000 lines a copy is a millisecond.
+        let rollback = spec.mutates.then(|| {
+            let doc = std::mem::replace(&mut self.tab.doc, Document::new());
+            let tab = self.tab.clone();
+            self.tab.doc = doc;
+            Rollback { tab, doc: Arc::new(self.tab.doc.clone()), workspace: self.workspace }
+        });
         // One undo step per top-level command; consecutive typing joins one step.
         let joins_typing = spec.joins_typing && self.tab.typing_open;
         // A command that loads a document starts a fresh history: no step to undo it.
@@ -359,9 +369,10 @@ impl Session {
         // note, undo history and dirty flag are its own, not this command's result.
         let tab = self.tab.id;
         if checkpoint {
+            let doc = rollback.as_ref().map_or_else(|| Arc::new(self.tab.doc.clone()), |r| Arc::clone(&r.doc));
             self.tab.history.push(Arc::new(Snapshot {
                 label: spec.label,
-                doc: self.tab.doc.clone(),
+                doc,
                 sel: self.tab.sel,
                 others: self.tab.others.clone(),
             }));
@@ -394,12 +405,16 @@ impl Session {
             Ok(_) => {
                 if spec.mutates {
                     self.tab.doc.ensure_nonempty();
-                    // Kinds follow the text: a command that typed `# ` made a heading.
-                    self.tab.doc.reclassify();
+                    // Kinds follow the text: a command that typed `# ` made a heading. Only the
+                    // lines it changed (and what a fence there reaches) are classified again.
+                    match &rollback {
+                        Some(r) => self.tab.doc.reclassify_changed(&r.doc.blocks),
+                        None => self.tab.doc.reclassify(),
+                    }
                     // A note with a file takes its title from the file's name: renaming it is
                     // no edit of its text.
                     let titled = self.tab.path.is_none();
-                    let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.tab.doc, &self.tab.doc, titled));
+                    let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.tab.doc, titled));
                     if self.tab.id != tab {
                         self.loaded = false;
                     } else if std::mem::take(&mut self.loaded) {
@@ -449,7 +464,9 @@ impl Session {
                     // Never put this note back into another tab (commands switch tabs last,
                     // after everything that can fail; this is the safety net).
                 } else if let Some(r) = rollback {
+                    // The tab first: its undo step held the note too.
                     self.tab = r.tab;
+                    self.tab.doc = Arc::unwrap_or_clone(r.doc);
                     self.workspace = r.workspace;
                 } else if checkpoint {
                     self.tab.history.pop();

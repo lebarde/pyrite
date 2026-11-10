@@ -145,6 +145,8 @@ pub struct App {
     history: Option<History>,
     /// Text a command copied, for the system clipboard at the next frame.
     copied: Option<String>,
+    /// The status bar's word count, counted again only for the lines that changed.
+    words: std::cell::RefCell<pyrite_engine::model::WordCounter>,
     /// When the document was last changed from the window (for autosave), in egui time.
     last_edit: Option<f64>,
     now: f64,
@@ -231,6 +233,7 @@ impl App {
             picking: None,
             recent: Vec::new(),
             copied: None,
+            words: Default::default(),
             agent_window: false,
             history: None,
             suggest: suggest::Suggest::default(),
@@ -278,7 +281,7 @@ impl App {
         let mut parts = Vec::new();
         let tab = &self.session.tab;
         if tab.graph_view.is_none() && tab.canvas.is_none() && !self.shows_empty_tab() {
-            let words = tab.doc.word_count();
+            let words = self.words.borrow_mut().count(&tab.doc);
             parts.push(fill(trn("{n} word", "{n} words", words as u64), &[("n", &words)]));
             parts.push(
                 match self.session.appearance.mode {

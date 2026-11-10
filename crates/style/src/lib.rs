@@ -571,10 +571,13 @@ fn match_from(parts: &[(Compound, Combinator)], pi: usize, path: &[Node<'_>], ni
 }
 
 /// Memoized styles by path, invalidated when the theme changes. One per painter.
+///
+/// A path asked for before costs one lookup of its key (its nodes written out, hashed with
+/// [`KeyHasher`]) and no allocation: a frame asks for thousands.
 #[derive(Debug, Default)]
 pub struct StyleCache {
     version: u64,
-    map: HashMap<String, Arc<ComputedStyle>>,
+    map: HashMap<String, Arc<ComputedStyle>, std::hash::BuildHasherDefault<KeyHasher>>,
     key: String,
 }
 
@@ -587,10 +590,38 @@ impl StyleCache {
     /// The style of `path`'s last node. Each prefix of the path is cached too, so siblings
     /// share their ancestors' work.
     pub fn get(&mut self, theme: &Theme, path: &[Node<'_>]) -> Arc<ComputedStyle> {
+        match path.split_first() {
+            Some((root, rest)) => self.get_under(theme, *root, rest),
+            None => Arc::new(ComputedStyle::default()),
+        }
+    }
+
+    /// [`StyleCache::get`] of `root` followed by `path`, without making that path.
+    pub fn get_under(&mut self, theme: &Theme, root: Node<'_>, path: &[Node<'_>]) -> Arc<ComputedStyle> {
         if self.version != theme.version || self.map.len() > MAX_CACHE {
             self.map.clear();
             self.version = theme.version;
         }
+        let mut key = std::mem::take(&mut self.key);
+        key.clear();
+        root.key(&mut key);
+        for node in path.iter().take(MAX_DEPTH.saturating_sub(1)) {
+            key.push('>');
+            node.key(&mut key);
+        }
+        let hit = self.map.get(key.as_str()).map(Arc::clone);
+        self.key = key;
+        if let Some(hit) = hit {
+            return hit;
+        }
+        let mut full = Vec::with_capacity(path.len().saturating_add(1));
+        full.push(root);
+        full.extend_from_slice(path);
+        self.compute_prefixes(theme, &full)
+    }
+
+    /// A path not cached: each prefix from the cache or cascaded, and cached.
+    fn compute_prefixes(&mut self, theme: &Theme, path: &[Node<'_>]) -> Arc<ComputedStyle> {
         let mut key = std::mem::take(&mut self.key);
         key.clear();
         let mut style: Arc<ComputedStyle> = Arc::new(ComputedStyle::default());
@@ -601,7 +632,7 @@ impl StyleCache {
                 key.push('>');
             }
             node.key(&mut key);
-            style = match self.map.get(&key) {
+            style = match self.map.get(key.as_str()) {
                 Some(hit) => Arc::clone(hit),
                 None => {
                     let computed = Arc::new(theme.cascade(prefix, &style, root_size));
@@ -615,6 +646,29 @@ impl StyleCache {
         }
         self.key = key;
         style
+    }
+}
+
+/// The hash of a [`StyleCache`] key: short strings the program writes (tags and classes, not
+/// what a document says), so a fast multiply-rotate hash rather than the default SipHash,
+/// which resists keys chosen to collide and costs several times more.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct KeyHasher(u64);
+
+impl std::hash::Hasher for KeyHasher {
+    fn write(&mut self, bytes: &[u8]) {
+        const K: u64 = 0x517c_c1b7_2722_0a95;
+        let (words, rest) = bytes.as_chunks::<8>();
+        for w in words {
+            self.0 = (self.0.rotate_left(5) ^ u64::from_le_bytes(*w)).wrapping_mul(K);
+        }
+        for &b in rest {
+            self.0 = (self.0.rotate_left(5) ^ u64::from(b)).wrapping_mul(K);
+        }
+    }
+
+    fn finish(&self) -> u64 {
+        self.0
     }
 }
 

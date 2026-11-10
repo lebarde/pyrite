@@ -112,7 +112,8 @@ fn enter(s: &mut Session, _: NoParams) -> CmdResult {
         end = s.tab.doc.insert_text(end, &prefix)?;
     }
     s.tab.sel = Selection::caret(end);
-    s.tab.doc.reclassify();
+    // The selection is gone into `at`'s line, which Enter split down to `end`'s.
+    s.tab.doc.reclassify_range(at.block..end.block.saturating_add(1));
     crate::cmd::smart_lists::renumber(s, end.block, false)?;
     Ok(json!({"caret": s.tab.sel.focus}))
 }

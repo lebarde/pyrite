@@ -586,14 +586,57 @@ impl Document {
             while fence.next_if(|f| f.lines.end <= i).is_some() {}
             let in_code = fence.peek().is_some_and(|f| f.lines.contains(&i));
             let kind = if in_code { BlockKind::CodeBlock } else { line::classify(&b.text).kind };
-            let folds = kind.heading_level().is_some() || kind == BlockKind::Quote || kind.is_list_item();
-            if b.kind != kind || (b.folded && !folds) {
-                let m = Arc::make_mut(b);
-                m.kind = kind;
-                // Only a heading or a list item folds (and a callout's first line, a quote, flips its fold):
-                // a line that stopped being one unfolds.
-                m.folded &= folds;
+            set_kind(b, kind);
+        }
+    }
+
+    /// [`Document::reclassify`] after an edit of `before` (the document as it was, classified;
+    /// its blocks are shared with this one where unchanged): only the lines that changed, and
+    /// those after them a fence opened or closed there reaches. A keystroke in a note of
+    /// 200,000 lines classifies a few lines, not all of them.
+    pub fn reclassify_changed(&mut self, before: &[Arc<Block>]) {
+        let (old, new) = (before, &self.blocks);
+        let start = old.iter().zip(new).take_while(|(a, b)| Arc::ptr_eq(a, b)).count();
+        let room = old.len().min(new.len()).saturating_sub(start);
+        let end = old.iter().rev().zip(new.iter().rev()).take(room).take_while(|(a, b)| Arc::ptr_eq(a, b)).count();
+        let changed = start..new.len().saturating_sub(end);
+        if changed.is_empty() && old.len() == new.len() {
+            return;
+        }
+        self.reclassify_range(changed);
+    }
+
+    /// [`Document::reclassify`] when only the lines `changed` were edited, added or removed
+    /// (the others keep the kinds a full pass gave them). The fence state before `changed` is
+    /// read from the kinds above it; the pass goes on past `changed` until a line that is
+    /// outside a code block both before and after the edit: from there on nothing can differ.
+    pub fn reclassify_range(&mut self, changed: Range<usize>) {
+        let n = self.blocks.len();
+        let from = changed.start.min(n);
+        // The code lines just above: their first one opened a fence outside any code block.
+        let mut top = from;
+        while top > 0 && self.blocks.get(top - 1).is_some_and(|b| b.kind == BlockKind::CodeBlock) {
+            top -= 1;
+        }
+        let mut open: Option<(u8, usize)> = None;
+        for b in self.blocks.get(top..from).unwrap_or(&[]) {
+            open = next_fence(open, &b.text).1;
+        }
+        for i in from..n {
+            let Some(b) = self.blocks.get_mut(i) else { break };
+            // An unchanged line outside code, before the edit (its kind says) and after it:
+            // the rest is as the full pass left it.
+            if i >= changed.end
+                && open.is_none()
+                && b.kind != BlockKind::CodeBlock
+                && line::fence_open(&b.text).is_none()
+            {
+                break;
             }
+            let (in_code, next) = next_fence(open, &b.text);
+            open = next;
+            let kind = if in_code { BlockKind::CodeBlock } else { line::classify(&b.text).kind };
+            set_kind(b, kind);
         }
     }
 
@@ -803,7 +846,7 @@ impl Document {
 
     /// Words of content: list markers, heading hashes and quote marks don't count.
     pub fn word_count(&self) -> usize {
-        self.blocks.iter().map(|b| b.content().split_whitespace().count()).fold(0usize, usize::saturating_add)
+        self.blocks.iter().map(|b| block_words(b)).fold(0usize, usize::saturating_add)
     }
 
     /// Re-establish the invariants after an operation that may have broken them.
@@ -828,8 +871,127 @@ impl Document {
     }
 }
 
+/// Give a block its kind. Blocks whose kind is unchanged are not touched (undo snapshots
+/// keep sharing them).
+fn set_kind(b: &mut Arc<Block>, kind: BlockKind) {
+    let folds = kind.heading_level().is_some() || kind == BlockKind::Quote || kind.is_list_item();
+    if b.kind != kind || (b.folded && !folds) {
+        let m = Arc::make_mut(b);
+        m.kind = kind;
+        // Only a heading or a list item folds (and a callout's first line, a quote, flips its fold):
+        // a line that stopped being one unfolds.
+        m.folded &= folds;
+    }
+}
+
+/// One line through [`line::fences`]' rule: whether it is part of a code block, and the fence
+/// open after it.
+fn next_fence(open: Option<(u8, usize)>, text: &str) -> (bool, Option<(u8, usize)>) {
+    match open {
+        Some(f) if line::fence_closes(text, f) => (true, None),
+        Some(f) => (true, Some(f)),
+        None => match line::fence_open(text) {
+            Some(f) => (true, Some(f)),
+            None => (false, None),
+        },
+    }
+}
+
+fn block_words(b: &Block) -> usize {
+    b.content().split_whitespace().count()
+}
+
+/// [`Document::word_count`], kept up to date for a document shown at every frame (the status
+/// bar): only the lines that changed since the last count are counted again, found by their
+/// blocks' addresses (as a note's structure is kept). It holds the blocks it counted, so an
+/// address can't be reused by a new block meanwhile.
+#[derive(Debug, Default)]
+pub struct WordCounter {
+    blocks: Vec<Arc<Block>>,
+    counts: Vec<usize>,
+    total: usize,
+}
+
+impl WordCounter {
+    /// The document's word count.
+    pub fn count(&mut self, doc: &Document) -> usize {
+        let (old, new) = (&self.blocks, &doc.blocks);
+        let start = old.iter().zip(new).take_while(|(a, b)| Arc::ptr_eq(a, b)).count();
+        let room = old.len().min(new.len()).saturating_sub(start);
+        let end = old.iter().rev().zip(new.iter().rev()).take(room).take_while(|(a, b)| Arc::ptr_eq(a, b)).count();
+        let (gone, came) = (start..old.len().saturating_sub(end), start..new.len().saturating_sub(end));
+        if gone.is_empty() && came.is_empty() {
+            return self.total;
+        }
+        let was: usize = self.counts.get(gone.clone()).unwrap_or(&[]).iter().fold(0, |a, &n| a.saturating_add(n));
+        let counted: Vec<usize> = new.get(came.clone()).unwrap_or(&[]).iter().map(|b| block_words(b)).collect();
+        let now = counted.iter().fold(0usize, |a, &n| a.saturating_add(n));
+        self.total = self.total.saturating_sub(was).saturating_add(now);
+        if gone.end <= self.counts.len() && gone.end <= self.blocks.len() {
+            self.counts.splice(gone.clone(), counted);
+            self.blocks.splice(gone, new.get(came).unwrap_or(&[]).iter().cloned());
+        } else {
+            self.blocks = new.clone();
+            self.counts = new.iter().map(|b| block_words(b)).collect();
+            self.total = self.counts.iter().fold(0, |a, &n| a.saturating_add(n));
+        }
+        self.total
+    }
+}
+
 #[cfg(test)]
 mod tests {
+
+    proptest::proptest! {
+        /// Classifying only what an edit changed gives what classifying every line gives.
+        #[test]
+        fn reclassifying_what_changed_is_reclassifying_everything(
+            lines in proptest::collection::vec(proptest::prop_oneof![
+                proptest::strategy::Just("```"), proptest::strategy::Just("~~~"), proptest::strategy::Just("```rust"),
+                proptest::strategy::Just("# h"), proptest::strategy::Just("- item"), proptest::strategy::Just("text"),
+                proptest::strategy::Just("> q"), proptest::strategy::Just(""), proptest::strategy::Just("````"),
+            ], 0..20),
+            at in 0usize..24, off in 0usize..8, insert in proptest::prop_oneof![
+                proptest::strategy::Just("```"), proptest::strategy::Just("\n```\n"), proptest::strategy::Just("x"),
+                proptest::strategy::Just("\n"), proptest::strategy::Just("# "), proptest::strategy::Just("~~~\nz"),
+                proptest::strategy::Just("`"),
+            ],
+            delete in 0usize..4,
+        ) {
+            let before = Document::from_text(&lines.join("\n")).unwrap_or_default();
+            let mut edited = before.clone();
+            let b = at.min(edited.blocks.len().saturating_sub(1));
+            let len = edited.blocks.get(b).map_or(0, |x| x.text.len());
+            let p = Pos::new(b, off.min(len));
+            if delete > 0 {
+                let e = (b + delete).min(edited.blocks.len().saturating_sub(1));
+                let _ = edited.delete_range(p, Pos::new(e, 0));
+            }
+            let _ = edited.insert_text(p, insert);
+            let mut full = edited.clone();
+            full.reclassify();
+            edited.reclassify_changed(&before.blocks);
+            let kinds = |d: &Document| d.blocks.iter().map(|b| (b.kind, b.folded)).collect::<Vec<_>>();
+            proptest::prop_assert_eq!(kinds(&edited), kinds(&full));
+        }
+    }
+
+    #[test]
+    fn the_word_counter_follows_edits_as_a_full_count_would() {
+        let mut doc = Document::from_text("# Title here\n- one two\n\nthree four five").unwrap_or_default();
+        let mut wc = WordCounter::default();
+        assert_eq!(wc.count(&doc), doc.word_count());
+        let _ = doc.insert_text(Pos::new(3, 0), "six seven ");
+        assert_eq!(wc.count(&doc), doc.word_count());
+        let _ = doc.insert_text(Pos::new(1, 9), "\nnew line words");
+        assert_eq!(wc.count(&doc), doc.word_count());
+        let _ = doc.delete_range(Pos::new(0, 0), Pos::new(2, 3));
+        assert_eq!(wc.count(&doc), doc.word_count());
+        let other = Document::from_text("a b").unwrap_or_default();
+        assert_eq!(wc.count(&other), 2);
+        assert_eq!(wc.count(&doc), doc.word_count());
+    }
+
     use super::*;
     use proptest::prelude::*;
 

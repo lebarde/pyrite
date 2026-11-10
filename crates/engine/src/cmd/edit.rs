@@ -70,38 +70,33 @@ pub fn specs() -> Vec<CommandSpec> {
 
 fn undo(s: &mut Session, _: NoParams) -> CmdResult {
     let snap = s.tab.history.pop().ok_or_else(|| CmdError::Disabled("nothing to undo".into()))?;
-    s.tab.redo.push(Arc::new(Snapshot {
-        label: snap.label,
-        doc: s.tab.doc.clone(),
-        sel: s.tab.sel,
-        others: s.tab.others.clone(),
-    }));
-    restore(s, &snap);
-    Ok(json!({"undone": snap.label}))
+    let label = snap.label;
+    let now = swap(s, snap);
+    s.tab.redo.push(Arc::new(now));
+    Ok(json!({"undone": label}))
 }
 
 fn redo(s: &mut Session, _: NoParams) -> CmdResult {
     let snap = s.tab.redo.pop().ok_or_else(|| CmdError::Disabled("nothing to redo".into()))?;
-    s.tab.history.push(Arc::new(Snapshot {
-        label: snap.label,
-        doc: s.tab.doc.clone(),
-        sel: s.tab.sel,
-        others: s.tab.others.clone(),
-    }));
-    restore(s, &snap);
-    Ok(json!({"redone": snap.label}))
+    let label = snap.label;
+    let now = swap(s, snap);
+    s.tab.history.push(Arc::new(now));
+    Ok(json!({"redone": label}))
 }
 
-/// Put a snapshot's text and selection back. A note with a file keeps its title: it is the
-/// file's name (renamed since, maybe), not part of the text.
-fn restore(s: &mut Session, snap: &Snapshot) {
-    let title = std::mem::take(&mut s.tab.doc.title);
-    s.tab.doc = snap.doc.clone();
+/// Put a snapshot's text and selection back, and answer what they replaced, as a snapshot
+/// of the same step. The notes move, they are not copied. A note with a file keeps its
+/// title: it is the file's name (renamed since, maybe), not part of the text.
+fn swap(s: &mut Session, snap: Arc<Snapshot>) -> Snapshot {
+    let snap = Arc::unwrap_or_clone(snap);
+    let mut doc = Arc::unwrap_or_clone(snap.doc);
     if s.tab.path.is_some() {
-        s.tab.doc.title = title;
+        doc.title = std::mem::take(&mut s.tab.doc.title);
     }
-    s.tab.sel = snap.sel;
-    s.tab.others = snap.others.clone();
+    let old = std::mem::replace(&mut s.tab.doc, doc);
+    let sel = std::mem::replace(&mut s.tab.sel, snap.sel);
+    let others = std::mem::replace(&mut s.tab.others, snap.others);
+    Snapshot { label: snap.label, doc: Arc::new(old), sel, others }
 }
 
 fn repeat(s: &mut Session, _: NoParams) -> CmdResult {

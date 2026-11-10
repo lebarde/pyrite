@@ -214,12 +214,13 @@ enum Face {
 /// "sans" are sans (before "serif": `sans-serif` has both), the mono ones mono, the other serif
 /// ones (`serif`, Libertinus Serif) serif; a bundled family by its own name (Liberation Sans).
 fn face_of(name: &str) -> Option<Face> {
-    let f = name.to_ascii_lowercase();
-    if f.contains("mono") || f.contains("courier") {
+    // (Asked for each text run of each frame: no lowercase copy.)
+    let has = |word: &str| name.as_bytes().windows(word.len()).any(|w| w.eq_ignore_ascii_case(word.as_bytes()));
+    if has("mono") || has("courier") {
         Some(Face::Mono)
-    } else if f.contains("sans") || f.contains("liberation") {
+    } else if has("sans") || has("liberation") {
         Some(Face::Sans)
-    } else if f.contains("serif") || f.contains("libertinus") {
+    } else if has("serif") || has("libertinus") {
         Some(Face::Serif)
     } else {
         None
@@ -246,21 +247,38 @@ fn family_among(s: &ComputedStyle, named: bool, system: &[SystemFamily]) -> Font
     if !named {
         return if face == Face::Mono { FontFamily::Monospace } else { FontFamily::Proportional };
     }
-    let name = match (face, bold, s.italic) {
+    let slot = match (face, bold, s.italic) {
         // Liberation Mono has no italic.
-        (Face::Mono, true, _) => "mono-bold",
-        (Face::Mono, false, _) => "mono",
-        (Face::Sans, true, true) => "sans-bold-italic",
-        (Face::Sans, true, false) => "sans-bold",
-        (Face::Sans, false, true) => "sans-italic",
-        (Face::Sans, false, false) => "sans",
-        (Face::Serif, true, true) => "serif-bold-italic",
-        (Face::Serif, true, false) => "serif-bold",
-        (Face::Serif, false, true) => "serif-italic",
-        (Face::Serif, false, false) => "serif",
+        (Face::Mono, true, _) => 1,
+        (Face::Mono, false, _) => 0,
+        (Face::Sans, true, true) => 5,
+        (Face::Sans, true, false) => 4,
+        (Face::Sans, false, true) => 3,
+        (Face::Sans, false, false) => 2,
+        (Face::Serif, true, true) => 9,
+        (Face::Serif, true, false) => 8,
+        (Face::Serif, false, true) => 7,
+        (Face::Serif, false, false) => 6,
     };
-    FontFamily::Name(name.into())
+    // Made once: a family's name is shared, not allocated for each text run.
+    static FAMILIES: std::sync::OnceLock<Vec<FontFamily>> = std::sync::OnceLock::new();
+    let families = FAMILIES.get_or_init(|| BUNDLED_FAMILIES.iter().map(|n| FontFamily::Name((*n).into())).collect());
+    families.get(slot).cloned().unwrap_or(FontFamily::Proportional)
 }
+
+/// The bundled families' names, in the order [`family_among`] numbers them.
+const BUNDLED_FAMILIES: [&str; 10] = [
+    "mono",
+    "mono-bold",
+    "sans",
+    "sans-italic",
+    "sans-bold",
+    "sans-bold-italic",
+    "serif",
+    "serif-italic",
+    "serif-bold",
+    "serif-bold-italic",
+];
 
 /// The family rendered math is painted in (STIX Two Math, once loaded).
 pub fn math_family(named: bool) -> FontFamily {
@@ -428,10 +446,7 @@ impl Look {
             }
         }
         let root_class = [self.theme.scheme_class()];
-        let mut full: Vec<Node<'_>> = Vec::with_capacity(path.len().saturating_add(1));
-        full.push(Node::with("app", &root_class));
-        full.extend_from_slice(path);
-        self.cache.get(&self.theme, &full)
+        self.cache.get_under(&self.theme, Node::with("app", &root_class), path)
     }
 
     /// egui's own widgets (windows, buttons, text fields, scroll bars) from the theme, once

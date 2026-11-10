@@ -152,6 +152,10 @@ pub struct SearchPane {
     /// The replace row is open, with what replaces the query's hits.
     replacing: bool,
     replacement: String,
+    /// The height of each line of the results drawn so far (by note and line), at
+    /// `heights_width`: a line out of view takes its place without being laid out.
+    heights: std::collections::HashMap<(usize, usize), f32>,
+    heights_width: f32,
 }
 
 impl SearchPane {
@@ -223,6 +227,7 @@ impl SearchPane {
             self.waiting = None;
             self.key = Some(key);
             self.error = None;
+            self.heights.clear();
             self.results = if self.query.trim().is_empty() {
                 Vec::new()
             } else {
@@ -259,19 +264,34 @@ impl SearchPane {
         let mut ask = self.replace_row(ui, look);
         let mark = look.style(&[crate::editor::EDITOR, Node::new("p"), Node::new("mark")]);
         let item = look.style(&[EXPLORER, Node::new("item")]);
+        let heights = &mut self.heights;
+        let heights_width = &mut self.heights_width;
+        // A line not measured yet: one row of the snippets' font.
+        let one_row = look.font(&item).size * 0.9 * 1.3 + 6.0;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            for r in &self.results {
-                let path = at(r, "path").as_str().unwrap_or("").to_string();
+            let w = ui.available_width();
+            if *heights_width != w {
+                heights.clear();
+                *heights_width = w;
+            }
+            for (ri, r) in self.results.iter().enumerate() {
+                let path = at(r, "path").as_str().unwrap_or("");
                 let name = at(r, "name").as_str().unwrap_or("");
-                let matches = at(r, "matches").as_array().cloned().unwrap_or_default();
+                let matches = at(r, "matches").as_array().map_or(&[][..], Vec::as_slice);
                 let count = if matches.is_empty() { String::new() } else { matches.len().to_string() };
                 let resp = row(ui, look, EXPLORER, &["note"], 0.0, name, &count, None);
                 if resp.middle_clicked() || resp.clicked() && ui.input(|i| i.modifiers.command) {
-                    ask = Some(Ask::OpenInNewTab(path.clone()));
+                    ask = Some(Ask::OpenInNewTab(path.to_string()));
                 } else if resp.clicked() {
-                    ask = Some(Ask::Open(path.clone()));
+                    ask = Some(Ask::Open(path.to_string()));
                 }
-                for m in matches.iter().take(8) {
+                for (mi, m) in matches.iter().take(8).enumerate() {
+                    // Out of view (most of 200 notes' lines): its place only.
+                    let h = heights.get(&(ri, mi)).copied().unwrap_or(one_row);
+                    if !ui.is_rect_visible(egui::Rect::from_min_size(ui.cursor().min, vec2(w, h))) {
+                        ui.allocate_exact_size(vec2(w, h), Sense::hover());
+                        continue;
+                    }
                     let text = at(m, "text").as_str().unwrap_or("");
                     let block = at(m, "block").as_u64().unwrap_or(0) as usize;
                     let ranges: Vec<(usize, usize)> = at(m, "ranges")
@@ -280,8 +300,10 @@ impl SearchPane {
                         .flatten()
                         .filter_map(|r| Some((r.get(0)?.as_u64()? as usize, r.get(1)?.as_u64()? as usize)))
                         .collect();
-                    if snippet_row(ui, look, &item, &mark, text, &ranges).clicked() {
-                        ask = Some(Ask::Find(path.clone(), block));
+                    let resp = snippet_row(ui, look, &item, &mark, text, &ranges);
+                    heights.insert((ri, mi), resp.rect.height());
+                    if resp.clicked() {
+                        ask = Some(Ask::Find(path.to_string(), block));
                     }
                 }
                 ui.add_space(4.0);

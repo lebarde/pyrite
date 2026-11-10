@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 
 use super::graph::{Dir, Edge, End, Graph, Group, Node, RANK_GAP, Stroke, Tip};
-use super::{Error, MAX_DEPTH, MAX_EDGES, MAX_GROUPS, MAX_NODES, Outline, label_lines};
+use super::{Error, MAX_DEPTH, MAX_EDGES, MAX_GROUPS, MAX_NODES, Outline, err, label_lines};
 
 struct Parser {
     fc: Graph,
@@ -17,10 +17,6 @@ struct Parser {
     defined: Vec<bool>,
     stack: Vec<usize>,
     line: usize,
-}
-
-fn err<T>(line: usize, m: impl Into<String>) -> Result<T, Error> {
-    Err(Error::new(line, m))
 }
 
 fn is_id_char(c: char) -> bool {

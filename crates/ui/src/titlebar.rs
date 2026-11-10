@@ -14,6 +14,7 @@ use pyrite_engine::window::Request;
 use pyrite_i18n::{fill, tr};
 use serde_json::{Value, json};
 
+use crate::at;
 use crate::look;
 use crate::{App, icons, tabs};
 
@@ -33,11 +34,6 @@ const GAP: f32 = 8.0;
 enum Footer {
     Run(&'static str, Value),
     ManageVaults,
-}
-
-/// A field of a command's answer (null when missing).
-fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
-    v.get(k).unwrap_or(&Value::Null)
 }
 
 impl App {

@@ -249,11 +249,7 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
             let port = port.ok_or_else(|| Failure::Usage("serve --control PORT".into()))?;
             let mut session = Session::new(sample::sample_document());
             vault.open(&mut session)?;
-            session.agents.channel = Some(pyrite_engine::agents::Channel {
-                kind: "control".into(),
-                port: Some(port),
-                key_file: pyrite_agent::control::key_path(port).map(|p| p.display().to_string()),
-            });
+            session.agents.channel = Some(pyrite_agent::control::channel(port));
             let session = Arc::new(Mutex::new(session));
             pyrite_agent::control::serve(pyrite_agent::control::session_handler(session), port).map_err(Failure::Run)
         }

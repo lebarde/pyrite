@@ -106,11 +106,7 @@ fn main() -> ExitCode {
         Err(code) => return code,
     };
     if let Some(port) = control {
-        session.agents.channel = Some(pyrite_engine::agents::Channel {
-            kind: "control".into(),
-            port: Some(port),
-            key_file: pyrite_agent::control::key_path(port).map(|p| p.display().to_string()),
-        });
+        session.agents.channel = Some(pyrite_agent::control::channel(port));
     }
     let saved = window::file().and_then(|f| window::read(&f));
     pyrite_engine::log::debug(&format!("window as it was left: {saved:?}"));

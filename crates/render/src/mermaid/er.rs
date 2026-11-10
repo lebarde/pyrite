@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 
 use super::graph::{Dir, Edge, End, Graph, Node, ROOMY_RANK_GAP, Stroke, Table, Tip};
-use super::{Error, MAX_EDGES, MAX_NODES, Outline, clip, label_lines, relation_line};
+use super::{Error, MAX_EDGES, MAX_NODES, Outline, clip, err, label_lines, relation_line};
 
 /// The most attributes of an entity shown (the source's lines already bound the total).
 const MAX_ATTRIBUTES: usize = 200;
@@ -17,10 +17,6 @@ struct Parser {
     /// The entity whose `{ … }` is being read.
     body: Option<usize>,
     line: usize,
-}
-
-fn err<T>(line: usize, m: impl Into<String>) -> Result<T, Error> {
-    Err(Error::new(line, m))
 }
 
 /// The crow's foot of a cardinality written on the left of the line.

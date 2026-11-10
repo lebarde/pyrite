@@ -40,6 +40,16 @@ pub fn key_path(port: u16) -> Option<PathBuf> {
     profile_dir().map(|d| d.join(format!("control-key.local-{port}")))
 }
 
+/// What the session tells of a control channel on `port` (`tools.agentControl`): the port and
+/// where its key is, never the key.
+pub fn channel(port: u16) -> pyrite_engine::agents::Channel {
+    pyrite_engine::agents::Channel {
+        kind: "control".into(),
+        port: Some(port),
+        key_file: key_path(port).map(|p| p.display().to_string()),
+    }
+}
+
 /// 256 random bits as hex.
 pub fn new_key() -> Result<String, String> {
     let mut bytes = [0u8; 32];

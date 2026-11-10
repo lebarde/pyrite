@@ -977,17 +977,6 @@ fn dist_to_segment(p: Pos2, a: Pos2, b: Pos2) -> f32 {
 const BOARD_BUTTON: f32 = 64.0;
 
 fn icon_button(ui: &mut egui::Ui, look: &mut Look, icon: &str, tip: &str, enabled: bool, side: f32) -> egui::Response {
-    let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
-    let state = if !enabled {
-        State::DISABLED
-    } else if resp.hovered() {
-        State::HOVER
-    } else {
-        0
-    };
-    let style: std::sync::Arc<ComputedStyle> = look.style(&[Node::new("toolbar"), Node::new("button").state(state)]);
-    paint_box(ui.painter(), rect, &style);
-    crate::icons::paint(icon, ui.painter(), rect.shrink(side / 8.0), tint(style.color, &style));
-    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, tip));
-    resp.on_hover_text(tip)
+    let button = crate::button::IconButton::new(Node::new("toolbar"), icon, tip, side);
+    button.inset(side / 8.0).enabled(enabled).show(ui, look)
 }

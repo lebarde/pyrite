@@ -10,6 +10,7 @@ use pyrite_engine::{LeftView, RightView, Session};
 use pyrite_i18n::tr;
 use serde_json::{Value, json};
 
+use crate::at;
 use crate::look::{Look, color, paint_box, tint};
 use crate::shell::{Ask, BACKLINKS, EXPLORER, row};
 
@@ -51,19 +52,7 @@ pub fn icon_button(
     key: &str,
     on: Option<bool>,
 ) -> egui::Response {
-    let side = 26.0;
-    let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
-    let state = if resp.hovered() { State::HOVER } else { 0 };
-    let classes: &[&str] = if on == Some(true) { &["is-active"] } else { &[] };
-    let style = look.style(&[panel, Node::with("button", classes).state(state)]);
-    paint_box(ui.painter(), rect, &style);
-    crate::icons::paint(icon, ui.painter(), rect.shrink(5.0), tint(style.color, &style));
-    resp.widget_info(|| match on {
-        Some(on) => egui::WidgetInfo::selected(egui::WidgetType::Button, true, on, label),
-        None => egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label),
-    });
-    let tip = if key.is_empty() { label.to_string() } else { format!("{label} ({})", crate::bars::key_label(key)) };
-    resp.on_hover_text(tip)
+    crate::button::IconButton::new(panel, icon, label, 26.0).key(key).on(on).show(ui, look)
 }
 
 /// A panel's search field, drawn from the theme's `sidebar input` (`:focus` while typing in
@@ -131,11 +120,6 @@ pub fn right_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option
             ("workspace.showLocalGraph", v == RightView::LocalGraph),
         ],
     )
-}
-
-/// A field of a command's answer (null when missing).
-fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
-    v.get(k).unwrap_or(&Value::Null)
 }
 
 pub(crate) fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {

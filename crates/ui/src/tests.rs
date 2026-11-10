@@ -1566,6 +1566,29 @@ fn notes_are_saved_after_a_pause_in_typing() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A command run from the palette's form of parameters is the window's like any other: its
+/// edit is saved once typing pauses (it bypassed the window's rules, and stayed unsaved).
+#[test]
+fn an_edit_from_the_palettes_form_is_saved_after_a_pause() {
+    let (dir, mut s) = vault("form-autosave");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.input_mut().time = Some(10.0);
+    h.run();
+    h.state_mut().ask_params("text.insert", r#"{"text": "?"}"#);
+    h.run();
+    h.key_press(Key::Enter);
+    h.step();
+    assert!(h.state().palette.is_none(), "the form ran and closed");
+    assert!(h.state().session.tab.dirty);
+    h.input_mut().time = Some(12.5);
+    h.step();
+    assert!(!h.state().session.tab.dirty);
+    assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "# A\nalpha?\n");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// BUGS.md « Une note modifiée hors de Pyrite » : autosave never writes over a change made
 /// by another program; the window asks, and "Keep both" keeps each version.
 #[test]

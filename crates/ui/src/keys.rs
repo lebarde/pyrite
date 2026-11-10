@@ -28,18 +28,9 @@ impl App {
                 }
                 egui::Event::Copy | egui::Event::Cut => {
                     let id = if matches!(e, egui::Event::Cut) { "edit.cut" } else { "edit.copy" };
-                    if self.session.selected_text().is_empty() {
-                        continue;
+                    if let Some(text) = self.copy_or_cut(id) {
+                        ctx.copy_text(text);
                     }
-                    if id == "edit.cut" && self.session.appearance.mode == Mode::Reading {
-                        continue;
-                    }
-                    if let Ok(r) = self.session.run(id, &json!({}))
-                        && let Some(text) = r.get("text").and_then(Value::as_str)
-                    {
-                        ctx.copy_text(text.to_string());
-                    }
-                    self.last_edit = Some(self.now);
                 }
                 // The mouse's thumb buttons walk the tab's road, as in a browser.
                 egui::Event::PointerButton { button, pressed: true, .. }

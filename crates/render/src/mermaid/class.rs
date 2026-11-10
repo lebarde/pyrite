@@ -8,7 +8,7 @@
 use std::collections::HashMap;
 
 use super::graph::{Dir, Edge, End, Graph, Group, Node, ROOMY_RANK_GAP, Stroke, Table, Tip};
-use super::{Error, MAX_EDGES, MAX_GROUPS, MAX_NODES, Outline, clip, label_lines, relation_line};
+use super::{Error, MAX_EDGES, MAX_GROUPS, MAX_NODES, Outline, clip, err, label_lines, relation_line};
 
 /// The sections of a class's table.
 const ATTRIBUTES: usize = 0;
@@ -26,10 +26,6 @@ struct Parser {
     body: Option<usize>,
     notes: usize,
     line: usize,
-}
-
-fn err<T>(line: usize, m: impl Into<String>) -> Result<T, Error> {
-    Err(Error::new(line, m))
 }
 
 /// `List~int~` as shown: `List<int>`. Tildes pair up.

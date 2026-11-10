@@ -494,6 +494,20 @@ pub(crate) fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
     link_in(s, b, at.off, s.tab.path.as_deref())
 }
 
+/// The address a browser opens for a link to the web (`www.example.org`, a canvas card's
+/// `example.org`): as written when it names its scheme (`https:`, `mailto:`), else on `https://`.
+pub fn web_address(link: &str) -> String {
+    let link = link.trim();
+    let scheme = link.split_once(':').map(|(name, _)| name).filter(|name| {
+        let mut chars = name.chars();
+        chars.next().is_some_and(|c| c.is_ascii_alphabetic())
+            && chars.all(|c| c.is_ascii_alphanumeric() || matches!(c, '+' | '-' | '.'))
+    });
+    // `localhost:8080` is a host and its port, not a scheme.
+    let port = link.split_once(':').is_some_and(|(_, rest)| rest.starts_with(|c: char| c.is_ascii_digit()));
+    if scheme.is_some() && !port { link.to_string() } else { format!("https://{link}") }
+}
+
 /// The link at byte `off` of a line of the note at `note`, as `link_at` answers: a pane
 /// other than the active one has its own note, and its Markdown links start from its folder.
 pub fn link_in(
@@ -650,4 +664,19 @@ fn create_linked_note(
         crate::io::ensure_folder(&s.access, dir)?;
     }
     crate::io::create_file(&s.access, &full).map(Some)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::web_address;
+
+    #[test]
+    fn a_web_link_opens_on_https_unless_it_names_its_scheme() {
+        assert_eq!(web_address("www.example.org/a"), "https://www.example.org/a");
+        assert_eq!(web_address(" example.org "), "https://example.org");
+        assert_eq!(web_address("localhost:8080/x"), "https://localhost:8080/x");
+        assert_eq!(web_address("http://example.org"), "http://example.org");
+        assert_eq!(web_address("mailto:me@example.org"), "mailto:me@example.org");
+        assert_eq!(web_address("HTTPS://EXAMPLE.ORG"), "HTTPS://EXAMPLE.ORG");
+    }
 }

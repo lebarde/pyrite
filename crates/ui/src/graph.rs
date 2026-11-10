@@ -1031,19 +1031,9 @@ const HALO: [(f32, f32); 8] =
 /// A small button with a command's icon (its label and shortcut on hover).
 fn icon_button(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str) -> egui::Response {
     let side = ui.spacing().interact_size.y;
-    let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
-    let Some(spec) = s.registry().get(id) else { return resp };
-    let state = if resp.hovered() { State::HOVER } else { 0 };
-    let style = look.style(&[Node::new("toolbar"), Node::new("button").state(state)]);
-    paint_box(ui.painter(), rect, &style);
-    crate::icons::paint(spec.icon, ui.painter(), rect.shrink(4.0), tint(style.color, &style));
-    let (label, key) = (tr(spec.label), s.shortcut(spec));
-    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
-    resp.on_hover_text(if key.is_empty() {
-        label.to_string()
-    } else {
-        format!("{label} ({})", crate::bars::key_label(key))
-    })
+    let Some(spec) = s.registry().get(id) else { return ui.allocate_exact_size(vec2(side, side), Sense::hover()).1 };
+    let button = crate::button::IconButton::new(Node::new("toolbar"), spec.icon, tr(spec.label), side);
+    button.key(s.shortcut(spec)).inset(4.0).show(ui, look)
 }
 
 /// The graph view without a vault: what it will show, drawn in code (a constellation, not

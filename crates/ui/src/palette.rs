@@ -587,7 +587,7 @@ impl App {
                 return true;
             }
         };
-        match self.session.run(id, &params) {
+        match self.run_with(id, params) {
             Ok(_) => {
                 self.editor.reveal = true;
                 false

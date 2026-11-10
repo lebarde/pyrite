@@ -247,7 +247,7 @@ impl App {
                 close = true;
             } else {
                 let to = format!("{}{name}{}", r.folder, r.ext);
-                match self.session.run("file.rename", &json!({"from": r.from, "to": to})) {
+                match self.run_with("file.rename", json!({"from": r.from, "to": to})) {
                     Ok(_) => close = true,
                     Err(e) => r.error = Some(e.to_string()),
                 }
@@ -513,7 +513,7 @@ impl App {
 
     fn replace_all(&mut self, plan: &ReplacePlan) {
         let params = json!({"query": plan.query, "replace": plan.with});
-        match self.session.run("search.replaceAll", &params) {
+        match self.run_with("search.replaceAll", params) {
             Ok(r) => {
                 let count = |key: &str| r.get(key).and_then(serde_json::Value::as_u64).unwrap_or(0);
                 let (matches, notes) = (count("matches"), count("notes"));
@@ -578,11 +578,11 @@ impl App {
             ctx.request_repaint();
         }
         if let Some(path) = chosen.forget {
-            let _ = self.session.run("vault.forget", &json!({"path": path}));
+            self.run("vault.forget", json!({"path": path}));
             self.recent.retain(|v| v["path"].as_str() != Some(path.as_str()));
         }
         if let Some(path) = chosen.open {
-            match self.session.run("vault.open", &json!({"path": path})) {
+            match self.run_with("vault.open", json!({"path": path})) {
                 Ok(_) => return,
                 Err(e) => p.error = Some(e.to_string()),
             }

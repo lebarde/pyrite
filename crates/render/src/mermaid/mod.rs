@@ -118,6 +118,11 @@ impl Error {
     }
 }
 
+/// `Err` of the mistake `m` on line `line`, for the parsers.
+pub(super) fn err<T>(line: usize, m: impl Into<String>) -> Result<T, Error> {
+    Err(Error::new(line, m))
+}
+
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "line {}: {}", self.line, self.message)

@@ -8,6 +8,7 @@ use pyrite_i18n::{tr, trc};
 use serde_json::{Value, json};
 
 use crate::App;
+use crate::at;
 
 /// The settings window's state while it is open.
 #[derive(Default)]
@@ -33,11 +34,6 @@ const TOP: f32 = 60.0;
 pub(crate) const WINDOW_ID: &str = "settings";
 /// The column of sections.
 const SECTIONS_WIDTH: f32 = 160.0;
-
-/// A field of a description (null when it is missing).
-fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
-    v.get(k).unwrap_or(&Value::Null)
-}
 
 /// `#rrggbb` as bytes.
 fn rgb(hex: &str) -> Option<[u8; 3]> {

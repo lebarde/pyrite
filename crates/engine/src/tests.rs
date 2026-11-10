@@ -66,10 +66,12 @@ fn shortcuts_are_unique() {
     keys.sort();
     keys.dedup();
     assert_eq!(n, keys.len(), "two commands share a shortcut");
-    assert_eq!(reg.by_shortcut("mod+b").map(|s| s.id), Some("format.bold"));
+    // The keys are found as the window looks them up (the user's choices first, `hotkeys`).
+    let s = session();
+    assert_eq!(s.by_shortcut("mod+b").map(|s| s.id), Some("format.bold"));
     // The palette: Mod+P as in Obsidian, and Mod+Shift+P (owner's request, 2026-10).
-    assert_eq!(reg.by_shortcut("Mod+P").map(|s| s.id), Some("workspace.commandPalette"));
-    assert_eq!(reg.by_shortcut("Mod+Shift+P").map(|s| s.id), Some("workspace.commandPalette"));
+    assert_eq!(s.by_shortcut("Mod+P").map(|s| s.id), Some("workspace.commandPalette"));
+    assert_eq!(s.by_shortcut("Mod+Shift+P").map(|s| s.id), Some("workspace.commandPalette"));
 }
 
 /// The never-crash test: every command, junk parameters, never a panic.

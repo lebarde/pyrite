@@ -8,10 +8,10 @@ use egui::{Rect, Sense, Stroke, Vec2, pos2, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::clock::{self, DateTime};
 use pyrite_engine::graph_view::{self, GraphData, Layout, NodeKind, Timeline};
-use pyrite_engine::style::{Node, State};
+use pyrite_engine::style::Node;
 use pyrite_i18n::tr;
 
-use crate::look::{Look, color, paint_box, tint};
+use crate::look::{Look, color, tint};
 
 /// Seconds a dot takes to glide from its parent to its place.
 const GLIDE: f32 = 0.9;
@@ -218,13 +218,7 @@ pub fn overlay(ui: &mut egui::Ui, look: &mut Look, r: Rect, film: &Film) -> Opti
 /// A small icon button styled like the toolbar's.
 fn icon_button(ui: &mut egui::Ui, look: &mut Look, icon: &str, tip: &str) -> egui::Response {
     let side = ui.spacing().interact_size.y + 4.0;
-    let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
-    let state = if resp.hovered() { State::HOVER } else { 0 };
-    let style = look.style(&[Node::new("toolbar"), Node::new("button").state(state)]);
-    paint_box(ui.painter(), rect, &style);
-    crate::icons::paint(icon, ui.painter(), rect.shrink(5.0), tint(style.color, &style));
-    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tip));
-    resp.on_hover_text(tip)
+    crate::button::IconButton::new(Node::new("toolbar"), icon, tip, side).show(ui, look)
 }
 
 /// A newborn dot's light: a soft disc and a ring that widens as it fades.

@@ -405,11 +405,6 @@ impl Registry {
                 .collect(),
         )
     }
-    /// The command bound to a shortcut (`Mod+B`), if any.
-    pub fn by_shortcut(&self, key: &str) -> Option<&CommandSpec> {
-        let is = |k: &str| !k.is_empty() && k.eq_ignore_ascii_case(key);
-        self.specs.iter().find(|s| is(s.shortcut) || s.also.iter().copied().any(is))
-    }
 }
 
 #[cfg(test)]

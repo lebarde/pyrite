@@ -9,7 +9,7 @@
 use std::collections::{HashMap, HashSet};
 
 use super::graph::{Dir, Edge, End, Graph, Group, Node, RANK_GAP, Stroke, Tip};
-use super::{Error, MAX_DEPTH, MAX_EDGES, MAX_GROUPS, MAX_NODES, Outline, Role, clip, label_lines};
+use super::{Error, MAX_DEPTH, MAX_EDGES, MAX_GROUPS, MAX_NODES, Outline, Role, clip, err, label_lines};
 
 /// A state's corners: half the font size.
 const STATE: Outline = Outline::Rect { round: 0.5 };
@@ -78,10 +78,6 @@ struct Parser {
     /// The state a `note` block being read belongs to, and its lines.
     note: Option<(Raw, Vec<String>)>,
     line: usize,
-}
-
-fn err<T>(line: usize, m: impl Into<String>) -> Result<T, Error> {
-    Err(Error::new(line, m))
 }
 
 pub fn parse(lines: &[(usize, String)]) -> Result<Graph, Error> {

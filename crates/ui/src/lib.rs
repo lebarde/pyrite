@@ -29,6 +29,7 @@
 
 pub mod bars;
 mod bookmarks;
+pub mod button;
 pub mod canvas;
 mod canvas_menu;
 pub mod editor;
@@ -68,9 +69,9 @@ use pyrite_i18n::{fill, tr, trn};
 use std::sync::mpsc::{Receiver, Sender};
 
 use egui::{Color32, Stroke};
-use pyrite_engine::Session;
 use pyrite_engine::render::Mode;
 use pyrite_engine::style::Node;
+use pyrite_engine::{CmdError, Session};
 use serde_json::{Value, json};
 
 use crate::editor::{Action, Editor};
@@ -297,6 +298,15 @@ impl App {
     /// The commands that answer with a list to choose from open the window's view of it: the
     /// command palette, the Quick Switcher, the settings, the vault picker.
     pub fn run(&mut self, id: &str, params: Value) {
+        let _ = self.run_with(id, params);
+    }
+
+    /// [`App::run`], with the command's answer: every command the window runs goes through
+    /// here (keys, menus, the mouse, the palette and its forms, the dialogs), so that the
+    /// window's rules hold for each: Reading view keeps the note, an edit pushes the autosave
+    /// back, a note opened shows. `Ok(Null)` when the window asks for what is missing first
+    /// (a dialog opens instead).
+    pub fn run_with(&mut self, id: &str, params: Value) -> Result<Value, CmdError> {
         // Rename without a new name (F2, the palette): ask for it, about the open note.
         if id == "file.rename" && params.get("to").is_none() {
             let from = params.get("from").and_then(Value::as_str).map(String::from).or_else(|| {
@@ -307,31 +317,31 @@ impl App {
             if let Some(from) = from {
                 self.rename = Some(Rename::new(&from));
             }
-            return;
+            return Ok(Value::Null);
         }
         // A dictionary to download: the dialog says what it means first. Agents give their own
         // consent (`acceptNetwork`) and don't come through here.
         if id == "spell.download" && params.get("acceptNetwork").is_none() {
             self.ask_download();
-            return;
+            return Ok(Value::Null);
         }
         // Insert Table without a size (its shortcut, the palette, a menu): the picker asks for
         // it on a grid.
         if id == "table.insert" && params.get("rows").is_none() && params.get("columns").is_none() {
             if self.session.appearance.mode == Mode::Reading {
-                self.session.status = tr("Reading view: switch to editing (Mod+E) to change the note.").into();
-            } else if self.table_picker.is_none() {
+                return Err(self.reading_view());
+            }
+            if self.table_picker.is_none() {
                 self.table_picker = Some(table_picker::TablePicker::new(None));
             }
-            return;
+            return Ok(Value::Null);
         }
         // Reading view shows the note: the window doesn't change its text there (keys, menus,
         // the format bar), but a checkbox can still be ticked, as in Obsidian. Agents and the
         // command line run every command (they don't go through here).
         let edits = self.session.registry().get(id).is_some_and(|s| s.edits_note());
         if edits && self.session.appearance.mode == Mode::Reading && id != "format.toggleTask" {
-            self.session.status = tr("Reading view: switch to editing (Mod+E) to change the note.").into();
-            return;
+            return Err(self.reading_view());
         }
         let before = self.session.tab.dirty;
         let mutates = self.session.registry().get(id).is_some_and(|s| s.mutates);
@@ -389,6 +399,7 @@ impl App {
                 }
                 "tools.insertTemplate" if params.get("name").is_none() => {
                     let items = result
+                        .as_ref()
                         .ok()
                         .and_then(|r| r.get("templates").and_then(Value::as_array).cloned())
                         .unwrap_or_default()
@@ -408,6 +419,25 @@ impl App {
                 _ => {}
             }
         }
+        result
+    }
+
+    /// Copy or cut the selection (`edit.copy`, `edit.cut`, from a key or the context menu):
+    /// the text for the system clipboard. None when nothing is selected, or when Reading view
+    /// keeps the note from being cut.
+    pub(crate) fn copy_or_cut(&mut self, id: &str) -> Option<String> {
+        if self.session.selected_text().is_empty() {
+            return None;
+        }
+        let answer = self.run_with(id, json!({})).ok()?;
+        answer.get("text").and_then(Value::as_str).map(String::from)
+    }
+
+    /// Reading view refuses an edit from the window: the status bar says how to make one.
+    fn reading_view(&mut self) -> CmdError {
+        let text = tr("Reading view: switch to editing (Mod+E) to change the note.");
+        self.session.status = text.into();
+        CmdError::Disabled(text.into())
     }
 
     /// Save the open note if it has unsaved changes and a file (autosave, and on exit).
@@ -572,15 +602,14 @@ impl App {
         match ask {
             canvas::CanvasAsk::Run(id, params) => self.run(id, params),
             canvas::CanvasAsk::AddAndEdit(x, y) => {
-                let r = self.session.run("canvas.addCard", &json!({"x": x, "y": y}));
+                let r = self.run_with("canvas.addCard", json!({"x": x, "y": y}));
                 if let Some(id) = r.ok().and_then(|r| r.get("id").and_then(Value::as_str).map(String::from)) {
                     self.board.start_edit(id, String::new());
                 }
             }
             canvas::CanvasAsk::Open(file) => self.run("file.open", json!({"path": file, "newTab": true})),
             canvas::CanvasAsk::Url(url) => {
-                let url = if url.contains("://") { url } else { format!("https://{url}") };
-                ctx.open_url(egui::OpenUrl::new_tab(url));
+                ctx.open_url(egui::OpenUrl::new_tab(pyrite_engine::cmd::links::web_address(&url)));
             }
             canvas::CanvasAsk::PickMedia(x, y) => {
                 let items = self.session.run("canvas.addMedia", &json!({})).ok().as_ref().map(media_list);
@@ -678,13 +707,8 @@ impl App {
             // The clipboard rows of the context menu use the system clipboard, like the keys.
             Action::Run("edit.paste", _) => ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaste),
             Action::Run(id @ ("edit.copy" | "edit.cut"), _) => {
-                if let Ok(r) = self.session.run(id, &json!({}))
-                    && let Some(text) = r.get("text").and_then(Value::as_str)
-                {
-                    self.copied = Some(text.to_string());
-                }
-                if id == "edit.cut" {
-                    self.last_edit = Some(self.now);
+                if let Some(text) = self.copy_or_cut(id) {
+                    self.copied = Some(text);
                 }
             }
             Action::Run(id, params) => self.run(id, params),
@@ -714,16 +738,21 @@ impl App {
             Action::OpenNote(path, new_tab) => self.run("file.open", json!({"path": path, "newTab": new_tab})),
             Action::FollowLink(at, new_tab) => {
                 self.editor.reveal = true;
-                if let Ok(r) = self.session.run("link.followLink", &json!({"at": at, "newTab": new_tab}))
+                if let Ok(r) = self.run_with("link.followLink", json!({"at": at, "newTab": new_tab}))
                     && let Some(url) = r.get("external").and_then(Value::as_str)
                 {
                     // Opening a browser is the window's job; the engine only names the URL.
-                    let url = if url.starts_with("www.") { format!("https://{url}") } else { url.to_string() };
-                    ctx.open_url(egui::OpenUrl::new_tab(url));
+                    ctx.open_url(egui::OpenUrl::new_tab(pyrite_engine::cmd::links::web_address(url)));
                 }
             }
         }
     }
+}
+
+/// A field of a command's answer (null when it is missing): the views read the engine's
+/// answers with it.
+pub(crate) fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
+    v.get(k).unwrap_or(&Value::Null)
 }
 
 /// A stroke in the theme's text colour (icons and separators).

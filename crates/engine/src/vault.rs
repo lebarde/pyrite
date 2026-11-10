@@ -23,21 +23,30 @@ pub fn note_path(s: &Session, p: &Path) -> Option<VaultPath> {
 /// Read every note of the vault and index it (on `vault.open`).
 pub fn reindex(s: &mut Session) -> Value {
     let Some(root) = s.vault_root.clone() else { return json!({"notes": 0}) };
-    let tree = io::scan_vault(&s.access, &root).ok();
+    let (tree, scanned) = io::scan_vault_stamped(&s.access, &root).ok().unzip();
+    let scanned = scanned.unwrap_or_default();
     let notes: Vec<VaultPath> = tree.iter().flat_map(|t| t.notes().cloned()).collect();
     let notes: Vec<&VaultPath> = notes.iter().filter(|n| n.is_markdown()).take(MAX_NOTES).collect();
     // Every note known first: indexing is then linear in the vault's links.
     let mut graph = LinkGraph::with_notes(notes.iter().copied());
+    // Reading the files and their text is shared out between the cores; indexing what was
+    // read is done in the vault's order (the same index on one core and on sixteen).
+    let access = &s.access;
+    let read = crate::parallel::map(&notes, &|note: &&VaultPath| {
+        let file = root.join(note.as_str());
+        let stamp = scanned.get(*note).copied();
+        let text = io::read_text(access, &file, pyrite_model::MAX_DOC_BYTES).ok();
+        (stamp, text.map(|t| crate::graph::read_note(&t)))
+    });
     let mut skipped = 0usize;
     let mut stamps = std::collections::HashMap::new();
-    for note in notes {
-        let file = root.join(note.as_str());
-        if let Some(st) = io::stamp(&s.access, &file) {
+    for (note, (stamp, read)) in notes.into_iter().zip(read) {
+        if let Some(st) = stamp {
             stamps.insert(note.clone(), st);
         }
-        match io::read_text(&s.access, &file, pyrite_model::MAX_DOC_BYTES) {
-            Ok(text) => graph.index_note(note, &text),
-            Err(_) => {
+        match read {
+            Some(read) => graph.index_read(note, read),
+            None => {
                 skipped = skipped.saturating_add(1);
                 graph.remove_note(note);
             }

@@ -268,14 +268,17 @@ impl WikiLink {
 /// - Never contains `..` or `.` components.
 /// - Never contains backslashes or null bytes.
 /// - Length capped by `MAX_PATH_BYTES` and nesting capped by `MAX_FOLDER_DEPTH`.
+///
+/// Shared, not copied, when cloned: the link index holds each note's path in a dozen places
+/// (200,000 links on a big vault), each a clone.
 #[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-pub struct VaultPath(String);
+pub struct VaultPath(Arc<str>);
 
 impl VaultPath {
     /// `raw` cleaned up, or why it can't be a path in a vault.
     pub fn new(raw: &str) -> Result<Self> {
         let clean = normalize_vault_path(raw)?;
-        Ok(VaultPath(clean))
+        Ok(VaultPath(clean.into()))
     }
 
     /// The path, `/` separated.
@@ -313,7 +316,7 @@ impl VaultPath {
     pub fn parent(&self) -> Option<VaultPath> {
         let idx = self.0.rfind('/')?;
         let p = self.0.get(..idx)?;
-        Some(VaultPath(p.to_string()))
+        Some(VaultPath(p.into()))
     }
 }
 

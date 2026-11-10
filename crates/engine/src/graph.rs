@@ -41,6 +41,39 @@ pub struct LinkGraph {
     version: u64,
 }
 
+/// What a note's text gives the index, read from the text alone: the costly part of indexing,
+/// which needs no index (so a vault's notes are read in parallel). The links' targets are as
+/// written: the index resolves `./` and `../` from the note's folder.
+#[derive(Debug, Default)]
+pub struct NoteText {
+    headings: Vec<String>,
+    wikilinks: Vec<WikiLink>,
+    markdown_links: Vec<pyrite_formats::MarkdownLink>,
+    /// The note's property names.
+    properties: Vec<String>,
+    /// Its tags, those of its `tags` property included.
+    tags: BTreeSet<String>,
+}
+
+/// Read a note's text for the index ([`LinkGraph::index_read`]).
+pub fn read_note(text: &str) -> NoteText {
+    let properties = text_properties(text);
+    let mut tags: BTreeSet<String> = extract_tags(text).into_iter().collect();
+    // `tags: a, b` and `tags: a b` both list two tags, in Obsidian too.
+    for value in ["tags", "tag"].into_iter().filter_map(|k| properties.get(k)) {
+        let items = value.items();
+        let words = items.iter().flat_map(|t| t.split_whitespace());
+        tags.extend(words.map(|t| t.strip_prefix('#').unwrap_or(t).to_string()).filter(|t| !t.is_empty()));
+    }
+    NoteText {
+        headings: pyrite_model::line::heading_titles(text),
+        wikilinks: extract_wikilinks(text),
+        markdown_links: markdown_link_spans(text),
+        properties: properties.into_keys().collect(),
+        tags,
+    }
+}
+
 /// The key a link target is resolved by.
 fn link_key(target: &str) -> &str {
     let t = target.trim();
@@ -203,15 +236,15 @@ impl LinkGraph {
     }
 
     /// Replace a known note's links and tags with those of `text`.
-    fn set_text(&mut self, path: &VaultPath, text: &str) {
+    fn set_read(&mut self, path: &VaultPath, read: NoteText) {
         self.clear_links(path);
-        self.headings.insert(path.clone(), pyrite_model::line::heading_titles(text));
-        let mut links = extract_wikilinks(text);
+        self.headings.insert(path.clone(), read.headings);
+        let mut links = read.wikilinks;
         for link in &mut links {
             link.target = self.wiki_target(path, &link.target);
         }
         // `[text](path.md)` links count like wikilinks, their target the path they lead to.
-        links.extend(markdown_link_spans(text).into_iter().map(|l| WikiLink {
+        links.extend(read.markdown_links.into_iter().map(|l| WikiLink {
             target: self.markdown_target(path, &l.path).0,
             heading: l.heading,
             alias: None,
@@ -219,26 +252,18 @@ impl LinkGraph {
         for link in &links {
             self.by_key.entry(link_key(&link.target).to_string()).or_default().insert(path.clone());
         }
-        let properties = text_properties(text);
-        let mut tags: BTreeSet<String> = extract_tags(text).into_iter().collect();
-        // `tags: a, b` and `tags: a b` both list two tags, in Obsidian too.
-        for value in ["tags", "tag"].into_iter().filter_map(|k| properties.get(k)) {
-            let items = value.items();
-            let words = items.iter().flat_map(|t| t.split_whitespace());
-            tags.extend(words.map(|t| t.strip_prefix('#').unwrap_or(t).to_string()).filter(|t| !t.is_empty()));
-        }
-        for name in properties.keys() {
+        for name in &read.properties {
             let count = self.properties.entry(name.clone()).or_default();
             *count = count.saturating_add(1);
         }
-        if !properties.is_empty() {
-            self.note_properties.insert(path.clone(), properties.into_keys().collect());
+        if !read.properties.is_empty() {
+            self.note_properties.insert(path.clone(), read.properties);
         }
-        for tag in &tags {
+        for tag in &read.tags {
             self.tags.entry(tag.clone()).or_default().insert(path.clone());
         }
-        if !tags.is_empty() {
-            self.note_tags.insert(path.clone(), tags);
+        if !read.tags.is_empty() {
+            self.note_tags.insert(path.clone(), read.tags);
         }
         self.outgoing.insert(path.clone(), links);
         self.resolve_links(path);
@@ -259,9 +284,15 @@ impl LinkGraph {
 
     /// Index or re-index a note's text (it becomes a note of the vault if it wasn't).
     pub fn index_note(&mut self, path: &VaultPath, text: &str) {
+        self.index_read(path, read_note(text));
+    }
+
+    /// [`LinkGraph::index_note`] with the note already read ([`read_note`], which needs no
+    /// index: a vault's notes are read on every core, then indexed one by one).
+    pub fn index_read(&mut self, path: &VaultPath, read: NoteText) {
         self.version = self.version.wrapping_add(1);
         let is_new = self.add_note(path);
-        self.set_text(path, text);
+        self.set_read(path, read);
         if is_new {
             // Links elsewhere that named this note may now resolve to it.
             self.notes_changed(path);

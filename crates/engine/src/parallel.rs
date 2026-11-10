@@ -21,7 +21,12 @@ pub fn threads(n: usize, min: usize) -> usize {
 
 /// `f` applied to every item, the results in the items' order.
 pub fn map<T: Sync, R: Send>(items: &[T], f: &(impl Fn(&T) -> R + Sync)) -> Vec<R> {
-    let threads = threads(items.len(), MIN_PARALLEL);
+    map_from(items, MIN_PARALLEL, f)
+}
+
+/// [`map`] for few items each long (a vault's folders): in parallel from `min` items.
+pub fn map_from<T: Sync, R: Send>(items: &[T], min: usize, f: &(impl Fn(&T) -> R + Sync)) -> Vec<R> {
+    let threads = threads(items.len(), min);
     if threads <= 1 {
         return items.iter().map(f).collect();
     }

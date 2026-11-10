@@ -193,21 +193,28 @@ impl IndexChanges {
 fn reindex_changed(s: &mut Session) -> IndexChanges {
     let mut out = IndexChanges::default();
     let Some(root) = s.vault_root.clone() else { return out };
-    let Ok(tree) = io::scan_vault(&s.access, &root) else { return out };
-    let mut present = HashSet::new();
-    for note in tree.notes().filter(|n| n.is_markdown()).take(crate::vault::MAX_NOTES).cloned() {
-        let file = root.join(note.as_str());
-        let now = io::stamp(&s.access, &file);
-        let known = s.disk.notes.get(&note).copied();
-        present.insert(note.clone());
-        if now.is_none() || now == known {
-            continue;
+    let Ok((tree, stamps)) = io::scan_vault_stamped(&s.access, &root) else { return out };
+    let notes: Vec<VaultPath> =
+        tree.notes().filter(|n| n.is_markdown()).take(crate::vault::MAX_NOTES).cloned().collect();
+    // The changed notes read on every core (a refresh runs each time the window gets the
+    // focus back); their stamps came with the folders' listing.
+    let access = &s.access;
+    let known = &s.disk.notes;
+    let read = crate::parallel::map(&notes, &|note: &VaultPath| {
+        let now = stamps.get(note).copied();
+        if now.is_none() || now == known.get(note).copied() {
+            return None;
         }
-        let Ok(text) = io::read_text(&s.access, &file, pyrite_model::MAX_DOC_BYTES) else { continue };
-        let is_known = s.graph.notes().any(|n| n == &note);
-        s.graph.index_note(&note, &text);
+        let file = root.join(note.as_str());
+        let text = io::read_text(access, &file, pyrite_model::MAX_DOC_BYTES).ok()?;
+        Some((now, crate::graph::read_note(&text)))
+    });
+    for (note, read) in notes.iter().zip(read) {
+        let Some((now, read)) = read else { continue };
+        let is_known = s.graph.contains(note);
+        s.graph.index_read(note, read);
         if let Some(st) = now {
-            s.disk.notes.insert(note, st);
+            s.disk.notes.insert(note.clone(), st);
         }
         if is_known {
             out.changed = out.changed.saturating_add(1);
@@ -215,6 +222,7 @@ fn reindex_changed(s: &mut Session) -> IndexChanges {
             out.added = out.added.saturating_add(1);
         }
     }
+    let present: HashSet<&VaultPath> = notes.iter().collect();
     let gone: Vec<VaultPath> = s.graph.notes().filter(|n| !present.contains(*n)).cloned().collect();
     for note in gone {
         s.graph.remove_note(&note);

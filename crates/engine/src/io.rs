@@ -4,6 +4,7 @@
 //! damages the previous file.
 
 use crate::fsys as fs;
+use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::SystemTime;
@@ -120,7 +121,11 @@ pub struct FileStamp {
 pub fn stamp(access: &FileAccess, p: &Path) -> Option<FileStamp> {
     let path = access.check_read(p).ok()?;
     let meta = fs::metadata(path).ok()?;
-    meta.is_file().then(|| FileStamp { modified: meta.modified().ok(), len: meta.len() })
+    meta.is_file().then(|| file_stamp(&meta))
+}
+
+fn file_stamp(meta: &fs::Metadata) -> FileStamp {
+    FileStamp { modified: meta.modified().ok(), len: meta.len() }
 }
 
 /// `p` relative to the vault `root`, with `/` separators (`None` outside the vault). Both are
@@ -480,7 +485,18 @@ pub fn scan_vault(access: &FileAccess, root: &Path) -> Result<VaultItem, CmdErro
 /// [`scan_vault`], each folder in `order`.
 pub fn scan_vault_sorted(access: &FileAccess, root: &Path, order: FileSort) -> Result<VaultItem, CmdError> {
     let canon_root = access.check_read(root)?;
-    scan_dir_rec(&canon_root, &canon_root, 0, order)
+    Ok(scan_dir_rec(&canon_root, &canon_root, 0, order)?.0)
+}
+
+/// [`scan_vault`], and the [`stamp`] of each file, read on the way: the folders' listing has
+/// them already (one look at the disk per file, not two).
+pub fn scan_vault_stamped(
+    access: &FileAccess,
+    root: &Path,
+) -> Result<(VaultItem, HashMap<VaultPath, FileStamp>), CmdError> {
+    let canon_root = access.check_read(root)?;
+    let (tree, stamps) = scan_dir_rec(&canon_root, &canon_root, 0, FileSort::NameAsc)?;
+    Ok((tree, stamps.into_iter().collect()))
 }
 
 /// The date of a file that `order` sorts by (a file system without creation dates gives the
@@ -517,7 +533,14 @@ fn sorted_items(
     folders
 }
 
-fn scan_dir_rec(base: &Path, current: &Path, depth: usize, order: FileSort) -> Result<VaultItem, CmdError> {
+/// A folder's tree, and the stamp of each file in it. The vault's own folders are listed on
+/// every core (each a share of the vault), those under them on the thread listing them.
+fn scan_dir_rec(
+    base: &Path,
+    current: &Path,
+    depth: usize,
+    order: FileSort,
+) -> Result<(VaultItem, Vec<(VaultPath, FileStamp)>), CmdError> {
     if depth > MAX_FOLDER_DEPTH {
         return Err(CmdError::Failed(format!("vault folder nesting exceeds max depth of {MAX_FOLDER_DEPTH}")));
     }
@@ -531,8 +554,9 @@ fn scan_dir_rec(base: &Path, current: &Path, depth: usize, order: FileSort) -> R
     };
 
     let entries = fs::read_dir(current).map_err(|e| CmdError::Failed(format!("{}: {e}", current.display())))?;
-    let mut folders = Vec::new();
+    let mut subfolders = Vec::new();
     let mut notes = Vec::new();
+    let mut stamps = Vec::new();
 
     for entry in entries {
         let entry = entry.map_err(|e| CmdError::Failed(format!("{}: {e}", current.display())))?;
@@ -545,21 +569,36 @@ fn scan_dir_rec(base: &Path, current: &Path, depth: usize, order: FileSort) -> R
         }
 
         let file_type = entry.file_type().map_err(|e| CmdError::Failed(format!("{}: {e}", path.display())))?;
-        let entry_rel = path.strip_prefix(base).unwrap_or(&path).to_string_lossy().replace('\\', "/");
 
         if file_type.is_dir() {
-            folders.push(scan_dir_rec(base, &path, depth + 1, order)?);
+            subfolders.push(path);
         } else if file_type.is_file() {
+            let entry_rel = path.strip_prefix(base).unwrap_or(&path).to_string_lossy().replace('\\', "/");
             let meta = entry.metadata().ok();
             let size = meta.as_ref().map_or(0, |m| m.len() as usize);
-            let time = meta.and_then(|m| sort_time(&m, order));
+            let time = meta.as_ref().and_then(|m| sort_time(m, order));
             if let Ok(vp) = VaultPath::new(&entry_rel) {
+                if let Some(m) = &meta {
+                    stamps.push((vp.clone(), file_stamp(m)));
+                }
                 notes.push((VaultItem::Note { path: vp, name: file_name, size_bytes: size }, time));
             }
         }
     }
+    let scan = |p: &PathBuf| scan_dir_rec(base, p, depth + 1, order);
+    let below = if depth == 0 {
+        crate::parallel::map_from(&subfolders, 2, &scan)
+    } else {
+        subfolders.iter().map(scan).collect()
+    };
+    let mut folders = Vec::with_capacity(below.len());
+    for scanned in below {
+        let (folder, inside) = scanned?;
+        folders.push(folder);
+        stamps.extend(inside);
+    }
 
-    Ok(VaultItem::Folder { path: folder_path, name, children: sorted_items(folders, notes, order) })
+    Ok((VaultItem::Folder { path: folder_path, name, children: sorted_items(folders, notes, order) }, stamps))
 }
 
 /// Write to an exclusively created sibling, sync it, then rename over the destination.

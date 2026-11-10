@@ -3376,3 +3376,13 @@ msgstr "Көрнекі жолдық"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Жазылуда @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Көрнекі блок"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Ауыстыру"

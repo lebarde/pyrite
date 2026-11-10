@@ -3381,3 +3381,13 @@ msgstr "Visuaalinen rivi"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Tallennetaan @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Visuaalinen lohko"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Korvaus"

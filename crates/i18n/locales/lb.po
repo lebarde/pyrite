@@ -3383,3 +3383,13 @@ msgstr "Visuell Zeil"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Ophuelen @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Visuell Block"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Ersetzen"

@@ -322,3 +322,88 @@ fn vim_scrolls_half_the_view_and_reselects() {
     assert_eq!(s.keys.mode, crate::keymap::Mode::Visual);
     assert_eq!(s.selected_text(), "line 0\nline 1\nl");
 }
+
+#[test]
+fn vim_jumps_back_and_forth() {
+    let text = (0..30).map(|i| format!("l{i}")).collect::<Vec<_>>().join("\n");
+    let mut s = vim(&format!("|{text}"));
+    press(&mut s, "10G20G");
+    assert_eq!(s.tab.sel.focus.block, 19);
+    press(&mut s, "<C-o>");
+    assert_eq!(s.tab.sel.focus.block, 9);
+    press(&mut s, "<C-o>");
+    assert_eq!(s.tab.sel.focus.block, 0);
+    press(&mut s, "<C-i>");
+    assert_eq!(s.tab.sel.focus.block, 9);
+    press(&mut s, "<Tab>");
+    assert_eq!(s.tab.sel.focus.block, 19, "Tab is <C-i>");
+    press(&mut s, "jj");
+    assert_eq!(s.tab.sel.focus.block, 21, "j is no jump");
+    press(&mut s, "<C-o>");
+    assert_eq!(s.tab.sel.focus.block, 9);
+}
+
+#[test]
+fn vim_screen_lines_and_rows_come_from_the_window() {
+    let text = (0..30).map(|i| format!("  l{i}")).collect::<Vec<_>>().join("\n");
+    let mut s = vim(&format!("|{text}"));
+    assert!(s.run("keys.press", &json!({"keys": "H"})).is_err(), "no window: no screen lines");
+    s.keys.screen.lines = Some((5, 15));
+    press(&mut s, "L");
+    assert_eq!(s.tab.sel.focus, Pos::new(15, 2));
+    press(&mut s, "H");
+    assert_eq!(s.tab.sel.focus, Pos::new(5, 2));
+    press(&mut s, "M");
+    assert_eq!(s.tab.sel.focus.block, 10);
+    press(&mut s, "3H");
+    assert_eq!(s.tab.sel.focus.block, 7);
+    // A long line wrapped in two rows: gj goes to the second, on the same line.
+    s.keys.screen = crate::keymap::Screen {
+        lines: Some((5, 15)),
+        from: Pos::new(7, 2),
+        row_down: Some(Pos::new(7, 3)),
+        row_up: Some(Pos::new(6, 2)),
+    };
+    press(&mut s, "gj");
+    assert_eq!(s.tab.sel.focus, Pos::new(7, 3));
+    press(&mut s, "gj");
+    assert_eq!(s.tab.sel.focus.block, 8, "the caret moved since: the note's lines");
+    press(&mut s, "dd");
+    assert_eq!(s.tab.doc.blocks.len(), 29);
+}
+
+#[test]
+fn vim_replace_mode_types_over() {
+    check("a|bcd", "RXY<Esc>", "aX|Yd");
+    check("a|b", "RXYZ<Esc>", "aXY|Z");
+    check("a|bcd", "RXY<BS><BS>Z<Esc>", "a|Zcd");
+    check("a|bc", "2RX<Esc>", "aX|X");
+    let mut s = vim("a|bcd");
+    let answer = press(&mut s, "RX");
+    assert_eq!(answer["mode"], "replace");
+    press(&mut s, "<Esc>l.");
+    assert_eq!(s.tab.doc.plain_text(), "aXXd", "`.` types over again");
+    press(&mut s, "uu");
+    assert_eq!(s.tab.doc.plain_text(), "abcd");
+}
+
+#[test]
+fn vim_visual_block_takes_columns() {
+    let mut s = vim("a|bcd\nefgh\nijkl");
+    press(&mut s, "<C-v>jl");
+    assert_eq!(s.keys.mode, crate::keymap::Mode::VisualBlock);
+    assert_eq!(s.selected_text(), "fg", "the caret's line");
+    assert_eq!(s.tab.others.len(), 1, "the other line shows as another cursor");
+    press(&mut s, "d");
+    assert_eq!(shown(&s), "a|d\neh\nijkl");
+    assert!(s.tab.others.is_empty(), "the block's cursors go with it");
+    press(&mut s, "jjp");
+    assert_eq!(s.tab.doc.plain_text(), "ad\neh\nijbckl\n  fg", "put back as a block, after the caret's column");
+    check("a|bcd\nefgh\nijkl", "<C-q>jjIX<Esc>", "a|Xbcd\neXfgh\niXjkl");
+    check("a|bcd\nefgh\nijkl", "<C-v>jjlAX<Esc>", "abc|Xd\nefgXh\nijkXl");
+    check("a|bcd\nef\nijkl", "<C-v>jj$AX<Esc>", "abcd|X\nefX\nijklX");
+    check("a|bcd\nefgh", "<C-v>jlcZ<Esc>", "a|Zd\neZh");
+    check("a|bcd\nefgh", "<C-v>jlrx", "a|xxd\nexxh");
+    check("a|bcd\nefgh", "<C-v>jlU", "a|BCd\neFGh");
+    check("a|bcd\nefgh", "<C-v>jly$p", "abcd|bc\nefghfg");
+}

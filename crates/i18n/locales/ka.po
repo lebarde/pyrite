@@ -3375,3 +3375,13 @@ msgstr "ვიზუალური ხაზობრივი"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "ჩაწერა @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "ვიზუალური ბლოკი"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "ჩანაცვლება"

@@ -3375,3 +3375,13 @@ msgstr "Görsel satır"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Kaydediliyor @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Görsel blok"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Değiştirme"

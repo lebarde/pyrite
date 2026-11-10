@@ -15,6 +15,9 @@ pub struct Register {
     pub text: String,
     /// Whole lines (`yy`, `dd`): put back above or below the caret's line.
     pub lines: bool,
+    /// A block of columns (`<C-v>` then `y`): each line put back at the caret's column, on the
+    /// lines from the caret's down.
+    pub block: bool,
 }
 
 /// The registers of a keymap.
@@ -43,8 +46,8 @@ impl Registers {
             None | Some('"') => self.unnamed.clone(),
             Some('0') => self.yanked.clone(),
             Some(c) if is_clipboard(c) => match clipboard.strip_suffix('\n') {
-                Some(text) => Register { text: text.to_string(), lines: true },
-                None => Register { text: clipboard.to_string(), lines: false },
+                Some(text) => Register { text: text.to_string(), lines: true, block: false },
+                None => Register { text: clipboard.to_string(), lines: false, block: false },
             },
             Some(c) => self.named.get(&c.to_ascii_lowercase()).cloned().unwrap_or_default(),
         }
@@ -100,7 +103,7 @@ impl Registers {
                 held.text.push_str(&text);
             }
         } else {
-            *held = Register { text, lines: false };
+            *held = Register { text, lines: false, block: false };
         }
     }
 }
@@ -110,7 +113,7 @@ mod tests {
     use super::*;
 
     fn r(text: &str, lines: bool) -> Register {
-        Register { text: text.into(), lines }
+        Register { text: text.into(), lines, block: false }
     }
 
     #[test]

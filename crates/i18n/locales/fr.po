@@ -3480,3 +3480,13 @@ msgstr "Visuel ligne"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Enregistrement @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Visuel bloc"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Remplacement"

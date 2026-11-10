@@ -3360,3 +3360,13 @@ msgstr "視覺行"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "正在錄製 @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "視覺區塊"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "取代"

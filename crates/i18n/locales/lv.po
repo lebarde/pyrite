@@ -3379,3 +3379,13 @@ msgstr "Vizuālais rindu"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Ieraksta @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Vizuālais bloka"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Aizstāšana"

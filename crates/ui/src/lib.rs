@@ -294,6 +294,8 @@ impl App {
                     KeyMode::Insert => trc("keymap mode", "Insert"),
                     KeyMode::Visual => trc("keymap mode", "Visual"),
                     KeyMode::VisualLine => trc("keymap mode", "Visual Line"),
+                    KeyMode::VisualBlock => trc("keymap mode", "Visual Block"),
+                    KeyMode::Replace => trc("keymap mode", "Replace"),
                 }
                 .to_string();
                 let waiting = pyrite_engine::keymap::keys::notation(&keys.pending);

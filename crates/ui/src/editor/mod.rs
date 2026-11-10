@@ -150,6 +150,8 @@ pub struct Editor {
     viewport_h: f32,
     /// The caret's row's height at the last frame (how many rows the view holds).
     row_h: f32,
+    /// Where the note's view is on screen, at the last frame.
+    view_rect: Option<Rect>,
     /// The height of all the text, at the last frame.
     content_h: f32,
     /// Layouts by block address (see [`Cached`]).
@@ -375,6 +377,7 @@ impl Editor {
         );
         self.structure = Some(st);
         self.viewport_h = scroll.inner_rect.height();
+        self.view_rect = Some(scroll.inner_rect);
         self.content_h = scroll.content_size.y;
         if asked.is_some() {
             self.goal_x = None;
@@ -806,6 +809,24 @@ impl Editor {
                 paint_embed(painter, *r, shown);
             }
         }
+    }
+
+    /// The first and last lines of the note in view, at the last frame.
+    pub fn lines_in_view(&self) -> Option<(usize, usize)> {
+        let view = self.view_rect?;
+        let shown = || self.lines.iter().filter(|l| l.screen_rect().intersects(view)).map(|l| l.block);
+        Some((shown().min()?, shown().max()?))
+    }
+
+    /// Where the rows on screen below and above `at` begin, at its column (a keymap's `gj`
+    /// and `gk`): what Down and Up do, without changing the column they keep.
+    pub fn rows_around(&mut self, doc: &Document, at: Pos) -> (Option<Pos>, Option<Pos>) {
+        let kept = self.goal_x.take();
+        let down = self.vertical(doc, at, true, false);
+        self.goal_x = None;
+        let up = self.vertical(doc, at, false, false);
+        self.goal_x = kept;
+        (down, up)
     }
 
     /// About how many rows of the note the view shows (0 before the first frame): a keymap's

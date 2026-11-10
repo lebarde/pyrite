@@ -1,8 +1,8 @@
 # Keymaps: Vim, then Helix and Emacs
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-10 · **Change:** minor (Vim's second layer: search, command line, marks, macros) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-10 · **Change:** minor (Vim's third layer: jumps, screen motions, replace and block modes) · **Target:** Obsidian 1.8.10
 
-Obsidian 1.8.10 has one setting for this, Settings › Editor › Vim key bindings (CodeMirror's Vim mode). The owner asked for Vim first, and for Helix and maybe Emacs after it (2026-11-10): a keymap is a way of typing, chosen in the settings, and the three share most of their parts. This page is the design and what is done of it ([gaps.md](gaps.md) #26).
+Obsidian 1.8.10 has one setting for this, Settings › Editor › Vim key bindings (CodeMirror's Vim mode). The owner asked for Vim first, and for Helix and maybe Emacs after it (2026-11-10): a keymap is a way of typing, chosen in the settings, and the three share most of their parts. Helix and Emacs wait a long while: they come after the rest of the work list (owner's decision, 2026-11-10). This page is the design and what is done of it ([gaps.md](gaps.md) #26).
 
 ## The idea
 
@@ -51,16 +51,22 @@ Done, second layer (2026-11-10):
 - **Macros:** `q{a-z}` … `q` (`qA` adds), `@a`, `@@`, `@:`; what insert mode typed is recorded. A macro may call another, eight deep; one `keys.press` runs at most 100,000 keys, replays included.
 - **`<C-d>` `<C-u>`:** half the rows the window shows.
 
-Next, in this order:
+Done, third layer (2026-11-10):
 
-1. **Jumps** (`<C-o>` `<C-i>`), `H` `M` `L`, `gj` `gk` (the rows on screen), search highlighting.
-2. **Replace mode** (`R`), **visual block** (`<C-v>`, with the editor's several cursors), `:map` in a `.vimrc` of the vault (Obsidian's plugins read `.obsidian.vimrc`).
-4. **Helix**, then **Emacs**, on these parts.
+- **Jumps:** `<C-o>` and `<C-i>` (also `<Tab>`) through the places jumped from (`G`, `gg`, `%`, `{`, `}`, searches, marks, `H` `M` `L`), a list per tab of at most 100.
+- **The screen:** `H` `M` `L` and `gj` `gk` go by what the window shows. The window tells the engine at each frame (`keymap::Screen`: the lines in view, the rows on screen around the caret, found by the editor's own Up and Down); from the command line, `gj` and `gk` are `j` and `k`, and `H` says no window shows the note.
+- **Replace mode:** `R` types over the characters (adds past the line's end); Backspace puts back what was typed over; a count and `.` type over again.
+- **Visual block:** `<C-v>` (or `<C-q>`, Vim's own other key: Mod+V pastes), shown as a selection on each line (the editor's several cursors); `$` to each line's end; `o` `O` the other corners; `d` `y` `c` `r` `~` `u` `U` `>` `<` `J` `p`; `I` and `A` type on every line at `<Esc>`; a block yanked is put back as a block, at the caret's column.
+- **Vim's Control keys:** `<C-r>` `<C-d>` `<C-u>` are always Vim's in normal and visual modes; `<C-o>` `<C-i>` `<C-v>` `<C-q>` are Vim's when no Pyrite shortcut holds them (Mod+O opens the Quick Switcher, Mod+I italic, Mod+V pastes, as in Obsidian; taking one off in Settings › Hotkeys leaves Vim its key).
+
+Next, when Vim is taken up again: search highlighting, `:map` in a `.vimrc` of the vault (Obsidian's plugins read `.obsidian.vimrc`), `gR`. Then, later (owner's decision): **Helix**, then **Emacs**, on these parts.
 
 Known limits:
 
 - An insert after a change (`cwfoo<Esc>`) is two steps of undo (the change, then the typing), where Vim makes one.
-- `j` and `k` go by the note's lines, not the rows a long line wraps into (`gj` `gk` will).
+- `j` and `k` go by the note's lines (`gj` `gk` by the rows on screen); with a count, `gj` goes the first row on screen, then by lines.
+- Block columns are characters: a tab is one column (Vim counts the columns it fills), and wide characters (CJK) one each.
+- In replace mode a line break is added, never typed over, and Backspace stops at it.
 - Counts are capped (`keymap::MAX_COUNT`), as a hostile caller could ask for a billion.
 - Marks stay where they were set when lines are added or removed above them (Vim moves them).
 - In normal mode `<C-d>` is Vim's (half a page): the editor's Mod+D (add the next occurrence) works in insert mode.

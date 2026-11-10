@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-10 · **Change:** minor (Vim's second layer) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-10 · **Change:** minor (Vim's third layer) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
@@ -156,6 +156,9 @@ Obsidian's Vim key bindings are CodeMirror's emulation of Vim: Vim's own documen
 | `/` `?` `n` `N` `*` `#`, `d/foo<CR>` | Vim's patterns; round the note's end; a match not found or a bad pattern is said and changes nothing | `vim_searches_forward_back_and_round_the_note`, `vim_shows_the_line_being_typed` |
 | `:5`, `:s/a/b/g`, `:%s`, `:.,+1d`, `:'<,'>s`, `:w`, `:q` | as Vim; one step of undo; an unknown command is refused with its name | `vim_command_line_goes_to_lines_and_substitutes` |
 | `ma`, `'a`, `` `a ``, `d'a`, `''`; `qa`…`q`, `@a`, `@@`, `@:`; `<C-d>` `<C-u>`, `gv` | as Vim; a macro calling itself stops | `vim_marks_and_jumps`, `vim_records_and_plays_macros`, `vim_scrolls_half_the_view_and_reselects` |
+| `<C-o>` `<C-i>` `<Tab>`; `H` `M` `L` `gj` `gk` | back and forth through the places jumped from, per tab; the lines and rows the window shows | `vim_jumps_back_and_forth`, `vim_screen_lines_and_rows_come_from_the_window` |
+| `R`, typing, Backspace, a count, `.` | types over; Backspace puts back what was typed over | `vim_replace_mode_types_over` |
+| `<C-v>` (`<C-q>`), `$`, `d` `y` `c` `r` `U` `I` `A` `p` | a block of columns; `I` and `A` type on every line; a block is put back as a block | `vim_visual_block_takes_columns`, `vim_block_and_replace_modes_from_the_keyboard` (window) |
 | The window: keys in normal mode, `Mod+P` | the keys typed are commands, a key with Mod still runs its shortcut, the caret is a block, the status bar shows the mode and the keys waiting | `vim_keys_are_commands_in_normal_mode_and_text_in_insert_mode` (window) |
 
 ## Known differences

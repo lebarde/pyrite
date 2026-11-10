@@ -3934,3 +3934,32 @@ fn vim_search_line_shows_in_the_status_bar() {
     h.run();
     assert_eq!(h.state().session.tab.sel.focus.block, before + h.state().session.keys.view_rows / 2);
 }
+
+/// Vim's block and replace modes from the keyboard: `Ctrl+Q` starts a block (`Ctrl+V` still
+/// pastes: Mod+V is Pyrite's), `R` types over; the window tells the engine what it shows.
+#[test]
+fn vim_block_and_replace_modes_from_the_keyboard() {
+    let mut s = Session::new(pyrite_engine::model::Document::from_text("abc\ndef").unwrap());
+    s.run("editor.setKeymap", &json!({"keymap": "vim"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.run();
+    assert_eq!(h.state().session.keys.screen.lines, Some((0, 1)), "the lines in view");
+    h.key_press_modifiers(Modifiers::CTRL, Key::Q);
+    h.run();
+    assert_eq!(h.state().session.keys.mode, pyrite_engine::keymap::Mode::VisualBlock);
+    assert!(h.state().status_parts().iter().any(|p| p == "Visual Block"));
+    h.key_press(Key::Escape);
+    h.run();
+    h.key_press_modifiers(Modifiers::CTRL, Key::V);
+    h.run();
+    assert_eq!(h.state().session.keys.mode, pyrite_engine::keymap::Mode::Normal, "Ctrl+V is no block");
+    for (key, t) in [(Key::R, "R"), (Key::X, "x")] {
+        h.key_press(key);
+        h.input_mut().events.push(egui::Event::Text(t.into()));
+        h.run();
+    }
+    assert_eq!(h.state().session.tab.doc.plain_text(), "xbc\ndef", "replace mode types over");
+    assert!(h.state().status_parts().iter().any(|p| p == "Replace"));
+}

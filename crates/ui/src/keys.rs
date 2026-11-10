@@ -103,6 +103,15 @@ impl App {
             return false;
         }
         let commands = self.session.keys.mode != KeyMode::Insert;
+        // Vim's Control keys that Pyrite's shortcuts may hold (Mod+O, Mod+I, Mod+V): Pyrite's
+        // win, as in Obsidian; a shortcut taken off in Settings › Hotkeys leaves Vim its key.
+        if let egui::Event::Key { key, pressed: true, modifiers, .. } = e
+            && modifiers.ctrl
+            && matches!(key, Key::O | Key::I | Key::V | Key::Q)
+            && self.session.by_shortcut(&shortcut_name(*key, true, modifiers.shift, modifiers.alt)).is_some()
+        {
+            return false;
+        }
         let keys = match e {
             egui::Event::Text(text) | egui::Event::Ime(egui::ImeEvent::Commit(text)) if commands => {
                 text.chars().map(|c| if c == '<' { "<lt>".to_string() } else { c.to_string() }).collect()
@@ -260,6 +269,10 @@ fn keymap_name(key: Key, m: Modifiers) -> Option<&'static str> {
             // Half a page, as in Vim (in insert mode Mod+D adds the next occurrence still).
             Key::D => Some("<C-d>"),
             Key::U => Some("<C-u>"),
+            Key::O => Some("<C-o>"),
+            Key::I => Some("<C-i>"),
+            Key::V => Some("<C-v>"),
+            Key::Q => Some("<C-q>"),
             Key::OpenBracket => Some("<C-[>"),
             _ => None,
         };
@@ -269,6 +282,7 @@ fn keymap_name(key: Key, m: Modifiers) -> Option<&'static str> {
     }
     Some(match key {
         Key::Escape => "<Esc>",
+        Key::Tab => "<Tab>",
         Key::Enter => "<CR>",
         Key::Backspace => "<BS>",
         Key::Delete => "<Del>",

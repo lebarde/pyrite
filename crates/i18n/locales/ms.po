@@ -3372,3 +3372,13 @@ msgstr "Visual baris"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Merakam @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Visual blok"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Ganti"

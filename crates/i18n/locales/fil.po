@@ -3383,3 +3383,13 @@ msgstr "Visual Line"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Nire-record @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Visual Block"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Replace"

@@ -3379,3 +3379,13 @@ msgstr "Vizuális soros"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Felvétel @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Vizuális blokk"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Felülírás"

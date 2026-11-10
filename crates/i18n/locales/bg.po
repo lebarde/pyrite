@@ -3381,3 +3381,13 @@ msgstr "Визуален ред"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Запис @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Визуален блок"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Замяна"

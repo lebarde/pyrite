@@ -3372,3 +3372,13 @@ msgstr "Visuel linje"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Optager @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Visuel blok"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Erstat"

@@ -5,6 +5,7 @@
 //! What Vim does is the reference: its own documentation (`:help motion.txt`,
 //! `:help change.txt`), not Obsidian's code. `docs/keymaps.md` lists what is done.
 
+mod block;
 mod ex;
 mod pattern;
 
@@ -35,6 +36,8 @@ const MAX_PLAY_DEPTH: u8 = 8;
 const MAX_MARKS: usize = 26 * 64;
 /// The rows `<C-d>` scrolls half of, when the window hasn't said how many it shows.
 const DEFAULT_VIEW_ROWS: usize = 30;
+/// The most places the jump list keeps (`<C-o>`), as Vim's.
+const MAX_JUMPS: usize = 100;
 
 /// What Vim remembers between commands besides the mode.
 #[derive(Clone, Debug, Default)]
@@ -73,6 +76,14 @@ pub(crate) struct Memory {
     playing: u8,
     /// The keys this `keys.press` may still run ([`KEY_BUDGET`]).
     budget: usize,
+    /// Visual block mode reaches each line's end (`$`).
+    block_to_end: bool,
+    /// Visual block mode shows its lines as the editor's other cursors: they go when it ends.
+    others_shown: bool,
+    /// The places jumped from (`<C-o>`, `<C-i>`), with their tab, and where in the list the
+    /// caret is (its length: past the last one).
+    jumps: Vec<(u64, Pos)>,
+    jump_at: usize,
 }
 
 /// The last search: its pattern (Vim's syntax) and its way.
@@ -135,6 +146,20 @@ enum Move {
     Word {
         forward: bool,
     },
+    /// `H`, `M`, `L`: a line of those the window shows.
+    Screen(ScreenLine),
+    /// `gj`, `gk`: a row on screen down or up (a long line wraps into several).
+    Row {
+        down: bool,
+    },
+}
+
+/// Which line of the window `H`, `M` and `L` go to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum ScreenLine {
+    Top,
+    Middle,
+    Bottom,
 }
 
 #[derive(Clone, Debug)]
@@ -142,6 +167,21 @@ struct Insert {
     keys: Vec<Key>,
     at: Pos,
     count: usize,
+    /// Visual block's `I`, `A`, `c`: what is typed goes on the block's other lines too.
+    block: Option<BlockInsert>,
+    /// Replace mode: the characters typed over, for Backspace to put back (`None`: the line
+    /// was longer by that one).
+    replaced: Vec<Option<char>>,
+}
+
+/// Where visual block's insert goes on the block's other lines.
+#[derive(Clone, Debug)]
+struct BlockInsert {
+    lines: std::ops::RangeInclusive<usize>,
+    /// The character column (`None`: each line's end).
+    col: Option<usize>,
+    /// Short lines are filled with spaces up to the column (`A`).
+    pad: bool,
 }
 
 /// An operator.
@@ -221,6 +261,18 @@ enum Act {
     /// `gv`: the last visual selection again.
     Reselect,
     Escape,
+    /// `R`: replace mode.
+    ReplaceMode,
+    /// `<C-o>` (`back`), `<C-i>`: through the jump list.
+    Jump {
+        back: bool,
+    },
+    /// Visual block's `I` and `A` (`append`): typed on every line of the block.
+    BlockInsert {
+        append: bool,
+    },
+    /// Visual block's `O`: the other column on the same line.
+    OtherColumn,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -293,6 +345,9 @@ fn motion_of(keys: &[Key]) -> Result<(Move, usize), Parsed> {
         Key::Char('N') => Ok((Move::Next { reverse: true }, 1)),
         Key::Char('*') => Ok((Move::Word { forward: true }, 1)),
         Key::Char('#') => Ok((Move::Word { forward: false }, 1)),
+        Key::Char('H') => Ok((Move::Screen(ScreenLine::Top), 1)),
+        Key::Char('M') => Ok((Move::Screen(ScreenLine::Middle), 1)),
+        Key::Char('L') => Ok((Move::Screen(ScreenLine::Bottom), 1)),
         Key::Char(c @ ('\'' | '`')) => match keys.get(1) {
             None => Err(Parsed::More),
             Some(Key::Char(name)) => Ok((Move::Mark { name: *name, exact: c == '`' }, 2)),
@@ -311,6 +366,8 @@ fn motion_of(keys: &[Key]) -> Result<(Move, usize), Parsed> {
             Some(Key::Char('g')) => Ok((Move::Plain(Motion::FirstLine), 2)),
             Some(Key::Char('e')) => Ok((Move::Plain(Motion::WordEndBack { big: false }), 2)),
             Some(Key::Char('E')) => Ok((Move::Plain(Motion::WordEndBack { big: true }), 2)),
+            Some(Key::Char('j')) => Ok((Move::Row { down: true }, 2)),
+            Some(Key::Char('k')) => Ok((Move::Row { down: false }, 2)),
             Some(_) => Err(Parsed::Bad),
         },
         _ => Err(Parsed::Bad),
@@ -355,6 +412,17 @@ fn parse(keys: &[Key], mode: Mode) -> Parsed {
     let done = |count, act| Parsed::Done(Cmd { register, count, act });
     if key.escapes() {
         return done(None, Act::Escape);
+    }
+    if mode == Mode::VisualBlock {
+        let block = match key {
+            Key::Char('I') => Some(Act::BlockInsert { append: false }),
+            Key::Char('A') => Some(Act::BlockInsert { append: true }),
+            Key::Char('O') => Some(Act::OtherColumn),
+            _ => None,
+        };
+        if let Some(act) = block {
+            return done(first_count, act);
+        }
     }
     if let Some(act) = if mode.is_visual() { visual_key(key) } else { normal_key(key) } {
         return done(first_count, act);
@@ -462,6 +530,9 @@ fn normal_key(key: Key) -> Option<Act> {
         Key::Char('u') => Some(Act::Undo),
         Key::Ctrl('r') => Some(Act::Redo),
         Key::Char('.') => Some(Act::Repeat),
+        Key::Char('R') => Some(Act::ReplaceMode),
+        Key::Ctrl('o') => Some(Act::Jump { back: true }),
+        Key::Ctrl('i') | Key::Tab => Some(Act::Jump { back: false }),
         _ => line_key(key),
     }
 }
@@ -474,6 +545,8 @@ fn line_key(key: Key) -> Option<Act> {
         Key::Char(':') => Some(Act::Prompt(PromptKind::Ex)),
         Key::Ctrl('d') => Some(Act::Scroll { down: true }),
         Key::Ctrl('u') => Some(Act::Scroll { down: false }),
+        // Visual block: Vim's own `<C-q>` too, where `<C-v>` pastes.
+        Key::Ctrl('v' | 'q') => Some(Act::Visual(Mode::VisualBlock)),
         _ => None,
     }
 }
@@ -525,8 +598,12 @@ fn feed(s: &mut Session, st: &mut State, keys: &[Key]) -> Result<Pressed, CmdErr
             st.vim.budget.checked_sub(1).ok_or_else(|| {
                 CmdError::Failed(format!("more than {KEY_BUDGET} keys at once (a macro or a repeat)"))
             })?;
-        if st.mode == Mode::Insert {
-            insert_key(s, st, *key)?;
+        if st.mode.types() {
+            if st.mode == Mode::Replace {
+                replace_key(s, st, *key)?;
+            } else {
+                insert_key(s, st, *key)?;
+            }
             settle(s, st);
             continue;
         }
@@ -579,6 +656,10 @@ fn adopt_selection(s: &mut Session, st: &mut State) {
 
 /// After a key: normal mode's caret sits on a character, visual mode shows its selection.
 fn settle(s: &mut Session, st: &mut State) {
+    // The block's other lines, shown as the editor's other cursors, go when it ends.
+    if st.mode != Mode::VisualBlock && std::mem::take(&mut st.vim.others_shown) {
+        s.tab.others.clear();
+    }
     let doc = &s.tab.doc;
     match st.mode {
         Mode::Normal => {
@@ -603,8 +684,76 @@ fn settle(s: &mut Session, st: &mut State) {
             st.vim.shown = Some(sel);
             st.vim.last_visual = Some((s.tab.id, a, h, st.mode));
         }
-        Mode::Insert => {}
+        Mode::VisualBlock => {
+            let (a, h) = (doc.clamp(st.vim.anchor), doc.clamp(st.vim.head));
+            let (main, others) = block::Block::between(doc, a, h, st.vim.block_to_end).selections(doc, h);
+            s.tab.sel = main;
+            s.tab.others = others;
+            st.vim.others_shown = true;
+            st.vim.shown = Some(main);
+            st.vim.last_visual = Some((s.tab.id, a, h, st.mode));
+        }
+        Mode::Insert | Mode::Replace => {}
     }
+}
+
+/// A key of replace mode: a character types over the one under the caret (after the line's
+/// end, it adds); Backspace steps back and puts back what was typed over.
+fn replace_key(s: &mut Session, st: &mut State, key: Key) -> Result<(), CmdError> {
+    if key.escapes() {
+        return leave_insert(s, st);
+    }
+    let Some(ins) = st.vim.insert.as_mut() else { return Ok(()) };
+    match key {
+        Key::Char(c) => {
+            let over = motion::char_at(&s.tab.doc, s.tab.sel.focus);
+            ins.replaced.push(over);
+            s.one_step(STEP, |s| overwrite(s, &c.to_string()))
+        }
+        Key::Tab => {
+            ins.replaced.push(motion::char_at(&s.tab.doc, s.tab.sel.focus));
+            s.one_step(STEP, |s| overwrite(s, "\t"))
+        }
+        Key::Backspace => {
+            let at = s.tab.sel.focus;
+            let Some(back) = s.tab.doc.prev(at).filter(|p| p.block == at.block && *p >= ins.at) else {
+                // Before where replace mode began, Backspace only moves, as in Vim.
+                let left = s.tab.doc.prev(at).filter(|p| p.block == at.block).unwrap_or(at);
+                s.tab.sel = Selection::caret(left);
+                return Ok(());
+            };
+            let original = ins.replaced.pop().flatten();
+            s.one_step(STEP, |s| {
+                s.tab.doc.delete_range(back, at)?;
+                if let Some(o) = original {
+                    s.tab.doc.insert_text(back, &o.to_string())?;
+                }
+                s.tab.sel = Selection::caret(back);
+                Ok(())
+            })
+        }
+        Key::Enter => {
+            // A line break is added, never typed over; Backspace stops at it.
+            s.one_step(STEP, |s| s.run("text.enter", &json!({})).map(|_| ()))?;
+            if let Some(ins) = st.vim.insert.as_mut() {
+                ins.replaced.clear();
+                ins.at = s.tab.sel.focus;
+            }
+            Ok(())
+        }
+        _ => insert_key(s, st, key),
+    }
+}
+
+/// Type `text` over the characters from the caret (adding past the line's end); the caret after.
+fn overwrite(s: &mut Session, text: &str) -> Result<(), CmdError> {
+    let at = s.tab.sel.focus;
+    let rest = line(&s.tab.doc, at.block).get(at.off..).unwrap_or("");
+    let over: usize = rest.chars().take(text.chars().count()).map(char::len_utf8).sum();
+    s.tab.doc.delete_range(at, Pos::new(at.block, at.off + over))?;
+    let end = s.tab.doc.insert_text(at, text)?;
+    s.tab.sel = Selection::caret(end);
+    Ok(())
 }
 
 /// A key of insert mode: typed into the note, as the editor types it.
@@ -632,6 +781,7 @@ fn insert_key(s: &mut Session, st: &mut State, key: Key) -> Result<(), CmdError>
 /// `<Esc>` in insert mode: back to normal mode, the caret a character back; what was typed
 /// since insert mode began makes the change `.` repeats (and is typed again for a count).
 fn leave_insert(s: &mut Session, st: &mut State) -> Result<(), CmdError> {
+    let replacing = st.mode == Mode::Replace;
     st.mode = Mode::Normal;
     let caret = s.tab.sel.focus;
     if let Some(ins) = st.vim.insert.take() {
@@ -643,10 +793,26 @@ fn leave_insert(s: &mut Session, st: &mut State) -> Result<(), CmdError> {
         if ins.count > 1 && !typed.is_empty() {
             let more = typed.repeat(ins.count - 1);
             s.one_step(STEP, |s| {
+                if replacing {
+                    return overwrite(s, &more);
+                }
                 let end = s.tab.doc.insert_text(s.tab.sel.focus, &more)?;
                 s.tab.sel = Selection::caret(end);
                 Ok(())
             })?;
+        }
+        // Visual block's insert: what was typed on the first line goes on the others (a line
+        // break typed makes it an ordinary insert, as in Vim). The caret back on the corner.
+        if let Some(bi) = &ins.block
+            && !typed.is_empty()
+            && !typed.contains('\n')
+        {
+            s.one_step(STEP, |s| {
+                block::insert_at_column(&mut s.tab.doc, bi.lines.clone(), bi.col, &typed, bi.pad)?;
+                s.tab.sel = Selection::caret(ins.at);
+                Ok(())
+            })?;
+            return Ok(());
         }
         let typed_keys: Vec<Key> = typed.chars().map(|c| if c == '\n' { Key::Enter } else { Key::Char(c) }).collect();
         if !st.vim.replaying && typed.len() <= MAX_REPEATED_TEXT {
@@ -695,8 +861,15 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             let m = resolve(s, st, mv, from, cmd.count)?;
             let land = motion::go(&s.tab.doc, from, m, context(st, cmd.count, false));
             remember_find(st, m);
-            if m.jumps() && land.at != from {
-                st.vim.jumped_from = Some((s.tab.id, from));
+            if m.jumps() && !matches!(mv, Move::Row { .. }) && land.at != from {
+                remember_jump(s, st, from);
+            }
+            if st.mode == Mode::VisualBlock {
+                if m == Motion::LineEnd {
+                    st.vim.block_to_end = true;
+                } else if !m.keeps_column() && !matches!(mv, Move::Row { .. }) {
+                    st.vim.block_to_end = false;
+                }
             }
             st.vim.column = Some(land.column);
             if st.mode.is_visual() {
@@ -704,6 +877,13 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             } else {
                 s.tab.sel = Selection::caret(land.at);
             }
+            None
+        }
+        Act::Operate(op, _) if st.mode == Mode::VisualBlock && !matches!(op, Op::Indent | Op::Unindent) => {
+            block_operate(s, st, op, cmd.register, typed)?
+        }
+        Act::Replace(c) if st.mode.is_visual() => {
+            replace_selection(s, st, c)?;
             None
         }
         Act::Operate(op, Target::Search { forward }) => {
@@ -740,6 +920,9 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
                 if !st.mode.is_visual() {
                     st.vim.anchor = s.tab.sel.focus;
                     st.vim.head = s.tab.sel.focus;
+                }
+                if mode == Mode::VisualBlock {
+                    st.vim.block_to_end = false;
                 }
                 st.mode = mode;
             }
@@ -840,6 +1023,27 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             }
             None
         }
+        Act::ReplaceMode => {
+            st.mode = Mode::Replace;
+            st.vim.insert =
+                Some(Insert { keys: typed.to_vec(), at: s.tab.sel.focus, count: n, block: None, replaced: Vec::new() });
+            None
+        }
+        Act::Jump { back } => {
+            jump(s, st, back);
+            None
+        }
+        Act::BlockInsert { append } => {
+            block_insert(s, st, typed, append)?;
+            None
+        }
+        Act::OtherColumn => {
+            let doc = &s.tab.doc;
+            let (ac, hc) = (motion::column_of(doc, st.vim.anchor), motion::column_of(doc, st.vim.head));
+            st.vim.anchor = motion::at_column(doc, st.vim.anchor.block, hc);
+            st.vim.head = motion::at_column(doc, st.vim.head.block, ac);
+            None
+        }
         Act::Reselect => {
             if let Some((tab, anchor, head, mode)) = st.vim.last_visual
                 && tab == s.tab.id
@@ -926,6 +1130,154 @@ fn target_span(s: &Session, st: &mut State, op: Op, target: Target, count: Optio
     }
 }
 
+/// A jump leaves `from`: `''` goes back to it, and it joins the jump list (`<C-o>`), the
+/// places after the one the list was at dropped, as in Vim.
+fn remember_jump(s: &Session, st: &mut State, from: Pos) {
+    let tab = s.tab.id;
+    st.vim.jumped_from = Some((tab, from));
+    let v = &mut st.vim;
+    v.jumps.truncate(v.jump_at);
+    v.jumps.retain(|j| *j != (tab, from));
+    v.jumps.push((tab, from));
+    if v.jumps.len() > MAX_JUMPS {
+        v.jumps.remove(0);
+    }
+    v.jump_at = v.jumps.len();
+}
+
+/// `<C-o>` (`back`) and `<C-i>`: the jump list's place before or after, in this tab. Going
+/// back from its end remembers where the caret is first, for `<C-i>` to come back to.
+fn jump(s: &mut Session, st: &mut State, back: bool) {
+    let tab = s.tab.id;
+    let here = s.tab.sel.focus;
+    let v = &mut st.vim;
+    if back && v.jump_at >= v.jumps.len() {
+        v.jumps.retain(|j| *j != (tab, here));
+        v.jumps.push((tab, here));
+        v.jump_at = v.jumps.len().saturating_sub(1);
+    }
+    let found = if back {
+        (0..v.jump_at.min(v.jumps.len())).rev().find(|i| v.jumps.get(*i).is_some_and(|j| j.0 == tab))
+    } else {
+        (v.jump_at.saturating_add(1)..v.jumps.len()).find(|i| v.jumps.get(*i).is_some_and(|j| j.0 == tab))
+    };
+    if let Some(i) = found
+        && let Some((_, at)) = v.jumps.get(i).copied()
+    {
+        v.jump_at = i;
+        s.tab.sel = Selection::caret(s.tab.doc.clamp(at));
+    }
+}
+
+/// The block visual block mode shows.
+fn current_block(s: &Session, st: &State) -> block::Block {
+    block::Block::between(&s.tab.doc, st.vim.anchor, st.vim.head, st.vim.block_to_end)
+}
+
+/// An operator on visual block's block: `y` and `d` take it as a block (put back as one), `c`
+/// deletes it and types on each of its lines, `~` `u` `U` change its case.
+fn block_operate(
+    s: &mut Session,
+    st: &mut State,
+    op: Op,
+    register: Option<char>,
+    typed: &[Key],
+) -> Result<Option<String>, CmdError> {
+    let blk = current_block(s, st);
+    st.mode = Mode::Normal;
+    let corner = |s: &Session| {
+        let text = line(&s.tab.doc, blk.first);
+        Pos::new(blk.first, block::offset_at(text, blk.left).unwrap_or(text.len()))
+    };
+    let taken = Register { text: blk.text(&s.tab.doc), lines: false, block: true };
+    let copied = match op {
+        Op::Yank => {
+            let copied = st.registers.store(register, taken, true);
+            s.tab.sel = Selection::caret(corner(s));
+            copied
+        }
+        Op::Delete | Op::Change => {
+            let copied = st.registers.store(register, taken, false);
+            s.one_step(STEP, |s| {
+                let at = blk.delete(&mut s.tab.doc)?;
+                s.tab.sel = Selection::caret(at);
+                Ok(())
+            })?;
+            if op == Op::Change {
+                enter_insert(s, st, typed, 1);
+                if let Some(ins) = st.vim.insert.as_mut() {
+                    let lines = blk.first.saturating_add(1)..=blk.last;
+                    ins.block = Some(BlockInsert { lines, col: Some(blk.left), pad: false });
+                }
+            }
+            copied
+        }
+        Op::Case(case) => {
+            s.one_step(STEP, |s| {
+                blk.map(&mut s.tab.doc, |t| edit::cased(t, case))?;
+                s.tab.sel = Selection::caret(corner(s));
+                Ok(())
+            })?;
+            None
+        }
+        // Indenting acts on the block's lines (`run` sends it the visual way).
+        Op::Indent | Op::Unindent => None,
+    };
+    Ok(copied)
+}
+
+/// `r` and a character in visual modes: every character selected becomes it (line breaks stay).
+fn replace_selection(s: &mut Session, st: &mut State, c: char) -> Result<(), CmdError> {
+    let with = |t: &str| t.chars().map(|x| if x == '\n' { x } else { c }).collect::<String>();
+    if st.mode == Mode::VisualBlock {
+        let blk = current_block(s, st);
+        st.mode = Mode::Normal;
+        return s.one_step(STEP, |s| {
+            blk.map(&mut s.tab.doc, with)?;
+            let text = line(&s.tab.doc, blk.first);
+            s.tab.sel = Selection::caret(Pos::new(blk.first, block::offset_at(text, blk.left).unwrap_or(0)));
+            Ok(())
+        });
+    }
+    let Some(span) = target_span(s, st, Op::Delete, Target::Lines, None) else { return Ok(()) };
+    st.mode = Mode::Normal;
+    let (from, to) = if span.lines {
+        (Pos::new(span.start.block, 0), Pos::new(span.end.block, line_len(&s.tab.doc, span.end.block)))
+    } else {
+        (span.start, span.end)
+    };
+    s.one_step(STEP, |s| {
+        let new = with(&s.tab.doc.text_range(from, to)?);
+        s.tab.doc.delete_range(from, to)?;
+        s.tab.doc.insert_text(from, &new)?;
+        s.tab.sel = Selection::caret(from);
+        Ok(())
+    })
+}
+
+/// Visual block's `I` (before the block) and `A` (after it, or after each line's end with `$`):
+/// insert mode on the first line, and what is typed goes on the others at `<Esc>`.
+fn block_insert(s: &mut Session, st: &mut State, typed: &[Key], append: bool) -> Result<(), CmdError> {
+    let blk = current_block(s, st);
+    st.mode = Mode::Normal;
+    let col = if append { blk.right.map(|r| r.saturating_add(1)) } else { Some(blk.left) };
+    s.one_step(STEP, |s| {
+        // `A` fills a short first line up to the column, as it does the others.
+        if append {
+            block::insert_at_column(&mut s.tab.doc, blk.first..=blk.first, col, "", true)?;
+        }
+        let text = line(&s.tab.doc, blk.first);
+        let off = col.and_then(|c| block::offset_at(text, c)).unwrap_or(text.len());
+        s.tab.sel = Selection::caret(Pos::new(blk.first, off));
+        Ok(())
+    })?;
+    enter_insert(s, st, typed, 1);
+    if let Some(ins) = st.vim.insert.as_mut() {
+        ins.block = Some(BlockInsert { lines: blk.first.saturating_add(1)..=blk.last, col, pad: append });
+    }
+    Ok(())
+}
+
 /// The motion `mv` makes from `from`: a mark's place, a search's match, or the motion itself.
 fn resolve(s: &Session, st: &mut State, mv: Move, from: Pos, count: Option<usize>) -> Result<Motion, CmdError> {
     match mv {
@@ -939,6 +1291,32 @@ fn resolve(s: &Session, st: &mut State, mv: Move, from: Pos, count: Option<usize
             let last =
                 st.vim.last_search.clone().ok_or_else(|| CmdError::Failed("no pattern searched before".into()))?;
             found(s, &last.pattern, from, last.forward != reverse, count)
+        }
+        Move::Screen(which) => {
+            let (top, bottom) = st.screen.lines.ok_or_else(|| CmdError::Failed("no window shows the note".into()))?;
+            let off = count.unwrap_or(1).saturating_sub(1);
+            let b = match which {
+                ScreenLine::Top => top.saturating_add(off).min(bottom),
+                ScreenLine::Middle => top + (bottom.saturating_sub(top)) / 2,
+                ScreenLine::Bottom => bottom.saturating_sub(off).max(top),
+            };
+            Ok(Motion::To { at: first_non_blank(&s.tab.doc, b), lines: true })
+        }
+        Move::Row { down } => {
+            // The window's rows hold while the caret is where they were found from; else (and
+            // from the command line) the note's lines.
+            let row = if down { st.screen.row_down } else { st.screen.row_up };
+            let Some(first) = row.filter(|_| st.screen.from == from) else {
+                return Ok(if down { Motion::Down } else { Motion::Up });
+            };
+            let more = count.unwrap_or(1).saturating_sub(1);
+            let at = if more == 0 {
+                first
+            } else {
+                let m = if down { Motion::Down } else { Motion::Up };
+                motion::go(&s.tab.doc, first, m, Context { count: Some(more), ..Context::default() }).at
+            };
+            Ok(Motion::To { at, lines: false })
         }
         Move::Word { forward } => {
             let (pattern, start) = pattern::word_under(&s.tab.doc, from)
@@ -1213,7 +1591,8 @@ fn open_for(s: &mut Session, entry: Entry) -> Result<(), CmdError> {
 
 fn enter_insert(s: &Session, st: &mut State, typed: &[Key], count: usize) {
     st.mode = Mode::Insert;
-    st.vim.insert = Some(Insert { keys: typed.to_vec(), at: s.tab.sel.focus, count });
+    st.vim.insert =
+        Some(Insert { keys: typed.to_vec(), at: s.tab.sel.focus, count, block: None, replaced: Vec::new() });
 }
 
 /// `p`, `P`; in visual mode, the selection is replaced (and goes to the unnamed register).
@@ -1229,6 +1608,25 @@ fn put(
         if st.mode.is_visual() {
             st.mode = Mode::Normal;
         }
+        return Ok(None);
+    }
+    if st.mode == Mode::VisualBlock {
+        // The block goes, the register comes at its corner (as a block if it is one).
+        let blk = current_block(s, st);
+        st.mode = Mode::Normal;
+        let taken = Register { text: blk.text(&s.tab.doc), lines: false, block: true };
+        s.one_step(STEP, |s| {
+            let corner = blk.delete(&mut s.tab.doc)?;
+            let at = if reg.block {
+                block::put(&mut s.tab.doc, blk.first, blk.left, &reg.text)?
+            } else {
+                s.tab.doc.insert_text(corner, &reg.text)?;
+                corner
+            };
+            s.tab.sel = Selection::caret(at);
+            Ok(())
+        })?;
+        st.registers.store(None, taken, false);
         return Ok(None);
     }
     if st.mode.is_visual() {
@@ -1252,7 +1650,15 @@ fn put(
         return Ok(None);
     }
     s.one_step(STEP, |s| {
-        let at = edit::put(&mut s.tab.doc, s.tab.sel.focus, &reg, after, n)?;
+        let caret = s.tab.sel.focus;
+        let at = if reg.block {
+            // A block goes back as a block, at the caret's column (after it for `p`).
+            let col = motion::column_of(&s.tab.doc, caret)
+                + usize::from(after && motion::char_at(&s.tab.doc, caret).is_some());
+            block::put(&mut s.tab.doc, caret.block, col, &reg.text)?
+        } else {
+            edit::put(&mut s.tab.doc, caret, &reg, after, n)?
+        };
         s.tab.sel = Selection::caret(at);
         Ok(())
     })?;

@@ -3362,3 +3362,13 @@ msgstr "ビジュアル行"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "記録中 @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "ビジュアル矩形"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "置換"

@@ -18,9 +18,9 @@ fn end_of(doc: &Document, b: usize) -> Pos {
 pub fn text_of(doc: &Document, span: Span) -> Result<Register> {
     if span.lines {
         let text = doc.text_range(Pos::new(span.start.block, 0), end_of(doc, span.end.block))?;
-        Ok(Register { text, lines: true })
+        Ok(Register { text, lines: true, block: false })
     } else {
-        Ok(Register { text: doc.text_range(span.start, span.end)?, lines: false })
+        Ok(Register { text: doc.text_range(span.start, span.end)?, lines: false, block: false })
     }
 }
 
@@ -66,7 +66,8 @@ pub enum Case {
     Toggle,
 }
 
-fn cased(text: &str, case: Case) -> String {
+/// `text` in another case.
+pub fn cased(text: &str, case: Case) -> String {
     match case {
         Case::Lower => text.to_lowercase(),
         Case::Upper => text.to_uppercase(),
@@ -185,10 +186,10 @@ mod tests {
         join(&mut d, 0, 3).unwrap();
         assert_eq!(d.plain_text(), "a b)c", "no space for an empty line nor before )");
         let mut d = doc("ab\ncd");
-        let chars = Register { text: "XY".into(), lines: false };
+        let chars = Register { text: "XY".into(), lines: false, block: false };
         assert_eq!(put(&mut d, Pos::new(0, 0), &chars, true, 2).unwrap(), Pos::new(0, 4));
         assert_eq!(d.plain_text(), "aXYXYb\ncd");
-        let line = Register { text: "new".into(), lines: true };
+        let line = Register { text: "new".into(), lines: true, block: false };
         assert_eq!(put(&mut d, Pos::new(1, 1), &line, true, 1).unwrap(), Pos::new(2, 0));
         assert_eq!(put(&mut d, Pos::new(0, 3), &line, false, 1).unwrap(), Pos::new(0, 0));
         assert_eq!(d.plain_text(), "new\naXYXYb\ncd\nnew");

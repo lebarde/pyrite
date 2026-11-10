@@ -3380,3 +3380,13 @@ msgstr "Vaizdinis eilučių"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Įrašoma @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Vaizdinis bloko"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Keitimas"

@@ -3378,3 +3378,13 @@ msgstr "Pamore me rreshta"
 msgctxt "keymap mode"
 msgid "Recording @{register}"
 msgstr "Po regjistrohet @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "Pamore me blloqe"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "Zëvendësim"

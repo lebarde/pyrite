@@ -42,12 +42,34 @@ pub enum Mode {
     Visual,
     /// The same, by whole lines.
     VisualLine,
+    /// The same, by a block of columns across lines (`<C-v>`).
+    VisualBlock,
+    /// Keys type over the characters under the caret (`R`).
+    Replace,
 }
 
 impl Mode {
     pub fn is_visual(self) -> bool {
-        matches!(self, Mode::Visual | Mode::VisualLine)
+        matches!(self, Mode::Visual | Mode::VisualLine | Mode::VisualBlock)
     }
+
+    /// Whether what is typed goes into the note (insert and replace modes).
+    pub fn types(self) -> bool {
+        matches!(self, Mode::Insert | Mode::Replace)
+    }
+}
+
+/// What the window shows, told by it at each frame: what Vim's screen motions need (`H` `M`
+/// `L`, `gj` `gk`), which only the window's layout knows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Screen {
+    /// The first and last lines in view.
+    pub lines: Option<(usize, usize)>,
+    /// The caret the rows below were found from: they hold while it stays there.
+    pub from: Pos,
+    /// Where the rows on screen below and above the caret's begin, at its column.
+    pub row_down: Option<Pos>,
+    pub row_up: Option<Pos>,
 }
 
 /// A stretch of the note an operator acts on: from `start` to `end` (excluded), or the whole
@@ -78,5 +100,7 @@ pub struct State {
     /// How many rows of the note the window shows (`<C-d>` scrolls half of them); 0 when
     /// unknown.
     pub view_rows: usize,
+    /// What the window shows ([`Screen`]).
+    pub screen: Screen,
     pub(crate) vim: vim::Memory,
 }

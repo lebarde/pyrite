@@ -107,8 +107,23 @@ impl App {
         self.editor.dim = focus && self.session.options.focus_dim;
         self.editor.typewriter = focus && self.session.options.focus_typewriter;
         self.session.keys.view_rows = self.editor.rows_in_view();
+        self.tell_the_keymap_the_screen();
         self.editor.block_caret = self.session.options.keymap != pyrite_engine::keymap::Keymap::Default
             && self.session.keys.mode == pyrite_engine::keymap::Mode::Normal;
+    }
+
+    /// A keymap's screen motions (`H`, `gj`) need what the window shows: the lines in view,
+    /// and the rows on screen around the caret (from the last frame's layout).
+    fn tell_the_keymap_the_screen(&mut self) {
+        if self.session.options.keymap == pyrite_engine::keymap::Keymap::Default || self.session.keys.mode.types() {
+            return;
+        }
+        // Found again at each frame (two lookups in the caret's laid-out line): an edit that
+        // leaves the caret where it was can still change how its line wraps.
+        let from = self.session.tab.sel.focus;
+        let (row_down, row_up) = self.editor.rows_around(&self.session.tab.doc, from);
+        self.session.keys.screen =
+            pyrite_engine::keymap::Screen { lines: self.editor.lines_in_view(), from, row_down, row_up };
     }
 
     /// Fonts installed now are usable from the next frame on; a system font the settings name

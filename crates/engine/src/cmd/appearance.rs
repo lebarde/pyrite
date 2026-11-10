@@ -15,18 +15,9 @@ use crate::appearance::{Appearance, FONT_SIZES, FontRole, MAX_SNIPPETS, SchemeMo
 use crate::params::{FilePath, NoParams, Schema, Toggle};
 use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
 
-crate::choice! {
-    pub enum SchemeName {
-        Light = "light",
-        Dark = "dark",
-        /// as the system is
-        System = "system",
-    }
-}
-
 params! {
     pub struct SetScheme {
-        scheme: SchemeName,
+        scheme: SchemeMode,
     }
 }
 
@@ -346,15 +337,11 @@ fn mode_name(m: Mode) -> &'static str {
 
 /// The scheme as set, and as shown (`system`: the system's).
 fn scheme_report(a: &crate::appearance::Appearance) -> Value {
-    json!({"scheme": a.scheme_mode.name(), "shows": a.scheme().name()})
+    json!({"scheme": a.scheme_mode.as_str(), "shows": a.scheme().name()})
 }
 
 fn set_scheme(s: &mut Session, v: SetScheme) -> CmdResult {
-    s.appearance.scheme_mode = match v.scheme {
-        SchemeName::Light => SchemeMode::Light,
-        SchemeName::Dark => SchemeMode::Dark,
-        SchemeName::System => SchemeMode::System,
-    };
+    s.appearance.scheme_mode = v.scheme;
     s.appearance.rebuild();
     done(s, scheme_report(&s.appearance))
 }
@@ -696,7 +683,7 @@ fn resolved(v: String) -> Value {
 fn state(s: &mut Session, _: NoParams) -> CmdResult {
     let a = &s.appearance;
     Ok(json!({
-        "scheme": a.scheme_mode.name(),
+        "scheme": a.scheme_mode.as_str(),
         "shows": a.scheme().name(),
         "mode": mode_name(a.mode),
         // The theme shown, and each scheme's.

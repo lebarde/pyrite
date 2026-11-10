@@ -27,17 +27,6 @@ crate::choice! {
     }
 }
 
-crate::choice! {
-    pub enum DisplayName {
-        /// each with its type's field
-        Visible = "visible",
-        /// only in the properties panel
-        Hidden = "hidden",
-        /// as the file's YAML
-        Source = "source",
-    }
-}
-
 params! {
     pub struct Property {
         /// The property's name.
@@ -93,7 +82,7 @@ params! {
 
 params! {
     pub struct Display {
-        mode: DisplayName,
+        mode: crate::options::PropertiesDisplay,
     }
 }
 
@@ -308,14 +297,9 @@ fn set_source(s: &mut Session, a: Source) -> CmdResult {
 }
 
 fn set_display(s: &mut Session, a: Display) -> CmdResult {
-    use crate::options::PropertiesDisplay as D;
-    s.options.properties_display = match a.mode {
-        DisplayName::Visible => D::Visible,
-        DisplayName::Hidden => D::Hidden,
-        DisplayName::Source => D::Source,
-    };
+    s.options.properties_display = a.mode;
     let settings = s.options.save(&s.access, s.settings_dir().as_deref());
-    Ok(json!({"mode": s.options.properties_display.name(), "settings": settings}))
+    Ok(json!({"mode": a.mode, "settings": settings}))
 }
 
 fn add_tag(s: &mut Session, a: Tag) -> CmdResult {

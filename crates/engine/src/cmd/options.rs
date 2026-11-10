@@ -8,37 +8,16 @@ use crate::options::{FileSort, LinkFormat, MAX_INDENT_WIDTH, MAX_SETTING, NewNot
 use crate::params::Toggle;
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
-crate::choice! {
-    pub enum SortOrder {
-        NameAsc = "nameAsc",
-        NameDesc = "nameDesc",
-        ModifiedNew = "modifiedNew",
-        ModifiedOld = "modifiedOld",
-        CreatedNew = "createdNew",
-        CreatedOld = "createdOld",
-    }
-}
-
 params! {
     pub struct SortFiles {
         /// Folders come first, in name order: the dates sort the notes.
-        order: SortOrder,
-    }
-}
-
-crate::choice! {
-    pub enum Location {
-        Root = "root",
-        /// the open note's folder
-        Current = "current",
-        /// the `folder` setting
-        Folder = "folder",
+        order: FileSort,
     }
 }
 
 params! {
     pub struct NewLocation {
-        location: Location,
+        location: NewNoteLocation,
         /// With "folder": the folder, in the vault ("" for its root).
         folder: Option<String>,
     }
@@ -87,18 +66,10 @@ params! {
     }
 }
 
-crate::choice! {
-    pub enum NewLinkFormat {
-        Shortest = "shortest",
-        Relative = "relative",
-        Absolute = "absolute",
-    }
-}
-
 params! {
     pub struct SetLinkFormat {
         /// How a new link names its note.
-        format: NewLinkFormat,
+        format: LinkFormat,
     }
 }
 
@@ -248,12 +219,8 @@ fn toggled(s: &mut Session, v: Toggle, name: &str, field: fn(&mut crate::options
 }
 
 fn set_new_link_format(s: &mut Session, v: SetLinkFormat) -> CmdResult {
-    s.options.new_link_format = match v.format {
-        NewLinkFormat::Shortest => LinkFormat::Shortest,
-        NewLinkFormat::Relative => LinkFormat::Relative,
-        NewLinkFormat::Absolute => LinkFormat::Absolute,
-    };
-    done(s, json!({"format": s.options.new_link_format.name()}))
+    s.options.new_link_format = v.format;
+    done(s, json!({"format": v.format}))
 }
 
 /// Turning a kind of fold off opens what is folded of that kind.
@@ -316,17 +283,10 @@ fn format(f: &str) -> Result<String, CmdError> {
 }
 
 fn set_sort(s: &mut Session, v: SortFiles) -> CmdResult {
-    s.options.file_sort = match v.order {
-        SortOrder::NameAsc => FileSort::NameAsc,
-        SortOrder::NameDesc => FileSort::NameDesc,
-        SortOrder::ModifiedNew => FileSort::ModifiedNew,
-        SortOrder::ModifiedOld => FileSort::ModifiedOld,
-        SortOrder::CreatedNew => FileSort::CreatedNew,
-        SortOrder::CreatedOld => FileSort::CreatedOld,
-    };
+    s.options.file_sort = v.order;
     // The file explorer reads the tree again.
     s.files_version = s.files_version.wrapping_add(1);
-    done(s, json!({"order": s.options.file_sort.name()}))
+    done(s, json!({"order": v.order}))
 }
 
 fn set_update_links(s: &mut Session, v: Toggle) -> CmdResult {
@@ -335,16 +295,12 @@ fn set_update_links(s: &mut Session, v: Toggle) -> CmdResult {
 }
 
 fn set_new_note_location(s: &mut Session, v: NewLocation) -> CmdResult {
-    let location = match v.location {
-        Location::Root => NewNoteLocation::Root,
-        Location::Current => NewNoteLocation::Current,
-        Location::Folder => NewNoteLocation::Folder,
-    };
+    let location = v.location;
     if let Some(f) = &v.folder {
         s.options.new_note_folder = folder(f)?;
     }
     s.options.new_note_location = location;
-    done(s, json!({"location": location.name(), "folder": s.options.new_note_folder}))
+    done(s, json!({"location": location, "folder": s.options.new_note_folder}))
 }
 
 fn set_new_note_folder(s: &mut Session, v: Folder) -> CmdResult {

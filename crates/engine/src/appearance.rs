@@ -55,29 +55,18 @@ impl Sheet {
     }
 }
 
-/// How the colour scheme is chosen: always light, always dark, or as the system is (Zed's
-/// model: a scheme, and a theme for each).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum SchemeMode {
-    #[default]
-    Light,
-    Dark,
-    System,
+crate::choice! {
+    /// How the colour scheme is chosen: always light, always dark, or as the system is (Zed's
+    /// model: a scheme, and a theme for each).
+    pub enum SchemeMode default Light {
+        Light = "light",
+        Dark = "dark",
+        /// as the system is
+        System = "system",
+    }
 }
 
 impl SchemeMode {
-    pub const fn name(self) -> &'static str {
-        match self {
-            SchemeMode::Light => "light",
-            SchemeMode::Dark => "dark",
-            SchemeMode::System => "system",
-        }
-    }
-
-    pub fn parse(name: &str) -> Option<SchemeMode> {
-        [SchemeMode::Light, SchemeMode::Dark, SchemeMode::System].into_iter().find(|m| m.name() == name)
-    }
-
     /// Always this scheme.
     pub const fn fixed(scheme: Scheme) -> SchemeMode {
         match scheme {
@@ -459,7 +448,7 @@ impl Appearance {
     fn settings(&self) -> Settings {
         let name = |t: &Option<Sheet>| t.as_ref().map(|t| ThemeName { name: file_name(&t.name), builtin: t.builtin });
         Settings {
-            scheme: Some(self.scheme_mode.name().to_string()),
+            scheme: Some(self.scheme_mode.as_str().to_string()),
             mode: Some(self.mode),
             light_theme: name(&self.themes.light),
             dark_theme: name(&self.themes.dark),

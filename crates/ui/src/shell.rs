@@ -286,7 +286,7 @@ impl Explorer {
                     ask = Some(Ask::Run(id, json!({})));
                 }
                 let button = crate::panels::icon_button(ui, look, EXPLORER, "sort", tr("Sort Files"), "", None);
-                let current = s.options.file_sort.name();
+                let current = s.options.file_sort.as_str();
                 egui::Popup::menu(&button).show(|ui| {
                     for (label, order) in SORTS {
                         if ui.selectable_label(*order == current, tr(label)).clicked() {

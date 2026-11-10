@@ -66,20 +66,9 @@ params! {
     }
 }
 
-crate::choice! {
-    pub enum Deleted {
-        /// the system's trash
-        System = "system",
-        /// the vault's .trash folder
-        Vault = "vault",
-        /// deleted for good
-        Permanent = "permanent",
-    }
-}
-
 params! {
     pub struct SetDeleted {
-        location: Deleted,
+        location: DeletedLocation,
     }
 }
 
@@ -364,18 +353,13 @@ fn set_show_all(s: &mut Session, v: Toggle) -> CmdResult {
 }
 
 fn set_deleted(s: &mut Session, v: SetDeleted) -> CmdResult {
-    let location = match v.location {
-        Deleted::System if !crate::system_trash::supported() => {
-            return Err(CmdError::Params(
-                "Pyrite can't reach this system's trash yet: choose the vault's .trash folder".into(),
-            ));
-        }
-        Deleted::System => DeletedLocation::System,
-        Deleted::Vault => DeletedLocation::Vault,
-        Deleted::Permanent => DeletedLocation::Permanent,
-    };
-    s.options.deleted_location = location;
-    done(s, json!({"location": location.name()}))
+    if v.location == DeletedLocation::System && !crate::system_trash::supported() {
+        return Err(CmdError::Params(
+            "Pyrite can't reach this system's trash yet: choose the vault's .trash folder".into(),
+        ));
+    }
+    s.options.deleted_location = v.location;
+    done(s, json!({"location": v.location}))
 }
 
 fn set_excluded(s: &mut Session, v: SetExcluded) -> CmdResult {

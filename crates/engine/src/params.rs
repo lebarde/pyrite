@@ -337,28 +337,46 @@ macro_rules! params {
 }
 
 /// Declares a parameter that is one of a few strings: a unit enum (deserialized from those
-/// strings) and its schema (`{"type": "string", "enum": […]}`); each variant's doc comment
-/// joins the description.
+/// strings, and serialized to them) and its schema (`{"type": "string", "enum": […]}`); each
+/// variant's doc comment joins the description. A setting is one too, so that its command takes
+/// the setting's own type: `enum FileSort default NameAsc { … }` also gives it a [`Default`].
 #[macro_export]
 macro_rules! choice {
     (
-        $(#[doc = $doc:literal])*
-        $vis:vis enum $name:ident {
+        $(#[$meta:meta])*
+        $vis:vis enum $name:ident $(default $default:ident)? {
             $( $(#[doc = $vdoc:literal])* $variant:ident = $s:literal ),* $(,)?
         }
     ) => {
-        $(#[doc = $doc])*
-        #[derive(Debug, Clone, Copy, PartialEq, Eq, ::serde::Deserialize)]
+        $(#[$meta])*
+        #[derive(Debug, Clone, Copy, PartialEq, Eq, ::serde::Deserialize, ::serde::Serialize)]
         $vis enum $name {
             $( $(#[doc = $vdoc])* #[serde(rename = $s)] $variant, )*
         }
         impl $name {
+            /// Every choice, in order.
+            #[allow(dead_code)]
+            pub const ALL: &[$name] = &[$( Self::$variant ),*];
+
             /// Its JSON string.
             #[allow(dead_code)]
-            pub fn as_str(self) -> &'static str {
+            pub const fn as_str(self) -> &'static str {
                 match self { $( Self::$variant => $s, )* }
             }
+
+            /// The choice named `s` (its JSON string).
+            #[allow(dead_code)]
+            pub fn parse(s: &str) -> Option<$name> {
+                Self::ALL.iter().copied().find(|c| c.as_str() == s)
+            }
         }
+        $(
+            impl Default for $name {
+                fn default() -> Self {
+                    Self::$default
+                }
+            }
+        )?
         impl $crate::params::Schema for $name {
             fn schema() -> ::serde_json::Value {
                 let notes: Vec<String> = [$( ($s, $crate::params::doc(&[$($vdoc),*])) ),*]

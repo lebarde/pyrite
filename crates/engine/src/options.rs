@@ -21,123 +21,66 @@ pub const MAX_SNAPSHOT_MINUTES: u32 = 1440;
 /// The longest a snapshot is kept, in days (ten years).
 pub const MAX_SNAPSHOT_DAYS: u32 = 3650;
 
-/// Where a new note goes (Obsidian's "Default location for new notes").
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum NewNoteLocation {
-    /// The vault's root folder.
-    #[default]
-    Root,
-    /// The folder of the note open in the active tab.
-    Current,
-    /// [`Options::new_note_folder`].
-    Folder,
-}
-
-impl NewNoteLocation {
-    pub fn name(self) -> &'static str {
-        match self {
-            NewNoteLocation::Root => "root",
-            NewNoteLocation::Current => "current",
-            NewNoteLocation::Folder => "folder",
-        }
+crate::choice! {
+    /// Where a new note goes (Obsidian's "Default location for new notes").
+    pub enum NewNoteLocation default Root {
+        /// the vault's root folder
+        Root = "root",
+        /// the open note's folder
+        Current = "current",
+        /// the folder chosen for new notes (`folder`)
+        Folder = "folder",
     }
 }
 
-/// How a new link names its note (Obsidian's "New link format").
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum LinkFormat {
-    /// The note's name, or its path when the name leads elsewhere.
-    #[default]
-    Shortest,
-    /// From the folder of the note holding the link.
-    Relative,
-    /// From the vault's root.
-    Absolute,
-}
-
-impl LinkFormat {
-    pub fn name(self) -> &'static str {
-        match self {
-            LinkFormat::Shortest => "shortest",
-            LinkFormat::Relative => "relative",
-            LinkFormat::Absolute => "absolute",
-        }
+crate::choice! {
+    /// How a new link names its note (Obsidian's "New link format").
+    pub enum LinkFormat default Shortest {
+        /// the note's name, or its path when the name leads elsewhere
+        Shortest = "shortest",
+        /// from the folder of the note holding the link
+        Relative = "relative",
+        /// from the vault's root
+        Absolute = "absolute",
     }
 }
 
-/// The order of the file explorer. Folders come first, in name order: the dates sort the notes.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum FileSort {
-    #[default]
-    NameAsc,
-    NameDesc,
-    ModifiedNew,
-    ModifiedOld,
-    CreatedNew,
-    CreatedOld,
-}
-
-impl FileSort {
-    pub fn name(self) -> &'static str {
-        match self {
-            FileSort::NameAsc => "nameAsc",
-            FileSort::NameDesc => "nameDesc",
-            FileSort::ModifiedNew => "modifiedNew",
-            FileSort::ModifiedOld => "modifiedOld",
-            FileSort::CreatedNew => "createdNew",
-            FileSort::CreatedOld => "createdOld",
-        }
+crate::choice! {
+    /// The order of the file explorer. Folders come first, in name order: the dates sort the
+    /// notes.
+    pub enum FileSort default NameAsc {
+        NameAsc = "nameAsc",
+        NameDesc = "nameDesc",
+        ModifiedNew = "modifiedNew",
+        ModifiedOld = "modifiedOld",
+        CreatedNew = "createdNew",
+        CreatedOld = "createdOld",
     }
 }
 
-/// How a note shows its properties on top (Obsidian's "Properties in document"). In Source
-/// mode they always show as YAML.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum PropertiesDisplay {
-    /// Each with its type's field.
-    #[default]
-    Visible,
-    /// Not in the note, only in the properties panel.
-    Hidden,
-    /// As the YAML of the file.
-    Source,
-}
-
-impl PropertiesDisplay {
-    pub fn name(self) -> &'static str {
-        match self {
-            PropertiesDisplay::Visible => "visible",
-            PropertiesDisplay::Hidden => "hidden",
-            PropertiesDisplay::Source => "source",
-        }
+crate::choice! {
+    /// How a note shows its properties on top (Obsidian's "Properties in document"). In
+    /// Source mode they always show as YAML.
+    pub enum PropertiesDisplay default Visible {
+        /// each with its type's field
+        Visible = "visible",
+        /// only in the properties panel
+        Hidden = "hidden",
+        /// as the file's YAML
+        Source = "source",
     }
 }
 
-/// Where a deleted file goes (Obsidian's "Deleted files").
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum DeletedLocation {
-    /// The system's trash ([`crate::system_trash`]).
-    System,
-    /// The vault's `.trash` folder (Pyrite's default since its first version; Obsidian's is the
-    /// system's trash).
-    #[default]
-    Vault,
-    /// Deleted for good.
-    Permanent,
-}
-
-impl DeletedLocation {
-    pub fn name(self) -> &'static str {
-        match self {
-            DeletedLocation::System => "system",
-            DeletedLocation::Vault => "vault",
-            DeletedLocation::Permanent => "permanent",
-        }
+crate::choice! {
+    /// Where a deleted file goes (Obsidian's "Deleted files"). The vault's `.trash` folder is
+    /// Pyrite's default since its first version; Obsidian's is the system's trash.
+    pub enum DeletedLocation default Vault {
+        /// the system's trash
+        System = "system",
+        /// the vault's .trash folder
+        Vault = "vault",
+        /// deleted for good
+        Permanent = "permanent",
     }
 }
 

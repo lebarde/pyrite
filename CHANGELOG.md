@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-10 | Refactoring (E): a setting's command takes the setting's own type: `choice!` declares `FileSort`, `NewNoteLocation`, `LinkFormat`, `PropertiesDisplay`, `DeletedLocation` and `SchemeMode` (with `default`, `ALL`, `parse`), and their copies for the parameters, matched by hand, are gone |
 | 2026-11-10 | Refactoring (D): the vault's tree is walked by `VaultItem::walk`, `notes` and `folders` (six recursive copies gone), paths are cut by `split_folder`, `split_extension`, `VaultPath::folder` and `file_name` instead of `rsplit_once` here and there |
 | 2026-11-10 | Refactoring (F, G): the window runs every command through `App::run_with`, so its rules hold for the palette's forms, the rename and replace dialogs, the vault picker and the clipboard too (fixed: an edit from the palette's form was never autosaved); one icon button widget instead of four; a web link opens on `https://` by one rule (`web_address`; a canvas card's `mailto:` became `https://mailto:…`); `Registry::by_shortcut`, which ignored the user's keys, removed |
 | 2026-11-10 | Refactoring (A): every settings file is read and written by `io::read_json` / `io::write_json`; one Pyrite can't read (a typo in `options.json`, `appearance.json`, the bookmarks…) is set aside as `NAME.unreadable.json` instead of being overwritten by the next change, as it was |

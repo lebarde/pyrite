@@ -140,6 +140,8 @@ pub struct Editor {
     pub dim: bool,
     /// Focus Mode: the caret's line is kept in the middle of the view (typewriter scrolling).
     pub typewriter: bool,
+    /// A keymap's normal mode: the caret is a block on the character it is on, as in Vim.
+    pub block_caret: bool,
     /// Spelling: what lines have misspelled, the menu's words.
     spelling: spelling::Spelling,
     /// The selection is being dragged somewhere.
@@ -181,6 +183,9 @@ pub struct Editor {
 }
 
 pub const EDITOR: Node<'static> = Node::new("editor");
+
+/// How much of the caret's colour a block caret takes: the character under it must still read.
+const BLOCK_CARET_OPACITY: f32 = 0.45;
 
 impl Editor {
     /// The height of all the text, at the last frame.
@@ -810,7 +815,17 @@ impl Editor {
         let text = view.doc.block(line.block).map_or("", |b| b.text.as_str());
         let r = line.caret_rect(text, focus.off);
         let ls = &line.layout.style;
-        ui.painter().line_segment([r.left_top(), r.left_bottom()], Stroke::new(caret_width, tint(ls.caret(), ls)));
+        if self.block_caret && view.sel.is_collapsed() {
+            // Over the character, which shows through: as wide as it is (half the row's height
+            // on an empty line or where it wraps to the next row).
+            let next = text.get(focus.off..).and_then(|t| t.chars().next()).map(|c| focus.off + c.len_utf8());
+            let right = next.map(|n| line.caret_rect(text, n)).filter(|n| (n.top() - r.top()).abs() < 1.0);
+            let width = right.map_or(r.height() * 0.5, |n| (n.left() - r.left()).max(1.0));
+            let block = Rect::from_min_size(r.left_top(), egui::vec2(width, r.height()));
+            ui.painter().rect_filled(block, 0.0, tint(ls.caret(), ls).gamma_multiply(BLOCK_CARET_OPACITY));
+        } else {
+            ui.painter().line_segment([r.left_top(), r.left_bottom()], Stroke::new(caret_width, tint(ls.caret(), ls)));
+        }
         // The other cursors: those whose lines are in view.
         for c in view.others {
             if let Some(line) = lines.iter().find(|l| l.block == c.focus.block) {

@@ -3321,3 +3321,39 @@ msgstr "システムのごみ箱に移動します。"
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "完全に削除され、復元できません。"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "キーマップ"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "キーを押す"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "エディター本来のキー"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim：ノーマルモードではキーがコマンドになり（dw で単語を削除）、i で文字を入力し、Escape で戻ります。モードはステータスバーに表示されます"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "ノーマル"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "挿入"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "ビジュアル"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "ビジュアル行"

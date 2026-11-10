@@ -600,6 +600,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setFontSize" => "text-size",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
         "appearance.toggleHints" | "workspace.hints" | "hotkeys.list" | "hotkeys.set" | "hotkeys.reset" => "keyboard",
+        "editor.setKeymap" | "keys.press" => "keyboard",
         "graph.toggleScope" | "graph.cycleNext" | "graph.cyclePrevious" => "graph",
         id if id.starts_with("table.") => "table",
         "diagram.insert" => "diagram",

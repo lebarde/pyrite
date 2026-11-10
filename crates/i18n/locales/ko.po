@@ -3320,3 +3320,39 @@ msgstr "시스템 휴지통으로 이동합니다."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "영구 삭제되며 복구할 수 없습니다."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "키맵"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "키 누르기"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "편집기 고유의 키"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: 일반 모드에서는 키가 명령입니다(dw는 단어를 지움). i는 텍스트를 입력하고 Escape는 돌아옵니다. 모드는 상태 표시줄에 나타납니다"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "일반"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "삽입"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "비주얼"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "비주얼 줄"

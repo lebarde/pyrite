@@ -3337,3 +3337,39 @@ msgstr "Trafia do kosza systemowego."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Zostaje usunięty na stałe i nie da się go odzyskać."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Układ klawiszy"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Naciśnij klawisze"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Własne klawisze edytora"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: w trybie normalnym klawisze są poleceniami (dw usuwa słowo), i wpisuje tekst, Escape wraca; tryb widać na pasku stanu"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normalny"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Wstawianie"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Wizualny"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Wizualny liniowy"

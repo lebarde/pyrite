@@ -195,6 +195,9 @@ pub struct Session {
     pub window_request: Option<crate::window::Request>,
     /// The other open notes (`workspace.*Tab` commands); the active one is this session's.
     pub(crate) tabs: crate::tabs::Tabs,
+    /// The keymap's mode, the keys it waits on, its registers (`keys.press`,
+    /// [`crate::keymap`]).
+    pub keys: crate::keymap::State,
     /// Whether this session saves the vault's open tabs and reopens them with the vault
     /// ([`Session::remember_workspace`]).
     pub keep_tabs: bool,
@@ -256,6 +259,7 @@ impl Session {
             agents: crate::agents::AgentLog::default(),
             window_request: None,
             tabs: crate::tabs::Tabs::default(),
+            keys: crate::keymap::State::default(),
             keep_tabs: false,
             saved_tabs: None,
             loaded: false,
@@ -484,6 +488,28 @@ impl Session {
             crate::log::debug(&format!("{indent}{id} {}{ms} {outcome}", crate::log::params(params)));
         }
         result
+    }
+
+    /// Run `f` as one step of undo, from inside a command declared without one
+    /// (`.no_history()`): a keymap's command decides itself which of its keys change the note
+    /// (`dw` does, `u` undoes). A step that changed nothing is no step.
+    pub(crate) fn one_step<T>(
+        &mut self,
+        label: &'static str,
+        f: impl FnOnce(&mut Session) -> Result<T, CmdError>,
+    ) -> Result<T, CmdError> {
+        let before = Arc::new(self.tab.doc.clone());
+        let (sel, others) = (self.tab.sel, self.tab.others.clone());
+        let done = f(self)?;
+        if !same_document(&before, &self.tab.doc, self.tab.path.is_none()) {
+            self.tab.history.push(Arc::new(Snapshot { label, doc: before, sel, others }));
+            self.tab.redo.clear();
+            if self.tab.history.len() > UNDO_MAX {
+                let extra = self.tab.history.len() - UNDO_MAX;
+                self.tab.history.drain(..extra);
+            }
+        }
+        Ok(done)
     }
 
     /// Full screen in Focus Mode: only the note shows.

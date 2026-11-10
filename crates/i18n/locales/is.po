@@ -3337,3 +3337,39 @@ msgstr "Hún fer í ruslafötu kerfisins."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Henni er eytt endanlega og ekki hægt að endurheimta hana."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Lyklaborðsvörpun"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Ýta á lykla"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Eigin lyklar ritilsins"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: í venjulegum ham eru lyklarnir skipanir (dw eyðir orði), i skrifar texta, Escape fer til baka; hamurinn birtist í stöðustikunni"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Venjulegur"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Innsetning"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Sjónrænn"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Sjónræn lína"

@@ -76,6 +76,7 @@ pub mod hotkeys;
 pub mod html_paste;
 pub mod icons;
 pub mod io;
+pub mod keymap;
 pub mod log;
 #[cfg(any(target_arch = "wasm32", test))]
 pub mod memfs;

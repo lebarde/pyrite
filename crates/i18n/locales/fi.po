@@ -3340,3 +3340,39 @@ msgstr "Se menee järjestelmän roskakoriin."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Se poistetaan pysyvästi eikä sitä voi palauttaa."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Näppäinkartta"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Paina näppäimiä"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Editorin omat näppäimet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: normaalitilassa näppäimet ovat komentoja (dw poistaa sanan), i kirjoittaa tekstiä, Esc palaa takaisin; tila näkyy tilarivillä"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normaali"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Lisäys"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Visuaalinen"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Visuaalinen rivi"

@@ -3343,3 +3343,39 @@ msgstr "Πηγαίνει στον κάδο του συστήματος."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Διαγράφεται οριστικά και δεν μπορεί να ανακτηθεί."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Αντιστοίχιση πλήκτρων"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Πάτημα πλήκτρων"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Τα πλήκτρα του ίδιου του επεξεργαστή"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: στην κανονική κατάσταση τα πλήκτρα είναι εντολές (το dw διαγράφει μια λέξη), το i γράφει κείμενο, το Escape επιστρέφει· η κατάσταση φαίνεται στη γραμμή κατάστασης"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Κανονική"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Εισαγωγή"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Οπτική"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Οπτική γραμμής"

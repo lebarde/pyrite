@@ -722,7 +722,8 @@ fn every_text_the_window_shows_is_translated() {
     }
     check(crate::properties::PropType::Tags.label(), "property type");
     check(crate::properties::PropType::Aliases.label(), "property type");
-    let mut names = vec!["Liberation Mono"];
+    // Names, the same in every language: a font, an editor's.
+    let mut names = vec!["Liberation Mono", "Vim"];
     names.extend(Lang::ALL.iter().map(|l| l.name()));
     // (The system's fonts go by their own names.)
     names.extend(crate::system_fonts::families().iter().map(|f| f.name.as_str()));

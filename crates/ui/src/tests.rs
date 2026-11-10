@@ -3872,3 +3872,39 @@ fn explorer_rows_are_selected_dragged_and_deleted() {
     assert!(h.state().confirm_delete.is_none() && dir.join(".trash/C.md").exists());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Owner's request (2026-11-10): Vim's keys. In normal mode the keys typed are commands, `i`
+/// types, Escape comes back; a key with Mod still runs its shortcut; the caret is a block and
+/// the status bar says the mode.
+#[test]
+fn vim_keys_are_commands_in_normal_mode_and_text_in_insert_mode() {
+    let mut s = Session::new(pyrite_engine::model::Document::from_text("abc").unwrap());
+    s.run("editor.setKeymap", &json!({"keymap": "vim"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let typed = |h: &mut Harness<'static, App>, key: Key, text: &str| {
+        h.key_press(key);
+        h.input_mut().events.push(egui::Event::Text(text.into()));
+        h.run();
+    };
+    let text = |h: &Harness<'static, App>| h.state().session.tab.doc.plain_text();
+    typed(&mut h, Key::X, "x");
+    assert_eq!(text(&h), "bc", "x deletes the character");
+    assert!(h.state().editor.block_caret);
+    assert!(h.state().status_parts().iter().any(|p| p == "Normal"), "{:?}", h.state().status_parts());
+    typed(&mut h, Key::I, "i");
+    assert!(!h.state().editor.block_caret);
+    typed(&mut h, Key::Z, "z");
+    assert_eq!(text(&h), "zbc", "insert mode types");
+    h.key_press(Key::Escape);
+    h.run();
+    assert_eq!(h.state().session.keys.mode, pyrite_engine::keymap::Mode::Normal);
+    typed(&mut h, Key::D, "d");
+    assert!(h.state().status_parts().iter().any(|p| p == "Normal d"), "the keys waiting show");
+    typed(&mut h, Key::D, "d");
+    assert_eq!(text(&h), "");
+    h.key_press_modifiers(Modifiers::COMMAND, Key::P);
+    h.run();
+    assert!(h.state().palette.is_some(), "Mod+P is still the palette");
+}

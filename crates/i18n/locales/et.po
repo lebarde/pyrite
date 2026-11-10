@@ -3333,3 +3333,39 @@ msgstr "See läheb süsteemi prügikasti."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "See kustutatakse jäädavalt ja seda ei saa taastada."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Klahvistik"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Vajuta klahve"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Redaktori enda klahvid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: tavarežiimis on klahvid käsud (dw kustutab sõna), i kirjutab teksti, Escape viib tagasi; režiim on näha olekuribal"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Tava"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Lisamine"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Visuaalne"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Visuaalne rida"

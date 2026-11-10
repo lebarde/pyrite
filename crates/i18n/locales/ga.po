@@ -3347,3 +3347,39 @@ msgstr "Téann sé go bruscar an chórais."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Scriostar go buan é agus ní féidir é a aisghabháil."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Mapa eochracha"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Brúigh eochracha"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Eochracha an eagarthóra féin"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: sa ghnáthmhód is orduithe iad na heochracha (scriosann dw focal), scríobhann i téacs, filleann Escape; taispeántar an mód sa bharra stádais"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Gnáth"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Ionsá"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Amhairc"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Amhairc líne"

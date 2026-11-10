@@ -65,11 +65,12 @@ pub mod table_picker;
 use dialogs::{History, Rename};
 pub use keys::shortcut_name;
 use palette::{Choices, Palette, media_list};
-use pyrite_i18n::{fill, tr, trn};
+use pyrite_i18n::{fill, tr, trc, trn};
 
 use std::sync::mpsc::{Receiver, Sender};
 
 use egui::{Color32, Stroke};
+use pyrite_engine::keymap::Mode as KeyMode;
 use pyrite_engine::render::Mode;
 use pyrite_engine::shows::{Dialog, List, Shows};
 use pyrite_engine::style::Node;
@@ -282,6 +283,19 @@ impl App {
         let mut parts = Vec::new();
         let tab = &self.session.tab;
         if tab.graph_view.is_none() && tab.canvas.is_none() && !self.shows_empty_tab() {
+            // A keymap's mode, and the keys of a command typed only in part (`d2`).
+            if self.session.options.keymap != pyrite_engine::keymap::Keymap::Default {
+                let keys = &self.session.keys;
+                let mode = match keys.mode {
+                    KeyMode::Normal => trc("keymap mode", "Normal"),
+                    KeyMode::Insert => trc("keymap mode", "Insert"),
+                    KeyMode::Visual => trc("keymap mode", "Visual"),
+                    KeyMode::VisualLine => trc("keymap mode", "Visual Line"),
+                }
+                .to_string();
+                let waiting = pyrite_engine::keymap::keys::notation(&keys.pending);
+                parts.push(if waiting.is_empty() { mode } else { format!("{mode} {waiting}") });
+            }
             let words = self.words.borrow_mut().count(&tab.doc);
             parts.push(fill(trn("{n} word", "{n} words", words as u64), &[("n", &words)]));
             parts.push(

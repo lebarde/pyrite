@@ -1,0 +1,225 @@
+//! Keymaps: Vim's keys as Vim does them (its documentation is the reference: Obsidian's Vim
+//! mode is CodeMirror's emulation of it). Each test writes the note with `|` where the caret
+//! is, before and after the keys.
+
+use super::*;
+use pyrite_model::Pos;
+
+/// A session in Vim's normal mode on `text`, the caret where `|` is.
+fn vim(text: &str) -> Session {
+    let (row, line) = text.lines().enumerate().find(|(_, l)| l.contains('|')).expect("a | for the caret");
+    let off = line.find('|').unwrap();
+    let mut s = Session::new(Document::from_text(&text.replacen('|', "", 1)).unwrap());
+    s.run("editor.setKeymap", &json!({"keymap": "vim"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": row, "off": off}})).unwrap();
+    s
+}
+
+fn press(s: &mut Session, keys: &str) -> serde_json::Value {
+    s.run("keys.press", &json!({"keys": keys})).unwrap_or_else(|e| panic!("{keys}: {e}"))
+}
+
+/// The note with `|` at the caret.
+fn shown(s: &Session) -> String {
+    let caret = s.tab.sel.focus;
+    let mut lines: Vec<String> = s.tab.doc.blocks.iter().map(|b| b.text.clone()).collect();
+    if let Some(l) = lines.get_mut(caret.block) {
+        l.insert(caret.off, '|');
+    }
+    lines.join("\n")
+}
+
+/// `keys` on `before` gives `after`.
+#[track_caller]
+fn check(before: &str, keys: &str, after: &str) {
+    let mut s = vim(before);
+    press(&mut s, keys);
+    assert_eq!(shown(&s), after, "{keys:?} on {before:?}");
+}
+
+#[test]
+fn vim_motions_move_by_characters_words_and_lines() {
+    check("|one two three", "w", "one |two three");
+    check("|one two three", "2w", "one two |three");
+    check("one |two three", "e", "one tw|o three");
+    check("one two |three", "b", "one |two three");
+    check("one two |three", "0", "|one two three");
+    check("  one |two", "^", "  |one two");
+    check("|one two", "$", "one tw|o");
+    check("o|ne\ntwo\nthree", "j", "one\nt|wo\nthree");
+    check("one\ntwo\nthr|ee", "gg", "|one\ntwo\nthree");
+    check("|one\ntwo\nthree", "G", "one\ntwo\n|three");
+    check("|one\ntwo\nthree", "2G", "one\n|two\nthree");
+    check("|a, b, c", "f,", "a|, b, c");
+    check("|a, b, c", "f,;", "a, b|, c");
+    check("|a, b, c", "t,", "|a, b, c");
+    check("|(a [b])", "%", "(a [b]|)");
+    check("|one\n\ntwo", "}", "one\n|\ntwo");
+    check("|abc", "10l", "ab|c");
+}
+
+#[test]
+fn vim_keeps_the_column_through_short_lines() {
+    check("long li|ne\nab\nlong line", "jj", "long line\nab\nlong li|ne");
+    check("lo|ng\nlonger line", "$j", "long\nlonger lin|e");
+}
+
+#[test]
+fn vim_operators_take_motions_objects_and_lines() {
+    check("|one two three", "dw", "|two three");
+    check("|one two three", "d2w", "|three");
+    check("one |two three", "de", "one | three");
+    check("one |two\nnext", "dw", "one| \nnext");
+    check("one t|wo three", "diw", "one | three");
+    check("one t|wo three", "daw", "one |three");
+    check("say \"h|ello\" now", "di\"", "say \"|\" now");
+    check("f(a, |b)", "da(", "|f");
+    check("one\nt|wo\nthree", "dd", "one\n|three");
+}
+
+#[test]
+fn vim_dd_on_the_last_line_takes_the_break_before() {
+    check("one\nt|wo", "dd", "|one");
+    check("one\nt|wo\nthree", "2dd", "|one");
+    check("|only", "dd", "|");
+}
+
+#[test]
+fn vim_change_enters_insert_mode_and_dot_repeats_it() {
+    let mut s = vim("|one two three");
+    let after = press(&mut s, "cwnew<Esc>");
+    assert_eq!(after["mode"], "normal");
+    assert_eq!(shown(&s), "ne|w two three", "cw stops at the word's end; Esc steps back");
+    press(&mut s, "w.");
+    assert_eq!(shown(&s), "new ne|w three");
+    check("one |two three", "ce", "one | three");
+    check("one\n  t|wo\nthree", "ccx<Esc>", "one\n  |x\nthree");
+    check("ab|cd", "C!<Esc>", "ab|!");
+    check("ab|cd", "sX<Esc>", "ab|Xd");
+}
+
+#[test]
+fn vim_short_commands() {
+    check("ab|cd", "x", "ab|d");
+    check("ab|cd", "3x", "a|b");
+    check("ab|cd", "X", "a|cd");
+    check("ab|cd", "D", "a|b");
+    check("ab|cd", "rx", "ab|xd");
+    check("ab|cd", "2rx", "abx|x");
+    check("ab|cd", "~", "abC|d");
+    check("a|b\n  c", "J", "ab| c");
+    check("one\nt|wo\nthree", ">>", "one\n\t|two\nthree");
+    check("one\n    t|wo", "<lt><lt>", "one\n|two");
+    check("one t|wo", "gUiw", "one |TWO");
+}
+
+#[test]
+fn vim_yank_and_put_by_characters_and_lines() {
+    check("|one two", "ywP", "one| one two");
+    check("|one two", "yiw$p", "one twoon|e");
+    check("o|ne\ntwo", "yyjp", "one\ntwo\n|one");
+    check("o|ne\ntwo", "yyP", "|one\none\ntwo");
+    check("o|ne\ntwo", "ddp", "two\n|one");
+}
+
+#[test]
+fn vim_named_registers_and_the_clipboard() {
+    let mut s = vim("o|ne two");
+    press(&mut s, "\"ayiww\"byiw");
+    press(&mut s, "$\"ap");
+    assert_eq!(shown(&s), "one twoon|e");
+    let answer = press(&mut s, "0\"+yiw");
+    assert_eq!(answer["text"], "one", "the clipboard's text goes to the window");
+    assert_eq!(s.clipboard, "one");
+    s.clipboard = "pasted".into();
+    press(&mut s, "\"+P");
+    assert_eq!(shown(&s), "paste|done twoone");
+}
+
+#[test]
+fn vim_visual_mode_selects_then_acts() {
+    let mut s = vim("one |two three");
+    press(&mut s, "ve");
+    assert_eq!(s.selected_text(), "two");
+    assert_eq!(s.keys.mode, crate::keymap::Mode::Visual);
+    press(&mut s, "d");
+    assert_eq!(shown(&s), "one | three");
+    assert_eq!(s.keys.mode, crate::keymap::Mode::Normal);
+    let mut s = vim("one\nt|wo\nthree");
+    press(&mut s, "Vj");
+    assert_eq!(s.selected_text(), "two\nthree");
+    press(&mut s, "y");
+    assert_eq!(shown(&s), "one\nt|wo\nthree", "the caret back where the selection began");
+    press(&mut s, "ggP");
+    assert_eq!(shown(&s), "|two\nthree\none\ntwo\nthree");
+    let mut s = vim("a (b c|) d");
+    press(&mut s, "vi(");
+    assert_eq!(s.selected_text(), "b c");
+    press(&mut s, "U");
+    assert_eq!(shown(&s), "a (|B C) d");
+    let mut s = vim("one |two");
+    press(&mut s, "vlo");
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 4), "o: the other end moves");
+    press(&mut s, "<Esc>");
+    assert!(s.tab.sel.is_collapsed());
+}
+
+#[test]
+fn vim_undo_redo_and_one_step_per_command() {
+    let mut s = vim("|one two three");
+    press(&mut s, "dwdw");
+    assert_eq!(shown(&s), "|three");
+    press(&mut s, "u");
+    assert_eq!(s.tab.doc.plain_text(), "two three");
+    press(&mut s, "u");
+    assert_eq!(s.tab.doc.plain_text(), "one two three");
+    press(&mut s, "<C-r>");
+    assert_eq!(s.tab.doc.plain_text(), "two three");
+    press(&mut s, "w");
+    assert!(s.can_redo(), "a motion is no change: redo stays");
+}
+
+#[test]
+fn vim_insert_mode_types_and_escape_steps_back() {
+    let mut s = vim("a|c");
+    press(&mut s, "ib");
+    assert_eq!(s.keys.mode, crate::keymap::Mode::Insert);
+    assert_eq!(shown(&s), "ab|c");
+    press(&mut s, "<Esc>");
+    assert_eq!(shown(&s), "a|bc");
+    check("a|bc", "aX<Esc>", "ab|Xc");
+    check("  a|bc", "IX<Esc>", "  |Xabc");
+    check("a|bc", "AX<Esc>", "abc|X");
+    check("  a|bc", "ox<Esc>", "  abc\n  |x");
+    check("  a|bc", "Ox<Esc>", "  |x\n  abc");
+    check("a|b", "3ix<Esc>", "axx|xb");
+    check("|", "ione<CR>two<Esc>", "one\ntw|o");
+}
+
+#[test]
+fn vim_waits_for_the_rest_of_a_command() {
+    let mut s = vim("|one two");
+    let answer = press(&mut s, "d2");
+    assert_eq!(answer["pending"], "d2");
+    assert_eq!(s.tab.doc.plain_text(), "one two");
+    press(&mut s, "<Esc>");
+    assert_eq!(s.keys.pending, vec![]);
+    let answer = press(&mut s, "<Esc>");
+    assert_eq!(answer["handled"], false, "nothing waits: Escape is the window's");
+    press(&mut s, "Qzx");
+    assert_eq!(shown(&s), "|ne two", "unknown keys are dropped, the next command works");
+}
+
+#[test]
+fn vim_is_off_until_chosen_and_hostile_keys_change_nothing() {
+    let mut s = session("text");
+    assert!(s.run("keys.press", &json!({"keys": "dd"})).is_err());
+    let mut s = vim("|text");
+    assert!(s.run("keys.press", &json!({"keys": "<nope>"})).is_err());
+    assert_eq!(s.tab.doc.plain_text(), "text");
+    press(&mut s, "yy9999p");
+    assert_eq!(s.tab.doc.blocks.len(), 10_000);
+    assert!(s.run("keys.press", &json!({"keys": "yG9999p"})).is_err(), "a hundred million lines: refused before made");
+    assert_eq!(s.tab.doc.blocks.len(), 10_000);
+    assert_eq!(s.keys.mode, crate::keymap::Mode::Normal);
+}

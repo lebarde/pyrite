@@ -181,6 +181,9 @@ pub struct Options {
     /// suggestions: a path's start (`Archive/`), or a `/regular expression/`
     /// ([`crate::excluded`]).
     pub excluded: Vec<String>,
+    /// The way of typing in the editor (Obsidian's "Vim key bindings", and Pyrite's other
+    /// keymaps: `docs/keymaps.md`).
+    pub keymap: crate::keymap::Keymap,
 }
 
 impl Default for Options {
@@ -227,6 +230,7 @@ impl Default for Options {
             show_all_types: true,
             deleted_location: DeletedLocation::Vault,
             excluded: Vec::new(),
+            keymap: crate::keymap::Keymap::Default,
         }
     }
 }

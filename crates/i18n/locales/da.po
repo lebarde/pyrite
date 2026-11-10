@@ -3331,3 +3331,39 @@ msgstr "Den havner i systemets papirkurv."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Den slettes permanent og kan ikke gendannes."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Tastetildeling"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Tryk på taster"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Editorens egne taster"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: i normaltilstand er tasterne kommandoer (dw sletter et ord), i skriver tekst, Escape går tilbage; tilstanden vises i statuslinjen"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normal"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Indsæt"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Visuel"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Visuel linje"

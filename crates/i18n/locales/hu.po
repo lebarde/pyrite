@@ -3338,3 +3338,39 @@ msgstr "A rendszer kukájába kerül."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Véglegesen törlődik, nem állítható vissza."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Billentyűkiosztás"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Billentyűk lenyomása"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "A szerkesztő saját billentyűi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: normál módban a billentyűk parancsok (a dw töröl egy szót), az i szöveget ír, az Escape visszatér; a mód az állapotsorban látszik"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normál"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Beszúrás"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Vizuális"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Vizuális soros"

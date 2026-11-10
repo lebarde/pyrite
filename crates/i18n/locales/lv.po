@@ -3338,3 +3338,39 @@ msgstr "Tas nonāk sistēmas atkritnē."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Tas tiek dzēsts neatgriezeniski un to nevar atgūt."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Taustiņu izkārtojums"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Nospiest taustiņus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Redaktora paša taustiņi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: parastajā režīmā taustiņi ir komandas (dw izdzēš vārdu), i raksta tekstu, Escape atgriežas; režīms redzams statusa joslā"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Parastais"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Ievietošana"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Vizuālais"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Vizuālais rindu"

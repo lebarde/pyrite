@@ -3340,3 +3340,39 @@ msgstr "Отива в системното кошче."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Изтрива се завинаги и не може да се възстанови."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Подредба на клавишите"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Натисни клавиши"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Собствените клавиши на редактора"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: в нормален режим клавишите са команди (dw изтрива дума), i пише текст, Escape връща обратно; режимът се показва в лентата на състоянието"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Нормален"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Вмъкване"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Визуален"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Визуален ред"

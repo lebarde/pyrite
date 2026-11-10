@@ -12,7 +12,7 @@ use crate::Registry;
 
 /// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
 /// when the owner widens the objectives (gap #22): on 2026-11-09, from 100 to this.
-pub const PARITY_FLOOR: f64 = 75.1;
+pub const PARITY_FLOOR: f64 = 75.6;
 
 /// `Area|Group|Feature|command id`
 pub const CATALOG: &str = "\
@@ -150,7 +150,7 @@ Edit|Settings|Auto-pair Markdown Syntax|editor.setAutoPairMarkdown
 Edit|Settings|Smart Lists|editor.setSmartLists
 Edit|Settings|Indent Using Tabs|editor.setIndentTabs
 Edit|Settings|Indent Visual Width|editor.setIndentWidth
-Edit|Settings|Vim Key Bindings|editor.setVim
+Edit|Settings|Vim Key Bindings|editor.setKeymap
 Edit|Settings|Always Focus New Tabs|editor.setFocusNewTabs
 Format|Insert|Insert Footnote|format.insertFootnote
 Format|Insert|Insert Callout|format.insertCallout

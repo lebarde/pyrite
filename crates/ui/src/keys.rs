@@ -2,6 +2,7 @@
 //! becomes `text.insert`; Up, Down, Page Up and Page Down move by the editor's visual rows.
 
 use egui::{Key, Modifiers};
+use pyrite_engine::keymap::{Keymap, Mode as KeyMode};
 use pyrite_engine::render::Mode;
 use serde_json::{Value, json};
 
@@ -13,6 +14,9 @@ impl App {
     pub(crate) fn keyboard(&mut self, ctx: &egui::Context) {
         let events = ctx.input(|i| i.events.clone());
         for e in events {
+            if self.keymap_key(&e) {
+                continue;
+            }
             match e {
                 egui::Event::Text(text) | egui::Event::Ime(egui::ImeEvent::Commit(text)) if !text.is_empty() => {
                     self.typed("text.insert", json!({"text": text, "autoPair": true}));
@@ -81,14 +85,44 @@ impl App {
         (spec.enabled)(s).is_none().then_some((id, params))
     }
 
+    /// Whether the note takes what is typed: Reading view shows it (switch back with Mod+E),
+    /// an empty tab, a graph or a board has none.
+    fn note_takes_typing(&self) -> bool {
+        self.session.appearance.mode != Mode::Reading
+            && !self.shows_empty_tab()
+            && self.session.tab.graph_view.is_none()
+            && self.session.tab.canvas.is_none()
+    }
+
+    /// A keymap other than the editor's own takes the note's keys first ([`Keymap`],
+    /// `keys.press`): in normal and visual modes the keys typed are its commands, in insert
+    /// mode only Escape is its own. Keys with Mod (`Mod+P`), the function keys and those it
+    /// leaves (an Escape with nothing waiting) go on to the shortcuts. Whether it took `e`.
+    fn keymap_key(&mut self, e: &egui::Event) -> bool {
+        if self.session.options.keymap == Keymap::Default || !self.note_takes_typing() {
+            return false;
+        }
+        let commands = self.session.keys.mode != KeyMode::Insert;
+        let keys = match e {
+            egui::Event::Text(text) | egui::Event::Ime(egui::ImeEvent::Commit(text)) if commands => {
+                text.chars().map(|c| if c == '<' { "<lt>".to_string() } else { c.to_string() }).collect()
+            }
+            egui::Event::Key { key, pressed: true, modifiers, .. } => match keymap_name(*key, *modifiers) {
+                Some(name) if commands || name == "<Esc>" || name == "<C-[>" => name.to_string(),
+                // A character's key: its text event follows, and is the command.
+                None if commands && !modifiers.command && !modifiers.alt && typed_key(*key) => return true,
+                _ => return false,
+            },
+            _ => return false,
+        };
+        self.editor.reset_goal();
+        self.editor.reveal = true;
+        let handled = self.run_with("keys.press", json!({"keys": keys}));
+        handled.is_ok_and(|answer| answer.get("handled").and_then(Value::as_bool) != Some(false))
+    }
+
     pub(crate) fn typed(&mut self, id: &str, params: Value) {
-        // Reading view shows the note; it doesn't take typing (switch back with Mod+E). An
-        // empty tab has no note to type in.
-        if self.session.appearance.mode == Mode::Reading
-            || self.shows_empty_tab()
-            || self.session.tab.graph_view.is_some()
-            || self.session.tab.canvas.is_some()
-        {
+        if !self.note_takes_typing() {
             return;
         }
         self.editor.reset_goal();
@@ -215,6 +249,41 @@ impl App {
         }
         ctx.request_repaint();
     }
+}
+
+/// A key a keymap knows by name, in Vim's notation: those that type no character, and the
+/// Control keys Vim uses (`<C-r>` redoes). Control is Control on macOS too.
+fn keymap_name(key: Key, m: Modifiers) -> Option<&'static str> {
+    if m.ctrl && !m.alt && !m.mac_cmd {
+        return match key {
+            Key::R => Some("<C-r>"),
+            Key::OpenBracket => Some("<C-[>"),
+            _ => None,
+        };
+    }
+    if m.command || m.alt {
+        return None;
+    }
+    Some(match key {
+        Key::Escape => "<Esc>",
+        Key::Enter => "<CR>",
+        Key::Backspace => "<BS>",
+        Key::Delete => "<Del>",
+        Key::ArrowLeft => "<Left>",
+        Key::ArrowRight => "<Right>",
+        Key::ArrowUp => "<Up>",
+        Key::ArrowDown => "<Down>",
+        Key::Home => "<Home>",
+        Key::End => "<End>",
+        _ => return None,
+    })
+}
+
+/// A key that types a character (its text event comes with it): letters, digits, marks,
+/// the space bar.
+fn typed_key(key: Key) -> bool {
+    let name = key.symbol_or_name();
+    name.chars().count() == 1 || key == Key::Space
 }
 
 /// On macOS, words are moved over and deleted with Option (`Alt`) and Cmd+Left/Right go to

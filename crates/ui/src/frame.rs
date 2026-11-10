@@ -106,6 +106,8 @@ impl App {
         let focus = self.session.focus_mode();
         self.editor.dim = focus && self.session.options.focus_dim;
         self.editor.typewriter = focus && self.session.options.focus_typewriter;
+        self.editor.block_caret = self.session.options.keymap != pyrite_engine::keymap::Keymap::Default
+            && self.session.keys.mode == pyrite_engine::keymap::Mode::Normal;
     }
 
     /// Fonts installed now are usable from the next frame on; a system font the settings name

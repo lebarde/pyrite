@@ -3333,3 +3333,39 @@ msgstr "Berkas masuk ke tempat sampah sistem."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Berkas dihapus permanen dan tidak dapat dipulihkan."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Peta tombol"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Tekan tombol"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Tombol bawaan editor"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: dalam mode normal tombol adalah perintah (dw menghapus satu kata), i mengetik teks, Escape kembali; mode tampil di bilah status"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normal"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Sisip"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Visual"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Visual baris"

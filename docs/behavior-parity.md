@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-10 · **Change:** minor (the file explorer and file settings) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-10 · **Change:** minor (Vim's first layer) · **Target:** Obsidian 1.8.10
 
 What Obsidian 1.8.10 does, observed black-box (the same input given to Obsidian 1.8.10 and to Pyrite,
 results read back) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour
@@ -141,6 +141,19 @@ changes, change it here and in the tests together. A row without a test is a wis
 | Show all file types (Settings › Files and links) | off: the explorer lists only notes, canvases, the text formats Pyrite opens, pictures and the media a canvas holds | `only_the_known_types_when_all_types_are_off` |
 | Override config folder (Settings › Files and links) | this device reads and writes the vault's settings in another folder at its root, named with a leading dot (`.pyrite-laptop`), instead of `.pyrite`; the choice is the device's (the user's cache folder), not the vault's; the settings are read again from the new folder, nothing is copied; empty: `.pyrite` again | `another_settings_folder_for_this_device` |
 | Rebuild Vault Cache (Settings › Files and links) | every note read again from its file: links, tags, headings | `the_cache_is_rebuilt_from_the_files` |
+
+## Keymaps (Vim)
+
+Obsidian's Vim key bindings are CodeMirror's emulation of Vim: Vim's own documentation is the reference (`:help motion.txt`, `:help change.txt`), checked in Vim. The design and what is done: [keymaps.md](keymaps.md).
+
+| Input | Result (as in Vim) | Test |
+|---|---|---|
+| `w` `e` `b` `0` `^` `$` `j` `gg` `G` `f` `;` `%` `}` with counts | words, lines' ends, lines, characters, brackets, paragraphs; `j` and `k` keep the column through short lines, `$` keeps the end | `vim_motions_move_by_characters_words_and_lines`, `vim_keeps_the_column_through_short_lines` |
+| `d` `c` `y` `>` `<` `gU` with a motion, an object (`iw` `a(` `i"`), doubled | `dw` on a line's last word stops at its end; `dd` on the last line takes the break before; `cw` stops at the word's end | `vim_operators_take_motions_objects_and_lines`, `vim_dd_on_the_last_line_takes_the_break_before`, `vim_change_enters_insert_mode_and_dot_repeats_it` |
+| `x` `X` `D` `r` `~` `J` `>>`; `p` `P` by characters or lines; `"a`…`"z`, `"+` | as Vim; `"+` is the clipboard | `vim_short_commands`, `vim_yank_and_put_by_characters_and_lines`, `vim_named_registers_and_the_clipboard` |
+| `v` `V`, then motions, objects, `o`, an operator | the selection grows by characters or lines; the operator acts on it and the caret goes back where it began | `vim_visual_mode_selects_then_acts` |
+| `i` `a` `I` `A` `o` `O`, typing, `<Esc>`; `.`; `u` `<C-r>` | Escape steps back a character; `.` repeats the change with what was typed; one step of undo per command | `vim_insert_mode_types_and_escape_steps_back`, `vim_undo_redo_and_one_step_per_command` |
+| The window: keys in normal mode, `Mod+P` | the keys typed are commands, a key with Mod still runs its shortcut, the caret is a block, the status bar shows the mode and the keys waiting | `vim_keys_are_commands_in_normal_mode_and_text_in_insert_mode` (window) |
 
 ## Known differences
 

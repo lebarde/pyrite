@@ -3333,3 +3333,39 @@ msgstr "Sistemin zibil qutusuna gedir."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Həmişəlik silinir və bərpa edilə bilməz."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Düymə xəritəsi"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Düymələri bas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Redaktorun öz düymələri"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: normal rejimdə düymələr əmrlərdir (dw bir sözü silir), i mətn yazır, Escape geri qaytarır; rejim vəziyyət zolağında görünür"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normal"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Əlavə etmə"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Vizual"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Vizual sətir"

@@ -3329,3 +3329,39 @@ msgstr "Nó được chuyển vào thùng rác hệ thống."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Nó bị xoá vĩnh viễn và không thể khôi phục."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Sơ đồ phím"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Nhấn phím"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Các phím riêng của trình soạn thảo"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: ở chế độ thường, các phím là lệnh (dw xóa một từ), i gõ văn bản, Escape quay lại; chế độ hiện trên thanh trạng thái"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Thường"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Chèn"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Trực quan"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Trực quan theo dòng"

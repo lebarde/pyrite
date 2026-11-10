@@ -3344,3 +3344,39 @@ msgstr "Imur fil-landa tal-iskart tas-sistema."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Jitħassar għal kollox u ma jistax jiġi rkuprat."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Mappa tat-tasti"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Agħfas it-tasti"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "It-tasti tal-editur innifsu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: fil-modalità normali t-tasti huma kmandi (dw iħassar kelma), i jikteb test, Escape jerġa’ lura; il-modalità tidher fil-bar tal-istatus"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normali"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Daħħal"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Viżwali"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Viżwali bil-linji"

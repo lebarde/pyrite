@@ -3339,3 +3339,39 @@ msgstr "Va a la paperera del sistema."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Se suprimeix definitivament i no es pot recuperar."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Mapa de tecles"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Prem tecles"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Les tecles pròpies de l’editor"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: en el mode normal les tecles són ordres (dw esborra una paraula), i escriu text, Escape torna; el mode es mostra a la barra d’estat"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normal"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Inserció"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Visual"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Visual de línia"

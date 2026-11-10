@@ -1,0 +1,56 @@
+# Keymaps: Vim, then Helix and Emacs
+
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-10 · **Change:** major (first version: the design, and Vim's first layer) · **Target:** Obsidian 1.8.10
+
+Obsidian 1.8.10 has one setting for this, Settings › Editor › Vim key bindings (CodeMirror's Vim mode). The owner asked for Vim first, and for Helix and maybe Emacs after it (2026-11-10): a keymap is a way of typing, chosen in the settings, and the three share most of their parts. This page is the design and what is done of it ([gaps.md](gaps.md) #26).
+
+## The idea
+
+A keymap is a **grammar over keys**, run by the engine, that ends in ordinary edits of the note. It lives in `engine::keymap`, below the window, so that it is tested without one and works from the command line, the control channel and MCP like everything else:
+
+- `editor.setKeymap {"keymap": "vim"}` chooses it (saved with the vault, as Obsidian saves its Vim setting with the vault); `default` is the editor as it is without one.
+- `keys.press {"keys": "d2w"}` presses keys, in Vim's notation (`<Esc>`, `<CR>`, `<C-r>`, `<lt>` for `<`). It answers the mode after them and the keys still waiting (`d2` waits for its motion). The window sends every key of the note's editor there while a keymap other than `default` is on and takes them; the rest (`Mod+P`, the panels' keys) goes on to the registry's shortcuts.
+
+One `keys.press` is one step of undo when it changes the note (`dw`, `3dd`, `p`): the grammar opens the step itself (`Session::one_step`), so that `u` and `<C-r>` can be undo and redo, as in Vim, from inside it.
+
+## The parts, shared by the keymaps
+
+| Part | What it is | Vim | Helix | Emacs |
+|---|---|---|---|---|
+| `keymap::keys` | keys parsed from their notation, and back | yes | yes | yes |
+| `keymap::motion` | where a motion goes from a position: by character, line, word (`w` `b` `e`, small and big words), to a line's ends, to a character (`f` `t`), to the matching bracket, by paragraph, to the note's ends | yes | the same, as selections | the same, by chords |
+| `keymap::object` | the range of a text object: a word, a quoted string, a bracketed group, a paragraph, inner or around | `iw` `a(` | `mi` `ma` | — |
+| `keymap::edit` | what an operator does to a range, by character or by line: delete, change, yank, indent, unindent, case | `d` `c` `y` `>` `g~` | `d` `c` `y` `>` `~` | `C-w` `M-w` |
+| `keymap::registers` | where yanked and deleted text goes, whole lines or not: the unnamed register, `a` to `z`, `0`, `+` (the clipboard) | yes | yes | the kill ring |
+| `keymap::State` | the mode (normal, insert, visual, visual line), the keys waiting, the count, the column a vertical motion keeps, the last change (for `.`) | yes | normal, insert, select | one mode |
+
+What differs is the **grammar**, one file each:
+
+- **Vim** (`keymap::vim`): verb then object. `[count] [operator] [count] motion`, or a text object after an operator; an operator doubled works on lines (`dd`); visual mode selects first, then the operator acts.
+- **Helix** (planned): object then verb. Every motion selects; `d`, `c`, `y` act on the selection at once; `x` selects a line; several selections. Its motions and objects are Vim's, its grammar is visual mode's: most of it is there once Vim is.
+- **Emacs** (planned): no modes; chords (`C-f`, `M-f`, `C-x C-s`) run motions and edits; the mark (`C-Space`) and the region; the kill ring (`C-k`, `C-y`, `M-y`). Its chords are a table over the same motions and edits, with `C-x` as a waiting key.
+
+## Vim: what works, and what is next
+
+Done, first layer (2026-11-10):
+
+- **Modes:** normal, insert (`i` `a` `I` `A` `o` `O`), visual and visual line (`v` `V`, `o` swaps the ends), `<Esc>` back to normal (the caret steps back one character, as in Vim).
+- **Motions,** with counts: `h` `j` `k` `l` and the arrows, `w` `W` `b` `B` `e` `E` `ge`, `0` `^` `$`, `gg` `G` (with a count: that line), `f` `F` `t` `T` and `;` `,`, `%`, `{` `}`.
+- **Operators** `d` `c` `y` `>` `<` `gu` `gU` `g~` with a motion, a text object or doubled (`dd` `cc` `yy` `>>`), and the short ones: `x` `X` `D` `C` `Y` `s` `S` `r` `~` `J`.
+- **Text objects:** `iw` `aw` `iW` `aW`, `i"` `a"` `i'` `a'`, ``i` `` ``a` ``, `i(` `a(` `ib` `ab`, `i[` `a[`, `i{` `a{` `iB` `aB`, `i<` `a<`, `ip` `ap`.
+- **Registers:** `"a` to `"z` (an upper-case name adds to it), `""`, `"0` (the last yank), `"+` and `"*` (the clipboard); `p` `P` by characters or by lines as the text was taken.
+- **Undo and repeat:** `u`, `<C-r>`, `.` (the last change, with what was typed in insert mode after it).
+- **The window:** a block caret in normal and visual modes, the mode and the waiting keys in the status bar.
+
+Next, in this order:
+
+1. **Search** (`/` `?` `n` `N` `*` `#`) and the command line (`:w`, `:q`, `:s/…/…/`, `:{n}`): a line typed at the bottom, as Vim's.
+2. **Marks and jumps** (`m` `'` `` ` ``, `<C-o>` `<C-i>`), **macros** (`q` `@`), `<C-d>` `<C-u>` (half a page: the window's height), `H` `M` `L`, `gj` `gk` (the rows on screen).
+3. **Replace mode** (`R`), **visual block** (`<C-v>`, with the editor's several cursors), `:map` in a `.vimrc` of the vault (Obsidian's plugins read `.obsidian.vimrc`).
+4. **Helix**, then **Emacs**, on these parts.
+
+Known limits of the first layer:
+
+- An insert after a change (`cwfoo<Esc>`) is two steps of undo (the change, then the typing), where Vim makes one.
+- `j` and `k` go by the note's lines, not the rows a long line wraps into (`gj` `gk` will).
+- Counts are capped (`keymap::MAX_COUNT`), as a hostile caller could ask for a billion.

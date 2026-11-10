@@ -3339,3 +3339,39 @@ msgstr "Het gaat naar de prullenbak van het systeem."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Het wordt definitief verwijderd en is niet terug te halen."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Toetsenindeling"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Toetsen indrukken"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "De eigen toetsen van de editor"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: in de normale modus zijn de toetsen opdrachten (dw wist een woord), i typt tekst, Escape keert terug; de modus staat in de statusbalk"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normaal"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Invoegen"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Visueel"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Visuele regel"

@@ -68,7 +68,8 @@ pub fn specs() -> Vec<CommandSpec> {
     ]
 }
 
-fn undo(s: &mut Session, _: NoParams) -> CmdResult {
+/// Undo one step (also a keymap's `u`).
+pub(crate) fn undo(s: &mut Session, _: NoParams) -> CmdResult {
     let snap = s.tab.history.pop().ok_or_else(|| CmdError::Disabled("nothing to undo".into()))?;
     let label = snap.label;
     let now = swap(s, snap);
@@ -76,7 +77,8 @@ fn undo(s: &mut Session, _: NoParams) -> CmdResult {
     Ok(json!({"undone": label}))
 }
 
-fn redo(s: &mut Session, _: NoParams) -> CmdResult {
+/// Redo one step (also a keymap's `<C-r>`).
+pub(crate) fn redo(s: &mut Session, _: NoParams) -> CmdResult {
     let snap = s.tab.redo.pop().ok_or_else(|| CmdError::Disabled("nothing to redo".into()))?;
     let label = snap.label;
     let now = swap(s, snap);

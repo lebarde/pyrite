@@ -3335,3 +3335,39 @@ msgstr "Ол жүйе себетіне түседі."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Ол біржола жойылады, қалпына келтіру мүмкін емес."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Пернелер картасы"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Пернелерді басу"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Редактордың өз пернелері"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: қалыпты режимде пернелер — пәрмендер (dw сөзді өшіреді), i мәтін жазады, Escape кері қайтарады; режим күй жолағында көрінеді"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Қалыпты"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Кірістіру"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Көрнекі"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Көрнекі жолдық"

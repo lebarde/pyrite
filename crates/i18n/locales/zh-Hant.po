@@ -3319,3 +3319,39 @@ msgstr "它會進入系統資源回收筒。"
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "它將被永久刪除，無法復原。"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "鍵位方案"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "按鍵"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "編輯器本身的按鍵"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim：在一般模式下按鍵即指令（dw 刪除一個詞），i 輸入文字，Escape 返回；模式顯示在狀態列中"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "一般"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "插入"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "視覺"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "視覺行"

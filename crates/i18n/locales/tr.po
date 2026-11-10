@@ -3334,3 +3334,39 @@ msgstr "Sistem çöp kutusuna gider."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Kalıcı olarak silinir ve geri alınamaz."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Tuş eşlemesi"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Tuşlara bas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Düzenleyicinin kendi tuşları"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: normal kipte tuşlar komuttur (dw bir sözcüğü siler), i metin yazar, Escape geri döner; kip durum çubuğunda görünür"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normal"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Ekleme"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Görsel"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Görsel satır"

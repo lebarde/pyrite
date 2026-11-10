@@ -3337,3 +3337,39 @@ msgstr "Այն գնում է համակարգի աղբարկղ։"
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Այն ջնջվում է ընդմիշտ և չի կարող վերականգնվել։"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Ստեղների դասավորություն"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Սեղմել ստեղներ"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Խմբագրիչի սեփական ստեղները"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: սովորական ռեժիմում ստեղները հրամաններ են (dw-ն ջնջում է բառը), i-ն տեքստ է գրում, Escape-ը վերադարձնում է, ռեժիմը երևում է վիճակի տողում"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Սովորական"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Ներդրում"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Տեսողական"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Տեսողական տողային"

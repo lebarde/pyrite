@@ -3347,3 +3347,39 @@ msgstr "Mae'n mynd i fin sbwriel y system."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Mae'n cael ei ddileu am byth ac ni ellir ei adfer."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Map bysellau"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Pwyso bysellau"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Bysellau’r golygydd ei hun"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: yn y modd arferol gorchmynion yw’r bysellau (mae dw yn dileu gair), mae i yn teipio testun, mae Escape yn dod yn ôl; mae’r modd yn y bar statws"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Arferol"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Mewnosod"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Gweledol"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Llinell weledol"

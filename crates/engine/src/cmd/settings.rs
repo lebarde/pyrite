@@ -113,6 +113,10 @@ pub fn describe(s: &Session) -> Value {
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"position": v})))
         .collect();
+    let keymaps = [("default", "The editor's own keys"), ("vim", "Vim")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"keymap": v})))
+        .collect();
     let text = |id: &str, label: &str, doc: &str, value: &str, command: &str, param: &str, placeholder: &str| json!({"id": id, "label": label, "doc": doc, "kind": "text", "value": value, "command": command, "param": param, "placeholder": placeholder});
     let mut languages = vec![("auto".to_string(), "Automatic (system)".to_string(), json!({"language": "auto"}))];
     languages.extend(
@@ -143,6 +147,7 @@ pub fn describe(s: &Session) -> Value {
             {"id": "indentWidth", "label": "Indent width", "doc": "The number of spaces in a level of indent", "kind": "number", "value": o.indent_width, "min": 1, "max": crate::options::MAX_INDENT_WIDTH, "command": "editor.setIndentWidth", "param": "width"},
             {"id": "readableLength", "label": "Readable line length", "doc": "Notes keep a comfortable width instead of filling the pane", "kind": "toggle", "value": o.readable_length, "command": "editor.setReadableLength", "param": "value"},
             {"id": "lineNumbers", "label": "Show line numbers", "doc": "The editing views number the note's lines in a margin", "kind": "toggle", "value": o.line_numbers, "command": "editor.setLineNumbers", "param": "value"},
+            choice("keymap", "Keymap", "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar", o.keymap.as_str(), "editor.setKeymap", keymaps),
         ]},
         {"id": "spell", "label": "Spell check", "settings": spell_settings(s)},
         {"id": "fullscreen", "label": "Full screen", "settings": [

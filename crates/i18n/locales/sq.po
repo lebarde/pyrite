@@ -3337,3 +3337,39 @@ msgstr "Shkon në koshin e sistemit."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Fshihet përgjithmonë dhe nuk mund të rikthehet."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Harta e tasteve"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Shtyp taste"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Tastet e vetë redaktorit"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: në mënyrën normale tastet janë komanda (dw fshin një fjalë), i shkruan tekst, Escape kthehet; mënyra shfaqet në shiritin e gjendjes"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normale"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Futje"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Pamore"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Pamore me rreshta"

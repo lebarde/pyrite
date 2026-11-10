@@ -3339,3 +3339,39 @@ msgstr "Gre v sistemski koš."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Izbriše se trajno in je ni mogoče obnoviti."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Razporeditev tipk"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Pritisni tipke"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Lastne tipke urejevalnika"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: v običajnem načinu so tipke ukazi (dw izbriše besedo), i piše besedilo, Escape se vrne; način je prikazan v vrstici stanja"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Običajni"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Vstavljanje"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Vizualni"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Vizualna vrstica"

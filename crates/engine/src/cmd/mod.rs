@@ -18,6 +18,7 @@ pub mod graph_settings;
 pub mod heading_rename;
 pub mod hotkeys;
 pub mod insert;
+pub mod keymap;
 pub mod language;
 pub mod layout;
 pub mod lines;
@@ -49,6 +50,7 @@ pub fn registry() -> Registry {
     let mut v = Vec::new();
     v.extend(text::specs());
     v.extend(caret::specs());
+    v.extend(keymap::specs());
     v.extend(edit::specs());
     v.extend(format::specs());
     v.extend(insert::specs());

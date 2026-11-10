@@ -3337,3 +3337,39 @@ msgstr "Ide do systémového koša."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Zmaže sa natrvalo a nedá sa obnoviť."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Rozloženie kláves"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Stlačiť klávesy"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Vlastné klávesy editora"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: v normálnom režime sú klávesy príkazy (dw zmaže slovo), i píše text, Escape sa vracia; režim sa zobrazuje v stavovom riadku"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normálny"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Vkladanie"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Vizuálny"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Vizuálny riadkový"

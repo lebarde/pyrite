@@ -3339,3 +3339,39 @@ msgstr "Ajunge în coșul sistemului."
 
 msgid "It is deleted for good: it can't be recovered."
 msgstr "Este șters definitiv și nu mai poate fi recuperat."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "Asocierea tastelor"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "Apasă taste"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "Tastele proprii ale editorului"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: în modul normal tastele sunt comenzi (dw șterge un cuvânt), i scrie text, Escape revine; modul apare în bara de stare"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "Normal"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "Inserare"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "Vizual"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "Vizual pe linii"

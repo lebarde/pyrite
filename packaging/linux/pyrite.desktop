@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Pyrite
+Comment=Linked notes in Markdown
+Exec="pyrite" %U
+Icon=pyrite
+Terminal=false
+Categories=Office;
+MimeType=text/markdown;x-scheme-handler/pyrite;
+StartupWMClass=pyrite

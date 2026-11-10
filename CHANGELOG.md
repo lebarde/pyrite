@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-10 | #10: the packages: `cargo xtask package` makes Linux `.tar.gz`, `.deb`, `.rpm` and AppImage (x86_64, aarch64, i686, armv7, riscv64), FreeBSD's archive, Windows' `.zip` and installer (x86_64, aarch64, i686), a macOS `.dmg`, the sources; `.github/workflows/ci.yml` runs the gate and the tests on each system, `release.yml` makes a draft release from a `v*` tag; the Nix package puts Pyrite in the menu and takes Cargo.toml's version ([docs/packaging.md](docs/packaging.md)) |
 | 2026-11-10 | Owner's bug: the application icon is the crystal alone on a transparent ground (GNOME showed its dark square as black); the icon is drawn by a crate of its own, `pyrite-icon`, which also writes it as PNG, ICO and ICNS for the packages (#10) |
 | 2026-11-10 | #28 closed: several files selected and dragged onto a folder, Expand and Collapse All, Auto-reveal, Open to the Right, Open in Default App; Settings › Files and links: excluded files, deleted files (the system's trash too), confirm deletion, all file types, this device's settings folder, Rebuild Vault Cache. Fixed on the way: Show in System Explorer and Reveal in Navigation did nothing visible in the window |
 | 2026-11-10 | #26: HTML pasted as Markdown, list items fold, indentation guides, fold settings |

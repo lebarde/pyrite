@@ -42,7 +42,7 @@ Done: the skeleton and vault model (M0, M1), Markdown editing and rendering (M2)
 
 | # | Milestone | State | Remaining (estimated) |
 |---|---|---|---|
-| M7 | Platforms, packaging, PDF export, 1.0 release (#10, #13) | in progress; the release is the owner's call | ~22 h |
+| M7 | Platforms, packaging, PDF export, 1.0 release (#10, #13) | in progress: the packages and the GitHub workflows made ([packaging.md](docs/packaging.md)); the release is the owner's call | ~10 h |
 | R | Refactoring ([refactoring.md](docs/refactoring.md), #23): long functions, crate boundaries, explanations | R1–R6 done, R7 and R8 under way | ~12 h |
 | P | The widened catalog (#25–#31, [inventory](docs/obsidian-inventory.md)) | under way (#26, #27 but for Vim and the rest of the URI scheme; #28 done) | ~150 h |
 | B | Bases (#24) | not started, after the target | ~120 h |
@@ -55,8 +55,8 @@ Measured by a tool that can be re-run. Never present an estimate as a measuremen
 | Number | Value | Source |
 |---|---|---|
 | Catalog coverage | 75.1 % (157 / 209); the rows come from public documentation, and a covered row says a command exists, not that it matches Obsidian in depth | `cargo xtask parity`, [checklist](docs/parity-checklist.md) |
-| Commands, tests | 333 commands, 727 tests | `cargo xtask stats` |
-| Code | 79,562 lines of Rust, 51,719 of them code outside the tests, in 13 crates | `cargo xtask stats` |
+| Commands, tests | 333 commands, 736 tests | `cargo xtask stats` |
+| Code | 80,628 lines of Rust, 52,463 of them code outside the tests, in 14 crates | `cargo xtask stats` |
 | Speed | every frame within 16 ms on colossal data | `cargo xtask bench`, [performance.md](docs/performance.md) |
 
 ## Where things are

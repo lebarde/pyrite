@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What software centres show of Pyrite (AppStream). `cargo xtask package` fills in the
+     version and its date. -->
+<component type="desktop-application">
+  <id>pyrite</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Pyrite</name>
+  <summary>Linked notes in Markdown</summary>
+  <description>
+    <p>
+      Pyrite keeps your notes as plain Markdown files in a folder, the vault, and saves them byte
+      for byte. Notes link to each other with wikilinks; backlinks, a graph view, canvases,
+      properties, search and a command palette help you find your way through them.
+    </p>
+    <p>
+      Every action is a command with an id: the same commands drive the window, the shortcuts, a
+      command line and a server for AI agents.
+    </p>
+  </description>
+  <launchable type="desktop-id">pyrite.desktop</launchable>
+  <provides>
+    <binary>pyrite</binary>
+    <binary>pyrite-cli</binary>
+  </provides>
+  <developer id="fr.garamond">
+    <name>Pyrite Team</name>
+  </developer>
+  <categories>
+    <category>Office</category>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="{{VERSION}}" date="{{DATE}}"/>
+  </releases>
+</component>

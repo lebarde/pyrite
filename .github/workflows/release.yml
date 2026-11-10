@@ -1,0 +1,210 @@
+# The packages of a release (docs/packaging.md). Pushing a tag `vX.Y.Z` whose version is
+# Cargo.toml's builds every package with `cargo xtask package`, sums them, attests where they
+# come from, and opens a *draft* release: nothing is published until the owner presses Publish.
+# Run by hand (Actions > Release > Run workflow), it builds the packages without a release, to
+# try them.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  version:
+    name: version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: read
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "pyrite") | .version')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "v$version" ]; then
+            echo "::error::the tag ${GITHUB_REF_NAME} is not Cargo.toml's version v$version"
+            exit 1
+          fi
+
+  linux:
+    name: Linux ${{ matrix.arch }}
+    needs: version
+    # The oldest Ubuntu GitHub offers: the packages then ask for its C library or newer.
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, tool: x86_64, runtime: x86_64 }
+          - { arch: aarch64, os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, tool: aarch64, runtime: aarch64 }
+          - { arch: i686, os: ubuntu-22.04, target: i686-unknown-linux-gnu, tool: x86_64, runtime: i686, apt: gcc-multilib }
+          - { arch: armv7, os: ubuntu-22.04, target: armv7-unknown-linux-gnueabihf, tool: x86_64, runtime: armhf, gnu: arm-linux-gnueabihf }
+          - { arch: riscv64, os: ubuntu-22.04, target: riscv64gc-unknown-linux-gnu, gnu: riscv64-linux-gnu }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: packaging tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q dpkg-dev rpm zip ${{ matrix.apt }} ${{ matrix.gnu && format('gcc-{0}', matrix.gnu) || '' }}
+      - if: matrix.gnu
+        name: cross linker
+        run: |
+          var=$(echo "${{ matrix.target }}" | tr 'a-z-' 'A-Z_')
+          echo "CARGO_TARGET_${var}_LINKER=${{ matrix.gnu }}-gcc" >> "$GITHUB_ENV"
+      - if: matrix.runtime
+        name: appimagetool
+        run: packaging/linux/appimage-tools.sh ${{ matrix.tool }} ${{ matrix.runtime }} "$RUNNER_TEMP/appimage" >> "$GITHUB_ENV"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-${{ matrix.target }}
+      - run: cargo xtask package --target ${{ matrix.target }} --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+  freebsd:
+    name: FreeBSD x86_64
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: "14.3"
+          usesh: true
+          prepare: pkg install -y curl git
+          run: |
+            curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+            . "$HOME/.cargo/env"
+            git config --global --add safe.directory "$PWD"
+            cargo xtask package --target x86_64-unknown-freebsd --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freebsd-x86_64
+          path: dist/*
+          if-no-files-found: error
+
+  windows:
+    name: Windows ${{ matrix.arch }}
+    needs: version
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, os: windows-latest, target: x86_64-pc-windows-msvc }
+          - { arch: aarch64, os: windows-11-arm, target: aarch64-pc-windows-msvc }
+          - { arch: i686, os: windows-latest, target: i686-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: NSIS
+        shell: pwsh
+        run: |
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) { choco install nsis -y --no-progress }
+          "C:\Program Files (x86)\NSIS" | Out-File -FilePath $env:GITHUB_PATH -Append
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-${{ matrix.target }}
+      - run: cargo xtask package --target ${{ matrix.target }} --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+  macos:
+    name: macOS (Apple Silicon and Intel)
+    needs: version
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-macos
+      - run: cargo xtask package --target universal-apple-darwin --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-universal
+          path: dist/*
+          if-no-files-found: error
+
+  web:
+    name: web app and sources
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-web
+      - run: cargo xtask package --formats source --out dist
+      - name: trunk build
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          (cd apps/pyrite-web && trunk build --release --public-url ./)
+          (cd apps/pyrite-web/dist && zip -r -X -q "$GITHUB_WORKSPACE/dist/pyrite-$VERSION-web.zip" .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-and-sources
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    name: draft release
+    needs: [version, linux, freebsd, windows, macos, web]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: SHA256SUMS
+        run: cd dist && sha256sum -- * > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*
+      - if: github.ref_type == 'tag'
+        name: draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --draft --prerelease --title "Pyrite $VERSION" \
+            --notes-file packaging/release-notes.md --generate-notes
+      - if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-packages
+          path: dist/*

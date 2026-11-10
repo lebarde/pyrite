@@ -1,0 +1,109 @@
+# The gate, on GitHub's machines: `cargo xtask ci` on Linux (the same command as on a
+# developer's machine, AGENTS.md), then the tests on every system and processor Pyrite is
+# packaged for (docs/packaging.md). Runs on each push to `main` and each pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  gate:
+    name: cargo xtask ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo xtask ci
+
+  test:
+    name: tests, ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux aarch64, os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
+          - { name: Linux i686, os: ubuntu-latest, target: i686-unknown-linux-gnu, apt: gcc-multilib }
+          - { name: Windows x86_64, os: windows-latest, target: x86_64-pc-windows-msvc }
+          - { name: Windows aarch64, os: windows-11-arm, target: aarch64-pc-windows-msvc }
+          - { name: Windows i686, os: windows-latest, target: i686-pc-windows-msvc }
+          - { name: macOS aarch64, os: macos-latest, target: aarch64-apple-darwin }
+          - { name: macOS x86_64, os: macos-15-intel, target: x86_64-apple-darwin }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - if: matrix.apt
+        run: sudo apt-get update -q && sudo apt-get install -y -q ${{ matrix.apt }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      - run: cargo test --workspace --locked --target ${{ matrix.target }}
+
+  # No GitHub machine has these processors: the tests are built here and run under QEMU.
+  emulated:
+    name: tests, Linux ${{ matrix.arch }} (emulated)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: armv7
+            target: armv7-unknown-linux-gnueabihf
+            gnu: arm-linux-gnueabihf
+            qemu: qemu-arm
+          - arch: riscv64
+            target: riscv64gc-unknown-linux-gnu
+            gnu: riscv64-linux-gnu
+            qemu: qemu-riscv64
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q gcc-${{ matrix.gnu }} qemu-user
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      - name: cargo test (under QEMU)
+        shell: bash
+        run: |
+          var=$(echo "${{ matrix.target }}" | tr 'a-z-' 'A-Z_')
+          export "CARGO_TARGET_${var}_LINKER=${{ matrix.gnu }}-gcc"
+          export "CARGO_TARGET_${var}_RUNNER=${{ matrix.qemu }} -L /usr/${{ matrix.gnu }}"
+          cargo test --workspace --locked --target ${{ matrix.target }}
+
+  freebsd:
+    name: tests, FreeBSD x86_64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: "14.3"
+          usesh: true
+          prepare: pkg install -y curl git
+          run: |
+            curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+            . "$HOME/.cargo/env"
+            git config --global --add safe.directory "$PWD"
+            cargo test --workspace --locked

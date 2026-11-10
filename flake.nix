@@ -1,7 +1,8 @@
 # Nix / NixOS: `nix build` makes a Pyrite that finds its windowing libraries (they are opened at
 # run time, so the binary needs them in its rpath), `nix develop` a shell to hack on it.
-# Then `result/bin/pyrite --install-desktop` puts it in the applications menu. The package also
-# holds `pyrite-cli` and both programs' Bash completion, which Bash finds once it is installed.
+# Installed (`nix profile install`, `environment.systemPackages`), it is in the applications
+# menu with its icon; `result/bin/pyrite --install-desktop` does it for one build. The package
+# also holds `pyrite-cli` and both programs' Bash completion. Its version is Cargo.toml's.
 #
 # crane builds the dependencies in a derivation of their own, kept while `Cargo.lock` doesn't
 # change: a `nix build` then compiles only Pyrite's crates. The source is the files the build
@@ -26,11 +27,11 @@
             fs = pkgs.lib.fileset;
             common = {
               pname = "pyrite";
-              version = "0.1.0";
+              version = (builtins.fromTOML (builtins.readFile ./Cargo.toml)).workspace.package.version;
               src = fs.toSource {
                 root = ./.;
                 fileset = fs.unions [
-                  ./Cargo.toml ./Cargo.lock ./.cargo ./crates ./apps ./xtask ./assets
+                  ./Cargo.toml ./Cargo.lock ./.cargo ./crates ./apps ./xtask ./assets ./packaging
                 ];
               };
               strictDeps = true;
@@ -45,6 +46,8 @@
             postInstall = ''
               installShellCompletion --cmd pyrite --bash <($out/bin/pyrite --completions bash)
               installShellCompletion --cmd pyrite-cli --bash <($out/bin/pyrite-cli --completions bash)
+              install -Dm644 packaging/linux/pyrite.desktop $out/share/applications/pyrite.desktop
+              install -Dm644 assets/pyrite.svg $out/share/icons/hicolor/scalable/apps/pyrite.svg
             '';
             postFixup = ''
               patchelf --add-rpath ${pkgs.lib.makeLibraryPath (runtime pkgs)} $out/bin/pyrite

@@ -12,14 +12,22 @@
   didn't edit. Deleted notes go to the vault's `.trash/`.
 - **Fast.** Native Rust, no browser engine; the editor paints a frame in well under a millisecond
   for typical notes, and stays within a frame on very large vaults ([measurements](docs/performance.md)).
-- **Everywhere (goal).** One Rust codebase for Linux, macOS, Windows and the web; today it is
-  built and run on Linux and in a browser; Windows and macOS are only built so far ([gaps.md](docs/gaps.md) #10).
+- **Everywhere (goal).** One Rust codebase for Linux, FreeBSD, Windows, macOS and the web;
+  packages for each ([docs/packaging.md](docs/packaging.md)); today it is run on Linux and in a
+  browser, Windows is being tried, macOS isn't supported yet ([gaps.md](docs/gaps.md) #10).
 - **Built for agents.** Every action is a command with an id: the same commands drive the UI,
   the shortcuts, the command palette, a CLI, a JSON control channel and an MCP server.
 - **Never loses your work.** No panic paths, atomic saves, a guard that restores the document;
   a note changed by another program while open is never overwritten.
 - **Yours to style.** Themes and snippets in CSS ([docs/theming.md](docs/theming.md)).
 - **Open.** [MIT](LICENSE); every asset original or openly licensed ([ATTRIBUTION.md](ATTRIBUTION.md)).
+
+## Install
+
+A release's page on GitHub holds the packages: `.deb`, `.rpm`, AppImage and an archive for Linux
+(x86_64, ARM, x86 32-bit, RISC-V), an archive for FreeBSD, an installer and a portable `.zip` for
+Windows, a `.dmg` for macOS (not supported in this version), the web app and the sources. How
+far each was checked, and how to make them: [docs/packaging.md](docs/packaging.md).
 
 ## Quick start
 

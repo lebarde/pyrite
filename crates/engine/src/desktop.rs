@@ -50,7 +50,7 @@ pub fn entry(exe: &Path) -> Result<String, CmdError> {
          Exec=\"{exe}\" %U\n\
          Icon={APP_ID}\n\
          Terminal=false\n\
-         Categories=Office;Utility;TextEditor;\n\
+         Categories=Office;\n\
          MimeType=text/markdown;x-scheme-handler/pyrite;\n\
          StartupWMClass={APP_ID}\n"
     ))
@@ -88,6 +88,14 @@ mod tests {
 
     /// bugs/« Icône application - pas visible sous GNOME »: under Wayland the icon comes from
     /// the desktop entry named after the app id; installing writes it and the icon.
+    /// The packages (#10) carry `packaging/linux/pyrite.desktop`: the entry that
+    /// `--install-desktop` writes, for the program found on the `PATH`.
+    #[test]
+    fn the_packaged_entry_is_the_installed_one() {
+        let packaged = include_str!("../../../packaging/linux/pyrite.desktop");
+        assert_eq!(entry(Path::new("pyrite")).unwrap(), packaged);
+    }
+
     #[test]
     fn the_desktop_entry_names_the_icon_and_the_program() {
         let dir = std::env::temp_dir().join(format!("pyrite-desktop-{}", std::process::id()));

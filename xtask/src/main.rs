@@ -1,6 +1,6 @@
 //! Workspace tooling: `cargo xtask <command>`.
 //!
-//! Pure Rust (std + serde_json). External tools (`cargo`, `git`) run through
+//! Pure Rust (std + serde_json; `pyrite-icon` draws the packages' icons). External tools (`cargo`, `git`) run through
 //! `std::process::Command`. Tooling may fail loudly, but through `Result`, never a panic.
 
 mod assets;
@@ -8,6 +8,7 @@ mod bench;
 mod docs;
 mod i18n;
 mod layers;
+mod package;
 mod parity;
 mod stats;
 
@@ -29,6 +30,9 @@ commands:
   stats [--comments] [--functions]
                     lines, tests and commands per crate; how much of the code is commented
                     (per crate, then the least commented files); the longest functions
+  package [--target T] [--formats a,b] [--out DIR] [--no-build]
+                    the packages for a target: tar, deb, rpm, appimage (Linux), zip and an
+                    installer (Windows), dmg (macOS), the sources; `package --help`
   bench [FILTER]    the performance benchmarks in release (colossal vaults, notes, canvases,
                     window frames): one table, medians over budget marked; not a CI gate
 ";
@@ -46,6 +50,7 @@ fn main() -> ExitCode {
         Some("wasm") => cmd_wasm(),
         Some("stats") => stats::run(&root(), &rest),
         Some("bench") => bench::run(&rest),
+        Some("package") => package::run_package(&rest),
         Some("-h" | "--help" | "help") | None => {
             print!("{USAGE}");
             Ok(())

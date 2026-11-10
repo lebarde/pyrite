@@ -1,0 +1,127 @@
+# Packaging and releases
+
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-10 · **Change:** major (first version: `cargo xtask package`, the GitHub workflows) · **Target:** Obsidian 1.8.10
+
+How Pyrite becomes files people install (#10, the owner's list in
+[bugs/2026-11-04_distribution.md](../bugs/2026-11-04_distribution.md)). One command makes every
+package, the same on a developer's machine and on GitHub's: `cargo xtask package`. Two workflows
+run it there: [ci.yml](../.github/workflows/ci.yml) tests every system, and
+[release.yml](../.github/workflows/release.yml) makes a release's packages.
+
+## What is made
+
+Each package says how far it was checked: **by hand** (someone used it), **in containers**
+(installed and run on clean distributions, the window opened on a virtual screen), **tests in
+CI** (the workspace's tests pass on that system, on a real machine or under QEMU), **built**
+(nothing has run it yet).
+
+| System | Processor | Files | Built on | Checked |
+|---|---|---|---|---|
+| Linux | x86_64 | `.tar.gz`, `.deb`, `.rpm`, `.AppImage` | GitHub, Ubuntu 22.04 | in containers (Debian 12, Ubuntu 24.04, Fedora; 2026-11-10) |
+| Linux | aarch64 (ARM 64-bit) | `.tar.gz`, `.deb`, `.rpm`, `.AppImage` | GitHub, Ubuntu 22.04 on ARM | tests in CI |
+| Linux | i686 (x86 32-bit) | `.tar.gz`, `.deb`, `.rpm`, `.AppImage` | GitHub, Ubuntu 22.04 (multilib) | tests in CI |
+| Linux | armv7 (ARM 32-bit) | `.tar.gz`, `.deb`, `.rpm`, `.AppImage` | GitHub, cross-compiled | tests in CI, under QEMU |
+| Linux | riscv64 | `.tar.gz`, `.deb`, `.rpm` (no AppImage runtime exists) | GitHub, cross-compiled | tests in CI, under QEMU |
+| FreeBSD | x86_64 | `.tar.gz` | GitHub, a FreeBSD 14.3 virtual machine | tests in CI |
+| Windows | x86_64, aarch64, i686 | `.zip` (portable), `-setup.exe` (installer) | GitHub, Windows (ARM for aarch64) | tests in CI; the installer tried under Wine; the window not yet by hand |
+| macOS | Apple Silicon and Intel, one app | `.dmg` | GitHub, macOS | tests in CI; **not supported in this version**: nobody has run it |
+| Web | wasm32 | `-web.zip` (files to host) | GitHub | run in Chromium (2026-11-06) |
+| Sources | — | `-src.tar.gz`, `-src.zip` | GitHub, `git archive` | — |
+
+Every release also holds `SHA256SUMS` and GitHub's attestations, which prove that a file was
+built by this repository's workflow (`gh attestation verify FILE --repo OWNER/REPO`).
+
+### What each package holds
+
+- **Linux and FreeBSD**: `pyrite` and `pyrite-cli` in `bin/`; the menu entry
+  ([packaging/linux/pyrite.desktop](../packaging/linux/pyrite.desktop), the one
+  `pyrite --install-desktop` writes, a test keeps them equal); the icon as SVG and PNG (16 to 512);
+  the description software centres show ([AppStream](../packaging/linux/pyrite.metainfo.xml));
+  both programs' Bash completion; the read-me, the licence, the attributions and the fonts'
+  licences. The `.tar.gz` holds the tree under one folder: unpacked into `~/.local`, it is
+  installed.
+- **`.deb`**: depends on the C library the program asks for (read from the program), `libgcc-s1`,
+  `libxkbcommon0` and `libegl1 | libgl1`; recommends the Wayland and X11 libraries and the desktop
+  portal (the window opens them while it runs, so no tool finds them in the program).
+- **`.rpm`**: asks for the same libraries by file (`libxkbcommon.so.0()(64bit)`…), which every RPM
+  distribution provides under its own package names; the C library is found by `rpmbuild`.
+- **AppImage**: one file, made executable and run; it carries the AppImage runtime (see the tools
+  below). It doesn't add itself to the menu.
+- **Windows installer** ([packaging/windows/pyrite.nsi](../packaging/windows/pyrite.nsi)): for the
+  user who runs it, no administrator rights, in `%LOCALAPPDATA%\Programs\Pyrite`; a Start menu
+  entry, `pyrite://` links, Settings › Apps to uninstall (notes are never touched). Silent with
+  `/S`. In the system's language among thirty.
+- **macOS**: `Pyrite.app` (both processors in one program, `lipo`), signed ad hoc, not by a
+  developer: Gatekeeper refuses it until it is allowed in System Settings › Privacy & Security.
+
+## Making packages
+
+On a machine of the target's system (or GitHub's), with the format's tool installed:
+
+```sh
+cargo xtask package                                  # this machine's formats
+cargo xtask package --target aarch64-unknown-linux-gnu --formats deb,tar
+cargo xtask package --formats source                 # the sources at HEAD
+cargo xtask package --help
+```
+
+The packages land in `target/dist/`. The work folder `target/package/<target>/` keeps each
+package's tree to look at.
+
+On NixOS the programs are linked against Nix's C library and run on NixOS only, so
+`cargo xtask package` refuses to package them for Linux. Build in a container of the oldest
+distribution to support instead, as CI does:
+
+```sh
+docker run --rm -v "$PWD":/src:ro -v /tmp/pyrite-dist:/out ubuntu:22.04 bash -c '
+  apt-get update && apt-get install -y curl build-essential git dpkg-dev rpm zip &&
+  curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal && . ~/.cargo/env &&
+  git config --global --add safe.directory /src && cd /src &&
+  CARGO_TARGET_DIR=/tmp/build cargo xtask package --formats tar,deb,rpm --out /out'
+```
+
+NixOS itself has `nix build` ([flake.nix](../flake.nix)).
+
+### The tools
+
+The tools build the packages; none is a dependency of Pyrite.
+
+| Tool | Licence | Used for | Goes into the package |
+|---|---|---|---|
+| `tar`, `gzip`, `zip`, `git` | GPL / Info-ZIP | archives | no |
+| `dpkg-deb` | GPL-2.0+ | `.deb` | no |
+| `rpmbuild` | GPL-2.0+ | `.rpm` | no |
+| `appimagetool` 1.9.1 | MIT | AppImage | no |
+| AppImage runtime 20251108 | MIT, with libfuse (LGPL-2.1+) and squashfuse (BSD) inside | AppImage | **yes**: every AppImage starts with it |
+| NSIS 3 (`makensis`) | zlib/libpng, LZMA public domain | Windows installer | **yes**: its installer stub |
+| `lipo`, `codesign`, `hdiutil` | Apple's, on macOS | `.dmg` | no |
+
+`appimagetool` and the runtime are downloaded at pinned versions and checked by their SHA-256
+([packaging/linux/appimage-tools.sh](../packaging/linux/appimage-tools.sh)).
+
+## Making a release
+
+1. Change `version` in `Cargo.toml`'s `[workspace.package]` (the packages, the flake and the
+   programs' `--version` all read it), and add the release's line to the [CHANGELOG](../CHANGELOG.md).
+2. `cargo xtask ci`, commit, push.
+3. Tag and push the tag: `git tag v0.5.0 && git push origin v0.5.0`.
+4. The Release workflow builds everything (about an hour), checks that the tag is the version, and
+   opens a **draft** release marked as a pre-release, with
+   [packaging/release-notes.md](../packaging/release-notes.md) and GitHub's list of changes.
+5. Read the draft, try a package or two, press **Publish**. That step is the owner's.
+
+Actions › Release › Run workflow builds all the packages without a release, to try them: they are
+in the run's artifacts.
+
+## Not done yet
+
+- **Signing**: Windows (SmartScreen warns about an unknown publisher) and macOS (Developer ID and
+  notarization, 99 $ a year): the owner's decision.
+- **Stores and channels**: Flathub (it needs a reverse-DNS application id, `fr.garamond.Pyrite`
+  or similar, which renames the desktop entry: the owner's decision), the AUR, Gentoo (an ebuild
+  with its crates listed), nixpkgs, winget, Homebrew; FreeBSD's ports.
+- **Windows**: the programs carry no icon of their own (the Start menu entry and the window have
+  it); `pyrite-cli` isn't put on the `PATH`; the Recycle Bin (#28).
+- **macOS**: `pyrite://` links (macOS hands them over as events, which the window doesn't read);
+  the bundle id `fr.garamond.pyrite` is to be confirmed by the owner.
+- **Web**: hosting on GitHub Pages.

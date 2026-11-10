@@ -150,6 +150,7 @@ behave predictably and match Obsidian conventions.
 - MCP: `pyrite-cli mcp` (see [`docs/mcp.md`](docs/mcp.md)).
 - Desktop UI: `cargo run -p pyrite`
 - Web app: `cd apps/pyrite-web && trunk serve` (`trunk build --release` for the files to host).
+- Packages: `cargo xtask package` ([docs/packaging.md](docs/packaging.md)); GitHub runs it in `.github/workflows/release.yml` on a `v*` tag (a draft release: publishing is the owner's call). `.github/workflows/ci.yml` runs `cargo xtask ci` and the tests on every packaged system: keep both in step with the gate.
 - **For UI work, look at the result** (headless screenshot) and compare with Obsidian 1.8.10 side by side.
 - Parallel agents: one `CARGO_TARGET_DIR` per agent; edit only the crates you own.
 

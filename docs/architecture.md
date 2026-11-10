@@ -23,7 +23,7 @@ nothing below L6 depends on a UI toolkit; every crate is registered in `xtask/sr
 | L6 | `ui` | egui front end: the rendered editor, file explorer, backlinks panel, palette and Quick Switcher, all styled by the CSS theme |
 | apps | `pyrite` | the desktop app (eframe): `--vault DIR`, `--vault-here`, `--no-vault`, `--sample`, `--control PORT`, a file to open, a folder (the vault it is in, else a temporary vault); without a vault or note named, the last vault opened (`vault.openLast`, list in the user's cache folder: `engine::recent`); saves on exit |
 | apps | `pyrite-cli` | `commands`, `run`, `convert`, `inspect`, `parity`, `mcp`, `serve` |
-| tooling | `xtask` | `ci` (fmt, clippy, tests, assets, layers, docs, parity, wasm), and each gate alone: `layers`, `assets`, `docs`, `parity`, `wasm`; `stats` (`--comments`, `--functions`); `bench` (performance on colossal data, not a gate) |
+| tooling | `xtask` | `ci` (fmt, clippy, tests, assets, layers, docs, parity, wasm), and each gate alone: `layers`, `assets`, `docs`, `parity`, `wasm`; `stats` (`--comments`, `--functions`); `bench` (performance on colossal data, not a gate); `package` (the packages of a target, [packaging.md](packaging.md)) |
 
 ## The document is its Markdown source
 

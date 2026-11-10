@@ -151,9 +151,9 @@ impl App {
                         let resp = ui.interact(grip, ui.id().with(("grip", path, i)), Sense::drag());
                         if resp.hovered() || resp.dragged() {
                             ui.ctx().set_cursor_icon(if *vertical {
-                                egui::CursorIcon::ResizeHorizontal
+                                egui::CursorIcon::ResizeColumn
                             } else {
-                                egui::CursorIcon::ResizeVertical
+                                egui::CursorIcon::ResizeRow
                             });
                         }
                         let delta = if *vertical { resp.drag_delta().x } else { resp.drag_delta().y } / span;

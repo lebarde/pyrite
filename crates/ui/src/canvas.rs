@@ -500,7 +500,7 @@ impl CanvasPane {
             }
         }
         if at.on_side.is_some() || at.on_corner {
-            let icon = if at.on_corner { egui::CursorIcon::ResizeNwSe } else { egui::CursorIcon::Crosshair };
+            let icon = if at.on_corner { egui::CursorIcon::ResizeSouthEast } else { egui::CursorIcon::Crosshair };
             ui.ctx().set_cursor_icon(icon);
         } else if at.hovered.is_some() {
             ui.ctx().set_cursor_icon(egui::CursorIcon::Grab);

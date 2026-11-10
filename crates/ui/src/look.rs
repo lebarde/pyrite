@@ -123,6 +123,24 @@ fn install_fonts_with(ctx: &egui::Context, system: &[SystemFamily]) {
 /// catches it, each side, in points.
 pub const GRAB: f32 = 6.0;
 
+/// The cursor a frame asks the system for, in place of `icon`: one that every system can
+/// draw. Under X11 without a cursor theme (XFCE on NixOS names a `default` theme that isn't
+/// installed) only X's core cursors exist, and the names winit tries for egui's two-way
+/// arrows (`ew-resize`, `h_double_arrow`, `size_hor`…) aren't among them: the pointer would
+/// keep its arrow (owner's bug, 2026-11-10). A column's or a row's resize cursor and the
+/// corners' fall back on core cursors (`sb_h_double_arrow`, `bottom_right_corner`…); themes
+/// draw them as the same two-way arrows.
+pub fn portable_cursor(icon: egui::CursorIcon) -> egui::CursorIcon {
+    use egui::CursorIcon as C;
+    match icon {
+        C::ResizeHorizontal => C::ResizeColumn,
+        C::ResizeVertical => C::ResizeRow,
+        C::ResizeNwSe => C::ResizeSouthEast,
+        C::ResizeNeSw => C::ResizeNorthEast,
+        other => other,
+    }
+}
+
 pub fn color(c: Rgba) -> Color32 {
     Color32::from_rgba_unmultiplied(c.r, c.g, c.b, c.a)
 }

@@ -2379,11 +2379,41 @@ fn the_side_panels_edge_is_easy_to_catch() {
         let at = egui::pos2(x as f32, 300.0);
         h.input_mut().events.push(egui::Event::PointerMoved(at));
         h.step();
-        if h.output().platform_output.cursor_icon == egui::CursorIcon::ResizeHorizontal {
+        if h.output().platform_output.cursor_icon == egui::CursorIcon::ResizeColumn {
             caught.push(x);
         }
     }
     assert!(caught.len() >= 11, "{caught:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Owner's bug (2026-11-10): under XFCE (X11, no cursor theme installed as `default`) the
+/// pointer kept its arrow over the side panels' edges. Without a theme X11 has only its core
+/// cursors, and none of the names tried for egui's `ResizeHorizontal` (`ew-resize`,
+/// `h_double_arrow`, `size_hor`) is one of them: a frame never leaves such a cursor to the
+/// system, it asks for one that falls back on a core cursor.
+#[test]
+fn resize_cursors_have_a_core_x11_cursor_to_fall_back_on() {
+    use egui::CursorIcon as C;
+    for (asked, shown) in [
+        (C::ResizeHorizontal, C::ResizeColumn),
+        (C::ResizeVertical, C::ResizeRow),
+        (C::ResizeNwSe, C::ResizeSouthEast),
+        (C::ResizeNeSw, C::ResizeNorthEast),
+        (C::ResizeEast, C::ResizeEast),
+        (C::Text, C::Text),
+    ] {
+        assert_eq!(crate::look::portable_cursor(asked), shown, "{asked:?}");
+    }
+    let (dir, s) = vault("cursors");
+    let mut h = harness(s);
+    h.run();
+    for x in 0..1200 {
+        h.input_mut().events.push(egui::Event::PointerMoved(egui::pos2(x as f32, 300.0)));
+        h.step();
+        let icon = h.output().platform_output.cursor_icon;
+        assert_eq!(crate::look::portable_cursor(icon), icon, "at x = {x}");
+    }
     let _ = std::fs::remove_dir_all(&dir);
 }
 

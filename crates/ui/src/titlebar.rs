@@ -409,11 +409,16 @@ impl App {
             (_, _, _, true) => D::East,
             _ => return,
         };
+        // The edge's own cursor, as window managers show it (each has a core X11 cursor).
         ctx.set_cursor_icon(match dir {
-            D::North | D::South => egui::CursorIcon::ResizeVertical,
-            D::East | D::West => egui::CursorIcon::ResizeHorizontal,
-            D::NorthWest | D::SouthEast => egui::CursorIcon::ResizeNwSe,
-            D::NorthEast | D::SouthWest => egui::CursorIcon::ResizeNeSw,
+            D::North => egui::CursorIcon::ResizeNorth,
+            D::South => egui::CursorIcon::ResizeSouth,
+            D::East => egui::CursorIcon::ResizeEast,
+            D::West => egui::CursorIcon::ResizeWest,
+            D::NorthWest => egui::CursorIcon::ResizeNorthWest,
+            D::NorthEast => egui::CursorIcon::ResizeNorthEast,
+            D::SouthWest => egui::CursorIcon::ResizeSouthWest,
+            D::SouthEast => egui::CursorIcon::ResizeSouthEast,
         });
         if pressed {
             pyrite_engine::log::debug(&format!("window: resized by its {dir:?} edge"));

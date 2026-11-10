@@ -83,6 +83,8 @@ impl App {
             ctx.copy_text(text);
         }
         self.look.atlas_used(&ctx);
+        // Last, once every widget (egui's own included) chose the pointer's shape.
+        ctx.output_mut(|o| o.cursor_icon = look::portable_cursor(o.cursor_icon));
     }
 
     /// Before anything is drawn: the fonts, the outside world (files changed, the autosave's

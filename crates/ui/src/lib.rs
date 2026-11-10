@@ -70,6 +70,7 @@ use std::sync::mpsc::{Receiver, Sender};
 
 use egui::{Color32, Stroke};
 use pyrite_engine::render::Mode;
+use pyrite_engine::shows::{Dialog, List, Shows};
 use pyrite_engine::style::Node;
 use pyrite_engine::{CmdError, Session};
 use serde_json::{Value, json};
@@ -307,129 +308,119 @@ impl App {
     /// back, a note opened shows. `Ok(Null)` when the window asks for what is missing first
     /// (a dialog opens instead).
     pub fn run_with(&mut self, id: &str, params: Value) -> Result<Value, CmdError> {
-        // Rename without a new name (F2, the palette): ask for it, about the open note.
-        if id == "file.rename" && params.get("to").is_none() {
-            let from = params.get("from").and_then(Value::as_str).map(String::from).or_else(|| {
-                let p = self.session.tab.path.as_deref()?;
-                pyrite_engine::io::vault_relative(self.session.vault_root.as_deref()?, p)
-            });
-            if let Some(from) = from {
-                self.rename = Some(Rename::new(&from));
-            }
-            return Ok(Value::Null);
-        }
-        // A dictionary to download: the dialog says what it means first. Agents give their own
-        // consent (`acceptNetwork`) and don't come through here.
-        if id == "spell.download" && params.get("acceptNetwork").is_none() {
-            self.ask_download();
-            return Ok(Value::Null);
-        }
-        // Insert Table without a size (its shortcut, the palette, a menu): the picker asks for
-        // it on a grid.
-        if id == "table.insert" && params.get("rows").is_none() && params.get("columns").is_none() {
-            if self.session.appearance.mode == Mode::Reading {
-                return Err(self.reading_view());
-            }
-            if self.table_picker.is_none() {
-                self.table_picker = Some(table_picker::TablePicker::new(None));
-            }
+        let Some(spec) = self.session.registry().get(id) else { return self.session.run(id, &params) };
+        let (id, shows, mutates, loads, edits) = (spec.id, spec.shows, spec.mutates, spec.loads, spec.edits_note());
+        // What is missing, the window asks for with its own dialog (agents and the command
+        // line give it: they don't come through here).
+        if let Some(dialog) = shows.and_then(|w| w.asks(&params)) {
+            self.ask(dialog, &params)?;
             return Ok(Value::Null);
         }
         // Reading view shows the note: the window doesn't change its text there (keys, menus,
         // the format bar), but a checkbox can still be ticked, as in Obsidian. Agents and the
         // command line run every command (they don't go through here).
-        let edits = self.session.registry().get(id).is_some_and(|s| s.edits_note());
         if edits && self.session.appearance.mode == Mode::Reading && id != "format.toggleTask" {
             return Err(self.reading_view());
         }
         let before = self.session.tab.dirty;
-        let mutates = self.session.registry().get(id).is_some_and(|s| s.mutates);
+        let view_before = self.session.tab.graph_view.as_ref().map(|v| v.local);
         let result = self.session.run(id, &params);
-        let ok = result.is_ok();
-        if id == "link.preview"
-            && let Ok(answer) = &result
-        {
-            let caret = self.editor.point_of(&self.session.tab.doc, self.session.tab.sel.focus);
-            self.preview.show_at_caret(answer, caret);
-        }
-        // A new note: its name is selected in the inline title, typing replaces it.
-        if ok && id == "file.new" && self.session.tab.path.is_some() {
-            self.editor.edit_title = true;
-        }
         // Each edit pushes the autosave back (it saves 2 s after the last one).
         if self.session.tab.dirty && (!before || mutates) {
             self.last_edit = Some(self.now);
         }
+        let Ok(answer) = &result else { return result };
         // Opening a note from anywhere shows it: the global graph steps aside (a local graph
         // stays and moves to the note).
-        let loads = self.session.registry().get(id).is_some_and(|s| s.loads);
-        if ok && loads && self.session.tab.graph_view.as_ref().is_some_and(|v| !v.local) {
+        if loads && self.session.tab.graph_view.as_ref().is_some_and(|v| !v.local) {
             let _ = self.session.run("graph.close", &json!({}));
         }
-        if ok {
-            match id {
-                "file.copyUrl"
-                | "file.copyPath"
-                | "file.copySystemPath"
-                | "link.copyBlockLink"
-                | "link.copyHeadingLink" => {
-                    self.copied = result.as_ref().ok().and_then(|r| r.get("text")?.as_str().map(String::from));
-                }
-                // The caret is on the place reached: it comes into view.
-                "link.followLink" | "nav.back" | "nav.forward" => self.editor.reveal = true,
-                "workspace.commandPalette" => self.palette = Some(Palette::default()),
-                // The film is of the view being left.
-                "graph.cycleNext" | "graph.cyclePrevious" => self.graph.film = None,
-                "workspace.showSearch" => self.search.focus(),
-                "tools.agentControl" => self.agent_window = true,
-                "recovery.list" => self.history = result.as_ref().ok().map(History::new),
-                "nav.quickSwitcher" => self.open_switcher(),
-                "workspace.openSettings" => self.settings = Some(settings::Dialog::default()),
-                "workspace.openHelp" => self.help = result.as_ref().ok().cloned(),
-                "appearance.snippetsFolder" => self.show_folder(result.as_ref().ok(), "path"),
-                "file.showInSystemExplorer" => self.show_folder(result.as_ref().ok(), "folder"),
-                "file.openInDefaultApp" => self.show_folder(result.as_ref().ok(), "path"),
-                "canvas.addMedia" if params.get("file").is_none() => {
-                    let items = result.as_ref().ok().map(media_list).unwrap_or_default();
-                    self.choose_media(items, json!({}));
-                }
-                "vault.browse" | "vault.recent" => {
-                    self.browse(params.get("path").and_then(Value::as_str).map(String::from))
-                }
-                "tools.insertTemplate" if params.get("name").is_none() => {
-                    let items = result
-                        .as_ref()
-                        .ok()
-                        .and_then(|r| r.get("templates").and_then(Value::as_array).cloned())
-                        .unwrap_or_default()
-                        .iter()
-                        .filter_map(|t| t.as_str().map(String::from))
-                        .collect();
-                    let choices = Choices {
-                        command: "tools.insertTemplate",
-                        param: "name",
-                        hint: "Type a template name…",
-                        items,
-                        base: json!({}),
-                        folders: false,
-                    };
-                    self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
-                }
-                _ => {}
-            }
+        // The time-lapse is of the view being left.
+        if self.session.tab.graph_view.as_ref().map(|v| v.local) != view_before {
+            self.graph.film = None;
+        }
+        if let Some(shows) = shows {
+            self.show(id, shows, &params, answer);
         }
         result
     }
 
-    /// Copy or cut the selection (`edit.copy`, `edit.cut`, from a key or the context menu):
-    /// the text for the system clipboard. None when nothing is selected, or when Reading view
-    /// keeps the note from being cut.
-    pub(crate) fn copy_or_cut(&mut self, id: &str) -> Option<String> {
-        if self.session.selected_text().is_empty() {
-            return None;
+    /// Ask with `dialog` for what a command run from the window lacks ([`Shows::Asks`]).
+    fn ask(&mut self, dialog: Dialog, params: &Value) -> Result<(), CmdError> {
+        match dialog {
+            // Rename without a new name (F2, the palette): about the open note.
+            Dialog::Rename => {
+                let from = params.get("from").and_then(Value::as_str).map(String::from).or_else(|| {
+                    let p = self.session.tab.path.as_deref()?;
+                    pyrite_engine::io::vault_relative(self.session.vault_root.as_deref()?, p)
+                });
+                if let Some(from) = from {
+                    self.rename = Some(Rename::new(&from));
+                }
+            }
+            // A dictionary to download: the dialog says what it means first.
+            Dialog::Download => self.ask_download(),
+            // Insert Table without a size (its shortcut, the palette, a menu): on a grid.
+            Dialog::TableSize => {
+                if self.session.appearance.mode == Mode::Reading {
+                    return Err(self.reading_view());
+                }
+                if self.table_picker.is_none() {
+                    self.table_picker = Some(table_picker::TablePicker::new(None));
+                }
+            }
         }
-        let answer = self.run_with(id, json!({})).ok()?;
-        answer.get("text").and_then(Value::as_str).map(String::from)
+        Ok(())
+    }
+
+    /// What the window does with the `answer` of the command `id`, run with `params`.
+    fn show(&mut self, id: &'static str, shows: Shows, params: &Value, answer: &Value) {
+        match shows {
+            Shows::Palette => self.palette = Some(Palette::default()),
+            Shows::QuickSwitcher => self.open_switcher(),
+            Shows::Settings => self.settings = Some(settings::Dialog::default()),
+            Shows::Help => self.help = Some(answer.clone()),
+            Shows::Agents => self.agent_window = true,
+            Shows::History => self.history = Some(History::new(answer)),
+            Shows::VaultPicker => self.browse(params.get("path").and_then(Value::as_str).map(String::from)),
+            Shows::SearchField => self.search.focus(),
+            Shows::Clipboard => {
+                if let Some(text) = answer.get("text").and_then(Value::as_str) {
+                    self.copied = Some(text.to_string());
+                }
+            }
+            Shows::System(key) => self.show_folder(Some(answer), key),
+            // The caret is on the place reached: it comes into view.
+            Shows::Reveal => self.editor.reveal = true,
+            // A new note: its name is selected in the inline title, typing replaces it.
+            Shows::Title => self.editor.edit_title = self.session.tab.path.is_some(),
+            Shows::Popover => {
+                let caret = self.editor.point_of(&self.session.tab.doc, self.session.tab.sel.focus);
+                self.preview.show_at_caret(answer, caret);
+            }
+            Shows::Asks(..) => {}
+            Shows::Picks(param, list) => {
+                if params.get(param).is_some() {
+                    return;
+                }
+                match list {
+                    List::Media => self.choose_media(media_list(answer), json!({})),
+                    List::Templates => {
+                        let templates = answer.get("templates").and_then(Value::as_array);
+                        let items = templates.into_iter().flatten().filter_map(|t| t.as_str().map(String::from));
+                        let choices = Choices {
+                            command: id,
+                            param,
+                            hint: "Type a template name…",
+                            items: items.collect(),
+                            base: json!({}),
+                            folders: false,
+                        };
+                        self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
+                    }
+                }
+            }
+        }
     }
 
     /// Reading view refuses an edit from the window: the status bar says how to make one.
@@ -705,11 +696,8 @@ impl App {
         match action {
             // The clipboard rows of the context menu use the system clipboard, like the keys.
             Action::Run("edit.paste", _) => ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaste),
-            Action::Run(id @ ("edit.copy" | "edit.cut"), _) => {
-                if let Some(text) = self.copy_or_cut(id) {
-                    self.copied = Some(text);
-                }
-            }
+            // Nothing selected: nothing to copy (nor to put on the clipboard).
+            Action::Run("edit.copy" | "edit.cut", _) if self.session.selected_text().is_empty() => {}
             Action::Run(id, params) => self.run(id, params),
             Action::Rename(name) => {
                 if let Some(c) = pyrite_engine::model::forbidden_name_char(&name) {

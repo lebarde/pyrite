@@ -3,6 +3,7 @@
 //! description, so every setting it shows is a command an agent can run too; programmatic
 //! calls never open a dialog.
 
+use crate::shows::Shows;
 use serde_json::{Value, json};
 
 use crate::appearance::{FONT_SIZES, Sheet};
@@ -13,6 +14,7 @@ use pyrite_style::Scheme;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.openSettings", "Open Settings", "View › Settings", open_settings)
+            .shows(Shows::Settings)
             .key("Mod+,")
             .keeps_document(),
     ]

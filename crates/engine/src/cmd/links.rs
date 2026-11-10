@@ -1,5 +1,6 @@
 //! Wikilink and backlink commands.
 
+use crate::shows::Shows;
 use pyrite_formats::format_wikilink;
 use pyrite_model::{Pos, VaultPath, WikiLink};
 use serde_json::{Value, json};
@@ -106,6 +107,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"path": "My Note.md"}"#)
             .keeps_document(),
         CommandSpec::new("link.followLink", "Follow Link", "Links › Navigation", follow_link)
+            .shows(Shows::Reveal)
             .key("Mod+Enter")
             .example(r#"{"target": "My Note"}"#)
             .keeps_document(),

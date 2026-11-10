@@ -2,6 +2,7 @@
 //! renders. None of these change the document; all of them work without a window (CLI,
 //! control channel, MCP), so an agent can restyle Pyrite or check a theme.
 
+use crate::shows::Shows;
 use std::path::Path;
 
 use pyrite_render::{
@@ -253,6 +254,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("reads the folder and the files of the snippets turned on again")
             .keeps_document(),
         CommandSpec::new("appearance.snippetsFolder", "Open Snippets Folder", "Settings › Appearance", snippets_folder)
+            .shows(Shows::System("path"))
             .when(needs_settings_folder)
             .note("creates the folder and names it; the window opens it in the file manager")
             .keeps_document(),

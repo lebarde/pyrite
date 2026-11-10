@@ -2,6 +2,7 @@
 //! move, resize, edit and remove them, join them with arrows, undo. Each change is saved to the
 //! `.canvas` file at once (`crate::canvas`). The window draws the board and runs these.
 
+use crate::shows::{List, Shows};
 use std::path::Path;
 
 use serde_json::json;
@@ -201,6 +202,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(open)
             .keeps_document(),
         CommandSpec::new("canvas.addMedia", "Add Media from Vault to Canvas", "Canvas", add_media)
+            .shows(Shows::Picks("file", List::Media))
             .example(r##"{"file": "pictures/photo.png"}"##)
             .when(open)
             .keeps_document(),

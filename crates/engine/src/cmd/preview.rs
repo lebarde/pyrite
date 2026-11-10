@@ -2,6 +2,7 @@
 //! opening it. The window shows it in a popover when the pointer rests on a link; agents read
 //! the same answer.
 
+use crate::shows::Shows;
 use std::ops::Range;
 
 use pyrite_model::{Document, Pos};
@@ -27,6 +28,7 @@ params! {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.preview", "Preview Link", "Links › Navigation", preview)
+            .shows(Shows::Popover)
             .example(r#"{"target": "My Note#Heading"}"#)
             .keeps_document(),
     ]

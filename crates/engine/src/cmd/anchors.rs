@@ -2,6 +2,7 @@
 //! headings (`[[Note#Heading]]`). Copying such a link, suggesting those places while a link is
 //! typed, and putting the caret on the place a followed link names.
 
+use crate::shows::Shows;
 use std::ops::Range;
 
 use pyrite_model::{Block, BlockKind, Document, Pos, VaultPath};
@@ -46,10 +47,12 @@ params! {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.copyBlockLink", "Copy Link to Block", "Links › Creation", copy_block_link)
+            .shows(Shows::Clipboard)
             .note("on a heading, the heading's link; else the line gains a `^id` if it has none")
             .example(r#"{"block": 0}"#)
             .when(in_vault),
         CommandSpec::new("link.copyHeadingLink", "Copy Link to Heading", "Links › Creation", copy_heading_link)
+            .shows(Shows::Clipboard)
             .note("the heading at or above the line")
             .example(r#"{"block": 0}"#)
             .keeps_document()

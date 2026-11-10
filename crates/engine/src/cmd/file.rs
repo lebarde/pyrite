@@ -2,6 +2,7 @@
 //! under the session's `FileAccess`. Programmatic calls never open a dialog: the UI asks for
 //! a path and then runs the same command with it.
 
+use crate::shows::{Dialog, Shows};
 use std::path::{Path, PathBuf};
 
 use pyrite_model::Document;
@@ -201,7 +202,9 @@ params! {
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("file.new", "New Note", "File", new).files()
+        CommandSpec::new("file.new", "New Note", "File", new)
+            .shows(Shows::Title)
+            .files()
             .note("with a vault: a new file, opened")
             .key("Mod+N")
             .loads(),
@@ -226,7 +229,9 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("vault.refresh", "Check for Outside Changes", "File › Vault", vault_refresh)
             .note("reload the open notes changed by other programs, flag a conflict for an edited one, index the vault's changed notes again; the window runs it when it gets the focus back")
             .no_history(),
-        CommandSpec::new("file.rename", "Rename File", "File › Operations", rename).files()
+        CommandSpec::new("file.rename", "Rename File", "File › Operations", rename)
+            .shows(Shows::Asks(&["to"], Dialog::Rename))
+            .files()
             .key("F2")
             .example(r#"{"from": "old.md", "to": "renamed.md"}"#),
         CommandSpec::new("file.delete", "Delete File", "File › Operations", delete).files()
@@ -241,6 +246,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "File › Operations",
             show_in_system_explorer,
         )
+        .shows(Shows::System("folder"))
         .example(r#"{"path": "example.md"}"#)
         .keeps_document(),
         CommandSpec::new("file.exportPdf", "Export to PDF", "File › Export", export_pdf).files()
@@ -248,14 +254,17 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(|s| if s.tab.path.is_some() || s.vault_root.is_some() { None } else { Some("save the note first (or run it with `path` from a vault)") })
             .keeps_document(),
         CommandSpec::new("file.copyUrl", "Copy Pyrite URL", "File › Copy Path", copy_url)
+            .shows(Shows::Clipboard)
             .note(COPIED)
             .example(r#"{"path": "example.md"}"#)
             .keeps_document(),
         CommandSpec::new("file.copyPath", "Copy Path from Vault Folder", "File › Copy Path", copy_path)
+            .shows(Shows::Clipboard)
             .note(COPIED)
             .example(r#"{"path": "example.md"}"#)
             .keeps_document(),
         CommandSpec::new("file.copySystemPath", "Copy Path from System Root", "File › Copy Path", copy_system_path)
+            .shows(Shows::Clipboard)
             .note(COPIED)
             .example(r#"{"path": "example.md"}"#)
             .keeps_document(),
@@ -271,6 +280,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("every folder of the vault, \"\" for its root first: where Move File can move a note")
             .keeps_document(),
         CommandSpec::new("vault.browse", "Browse Folders", "File › Vault", vault_browse)
+            .shows(Shows::VaultPicker)
             .example(r#"{}"#)
             .keeps_document(),
         CommandSpec::new("vault.completeFolder", "Complete Folder Path", "File › Vault", complete_folder)
@@ -280,6 +290,7 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open).files()
             .example(r#"{"path": "my-vault"}"#),
         CommandSpec::new("vault.recent", "Recent Vaults", "File › Vault", vault_recent)
+            .shows(Shows::VaultPicker)
             .when(keeps_recent)
             .keeps_document(),
         CommandSpec::new("vault.openLast", "Open Last Vault", "File › Vault", vault_open_last).files()

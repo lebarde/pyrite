@@ -2,6 +2,7 @@
 //! list of (command, params): the same thing an agent sends, so recorded macros double as
 //! scripts.
 
+use crate::shows::{List, Shows};
 use serde_json::{Value, json};
 
 use crate::params::NoParams;
@@ -66,7 +67,9 @@ const MAX_MACRO_STEPS: usize = 10_000;
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("tools.agentControl", "Inspect Agent Control", "Tools › Agent", agent_control).unrecorded()
+        CommandSpec::new("tools.agentControl", "Inspect Agent Control", "Tools › Agent", agent_control)
+            .shows(Shows::Agents)
+            .unrecorded()
             .note("the channel agents reach this session on, how many requests they made, the last ones")
             .example(r#"{}"#)
             .keeps_document(),
@@ -75,7 +78,9 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"date": "2026-10-20"}"#)
             .when(|s| if s.vault_root.is_some() { None } else { Some("no vault is open") })
             .loads(),
-        CommandSpec::new("tools.insertTemplate", "Insert Template", "Tools › Notes", insert_template).unrecorded()
+        CommandSpec::new("tools.insertTemplate", "Insert Template", "Tools › Notes", insert_template)
+            .shows(Shows::Picks("name", List::Templates))
+            .unrecorded()
             .note("replaces {{title}}, {{date}}, {{time}}, {{date:FORMAT}}, {{time:FORMAT}}; the template's properties are added to the note's")
             .example(r#"{}"#)
             .when(|s| {

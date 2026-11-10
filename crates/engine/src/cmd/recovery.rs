@@ -1,6 +1,7 @@
 //! File recovery commands ([`crate::recovery`]): the open note's snapshots, one shown, one put
 //! back, one taken now, and the two settings.
 
+use crate::shows::Shows;
 use std::path::PathBuf;
 
 use serde_json::{Value, json};
@@ -49,6 +50,7 @@ params! {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("recovery.list", "Open Local History", "File › Recovery", list)
+            .shows(Shows::History)
             .note("its snapshots, newest first: id, time, size")
             .when(keeps)
             .keeps_document(),

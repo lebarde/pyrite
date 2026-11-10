@@ -1,5 +1,6 @@
 //! Workspace and UI layout commands.
 
+use crate::shows::Shows;
 use serde_json::{Value, json};
 
 use crate::panes::Side;
@@ -74,6 +75,7 @@ params! {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.commandPalette", "Open Command Palette", "View › Command Palette", command_palette)
+            .shows(Shows::Palette)
             .key("Mod+P")
             .also_keys(&["Mod+Shift+P"])
             .example(r#"{"query": ""}"#)
@@ -86,7 +88,9 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("workspace.toggleRightSidebar", "Toggle Right Sidebar", "View › Sidebars", toggle_right)
             .keeps_document(),
-        CommandSpec::new("workspace.openHelp", "Open Help", "View › Help", open_help).keeps_document(),
+        CommandSpec::new("workspace.openHelp", "Open Help", "View › Help", open_help)
+            .shows(Shows::Help)
+            .keeps_document(),
         CommandSpec::new("window.minimize", "Minimize Window", "View › Window", |s, _: NoParams| {
             window(s, crate::window::Request::Minimize)
         })
@@ -138,6 +142,7 @@ pub fn specs() -> Vec<CommandSpec> {
         .keeps_document(),
         CommandSpec::new("workspace.showFiles", "Show File Explorer", "View › Sidebars", show_files).keeps_document(),
         CommandSpec::new("workspace.showSearch", "Search in All Files", "View › Sidebars", show_search)
+            .shows(Shows::SearchField)
             .key("Mod+Shift+F")
             .example(r#"{"query": "tag:#project"}"#)
             .keeps_document(),

@@ -5,6 +5,7 @@
 //! one block, and a command rewrites only the rows it changes (a column's commands rewrite
 //! every row of the table, in the `| a | b |` form).
 
+use crate::shows::{Dialog, Shows};
 use std::ops::Range;
 
 use pyrite_model::Pos;
@@ -112,6 +113,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"block": 4}"#),
         CommandSpec::new("table.delete", "Delete Table", "Editor › Table", delete_table).when(in_table),
         CommandSpec::new("table.insert", "Insert Table", "Editor › Table", insert)
+            .shows(Shows::Asks(&["rows", "columns"], Dialog::TableSize))
             .note("after the caret's line, the caret in its first cell; the window asks for the size on a grid")
             .key("Mod+Alt+T")
             .example(r#"{"rows": 2, "columns": 3}"#),

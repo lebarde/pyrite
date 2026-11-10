@@ -92,6 +92,7 @@ pub mod recovery;
 pub mod relink;
 pub mod sample;
 mod session;
+pub mod shows;
 pub mod spell;
 pub mod synthetic;
 pub mod system_fonts;
@@ -198,6 +199,9 @@ pub struct CommandSpec {
     pub joins_typing: bool,
     /// What it does with several cursors.
     pub cursors: cursors::Cursors,
+    /// What the desktop window does around it besides running it (a view it opens, a dialog it
+    /// asks with): [`shows::Shows`].
+    pub shows: Option<shows::Shows>,
     pub enabled: EnabledFn,
     pub run: RunFn,
 }
@@ -255,9 +259,15 @@ impl CommandSpec {
             recordable: true,
             joins_typing: false,
             cursors: cursors::Cursors::One,
+            shows: None,
             enabled: always,
             run: Arc::new(run),
         }
+    }
+    /// What the window does around it ([`shows::Shows`]).
+    pub fn shows(mut self, shows: shows::Shows) -> Self {
+        self.shows = Some(shows);
+        self
     }
     pub fn key(mut self, s: &'static str) -> Self {
         self.shortcut = s;

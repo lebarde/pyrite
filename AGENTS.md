@@ -79,7 +79,10 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
 - **Everything is a command.** User-visible behaviour = a `CommandSpec` in
   `crates/engine/src/cmd/*.rs` (id, label, location, shortcut, typed params (`params!`),
   example, `enabled`, `run`) + tests. Menus, toolbar, shortcuts, command palette, CLI, control channel and MCP all
-  dispatch by id through `Session::run`. Programmatic calls never open dialogs.
+  dispatch by id through `Session::run`. Programmatic calls never open dialogs. What the window
+  does around a command (a view it opens, a dialog it asks with, the clipboard) is declared on it,
+  `.shows(Shows::…)` (`engine::shows`), never matched on its id in `pyrite-ui`; the window runs
+  every command through `App::run_with`, which applies it.
 - **Vault integrity:** notes are plain files in the vault. Pyrite never corrupts or alters notes
   outside explicit user/command edits; saving is always atomic.
 - **Model invariants (`pyrite-model`):**

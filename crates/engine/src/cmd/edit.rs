@@ -2,6 +2,7 @@
 //! (`no_history`). The clipboard is the session's (`Session::clipboard`): the window copies it
 //! to and from the system clipboard; agents and the CLI use it as is.
 
+use crate::shows::Shows;
 use std::sync::Arc;
 
 use pyrite_model::Pos;
@@ -40,8 +41,14 @@ pub fn specs() -> Vec<CommandSpec> {
             .key("Mod+Y")
             .no_history()
             .when(|s| if s.can_redo() { None } else { Some("nothing to redo") }),
-        CommandSpec::new("edit.copy", "Copy", "Edit › Clipboard", copy).key("Mod+C").keeps_document(),
-        CommandSpec::new("edit.cut", "Cut", "Edit › Clipboard", cut).key("Mod+X").when(crate::cmd::text::deletes),
+        CommandSpec::new("edit.copy", "Copy", "Edit › Clipboard", copy)
+            .shows(Shows::Clipboard)
+            .key("Mod+C")
+            .keeps_document(),
+        CommandSpec::new("edit.cut", "Cut", "Edit › Clipboard", cut)
+            .shows(Shows::Clipboard)
+            .key("Mod+X")
+            .when(crate::cmd::text::deletes),
         CommandSpec::new("edit.paste", "Paste", "Edit › Clipboard", paste)
             .at_each_cursor()
             .key("Mod+V")

@@ -1,6 +1,7 @@
 //! Back and forward through what a tab has shown. Each tab keeps its own road: opening another
 //! note or board in the tab adds the place left to it, with where the caret was.
 
+use crate::shows::Shows;
 use std::path::PathBuf;
 
 use serde_json::json;
@@ -50,10 +51,12 @@ impl Visits {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("nav.back", "Navigate Back", "Links › Navigation", |s, _: NoParams| step(s, true))
+            .shows(Shows::Reveal)
             .key("Mod+Alt+Left")
             .note("the place this tab showed before, the caret where it was")
             .when(|s| if s.tab.visits.back.is_empty() { Some("no note to go back to") } else { None }),
         CommandSpec::new("nav.forward", "Navigate Forward", "Links › Navigation", |s, _: NoParams| step(s, false))
+            .shows(Shows::Reveal)
             .key("Mod+Alt+Right")
             .note("the place left by going back")
             .when(|s| if s.tab.visits.forward.is_empty() { Some("no note to go forward to") } else { None }),

@@ -27,9 +27,9 @@ impl App {
                     )
                 }
                 egui::Event::Copy | egui::Event::Cut => {
-                    let id = if matches!(e, egui::Event::Cut) { "edit.cut" } else { "edit.copy" };
-                    if let Some(text) = self.copy_or_cut(id) {
-                        ctx.copy_text(text);
+                    // Nothing selected: nothing to copy (the clipboard keeps what it holds).
+                    if !self.session.selected_text().is_empty() {
+                        self.run(if matches!(e, egui::Event::Cut) { "edit.cut" } else { "edit.copy" }, json!({}));
                     }
                 }
                 // The mouse's thumb buttons walk the tab's road, as in a browser.

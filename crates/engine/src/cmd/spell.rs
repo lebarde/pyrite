@@ -1,5 +1,6 @@
 //! Spell checking ([`crate::spell`]): checking, suggestions, the words added, the dictionaries.
 
+use crate::shows::{Dialog, Shows};
 use serde_json::{Value, json};
 
 use crate::dictionaries;
@@ -73,6 +74,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(|s| if s.spell.folders.is_empty() { Some("no dictionary folder") } else { None })
             .keeps_document(),
         CommandSpec::new("spell.download", "Download Dictionary", place, download)
+            .shows(Shows::Asks(&["acceptNetwork"], Dialog::Download))
             .note("goes on the network, to GitHub; a window asks first")
             .example(r#"{"language": "fr", "acceptNetwork": true}"#)
             .when(|s| if s.spell.downloads().is_none() { Some("dictionaries aren't kept here") } else { None })

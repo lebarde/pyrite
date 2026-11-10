@@ -1,5 +1,6 @@
 //! Search and navigation commands: find in file, replace, tag search, and quick switcher.
 
+use crate::shows::Shows;
 use pyrite_model::{Document, Pos, VaultPath};
 use serde_json::{Value, json};
 
@@ -67,6 +68,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"tag": "project"}"#)
             .keeps_document(),
         CommandSpec::new("nav.quickSwitcher", "Open Quick Switcher", "Search › Quick Switcher", quick_switcher)
+            .shows(Shows::QuickSwitcher)
             .key("Mod+O")
             .example(r#"{"query": "Note"}"#)
             .keeps_document(),

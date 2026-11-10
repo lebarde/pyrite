@@ -5,6 +5,7 @@
 //! The explorer's state lives in the session ([`Explorer`]), so that an agent sees and drives
 //! what the window shows.
 
+use crate::shows::Shows;
 use std::collections::BTreeSet;
 
 use pyrite_model::{VaultItem, VaultPath};
@@ -112,6 +113,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"path": "example.md"}"#)
             .loads(),
         CommandSpec::new("file.openInDefaultApp", "Open in Default App", "File › Explorer", open_in_default_app)
+            .shows(Shows::System("path"))
             .note("the window opens the file with the system's program for its type")
             .example(r#"{"path": "picture.png"}"#)
             .keeps_document(),

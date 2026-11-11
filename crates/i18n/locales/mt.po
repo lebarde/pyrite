@@ -3976,3 +3976,72 @@ msgstr "Din il-password ma tiftaħx dan il-PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Dan il-PDF huwa protett b'password."
+
+msgid "Search › Options"
+msgstr "Fittex › Għażliet"
+
+msgid "Change Sort Order"
+msgstr "Ibdel l-ordni"
+
+msgid "Explain Search Term"
+msgstr "Spjega t-terminu tat-tfittxija"
+
+msgid "Collapse Results"
+msgstr "Ikkollassa r-riżultati"
+
+msgid "Show More Context"
+msgstr "Uri aktar kuntest"
+
+msgid "Copy Search Results"
+msgstr "Ikkopja r-riżultati tat-tfittxija"
+
+msgid "Search the Selected Text"
+msgstr "Fittex it-test magħżul"
+
+msgid "Recent Searches"
+msgstr "Tfittxijiet riċenti"
+
+msgid "Match all of:"
+msgstr "Jaqbel ma' kollha:"
+
+msgid "Match any of:"
+msgstr "Jaqbel ma' xi waħda:"
+
+msgid "Do not match:"
+msgstr "Ma jaqbilx ma':"
+
+msgid "Match text {value}"
+msgstr "Jaqbel mat-test {value}"
+
+msgid "Match path {value}"
+msgstr "Jaqbel mal-mogħdija {value}"
+
+msgid "Match file name {value}"
+msgstr "Jaqbel mal-isem tal-fajl {value}"
+
+msgid "Match tag {value}"
+msgstr "Jaqbel mat-tikketta {value}"
+
+msgid "Match within one line:"
+msgstr "Jaqbel f'linja waħda:"
+
+msgid "Match within one block:"
+msgstr "Jaqbel fi blokk wieħed:"
+
+msgid "Match within one section:"
+msgstr "Jaqbel f'taqsima waħda:"
+
+msgid "Match within one task:"
+msgstr "Jaqbel f'kompitu wieħed:"
+
+msgid "Match within one task to do:"
+msgstr "Jaqbel f'kompitu wieħed li għad irid isir:"
+
+msgid "Match within one completed task:"
+msgstr "Jaqbel f'kompitu wieħed lest:"
+
+msgid "Match the property {name}"
+msgstr "Jaqbel mal-proprjetà {name}"
+
+msgid "(case sensitive)"
+msgstr "(jagħżel bejn ittri kbar u żgħar)"

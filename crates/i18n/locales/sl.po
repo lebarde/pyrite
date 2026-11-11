@@ -3971,3 +3971,72 @@ msgstr "To geslo ne odpre tega PDF-ja."
 
 msgid "This PDF is protected by a password."
 msgstr "Ta PDF je zaščiten z geslom."
+
+msgid "Search › Options"
+msgstr "Iskanje › Možnosti"
+
+msgid "Change Sort Order"
+msgstr "Spremeni razvrščanje"
+
+msgid "Explain Search Term"
+msgstr "Razloži iskalni izraz"
+
+msgid "Collapse Results"
+msgstr "Strni rezultate"
+
+msgid "Show More Context"
+msgstr "Pokaži več konteksta"
+
+msgid "Copy Search Results"
+msgstr "Kopiraj rezultate iskanja"
+
+msgid "Search the Selected Text"
+msgstr "Išči izbrano besedilo"
+
+msgid "Recent Searches"
+msgstr "Nedavna iskanja"
+
+msgid "Match all of:"
+msgstr "Ustreza vsem:"
+
+msgid "Match any of:"
+msgstr "Ustreza kateremu koli:"
+
+msgid "Do not match:"
+msgstr "Ne ustreza:"
+
+msgid "Match text {value}"
+msgstr "Ustreza besedilu {value}"
+
+msgid "Match path {value}"
+msgstr "Ustreza poti {value}"
+
+msgid "Match file name {value}"
+msgstr "Ustreza imenu datoteke {value}"
+
+msgid "Match tag {value}"
+msgstr "Ustreza oznaki {value}"
+
+msgid "Match within one line:"
+msgstr "Ustreza znotraj ene vrstice:"
+
+msgid "Match within one block:"
+msgstr "Ustreza znotraj enega bloka:"
+
+msgid "Match within one section:"
+msgstr "Ustreza znotraj enega razdelka:"
+
+msgid "Match within one task:"
+msgstr "Ustreza znotraj ene naloge:"
+
+msgid "Match within one task to do:"
+msgstr "Ustreza znotraj ene odprte naloge:"
+
+msgid "Match within one completed task:"
+msgstr "Ustreza znotraj ene opravljene naloge:"
+
+msgid "Match the property {name}"
+msgstr "Ustreza lastnosti {name}"
+
+msgid "(case sensitive)"
+msgstr "(razlikuje velike in male črke)"

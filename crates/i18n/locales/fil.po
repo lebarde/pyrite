@@ -3972,3 +3972,72 @@ msgstr "Hindi nabubuksan ng password na ito ang PDF na ito."
 
 msgid "This PDF is protected by a password."
 msgstr "Protektado ng password ang PDF na ito."
+
+msgid "Search › Options"
+msgstr "Paghahanap › Mga opsyon"
+
+msgid "Change Sort Order"
+msgstr "Baguhin ang pagkakasunod"
+
+msgid "Explain Search Term"
+msgstr "Ipaliwanag ang termino ng paghahanap"
+
+msgid "Collapse Results"
+msgstr "I-collapse ang mga resulta"
+
+msgid "Show More Context"
+msgstr "Magpakita ng mas maraming konteksto"
+
+msgid "Copy Search Results"
+msgstr "Kopyahin ang mga resulta ng paghahanap"
+
+msgid "Search the Selected Text"
+msgstr "Hanapin ang napiling teksto"
+
+msgid "Recent Searches"
+msgstr "Mga kamakailang paghahanap"
+
+msgid "Match all of:"
+msgstr "Tumutugma sa lahat ng:"
+
+msgid "Match any of:"
+msgstr "Tumutugma sa alinman sa:"
+
+msgid "Do not match:"
+msgstr "Hindi tumutugma sa:"
+
+msgid "Match text {value}"
+msgstr "Tumutugma sa tekstong {value}"
+
+msgid "Match path {value}"
+msgstr "Tumutugma sa path na {value}"
+
+msgid "Match file name {value}"
+msgstr "Tumutugma sa pangalan ng file na {value}"
+
+msgid "Match tag {value}"
+msgstr "Tumutugma sa tag na {value}"
+
+msgid "Match within one line:"
+msgstr "Tumutugma sa loob ng isang linya:"
+
+msgid "Match within one block:"
+msgstr "Tumutugma sa loob ng isang block:"
+
+msgid "Match within one section:"
+msgstr "Tumutugma sa loob ng isang seksyon:"
+
+msgid "Match within one task:"
+msgstr "Tumutugma sa loob ng isang gawain:"
+
+msgid "Match within one task to do:"
+msgstr "Tumutugma sa loob ng isang gagawing gawain:"
+
+msgid "Match within one completed task:"
+msgstr "Tumutugma sa loob ng isang tapos na gawain:"
+
+msgid "Match the property {name}"
+msgstr "Tumutugma sa property na {name}"
+
+msgid "(case sensitive)"
+msgstr "(case sensitive)"

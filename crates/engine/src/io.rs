@@ -505,9 +505,15 @@ pub fn scan_vault_stamped(
     Ok((tree, stamps.into_iter().collect()))
 }
 
+/// The date of the file at `p` that `order` sorts by, if it can be read.
+pub fn sort_time(access: &FileAccess, p: &Path, order: FileSort) -> Option<SystemTime> {
+    let path = access.check_read(p).ok()?;
+    meta_sort_time(&fs::metadata(path).ok()?, order)
+}
+
 /// The date of a file that `order` sorts by (a file system without creation dates gives the
 /// last change).
-fn sort_time(meta: &fs::Metadata, order: FileSort) -> Option<SystemTime> {
+fn meta_sort_time(meta: &fs::Metadata, order: FileSort) -> Option<SystemTime> {
     match order {
         FileSort::NameAsc | FileSort::NameDesc => None,
         FileSort::ModifiedNew | FileSort::ModifiedOld => meta.modified().ok(),
@@ -582,7 +588,7 @@ fn scan_dir_rec(
             let entry_rel = path.strip_prefix(base).unwrap_or(&path).to_string_lossy().replace('\\', "/");
             let meta = entry.metadata().ok();
             let size = meta.as_ref().map_or(0, |m| m.len() as usize);
-            let time = meta.as_ref().and_then(|m| sort_time(m, order));
+            let time = meta.as_ref().and_then(|m| meta_sort_time(m, order));
             if let Ok(vp) = VaultPath::new(&entry_rel) {
                 if let Some(m) = &meta {
                     stamps.push((vp.clone(), file_stamp(m)));

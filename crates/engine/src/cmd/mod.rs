@@ -38,6 +38,7 @@ pub mod props;
 pub mod recovery;
 pub mod replace;
 pub mod search;
+pub mod search_options;
 pub mod settings;
 pub(crate) mod smart_lists;
 pub mod spell;
@@ -80,6 +81,7 @@ pub fn registry() -> Registry {
     v.extend(layout::specs());
     v.extend(props::specs());
     v.extend(search::specs());
+    v.extend(search_options::specs());
     v.extend(replace::specs());
     v.extend(document::specs());
     v.extend(file::specs());

@@ -3969,3 +3969,72 @@ msgstr "Ова лозинка не отвара овај PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Овај PDF је заштићен лозинком."
+
+msgid "Search › Options"
+msgstr "Претрага › Опције"
+
+msgid "Change Sort Order"
+msgstr "Промени редослед"
+
+msgid "Explain Search Term"
+msgstr "Објасни појам претраге"
+
+msgid "Collapse Results"
+msgstr "Скупи резултате"
+
+msgid "Show More Context"
+msgstr "Прикажи више контекста"
+
+msgid "Copy Search Results"
+msgstr "Копирај резултате претраге"
+
+msgid "Search the Selected Text"
+msgstr "Претражи изабрани текст"
+
+msgid "Recent Searches"
+msgstr "Недавне претраге"
+
+msgid "Match all of:"
+msgstr "Одговара свима:"
+
+msgid "Match any of:"
+msgstr "Одговара било ком:"
+
+msgid "Do not match:"
+msgstr "Не одговара:"
+
+msgid "Match text {value}"
+msgstr "Одговара тексту {value}"
+
+msgid "Match path {value}"
+msgstr "Одговара путањи {value}"
+
+msgid "Match file name {value}"
+msgstr "Одговара називу датотеке {value}"
+
+msgid "Match tag {value}"
+msgstr "Одговара ознаци {value}"
+
+msgid "Match within one line:"
+msgstr "Одговара унутар једног реда:"
+
+msgid "Match within one block:"
+msgstr "Одговара унутар једног блока:"
+
+msgid "Match within one section:"
+msgstr "Одговара унутар једног одељка:"
+
+msgid "Match within one task:"
+msgstr "Одговара унутар једног задатка:"
+
+msgid "Match within one task to do:"
+msgstr "Одговара унутар једног отвореног задатка:"
+
+msgid "Match within one completed task:"
+msgstr "Одговара унутар једног завршеног задатка:"
+
+msgid "Match the property {name}"
+msgstr "Одговара својству {name}"
+
+msgid "(case sensitive)"
+msgstr "(разликује велика и мала слова)"

@@ -3972,3 +3972,72 @@ msgstr "Dëst Passwuert mécht dëse PDF net op."
 
 msgid "This PDF is protected by a password."
 msgstr "Dëse PDF ass mat engem Passwuert geschützt."
+
+msgid "Search › Options"
+msgstr "Sichen › Optiounen"
+
+msgid "Change Sort Order"
+msgstr "Zortéierung änneren"
+
+msgid "Explain Search Term"
+msgstr "Sichbegrëff erklären"
+
+msgid "Collapse Results"
+msgstr "Resultater zesummeklappen"
+
+msgid "Show More Context"
+msgstr "Méi Kontext weisen"
+
+msgid "Copy Search Results"
+msgstr "Sichresultater kopéieren"
+
+msgid "Search the Selected Text"
+msgstr "Markéierten Text sichen"
+
+msgid "Recent Searches"
+msgstr "Lescht Sichen"
+
+msgid "Match all of:"
+msgstr "Entsprécht allen:"
+
+msgid "Match any of:"
+msgstr "Entsprécht engem vun:"
+
+msgid "Do not match:"
+msgstr "Entsprécht net:"
+
+msgid "Match text {value}"
+msgstr "Entsprécht dem Text {value}"
+
+msgid "Match path {value}"
+msgstr "Entsprécht dem Pfad {value}"
+
+msgid "Match file name {value}"
+msgstr "Entsprécht dem Fichiersnumm {value}"
+
+msgid "Match tag {value}"
+msgstr "Entsprécht dem Tag {value}"
+
+msgid "Match within one line:"
+msgstr "Entsprécht bannent enger Zeil:"
+
+msgid "Match within one block:"
+msgstr "Entsprécht bannent engem Block:"
+
+msgid "Match within one section:"
+msgstr "Entsprécht bannent engem Abschnitt:"
+
+msgid "Match within one task:"
+msgstr "Entsprécht bannent enger Aufgab:"
+
+msgid "Match within one task to do:"
+msgstr "Entsprécht bannent enger oppener Aufgab:"
+
+msgid "Match within one completed task:"
+msgstr "Entsprécht bannent enger erleedegter Aufgab:"
+
+msgid "Match the property {name}"
+msgstr "Entsprécht der Eegeschaft {name}"
+
+msgid "(case sensitive)"
+msgstr "(Grouss- a Klengschreiwung)"

@@ -3963,3 +3963,72 @@ msgstr "See parool ei ava seda PDF-i."
 
 msgid "This PDF is protected by a password."
 msgstr "See PDF on parooliga kaitstud."
+
+msgid "Search › Options"
+msgstr "Otsing › Valikud"
+
+msgid "Change Sort Order"
+msgstr "Muuda järjestust"
+
+msgid "Explain Search Term"
+msgstr "Selgita otsingutermi"
+
+msgid "Collapse Results"
+msgstr "Ahenda tulemused"
+
+msgid "Show More Context"
+msgstr "Näita rohkem konteksti"
+
+msgid "Copy Search Results"
+msgstr "Kopeeri otsingutulemused"
+
+msgid "Search the Selected Text"
+msgstr "Otsi valitud teksti"
+
+msgid "Recent Searches"
+msgstr "Hiljutised otsingud"
+
+msgid "Match all of:"
+msgstr "Vastab kõigile:"
+
+msgid "Match any of:"
+msgstr "Vastab ükskõik millisele:"
+
+msgid "Do not match:"
+msgstr "Ei vasta:"
+
+msgid "Match text {value}"
+msgstr "Vastab tekstile {value}"
+
+msgid "Match path {value}"
+msgstr "Vastab teele {value}"
+
+msgid "Match file name {value}"
+msgstr "Vastab failinimele {value}"
+
+msgid "Match tag {value}"
+msgstr "Vastab sildile {value}"
+
+msgid "Match within one line:"
+msgstr "Vastab ühe rea piires:"
+
+msgid "Match within one block:"
+msgstr "Vastab ühe ploki piires:"
+
+msgid "Match within one section:"
+msgstr "Vastab ühe jaotise piires:"
+
+msgid "Match within one task:"
+msgstr "Vastab ühe ülesande piires:"
+
+msgid "Match within one task to do:"
+msgstr "Vastab ühe tegemata ülesande piires:"
+
+msgid "Match within one completed task:"
+msgstr "Vastab ühe tehtud ülesande piires:"
+
+msgid "Match the property {name}"
+msgstr "Vastab omadusele {name}"
+
+msgid "(case sensitive)"
+msgstr "(tõstutundlik)"

@@ -3963,3 +3963,72 @@ msgstr "Bu parol bu PDF-i açmır."
 
 msgid "This PDF is protected by a password."
 msgstr "Bu PDF parolla qorunur."
+
+msgid "Search › Options"
+msgstr "Axtarış › Seçimlər"
+
+msgid "Change Sort Order"
+msgstr "Sıralamanı dəyiş"
+
+msgid "Explain Search Term"
+msgstr "Axtarış ifadəsini izah et"
+
+msgid "Collapse Results"
+msgstr "Nəticələri yığ"
+
+msgid "Show More Context"
+msgstr "Daha çox kontekst göstər"
+
+msgid "Copy Search Results"
+msgstr "Axtarış nəticələrini kopyala"
+
+msgid "Search the Selected Text"
+msgstr "Seçilmiş mətni axtar"
+
+msgid "Recent Searches"
+msgstr "Son axtarışlar"
+
+msgid "Match all of:"
+msgstr "Hamısına uyğundur:"
+
+msgid "Match any of:"
+msgstr "İstənilən birinə uyğundur:"
+
+msgid "Do not match:"
+msgstr "Uyğun deyil:"
+
+msgid "Match text {value}"
+msgstr "{value} mətninə uyğundur"
+
+msgid "Match path {value}"
+msgstr "{value} yoluna uyğundur"
+
+msgid "Match file name {value}"
+msgstr "{value} fayl adına uyğundur"
+
+msgid "Match tag {value}"
+msgstr "{value} etiketinə uyğundur"
+
+msgid "Match within one line:"
+msgstr "Bir sətir daxilində uyğundur:"
+
+msgid "Match within one block:"
+msgstr "Bir blok daxilində uyğundur:"
+
+msgid "Match within one section:"
+msgstr "Bir bölmə daxilində uyğundur:"
+
+msgid "Match within one task:"
+msgstr "Bir tapşırıq daxilində uyğundur:"
+
+msgid "Match within one task to do:"
+msgstr "Bir icra olunmamış tapşırıq daxilində uyğundur:"
+
+msgid "Match within one completed task:"
+msgstr "Bir tamamlanmış tapşırıq daxilində uyğundur:"
+
+msgid "Match the property {name}"
+msgstr "{name} xassəsinə uyğundur"
+
+msgid "(case sensitive)"
+msgstr "(böyük-kiçik hərfə həssas)"

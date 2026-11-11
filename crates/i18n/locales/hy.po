@@ -3967,3 +3967,72 @@ msgstr "Այս գաղտնաբառը չի բացում այս PDF-ը։"
 
 msgid "This PDF is protected by a password."
 msgstr "Այս PDF-ը պաշտպանված է գաղտնաբառով։"
+
+msgid "Search › Options"
+msgstr "Որոնում › Ընտրանքներ"
+
+msgid "Change Sort Order"
+msgstr "Փոխել դասավորումը"
+
+msgid "Explain Search Term"
+msgstr "Բացատրել որոնման արտահայտությունը"
+
+msgid "Collapse Results"
+msgstr "Ծալել արդյունքները"
+
+msgid "Show More Context"
+msgstr "Ցույց տալ ավելի շատ համատեքստ"
+
+msgid "Copy Search Results"
+msgstr "Պատճենել որոնման արդյունքները"
+
+msgid "Search the Selected Text"
+msgstr "Որոնել ընտրված տեքստը"
+
+msgid "Recent Searches"
+msgstr "Վերջին որոնումները"
+
+msgid "Match all of:"
+msgstr "Համապատասխանում է բոլորին՝"
+
+msgid "Match any of:"
+msgstr "Համապատասխանում է որևէ մեկին՝"
+
+msgid "Do not match:"
+msgstr "Չի համապատասխանում՝"
+
+msgid "Match text {value}"
+msgstr "Համապատասխանում է {value} տեքստին"
+
+msgid "Match path {value}"
+msgstr "Համապատասխանում է {value} ուղուն"
+
+msgid "Match file name {value}"
+msgstr "Համապատասխանում է {value} ֆայլի անվանը"
+
+msgid "Match tag {value}"
+msgstr "Համապատասխանում է {value} պիտակին"
+
+msgid "Match within one line:"
+msgstr "Համապատասխանում է մեկ տողի ներսում՝"
+
+msgid "Match within one block:"
+msgstr "Համապատասխանում է մեկ բլոկի ներսում՝"
+
+msgid "Match within one section:"
+msgstr "Համապատասխանում է մեկ բաժնի ներսում՝"
+
+msgid "Match within one task:"
+msgstr "Համապատասխանում է մեկ առաջադրանքի ներսում՝"
+
+msgid "Match within one task to do:"
+msgstr "Համապատասխանում է մեկ չկատարված առաջադրանքի ներսում՝"
+
+msgid "Match within one completed task:"
+msgstr "Համապատասխանում է մեկ կատարված առաջադրանքի ներսում՝"
+
+msgid "Match the property {name}"
+msgstr "Համապատասխանում է {name} հատկությանը"
+
+msgid "(case sensitive)"
+msgstr "(մեծատառազգայուն)"

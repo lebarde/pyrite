@@ -3962,3 +3962,72 @@ msgstr "Kata sandi ini tidak membuka PDF ini."
 
 msgid "This PDF is protected by a password."
 msgstr "PDF ini dilindungi kata sandi."
+
+msgid "Search › Options"
+msgstr "Cari › Opsi"
+
+msgid "Change Sort Order"
+msgstr "Ubah urutan"
+
+msgid "Explain Search Term"
+msgstr "Jelaskan istilah pencarian"
+
+msgid "Collapse Results"
+msgstr "Ciutkan hasil"
+
+msgid "Show More Context"
+msgstr "Tampilkan lebih banyak konteks"
+
+msgid "Copy Search Results"
+msgstr "Salin hasil pencarian"
+
+msgid "Search the Selected Text"
+msgstr "Cari teks yang dipilih"
+
+msgid "Recent Searches"
+msgstr "Pencarian terbaru"
+
+msgid "Match all of:"
+msgstr "Cocok dengan semua:"
+
+msgid "Match any of:"
+msgstr "Cocok dengan salah satu:"
+
+msgid "Do not match:"
+msgstr "Tidak cocok dengan:"
+
+msgid "Match text {value}"
+msgstr "Cocok dengan teks {value}"
+
+msgid "Match path {value}"
+msgstr "Cocok dengan jalur {value}"
+
+msgid "Match file name {value}"
+msgstr "Cocok dengan nama berkas {value}"
+
+msgid "Match tag {value}"
+msgstr "Cocok dengan tag {value}"
+
+msgid "Match within one line:"
+msgstr "Cocok dalam satu baris:"
+
+msgid "Match within one block:"
+msgstr "Cocok dalam satu blok:"
+
+msgid "Match within one section:"
+msgstr "Cocok dalam satu bagian:"
+
+msgid "Match within one task:"
+msgstr "Cocok dalam satu tugas:"
+
+msgid "Match within one task to do:"
+msgstr "Cocok dalam satu tugas yang belum selesai:"
+
+msgid "Match within one completed task:"
+msgstr "Cocok dalam satu tugas yang selesai:"
+
+msgid "Match the property {name}"
+msgstr "Cocok dengan properti {name}"
+
+msgid "(case sensitive)"
+msgstr "(peka huruf besar/kecil)"

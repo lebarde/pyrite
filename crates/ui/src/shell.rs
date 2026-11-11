@@ -68,7 +68,7 @@ impl Ask {
 }
 
 /// The explorer's sort orders (`files.setSort`).
-const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Name (A to Z)", "nameAsc"),
     ("Name (Z to A)", "nameDesc"),
     ("Modified (newest first)", "modifiedNew"),

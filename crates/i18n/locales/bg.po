@@ -3970,3 +3970,72 @@ msgstr "Тази парола не отваря този PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Този PDF е защитен с парола."
+
+msgid "Search › Options"
+msgstr "Търсене › Опции"
+
+msgid "Change Sort Order"
+msgstr "Промяна на подредбата"
+
+msgid "Explain Search Term"
+msgstr "Обяснение на термина за търсене"
+
+msgid "Collapse Results"
+msgstr "Свиване на резултатите"
+
+msgid "Show More Context"
+msgstr "Показване на повече контекст"
+
+msgid "Copy Search Results"
+msgstr "Копиране на резултатите от търсенето"
+
+msgid "Search the Selected Text"
+msgstr "Търсене на избрания текст"
+
+msgid "Recent Searches"
+msgstr "Скорошни търсения"
+
+msgid "Match all of:"
+msgstr "Съвпада с всички:"
+
+msgid "Match any of:"
+msgstr "Съвпада с някое от:"
+
+msgid "Do not match:"
+msgstr "Не съвпада с:"
+
+msgid "Match text {value}"
+msgstr "Съвпада с текста {value}"
+
+msgid "Match path {value}"
+msgstr "Съвпада с пътя {value}"
+
+msgid "Match file name {value}"
+msgstr "Съвпада с името на файла {value}"
+
+msgid "Match tag {value}"
+msgstr "Съвпада с етикета {value}"
+
+msgid "Match within one line:"
+msgstr "Съвпада в рамките на един ред:"
+
+msgid "Match within one block:"
+msgstr "Съвпада в рамките на един блок:"
+
+msgid "Match within one section:"
+msgstr "Съвпада в рамките на един раздел:"
+
+msgid "Match within one task:"
+msgstr "Съвпада в рамките на една задача:"
+
+msgid "Match within one task to do:"
+msgstr "Съвпада в рамките на една незавършена задача:"
+
+msgid "Match within one completed task:"
+msgstr "Съвпада в рамките на една завършена задача:"
+
+msgid "Match the property {name}"
+msgstr "Съвпада със свойството {name}"
+
+msgid "(case sensitive)"
+msgstr "(чувствително към регистъра)"

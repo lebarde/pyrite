@@ -3968,3 +3968,72 @@ msgstr "Toto heslo tento PDF neotvorí."
 
 msgid "This PDF is protected by a password."
 msgstr "Tento PDF je chránený heslom."
+
+msgid "Search › Options"
+msgstr "Hľadať › Možnosti"
+
+msgid "Change Sort Order"
+msgstr "Zmeniť poradie"
+
+msgid "Explain Search Term"
+msgstr "Vysvetliť hľadaný výraz"
+
+msgid "Collapse Results"
+msgstr "Zbaliť výsledky"
+
+msgid "Show More Context"
+msgstr "Zobraziť viac kontextu"
+
+msgid "Copy Search Results"
+msgstr "Kopírovať výsledky hľadania"
+
+msgid "Search the Selected Text"
+msgstr "Hľadať vybraný text"
+
+msgid "Recent Searches"
+msgstr "Nedávne hľadania"
+
+msgid "Match all of:"
+msgstr "Zodpovedá všetkým:"
+
+msgid "Match any of:"
+msgstr "Zodpovedá ktorémukoľvek:"
+
+msgid "Do not match:"
+msgstr "Nezodpovedá:"
+
+msgid "Match text {value}"
+msgstr "Zodpovedá textu {value}"
+
+msgid "Match path {value}"
+msgstr "Zodpovedá ceste {value}"
+
+msgid "Match file name {value}"
+msgstr "Zodpovedá názvu súboru {value}"
+
+msgid "Match tag {value}"
+msgstr "Zodpovedá štítku {value}"
+
+msgid "Match within one line:"
+msgstr "Zodpovedá v rámci jedného riadka:"
+
+msgid "Match within one block:"
+msgstr "Zodpovedá v rámci jedného bloku:"
+
+msgid "Match within one section:"
+msgstr "Zodpovedá v rámci jednej sekcie:"
+
+msgid "Match within one task:"
+msgstr "Zodpovedá v rámci jednej úlohy:"
+
+msgid "Match within one task to do:"
+msgstr "Zodpovedá v rámci jednej úlohy na vykonanie:"
+
+msgid "Match within one completed task:"
+msgstr "Zodpovedá v rámci jednej dokončenej úlohy:"
+
+msgid "Match the property {name}"
+msgstr "Zodpovedá vlastnosti {name}"
+
+msgid "(case sensitive)"
+msgstr "(rozlišuje veľkosť písmen)"

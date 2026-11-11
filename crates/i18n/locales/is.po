@@ -3967,3 +3967,72 @@ msgstr "Þetta lykilorð opnar ekki þessa PDF-skrá."
 
 msgid "This PDF is protected by a password."
 msgstr "Þessi PDF-skrá er varin með lykilorði."
+
+msgid "Search › Options"
+msgstr "Leit › Valkostir"
+
+msgid "Change Sort Order"
+msgstr "Breyta röðun"
+
+msgid "Explain Search Term"
+msgstr "Útskýra leitarorð"
+
+msgid "Collapse Results"
+msgstr "Fella saman niðurstöður"
+
+msgid "Show More Context"
+msgstr "Sýna meira samhengi"
+
+msgid "Copy Search Results"
+msgstr "Afrita leitarniðurstöður"
+
+msgid "Search the Selected Text"
+msgstr "Leita að völdum texta"
+
+msgid "Recent Searches"
+msgstr "Nýlegar leitir"
+
+msgid "Match all of:"
+msgstr "Samsvarar öllum:"
+
+msgid "Match any of:"
+msgstr "Samsvarar einhverju:"
+
+msgid "Do not match:"
+msgstr "Samsvarar ekki:"
+
+msgid "Match text {value}"
+msgstr "Samsvarar textanum {value}"
+
+msgid "Match path {value}"
+msgstr "Samsvarar slóðinni {value}"
+
+msgid "Match file name {value}"
+msgstr "Samsvarar skráarheitinu {value}"
+
+msgid "Match tag {value}"
+msgstr "Samsvarar merkinu {value}"
+
+msgid "Match within one line:"
+msgstr "Samsvarar innan einnar línu:"
+
+msgid "Match within one block:"
+msgstr "Samsvarar innan eins bálks:"
+
+msgid "Match within one section:"
+msgstr "Samsvarar innan eins hluta:"
+
+msgid "Match within one task:"
+msgstr "Samsvarar innan eins verkefnis:"
+
+msgid "Match within one task to do:"
+msgstr "Samsvarar innan eins ólokins verkefnis:"
+
+msgid "Match within one completed task:"
+msgstr "Samsvarar innan eins lokins verkefnis:"
+
+msgid "Match the property {name}"
+msgstr "Samsvarar eigindinni {name}"
+
+msgid "(case sensitive)"
+msgstr "(hástafanæmt)"

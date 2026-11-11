@@ -3965,3 +3965,72 @@ msgstr "Бұл құпиясөз бұл PDF-ті ашпайды."
 
 msgid "This PDF is protected by a password."
 msgstr "Бұл PDF құпиясөзбен қорғалған."
+
+msgid "Search › Options"
+msgstr "Іздеу › Параметрлер"
+
+msgid "Change Sort Order"
+msgstr "Сұрыптау ретін өзгерту"
+
+msgid "Explain Search Term"
+msgstr "Іздеу сұрауын түсіндіру"
+
+msgid "Collapse Results"
+msgstr "Нәтижелерді жию"
+
+msgid "Show More Context"
+msgstr "Көбірек мәтінмәнді көрсету"
+
+msgid "Copy Search Results"
+msgstr "Іздеу нәтижелерін көшіру"
+
+msgid "Search the Selected Text"
+msgstr "Таңдалған мәтінді іздеу"
+
+msgid "Recent Searches"
+msgstr "Соңғы іздеулер"
+
+msgid "Match all of:"
+msgstr "Барлығына сәйкес:"
+
+msgid "Match any of:"
+msgstr "Кез келгеніне сәйкес:"
+
+msgid "Do not match:"
+msgstr "Сәйкес емес:"
+
+msgid "Match text {value}"
+msgstr "{value} мәтініне сәйкес"
+
+msgid "Match path {value}"
+msgstr "{value} жолына сәйкес"
+
+msgid "Match file name {value}"
+msgstr "{value} файл атауына сәйкес"
+
+msgid "Match tag {value}"
+msgstr "{value} тегіне сәйкес"
+
+msgid "Match within one line:"
+msgstr "Бір жол ішінде сәйкес:"
+
+msgid "Match within one block:"
+msgstr "Бір блок ішінде сәйкес:"
+
+msgid "Match within one section:"
+msgstr "Бір бөлім ішінде сәйкес:"
+
+msgid "Match within one task:"
+msgstr "Бір тапсырма ішінде сәйкес:"
+
+msgid "Match within one task to do:"
+msgstr "Бір орындалмаған тапсырма ішінде сәйкес:"
+
+msgid "Match within one completed task:"
+msgstr "Бір орындалған тапсырма ішінде сәйкес:"
+
+msgid "Match the property {name}"
+msgstr "{name} қасиетіне сәйкес"
+
+msgid "(case sensitive)"
+msgstr "(регистрді ескереді)"

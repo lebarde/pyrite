@@ -3969,3 +3969,72 @@ msgstr "Aquesta contrasenya no obre aquest PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Aquest PDF està protegit amb contrasenya."
+
+msgid "Search › Options"
+msgstr "Cerca › Opcions"
+
+msgid "Change Sort Order"
+msgstr "Canvia l'ordenació"
+
+msgid "Explain Search Term"
+msgstr "Explica el terme de cerca"
+
+msgid "Collapse Results"
+msgstr "Plega els resultats"
+
+msgid "Show More Context"
+msgstr "Mostra més context"
+
+msgid "Copy Search Results"
+msgstr "Copia els resultats de la cerca"
+
+msgid "Search the Selected Text"
+msgstr "Cerca el text seleccionat"
+
+msgid "Recent Searches"
+msgstr "Cerques recents"
+
+msgid "Match all of:"
+msgstr "Coincideix amb tots:"
+
+msgid "Match any of:"
+msgstr "Coincideix amb algun:"
+
+msgid "Do not match:"
+msgstr "No coincideix amb:"
+
+msgid "Match text {value}"
+msgstr "Coincideix amb el text {value}"
+
+msgid "Match path {value}"
+msgstr "Coincideix amb el camí {value}"
+
+msgid "Match file name {value}"
+msgstr "Coincideix amb el nom de fitxer {value}"
+
+msgid "Match tag {value}"
+msgstr "Coincideix amb l'etiqueta {value}"
+
+msgid "Match within one line:"
+msgstr "Coincideix dins d'una mateixa línia:"
+
+msgid "Match within one block:"
+msgstr "Coincideix dins d'un mateix bloc:"
+
+msgid "Match within one section:"
+msgstr "Coincideix dins d'una mateixa secció:"
+
+msgid "Match within one task:"
+msgstr "Coincideix dins d'una mateixa tasca:"
+
+msgid "Match within one task to do:"
+msgstr "Coincideix dins d'una mateixa tasca pendent:"
+
+msgid "Match within one completed task:"
+msgstr "Coincideix dins d'una mateixa tasca feta:"
+
+msgid "Match the property {name}"
+msgstr "Coincideix amb la propietat {name}"
+
+msgid "(case sensitive)"
+msgstr "(distingeix majúscules)"

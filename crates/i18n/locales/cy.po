@@ -3981,3 +3981,72 @@ msgstr "Nid yw'r cyfrinair hwn yn agor y PDF hwn."
 
 msgid "This PDF is protected by a password."
 msgstr "Mae'r PDF hwn wedi'i ddiogelu gan gyfrinair."
+
+msgid "Search › Options"
+msgstr "Chwilio › Dewisiadau"
+
+msgid "Change Sort Order"
+msgstr "Newid y drefn"
+
+msgid "Explain Search Term"
+msgstr "Esbonio'r term chwilio"
+
+msgid "Collapse Results"
+msgstr "Cwympo'r canlyniadau"
+
+msgid "Show More Context"
+msgstr "Dangos mwy o gyd-destun"
+
+msgid "Copy Search Results"
+msgstr "Copïo canlyniadau'r chwiliad"
+
+msgid "Search the Selected Text"
+msgstr "Chwilio am y testun a ddewiswyd"
+
+msgid "Recent Searches"
+msgstr "Chwiliadau diweddar"
+
+msgid "Match all of:"
+msgstr "Yn cyfateb i bob un:"
+
+msgid "Match any of:"
+msgstr "Yn cyfateb i unrhyw un:"
+
+msgid "Do not match:"
+msgstr "Ddim yn cyfateb i:"
+
+msgid "Match text {value}"
+msgstr "Yn cyfateb i'r testun {value}"
+
+msgid "Match path {value}"
+msgstr "Yn cyfateb i'r llwybr {value}"
+
+msgid "Match file name {value}"
+msgstr "Yn cyfateb i enw'r ffeil {value}"
+
+msgid "Match tag {value}"
+msgstr "Yn cyfateb i'r tag {value}"
+
+msgid "Match within one line:"
+msgstr "Yn cyfateb o fewn un llinell:"
+
+msgid "Match within one block:"
+msgstr "Yn cyfateb o fewn un bloc:"
+
+msgid "Match within one section:"
+msgstr "Yn cyfateb o fewn un adran:"
+
+msgid "Match within one task:"
+msgstr "Yn cyfateb o fewn un dasg:"
+
+msgid "Match within one task to do:"
+msgstr "Yn cyfateb o fewn un dasg i'w gwneud:"
+
+msgid "Match within one completed task:"
+msgstr "Yn cyfateb o fewn un dasg wedi'i chwblhau:"
+
+msgid "Match the property {name}"
+msgstr "Yn cyfateb i'r briodwedd {name}"
+
+msgid "(case sensitive)"
+msgstr "(sensitif i lythrennau mawr)"

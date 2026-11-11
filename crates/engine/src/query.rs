@@ -521,6 +521,49 @@ impl Expr {
     }
 }
 
+impl Expr {
+    fn explain(&self) -> serde_json::Value {
+        use serde_json::json;
+        let group = |op: &str, items: &[Expr]| match items {
+            [one] => one.explain(),
+            _ => json!({"op": op, "children": items.iter().map(Expr::explain).collect::<Vec<_>>()}),
+        };
+        match self {
+            Expr::And(items) => group("all", items),
+            Expr::Or(items) => group("any", items),
+            Expr::Not(e) => json!({"op": "not", "children": [e.explain()]}),
+            Expr::Term { field, pat, case_sensitive } => {
+                let op = match field {
+                    Field::Content => "text",
+                    Field::Path => "path",
+                    Field::File => "file",
+                    Field::Tag => "tag",
+                };
+                let value = match pat {
+                    Pat::Text(t) => format!("\"{t}\""),
+                    Pat::Regex(r) => format!("/{}/", r.as_str()),
+                };
+                json!({"op": op, "value": value, "caseSensitive": case_sensitive})
+            }
+            Expr::Within(unit, e) => {
+                let op = match unit {
+                    Unit::Line => "line",
+                    Unit::Block => "block",
+                    Unit::Section => "section",
+                    Unit::Task(TaskKind::Any) => "task",
+                    Unit::Task(TaskKind::Todo) => "taskTodo",
+                    Unit::Task(TaskKind::Done) => "taskDone",
+                };
+                json!({"op": op, "children": [e.explain()]})
+            }
+            Expr::Property { name, value } => {
+                let children: Vec<serde_json::Value> = value.iter().map(|v| v.explain()).collect();
+                json!({"op": "property", "name": name, "children": children})
+            }
+        }
+    }
+}
+
 impl Query {
     pub fn parse(q: &str, case_sensitive: bool) -> Query {
         let mut p = Parser { toks: tokenize(q), at: 0, terms: 0, error: None };
@@ -535,6 +578,14 @@ impl Query {
         }
         let expr = if alts.len() == 1 { alts.pop().unwrap_or(Expr::And(Vec::new())) } else { Expr::And(alts) };
         Query { expr, case_sensitive, error: p.error }
+    }
+
+    /// The query as a tree a window puts in words (Obsidian's "Explain search term"): each
+    /// node an `op` (`all`, `any`, `not`; a term's `text`, `path`, `file`, `tag`; a scope's
+    /// `line`, `block`, `section`, `task`, `taskTodo`, `taskDone`; `property` with its `name`),
+    /// a term's `value` (`"words"` or `/regex/`) and `caseSensitive`, a group's `children`.
+    pub fn explain(&self) -> serde_json::Value {
+        self.expr.explain()
     }
 
     /// Whether the query looks for nothing (empty, or only exclusions).

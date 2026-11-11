@@ -3964,3 +3964,72 @@ msgstr "ეს პაროლი ამ PDF-ს ვერ ხსნის."
 
 msgid "This PDF is protected by a password."
 msgstr "ეს PDF პაროლით არის დაცული."
+
+msgid "Search › Options"
+msgstr "ძიება › პარამეტრები"
+
+msgid "Change Sort Order"
+msgstr "დალაგების შეცვლა"
+
+msgid "Explain Search Term"
+msgstr "საძიებო ტერმინის ახსნა"
+
+msgid "Collapse Results"
+msgstr "შედეგების ჩაკეცვა"
+
+msgid "Show More Context"
+msgstr "მეტი კონტექსტის ჩვენება"
+
+msgid "Copy Search Results"
+msgstr "ძიების შედეგების კოპირება"
+
+msgid "Search the Selected Text"
+msgstr "მონიშნული ტექსტის ძიება"
+
+msgid "Recent Searches"
+msgstr "ბოლო ძიებები"
+
+msgid "Match all of:"
+msgstr "ემთხვევა ყველას:"
+
+msgid "Match any of:"
+msgstr "ემთხვევა რომელიმეს:"
+
+msgid "Do not match:"
+msgstr "არ ემთხვევა:"
+
+msgid "Match text {value}"
+msgstr "ემთხვევა ტექსტს {value}"
+
+msgid "Match path {value}"
+msgstr "ემთხვევა გზას {value}"
+
+msgid "Match file name {value}"
+msgstr "ემთხვევა ფაილის სახელს {value}"
+
+msgid "Match tag {value}"
+msgstr "ემთხვევა ჭდეს {value}"
+
+msgid "Match within one line:"
+msgstr "ემთხვევა ერთი ხაზის ფარგლებში:"
+
+msgid "Match within one block:"
+msgstr "ემთხვევა ერთი ბლოკის ფარგლებში:"
+
+msgid "Match within one section:"
+msgstr "ემთხვევა ერთი განყოფილების ფარგლებში:"
+
+msgid "Match within one task:"
+msgstr "ემთხვევა ერთი დავალების ფარგლებში:"
+
+msgid "Match within one task to do:"
+msgstr "ემთხვევა ერთი შესასრულებელი დავალების ფარგლებში:"
+
+msgid "Match within one completed task:"
+msgstr "ემთხვევა ერთი შესრულებული დავალების ფარგლებში:"
+
+msgid "Match the property {name}"
+msgstr "ემთხვევა თვისებას {name}"
+
+msgid "(case sensitive)"
+msgstr "(რეგისტრის გათვალისწინებით)"

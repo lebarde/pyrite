@@ -3968,3 +3968,72 @@ msgstr "Оваа лозинка не го отвора овој PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Овој PDF е заштитен со лозинка."
+
+msgid "Search › Options"
+msgstr "Барај › Опции"
+
+msgid "Change Sort Order"
+msgstr "Промени редослед"
+
+msgid "Explain Search Term"
+msgstr "Објасни го поимот за пребарување"
+
+msgid "Collapse Results"
+msgstr "Собери ги резултатите"
+
+msgid "Show More Context"
+msgstr "Прикажи повеќе контекст"
+
+msgid "Copy Search Results"
+msgstr "Копирај ги резултатите од пребарувањето"
+
+msgid "Search the Selected Text"
+msgstr "Пребарај го избраниот текст"
+
+msgid "Recent Searches"
+msgstr "Неодамнешни пребарувања"
+
+msgid "Match all of:"
+msgstr "Се совпаѓа со сите:"
+
+msgid "Match any of:"
+msgstr "Се совпаѓа со кое било:"
+
+msgid "Do not match:"
+msgstr "Не се совпаѓа со:"
+
+msgid "Match text {value}"
+msgstr "Се совпаѓа со текстот {value}"
+
+msgid "Match path {value}"
+msgstr "Се совпаѓа со патеката {value}"
+
+msgid "Match file name {value}"
+msgstr "Се совпаѓа со името на датотеката {value}"
+
+msgid "Match tag {value}"
+msgstr "Се совпаѓа со ознаката {value}"
+
+msgid "Match within one line:"
+msgstr "Се совпаѓа во еден ред:"
+
+msgid "Match within one block:"
+msgstr "Се совпаѓа во еден блок:"
+
+msgid "Match within one section:"
+msgstr "Се совпаѓа во еден дел:"
+
+msgid "Match within one task:"
+msgstr "Се совпаѓа во една задача:"
+
+msgid "Match within one task to do:"
+msgstr "Се совпаѓа во една отворена задача:"
+
+msgid "Match within one completed task:"
+msgstr "Се совпаѓа во една завршена задача:"
+
+msgid "Match the property {name}"
+msgstr "Се совпаѓа со својството {name}"
+
+msgid "(case sensitive)"
+msgstr "(разликува големи и мали букви)"

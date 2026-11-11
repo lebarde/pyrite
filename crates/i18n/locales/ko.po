@@ -3949,3 +3949,72 @@ msgstr "이 비밀번호로는 이 PDF를 열 수 없습니다."
 
 msgid "This PDF is protected by a password."
 msgstr "이 PDF는 비밀번호로 보호되어 있습니다."
+
+msgid "Search › Options"
+msgstr "검색 › 옵션"
+
+msgid "Change Sort Order"
+msgstr "정렬 순서 변경"
+
+msgid "Explain Search Term"
+msgstr "검색어 설명"
+
+msgid "Collapse Results"
+msgstr "결과 접기"
+
+msgid "Show More Context"
+msgstr "문맥 더 보기"
+
+msgid "Copy Search Results"
+msgstr "검색 결과 복사"
+
+msgid "Search the Selected Text"
+msgstr "선택한 텍스트 검색"
+
+msgid "Recent Searches"
+msgstr "최근 검색"
+
+msgid "Match all of:"
+msgstr "모두 일치:"
+
+msgid "Match any of:"
+msgstr "하나라도 일치:"
+
+msgid "Do not match:"
+msgstr "일치하지 않음:"
+
+msgid "Match text {value}"
+msgstr "텍스트 {value}와 일치"
+
+msgid "Match path {value}"
+msgstr "경로 {value}와 일치"
+
+msgid "Match file name {value}"
+msgstr "파일 이름 {value}와 일치"
+
+msgid "Match tag {value}"
+msgstr "태그 {value}와 일치"
+
+msgid "Match within one line:"
+msgstr "한 줄 안에서 일치:"
+
+msgid "Match within one block:"
+msgstr "한 블록 안에서 일치:"
+
+msgid "Match within one section:"
+msgstr "한 섹션 안에서 일치:"
+
+msgid "Match within one task:"
+msgstr "한 작업 안에서 일치:"
+
+msgid "Match within one task to do:"
+msgstr "미완료 작업 하나 안에서 일치:"
+
+msgid "Match within one completed task:"
+msgstr "완료된 작업 하나 안에서 일치:"
+
+msgid "Match the property {name}"
+msgstr "속성 {name}와 일치"
+
+msgid "(case sensitive)"
+msgstr "(대소문자 구분)"

@@ -3970,3 +3970,72 @@ msgstr "Этот пароль не открывает этот PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Этот PDF защищён паролем."
+
+msgid "Search › Options"
+msgstr "Поиск › Параметры"
+
+msgid "Change Sort Order"
+msgstr "Изменить сортировку"
+
+msgid "Explain Search Term"
+msgstr "Объяснить поисковый запрос"
+
+msgid "Collapse Results"
+msgstr "Свернуть результаты"
+
+msgid "Show More Context"
+msgstr "Показать больше контекста"
+
+msgid "Copy Search Results"
+msgstr "Копировать результаты поиска"
+
+msgid "Search the Selected Text"
+msgstr "Искать выделенный текст"
+
+msgid "Recent Searches"
+msgstr "Недавние поиски"
+
+msgid "Match all of:"
+msgstr "Совпадает со всеми:"
+
+msgid "Match any of:"
+msgstr "Совпадает с любым из:"
+
+msgid "Do not match:"
+msgstr "Не совпадает с:"
+
+msgid "Match text {value}"
+msgstr "Совпадает с текстом {value}"
+
+msgid "Match path {value}"
+msgstr "Совпадает с путём {value}"
+
+msgid "Match file name {value}"
+msgstr "Совпадает с именем файла {value}"
+
+msgid "Match tag {value}"
+msgstr "Совпадает с тегом {value}"
+
+msgid "Match within one line:"
+msgstr "Совпадает в пределах одной строки:"
+
+msgid "Match within one block:"
+msgstr "Совпадает в пределах одного блока:"
+
+msgid "Match within one section:"
+msgstr "Совпадает в пределах одного раздела:"
+
+msgid "Match within one task:"
+msgstr "Совпадает в пределах одной задачи:"
+
+msgid "Match within one task to do:"
+msgstr "Совпадает в пределах одной невыполненной задачи:"
+
+msgid "Match within one completed task:"
+msgstr "Совпадает в пределах одной выполненной задачи:"
+
+msgid "Match the property {name}"
+msgstr "Совпадает со свойством {name}"
+
+msgid "(case sensitive)"
+msgstr "(с учётом регистра)"

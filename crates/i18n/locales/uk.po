@@ -3968,3 +3968,72 @@ msgstr "Цей пароль не відкриває цей PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Цей PDF захищено паролем."
+
+msgid "Search › Options"
+msgstr "Пошук › Параметри"
+
+msgid "Change Sort Order"
+msgstr "Змінити сортування"
+
+msgid "Explain Search Term"
+msgstr "Пояснити пошуковий запит"
+
+msgid "Collapse Results"
+msgstr "Згорнути результати"
+
+msgid "Show More Context"
+msgstr "Показати більше контексту"
+
+msgid "Copy Search Results"
+msgstr "Копіювати результати пошуку"
+
+msgid "Search the Selected Text"
+msgstr "Шукати виділений текст"
+
+msgid "Recent Searches"
+msgstr "Нещодавні пошуки"
+
+msgid "Match all of:"
+msgstr "Відповідає всім:"
+
+msgid "Match any of:"
+msgstr "Відповідає будь-якому з:"
+
+msgid "Do not match:"
+msgstr "Не відповідає:"
+
+msgid "Match text {value}"
+msgstr "Відповідає тексту {value}"
+
+msgid "Match path {value}"
+msgstr "Відповідає шляху {value}"
+
+msgid "Match file name {value}"
+msgstr "Відповідає назві файлу {value}"
+
+msgid "Match tag {value}"
+msgstr "Відповідає тегу {value}"
+
+msgid "Match within one line:"
+msgstr "Відповідає в межах одного рядка:"
+
+msgid "Match within one block:"
+msgstr "Відповідає в межах одного блоку:"
+
+msgid "Match within one section:"
+msgstr "Відповідає в межах одного розділу:"
+
+msgid "Match within one task:"
+msgstr "Відповідає в межах одного завдання:"
+
+msgid "Match within one task to do:"
+msgstr "Відповідає в межах одного невиконаного завдання:"
+
+msgid "Match within one completed task:"
+msgstr "Відповідає в межах одного виконаного завдання:"
+
+msgid "Match the property {name}"
+msgstr "Відповідає властивості {name}"
+
+msgid "(case sensitive)"
+msgstr "(з урахуванням регістру)"

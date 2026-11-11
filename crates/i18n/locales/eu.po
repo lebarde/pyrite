@@ -3969,3 +3969,72 @@ msgstr "Pasahitz honek ez du PDF hau irekitzen."
 
 msgid "This PDF is protected by a password."
 msgstr "PDF hau pasahitz batez babestuta dago."
+
+msgid "Search › Options"
+msgstr "Bilaketa › Aukerak"
+
+msgid "Change Sort Order"
+msgstr "Aldatu ordena"
+
+msgid "Explain Search Term"
+msgstr "Azaldu bilaketa-terminoa"
+
+msgid "Collapse Results"
+msgstr "Tolestu emaitzak"
+
+msgid "Show More Context"
+msgstr "Erakutsi testuinguru gehiago"
+
+msgid "Copy Search Results"
+msgstr "Kopiatu bilaketaren emaitzak"
+
+msgid "Search the Selected Text"
+msgstr "Bilatu hautatutako testua"
+
+msgid "Recent Searches"
+msgstr "Azken bilaketak"
+
+msgid "Match all of:"
+msgstr "Guztiekin bat dator:"
+
+msgid "Match any of:"
+msgstr "Edozeinekin bat dator:"
+
+msgid "Do not match:"
+msgstr "Ez dator bat honekin:"
+
+msgid "Match text {value}"
+msgstr "{value} testuarekin bat dator"
+
+msgid "Match path {value}"
+msgstr "{value} bidearekin bat dator"
+
+msgid "Match file name {value}"
+msgstr "{value} fitxategi-izenarekin bat dator"
+
+msgid "Match tag {value}"
+msgstr "{value} etiketarekin bat dator"
+
+msgid "Match within one line:"
+msgstr "Lerro bakar baten barruan bat dator:"
+
+msgid "Match within one block:"
+msgstr "Bloke bakar baten barruan bat dator:"
+
+msgid "Match within one section:"
+msgstr "Atal bakar baten barruan bat dator:"
+
+msgid "Match within one task:"
+msgstr "Zeregin bakar baten barruan bat dator:"
+
+msgid "Match within one task to do:"
+msgstr "Egiteko zeregin bakar baten barruan bat dator:"
+
+msgid "Match within one completed task:"
+msgstr "Egindako zeregin bakar baten barruan bat dator:"
+
+msgid "Match the property {name}"
+msgstr "{name} propietatearekin bat dator"
+
+msgid "(case sensitive)"
+msgstr "(maiuskulak bereizten ditu)"

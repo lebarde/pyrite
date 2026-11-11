@@ -3967,3 +3967,72 @@ msgstr "Ky fjalëkalim nuk e hap këtë PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Ky PDF është i mbrojtur me fjalëkalim."
+
+msgid "Search › Options"
+msgstr "Kërkim › Opsione"
+
+msgid "Change Sort Order"
+msgstr "Ndrysho renditjen"
+
+msgid "Explain Search Term"
+msgstr "Shpjego termin e kërkimit"
+
+msgid "Collapse Results"
+msgstr "Palos rezultatet"
+
+msgid "Show More Context"
+msgstr "Shfaq më shumë kontekst"
+
+msgid "Copy Search Results"
+msgstr "Kopjo rezultatet e kërkimit"
+
+msgid "Search the Selected Text"
+msgstr "Kërko tekstin e përzgjedhur"
+
+msgid "Recent Searches"
+msgstr "Kërkimet e fundit"
+
+msgid "Match all of:"
+msgstr "Përputhet me të gjitha:"
+
+msgid "Match any of:"
+msgstr "Përputhet me cilëndo:"
+
+msgid "Do not match:"
+msgstr "Nuk përputhet me:"
+
+msgid "Match text {value}"
+msgstr "Përputhet me tekstin {value}"
+
+msgid "Match path {value}"
+msgstr "Përputhet me shtegun {value}"
+
+msgid "Match file name {value}"
+msgstr "Përputhet me emrin e skedarit {value}"
+
+msgid "Match tag {value}"
+msgstr "Përputhet me etiketën {value}"
+
+msgid "Match within one line:"
+msgstr "Përputhet brenda një rreshti:"
+
+msgid "Match within one block:"
+msgstr "Përputhet brenda një blloku:"
+
+msgid "Match within one section:"
+msgstr "Përputhet brenda një seksioni:"
+
+msgid "Match within one task:"
+msgstr "Përputhet brenda një detyre:"
+
+msgid "Match within one task to do:"
+msgstr "Përputhet brenda një detyre për t'u bërë:"
+
+msgid "Match within one completed task:"
+msgstr "Përputhet brenda një detyre të kryer:"
+
+msgid "Match the property {name}"
+msgstr "Përputhet me vetinë {name}"
+
+msgid "(case sensitive)"
+msgstr "(dallon shkronjat e mëdha)"

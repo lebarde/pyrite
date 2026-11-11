@@ -3969,3 +3969,72 @@ msgstr "Dit wachtwoord opent deze pdf niet."
 
 msgid "This PDF is protected by a password."
 msgstr "Deze pdf is beveiligd met een wachtwoord."
+
+msgid "Search › Options"
+msgstr "Zoeken › Opties"
+
+msgid "Change Sort Order"
+msgstr "Sorteervolgorde wijzigen"
+
+msgid "Explain Search Term"
+msgstr "Zoekterm uitleggen"
+
+msgid "Collapse Results"
+msgstr "Resultaten inklappen"
+
+msgid "Show More Context"
+msgstr "Meer context tonen"
+
+msgid "Copy Search Results"
+msgstr "Zoekresultaten kopiëren"
+
+msgid "Search the Selected Text"
+msgstr "Geselecteerde tekst zoeken"
+
+msgid "Recent Searches"
+msgstr "Recente zoekopdrachten"
+
+msgid "Match all of:"
+msgstr "Komt overeen met alle:"
+
+msgid "Match any of:"
+msgstr "Komt overeen met een van:"
+
+msgid "Do not match:"
+msgstr "Komt niet overeen met:"
+
+msgid "Match text {value}"
+msgstr "Komt overeen met tekst {value}"
+
+msgid "Match path {value}"
+msgstr "Komt overeen met pad {value}"
+
+msgid "Match file name {value}"
+msgstr "Komt overeen met bestandsnaam {value}"
+
+msgid "Match tag {value}"
+msgstr "Komt overeen met tag {value}"
+
+msgid "Match within one line:"
+msgstr "Komt overeen binnen één regel:"
+
+msgid "Match within one block:"
+msgstr "Komt overeen binnen één blok:"
+
+msgid "Match within one section:"
+msgstr "Komt overeen binnen één sectie:"
+
+msgid "Match within one task:"
+msgstr "Komt overeen binnen één taak:"
+
+msgid "Match within one task to do:"
+msgstr "Komt overeen binnen één open taak:"
+
+msgid "Match within one completed task:"
+msgstr "Komt overeen binnen één voltooide taak:"
+
+msgid "Match the property {name}"
+msgstr "Komt overeen met eigenschap {name}"
+
+msgid "(case sensitive)"
+msgstr "(hoofdlettergevoelig)"

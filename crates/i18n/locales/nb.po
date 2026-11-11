@@ -3962,3 +3962,72 @@ msgstr "Dette passordet åpner ikke denne PDF-en."
 
 msgid "This PDF is protected by a password."
 msgstr "Denne PDF-en er beskyttet med passord."
+
+msgid "Search › Options"
+msgstr "Søk › Alternativer"
+
+msgid "Change Sort Order"
+msgstr "Endre sortering"
+
+msgid "Explain Search Term"
+msgstr "Forklar søkeordet"
+
+msgid "Collapse Results"
+msgstr "Skjul resultatlinjer"
+
+msgid "Show More Context"
+msgstr "Vis mer kontekst"
+
+msgid "Copy Search Results"
+msgstr "Kopier søkeresultater"
+
+msgid "Search the Selected Text"
+msgstr "Søk etter den markerte teksten"
+
+msgid "Recent Searches"
+msgstr "Nylige søk"
+
+msgid "Match all of:"
+msgstr "Samsvarer med alle:"
+
+msgid "Match any of:"
+msgstr "Samsvarer med en av:"
+
+msgid "Do not match:"
+msgstr "Samsvarer ikke med:"
+
+msgid "Match text {value}"
+msgstr "Samsvarer med teksten {value}"
+
+msgid "Match path {value}"
+msgstr "Samsvarer med banen {value}"
+
+msgid "Match file name {value}"
+msgstr "Samsvarer med filnavnet {value}"
+
+msgid "Match tag {value}"
+msgstr "Samsvarer med taggen {value}"
+
+msgid "Match within one line:"
+msgstr "Samsvarer innenfor én linje:"
+
+msgid "Match within one block:"
+msgstr "Samsvarer innenfor én blokk:"
+
+msgid "Match within one section:"
+msgstr "Samsvarer innenfor én del:"
+
+msgid "Match within one task:"
+msgstr "Samsvarer innenfor én oppgave:"
+
+msgid "Match within one task to do:"
+msgstr "Samsvarer innenfor én åpen oppgave:"
+
+msgid "Match within one completed task:"
+msgstr "Samsvarer innenfor én fullført oppgave:"
+
+msgid "Match the property {name}"
+msgstr "Samsvarer med egenskapen {name}"
+
+msgid "(case sensitive)"
+msgstr "(skiller mellom store og små bokstaver)"

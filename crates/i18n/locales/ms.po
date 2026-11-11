@@ -3960,3 +3960,72 @@ msgstr "Kata laluan ini tidak membuka PDF ini."
 
 msgid "This PDF is protected by a password."
 msgstr "PDF ini dilindungi kata laluan."
+
+msgid "Search › Options"
+msgstr "Cari › Pilihan"
+
+msgid "Change Sort Order"
+msgstr "Tukar susunan"
+
+msgid "Explain Search Term"
+msgstr "Terangkan istilah carian"
+
+msgid "Collapse Results"
+msgstr "Runtuhkan hasil"
+
+msgid "Show More Context"
+msgstr "Tunjukkan lebih banyak konteks"
+
+msgid "Copy Search Results"
+msgstr "Salin hasil carian"
+
+msgid "Search the Selected Text"
+msgstr "Cari teks yang dipilih"
+
+msgid "Recent Searches"
+msgstr "Carian terkini"
+
+msgid "Match all of:"
+msgstr "Sepadan dengan semua:"
+
+msgid "Match any of:"
+msgstr "Sepadan dengan mana-mana:"
+
+msgid "Do not match:"
+msgstr "Tidak sepadan dengan:"
+
+msgid "Match text {value}"
+msgstr "Sepadan dengan teks {value}"
+
+msgid "Match path {value}"
+msgstr "Sepadan dengan laluan {value}"
+
+msgid "Match file name {value}"
+msgstr "Sepadan dengan nama fail {value}"
+
+msgid "Match tag {value}"
+msgstr "Sepadan dengan tag {value}"
+
+msgid "Match within one line:"
+msgstr "Sepadan dalam satu baris:"
+
+msgid "Match within one block:"
+msgstr "Sepadan dalam satu blok:"
+
+msgid "Match within one section:"
+msgstr "Sepadan dalam satu bahagian:"
+
+msgid "Match within one task:"
+msgstr "Sepadan dalam satu tugasan:"
+
+msgid "Match within one task to do:"
+msgstr "Sepadan dalam satu tugasan belum selesai:"
+
+msgid "Match within one completed task:"
+msgstr "Sepadan dalam satu tugasan selesai:"
+
+msgid "Match the property {name}"
+msgstr "Sepadan dengan sifat {name}"
+
+msgid "(case sensitive)"
+msgstr "(peka huruf besar/kecil)"

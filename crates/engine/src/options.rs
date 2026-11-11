@@ -94,6 +94,43 @@ pub const DEFAULT_INDENT_WIDTH: usize = 4;
 /// Wider than this, an indent is no longer a level of a list.
 pub const MAX_INDENT_WIDTH: usize = 8;
 
+/// Recent searches kept, most recent first (`search.recent`).
+pub const MAX_RECENT_SEARCHES: usize = 10;
+/// Longest query kept among them, in characters.
+pub const MAX_QUERY_CHARS: usize = 1000;
+
+/// The search pane's options, kept with the vault as Obsidian keeps them with its workspace:
+/// the order of the notes found, the query explained, the lines hidden, more context around
+/// them, the recent searches.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct SearchOptions {
+    /// The order of the notes found (`search.setSort`).
+    pub sort: FileSort,
+    /// The query is explained in words over the results (`search.setExplain`).
+    pub explain: bool,
+    /// Only the notes found show, not their lines (`search.setCollapsed`).
+    pub collapsed: bool,
+    /// Each line found shows the lines around it (`search.setContext`).
+    pub context: bool,
+    /// The recent searches, most recent first (`search.recent`).
+    pub recent: Vec<String>,
+}
+
+impl SearchOptions {
+    /// `query` becomes the most recent search (once in the list, at most
+    /// [`MAX_RECENT_SEARCHES`]).
+    pub fn remember(&mut self, query: &str) {
+        let q: String = query.trim().chars().take(MAX_QUERY_CHARS).collect();
+        if q.is_empty() {
+            return;
+        }
+        self.recent.retain(|r| *r != q);
+        self.recent.insert(0, q);
+        self.recent.truncate(MAX_RECENT_SEARCHES);
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
@@ -188,6 +225,8 @@ pub struct Options {
     pub canvas_snap_grid: bool,
     /// … and to the other cards' edges and centres.
     pub canvas_snap_objects: bool,
+    /// The search pane's options and recent searches.
+    pub search: SearchOptions,
 }
 
 impl Default for Options {
@@ -237,6 +276,7 @@ impl Default for Options {
             keymap: crate::keymap::Keymap::Default,
             canvas_snap_grid: true,
             canvas_snap_objects: true,
+            search: SearchOptions::default(),
         }
     }
 }
@@ -286,6 +326,13 @@ impl Options {
         let excluded = std::mem::take(&mut self.excluded).into_iter().take(MAX_EXCLUDED);
         self.excluded = excluded.filter(|e| crate::excluded::check(e).is_ok()).collect();
         self.indent_width = self.indent_width.clamp(1, MAX_INDENT_WIDTH);
+        // Recent searches: the empty, the too long and the repeated go.
+        let recent = std::mem::take(&mut self.search.recent);
+        for q in recent.iter().rev() {
+            if q.chars().count() <= MAX_QUERY_CHARS {
+                self.search.remember(q);
+            }
+        }
         self.local_graph_depth = self.local_graph_depth.clamp(1, crate::graph_view::MAX_DEPTH);
         self.graph = std::mem::take(&mut self.graph).clamped();
         self.snapshot_minutes = self.snapshot_minutes.min(MAX_SNAPSHOT_MINUTES);

@@ -3964,3 +3964,72 @@ msgstr "Bu parola bu PDF'yi açmıyor."
 
 msgid "This PDF is protected by a password."
 msgstr "Bu PDF parolayla korunuyor."
+
+msgid "Search › Options"
+msgstr "Ara › Seçenekler"
+
+msgid "Change Sort Order"
+msgstr "Sıralamayı değiştir"
+
+msgid "Explain Search Term"
+msgstr "Arama terimini açıkla"
+
+msgid "Collapse Results"
+msgstr "Sonuçları daralt"
+
+msgid "Show More Context"
+msgstr "Daha fazla bağlam göster"
+
+msgid "Copy Search Results"
+msgstr "Arama sonuçlarını kopyala"
+
+msgid "Search the Selected Text"
+msgstr "Seçili metni ara"
+
+msgid "Recent Searches"
+msgstr "Son aramalar"
+
+msgid "Match all of:"
+msgstr "Hepsiyle eşleşir:"
+
+msgid "Match any of:"
+msgstr "Herhangi biriyle eşleşir:"
+
+msgid "Do not match:"
+msgstr "Eşleşmez:"
+
+msgid "Match text {value}"
+msgstr "{value} metniyle eşleşir"
+
+msgid "Match path {value}"
+msgstr "{value} yoluyla eşleşir"
+
+msgid "Match file name {value}"
+msgstr "{value} dosya adıyla eşleşir"
+
+msgid "Match tag {value}"
+msgstr "{value} etiketiyle eşleşir"
+
+msgid "Match within one line:"
+msgstr "Tek bir satır içinde eşleşir:"
+
+msgid "Match within one block:"
+msgstr "Tek bir blok içinde eşleşir:"
+
+msgid "Match within one section:"
+msgstr "Tek bir bölüm içinde eşleşir:"
+
+msgid "Match within one task:"
+msgstr "Tek bir görev içinde eşleşir:"
+
+msgid "Match within one task to do:"
+msgstr "Tek bir yapılacak görev içinde eşleşir:"
+
+msgid "Match within one completed task:"
+msgstr "Tek bir tamamlanmış görev içinde eşleşir:"
+
+msgid "Match the property {name}"
+msgstr "{name} özelliğiyle eşleşir"
+
+msgid "(case sensitive)"
+msgstr "(büyük/küçük harf duyarlı)"

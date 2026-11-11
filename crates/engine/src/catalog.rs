@@ -12,7 +12,7 @@ use crate::Registry;
 
 /// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
 /// when the owner widens the objectives (gap #22): on 2026-11-09, from 100 to this.
-pub const PARITY_FLOOR: f64 = 85.2;
+pub const PARITY_FLOOR: f64 = 88.1;
 
 /// `Area|Group|Feature|command id`. The `Bases` rows came after 1.8.10: built and counted at the
 /// owner's request (2026-11-10), their map view left in [`LATER`].

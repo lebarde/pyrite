@@ -3970,3 +3970,72 @@ msgstr "Šis slaptažodis neatidaro šio PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Šis PDF apsaugotas slaptažodžiu."
+
+msgid "Search › Options"
+msgstr "Paieška › Parinktys"
+
+msgid "Change Sort Order"
+msgstr "Keisti rikiavimą"
+
+msgid "Explain Search Term"
+msgstr "Paaiškinti paieškos užklausą"
+
+msgid "Collapse Results"
+msgstr "Suskleisti rezultatus"
+
+msgid "Show More Context"
+msgstr "Rodyti daugiau konteksto"
+
+msgid "Copy Search Results"
+msgstr "Kopijuoti paieškos rezultatus"
+
+msgid "Search the Selected Text"
+msgstr "Ieškoti pažymėto teksto"
+
+msgid "Recent Searches"
+msgstr "Naujausios paieškos"
+
+msgid "Match all of:"
+msgstr "Atitinka visus:"
+
+msgid "Match any of:"
+msgstr "Atitinka bet kurį:"
+
+msgid "Do not match:"
+msgstr "Neatitinka:"
+
+msgid "Match text {value}"
+msgstr "Atitinka tekstą {value}"
+
+msgid "Match path {value}"
+msgstr "Atitinka kelią {value}"
+
+msgid "Match file name {value}"
+msgstr "Atitinka failo pavadinimą {value}"
+
+msgid "Match tag {value}"
+msgstr "Atitinka žymą {value}"
+
+msgid "Match within one line:"
+msgstr "Atitinka vienoje eilutėje:"
+
+msgid "Match within one block:"
+msgstr "Atitinka viename bloke:"
+
+msgid "Match within one section:"
+msgstr "Atitinka viename skyriuje:"
+
+msgid "Match within one task:"
+msgstr "Atitinka vienoje užduotyje:"
+
+msgid "Match within one task to do:"
+msgstr "Atitinka vienoje neatliktoje užduotyje:"
+
+msgid "Match within one completed task:"
+msgstr "Atitinka vienoje atliktoje užduotyje:"
+
+msgid "Match the property {name}"
+msgstr "Atitinka savybę {name}"
+
+msgid "(case sensitive)"
+msgstr "(skiria didžiąsias raides)"

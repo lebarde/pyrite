@@ -3970,3 +3970,72 @@ msgstr "Tämä salasana ei avaa tätä PDF:ää."
 
 msgid "This PDF is protected by a password."
 msgstr "Tämä PDF on suojattu salasanalla."
+
+msgid "Search › Options"
+msgstr "Haku › Asetukset"
+
+msgid "Change Sort Order"
+msgstr "Muuta lajittelua"
+
+msgid "Explain Search Term"
+msgstr "Selitä hakutermi"
+
+msgid "Collapse Results"
+msgstr "Tiivistä tulokset"
+
+msgid "Show More Context"
+msgstr "Näytä enemmän asiayhteyttä"
+
+msgid "Copy Search Results"
+msgstr "Kopioi hakutulokset"
+
+msgid "Search the Selected Text"
+msgstr "Hae valittua tekstiä"
+
+msgid "Recent Searches"
+msgstr "Viimeisimmät haut"
+
+msgid "Match all of:"
+msgstr "Vastaa kaikkia:"
+
+msgid "Match any of:"
+msgstr "Vastaa mitä tahansa:"
+
+msgid "Do not match:"
+msgstr "Ei vastaa:"
+
+msgid "Match text {value}"
+msgstr "Vastaa tekstiä {value}"
+
+msgid "Match path {value}"
+msgstr "Vastaa polkua {value}"
+
+msgid "Match file name {value}"
+msgstr "Vastaa tiedostonimeä {value}"
+
+msgid "Match tag {value}"
+msgstr "Vastaa tunnistetta {value}"
+
+msgid "Match within one line:"
+msgstr "Vastaa yhden rivin sisällä:"
+
+msgid "Match within one block:"
+msgstr "Vastaa yhden lohkon sisällä:"
+
+msgid "Match within one section:"
+msgstr "Vastaa yhden osion sisällä:"
+
+msgid "Match within one task:"
+msgstr "Vastaa yhden tehtävän sisällä:"
+
+msgid "Match within one task to do:"
+msgstr "Vastaa yhden tekemättömän tehtävän sisällä:"
+
+msgid "Match within one completed task:"
+msgstr "Vastaa yhden tehdyn tehtävän sisällä:"
+
+msgid "Match the property {name}"
+msgstr "Vastaa ominaisuutta {name}"
+
+msgid "(case sensitive)"
+msgstr "(kirjainkoko huomioidaan)"

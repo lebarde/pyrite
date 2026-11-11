@@ -4066,3 +4066,72 @@ msgstr "Esta contraseña no abre este PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Este PDF está protegido con contraseña."
+
+msgid "Search › Options"
+msgstr "Búsqueda › Opciones"
+
+msgid "Change Sort Order"
+msgstr "Cambiar el orden"
+
+msgid "Explain Search Term"
+msgstr "Explicar el término de búsqueda"
+
+msgid "Collapse Results"
+msgstr "Contraer resultados"
+
+msgid "Show More Context"
+msgstr "Mostrar más contexto"
+
+msgid "Copy Search Results"
+msgstr "Copiar resultados de búsqueda"
+
+msgid "Search the Selected Text"
+msgstr "Buscar el texto seleccionado"
+
+msgid "Recent Searches"
+msgstr "Búsquedas recientes"
+
+msgid "Match all of:"
+msgstr "Coincide con todos:"
+
+msgid "Match any of:"
+msgstr "Coincide con alguno:"
+
+msgid "Do not match:"
+msgstr "No coincide con:"
+
+msgid "Match text {value}"
+msgstr "Coincide con el texto {value}"
+
+msgid "Match path {value}"
+msgstr "Coincide con la ruta {value}"
+
+msgid "Match file name {value}"
+msgstr "Coincide con el nombre de archivo {value}"
+
+msgid "Match tag {value}"
+msgstr "Coincide con la etiqueta {value}"
+
+msgid "Match within one line:"
+msgstr "Coincide en una misma línea:"
+
+msgid "Match within one block:"
+msgstr "Coincide en un mismo bloque:"
+
+msgid "Match within one section:"
+msgstr "Coincide en una misma sección:"
+
+msgid "Match within one task:"
+msgstr "Coincide en una misma tarea:"
+
+msgid "Match within one task to do:"
+msgstr "Coincide en una misma tarea pendiente:"
+
+msgid "Match within one completed task:"
+msgstr "Coincide en una misma tarea completada:"
+
+msgid "Match the property {name}"
+msgstr "Coincide con la propiedad {name}"
+
+msgid "(case sensitive)"
+msgstr "(distingue mayúsculas)"

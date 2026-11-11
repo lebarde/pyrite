@@ -4072,3 +4072,72 @@ msgstr "Dieses Passwort öffnet dieses PDF nicht."
 
 msgid "This PDF is protected by a password."
 msgstr "Dieses PDF ist durch ein Passwort geschützt."
+
+msgid "Search › Options"
+msgstr "Suche › Optionen"
+
+msgid "Change Sort Order"
+msgstr "Sortierung ändern"
+
+msgid "Explain Search Term"
+msgstr "Suchbegriff erklären"
+
+msgid "Collapse Results"
+msgstr "Ergebnisse einklappen"
+
+msgid "Show More Context"
+msgstr "Mehr Kontext anzeigen"
+
+msgid "Copy Search Results"
+msgstr "Suchergebnisse kopieren"
+
+msgid "Search the Selected Text"
+msgstr "Markierten Text suchen"
+
+msgid "Recent Searches"
+msgstr "Letzte Suchen"
+
+msgid "Match all of:"
+msgstr "Entspricht allen:"
+
+msgid "Match any of:"
+msgstr "Entspricht einem von:"
+
+msgid "Do not match:"
+msgstr "Entspricht nicht:"
+
+msgid "Match text {value}"
+msgstr "Entspricht dem Text {value}"
+
+msgid "Match path {value}"
+msgstr "Entspricht dem Pfad {value}"
+
+msgid "Match file name {value}"
+msgstr "Entspricht dem Dateinamen {value}"
+
+msgid "Match tag {value}"
+msgstr "Entspricht dem Tag {value}"
+
+msgid "Match within one line:"
+msgstr "Entspricht innerhalb einer Zeile:"
+
+msgid "Match within one block:"
+msgstr "Entspricht innerhalb eines Blocks:"
+
+msgid "Match within one section:"
+msgstr "Entspricht innerhalb eines Abschnitts:"
+
+msgid "Match within one task:"
+msgstr "Entspricht innerhalb einer Aufgabe:"
+
+msgid "Match within one task to do:"
+msgstr "Entspricht innerhalb einer offenen Aufgabe:"
+
+msgid "Match within one completed task:"
+msgstr "Entspricht innerhalb einer erledigten Aufgabe:"
+
+msgid "Match the property {name}"
+msgstr "Entspricht der Eigenschaft {name}"
+
+msgid "(case sensitive)"
+msgstr "(Groß-/Kleinschreibung beachten)"

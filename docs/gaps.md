@@ -1,6 +1,6 @@
 # Where Pyrite falls short of Obsidian 1.8.10
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-11 · **Change:** minor (#31: a PDF's outline, thumbnails and password) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-11 · **Change:** minor (#29: search options; #31: a PDF's outline, thumbnails and password) · **Target:** Obsidian 1.8.10
 
 The work list. One entry per shortfall, ranked by how much it stops a Obsidian 1.8.10 user from
 switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
@@ -21,7 +21,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | 26 | **Editing commands and editor settings** | — | Vim done (2026-11-10, [keymaps.md](keymaps.md)): modes (normal, insert, visual, line, block, replace), motions, operators, text objects, registers, `.`, search, the command line, marks, jumps, macros, the screen's lines and rows; left of Vim: search highlighting, a `.vimrc`; Helix and Emacs on the same parts wait a long while (owner's decision); right-to-left text waits for a shaping engine; folds have no arrows in the margin | everyday writing | ~2 now (Vim's rest); Helix and Emacs ~8, later | [obsidian-inventory.md](obsidian-inventory.md#editing-gap-26) |
 | 27 | **Links and navigation** | — | left: a running window doesn't take a `pyrite://` link (each opens a new one), the scheme is registered on Linux only, `overwrite` and `append` are refused on purpose | moving through a vault | ~4 | [obsidian-inventory.md](obsidian-inventory.md#links-and-navigation-gap-27) |
 | 25 | **Core plugins left** | — | Note Composer's merge, Workspaces, Unique notes, Slides, Audio recorder, daily note settings, Format converter, plugin switches | what a mainstream user turns on | ~30 | [obsidian-inventory.md](obsidian-inventory.md#core-plugins-left-gap-25) |
-| 29 | **Search options** | — | no sort, explanation, collapse, context, copy or recent searches around the query language | finding notes | ~6 | [obsidian-inventory.md](obsidian-inventory.md#search-gap-29) |
+| 29 | **Search options** | — | done (2026-11-11): the results sorted by name or date, the query explained, collapsed, with more context, copied as links, paths or names; the selected text searched as a phrase; the recent searches (`search.setSort`, `search.setExplain`, `search.setCollapsed`, `search.setContext`, `search.copyResults`, `search.selection`, `search.recent`). Left: after 1.8.10, relevance and accents (1.15.1) | finding notes | 0 | [obsidian-inventory.md](obsidian-inventory.md#search-gap-29) |
 | 31 | **Media in notes** | — | done (2026-11-10): a picture, a PDF, a sound or a video opens in a tab of its own (`media.*`); pictures fit, zoom, turn; PDFs are drawn by `hayro` (pure Rust), paged, zoomed, turned, searched (the places found highlighted), a page's text copied and read by agents (`media.pdfText`); `![[x.pdf#page=3&height=400]]` shows the page in a note. Left: sounds and videos aren't played (playing needs the system's sound output, which no pure-Rust crate reaches on Linux without linking the C ALSA library, and no pure-Rust decoder of H.264 or VP9 is ready: the owner's decision), external pictures aren't fetched (the network: the owner's decision), selecting a PDF's text by dragging (a PDF's outline and thumbnails, and PDFs with a password, done 2026-11-11: `media.showOutline`, `media.unlock`) | notes with media | ~3 (selection); playback and external pictures wait for the owner | [obsidian-inventory.md](obsidian-inventory.md#media-gap-31) |
 | 32 | **Services around the app** (owner's decisions) | — | Sync, Publish, Web viewer, Importer, Web Clipper, mobile apps: each needs a decision before it is work | users of these services | — | [obsidian-inventory.md](obsidian-inventory.md#services-and-ecosystem-gaps-14-32) |
 | 14 | **Extensions and the Obsidian plugin bridge** | — | designed only ([extensions.md](extensions.md)); R2 and R3 done (#17) | the plugin ecosystem | ~465 | [extensions.md](extensions.md) |
@@ -31,7 +31,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 - **Data safety and performance:** none open (#15, #16, #21 closed)
 - **Code health:** #23 (#17 closed)
 - **Editor and Markdown:** #26, #31 (#18, #20 closed)
-- **Vault, links and navigation:** #27, #29 (#19, #28 closed)
+- **Vault, links and navigation:** #27 (#19, #28, #29 closed)
 - **Metadata and visualizations:** none open (#11, #12, #24, #30 closed)
 - **Platform and ecosystem:** #10, #13, #14, #22, #25, #32
 

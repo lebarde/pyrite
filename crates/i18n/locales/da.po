@@ -3961,3 +3961,72 @@ msgstr "Denne adgangskode åbner ikke denne PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Denne PDF er beskyttet med en adgangskode."
+
+msgid "Search › Options"
+msgstr "Søg › Indstillinger"
+
+msgid "Change Sort Order"
+msgstr "Skift sortering"
+
+msgid "Explain Search Term"
+msgstr "Forklar søgeord"
+
+msgid "Collapse Results"
+msgstr "Fold resultater sammen"
+
+msgid "Show More Context"
+msgstr "Vis mere kontekst"
+
+msgid "Copy Search Results"
+msgstr "Kopiér søgeresultater"
+
+msgid "Search the Selected Text"
+msgstr "Søg efter den markerede tekst"
+
+msgid "Recent Searches"
+msgstr "Seneste søgninger"
+
+msgid "Match all of:"
+msgstr "Matcher alle:"
+
+msgid "Match any of:"
+msgstr "Matcher en af:"
+
+msgid "Do not match:"
+msgstr "Matcher ikke:"
+
+msgid "Match text {value}"
+msgstr "Matcher teksten {value}"
+
+msgid "Match path {value}"
+msgstr "Matcher stien {value}"
+
+msgid "Match file name {value}"
+msgstr "Matcher filnavnet {value}"
+
+msgid "Match tag {value}"
+msgstr "Matcher tagget {value}"
+
+msgid "Match within one line:"
+msgstr "Matcher inden for én linje:"
+
+msgid "Match within one block:"
+msgstr "Matcher inden for én blok:"
+
+msgid "Match within one section:"
+msgstr "Matcher inden for én sektion:"
+
+msgid "Match within one task:"
+msgstr "Matcher inden for én opgave:"
+
+msgid "Match within one task to do:"
+msgstr "Matcher inden for én åben opgave:"
+
+msgid "Match within one completed task:"
+msgstr "Matcher inden for én fuldført opgave:"
+
+msgid "Match the property {name}"
+msgstr "Matcher egenskaben {name}"
+
+msgid "(case sensitive)"
+msgstr "(skelner mellem store og små bogstaver)"

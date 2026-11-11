@@ -3969,3 +3969,72 @@ msgstr "Šī parole neatver šo PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Šis PDF ir aizsargāts ar paroli."
+
+msgid "Search › Options"
+msgstr "Meklēt › Opcijas"
+
+msgid "Change Sort Order"
+msgstr "Mainīt kārtošanu"
+
+msgid "Explain Search Term"
+msgstr "Paskaidrot meklēšanas vaicājumu"
+
+msgid "Collapse Results"
+msgstr "Sakļaut rezultātus"
+
+msgid "Show More Context"
+msgstr "Rādīt vairāk konteksta"
+
+msgid "Copy Search Results"
+msgstr "Kopēt meklēšanas rezultātus"
+
+msgid "Search the Selected Text"
+msgstr "Meklēt atlasīto tekstu"
+
+msgid "Recent Searches"
+msgstr "Nesenie meklējumi"
+
+msgid "Match all of:"
+msgstr "Atbilst visiem:"
+
+msgid "Match any of:"
+msgstr "Atbilst jebkuram:"
+
+msgid "Do not match:"
+msgstr "Neatbilst:"
+
+msgid "Match text {value}"
+msgstr "Atbilst tekstam {value}"
+
+msgid "Match path {value}"
+msgstr "Atbilst ceļam {value}"
+
+msgid "Match file name {value}"
+msgstr "Atbilst faila nosaukumam {value}"
+
+msgid "Match tag {value}"
+msgstr "Atbilst birkai {value}"
+
+msgid "Match within one line:"
+msgstr "Atbilst vienas rindas ietvaros:"
+
+msgid "Match within one block:"
+msgstr "Atbilst viena bloka ietvaros:"
+
+msgid "Match within one section:"
+msgstr "Atbilst vienas sadaļas ietvaros:"
+
+msgid "Match within one task:"
+msgstr "Atbilst viena uzdevuma ietvaros:"
+
+msgid "Match within one task to do:"
+msgstr "Atbilst viena neizpildīta uzdevuma ietvaros:"
+
+msgid "Match within one completed task:"
+msgstr "Atbilst viena izpildīta uzdevuma ietvaros:"
+
+msgid "Match the property {name}"
+msgstr "Atbilst rekvizītam {name}"
+
+msgid "(case sensitive)"
+msgstr "(reģistrjutīgs)"

@@ -90,16 +90,18 @@ Closed on 2026-11-10: dragging rows onto a folder (`files.moveDragged`), Alt+cli
 
 ## Search (gap #29)
 
+Done on 2026-11-11; the options are kept with the vault's (`options.json`), as Obsidian keeps them with its workspace. To observe in Obsidian 1.8.10: the copy dialog's choices and the number of recent searches kept (Pyrite: ten).
+
 The query language is covered (operators, property searches, regex, `query` blocks). Around it:
 
 | Feature | Pyrite today | Id | Size |
 |---|---|---|---|
-| Sort results (name, modified, created) | one order | `search.setSort` | S |
-| Explain the search term | absent | `search.setExplain` | S |
-| Collapse results, more context | absent | `search.setCollapsed`, `search.setContext` | S |
-| Copy the results | absent | `search.copyResults` | S |
-| Search the selected text | absent | `search.selection` | S |
-| Recent searches | absent | `search.recent` | S |
+| Sort results (name, modified, created) | done (2026-11-11): by name A to Z (the default, as Obsidian's), Z to A, modified or created time new to old or old to new, from the pane's sort button | `search.setSort` | done |
+| Explain the search term | done (2026-11-11): the query in words over the results, each group and term on its line, indented by depth (`search.global` answers the tree as `explain`) | `search.setExplain` | done |
+| Collapse results, more context | done (2026-11-11): only the notes found; or each line with the nearest written line before and after it, and longer | `search.setCollapsed`, `search.setContext` | done |
+| Copy the results | done (2026-11-11): the notes found, in the pane's order, as links (written as new links are), paths or names, with their lines if asked | `search.copyResults` | done |
+| Search the selected text | done (2026-11-11): the selection as an exact phrase (Mod+Shift+F also takes the selection, as before) | `search.selection` | done |
+| Recent searches | done (2026-11-11): the last ten, most recent first, kept when Enter is pressed or a result opened; offered while the field is empty; cleared from their header | `search.recent` | done |
 | After 1.8.10: by relevance, ignoring accents (1.15.1) | absent | `LATER` | S |
 
 ## Canvas (gap #30)

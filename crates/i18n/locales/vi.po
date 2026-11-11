@@ -3958,3 +3958,72 @@ msgstr "Mật khẩu này không mở được PDF này."
 
 msgid "This PDF is protected by a password."
 msgstr "PDF này được bảo vệ bằng mật khẩu."
+
+msgid "Search › Options"
+msgstr "Tìm › Tùy chọn"
+
+msgid "Change Sort Order"
+msgstr "Đổi thứ tự sắp xếp"
+
+msgid "Explain Search Term"
+msgstr "Giải thích cụm từ tìm kiếm"
+
+msgid "Collapse Results"
+msgstr "Thu gọn kết quả"
+
+msgid "Show More Context"
+msgstr "Hiện thêm ngữ cảnh"
+
+msgid "Copy Search Results"
+msgstr "Sao chép kết quả tìm kiếm"
+
+msgid "Search the Selected Text"
+msgstr "Tìm văn bản đã chọn"
+
+msgid "Recent Searches"
+msgstr "Tìm kiếm gần đây"
+
+msgid "Match all of:"
+msgstr "Khớp với tất cả:"
+
+msgid "Match any of:"
+msgstr "Khớp với bất kỳ:"
+
+msgid "Do not match:"
+msgstr "Không khớp với:"
+
+msgid "Match text {value}"
+msgstr "Khớp với văn bản {value}"
+
+msgid "Match path {value}"
+msgstr "Khớp với đường dẫn {value}"
+
+msgid "Match file name {value}"
+msgstr "Khớp với tên tệp {value}"
+
+msgid "Match tag {value}"
+msgstr "Khớp với thẻ {value}"
+
+msgid "Match within one line:"
+msgstr "Khớp trong một dòng:"
+
+msgid "Match within one block:"
+msgstr "Khớp trong một khối:"
+
+msgid "Match within one section:"
+msgstr "Khớp trong một mục:"
+
+msgid "Match within one task:"
+msgstr "Khớp trong một nhiệm vụ:"
+
+msgid "Match within one task to do:"
+msgstr "Khớp trong một nhiệm vụ cần làm:"
+
+msgid "Match within one completed task:"
+msgstr "Khớp trong một nhiệm vụ đã xong:"
+
+msgid "Match the property {name}"
+msgstr "Khớp với thuộc tính {name}"
+
+msgid "(case sensitive)"
+msgstr "(phân biệt hoa thường)"

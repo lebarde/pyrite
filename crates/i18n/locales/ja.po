@@ -3950,3 +3950,72 @@ msgstr "このパスワードではこの PDF を開けません。"
 
 msgid "This PDF is protected by a password."
 msgstr "この PDF はパスワードで保護されています。"
+
+msgid "Search › Options"
+msgstr "検索 › オプション"
+
+msgid "Change Sort Order"
+msgstr "並べ替えを変更"
+
+msgid "Explain Search Term"
+msgstr "検索語を説明"
+
+msgid "Collapse Results"
+msgstr "結果を折りたたむ"
+
+msgid "Show More Context"
+msgstr "前後の文脈を表示"
+
+msgid "Copy Search Results"
+msgstr "検索結果をコピー"
+
+msgid "Search the Selected Text"
+msgstr "選択したテキストを検索"
+
+msgid "Recent Searches"
+msgstr "最近の検索"
+
+msgid "Match all of:"
+msgstr "すべてに一致:"
+
+msgid "Match any of:"
+msgstr "いずれかに一致:"
+
+msgid "Do not match:"
+msgstr "一致しない:"
+
+msgid "Match text {value}"
+msgstr "テキスト {value} に一致"
+
+msgid "Match path {value}"
+msgstr "パス {value} に一致"
+
+msgid "Match file name {value}"
+msgstr "ファイル名 {value} に一致"
+
+msgid "Match tag {value}"
+msgstr "タグ {value} に一致"
+
+msgid "Match within one line:"
+msgstr "1 行の中で一致:"
+
+msgid "Match within one block:"
+msgstr "1 ブロックの中で一致:"
+
+msgid "Match within one section:"
+msgstr "1 セクションの中で一致:"
+
+msgid "Match within one task:"
+msgstr "1 タスクの中で一致:"
+
+msgid "Match within one task to do:"
+msgstr "1 つの未完了タスクの中で一致:"
+
+msgid "Match within one completed task:"
+msgstr "1 つの完了タスクの中で一致:"
+
+msgid "Match the property {name}"
+msgstr "プロパティ {name} に一致"
+
+msgid "(case sensitive)"
+msgstr "(大文字と小文字を区別)"

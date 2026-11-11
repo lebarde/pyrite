@@ -565,6 +565,49 @@ fn a_search_is_replaced_across_the_vault_after_asking() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The search pane's options (#29): the query explained, the lines collapsed, the results
+/// copied; with nothing typed, the recent searches, one click away.
+#[test]
+fn the_search_pane_explains_collapses_copies_and_remembers() {
+    let (dir, mut s) = vault("search-options");
+    s.run("workspace.showSearch", &json!({"query": "alpha"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    assert!(h.query_by_label("Match text \"alpha\"").is_none());
+    h.get_by_label("Explain Search Term").click();
+    h.run();
+    h.run();
+    assert!(h.state().session.options.search.explain);
+    h.get_by_label("Match text \"alpha\"");
+    // Its lines show, then only the notes.
+    assert!(h.query_by_label("alpha").is_some());
+    h.get_by_label("Collapse Results").click();
+    h.run();
+    h.run();
+    assert!(h.state().session.options.search.collapsed);
+    assert!(h.query_by_label("alpha").is_none(), "no line left");
+    h.get_by_label("Copy Search Results").click();
+    h.step();
+    let copied = h
+        .output()
+        .platform_output
+        .commands
+        .iter()
+        .any(|c| matches!(c, egui::OutputCommand::CopyText(t) if t == "- [[A]]\n"));
+    assert!(copied, "{:?}", h.output().platform_output.commands);
+    // A result opened: the query is a recent search; with the field emptied, it is offered.
+    h.state_mut().session.run("search.recent", &json!({"add": "alpha"})).unwrap();
+    h.state_mut().session.run("workspace.showSearch", &json!({"query": ""})).unwrap();
+    h.run();
+    h.run();
+    h.get_by_label("Recent Searches");
+    h.get_by_label("alpha").click();
+    h.run();
+    h.run();
+    assert_eq!(h.state().session.search_query, "alpha");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The explorer's sort orders (#5): from its button; folders stay first; the choice is the
 /// vault's.
 #[test]

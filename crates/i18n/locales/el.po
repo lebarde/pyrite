@@ -3973,3 +3973,72 @@ msgstr "Αυτός ο κωδικός δεν ανοίγει αυτό το PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Αυτό το PDF προστατεύεται με κωδικό πρόσβασης."
+
+msgid "Search › Options"
+msgstr "Αναζήτηση › Επιλογές"
+
+msgid "Change Sort Order"
+msgstr "Αλλαγή ταξινόμησης"
+
+msgid "Explain Search Term"
+msgstr "Εξήγηση όρου αναζήτησης"
+
+msgid "Collapse Results"
+msgstr "Σύμπτυξη αποτελεσμάτων"
+
+msgid "Show More Context"
+msgstr "Εμφάνιση περισσότερου πλαισίου"
+
+msgid "Copy Search Results"
+msgstr "Αντιγραφή αποτελεσμάτων αναζήτησης"
+
+msgid "Search the Selected Text"
+msgstr "Αναζήτηση του επιλεγμένου κειμένου"
+
+msgid "Recent Searches"
+msgstr "Πρόσφατες αναζητήσεις"
+
+msgid "Match all of:"
+msgstr "Ταιριάζει με όλα:"
+
+msgid "Match any of:"
+msgstr "Ταιριάζει με οποιοδήποτε:"
+
+msgid "Do not match:"
+msgstr "Δεν ταιριάζει με:"
+
+msgid "Match text {value}"
+msgstr "Ταιριάζει με το κείμενο {value}"
+
+msgid "Match path {value}"
+msgstr "Ταιριάζει με τη διαδρομή {value}"
+
+msgid "Match file name {value}"
+msgstr "Ταιριάζει με το όνομα αρχείου {value}"
+
+msgid "Match tag {value}"
+msgstr "Ταιριάζει με την ετικέτα {value}"
+
+msgid "Match within one line:"
+msgstr "Ταιριάζει μέσα σε μία γραμμή:"
+
+msgid "Match within one block:"
+msgstr "Ταιριάζει μέσα σε ένα μπλοκ:"
+
+msgid "Match within one section:"
+msgstr "Ταιριάζει μέσα σε μία ενότητα:"
+
+msgid "Match within one task:"
+msgstr "Ταιριάζει μέσα σε μία εργασία:"
+
+msgid "Match within one task to do:"
+msgstr "Ταιριάζει μέσα σε μία εκκρεμή εργασία:"
+
+msgid "Match within one completed task:"
+msgstr "Ταιριάζει μέσα σε μία ολοκληρωμένη εργασία:"
+
+msgid "Match the property {name}"
+msgstr "Ταιριάζει με την ιδιότητα {name}"
+
+msgid "(case sensitive)"
+msgstr "(διάκριση πεζών-κεφαλαίων)"

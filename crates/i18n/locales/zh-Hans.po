@@ -3948,3 +3948,72 @@ msgstr "此密码无法打开此 PDF。"
 
 msgid "This PDF is protected by a password."
 msgstr "此 PDF 受密码保护。"
+
+msgid "Search › Options"
+msgstr "搜索 › 选项"
+
+msgid "Change Sort Order"
+msgstr "更改排序方式"
+
+msgid "Explain Search Term"
+msgstr "解释搜索词"
+
+msgid "Collapse Results"
+msgstr "折叠结果"
+
+msgid "Show More Context"
+msgstr "显示更多上下文"
+
+msgid "Copy Search Results"
+msgstr "复制搜索结果"
+
+msgid "Search the Selected Text"
+msgstr "搜索所选文本"
+
+msgid "Recent Searches"
+msgstr "最近的搜索"
+
+msgid "Match all of:"
+msgstr "匹配以下全部："
+
+msgid "Match any of:"
+msgstr "匹配以下任一："
+
+msgid "Do not match:"
+msgstr "不匹配："
+
+msgid "Match text {value}"
+msgstr "匹配文本 {value}"
+
+msgid "Match path {value}"
+msgstr "匹配路径 {value}"
+
+msgid "Match file name {value}"
+msgstr "匹配文件名 {value}"
+
+msgid "Match tag {value}"
+msgstr "匹配标签 {value}"
+
+msgid "Match within one line:"
+msgstr "在同一行内匹配："
+
+msgid "Match within one block:"
+msgstr "在同一块内匹配："
+
+msgid "Match within one section:"
+msgstr "在同一章节内匹配："
+
+msgid "Match within one task:"
+msgstr "在同一任务内匹配："
+
+msgid "Match within one task to do:"
+msgstr "在同一待办任务内匹配："
+
+msgid "Match within one completed task:"
+msgstr "在同一已完成任务内匹配："
+
+msgid "Match the property {name}"
+msgstr "匹配属性 {name}"
+
+msgid "(case sensitive)"
+msgstr "（区分大小写）"

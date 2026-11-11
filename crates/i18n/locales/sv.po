@@ -3967,3 +3967,72 @@ msgstr "Det här lösenordet öppnar inte den här PDF:en."
 
 msgid "This PDF is protected by a password."
 msgstr "Den här PDF:en är skyddad med ett lösenord."
+
+msgid "Search › Options"
+msgstr "Sök › Alternativ"
+
+msgid "Change Sort Order"
+msgstr "Ändra sortering"
+
+msgid "Explain Search Term"
+msgstr "Förklara sökordet"
+
+msgid "Collapse Results"
+msgstr "Fäll ihop resultat"
+
+msgid "Show More Context"
+msgstr "Visa mer sammanhang"
+
+msgid "Copy Search Results"
+msgstr "Kopiera sökresultat"
+
+msgid "Search the Selected Text"
+msgstr "Sök efter den markerade texten"
+
+msgid "Recent Searches"
+msgstr "Senaste sökningar"
+
+msgid "Match all of:"
+msgstr "Matchar alla:"
+
+msgid "Match any of:"
+msgstr "Matchar någon av:"
+
+msgid "Do not match:"
+msgstr "Matchar inte:"
+
+msgid "Match text {value}"
+msgstr "Matchar texten {value}"
+
+msgid "Match path {value}"
+msgstr "Matchar sökvägen {value}"
+
+msgid "Match file name {value}"
+msgstr "Matchar filnamnet {value}"
+
+msgid "Match tag {value}"
+msgstr "Matchar taggen {value}"
+
+msgid "Match within one line:"
+msgstr "Matchar inom en rad:"
+
+msgid "Match within one block:"
+msgstr "Matchar inom ett block:"
+
+msgid "Match within one section:"
+msgstr "Matchar inom ett avsnitt:"
+
+msgid "Match within one task:"
+msgstr "Matchar inom en uppgift:"
+
+msgid "Match within one task to do:"
+msgstr "Matchar inom en öppen uppgift:"
+
+msgid "Match within one completed task:"
+msgstr "Matchar inom en slutförd uppgift:"
+
+msgid "Match the property {name}"
+msgstr "Matchar egenskapen {name}"
+
+msgid "(case sensitive)"
+msgstr "(skiftlägeskänsligt)"

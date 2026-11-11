@@ -4069,3 +4069,72 @@ msgstr "Ce mot de passe n'ouvre pas ce PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Ce PDF est protégé par un mot de passe."
+
+msgid "Search › Options"
+msgstr "Recherche › Options"
+
+msgid "Change Sort Order"
+msgstr "Changer l'ordre de tri"
+
+msgid "Explain Search Term"
+msgstr "Expliquer les termes de recherche"
+
+msgid "Collapse Results"
+msgstr "Replier les résultats"
+
+msgid "Show More Context"
+msgstr "Afficher plus de contexte"
+
+msgid "Copy Search Results"
+msgstr "Copier les résultats de recherche"
+
+msgid "Search the Selected Text"
+msgstr "Rechercher le texte sélectionné"
+
+msgid "Recent Searches"
+msgstr "Recherches récentes"
+
+msgid "Match all of:"
+msgstr "Correspond à tous ces termes :"
+
+msgid "Match any of:"
+msgstr "Correspond à l'un de ces termes :"
+
+msgid "Do not match:"
+msgstr "Ne correspond pas à :"
+
+msgid "Match text {value}"
+msgstr "Correspond au texte {value}"
+
+msgid "Match path {value}"
+msgstr "Correspond au chemin {value}"
+
+msgid "Match file name {value}"
+msgstr "Correspond au nom de fichier {value}"
+
+msgid "Match tag {value}"
+msgstr "Correspond à l'étiquette {value}"
+
+msgid "Match within one line:"
+msgstr "Correspond dans une même ligne :"
+
+msgid "Match within one block:"
+msgstr "Correspond dans un même bloc :"
+
+msgid "Match within one section:"
+msgstr "Correspond dans une même section :"
+
+msgid "Match within one task:"
+msgstr "Correspond dans une même tâche :"
+
+msgid "Match within one task to do:"
+msgstr "Correspond dans une même tâche à faire :"
+
+msgid "Match within one completed task:"
+msgstr "Correspond dans une même tâche terminée :"
+
+msgid "Match the property {name}"
+msgstr "Correspond à la propriété {name}"
+
+msgid "(case sensitive)"
+msgstr "(sensible à la casse)"

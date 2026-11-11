@@ -3970,3 +3970,72 @@ msgstr "Această parolă nu deschide acest PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Acest PDF este protejat prin parolă."
+
+msgid "Search › Options"
+msgstr "Căutare › Opțiuni"
+
+msgid "Change Sort Order"
+msgstr "Schimbă ordinea"
+
+msgid "Explain Search Term"
+msgstr "Explică termenul de căutare"
+
+msgid "Collapse Results"
+msgstr "Restrânge rezultatele"
+
+msgid "Show More Context"
+msgstr "Arată mai mult context"
+
+msgid "Copy Search Results"
+msgstr "Copiază rezultatele căutării"
+
+msgid "Search the Selected Text"
+msgstr "Caută textul selectat"
+
+msgid "Recent Searches"
+msgstr "Căutări recente"
+
+msgid "Match all of:"
+msgstr "Se potrivește cu toate:"
+
+msgid "Match any of:"
+msgstr "Se potrivește cu oricare:"
+
+msgid "Do not match:"
+msgstr "Nu se potrivește cu:"
+
+msgid "Match text {value}"
+msgstr "Se potrivește cu textul {value}"
+
+msgid "Match path {value}"
+msgstr "Se potrivește cu calea {value}"
+
+msgid "Match file name {value}"
+msgstr "Se potrivește cu numele de fișier {value}"
+
+msgid "Match tag {value}"
+msgstr "Se potrivește cu eticheta {value}"
+
+msgid "Match within one line:"
+msgstr "Se potrivește într-o singură linie:"
+
+msgid "Match within one block:"
+msgstr "Se potrivește într-un singur bloc:"
+
+msgid "Match within one section:"
+msgstr "Se potrivește într-o singură secțiune:"
+
+msgid "Match within one task:"
+msgstr "Se potrivește într-o singură sarcină:"
+
+msgid "Match within one task to do:"
+msgstr "Se potrivește într-o singură sarcină de făcut:"
+
+msgid "Match within one completed task:"
+msgstr "Se potrivește într-o singură sarcină terminată:"
+
+msgid "Match the property {name}"
+msgstr "Se potrivește cu proprietatea {name}"
+
+msgid "(case sensitive)"
+msgstr "(sensibil la majuscule)"

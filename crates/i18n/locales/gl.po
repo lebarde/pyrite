@@ -3966,3 +3966,72 @@ msgstr "Este contrasinal non abre este PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Este PDF está protexido cun contrasinal."
+
+msgid "Search › Options"
+msgstr "Busca › Opcións"
+
+msgid "Change Sort Order"
+msgstr "Cambiar a orde"
+
+msgid "Explain Search Term"
+msgstr "Explicar o termo de busca"
+
+msgid "Collapse Results"
+msgstr "Pregar os resultados"
+
+msgid "Show More Context"
+msgstr "Amosar máis contexto"
+
+msgid "Copy Search Results"
+msgstr "Copiar os resultados da busca"
+
+msgid "Search the Selected Text"
+msgstr "Buscar o texto seleccionado"
+
+msgid "Recent Searches"
+msgstr "Buscas recentes"
+
+msgid "Match all of:"
+msgstr "Coincide con todos:"
+
+msgid "Match any of:"
+msgstr "Coincide con algún:"
+
+msgid "Do not match:"
+msgstr "Non coincide con:"
+
+msgid "Match text {value}"
+msgstr "Coincide co texto {value}"
+
+msgid "Match path {value}"
+msgstr "Coincide coa ruta {value}"
+
+msgid "Match file name {value}"
+msgstr "Coincide co nome de ficheiro {value}"
+
+msgid "Match tag {value}"
+msgstr "Coincide coa etiqueta {value}"
+
+msgid "Match within one line:"
+msgstr "Coincide nunha mesma liña:"
+
+msgid "Match within one block:"
+msgstr "Coincide nun mesmo bloque:"
+
+msgid "Match within one section:"
+msgstr "Coincide nunha mesma sección:"
+
+msgid "Match within one task:"
+msgstr "Coincide nunha mesma tarefa:"
+
+msgid "Match within one task to do:"
+msgstr "Coincide nunha mesma tarefa pendente:"
+
+msgid "Match within one completed task:"
+msgstr "Coincide nunha mesma tarefa feita:"
+
+msgid "Match the property {name}"
+msgstr "Coincide coa propiedade {name}"
+
+msgid "(case sensitive)"
+msgstr "(distingue maiúsculas)"

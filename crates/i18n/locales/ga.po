@@ -3980,3 +3980,72 @@ msgstr "Ní osclaíonn an pasfhocal seo an PDF seo."
 
 msgid "This PDF is protected by a password."
 msgstr "Tá an PDF seo cosanta le pasfhocal."
+
+msgid "Search › Options"
+msgstr "Cuardach › Roghanna"
+
+msgid "Change Sort Order"
+msgstr "Athraigh an t-ord"
+
+msgid "Explain Search Term"
+msgstr "Mínigh an téarma cuardaigh"
+
+msgid "Collapse Results"
+msgstr "Laghdaigh na torthaí"
+
+msgid "Show More Context"
+msgstr "Taispeáin níos mó comhthéacs"
+
+msgid "Copy Search Results"
+msgstr "Cóipeáil torthaí an chuardaigh"
+
+msgid "Search the Selected Text"
+msgstr "Cuardaigh an téacs roghnaithe"
+
+msgid "Recent Searches"
+msgstr "Cuardaigh le déanaí"
+
+msgid "Match all of:"
+msgstr "Meaitseálann gach ceann:"
+
+msgid "Match any of:"
+msgstr "Meaitseálann ceann ar bith:"
+
+msgid "Do not match:"
+msgstr "Ní mheaitseálann:"
+
+msgid "Match text {value}"
+msgstr "Meaitseálann an téacs {value}"
+
+msgid "Match path {value}"
+msgstr "Meaitseálann an chonair {value}"
+
+msgid "Match file name {value}"
+msgstr "Meaitseálann ainm an chomhaid {value}"
+
+msgid "Match tag {value}"
+msgstr "Meaitseálann an chlib {value}"
+
+msgid "Match within one line:"
+msgstr "Meaitseálann laistigh d'aon líne amháin:"
+
+msgid "Match within one block:"
+msgstr "Meaitseálann laistigh d'aon bhloc amháin:"
+
+msgid "Match within one section:"
+msgstr "Meaitseálann laistigh d'aon chuid amháin:"
+
+msgid "Match within one task:"
+msgstr "Meaitseálann laistigh d'aon tasc amháin:"
+
+msgid "Match within one task to do:"
+msgstr "Meaitseálann laistigh d'aon tasc le déanamh:"
+
+msgid "Match within one completed task:"
+msgstr "Meaitseálann laistigh d'aon tasc críochnaithe:"
+
+msgid "Match the property {name}"
+msgstr "Meaitseálann an t-airí {name}"
+
+msgid "(case sensitive)"
+msgstr "(cásíogair)"

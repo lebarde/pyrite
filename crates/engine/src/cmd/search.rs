@@ -49,7 +49,23 @@ params! {
         case_sensitive: Option<bool> = false,
         /// Notes, at most 1000.
         limit: Option<usize> = 200,
+        /// Their order; default: the search pane's (`search.setSort`).
+        sort: Option<crate::options::FileSort>,
+        /// Each line with the lines around it (`before`, `after`), and longer; default: the
+        /// search pane's (`search.setContext`).
+        context: Option<bool>,
+        /// The query explained (`explain`: see `search.setExplain`); default: the pane's.
+        explain: Option<bool>,
     }
+}
+
+/// How the notes a search finds are given: their order, the context around their lines, the
+/// query explained.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Shape {
+    pub sort: crate::options::FileSort,
+    pub context: bool,
+    pub explain: bool,
 }
 
 const MAX_SEARCH_RESULTS: usize = 1_000;
@@ -82,8 +98,11 @@ pub fn specs() -> Vec<CommandSpec> {
 const MAX_LINES_PER_NOTE: usize = 50;
 /// Notes read at once by `search.global` (shared out between the cores).
 const SEARCH_BATCH: usize = 1024;
-/// Longest line text answered (a longer line is cut around its first hit).
+/// Longest line text answered (a longer line is cut around its first hit); with context, three
+/// times longer.
 const MAX_SNIPPET: usize = 240;
+/// How far a line of context is looked for, in lines.
+const CONTEXT_REACH: usize = 3;
 
 /// Every note of the vault (by its files), or the indexed ones without a vault.
 pub(super) fn vault_notes(s: &Session) -> Vec<VaultPath> {
@@ -120,16 +139,16 @@ pub(super) fn note_matches(q: &Query, graph: &crate::graph::LinkGraph, note: &Va
 
 /// A line's text for a result: at most [`MAX_SNIPPET`] bytes around its first hit, and its hits
 /// shifted to match.
-fn snippet(line: &str, hits: &[(usize, usize)]) -> (String, Vec<(usize, usize)>) {
-    if line.len() <= MAX_SNIPPET {
+fn snippet(line: &str, hits: &[(usize, usize)], max: usize) -> (String, Vec<(usize, usize)>) {
+    if line.len() <= max {
         return (line.to_string(), hits.to_vec());
     }
     let first = hits.first().map_or(0, |h| h.0);
-    let mut from = first.saturating_sub(MAX_SNIPPET / 3);
+    let mut from = first.saturating_sub(max / 3);
     while from > 0 && !line.is_char_boundary(from) {
         from -= 1;
     }
-    let mut to = from.saturating_add(MAX_SNIPPET).min(line.len());
+    let mut to = from.saturating_add(max).min(line.len());
     while to < line.len() && !line.is_char_boundary(to) {
         to += 1;
     }
@@ -149,12 +168,27 @@ fn snippet(line: &str, hits: &[(usize, usize)]) -> (String, Vec<(usize, usize)>)
 /// matching lines (block index, text, highlighted ranges). The open note is searched as it is
 /// in the editor, unsaved changes included.
 fn search_global(s: &mut Session, v: Global) -> CmdResult {
-    search(s, &v.query, v.case_sensitive.unwrap_or(false), v.limit.unwrap_or(200))
+    let pane = &s.options.search;
+    let shape = Shape {
+        sort: v.sort.unwrap_or(pane.sort),
+        context: v.context.unwrap_or(pane.context),
+        explain: v.explain.unwrap_or(pane.explain),
+    };
+    search_shaped(s, &v.query, v.case_sensitive.unwrap_or(false), v.limit.unwrap_or(200), shape)
 }
 
-/// The notes a query finds, with their lines (see [`Global`]): also what an embedded search
-/// shows, which reads the session without changing it.
+/// The notes a query finds, with their lines (see [`Global`]), by name: also what an embedded
+/// search shows, which reads the session without changing it.
 pub fn search(s: &Session, raw: &str, case_sensitive: bool, limit: usize) -> CmdResult {
+    search_shaped(s, raw, case_sensitive, limit, Shape::default())
+}
+
+/// The order key of a note found: its name (case aside, then as written) or a date.
+type Rank = (Option<std::time::SystemTime>, String, String);
+
+/// [`search`], in the order and with the context `shape` asks for.
+pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize, shape: Shape) -> CmdResult {
+    use crate::options::FileSort;
     let q = crate::query::Query::parse(raw, case_sensitive);
     if let Some(e) = &q.error {
         return Err(CmdError::Params(e.clone()));
@@ -175,12 +209,18 @@ pub fn search(s: &Session, raw: &str, case_sensitive: bool, limit: usize) -> Cmd
                 .unwrap_or_default(),
         );
     }
-    let mut results: Vec<(i64, Value)> = Vec::new();
+    let mut results: Vec<(Rank, Value)> = Vec::new();
     let mut truncated = false;
     // One note: read it (the open one as it is in the editor), match it, gather its lines.
     let root = s.vault_root.clone();
     let (access, tab_doc, no_vault, graph) = (&s.access, &s.tab.doc, s.vault_root.is_none(), &s.graph);
-    let examine = |note: &VaultPath| -> Option<(i64, Value)> {
+    let max_snippet = if shape.context { MAX_SNIPPET * 3 } else { MAX_SNIPPET };
+    // A line next to one found, as context: cut, without hits.
+    let around = |b: Option<&std::sync::Arc<pyrite_model::Block>>| -> Option<String> {
+        let text = b?.text.as_str();
+        (!text.trim().is_empty()).then(|| snippet(text, &[], MAX_SNIPPET).0)
+    };
+    let examine = |note: &VaultPath| -> Option<(Rank, Value)> {
         let is_active = active.as_ref() == Some(note) || no_vault;
         let loaded;
         let doc = if is_active {
@@ -204,36 +244,71 @@ pub fn search(s: &Session, raw: &str, case_sensitive: bool, limit: usize) -> Cmd
                 if lines.len() >= MAX_LINES_PER_NOTE {
                     break;
                 }
-                let (text, ranges) = snippet(&b.text, &hits);
-                lines.push(json!({"block": i, "text": text, "ranges": ranges}));
+                let (text, ranges) = snippet(&b.text, &hits, max_snippet);
+                let mut line = json!({"block": i, "text": text, "ranges": ranges});
+                if shape.context
+                    && let Some(o) = line.as_object_mut()
+                {
+                    // The nearest written line on each side (blank lines between paragraphs
+                    // are lines too), a few lines away at most.
+                    let before = (i.saturating_sub(CONTEXT_REACH)..i).rev().find_map(|p| around(doc.blocks.get(p)));
+                    let after = (i + 1..=i + CONTEXT_REACH).find_map(|p| around(doc.blocks.get(p)));
+                    o.insert("before".into(), json!(before));
+                    o.insert("after".into(), json!(after));
+                }
+                lines.push(line);
             }
         }
-        // Notes whose name holds a searched word come first, then those with more hits.
-        let named = q.names_match(name);
-        let rank = i64::from(named) * 1_000_000 + i64::try_from(lines.len()).unwrap_or(0);
+        let when = match shape.sort {
+            FileSort::NameAsc | FileSort::NameDesc => None,
+            order => root.as_ref().and_then(|r| io::sort_time(access, &r.join(note.as_str()), order)),
+        };
+        let rank = (when, name.to_lowercase(), name.to_string());
         Some((rank, json!({"path": note.as_str(), "name": name, "active": is_active, "matches": lines})))
     };
-    // The notes are read in batches, each shared out between the cores, and kept in the
-    // vault's order: the first `limit` matching notes are the same as one by one, and the
-    // search stops reading once it has them.
+    // The notes are read in batches, each shared out between the cores, in the vault's order;
+    // the search stops reading at [`MAX_SEARCH_RESULTS`] notes found, then sorts them and
+    // keeps the first `limit`.
     'batches: for batch in notes.chunks(SEARCH_BATCH) {
         for found in crate::parallel::map(batch, &examine).into_iter().flatten() {
-            if results.len() >= limit {
+            if results.len() >= MAX_SEARCH_RESULTS {
                 truncated = true;
                 break 'batches;
             }
             results.push(found);
         }
     }
-    results.sort_by_key(|a| std::cmp::Reverse(a.0));
+    match shape.sort {
+        FileSort::NameAsc => results.sort_by(|a, b| (&a.0.1, &a.0.2).cmp(&(&b.0.1, &b.0.2))),
+        FileSort::NameDesc => results.sort_by(|a, b| (&b.0.1, &b.0.2).cmp(&(&a.0.1, &a.0.2))),
+        // New to old: the newest first; a note without a date last.
+        FileSort::ModifiedNew | FileSort::CreatedNew => {
+            results.sort_by(|a, b| b.0.0.cmp(&a.0.0).then_with(|| (&a.0.1, &a.0.2).cmp(&(&b.0.1, &b.0.2))))
+        }
+        FileSort::ModifiedOld | FileSort::CreatedOld => results.sort_by(|a, b| {
+            let key = |r: &Rank| (r.0.is_none(), r.0);
+            key(&a.0).cmp(&key(&b.0)).then_with(|| (&a.0.1, &a.0.2).cmp(&(&b.0.1, &b.0.2)))
+        }),
+    }
+    if results.len() > limit {
+        results.truncate(limit);
+        truncated = true;
+    }
     let matches: usize = results.iter().map(|(_, r)| r["matches"].as_array().map_or(0, Vec::len)).sum();
-    Ok(json!({
+    let mut answer = json!({
         "query": raw,
         "count": results.len(),
         "lines": matches,
         "truncated": truncated,
+        "sort": shape.sort,
         "results": results.into_iter().map(|(_, r)| r).collect::<Vec<_>>(),
-    }))
+    });
+    if shape.explain
+        && let Some(o) = answer.as_object_mut()
+    {
+        o.insert("explain".into(), q.explain());
+    }
+    Ok(answer)
 }
 
 /// Where `query` occurs in `text`, as byte ranges of `text`, not overlapping. Without case,

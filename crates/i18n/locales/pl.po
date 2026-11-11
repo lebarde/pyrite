@@ -3968,3 +3968,72 @@ msgstr "To hasło nie otwiera tego pliku PDF."
 
 msgid "This PDF is protected by a password."
 msgstr "Ten plik PDF jest chroniony hasłem."
+
+msgid "Search › Options"
+msgstr "Szukaj › Opcje"
+
+msgid "Change Sort Order"
+msgstr "Zmień kolejność"
+
+msgid "Explain Search Term"
+msgstr "Wyjaśnij wyszukiwane wyrażenie"
+
+msgid "Collapse Results"
+msgstr "Zwiń wyniki"
+
+msgid "Show More Context"
+msgstr "Pokaż więcej kontekstu"
+
+msgid "Copy Search Results"
+msgstr "Kopiuj wyniki wyszukiwania"
+
+msgid "Search the Selected Text"
+msgstr "Szukaj zaznaczonego tekstu"
+
+msgid "Recent Searches"
+msgstr "Ostatnie wyszukiwania"
+
+msgid "Match all of:"
+msgstr "Pasuje do wszystkich:"
+
+msgid "Match any of:"
+msgstr "Pasuje do dowolnego:"
+
+msgid "Do not match:"
+msgstr "Nie pasuje do:"
+
+msgid "Match text {value}"
+msgstr "Pasuje do tekstu {value}"
+
+msgid "Match path {value}"
+msgstr "Pasuje do ścieżki {value}"
+
+msgid "Match file name {value}"
+msgstr "Pasuje do nazwy pliku {value}"
+
+msgid "Match tag {value}"
+msgstr "Pasuje do tagu {value}"
+
+msgid "Match within one line:"
+msgstr "Pasuje w obrębie jednego wiersza:"
+
+msgid "Match within one block:"
+msgstr "Pasuje w obrębie jednego bloku:"
+
+msgid "Match within one section:"
+msgstr "Pasuje w obrębie jednej sekcji:"
+
+msgid "Match within one task:"
+msgstr "Pasuje w obrębie jednego zadania:"
+
+msgid "Match within one task to do:"
+msgstr "Pasuje w obrębie jednego zadania do zrobienia:"
+
+msgid "Match within one completed task:"
+msgstr "Pasuje w obrębie jednego ukończonego zadania:"
+
+msgid "Match the property {name}"
+msgstr "Pasuje do właściwości {name}"
+
+msgid "(case sensitive)"
+msgstr "(rozróżnia wielkość liter)"

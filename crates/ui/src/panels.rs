@@ -134,8 +134,9 @@ pub(crate) fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, tex
 /// Seconds without a change before the search pane searches again.
 pub const SEARCH_PAUSE: f64 = 0.25;
 
-/// What search results depend on: the query, the vault's files and index, the open note.
-type SearchKey = (String, u64, u64, usize, bool);
+/// What search results depend on: the query, the vault's files and index, the open note, and
+/// the pane's options (order, context, explanation).
+type SearchKey = (String, u64, u64, usize, bool, (&'static str, bool, bool));
 
 #[derive(Default)]
 pub struct SearchPane {
@@ -145,6 +146,8 @@ pub struct SearchPane {
     /// A change not searched yet, and when it was first seen.
     waiting: Option<(SearchKey, f64)>,
     results: Vec<Value>,
+    /// The query explained, when the pane's option asks (`search.setExplain`).
+    explain: Option<Value>,
     error: Option<String>,
     /// The session's query last seen (`workspace.showSearch {"query"}` sets it).
     seen: String,
@@ -203,7 +206,17 @@ impl SearchPane {
             s.search_query.clone_from(&self.query);
             self.seen.clone_from(&self.query);
         }
-        let key = (self.query.clone(), s.files_version, s.graph.version(), s.tab.doc.blocks.len(), s.tab.dirty);
+        // Enter keeps the query among the recent searches.
+        if edit.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+            remember(s, &self.query);
+        }
+        let o = &s.options.search;
+        let shape = (o.sort.as_str(), o.context, o.explain);
+        // An option changed: searched again at once.
+        if self.key.as_ref().is_some_and(|k| k.5 != shape) {
+            at_once = true;
+        }
+        let key = (self.query.clone(), s.files_version, s.graph.version(), s.tab.doc.blocks.len(), s.tab.dirty, shape);
         let now = ui.input(|i| i.time);
         let due = if self.key.as_ref() == Some(&key) {
             self.waiting = None;
@@ -228,11 +241,15 @@ impl SearchPane {
             self.key = Some(key);
             self.error = None;
             self.heights.clear();
+            self.explain = None;
             self.results = if self.query.trim().is_empty() {
                 Vec::new()
             } else {
                 match s.run("search.global", &json!({"query": self.query})) {
-                    Ok(r) => at(&r, "results").as_array().cloned().unwrap_or_default(),
+                    Ok(r) => {
+                        self.explain = r.get("explain").cloned();
+                        at(&r, "results").as_array().cloned().unwrap_or_default()
+                    }
                     Err(e) => {
                         self.error = Some(e.to_string());
                         Vec::new()
@@ -245,11 +262,15 @@ impl SearchPane {
             }
         }
         if self.query.trim().is_empty() {
-            return None;
+            return self.recent(ui, look, s);
+        }
+        let mut ask = self.options_row(ui, look, s);
+        if let Some(e) = &self.explain {
+            explanation(ui, look, e);
         }
         if self.results.is_empty() {
             hint(ui, look, EXPLORER, if self.error.is_some() { "Type a word to look for" } else { "No matches" });
-            return None;
+            return ask;
         }
         let lines: usize = self.results.iter().map(|r| at(r, "matches").as_array().map_or(0, Vec::len)).sum();
         ui.horizontal(|ui| {
@@ -261,7 +282,11 @@ impl SearchPane {
                 }
             });
         });
-        let mut ask = self.replace_row(ui, look);
+        if let Some(a) = self.replace_row(ui, look) {
+            ask = Some(a);
+        }
+        let collapsed = s.options.search.collapsed;
+        let context = s.options.search.context;
         let mark = look.style(&[crate::editor::EDITOR, Node::new("p"), Node::new("mark")]);
         let item = look.style(&[EXPLORER, Node::new("item")]);
         let heights = &mut self.heights;
@@ -285,7 +310,8 @@ impl SearchPane {
                 } else if resp.clicked() {
                     ask = Some(Ask::Open(path.to_string()));
                 }
-                for (mi, m) in matches.iter().take(8).enumerate() {
+                let shown = if collapsed { 0 } else { 8 };
+                for (mi, m) in matches.iter().take(shown).enumerate() {
                     // Out of view (most of 200 notes' lines): its place only.
                     let h = heights.get(&(ri, mi)).copied().unwrap_or(one_row);
                     if !ui.is_rect_visible(egui::Rect::from_min_size(ui.cursor().min, vec2(w, h))) {
@@ -300,7 +326,11 @@ impl SearchPane {
                         .flatten()
                         .filter_map(|r| Some((r.get(0)?.as_u64()? as usize, r.get(1)?.as_u64()? as usize)))
                         .collect();
-                    let resp = snippet_row(ui, look, &item, &mark, text, &ranges);
+                    let resp = if context {
+                        context_row(ui, look, &item, &mark, m, text, &ranges)
+                    } else {
+                        snippet_row(ui, look, &item, &mark, text, &ranges)
+                    };
                     heights.insert((ri, mi), resp.rect.height());
                     if resp.clicked() {
                         ask = Some(Ask::Find(path.to_string(), block));
@@ -309,8 +339,171 @@ impl SearchPane {
                 ui.add_space(4.0);
             }
         });
+        // A result opened: the query is kept among the recent searches.
+        if matches!(ask, Some(Ask::Open(_) | Ask::OpenInNewTab(_) | Ask::Find(..))) {
+            remember(s, &self.query);
+        }
         ask
     }
+
+    /// The pane's options over the results: the order, the query explained, the lines
+    /// collapsed, more context, the results copied (`search.set*`, `search.copyResults`).
+    fn options_row(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
+        let o = &s.options.search;
+        let mut ask = None;
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing.x = 2.0;
+            let button = icon_button(ui, look, EXPLORER, "sort", tr("Change Sort Order"), "", None);
+            let current = o.sort.as_str();
+            egui::Popup::menu(&button).show(|ui| {
+                for (label, order) in crate::shell::SORTS {
+                    if ui.selectable_label(*order == current, tr(label)).clicked() {
+                        ask = Some(Ask::Run("search.setSort", json!({"order": order})));
+                    }
+                }
+            });
+            let toggles = [
+                ("search.setExplain", "info", "Explain Search Term", o.explain),
+                ("search.setCollapsed", "fold-all", "Collapse Results", o.collapsed),
+                ("search.setContext", "eye", "Show More Context", o.context),
+            ];
+            for (id, icon, label, on) in toggles {
+                if icon_button(ui, look, EXPLORER, icon, tr(label), "", Some(on)).clicked() {
+                    ask = Some(Ask::Run(id, json!({"value": !on})));
+                }
+            }
+            if !self.results.is_empty()
+                && icon_button(ui, look, EXPLORER, "copy", tr("Copy Search Results"), "", None).clicked()
+            {
+                ask = Some(Ask::Run("search.copyResults", json!({"query": self.query})));
+            }
+        });
+        ask
+    }
+
+    /// With nothing typed: the recent searches; a click searches again.
+    fn recent(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
+        if s.options.search.recent.is_empty() {
+            return None;
+        }
+        ui.add_space(6.0);
+        ui.horizontal(|ui| {
+            hint(ui, look, EXPLORER, "Recent Searches");
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if icon_button(ui, look, EXPLORER, "x", tr("Clear"), "", None).clicked() {
+                    let _ = s.run("search.recent", &json!({"clear": true}));
+                }
+            });
+        });
+        let mut chosen = None;
+        for q in &s.options.search.recent {
+            if row(ui, look, EXPLORER, &["note"], 0.0, q, "", None).clicked() {
+                chosen = Some(q.clone());
+            }
+        }
+        if let Some(q) = chosen {
+            self.query.clone_from(&q);
+            self.seen.clone_from(&q);
+            s.search_query = q;
+            self.focus = true;
+        }
+        None
+    }
+}
+
+/// The query kept among the recent searches (`search.recent`), best effort.
+fn remember(s: &mut Session, query: &str) {
+    if !query.trim().is_empty() {
+        let _ = s.run("search.recent", &json!({"add": query}));
+    }
+}
+
+/// The query explained in words (`search.global`'s `explain`), one line per part, indented
+/// by depth.
+fn explanation(ui: &mut egui::Ui, look: &mut Look, tree: &Value) {
+    let mut lines = Vec::new();
+    explain_lines(tree, 0, &mut lines);
+    let faint = look.style(&[EXPLORER, Node::with("span", &["hint"])]);
+    let font = look.font(&faint);
+    ui.add_space(4.0);
+    for (depth, text) in lines.iter().take(200) {
+        ui.horizontal(|ui| {
+            ui.add_space(4.0 + 14.0 * (*depth).min(8) as f32);
+            ui.add(egui::Label::new(egui::RichText::new(text).color(color(faint.color)).font(font.clone())).wrap());
+        });
+    }
+    ui.add_space(4.0);
+}
+
+/// The lines of an explanation: a group's words, then its parts one level in.
+fn explain_lines(node: &Value, depth: usize, out: &mut Vec<(usize, String)>) {
+    if depth > 32 {
+        return;
+    }
+    let value = at(node, "value").as_str().unwrap_or("");
+    let line = match at(node, "op").as_str().unwrap_or("") {
+        "all" => tr("Match all of:").to_string(),
+        "any" => tr("Match any of:").to_string(),
+        "not" => tr("Do not match:").to_string(),
+        "text" => pyrite_i18n::fill(tr("Match text {value}"), &[("value", &value)]),
+        "path" => pyrite_i18n::fill(tr("Match path {value}"), &[("value", &value)]),
+        "file" => pyrite_i18n::fill(tr("Match file name {value}"), &[("value", &value)]),
+        "tag" => pyrite_i18n::fill(tr("Match tag {value}"), &[("value", &value)]),
+        "line" => tr("Match within one line:").to_string(),
+        "block" => tr("Match within one block:").to_string(),
+        "section" => tr("Match within one section:").to_string(),
+        "task" => tr("Match within one task:").to_string(),
+        "taskTodo" => tr("Match within one task to do:").to_string(),
+        "taskDone" => tr("Match within one completed task:").to_string(),
+        "property" => {
+            let name = at(node, "name").as_str().unwrap_or("");
+            pyrite_i18n::fill(tr("Match the property {name}"), &[("name", &name)])
+        }
+        _ => return,
+    };
+    let line = if at(node, "caseSensitive").as_bool() == Some(true) {
+        format!("{line} {}", tr("(case sensitive)"))
+    } else {
+        line
+    };
+    out.push((depth, line));
+    for child in at(node, "children").as_array().into_iter().flatten() {
+        explain_lines(child, depth + 1, out);
+    }
+}
+
+/// A matching line with more context: the line before and the line after, fainter, around it.
+fn context_row(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    item: &pyrite_engine::style::ComputedStyle,
+    mark: &pyrite_engine::style::ComputedStyle,
+    m: &Value,
+    text: &str,
+    ranges: &[(usize, usize)],
+) -> egui::Response {
+    let faint = look.style(&[EXPLORER, Node::with("span", &["hint"])]);
+    let font = {
+        let mut f = look.font(item);
+        f.size *= 0.85;
+        f
+    };
+    let side = |ui: &mut egui::Ui, key: &str| {
+        if let Some(t) = m.get(key).and_then(Value::as_str) {
+            ui.horizontal(|ui| {
+                ui.add_space(18.0);
+                ui.add(
+                    egui::Label::new(egui::RichText::new(t).color(color(faint.color)).font(font.clone())).truncate(),
+                );
+            });
+        }
+    };
+    let top = ui.cursor().min;
+    side(ui, "before");
+    let mut resp = snippet_row_rows(ui, look, item, mark, text, ranges, 6);
+    side(ui, "after");
+    resp.rect = egui::Rect::from_min_max(top, egui::pos2(resp.rect.max.x, ui.cursor().min.y));
+    resp
 }
 
 /// One matching line, its hits on the `mark` background, wrapped to two rows at most.
@@ -321,6 +514,19 @@ pub(crate) fn snippet_row(
     mark: &pyrite_engine::style::ComputedStyle,
     text: &str,
     ranges: &[(usize, usize)],
+) -> egui::Response {
+    snippet_row_rows(ui, look, item, mark, text, ranges, 2)
+}
+
+/// [`snippet_row`], wrapped to `rows` rows at most.
+fn snippet_row_rows(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    item: &pyrite_engine::style::ComputedStyle,
+    mark: &pyrite_engine::style::ComputedStyle,
+    text: &str,
+    ranges: &[(usize, usize)],
+    rows: usize,
 ) -> egui::Response {
     let font = {
         let mut f = look.font(item);
@@ -338,7 +544,7 @@ pub(crate) fn snippet_row(
     let w = ui.available_width();
     job.wrap = TextWrapping {
         max_width: (w - 22.0).max(40.0),
-        max_rows: 2,
+        max_rows: rows,
         break_anywhere: false,
         overflow_character: Some('…'),
     };

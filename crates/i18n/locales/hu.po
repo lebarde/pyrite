@@ -3968,3 +3968,72 @@ msgstr "Ez a jelszó nem nyitja meg ezt a PDF-et."
 
 msgid "This PDF is protected by a password."
 msgstr "Ez a PDF jelszóval védett."
+
+msgid "Search › Options"
+msgstr "Keresés › Beállítások"
+
+msgid "Change Sort Order"
+msgstr "Rendezés módosítása"
+
+msgid "Explain Search Term"
+msgstr "Keresési kifejezés magyarázata"
+
+msgid "Collapse Results"
+msgstr "Találatok összecsukása"
+
+msgid "Show More Context"
+msgstr "Több környezet mutatása"
+
+msgid "Copy Search Results"
+msgstr "Keresési találatok másolása"
+
+msgid "Search the Selected Text"
+msgstr "A kijelölt szöveg keresése"
+
+msgid "Recent Searches"
+msgstr "Legutóbbi keresések"
+
+msgid "Match all of:"
+msgstr "Mindegyiknek megfelel:"
+
+msgid "Match any of:"
+msgstr "Bármelyiknek megfelel:"
+
+msgid "Do not match:"
+msgstr "Nem felel meg:"
+
+msgid "Match text {value}"
+msgstr "Megfelel a(z) {value} szövegnek"
+
+msgid "Match path {value}"
+msgstr "Megfelel a(z) {value} útvonalnak"
+
+msgid "Match file name {value}"
+msgstr "Megfelel a(z) {value} fájlnévnek"
+
+msgid "Match tag {value}"
+msgstr "Megfelel a(z) {value} címkének"
+
+msgid "Match within one line:"
+msgstr "Egy soron belül felel meg:"
+
+msgid "Match within one block:"
+msgstr "Egy blokkon belül felel meg:"
+
+msgid "Match within one section:"
+msgstr "Egy szakaszon belül felel meg:"
+
+msgid "Match within one task:"
+msgstr "Egy feladaton belül felel meg:"
+
+msgid "Match within one task to do:"
+msgstr "Egy nyitott feladaton belül felel meg:"
+
+msgid "Match within one completed task:"
+msgstr "Egy elvégzett feladaton belül felel meg:"
+
+msgid "Match the property {name}"
+msgstr "Megfelel a(z) {name} tulajdonságnak"
+
+msgid "(case sensitive)"
+msgstr "(kis- és nagybetűérzékeny)"

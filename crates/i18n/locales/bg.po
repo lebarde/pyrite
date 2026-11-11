@@ -3919,8 +3919,6 @@ msgstr "{n} МБ"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Този файл не е PDF, който Pyrite може да прочете."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Този PDF е защитен с парола, която Pyrite все още не може да отвори."
 
 msgid "This PDF has no pages."
 msgstr "Този PDF няма страници."
@@ -3954,3 +3952,21 @@ msgstr "Текст на PDF"
 
 msgid "Copy Page Text"
 msgstr "Копиране на текста на страницата"
+
+msgid "Password"
+msgstr "Парола"
+
+msgid "Unlock PDF"
+msgstr "Отключване на PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Показване на съдържанието и миниатюрите"
+
+msgid "Pages"
+msgstr "Страници"
+
+msgid "This password doesn't open this PDF."
+msgstr "Тази парола не отваря този PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "Този PDF е защитен с парола."

@@ -3919,8 +3919,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Ova datoteka nije PDF koji Pyrite može pročitati."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Ovaj PDF je zaštićen lozinkom, koju Pyrite još ne može otvoriti."
 
 msgid "This PDF has no pages."
 msgstr "Ovaj PDF nema stranica."
@@ -3954,3 +3952,21 @@ msgstr "Tekst PDF-a"
 
 msgid "Copy Page Text"
 msgstr "Kopiraj tekst stranice"
+
+msgid "Password"
+msgstr "Lozinka"
+
+msgid "Unlock PDF"
+msgstr "Otključaj PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Prikaži sadržaj i minijature"
+
+msgid "Pages"
+msgstr "Stranice"
+
+msgid "This password doesn't open this PDF."
+msgstr "Ova lozinka ne otvara ovaj PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "Ovaj PDF je zaštićen lozinkom."

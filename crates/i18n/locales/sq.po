@@ -3916,8 +3916,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Ky skedar nuk është një PDF që Pyrite di ta lexojë."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Ky PDF është i mbrojtur me fjalëkalim, që Pyrite ende nuk di ta hapë."
 
 msgid "This PDF has no pages."
 msgstr "Ky PDF nuk ka faqe."
@@ -3951,3 +3949,21 @@ msgstr "Teksti i PDF-së"
 
 msgid "Copy Page Text"
 msgstr "Kopjo tekstin e faqes"
+
+msgid "Password"
+msgstr "Fjalëkalimi"
+
+msgid "Unlock PDF"
+msgstr "Zhblloko PDF-në"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Shfaq përmbajtjen dhe miniaturat"
+
+msgid "Pages"
+msgstr "Faqet"
+
+msgid "This password doesn't open this PDF."
+msgstr "Ky fjalëkalim nuk e hap këtë PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "Ky PDF është i mbrojtur me fjalëkalim."

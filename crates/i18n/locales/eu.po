@@ -3918,8 +3918,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Fitxategi hau ez da Pyritek irakur dezakeen PDF bat."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "PDF hau pasahitz batez babestuta dago, eta Pyritek ezin du oraindik ireki."
 
 msgid "This PDF has no pages."
 msgstr "PDF honek ez du orririk."
@@ -3953,3 +3951,21 @@ msgstr "PDFaren testua"
 
 msgid "Copy Page Text"
 msgstr "Kopiatu orriaren testua"
+
+msgid "Password"
+msgstr "Pasahitza"
+
+msgid "Unlock PDF"
+msgstr "Desblokeatu PDFa"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Erakutsi aurkibidea eta miniaturak"
+
+msgid "Pages"
+msgstr "Orriak"
+
+msgid "This password doesn't open this PDF."
+msgstr "Pasahitz honek ez du PDF hau irekitzen."
+
+msgid "This PDF is protected by a password."
+msgstr "PDF hau pasahitz batez babestuta dago."

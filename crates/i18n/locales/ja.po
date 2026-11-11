@@ -3899,8 +3899,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "このファイルは Pyrite が読める PDF ではありません。"
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "この PDF はパスワードで保護されており、Pyrite はまだ開けません。"
 
 msgid "This PDF has no pages."
 msgstr "この PDF にはページがありません。"
@@ -3934,3 +3932,21 @@ msgstr "PDF のテキスト"
 
 msgid "Copy Page Text"
 msgstr "ページのテキストをコピー"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Unlock PDF"
+msgstr "PDF のロックを解除"
+
+msgid "Show Outline and Thumbnails"
+msgstr "アウトラインとサムネイルを表示"
+
+msgid "Pages"
+msgstr "ページ"
+
+msgid "This password doesn't open this PDF."
+msgstr "このパスワードではこの PDF を開けません。"
+
+msgid "This PDF is protected by a password."
+msgstr "この PDF はパスワードで保護されています。"

@@ -25,6 +25,11 @@ pub const MAX_PIXELS: f32 = 16_000_000.0;
 pub const MAX_CHARS: usize = 200_000;
 /// A gap between two letters wider than this share of the letter's height is a space.
 const SPACE_GAP: f64 = 0.25;
+/// Most entries of an outline read, and how deep it goes.
+pub const MAX_OUTLINE: usize = 5_000;
+const MAX_DEPTH: usize = 32;
+/// Most nodes of a names tree walked to find a named destination.
+const MAX_NAME_NODES: usize = 10_000;
 /// Units of an em in hayro's glyph space (`hayro_font::UNITS_PER_EM`, which it doesn't export).
 const GLYPH_UNITS: f64 = 1000.0;
 /// Two letters whose baselines are closer than this share of their height are on one line.
@@ -32,7 +37,8 @@ const SAME_LINE: f64 = 0.5;
 
 /// Why a PDF can't be shown (a window translates these).
 pub const NOT_A_PDF: &str = "This file isn't a PDF Pyrite can read.";
-pub const PROTECTED: &str = "This PDF is protected by a password, which Pyrite can't open yet.";
+pub const PROTECTED: &str = "This PDF is protected by a password.";
+pub const WRONG_PASSWORD: &str = "This password doesn't open this PDF.";
 pub const NO_PAGES: &str = "This PDF has no pages.";
 pub const UNREADABLE: &str = "This PDF couldn't be read.";
 
@@ -66,6 +72,15 @@ pub struct Letter {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PageText {
     pub letters: Vec<Letter>,
+}
+
+/// An entry of a PDF's outline (its bookmarks): a title, the page it leads to (from 0; `None`
+/// when it leads elsewhere), how deep it is (0 at the top).
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
+pub struct OutlineEntry {
+    pub title: String,
+    pub page: Option<usize>,
+    pub depth: usize,
 }
 
 impl PageText {
@@ -122,9 +137,20 @@ fn guarded<T>(f: impl FnOnce() -> T) -> Result<T, String> {
 
 impl PdfFile {
     pub fn read(bytes: Vec<u8>) -> Result<PdfFile, String> {
-        let pdf = guarded(|| Pdf::new(bytes))?.map_err(|e| match e {
-            hayro::hayro_interpret::hayro_syntax::LoadPdfError::Decryption(_) => PROTECTED.to_string(),
-            hayro::hayro_interpret::hayro_syntax::LoadPdfError::Invalid => NOT_A_PDF.to_string(),
+        PdfFile::read_with(bytes, "")
+    }
+
+    /// A PDF opened with a password ("" for none): [`PROTECTED`] when it needs one and gets
+    /// none, [`WRONG_PASSWORD`] when the one given doesn't open it.
+    pub fn read_with(bytes: Vec<u8>, password: &str) -> Result<PdfFile, String> {
+        use hayro::hayro_interpret::hayro_syntax::{DecryptionError, LoadPdfError};
+        let pdf = guarded(|| Pdf::new_with_password(bytes, password))?.map_err(|e| match e {
+            LoadPdfError::Decryption(DecryptionError::PasswordProtected) if password.is_empty() => {
+                PROTECTED.to_string()
+            }
+            LoadPdfError::Decryption(DecryptionError::PasswordProtected) => WRONG_PASSWORD.to_string(),
+            LoadPdfError::Decryption(_) => UNREADABLE.to_string(),
+            LoadPdfError::Invalid => NOT_A_PDF.to_string(),
         })?;
         if pdf.pages().is_empty() {
             return Err(NO_PAGES.into());
@@ -162,6 +188,12 @@ impl PdfFile {
         })
     }
 
+    /// The PDF's outline (bookmarks), in order, each entry with its depth; empty when it has
+    /// none. At most [`MAX_OUTLINE`] entries, 32 deep; a loop is walked once.
+    pub fn outline(&self) -> Vec<OutlineEntry> {
+        guarded(|| outline::read(&self.pdf)).unwrap_or_default()
+    }
+
     /// A page's text, in reading order: its letters gathered into lines, top to bottom, each
     /// line left to right.
     pub fn text(&self, page: usize) -> Result<PageText, String> {
@@ -182,6 +214,149 @@ impl PdfFile {
             device.glyphs
         })?;
         Ok(lines(glyphs))
+    }
+}
+
+mod outline {
+    use std::collections::{HashMap, HashSet};
+
+    use hayro::hayro_interpret::hayro_syntax::Pdf;
+    use hayro::hayro_interpret::hayro_syntax::object::{
+        Array, Dict, MaybeRef, Object, ObjectIdentifier, String as PdfString,
+    };
+
+    use super::{MAX_DEPTH, MAX_NAME_NODES, MAX_OUTLINE, OutlineEntry};
+
+    pub(super) fn read(pdf: &Pdf) -> Vec<OutlineEntry> {
+        let xref = pdf.xref();
+        let Some(root) = xref.get::<Dict<'_>>(xref.root_id()) else { return Vec::new() };
+        let pages: HashMap<ObjectIdentifier, usize> =
+            pdf.pages().iter().enumerate().filter_map(|(i, p)| Some((p.raw().obj_id()?, i))).collect();
+        let Some(first) = root.get::<Dict<'_>>(b"Outlines").and_then(|o| o.get::<Dict<'_>>(b"First")) else {
+            return Vec::new();
+        };
+        let mut out = Vec::new();
+        let mut seen = HashSet::new();
+        walk(&root, &pages, first, 0, &mut seen, &mut out);
+        out
+    }
+
+    fn walk<'a>(
+        root: &Dict<'a>,
+        pages: &HashMap<ObjectIdentifier, usize>,
+        first: Dict<'a>,
+        depth: usize,
+        seen: &mut HashSet<ObjectIdentifier>,
+        out: &mut Vec<OutlineEntry>,
+    ) {
+        let mut item = Some(first);
+        while let Some(node) = item {
+            if out.len() >= MAX_OUTLINE || depth > MAX_DEPTH {
+                return;
+            }
+            // An item reached twice is a loop: stop there.
+            if let Some(id) = node.obj_id()
+                && !seen.insert(id)
+            {
+                return;
+            }
+            let title = node.get::<PdfString<'_>>(b"Title").map(|t| text_string(t.as_bytes())).unwrap_or_default();
+            let target = node
+                .get::<Object<'_>>(b"Dest")
+                .or_else(|| node.get::<Dict<'_>>(b"A").and_then(|a| a.get::<Object<'_>>(b"D")));
+            let page = target.and_then(|t| destination_page(root, pages, t, 0));
+            out.push(OutlineEntry { title: title.trim().to_string(), page, depth });
+            if let Some(child) = node.get::<Dict<'_>>(b"First") {
+                walk(root, pages, child, depth + 1, seen, out);
+            }
+            item = node.get::<Dict<'_>>(b"Next");
+        }
+    }
+
+    /// The page a destination leads to: an array whose first item is the page, a dictionary
+    /// with one under `D`, or a name looked up in the document's named destinations.
+    fn destination_page<'a>(
+        root: &Dict<'a>,
+        pages: &HashMap<ObjectIdentifier, usize>,
+        dest: Object<'a>,
+        hops: u8,
+    ) -> Option<usize> {
+        if hops > 3 {
+            return None;
+        }
+        match dest {
+            Object::Array(a) => match a.raw_iter().next()? {
+                MaybeRef::Ref(r) => pages.get(&r.into()).copied(),
+                // A page number (a destination of another file, or a lax writer's).
+                MaybeRef::NotRef(o) => o.into_number().map(|n| n.as_f64()).filter(|n| *n >= 0.0).map(|n| n as usize),
+            },
+            Object::Dict(d) => destination_page(root, pages, d.get::<Object<'_>>(b"D")?, hops + 1),
+            Object::Name(n) => destination_page(root, pages, named(root, n.as_ref())?, hops + 1),
+            Object::String(s) => destination_page(root, pages, named(root, s.as_bytes())?, hops + 1),
+            _ => None,
+        }
+    }
+
+    /// A named destination: in the catalog's `Dests` (PDF 1.1), else its `Names` › `Dests` tree.
+    fn named<'a>(root: &Dict<'a>, name: &[u8]) -> Option<Object<'a>> {
+        if let Some(found) = root.get::<Dict<'_>>(b"Dests").and_then(|d| d.get::<Object<'_>>(name)) {
+            return Some(found);
+        }
+        let tree = root.get::<Dict<'_>>(b"Names")?.get::<Dict<'_>>(b"Dests")?;
+        let mut stack = vec![tree];
+        let mut walked = 0;
+        while let Some(node) = stack.pop() {
+            walked += 1;
+            if walked > MAX_NAME_NODES {
+                return None;
+            }
+            if let Some(names) = node.get::<Array<'_>>(b"Names") {
+                let mut it = names.flex_iter();
+                while let Some(key) = it.next::<PdfString<'_>>() {
+                    let value = it.next::<Object<'_>>()?;
+                    if key.as_bytes() == name {
+                        return Some(value);
+                    }
+                }
+            }
+            if let Some(kids) = node.get::<Array<'_>>(b"Kids") {
+                stack.extend(kids.iter::<Dict<'_>>());
+            }
+        }
+        None
+    }
+
+    /// A PDF text string: UTF-16 (big or little endian) or UTF-8 after their marks, else
+    /// PDFDocEncoding.
+    pub(super) fn text_string(bytes: &[u8]) -> String {
+        let utf16 = |rest: &[u8], big: bool| {
+            let units = rest
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|c| if big { u16::from_be_bytes(*c) } else { u16::from_le_bytes(*c) });
+            char::decode_utf16(units).map(|c| c.unwrap_or('\u{FFFD}')).collect()
+        };
+        match bytes {
+            [0xFE, 0xFF, rest @ ..] => utf16(rest, true),
+            [0xFF, 0xFE, rest @ ..] => utf16(rest, false),
+            [0xEF, 0xBB, 0xBF, rest @ ..] => String::from_utf8_lossy(rest).into_owned(),
+            _ => bytes.iter().map(|b| doc_char(*b)).collect(),
+        }
+    }
+
+    /// PDFDocEncoding: Latin-1, but for 0x18–0x1F and 0x80–0xA0.
+    fn doc_char(b: u8) -> char {
+        const LOW: [char; 8] = ['˘', 'ˇ', 'ˆ', '˙', '˝', '˛', '˚', '˜'];
+        const HIGH: [char; 33] = [
+            '•', '†', '‡', '…', '—', '–', 'ƒ', '⁄', '‹', '›', '−', '‰', '„', '“', '”', '‘', '’', '‚', '™', 'ﬁ', 'ﬂ',
+            'Ł', 'Œ', 'Š', 'Ÿ', 'Ž', 'ı', 'ł', 'œ', 'š', 'ž', '\u{FFFD}', '€',
+        ];
+        match b {
+            0x18..=0x1F => LOW.get(usize::from(b - 0x18)).copied().unwrap_or('\u{FFFD}'),
+            0x80..=0xA0 => HIGH.get(usize::from(b - 0x80)).copied().unwrap_or('\u{FFFD}'),
+            _ => char::from(b),
+        }
     }
 }
 
@@ -340,6 +515,58 @@ mod tests {
             let _ = p.render(0, 1.0);
             let _ = p.text(0);
         }
+    }
+
+    /// Two pages; an outline: "Intro" (page 1) holding "Été" (a named destination, page 2), then
+    /// "Fin…" (PDFDocEncoding) leading nowhere.
+    const OUTLINED: &[u8] = include_bytes!("testdata/outline.pdf");
+    /// The same, encrypted (AES-128) with the password "sesame" (made with `pdftk`).
+    const LOCKED: &[u8] = include_bytes!("testdata/locked.pdf");
+
+    fn entry(title: &str, page: Option<usize>, depth: usize) -> OutlineEntry {
+        OutlineEntry { title: title.into(), page, depth }
+    }
+
+    #[test]
+    fn an_outline_is_read_with_its_pages_and_depths() {
+        let pdf = PdfFile::read(OUTLINED.to_vec()).unwrap();
+        let want = vec![entry("Intro", Some(0), 0), entry("Été", Some(1), 1), entry("Fin…", None, 0)];
+        assert_eq!(pdf.outline(), want);
+        // A loop (the last entry's next is the first) is walked once.
+        let looped: Vec<u8> = OUTLINED
+            .windows(11)
+            .position(|w| w == b"/Prev 6 0 R")
+            .map(|at| {
+                let mut b = OUTLINED.to_vec();
+                b.splice(at..at + 11, b"/Next 6 0 R".iter().copied());
+                b
+            })
+            .unwrap();
+        assert_eq!(PdfFile::read(looped).unwrap().outline(), want);
+        // A PDF without one.
+        let plain = exported("# Title");
+        assert!(plain.outline().is_empty());
+    }
+
+    #[test]
+    fn a_locked_pdf_opens_with_its_password() {
+        assert_eq!(PdfFile::read(LOCKED.to_vec()).unwrap_err(), PROTECTED);
+        assert_eq!(PdfFile::read_with(LOCKED.to_vec(), "wrong").unwrap_err(), WRONG_PASSWORD);
+        let pdf = PdfFile::read_with(LOCKED.to_vec(), "sesame").unwrap();
+        assert_eq!(pdf.pages(), 2);
+        // Its strings are decrypted.
+        assert_eq!(pdf.outline().first().map(|e| e.title.as_str()), Some("Intro"));
+        // A password given to a PDF without one is ignored.
+        assert_eq!(PdfFile::read_with(OUTLINED.to_vec(), "x").unwrap().pages(), 2);
+    }
+
+    #[test]
+    fn text_strings_are_decoded() {
+        assert_eq!(outline::text_string(b"Plain"), "Plain");
+        assert_eq!(outline::text_string(&[0xFE, 0xFF, 0x00, 0x41, 0x26, 0x3A]), "A☺");
+        assert_eq!(outline::text_string(&[0xFF, 0xFE, 0x41, 0x00]), "A");
+        assert_eq!(outline::text_string(&[0xEF, 0xBB, 0xBF, 0xC3, 0xA9]), "é");
+        assert_eq!(outline::text_string(&[0x8D, b'q', 0x8E, 0xE9, 0xA0, 0x93]), "“q”é€ﬁ");
     }
 
     #[test]

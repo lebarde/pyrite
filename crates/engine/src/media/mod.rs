@@ -72,6 +72,26 @@ impl Zoom {
     }
 }
 
+/// A PDF's password, kept in memory for the tab's life: never shown, saved or written in logs.
+#[derive(Clone, PartialEq, Eq)]
+pub struct Password(String);
+
+impl Password {
+    pub fn new(p: impl Into<String>) -> Password {
+        Password(p.into())
+    }
+
+    pub fn expose(&self) -> &str {
+        &self.0
+    }
+}
+
+impl std::fmt::Debug for Password {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Password(…)")
+    }
+}
+
 /// A media file open in a tab.
 #[derive(Clone, Debug, PartialEq)]
 pub struct MediaView {
@@ -93,6 +113,10 @@ pub struct MediaView {
     pub found: usize,
     /// Each place it is: the page (from 0) and the box, in points from the page's corner.
     pub matches: Vec<(usize, [f32; 4])>,
+    /// The password that opened a protected PDF (`media.unlock`).
+    pub password: Option<Password>,
+    /// The side column of a PDF's outline and thumbnails is shown (`media.showOutline`).
+    pub sidebar: bool,
     /// Bumped by every change a window follows (the page to scroll to).
     pub version: u64,
 }
@@ -116,6 +140,8 @@ impl MediaView {
             find: String::new(),
             found: 0,
             matches: Vec::new(),
+            password: None,
+            sidebar: false,
             version: 0,
         };
         if kind == MediaKind::Pdf {
@@ -125,6 +151,11 @@ impl MediaView {
             }
         }
         Ok(view)
+    }
+
+    /// Its PDF, read (with its password, if one opened it).
+    pub fn read(&self, access: &FileAccess) -> Result<pdf::PdfFile, String> {
+        read_pdf_with(access, &self.path, self.password.as_ref().map_or("", Password::expose))
     }
 
     pub fn bump(&mut self) {
@@ -140,8 +171,13 @@ impl MediaView {
 
 /// A PDF of the vault (or any file the session may read), read.
 pub fn read_pdf(access: &FileAccess, path: &Path) -> Result<pdf::PdfFile, String> {
+    read_pdf_with(access, path, "")
+}
+
+/// The same, with a password ("" for none).
+pub fn read_pdf_with(access: &FileAccess, path: &Path, password: &str) -> Result<pdf::PdfFile, String> {
     let bytes = io::read_bytes(access, path, pdf::MAX_BYTES).map_err(|e| e.to_string())?;
-    pdf::PdfFile::read(bytes)
+    pdf::PdfFile::read_with(bytes, password)
 }
 
 /// An embed's `#page=3&height=400` (Obsidian's): the page (from 1) and the height in points.

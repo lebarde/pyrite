@@ -3917,8 +3917,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Ez a fájl nem olyan PDF, amelyet a Pyrite el tud olvasni."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Ez a PDF jelszóval védett, amelyet a Pyrite még nem tud megnyitni."
 
 msgid "This PDF has no pages."
 msgstr "Ennek a PDF-nek nincsenek oldalai."
@@ -3952,3 +3950,21 @@ msgstr "PDF szövege"
 
 msgid "Copy Page Text"
 msgstr "Oldal szövegének másolása"
+
+msgid "Password"
+msgstr "Jelszó"
+
+msgid "Unlock PDF"
+msgstr "PDF feloldása"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Tartalomjegyzék és bélyegképek megjelenítése"
+
+msgid "Pages"
+msgstr "Oldalak"
+
+msgid "This password doesn't open this PDF."
+msgstr "Ez a jelszó nem nyitja meg ezt a PDF-et."
+
+msgid "This PDF is protected by a password."
+msgstr "Ez a PDF jelszóval védett."

@@ -3916,8 +3916,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Þessi skrá er ekki PDF sem Pyrite getur lesið."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Þessi PDF er varin með lykilorði, sem Pyrite getur ekki enn opnað."
 
 msgid "This PDF has no pages."
 msgstr "Þessi PDF hefur engar síður."
@@ -3951,3 +3949,21 @@ msgstr "Texti PDF"
 
 msgid "Copy Page Text"
 msgstr "Afrita texta síðunnar"
+
+msgid "Password"
+msgstr "Lykilorð"
+
+msgid "Unlock PDF"
+msgstr "Opna PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Sýna efnisyfirlit og smámyndir"
+
+msgid "Pages"
+msgstr "Síður"
+
+msgid "This password doesn't open this PDF."
+msgstr "Þetta lykilorð opnar ekki þessa PDF-skrá."
+
+msgid "This PDF is protected by a password."
+msgstr "Þessi PDF-skrá er varin með lykilorði."

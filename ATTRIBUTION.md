@@ -26,3 +26,5 @@ other proprietary product.
 | `assets/fonts/LibertinusSans-Bold.otf` | The Libertinus Project Authors (Libertinus 7.051, unmodified; a fork of Linux Libertine and Biolinum); the PDF export's text and headings | https://github.com/alerque/libertinus | SIL Open Font License 1.1 |
 | `assets/fonts/LICENSE-Libertinus.txt` | The Libertinus Project Authors | Libertinus 7.051 distribution | the licence text of the fonts above (SIL OFL 1.1) |
 | `assets/pyrite.svg` | Pyrite Team (the owner) | original, made for Pyrite | MIT (as the project) |
+| `crates/engine/src/media/testdata/outline.pdf` | Pyrite's contributors (written by hand for the tests: two blank pages and an outline) | original, made for Pyrite | MIT (as the project) |
+| `crates/engine/src/media/testdata/locked.pdf` | Pyrite's contributors (`outline.pdf` encrypted with `pdftk`, AES-128, password "sesame") | original, made for Pyrite | MIT (as the project) |

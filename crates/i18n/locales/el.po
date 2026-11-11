@@ -3922,8 +3922,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Αυτό το αρχείο δεν είναι PDF που μπορεί να διαβάσει το Pyrite."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Αυτό το PDF προστατεύεται με κωδικό, που το Pyrite δεν μπορεί ακόμη να ανοίξει."
 
 msgid "This PDF has no pages."
 msgstr "Αυτό το PDF δεν έχει σελίδες."
@@ -3957,3 +3955,21 @@ msgstr "Κείμενο PDF"
 
 msgid "Copy Page Text"
 msgstr "Αντιγραφή κειμένου σελίδας"
+
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+msgid "Unlock PDF"
+msgstr "Ξεκλείδωμα PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Εμφάνιση περιεχομένων και μικρογραφιών"
+
+msgid "Pages"
+msgstr "Σελίδες"
+
+msgid "This password doesn't open this PDF."
+msgstr "Αυτός ο κωδικός δεν ανοίγει αυτό το PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "Αυτό το PDF προστατεύεται με κωδικό πρόσβασης."

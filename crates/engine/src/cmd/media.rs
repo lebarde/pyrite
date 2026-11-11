@@ -62,6 +62,20 @@ crate::params! {
 }
 
 crate::params! {
+    pub struct Unlock {
+        /// The PDF's password (kept in memory while the tab is open, never saved).
+        password: String,
+    }
+}
+
+crate::params! {
+    pub struct ShowOutline {
+        /// Show (true) or hide (false) the side column; default: toggle.
+        show: Option<bool>,
+    }
+}
+
+crate::params! {
     pub struct PdfText {
         /// A PDF; default: the active tab's.
         path: Option<String>,
@@ -92,6 +106,18 @@ fn pdf_open(s: &Session) -> Option<&'static str> {
     match s.tab.media.as_ref() {
         Some(m) if m.kind == MediaKind::Pdf && m.pages > 0 => None,
         _ => Some("no PDF is open"),
+    }
+}
+
+fn locked(s: &Session) -> Option<&'static str> {
+    match s.tab.media.as_ref() {
+        Some(m)
+            if m.kind == MediaKind::Pdf
+                && matches!(m.error.as_deref(), Some(media::pdf::PROTECTED | media::pdf::WRONG_PASSWORD)) =>
+        {
+            None
+        }
+        _ => Some("no PDF protected by a password is open"),
     }
 }
 
@@ -157,6 +183,16 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("media.findPrevious", "Find Previous", loc, find_previous)
             .bindings(FIND_PREV_KEYS)
             .when(pdf_open)
+            .keeps_document(),
+        CommandSpec::new("media.showOutline", "Show Outline and Thumbnails", loc, show_outline)
+            .note("toggles the side column of the PDF's outline (bookmarks) and page thumbnails; answers the outline")
+            .example(r#"{"show": true}"#)
+            .when(pdf_open)
+            .keeps_document(),
+        CommandSpec::new("media.unlock", "Unlock PDF", loc, unlock)
+            .note("opens a PDF protected by a password; the password stays in memory while the tab is open")
+            .example(r#"{"password": "sesame"}"#)
+            .when(locked)
             .keeps_document(),
         CommandSpec::new("media.copyText", "Copy Page Text", loc, copy_text)
             .note("the text of the page shown (or `page`, from 1), to the clipboard")
@@ -225,6 +261,8 @@ fn describe(m: &MediaView) -> Value {
         "find": m.find,
         "matches": m.matches.len(),
         "error": m.error,
+        "locked": m.password.is_some(),
+        "sidebar": m.sidebar,
     })
 }
 
@@ -319,6 +357,42 @@ fn last_page(s: &mut Session, _: NoParams) -> CmdResult {
     pages_answer(m)
 }
 
+fn show_outline(s: &mut Session, v: ShowOutline) -> CmdResult {
+    let access = s.access.clone();
+    let m = view(s)?;
+    m.sidebar = v.show.unwrap_or(!m.sidebar);
+    m.bump();
+    let pdf = m.read(&access).map_err(CmdError::Failed)?;
+    let outline: Vec<Value> = pdf
+        .outline()
+        .into_iter()
+        .map(|e| json!({"title": e.title, "page": e.page.map(|p| p + 1), "depth": e.depth}))
+        .collect();
+    Ok(json!({"sidebar": m.sidebar, "outline": outline}))
+}
+
+fn unlock(s: &mut Session, v: Unlock) -> CmdResult {
+    let access = s.access.clone();
+    let m = view(s)?;
+    if v.password.is_empty() {
+        return Err(CmdError::Params("`password` is empty".into()));
+    }
+    match media::read_pdf_with(&access, &m.path, &v.password) {
+        Ok(pdf) => {
+            m.password = Some(media::Password::new(v.password));
+            m.pages = pdf.pages();
+            m.error = None;
+            m.go_to(0);
+            Ok(json!({"pages": m.pages}))
+        }
+        Err(e) => {
+            m.error = Some(e.clone());
+            m.bump();
+            Err(CmdError::Failed(e))
+        }
+    }
+}
+
 fn find(s: &mut Session, v: Find) -> CmdResult {
     let access = s.access.clone();
     let m = view(s)?;
@@ -326,7 +400,7 @@ fn find(s: &mut Session, v: Find) -> CmdResult {
     m.matches.clear();
     m.found = 0;
     if !m.find.is_empty() {
-        let pdf = media::read_pdf(&access, &m.path).map_err(CmdError::Failed)?;
+        let pdf = m.read(&access).map_err(CmdError::Failed)?;
         for page in 0..pdf.pages().min(MAX_PAGES_READ) {
             let Ok(text) = pdf.text(page) else { continue };
             m.matches.extend(text.find(&m.find).into_iter().map(|r| (page, r)));
@@ -397,7 +471,7 @@ fn copy_text(s: &mut Session, v: CopyText) -> CmdResult {
         Some(p) => p - 1,
         None => m.page,
     };
-    let pdf = media::read_pdf(&access, &m.path).map_err(CmdError::Failed)?;
+    let pdf = m.read(&access).map_err(CmdError::Failed)?;
     let text = pdf.text(page).map_err(CmdError::Failed)?.text();
     if text.trim().is_empty() {
         return Err(CmdError::Failed("this page has no text to copy (a scanned page is a picture)".into()));
@@ -417,7 +491,15 @@ fn pdf_text(s: &mut Session, v: PdfText) -> CmdResult {
         return Err(CmdError::Params(format!("{} isn't a PDF", path.display())));
     }
     let path = s.access.check_read(&path)?;
-    let pdf = media::read_pdf(&s.access, &path).map_err(CmdError::Failed)?;
+    // A PDF open in a tab is read with the password that opened it.
+    let password = s
+        .tab
+        .media
+        .as_ref()
+        .filter(|m| m.path == path)
+        .and_then(|m| m.password.as_ref())
+        .map_or(String::new(), |p| p.expose().to_string());
+    let pdf = media::read_pdf_with(&s.access, &path, &password).map_err(CmdError::Failed)?;
     let range = match v.page {
         Some(p) if p == 0 || p > pdf.pages() => {
             return Err(CmdError::Params(format!("`page` is from 1 to {}", pdf.pages())));

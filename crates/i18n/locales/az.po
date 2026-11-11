@@ -3912,8 +3912,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Bu fayl Pyrite-ın oxuya bildiyi PDF deyil."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Bu PDF parol ilə qorunur, Pyrite onu hələ aça bilmir."
 
 msgid "This PDF has no pages."
 msgstr "Bu PDF-də səhifə yoxdur."
@@ -3947,3 +3945,21 @@ msgstr "PDF mətni"
 
 msgid "Copy Page Text"
 msgstr "Səhifə mətnini kopyala"
+
+msgid "Password"
+msgstr "Parol"
+
+msgid "Unlock PDF"
+msgstr "PDF-in kilidini aç"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Məzmunu və miniatürləri göstər"
+
+msgid "Pages"
+msgstr "Səhifələr"
+
+msgid "This password doesn't open this PDF."
+msgstr "Bu parol bu PDF-i açmır."
+
+msgid "This PDF is protected by a password."
+msgstr "Bu PDF parolla qorunur."

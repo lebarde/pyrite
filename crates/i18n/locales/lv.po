@@ -3918,8 +3918,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Šis fails nav PDF, ko Pyrite prot nolasīt."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Šis PDF ir aizsargāts ar paroli, ko Pyrite vēl neprot atvērt."
 
 msgid "This PDF has no pages."
 msgstr "Šim PDF nav lapu."
@@ -3953,3 +3951,21 @@ msgstr "PDF teksts"
 
 msgid "Copy Page Text"
 msgstr "Kopēt lapas tekstu"
+
+msgid "Password"
+msgstr "Parole"
+
+msgid "Unlock PDF"
+msgstr "Atbloķēt PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Rādīt saturu un sīktēlus"
+
+msgid "Pages"
+msgstr "Lapas"
+
+msgid "This password doesn't open this PDF."
+msgstr "Šī parole neatver šo PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "Šis PDF ir aizsargāts ar paroli."

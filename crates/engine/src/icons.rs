@@ -438,6 +438,8 @@ pub const ICONS: &[(&str, &str)] = &[
     ("backlinks", "M6 3h8l4 4v14H6z M14 3v4h4 M2 14h9 M8 11l3 3-3 3"),
     // A ribbon hanging from a bar, notched at the bottom.
     ("bookmark", "M7 3h10v18l-5-4-5 4z"),
+    // A padlock: a body and its shackle.
+    ("lock", "M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4 M12 15v2"),
     ("pin", "M9 3h6l-1 7 4 4H6l4-4z M12 14v7"),
     ("stack", "M4 4h4v16H4z M10 4h10v16H10z"),
     // A die showing five.
@@ -610,6 +612,8 @@ pub fn for_command(id: &str) -> &'static str {
         "bases.query" => "terminal",
         "media.open" | "media.info" => "image",
         "media.zoomIn" => "zoom-in",
+        "media.showOutline" => "sidebar-left",
+        "media.unlock" => "lock",
         "media.zoomOut" => "zoom-out",
         "media.setZoom" => "fit",
         "media.rotate" => "rotate",

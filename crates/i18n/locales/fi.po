@@ -3919,8 +3919,6 @@ msgstr "{n} Mt"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Tämä tiedosto ei ole PDF, jota Pyrite osaa lukea."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Tämä PDF on suojattu salasanalla, jota Pyrite ei vielä osaa avata."
 
 msgid "This PDF has no pages."
 msgstr "Tässä PDF:ssä ei ole sivuja."
@@ -3954,3 +3952,21 @@ msgstr "PDF:n teksti"
 
 msgid "Copy Page Text"
 msgstr "Kopioi sivun teksti"
+
+msgid "Password"
+msgstr "Salasana"
+
+msgid "Unlock PDF"
+msgstr "Avaa PDF:n lukitus"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Näytä sisällys ja pienoiskuvat"
+
+msgid "Pages"
+msgstr "Sivut"
+
+msgid "This password doesn't open this PDF."
+msgstr "Tämä salasana ei avaa tätä PDF:ää."
+
+msgid "This PDF is protected by a password."
+msgstr "Tämä PDF on suojattu salasanalla."

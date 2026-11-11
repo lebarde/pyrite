@@ -3912,8 +3912,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "See fail ei ole PDF, mida Pyrite oskab lugeda."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "See PDF on kaitstud parooliga, mida Pyrite veel avada ei oska."
 
 msgid "This PDF has no pages."
 msgstr "Selles PDF-is pole lehti."
@@ -3947,3 +3945,21 @@ msgstr "PDF-i tekst"
 
 msgid "Copy Page Text"
 msgstr "Kopeeri lehe tekst"
+
+msgid "Password"
+msgstr "Parool"
+
+msgid "Unlock PDF"
+msgstr "Ava PDF-i lukk"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Näita sisukorda ja pisipilte"
+
+msgid "Pages"
+msgstr "Leheküljed"
+
+msgid "This password doesn't open this PDF."
+msgstr "See parool ei ava seda PDF-i."
+
+msgid "This PDF is protected by a password."
+msgstr "See PDF on parooliga kaitstud."

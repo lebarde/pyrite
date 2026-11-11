@@ -3915,8 +3915,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Este ficheiro non é un PDF que Pyrite poida ler."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Este PDF está protexido cun contrasinal, que Pyrite aínda non pode abrir."
 
 msgid "This PDF has no pages."
 msgstr "Este PDF non ten páxinas."
@@ -3950,3 +3948,21 @@ msgstr "Texto do PDF"
 
 msgid "Copy Page Text"
 msgstr "Copiar o texto da páxina"
+
+msgid "Password"
+msgstr "Contrasinal"
+
+msgid "Unlock PDF"
+msgstr "Desbloquear o PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Amosar o índice e as miniaturas"
+
+msgid "Pages"
+msgstr "Páxinas"
+
+msgid "This password doesn't open this PDF."
+msgstr "Este contrasinal non abre este PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "Este PDF está protexido cun contrasinal."

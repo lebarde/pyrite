@@ -3897,8 +3897,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "此文件不是 Pyrite 能读取的 PDF。"
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "此 PDF 受密码保护，Pyrite 暂时无法打开。"
 
 msgid "This PDF has no pages."
 msgstr "此 PDF 没有页面。"
@@ -3932,3 +3930,21 @@ msgstr "PDF 文本"
 
 msgid "Copy Page Text"
 msgstr "复制页面文本"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Unlock PDF"
+msgstr "解锁 PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "显示大纲和缩略图"
+
+msgid "Pages"
+msgstr "页面"
+
+msgid "This password doesn't open this PDF."
+msgstr "此密码无法打开此 PDF。"
+
+msgid "This PDF is protected by a password."
+msgstr "此 PDF 受密码保护。"

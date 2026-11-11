@@ -3925,8 +3925,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Dan il-fajl mhuwiex PDF li Pyrite jaf jaqra."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Dan il-PDF huwa protett b'password, li Pyrite għadu ma jafx jiftaħ."
 
 msgid "This PDF has no pages."
 msgstr "Dan il-PDF m'għandux paġni."
@@ -3960,3 +3958,21 @@ msgstr "Test tal-PDF"
 
 msgid "Copy Page Text"
 msgstr "Ikkopja t-test tal-paġna"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Unlock PDF"
+msgstr "Iftaħ il-PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Uri l-werrej u l-minjaturi"
+
+msgid "Pages"
+msgstr "Paġni"
+
+msgid "This password doesn't open this PDF."
+msgstr "Din il-password ma tiftaħx dan il-PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "Dan il-PDF huwa protett b'password."

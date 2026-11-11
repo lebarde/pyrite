@@ -4122,3 +4122,28 @@ fn media_tabs_draw_and_take_their_keys() {
     assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_locked_pdf_asks_its_password_then_shows_its_outline() {
+    let (dir, mut s) = vault("media-locked");
+    std::fs::write(dir.join("locked.pdf"), include_bytes!("../../engine/src/media/testdata/locked.pdf")).unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "locked.pdf"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    // The password field and its button.
+    h.get_by_label("Unlock PDF");
+    h.state_mut().run("media.unlock", json!({"password": "sesame"}));
+    h.run();
+    assert_eq!(h.state().session.tab.media.as_ref().unwrap().pages, 2);
+    // The side column: the outline's entries, a thumbnail per page; an entry leads to its page.
+    h.state_mut().run("media.showOutline", json!({"show": true}));
+    h.run();
+    h.run();
+    assert_eq!(h.state().media_view.thumbs_len(), 2);
+    h.get_by_label("Été").click();
+    h.run();
+    assert_eq!(h.state().session.tab.media.as_ref().unwrap().page, 1);
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}

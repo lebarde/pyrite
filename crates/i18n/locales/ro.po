@@ -3919,8 +3919,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Acest fișier nu este un PDF pe care Pyrite îl poate citi."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Acest PDF este protejat cu o parolă, pe care Pyrite nu o poate deschide încă."
 
 msgid "This PDF has no pages."
 msgstr "Acest PDF nu are pagini."
@@ -3954,3 +3952,21 @@ msgstr "Textul PDF"
 
 msgid "Copy Page Text"
 msgstr "Copiază textul paginii"
+
+msgid "Password"
+msgstr "Parolă"
+
+msgid "Unlock PDF"
+msgstr "Deblochează PDF-ul"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Afișează cuprinsul și miniaturile"
+
+msgid "Pages"
+msgstr "Pagini"
+
+msgid "This password doesn't open this PDF."
+msgstr "Această parolă nu deschide acest PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "Acest PDF este protejat prin parolă."

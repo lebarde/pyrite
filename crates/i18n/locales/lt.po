@@ -3919,8 +3919,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Šis failas nėra PDF, kurį Pyrite moka perskaityti."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Šis PDF apsaugotas slaptažodžiu, kurio Pyrite dar nemoka atidaryti."
 
 msgid "This PDF has no pages."
 msgstr "Šiame PDF nėra puslapių."
@@ -3954,3 +3952,21 @@ msgstr "PDF tekstas"
 
 msgid "Copy Page Text"
 msgstr "Kopijuoti puslapio tekstą"
+
+msgid "Password"
+msgstr "Slaptažodis"
+
+msgid "Unlock PDF"
+msgstr "Atrakinti PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Rodyti turinį ir miniatiūras"
+
+msgid "Pages"
+msgstr "Puslapiai"
+
+msgid "This password doesn't open this PDF."
+msgstr "Šis slaptažodis neatidaro šio PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "Šis PDF apsaugotas slaptažodžiu."

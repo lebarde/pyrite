@@ -3911,8 +3911,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Berkas ini bukan PDF yang dapat dibaca Pyrite."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "PDF ini dilindungi kata sandi yang belum dapat dibuka Pyrite."
 
 msgid "This PDF has no pages."
 msgstr "PDF ini tidak memiliki halaman."
@@ -3946,3 +3944,21 @@ msgstr "Teks PDF"
 
 msgid "Copy Page Text"
 msgstr "Salin teks halaman"
+
+msgid "Password"
+msgstr "Kata sandi"
+
+msgid "Unlock PDF"
+msgstr "Buka kunci PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Tampilkan kerangka dan gambar mini"
+
+msgid "Pages"
+msgstr "Halaman"
+
+msgid "This password doesn't open this PDF."
+msgstr "Kata sandi ini tidak membuka PDF ini."
+
+msgid "This PDF is protected by a password."
+msgstr "PDF ini dilindungi kata sandi."

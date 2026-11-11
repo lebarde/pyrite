@@ -9,7 +9,7 @@ use std::path::PathBuf;
 
 use egui::{Color32, Rect, Sense, TextureHandle, pos2, vec2};
 use pyrite_engine::Session;
-use pyrite_engine::media::pdf::PdfFile;
+use pyrite_engine::media::pdf::{OutlineEntry, PdfFile};
 use pyrite_engine::media::{MediaKind, MediaView, Zoom};
 use pyrite_engine::style::Node;
 use pyrite_i18n::{fill, tr};
@@ -29,6 +29,11 @@ const SCALE_BUCKET: f32 = 1.15;
 const MARGIN: f32 = 16.0;
 /// Largest side of a decoded picture, in pixels.
 const MAX_SIDE: u32 = 8192;
+/// The side column of a PDF's outline and thumbnails: its width, and a thumbnail's.
+const SIDEBAR: f32 = 220.0;
+const THUMB: f32 = 120.0;
+/// Thumbnails kept as textures (those far from what shows go beyond).
+const KEPT_THUMBS: usize = 60;
 
 /// What the tab asks the window to do.
 pub enum MediaAsk {
@@ -44,12 +49,16 @@ struct PageTex {
 /// What a media tab keeps between frames, for the file it shows.
 #[derive(Default)]
 pub struct MediaPane {
-    /// The file and the vault's files' version the rest was read for.
-    key: Option<(PathBuf, u64)>,
+    /// The file, the vault's files' version and whether a password opened it: what the rest
+    /// was read for.
+    key: Option<(PathBuf, u64, bool)>,
     picture: Option<Result<TextureHandle, String>>,
     pdf: Option<Result<PdfFile, String>>,
     sizes: Vec<(f32, f32)>,
     pages: HashMap<usize, PageTex>,
+    outline: Vec<OutlineEntry>,
+    thumbs: HashMap<usize, TextureHandle>,
+    password_field: String,
     /// The view's version the scroll position follows.
     followed: Option<u64>,
     /// A page the scroll reached on its own: the engine is told, the view doesn't jump to it.
@@ -89,6 +98,12 @@ fn turned(size: (f32, f32), turns: u8) -> (f32, f32) {
 }
 
 impl MediaPane {
+    /// Thumbnails drawn (for tests).
+    #[cfg(test)]
+    pub fn thumbs_len(&self) -> usize {
+        self.thumbs.len()
+    }
+
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Vec<MediaAsk> {
         let mut asks = Vec::new();
         let Some(m) = s.tab.media.as_ref() else { return asks };
@@ -121,7 +136,7 @@ impl MediaPane {
 
     /// Read the file again when another one is shown, or the vault's files changed.
     fn load(&mut self, ctx: &egui::Context, s: &Session, m: &MediaView) {
-        let key = (m.path.clone(), s.files_version);
+        let key = (m.path.clone(), s.files_version, m.password.is_some());
         if self.key.as_ref() == Some(&key) {
             return;
         }
@@ -139,9 +154,10 @@ impl MediaPane {
                 }));
             }
             MediaKind::Pdf => {
-                let read = pyrite_engine::media::read_pdf(&s.access, &m.path);
+                let read = m.read(&s.access);
                 if let Ok(pdf) = &read {
                     self.sizes = (0..pdf.pages()).map(|p| pdf.page_size(p).unwrap_or((595.0, 842.0))).collect();
+                    self.outline = pdf.outline();
                 }
                 self.pdf = Some(read);
             }
@@ -159,6 +175,13 @@ impl MediaPane {
             ui.horizontal_wrapped(|ui| {
                 ui.style_mut().visuals.override_text_color = Some(tint(bar.color, &bar));
                 if m.kind == MediaKind::Pdf && m.pages > 0 {
+                    if crate::button::IconButton::new(MEDIA, "sidebar-left", tr("Show Outline and Thumbnails"), 26.0)
+                        .on(Some(m.sidebar))
+                        .show(ui, look)
+                        .clicked()
+                    {
+                        asks.push(MediaAsk::Run("media.showOutline", json!({})));
+                    }
                     if button(ui, look, "arrow-left", tr("Previous Page")) {
                         asks.push(MediaAsk::Run("media.previousPage", json!({})));
                     }
@@ -288,7 +311,7 @@ impl MediaPane {
         });
     }
 
-    /// The PDF's pages, one under the other; the page at the view's middle is the current one.
+    /// A PDF: its side column (when shown) and its pages.
     fn document(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, asks: &mut Vec<MediaAsk>) {
         let pdf = match self.pdf.as_ref() {
             Some(Ok(p)) => p.clone(),
@@ -298,6 +321,113 @@ impl MediaPane {
             }
             None => return,
         };
+        if !m.sidebar {
+            return self.pages_view(ui, look, m, &pdf, asks);
+        }
+        let full = ui.available_rect_before_wrap();
+        let width = SIDEBAR.min(full.width() * 0.4);
+        let left = Rect::from_min_size(full.min, vec2(width, full.height()));
+        let right = Rect::from_min_max(pos2(left.right(), full.top()), full.max);
+        let mut side = ui.new_child(egui::UiBuilder::new().max_rect(left));
+        self.sidebar(&mut side, look, m, &pdf, asks);
+        let mut main = ui.new_child(egui::UiBuilder::new().max_rect(right));
+        self.pages_view(&mut main, look, m, &pdf, asks);
+        ui.allocate_rect(full, Sense::hover());
+    }
+
+    /// The outline (each entry leads to its page) and a thumbnail of each page.
+    fn sidebar(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, pdf: &PdfFile, asks: &mut Vec<MediaAsk>) {
+        let bar = look.style(&[MEDIA, Node::new("bar")]);
+        let page_style = look.style(&[MEDIA, Node::new("page")]);
+        let current_style = look.style(&[MEDIA, Node::with("page", &["is-current"])]);
+        ui.painter().rect_filled(ui.max_rect(), 0.0, color(bar.background));
+        let ppp = ui.ctx().pixels_per_point();
+        let mut rendered = false;
+        let mut seen: Vec<usize> = Vec::new();
+        egui::ScrollArea::vertical().id_salt(("media-side", &m.path)).auto_shrink([false, false]).show(ui, |ui| {
+            ui.style_mut().visuals.override_text_color = Some(tint(bar.color, &bar));
+            ui.add_space(8.0);
+            if !self.outline.is_empty() {
+                ui.strong(tr("Outline"));
+                for e in &self.outline {
+                    ui.horizontal(|ui| {
+                        ui.add_space(8.0 + 12.0 * e.depth.min(8) as f32);
+                        let here = e.page == Some(m.page);
+                        let title = if e.title.is_empty() { "—" } else { e.title.as_str() };
+                        let label = ui.add_enabled(e.page.is_some(), egui::Button::selectable(here, title).truncate());
+                        if let (true, Some(p)) = (label.clicked(), e.page) {
+                            asks.push(MediaAsk::Run("media.goToPage", json!({"page": p + 1})));
+                        }
+                    });
+                }
+                ui.add_space(8.0);
+                ui.separator();
+            }
+            ui.strong(tr("Pages"));
+            for (i, size) in self.sizes.iter().enumerate() {
+                let (w, h) = turned(*size, m.turns);
+                let scale = THUMB / w.max(1.0);
+                ui.add_space(6.0);
+                let (row, click) = ui.allocate_exact_size(vec2(ui.available_width(), h * scale + 18.0), Sense::click());
+                let at = Rect::from_min_size(pos2(row.center().x - THUMB / 2.0, row.top()), vec2(THUMB, h * scale));
+                if ui.is_rect_visible(row) {
+                    seen.push(i);
+                    if let std::collections::hash_map::Entry::Vacant(slot) = self.thumbs.entry(i) {
+                        if rendered {
+                            ui.ctx().request_repaint();
+                        } else if let Ok(r) = pdf.render(i, scale * ppp) {
+                            rendered = true;
+                            let img = egui::ColorImage::from_rgba_premultiplied(
+                                [r.width as usize, r.height as usize],
+                                &r.rgba,
+                            );
+                            let tex = ui.ctx().load_texture(
+                                format!("pdf-thumb:{}:{i}", m.path.display()),
+                                img,
+                                egui::TextureOptions::LINEAR,
+                            );
+                            slot.insert(tex);
+                        }
+                    }
+                    let painter = ui.painter();
+                    painter.rect_filled(at, 0.0, Color32::WHITE);
+                    if let Some(t) = self.thumbs.get(&i) {
+                        paint_turned(painter, t.id(), at, m.turns);
+                    }
+                    let st = if i == m.page { &current_style } else { &page_style };
+                    let mut frame = (**st).clone();
+                    frame.background.a = 0;
+                    paint_box(painter, at, &frame);
+                    painter.text(
+                        pos2(row.center().x, at.bottom() + 9.0),
+                        egui::Align2::CENTER_CENTER,
+                        (i + 1).to_string(),
+                        egui::FontId::proportional(11.0),
+                        tint(bar.color, &bar),
+                    );
+                }
+                if click.clicked() {
+                    asks.push(MediaAsk::Run("media.goToPage", json!({"page": i + 1})));
+                }
+            }
+            ui.add_space(8.0);
+        });
+        if self.thumbs.len() > KEPT_THUMBS {
+            let lo = seen.first().copied().unwrap_or(0).saturating_sub(4);
+            let hi = seen.last().copied().unwrap_or(0) + 4;
+            self.thumbs.retain(|p, _| (lo..=hi).contains(p));
+        }
+    }
+
+    /// The PDF's pages, one under the other; the page at the view's middle is the current one.
+    fn pages_view(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        m: &MediaView,
+        pdf: &PdfFile,
+        asks: &mut Vec<MediaAsk>,
+    ) {
         let page_style = look.style(&[MEDIA, Node::new("page")]);
         let current_style = look.style(&[MEDIA, Node::with("page", &["is-current"])]);
         let found_style = look.style(&[MEDIA, Node::new("found")]);
@@ -404,11 +534,28 @@ impl MediaPane {
 
     /// A file it can't show: why, and a way to open it elsewhere.
     fn failed(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, why: &str, asks: &mut Vec<MediaAsk>) {
+        use pyrite_engine::media::pdf;
         let st = look.style(&[MEDIA, Node::with("group", &["error"])]);
+        // A wrong password tried since: that's the reason now.
+        let why = m.error.as_deref().filter(|e| *e == pdf::WRONG_PASSWORD).unwrap_or(why);
         ui.add_space(MARGIN * 2.0);
         ui.vertical_centered(|ui| {
             ui.colored_label(tint(st.color, &st), reason(why));
             ui.add_space(8.0);
+            if why == pdf::PROTECTED || why == pdf::WRONG_PASSWORD {
+                let field = ui.add(
+                    egui::TextEdit::singleline(&mut self.password_field)
+                        .password(true)
+                        .hint_text(tr("Password"))
+                        .desired_width(200.0),
+                );
+                let entered = field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                if (ui.button(tr("Unlock PDF")).clicked() || entered) && !self.password_field.is_empty() {
+                    let password = std::mem::take(&mut self.password_field);
+                    asks.push(MediaAsk::Run("media.unlock", json!({"password": password})));
+                }
+                ui.add_space(8.0);
+            }
             if ui.button(tr("Open in Default App")).clicked() {
                 asks.push(MediaAsk::Run("file.openInDefaultApp", json!({"path": m.path})));
             }
@@ -443,7 +590,8 @@ pub fn reason(why: &str) -> String {
     use pyrite_engine::media::pdf;
     match why {
         pdf::NOT_A_PDF => tr("This file isn't a PDF Pyrite can read.").to_string(),
-        pdf::PROTECTED => tr("This PDF is protected by a password, which Pyrite can't open yet.").to_string(),
+        pdf::PROTECTED => tr("This PDF is protected by a password.").to_string(),
+        pdf::WRONG_PASSWORD => tr("This password doesn't open this PDF.").to_string(),
         pdf::NO_PAGES => tr("This PDF has no pages.").to_string(),
         pdf::UNREADABLE => tr("This PDF couldn't be read.").to_string(),
         other => fill(tr("This file can't be shown: {why}"), &[("why", &other)]),

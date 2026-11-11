@@ -96,3 +96,32 @@ fn a_picture_a_sound_and_a_broken_pdf_open_in_tabs() {
     s.run("file.rename", &json!({"from": "notes/pic.png", "to": "notes/photo.png"})).unwrap();
     assert!(s.tab.media.as_ref().unwrap().path.ends_with("photo.png"));
 }
+
+#[test]
+fn a_locked_pdf_is_unlocked_and_its_outline_shown() {
+    let (dir, mut s) = temp_vault("media-locked");
+    std::fs::write(dir.join("notes/locked.pdf"), include_bytes!("../media/testdata/locked.pdf")).unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let r = s.run("file.open", &json!({"path": "notes/locked.pdf"})).unwrap();
+    assert_eq!(r["error"], crate::media::pdf::PROTECTED, "{r}");
+    assert!(s.run("media.nextPage", &json!({})).is_err(), "nothing to page through yet");
+    assert!(s.run("media.unlock", &json!({"password": "wrong"})).is_err());
+    let u = s.run("media.unlock", &json!({"password": "sesame"})).unwrap();
+    assert_eq!(u["pages"], 2);
+    let info = s.run("media.info", &json!({})).unwrap();
+    assert_eq!(info["locked"], true);
+    assert!(info["error"].is_null());
+    assert!(!format!("{:?}", s.tab.media).contains("sesame"), "the password never shows");
+    assert!(s.run("media.unlock", &json!({"password": "sesame"})).is_err(), "open already");
+    // Searching and the outline read it with the password.
+    let o = s.run("media.showOutline", &json!({})).unwrap();
+    assert_eq!(o["sidebar"], true);
+    assert_eq!(o["outline"][0], json!({"title": "Intro", "page": 1, "depth": 0}));
+    assert_eq!(o["outline"][1], json!({"title": "Été", "page": 2, "depth": 1}));
+    assert!(o["outline"][2]["page"].is_null());
+    assert_eq!(s.run("media.showOutline", &json!({})).unwrap()["sidebar"], false, "toggled");
+    assert_eq!(s.run("media.showOutline", &json!({"show": true})).unwrap()["sidebar"], true);
+    assert_eq!(s.run("media.find", &json!({"text": "x"})).unwrap()["matches"], 0);
+    let t = s.run("media.pdfText", &json!({"path": "notes/locked.pdf"})).unwrap();
+    assert_eq!(t["pages"], 2);
+}

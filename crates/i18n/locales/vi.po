@@ -3907,8 +3907,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Tệp này không phải là PDF mà Pyrite đọc được."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "PDF này được bảo vệ bằng mật khẩu mà Pyrite chưa mở được."
 
 msgid "This PDF has no pages."
 msgstr "PDF này không có trang nào."
@@ -3942,3 +3940,21 @@ msgstr "Văn bản PDF"
 
 msgid "Copy Page Text"
 msgstr "Sao chép văn bản của trang"
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "Unlock PDF"
+msgstr "Mở khóa PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Hiện mục lục và hình thu nhỏ"
+
+msgid "Pages"
+msgstr "Trang"
+
+msgid "This password doesn't open this PDF."
+msgstr "Mật khẩu này không mở được PDF này."
+
+msgid "This PDF is protected by a password."
+msgstr "PDF này được bảo vệ bằng mật khẩu."

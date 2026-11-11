@@ -3929,8 +3929,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Ní PDF é an comhad seo is féidir le Pyrite a léamh."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Tá an PDF seo cosanta ag pasfhocal, nach féidir le Pyrite a oscailt fós."
 
 msgid "This PDF has no pages."
 msgstr "Níl aon leathanach sa PDF seo."
@@ -3964,3 +3962,21 @@ msgstr "Téacs an PDF"
 
 msgid "Copy Page Text"
 msgstr "Cóipeáil téacs an leathanaigh"
+
+msgid "Password"
+msgstr "Pasfhocal"
+
+msgid "Unlock PDF"
+msgstr "Díghlasáil an PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Taispeáin an imlíne agus na mionsamhlacha"
+
+msgid "Pages"
+msgstr "Leathanaigh"
+
+msgid "This password doesn't open this PDF."
+msgstr "Ní osclaíonn an pasfhocal seo an PDF seo."
+
+msgid "This PDF is protected by a password."
+msgstr "Tá an PDF seo cosanta le pasfhocal."

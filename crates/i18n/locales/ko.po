@@ -3898,8 +3898,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "이 파일은 Pyrite가 읽을 수 있는 PDF가 아닙니다."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "이 PDF는 암호로 보호되어 있어 Pyrite가 아직 열 수 없습니다."
 
 msgid "This PDF has no pages."
 msgstr "이 PDF에는 페이지가 없습니다."
@@ -3933,3 +3931,21 @@ msgstr "PDF 텍스트"
 
 msgid "Copy Page Text"
 msgstr "페이지 텍스트 복사"
+
+msgid "Password"
+msgstr "비밀번호"
+
+msgid "Unlock PDF"
+msgstr "PDF 잠금 해제"
+
+msgid "Show Outline and Thumbnails"
+msgstr "개요 및 축소판 표시"
+
+msgid "Pages"
+msgstr "페이지"
+
+msgid "This password doesn't open this PDF."
+msgstr "이 비밀번호로는 이 PDF를 열 수 없습니다."
+
+msgid "This PDF is protected by a password."
+msgstr "이 PDF는 비밀번호로 보호되어 있습니다."

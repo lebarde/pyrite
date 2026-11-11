@@ -4015,8 +4015,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Este archivo no es un PDF que Pyrite pueda leer."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Este PDF está protegido con contraseña, que Pyrite aún no puede abrir."
 
 msgid "This PDF has no pages."
 msgstr "Este PDF no tiene páginas."
@@ -4050,3 +4048,21 @@ msgstr "Texto del PDF"
 
 msgid "Copy Page Text"
 msgstr "Copiar el texto de la página"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Unlock PDF"
+msgstr "Desbloquear PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Mostrar índice y miniaturas"
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "This password doesn't open this PDF."
+msgstr "Esta contraseña no abre este PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "Este PDF está protegido con contraseña."

@@ -3916,8 +3916,6 @@ msgstr "{n} ՄԲ"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Այս ֆայլը PDF չէ, որը Pyrite-ը կարող է կարդալ։"
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Այս PDF-ը պաշտպանված է գաղտնաբառով, որը Pyrite-ը դեռ չի կարող բացել։"
 
 msgid "This PDF has no pages."
 msgstr "Այս PDF-ում էջեր չկան։"
@@ -3951,3 +3949,21 @@ msgstr "PDF-ի տեքստ"
 
 msgid "Copy Page Text"
 msgstr "Պատճենել էջի տեքստը"
+
+msgid "Password"
+msgstr "Գաղտնաբառ"
+
+msgid "Unlock PDF"
+msgstr "Ապակողպել PDF-ը"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Ցույց տալ բովանդակությունը և մանրապատկերները"
+
+msgid "Pages"
+msgstr "Էջեր"
+
+msgid "This password doesn't open this PDF."
+msgstr "Այս գաղտնաբառը չի բացում այս PDF-ը։"
+
+msgid "This PDF is protected by a password."
+msgstr "Այս PDF-ը պաշտպանված է գաղտնաբառով։"

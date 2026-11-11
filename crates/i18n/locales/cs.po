@@ -3916,8 +3916,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Tento soubor není PDF, které Pyrite umí přečíst."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Toto PDF je chráněno heslem, které Pyrite zatím neumí otevřít."
 
 msgid "This PDF has no pages."
 msgstr "Toto PDF nemá žádné stránky."
@@ -3951,3 +3949,21 @@ msgstr "Text PDF"
 
 msgid "Copy Page Text"
 msgstr "Kopírovat text stránky"
+
+msgid "Password"
+msgstr "Heslo"
+
+msgid "Unlock PDF"
+msgstr "Odemknout PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Zobrazit osnovu a miniatury"
+
+msgid "Pages"
+msgstr "Stránky"
+
+msgid "This password doesn't open this PDF."
+msgstr "Toto heslo tento PDF neotevře."
+
+msgid "This PDF is protected by a password."
+msgstr "Tento PDF je chráněn heslem."

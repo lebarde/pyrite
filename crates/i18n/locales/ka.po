@@ -3913,8 +3913,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "ეს ფაილი არ არის PDF, რომლის წაკითხვაც Pyrite-ს შეუძლია."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "ეს PDF დაცულია პაროლით, რომლის გახსნაც Pyrite-ს ჯერ არ შეუძლია."
 
 msgid "This PDF has no pages."
 msgstr "ამ PDF-ს გვერდები არ აქვს."
@@ -3948,3 +3946,21 @@ msgstr "PDF-ის ტექსტი"
 
 msgid "Copy Page Text"
 msgstr "გვერდის ტექსტის კოპირება"
+
+msgid "Password"
+msgstr "პაროლი"
+
+msgid "Unlock PDF"
+msgstr "PDF-ის განბლოკვა"
+
+msgid "Show Outline and Thumbnails"
+msgstr "სარჩევისა და მინიატურების ჩვენება"
+
+msgid "Pages"
+msgstr "გვერდები"
+
+msgid "This password doesn't open this PDF."
+msgstr "ეს პაროლი ამ PDF-ს ვერ ხსნის."
+
+msgid "This PDF is protected by a password."
+msgstr "ეს PDF პაროლით არის დაცული."

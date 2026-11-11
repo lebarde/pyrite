@@ -3921,8 +3921,6 @@ msgstr "{n} MB"
 msgid "This file isn't a PDF Pyrite can read."
 msgstr "Ang file na ito ay hindi PDF na kayang basahin ng Pyrite."
 
-msgid "This PDF is protected by a password, which Pyrite can't open yet."
-msgstr "Ang PDF na ito ay protektado ng password na hindi pa kayang buksan ng Pyrite."
 
 msgid "This PDF has no pages."
 msgstr "Walang pahina ang PDF na ito."
@@ -3956,3 +3954,21 @@ msgstr "Teksto ng PDF"
 
 msgid "Copy Page Text"
 msgstr "Kopyahin ang teksto ng pahina"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Unlock PDF"
+msgstr "I-unlock ang PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "Ipakita ang balangkas at mga thumbnail"
+
+msgid "Pages"
+msgstr "Mga pahina"
+
+msgid "This password doesn't open this PDF."
+msgstr "Hindi nabubuksan ng password na ito ang PDF na ito."
+
+msgid "This PDF is protected by a password."
+msgstr "Protektado ng password ang PDF na ito."

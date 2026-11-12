@@ -4017,3 +4017,9 @@ msgstr "匹配属性 {name}"
 
 msgid "(case sensitive)"
 msgstr "（区分大小写）"
+
+msgid "Search the Whole Vault"
+msgstr "搜索整个仓库"
+
+msgid "In {note}"
+msgstr "在 {note} 中"

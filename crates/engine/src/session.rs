@@ -145,6 +145,9 @@ pub struct Session {
     /// What the search pane looks for (`workspace.showSearch {"query"}`; the pane runs
     /// `search.global` with it).
     pub search_query: String,
+    /// Where the search pane looks: one note (`find.find`, Mod+F: the open one), or the whole
+    /// vault (`None`: `workspace.showSearch`, Mod+Shift+F). `search.setScope` changes it.
+    pub search_file: Option<pyrite_model::VaultPath>,
     /// The vault's options: files and links, templates (`files.*`, `templates.*`).
     pub options: crate::options::Options,
     /// The types chosen for property names, by lowercase name ([`crate::properties`]).
@@ -256,6 +259,7 @@ impl Session {
             workspace: Workspace::default(),
             graph_filters: crate::graph_view::GraphQuery::default(),
             search_query: String::new(),
+            search_file: None,
             agents: crate::agents::AgentLog::default(),
             window_request: None,
             tabs: crate::tabs::Tabs::default(),

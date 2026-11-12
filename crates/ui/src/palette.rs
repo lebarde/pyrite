@@ -166,26 +166,16 @@ impl App {
         params::form(&shape, &serde_json::from_str(json).unwrap_or(Value::Null))
     }
 
-    /// Choose a folder of the vault to move a note into (`vault.moveFile`).
+    /// Choose the folder to move a file into: `vault.moveFile` answers the vault's folders, the
+    /// same list as from the palette (`Shows::Picks`).
     pub(crate) fn ask_move(&mut self, path: String) {
-        let items = self
-            .session
-            .run("vault.folders", &json!({}))
-            .ok()
-            .and_then(|r| r.get("folders").and_then(Value::as_array).cloned())
-            .unwrap_or_default()
-            .iter()
-            .filter_map(|f| f.as_str().map(String::from))
-            .collect();
-        let choices = Choices {
-            command: "vault.moveFile",
-            param: "folder",
-            hint: "Move to a folder…",
-            items,
-            base: json!({"from": path}),
-            folders: true,
-        };
-        self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
+        let params = json!({"from": path});
+        match self.session.run("vault.moveFile", &params) {
+            Ok(answer) => {
+                self.choose_from("vault.moveFile", "folder", pyrite_engine::shows::List::Folders, &params, &answer)
+            }
+            Err(e) => self.session.status = e.to_string(),
+        }
     }
 
     /// Choose a folder to move several files and folders into (`files.moveDragged`).
@@ -257,6 +247,8 @@ impl App {
             .registry()
             .all()
             .iter()
+            // One way to do one thing: a command reached through another isn't listed.
+            .filter(|spec| spec.palette)
             .filter_map(|spec| {
                 // The label in the user's language first, then the English one and the id.
                 let label = pyrite_engine::fuzzy::score(q, tr(spec.label)).map(|m| m.score.saturating_add(10));

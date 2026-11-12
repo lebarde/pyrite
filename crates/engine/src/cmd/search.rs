@@ -9,8 +9,8 @@ use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, params};
 
 params! {
     pub struct Find {
-        /// The text to find.
-        query: String,
+        /// The text to find. Default: the selected text (on one line), else the pane's query.
+        query: Option<String>,
         case_sensitive: Option<bool> = false,
     }
 }
@@ -56,16 +56,26 @@ params! {
         context: Option<bool>,
         /// The query explained (`explain`: see `search.setExplain`); default: the pane's.
         explain: Option<bool>,
+        /// Only this note (its path in the vault); default: the whole vault.
+        file: Option<String>,
+    }
+}
+
+params! {
+    pub struct Scope {
+        /// The note the search pane looks in (its path in the vault); none: the whole vault.
+        file: Option<String>,
     }
 }
 
 /// How the notes a search finds are given: their order, the context around their lines, the
-/// query explained.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
+/// query explained, and where it looks (one note, or the whole vault).
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Shape {
     pub sort: crate::options::FileSort,
     pub context: bool,
     pub explain: bool,
+    pub file: Option<VaultPath>,
 }
 
 const MAX_SEARCH_RESULTS: usize = 1_000;
@@ -73,14 +83,31 @@ const MAX_SEARCH_RESULTS: usize = 1_000;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("find.find", "Find in File", "Search › In File", find_in_file)
+            .note("the search pane, on the open note only; F3 goes from one match to the next (`search.next`)")
+            .shows(Shows::SearchField)
             .key("Mod+F")
             .example(r#"{"query": "Pyrite"}"#)
+            .keeps_document(),
+        CommandSpec::new("search.next", "Find Next", "Search › In File", find_next)
+            .note("the next match of the search pane's query: in the open note after the caret, then in the next note found (or again from the top, on one note)")
+            .shows(Shows::Reveal)
+            .key("F3")
+            .keeps_document(),
+        CommandSpec::new("search.previous", "Find Previous", "Search › In File", find_previous)
+            .note("the match before the caret, then in the note found before")
+            .shows(Shows::Reveal)
+            .key("Shift+F3")
+            .keeps_document(),
+        CommandSpec::new("search.setScope", "Search the Whole Vault", "Search › Vault", set_scope)
+            .note("where the search pane looks: `file`, one note; none, the whole vault")
+            .shows(Shows::SearchField)
             .keeps_document(),
         CommandSpec::new("find.replace", "Replace in File", "Search › In File", replace_in_file)
             .key("Mod+H")
             .example(r#"{"find": "Pyrite", "replace": "Pyrite App", "all": false}"#),
         CommandSpec::new("search.tags", "Search Tags", "Search › Tags", search_tags)
-            .note("with a tag: its notes; without: every tag, and `counts`: each tag and nested-tag parent with its number of notes")
+            .note("with a tag: its notes; without: every tag, and `counts`: each tag and nested-tag parent with its number of notes. The window searches a tag in the search pane (`tag:#name`)")
+            .not_in_palette()
             .example(r#"{"tag": "project"}"#)
             .keeps_document(),
         CommandSpec::new("nav.quickSwitcher", "Open Quick Switcher", "Search › Quick Switcher", quick_switcher)
@@ -89,6 +116,8 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"query": "Note"}"#)
             .keeps_document(),
         CommandSpec::new("search.global", "Search in Vault", "Search › Vault", search_global)
+            .note("the notes found, for agents and the search pane, which shows them (Search in All Files, `workspace.showSearch`)")
+            .not_in_palette()
             .example(r#"{"query": "Pyrite"}"#)
             .keeps_document(),
     ]
@@ -173,6 +202,10 @@ fn search_global(s: &mut Session, v: Global) -> CmdResult {
         sort: v.sort.unwrap_or(pane.sort),
         context: v.context.unwrap_or(pane.context),
         explain: v.explain.unwrap_or(pane.explain),
+        file: match v.file.as_deref() {
+            Some(f) => Some(VaultPath::new(f)?),
+            None => None,
+        },
     };
     search_shaped(s, &v.query, v.case_sensitive.unwrap_or(false), v.limit.unwrap_or(200), shape)
 }
@@ -199,6 +232,9 @@ pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize,
     let limit = limit.clamp(1, MAX_SEARCH_RESULTS);
     let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
     let mut notes = vault_notes(s);
+    if let Some(only) = &shape.file {
+        notes.retain(|n| n == only);
+    }
     // Excluded files stay out of search.
     let excluded = crate::excluded::Filter::of(s);
     notes.retain(|n| !excluded.hides(n.as_str()));
@@ -311,86 +347,144 @@ pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize,
     Ok(answer)
 }
 
-/// Where `query` occurs in `text`, as byte ranges of `text`, not overlapping. Without case,
-/// the characters are compared lowercased one by one on the text itself: lowercasing the whole
-/// line first moves the offsets after a character whose lowercase is longer (`İ`).
-fn occurrences(text: &str, query: &str, case_sensitive: bool) -> Vec<(usize, usize)> {
-    if case_sensitive {
-        return text.match_indices(query).map(|(i, m)| (i, i + m.len())).collect();
-    }
-    let want: Vec<char> = query.chars().flat_map(char::to_lowercase).collect();
-    if want.is_empty() {
-        return Vec::new();
-    }
-    let mut out = Vec::new();
-    let mut from = 0usize;
-    for (start, _) in text.char_indices() {
-        if start < from {
-            continue;
+/// Mod+F: the search pane, on the open note only (Obsidian finds in a bar over the note; here
+/// every search is in the pane). The query (`query`, else the selected text on one line, else
+/// the pane's) is searched there; the caret stays where it is: F3 goes to the matches
+/// (`search.next`). The answer lists them in the note's order.
+fn find_in_file(s: &mut Session, v: Find) -> CmdResult {
+    let selected = s.selected_text();
+    match v.query {
+        Some(q) => s.search_query = q.chars().take(crate::options::MAX_QUERY_CHARS).collect(),
+        None if !selected.trim().is_empty() && !selected.contains('\n') => {
+            s.search_query = selected.chars().take(crate::options::MAX_QUERY_CHARS).collect();
         }
-        let mut got = 0usize;
-        let mut end = None;
-        for (j, c) in text.get(start..).unwrap_or("").char_indices() {
-            for lc in c.to_lowercase() {
-                if want.get(got) == Some(&lc) {
-                    got += 1;
-                } else {
-                    got = usize::MAX;
-                    break;
+        None => {}
+    }
+    s.search_file = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    s.workspace.left_view = crate::LeftView::Search;
+    s.workspace.left_sidebar = true;
+    let query = s.search_query.clone();
+    let case_sensitive = v.case_sensitive.unwrap_or(false);
+    let mut matches = Vec::new();
+    if !query.is_empty() {
+        'blocks: for (blk_idx, blk) in s.tab.doc.blocks.iter().enumerate() {
+            let text = blk.text.as_str();
+            for (off, end) in crate::query::occurrences(text, &query, case_sensitive) {
+                if matches.len() >= MAX_SEARCH_RESULTS {
+                    break 'blocks;
                 }
-            }
-            if got == usize::MAX || got > want.len() {
-                break;
-            }
-            if got == want.len() {
-                end = Some(start + j + c.len_utf8());
-                break;
+                matches.push(json!({"block": blk_idx, "off": off, "len": end - off, "text": text}));
             }
         }
-        if let Some(end) = end {
-            out.push((start, end));
-            from = end;
+    }
+    Ok(json!({"query": query, "file": s.search_file, "count": matches.len(), "matches": matches}))
+}
+
+fn set_scope(s: &mut Session, v: Scope) -> CmdResult {
+    s.search_file = match v.file.as_deref() {
+        Some(f) => Some(VaultPath::new(f)?),
+        None => None,
+    };
+    s.workspace.left_view = crate::LeftView::Search;
+    s.workspace.left_sidebar = true;
+    Ok(json!({"file": s.search_file}))
+}
+
+fn find_next(s: &mut Session, _: crate::params::NoParams) -> CmdResult {
+    step(s, false)
+}
+
+fn find_previous(s: &mut Session, _: crate::params::NoParams) -> CmdResult {
+    step(s, true)
+}
+
+/// The places of `q`'s hits in a note, in its order: (block, start, end).
+fn hits_in(doc: &Document, q: &Query) -> Vec<(usize, usize, usize)> {
+    let mut out = Vec::new();
+    for (i, b) in doc.blocks.iter().enumerate() {
+        for (a, e) in q.hits(&b.text) {
+            if out.len() >= MAX_SEARCH_RESULTS {
+                return out;
+            }
+            out.push((i, a, e));
         }
     }
     out
 }
 
-fn find_in_file(s: &mut Session, v: Find) -> CmdResult {
-    let query = v.query.as_str();
-    if query.is_empty() {
-        return Err(CmdError::Params("`query` cannot be empty".into()));
-    }
-    let case_sensitive = v.case_sensitive.unwrap_or(false);
+/// Select a hit; the answer says where.
+fn select_hit(s: &mut Session, (block, a, e): (usize, usize, usize), wrapped: bool) -> CmdResult {
+    s.tab.sel = Selection { anchor: Pos::new(block, a), focus: Pos::new(block, e) };
+    let file = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    Ok(json!({"file": file, "block": block, "off": a, "len": e.saturating_sub(a), "wrapped": wrapped}))
+}
 
-    let mut matches = Vec::new();
-    'blocks: for (blk_idx, blk) in s.tab.doc.blocks.iter().enumerate() {
-        let text = blk.text.as_str();
-        for (off, end) in occurrences(text, query, case_sensitive) {
-            if matches.len() >= MAX_SEARCH_RESULTS {
-                break 'blocks;
-            }
-            matches.push(json!({
-                "block": blk_idx,
-                "off": off,
-                "len": end - off,
-                "text": text,
-            }));
+/// F3 and Shift+F3: from the caret to the next (or previous) match of the pane's query, in the
+/// open note, then in the next note of the pane's list (on one note: again from its top).
+fn step(s: &mut Session, back: bool) -> CmdResult {
+    let raw = s.search_query.clone();
+    let q = Query::parse(&raw, false);
+    if q.error.is_some() || q.is_empty() || !q.has_content_terms() {
+        return Err(CmdError::Disabled("nothing to find: type a word in the search pane first".into()));
+    }
+    let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    // The pane looks in another note than the open one: that note, from its top.
+    if let Some(only) = s.search_file.clone()
+        && active.as_ref() != Some(&only)
+    {
+        s.run("file.open", &json!({"path": only.as_str()}))?;
+        return edge_hit(s, &q, back, false);
+    }
+    let hits = hits_in(&s.tab.doc, &q);
+    let (start, end) = s.tab.sel.ordered();
+    let found = if back {
+        hits.iter().rev().find(|h| Pos::new(h.0, h.1) < start)
+    } else {
+        hits.iter().find(|h| Pos::new(h.0, h.1) >= end && Pos::new(h.0, h.2) != end)
+    };
+    if let Some(h) = found.copied() {
+        return select_hit(s, h, false);
+    }
+    // Past the last match of the note: the next note found, in the pane's order.
+    if s.search_file.is_none() && s.vault_root.is_some() {
+        let shape = Shape { sort: s.options.search.sort, ..Shape::default() };
+        let found = search_shaped(s, &raw, false, MAX_SEARCH_RESULTS, shape)?;
+        let notes: Vec<String> = found
+            .get("results")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter(|r| r.get("matches").and_then(Value::as_array).is_some_and(|m| !m.is_empty()))
+            .filter_map(|r| r.get("path").and_then(Value::as_str).map(String::from))
+            .collect();
+        let here = active.as_ref().and_then(|a| notes.iter().position(|n| n == a.as_str()));
+        let n = notes.len();
+        let next = match (here, back) {
+            (_, _) if n == 0 => None,
+            (Some(i), false) => Some((i + 1) % n),
+            (Some(i), true) => Some((i + n - 1) % n),
+            (None, false) => Some(0),
+            (None, true) => Some(n - 1),
+        };
+        if let Some(path) =
+            next.and_then(|i| notes.get(i)).filter(|p| Some(p.as_str()) != active.as_ref().map(VaultPath::as_str))
+        {
+            s.run("file.open", &json!({"path": path}))?;
+            return edge_hit(s, &q, back, false);
         }
     }
+    // Again from the top (or the bottom) of this note.
+    edge_hit(s, &q, back, true)
+}
 
-    // If matches found, select the first match
-    if let Some(first) = matches.first() {
-        let blk = first.get("block").and_then(Value::as_u64).unwrap_or(0) as usize;
-        let off = first.get("off").and_then(Value::as_u64).unwrap_or(0) as usize;
-        let len = first.get("len").and_then(Value::as_u64).unwrap_or(0) as usize;
-        s.tab.sel = Selection { anchor: Pos::new(blk, off), focus: Pos::new(blk, off.saturating_add(len)) };
+/// The first match of the open note (the last, going back).
+fn edge_hit(s: &mut Session, q: &Query, back: bool, wrapped: bool) -> CmdResult {
+    let hits = hits_in(&s.tab.doc, q);
+    let edge = if back { hits.last() } else { hits.first() };
+    match edge.copied() {
+        Some(h) => select_hit(s, h, wrapped),
+        None => Err(CmdError::Failed("no match in this note".into())),
     }
-
-    Ok(json!({
-        "query": query,
-        "count": matches.len(),
-        "matches": matches,
-    }))
 }
 
 fn replace_in_file(s: &mut Session, v: Replace) -> CmdResult {

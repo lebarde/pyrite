@@ -4039,3 +4039,9 @@ msgstr "Съвпада със свойството {name}"
 
 msgid "(case sensitive)"
 msgstr "(чувствително към регистъра)"
+
+msgid "Search the Whole Vault"
+msgstr "Търсене в цялото хранилище"
+
+msgid "In {note}"
+msgstr "В {note}"

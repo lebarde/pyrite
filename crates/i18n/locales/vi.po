@@ -4027,3 +4027,9 @@ msgstr "Khớp với thuộc tính {name}"
 
 msgid "(case sensitive)"
 msgstr "(phân biệt hoa thường)"
+
+msgid "Search the Whole Vault"
+msgstr "Tìm trong toàn bộ kho"
+
+msgid "In {note}"
+msgstr "Trong {note}"

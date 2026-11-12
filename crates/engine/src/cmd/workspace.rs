@@ -575,6 +575,8 @@ fn show_search(s: &mut Session, v: Search) -> CmdResult {
     } else if !selected.is_empty() && !selected.contains('\n') {
         s.search_query = selected.chars().take(1000).collect();
     }
+    // Mod+Shift+F searches the whole vault (Mod+F, the open note: `find.find`).
+    s.search_file = None;
     let mut r = left(s, crate::LeftView::Search)?;
     if let Some(o) = r.as_object_mut() {
         o.insert("query".into(), json!(s.search_query));

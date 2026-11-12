@@ -4038,3 +4038,9 @@ msgstr "Komt overeen met eigenschap {name}"
 
 msgid "(case sensitive)"
 msgstr "(hoofdlettergevoelig)"
+
+msgid "Search the Whole Vault"
+msgstr "In de hele kluis zoeken"
+
+msgid "In {note}"
+msgstr "In {note}"

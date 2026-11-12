@@ -4030,3 +4030,9 @@ msgstr "Matcher egenskaben {name}"
 
 msgid "(case sensitive)"
 msgstr "(skelner mellem store og små bogstaver)"
+
+msgid "Search the Whole Vault"
+msgstr "Søg i hele boksen"
+
+msgid "In {note}"
+msgstr "I {note}"

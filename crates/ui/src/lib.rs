@@ -453,7 +453,14 @@ impl App {
 
     /// Let the user choose `param` of the command `id` among the answer's list (`list`), then
     /// run it again with it and the other `params`.
-    fn choose_from(&mut self, id: &'static str, param: &'static str, list: List, params: &Value, answer: &Value) {
+    pub(crate) fn choose_from(
+        &mut self,
+        id: &'static str,
+        param: &'static str,
+        list: List,
+        params: &Value,
+        answer: &Value,
+    ) {
         let found = answer.get(list.key()).and_then(Value::as_array);
         let items: Vec<String> = found.into_iter().flatten().filter_map(|t| t.as_str().map(String::from)).collect();
         let hint = match list {
@@ -462,9 +469,10 @@ impl App {
             List::Files => "Choose a file of the vault…",
             List::Parts => "Choose a heading or a block…",
             List::Groups => "Choose a group…",
+            List::Folders => "Move to a folder…",
             List::Media => "Choose a picture, PDF, sound or video of the vault…",
         };
-        let choices = Choices { command: id, param, hint, items, base: params.clone(), folders: false };
+        let choices = Choices { command: id, param, hint, items, base: params.clone(), folders: list == List::Folders };
         self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
     }
 

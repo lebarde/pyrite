@@ -2,7 +2,7 @@
 //! under the session's `FileAccess`. Programmatic calls never open a dialog: the UI asks for
 //! a path and then runs the same command with it.
 
-use crate::shows::{Dialog, Shows};
+use crate::shows::{Dialog, List, Shows};
 use std::path::{Path, PathBuf};
 
 use pyrite_model::Document;
@@ -189,8 +189,8 @@ params! {
 
 params! {
     pub struct Move {
-        /// The file to move.
-        from: FilePath,
+        /// The file to move. Default: the open one.
+        from: Option<FilePath>,
         /// Its new path.
         to: Option<FilePath>,
         /// Instead of `to`: into this folder of the vault, "" for its root.
@@ -303,6 +303,8 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("vault.newFolder", "New Folder", "File › Vault", vault_new_folder).files()
             .example(r#"{"path": "subfolder"}"#),
         CommandSpec::new("vault.moveFile", "Move File", "File › Vault", vault_move_file).files()
+            .note("without `to` or `folder`: moves nothing, answers the vault's `folders` (the window lets the user choose one)")
+            .shows(Shows::Picks("folder", List::Folders))
             .example(r#"{"from": "note.md", "to": "archive/note.md"}"#),
     ]
 }
@@ -940,8 +942,19 @@ fn vault_new_folder(s: &mut Session, v: Folder) -> CmdResult {
 }
 
 fn vault_move_file(s: &mut Session, v: Move) -> CmdResult {
-    let from_raw = &*v.from;
-    let from = resolve_path(s, from_raw);
+    let from = match v.from.as_deref() {
+        Some(raw) => resolve_path(s, raw),
+        None => s.tab.path.clone().ok_or_else(|| CmdError::Disabled("no file is open: give `from`".into()))?,
+    };
+    // Where to? The folders to choose from: the same list wherever the move was asked from
+    // (the palette, a file's menu, an agent).
+    if v.to.is_none() && v.folder.is_none() {
+        let mut answer = vault_folders(s, NoParams {})?;
+        if let Some(o) = answer.as_object_mut() {
+            o.insert("from".into(), json!(from));
+        }
+        return Ok(answer);
+    }
     let to = match (v.to.as_deref(), v.folder.as_deref()) {
         (Some(to), _) => resolve_path(s, to),
         (None, Some(folder)) => {

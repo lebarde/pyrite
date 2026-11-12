@@ -4039,3 +4039,9 @@ msgstr "Vastaa ominaisuutta {name}"
 
 msgid "(case sensitive)"
 msgstr "(kirjainkoko huomioidaan)"
+
+msgid "Search the Whole Vault"
+msgstr "Hae koko holvista"
+
+msgid "In {note}"
+msgstr "Muistiossa {note}"

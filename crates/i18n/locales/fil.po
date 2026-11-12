@@ -4041,3 +4041,9 @@ msgstr "Tumutugma sa property na {name}"
 
 msgid "(case sensitive)"
 msgstr "(case sensitive)"
+
+msgid "Search the Whole Vault"
+msgstr "Hanapin sa buong vault"
+
+msgid "In {note}"
+msgstr "Sa {note}"

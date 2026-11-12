@@ -4135,3 +4135,9 @@ msgstr "Coincide con la propiedad {name}"
 
 msgid "(case sensitive)"
 msgstr "(distingue mayúsculas)"
+
+msgid "Search the Whole Vault"
+msgstr "Buscar en toda la bóveda"
+
+msgid "In {note}"
+msgstr "En {note}"

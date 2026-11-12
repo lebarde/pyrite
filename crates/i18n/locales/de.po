@@ -4141,3 +4141,9 @@ msgstr "Entspricht der Eigenschaft {name}"
 
 msgid "(case sensitive)"
 msgstr "(Groß-/Kleinschreibung beachten)"
+
+msgid "Search the Whole Vault"
+msgstr "Im ganzen Tresor suchen"
+
+msgid "In {note}"
+msgstr "In {note}"

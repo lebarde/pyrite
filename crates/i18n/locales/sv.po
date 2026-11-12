@@ -4036,3 +4036,9 @@ msgstr "Matchar egenskapen {name}"
 
 msgid "(case sensitive)"
 msgstr "(skiftlägeskänsligt)"
+
+msgid "Search the Whole Vault"
+msgstr "Sök i hela valvet"
+
+msgid "In {note}"
+msgstr "I {note}"

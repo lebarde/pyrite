@@ -4045,3 +4045,9 @@ msgstr "Jaqbel mal-proprjetà {name}"
 
 msgid "(case sensitive)"
 msgstr "(jagħżel bejn ittri kbar u żgħar)"
+
+msgid "Search the Whole Vault"
+msgstr "Fittex fil-kaxxa-forti kollha"
+
+msgid "In {note}"
+msgstr "Fi {note}"

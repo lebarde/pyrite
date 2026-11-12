@@ -4050,3 +4050,9 @@ msgstr "Yn cyfateb i'r briodwedd {name}"
 
 msgid "(case sensitive)"
 msgstr "(sensitif i lythrennau mawr)"
+
+msgid "Search the Whole Vault"
+msgstr "Chwilio'r gladdgell gyfan"
+
+msgid "In {note}"
+msgstr "Yn {note}"

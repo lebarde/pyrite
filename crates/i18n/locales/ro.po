@@ -4039,3 +4039,9 @@ msgstr "Se potrivește cu proprietatea {name}"
 
 msgid "(case sensitive)"
 msgstr "(sensibil la majuscule)"
+
+msgid "Search the Whole Vault"
+msgstr "Caută în tot seiful"
+
+msgid "In {note}"
+msgstr "În {note}"

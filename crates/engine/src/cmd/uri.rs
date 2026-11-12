@@ -70,13 +70,15 @@ pub fn specs() -> Vec<CommandSpec> {
     let area = "Links › URI";
     vec![
         CommandSpec::new("uri.handle", "Handle a pyrite:// Link", area, handle)
-            .note("what the system runs for a link; `uri.open`, `uri.new`, `uri.daily`, `uri.search` are its actions")
+            .note("what the system runs for a link; `uri.open`, `uri.new`, `uri.daily`, `uri.search` are its actions. Links' commands: the palette has its own (Quick Switcher, New Note, Daily Note, Search in All Files)")
+            .not_in_palette()
             .example(r#"{"uri": "pyrite://open?file=My%20Note"}"#),
-        CommandSpec::new("uri.open", "Open a Note by URI", area, open).example(r#"{"file": "My Note"}"#),
+        CommandSpec::new("uri.open", "Open a Note by URI", area, open).not_in_palette().example(r#"{"file": "My Note"}"#),
         CommandSpec::new("uri.new", "Create a Note by URI", area, new_note)
+            .not_in_palette()
             .example(r#"{"name": "From a link", "content": "Hello", "silent": true}"#),
-        CommandSpec::new("uri.daily", "Open the Daily Note by URI", area, daily),
-        CommandSpec::new("uri.search", "Search by URI", area, search).example(r#"{"query": "word"}"#),
+        CommandSpec::new("uri.daily", "Open the Daily Note by URI", area, daily).not_in_palette(),
+        CommandSpec::new("uri.search", "Search by URI", area, search).not_in_palette().example(r#"{"query": "word"}"#),
         CommandSpec::new("uri.setCallbacks", "Allow URI Callbacks", "Settings › Files and links", set_callbacks)
             .example(r#"{"value": true}"#)
             .keeps_document(),

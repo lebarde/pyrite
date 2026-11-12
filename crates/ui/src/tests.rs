@@ -4190,3 +4190,76 @@ fn a_locked_pdf_asks_its_password_then_shows_its_outline() {
     assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Owner's bug (2026-11-12): a property's name clicked to rename it kept the keyboard: a click
+/// in the note or the title then left the caret in the name field, which asked for the focus
+/// again at every frame. It asks once, when it opens.
+#[test]
+fn a_property_name_being_renamed_lets_the_focus_go() {
+    let (dir, s) = note_with_properties("namefocus", "auteur: Moi");
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("auteur").click();
+    h.run();
+    h.run();
+    let field = h.ctx.memory(|m| m.focused());
+    assert!(field.is_some(), "the name field took the keyboard");
+    // Elsewhere (the note, the title) takes it.
+    let elsewhere = egui::Id::new("elsewhere");
+    h.ctx.memory_mut(|m| m.request_focus(elsewhere));
+    h.run();
+    h.run();
+    assert_ne!(h.ctx.memory(|m| m.focused()), field, "the name field let it go");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Owner's request (2026-11-12): Move File asks where with the same folder list from the
+/// palette as from a file's menu (it gave a form of its parameters).
+#[test]
+fn move_file_asks_for_a_folder_from_the_palette_as_from_the_menu() {
+    let (dir, mut s) = vault("movepicker");
+    s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("vault.moveFile", json!({}));
+    h.run();
+    let folders = |h: &Harness<'static, App>| {
+        h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| (c.command, c.folders, c.items.clone()))
+    };
+    let (command, is_folders, items) = folders(&h).expect("a folder to choose");
+    assert_eq!((command, is_folders), ("vault.moveFile", true));
+    assert!(items.iter().any(|f| f == "sub"), "{items:?}");
+    h.state_mut().palette = None;
+    h.state_mut().ask_move("A.md".into());
+    h.run();
+    assert_eq!(folders(&h).map(|f| (f.0, f.1)), Some(("vault.moveFile", true)), "the menu's is the same");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Owner's request (2026-11-12): every search is in the search pane. Mod+F opens it on the
+/// open note; Enter (or F3) selects the next match in the note.
+#[test]
+fn find_in_file_searches_the_note_in_the_pane_and_enter_goes_to_the_match() {
+    let (dir, mut s) = vault("findpane");
+    s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+    s.workspace.left_view = pyrite_engine::LeftView::Files;
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::F);
+    h.run();
+    h.run();
+    {
+        let s = &h.state().session;
+        assert_eq!(s.workspace.left_view, pyrite_engine::LeftView::Search);
+        assert_eq!(s.search_file.as_ref().map(|f| f.as_str()), Some("A.md"));
+    }
+    h.input_mut().events.push(egui::Event::Text("alpha".into()));
+    h.run();
+    h.run();
+    assert!(h.query_by_label("Search the Whole Vault").is_some(), "the pane says where it looks");
+    h.key_press(Key::Enter);
+    h.run();
+    h.run();
+    assert_eq!(h.state().session.selected_text(), "alpha");
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -4036,3 +4036,9 @@ msgstr "Samsvarar eigindinni {name}"
 
 msgid "(case sensitive)"
 msgstr "(hástafanæmt)"
+
+msgid "Search the Whole Vault"
+msgstr "Leita í allri hvelfingunni"
+
+msgid "In {note}"
+msgstr "Í {note}"

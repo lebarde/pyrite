@@ -66,8 +66,7 @@ fn the_open_note_changes_as_one_undo_step() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// What can't be done is refused, and a line whose matches can't be placed is reported
-/// rather than guessed.
+/// What can't be done is refused.
 #[test]
 fn a_replace_refuses_what_it_cannot_do() {
     let (dir, mut s) = vault("refused", &[("a.md", "İstanbul word\n")]);
@@ -79,10 +78,12 @@ fn a_replace_refuses_what_it_cannot_do() {
     ] {
         assert!(s.run("search.replaceAll", &bad).is_err(), "{bad}");
     }
+    // A line whose lowercase is longer (`İ`) is placed character by character (it was
+    // reported unplaced before 2026-11-12).
     let r = s.run("search.replaceAll", &json!({"query": "word", "replace": "x"})).unwrap();
-    assert_eq!((r["matches"].as_u64(), r["unplaced"].as_u64()), (Some(0), Some(1)), "{r}");
-    assert_eq!(read(&dir, "a.md"), "İstanbul word\n");
-    let r = s.run("search.replaceAll", &json!({"query": "word", "replace": "x", "caseSensitive": true})).unwrap();
+    assert_eq!((r["matches"].as_u64(), r["unplaced"].as_u64()), (Some(1), Some(0)), "{r}");
+    assert_eq!(read(&dir, "a.md"), "İstanbul x\n");
+    let r = s.run("search.replaceAll", &json!({"query": "x", "replace": "y", "caseSensitive": true})).unwrap();
     assert_eq!(r["matches"], 1, "with case the line needs no lowercasing: {r}");
     let mut none = Session::new(crate::model::Document::new());
     assert!(none.run("search.replaceAll", &json!({"query": "a", "replace": "b"})).is_err());

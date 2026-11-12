@@ -4032,3 +4032,9 @@ msgstr "Vastab omadusele {name}"
 
 msgid "(case sensitive)"
 msgstr "(tõstutundlik)"
+
+msgid "Search the Whole Vault"
+msgstr "Otsi kogu hoidlast"
+
+msgid "In {note}"
+msgstr "Märkmes {note}"

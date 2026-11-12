@@ -231,6 +231,9 @@ fn find_without_case_reports_offsets_in_the_line() {
     let res = s.run("find.find", &json!({"query": "abc"})).unwrap();
     assert_eq!(res["matches"][0]["off"], json!(7));
     assert_eq!(res["matches"][0]["len"], json!(3));
+    // The caret stays (the owner's request, 2026-11-12): F3 goes to the match.
+    assert_eq!(s.selected_text(), "");
+    s.run("search.next", &json!({})).unwrap();
     assert_eq!(s.selected_text(), "abc");
     // Accents and case: every way it is written, at its own offsets.
     let res = s.run("find.find", &json!({"query": "été"})).unwrap();
@@ -241,6 +244,8 @@ fn find_without_case_reports_offsets_in_the_line() {
         .map(|m| (m["off"].as_u64().unwrap(), m["len"].as_u64().unwrap()))
         .collect();
     assert_eq!(found, vec![(2, 5), (10, 5)]);
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
+    s.run("search.next", &json!({})).unwrap();
     assert_eq!(s.selected_text(), "ÉTÉ");
     let res = s.run("find.find", &json!({"query": "x", "caseSensitive": true})).unwrap();
     assert_eq!(res["count"], json!(1));
@@ -253,6 +258,7 @@ fn search_and_replace_in_file_and_quick_switcher() {
     // 1. Find in file
     let res = s.run("find.find", &json!({"query": "Delta"})).unwrap();
     assert_eq!(res.get("count").and_then(serde_json::Value::as_u64), Some(1));
+    s.run("search.next", &json!({})).unwrap();
     assert_eq!(s.selected_text(), "Delta");
 
     // 2. Replace single occurrence

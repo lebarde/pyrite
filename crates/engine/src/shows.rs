@@ -68,6 +68,8 @@ pub enum List {
     Parts,
     /// A canvas's groups (`groups`).
     Groups,
+    /// The vault's folders, `""` its root (`folders`).
+    Folders,
 }
 
 impl List {
@@ -80,6 +82,7 @@ impl List {
             List::Files => "files",
             List::Parts => "subpaths",
             List::Groups => "groups",
+            List::Folders => "folders",
         }
     }
 }

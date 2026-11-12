@@ -4018,3 +4018,9 @@ msgstr "속성 {name}와 일치"
 
 msgid "(case sensitive)"
 msgstr "(대소문자 구분)"
+
+msgid "Search the Whole Vault"
+msgstr "보관소 전체 검색"
+
+msgid "In {note}"
+msgstr "{note}에서"

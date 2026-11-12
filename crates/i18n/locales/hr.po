@@ -4039,3 +4039,9 @@ msgstr "Odgovara svojstvu {name}"
 
 msgid "(case sensitive)"
 msgstr "(razlikuje velika i mala slova)"
+
+msgid "Search the Whole Vault"
+msgstr "Pretraži cijeli trezor"
+
+msgid "In {note}"
+msgstr "U {note}"

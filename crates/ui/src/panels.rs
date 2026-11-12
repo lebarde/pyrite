@@ -7,7 +7,7 @@ use egui::epaint::text::TextWrapping;
 use egui::{Sense, vec2};
 use pyrite_engine::style::{Node, State};
 use pyrite_engine::{LeftView, RightView, Session};
-use pyrite_i18n::tr;
+use pyrite_i18n::{fill, tr};
 use serde_json::{Value, json};
 
 use crate::at;
@@ -136,7 +136,7 @@ pub const SEARCH_PAUSE: f64 = 0.25;
 
 /// What search results depend on: the query, the vault's files and index, the open note, and
 /// the pane's options (order, context, explanation).
-type SearchKey = (String, u64, u64, usize, bool, (&'static str, bool, bool));
+type SearchKey = (String, u64, u64, usize, bool, (&'static str, bool, bool, Option<pyrite_engine::model::VaultPath>));
 
 #[derive(Default)]
 pub struct SearchPane {
@@ -206,12 +206,27 @@ impl SearchPane {
             s.search_query.clone_from(&self.query);
             self.seen.clone_from(&self.query);
         }
-        // Enter keeps the query among the recent searches.
+        // Enter keeps the query among the recent searches and goes to the next match (Shift:
+        // the previous one), as F3 and Shift+F3 do.
+        let mut step = None;
         if edit.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
             remember(s, &self.query);
+            if !self.query.trim().is_empty() {
+                let back = ui.input(|i| i.modifiers.shift);
+                step = Some(Ask::Run(if back { "search.previous" } else { "search.next" }, json!({})));
+            }
+        }
+        // Where it looks: one note (Mod+F), until widened to the vault.
+        if let Some(file) = s.search_file.clone() {
+            ui.horizontal(|ui| {
+                hint(ui, look, EXPLORER, &fill(tr("In {note}"), &[("note", &file.note_name())]));
+                if icon_button(ui, look, EXPLORER, "x", tr("Search the Whole Vault"), "", None).clicked() {
+                    step = Some(Ask::Run("search.setScope", json!({})));
+                }
+            });
         }
         let o = &s.options.search;
-        let shape = (o.sort.as_str(), o.context, o.explain);
+        let shape = (o.sort.as_str(), o.context, o.explain, s.search_file.clone());
         // An option changed: searched again at once.
         if self.key.as_ref().is_some_and(|k| k.5 != shape) {
             at_once = true;
@@ -245,7 +260,8 @@ impl SearchPane {
             self.results = if self.query.trim().is_empty() {
                 Vec::new()
             } else {
-                match s.run("search.global", &json!({"query": self.query})) {
+                let only = s.search_file.as_ref().map(|f| f.as_str().to_string());
+                match s.run("search.global", &json!({"query": self.query, "file": only})) {
                     Ok(r) => {
                         self.explain = r.get("explain").cloned();
                         at(&r, "results").as_array().cloned().unwrap_or_default()
@@ -262,9 +278,9 @@ impl SearchPane {
             }
         }
         if self.query.trim().is_empty() {
-            return self.recent(ui, look, s);
+            return self.recent(ui, look, s).or(step);
         }
-        let mut ask = self.options_row(ui, look, s);
+        let mut ask = self.options_row(ui, look, s).or(step);
         if let Some(e) = &self.explain {
             explanation(ui, look, e);
         }
@@ -372,10 +388,17 @@ impl SearchPane {
                     ask = Some(Ask::Run(id, json!({"value": !on})));
                 }
             }
-            if !self.results.is_empty()
-                && icon_button(ui, look, EXPLORER, "copy", tr("Copy Search Results"), "", None).clicked()
-            {
-                ask = Some(Ask::Run("search.copyResults", json!({"query": self.query})));
+            if !self.results.is_empty() {
+                if icon_button(ui, look, EXPLORER, "copy", tr("Copy Search Results"), "", None).clicked() {
+                    ask = Some(Ask::Run("search.copyResults", json!({"query": self.query})));
+                }
+                // From match to match in the notes (F3, Shift+F3).
+                if icon_button(ui, look, EXPLORER, "arrow-up", tr("Find Previous"), "", None).clicked() {
+                    ask = Some(Ask::Run("search.previous", json!({})));
+                }
+                if icon_button(ui, look, EXPLORER, "arrow-down", tr("Find Next"), "", None).clicked() {
+                    ask = Some(Ask::Run("search.next", json!({})));
+                }
             }
         });
         ask

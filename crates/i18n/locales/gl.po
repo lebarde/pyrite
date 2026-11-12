@@ -4035,3 +4035,9 @@ msgstr "Coincide coa propiedade {name}"
 
 msgid "(case sensitive)"
 msgstr "(distingue maiúsculas)"
+
+msgid "Search the Whole Vault"
+msgstr "Buscar en toda a caixa forte"
+
+msgid "In {note}"
+msgstr "En {note}"

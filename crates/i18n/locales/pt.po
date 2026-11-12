@@ -4133,3 +4133,9 @@ msgstr "Corresponde à propriedade {name}"
 
 msgid "(case sensitive)"
 msgstr "(diferencia maiúsculas)"
+
+msgid "Search the Whole Vault"
+msgstr "Pesquisar em todo o cofre"
+
+msgid "In {note}"
+msgstr "Em {note}"

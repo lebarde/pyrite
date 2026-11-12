@@ -4049,3 +4049,9 @@ msgstr "Meaitseálann an t-airí {name}"
 
 msgid "(case sensitive)"
 msgstr "(cásíogair)"
+
+msgid "Search the Whole Vault"
+msgstr "Cuardaigh an cruinneachán ar fad"
+
+msgid "In {note}"
+msgstr "In {note}"

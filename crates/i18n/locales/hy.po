@@ -4036,3 +4036,9 @@ msgstr "Համապատասխանում է {name} հատկությանը"
 
 msgid "(case sensitive)"
 msgstr "(մեծատառազգայուն)"
+
+msgid "Search the Whole Vault"
+msgstr "Որոնել ամբողջ պահոցում"
+
+msgid "In {note}"
+msgstr "{note}-ում"

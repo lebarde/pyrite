@@ -4031,3 +4031,9 @@ msgstr "Cocok dengan properti {name}"
 
 msgid "(case sensitive)"
 msgstr "(peka huruf besar/kecil)"
+
+msgid "Search the Whole Vault"
+msgstr "Cari di seluruh brankas"
+
+msgid "In {note}"
+msgstr "Di {note}"

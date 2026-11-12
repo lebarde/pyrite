@@ -4036,3 +4036,9 @@ msgstr "Përputhet me vetinë {name}"
 
 msgid "(case sensitive)"
 msgstr "(dallon shkronjat e mëdha)"
+
+msgid "Search the Whole Vault"
+msgstr "Kërko në të gjithë kasafortën"
+
+msgid "In {note}"
+msgstr "Në {note}"

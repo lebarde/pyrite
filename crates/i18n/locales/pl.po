@@ -4037,3 +4037,9 @@ msgstr "Pasuje do właściwości {name}"
 
 msgid "(case sensitive)"
 msgstr "(rozróżnia wielkość liter)"
+
+msgid "Search the Whole Vault"
+msgstr "Szukaj w całym sejfie"
+
+msgid "In {note}"
+msgstr "W {note}"

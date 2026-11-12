@@ -4031,3 +4031,9 @@ msgstr "Samsvarer med egenskapen {name}"
 
 msgid "(case sensitive)"
 msgstr "(skiller mellom store og små bokstaver)"
+
+msgid "Search the Whole Vault"
+msgstr "Søk i hele hvelvet"
+
+msgid "In {note}"
+msgstr "I {note}"

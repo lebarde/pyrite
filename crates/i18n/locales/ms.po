@@ -4029,3 +4029,9 @@ msgstr "Sepadan dengan sifat {name}"
 
 msgid "(case sensitive)"
 msgstr "(peka huruf besar/kecil)"
+
+msgid "Search the Whole Vault"
+msgstr "Cari dalam seluruh peti besi"
+
+msgid "In {note}"
+msgstr "Dalam {note}"

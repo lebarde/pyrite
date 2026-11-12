@@ -123,7 +123,7 @@ fn copy_results(s: &mut Session, v: CopyResults) -> CmdResult {
     if query.trim().is_empty() {
         return Err(CmdError::Params("nothing searched yet: give `query`".into()));
     }
-    let shape = super::search::Shape { sort: s.options.search.sort, context: false, explain: false };
+    let shape = super::search::Shape { sort: s.options.search.sort, file: s.search_file.clone(), ..Default::default() };
     let found = super::search::search_shaped(s, &query, false, MAX_COPIED, shape)?;
     let format = v.format.unwrap_or_default();
     let with_lines = v.matches == Some(true);

@@ -4033,3 +4033,9 @@ msgstr "{name} özelliğiyle eşleşir"
 
 msgid "(case sensitive)"
 msgstr "(büyük/küçük harf duyarlı)"
+
+msgid "Search the Whole Vault"
+msgstr "Tüm kasada ara"
+
+msgid "In {note}"
+msgstr "{note} içinde"

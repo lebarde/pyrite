@@ -4039,3 +4039,9 @@ msgstr "Atitinka savybę {name}"
 
 msgid "(case sensitive)"
 msgstr "(skiria didžiąsias raides)"
+
+msgid "Search the Whole Vault"
+msgstr "Ieškoti visoje saugykloje"
+
+msgid "In {note}"
+msgstr "Užrašuose {note}"

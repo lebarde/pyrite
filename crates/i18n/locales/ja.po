@@ -4019,3 +4019,9 @@ msgstr "プロパティ {name} に一致"
 
 msgid "(case sensitive)"
 msgstr "(大文字と小文字を区別)"
+
+msgid "Search the Whole Vault"
+msgstr "保管庫全体を検索"
+
+msgid "In {note}"
+msgstr "{note} 内"

@@ -4038,3 +4038,9 @@ msgstr "Atbilst rekvizītam {name}"
 
 msgid "(case sensitive)"
 msgstr "(reģistrjutīgs)"
+
+msgid "Search the Whole Vault"
+msgstr "Meklēt visā glabātavā"
+
+msgid "In {note}"
+msgstr "Piezīmē {note}"

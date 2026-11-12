@@ -4034,3 +4034,9 @@ msgstr "{name} қасиетіне сәйкес"
 
 msgid "(case sensitive)"
 msgstr "(регистрді ескереді)"
+
+msgid "Search the Whole Vault"
+msgstr "Бүкіл қоймадан іздеу"
+
+msgid "In {note}"
+msgstr "{note} ішінде"

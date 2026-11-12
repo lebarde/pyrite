@@ -104,3 +104,88 @@ fn search_results_are_copied_and_searches_remembered() {
     assert_eq!(s.run("search.recent", &json!({"clear": true})).unwrap()["recent"], json!([]));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// One place for every search (the owner's request, 2026-11-12): Mod+F opens the search pane
+/// on the open note, the caret stays; F3 and Shift+F3 go from match to match, then on to the
+/// next note found; Mod+Shift+F widens the pane to the vault.
+#[test]
+fn every_search_is_in_the_pane_and_f3_goes_from_match_to_match() {
+    let (dir, mut s) = temp_vault("search-steps");
+    std::fs::write(dir.join("notes/A.md"), "one entropy\n\ntwo entropy\n").unwrap();
+    std::fs::write(dir.join("notes/B.md"), "the entropy of B\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "notes/A.md"})).unwrap();
+    s.workspace.left_view = crate::LeftView::Files;
+    let r = s.run("find.find", &json!({"query": "entropy"})).unwrap();
+    assert_eq!(r["count"], 2);
+    assert_eq!(s.workspace.left_view, crate::LeftView::Search);
+    assert!(s.workspace.left_sidebar);
+    assert_eq!(s.search_query, "entropy");
+    assert_eq!(s.search_file.as_ref().map(|f| f.as_str()), Some("notes/A.md"));
+    assert_eq!(s.selected_text(), "", "the caret stays");
+    // The pane, on this note only.
+    let only = s.run("search.global", &json!({"query": "entropy", "file": "notes/A.md"})).unwrap();
+    assert_eq!(names(&only), ["A"]);
+    // F3: each match of the note, then again from its top.
+    let first = s.run("search.next", &json!({})).unwrap();
+    assert_eq!((first["block"].as_u64(), first["off"].as_u64()), (Some(0), Some(4)));
+    let second = s.run("search.next", &json!({})).unwrap();
+    assert_eq!(second["block"], s.tab.doc.blocks.len() - 1);
+    let again = s.run("search.next", &json!({})).unwrap();
+    assert_eq!((again["block"].as_u64(), again["wrapped"].as_bool()), (Some(0), Some(true)));
+    assert_eq!(s.selected_text(), "entropy");
+    let back = s.run("search.previous", &json!({})).unwrap();
+    assert_eq!(back["block"], s.tab.doc.blocks.len() - 1);
+    // The whole vault: past the note's last match, the next note found.
+    s.run("workspace.showSearch", &json!({"query": "entropy"})).unwrap();
+    assert_eq!(s.search_file, None);
+    let next = s.run("search.next", &json!({})).unwrap();
+    assert_eq!(next["file"], "notes/B.md");
+    assert_eq!(s.selected_text(), "entropy");
+    // Narrowed to one note and widened again.
+    s.run("search.setScope", &json!({"file": "notes/A.md"})).unwrap();
+    assert!(s.search_file.is_some());
+    s.run("search.setScope", &json!({})).unwrap();
+    assert_eq!(s.search_file, None);
+    // Nothing to look for: nothing to go to.
+    s.search_query.clear();
+    assert!(matches!(s.run("search.next", &json!({})), Err(crate::CmdError::Disabled(_))));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Moving a file asks where the same way from a file's menu and from the palette: without a
+/// destination, `vault.moveFile` answers the vault's folders (the open file by default).
+#[test]
+fn moving_a_file_offers_the_vault_folders_wherever_it_is_asked() {
+    let (dir, mut s) = temp_vault("move-picker");
+    std::fs::create_dir_all(dir.join("archive")).unwrap();
+    std::fs::write(dir.join("notes/Moved.md"), "text\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "notes/Moved.md"})).unwrap();
+    let spec = s.registry().get("vault.moveFile").unwrap();
+    assert_eq!(spec.shows, Some(crate::shows::Shows::Picks("folder", crate::shows::List::Folders)));
+    assert!(!spec.shape.as_ref().unwrap().fields.iter().any(|f| f.required), "the palette runs it at once");
+    let r = s.run("vault.moveFile", &json!({})).unwrap();
+    let folders: Vec<&str> = r["folders"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
+    assert!(folders.contains(&"archive") && folders.contains(&""), "{folders:?}");
+    assert!(dir.join("notes/Moved.md").exists(), "nothing moved yet");
+    s.run("vault.moveFile", &json!({"folder": "archive"})).unwrap();
+    assert!(dir.join("archive/Moved.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The palette offers one way to do one thing: the data behind a view (`search.global`,
+/// `search.tags`) and the links' actions (`uri.*`) are reached through the window's own
+/// commands.
+#[test]
+fn the_palette_lists_one_command_per_action() {
+    let (dir, s) = temp_vault("palette-one-way");
+    let listed = |id: &str| s.registry().get(id).unwrap().palette;
+    for hidden in ["search.global", "search.tags", "uri.search", "uri.open", "uri.handle"] {
+        assert!(!listed(hidden), "{hidden}");
+    }
+    for shown in ["workspace.showSearch", "find.find", "search.next", "search.previous", "vault.moveFile"] {
+        assert!(listed(shown), "{shown}");
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -4037,3 +4037,9 @@ msgstr "Zodpovedá vlastnosti {name}"
 
 msgid "(case sensitive)"
 msgstr "(rozlišuje veľkosť písmen)"
+
+msgid "Search the Whole Vault"
+msgstr "Hľadať v celom trezore"
+
+msgid "In {note}"
+msgstr "V {note}"

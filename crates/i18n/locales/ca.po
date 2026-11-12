@@ -4038,3 +4038,9 @@ msgstr "Coincideix amb la propietat {name}"
 
 msgid "(case sensitive)"
 msgstr "(distingeix majúscules)"
+
+msgid "Search the Whole Vault"
+msgstr "Cerca a tota la caixa forta"
+
+msgid "In {note}"
+msgstr "A {note}"

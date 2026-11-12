@@ -4032,3 +4032,9 @@ msgstr "{name} xassəsinə uyğundur"
 
 msgid "(case sensitive)"
 msgstr "(böyük-kiçik hərfə həssas)"
+
+msgid "Search the Whole Vault"
+msgstr "Bütün anbarda axtar"
+
+msgid "In {note}"
+msgstr "{note} içində"

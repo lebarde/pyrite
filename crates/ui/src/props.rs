@@ -32,6 +32,9 @@ pub struct Editing {
     value: Option<(String, String)>,
     /// A property being renamed, and the name typed.
     name: Option<(String, String)>,
+    /// The name field takes the keyboard at its first frame only: asked at every frame, it
+    /// took it back from the note or the title the user clicked (owner's bug, 2026-11-12).
+    focus_name: bool,
     /// A new property: its name and value.
     adding: Option<(String, String)>,
     /// A list's new item being typed.
@@ -334,7 +337,9 @@ impl Editing {
         let style = look.style(&path);
         if let Some((_, text)) = self.name.as_mut().filter(|(k, _)| *k == p.key) {
             let resp = ui.add(egui::TextEdit::singleline(text).id_salt(("name", &p.key)).desired_width(width - 8.0));
-            resp.request_focus();
+            if std::mem::take(&mut self.focus_name) {
+                resp.request_focus();
+            }
             if resp.lost_focus() {
                 let new = text.trim().to_string();
                 let keep = left_field(ui, &resp) && !new.is_empty() && new != p.key;
@@ -351,6 +356,7 @@ impl Editing {
         painter.text(r.left_center(), egui::Align2::LEFT_CENTER, &p.key, font, color(style.color));
         if resp.on_hover_text(&p.key).clicked() {
             self.name = Some((p.key.clone(), p.key.clone()));
+            self.focus_name = true;
         }
         None
     }

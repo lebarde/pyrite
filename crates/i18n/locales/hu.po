@@ -4037,3 +4037,9 @@ msgstr "Megfelel a(z) {name} tulajdonságnak"
 
 msgid "(case sensitive)"
 msgstr "(kis- és nagybetűérzékeny)"
+
+msgid "Search the Whole Vault"
+msgstr "Keresés a teljes széfben"
+
+msgid "In {note}"
+msgstr "Itt: {note}"

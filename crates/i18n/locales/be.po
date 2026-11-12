@@ -4037,3 +4037,9 @@ msgstr "Адпавядае ўласцівасці {name}"
 
 msgid "(case sensitive)"
 msgstr "(з улікам рэгістра)"
+
+msgid "Search the Whole Vault"
+msgstr "Шукаць ва ўсім сховішчы"
+
+msgid "In {note}"
+msgstr "У {note}"

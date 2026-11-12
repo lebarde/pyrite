@@ -233,6 +233,10 @@ pub struct CommandSpec {
     pub shows: Option<shows::Shows>,
     /// The keys a view gives it, with their parameters ([`Binding`]).
     pub bindings: &'static [Binding],
+    /// Listed in the command palette. `false` for a command whose window entry is another one
+    /// (`search.global`, the data behind the search pane, is reached by
+    /// `workspace.showSearch`): the palette offers one way to do one thing.
+    pub palette: bool,
     pub enabled: EnabledFn,
     pub run: RunFn,
 }
@@ -292,9 +296,16 @@ impl CommandSpec {
             cursors: cursors::Cursors::One,
             shows: None,
             bindings: &[],
+            palette: true,
             enabled: always,
             run: Arc::new(run),
         }
+    }
+    /// Left out of the command palette: the window reaches it through another command
+    /// ([`Self::palette`]). Agents, macros and the command line still run it.
+    pub fn not_in_palette(mut self) -> Self {
+        self.palette = false;
+        self
     }
     /// The keys a view gives it ([`Binding`]).
     pub fn bindings(mut self, bindings: &'static [Binding]) -> Self {

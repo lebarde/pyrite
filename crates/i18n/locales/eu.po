@@ -4038,3 +4038,9 @@ msgstr "{name} propietatearekin bat dator"
 
 msgid "(case sensitive)"
 msgstr "(maiuskulak bereizten ditu)"
+
+msgid "Search the Whole Vault"
+msgstr "Bilatu kutxa osoan"
+
+msgid "In {note}"
+msgstr "{note} oharrean"

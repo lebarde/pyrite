@@ -4042,3 +4042,9 @@ msgstr "Ταιριάζει με την ιδιότητα {name}"
 
 msgid "(case sensitive)"
 msgstr "(διάκριση πεζών-κεφαλαίων)"
+
+msgid "Search the Whole Vault"
+msgstr "Αναζήτηση σε όλη την κρύπτη"
+
+msgid "In {note}"
+msgstr "Στο {note}"

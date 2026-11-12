@@ -4033,3 +4033,9 @@ msgstr "ემთხვევა თვისებას {name}"
 
 msgid "(case sensitive)"
 msgstr "(რეგისტრის გათვალისწინებით)"
+
+msgid "Search the Whole Vault"
+msgstr "ძებნა მთელ საცავში"
+
+msgid "In {note}"
+msgstr "{note}-ში"

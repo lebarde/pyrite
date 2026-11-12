@@ -4041,3 +4041,9 @@ msgstr "Entsprécht der Eegeschaft {name}"
 
 msgid "(case sensitive)"
 msgstr "(Grouss- a Klengschreiwung)"
+
+msgid "Search the Whole Vault"
+msgstr "Am ganze Tresor sichen"
+
+msgid "In {note}"
+msgstr "An {note}"

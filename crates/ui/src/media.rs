@@ -29,8 +29,7 @@ const SCALE_BUCKET: f32 = 1.15;
 const MARGIN: f32 = 16.0;
 /// Largest side of a decoded picture, in pixels.
 const MAX_SIDE: u32 = 8192;
-/// The side column of a PDF's outline and thumbnails: its width, and a thumbnail's.
-const SIDEBAR: f32 = 220.0;
+/// A thumbnail's width in the right sidebar's Outline view.
 const THUMB: f32 = 120.0;
 /// Thumbnails kept as textures (those far from what shows go beyond).
 const KEPT_THUMBS: usize = 60;
@@ -121,7 +120,9 @@ impl MediaPane {
             MediaKind::Image | MediaKind::Pdf => {
                 let unreadable = matches!(self.picture, Some(Err(_))) || matches!(self.pdf, Some(Err(_)));
                 if !unreadable {
-                    self.toolbar(ui, look, m, &mut asks);
+                    let outline =
+                        s.workspace.right_sidebar && s.workspace.right_view == pyrite_engine::RightView::Outline;
+                    self.toolbar(ui, look, m, outline, &mut asks);
                 }
                 if m.kind == MediaKind::Image {
                     self.picture(ui, look, m, &mut asks);
@@ -165,7 +166,8 @@ impl MediaPane {
         }
     }
 
-    fn toolbar(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, asks: &mut Vec<MediaAsk>) {
+    /// `outline`: the right sidebar shows the outline (the button's state).
+    fn toolbar(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, outline: bool, asks: &mut Vec<MediaAsk>) {
         let bar = look.style(&[MEDIA, Node::new("bar")]);
         let button = |ui: &mut egui::Ui, look: &mut Look, icon: &str, label: &str| {
             crate::button::IconButton::new(MEDIA, icon, label, 26.0).show(ui, look).clicked()
@@ -175,8 +177,8 @@ impl MediaPane {
             ui.horizontal_wrapped(|ui| {
                 ui.style_mut().visuals.override_text_color = Some(tint(bar.color, &bar));
                 if m.kind == MediaKind::Pdf && m.pages > 0 {
-                    if crate::button::IconButton::new(MEDIA, "sidebar-left", tr("Show Outline and Thumbnails"), 26.0)
-                        .on(Some(m.sidebar))
+                    if crate::button::IconButton::new(MEDIA, "sidebar-right", tr("Show Outline and Thumbnails"), 26.0)
+                        .on(Some(outline))
                         .show(ui, look)
                         .clicked()
                     {
@@ -311,7 +313,7 @@ impl MediaPane {
         });
     }
 
-    /// A PDF: its side column (when shown) and its pages.
+    /// A PDF: its pages (its outline and thumbnails are in the right sidebar: [`Self::outline`]).
     fn document(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, asks: &mut Vec<MediaAsk>) {
         let pdf = match self.pdf.as_ref() {
             Some(Ok(p)) => p.clone(),
@@ -321,31 +323,32 @@ impl MediaPane {
             }
             None => return,
         };
-        if !m.sidebar {
-            return self.pages_view(ui, look, m, &pdf, asks);
-        }
-        let full = ui.available_rect_before_wrap();
-        let width = SIDEBAR.min(full.width() * 0.4);
-        let left = Rect::from_min_size(full.min, vec2(width, full.height()));
-        let right = Rect::from_min_max(pos2(left.right(), full.top()), full.max);
-        let mut side = ui.new_child(egui::UiBuilder::new().max_rect(left));
-        self.sidebar(&mut side, look, m, &pdf, asks);
-        let mut main = ui.new_child(egui::UiBuilder::new().max_rect(right));
-        self.pages_view(&mut main, look, m, &pdf, asks);
-        ui.allocate_rect(full, Sense::hover());
+        self.pages_view(ui, look, m, &pdf, asks);
+    }
+
+    /// The right sidebar's Outline view on a PDF (as a note's headings there): its outline,
+    /// each entry to its page, and a thumbnail of each page. `None` when the open tab isn't a
+    /// PDF Pyrite could read.
+    pub fn outline(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Vec<MediaAsk>> {
+        let m = s.tab.media.as_ref().filter(|m| m.kind == MediaKind::Pdf)?;
+        let pdf = match self.pdf.as_ref() {
+            Some(Ok(p)) => p.clone(),
+            _ => return Some(Vec::new()),
+        };
+        let mut asks = Vec::new();
+        self.sidebar(ui, look, m, &pdf, &mut asks);
+        Some(asks)
     }
 
     /// The outline (each entry leads to its page) and a thumbnail of each page.
     fn sidebar(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, pdf: &PdfFile, asks: &mut Vec<MediaAsk>) {
-        let bar = look.style(&[MEDIA, Node::new("bar")]);
         let page_style = look.style(&[MEDIA, Node::new("page")]);
         let current_style = look.style(&[MEDIA, Node::with("page", &["is-current"])]);
-        ui.painter().rect_filled(ui.max_rect(), 0.0, color(bar.background));
+        let text = ui.visuals().text_color();
         let ppp = ui.ctx().pixels_per_point();
         let mut rendered = false;
         let mut seen: Vec<usize> = Vec::new();
         egui::ScrollArea::vertical().id_salt(("media-side", &m.path)).auto_shrink([false, false]).show(ui, |ui| {
-            ui.style_mut().visuals.override_text_color = Some(tint(bar.color, &bar));
             ui.add_space(8.0);
             if !self.outline.is_empty() {
                 ui.strong(tr("Outline"));
@@ -403,7 +406,7 @@ impl MediaPane {
                         egui::Align2::CENTER_CENTER,
                         (i + 1).to_string(),
                         egui::FontId::proportional(11.0),
-                        tint(bar.color, &bar),
+                        text,
                     );
                 }
                 if click.clicked() {

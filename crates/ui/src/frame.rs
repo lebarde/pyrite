@@ -297,7 +297,11 @@ impl App {
                 let (look, s) = (&mut self.look, &mut self.session);
                 let view = match s.workspace.right_view {
                     RightView::Backlinks => self.backlinks.show(ui, look, s, current.as_deref()),
-                    RightView::Outline => panels::outline(ui, look, s),
+                    // A PDF's outline and thumbnails, else the note's headings.
+                    RightView::Outline => match self.media_view.outline(ui, look, s) {
+                        Some(asks) => asks.into_iter().next().map(|crate::media::MediaAsk::Run(id, p)| Ask::Run(id, p)),
+                        None => panels::outline(ui, look, s),
+                    },
                     RightView::Properties => self.properties.show(ui, look, s),
                     RightView::Outgoing => self.outgoing.show(ui, look, s, current.as_deref()),
                     RightView::LocalGraph => {

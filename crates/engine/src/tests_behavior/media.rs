@@ -116,6 +116,8 @@ fn a_locked_pdf_is_unlocked_and_its_outline_shown() {
     // Searching and the outline read it with the password.
     let o = s.run("media.showOutline", &json!({})).unwrap();
     assert_eq!(o["sidebar"], true);
+    // In the right sidebar's Outline view, as a note's headings (owner's request, 2026-11-12).
+    assert!(s.workspace.right_sidebar && s.workspace.right_view == crate::RightView::Outline);
     assert_eq!(o["outline"][0], json!({"title": "Intro", "page": 1, "depth": 0}));
     assert_eq!(o["outline"][1], json!({"title": "Été", "page": 2, "depth": 1}));
     assert!(o["outline"][2]["page"].is_null());

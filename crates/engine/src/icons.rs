@@ -612,7 +612,7 @@ pub fn for_command(id: &str) -> &'static str {
         "bases.query" => "terminal",
         "media.open" | "media.info" => "image",
         "media.zoomIn" => "zoom-in",
-        "media.showOutline" => "sidebar-left",
+        "media.showOutline" => "sidebar-right",
         "media.unlock" => "lock",
         "media.zoomOut" => "zoom-out",
         "media.setZoom" => "fit",

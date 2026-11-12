@@ -71,7 +71,7 @@ crate::params! {
 
 crate::params! {
     pub struct ShowOutline {
-        /// Show (true) or hide (false) the side column; default: toggle.
+        /// Show (true) or hide (false) the right sidebar's outline; default: toggle.
         show: Option<bool>,
     }
 }
@@ -187,7 +187,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(pdf_open)
             .keeps_document(),
         CommandSpec::new("media.showOutline", "Show Outline and Thumbnails", loc, show_outline)
-            .note("toggles the side column of the PDF's outline (bookmarks) and page thumbnails; answers the outline")
+            .note("the PDF's outline (bookmarks) and page thumbnails in the right sidebar's Outline view (toggled); answers the outline")
             .example(r#"{"show": true}"#)
             .when(pdf_open)
             .keeps_document(),
@@ -264,7 +264,6 @@ fn describe(m: &MediaView) -> Value {
         "matches": m.matches.len(),
         "error": m.error,
         "locked": m.password.is_some(),
-        "sidebar": m.sidebar,
     })
 }
 
@@ -364,16 +363,21 @@ fn last_page(s: &mut Session, _: NoParams) -> CmdResult {
 
 fn show_outline(s: &mut Session, v: ShowOutline) -> CmdResult {
     let access = s.access.clone();
+    // The right sidebar's Outline view, as a note's headings (the owner's request, 2026-11-12).
+    let shown = s.workspace.right_sidebar && s.workspace.right_view == crate::RightView::Outline;
+    let show = v.show.unwrap_or(!shown);
     let m = view(s)?;
-    m.sidebar = v.show.unwrap_or(!m.sidebar);
-    m.bump();
     let pdf = m.read(&access).map_err(CmdError::Failed)?;
     let outline: Vec<Value> = pdf
         .outline()
         .into_iter()
         .map(|e| json!({"title": e.title, "page": e.page.map(|p| p + 1), "depth": e.depth}))
         .collect();
-    Ok(json!({"sidebar": m.sidebar, "outline": outline}))
+    s.workspace.right_sidebar = show;
+    if show {
+        s.workspace.right_view = crate::RightView::Outline;
+    }
+    Ok(json!({"sidebar": show, "outline": outline}))
 }
 
 fn unlock(s: &mut Session, v: Unlock) -> CmdResult {

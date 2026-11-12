@@ -115,8 +115,6 @@ pub struct MediaView {
     pub matches: Vec<(usize, [f32; 4])>,
     /// The password that opened a protected PDF (`media.unlock`).
     pub password: Option<Password>,
-    /// The side column of a PDF's outline and thumbnails is shown (`media.showOutline`).
-    pub sidebar: bool,
     /// Bumped by every change a window follows (the page to scroll to).
     pub version: u64,
 }
@@ -141,7 +139,6 @@ impl MediaView {
             found: 0,
             matches: Vec::new(),
             password: None,
-            sidebar: false,
             version: 0,
         };
         if kind == MediaKind::Pdf {

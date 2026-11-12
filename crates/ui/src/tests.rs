@@ -4179,10 +4179,13 @@ fn a_locked_pdf_asks_its_password_then_shows_its_outline() {
     h.state_mut().run("media.unlock", json!({"password": "sesame"}));
     h.run();
     assert_eq!(h.state().session.tab.media.as_ref().unwrap().pages, 2);
-    // The side column: the outline's entries, a thumbnail per page; an entry leads to its page.
+    // The right sidebar's Outline view (owner's request, 2026-11-12): the outline's entries, a
+    // thumbnail per page; an entry leads to its page.
     h.state_mut().run("media.showOutline", json!({"show": true}));
     h.run();
     h.run();
+    let w = &h.state().session.workspace;
+    assert!(w.right_sidebar && w.right_view == pyrite_engine::RightView::Outline);
     assert_eq!(h.state().media_view.thumbs_len(), 2);
     h.get_by_label("Été").click();
     h.run();

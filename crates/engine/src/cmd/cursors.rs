@@ -24,6 +24,7 @@ fn several_cursors(s: &Session) -> Option<&'static str> {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("select.addCursor", "Add Cursor", "Edit › Selection", add_cursor)
+            .not_in_palette()
             .note("Alt+click in the window")
             .example(r#"{"at": {"block": 0, "off": 0}}"#)
             .keep_cursors()

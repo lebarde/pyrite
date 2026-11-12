@@ -23,8 +23,8 @@ params! {
 
 params! {
     pub struct OpenCanvas {
-        /// A .canvas file.
-        path: FilePath,
+        /// A .canvas file. Without it: the vault's canvases, to choose.
+        path: Option<FilePath>,
         new_tab: Option<bool>,
     }
 }
@@ -46,8 +46,8 @@ params! {
 
 params! {
     pub struct AddNote {
-        /// A file of the vault.
-        file: String,
+        /// A file of the vault. Without it: the vault's notes, to choose.
+        file: Option<String>,
         /// "#Heading".
         subpath: Option<String>,
         /// Default: right of the last card.
@@ -190,6 +190,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(vault)
             .keeps_document(),
         CommandSpec::new("canvas.open", "Open Canvas", "Canvas", open_canvas)
+            .shows(Shows::Picks("path", List::Files))
             .example(r##"{"path": "board.canvas"}"##)
             .when(vault)
             .keeps_document(),
@@ -198,6 +199,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.addNote", "Add Note to Canvas", "Canvas", add_note)
+            .shows(Shows::Picks("file", List::Files))
             .example(r##"{"file": "Notes/A.md"}"##)
             .when(super::canvas_arrange::editable)
             .keeps_document(),
@@ -215,29 +217,35 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.editCard", "Edit Card", "Canvas", edit_card)
+            .not_in_palette()
             .example(r#"{"id": "card1", "text": "Changed"}"#)
             .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.moveCard", "Move Card", "Canvas", move_card)
+            .not_in_palette()
             .example(r#"{"id": "card1", "x": 0, "y": 0}"#)
             .note("a group takes the cards inside it along")
             .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.resizeCard", "Resize Card", "Canvas", resize_card)
+            .not_in_palette()
             .example(r#"{"id": "card1", "width": 300, "height": 200}"#)
             .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.removeCard", "Remove Card", "Canvas", remove_card)
+            .not_in_palette()
             .example(r#"{"id": "card1"}"#)
             .note("its arrows go too")
             .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.connect", "Connect Cards", "Canvas", connect)
+            .not_in_palette()
             .example(r#"{"from": "card1", "to": "card2"}"#)
             .note("an arrow")
             .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.disconnect", "Remove Arrow", "Canvas", disconnect)
+            .not_in_palette()
             .example(r#"{"id": "arrow1"}"#)
             .when(super::canvas_arrange::editable)
             .keeps_document(),
@@ -327,7 +335,9 @@ fn new_canvas(s: &mut Session, v: NewCanvas) -> CmdResult {
 }
 
 fn open_canvas(s: &mut Session, v: OpenCanvas) -> CmdResult {
-    let raw = v.path.as_str();
+    let Some(raw) = v.path.as_deref() else {
+        return super::file::files_to_choose(s, |p| p.to_ascii_lowercase().ends_with(".canvas"));
+    };
     let path = match &s.vault_root {
         Some(root) if !Path::new(raw).is_absolute() => root.join(raw),
         _ => raw.into(),
@@ -396,7 +406,10 @@ fn add_card(s: &mut Session, v: AddCard) -> CmdResult {
 }
 
 fn add_note(s: &mut Session, v: AddNote) -> CmdResult {
-    let file = v.file.as_str().trim().trim_start_matches('/').to_string();
+    let Some(file) = v.file.as_deref() else {
+        return super::file::files_to_choose(s, |p| p.to_ascii_lowercase().ends_with(".md"));
+    };
+    let file = file.trim().trim_start_matches('/').to_string();
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
     let vp = pyrite_model::VaultPath::new(&file)?;
     if !io::exists(&s.access, &root.join(vp.as_str())) {

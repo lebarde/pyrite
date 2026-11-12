@@ -55,10 +55,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(keeps)
             .keeps_document(),
         CommandSpec::new("recovery.show", "Show Snapshot", "File › Recovery", show)
+            .not_in_palette()
             .example(r#"{"id": 1}"#)
             .when(keeps)
             .keeps_document(),
         CommandSpec::new("recovery.restore", "Restore Snapshot", "File › Recovery", restore)
+            .not_in_palette()
             .note("the open note's text becomes the snapshot's; Undo takes it back")
             .example(r#"{"id": 1}"#)
             .when(keeps),

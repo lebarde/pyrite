@@ -44,6 +44,9 @@ pub(crate) struct Choices {
     pub(crate) base: Value,
     /// Items are folders: show each whole (`""` is the vault's root), not as a name in a folder.
     pub(crate) folders: bool,
+    /// A setting's options, as the settings show them (`items` are their labels, translated):
+    /// choosing one runs `command` with its parameters instead of `{param: item}`.
+    pub(crate) options: Vec<(String, Value)>,
 }
 /// The files of `canvas.addMedia`'s answer.
 pub(crate) fn media_list(r: &Value) -> Vec<String> {
@@ -160,6 +163,68 @@ impl App {
         self.palette = Some(Palette { params: Some((id, form)), ..Palette::default() });
     }
 
+    /// What the palette lists for command `id` rather than a form: a setting's options as the
+    /// settings dialog shows them (`appearance.setScheme`: Light, Dark, System), or the list a
+    /// menu or a bar offers (`format.heading`: the levels). `None` when there is none.
+    pub(crate) fn palette_choices(&self, id: &'static str) -> Option<Choices> {
+        fn walk(v: &Value, id: &str, out: &mut Vec<(String, Value)>) {
+            match v {
+                Value::Object(o) => {
+                    let is_choice = o.get("kind").and_then(Value::as_str) == Some("choice")
+                        && o.get("command").and_then(Value::as_str) == Some(id);
+                    if is_choice {
+                        for opt in o.get("options").and_then(Value::as_array).into_iter().flatten() {
+                            let label = opt.get("label").and_then(Value::as_str).unwrap_or_default();
+                            let params = opt.get("params").cloned().unwrap_or(Value::Null);
+                            let literal = opt.get("literal").and_then(Value::as_bool).unwrap_or(false);
+                            let shown = if literal { label.to_string() } else { tr(label).to_string() };
+                            if !out.iter().any(|(l, _)| *l == shown) {
+                                out.push((shown, params));
+                            }
+                        }
+                    } else {
+                        o.values().for_each(|c| walk(c, id, out));
+                    }
+                }
+                Value::Array(a) => a.iter().for_each(|c| walk(c, id, out)),
+                _ => {}
+            }
+        }
+        let mut options = Vec::new();
+        walk(&pyrite_engine::cmd::settings::describe(&self.session), id, &mut options);
+        // The lists the window's menus and bars offer for the commands that aren't settings.
+        let fixed: Vec<(&str, Value)> = match id {
+            "format.heading" => crate::bars::HEADINGS.iter().map(|(l, n)| (*l, json!({"level": n}))).collect(),
+            "table.alignColumn" => [("Align left", "left"), ("Align center", "center"), ("Align right", "right")]
+                .iter()
+                .map(|(l, a)| (*l, json!({"align": a})))
+                .collect(),
+            "search.setSort" | "files.setSort" => {
+                crate::shell::SORTS.iter().map(|(l, o)| (*l, json!({"order": o}))).collect()
+            }
+            "file.resolveConflict" => [("Keep both", "both"), ("Keep mine", "mine"), ("Keep the other", "disk")]
+                .iter()
+                .map(|(l, k)| (*l, json!({"keep": k})))
+                .collect(),
+            "diagram.insert" => crate::bars::DIAGRAMS.iter().map(|(l, k)| (*l, json!({"kind": k}))).collect(),
+            _ => Vec::new(),
+        };
+        options.extend(fixed.into_iter().map(|(l, p)| (tr(l).to_string(), p)));
+        if options.is_empty() {
+            return None;
+        }
+        let label = self.session.registry().get(id).map_or("", |s| s.label);
+        Some(Choices {
+            command: id,
+            param: "",
+            hint: label,
+            items: options.iter().map(|(l, _)| l.clone()).collect(),
+            base: json!({}),
+            folders: false,
+            options,
+        })
+    }
+
     /// The parameter form of a command, filled from `json`.
     pub(crate) fn form(&self, id: &str, json: &str) -> Vec<params::Field> {
         let shape = self.session.registry().get(id).and_then(|s| s.shape.clone()).unwrap_or_default();
@@ -196,6 +261,7 @@ impl App {
             items,
             base: json!({"paths": paths}),
             folders: true,
+            options: Vec::new(),
         };
         self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
     }
@@ -209,6 +275,7 @@ impl App {
             items,
             base,
             folders: false,
+            options: Vec::new(),
         };
         self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
     }
@@ -454,8 +521,14 @@ impl App {
             Pick::Choice(value) => {
                 if let Some(c) = &pal.choices {
                     let mut params = c.base.clone();
+                    let option = c.items.iter().position(|i| i == value).and_then(|i| c.options.get(i));
                     if let Some(o) = params.as_object_mut() {
-                        o.insert(c.param.to_string(), json!(value));
+                        match option.and_then(|(_, p)| p.as_object()) {
+                            Some(chosen) => o.extend(chosen.clone()),
+                            None => {
+                                o.insert(c.param.to_string(), json!(value));
+                            }
+                        }
                     }
                     self.run(c.command, params);
                 }
@@ -465,6 +538,13 @@ impl App {
                 self.session.command_ran(id);
                 // Rename has its own dialog (App::run opens it).
                 if item.params && id != "file.rename" {
+                    // A setting's choice: its options, as the settings show them.
+                    if let Some(choices) = self.palette_choices(id) {
+                        pal.choices = Some(choices);
+                        pal.query.clear();
+                        pal.selected = 0;
+                        return true;
+                    }
                     // Ask for the parameters, starting from the command's example.
                     pal.params = Some((id, self.form(id, item.example)));
                     pal.error = None;

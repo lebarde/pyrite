@@ -18,8 +18,9 @@ const MAX_TEXT: usize = 2_000_000;
 
 crate::params! {
     pub struct OpenMedia {
-        /// A picture, PDF, sound or video file (in the vault when relative).
-        path: String,
+        /// A picture, PDF, sound or video file (in the vault when relative). Without it: the
+        /// vault's, to choose.
+        path: Option<String>,
         /// A PDF's page to show, from 1.
         page: Option<usize>,
         new_tab: Option<bool>,
@@ -132,6 +133,7 @@ pub fn specs() -> Vec<CommandSpec> {
     let loc = "Media";
     vec![
         CommandSpec::new("media.open", "Open Media", loc, open_media)
+            .shows(crate::shows::Shows::Picks("path", crate::shows::List::Files))
             .note("a picture, a PDF, a sound or a video in a tab of its own; file.open does the same")
             .example(r#"{"path": "paper.pdf", "page": 3}"#)
             .keeps_document(),
@@ -271,7 +273,10 @@ fn view(s: &mut Session) -> Result<&mut MediaView, CmdError> {
 }
 
 fn open_media(s: &mut Session, v: OpenMedia) -> CmdResult {
-    let path = crate::cmd::file::resolve_path(s, &v.path);
+    let Some(raw) = v.path.as_deref() else {
+        return super::file::files_to_choose(s, |p| crate::media::kind_of(std::path::Path::new(p)).is_some());
+    };
+    let path = crate::cmd::file::resolve_path(s, raw);
     let new_tab = v.new_tab == Some(true) || s.tab.pinned;
     crate::cmd::nav::recording(s, |s| open_path(s, &path, new_tab, v.page))
 }

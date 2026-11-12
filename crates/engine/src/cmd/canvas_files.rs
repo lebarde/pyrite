@@ -84,6 +84,7 @@ fn open(s: &Session) -> Option<&'static str> {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("canvas.convertToFile", "Convert to File", "Canvas", convert_to_file)
+            .not_in_palette()
             .note("a text card becomes a note of the vault, shown on the card")
             .example(r#"{"id": "abc", "name": "Idea"}"#)
             .when(editable)

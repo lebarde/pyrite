@@ -59,6 +59,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the text alone, whatever formatting the clipboard has")
             .example(r#"{"text": "pasted"}"#),
         CommandSpec::new("edit.moveSelection", "Move Selection", "Edit › Selection", move_selection)
+            .not_in_palette()
             .note("what a drag of the selection does; the text stays selected at its new place")
             .example(r#"{"to": {"block": 0, "off": 0}, "copy": true}"#)
             .when(crate::cmd::text::deletes),

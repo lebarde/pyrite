@@ -204,6 +204,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the focused pane shows its tabs as strips on either side of the one it shows")
             .keeps_document(),
         CommandSpec::new("workspace.moveTab", "Move Tab", "View › Tabs", move_tab)
+            .not_in_palette()
             .example(r#"{"index": 0, "pane": 1, "at": 0}"#)
             .note("into a pane (`workspace.tabs` lists them), or beside it with `side`; the tab becomes active; a pane left empty closes")
             .keeps_document(),

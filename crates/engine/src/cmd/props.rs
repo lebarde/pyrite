@@ -91,17 +91,22 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("props.addProperty", "Add Property", "Properties › Metadata", add_property)
             .example(r#"{"key": "author", "value": "Pyrite"}"#),
         CommandSpec::new("props.editProperty", "Edit Property", "Properties › Metadata", edit_property)
+            .not_in_palette()
             .example(r#"{"key": "status", "value": "published"}"#),
         CommandSpec::new("props.removeProperty", "Remove Property", "Properties › Metadata", remove_property)
+            .not_in_palette()
             .example(r#"{"key": "status"}"#),
         CommandSpec::new("props.renameProperty", "Rename Property", "Properties › Metadata", rename_property)
+            .not_in_palette()
             .example(r#"{"key": "status", "name": "state"}"#),
         CommandSpec::new("props.setType", "Set Property Type", "Properties › Metadata", set_type)
+            .not_in_palette()
             .example(r#"{"key": "status", "kind": "text"}"#)
             .keeps_document(),
         CommandSpec::new("props.list", "List Properties", "Properties › Metadata", list).keeps_document(),
         CommandSpec::new("props.listAll", "List All Properties", "Properties › Metadata", list_all).keeps_document(),
         CommandSpec::new("props.setSource", "Set Frontmatter Source", "Properties › Metadata", set_source)
+            .not_in_palette()
             .example(r#"{"yaml": "status: draft"}"#),
         CommandSpec::new("props.setDisplay", "Set Properties Display", "Properties › Metadata", set_display)
             .example(r#"{"mode": "hidden"}"#)

@@ -41,7 +41,8 @@ crate::choice! {
 
 params! {
     pub struct Record {
-        action: Action,
+        /// Default: start, or stop while recording.
+        action: Option<Action>,
     }
 }
 
@@ -95,7 +96,8 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("tools.recordMacro", "Record Macro", "View › Macros", record).unrecorded()
             .example(r#"{"action": "start"}"#)
             .keeps_document(),
-        CommandSpec::new("tools.playMacro", "Play Macro", "View › Macros", play).unrecorded()
+        CommandSpec::new("tools.playMacro", "Play Macro", "View › Macros", play)
+            .not_in_palette().unrecorded()
             .example(
                 r#"{"steps": [{"command": "caret.docEnd"}, {"command": "text.insert", "params": {"text": "!"}}]}"#,
             ),
@@ -198,7 +200,8 @@ fn insert_template(s: &mut Session, v: Template) -> CmdResult {
 }
 
 fn record(s: &mut Session, v: Record) -> CmdResult {
-    match v.action {
+    let action = v.action.unwrap_or(if s.recording.is_some() { Action::Stop } else { Action::Start });
+    match action {
         Action::Start => {
             s.recording = Some(Vec::new());
             Ok(json!({"recording": true}))

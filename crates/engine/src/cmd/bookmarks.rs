@@ -100,6 +100,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"path": "My Note.md"}"#)
             .when(need_vault),
         CommandSpec::new("bookmark.addFolder", "Bookmark Folder", "Bookmarks › Edit", add_folder)
+            .not_in_palette()
             .example(r#"{"path": "Projects"}"#)
             .when(need_vault),
         CommandSpec::new("bookmark.addSearch", "Bookmark Search", "Bookmarks › Edit", add_search)
@@ -110,13 +111,16 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"title": "Projects"}"#)
             .when(need_vault),
         CommandSpec::new("bookmark.remove", "Remove Bookmark", "Bookmarks › Edit", remove)
+            .not_in_palette()
             .note("what a group holds stays, in the group's place")
             .example(r#"{"index": 0}"#)
             .when(need_vault),
         CommandSpec::new("bookmark.rename", "Rename Bookmark", "Bookmarks › Edit", rename)
+            .not_in_palette()
             .example(r#"{"index": 0, "title": "Start here"}"#)
             .when(need_vault),
         CommandSpec::new("bookmark.move", "Move Bookmark", "Bookmarks › Edit", move_item)
+            .not_in_palette()
             .note("next to bookmark `to`, or into it (a group)")
             .example(r#"{"from": 0, "to": 1, "place": "into"}"#)
             .when(need_vault),
@@ -126,6 +130,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(need_vault)
             .keeps_document(),
         CommandSpec::new("bookmark.open", "Open Bookmark", "Bookmarks › Navigation", open)
+            .not_in_palette()
             .note("a note opens, at its heading for a heading; a search shows in the search pane; a folder in the file explorer")
             .example(r#"{"index": 0}"#)
             .when(need_vault)

@@ -54,6 +54,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"path": "My Note.md"}"#)
             .keeps_document(),
         CommandSpec::new("link.linkMention", "Link Mention", "Links › Creation", link_mention)
+            .not_in_palette()
             .note("the mention becomes [[Target]], or [[Target|mention]] when written differently")
             .example(r#"{"path": "Other.md", "block": 3, "off": 10, "len": 7, "target": "My Note.md"}"#)
             .when(|s| if s.vault_root.is_none() { Some("no vault is open") } else { None }),

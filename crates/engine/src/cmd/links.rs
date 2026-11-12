@@ -119,6 +119,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"query": "note"}"#)
             .keeps_document(),
         CommandSpec::new("link.completeWikilink", "Complete Link", "Links › Creation", complete_wikilink)
+            .not_in_palette()
             .example(r#"{"target": "My Note"}"#)
             .when(|s| if typing_link(s).is_some() { None } else { Some("no link is being typed at the caret") }),
         CommandSpec::new("link.extractSelection", "Extract Selection to Note", "Links › Refactor", extract_selection)

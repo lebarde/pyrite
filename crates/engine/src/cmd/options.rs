@@ -26,8 +26,8 @@ params! {
 params! {
     /// The location becomes "folder".
     pub struct Folder {
-        /// In the vault; "" for its root.
-        folder: String,
+        /// In the vault; "" for its root. Without it: the vault's folders, to choose.
+        folder: Option<String>,
     }
 }
 
@@ -41,14 +41,15 @@ params! {
 params! {
     pub struct AttachmentFolder {
         /// A vault folder, "" for its root, "./" or "./sub" under the open note's folder.
-        folder: String,
+        /// Without it: the vault's folders, to choose.
+        folder: Option<String>,
     }
 }
 
 params! {
     pub struct TemplatesFolder {
-        /// In the vault; "" for none.
-        folder: String,
+        /// In the vault; "" for none. Without it: the vault's folders, to choose.
+        folder: Option<String>,
     }
 }
 
@@ -116,6 +117,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Settings › Files and links",
             set_new_note_folder,
         )
+        .shows(crate::shows::Shows::Picks("folder", crate::shows::List::Folders))
         .example(r#"{"folder": "Inbox"}"#)
         .keeps_document(),
         CommandSpec::new(
@@ -182,6 +184,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Settings › Files and links",
             set_attachment_folder,
         )
+        .shows(crate::shows::Shows::Picks("folder", crate::shows::List::Folders))
         .example(r#"{"folder": "attachments"}"#)
         .keeps_document(),
         CommandSpec::new(
@@ -190,6 +193,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Settings › Templates",
             set_templates_folder,
         )
+        .shows(crate::shows::Shows::Picks("folder", crate::shows::List::Folders))
         .example(r#"{"folder": "Templates"}"#)
         .keeps_document(),
         CommandSpec::new("templates.setDateFormat", "Template Date Format", "Settings › Templates", set_date_format)
@@ -303,14 +307,22 @@ fn set_new_note_location(s: &mut Session, v: NewLocation) -> CmdResult {
     done(s, json!({"location": location, "folder": s.options.new_note_folder}))
 }
 
+/// Without a folder, a setting of folders answers the vault's (the window lets the user
+/// choose one: `Shows::Picks` with `List::Folders`).
+fn folders(s: &mut Session) -> CmdResult {
+    s.run("vault.folders", &json!({}))
+}
+
 fn set_new_note_folder(s: &mut Session, v: Folder) -> CmdResult {
-    s.options.new_note_folder = folder(&v.folder)?;
+    let Some(chosen) = v.folder.as_deref() else { return folders(s) };
+    s.options.new_note_folder = folder(chosen)?;
     s.options.new_note_location = NewNoteLocation::Folder;
     done(s, json!({"location": "folder", "folder": s.options.new_note_folder}))
 }
 
 fn set_attachment_folder(s: &mut Session, v: AttachmentFolder) -> CmdResult {
-    let raw = v.folder.trim();
+    let Some(raw) = v.folder.as_deref() else { return folders(s) };
+    let raw = raw.trim();
     let folder = if raw == "." || raw.starts_with("./") {
         let rest = raw.get(1..).unwrap_or("").trim_matches('/');
         if rest.is_empty() { "./".to_string() } else { format!("./{}", VaultPath::new(rest)?.as_str()) }
@@ -343,7 +355,8 @@ fn set_new_note_name(s: &mut Session, v: NoteName) -> CmdResult {
 }
 
 fn set_templates_folder(s: &mut Session, v: TemplatesFolder) -> CmdResult {
-    s.options.templates_folder = folder(&v.folder)?;
+    let Some(chosen) = v.folder.as_deref() else { return folders(s) };
+    s.options.templates_folder = folder(chosen)?;
     done(s, json!({"folder": s.options.templates_folder}))
 }
 

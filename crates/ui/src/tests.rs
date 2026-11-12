@@ -4263,3 +4263,85 @@ fn find_in_file_searches_the_note_in_the_pane_and_enter_goes_to_the_match() {
     assert_eq!(h.state().session.selected_text(), "alpha");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Commands whose one text (or number) the palette asks for in a prompt: the fitting way, as
+/// nothing lists their values (a title, a word, a number of days).
+const PALETTE_PROMPTS: &[&str] = &[
+    "document.setTitle",
+    "link.extractSelection",
+    "link.renameHeading",
+    "bookmark.addGroup",
+    "props.addProperty",
+    "props.addTag",
+    "spell.addWord",
+    "spell.removeWord",
+    "find.replace",
+    "search.previewReplace",
+    "search.replaceAll",
+    "appearance.addSnippet",
+    "editor.setIndentWidth",
+    "recovery.setKeepDays",
+    "recovery.setInterval",
+    "files.setNewNoteName",
+    "files.setConfigFolder",
+    "templates.setDateFormat",
+    "templates.setTimeFormat",
+    "graph.setLocalDepth",
+    "graph.addGroup",
+    "media.goToPage",
+    "media.unlock",
+    "media.find",
+    "canvas.addLink",
+    "file.saveAs",
+    "vault.newFolder",
+    // A file of the computer: the system's file dialog would fit better (to do; dropping the
+    // file on the note works).
+    "file.addAttachment",
+];
+
+/// Owner's request (2026-11-12): every command of the palette runs with a fitting interface.
+/// It needs nothing; or the window asks with its own dialog or list (`Shows::Asks`,
+/// `Shows::Picks`); or it is a setting whose options the palette lists as the settings do; or
+/// one text the palette prompts for (`PALETTE_PROMPTS`). The commands a view drives (a card,
+/// a bookmark, a property by its key) aren't listed (`not_in_palette`).
+#[test]
+fn every_palette_command_runs_with_a_fitting_interface() {
+    let h = harness(Session::new(sample_document()));
+    let app = h.state();
+    let mut unfit = Vec::new();
+    for spec in app.session.registry().all().iter().filter(|s| s.palette) {
+        let needs = spec.shape.as_ref().is_some_and(|sh| sh.fields.iter().any(|f| f.required));
+        let asks = matches!(spec.shows, Some(Shows::Asks(..) | Shows::Picks(..)));
+        if needs && !asks && !PALETTE_PROMPTS.contains(&spec.id) && app.palette_choices(spec.id).is_none() {
+            unfit.push(spec.id);
+        }
+    }
+    assert!(unfit.is_empty(), "{} commands of the palette ask with a bare form:\n{}", unfit.len(), unfit.join("\n"));
+}
+
+/// Owner's request (2026-11-12): a setting chosen from the palette lists its options, as the
+/// settings show them, and a heading level lists the levels; no form of parameters.
+#[test]
+fn the_palette_lists_a_settings_options_and_a_commands_choices() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::P);
+    h.run();
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().type_text("Use Light or Dark Mode");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    let listed = h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| c.items.clone());
+    assert_eq!(listed, Some(vec!["Light".to_string(), "Dark".into(), "Adapt to system".into()]));
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().type_text("Dark");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(h.state().session.appearance.scheme_mode.as_str(), "dark");
+    assert!(h.state().palette.is_none());
+    let levels = h.state().palette_choices("format.heading").map(|c| c.options);
+    assert_eq!(
+        levels.as_ref().and_then(|o| o.first()).map(|(l, p)| (l.as_str(), p.clone())),
+        Some(("Heading 1", json!({"level": 1})))
+    );
+}

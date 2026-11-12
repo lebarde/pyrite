@@ -99,6 +99,7 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("files.expandAll", "Expand All", "File › Explorer", expand_all).keeps_document(),
         CommandSpec::new("files.collapseAll", "Collapse All", "File › Explorer", collapse_all).keeps_document(),
         CommandSpec::new("files.toggleFolder", "Fold or Unfold Folder", "File › Explorer", toggle_folder)
+            .not_in_palette()
             .example(r#"{"path": "Projects"}"#)
             .keeps_document(),
         CommandSpec::new("files.select", "Select Several Files", "File › Explorer", select)
@@ -106,6 +107,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"paths": ["a.md", "b.md"], "mode": "add"}"#)
             .keeps_document(),
         CommandSpec::new("files.moveDragged", "Move Files into Folder", "File › Explorer", move_dragged)
+            .not_in_palette()
             .note("what dragging rows onto a folder does; links follow as for Move File")
             .example(r#"{"paths": ["a.md", "Old"], "folder": "Archive"}"#),
         CommandSpec::new("file.openToRight", "Open to the Right", "File › Explorer", open_to_right)
@@ -134,6 +136,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"location": "system"}"#)
             .keeps_document(),
         CommandSpec::new("files.setExcluded", "Excluded Files", "Settings › Files and links", set_excluded)
+            .not_in_palette()
             .note("left out of search, the graph and unlinked mentions, listed last by the Quick Switcher and link suggestions")
             .example(r#"{"paths": ["Archive/", "/\\.excalidraw/"]}"#)
             .keeps_document(),

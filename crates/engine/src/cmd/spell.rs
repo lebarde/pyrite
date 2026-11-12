@@ -69,6 +69,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example("{}")
             .keeps_document(),
         CommandSpec::new("spell.toggleLanguage", "Use Dictionary", place, toggle_language)
+            .not_in_palette()
             .note("uses it too, or stops using it")
             .example(r#"{"language": "fr"}"#)
             .when(|s| if s.spell.folders.is_empty() { Some("no dictionary folder") } else { None })
@@ -84,6 +85,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"text": "Bonjuor"}"#)
             .keeps_document(),
         CommandSpec::new("spell.suggest", "Suggest Spellings", place, suggest)
+            .not_in_palette()
             .example(r#"{"word": "bonjuor"}"#)
             .keeps_document(),
         CommandSpec::new("spell.addWord", "Add to Dictionary", place, add_word)

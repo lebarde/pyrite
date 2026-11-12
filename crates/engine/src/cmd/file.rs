@@ -208,7 +208,8 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("with a vault: a new file, opened")
             .key("Mod+N")
             .loads(),
-        CommandSpec::new("file.open", "Open", "File", open).files()
+        CommandSpec::new("file.open", "Open", "File", open)
+            .not_in_palette().files()
             .note("a note open in another tab: that tab becomes active")
             .key("Mod+Shift+O")
             .example(r#"{"path": "example.md"}"#)
@@ -272,6 +273,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"source": "picture.png"}"#)
             .when(|s| if s.vault_root.is_some() { None } else { Some("open a vault first") }),
         CommandSpec::new("link.resolveEmbed", "Resolve Embed", "Links › Embeds", resolve_embed)
+            .not_in_palette()
             .note("the file it shows: an image, a note, another file, or nothing")
             .example(r#"{"target": "picture.png|300"}"#)
             .keeps_document(),
@@ -284,10 +286,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{}"#)
             .keeps_document(),
         CommandSpec::new("vault.completeFolder", "Complete Folder Path", "File › Vault", complete_folder)
+            .not_in_palette()
             .note("the folders that complete a typed path, each with the text Tab writes")
             .example(r#"{"input": "~/"}"#)
             .keeps_document(),
-        CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open).files()
+        CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open)
+            .not_in_palette().files()
             .example(r#"{"path": "my-vault"}"#),
         CommandSpec::new("vault.recent", "Recent Vaults", "File › Vault", vault_recent)
             .shows(Shows::VaultPicker)
@@ -295,7 +299,8 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("vault.openLast", "Open Last Vault", "File › Vault", vault_open_last).files()
             .when(keeps_recent),
-        CommandSpec::new("vault.forget", "Remove Vault from List", "File › Vault", vault_forget).files()
+        CommandSpec::new("vault.forget", "Remove Vault from List", "File › Vault", vault_forget)
+            .not_in_palette().files()
             .note("the folder stays: only the list of recent vaults changes")
             .when(keeps_recent)
             .example(r#"{"path": "my-vault"}"#)
@@ -307,6 +312,16 @@ pub fn specs() -> Vec<CommandSpec> {
             .shows(Shows::Picks("folder", List::Folders))
             .example(r#"{"from": "note.md", "to": "archive/note.md"}"#),
     ]
+}
+
+/// The vault's files `keep` accepts (by path), as `{"files": [...]}`: what a command answers
+/// without its file, so that the window lets the user choose one (`Shows::Picks` with
+/// `List::Files`), the same list from the palette as from anywhere.
+pub(crate) fn files_to_choose(s: &Session, keep: impl Fn(&str) -> bool) -> CmdResult {
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
+    let tree = io::scan_vault(&s.access, &root)?;
+    let files: Vec<&str> = tree.notes().map(|p| p.as_str()).filter(|p| keep(p)).take(10_000).collect();
+    Ok(json!({"files": files}))
 }
 
 /// Where a temporary vault's deleted files go, in the user's cache folder ([`Session::trash`]).

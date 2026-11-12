@@ -189,3 +189,29 @@ fn the_palette_lists_one_command_per_action() {
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Without their file or folder, the commands that open or set one answer the vault's, for the
+/// window to offer (the palette's list): bases, canvases, media, the folders of the settings;
+/// Record Macro starts, then stops.
+#[test]
+fn commands_without_their_file_or_folder_answer_what_to_choose() {
+    let (dir, mut s) = temp_vault("choose-lists");
+    std::fs::write(dir.join("notes/Books.base"), "views: []\n").unwrap();
+    std::fs::write(dir.join("notes/Board.canvas"), "{}").unwrap();
+    std::fs::write(dir.join("notes/paper.pdf"), "%PDF-1.4").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let files = |s: &mut crate::Session, id: &str| -> Vec<String> {
+        let r = s.run(id, &json!({})).unwrap();
+        r["files"].as_array().unwrap().iter().map(|f| f.as_str().unwrap().to_string()).collect()
+    };
+    assert_eq!(files(&mut s, "bases.open"), ["notes/Books.base"]);
+    assert_eq!(files(&mut s, "canvas.open"), ["notes/Board.canvas"]);
+    assert_eq!(files(&mut s, "media.open"), ["notes/paper.pdf"]);
+    let before = s.options.templates_folder.clone();
+    let r = s.run("templates.setFolder", &json!({})).unwrap();
+    assert!(r["folders"].as_array().unwrap().iter().any(|f| f == "notes"), "{r}");
+    assert_eq!(s.options.templates_folder, before, "nothing set yet");
+    assert_eq!(s.run("tools.recordMacro", &json!({})).unwrap()["recording"], true);
+    assert!(s.run("tools.recordMacro", &json!({})).unwrap()["steps"].is_array());
+    let _ = std::fs::remove_dir_all(&dir);
+}

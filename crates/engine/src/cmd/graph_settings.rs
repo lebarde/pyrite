@@ -91,10 +91,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(need_vault)
             .keeps_document(),
         CommandSpec::new("graph.setGroup", "Change Colour Group", place, set_group)
+            .not_in_palette()
             .example(r##"{"index": 0, "color": "#3e7fbf"}"##)
             .when(need_vault)
             .keeps_document(),
         CommandSpec::new("graph.removeGroup", "Remove Colour Group", place, remove_group)
+            .not_in_palette()
             .example(r#"{"index": 0}"#)
             .when(need_vault)
             .keeps_document(),

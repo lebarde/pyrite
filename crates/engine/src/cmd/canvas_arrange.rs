@@ -132,15 +132,18 @@ pub fn editable(s: &Session) -> Option<&'static str> {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("canvas.duplicate", "Duplicate Cards", "Canvas", duplicate)
+            .not_in_palette()
             .note("their copies, with the arrows between them, beside them, selected; one undo step")
             .example(r#"{"ids": ["abc"]}"#)
             .when(editable)
             .keeps_document(),
         CommandSpec::new("canvas.align", "Align Cards", "Canvas", align)
+            .not_in_palette()
             .example(r#"{"ids": ["abc", "def"], "to": "left"}"#)
             .when(editable)
             .keeps_document(),
         CommandSpec::new("canvas.arrange", "Arrange Cards", "Canvas", arrange)
+            .not_in_palette()
             .note("spreadX and spreadY keep the first and last cards where they are")
             .example(r#"{"ids": ["abc", "def"], "how": "row"}"#)
             .when(editable)
@@ -164,6 +167,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(open)
             .keeps_document(),
         CommandSpec::new("canvas.followArrow", "Follow Arrow", "Canvas", follow)
+            .not_in_palette()
             .note("the card reached is shown and selected")
             .example(r#"{"id": "abc"}"#)
             .when(open)

@@ -31,10 +31,12 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("hotkeys.list", "List Hotkeys", "Settings › Hotkeys", list).keeps_document(),
         CommandSpec::new("hotkeys.set", "Set Hotkey", "Settings › Hotkeys", set)
+            .not_in_palette()
             .note("a key another command has is refused without replace; no key: the command has none")
             .example(r#"{"command": "format.bold", "key": "Mod+Alt+Shift+B"}"#)
             .keeps_document(),
         CommandSpec::new("hotkeys.reset", "Reset Hotkey", "Settings › Hotkeys", reset)
+            .not_in_palette()
             .example(r#"{"command": "format.bold"}"#)
             .keeps_document(),
     ]

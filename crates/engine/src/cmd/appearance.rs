@@ -213,6 +213,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Settings › Appearance",
             set_system_scheme,
         )
+        .not_in_palette()
         .note("what the system uses: the window tells it; followed when the scheme is system")
         .example(r#"{"scheme": "dark"}"#)
         .keeps_document(),
@@ -241,10 +242,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"name": "big-headings", "css": "h1 { font-size: 2.4em; }"}"#)
             .keeps_document(),
         CommandSpec::new("appearance.removeSnippet", "Remove CSS Snippet", "Settings › Appearance", remove_snippet)
+            .not_in_palette()
             .note("turned off: its file stays in the snippets folder")
             .example(r#"{"name": "big-headings"}"#)
             .keeps_document(),
         CommandSpec::new("appearance.setSnippet", "Turn CSS Snippet On or Off", "Settings › Appearance", set_snippet)
+            .not_in_palette()
             .note("a file of the snippets folder; see appearance.listSnippets")
             .example(r#"{"name": "big-headings", "value": false}"#)
             .keeps_document(),
@@ -302,6 +305,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"css": "h1 { colour: red }"}"#)
             .keeps_document(),
         CommandSpec::new("appearance.inspect", "Inspect Style", "Agents", inspect)
+            .not_in_palette()
             .example(r#"{"path": "editor > h1"}"#)
             .keeps_document(),
         CommandSpec::new("appearance.state", "Appearance State", "Agents", state).keeps_document(),

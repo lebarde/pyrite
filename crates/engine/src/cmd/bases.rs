@@ -89,8 +89,8 @@ params! {
 
 params! {
     pub struct OpenBase {
-        /// A .base file (in the vault when relative).
-        path: String,
+        /// A .base file (in the vault when relative). Without it: the vault's bases, to choose.
+        path: Option<String>,
         /// The view to show; default: the first.
         view: Option<String>,
         new_tab: Option<bool>,
@@ -99,8 +99,8 @@ params! {
 
 params! {
     pub struct Embed {
-        /// A .base file of the vault.
-        path: String,
+        /// A .base file of the vault. Without it: the vault's bases, to choose.
+        path: Option<String>,
         /// The view it shows; default: the first.
         view: Option<String>,
     }
@@ -390,9 +390,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(vault)
             .keeps_document(),
         CommandSpec::new("bases.open", "Open Base", loc, open_base)
+            .shows(Shows::Picks("path", crate::shows::List::Files))
             .example(r#"{"path": "Books.base"}"#)
             .keeps_document(),
         CommandSpec::new("bases.embed", "Embed Base", loc, embed)
+            .shows(Shows::Picks("path", crate::shows::List::Files))
             .example(r#"{"path": "Books.base", "view": "Table"}"#)
             .when(note),
         CommandSpec::new("bases.renderBlock", "Insert Base Block", loc, render_block).when(note),
@@ -406,10 +408,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.selectView", "Show View", loc, select_view)
+            .not_in_palette()
             .example(r#"{"view": "Covers"}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.renameView", "Rename View", loc, rename_view)
+            .not_in_palette()
             .example(r#"{"name": "All books"}"#)
             .when(open)
             .keeps_document(),
@@ -419,51 +423,63 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.setFilter", "Set Filter", loc, set_filter)
+            .not_in_palette()
             .example(r#"{"filter": {"and": ["file.hasTag(\"book\")", "status != \"done\""]}}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.setFormula", "Set Formula", loc, set_formula)
+            .not_in_palette()
             .example(r#"{"name": "ppu", "formula": "(price / age).toFixed(2)"}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.editFormula", "Check Formula", loc, edit_formula)
+            .not_in_palette()
             .note("its errors, its value on the first rows, the names it can use")
             .example(r#"{"formula": "price * 2"}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.setDisplayName", "Rename Property", loc, set_display_name)
+            .not_in_palette()
             .example(r#"{"property": "file.ext", "name": "Extension"}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.setColumns", "Choose Properties", loc, set_columns)
+            .not_in_palette()
             .example(r#"{"columns": ["file.name", "status", "formula.ppu"]}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.resizeColumn", "Resize Column", loc, resize_column)
+            .not_in_palette()
             .example(r#"{"property": "file.name", "width": 240}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.setSort", "Sort", loc, set_sort)
+            .not_in_palette()
             .example(r#"{"sort": [{"property": "file.mtime", "direction": "DESC"}]}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.setGroup", "Group By", loc, set_group)
+            .not_in_palette()
             .example(r#"{"property": "status"}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.setGroupOrder", "Order Groups", loc, set_group_order)
+            .not_in_palette()
             .example(r#"{"order": ["Planned", "In progress", "Done"]}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.toggleGroup", "Fold Group", loc, toggle_group)
+            .not_in_palette()
             .example(r#"{"group": "Done"}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.setSummary", "Summarize", loc, set_summary)
+            .not_in_palette()
             .example(r#"{"property": "price", "summary": "Average"}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.setLimit", "Limit Results", loc, set_limit)
+            .not_in_palette()
             .example(r#"{"limit": 50}"#)
             .when(open)
             .keeps_document(),
@@ -472,10 +488,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.search", "Search Results", loc, search)
+            .not_in_palette()
             .example(r#"{"text": "dune"}"#)
             .when(open)
             .keeps_document(),
         CommandSpec::new("bases.editCell", "Edit Cell", loc, edit_cell)
+            .not_in_palette()
             .note("writes the note's property, the rest of the file as it was; `file.name` renames the file")
             .example(r#"{"path": "Books/Dune.md", "property": "status", "value": "done"}"#)
             .when(vault)
@@ -626,8 +644,14 @@ fn base_file(s: &Session, raw: &str) -> Result<PathBuf, CmdError> {
     if bases::is_base(&path) { Ok(path) } else { Err(CmdError::Params("`path` is a .base file".into())) }
 }
 
+/// A `.base` file, by its path.
+fn is_base(p: &str) -> bool {
+    p.to_ascii_lowercase().ends_with(".base")
+}
+
 fn open_base(s: &mut Session, v: OpenBase) -> CmdResult {
-    let path = base_file(s, &v.path)?;
+    let Some(raw) = v.path.as_deref() else { return super::file::files_to_choose(s, is_base) };
+    let path = base_file(s, raw)?;
     open_path(s, &path, v.new_tab == Some(true), v.view.as_deref())
 }
 
@@ -640,7 +664,8 @@ fn insert(s: &mut Session, text: &str) -> CmdResult {
 }
 
 fn embed(s: &mut Session, v: Embed) -> CmdResult {
-    let path = base_file(s, &v.path)?;
+    let Some(raw) = v.path.as_deref() else { return super::file::files_to_choose(s, is_base) };
+    let path = base_file(s, raw)?;
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
     let rel =
         io::vault_relative(&root, &path).ok_or_else(|| CmdError::Params("the base is outside the vault".into()))?;

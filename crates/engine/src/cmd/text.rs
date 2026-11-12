@@ -19,6 +19,7 @@ params! {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("text.insert", "Type Text", "Keyboard", insert)
+            .not_in_palette()
             .at_each_cursor()
             .typing()
             .example(r#"{"text": "Hello"}"#),

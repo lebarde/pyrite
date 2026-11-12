@@ -27,7 +27,9 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("document.outline", "Outline", "View › Outline", outline)
             .note("the note's headings in order: level, text, block; `current`: the heading the caret is under")
             .keeps_document(),
-        CommandSpec::new("document.setText", "Set Text", "Agents", set_text).example(r#"{"text": "One\nTwo"}"#),
+        CommandSpec::new("document.setText", "Set Text", "Agents", set_text)
+            .not_in_palette()
+            .example(r#"{"text": "One\nTwo"}"#),
         CommandSpec::new("document.setTitle", "Set Title", "File › Properties", set_title)
             .example(r#"{"title": "Notes"}"#),
     ]

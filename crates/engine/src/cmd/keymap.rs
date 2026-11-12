@@ -28,6 +28,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"keymap": "vim"}"#)
             .keeps_document(),
         CommandSpec::new("keys.press", "Press Keys", "Keyboard", press)
+            .not_in_palette()
             .shows(Shows::Clipboard)
             .no_history()
             .note("one step of undo per command that changes the note; answers the mode and the keys still waiting")

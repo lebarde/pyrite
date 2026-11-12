@@ -49,7 +49,7 @@ pub const FORMATBAR: &[&[&str]] = &[
 ];
 
 /// The heading button's menu: `format.heading` levels.
-const HEADINGS: &[(&str, u64)] = &[
+pub(crate) const HEADINGS: &[(&str, u64)] = &[
     ("Heading 1", 1),
     ("Heading 2", 2),
     ("Heading 3", 3),

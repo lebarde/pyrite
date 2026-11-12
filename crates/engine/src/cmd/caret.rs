@@ -92,10 +92,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("select.all", "Select All", "Edit › Selection", all).caret().key("Mod+A").keeps_document(),
         CommandSpec::new("select.set", "Set Selection", "Agents", set)
+            .not_in_palette()
             .caret()
             .example(r#"{"anchor": {"block": 1, "off": 0}, "focus": {"block": 1, "off": 4}}"#)
             .keeps_document(),
         CommandSpec::new("select.text", "Select Text", "Agents", select_text)
+            .not_in_palette()
             .caret()
             .example(r#"{"text": "command"}"#)
             .keeps_document(),

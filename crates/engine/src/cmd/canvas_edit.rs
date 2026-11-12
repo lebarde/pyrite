@@ -64,19 +64,23 @@ params! {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("canvas.setColor", "Set Canvas Colour", "Canvas", set_color)
+            .not_in_palette()
             .example(r#"{"ids": ["abc"], "color": "1"}"#)
             .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.editArrow", "Edit Arrow", "Canvas", edit_arrow)
+            .not_in_palette()
             .example(r#"{"id": "abc", "label": "leads to", "fromEnd": "arrow"}"#)
             .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.moveCards", "Move Cards", "Canvas", move_cards)
+            .not_in_palette()
             .note("one undo step; a group takes what lies inside it along")
             .example(r#"{"ids": ["abc"], "dx": 40, "dy": 0}"#)
             .when(super::canvas_arrange::editable)
             .keeps_document(),
         CommandSpec::new("canvas.removeCards", "Remove Cards", "Canvas", remove_cards)
+            .not_in_palette()
             .example(r#"{"ids": ["abc"]}"#)
             .when(super::canvas_arrange::editable)
             .keeps_document(),

@@ -469,10 +469,13 @@ impl App {
             List::Files => "Choose a file of the vault…",
             List::Parts => "Choose a heading or a block…",
             List::Groups => "Choose a group…",
+            // A setting's folder: the setting's name says what for.
+            List::Folders if id != "vault.moveFile" => self.session.registry().get(id).map_or("", |s| s.label),
             List::Folders => "Move to a folder…",
             List::Media => "Choose a picture, PDF, sound or video of the vault…",
         };
-        let choices = Choices { command: id, param, hint, items, base: params.clone(), folders: list == List::Folders };
+        let folders = list == List::Folders;
+        let choices = Choices { command: id, param, hint, items, base: params.clone(), folders, options: Vec::new() };
         self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
     }
 
@@ -695,6 +698,7 @@ impl App {
                     items,
                     base: json!({"x": x, "y": y}),
                     folders: false,
+                    options: Vec::new(),
                 };
                 self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
             }

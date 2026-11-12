@@ -19,6 +19,7 @@ const MAX_PATH: usize = 32;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.resizeSplit", "Resize Split", "View › Panes", resize_split)
+            .not_in_palette()
             .example(r#"{"split": [], "sizes": [2, 1]}"#)
             .when(|s| if s.panes().pane_count() > 1 { None } else { Some("the window has one pane") })
             .keeps_document(),

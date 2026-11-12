@@ -1,14 +1,14 @@
 # Pyrite roadmap
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-10 · **Change:** minor (#24: Bases) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-12 · **Change:** minor (version 0.6.0) · **Target:** Obsidian 1.8.10
 
-**Stage: alpha** (version 0.5.0), reached on 2026-11-04 by the owner's call. A new version is decided; see below.
+**Stage: alpha** (version 0.6.0, validated by the owner on 2026-11-12; 0.5.0 reached on 2026-11-04).
 
 Pyrite aims for the workflow of Obsidian 1.8.10, then goes further on speed, openness and agent control. This page says where the project stands and what comes next; what landed is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## A new version (the owner's decision, 2026-11-09)
 
-The objectives change, so Pyrite moves to a new version. Its name and number (alpha, beta or another stage) are the owner's call and are not chosen yet.
+The objectives change, so Pyrite moves to a new version: the owner validated it as 0.6.0 on 2026-11-12, still at the alpha stage.
 
 The parity percentage fell with this change, and that is intended: 100 % measured a catalog of 79 features, 52.2 % measures one of 209. It is the new baseline.
 

@@ -1,6 +1,6 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-10 · **Change:** minor (Bases done) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-12 · **Change:** minor (mobile apps: Android started) · **Target:** Obsidian 1.8.10
 
 The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
@@ -136,7 +136,7 @@ Listed in `LATER`, because each is a decision of the owner (AGENTS.md § Decisio
 | Web viewer | needs a browser engine; none in egui |
 | Community plugins, themes | the plugin bridge (gap #14); a directory means the network |
 | Importer, Web Clipper | separate products around the app |
-| Mobile apps | the owner's open idea (`bugs/Plus tard_Application Android - IOS.md`) |
+| Mobile apps | decided by the owner (2026-11-12): Android started, without Gradle ([android.md](android.md)); iOS after, on a Mac |
 
 ## What Pyrite has beyond Obsidian
 

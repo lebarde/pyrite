@@ -1,6 +1,6 @@
 # Packaging and releases
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-10 · **Change:** major (first version: `cargo xtask package`, the GitHub workflows) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-12 · **Change:** minor (macOS's bundle id; Android's APK) · **Target:** Obsidian 1.8.10
 
 How Pyrite becomes files people install (#10, the owner's list in
 [bugs/2026-11-04_distribution.md](../bugs/2026-11-04_distribution.md)). One command makes every
@@ -123,5 +123,6 @@ in the run's artifacts.
 - **Windows**: the programs carry no icon of their own (the Start menu entry and the window have
   it); `pyrite-cli` isn't put on the `PATH`; the Recycle Bin (#28).
 - **macOS**: `pyrite://` links (macOS hands them over as events, which the window doesn't read);
-  the bundle id `fr.garamond.pyrite` is to be confirmed by the owner.
+  the bundle id is `fr.garamond.pyrite` (the owner's domain, 2026-11-12, as on Android).
 - **Web**: hosting on GitHub Pages.
+- **Android**: its APK has its own command, `cargo xtask android` ([android.md](android.md)).

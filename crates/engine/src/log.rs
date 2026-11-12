@@ -4,9 +4,14 @@
 //! Nothing is written anywhere else, and nothing leaves the machine (zero telemetry).
 //! Typed or pasted text is shown by its length only ([`params`]).
 
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 static VERBOSE: AtomicBool = AtomicBool::new(false);
+
+/// Where the lines go instead of standard error, which some systems throw away (Android: its
+/// log, `logcat`). Set once, at start.
+static SINK: OnceLock<fn(&str)> = OnceLock::new();
 
 /// How much of a command's parameters a line shows.
 pub const MAX_PARAMS: usize = 160;
@@ -35,10 +40,19 @@ pub fn take_verbose<S: PartialEq<str>>(args: &mut Vec<S>) -> bool {
     args.len() != before
 }
 
-/// One line on standard error, when verbose.
+/// Send the lines to `sink` instead of standard error. Only the first call counts: `false`
+/// when one was already set.
+pub fn set_sink(sink: fn(&str)) -> bool {
+    SINK.set(sink).is_ok()
+}
+
+/// One line on standard error (or the sink set), when verbose.
 pub fn debug(msg: &str) {
     if verbose() {
-        eprintln!("[pyrite] {msg}");
+        match SINK.get() {
+            Some(sink) => sink(&format!("[pyrite] {msg}")),
+            None => eprintln!("[pyrite] {msg}"),
+        }
     }
 }
 

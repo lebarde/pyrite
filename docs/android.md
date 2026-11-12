@@ -1,0 +1,48 @@
+# Pyrite on Android
+
+> **Last reviewed:** 2026-11-12 · **Last updated:** 2026-11-12 · **Change:** major (first version: `apps/pyrite-android`, `cargo xtask android`, `nix/android`) · **Target:** Obsidian 1.8.10
+
+Pyrite's Android app is the same window as on a computer, the same Rust, started by Android's own `NativeActivity`: no Java, no Kotlin, no Gradle. The owner's idea is in `bugs/Plus tard_Application Android - IOS.md`; iOS comes after Android, on the same code, once a Mac is at hand (Apple builds and signs only with Xcode).
+
+## The owner's decisions (2026-11-12)
+
+| Decision | What was chosen |
+|---|---|
+| Google's Android SDK and NDK (not free software) | accepted, in a flake of their own, [nix/android/flake.nix](../nix/android/flake.nix): only those who build for Android download them |
+| The app's identifier | `fr.garamond.pyrite` (the owner's domain); macOS's bundle took the same |
+| `unsafe` | one exception: Android finds the app by an exported function, `android_main`, which `#[unsafe(no_mangle)]` makes. The workspace denies `unsafe_code` (it forbade it), and `cargo xtask layers` allows it in that one place (`UNSAFE_ALLOWED`) |
+| iOS | after Android |
+
+## Build and install
+
+```sh
+nix develop path:nix/android --command cargo xtask android            # target/android/pyrite-0.6.0-arm64-v8a.apk
+nix develop path:nix/android --command cargo xtask android --install  # and install it on the phone adb sees
+```
+
+`path:nix/android` keeps Nix from copying the whole repository into its store. Without Nix, set `ANDROID_HOME` (the SDK, with `platforms/android-35` and `build-tools/35.0.0`) and `ANDROID_NDK_HOME`, and have `zip` and a JDK on the `PATH`; `cargo xtask android --help` lists the options. The phone needs the developer options and USB debugging on.
+
+To check that the code builds for Android without downloading the SDK (a few hundred megabytes instead of several gigabytes): `nix develop path:nix/android#check --command cargo xtask android --check`.
+
+What `cargo xtask android` does ([xtask/src/android.rs](../xtask/src/android.rs)): the library for each ABI (`arm64-v8a` for phones and tablets, `x86_64` for the emulator), linked by the NDK's `clang` and stripped; the icon drawn at each density by `pyrite-icon`; `aapt2` puts the manifest ([packaging/android/AndroidManifest.xml](../packaging/android/AndroidManifest.xml)) and the icon together, `zip -0` adds the libraries uncompressed, `zipalign -P 16` aligns them on 16 KiB pages (Android 15), `apksigner` signs.
+
+**Signing.** By default with Android's debug key, `~/.android/debug.keystore` (made by `keytool` when missing). A phone keeps the key an app was first installed with and refuses an update signed by another, so keep that file. A key for publishing is the owner's: `PYRITE_ANDROID_KEYSTORE` names it, `PYRITE_ANDROID_KEY_ALIAS` its alias, and the password stays in `PYRITE_ANDROID_KEYSTORE_PASS`, which `apksigner` reads from the environment, never from the command line.
+
+## On the phone
+
+- **The vault** is `Pyrite/` in the app's folder of the shared storage, `Android/data/fr.garamond.pyrite/files/Pyrite`, made the first time with a first note. A computer reaches it over USB. Uninstalling the app deletes that folder: copy the notes elsewhere first.
+- **What Pyrite remembers** (recent vaults, workspace, snapshots, palette) is in the app's internal folder (`engine::io::set_app_dir`).
+- **Saving.** Android may end an app it no longer shows, without warning: leaving Pyrite (another app, the home screen, the screen turned off) saves the open note and the workspace, on top of the autosave 2 s after typing stops.
+- **Permissions:** none. No network, as on a computer.
+- **Diagnostics** go to Android's log, on while the app is young: `adb logcat -s pyrite`. Typed text shows by its length only.
+
+## Not done yet
+
+In the order they will come:
+
+1. **Tried on a phone.** The APK builds; nobody has run it yet.
+2. **The soft keyboard.** It opens when a text field takes the focus; `NativeActivity` hands over the keys it sends one by one. Accents, predictive text and dictation may need Android's text input connection, which `NativeActivity` doesn't have.
+3. **A window for a phone:** the side panels as drawers, the toolbar over the keyboard (Obsidian's mobile toolbar), larger targets for a finger, the system's back button.
+4. **A vault anywhere** (Documents, an SD card, a folder shared with a sync app): Android's folder picker needs a few calls through JNI, a second `unsafe` to decide with the owner.
+5. **A reproducible build in CI** and the stores (Google Play's account and the release key are the owner's).
+6. **iOS**, on a Mac.

@@ -6,6 +6,7 @@
 use crate::fsys as fs;
 use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::SystemTime;
 
@@ -391,12 +392,31 @@ pub fn home() -> Option<PathBuf> {
     std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(PathBuf::from)
 }
 
-/// The user's cache folder for Pyrite (the recent vaults): `PYRITE_CACHE_DIR`, else
-/// `%LOCALAPPDATA%\Pyrite` on Windows, `~/Library/Caches/Pyrite` on macOS,
-/// `$XDG_CACHE_HOME/pyrite` or `~/.cache/pyrite` elsewhere. `None` without a home (wasm).
+/// The app's own folder, when the system gives one rather than a home (Android). Set once, at
+/// start ([`set_app_dir`]).
+static APP_DIR: OnceLock<PathBuf> = OnceLock::new();
+
+/// The app's own folder, given by the system (Android's internal data folder): where Pyrite
+/// keeps what [`cache_dir`] holds elsewhere. Only the first call counts: `false` when one was
+/// already set, or for a relative path.
+pub fn set_app_dir(dir: PathBuf) -> bool {
+    dir.is_absolute() && APP_DIR.set(dir).is_ok()
+}
+
+/// The user's cache folder for Pyrite (the recent vaults): `PYRITE_CACHE_DIR`, else the app's
+/// own folder when the system gave one ([`set_app_dir`]), else `%LOCALAPPDATA%\Pyrite` on
+/// Windows, `~/Library/Caches/Pyrite` on macOS, `$XDG_CACHE_HOME/pyrite` or `~/.cache/pyrite`
+/// elsewhere. `None` without a home (wasm).
 pub fn cache_dir() -> Option<PathBuf> {
+    cache_dir_in(APP_DIR.get())
+}
+
+fn cache_dir_in(app_dir: Option<&PathBuf>) -> Option<PathBuf> {
     if let Some(d) = std::env::var_os("PYRITE_CACHE_DIR").filter(|d| !d.is_empty()) {
         return Some(PathBuf::from(d));
+    }
+    if let Some(d) = app_dir {
+        return Some(d.clone());
     }
     if cfg!(target_os = "windows") {
         return std::env::var_os("LOCALAPPDATA").map(|a| PathBuf::from(a).join("Pyrite"));
@@ -632,6 +652,16 @@ pub fn atomic_write(dest: &Path, bytes: &[u8]) -> std::io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Android gives no home: the folder the system gives the app holds what the cache folder
+    /// holds elsewhere (`PYRITE_CACHE_DIR` still comes first); a relative one is refused.
+    #[test]
+    fn the_app_folder_given_by_the_system_is_the_cache_folder() {
+        let app = PathBuf::from("/data/user/0/fr.garamond.pyrite/files");
+        let asked = std::env::var_os("PYRITE_CACHE_DIR").filter(|d| !d.is_empty()).map(PathBuf::from);
+        assert_eq!(cache_dir_in(Some(&app)), asked.or(Some(app)));
+        assert!(!set_app_dir(PathBuf::from("relative/folder")));
+    }
 
     fn temp_dir(name: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("pyrite-io-{name}-{}", std::process::id()));

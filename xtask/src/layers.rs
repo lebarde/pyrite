@@ -42,6 +42,7 @@ pub const TABLE: &[(&str, Class)] = &[
     ("pyrite", Class::Exempt),
     ("cli", Class::Exempt),
     ("web", Class::Exempt),
+    ("android", Class::Exempt),
     ("xtask", Class::Exempt),
 ];
 
@@ -124,6 +125,12 @@ pub enum Violation {
     NoLints {
         krate: String,
     },
+    /// A file allows `unsafe_code` more often than [`UNSAFE_ALLOWED`] says (never, for most).
+    Unsafe {
+        file: String,
+        found: usize,
+        allowed: usize,
+    },
 }
 
 impl std::fmt::Display for Violation {
@@ -138,6 +145,10 @@ impl std::fmt::Display for Violation {
             Violation::NoLints { krate } => {
                 write!(f, "{krate}: its Cargo.toml lacks `[lints] workspace = true` (the never-crash lints)")
             }
+            Violation::Unsafe { file, found, allowed } => write!(
+                f,
+                "{file}: allows `unsafe_code` {found} time(s), {allowed} allowed (AGENTS.md: no `unsafe`; UNSAFE_ALLOWED)"
+            ),
             Violation::UiBelowMin { krate, dep, layer } => {
                 write!(
                     f,
@@ -248,6 +259,63 @@ fn without_lints(meta: &Value) -> Vec<Violation> {
         .collect()
 }
 
+/// Where `unsafe` is allowed, and how many times: the file (from the workspace's root) and its
+/// number of `#[allow(unsafe_code)]`. The workspace denies `unsafe_code`, and only these may
+/// lift it: Android's entry point, an exported `android_main` that `#[unsafe(no_mangle)]` makes
+/// (the owner's decision, 2026-11-12).
+pub const UNSAFE_ALLOWED: &[(&str, usize)] = &[("apps/pyrite-android/src/lib.rs", 1)];
+
+/// How many attributes of `source` allow `unsafe_code` (`allow` or `expect`, on an item or a
+/// whole module, through `cfg_attr` too).
+pub fn unsafe_allowances(source: &str) -> usize {
+    source
+        .lines()
+        .map(str::trim_start)
+        .filter(|l| l.starts_with("#[") || l.starts_with("#!["))
+        .filter(|l| (l.contains("allow(") || l.contains("expect(")) && l.contains("unsafe_code"))
+        .count()
+}
+
+/// The files that allow `unsafe_code` more than [`UNSAFE_ALLOWED`] says: `found` is each file
+/// with its count of allowances.
+pub fn unsafe_violations(found: &[(String, usize)]) -> Vec<Violation> {
+    found
+        .iter()
+        .filter_map(|(file, n)| {
+            let allowed = UNSAFE_ALLOWED.iter().find(|(f, _)| f == file).map_or(0, |(_, a)| *a);
+            (*n > allowed).then(|| Violation::Unsafe { file: file.clone(), found: *n, allowed })
+        })
+        .collect()
+}
+
+/// Each Rust file of the workspace's crates that allows `unsafe_code`, with its count.
+fn unsafe_in_tree() -> Vec<(String, usize)> {
+    let root = crate::root();
+    let mut found = Vec::new();
+    let mut folders: Vec<std::path::PathBuf> = ["crates", "apps", "xtask"].iter().map(|d| root.join(d)).collect();
+    while let Some(dir) = folders.pop() {
+        let Ok(entries) = std::fs::read_dir(&dir) else { continue };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                if path.file_name().is_some_and(|n| n != "target") {
+                    folders.push(path);
+                }
+            } else if path.extension().is_some_and(|e| e == "rs")
+                && let Ok(source) = std::fs::read_to_string(&path)
+            {
+                let n = unsafe_allowances(&source);
+                if n > 0 {
+                    let file = path.strip_prefix(&root).unwrap_or(&path).to_string_lossy().replace('\\', "/");
+                    found.push((file, n));
+                }
+            }
+        }
+    }
+    found.sort();
+    found
+}
+
 pub fn run() -> Result<(), String> {
     let meta = crate::metadata()?;
     let crates = from_metadata(&meta)?;
@@ -263,6 +331,7 @@ pub fn run() -> Result<(), String> {
     }
     let mut violations = check(&crates);
     violations.extend(without_lints(&meta));
+    violations.extend(unsafe_violations(&unsafe_in_tree()));
     if violations.is_empty() {
         println!("\nlayers: OK, {} crates, no violation", crates.len());
         Ok(())
@@ -284,6 +353,21 @@ mod tests {
             name: name.into(),
             deps: deps.iter().map(|(n, k, w)| Dep { name: (*n).into(), kind: *k, workspace: *w }).collect(),
         }
+    }
+
+    /// `unsafe` stays where the owner allowed it: Android's entry point, once.
+    #[test]
+    fn unsafe_is_allowed_in_one_place_only() {
+        let entry =
+            "#[cfg(target_os = \"android\")]\n#[allow(unsafe_code)]\n#[unsafe(no_mangle)]\nfn android_main() {}\n";
+        assert_eq!(unsafe_allowances(entry), 1);
+        assert_eq!(unsafe_allowances("#![allow(unsafe_code)]\n  #[cfg_attr(x, expect(unsafe_code))]\n"), 2);
+        assert_eq!(unsafe_allowances("// allow(unsafe_code) in a comment\nlet s = \"#[allow(unsafe_code)]\";\n"), 0);
+        assert!(unsafe_violations(&[("apps/pyrite-android/src/lib.rs".into(), 1)]).is_empty());
+        let twice = unsafe_violations(&[("apps/pyrite-android/src/lib.rs".into(), 2)]);
+        assert!(matches!(twice.as_slice(), [Violation::Unsafe { found: 2, allowed: 1, .. }]), "{twice:?}");
+        let elsewhere = unsafe_violations(&[("crates/engine/src/io.rs".into(), 1)]);
+        assert!(matches!(elsewhere.as_slice(), [Violation::Unsafe { allowed: 0, .. }]), "{elsewhere:?}");
     }
 
     #[test]

@@ -29,7 +29,9 @@ getrandom = "0.3"
 proptest = "1"
 
 [workspace.lints.rust]
-unsafe_code = "forbid"
+# Denied everywhere; `cargo xtask layers` allows it in one place only (UNSAFE_ALLOWED: Android's
+# entry point). `forbid` couldn't be lifted there.
+unsafe_code = "deny"
 
 # The "never crash" rule (AGENTS.md), for every crate: no unwrap, expect, panic, unreachable,
 # todo or unimplemented, no indexing or slicing that can go out of bounds. Tests are exempt where

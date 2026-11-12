@@ -3,6 +3,7 @@
 //! Pure Rust (std + serde_json; `pyrite-icon` draws the packages' icons). External tools (`cargo`, `git`) run through
 //! `std::process::Command`. Tooling may fail loudly, but through `Result`, never a panic.
 
+mod android;
 mod assets;
 mod bench;
 mod docs;
@@ -33,6 +34,9 @@ commands:
   package [--target T] [--formats a,b] [--out DIR] [--no-build]
                     the packages for a target: tar, deb, rpm, appimage (Linux), zip and an
                     installer (Windows), dmg (macOS), the sources; `package --help`
+  android [--abi a,b] [--debug] [--install] [--check]
+                    the Android APK (no Gradle): inside `nix develop path:nix/android`;
+                    `android --help`
   bench [FILTER]    the performance benchmarks in release (colossal vaults, notes, canvases,
                     window frames): one table, medians over budget marked; not a CI gate
 ";
@@ -51,6 +55,7 @@ fn main() -> ExitCode {
         Some("stats") => stats::run(&root(), &rest),
         Some("bench") => bench::run(&rest),
         Some("package") => package::run_package(&rest),
+        Some("android") => android::run(&rest),
         Some("-h" | "--help" | "help") | None => {
             print!("{USAGE}");
             Ok(())

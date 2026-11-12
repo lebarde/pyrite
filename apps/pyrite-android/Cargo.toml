@@ -1,0 +1,30 @@
+[package]
+name = "pyrite-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite on Android"
+publish = false
+
+# Android loads the app as a shared library (`libpyrite_android.so`, named in the manifest).
+[lib]
+name = "pyrite_android"
+crate-type = ["cdylib", "lib"]
+
+# Only for Android: on any other system this crate builds nothing.
+[target.'cfg(target_os = "android")'.dependencies]
+pyrite-engine = { workspace = true }
+pyrite-ui = { path = "../../crates/ui" }
+# NativeActivity: Android's own activity, so the APK needs no Java or Kotlin.
+eframe = { version = "0.36", default-features = false, features = ["default_fonts", "glow", "android-native-activity"] }
+egui = "0.36"
+# Already in the tree through eframe: named here for `AndroidApp`, the type Android hands over.
+winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }
+serde_json = { workspace = true }
+log = { workspace = true }
+# Pyrite's diagnostics and eframe's messages in Android's log (`adb logcat -s pyrite`): Android
+# throws standard error away. MIT OR Apache-2.0, pure Rust over the system's liblog.
+android_logger = "0.15"
+
+[lints]
+workspace = true

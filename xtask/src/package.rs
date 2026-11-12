@@ -22,7 +22,7 @@ use crate::{cargo, root, run};
 
 /// Who answers for the packages (their `Maintainer` and `Vendor`).
 const MAINTAINER: &str = "Pyrite Team <pyrite@garamond.fr>";
-/// The macOS bundle's identifier (to be confirmed by the owner before the first release).
+/// The macOS bundle's identifier: `garamond.fr`, the owner's domain (2026-11-12), as on Android.
 const BUNDLE_ID: &str = "fr.garamond.pyrite";
 /// The one-line description.
 const SUMMARY: &str = "Linked notes in Markdown";

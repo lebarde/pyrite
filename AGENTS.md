@@ -15,7 +15,7 @@ People trust Pyrite with their work; a crash loses it. **This outranks feature w
 ship a feature through a panic path, and fix a crash before building on top of it.
 
 - **No panics in non-test code:** no `unwrap()`, `expect()`, `panic!`, `unreachable!`, `todo!`,
-  `unimplemented!`, no indexing `v[i]` / slicing `s[a..b]`; no `unsafe` (`unsafe_code = "forbid"`).
+  `unimplemented!`, no indexing `v[i]` / slicing `s[a..b]`; no `unsafe` (`unsafe_code = "deny"`; the one exception, Android's entry point, is checked by `cargo xtask layers`, `UNSAFE_ALLOWED`).
 - **Errors are `Result<T, E>`** through the crate's error type and `?`. An unfinished feature
   returns an error or is disabled (`enabled` gives the reason); it never panics.
 - **Input-derived numbers are hostile** (files, command params, control/MCP requests): `get()`

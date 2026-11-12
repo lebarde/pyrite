@@ -8,12 +8,12 @@
 //! 4. `aapt2 link`: the manifest (`packaging/android/AndroidManifest.xml`) and the icon;
 //! 5. the libraries added uncompressed (`zip -0`), so Android maps them in place;
 //! 6. `zipalign -P 16`: aligned to 16 KiB pages (Android 15 and after);
-//! 7. `apksigner`: signed with the debug key (`~/.android/debug.keystore`, made by `keytool`
+//! 7. `apksigner` (its jar, run by `java`): signed with the debug key (`~/.android/debug.keystore`, made by `keytool`
 //!    when missing), or the key `PYRITE_ANDROID_KEYSTORE` names (the owner's, never in the
 //!    repository: its password is read from `PYRITE_ANDROID_KEYSTORE_PASS`).
 //!
 //! The tools come from `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) and `ANDROID_NDK_HOME`, which
-//! `nix develop path:nix/android` sets; `zip` and a JDK (`keytool`, `apksigner`) from `PATH`.
+//! `nix develop path:nix/android` sets; `zip` and a JDK (`keytool`, `java`) from `PATH`.
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -256,8 +256,10 @@ fn build(sdk: &Sdk, abis: &[Abi], release: bool) -> Result<PathBuf, String> {
 
 /// Sign with the owner's key when `PYRITE_ANDROID_KEYSTORE` names one, else the debug key.
 fn sign(sdk: &Sdk, input: &Path, apk: &Path) -> Result<(), String> {
-    let mut c = Command::new(sdk.build_tools.join("apksigner"));
-    c.arg("sign");
+    // Its jar, not the `apksigner` script beside it: the script starts with `#!/bin/bash`,
+    // which NixOS doesn't have and Windows can't run.
+    let mut c = Command::new("java");
+    c.arg("-jar").arg(sdk.build_tools.join("lib").join("apksigner.jar")).arg("sign");
     match std::env::var_os("PYRITE_ANDROID_KEYSTORE").filter(|k| !k.is_empty()) {
         Some(keystore) => {
             // The password stays in the environment: apksigner reads it there, not from the

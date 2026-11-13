@@ -6,7 +6,7 @@ use pyrite_engine::model::Document;
 use pyrite_engine::{FileAccess, Session};
 use pyrite_ui::App;
 use serde_json::json;
-use winit::platform::android::activity::AndroidApp;
+use winit::platform::android::activity::{AndroidApp, Rect};
 
 /// The vault's folder, in the app's folder of the shared storage.
 const VAULT: &str = "Pyrite";
@@ -30,13 +30,19 @@ pub fn run(android: AndroidApp) {
     }
     let shared = android.external_data_path().or(internal);
     let session = session(&android, shared.as_deref());
+    let activity = android.clone();
     let options = eframe::NativeOptions { android_app: Some(android), ..Default::default() };
     let result = eframe::run_native(
         "Pyrite",
         options,
         Box::new(move |cc| {
             pyrite_ui::look::install_fonts(&cc.egui_ctx);
-            Ok(Box::new(Mobile { app: App::new(session).fonts_installed(), focused: true }))
+            Ok(Box::new(Mobile {
+                app: App::new(session).fonts_installed().touch_screen(),
+                focused: true,
+                activity,
+                safe: None,
+            }))
         }),
     );
     if let Err(e) = result {
@@ -98,6 +104,27 @@ struct Mobile {
     app: App,
     /// Whether the window had the focus at the last frame.
     focused: bool,
+    /// Android's activity, for the part of the window the system leaves to the app.
+    activity: AndroidApp,
+    /// The margins last given to egui (told to the log when they change).
+    safe: Option<egui::SafeAreaInsets>,
+}
+
+/// The margins, in points, that the system's bars and the soft keyboard take from a window of
+/// `width` × `height` pixels whose content Android places in `content` (pixels too): the app
+/// draws on the whole window, under the status bar and the navigation bar. `None` before
+/// Android has laid the content out.
+fn insets(width: i32, height: i32, content: &Rect, pixels_per_point: f32) -> Option<egui::SafeAreaInsets> {
+    if content.right <= content.left || content.bottom <= content.top || pixels_per_point <= 0.0 {
+        return None;
+    }
+    let points = |pixels: i32| pixels.max(0) as f32 / pixels_per_point;
+    Some(egui::SafeAreaInsets(egui::epaint::MarginF32 {
+        left: points(content.left),
+        top: points(content.top),
+        right: points(width - content.right),
+        bottom: points(height - content.bottom),
+    }))
 }
 
 impl eframe::App for Mobile {
@@ -115,6 +142,18 @@ impl eframe::App for Mobile {
         self.app.ui(ui);
     }
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+        if let Some(window) = self.activity.native_window() {
+            let ppp = ctx.pixels_per_point();
+            let content = self.activity.content_rect();
+            let safe = insets(window.width(), window.height(), &content, ppp);
+            if safe != self.safe {
+                log::info!("window {}x{}, content {content:?}: margins {safe:?}", window.width(), window.height());
+                self.safe = safe;
+            }
+            if safe.is_some() {
+                raw_input.safe_area_insets = safe;
+            }
+        }
         self.app.raw_input(ctx, raw_input);
     }
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {

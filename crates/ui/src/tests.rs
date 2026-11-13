@@ -4443,3 +4443,102 @@ fn a_right_to_left_field_moves_its_caret_and_takes_clicks_the_way_it_shows() {
     h.run();
     assert_eq!(caret(&h), 3, "the end of the text is at its left");
 }
+
+fn narrow_harness(s: Session) -> Harness<'static, App> {
+    Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s),
+    )
+}
+
+/// A narrow window (a phone, #32): the note takes the width; the side panels are drawers over
+/// it, closed at first, the ribbon in the left one; opening a note from it closes it.
+#[test]
+fn a_narrow_window_shows_the_side_panels_as_drawers() {
+    let (dir, s) = vault("narrow");
+    let mut h = narrow_harness(s);
+    h.run();
+    let w = h.state().session.workspace;
+    assert!(!w.left_sidebar && !w.right_sidebar);
+    assert!(h.query_by_label("A").is_none());
+    assert!(h.query_by_label("Open Graph").is_none());
+    h.get_by_label("Toggle Left Sidebar").click();
+    h.run();
+    assert!(h.state().session.workspace.left_sidebar);
+    assert!(h.query_by_label("Open Graph").is_some());
+    h.get_by_label("A").click();
+    h.run();
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
+    assert!(!h.state().session.workspace.left_sidebar);
+    assert!(h.query_by_label("Open Graph").is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A drawer closes when the note beside it is touched; one at a time: opening the other
+/// closes it.
+#[test]
+fn a_drawer_closes_from_outside_and_one_shows_at_a_time() {
+    let (dir, s) = vault("drawers");
+    let mut h = narrow_harness(s);
+    h.run();
+    h.get_by_label("Toggle Left Sidebar").click();
+    h.run();
+    assert!(h.state().session.workspace.left_sidebar);
+    // Beside the drawer, at the window's right edge.
+    let at = egui::pos2(390.0, 400.0);
+    h.hover_at(at);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+    assert!(!h.state().session.workspace.left_sidebar);
+    h.state_mut().session.run("workspace.toggleLeftSidebar", &json!({})).unwrap();
+    h.run();
+    h.state_mut().session.run("workspace.toggleRightSidebar", &json!({})).unwrap();
+    h.run();
+    let w = h.state().session.workspace;
+    assert!(!w.left_sidebar && w.right_sidebar);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A touch screen (#32): the note opened shows without the soft keyboard; touching it asks
+/// for the keyboard.
+#[test]
+fn on_a_touch_screen_the_keyboard_waits_for_a_touch_on_the_note() {
+    let (dir, mut s) = vault("touch");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    assert!(h.output().platform_output.ime.is_none());
+    let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).unwrap();
+    h.hover_at(note);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: note,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+    assert!(h.output().platform_output.ime.is_some());
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -24,7 +24,7 @@
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|locale|layoutDirection"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+            android:theme="@style/Pyrite">
             <meta-data android:name="android.app.lib_name" android:value="{{LIBRARY}}" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

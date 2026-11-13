@@ -163,6 +163,11 @@ pub struct App {
     fonts_installed: bool,
     /// The full screen state last asked of the window.
     fullscreen: bool,
+    /// Whether the window was narrow at the last frame: a phone's, or a computer's window
+    /// made narrow (`frame::COMPACT`). The side panels are then drawers over the panes.
+    compact: bool,
+    /// Which drawers were open at the last frame (left, right): one shows at a time.
+    drawers_open: (bool, bool),
     /// Whether the window had the focus at the last frame (getting it back checks the vault
     /// for changes made by other programs).
     focused: bool,
@@ -253,6 +258,8 @@ impl App {
             now: 0.0,
             fonts_installed: false,
             fullscreen: false,
+            compact: false,
+            drawers_open: (false, false),
             focused: true,
             control: None,
             frameless: false,
@@ -275,6 +282,13 @@ impl App {
 
     /// The bundled fonts were installed before the first frame (the desktop app does this
     /// from eframe's creation context).
+    /// A touch screen's window (a phone's): the soft keyboard waits for the note to be
+    /// touched.
+    pub fn touch_screen(mut self) -> Self {
+        self.editor.keyboard_on_touch = true;
+        self
+    }
+
     pub fn fonts_installed(mut self) -> Self {
         self.fonts_installed = true;
         self.look.fonts_ready = true;

@@ -22,6 +22,13 @@ use crate::{App, TabAsk, graph, panels, tabs, titlebar};
 const LEFT_PANEL: f32 = 230.0;
 const RIGHT_PANEL: f32 = 220.0;
 const PANEL_MIN: f32 = 140.0;
+/// A window narrower than this (a phone's: 360 to 430 points) shows the side panels as
+/// drawers over the panes, as Obsidian does on a phone.
+pub(crate) const COMPACT: f32 = 600.0;
+/// The widest a drawer opens, and its share of a narrower window (the note shows beside it,
+/// to be touched to close it).
+const DRAWER: f32 = 320.0;
+const DRAWER_SHARE: f32 = 0.85;
 
 /// What the panes asked for while they were drawn.
 #[derive(Default)]
@@ -44,8 +51,20 @@ fn panel(p: egui::Panel) -> egui::Panel {
 }
 
 impl App {
-    /// Draw the whole window.
+    /// Draw the whole window, in the room the system leaves it (a phone's status and
+    /// navigation bars take some: egui's `content_rect`; the whole window on a computer).
     pub fn ui(&mut self, ui: &mut egui::Ui) {
+        let (room, whole) = ui.ctx().input(|i| (i.content_rect(), i.viewport_rect()));
+        if room == whole {
+            self.window(ui);
+            return;
+        }
+        // Under the bars, the note's background rather than nothing.
+        ui.painter().rect_filled(ui.max_rect(), 0.0, color(self.look.style(&[]).background));
+        ui.scope_builder(egui::UiBuilder::new().max_rect(room).id_salt("window"), |ui| self.window(ui));
+    }
+
+    fn window(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.ready(&ctx);
         if self.keyboard_is_free(&ctx) {
@@ -62,10 +81,15 @@ impl App {
         if !focus {
             self.title_bar_place(ui, &ctx);
             self.status_bar(ui, &ctx);
-            self.ribbon(ui, &ctx);
-            self.side_panels(ui, &ctx);
+            if !self.compact {
+                self.ribbon(ui, &ctx);
+                self.side_panels(ui, &ctx);
+            }
         }
         let asks = self.panes(ui, &ctx, focus);
+        if !focus && self.compact {
+            self.drawers(&ctx);
+        }
         if let Some(rect) = self.title_rect {
             ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt("titlebar"), |ui| self.titlebar(ui));
         }
@@ -99,6 +123,7 @@ impl App {
         self.follow_system_scheme(ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(ctx);
+        self.follow_the_width(ctx);
         // Full screen follows the session (F11, `workspace.toggleFullscreen`).
         if self.session.workspace.fullscreen != self.fullscreen {
             self.fullscreen = self.session.workspace.fullscreen;
@@ -260,25 +285,28 @@ impl App {
             .default_size(LEFT_PANEL)
             .min_size(PANEL_MIN)
             .frame(look::frame(&style))
-            .show(ui, |ui| {
-                mirror::from_right(ui, mirror::window(), |ui| {
-                    // At the bottom: the vault switcher, Help, Settings.
-                    panel(egui::Panel::bottom("files-footer"))
-                        .frame(egui::Frame::NONE.inner_margin(egui::Margin { top: 6, ..Default::default() }))
-                        .show(ui, |ui| mirror::from_right(ui, mirror::window(), |ui| self.left_footer(ui)));
-                    let switch = panels::left_switcher(ui, &mut self.look, &self.session);
-                    let (look, s) = (&mut self.look, &mut self.session);
-                    let view = match s.workspace.left_view {
-                        LeftView::Files => self.explorer.show(ui, look, s),
-                        LeftView::Search => self.search.show(ui, look, s),
-                        LeftView::Tags => self.tags_pane.show(ui, look, s),
-                        LeftView::Bookmarks => self.bookmarks.show(ui, look, s),
-                    };
-                    switch.or(view)
-                })
-            });
+            .show(ui, |ui| self.left_contents(ui));
         borders(ctx, &r.response, &style);
         r.inner
+    }
+
+    /// What the left panel shows, docked or as a drawer.
+    fn left_contents(&mut self, ui: &mut egui::Ui) -> Option<Ask> {
+        mirror::from_right(ui, mirror::window(), |ui| {
+            // At the bottom: the vault switcher, Help, Settings.
+            panel(egui::Panel::bottom("files-footer"))
+                .frame(egui::Frame::NONE.inner_margin(egui::Margin { top: 6, ..Default::default() }))
+                .show(ui, |ui| mirror::from_right(ui, mirror::window(), |ui| self.left_footer(ui)));
+            let switch = panels::left_switcher(ui, &mut self.look, &self.session);
+            let (look, s) = (&mut self.look, &mut self.session);
+            let view = match s.workspace.left_view {
+                LeftView::Files => self.explorer.show(ui, look, s),
+                LeftView::Search => self.search.show(ui, look, s),
+                LeftView::Tags => self.tags_pane.show(ui, look, s),
+                LeftView::Bookmarks => self.bookmarks.show(ui, look, s),
+            };
+            switch.or(view)
+        })
     }
 
     /// `graph_ask`: what the local graph asks for, which isn't a panel's kind of ask.
@@ -292,37 +320,122 @@ impl App {
         if style.hidden {
             return None;
         }
-        let current = self.explorer.current().map(str::to_string);
         let r = panel(mirror::side("backlinks", false))
             .resizable(true)
             .default_size(RIGHT_PANEL)
             .min_size(PANEL_MIN)
             .frame(look::frame(&style))
-            .show(ui, |ui| {
-                mirror::from_right(ui, mirror::window(), |ui| {
-                    let switch = panels::right_switcher(ui, &mut self.look, &self.session);
-                    let (look, s) = (&mut self.look, &mut self.session);
-                    let view = match s.workspace.right_view {
-                        RightView::Backlinks => self.backlinks.show(ui, look, s, current.as_deref()),
-                        // A PDF's outline and thumbnails, else the note's headings.
-                        RightView::Outline => match self.media_view.outline(ui, look, s) {
-                            Some(asks) => {
-                                asks.into_iter().next().map(|crate::media::MediaAsk::Run(id, p)| Ask::Run(id, p))
-                            }
-                            None => panels::outline(ui, look, s),
-                        },
-                        RightView::Properties => self.properties.show(ui, look, s),
-                        RightView::Outgoing => self.outgoing.show(ui, look, s, current.as_deref()),
-                        RightView::LocalGraph => {
-                            *graph_ask = self.side_graph.show_side(ui, look, s);
-                            None
-                        }
-                    };
-                    switch.or(view)
-                })
-            });
+            .show(ui, |ui| self.right_contents(ui, graph_ask));
         borders(ctx, &r.response, &style);
         r.inner
+    }
+
+    /// What the right panel shows, docked or as a drawer.
+    fn right_contents(&mut self, ui: &mut egui::Ui, graph_ask: &mut Option<graph::GraphAsk>) -> Option<Ask> {
+        let current = self.explorer.current().map(str::to_string);
+        mirror::from_right(ui, mirror::window(), |ui| {
+            let switch = panels::right_switcher(ui, &mut self.look, &self.session);
+            let (look, s) = (&mut self.look, &mut self.session);
+            let view = match s.workspace.right_view {
+                RightView::Backlinks => self.backlinks.show(ui, look, s, current.as_deref()),
+                // A PDF's outline and thumbnails, else the note's headings.
+                RightView::Outline => match self.media_view.outline(ui, look, s) {
+                    Some(asks) => {
+                        asks.into_iter().next().map(|crate::media::MediaAsk::Run(id, p)| Ask::Run(id, p))
+                    }
+                    None => panels::outline(ui, look, s),
+                },
+                RightView::Properties => self.properties.show(ui, look, s),
+                RightView::Outgoing => self.outgoing.show(ui, look, s, current.as_deref()),
+                RightView::LocalGraph => {
+                    *graph_ask = self.side_graph.show_side(ui, look, s);
+                    None
+                }
+            };
+            switch.or(view)
+        })
+    }
+
+    /// A window that becomes narrow (a phone's, from its first frame) closes its side panels:
+    /// they would hide the note; they open again as drawers.
+    fn follow_the_width(&mut self, ctx: &egui::Context) {
+        let compact = ctx.content_rect().width() < COMPACT;
+        if compact && !self.compact {
+            self.run("workspace.toggleLeftSidebar", json!({"value": false}));
+            self.run("workspace.toggleRightSidebar", json!({"value": false}));
+            self.drawers_open = (false, false);
+        }
+        self.compact = compact;
+    }
+
+    /// On a narrow window, the open side panel as a drawer over the panes, along its edge:
+    /// the ribbon at the left one's side; one drawer at a time (the one just opened); touching
+    /// the note beside it, or Escape, closes it, and so does opening a note from it.
+    fn drawers(&mut self, ctx: &egui::Context) {
+        let w = self.session.workspace;
+        if w.left_sidebar && w.right_sidebar {
+            // The one open before gives way.
+            let close =
+                if self.drawers_open.0 { "workspace.toggleLeftSidebar" } else { "workspace.toggleRightSidebar" };
+            self.run(close, json!({"value": false}));
+        }
+        let w = self.session.workspace;
+        self.drawers_open = (w.left_sidebar, w.right_sidebar);
+        let left = match (w.left_sidebar, w.right_sidebar) {
+            (true, _) => true,
+            (false, true) => false,
+            (false, false) => return,
+        };
+        let style = self.look.style(&[if left { shell::EXPLORER } else { shell::BACKLINKS }]);
+        if style.hidden {
+            return;
+        }
+        let room = ctx.content_rect();
+        let size = egui::vec2((room.width() * DRAWER_SHARE).min(DRAWER), room.height());
+        // Anchored to the edge of the room the system leaves (egui's areas place themselves
+        // in it).
+        let anchor = if left { egui::Align2::LEFT_TOP } else { egui::Align2::RIGHT_TOP };
+        let id = egui::Id::new(("drawer", left));
+        let area = egui::Modal::default_area(id).anchor(anchor, egui::Vec2::ZERO);
+        let frame = look::frame(&style).corner_radius(0);
+        let inside = size - frame.total_margin().sum();
+        let mut graph_ask = None;
+        let shown = egui::Modal::new(id).area(area).frame(frame).show(ctx, |ui| {
+            ui.set_min_size(inside);
+            ui.set_max_size(inside);
+            if left {
+                let ribbon = self.look.style(&[Node::new("toolbar")]);
+                if !ribbon.hidden {
+                    panel(egui::Panel::left("drawer-ribbon"))
+                        .resizable(false)
+                        .exact_size(self.ribbon_width())
+                        .frame(egui::Frame::NONE)
+                        .show(ui, |ui| self.toolbar(ui));
+                }
+                self.left_contents(ui)
+            } else {
+                self.right_contents(ui, &mut graph_ask)
+            }
+        });
+        let close = shown.should_close();
+        let ask = shown.inner;
+        // Opening a note closes the drawer: the note is what was wanted.
+        let opens = matches!(ask, Some(Ask::Open(_) | Ask::OpenInNewTab(_) | Ask::Find(..) | Ask::Caret(_)));
+        if opens {
+            // A note opened shows itself; the keyboard waits for it to be touched.
+            self.editor.touched = false;
+        }
+        if let Some(ask) = ask {
+            self.panel_ask(ask);
+        }
+        if let Some(ask) = graph_ask {
+            self.graph_ask(ask);
+        }
+        if close || opens {
+            let id = if left { "workspace.toggleLeftSidebar" } else { "workspace.toggleRightSidebar" };
+            self.run(id, json!({"value": false}));
+            self.drawers_open = (false, false);
+        }
     }
 
     /// The note, the graph or the board, in their panes; in Focus Mode only the note, no tabs.

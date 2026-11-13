@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pyrite's theme on Android: the system's, without an action bar. Since Android 15, an app
+     draws under the status and navigation bars and must leave them room itself; NativeActivity
+     doesn't tell the app how much (WindowInsets are Java's). Opting out, the window stops at
+     the bars, and shrinks above the soft keyboard (adjustResize). Android 16 drops the opt-out
+     for apps targeting it (SDK 36): Pyrite will then read the insets through JNI. -->
+<resources>
+    <style name="Pyrite" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

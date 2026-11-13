@@ -1,6 +1,6 @@
 # Pyrite on Android
 
-> **Last reviewed:** 2026-11-12 · **Last updated:** 2026-11-12 · **Change:** minor (the first APK built; the SDK outside Nix's store; `apksigner` run as a jar) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-12 · **Last updated:** 2026-11-13 · **Change:** minor (run in the emulator; the window for a phone: drawers, the system's bars, the keyboard on a touch) · **Target:** Obsidian 1.8.10
 
 Pyrite's Android app is the same window as on a computer, the same Rust, started by Android's own `NativeActivity`: no Java, no Kotlin, no Gradle. The owner's idea is in `bugs/Plus tard_Application Android - IOS.md`; iOS comes after Android, on the same code, once a Mac is at hand (Apple builds and signs only with Xcode).
 
@@ -28,6 +28,8 @@ To check that the code builds for Android without downloading the SDK (a few hun
 
 What `cargo xtask android` does ([xtask/src/android.rs](../xtask/src/android.rs)): the library for each ABI (`arm64-v8a` for phones and tablets, `x86_64` for the emulator), linked by the NDK's `clang` and stripped; the icon drawn at each density by `pyrite-icon`; `aapt2` puts the manifest ([packaging/android/AndroidManifest.xml](../packaging/android/AndroidManifest.xml)) and the icon together, `zip -0` adds the libraries uncompressed, `zipalign -P 16` aligns them on 16 KiB pages (Android 15), `apksigner` signs (its jar, run by `java`: the `apksigner` script starts with `#!/bin/bash`, which NixOS doesn't have).
 
+**The emulator.** Without a phone, Android's emulator runs Pyrite (`--abi x86_64`) with KVM, without a window of its own (`-no-window`; screenshots with `adb exec-out screencap -p`). It and a system image come from Google like the rest of the SDK (`emulator-linux_x64-*.zip`, `sys-img/android/x86_64-35_r02.zip`, the plain AOSP image without Google's services; their addresses and SHA-1 are in nixpkgs' `androidenv/repo.json`), unpacked into `emulator/` and `system-images/android-35/default/`. The virtual device is two small files written by hand (`avdmanager` belongs to the command-line tools): `<avd>/pyrite.ini` (`path=`, `target=android-35`) and `<avd>/pyrite.avd/config.ini` (`abi.type=x86_64`, `image.sysdir.1=system-images/android-35/default/x86_64/`, `hw.lcd.width=1080`, `hw.lcd.height=2400`, `hw.lcd.density=420`, `hw.gpu.mode=swiftshader_indirect`), found through `ANDROID_AVD_HOME`. On NixOS the emulator wants a few of the system's libraries on `LD_LIBRARY_PATH` (`libpulse`, `libX11`, `libxcb`, `libGL`, `nss`, `libxkbcommon`, `libXext`, `dbus`, `fontconfig`, `freetype`).
+
 **Signing.** By default with Android's debug key, `~/.android/debug.keystore` (made by `keytool` when missing). A phone keeps the key an app was first installed with and refuses an update signed by another, so keep that file. A key for publishing is the owner's: `PYRITE_ANDROID_KEYSTORE` names it, `PYRITE_ANDROID_KEY_ALIAS` its alias, and the password stays in `PYRITE_ANDROID_KEYSTORE_PASS`, which `apksigner` reads from the environment, never from the command line.
 
 ## On the phone
@@ -36,15 +38,17 @@ What `cargo xtask android` does ([xtask/src/android.rs](../xtask/src/android.rs)
 - **What Pyrite remembers** (recent vaults, workspace, snapshots, palette) is in the app's internal folder (`engine::io::set_app_dir`).
 - **Saving.** Android may end an app it no longer shows, without warning: leaving Pyrite (another app, the home screen, the screen turned off) saves the open note and the workspace, on top of the autosave 2 s after typing stops.
 - **Permissions:** none. No network, as on a computer.
+- **The window** is the computer's, laid out for a narrow screen (narrower than 600 points: a phone's, or a computer's window made narrow): the note takes the width; the side panels are drawers over it, closed at first, one at a time, the ribbon in the left one; touching the note beside a drawer closes it, and so does opening a note from it. The window stays clear of the status and navigation bars and shrinks above the keyboard ([themes.xml](../packaging/android/res/values/themes.xml) opts out of Android 15's edge-to-edge drawing; the app takes the room Android leaves it, `AndroidApp::content_rect`, as egui's safe area).
+- **The soft keyboard** opens when the note is touched, not when it shows (at launch or when a note is opened); touched again, it comes back after the system's Back hid it.
 - **Diagnostics** go to Android's log, on while the app is young: `adb logcat -s pyrite`. Typed text shows by its length only.
 
 ## Not done yet
 
 In the order they will come:
 
-1. **Tried on a phone.** The APK builds (2026-11-12: `pyrite-0.6.1-arm64-v8a.apk`, 35 MB; `apksigner verify`, `zipalign -c -P 16` and `aapt2 dump badging` pass: `fr.garamond.pyrite`, SDK 26 to 35); nobody has run it yet.
-2. **The soft keyboard.** It opens when a text field takes the focus; `NativeActivity` hands over the keys it sends one by one. Accents, predictive text and dictation may need Android's text input connection, which `NativeActivity` doesn't have.
-3. **A window for a phone:** the side panels as drawers, the toolbar over the keyboard (Obsidian's mobile toolbar), larger targets for a finger, the system's back button.
+1. **Tried on a phone.** The APK builds (`pyrite-0.6.1-arm64-v8a.apk`, 35 MB; `apksigner verify`, `zipalign -c -P 16` and `aapt2 dump badging` pass) and runs in the emulator (2026-11-13, Android 15, x86_64): the first vault made, the note opened, the drawers, typing at the place touched, the autosave. Not yet on a real phone (arm64).
+2. **The soft keyboard's text.** `NativeActivity` hands over the keys the keyboard sends one by one: plain letters arrive (tried in the emulator); accents, predictive text and dictation may need Android's text input connection, which `NativeActivity` doesn't have.
+3. **The rest of a window for a phone:** the toolbar over the keyboard (Obsidian's mobile toolbar), larger targets for a finger, the system's Back button (closes a drawer, then goes back), the title bar's tabs on a narrow screen. Android 16's apps (SDK 36) can't opt out of edge-to-edge any more: the bars' room will then come from `WindowInsets`, through JNI.
 4. **A vault anywhere** (Documents, an SD card, a folder shared with a sync app): Android's folder picker needs a few calls through JNI, a second `unsafe` to decide with the owner.
 5. **A reproducible build in CI** and the stores (Google Play's account and the release key are the owner's).
 6. **iOS**, on a Mac.

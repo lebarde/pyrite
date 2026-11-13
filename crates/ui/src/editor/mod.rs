@@ -188,6 +188,15 @@ pub struct Editor {
     pub title_rect: Option<Rect>,
     /// The last footnote jump (tests).
     jumped: Option<Jump>,
+    /// A touch screen's (a phone's): the soft keyboard waits for the note to be touched, not
+    /// for the caret to show (opening the app or a note shows the note, not a keyboard
+    /// over half of it).
+    pub keyboard_on_touch: bool,
+    /// The note was touched since it was opened: the soft keyboard may show.
+    pub touched: bool,
+    /// It was touched in this frame: the keyboard shows again, even if the system's Back
+    /// button hid it.
+    touched_now: bool,
 }
 
 pub const EDITOR: Node<'static> = Node::new("editor");
@@ -895,12 +904,17 @@ impl Editor {
             ui.scroll_to_rect(r.expand(24.0), align);
             self.reveal = false;
         }
+        if self.keyboard_on_touch && !self.touched {
+            return;
+        }
+        // Asked off and on again: the system shows its keyboard, which Back may have hidden.
+        let again = std::mem::take(&mut self.touched_now) && self.keyboard_on_touch;
         ui.ctx().output_mut(|o| {
             o.ime = Some(egui::output::IMEOutput {
                 purpose: egui::IMEPurpose::Normal,
                 rect: content,
                 cursor_rect: r,
-                should_interrupt_composition: false,
+                should_interrupt_composition: again,
             });
         });
     }
@@ -949,6 +963,10 @@ impl Editor {
                 *asked = Some(Action::Focus);
             }
             return;
+        }
+        if resp.clicked() {
+            self.touched = true;
+            self.touched_now = true;
         }
         if self.drag_text(ui, resp, lines, view, mods.command, asked) {
             return;

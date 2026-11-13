@@ -4,7 +4,8 @@
 //!
 //! 1. `cargo build` of `pyrite-android` for each ABI, linked by the NDK's `clang`;
 //! 2. the library stripped (`llvm-strip`) into `lib/<abi>/`;
-//! 3. the icon drawn at each density (`pyrite-icon`), compiled by `aapt2 compile`;
+//! 3. the icon drawn at each density (`pyrite-icon`) and the theme
+//!    (`packaging/android/res/values/themes.xml`), compiled by `aapt2 compile`;
 //! 4. `aapt2 link`: the manifest (`packaging/android/AndroidManifest.xml`) and the icon;
 //! 5. the libraries added uncompressed (`zip -0`), so Android maps them in place;
 //! 6. `zipalign -P 16`: aligned to 16 KiB pages (Android 15 and after);
@@ -220,6 +221,11 @@ fn build(sdk: &Sdk, abis: &[Abi], release: bool) -> Result<PathBuf, String> {
         let png = pyrite_icon::png(*size)?;
         std::fs::write(dir.join("ic_launcher.png"), png).map_err(|e| format!("icon: {e}"))?;
     }
+    // The theme (packaging/android/res/values/themes.xml).
+    let values = res.join("values");
+    mkdir(&values)?;
+    let theme = root.join("packaging/android/res/values/themes.xml");
+    std::fs::copy(&theme, values.join("themes.xml")).map_err(|e| format!("{}: {e}", theme.display()))?;
     let compiled = work.join("res.zip");
     let mut c = Command::new(sdk.build_tools.join("aapt2"));
     c.arg("compile").arg("--dir").arg(&res).arg("-o").arg(&compiled);

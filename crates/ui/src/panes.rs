@@ -263,8 +263,9 @@ impl App {
     }
 
     /// The formatting bar, in the focused pane's frame (the eye finds it by the note): above
-    /// the note, or under it (Settings › Editor › Formatting bar), over a note being edited only
-    /// (not in Reading view, where none of its buttons can act).
+    /// the note, or under it (Settings › Editor › Formatting bar; always on a narrow window,
+    /// as a phone's toolbar), over a note being edited only (not in Reading view, where none of
+    /// its buttons can act).
     pub(crate) fn pane_formatbar(&mut self, ui: &mut egui::Ui, pane: u64) {
         let a = &self.session.appearance;
         let note = self.session.tab.graph_view.is_none()
@@ -275,7 +276,8 @@ impl App {
         if !a.format_bar || !note || reading || self.shows_empty_tab() {
             return;
         }
-        let bottom = a.format_bar_bottom;
+        // On a narrow window, the phone's toolbar: under the note, over the keyboard.
+        let bottom = a.format_bar_bottom || self.compact;
         let style = self.look.style(&[Node::with("formatbar", if bottom { &["bottom"] } else { &["top"] })]);
         if style.hidden {
             return;

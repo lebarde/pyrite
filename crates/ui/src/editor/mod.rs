@@ -197,6 +197,8 @@ pub struct Editor {
     /// It was touched in this frame: the keyboard shows again, even if the system's Back
     /// button hid it.
     touched_now: bool,
+    /// The system says its soft keyboard shows: a touch leaves it be.
+    pub keyboard_shown: bool,
 }
 
 pub const EDITOR: Node<'static> = Node::new("editor");
@@ -907,8 +909,9 @@ impl Editor {
         if self.keyboard_on_touch && !self.touched {
             return;
         }
-        // Asked off and on again: the system shows its keyboard, which Back may have hidden.
-        let again = std::mem::take(&mut self.touched_now) && self.keyboard_on_touch;
+        // Asked off and on again: the system shows its keyboard, which Back may have hidden
+        // (not when it shows: it would hide and show, the window jumping).
+        let again = std::mem::take(&mut self.touched_now) && self.keyboard_on_touch && !self.keyboard_shown;
         ui.ctx().output_mut(|o| {
             o.ime = Some(egui::output::IMEOutput {
                 purpose: egui::IMEPurpose::Normal,

@@ -289,6 +289,12 @@ impl App {
         self
     }
 
+    /// Whether the system's soft keyboard shows now (a phone's: the app tells it from the room
+    /// the keyboard takes).
+    pub fn soft_keyboard_shown(&mut self, shown: bool) {
+        self.editor.keyboard_shown = shown;
+    }
+
     pub fn fonts_installed(mut self) -> Self {
         self.fonts_installed = true;
         self.look.fonts_ready = true;

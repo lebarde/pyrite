@@ -1,6 +1,7 @@
 //! The app on Android: its folders, its first vault, the window.
 
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
 
 use pyrite_engine::model::Document;
 use pyrite_engine::{FileAccess, Session};
@@ -37,11 +38,14 @@ pub fn run(android: AndroidApp) {
         options,
         Box::new(move |cc| {
             pyrite_ui::look::install_fonts(&cc.egui_ctx);
+            let drawn = Arc::new(Mutex::new(None));
+            watch_the_room(activity.clone(), cc.egui_ctx.clone(), Arc::clone(&drawn));
             Ok(Box::new(Mobile {
                 app: App::new(session).fonts_installed().touch_screen(),
                 focused: true,
                 activity,
                 safe: None,
+                drawn,
             }))
         }),
     );
@@ -54,6 +58,48 @@ pub fn run(android: AndroidApp) {
     // ends instead; Android starts a new one next time.
     log::info!("closed");
     std::process::exit(0);
+}
+
+/// How often the room Android leaves the app is looked at.
+const ROOM_WATCH: std::time::Duration = std::time::Duration::from_millis(100);
+
+/// The room Android leaves the app in its window (`content_rect`), in pixels: left, top,
+/// right, bottom.
+type Room = (i32, i32, i32, i32);
+
+fn room(activity: &AndroidApp) -> Room {
+    let r = activity.content_rect();
+    (r.left, r.top, r.right, r.bottom)
+}
+
+/// Redraw the window when the room Android leaves it is not the one the last frame was drawn
+/// in (`drawn`): the soft keyboard shows or hides (the window shrinks above it), the screen
+/// turns. Android tells winit, which doesn't pass it on (`ContentRectChanged`, a "TODO" in
+/// winit 0.30): without a frame, the toolbar would stay under the keyboard until the next
+/// touch. A small thread looks at the room ten times a second and asks for a frame when it
+/// differs; looking costs a lock, not a frame. Against the frame's room, not its own last
+/// look: the keyboard hidden and shown again within a tenth of a second (a touch on the note
+/// asks for it again) may leave a frame drawn in between.
+fn watch_the_room(activity: AndroidApp, ctx: egui::Context, drawn: Arc<Mutex<Option<Room>>>) {
+    let spawned = std::thread::Builder::new().name("room".into()).spawn(move || {
+        let mut asked = None;
+        loop {
+            std::thread::sleep(ROOM_WATCH);
+            let now = Some(room(&activity));
+            let stale = drawn.lock().is_ok_and(|d| *d != now);
+            // Once until a frame is drawn in it: a window not drawn (the app in the
+            // background) isn't asked again and again.
+            if !stale {
+                asked = None;
+            } else if asked != now {
+                asked = now;
+                ctx.request_repaint();
+            }
+        }
+    });
+    if let Err(e) = spawned {
+        log::error!("couldn't watch the window's room: {e}");
+    }
 }
 
 /// A session as on a computer (recent vaults, commands, snapshots, workspace, the system's
@@ -114,6 +160,8 @@ struct Mobile {
     activity: AndroidApp,
     /// The margins last given to egui (told to the log when they change).
     safe: Option<egui::SafeAreaInsets>,
+    /// The room the last frame was drawn in, for [`watch_the_room`].
+    drawn: Arc<Mutex<Option<Room>>>,
 }
 
 /// The margins, in points, that the system's bars and the soft keyboard take from a window of
@@ -131,6 +179,16 @@ fn insets(width: i32, height: i32, content: &Rect, pixels_per_point: f32) -> Opt
         right: points(width - content.right),
         bottom: points(height - content.bottom),
     }))
+}
+
+/// Below the room Android leaves the app, more than this share of the window's height is the
+/// soft keyboard's (the navigation bar takes a few hundredths; a keyboard, a third or more).
+const KEYBOARD_SHARE: f32 = 0.15;
+
+/// Whether the soft keyboard shows, from the room Android leaves above it in a window `height`
+/// pixels high.
+fn keyboard_shown(height: i32, content: &Rect) -> bool {
+    content.bottom > content.top && (height - content.bottom) as f32 > height as f32 * KEYBOARD_SHARE
 }
 
 impl eframe::App for Mobile {
@@ -151,6 +209,9 @@ impl eframe::App for Mobile {
         if let Some(window) = self.activity.native_window() {
             let ppp = ctx.pixels_per_point();
             let content = self.activity.content_rect();
+            if let Ok(mut drawn) = self.drawn.lock() {
+                *drawn = Some((content.left, content.top, content.right, content.bottom));
+            }
             let safe = insets(window.width(), window.height(), &content, ppp);
             if safe != self.safe {
                 log::info!("window {}x{}, content {content:?}: margins {safe:?}", window.width(), window.height());
@@ -159,6 +220,7 @@ impl eframe::App for Mobile {
             if safe.is_some() {
                 raw_input.safe_area_insets = safe;
             }
+            self.app.soft_keyboard_shown(keyboard_shown(window.height(), &content));
         }
         self.app.raw_input(ctx, raw_input);
     }

@@ -48,6 +48,10 @@ pub const FORMATBAR: &[&[&str]] = &[
     &["link.insertWikilink"],
 ];
 
+/// A phone's toolbar has these too, before and after the formatting bar's buttons.
+const PHONE_FIRST: &[&str] = &["edit.undo", "edit.redo"];
+const PHONE_LAST: &[&str] = &["edit.indent", "edit.unindent"];
+
 /// The heading button's menu: `format.heading` levels.
 pub(crate) const HEADINGS: &[(&str, u64)] = &[
     ("Heading 1", 1),
@@ -159,49 +163,71 @@ impl App {
         } else {
             None
         };
+        if self.compact {
+            // A phone's toolbar, as Obsidian's: one row the finger slides sideways, the note's
+            // undo first and the list's indent last.
+            egui::ScrollArea::horizontal()
+                .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                .show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        let groups = [PHONE_FIRST].into_iter().chain(FORMATBAR.iter().copied()).chain([PHONE_LAST]);
+                        self.formatbar_groups(ui, groups, off);
+                    });
+                });
+            return;
+        }
         // Wrapped: in a narrow pane its last buttons go on a second row, not under the panel.
-        ui.horizontal_wrapped(|ui| {
-            for (g, group) in FORMATBAR.iter().enumerate() {
-                if g > 0 {
-                    ui.separator();
-                }
-                for id in *group {
-                    let Some((resp, on)) = self.button(ui, "formatbar", id, None, off) else { continue };
-                    if *id == "format.heading" {
-                        if on {
-                            egui::Popup::menu(&resp).show(|ui| {
-                                for (label, level) in HEADINGS {
-                                    if ui.button(tr(label)).clicked() {
-                                        self.run(id, json!({"level": level}));
-                                        self.editor.reveal = true;
-                                    }
+        ui.horizontal_wrapped(|ui| self.formatbar_groups(ui, FORMATBAR.iter().copied(), off));
+    }
+
+    /// The formatting bar's buttons, `groups` of them, a line between two; `off` says why none
+    /// can act, if so.
+    fn formatbar_groups<'a>(
+        &mut self,
+        ui: &mut egui::Ui,
+        groups: impl Iterator<Item = &'a [&'static str]>,
+        off: Option<&'static str>,
+    ) {
+        for (g, group) in groups.enumerate() {
+            if g > 0 {
+                ui.separator();
+            }
+            for id in group {
+                let Some((resp, on)) = self.button(ui, "formatbar", id, None, off) else { continue };
+                if *id == "format.heading" {
+                    if on {
+                        egui::Popup::menu(&resp).show(|ui| {
+                            for (label, level) in HEADINGS {
+                                if ui.button(tr(label)).clicked() {
+                                    self.run(id, json!({"level": level}));
+                                    self.editor.reveal = true;
                                 }
-                            });
-                        }
-                    } else if *id == "diagram.insert" {
-                        if on {
-                            egui::Popup::menu(&resp).show(|ui| {
-                                for (label, kind) in DIAGRAMS {
-                                    if ui.button(tr(label)).clicked() {
-                                        self.run(id, json!({"kind": kind}));
-                                        self.editor.reveal = true;
-                                    }
-                                }
-                            });
-                        }
-                    } else if *id == "table.insert" {
-                        // The size is chosen on a grid, under the button.
-                        if resp.clicked() && on {
-                            let at = resp.rect.left_bottom() + egui::vec2(0.0, 4.0);
-                            self.table_picker = Some(crate::table_picker::TablePicker::new(Some(at)));
-                        }
-                    } else if resp.clicked() && on {
-                        self.run(id, json!({}));
-                        self.editor.reveal = true;
+                            }
+                        });
                     }
+                } else if *id == "diagram.insert" {
+                    if on {
+                        egui::Popup::menu(&resp).show(|ui| {
+                            for (label, kind) in DIAGRAMS {
+                                if ui.button(tr(label)).clicked() {
+                                    self.run(id, json!({"kind": kind}));
+                                    self.editor.reveal = true;
+                                }
+                            }
+                        });
+                    }
+                } else if *id == "table.insert" {
+                    // The size is chosen on a grid, under the button.
+                    if resp.clicked() && on {
+                        let at = resp.rect.left_bottom() + egui::vec2(0.0, 4.0);
+                        self.table_picker = Some(crate::table_picker::TablePicker::new(Some(at)));
+                    }
+                } else if resp.clicked() && on {
+                    self.run(id, json!({}));
+                    self.editor.reveal = true;
                 }
             }
-        });
+        }
     }
 }
 

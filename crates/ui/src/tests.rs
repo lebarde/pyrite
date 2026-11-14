@@ -4565,6 +4565,69 @@ fn the_back_button_closes_then_goes_back_then_leaves() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// On a narrow window (#32), the formatting bar is the phone's toolbar, as in Obsidian: under
+/// the note (over the keyboard, which the window shrinks above), on one row that scrolls
+/// sideways, with Undo, Redo, Indent and Unindent; it acts on the note.
+#[test]
+fn a_narrow_window_has_the_toolbar_under_the_note() {
+    let (dir, mut s) = vault("toolbar");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    let row = h.get_by_label("Bold").rect().center().y;
+    assert!(row > 700.0, "under the note: {row}");
+    for label in ["Undo", "Redo", "Insert Wikilink", "Indent", "Unindent"] {
+        let y = h.get_by_label(label).rect().center().y;
+        assert!((y - row).abs() < 1.0, "{label} on the same row: {y} {row}");
+    }
+    let before = h.state().session.tab.doc.plain_text();
+    h.get_by_label("Bulleted List").click();
+    h.run();
+    assert_ne!(h.state().session.tab.doc.plain_text(), before);
+    h.get_by_label("Undo").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), before);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A touch on the note asks for the soft keyboard again (Back may have hidden it), but not
+/// when it shows: asked off and on, it would hide and show, the window jumping (#32).
+#[test]
+fn a_touch_asks_for_the_keyboard_again_only_when_it_is_hidden() {
+    let (dir, mut s) = vault("touch-again");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).unwrap();
+    // Whether a frame of the touch asked for the keyboard off and on.
+    let touch = |h: &mut Harness<'_, App>| {
+        h.hover_at(note);
+        let mut again = false;
+        // Pressed, released, then the frame after.
+        for pressed in [Some(true), Some(false), None] {
+            if let Some(pressed) = pressed {
+                let button = egui::PointerButton::Primary;
+                h.event(egui::Event::PointerButton { pos: note, button, pressed, modifiers: Modifiers::NONE });
+            }
+            h.step();
+            again |= h.output().platform_output.ime.as_ref().is_some_and(|i| i.should_interrupt_composition);
+        }
+        again
+    };
+    assert!(touch(&mut h), "hidden: asked again");
+    h.run();
+    h.state_mut().soft_keyboard_shown(true);
+    assert!(!touch(&mut h), "shown: left as it is");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A touch screen (#32): the note opened shows without the soft keyboard; touching it asks
 /// for the keyboard.
 #[test]

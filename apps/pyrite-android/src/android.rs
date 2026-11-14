@@ -115,6 +115,9 @@ fn session(android: &AndroidApp, shared: Option<&Path>) -> Session {
     if session.run("vault.openLast", &json!({})).is_err() {
         match shared.map(first_vault) {
             Some(Ok(vault)) => {
+                // No vault opened before (the first launch): nothing went wrong, the status bar
+                // doesn't say otherwise.
+                session.status.clear();
                 if let Err(e) = session.run("vault.open", &json!({"path": vault})) {
                     session.status = e.to_string();
                 }

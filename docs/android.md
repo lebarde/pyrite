@@ -53,7 +53,7 @@ What `cargo xtask android` does ([xtask/src/android.rs](../xtask/src/android.rs)
 
 In the order they will come:
 
-1. **Tried on a phone.** The APK builds (`pyrite-0.6.1-arm64-v8a.apk`, 35 MB; `apksigner verify`, `zipalign -c -P 16` and `aapt2 dump badging` pass) and runs in the emulator (2026-11-13, Android 15, x86_64): the first vault made, the note opened, the drawers, typing at the place touched, the autosave. Not yet on a real phone (arm64).
+1. **Tried on a phone:** a Pixel 9 Pro under Android 17 (SDK 37, arm64, 2026-11-14) runs it: the vault made, the interface in the system's language, the window clear of the bars and above the keyboard. Every gesture still to try there, by the owner.
 2. **The soft keyboard's text.** `NativeActivity` hands over the keys the keyboard sends one by one: plain letters arrive (tried in the emulator); accents, predictive text and dictation may need Android's text input connection, which `NativeActivity` doesn't have.
 3. **The rest of a window for a phone:** the toolbar's buttons chosen in the settings (Obsidian's); a selection's handles, to widen it with a finger; a file handed to another app (Android's intents, through JNI: a decision for the owner), which Open in Default App and Show in System Explorer would need. Android 16's apps (SDK 36) can't opt out of edge-to-edge any more: the bars' room will then come from `WindowInsets`, through JNI.
 4. **A vault anywhere** (Documents, an SD card, a folder shared with a sync app): Android's folder picker needs a few calls through JNI, a second `unsafe` to decide with the owner.

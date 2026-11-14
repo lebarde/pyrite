@@ -67,6 +67,7 @@ impl App {
     fn window(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.ready(&ctx);
+        self.back_button(&ctx);
         if self.keyboard_is_free(&ctx) {
             self.keyboard(&ctx);
         }
@@ -190,7 +191,12 @@ impl App {
     /// Whether keys are the note's: no dialog is open, and no text field of a panel (search,
     /// properties) has them.
     fn keyboard_is_free(&self, ctx: &egui::Context) -> bool {
-        self.palette.is_none()
+        !self.dialog_open() && !ctx.egui_wants_keyboard_input()
+    }
+
+    /// Whether one of the window's dialogs is open (the palette, the settings, a question…).
+    fn dialog_open(&self) -> bool {
+        !(self.palette.is_none()
             && self.settings.is_none()
             && self.confirm_delete.is_none()
             && self.confirm_replace.is_none()
@@ -201,8 +207,40 @@ impl App {
             && self.help.is_none()
             && self.table_picker.is_none()
             && self.history.is_none()
-            && !self.agent_window
-            && !ctx.egui_wants_keyboard_input()
+            && !self.agent_window)
+    }
+
+    /// The system's Back button (a phone's), as in Obsidian on a phone: it closes what is open
+    /// over the note (a drawer, a menu, a dialog) as Escape does; else it goes back in the tab;
+    /// else, on a touch screen, it leaves the app (on a computer, a keyboard's Back key stops
+    /// there).
+    fn back_button(&mut self, ctx: &egui::Context) {
+        if !ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::BrowserBack)) {
+            return;
+        }
+        let over = self.dialog_open()
+            || self.drawers_open != (false, false)
+            || egui::Popup::is_any_open(ctx)
+            || ctx.memory(|m| m.top_modal_layer().is_some());
+        if over {
+            ctx.input_mut(|i| {
+                let modifiers = egui::Modifiers::NONE;
+                i.events.push(egui::Event::Key {
+                    key: egui::Key::Escape,
+                    physical_key: None,
+                    pressed: true,
+                    repeat: false,
+                    modifiers,
+                });
+            });
+            return;
+        }
+        let can_go_back = self.session.registry().get("nav.back").is_some_and(|c| (c.enabled)(&self.session).is_none());
+        if can_go_back {
+            self.run("nav.back", json!({}));
+        } else if self.editor.keyboard_on_touch {
+            self.run("window.close", json!({}));
+        }
     }
 
     /// The title bar's place, across the window; it is drawn once the panes are, so that the

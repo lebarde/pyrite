@@ -48,6 +48,12 @@ pub fn run(android: AndroidApp) {
     if let Err(e) = result {
         log::error!("couldn't start: {e}");
     }
+    // The window closed (Back at the first note, or Android ended the activity), the note
+    // saved. Android may start the activity again in this same process, and winit makes one
+    // event loop per process, never a second: the app would come back black. The process
+    // ends instead; Android starts a new one next time.
+    log::info!("closed");
+    std::process::exit(0);
 }
 
 /// A session as on a computer (recent vaults, commands, snapshots, workspace, the system's

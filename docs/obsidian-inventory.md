@@ -1,6 +1,6 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-11-20 · **Change:** major (the target moved to Obsidian 1.15.1; its commands observed; mobile apps: Android runs, drawers on a narrow window) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-11-20 · **Change:** major (the target moved to Obsidian 1.15.1; its commands observed; mobile apps: Android runs, drawers on a narrow window, the Back button) · **Target:** Obsidian 1.15.1
 
 The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, then on 2026-11-20 when the target moved to 1.15.1 (§ [Observed in Obsidian 1.15.1](#observed-in-obsidian-1151-gap-33)), what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
@@ -183,7 +183,7 @@ Listed in `LATER`, because each is a decision of the owner (AGENTS.md § Decisio
 | Web viewer | needs a browser engine; none in egui |
 | Community plugins, themes | the plugin bridge (gap #14); a directory means the network |
 | Importer, Web Clipper | separate products around the app |
-| Mobile apps | decided by the owner (2026-11-12): Android runs (in the emulator, 2026-11-13), without Gradle; a narrow window shows the side panels as drawers ([android.md](android.md)); iOS after, on a Mac |
+| Mobile apps | decided by the owner (2026-11-12): Android runs (in the emulator, 2026-11-13), without Gradle; a narrow window shows the side panels as drawers, the Back button closes them then goes back ([android.md](android.md)); iOS after, on a Mac |
 
 ## What Pyrite has beyond Obsidian
 

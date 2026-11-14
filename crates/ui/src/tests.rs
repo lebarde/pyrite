@@ -4511,6 +4511,60 @@ fn a_drawer_closes_from_outside_and_one_shows_at_a_time() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The system's Back button (a phone's, #32), as Obsidian's: it closes what is open over the
+/// note (a drawer, the palette), else goes back in the tab, else leaves the app.
+#[test]
+fn the_back_button_closes_then_goes_back_then_leaves() {
+    let (dir, mut s) = vault("back");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    let shows =
+        |h: &Harness<'_, App>, name: &str| h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with(name));
+    let closed = |h: &Harness<'_, App>| {
+        h.output()
+            .viewport_output
+            .get(&egui::ViewportId::ROOT)
+            .is_some_and(|v| v.commands.contains(&egui::ViewportCommand::Close))
+    };
+    h.state_mut().session.run("workspace.toggleLeftSidebar", &json!({"value": true})).unwrap();
+    h.run();
+    h.key_press(Key::BrowserBack);
+    h.run();
+    assert!(!h.state().session.workspace.left_sidebar, "the drawer first");
+    assert!(shows(&h, "B.md"));
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::P);
+    h.run();
+    assert!(h.state().palette.is_some());
+    h.key_press(Key::BrowserBack);
+    h.run();
+    assert!(h.state().palette.is_none(), "the palette next");
+    assert!(shows(&h, "B.md"));
+    h.key_press(Key::BrowserBack);
+    h.run();
+    assert!(shows(&h, "A.md"), "then back in the tab");
+    assert!(!closed(&h));
+    // The press alone: kittest draws a frame for each event, and the output is the last one's.
+    h.event(egui::Event::Key {
+        key: Key::BrowserBack,
+        physical_key: None,
+        pressed: true,
+        repeat: false,
+        modifiers: Modifiers::NONE,
+    });
+    h.step();
+    assert!(closed(&h), "then out of the app");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A touch screen (#32): the note opened shows without the soft keyboard; touching it asks
 /// for the keyboard.
 #[test]

@@ -315,7 +315,7 @@ impl App {
             .all()
             .iter()
             // One way to do one thing: a command reached through another isn't listed.
-            .filter(|spec| spec.palette)
+            .filter(|spec| spec.palette && crate::menu::offered(&self.session, spec))
             .filter_map(|spec| {
                 // The label in the user's language first, then the English one and the id.
                 let label = pyrite_engine::fuzzy::score(q, tr(spec.label)).map(|m| m.score.saturating_add(10));

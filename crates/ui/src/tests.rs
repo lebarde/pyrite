@@ -4713,6 +4713,25 @@ fn a_finger_scrolls_the_note_and_a_long_touch_selects_a_word() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Where the system has no program to hand a file to nor a file manager (a phone, #32), the
+/// menus and the palette leave out Open in Default App and Show in System Explorer.
+#[test]
+fn without_the_systems_programs_their_commands_are_left_out() {
+    for apps in [true, false] {
+        let (dir, mut s) = vault(if apps { "apps" } else { "no-apps" });
+        s.system_apps = apps;
+        let mut h = harness(s);
+        h.run();
+        let listed = !h.state().palette_commands("system explorer").is_empty();
+        assert_eq!(listed, apps, "palette");
+        h.get_by_label("A").click_secondary();
+        h.run();
+        assert_eq!(h.query_by_label("Open in default app").is_some(), apps, "menu");
+        assert_eq!(h.query_by_label("Show in system explorer").is_some(), apps, "menu");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
 /// A touch screen has no keyboard to teach (#32): the status bar's shortcut hints and an empty
 /// tab's shortcuts aren't shown.
 #[test]

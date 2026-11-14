@@ -13,6 +13,11 @@ pub const APP_ID: &str = "pyrite";
 /// The application icon (the owner's design; `ATTRIBUTION.md`).
 pub const ICON_SVG: &str = include_str!("../../../assets/pyrite.svg");
 
+/// Whether the system has a program to hand a file to and a file manager to show a folder in
+/// (`file.openInDefaultApp`, `file.showInSystemExplorer`): not on a phone, where an app
+/// reaches them through Java.
+pub const SYSTEM_APPS: bool = cfg!(not(any(target_os = "android", target_os = "ios")));
+
 /// The user's data folder: `$XDG_DATA_HOME` when absolute, else `~/.local/share`.
 pub fn data_dir() -> Option<PathBuf> {
     std::env::var_os("XDG_DATA_HOME")

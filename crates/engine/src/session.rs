@@ -158,6 +158,9 @@ pub struct Session {
     pub bookmarks: crate::bookmarks::Bookmarks,
     /// An address for the window to open (a `pyrite://` link's callback).
     pub pending_url: Option<String>,
+    /// The system has a program to hand a file to and a file manager
+    /// ([`crate::desktop::SYSTEM_APPS`]): the window offers the commands that use them.
+    pub system_apps: bool,
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
     /// keeps it: `vault.open` records each vault there. `None` (the default): no list.
     pub recent_vaults: Option<PathBuf>,
@@ -241,6 +244,7 @@ impl Session {
             spell: crate::spell::Spell::default(),
             bookmarks: crate::bookmarks::Bookmarks::default(),
             pending_url: None,
+            system_apps: crate::desktop::SYSTEM_APPS,
             recent_vaults: None,
             recent_commands: Vec::new(),
             commands_file: None,

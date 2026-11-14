@@ -90,6 +90,12 @@ pub fn title(ui: &mut egui::Ui, look: &mut Look, icon: &str, text: &str) {
 
 /// A command's row: its icon, and `label` (or its own label); greyed out with the reason on
 /// hover when the command can't run now. Whether it was clicked (and can run).
+/// Whether the window offers `spec`: not a command handing something to the system's programs
+/// where there are none (a phone).
+pub(crate) fn offered(s: &Session, spec: &pyrite_engine::CommandSpec) -> bool {
+    s.system_apps || !matches!(spec.shows, Some(pyrite_engine::shows::Shows::System(_)))
+}
+
 pub fn command(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str, label: Option<&str>) -> bool {
     command_with(ui, look, s, id, label, &[])
 }
@@ -104,6 +110,9 @@ pub fn command_with(
     classes: &[&str],
 ) -> bool {
     let Some(spec) = s.registry().get(id) else { return false };
+    if !offered(s, spec) {
+        return false;
+    }
     let why = (spec.enabled)(s);
     // A command's row: its label (or the caller's) in the user's language.
     let key = s.key_shown(spec);

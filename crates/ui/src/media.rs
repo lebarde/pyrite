@@ -69,6 +69,8 @@ pub struct MediaPane {
     page_field: String,
     page_field_for: Option<usize>,
     find_field: String,
+    /// The system has a program to hand the file to ([`Session::system_apps`]).
+    system_apps: bool,
 }
 
 fn quantized(scale: f32) -> f32 {
@@ -105,6 +107,7 @@ impl MediaPane {
 
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Vec<MediaAsk> {
         let mut asks = Vec::new();
+        self.system_apps = s.system_apps;
         let Some(m) = s.tab.media.as_ref() else { return asks };
         self.load(ui.ctx(), s, m);
         let class = match m.kind {
@@ -561,7 +564,7 @@ impl MediaPane {
                 }
                 ui.add_space(8.0);
             }
-            if ui.button(tr("Open in Default App")).clicked() {
+            if self.system_apps && ui.button(tr("Open in Default App")).clicked() {
                 asks.push(MediaAsk::Run("file.openInDefaultApp", json!({"path": m.path})));
             }
         });
@@ -583,7 +586,7 @@ impl MediaPane {
             ui.add_space(8.0);
             ui.label(tr("Pyrite doesn't play sounds and videos yet: open it in the system's program."));
             ui.add_space(8.0);
-            if ui.button(tr("Open in Default App")).clicked() {
+            if self.system_apps && ui.button(tr("Open in Default App")).clicked() {
                 asks.push(MediaAsk::Run("file.openInDefaultApp", json!({"path": m.path})));
             }
         });

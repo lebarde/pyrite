@@ -97,7 +97,7 @@ fn add_beside(s: &mut Session, down: bool) -> CmdResult {
 }
 
 /// The word around `at`, if it touches one.
-fn word_at(doc: &Document, at: Pos) -> Option<Selection> {
+pub fn word_at(doc: &Document, at: Pos) -> Option<Selection> {
     let text = doc.block(at.block)?.text.as_str();
     let is_word = |c: char| c.is_alphanumeric() || c == '_';
     let start = text.get(..at.off)?.rfind(|c| !is_word(c)).map_or(0, |i| {

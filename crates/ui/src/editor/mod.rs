@@ -345,7 +345,10 @@ impl Editor {
                     pos2(ui.max_rect().left(), top),
                     pos2(ui.max_rect().right(), bottom + pad.bottom + room),
                 );
-                let resp = ui.allocate_rect(content, Sense::click_and_drag());
+                // On a touch screen, a finger dragged scrolls the note (the scroll area gets
+                // the drag): it doesn't select.
+                let sense = if self.keyboard_on_touch { Sense::click() } else { Sense::click_and_drag() };
+                let resp = ui.allocate_rect(content, sense);
                 if let (Some(name), Some(rect)) = (view.title, title_rect)
                     && let Some(new) = self.title_field(ui, look, &title_style, rect, view.tab, name)
                 {
@@ -1016,9 +1019,19 @@ impl Editor {
                 None => None,
             };
         }
+        // A long touch (a phone's right click) selects the word under it, for the menu.
+        if resp.long_touched()
+            && let Some(p) = resp.interact_pointer_pos().or_else(|| resp.hover_pos())
+            && let Some(pos) = hit_lines(lines, doc, p)
+        {
+            let word = pyrite_engine::cmd::cursors::word_at(doc, pos).unwrap_or(Selection::caret(pos));
+            *asked = Some(Action::Select(word));
+        }
         // Right click: outside the selection it moves the caret there first (inside, the
-        // selection stays for the menu to act on).
+        // selection stays for the menu to act on). egui counts a long touch as one too: it
+        // selected the word above.
         if resp.secondary_clicked()
+            && !resp.long_touched()
             && let Some(p) = resp.interact_pointer_pos()
             && let Some(pos) = hit_lines(lines, doc, p)
         {

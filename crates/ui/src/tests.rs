@@ -4629,6 +4629,90 @@ fn a_narrow_window_lists_its_tabs_from_a_button() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// On a touch screen (#32), a finger dragged on the note scrolls it, as on every phone: it
+/// doesn't select. A long touch selects the word under it, for the menu that opens.
+#[test]
+fn a_finger_scrolls_the_note_and_a_long_touch_selects_a_word() {
+    let (dir, mut s) = vault("finger-scroll");
+    let long: String = (1..80).map(|i| format!("Paragraph {i} with some words.\n\n")).collect();
+    std::fs::write(dir.join("Long.md"), long).unwrap();
+    s.run("file.open", &json!({"path": "Long.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    // The last line laid out: further on once the note scrolled (the caret's line, out of
+    // view, is laid out too).
+    let first = |h: &Harness<'_, App>| h.state().editor.lines.iter().map(|l| l.block).max();
+    let before = (first(&h), h.state().session.tab.sel);
+    let (from, to) = (egui::pos2(200.0, 600.0), egui::pos2(200.0, 200.0));
+    let touch = |phase, pos| egui::Event::Touch {
+        device_id: egui::TouchDeviceId(1),
+        id: egui::TouchId(1),
+        phase,
+        pos,
+        force: None,
+    };
+    h.event(touch(egui::TouchPhase::Start, from));
+    h.event(egui::Event::PointerMoved(from));
+    h.event(egui::Event::PointerButton {
+        pos: from,
+        button: egui::PointerButton::Primary,
+        pressed: true,
+        modifiers: Modifiers::NONE,
+    });
+    h.step();
+    for k in 1..=8 {
+        let p = from + (to - from) * (k as f32 / 8.0);
+        h.event(touch(egui::TouchPhase::Move, p));
+        h.event(egui::Event::PointerMoved(p));
+        h.step();
+    }
+    h.event(touch(egui::TouchPhase::End, to));
+    h.event(egui::Event::PointerButton {
+        pos: to,
+        button: egui::PointerButton::Primary,
+        pressed: false,
+        modifiers: Modifiers::NONE,
+    });
+    h.event(egui::Event::PointerGone);
+    h.run();
+    assert_eq!(h.state().session.tab.sel, before.1, "nothing selected");
+    assert!(first(&h) > before.0, "scrolled: {:?} {:?}", first(&h), before.0);
+
+    // A long touch on a word.
+    let line = h
+        .state()
+        .editor
+        .lines
+        .iter()
+        .find(|l| l.screen_rect().top() > 300.0)
+        .map(|l| (l.block, l.screen_rect()))
+        .unwrap();
+    let at = egui::pos2(line.1.left() + 20.0, line.1.center().y);
+    h.event(touch(egui::TouchPhase::Start, at));
+    h.event(egui::Event::PointerMoved(at));
+    h.event(egui::Event::PointerButton {
+        pos: at,
+        button: egui::PointerButton::Primary,
+        pressed: true,
+        modifiers: Modifiers::NONE,
+    });
+    h.step();
+    // Half a second and more, the finger still.
+    for _ in 0..60 {
+        h.step();
+    }
+    let sel = h.state().session.tab.sel;
+    assert_eq!((sel.anchor.block, sel.anchor.off, sel.focus.off), (line.0, 0, "Paragraph".len()), "{sel:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A touch screen has no keyboard to teach (#32): the status bar's shortcut hints and an empty
 /// tab's shortcuts aren't shown.
 #[test]

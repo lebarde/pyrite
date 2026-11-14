@@ -83,7 +83,8 @@ impl App {
         let why = (spec.enabled)(&self.session).or(off);
         let (label, shortcut) = (tr(spec.label), self.session.shortcut(spec).to_string());
         let why = why.map(tr);
-        let (rect, resp) = ui.allocate_exact_size(Vec2::splat(BUTTON), Sense::click());
+        let side = self.look.target(BUTTON);
+        let (rect, resp) = ui.allocate_exact_size(Vec2::splat(side), Sense::click());
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, why.is_none(), label));
         let state = match (why.is_some(), resp.hovered()) {
             (true, _) => State::DISABLED,
@@ -96,7 +97,9 @@ impl App {
         }
         look::paint_box(ui.painter(), rect, &style);
         let inset = style.padding.top.max(style.padding.left) + 2.0;
-        icons::paint(icon, ui.painter(), rect.shrink(inset.min(BUTTON / 3.0)), look::tint(style.color, &style));
+        // For a finger, the button grows around its icon.
+        let inset = inset.min(BUTTON / 3.0) + (side - BUTTON) / 2.0;
+        icons::paint(icon, ui.painter(), rect.shrink(inset), look::tint(style.color, &style));
         let tip = match why {
             Some(reason) => format!("{label} — {reason}"),
             None if shortcut.is_empty() => label.to_string(),

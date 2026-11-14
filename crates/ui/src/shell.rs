@@ -149,7 +149,7 @@ fn row_sensing(
         return ui.allocate_response(vec2(0.0, 0.0), Sense::hover());
     }
     let (pad, border) = (base.padding, base.border_width);
-    let h = base.font_size * base.line_height + pad.top + pad.bottom + border.top + border.bottom;
+    let h = look.target(base.font_size * base.line_height + pad.top + pad.bottom + border.top + border.bottom);
     ui.add_space(base.margin.top);
     let (full, resp) = ui.allocate_exact_size(vec2(w, h), sense);
     let rect =

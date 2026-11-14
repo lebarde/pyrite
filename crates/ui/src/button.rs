@@ -53,7 +53,10 @@ impl<'a> IconButton<'a> {
     /// Draw it; clicked only when enabled.
     pub fn show(self, ui: &mut egui::Ui, look: &mut Look) -> egui::Response {
         let sense = if self.enabled { Sense::click() } else { Sense::hover() };
-        let (rect, resp) = ui.allocate_exact_size(vec2(self.side, self.side), sense);
+        // For a finger, the button grows around its icon.
+        let side = look.target(self.side);
+        let inset = self.inset + (side - self.side) / 2.0;
+        let (rect, resp) = ui.allocate_exact_size(vec2(side, side), sense);
         let state = if !self.enabled {
             State::DISABLED
         } else if resp.hovered() {
@@ -64,7 +67,7 @@ impl<'a> IconButton<'a> {
         let classes: &[&str] = if self.on == Some(true) { &["is-active"] } else { &[] };
         let style = look.style(&[self.context, Node::with("button", classes).state(state)]);
         paint_box(ui.painter(), rect, &style);
-        crate::icons::paint(self.icon, ui.painter(), rect.shrink(self.inset), tint(style.color, &style));
+        crate::icons::paint(self.icon, ui.painter(), rect.shrink(inset), tint(style.color, &style));
         let (label, enabled) = (self.label, self.enabled);
         resp.widget_info(|| match self.on {
             Some(on) => egui::WidgetInfo::selected(egui::WidgetType::Button, enabled, on, label),

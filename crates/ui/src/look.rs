@@ -363,6 +363,8 @@ pub struct Look {
     /// The window's styles turned for a right-to-left language ([`Look::style`]), by the
     /// address of the style turned (kept alive with it).
     mirrored: std::collections::HashMap<usize, (Arc<ComputedStyle>, Arc<ComputedStyle>)>,
+    /// Drawn for a finger (a touch screen's): see [`Look::target`].
+    pub finger: bool,
     /// Nodes asked for that are not in the style tree's vocabulary (tests check it stays
     /// empty: a theme must be able to reach every node the UI paints).
     #[cfg(test)]
@@ -372,6 +374,9 @@ pub struct Look {
 /// How many turned styles [`Look::style`] keeps before it starts again (a theme's change
 /// leaves old ones behind).
 const MIRRORED_KEPT: usize = 4096;
+/// The least side of what a finger touches, in points: phones ask 44 to 48 (Apple's 44 pt,
+/// Android's 48 dp, egui's points being Android's dp).
+pub const FINGER: f32 = 44.0;
 
 impl Look {
     pub fn new(theme: Arc<Theme>) -> Self {
@@ -387,9 +392,16 @@ impl Look {
             atlas_epoch: 0,
             atlas_seen: (0.0, 0.0),
             mirrored: std::collections::HashMap::new(),
+            finger: false,
             #[cfg(test)]
             unknown: Default::default(),
         }
+    }
+
+    /// The side of something touched (a button, a row) meant to be `side`: on a touch screen,
+    /// at least [`FINGER`]; as meant with a mouse.
+    pub fn target(&self, side: f32) -> f32 {
+        if self.finger { side.max(FINGER) } else { side }
     }
 
     /// Follow the session's theme (a new version empties the cache).

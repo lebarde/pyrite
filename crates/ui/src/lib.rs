@@ -280,12 +280,11 @@ impl App {
         app
     }
 
-    /// The bundled fonts were installed before the first frame (the desktop app does this
-    /// from eframe's creation context).
     /// A touch screen's window (a phone's): the soft keyboard waits for the note to be
-    /// touched.
+    /// touched; what a finger touches is big enough for it ([`look::Look::target`]).
     pub fn touch_screen(mut self) -> Self {
         self.editor.keyboard_on_touch = true;
+        self.look.finger = true;
         self
     }
 
@@ -295,6 +294,8 @@ impl App {
         self.editor.keyboard_shown = shown;
     }
 
+    /// The bundled fonts were installed before the first frame (the desktop app does this
+    /// from eframe's creation context).
     pub fn fonts_installed(mut self) -> Self {
         self.fonts_installed = true;
         self.look.fonts_ready = true;

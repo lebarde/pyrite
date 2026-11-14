@@ -4590,6 +4590,36 @@ fn a_narrow_window_has_the_toolbar_under_the_note() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// On a touch screen (#32), what a finger touches is at least 44 points across, as phones
+/// ask (Android's 48 dp, Apple's 44 pt): the toolbar's and the title bar's buttons, the
+/// explorer's rows, a panel's buttons. The icons keep their size.
+#[test]
+fn a_touch_screen_has_targets_for_a_finger() {
+    let (dir, mut s) = vault("finger");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    let big = |h: &Harness<'_, App>, label: &str| {
+        let r = h.get_by_label(label).rect();
+        assert!(r.height() >= 44.0, "{label}: {r:?}");
+    };
+    for label in ["Bold", "Undo", "Toggle Left Sidebar", "Navigate Back"] {
+        big(&h, label);
+    }
+    h.get_by_label("Toggle Left Sidebar").click();
+    h.run();
+    big(&h, "sub");
+    big(&h, "New note");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A touch on the note asks for the soft keyboard again (Back may have hidden it), but not
 /// when it shows: asked off and on, it would hide and show, the window jumping (#32).
 #[test]

@@ -41,12 +41,21 @@ impl App {
     /// panel's toggle sits above it, in the title bar.
     pub(crate) fn ribbon_width(&mut self) -> f32 {
         let s = self.look.style(&[Node::new("toolbar")]);
-        crate::bars::BUTTON + s.padding.left + s.padding.right + s.border_width.left + s.border_width.right
+        self.look.target(crate::bars::BUTTON)
+            + s.padding.left
+            + s.padding.right
+            + s.border_width.left
+            + s.border_width.right
+    }
+
+    /// The side of a title bar button (bigger for a finger).
+    fn title_side(&self) -> f32 {
+        self.look.target(BUTTON)
     }
 
     /// The title bar's height: the tab bar's, so the tabs fit in it.
     pub(crate) fn titlebar_height(&mut self) -> f32 {
-        tabs::bar_height(&mut self.look).max(BUTTON + 4.0)
+        tabs::bar_height(&mut self.look).max(self.title_side() + 4.0)
     }
 
     /// The icon's side in a title bar `h` high.
@@ -58,9 +67,10 @@ impl App {
     /// the right (the view, the right panel's toggle, the window's buttons).
     pub(crate) fn title_room(&mut self, full: Rect) -> (f32, f32) {
         let v = self.title_ground(full);
-        let lo = v.left() + self.road_left(full.height()) + 2.0 * (BUTTON + 2.0) + GAP;
+        let b = self.title_side();
+        let lo = v.left() + self.road_left(full.height()) + 2.0 * (b + 2.0) + GAP;
         let window = if self.frameless && !crate::mirror::window() { Self::window_buttons() } else { 0.0 };
-        let hi = v.right() - window - (BUTTON + 4.0) - (BUTTON + 2.0) - GAP;
+        let hi = v.right() - window - (b + 4.0) - (b + 2.0) - GAP;
         if crate::mirror::window() { (v.left() + v.right() - hi, v.left() + v.right() - lo) } else { (lo, hi) }
     }
 
@@ -140,6 +150,7 @@ impl App {
         // Laid out left to right in `v`, then turned there in a right-to-left window.
         let rtl = crate::mirror::window();
         let v = self.title_ground(full);
+        let b = self.title_side();
         let flip = |r: Rect| {
             if rtl {
                 let (a, b) = (v.left() + v.right() - r.right(), v.left() + v.right() - r.left());
@@ -151,7 +162,7 @@ impl App {
 
         // Left: the left panel's toggle, above the ribbon; then the icon.
         let left_open = self.session.workspace.left_sidebar;
-        let toggle = flip(Rect::from_center_size(pos2(v.left() + ribbon / 2.0, mid), Vec2::splat(BUTTON)));
+        let toggle = flip(Rect::from_center_size(pos2(v.left() + ribbon / 2.0, mid), Vec2::splat(b)));
         let classes: &[&str] = if left_open { &["is-active"] } else { &[] };
         if self.title_button(ui, toggle, "workspace.toggleLeftSidebar", None, classes) {
             self.run("workspace.toggleLeftSidebar", json!({}));
@@ -173,12 +184,12 @@ impl App {
         let mut road = v.left() + self.road_left(h);
         let ways = if rtl { ["arrow-right", "arrow-left"] } else { ["arrow-left", "arrow-right"] };
         for (id, icon) in [("nav.back", ways[0]), ("nav.forward", ways[1])] {
-            let r = flip(Rect::from_center_size(pos2(road + BUTTON / 2.0, mid), Vec2::splat(BUTTON)));
+            let r = flip(Rect::from_center_size(pos2(road + b / 2.0, mid), Vec2::splat(b)));
             if self.title_button(ui, r, id, Some(icon), &[]) {
                 self.run(id, json!({}));
                 self.editor.reveal = true;
             }
-            road += BUTTON + 2.0;
+            road += b + 2.0;
         }
 
         // Right, from the edge: the window's buttons, the right panel's toggle, the view.
@@ -203,15 +214,15 @@ impl App {
             x = v.right();
         }
         let right_open = self.session.workspace.right_sidebar;
-        x -= BUTTON + 4.0;
-        let r = flip(Rect::from_center_size(pos2(x + BUTTON / 2.0, mid), Vec2::splat(BUTTON)));
+        x -= b + 4.0;
+        let r = flip(Rect::from_center_size(pos2(x + b / 2.0, mid), Vec2::splat(b)));
         let classes: &[&str] = if right_open { &["is-active"] } else { &[] };
         if self.title_button(ui, r, "workspace.toggleRightSidebar", None, classes) {
             self.run("workspace.toggleRightSidebar", json!({}));
         }
         // The note's view: the book reads it, the pencil edits it again.
-        x -= BUTTON + 2.0;
-        let r = flip(Rect::from_center_size(pos2(x + BUTTON / 2.0, mid), Vec2::splat(BUTTON)));
+        x -= b + 2.0;
+        let r = flip(Rect::from_center_size(pos2(x + b / 2.0, mid), Vec2::splat(b)));
         let reading = self.session.appearance.mode == Mode::Reading;
         let view = "workspace.togglePreviewMode";
         if self.title_button(ui, r, view, Some(if reading { "edit" } else { "read" }), &[]) {
@@ -276,16 +287,17 @@ impl App {
         // A temporary vault says so, and what it means (`pyrite DIR` on a folder that is no vault).
         let temporary = self.session.vault_temporary && self.session.vault_root.is_some();
         let current = if temporary { fill(tr("{name} (temporary)"), &[("name", &current)]) } else { current };
+        let side = self.look.target(crate::bars::BUTTON);
         ui.horizontal(|ui| {
             let spacing = ui.spacing().item_spacing.x;
-            let room = (ui.available_width() - 2.0 * (crate::bars::BUTTON + spacing)).max(40.0);
+            let room = (ui.available_width() - 2.0 * (side + spacing)).max(40.0);
             let shown = current.clone();
             // As tall as Help and Settings, its text centred (egui puts it at the top of a
             // taller box: the padding centres it).
             let text_h = ui.text_style_height(&egui::TextStyle::Button);
             let sp = ui.spacing_mut();
-            sp.interact_size.y = crate::bars::BUTTON;
-            sp.button_padding.y = ((crate::bars::BUTTON - text_h) / 2.0).max(sp.button_padding.y);
+            sp.interact_size.y = side;
+            sp.button_padding.y = ((side - text_h) / 2.0).max(sp.button_padding.y);
             let combo = egui::ComboBox::from_id_salt("vault-switcher")
                 .selected_text(current)
                 .width(room)

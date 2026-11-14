@@ -229,10 +229,14 @@ impl App {
             self.run(view, json!({}));
         }
 
-        // The middle: the tabs of the panes along the top, each over its pane.
+        // The middle: the tabs of the panes along the top, each over its pane; on a narrow
+        // window, the note's title and the list of tabs.
         let (lo, hi) = self.title_room(full);
         let layout = self.session.panes().clone();
         let mut asked = None;
+        if self.compact {
+            asked = self.tab_list(ui, Rect::from_x_y_ranges(lo..=hi, full.y_range()));
+        }
         for (pane_id, x0, x1) in self.top_strips.clone() {
             let (x0, x1) = (x0.max(lo), x1.min(hi));
             let Some(pane) = layout.panes().into_iter().find(|p| p.id == pane_id) else { continue };
@@ -249,6 +253,65 @@ impl App {
         if let Some(a) = asked {
             self.tab_ask(a);
         }
+    }
+
+    /// A narrow window's tabs, in `room` of the title bar, as Obsidian's on a phone: the
+    /// active tab's title, then a button with the number of tabs (`workspace.tabs`'s label),
+    /// which lists them: a touch goes to one, its cross closes it, New Tab opens one.
+    fn tab_list(&mut self, ui: &mut egui::Ui, room: Rect) -> Option<tabs::TabAsk> {
+        let open = self.session.tabs();
+        let b = self.title_side();
+        let button = Rect::from_center_size(pos2(room.right() - b / 2.0, room.center().y), Vec2::splat(b));
+        let tab_style = self.look.style(&[tabs::TABBAR, Node::with("tab", &["is-active"])]);
+        let title = open.iter().find(|t| t.active).map(|t| t.title.clone()).unwrap_or_default();
+        let title_rect = Rect::from_x_y_ranges(room.left()..=(button.left() - GAP), room.y_range());
+        if title_rect.width() > 0.0 {
+            let text = egui::RichText::new(title).font(self.look.font(&tab_style)).color(look::color(tab_style.color));
+            ui.scope_builder(
+                egui::UiBuilder::new().max_rect(title_rect).layout(egui::Layout::left_to_right(egui::Align::Center)),
+                |ui| ui.add(egui::Label::new(text).truncate().selectable(false)),
+            );
+        }
+
+        let label = self.session.registry().get("workspace.tabs").map(|c| tr(c.label)).unwrap_or_default();
+        let resp = ui.interact(button, ui.id().with("tab-list"), Sense::click());
+        self.title_taken.push(button);
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
+        let state = if resp.hovered() { State::HOVER } else { 0 };
+        let style = self.look.style(&[TITLEBAR, Node::new("button").state(state)]);
+        look::paint_box(ui.painter(), button, &style);
+        // The count in a rounded square, as on a phone.
+        let ink = look::tint(style.color, &style);
+        let square = Rect::from_center_size(button.center(), Vec2::splat(BUTTON * 0.7));
+        ui.painter().rect_stroke(square, 4.0, egui::Stroke::new(1.5, ink), egui::StrokeKind::Inside);
+        let font = egui::FontId::proportional(BUTTON * 0.4);
+        ui.painter().text(square.center(), egui::Align2::CENTER_CENTER, open.len().to_string(), font, ink);
+
+        let mut ask = None;
+        let row = self.look.target(BUTTON);
+        let close = tr("Close");
+        let new_tab = self.session.registry().get("workspace.newTab").map(|c| tr(c.label)).unwrap_or_default();
+        egui::Popup::menu(&resp).width(room.width().max(240.0)).show(|ui| {
+            for (i, t) in open.iter().enumerate() {
+                ui.horizontal(|ui| {
+                    let room = ui.available_width() - row - ui.spacing().item_spacing.x;
+                    let pick = ui.add_sized([room, row], egui::Button::selectable(t.active, &t.title).truncate());
+                    if pick.clicked() {
+                        ask = Some(tabs::TabAsk::Activate(i));
+                    }
+                    let x =
+                        crate::button::IconButton::new(tabs::TABBAR, "x", close, row - 8.0).show(ui, &mut self.look);
+                    if x.clicked() {
+                        ask = Some(tabs::TabAsk::Close(i));
+                    }
+                });
+            }
+            ui.separator();
+            if ui.add_sized([ui.available_width(), row], egui::Button::new(new_tab)).clicked() {
+                ask = Some(tabs::TabAsk::New);
+            }
+        });
+        ask
     }
 
     /// Pyrite's icon on a transparent ground, made once.

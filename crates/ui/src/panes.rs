@@ -117,12 +117,14 @@ impl App {
         match node {
             PaneNode::Pane(pane) => {
                 let rect = ui.available_rect_before_wrap();
-                // Along the top, with room enough in the title bar: its tabs go there.
-                let merged = top
-                    && self
-                        .title_room
-                        .is_some_and(|(lo, hi)| rect.right().min(hi) - rect.left().max(lo) >= titlebar::MIN_STRIP);
-                if merged {
+                // Along the top, with room enough in the title bar: its tabs go there. On a
+                // narrow window, no pane has a tab bar: the title bar's button lists the tabs.
+                let merged = self.compact
+                    || top
+                        && self
+                            .title_room
+                            .is_some_and(|(lo, hi)| rect.right().min(hi) - rect.left().max(lo) >= titlebar::MIN_STRIP);
+                if merged && !self.compact {
                     self.top_strips.push((pane.id, rect.left(), rect.right()));
                 }
                 ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt(("pane", pane.id)), |ui| {

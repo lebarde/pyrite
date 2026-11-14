@@ -4590,6 +4590,45 @@ fn a_narrow_window_has_the_toolbar_under_the_note() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// On a narrow window (#32), the title bar shows the note's title and, as Obsidian on a phone,
+/// a button with the number of tabs: it lists them, to go to one, close one or open a new one.
+#[test]
+fn a_narrow_window_lists_its_tabs_from_a_button() {
+    let (dir, mut s) = vault("tab-list");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("workspace.newTab", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    let shows =
+        |h: &Harness<'_, App>, name: &str| h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with(name));
+    assert!(h.query_by_label("B").is_some(), "the note's title");
+    assert!(h.query_by_label("A").is_none(), "no strip of tabs");
+    h.get_by_label("List Tabs").click();
+    h.run();
+    h.get_by_label("A").click();
+    h.run();
+    assert!(shows(&h, "A.md"));
+    h.get_by_label("List Tabs").click();
+    h.run();
+    h.get_by_label("New Tab").click();
+    h.run();
+    assert_eq!(h.state().session.tabs().len(), 3);
+    // Back to a note: the new tab's own Close button goes.
+    h.get_by_label("List Tabs").click();
+    h.run();
+    h.get_by_label("A").click();
+    h.run();
+    h.get_by_label("List Tabs").click();
+    h.run();
+    let closes = h.get_all_by_label("Close").count();
+    assert_eq!(closes, 3, "one for each tab");
+    h.get_all_by_label("Close").next().unwrap().click();
+    h.run();
+    assert_eq!(h.state().session.tabs().len(), 2);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// On a touch screen (#32), what a finger touches is at least 44 points across, as phones
 /// ask (Android's 48 dp, Apple's 44 pt): the toolbar's and the title bar's buttons, the
 /// explorer's rows, a panel's buttons. The icons keep their size.

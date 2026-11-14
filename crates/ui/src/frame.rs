@@ -396,9 +396,18 @@ impl App {
     }
 
     /// A window that becomes narrow (a phone's, from its first frame) closes its side panels:
-    /// they would hide the note; they open again as drawers.
+    /// they would hide the note; they open again as drawers. On a touch screen the shorter
+    /// side of the whole window decides, as Obsidian tells a phone from a tablet: a phone
+    /// turned sideways keeps a phone's window, and the keyboard (which takes from the room,
+    /// not the window) changes nothing.
     fn follow_the_width(&mut self, ctx: &egui::Context) {
-        let compact = ctx.content_rect().width() < COMPACT;
+        let side = if self.look.finger {
+            let whole = ctx.input(|i| i.viewport_rect());
+            whole.width().min(whole.height())
+        } else {
+            ctx.content_rect().width()
+        };
+        let compact = side < COMPACT;
         if compact && !self.compact {
             self.run("workspace.toggleLeftSidebar", json!({"value": false}));
             self.run("workspace.toggleRightSidebar", json!({"value": false}));

@@ -4732,6 +4732,28 @@ fn without_the_systems_programs_their_commands_are_left_out() {
     }
 }
 
+/// A phone turned sideways keeps a phone's window (#32), as Obsidian: on a touch screen the
+/// shorter side of the window decides (a tablet's, 600 points or more, gets the computer's);
+/// with a mouse, the width.
+#[test]
+fn a_phone_turned_sideways_keeps_its_window() {
+    for touch in [true, false] {
+        let (dir, s) = vault(if touch { "sideways-touch" } else { "sideways" });
+        let app = if touch { App::new(s).touch_screen() } else { App::new(s) };
+        let mut h = Harness::builder().with_size(egui::vec2(860.0, 400.0)).build_ui_state(
+            |ui, app: &mut App| {
+                let ctx = ui.ctx().clone();
+                app.logic(&ctx);
+                app.ui(ui);
+            },
+            app,
+        );
+        h.run();
+        assert_eq!(h.state().compact, touch);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
 /// A touch screen has no keyboard to teach (#32): the status bar's shortcut hints and an empty
 /// tab's shortcuts aren't shown.
 #[test]

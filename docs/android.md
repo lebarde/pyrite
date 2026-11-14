@@ -34,6 +34,7 @@ What `cargo xtask android` does ([xtask/src/android.rs](../xtask/src/android.rs)
 
 ## On the phone
 
+- **The icon** is an adaptive one (`packaging/android/res/mipmap-anydpi-v26/ic_launcher.xml`): the crystal, drawn by `pyrite-icon` to fill the circle every launcher shows, over the notes' background colour (`res/values/icon.xml`); its monochrome layer serves themed icons.
 - **The vault** is `Pyrite/` in the app's folder of the shared storage, `Android/data/fr.garamond.pyrite/files/Pyrite`, made the first time with a first note. A computer reaches it over USB. Uninstalling the app deletes that folder: copy the notes elsewhere first.
 - **What Pyrite remembers** (recent vaults, workspace, snapshots, palette) is in the app's internal folder (`engine::io::set_app_dir`).
 - **Saving.** Android may end an app it no longer shows, without warning: leaving Pyrite (another app, the home screen, the screen turned off) saves the open note and the workspace, on top of the autosave 2 s after typing stops.

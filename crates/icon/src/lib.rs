@@ -8,11 +8,20 @@
 
 mod raster;
 
-pub use raster::{MAX_SIZE, rgba};
+pub use raster::{MAX_SIZE, adaptive_foreground, rgba};
 
 /// The icon `size` × `size` (clamped as [`rgba`] does) as a PNG file.
 pub fn png(size: u32) -> Result<Vec<u8>, String> {
-    let (pixels, side) = rgba(size);
+    encode(rgba(size))
+}
+
+/// Android's adaptive icon's foreground ([`adaptive_foreground`]) as a PNG file.
+pub fn adaptive_png(size: u32) -> Result<Vec<u8>, String> {
+    encode(adaptive_foreground(size))
+}
+
+/// RGBA pixels, `side` × `side`, as a PNG file.
+fn encode((pixels, side): (Vec<u8>, u32)) -> Result<Vec<u8>, String> {
     let mut out = Vec::new();
     let mut encoder = png::Encoder::new(&mut out, side, side);
     encoder.set_color(png::ColorType::Rgba);

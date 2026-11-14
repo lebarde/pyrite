@@ -211,10 +211,46 @@ pub fn rgba(size: u32) -> (Vec<u8>, u32) {
     raster(&shapes(SVG), size)
 }
 
+/// The crystal's reach from the grid's centre, in grid units: its farthest point, a line's
+/// round cap counted.
+fn reach(shapes: &[Shape]) -> f32 {
+    let c = GRID / 2.0;
+    let far = |p: Pt, extra: f32| ((p.0 - c).powi(2) + (p.1 - c).powi(2)).sqrt() + extra;
+    shapes
+        .iter()
+        .map(|s| match &s.geometry {
+            Geometry::Rect { x, y, w, h, .. } => [(*x, *y), (x + w, *y), (*x, y + h), (x + w, y + h)]
+                .into_iter()
+                .map(|p| far(p, 0.0))
+                .fold(0.0, f32::max),
+            Geometry::Polygon(points) => points.iter().map(|p| far(*p, 0.0)).fold(0.0, f32::max),
+            Geometry::Line { a, b, width } => far(*a, width / 2.0).max(far(*b, width / 2.0)),
+            Geometry::Circle { c: centre, r } => far(*centre, *r),
+        })
+        .fold(0.0, f32::max)
+}
+
+/// Android's adaptive icon: its foreground layer, `size` × `size` for 108 units, the crystal
+/// centred and reaching 32 units from the centre. The launcher cuts the layer to a shape of
+/// its own (a circle 72 across on a Pixel) and guarantees a circle 66 across: the crystal
+/// fills it (as a legacy icon, it was shrunk inside the launcher's white circle).
+pub fn adaptive_foreground(size: u32) -> (Vec<u8>, u32) {
+    let shapes = shapes(SVG);
+    // 32 of the layer's 108 units for the crystal's reach: the grid shown is wider.
+    let span = reach(&shapes).max(1.0) * 108.0 / 32.0;
+    let origin = GRID / 2.0 - span / 2.0;
+    raster_view(&shapes, size, (origin, origin), span)
+}
+
 fn raster(shapes: &[Shape], size: u32) -> (Vec<u8>, u32) {
+    raster_view(shapes, size, (0.0, 0.0), GRID)
+}
+
+/// The grid's square at `origin`, `span` units across, drawn `size` × `size`.
+fn raster_view(shapes: &[Shape], size: u32, origin: Pt, span: f32) -> (Vec<u8>, u32) {
     const N: u32 = 4;
     let size = size.clamp(16, MAX_SIZE);
-    let scale = GRID / size as f32;
+    let scale = span / size as f32;
     let mut out = Vec::with_capacity((size * size * 4) as usize);
     for y in 0..size {
         for x in 0..size {
@@ -222,8 +258,8 @@ fn raster(shapes: &[Shape], size: u32) -> (Vec<u8>, u32) {
             for sy in 0..N {
                 for sx in 0..N {
                     let p = (
-                        (x as f32 + (sx as f32 + 0.5) / N as f32) * scale,
-                        (y as f32 + (sy as f32 + 0.5) / N as f32) * scale,
+                        origin.0 + (x as f32 + (sx as f32 + 0.5) / N as f32) * scale,
+                        origin.1 + (y as f32 + (sy as f32 + 0.5) / N as f32) * scale,
                     );
                     let [r, g, b, a] = sample(shapes, p);
                     acc = [acc[0] + r, acc[1] + g, acc[2] + b, acc[3] + a];
@@ -247,6 +283,30 @@ fn raster(shapes: &[Shape], size: u32) -> (Vec<u8>, u32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Android's adaptive icon (owner's request, 2026-11-14: the crystal was tiny in the
+    /// launcher's circle): its foreground layer is 108 units, of which the launcher shows a
+    /// circle 72 across and guarantees 66. The crystal fills that circle and stays inside it.
+    #[test]
+    fn the_adaptive_foreground_fills_the_safe_circle() {
+        let size = 432u32;
+        let (px, side) = adaptive_foreground(size);
+        assert_eq!(side, size);
+        let c = size as f32 / 2.0;
+        let unit = size as f32 / 108.0;
+        let mut reach = 0.0f32;
+        for y in 0..size {
+            for x in 0..size {
+                let a = px.get(((y * size + x) * 4 + 3) as usize).copied().unwrap_or(0);
+                if a > 0 {
+                    let (dx, dy) = (x as f32 + 0.5 - c, y as f32 + 0.5 - c);
+                    reach = reach.max((dx * dx + dy * dy).sqrt());
+                }
+            }
+        }
+        assert!(reach <= 33.0 * unit, "inside the safe circle: {}", reach / unit);
+        assert!(reach >= 30.0 * unit, "filling it: {}", reach / unit);
+    }
 
     #[test]
     fn the_source_svg_is_read_whole() {

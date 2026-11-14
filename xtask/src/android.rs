@@ -213,17 +213,27 @@ fn build(sdk: &Sdk, abis: &[Abi], release: bool) -> Result<PathBuf, String> {
         crate::run(strip, &format!("llvm-strip {}", a.name))?;
     }
 
-    // 3: the icon at each density.
+    // 3: the icon at each density: the crystal alone (before Android 8), and the adaptive
+    // icon's foreground, 108 units for the 48 of the icon, which the launcher cuts to its
+    // shape over the background colour (packaging/android/res/values/icon.xml).
     let res = work.join("res");
     for (density, size) in DENSITIES {
         let dir = res.join(format!("mipmap-{density}"));
         mkdir(&dir)?;
         let png = pyrite_icon::png(*size)?;
         std::fs::write(dir.join("ic_launcher.png"), png).map_err(|e| format!("icon: {e}"))?;
+        let foreground = pyrite_icon::adaptive_png(size * 108 / 48)?;
+        std::fs::write(dir.join("ic_launcher_foreground.png"), foreground).map_err(|e| format!("icon: {e}"))?;
     }
-    // The theme (packaging/android/res/values/themes.xml).
+    let anydpi = res.join("mipmap-anydpi-v26");
+    mkdir(&anydpi)?;
+    let adaptive = root.join("packaging/android/res/mipmap-anydpi-v26/ic_launcher.xml");
+    std::fs::copy(&adaptive, anydpi.join("ic_launcher.xml")).map_err(|e| format!("{}: {e}", adaptive.display()))?;
+    // The theme and the icon's background (packaging/android/res/values/).
     let values = res.join("values");
     mkdir(&values)?;
+    let colours = root.join("packaging/android/res/values/icon.xml");
+    std::fs::copy(&colours, values.join("icon.xml")).map_err(|e| format!("{}: {e}", colours.display()))?;
     let theme = root.join("packaging/android/res/values/themes.xml");
     std::fs::copy(&theme, values.join("themes.xml")).map_err(|e| format!("{}: {e}", theme.display()))?;
     let compiled = work.join("res.zip");

@@ -1188,7 +1188,7 @@ fn tabs_open_switch_and_close_from_the_window() {
     assert_eq!(tab_titles(&h), ["A", "B", "New tab"]);
     h.get_by_label("No file is open");
     // Its shortcuts are the commands' own, named as the status bar names them.
-    let keys = crate::panes::empty_tab_actions(&h.state().session).map(|(_, key, _)| key);
+    let keys = crate::panes::empty_tab_actions(&h.state().session, false).map(|(_, key, _)| key);
     assert_eq!(keys, ["Mod+N", "Mod+O", "Mod+W"].map(crate::bars::key_label));
     assert!(!keys[0].contains("Mod"), "{keys:?}");
     h.event(egui::Event::Text("typed".into()));
@@ -4627,6 +4627,38 @@ fn a_narrow_window_lists_its_tabs_from_a_button() {
     h.run();
     assert_eq!(h.state().session.tabs().len(), 2);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A touch screen has no keyboard to teach (#32): the status bar's shortcut hints and an empty
+/// tab's shortcuts aren't shown.
+#[test]
+fn a_touch_screen_shows_no_shortcuts() {
+    let (dir, mut s) = vault("no-keys");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    assert!(h.query_by_label_contains("Commands").is_some(), "with a keyboard");
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new({
+            let mut s = vault("no-keys-touch").1;
+            s.run("file.open", &json!({"path": "A.md"})).unwrap();
+            s
+        })
+        .touch_screen(),
+    );
+    h.run();
+    assert!(h.query_by_label_contains("Commands").is_none());
+    let session = &h.state().session;
+    assert!(crate::panes::empty_tab_actions(session, true).iter().all(|(_, key, _)| key.is_empty()));
+    assert!(crate::panes::empty_tab_actions(session, false).iter().any(|(_, key, _)| !key.is_empty()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ =
+        std::fs::remove_dir_all(std::env::temp_dir().join(format!("pyrite-ui-no-keys-touch-{}", std::process::id())));
 }
 
 /// On a touch screen (#32), what a finger touches is at least 44 points across, as phones

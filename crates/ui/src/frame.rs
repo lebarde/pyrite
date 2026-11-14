@@ -276,7 +276,8 @@ impl App {
                         }
                         ui.label(egui::RichText::new(part).color(c).font(f.clone()));
                     }
-                    if self.session.appearance.hints {
+                    // A touch screen has no keyboard to teach.
+                    if self.session.appearance.hints && !self.look.finger {
                         self.hints(ui);
                     }
                 })

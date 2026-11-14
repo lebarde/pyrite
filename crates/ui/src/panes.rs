@@ -24,11 +24,11 @@ pub(crate) struct PaneAsks {
     pub(crate) resize: Option<(Vec<usize>, Vec<f64>)>,
 }
 /// What an empty tab offers: each action's label, its command's shortcut named as everywhere
-/// else (Ctrl+N, or ⌘N on macOS), its command.
-pub(crate) fn empty_tab_actions(s: &Session) -> [(&'static str, String, &'static str); 3] {
+/// else (Ctrl+N, or ⌘N on macOS; none for a `finger`, which has no keyboard), its command.
+pub(crate) fn empty_tab_actions(s: &Session, finger: bool) -> [(&'static str, String, &'static str); 3] {
     [("Create new note", "file.new"), ("Go to file", "nav.quickSwitcher"), ("Close", "workspace.closeTab")].map(
         |(label, id)| {
-            let key = s.registry().get(id).map(|c| s.shortcut(c)).unwrap_or_default();
+            let key = if finger { "" } else { s.registry().get(id).map(|c| s.shortcut(c)).unwrap_or_default() };
             (label, if key.is_empty() { String::new() } else { crate::bars::key_label(key) }, id)
         },
     )
@@ -55,7 +55,7 @@ impl App {
             ui.add_space(hint.margin.top);
             ui.label(egui::RichText::new(tr("No file is open")).font(self.look.font(&hint)).color(color(hint.color)));
             ui.add_space(hint.margin.bottom);
-            for (label, key, id) in empty_tab_actions(&self.session) {
+            for (label, key, id) in empty_tab_actions(&self.session, self.look.finger) {
                 if shell::row(ui, &mut self.look, editor::EDITOR, &["action"], 0.0, tr(label), &key, None).clicked() {
                     asked = Some(id);
                 }

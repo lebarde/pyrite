@@ -4754,6 +4754,52 @@ fn a_phone_turned_sideways_keeps_its_window() {
     }
 }
 
+/// The note shown (another tab, a file opened) scrolls the file explorer to its row (owner's
+/// request, 2026-11-14), about a third of the way down, without switching the left sidebar to
+/// the explorer; switched to it later, the row is there.
+#[test]
+fn the_explorer_follows_the_note_shown_without_taking_the_sidebar() {
+    let (dir, mut s) = vault("follow");
+    for i in 0..80 {
+        std::fs::write(dir.join(format!("N{i:02}.md")), "x\n").unwrap();
+    }
+    s.run("vault.refresh", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    // The explorer's row (the tab has the same name, in the title bar).
+    let row = |h: &Harness<'_, App>, name: &str| {
+        h.query_all_by_label(name).map(|n| n.rect()).find(|r| r.left() < 260.0 && r.top() > 60.0)
+    };
+    let panel = h.get_by_label("A").rect();
+    let (top, bottom) = (panel.top(), 600.0 - 30.0);
+    assert!(row(&h, "N70").is_none_or(|r| r.top() > bottom), "out of view at first");
+    h.state_mut().run("file.open", json!({"path": "N70.md"}));
+    h.run();
+    let r = row(&h, "N70").expect("drawn");
+    assert!(r.top() > top && r.bottom() < bottom, "in view: {r:?}");
+    let third = top + (bottom - top) / 3.0;
+    assert!((r.center().y - third).abs() < 60.0, "a third of the way down: {r:?}");
+
+    // Another view in the sidebar: it stays; the explorer follows when it comes back.
+    h.state_mut().run("workspace.showSearch", json!({}));
+    h.run();
+    h.state_mut().run("file.open", json!({"path": "N05.md"}));
+    h.run();
+    assert_eq!(h.state().session.workspace.left_view, pyrite_engine::LeftView::Search);
+    h.state_mut().run("workspace.showFiles", json!({}));
+    h.run();
+    let r = row(&h, "N05").expect("drawn");
+    assert!(r.top() > top && r.bottom() < bottom, "in view: {r:?}");
+
+    // A row in view, clicked: the list doesn't move under the finger.
+    let near = row(&h, "N08").expect("in view");
+    h.get_all_by_label("N08").find(|n| n.rect() == near).unwrap().click();
+    h.run();
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("N08.md")));
+    assert_eq!(row(&h, "N08"), Some(near), "where it was");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A touch screen has no keyboard to teach (#32): the status bar's shortcut hints and an empty
 /// tab's shortcuts aren't shown.
 #[test]

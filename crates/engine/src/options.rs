@@ -271,7 +271,7 @@ impl Default for Options {
             snapshot_minutes: 5,
             snapshot_days: 7,
             hotkeys: BTreeMap::new(),
-            auto_reveal: false,
+            auto_reveal: true,
             confirm_delete: true,
             // Pyrite listed every file before the setting existed (Obsidian's default is off).
             show_all_types: true,

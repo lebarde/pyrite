@@ -92,6 +92,8 @@ pub struct Explorer {
     pitch: std::collections::HashMap<&'static str, f32>,
     /// The open note's vault path, for the file it was computed from.
     current: Option<(Option<std::path::PathBuf>, Option<String>)>,
+    /// The part of the list last shown: its top in the list, its height.
+    seen: Option<(f32, f32)>,
 }
 
 /// A row's height before one of its kind was drawn (corrected at the first one drawn).
@@ -343,21 +345,26 @@ impl Explorer {
             visible_rows(&s.explorer.collapsed, children, 0, &mut rows);
         }
         let paths: Vec<&str> = rows.iter().map(|(_, item)| item.path().as_str()).collect();
-        // A row revealed (Reveal in Navigation, Auto-reveal) scrolls into view: its place is
-        // the pitches of the rows above it.
+        // A row revealed (Reveal in Navigation, Auto-reveal) scrolls into view, a third of the
+        // way down: its place is the pitches of the rows above it. A row already in view stays
+        // where it is (a row clicked doesn't move under the pointer).
         let mut area = egui::ScrollArea::vertical().auto_shrink([false, false]);
         if let Some(target) = s.explorer.revealed.take()
             && let Some(i) = rows.iter().position(|(_, item)| item.path().as_str() == target)
         {
-            let above: f32 = rows
-                .iter()
-                .take(i)
-                .map(|(_, item)| self.pitch.get(row_kind(item, current.as_deref())).copied().unwrap_or(ESTIMATED_PITCH))
-                .sum();
-            let height = ui.available_height();
-            area = area.vertical_scroll_offset((above - height / 3.0).max(0.0));
+            let pitch = |item: &VaultItem| {
+                self.pitch.get(row_kind(item, current.as_deref())).copied().unwrap_or(ESTIMATED_PITCH)
+            };
+            let above: f32 = rows.iter().take(i).map(|(_, item)| pitch(item)).sum();
+            let own = rows.get(i).map_or(ESTIMATED_PITCH, |(_, item)| pitch(item));
+            let in_view = self.seen.is_some_and(|(top, h)| above >= top && above + own <= top + h);
+            if !in_view {
+                let height = ui.available_height();
+                area = area.vertical_scroll_offset((above - height / 3.0).max(0.0));
+            }
         }
         area.show_viewport(ui, |ui, view| {
+            self.seen = Some((view.min.y, view.height()));
             let mut y = 0.0f32;
             let mut skipped = 0.0f32;
             for (depth, item) in rows.iter().copied() {

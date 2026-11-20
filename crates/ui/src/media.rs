@@ -191,7 +191,9 @@ impl MediaPane {
                         self.page_field = (m.page + 1).to_string();
                         self.page_field_for = Some(m.page);
                     }
-                    let field = ui.add(egui::TextEdit::singleline(&mut self.page_field).desired_width(36.0));
+                    let field = ui.add(
+                        crate::mirror::field(egui::TextEdit::singleline(&mut self.page_field)).desired_width(36.0),
+                    );
                     if field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
                         match self.page_field.trim().parse::<usize>() {
                             Ok(p) if p >= 1 && p <= m.pages => {
@@ -234,7 +236,7 @@ impl MediaPane {
                 if m.kind == MediaKind::Pdf && m.pages > 0 {
                     ui.separator();
                     let field = ui.add(
-                        egui::TextEdit::singleline(&mut self.find_field)
+                        crate::mirror::field(egui::TextEdit::singleline(&mut self.find_field))
                             .hint_text(tr("Find in PDF"))
                             .desired_width(160.0),
                     );
@@ -547,7 +549,7 @@ impl MediaPane {
             ui.add_space(8.0);
             if why == pdf::PROTECTED || why == pdf::WRONG_PASSWORD {
                 let field = ui.add(
-                    egui::TextEdit::singleline(&mut self.password_field)
+                    crate::mirror::field(egui::TextEdit::singleline(&mut self.password_field))
                         .password(true)
                         .hint_text(tr("Password"))
                         .desired_width(200.0),

@@ -54,13 +54,30 @@ pub fn item(
     let style = look.style(&[MENU, Node::with("item", classes).state(state)]);
     paint_box(ui.painter(), rect, &style);
     let fg = tint(style.color, &style);
-    let x = rect.left() + style.padding.left + style.border_width.left;
-    let icon_rect = egui::Rect::from_center_size(egui::pos2(x + side / 2.0, rect.center().y), vec2(side, side));
+    // The icon at the row's start, the hint at its end: turned in a right-to-left window.
+    let rtl = crate::mirror::window();
+    let (start, end) = if rtl {
+        (
+            rect.right() - style.padding.right - style.border_width.right,
+            rect.left() + style.padding.left + style.border_width.left,
+        )
+    } else {
+        (
+            rect.left() + style.padding.left + style.border_width.left,
+            rect.right() - style.padding.right - style.border_width.right,
+        )
+    };
+    let way = if rtl { -1.0 } else { 1.0 };
+    let icon_rect =
+        egui::Rect::from_center_size(egui::pos2(start + way * side / 2.0, rect.center().y), vec2(side, side));
     crate::icons::paint(icon, ui.painter(), icon_rect, fg);
-    ui.painter().text(egui::pos2(x + side + GAP, rect.center().y), Align2::LEFT_CENTER, label, look.font(&style), fg);
+    let (near, far) =
+        if rtl { (Align2::RIGHT_CENTER, Align2::LEFT_CENTER) } else { (Align2::LEFT_CENTER, Align2::RIGHT_CENTER) };
+    let label_x = start + way * (side + GAP);
+    ui.painter().text(egui::pos2(label_x, rect.center().y), near, label, look.font(&style), fg);
     if !hint.is_empty() {
-        let right = rect.right() - style.padding.right - style.border_width.right;
-        ui.painter().text(egui::pos2(right, rect.center().y), Align2::RIGHT_CENTER, hint, font, fg.gamma_multiply(0.7));
+        let hint = if rtl && hint == "›" { "‹" } else { hint };
+        ui.painter().text(egui::pos2(end, rect.center().y), far, hint, font, fg.gamma_multiply(0.7));
     }
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, label));
     resp

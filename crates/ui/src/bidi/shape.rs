@@ -413,7 +413,9 @@ impl<'a> Text<'a> {
                     Align::Center => 0.5,
                     Align::Max => 1.0,
                 };
-                placed.pos.x = x + ((w - placed.row.size.x) * k).max(0.0);
+                // A row wider than the room overflows past its start, the way it goes (a right-to-left
+                // one on the left).
+                placed.pos.x = if k > 0.0 { x + (w - placed.row.size.x) * k } else { x };
             }
             rect |= Rect::from_min_size(placed.pos, placed.row.size);
             mesh_bounds |= placed.row.visuals.mesh_bounds.translate(placed.pos.to_vec2());

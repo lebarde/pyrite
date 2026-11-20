@@ -63,8 +63,13 @@ impl Drops {
     pub fn target(&self, pos: egui::Pos2) -> Option<(DropAt, Rect)> {
         for (pane, bar, tabs) in &self.bars {
             if bar.contains(pos) {
-                let at = tabs.iter().filter(|r| r.center().x < pos.x).count();
-                let x = tabs.get(at).map_or_else(|| tabs.last().map_or(bar.left(), |r| r.right()), |r| r.left());
+                // A right-to-left window's tabs go from the right.
+                let rtl = crate::mirror::window();
+                let at = tabs.iter().filter(|r| (r.center().x < pos.x) != rtl).count();
+                let start = if rtl { bar.right() } else { bar.left() };
+                let end = |r: &Rect| if rtl { r.left() } else { r.right() };
+                let first = |r: &Rect| if rtl { r.right() } else { r.left() };
+                let x = tabs.get(at).map_or_else(|| tabs.last().map_or(start, end), first);
                 let mark = Rect::from_x_y_ranges((x - 1.0)..=(x + 1.0), bar.y_range());
                 return Some((DropAt::Into(*pane, Some(at)), mark));
             }
@@ -228,6 +233,18 @@ pub fn bar(
     let left = full.left() + bar.padding.left + bar.border_width.left;
     let right = full.right() - bar.padding.right - bar.border_width.right;
     let top = full.top() + bar.padding.top + bar.border_width.top;
+    // Laid out from the left, then turned in a right-to-left window: its tabs from the right.
+    let rtl = crate::mirror::window();
+    let flip = |r: Rect| {
+        if rtl {
+            Rect::from_x_y_ranges(
+                (full.left() + full.right() - r.right())..=(full.left() + full.right() - r.left()),
+                r.y_range(),
+            )
+        } else {
+            r
+        }
+    };
 
     // A stack's tabs are its strips: its bar only keeps New Tab.
     let tabs: Vec<(usize, pyrite_engine::TabInfo)> =
@@ -242,15 +259,17 @@ pub fn bar(
         let i = *i;
         // The tab the pane shows is highlighted in every pane (the focused one has the caret).
         let shown = t.id == pane.shown;
-        let rect = Rect::from_min_size(pos2(x, top), vec2(w, tab_h));
+        let ltr = Rect::from_min_size(pos2(x, top), vec2(w, tab_h));
+        let rect = flip(ltr);
         x += w + GAP;
         spots.push(rect);
         let id = ui.id().with(("tab", t.id));
         let resp = ui.interact(rect, id, Sense::click_and_drag());
         drops.follow(&resp, t.id, &t.title);
         let side = (tab_h - pad.top - pad.bottom).max(8.0);
-        let close_rect =
-            Rect::from_center_size(pos2(rect.right() - pad.right - side / 2.0, rect.center().y), vec2(side, side));
+        let close_ltr =
+            Rect::from_center_size(pos2(ltr.right() - pad.right - side / 2.0, ltr.center().y), vec2(side, side));
+        let close_rect = flip(close_ltr);
         let close = ui.interact(close_rect, id.with("close"), Sense::click());
         let hovered = resp.hovered() || close.hovered();
         let classes: &[&str] = if shown { &["is-active"] } else { &[] };
@@ -260,8 +279,8 @@ pub fn bar(
         paint_box(&painter, rect, &style);
 
         let show_close = shown || hovered || t.pinned;
-        let text_left = rect.left() + style.padding.left + style.border_width.left;
-        let text_right = if show_close { close_rect.left() - 4.0 } else { rect.right() - style.padding.right };
+        let text_left = ltr.left() + style.padding.left + style.border_width.left;
+        let text_right = if show_close { close_ltr.left() - 4.0 } else { ltr.right() - style.padding.right };
         let fg = tint(style.color, &style);
         let mut job = LayoutJob::single_section(
             t.title.clone(),
@@ -274,7 +293,9 @@ pub fn bar(
             overflow_character: Some('…'),
         };
         let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
-        painter.galley(pos2(text_left, rect.center().y - galley.size().y / 2.0), galley, fg);
+        let text = flip(Rect::from_x_y_ranges(text_left..=text_right.max(text_left), rect.y_range()));
+        let text_x = if rtl { text.right() - galley.size().x } else { text.left() };
+        painter.galley(pos2(text_x, rect.center().y - galley.size().y / 2.0), galley, fg);
         if show_close {
             let b =
                 look.style(&[TABBAR, tab, Node::new("button").state(if close.hovered() { State::HOVER } else { 0 })]);
@@ -312,7 +333,8 @@ pub fn bar(
     }
     drops.bars.push((pane.id, full, spots));
 
-    let rect = Rect::from_min_size(pos2(x, top), vec2(tab_h, tab_h));
+    let plus_ltr = Rect::from_min_size(pos2(x, top), vec2(tab_h, tab_h));
+    let rect = flip(plus_ltr);
     let resp = ui.interact(rect, ui.id().with(("new-tab", pane.id)), Sense::click());
     let b = look.style(&[TABBAR, Node::new("button").state(if resp.hovered() { State::HOVER } else { 0 })]);
     paint_box(&painter, rect, &b);
@@ -323,5 +345,5 @@ pub fn bar(
         let shown = s.tab_index(pane.shown).filter(|_| pane.shown != s.tab_id());
         ask = Some(shown.map_or(TabAsk::New, |i| TabAsk::Then(i, "workspace.newTab")));
     }
-    (ask, Some(Rect::from_x_y_ranges(left..=rect.right(), full.y_range())))
+    (ask, Some(flip(Rect::from_x_y_ranges(left..=plus_ltr.right(), full.y_range()))))
 }

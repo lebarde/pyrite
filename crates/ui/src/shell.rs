@@ -158,34 +158,39 @@ fn row_sensing(
     let state = if resp.hovered() { State::HOVER } else { 0 };
     let style = look.style(&[panel, Node::with("item", classes).state(state)]);
     paint_box(ui.painter(), rect, &style);
-    let mut x = rect.left() + style.padding.left + style.border_width.left + indent;
+    // From the row's start: its left, its right in a right-to-left window (the indent, a
+    // closed folder's chevron pointing the other way).
+    let rtl = crate::mirror::window();
+    let way = if rtl { -1.0 } else { 1.0 };
+    let (start, end) = if rtl {
+        (
+            rect.right() - style.padding.right - style.border_width.right,
+            rect.left() + style.padding.left + style.border_width.left,
+        )
+    } else {
+        (
+            rect.left() + style.padding.left + style.border_width.left,
+            rect.right() - style.padding.right - style.border_width.right,
+        )
+    };
+    let mut x = start + way * indent;
     if let Some(open) = chevron {
-        let c = egui::pos2(x + 4.0, rect.center().y);
+        let c = egui::pos2(x + way * 4.0, rect.center().y);
         let r = (style.font_size * 0.22).max(2.5);
         let pts = if open {
             vec![c + vec2(-r, -r * 0.5), c + vec2(r, -r * 0.5), c + vec2(0.0, r * 0.7)]
         } else {
-            vec![c + vec2(-r * 0.5, -r), c + vec2(-r * 0.5, r), c + vec2(r * 0.7, 0.0)]
+            vec![c + vec2(-way * r * 0.5, -r), c + vec2(-way * r * 0.5, r), c + vec2(way * r * 0.7, 0.0)]
         };
         ui.painter().add(egui::Shape::convex_polygon(pts, color(style.color), egui::Stroke::NONE));
-        x += 14.0;
+        x += way * 14.0;
     }
-    ui.painter().text(
-        egui::pos2(x, rect.center().y),
-        Align2::LEFT_CENTER,
-        label,
-        look.font(&style),
-        color(style.color),
-    );
+    let (near, far) =
+        if rtl { (Align2::RIGHT_CENTER, Align2::LEFT_CENTER) } else { (Align2::LEFT_CENTER, Align2::RIGHT_CENTER) };
+    ui.painter().text(egui::pos2(x, rect.center().y), near, label, look.font(&style), color(style.color));
     if !hint.is_empty() {
         let faint = look.style(&[panel, Node::with("item", classes), Node::with("span", &["hint"])]);
-        ui.painter().text(
-            egui::pos2(rect.right() - style.padding.right - style.border_width.right, rect.center().y),
-            Align2::RIGHT_CENTER,
-            hint,
-            look.font(&faint),
-            color(faint.color),
-        );
+        ui.painter().text(egui::pos2(end, rect.center().y), far, hint, look.font(&faint), color(faint.color));
     }
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
     resp
@@ -276,7 +281,7 @@ impl Explorer {
         ui.add_space(h2.margin.top);
         let mut sort = None;
         ui.horizontal(|ui| {
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                 let (icon, label) =
                     if all_folded { ("unfold-all", tr("Unfold All")) } else { ("fold-all", tr("Fold All")) };
                 if !folders.is_empty()
@@ -317,7 +322,7 @@ impl Explorer {
                     ask = Some(Ask::NewNote(String::new()));
                 }
                 if !h2.hidden {
-                    ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                    ui.with_layout(crate::mirror::row(egui::Align::Center), |ui| {
                         let text = egui::RichText::new(&name).font(look.font(&h2)).color(color(h2.color));
                         ui.add(egui::Label::new(text).truncate());
                     });

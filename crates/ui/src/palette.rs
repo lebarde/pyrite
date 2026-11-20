@@ -409,8 +409,10 @@ impl App {
             .min_width(WIDTH)
             .anchor(Align2::CENTER_TOP, [0.0, TOP])
             .show(ctx, |ui| {
-                self.palette_field(ui, pal);
-                clicked = self.palette_rows(ui, pal, items);
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    self.palette_field(ui, pal);
+                    clicked = self.palette_rows(ui, pal, items);
+                })
             });
         clicked
     }
@@ -423,7 +425,7 @@ impl App {
             None => tr("Type a command…"),
         };
         let edit = ui.add(
-            egui::TextEdit::singleline(&mut pal.query)
+            crate::mirror::field(egui::TextEdit::singleline(&mut pal.query))
                 .font(self.look.font(&input))
                 .margin(look::inset(&input))
                 .hint_text(hint)
@@ -489,26 +491,34 @@ impl App {
         let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), h), Sense::click());
         let style = item_style(&mut self.look, selected, resp.hovered(), item.enabled);
         look::paint_box(ui.painter(), rect, &style);
-        let mut inner = egui::Rect::from_min_max(
+        let inner = egui::Rect::from_min_max(
             rect.min + vec2(style.padding.left + style.border_width.left, 0.0),
             rect.max - vec2(style.padding.right + style.border_width.right, 0.0),
         );
+        // The icon, the label and where the command is from the row's start; the keys at its
+        // end: turned in a right-to-left window.
+        let rtl = crate::mirror::window();
+        let way = if rtl { -1.0 } else { 1.0 };
+        let (start, end) = if rtl { (inner.right(), inner.left()) } else { (inner.left(), inner.right()) };
+        let (near, far) =
+            if rtl { (Align2::RIGHT_CENTER, Align2::LEFT_CENTER) } else { (Align2::LEFT_CENTER, Align2::RIGHT_CENTER) };
+        let mid = inner.center().y;
         let side = style.font_size * 1.1;
-        let icon_rect =
-            egui::Rect::from_center_size(egui::pos2(inner.left() + side / 2.0, inner.center().y), vec2(side, side));
+        let icon_rect = egui::Rect::from_center_size(egui::pos2(start + way * side / 2.0, mid), vec2(side, side));
         icons::paint(item.icon, ui.painter(), icon_rect, look::tint(style.color, &style));
-        inner.min.x += side + ICON_GAP;
+        let x = start + way * (side + ICON_GAP);
         let font = self.look.font(&style);
         let galley = ui.painter().layout_no_wrap(item.label.clone(), font, color(style.color));
         let label_w = galley.size().x;
-        ui.painter().galley(inner.left_center() - vec2(0.0, galley.size().y / 2.0), galley, Color32::PLACEHOLDER);
+        let label_x = if rtl { x - label_w } else { x };
+        ui.painter().galley(egui::pos2(label_x, mid - galley.size().y / 2.0), galley, Color32::PLACEHOLDER);
         let loc = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
-        let at = inner.left_center() + vec2(label_w + LOCATION_GAP, 0.0);
-        ui.painter().text(at, Align2::LEFT_CENTER, &item.location, self.look.font(&loc), color(loc.color));
+        let at = egui::pos2(x + way * (label_w + LOCATION_GAP), mid);
+        ui.painter().text(at, near, &item.location, self.look.font(&loc), color(loc.color));
         if !item.shortcut.is_empty() {
             let kbd = self.look.style(&[Node::new("palette"), Node::new("item"), Node::new("kbd")]);
             let keys = crate::bars::key_label(&item.shortcut);
-            ui.painter().text(inner.right_center(), Align2::RIGHT_CENTER, keys, self.look.font(&kbd), color(kbd.color));
+            ui.painter().text(egui::pos2(end, mid), far, keys, self.look.font(&kbd), color(kbd.color));
         }
         Some(resp)
     }
@@ -577,77 +587,80 @@ impl App {
             .min_width(480.0)
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
-                ui.label(egui::RichText::new(label).strong());
-                let faint_text =
-                    |t: &str| egui::RichText::new(t.to_string()).font(self.look.font(&faint)).color(color(faint.color));
-                if form.is_empty() {
-                    ui.label(faint_text(doc));
-                }
-                egui::Grid::new("params").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
-                    for (i, f) in form.iter_mut().enumerate() {
-                        let name = params::label(&f.name);
-                        ui.label(if f.required { name } else { format!("{name} (optional)") });
-                        ui.vertical(|ui| {
-                            let resp = match &f.kind {
-                                params::Kind::Bool => {
-                                    let mut on = f.value == "true";
-                                    let r = ui.checkbox(&mut on, "");
-                                    if r.changed() {
-                                        f.value = on.to_string();
-                                    }
-                                    r
-                                }
-                                params::Kind::Choice(options) => {
-                                    let shown =
-                                        if f.value.is_empty() { "(default)".to_string() } else { f.value.clone() };
-                                    egui::ComboBox::from_id_salt(("param", i))
-                                        .selected_text(shown)
-                                        .show_ui(ui, |ui| {
-                                            if !f.required {
-                                                ui.selectable_value(&mut f.value, String::new(), "(default)");
-                                            }
-                                            for o in options {
-                                                ui.selectable_value(&mut f.value, o.clone(), o.as_str());
-                                            }
-                                        })
-                                        .response
-                                }
-                                params::Kind::Text
-                                | params::Kind::Path
-                                | params::Kind::Integer
-                                | params::Kind::Number
-                                | params::Kind::Json => {
-                                    let mono = matches!(f.kind, params::Kind::Json | params::Kind::Path);
-                                    let mut edit = egui::TextEdit::singleline(&mut f.value)
-                                        .desired_width(320.0)
-                                        .hint_text(f.default.as_str());
-                                    if mono {
-                                        edit = edit.font(FontId::monospace(13.0));
-                                    }
-                                    ui.add(edit)
-                                }
-                            };
-                            // The first field takes the keyboard when the form opens.
-                            if i == 0 && !pal.form_focused {
-                                resp.request_focus();
-                                pal.form_focused = true;
-                            }
-                            if !f.note.is_empty() {
-                                ui.label(faint_text(&f.note));
-                            }
-                        });
-                        ui.end_row();
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    ui.label(egui::RichText::new(label).strong());
+                    let faint_text = |t: &str| {
+                        egui::RichText::new(t.to_string()).font(self.look.font(&faint)).color(color(faint.color))
+                    };
+                    if form.is_empty() {
+                        ui.label(faint_text(doc));
                     }
-                });
-                if let Some(err) = &pal.error {
-                    ui.colored_label(ui.visuals().error_fg_color, err);
-                }
-                ui.horizontal(|ui| {
-                    if ui.button(label).clicked() {
-                        run = true;
+                    egui::Grid::new("params").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
+                        for (i, f) in form.iter_mut().enumerate() {
+                            let name = params::label(&f.name);
+                            ui.label(if f.required { name } else { format!("{name} (optional)") });
+                            ui.with_layout(crate::mirror::column(), |ui| {
+                                let resp = match &f.kind {
+                                    params::Kind::Bool => {
+                                        let mut on = f.value == "true";
+                                        let r = ui.checkbox(&mut on, "");
+                                        if r.changed() {
+                                            f.value = on.to_string();
+                                        }
+                                        r
+                                    }
+                                    params::Kind::Choice(options) => {
+                                        let shown =
+                                            if f.value.is_empty() { "(default)".to_string() } else { f.value.clone() };
+                                        egui::ComboBox::from_id_salt(("param", i))
+                                            .selected_text(shown)
+                                            .show_ui(ui, |ui| {
+                                                if !f.required {
+                                                    ui.selectable_value(&mut f.value, String::new(), "(default)");
+                                                }
+                                                for o in options {
+                                                    ui.selectable_value(&mut f.value, o.clone(), o.as_str());
+                                                }
+                                            })
+                                            .response
+                                    }
+                                    params::Kind::Text
+                                    | params::Kind::Path
+                                    | params::Kind::Integer
+                                    | params::Kind::Number
+                                    | params::Kind::Json => {
+                                        let mono = matches!(f.kind, params::Kind::Json | params::Kind::Path);
+                                        let mut edit = crate::mirror::field(egui::TextEdit::singleline(&mut f.value))
+                                            .desired_width(320.0)
+                                            .hint_text(f.default.as_str());
+                                        if mono {
+                                            edit = edit.font(FontId::monospace(13.0));
+                                        }
+                                        ui.add(edit)
+                                    }
+                                };
+                                // The first field takes the keyboard when the form opens.
+                                if i == 0 && !pal.form_focused {
+                                    resp.request_focus();
+                                    pal.form_focused = true;
+                                }
+                                if !f.note.is_empty() {
+                                    ui.label(faint_text(&f.note));
+                                }
+                            });
+                            ui.end_row();
+                        }
+                    });
+                    if let Some(err) = &pal.error {
+                        ui.colored_label(ui.visuals().error_fg_color, err);
                     }
-                    ui.label(faint_text(tr("Enter runs it · Escape goes back")));
-                });
+                    ui.horizontal(|ui| {
+                        if ui.button(label).clicked() {
+                            run = true;
+                        }
+                        ui.label(faint_text(tr("Enter runs it · Escape goes back")));
+                    });
+                })
             });
         if !run {
             return true;

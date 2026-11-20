@@ -57,10 +57,26 @@ impl App {
     /// Where the tabs may go in the title bar at `full`: between the icon and the buttons at
     /// the right (the view, the right panel's toggle, the window's buttons).
     pub(crate) fn title_room(&mut self, full: Rect) -> (f32, f32) {
-        let lo = full.left() + self.road_left(full.height()) + 2.0 * (BUTTON + 2.0) + GAP;
-        let window = if self.frameless { 3.0 * WINDOW_BUTTON + 6.0 } else { 0.0 };
-        let hi = full.right() - window - (BUTTON + 4.0) - (BUTTON + 2.0) - GAP;
-        (lo, hi)
+        let v = self.title_ground(full);
+        let lo = v.left() + self.road_left(full.height()) + 2.0 * (BUTTON + 2.0) + GAP;
+        let window = if self.frameless && !crate::mirror::window() { Self::window_buttons() } else { 0.0 };
+        let hi = v.right() - window - (BUTTON + 4.0) - (BUTTON + 2.0) - GAP;
+        if crate::mirror::window() { (v.left() + v.right() - hi, v.left() + v.right() - lo) } else { (lo, hi) }
+    }
+
+    /// The room the window's buttons take.
+    fn window_buttons() -> f32 {
+        3.0 * WINDOW_BUTTON + 6.0
+    }
+
+    /// Where the bar's own buttons and tabs go: the whole bar; in a right-to-left window, the
+    /// bar but the window's buttons, which stay at its right, the rest turned in it.
+    fn title_ground(&self, full: Rect) -> Rect {
+        if crate::mirror::window() && self.frameless {
+            Rect::from_min_max(full.min, pos2(full.right() - Self::window_buttons(), full.bottom()))
+        } else {
+            full
+        }
     }
 
     /// Where the back and forward buttons start, right of Pyrite's icon.
@@ -121,17 +137,28 @@ impl App {
         let h = full.height();
         let mid = full.center().y;
         let ribbon = self.ribbon_width();
+        // Laid out left to right in `v`, then turned there in a right-to-left window.
+        let rtl = crate::mirror::window();
+        let v = self.title_ground(full);
+        let flip = |r: Rect| {
+            if rtl {
+                let (a, b) = (v.left() + v.right() - r.right(), v.left() + v.right() - r.left());
+                Rect::from_x_y_ranges(a..=b, r.y_range())
+            } else {
+                r
+            }
+        };
 
         // Left: the left panel's toggle, above the ribbon; then the icon.
         let left_open = self.session.workspace.left_sidebar;
-        let toggle = Rect::from_center_size(pos2(full.left() + ribbon / 2.0, mid), Vec2::splat(BUTTON));
+        let toggle = flip(Rect::from_center_size(pos2(v.left() + ribbon / 2.0, mid), Vec2::splat(BUTTON)));
         let classes: &[&str] = if left_open { &["is-active"] } else { &[] };
         if self.title_button(ui, toggle, "workspace.toggleLeftSidebar", None, classes) {
             self.run("workspace.toggleLeftSidebar", json!({}));
         }
         let icon_side = Self::icon_side(h);
         let icon =
-            Rect::from_center_size(pos2(full.left() + ribbon + 6.0 + icon_side / 2.0, mid), Vec2::splat(icon_side));
+            flip(Rect::from_center_size(pos2(v.left() + ribbon + 6.0 + icon_side / 2.0, mid), Vec2::splat(icon_side)));
         if let Some(tex) = self.icon_texture(ui.ctx()) {
             ui.painter().image(
                 tex.id(),
@@ -141,10 +168,12 @@ impl App {
             );
         }
 
-        // Back and forward through what the tab has shown.
-        let mut road = full.left() + self.road_left(h);
-        for (id, icon) in [("nav.back", "arrow-left"), ("nav.forward", "arrow-right")] {
-            let r = Rect::from_center_size(pos2(road + BUTTON / 2.0, mid), Vec2::splat(BUTTON));
+        // Back and forward through what the tab has shown (from the right, pointing right, in a
+        // right-to-left window).
+        let mut road = v.left() + self.road_left(h);
+        let ways = if rtl { ["arrow-right", "arrow-left"] } else { ["arrow-left", "arrow-right"] };
+        for (id, icon) in [("nav.back", ways[0]), ("nav.forward", ways[1])] {
+            let r = flip(Rect::from_center_size(pos2(road + BUTTON / 2.0, mid), Vec2::splat(BUTTON)));
             if self.title_button(ui, r, id, Some(icon), &[]) {
                 self.run(id, json!({}));
                 self.editor.reveal = true;
@@ -169,16 +198,20 @@ impl App {
             }
             x -= 6.0;
         }
+        // Turned, the rest goes from the left of the window's buttons.
+        if rtl {
+            x = v.right();
+        }
         let right_open = self.session.workspace.right_sidebar;
         x -= BUTTON + 4.0;
-        let r = Rect::from_center_size(pos2(x + BUTTON / 2.0, mid), Vec2::splat(BUTTON));
+        let r = flip(Rect::from_center_size(pos2(x + BUTTON / 2.0, mid), Vec2::splat(BUTTON)));
         let classes: &[&str] = if right_open { &["is-active"] } else { &[] };
         if self.title_button(ui, r, "workspace.toggleRightSidebar", None, classes) {
             self.run("workspace.toggleRightSidebar", json!({}));
         }
         // The note's view: the book reads it, the pencil edits it again.
         x -= BUTTON + 2.0;
-        let r = Rect::from_center_size(pos2(x + BUTTON / 2.0, mid), Vec2::splat(BUTTON));
+        let r = flip(Rect::from_center_size(pos2(x + BUTTON / 2.0, mid), Vec2::splat(BUTTON)));
         let reading = self.session.appearance.mode == Mode::Reading;
         let view = "workspace.togglePreviewMode";
         if self.title_button(ui, r, view, Some(if reading { "edit" } else { "read" }), &[]) {
@@ -289,7 +322,7 @@ impl App {
                 info.current_text_value = Some(shown.clone());
                 info
             });
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                 for id in ["workspace.openSettings", "workspace.openHelp"] {
                     if let Some((resp, on)) = self.button(ui, "sidebar", id, None, None)
                         && resp.clicked()
@@ -317,28 +350,32 @@ impl App {
             .resizable(false)
             .anchor(Align2::LEFT_BOTTOM, [self.ribbon_width() + 12.0, -48.0])
             .show(ctx, |ui| {
-                let version = at(&help, "version").as_str().unwrap_or("");
-                ui.strong(format!("Pyrite {version}"));
-                ui.add_space(4.0);
-                egui::Grid::new("help-commands").num_columns(2).spacing([16.0, 4.0]).show(ui, |ui| {
-                    for c in at(&help, "commands").as_array().into_iter().flatten() {
-                        let (Some(id), Some(label)) = (at(c, "id").as_str(), at(c, "label").as_str()) else { continue };
-                        if ui.link(tr(label)).clicked() {
-                            run = self.session.registry().get(id).map(|s| s.id);
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    let version = at(&help, "version").as_str().unwrap_or("");
+                    ui.strong(format!("Pyrite {version}"));
+                    ui.add_space(4.0);
+                    egui::Grid::new("help-commands").num_columns(2).spacing([16.0, 4.0]).show(ui, |ui| {
+                        for c in at(&help, "commands").as_array().into_iter().flatten() {
+                            let (Some(id), Some(label)) = (at(c, "id").as_str(), at(c, "label").as_str()) else {
+                                continue;
+                            };
+                            if ui.link(tr(label)).clicked() {
+                                run = self.session.registry().get(id).map(|s| s.id);
+                            }
+                            ui.label(
+                                egui::RichText::new(crate::bars::key_label(at(c, "shortcut").as_str().unwrap_or("")))
+                                    .weak()
+                                    .monospace(),
+                            );
+                            ui.end_row();
                         }
-                        ui.label(
-                            egui::RichText::new(crate::bars::key_label(at(c, "shortcut").as_str().unwrap_or("")))
-                                .weak()
-                                .monospace(),
-                        );
-                        ui.end_row();
+                    });
+                    ui.add_space(4.0);
+                    ui.label(tr(at(&help, "more").as_str().unwrap_or("")));
+                    if ui.button(tr("Close")).clicked() {
+                        close = true;
                     }
-                });
-                ui.add_space(4.0);
-                ui.label(tr(at(&help, "more").as_str().unwrap_or("")));
-                if ui.button(tr("Close")).clicked() {
-                    close = true;
-                }
+                })
             });
         if let Some(id) = run {
             close = true;

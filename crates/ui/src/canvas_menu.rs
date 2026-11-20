@@ -225,7 +225,8 @@ impl CanvasPane {
         if read_only {
             return ask;
         }
-        let field = ui.add(egui::TextEdit::singleline(&mut self.arrow_label).hint_text(tr("Label")));
+        let field =
+            ui.add(crate::mirror::field(egui::TextEdit::singleline(&mut self.arrow_label)).hint_text(tr("Label")));
         if field.lost_focus() && self.arrow_label != e.label.clone().unwrap_or_default() {
             ask = run(json!({"id": id, "label": self.arrow_label}));
         }

@@ -74,7 +74,7 @@ pub fn search_field(ui: &mut egui::Ui, look: &mut Look, text: &mut String, hint:
         vec2(side, side),
     );
     crate::icons::paint("search", ui.painter(), icon, tint(faint.color, &faint));
-    let edit = egui::TextEdit::singleline(text)
+    let edit = crate::mirror::field(egui::TextEdit::singleline(text))
         .id(id)
         // The box is painted above; the text keeps to its padding.
         .frame(egui::Frame::NONE.inner_margin(room))
@@ -179,7 +179,7 @@ impl SearchPane {
         }
         let field = look.style(&[EXPLORER, Node::new("input")]);
         crate::look::frame(&field).show(ui, |ui| {
-            let edit = egui::TextEdit::singleline(&mut self.replacement).frame(egui::Frame::NONE);
+            let edit = crate::mirror::field(egui::TextEdit::singleline(&mut self.replacement)).frame(egui::Frame::NONE);
             ui.add(edit.hint_text(tr("Replace with")).font(look.font(&field)).desired_width(f32::INFINITY));
         });
         // (With nothing to put instead, a stray Enter in the dialog would delete every match:
@@ -291,7 +291,7 @@ impl SearchPane {
         let lines: usize = self.results.iter().map(|r| at(r, "matches").as_array().map_or(0, Vec::len)).sum();
         ui.horizontal(|ui| {
             hint(ui, look, EXPLORER, &format!("{} notes · {lines} lines", self.results.len()));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                 let label = tr("Replace in Vault");
                 if icon_button(ui, look, EXPLORER, "replace", label, "", Some(self.replacing)).clicked() {
                     self.replacing = !self.replacing;
@@ -412,7 +412,7 @@ impl SearchPane {
         ui.add_space(6.0);
         ui.horizontal(|ui| {
             hint(ui, look, EXPLORER, "Recent Searches");
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                 if icon_button(ui, look, EXPLORER, "x", tr("Clear"), "", None).clicked() {
                     let _ = s.run("search.recent", &json!({"clear": true}));
                 }

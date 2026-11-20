@@ -62,7 +62,7 @@ impl App {
             .resizable(false)
             .order(egui::Order::Foreground)
             .anchor(Align2::CENTER_TOP, [0.0, 80.0])
-            .show(ctx, |ui| {
+            .show(ctx, |ui| crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
                 ui.set_max_width(WIDTH);
                 egui::ComboBox::from_id_salt("dictionary").selected_text(name_of(d.code)).show_ui(ui, |ui| {
                     for (code, name) in CATALOG {
@@ -107,7 +107,7 @@ impl App {
                         ui.label(tr("Downloading…"));
                     }
                 });
-            });
+            }));
         if done {
             self.dialog_focus.closed("download");
         } else {

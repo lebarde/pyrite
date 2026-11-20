@@ -186,7 +186,7 @@ pub fn overlay(ui: &mut egui::Ui, look: &mut Look, r: Rect, film: &Film) -> Opti
                 big.size *= 1.5;
                 let when = date.map_or_else(String::new, |d| clock::format("MMMM YYYY", &DateTime::from_unix(d)));
                 ui.label(egui::RichText::new(when).font(big).color(text));
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                     if icon_button(ui, look, "x", tr("Stop the time-lapse")).clicked() {
                         ask = Some(FilmAsk::Close);
                     }

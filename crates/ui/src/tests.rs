@@ -4394,3 +4394,27 @@ fn a_line_after_a_right_to_left_one_turns_its_box_but_code_and_tables_have_their
     let (head, _) = ed.table_cells(8).expect("the header");
     assert!(head.len() == 2 && head[0].left() > head[1].left(), "the first column at the right: {head:?}");
 }
+
+#[test]
+fn a_right_to_left_language_turns_the_window() {
+    // Obsidian 1.15.1 in Arabic: the left panel and the ribbon on the right, the tabs from the
+    // right, the note's lines still their own way.
+    let shown = |lang: pyrite_i18n::Lang| {
+        pyrite_i18n::set_language(lang);
+        let doc = pyrite_engine::model::Document::from_text("abc").unwrap();
+        let mut h = harness(Session::new(doc));
+        h.run();
+        let graph = h.get_by_label(pyrite_i18n::tr("Open Graph")).rect().center().x;
+        let tab = h.get_by_label("Untitled").rect().center().x;
+        let (ed, doc) = (&h.state().editor, &h.state().session.tab.doc);
+        let text = ed.x_of(doc, 0, 0).unwrap();
+        pyrite_i18n::set_language(pyrite_i18n::Lang::En);
+        (graph, tab, text)
+    };
+    let (graph, tab, text) = shown(pyrite_i18n::Lang::En);
+    assert!(graph < 100.0 && tab < 450.0, "left to right: {graph} {tab}");
+    let (graph_ar, tab_ar, text_ar) = shown(pyrite_i18n::Lang::Ar);
+    assert!(graph_ar > 800.0, "the ribbon at the right: {graph_ar}");
+    assert!(tab_ar > 450.0, "the tabs from the right: {tab_ar}");
+    assert!(text_ar < tab_ar && (text_ar - text).abs() < 450.0, "a Latin line still from its left: {text_ar}");
+}

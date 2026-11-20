@@ -282,7 +282,10 @@ impl App {
         }
         let id = egui::Id::new(("formatbar", pane));
         let panel = if bottom { egui::Panel::bottom(id) } else { egui::Panel::top(id) };
-        let r = panel.show_separator_line(false).frame(look::frame(&style)).show(ui, |ui| self.formatbar(ui));
+        let r = panel
+            .show_separator_line(false)
+            .frame(look::frame(&style))
+            .show(ui, |ui| crate::mirror::from_right(ui, crate::mirror::window(), |ui| self.formatbar(ui)));
         look::paint_borders(&ui.ctx().layer_painter(r.response.layer_id), r.response.rect, &style);
     }
 

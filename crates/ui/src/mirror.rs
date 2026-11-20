@@ -23,3 +23,30 @@ pub(crate) fn from_right<R>(ui: &mut Ui, rtl: bool, add: impl FnOnce(&mut Ui) ->
 pub(crate) fn along(ui: &Ui) -> f32 {
     if ui.layout().prefer_right_to_left() { -ui.cursor().right() } else { ui.cursor().left() }
 }
+
+/// A panel along the window's start (its left, its right in a right-to-left window), or along
+/// its end.
+pub(crate) fn side(id: &'static str, start: bool) -> egui::Panel {
+    if start != window() { egui::Panel::left(id) } else { egui::Panel::right(id) }
+}
+
+/// A row going toward the end of the row it is in (from the right end in a left-to-right
+/// window): what sits at a row's end.
+pub(crate) fn toward_end(align: Align) -> Layout {
+    if window() { Layout::left_to_right(align) } else { Layout::right_to_left(align) }
+}
+
+/// A row going the window's way.
+pub(crate) fn row(align: Align) -> Layout {
+    if window() { Layout::right_to_left(align) } else { Layout::left_to_right(align) }
+}
+
+/// A column, its items on the window's start side (`ui.vertical` keeps them on the left).
+pub(crate) fn column() -> Layout {
+    Layout::top_down(if window() { Align::Max } else { Align::Min })
+}
+
+/// A text field whose text starts at the window's start (its right in a right-to-left window).
+pub(crate) fn field(edit: egui::TextEdit<'_>) -> egui::TextEdit<'_> {
+    if window() { edit.horizontal_align(Align::Max) } else { edit }
+}

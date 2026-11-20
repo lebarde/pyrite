@@ -158,26 +158,34 @@ impl App {
             .resizable(false)
             .anchor(Align2::CENTER_TOP, [0.0, 80.0])
             .show(ctx, |ui| {
-                ui.label(fill(
-                    tr("“{name}” was changed by another program while you were editing it here."),
-                    &[("name", &name)],
-                ));
-                ui.label(tr("Which version do you want to keep?"));
-                ui.horizontal(|ui| {
-                    // The safe choice has the focus: Enter takes it, Tab goes to the others.
-                    let both =
-                        ui.button(tr("Keep both")).on_hover_text(tr("Yours goes to a new note named “(conflict …)”"));
-                    self.dialog_focus.default_button("conflict", &both);
-                    if both.clicked() {
-                        keep = Some("both");
-                    }
-                    if ui.button(tr("Keep mine")).on_hover_text(tr("Write your version over the other one")).clicked() {
-                        keep = Some("mine");
-                    }
-                    if ui.button(tr("Keep the other")).on_hover_text(tr("Your unsaved edits are dropped")).clicked() {
-                        keep = Some("disk");
-                    }
-                });
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    ui.label(fill(
+                        tr("“{name}” was changed by another program while you were editing it here."),
+                        &[("name", &name)],
+                    ));
+                    ui.label(tr("Which version do you want to keep?"));
+                    ui.horizontal(|ui| {
+                        // The safe choice has the focus: Enter takes it, Tab goes to the others.
+                        let both = ui
+                            .button(tr("Keep both"))
+                            .on_hover_text(tr("Yours goes to a new note named “(conflict …)”"));
+                        self.dialog_focus.default_button("conflict", &both);
+                        if both.clicked() {
+                            keep = Some("both");
+                        }
+                        if ui
+                            .button(tr("Keep mine"))
+                            .on_hover_text(tr("Write your version over the other one"))
+                            .clicked()
+                        {
+                            keep = Some("mine");
+                        }
+                        if ui.button(tr("Keep the other")).on_hover_text(tr("Your unsaved edits are dropped")).clicked()
+                        {
+                            keep = Some("disk");
+                        }
+                    });
+                })
             });
         if let Some(keep) = keep {
             self.dialog_focus.closed("conflict");
@@ -199,44 +207,53 @@ impl App {
             .resizable(false)
             .anchor(Align2::CENTER_TOP, [0.0, 80.0])
             .show(ctx, |ui| {
-                egui::Grid::new("rename").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
-                    ui.label(tr("Current name"));
-                    let mut current = r.name.clone();
-                    ui.add_enabled(false, egui::TextEdit::singleline(&mut current).desired_width(300.0));
-                    ui.end_row();
-                    ui.label(tr("New name"));
-                    let out = egui::TextEdit::singleline(&mut r.new_name).desired_width(300.0).show(ui);
-                    // A character a name can't hold never enters the field.
-                    if out.response.changed()
-                        && let Some(c) = pyrite_engine::model::forbidden_name_char(&r.new_name)
-                    {
-                        r.new_name
-                            .retain(|c| !pyrite_engine::model::FORBIDDEN_NAME_CHARS.contains(&c) && !c.is_control());
-                        r.error = Some(fill(tr("A name can't contain {c} (nor / \\ : * ? \" < > |)."), &[("c", &c)]));
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    egui::Grid::new("rename").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
+                        ui.label(tr("Current name"));
+                        let mut current = r.name.clone();
+                        ui.add_enabled(
+                            false,
+                            crate::mirror::field(egui::TextEdit::singleline(&mut current)).desired_width(300.0),
+                        );
+                        ui.end_row();
+                        ui.label(tr("New name"));
+                        let out = crate::mirror::field(egui::TextEdit::singleline(&mut r.new_name))
+                            .desired_width(300.0)
+                            .show(ui);
+                        // A character a name can't hold never enters the field.
+                        if out.response.changed()
+                            && let Some(c) = pyrite_engine::model::forbidden_name_char(&r.new_name)
+                        {
+                            r.new_name.retain(|c| {
+                                !pyrite_engine::model::FORBIDDEN_NAME_CHARS.contains(&c) && !c.is_control()
+                            });
+                            r.error =
+                                Some(fill(tr("A name can't contain {c} (nor / \\ : * ? \" < > |)."), &[("c", &c)]));
+                        }
+                        if !r.focused {
+                            r.focused = true;
+                            out.response.request_focus();
+                            let mut state = out.state;
+                            let end = egui::text::CCursor::new(r.new_name.chars().count());
+                            state
+                                .cursor
+                                .set_char_range(Some(egui::text::CCursorRange::two(egui::text::CCursor::new(0), end)));
+                            state.store(ui.ctx(), out.response.id);
+                        }
+                        ui.end_row();
+                    });
+                    if let Some(e) = &r.error {
+                        ui.colored_label(ui.visuals().error_fg_color, e);
                     }
-                    if !r.focused {
-                        r.focused = true;
-                        out.response.request_focus();
-                        let mut state = out.state;
-                        let end = egui::text::CCursor::new(r.new_name.chars().count());
-                        state
-                            .cursor
-                            .set_char_range(Some(egui::text::CCursorRange::two(egui::text::CCursor::new(0), end)));
-                        state.store(ui.ctx(), out.response.id);
-                    }
-                    ui.end_row();
-                });
-                if let Some(e) = &r.error {
-                    ui.colored_label(ui.visuals().error_fg_color, e);
-                }
-                ui.horizontal(|ui| {
-                    if ui.button(tr("Rename")).clicked() {
-                        go = true;
-                    }
-                    if ui.button(tr("Cancel")).clicked() {
-                        close = true;
-                    }
-                });
+                    ui.horizontal(|ui| {
+                        if ui.button(tr("Rename")).clicked() {
+                            go = true;
+                        }
+                        if ui.button(tr("Cancel")).clicked() {
+                            close = true;
+                        }
+                    });
+                })
             });
         if go {
             let name = r.new_name.trim();
@@ -280,31 +297,33 @@ impl App {
             .default_size([680.0, 420.0])
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
-                if h.snapshots.is_empty() {
-                    ui.label(tr("No snapshot of this note yet: one is taken when it is saved."));
-                    return;
-                }
-                ui.horizontal_top(|ui| {
-                    egui::ScrollArea::vertical().id_salt("snapshots").max_width(190.0).show(ui, |ui| {
-                        for (id, time, size) in &h.snapshots {
-                            let label = format!("{time}  ·  {size} B");
-                            if ui.selectable_label(h.selected == Some(*id), label).clicked() {
-                                h.selected = Some(*id);
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    if h.snapshots.is_empty() {
+                        ui.label(tr("No snapshot of this note yet: one is taken when it is saved."));
+                        return;
+                    }
+                    ui.horizontal_top(|ui| {
+                        egui::ScrollArea::vertical().id_salt("snapshots").max_width(190.0).show(ui, |ui| {
+                            for (id, time, size) in &h.snapshots {
+                                let label = format!("{time}  ·  {size} B");
+                                if ui.selectable_label(h.selected == Some(*id), label).clicked() {
+                                    h.selected = Some(*id);
+                                }
                             }
-                        }
-                    });
-                    ui.separator();
-                    ui.vertical(|ui| {
-                        egui::ScrollArea::vertical().id_salt("snapshot-text").max_height(340.0).show(ui, |ui| {
-                            let text = h.preview.as_ref().map_or("", |(_, t)| t.as_str());
-                            ui.add(egui::Label::new(egui::RichText::new(text).monospace()).wrap());
                         });
                         ui.separator();
-                        if ui.button(tr("Restore this version")).on_hover_text(tr("Undo takes it back")).clicked() {
-                            restore = h.selected;
-                        }
+                        ui.with_layout(crate::mirror::column(), |ui| {
+                            egui::ScrollArea::vertical().id_salt("snapshot-text").max_height(340.0).show(ui, |ui| {
+                                let text = h.preview.as_ref().map_or("", |(_, t)| t.as_str());
+                                ui.add(egui::Label::new(egui::RichText::new(text).monospace()).wrap());
+                            });
+                            ui.separator();
+                            if ui.button(tr("Restore this version")).on_hover_text(tr("Undo takes it back")).clicked() {
+                                restore = h.selected;
+                            }
+                        });
                     });
-                });
+                })
             });
         if let Some(id) = restore {
             let path = h.path.clone();
@@ -335,31 +354,34 @@ impl App {
             .default_width(460.0)
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
-                match at("channel").as_object() {
-                    Some(c) => {
-                        let kind = c.get("kind").and_then(Value::as_str).unwrap_or("");
-                        let port = c
-                            .get("port")
-                            .and_then(Value::as_u64)
-                            .map(|p| fill(tr(" on 127.0.0.1:{port}"), &[("port", &p)]))
-                            .unwrap_or_default();
-                        ui.label(fill(tr("Listening: {kind}{port}"), &[("kind", &kind), ("port", &port)]));
-                        if let Some(k) = c.get("keyFile").and_then(Value::as_str) {
-                            ui.label(egui::RichText::new(fill(tr("Key file: {file}"), &[("file", &k)])).small().weak());
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    match at("channel").as_object() {
+                        Some(c) => {
+                            let kind = c.get("kind").and_then(Value::as_str).unwrap_or("");
+                            let port = c
+                                .get("port")
+                                .and_then(Value::as_u64)
+                                .map(|p| fill(tr(" on 127.0.0.1:{port}"), &[("port", &p)]))
+                                .unwrap_or_default();
+                            ui.label(fill(tr("Listening: {kind}{port}"), &[("kind", &kind), ("port", &port)]));
+                            if let Some(k) = c.get("keyFile").and_then(Value::as_str) {
+                                ui.label(
+                                    egui::RichText::new(fill(tr("Key file: {file}"), &[("file", &k)])).small().weak(),
+                                );
+                            }
+                        }
+                        None => {
+                            ui.label(tr("No agent channel is open in this window."));
+                            ui.label(
+                                egui::RichText::new(tr(
+                                    "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`.",
+                                ))
+                                .small()
+                                .weak(),
+                            );
                         }
                     }
-                    None => {
-                        ui.label(tr("No agent channel is open in this window."));
-                        ui.label(
-                            egui::RichText::new(tr(
-                                "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`.",
-                            ))
-                            .small()
-                            .weak(),
-                        );
-                    }
-                }
-                ui.label(fill(
+                    ui.label(fill(
                     tr("{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"),
                     &[
                         ("count", &at("count")),
@@ -368,35 +390,39 @@ impl App {
                         ("author", &at("author").as_str().unwrap_or("")),
                     ],
                 ));
-                ui.separator();
-                let recent = at("recent").as_array().cloned().unwrap_or_default();
-                if recent.is_empty() {
-                    ui.label(egui::RichText::new(tr("No request yet")).weak());
-                }
-                egui::ScrollArea::vertical().max_height(280.0).show(ui, |ui| {
-                    for r in recent.iter().rev() {
-                        let ok = r.get("ok").and_then(Value::as_bool) == Some(true);
-                        let when = r
-                            .get("at")
-                            .and_then(Value::as_i64)
-                            .map(|t| {
-                                pyrite_engine::clock::format("HH:mm:ss", &pyrite_engine::clock::DateTime::from_unix(t))
-                            })
-                            .unwrap_or_default();
-                        let cmd = r.get("command").and_then(Value::as_str).unwrap_or("");
-                        ui.horizontal(|ui| {
-                            ui.label(egui::RichText::new(when).monospace().weak());
-                            ui.label(if ok { "✓" } else { "✗" });
-                            ui.label(egui::RichText::new(cmd).monospace());
-                            if let Some(e) = r.get("error").and_then(Value::as_str) {
-                                ui.label(egui::RichText::new(e).small().color(ui.visuals().error_fg_color));
-                            }
-                        });
+                    ui.separator();
+                    let recent = at("recent").as_array().cloned().unwrap_or_default();
+                    if recent.is_empty() {
+                        ui.label(egui::RichText::new(tr("No request yet")).weak());
                     }
-                });
-                if ui.button(tr("Clear")).clicked() {
-                    clear = true;
-                }
+                    egui::ScrollArea::vertical().max_height(280.0).show(ui, |ui| {
+                        for r in recent.iter().rev() {
+                            let ok = r.get("ok").and_then(Value::as_bool) == Some(true);
+                            let when = r
+                                .get("at")
+                                .and_then(Value::as_i64)
+                                .map(|t| {
+                                    pyrite_engine::clock::format(
+                                        "HH:mm:ss",
+                                        &pyrite_engine::clock::DateTime::from_unix(t),
+                                    )
+                                })
+                                .unwrap_or_default();
+                            let cmd = r.get("command").and_then(Value::as_str).unwrap_or("");
+                            ui.horizontal(|ui| {
+                                ui.label(egui::RichText::new(when).monospace().weak());
+                                ui.label(if ok { "✓" } else { "✗" });
+                                ui.label(egui::RichText::new(cmd).monospace());
+                                if let Some(e) = r.get("error").and_then(Value::as_str) {
+                                    ui.label(egui::RichText::new(e).small().color(ui.visuals().error_fg_color));
+                                }
+                            });
+                        }
+                    });
+                    if ui.button(tr("Clear")).clicked() {
+                        clear = true;
+                    }
+                })
             });
         if clear {
             let _ = self.session.run("tools.agentControl", &json!({"clear": true}));
@@ -431,28 +457,33 @@ impl App {
             .resizable(false)
             .anchor(Align2::CENTER_TOP, [0.0, 80.0])
             .show(ctx, |ui| {
-                match paths.as_slice() {
-                    // A note's name, without `.md` (implicit everywhere).
-                    [path] => {
-                        ui.label(fill(tr("Delete “{name}”?"), &[("name", &path.strip_suffix(".md").unwrap_or(path))]));
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    match paths.as_slice() {
+                        // A note's name, without `.md` (implicit everywhere).
+                        [path] => {
+                            ui.label(fill(
+                                tr("Delete “{name}”?"),
+                                &[("name", &path.strip_suffix(".md").unwrap_or(path))],
+                            ));
+                        }
+                        _ => {
+                            ui.label(fill(tr("Delete {n} files?"), &[("n", &paths.len().to_string())]));
+                        }
                     }
-                    _ => {
-                        ui.label(fill(tr("Delete {n} files?"), &[("n", &paths.len().to_string())]));
-                    }
-                }
-                ui.label(tr(where_deleted(&self.session)));
-                ui.horizontal(|ui| {
-                    // Delete has the focus: Enter confirms, Tab goes to Cancel, Escape cancels.
-                    let delete = ui.button(tr("Delete"));
-                    self.dialog_focus.default_button("delete", &delete);
-                    if delete.clicked() {
-                        self.run("file.delete", json!({"paths": paths}));
-                        done = true;
-                    }
-                    if ui.button(tr("Cancel")).clicked() {
-                        done = true;
-                    }
-                });
+                    ui.label(tr(where_deleted(&self.session)));
+                    ui.horizontal(|ui| {
+                        // Delete has the focus: Enter confirms, Tab goes to Cancel, Escape cancels.
+                        let delete = ui.button(tr("Delete"));
+                        self.dialog_focus.default_button("delete", &delete);
+                        if delete.clicked() {
+                            self.run("file.delete", json!({"paths": paths}));
+                            done = true;
+                        }
+                        if ui.button(tr("Cancel")).clicked() {
+                            done = true;
+                        }
+                    });
+                })
             });
         if done {
             self.dialog_focus.closed("delete");
@@ -481,28 +512,35 @@ impl App {
             .resizable(false)
             .anchor(Align2::CENTER_TOP, [0.0, 80.0])
             .show(ctx, |ui| {
-                ui.label(fill(
-                    tr("Replace “{query}” with “{with}”: {matches} matches in {notes} notes."),
-                    &[("query", &plan.query), ("with", &plan.with), ("matches", &plan.matches), ("notes", &plan.notes)],
-                ));
-                ui.label(tr("Each note's former text stays in its File Recovery history."));
-                if plan.unplaced > 0 {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
                     ui.label(fill(
-                        tr("{lines} lines stay as they are: match case to reach them."),
-                        &[("lines", &plan.unplaced)],
+                        tr("Replace “{query}” with “{with}”: {matches} matches in {notes} notes."),
+                        &[
+                            ("query", &plan.query),
+                            ("with", &plan.with),
+                            ("matches", &plan.matches),
+                            ("notes", &plan.notes),
+                        ],
                     ));
-                }
-                ui.horizontal(|ui| {
-                    let replace = ui.add_enabled(plan.matches > 0, egui::Button::new(tr("Replace all")));
-                    self.dialog_focus.default_button("replace", &replace);
-                    if replace.clicked() {
-                        self.replace_all(&plan);
-                        done = true;
+                    ui.label(tr("Each note's former text stays in its File Recovery history."));
+                    if plan.unplaced > 0 {
+                        ui.label(fill(
+                            tr("{lines} lines stay as they are: match case to reach them."),
+                            &[("lines", &plan.unplaced)],
+                        ));
                     }
-                    if ui.button(tr("Cancel")).clicked() {
-                        done = true;
-                    }
-                });
+                    ui.horizontal(|ui| {
+                        let replace = ui.add_enabled(plan.matches > 0, egui::Button::new(tr("Replace all")));
+                        self.dialog_focus.default_button("replace", &replace);
+                        if replace.clicked() {
+                            self.replace_all(&plan);
+                            done = true;
+                        }
+                        if ui.button(tr("Cancel")).clicked() {
+                            done = true;
+                        }
+                    });
+                })
             });
         if done {
             self.dialog_focus.closed("replace");
@@ -559,11 +597,13 @@ impl App {
             .default_width(520.0)
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
-                recent_vaults(ui, &self.recent, &mut chosen);
-                folder_field(ui, &mut p, &answer);
-                folder_list(ui, &mut p, &answer, &matches, up || down, &mut chosen);
-                ui.separator();
-                picker_buttons(ui, &p, &answer, &matches, dialog, &mut chosen);
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    recent_vaults(ui, &self.recent, &mut chosen);
+                    folder_field(ui, &mut p, &answer);
+                    folder_list(ui, &mut p, &answer, &matches, up || down, &mut chosen);
+                    ui.separator();
+                    picker_buttons(ui, &p, &answer, &matches, dialog, &mut chosen);
+                })
             });
         if chosen.system
             && let Some(dialog) = self.pick_folder
@@ -663,7 +703,7 @@ fn recent_vaults(ui: &mut egui::Ui, recent: &[Value], chosen: &mut PickerChoice)
 /// The path typed, with what the keys do and what is wrong with it.
 fn folder_field(ui: &mut egui::Ui, p: &mut Picker, answer: &Value) {
     ui.strong(tr("Folder"));
-    let out = egui::TextEdit::singleline(&mut p.input)
+    let out = crate::mirror::field(egui::TextEdit::singleline(&mut p.input))
         .hint_text("~/")
         .font(egui::TextStyle::Monospace)
         .desired_width(f32::INFINITY)

@@ -854,7 +854,8 @@ impl GraphPane {
                         ask = Some(GraphAsk::Run("graph.openLocal", json!({})));
                     }
                 });
-                let edit = egui::TextEdit::singleline(&mut self.search).hint_text(tr("Filter by path…"));
+                let edit =
+                    crate::mirror::field(egui::TextEdit::singleline(&mut self.search)).hint_text(tr("Filter by path…"));
                 if ui.add(edit).changed() {
                     ask = Some(GraphAsk::Run(id, json!({"search": self.search})));
                 }
@@ -866,7 +867,7 @@ impl GraphPane {
                     let mut v = on;
                     ui.horizontal(|ui| {
                         let name = ui.add(egui::Label::new(tr(label)).sense(Sense::click()));
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                             if crate::switch::switch(ui, look, &mut v, tr(label)).changed() || name.clicked() {
                                 ask = Some(GraphAsk::Run(id, json!({ key: v != name.clicked() })));
                             }
@@ -967,7 +968,9 @@ fn groups_section(ui: &mut egui::Ui, s: &Session) -> Option<GraphAsk> {
                 }
                 let mut query = g.query.clone();
                 let room = (ui.available_width() - ui.spacing().interact_size.y - 8.0).max(40.0);
-                let edit = egui::TextEdit::singleline(&mut query).hint_text(tr("Search")).desired_width(room);
+                let edit = crate::mirror::field(egui::TextEdit::singleline(&mut query))
+                    .hint_text(tr("Search"))
+                    .desired_width(room);
                 let field = ui.add(edit);
                 if field.changed() {
                     ask = Some(GraphAsk::Run("graph.setGroup", json!({"index": i, "query": query, "save": false})));
@@ -995,7 +998,7 @@ fn display_section(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Gr
         let mut on = g.arrows;
         ui.horizontal(|ui| {
             let name = ui.add(egui::Label::new(tr("Arrows")).sense(Sense::click()));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                 if crate::switch::switch(ui, look, &mut on, tr("Arrows")).changed() || name.clicked() {
                     ask = Some(GraphAsk::Run(id, json!({"arrows": on != name.clicked()})));
                 }

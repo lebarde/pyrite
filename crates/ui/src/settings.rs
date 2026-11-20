@@ -69,37 +69,39 @@ impl App {
             .pivot(Align2::CENTER_TOP)
             .default_pos(egui::pos2(screen.center().x, screen.top() + TOP))
             .show(ctx, |ui| {
-                ui.horizontal_top(|ui| {
-                    ui.vertical(|ui| {
-                        ui.set_width(SECTIONS_WIDTH);
-                        for (i, sec) in sections.iter().enumerate() {
-                            let label = tr(at(sec, "label").as_str().unwrap_or(""));
-                            if ui.selectable_label(i == dialog.section, label).clicked() {
-                                dialog.section = i;
-                                dialog.dragging = None;
-                                dialog.hotkeys.stop();
-                            }
-                        }
-                    });
-                    ui.separator();
-                    // The settings take what the sections leave of the width, as it is resized,
-                    // and scroll when they don't fit. One under the other: the scroll area alone
-                    // would lay them out in a row, as its parent does.
-                    let rest = ui.available_width().max(0.0);
-                    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-                        ui.vertical(|ui| {
-                            ui.set_width(rest);
-                            let settings = sections.get(dialog.section).and_then(|s| at(s, "settings").as_array());
-                            for set in settings.into_iter().flatten() {
-                                setting(ui, &mut self.look, set, accent, &mut dialog, &mut runs);
-                                ui.separator();
-                                if at(set, "kind").as_str() == Some("hotkeys") {
-                                    dialog.hotkeys.show(ui, &self.session, &mut runs);
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    ui.horizontal_top(|ui| {
+                        ui.with_layout(crate::mirror::column(), |ui| {
+                            ui.set_width(SECTIONS_WIDTH);
+                            for (i, sec) in sections.iter().enumerate() {
+                                let label = tr(at(sec, "label").as_str().unwrap_or(""));
+                                if ui.selectable_label(i == dialog.section, label).clicked() {
+                                    dialog.section = i;
+                                    dialog.dragging = None;
+                                    dialog.hotkeys.stop();
                                 }
                             }
                         });
+                        ui.separator();
+                        // The settings take what the sections leave of the width, as it is resized,
+                        // and scroll when they don't fit. One under the other: the scroll area alone
+                        // would lay them out in a row, as its parent does.
+                        let rest = ui.available_width().max(0.0);
+                        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                            ui.with_layout(crate::mirror::column(), |ui| {
+                                ui.set_width(rest);
+                                let settings = sections.get(dialog.section).and_then(|s| at(s, "settings").as_array());
+                                for set in settings.into_iter().flatten() {
+                                    setting(ui, &mut self.look, set, accent, &mut dialog, &mut runs);
+                                    ui.separator();
+                                    if at(set, "kind").as_str() == Some("hotkeys") {
+                                        dialog.hotkeys.show(ui, &self.session, &mut runs);
+                                    }
+                                }
+                            });
+                        });
                     });
-                });
+                })
             });
         for (id, params) in runs {
             self.run(&id, params);
@@ -153,7 +155,7 @@ fn setting(
         Value::Object(params)
     };
     ui.horizontal(|ui| {
-        ui.vertical(|ui| {
+        ui.with_layout(crate::mirror::column(), |ui| {
             // The name and its description take what the control leaves (its width and a gap).
             let control = control_width(at(set, "kind").as_str(), ui);
             ui.set_width((ui.available_width() - control - CONTROL_GAP).max(MIN_TEXT_WIDTH));
@@ -166,7 +168,7 @@ fn setting(
                 ui.weak(tr(doc));
             }
         });
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| match at(set, "kind").as_str() {
+        ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| match at(set, "kind").as_str() {
             Some("toggle") => {
                 let mut on = value.as_bool().unwrap_or(false);
                 if crate::switch::switch(ui, look, &mut on, label).changed() {
@@ -223,7 +225,9 @@ fn setting(
                 // A placeholder may be a default value (a folder's name): only those meant as
                 // words are translated.
                 let hint = trc("placeholder", at(set, "placeholder").as_str().unwrap_or(""));
-                let resp = ui.add(egui::TextEdit::singleline(&mut text).hint_text(hint).desired_width(180.0));
+                let resp = ui.add(
+                    crate::mirror::field(egui::TextEdit::singleline(&mut text)).hint_text(hint).desired_width(180.0),
+                );
                 if resp.lost_focus() {
                     dialog.editing = None;
                     if Some(text.as_str()) != value.as_str() {
@@ -241,7 +245,9 @@ fn setting(
                     Some((d, t)) if *d == id => t.clone(),
                     _ => shown(),
                 };
-                let resp = ui.add(egui::TextEdit::multiline(&mut text).desired_rows(3).desired_width(240.0));
+                let resp = ui.add(
+                    crate::mirror::field(egui::TextEdit::multiline(&mut text)).desired_rows(3).desired_width(240.0),
+                );
                 if resp.lost_focus() {
                     dialog.editing = None;
                     if text != shown() {

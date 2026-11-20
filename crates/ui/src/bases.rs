@@ -316,7 +316,7 @@ impl BasePane {
             self.search = Some((tab, b.search.clone()));
         }
         let Some((_, text)) = self.search.as_mut() else { return };
-        let field = egui::TextEdit::singleline(text).hint_text(tr("Search")).desired_width(160.0);
+        let field = crate::mirror::field(egui::TextEdit::singleline(text)).hint_text(tr("Search")).desired_width(160.0);
         if ui.add(field).changed() {
             asks.push(BaseAsk::Run("bases.search", json!({"text": text.clone()})));
         }
@@ -811,7 +811,9 @@ impl BasePane {
             let cell = row.cells.get(ci);
             // Being edited: a field in the cell.
             if let Some(e) = self.editing.as_mut().filter(|e| e.row == flat && e.col == ci) {
-                let field = egui::TextEdit::singleline(&mut e.text).frame(egui::Frame::NONE).desired_width(w - 8.0);
+                let field = crate::mirror::field(egui::TextEdit::singleline(&mut e.text))
+                    .frame(egui::Frame::NONE)
+                    .desired_width(w - 8.0);
                 let resp = ui.put(cell_rect.shrink(3.0), field);
                 // The key that began the edit (Enter) is still in this frame's input: the
                 // field's keys count from the next frame.
@@ -1199,7 +1201,7 @@ impl BasePane {
                 for g in &r.groups {
                     let frame = crate::look::frame(&col_st);
                     let resp = frame.show(ui, |ui| {
-                        ui.vertical(|ui| {
+                        ui.with_layout(crate::mirror::column(), |ui| {
                             ui.set_width(COLUMN_WIDTH);
                             ui.set_min_height(ui.available_height().min(2000.0));
                             let name = if g.label.is_empty() { tr("No value").to_string() } else { g.label.clone() };
@@ -1284,107 +1286,119 @@ impl BasePane {
                     .resizable(false)
                     .anchor(Align2::CENTER_TOP, vec2(0.0, 80.0))
                     .show(&ctx, |ui| {
-                        if *what == Prompt::Limit {
-                            ui.label(tr("Most rows shown; empty for all."));
-                        }
-                        let resp = ui.text_edit_singleline(text);
-                        if !*focused {
-                            resp.request_focus();
-                            *focused = true;
-                        }
-                        let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
-                        ui.horizontal(|ui| {
-                            if ui.button(tr("OK")).clicked() || enter {
-                                let t = text.trim().to_string();
-                                let ask = match what {
-                                    Prompt::RenameView => BaseAsk::Run("bases.renameView", json!({"name": t})),
-                                    Prompt::AddView(l) => {
-                                        BaseAsk::Run("bases.addView", json!({"layout": l.name(), "name": t}))
-                                    }
-                                    Prompt::DisplayName(k) => {
-                                        BaseAsk::Run("bases.setDisplayName", json!({"property": k, "name": t}))
-                                    }
-                                    Prompt::Limit => {
-                                        BaseAsk::Run("bases.setLimit", json!({"limit": t.parse::<u64>().unwrap_or(0)}))
-                                    }
-                                };
-                                asks.push(ask);
-                                keep = false;
+                        crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                            if *what == Prompt::Limit {
+                                ui.label(tr("Most rows shown; empty for all."));
                             }
-                            if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                                keep = false;
+                            let resp = ui.text_edit_singleline(text);
+                            if !*focused {
+                                resp.request_focus();
+                                *focused = true;
                             }
-                        });
+                            let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
+                            ui.horizontal(|ui| {
+                                if ui.button(tr("OK")).clicked() || enter {
+                                    let t = text.trim().to_string();
+                                    let ask = match what {
+                                        Prompt::RenameView => BaseAsk::Run("bases.renameView", json!({"name": t})),
+                                        Prompt::AddView(l) => {
+                                            BaseAsk::Run("bases.addView", json!({"layout": l.name(), "name": t}))
+                                        }
+                                        Prompt::DisplayName(k) => {
+                                            BaseAsk::Run("bases.setDisplayName", json!({"property": k, "name": t}))
+                                        }
+                                        Prompt::Limit => BaseAsk::Run(
+                                            "bases.setLimit",
+                                            json!({"limit": t.parse::<u64>().unwrap_or(0)}),
+                                        ),
+                                    };
+                                    asks.push(ask);
+                                    keep = false;
+                                }
+                                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                                    keep = false;
+                                }
+                            });
+                        })
                     });
             }
             Dialog::Filter { global, any, items, nested } => {
                 egui::Window::new(tr("Filter")).collapsible(false).anchor(Align2::CENTER_TOP, vec2(0.0, 60.0)).show(
                     &ctx,
                     |ui| {
-                        ui.horizontal(|ui| {
-                            if ui.selectable_label(!*global, tr("This view")).clicked() && *global {
-                                self.open_filter(b, false);
-                                keep = false;
-                            }
-                            if ui.selectable_label(*global, tr("All views")).clicked() && !*global {
-                                self.open_filter(b, true);
-                                keep = false;
-                            }
-                        });
-                        if *nested {
-                            ui.label(tr("This filter nests groups of conditions: it is replaced if you save it here."));
-                        }
-                        ui.horizontal(|ui| {
-                            ui.radio_value(any, false, tr("All of these are true"));
-                            ui.radio_value(any, true, tr("Any of these is true"));
-                        });
-                        let mut remove = None;
-                        for (i, item) in items.iter_mut().enumerate() {
+                        crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
                             ui.horizontal(|ui| {
-                                ui.add(
-                                    egui::TextEdit::singleline(item)
-                                        .desired_width(380.0)
-                                        .font(egui::TextStyle::Monospace),
-                                );
-                                if let Err(e) = pyrite_engine::bases::expr::parse(item) {
-                                    ui.colored_label(ui.visuals().error_fg_color, "!").on_hover_text(e);
+                                if ui.selectable_label(!*global, tr("This view")).clicked() && *global {
+                                    self.open_filter(b, false);
+                                    keep = false;
                                 }
-                                if ui.small_button("×").on_hover_text(tr("Remove")).clicked() {
-                                    remove = Some(i);
+                                if ui.selectable_label(*global, tr("All views")).clicked() && !*global {
+                                    self.open_filter(b, true);
+                                    keep = false;
                                 }
                             });
-                        }
-                        if let Some(i) = remove {
-                            items.remove(i);
-                        }
-                        if ui.button(tr("Add Condition")).clicked() {
-                            items.push("file.hasTag(\"\")".into());
-                        }
-                        ui.label(
-                            egui::RichText::new(tr("Examples: status != 'done' · file.inFolder('Books') · price > 10"))
-                                .small(),
-                        );
-                        ui.horizontal(|ui| {
-                            if ui.button(tr("Save")).clicked() {
-                                let list: Vec<Value> =
-                                    items.iter().filter(|i| !i.trim().is_empty()).map(|i| json!(i.trim())).collect();
-                                let filter = if list.is_empty() {
-                                    Value::Null
-                                } else if *any {
-                                    json!({"or": list})
-                                } else {
-                                    json!({"and": list})
-                                };
-                                asks.push(BaseAsk::Run(
-                                    "bases.setFilter",
-                                    json!({"filter": filter, "global": *global}),
+                            if *nested {
+                                ui.label(tr(
+                                    "This filter nests groups of conditions: it is replaced if you save it here.",
                                 ));
-                                keep = false;
                             }
-                            if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                                keep = false;
+                            ui.horizontal(|ui| {
+                                ui.radio_value(any, false, tr("All of these are true"));
+                                ui.radio_value(any, true, tr("Any of these is true"));
+                            });
+                            let mut remove = None;
+                            for (i, item) in items.iter_mut().enumerate() {
+                                ui.horizontal(|ui| {
+                                    ui.add(
+                                        crate::mirror::field(egui::TextEdit::singleline(item))
+                                            .desired_width(380.0)
+                                            .font(egui::TextStyle::Monospace),
+                                    );
+                                    if let Err(e) = pyrite_engine::bases::expr::parse(item) {
+                                        ui.colored_label(ui.visuals().error_fg_color, "!").on_hover_text(e);
+                                    }
+                                    if ui.small_button("×").on_hover_text(tr("Remove")).clicked() {
+                                        remove = Some(i);
+                                    }
+                                });
                             }
-                        });
+                            if let Some(i) = remove {
+                                items.remove(i);
+                            }
+                            if ui.button(tr("Add Condition")).clicked() {
+                                items.push("file.hasTag(\"\")".into());
+                            }
+                            ui.label(
+                                egui::RichText::new(tr(
+                                    "Examples: status != 'done' · file.inFolder('Books') · price > 10",
+                                ))
+                                .small(),
+                            );
+                            ui.horizontal(|ui| {
+                                if ui.button(tr("Save")).clicked() {
+                                    let list: Vec<Value> = items
+                                        .iter()
+                                        .filter(|i| !i.trim().is_empty())
+                                        .map(|i| json!(i.trim()))
+                                        .collect();
+                                    let filter = if list.is_empty() {
+                                        Value::Null
+                                    } else if *any {
+                                        json!({"or": list})
+                                    } else {
+                                        json!({"and": list})
+                                    };
+                                    asks.push(BaseAsk::Run(
+                                        "bases.setFilter",
+                                        json!({"filter": filter, "global": *global}),
+                                    ));
+                                    keep = false;
+                                }
+                                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                                    keep = false;
+                                }
+                            });
+                        })
                     },
                 );
             }
@@ -1392,88 +1406,92 @@ impl BasePane {
                 egui::Window::new(tr("Formula")).collapsible(false).anchor(Align2::CENTER_TOP, vec2(0.0, 60.0)).show(
                     &ctx,
                     |ui| {
-                        ui.horizontal(|ui| {
-                            ui.label(tr("Name"));
-                            ui.text_edit_singleline(name);
-                        });
-                        let resp = ui.add(
-                            egui::TextEdit::multiline(text)
-                                .desired_rows(3)
-                                .desired_width(460.0)
-                                .font(egui::TextStyle::Monospace),
-                        );
-                        if resp.changed() || check.is_none() {
-                            *check = pyrite_engine::cmd::bases::formula_check(s, None, text).ok();
-                        }
-                        if let Some(c) = check.as_ref() {
-                            match c.get("error").and_then(Value::as_str) {
-                                Some(e) => {
-                                    ui.colored_label(ui.visuals().error_fg_color, e);
-                                }
-                                None => {
-                                    for p in c.get("preview").and_then(Value::as_array).into_iter().flatten() {
-                                        let path = p.get("path").and_then(Value::as_str).unwrap_or("");
-                                        let v = p
-                                            .get("value")
-                                            .and_then(Value::as_str)
-                                            .or_else(|| p.get("error").and_then(Value::as_str))
-                                            .unwrap_or("");
-                                        ui.label(egui::RichText::new(format!("{} → {v}", file_basename(path))).small());
-                                    }
-                                }
+                        crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                            ui.horizontal(|ui| {
+                                ui.label(tr("Name"));
+                                ui.text_edit_singleline(name);
+                            });
+                            let resp = ui.add(
+                                crate::mirror::field(egui::TextEdit::multiline(text))
+                                    .desired_rows(3)
+                                    .desired_width(460.0)
+                                    .font(egui::TextStyle::Monospace),
+                            );
+                            if resp.changed() || check.is_none() {
+                                *check = pyrite_engine::cmd::bases::formula_check(s, None, text).ok();
                             }
-                            egui::CollapsingHeader::new(tr("Names and functions")).show(ui, |ui| {
-                                let names: Vec<&str> = c
-                                    .get("names")
-                                    .and_then(Value::as_array)
-                                    .into_iter()
-                                    .flatten()
-                                    .filter_map(Value::as_str)
-                                    .collect();
-                                let funcs: Vec<&str> = c
-                                    .get("functions")
-                                    .and_then(Value::as_array)
-                                    .into_iter()
-                                    .flatten()
-                                    .filter_map(Value::as_str)
-                                    .collect();
-                                ui.horizontal_wrapped(|ui| {
-                                    for n in names.iter().chain(funcs.iter()) {
-                                        if ui.small_button(*n).clicked() {
-                                            text.push_str(n);
+                            if let Some(c) = check.as_ref() {
+                                match c.get("error").and_then(Value::as_str) {
+                                    Some(e) => {
+                                        ui.colored_label(ui.visuals().error_fg_color, e);
+                                    }
+                                    None => {
+                                        for p in c.get("preview").and_then(Value::as_array).into_iter().flatten() {
+                                            let path = p.get("path").and_then(Value::as_str).unwrap_or("");
+                                            let v = p
+                                                .get("value")
+                                                .and_then(Value::as_str)
+                                                .or_else(|| p.get("error").and_then(Value::as_str))
+                                                .unwrap_or("");
+                                            ui.label(
+                                                egui::RichText::new(format!("{} → {v}", file_basename(path))).small(),
+                                            );
                                         }
                                     }
+                                }
+                                egui::CollapsingHeader::new(tr("Names and functions")).show(ui, |ui| {
+                                    let names: Vec<&str> = c
+                                        .get("names")
+                                        .and_then(Value::as_array)
+                                        .into_iter()
+                                        .flatten()
+                                        .filter_map(Value::as_str)
+                                        .collect();
+                                    let funcs: Vec<&str> = c
+                                        .get("functions")
+                                        .and_then(Value::as_array)
+                                        .into_iter()
+                                        .flatten()
+                                        .filter_map(Value::as_str)
+                                        .collect();
+                                    ui.horizontal_wrapped(|ui| {
+                                        for n in names.iter().chain(funcs.iter()) {
+                                            if ui.small_button(*n).clicked() {
+                                                text.push_str(n);
+                                            }
+                                        }
+                                    });
                                 });
+                            }
+                            ui.horizontal(|ui| {
+                                if ui.button(tr("Save")).clicked() {
+                                    let key = old.clone().unwrap_or_else(|| name.trim().to_string());
+                                    let rename =
+                                        old.as_ref().filter(|o| **o != name.trim()).map(|_| name.trim().to_string());
+                                    let mut p = json!({"name": key, "formula": text.trim()});
+                                    if let (Some(r), Some(o)) = (rename, p.as_object_mut()) {
+                                        o.insert("rename".into(), json!(r));
+                                    }
+                                    asks.push(BaseAsk::Run("bases.setFormula", p));
+                                    if old.is_none() {
+                                        let mut cols = b.current().map(|v| v.order.clone()).unwrap_or_default();
+                                        cols.push(format!("formula.{}", name.trim()));
+                                        asks.push(BaseAsk::Run("bases.setColumns", json!({"columns": cols})));
+                                    }
+                                    keep = false;
+                                }
+                                if old.is_some() && ui.button(tr("Delete")).clicked() {
+                                    asks.push(BaseAsk::Run(
+                                        "bases.setFormula",
+                                        json!({"name": old.clone().unwrap_or_default(), "formula": ""}),
+                                    ));
+                                    keep = false;
+                                }
+                                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                                    keep = false;
+                                }
                             });
-                        }
-                        ui.horizontal(|ui| {
-                            if ui.button(tr("Save")).clicked() {
-                                let key = old.clone().unwrap_or_else(|| name.trim().to_string());
-                                let rename =
-                                    old.as_ref().filter(|o| **o != name.trim()).map(|_| name.trim().to_string());
-                                let mut p = json!({"name": key, "formula": text.trim()});
-                                if let (Some(r), Some(o)) = (rename, p.as_object_mut()) {
-                                    o.insert("rename".into(), json!(r));
-                                }
-                                asks.push(BaseAsk::Run("bases.setFormula", p));
-                                if old.is_none() {
-                                    let mut cols = b.current().map(|v| v.order.clone()).unwrap_or_default();
-                                    cols.push(format!("formula.{}", name.trim()));
-                                    asks.push(BaseAsk::Run("bases.setColumns", json!({"columns": cols})));
-                                }
-                                keep = false;
-                            }
-                            if old.is_some() && ui.button(tr("Delete")).clicked() {
-                                asks.push(BaseAsk::Run(
-                                    "bases.setFormula",
-                                    json!({"name": old.clone().unwrap_or_default(), "formula": ""}),
-                                ));
-                                keep = false;
-                            }
-                            if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                                keep = false;
-                            }
-                        });
+                        })
                     },
                 );
             }

@@ -268,7 +268,7 @@ impl App {
                 used <= room
             })
             .count();
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
             for (h, text, keys, does, boxed, size) in laid.into_iter().take(fit).rev() {
                 ui.add_space(space);
                 // One widget per hint: the keys in their box, then what they do.

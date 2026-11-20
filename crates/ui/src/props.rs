@@ -108,7 +108,7 @@ impl Editing {
             Some((k, t)) if k == key => t.clone(),
             _ => shown.to_string(),
         };
-        let edit = egui::TextEdit::singleline(&mut text)
+        let edit = crate::mirror::field(egui::TextEdit::singleline(&mut text))
             .id_salt(("value", key))
             .desired_width(width)
             .hint_text(hint)
@@ -234,7 +234,7 @@ impl Editing {
                     Some((k, t)) if *k == p.key => t.clone(),
                     _ => String::new(),
                 };
-                let edit = egui::TextEdit::singleline(&mut text)
+                let edit = crate::mirror::field(egui::TextEdit::singleline(&mut text))
                     .id_salt(("item", &p.key))
                     .desired_width(70.0)
                     .hint_text(tr("Add"))
@@ -337,7 +337,11 @@ impl Editing {
         path.push(Node::with("span", &["property-key"]));
         let style = look.style(&path);
         if let Some((_, text)) = self.name.as_mut().filter(|(k, _)| *k == p.key) {
-            let resp = ui.add(egui::TextEdit::singleline(text).id_salt(("name", &p.key)).desired_width(width - 8.0));
+            let resp = ui.add(
+                crate::mirror::field(egui::TextEdit::singleline(text))
+                    .id_salt(("name", &p.key))
+                    .desired_width(width - 8.0),
+            );
             if std::mem::take(&mut self.focus_name) {
                 resp.request_focus();
             }
@@ -410,8 +414,14 @@ impl Editing {
         ui.horizontal(|ui| {
             let name_w = (width * 0.35).max(70.0);
             let value_w = (width - name_w - 40.0).max(MIN_VALUE);
-            let a = ui.add(egui::TextEdit::singleline(&mut name).hint_text(tr("name")).desired_width(name_w));
-            let b = ui.add(egui::TextEdit::singleline(&mut value).hint_text(tr("value")).desired_width(value_w));
+            let a = ui.add(
+                crate::mirror::field(egui::TextEdit::singleline(&mut name)).hint_text(tr("name")).desired_width(name_w),
+            );
+            let b = ui.add(
+                crate::mirror::field(egui::TextEdit::singleline(&mut value))
+                    .hint_text(tr("value"))
+                    .desired_width(value_w),
+            );
             let enter = ui.input(|i| i.key_pressed(egui::Key::Enter)) && (a.lost_focus() || b.lost_focus());
             if ui.small_button("✓").clicked() || enter {
                 if !name.trim().is_empty() {
@@ -460,7 +470,7 @@ impl Editing {
     pub fn source(&mut self, ui: &mut egui::Ui, tab: u64, yaml: &str, width: f32) -> Option<Asked> {
         self.follow(tab);
         let mut text = self.yaml.clone().unwrap_or_else(|| yaml.to_string());
-        let edit = egui::TextEdit::multiline(&mut text)
+        let edit = crate::mirror::field(egui::TextEdit::multiline(&mut text))
             .id_salt("properties-yaml")
             .code_editor()
             .desired_rows(yaml.lines().count().max(1))

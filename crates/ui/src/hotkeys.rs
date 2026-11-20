@@ -76,7 +76,8 @@ impl Editor {
     }
 
     pub(crate) fn show(&mut self, ui: &mut egui::Ui, s: &Session, runs: &mut Vec<(String, Value)>) {
-        let filter = egui::TextEdit::singleline(&mut self.filter).hint_text(tr("Filter commands…"));
+        let filter =
+            crate::mirror::field(egui::TextEdit::singleline(&mut self.filter)).hint_text(tr("Filter commands…"));
         ui.add(filter.desired_width(f32::INFINITY));
         ui.separator();
         for hotkey in rows(s, &self.filter) {
@@ -90,7 +91,7 @@ impl Editor {
             ui.label(tr(h.label));
             // Two commands can have the same name (a panel's tab and its button).
             ui.weak(tr(h.location));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                 ui.add_space(BAR_ROOM);
                 let shown = match (self.listening == Some(h.spec_id), h.key.is_empty()) {
                     (true, _) => tr("Press the keys… Esc to cancel").to_string(),

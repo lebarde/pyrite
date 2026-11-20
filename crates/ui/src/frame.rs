@@ -13,6 +13,7 @@ use pyrite_engine::{LeftView, RightView};
 use serde_json::json;
 
 use crate::look::{self, color};
+use crate::mirror;
 use crate::panes::PaneAsks;
 use crate::shell::{self, Ask};
 use crate::{App, TabAsk, graph, panels, tabs, titlebar};
@@ -202,17 +203,20 @@ impl App {
             return;
         }
         let r = panel(egui::Panel::bottom("status")).frame(look::frame(&style)).show(ui, |ui| {
-            ui.horizontal(|ui| {
-                let (c, f) = (color(style.color), self.look.font(&style));
-                for (i, part) in self.status_parts().into_iter().enumerate() {
-                    if i > 0 {
-                        ui.separator();
+            let rtl = mirror::window();
+            mirror::from_right(ui, rtl, |ui| {
+                ui.horizontal(|ui| {
+                    let (c, f) = (color(style.color), self.look.font(&style));
+                    for (i, part) in self.status_parts().into_iter().enumerate() {
+                        if i > 0 {
+                            ui.separator();
+                        }
+                        ui.label(egui::RichText::new(part).color(c).font(f.clone()));
                     }
-                    ui.label(egui::RichText::new(part).color(c).font(f.clone()));
-                }
-                if self.session.appearance.hints {
-                    self.hints(ui);
-                }
+                    if self.session.appearance.hints {
+                        self.hints(ui);
+                    }
+                })
             });
         });
         borders(ctx, &r.response, &style);
@@ -224,11 +228,11 @@ impl App {
         if style.hidden {
             return;
         }
-        let r = panel(egui::Panel::left("toolbar"))
+        let r = panel(mirror::side("toolbar", true))
             .resizable(false)
             .exact_size(self.ribbon_width())
             .frame(look::frame(&style))
-            .show(ui, |ui| self.toolbar(ui));
+            .show(ui, |ui| mirror::from_right(ui, mirror::window(), |ui| self.toolbar(ui)));
         borders(ctx, &r.response, &style);
     }
 
@@ -251,25 +255,27 @@ impl App {
         if style.hidden {
             return None;
         }
-        let r = panel(egui::Panel::left("files"))
+        let r = panel(mirror::side("files", true))
             .resizable(true)
             .default_size(LEFT_PANEL)
             .min_size(PANEL_MIN)
             .frame(look::frame(&style))
             .show(ui, |ui| {
-                // At the bottom: the vault switcher, Help, Settings.
-                panel(egui::Panel::bottom("files-footer"))
-                    .frame(egui::Frame::NONE.inner_margin(egui::Margin { top: 6, ..Default::default() }))
-                    .show(ui, |ui| self.left_footer(ui));
-                let switch = panels::left_switcher(ui, &mut self.look, &self.session);
-                let (look, s) = (&mut self.look, &mut self.session);
-                let view = match s.workspace.left_view {
-                    LeftView::Files => self.explorer.show(ui, look, s),
-                    LeftView::Search => self.search.show(ui, look, s),
-                    LeftView::Tags => self.tags_pane.show(ui, look, s),
-                    LeftView::Bookmarks => self.bookmarks.show(ui, look, s),
-                };
-                switch.or(view)
+                mirror::from_right(ui, mirror::window(), |ui| {
+                    // At the bottom: the vault switcher, Help, Settings.
+                    panel(egui::Panel::bottom("files-footer"))
+                        .frame(egui::Frame::NONE.inner_margin(egui::Margin { top: 6, ..Default::default() }))
+                        .show(ui, |ui| mirror::from_right(ui, mirror::window(), |ui| self.left_footer(ui)));
+                    let switch = panels::left_switcher(ui, &mut self.look, &self.session);
+                    let (look, s) = (&mut self.look, &mut self.session);
+                    let view = match s.workspace.left_view {
+                        LeftView::Files => self.explorer.show(ui, look, s),
+                        LeftView::Search => self.search.show(ui, look, s),
+                        LeftView::Tags => self.tags_pane.show(ui, look, s),
+                        LeftView::Bookmarks => self.bookmarks.show(ui, look, s),
+                    };
+                    switch.or(view)
+                })
             });
         borders(ctx, &r.response, &style);
         r.inner
@@ -287,29 +293,33 @@ impl App {
             return None;
         }
         let current = self.explorer.current().map(str::to_string);
-        let r = panel(egui::Panel::right("backlinks"))
+        let r = panel(mirror::side("backlinks", false))
             .resizable(true)
             .default_size(RIGHT_PANEL)
             .min_size(PANEL_MIN)
             .frame(look::frame(&style))
             .show(ui, |ui| {
-                let switch = panels::right_switcher(ui, &mut self.look, &self.session);
-                let (look, s) = (&mut self.look, &mut self.session);
-                let view = match s.workspace.right_view {
-                    RightView::Backlinks => self.backlinks.show(ui, look, s, current.as_deref()),
-                    // A PDF's outline and thumbnails, else the note's headings.
-                    RightView::Outline => match self.media_view.outline(ui, look, s) {
-                        Some(asks) => asks.into_iter().next().map(|crate::media::MediaAsk::Run(id, p)| Ask::Run(id, p)),
-                        None => panels::outline(ui, look, s),
-                    },
-                    RightView::Properties => self.properties.show(ui, look, s),
-                    RightView::Outgoing => self.outgoing.show(ui, look, s, current.as_deref()),
-                    RightView::LocalGraph => {
-                        *graph_ask = self.side_graph.show_side(ui, look, s);
-                        None
-                    }
-                };
-                switch.or(view)
+                mirror::from_right(ui, mirror::window(), |ui| {
+                    let switch = panels::right_switcher(ui, &mut self.look, &self.session);
+                    let (look, s) = (&mut self.look, &mut self.session);
+                    let view = match s.workspace.right_view {
+                        RightView::Backlinks => self.backlinks.show(ui, look, s, current.as_deref()),
+                        // A PDF's outline and thumbnails, else the note's headings.
+                        RightView::Outline => match self.media_view.outline(ui, look, s) {
+                            Some(asks) => {
+                                asks.into_iter().next().map(|crate::media::MediaAsk::Run(id, p)| Ask::Run(id, p))
+                            }
+                            None => panels::outline(ui, look, s),
+                        },
+                        RightView::Properties => self.properties.show(ui, look, s),
+                        RightView::Outgoing => self.outgoing.show(ui, look, s, current.as_deref()),
+                        RightView::LocalGraph => {
+                            *graph_ask = self.side_graph.show_side(ui, look, s);
+                            None
+                        }
+                    };
+                    switch.or(view)
+                })
             });
         borders(ctx, &r.response, &style);
         r.inner

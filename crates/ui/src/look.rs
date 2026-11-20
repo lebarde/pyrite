@@ -360,11 +360,18 @@ pub struct Look {
     atlas_epoch: u64,
     /// The atlas' fill ratio at the end of the last frame, and the scale it was drawn at.
     atlas_seen: (f32, f32),
+    /// The window's styles turned for a right-to-left language ([`Look::style`]), by the
+    /// address of the style turned (kept alive with it).
+    mirrored: std::collections::HashMap<usize, (Arc<ComputedStyle>, Arc<ComputedStyle>)>,
     /// Nodes asked for that are not in the style tree's vocabulary (tests check it stays
     /// empty: a theme must be able to reach every node the UI paints).
     #[cfg(test)]
     pub unknown: std::collections::BTreeSet<String>,
 }
+
+/// How many turned styles [`Look::style`] keeps before it starts again (a theme's change
+/// leaves old ones behind).
+const MIRRORED_KEPT: usize = 4096;
 
 impl Look {
     pub fn new(theme: Arc<Theme>) -> Self {
@@ -379,6 +386,7 @@ impl Look {
             next_system: None,
             atlas_epoch: 0,
             atlas_seen: (0.0, 0.0),
+            mirrored: std::collections::HashMap::new(),
             #[cfg(test)]
             unknown: Default::default(),
         }
@@ -478,7 +486,25 @@ impl Look {
             }
         }
         let root_class = [self.theme.scheme_class()];
-        self.cache.get_under(&self.theme, Node::with("app", &root_class), path)
+        let style = self.cache.get_under(&self.theme, Node::with("app", &root_class), path);
+        // A right-to-left window's boxes are turned (a panel's border on its other side), not
+        // what a note, a canvas or a graph holds: they go their own way.
+        let own_way = path.first().is_some_and(|n| matches!(n.tag, "editor" | "canvas" | "graph"));
+        if own_way || !crate::mirror::window() {
+            return style;
+        }
+        let key = Arc::as_ptr(&style) as usize;
+        match self.mirrored.get(&key) {
+            Some((from, turned)) if Arc::ptr_eq(from, &style) => Arc::clone(turned),
+            _ => {
+                if self.mirrored.len() > MIRRORED_KEPT {
+                    self.mirrored.clear();
+                }
+                let turned = Arc::new(style.mirrored());
+                self.mirrored.insert(key, (style, Arc::clone(&turned)));
+                turned
+            }
+        }
     }
 
     /// egui's own widgets (windows, buttons, text fields, scroll bars) from the theme, once

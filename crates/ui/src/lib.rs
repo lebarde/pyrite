@@ -48,6 +48,7 @@ pub mod panels;
 pub mod params;
 pub mod props;
 pub mod query_block;
+mod rows;
 pub mod settings;
 pub mod shell;
 mod spelling;

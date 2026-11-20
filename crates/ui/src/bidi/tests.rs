@@ -73,8 +73,8 @@ fn arabic_letters_are_joined_and_placed_from_the_right() {
     // its glyph between two letters).
     assert!(x[0] > x[1] && x[1] >= x[2] && x[2] >= x[3] && x[3] > x[5], "{x:?}");
     // Caret: before the first letter, at the right; at the end, at the left.
-    let first = caret_rect(g, &Bidi::from(&s), 0).left();
-    let last = caret_rect(g, &Bidi::from(&s), n).left();
+    let first = caret_rect(g, Some(&Bidi::from(&s)), 0).left();
+    let last = caret_rect(g, Some(&Bidi::from(&s)), n).left();
     assert!(first > last && first > x[0], "{first} {last}");
 }
 
@@ -84,12 +84,12 @@ fn a_click_puts_the_caret_by_the_side_it_lands_on() {
     let s = shown(&ctx, "אב גד", 300.0);
     let (g, b) = (&s.galley, Bidi::from(&s));
     let y = g.rows[0].pos.y + 5.0;
-    assert_eq!(hit(g, &b, pos2(299.0, y)), 0, "the right: the start");
-    assert_eq!(hit(g, &b, pos2(0.0, y)), 5, "the left: the end");
+    assert_eq!(hit(g, Some(&b), pos2(299.0, y)), 0, "the right: the start");
+    assert_eq!(hit(g, Some(&b), pos2(0.0, y)), 5, "the left: the end");
     // Each caret position is found again by a click on it.
     for c in 0..=5 {
-        let r = caret_rect(g, &b, c);
-        assert_eq!(hit(g, &b, r.center()), c);
+        let r = caret_rect(g, Some(&b), c);
+        assert_eq!(hit(g, Some(&b), r.center()), c);
     }
 }
 
@@ -98,9 +98,9 @@ fn the_selection_of_mixed_text_is_one_rectangle_per_direction() {
     let ctx = ctx();
     let s = shown(&ctx, "abc אבג", 300.0);
     // `c` and the first Hebrew letter: apart on screen.
-    let r = spans(&s.galley, &Bidi::from(&s), 2, 5, false);
+    let r = selection(&s.galley, Some(&Bidi::from(&s)), 2, 5, false);
     assert_eq!(r.len(), 2, "{r:?}");
-    let r = spans(&s.galley, &Bidi::from(&s), 0, 7, true);
+    let r = selection(&s.galley, Some(&Bidi::from(&s)), 0, 7, true);
     assert_eq!(r.len(), 2, "the text, and the line break's mark: {r:?}");
 }
 
@@ -152,4 +152,19 @@ fn the_plugin_puts_labels_in_order() {
     }
     assert_eq!(found.len(), 9);
     assert!(found[0] > found[4] && found[4] > found[5], "the first word on the right: {found:?}");
+}
+
+#[test]
+fn what_a_right_to_left_word_covers_is_its_whole_width() {
+    // The spell checker's wave and inline boxes take a range's extent from `rows::covered`; from
+    // the glyphs' left edges by index (`x_offset`), a Hebrew word's went backwards.
+    let ctx = ctx();
+    let s = shown(&ctx, "abc אבג def", 300.0);
+    let b = Bidi::from(&s);
+    let row = &s.galley.rows[0];
+    let parts = crate::rows::covered(row, 0, 4..7, |c| b.rtl(c));
+    assert_eq!(parts.len(), 1, "{parts:?}");
+    let x = lefts(&s.galley);
+    let (x0, x1) = parts[0];
+    assert!((x0 - x[6]).abs() < 0.5 && x1 > x[4] && x1 - x0 > 10.0, "{parts:?} {x:?}");
 }

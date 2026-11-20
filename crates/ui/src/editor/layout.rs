@@ -6,7 +6,6 @@
 use std::ops::Range;
 use std::sync::Arc;
 
-use egui::epaint::text::cursor::CCursor;
 use egui::epaint::text::{LayoutJob, TextWrapping};
 use egui::{Galley, Pos2, Rect, Vec2, vec2};
 use pyrite_engine::model::line::Direction;
@@ -263,21 +262,12 @@ impl Line {
     /// The caret rectangle (zero width) of a source offset, on screen.
     pub(super) fn caret_rect(&self, text: &str, off: usize) -> Rect {
         let c = self.cursor_of(text, off);
-        let galley = &self.layout.galley;
-        let r = match &self.layout.bidi {
-            Some(b) => crate::bidi::caret_rect(galley, b, c),
-            None => galley.pos_from_cursor(CCursor::new(c)),
-        };
-        r.translate(self.origin.to_vec2())
+        crate::bidi::caret_rect(&self.layout.galley, self.layout.bidi.as_deref(), c).translate(self.origin.to_vec2())
     }
 
     /// The galley character before which a click at screen point `p` puts the caret.
     pub(super) fn char_at(&self, p: Pos2) -> usize {
-        let galley = &self.layout.galley;
-        match &self.layout.bidi {
-            Some(b) => crate::bidi::hit(galley, b, (p - self.origin).to_pos2()),
-            None => galley.cursor_from_pos(p - self.origin).index.0,
-        }
+        crate::bidi::hit(&self.layout.galley, self.layout.bidi.as_deref(), (p - self.origin).to_pos2())
     }
 
     pub(crate) fn rect(&self) -> Rect {
@@ -398,18 +388,12 @@ fn inline_boxes(
     let mut out = Vec::new();
     for (range, style) in wanted {
         let pad = style.padding;
-        let mut at = 0usize;
-        for row in &galley.rows {
-            let glyphs = &row.row.glyphs;
-            let first = range.start.saturating_sub(at);
-            let last = range.end.saturating_sub(at).min(glyphs.len());
-            // Its glyphs' extent (right-to-left text has them in another order on screen).
-            if let Some(gs) = glyphs.get(first..last)
-                && let Some(a) = gs.first()
+        for (at, row) in crate::rows::rows(galley) {
+            // Its glyphs' extent on the row (right-to-left text has them in another order).
+            let parts = crate::rows::covered(row, at, range.clone(), |_| false);
+            if let (Some((x0, _)), Some((_, x1)), Some(a)) =
+                (parts.first().copied(), parts.last().copied(), row.row.glyphs.get(range.start.saturating_sub(at)))
             {
-                let (x0, x1) = gs
-                    .iter()
-                    .fold((f32::INFINITY, f32::NEG_INFINITY), |(lo, hi), g| (lo.min(g.pos.x), hi.max(g.max_x())));
                 let top = a.pos.y - a.font_face_ascent;
                 let r = Rect::from_min_max(
                     row.pos + vec2(x0 - pad.left, top - pad.top),
@@ -417,8 +401,7 @@ fn inline_boxes(
                 );
                 out.push((r, Arc::clone(style)));
             }
-            at = at.saturating_add(row.char_count_including_newline().0);
-            if at >= range.end {
+            if at.saturating_add(row.char_count_including_newline().0) >= range.end {
                 break;
             }
         }

@@ -69,16 +69,9 @@ pub(super) fn paint_math(painter: &egui::Painter, at: Pos2, m: &Painted) {
 
 /// The baseline position of galley character `c`, from the galley's top-left.
 pub(super) fn baseline_of(galley: &Galley, c: usize) -> Option<Pos2> {
-    let mut at = 0usize;
-    for row in &galley.rows {
-        let n = row.row.glyphs.len();
-        if c < at.saturating_add(n) {
-            let g = row.row.glyphs.get(c.saturating_sub(at))?;
-            return Some(row.pos + g.pos.to_vec2());
-        }
-        at = at.saturating_add(row.char_count_including_newline().0);
-    }
-    None
+    let (start, row) = crate::rows::row_holding(galley, c)?;
+    let g = row.row.glyphs.get(c.saturating_sub(start))?;
+    Some(row.pos + g.pos.to_vec2())
 }
 
 /// Where an icon drawn in the text at character `c` is centred, from the galley's top: half a
@@ -102,31 +95,10 @@ pub(super) fn paint_selection(
     fill: egui::Color32,
 ) {
     let (a, b) = (line.cursor_of(text, from), line.cursor_of(text, to));
-    if let Some(bidi) = &line.layout.bidi {
-        // Right-to-left text: the characters' rectangles, apart where directions mix.
-        let eol = to_eol && b >= line.galley().end().index.0;
-        for r in crate::bidi::spans(line.galley(), bidi, a, b, eol) {
-            painter.rect_filled(r.translate(line.origin.to_vec2()), 2.0, fill);
-        }
-        return;
-    }
-    let mut idx = 0usize;
-    for row in &line.galley().rows {
-        let n = row.char_count_including_newline().0;
-        let (r0, r1) = (idx, idx.saturating_add(row.char_count_excluding_newline().0));
-        idx = idx.saturating_add(n);
-        let (s0, s1) = (a.max(r0), b.min(r1));
-        let last_row = idx >= b && b <= r1;
-        if s0 > s1 || (s0 == s1 && !(to_eol && last_row)) {
-            continue;
-        }
-        let x0 = row.pos.x + row.x_offset(s0.saturating_sub(r0).into());
-        let mut x1 = row.pos.x + row.x_offset(s1.saturating_sub(r0).into());
-        if to_eol && b >= r1 && idx >= line.galley().end().index.0 {
-            x1 += 6.0;
-        }
-        let rect = Rect::from_min_max(pos2(x0, row.pos.y), pos2(x1, row.pos.y + row.row.size.y));
-        painter.rect_filled(rect.translate(line.origin.to_vec2()), 2.0, fill);
+    let galley = line.galley();
+    let eol = to_eol && b >= galley.end().index.0;
+    for r in crate::bidi::selection(galley, line.layout.bidi.as_deref(), a, b, eol) {
+        painter.rect_filled(r.translate(line.origin.to_vec2()), 2.0, fill);
     }
 }
 

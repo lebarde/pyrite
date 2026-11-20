@@ -117,22 +117,15 @@ impl Spelling {
 /// The wavy line under the characters `range` of a line's source, one piece a row.
 pub(super) fn paint_wave(painter: &egui::Painter, line: &Line, text: &str, range: &Range<usize>, color: Color32) {
     let (a, b) = (line.cursor_of(text, range.start), line.cursor_of(text, range.end));
-    let mut index = 0usize;
-    for row in &line.galley().rows {
-        let start = index;
-        let end = start.saturating_add(row.char_count_excluding_newline().0);
-        index = index.saturating_add(row.char_count_including_newline().0);
-        let (from, to) = (a.max(start), b.min(end));
-        if from >= to {
-            continue;
-        }
-        let x = |at: usize| row.pos.x + row.x_offset(at.saturating_sub(start).into());
+    let bidi = line.layout.bidi.as_deref();
+    let origin = line.origin.to_vec2();
+    for (start, row) in crate::rows::rows(line.galley()) {
+        let rtl = |c: usize| bidi.is_some_and(|b| b.rtl(c));
         let y = row.pos.y + row.row.size.y;
-        let origin = line.origin.to_vec2();
-        painter.add(egui::Shape::line(
-            wave(x(from), x(to), y).into_iter().map(|p| p + origin).collect(),
-            Stroke::new(1.0, color),
-        ));
+        for (x0, x1) in crate::rows::covered(row, start, a..b, rtl) {
+            let points = wave(row.pos.x + x0, row.pos.x + x1, y);
+            painter.add(egui::Shape::line(points.into_iter().map(|p| p + origin).collect(), Stroke::new(1.0, color)));
+        }
     }
 }
 

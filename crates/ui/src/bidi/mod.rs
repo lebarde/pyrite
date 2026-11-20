@@ -8,7 +8,7 @@
 //!
 //! - The editor lays out its lines this way ([`lay_out`]) and keeps, for each character,
 //!   whether it is shown right to left: its caret, clicks and selection follow ([`caret_rect`],
-//!   [`hit`], [`spans`]).
+//!   [`hit`], [`selection`]).
 //! - Every other text the window paints (labels, buttons, lists, fields) is put in order once
 //!   painted, by an egui plugin ([`install`]) that swaps the galley of each text shape holding
 //!   right-to-left characters. Their widgets measured the text as egui laid it out: the same
@@ -20,12 +20,15 @@ mod shape;
 use std::collections::HashMap;
 use std::sync::{Arc, Weak};
 
+use egui::epaint::text::PlacedRow;
 use egui::epaint::text::cursor::CCursor;
 use egui::{Galley, Pos2, Rect, Shape, pos2};
 use pyrite_engine::model::line::Direction;
 
 pub(crate) use order::has_rtl;
 pub(crate) use shape::{Request, lay_out};
+
+use crate::rows::{covered, rows};
 
 /// How a line laid out by [`lay_out`] shows its characters: what its caret needs.
 #[derive(Clone, Debug, Default)]
@@ -147,17 +150,15 @@ fn request_for(g: &Galley) -> Request<'_> {
     }
 }
 
-/// Each row of `galley` with the galley index of its first character.
-fn rows(galley: &Galley) -> impl Iterator<Item = (usize, &egui::epaint::text::PlacedRow)> {
-    galley.rows.iter().scan(0usize, |at, row| {
-        let start = *at;
-        *at = at.saturating_add(row.char_count_including_newline().0);
-        Some((start, row))
-    })
+impl Bidi {
+    /// Whether character `c` is shown right to left (past the text: the line's way).
+    pub(crate) fn rtl(&self, c: usize) -> bool {
+        self.rtl.get(c).copied().unwrap_or(self.base_rtl)
+    }
 }
 
 /// The row of `galley` the caret before character `c` is on, and its first character.
-fn row_of(galley: &Galley, c: usize) -> Option<(usize, &egui::epaint::text::PlacedRow)> {
+fn caret_row(galley: &Galley, c: usize) -> Option<(usize, &PlacedRow)> {
     let last = galley.rows.len().saturating_sub(1);
     rows(galley).enumerate().find_map(|(i, (start, row))| {
         let end = start.saturating_add(row.row.glyphs.len());
@@ -165,52 +166,45 @@ fn row_of(galley: &Galley, c: usize) -> Option<(usize, &egui::epaint::text::Plac
     })
 }
 
-/// The caret before character `c` (zero wide, the row's height), from the galley's top-left:
-/// at the side of the character after it where its writing starts (a right-to-left one's
-/// right), at the end of the row's last character past a row's end.
-pub(crate) fn caret_rect(galley: &Galley, bidi: &Bidi, c: usize) -> Rect {
-    let Some((start, row)) = row_of(galley, c) else { return galley.pos_from_cursor(CCursor::new(c)) };
+/// The caret before character `c` (zero wide, the row's height), from the galley's top-left.
+/// In a line laid out by [`lay_out`] (`bidi`): at the side of the character after it where
+/// its writing starts (a right-to-left one's right), past a row's end at the end of its last
+/// character. Else where egui puts it.
+pub(crate) fn caret_rect(galley: &Galley, bidi: Option<&Bidi>, c: usize) -> Rect {
+    let Some((bidi, (start, row))) = bidi.zip(caret_row(galley, c)) else {
+        return galley.pos_from_cursor(CCursor::new(c));
+    };
     let glyphs = &row.row.glyphs;
-    let rtl = |i: usize| bidi.rtl.get(i).copied().unwrap_or(bidi.base_rtl);
     let k = c.saturating_sub(start);
     let x = match (glyphs.get(k), k.checked_sub(1).and_then(|p| glyphs.get(p))) {
-        (Some(g), _) => {
-            if rtl(c) {
-                g.max_x()
-            } else {
-                g.pos.x
-            }
-        }
-        (None, Some(g)) => {
-            if rtl(c.saturating_sub(1)) {
-                g.pos.x
-            } else {
-                g.max_x()
-            }
-        }
+        (Some(g), _) if bidi.rtl(c) => g.max_x(),
+        (Some(g), _) => g.pos.x,
+        (None, Some(g)) if bidi.rtl(c.saturating_sub(1)) => g.pos.x,
+        (None, Some(g)) => g.max_x(),
         (None, None) => 0.0,
     };
     let top = row.pos.y;
     Rect::from_min_max(pos2(row.pos.x + x, top), pos2(row.pos.x + x, top + row.row.size.y))
 }
 
-/// The character before which a click at `p` (from the galley's top-left) puts the caret: the
-/// nearest edge of a character on the row under it, by the side it is on.
-pub(crate) fn hit(galley: &Galley, bidi: &Bidi, p: Pos2) -> usize {
-    let mut best: Option<(usize, &egui::epaint::text::PlacedRow)> = None;
+/// The character before which a click at `p` (from the galley's top-left) puts the caret. In
+/// a line laid out by [`lay_out`]: the nearest edge of a character on the row under it, by
+/// the side it is on. Else where egui puts it.
+pub(crate) fn hit(galley: &Galley, bidi: Option<&Bidi>, p: Pos2) -> usize {
+    let Some(bidi) = bidi else { return galley.cursor_from_pos(p.to_vec2()).index.0 };
+    let mut under: Option<(usize, &PlacedRow)> = None;
     for (start, row) in rows(galley) {
-        best = Some((start, row));
+        under = Some((start, row));
         if p.y < row.pos.y + row.row.size.y {
             break;
         }
     }
-    let Some((start, row)) = best else { return 0 };
+    let Some((start, row)) = under else { return 0 };
     let x = p.x - row.pos.x;
     let mut nearest = (f32::INFINITY, start);
     for (k, g) in row.row.glyphs.iter().enumerate() {
         let c = start.saturating_add(k);
-        let rtl = bidi.rtl.get(c).copied().unwrap_or(false);
-        let (left, right) = if rtl { (c.saturating_add(1), c) } else { (c, c.saturating_add(1)) };
+        let (left, right) = if bidi.rtl(c) { (c.saturating_add(1), c) } else { (c, c.saturating_add(1)) };
         for (edge, at) in [(g.pos.x, left), (g.max_x(), right)] {
             let d = (edge - x).abs();
             if d < nearest.0 {
@@ -221,39 +215,27 @@ pub(crate) fn hit(galley: &Galley, bidi: &Bidi, p: Pos2) -> usize {
     nearest.1
 }
 
-/// The selection of characters `from..to` on each row of `galley`: the rectangles around its
-/// characters (one or more on a row, where directions mix), from the galley's top-left; with
-/// `to_eol`, a mark past the end of the last row's text (the line break is selected).
-pub(crate) fn spans(galley: &Galley, bidi: &Bidi, from: usize, to: usize, to_eol: bool) -> Vec<Rect> {
+/// The selection of characters `from..to` of `galley`, from its top-left: on each row, the
+/// rectangles around them (more than one where directions mix, in a line laid out by
+/// [`lay_out`]); with `to_eol`, a mark past the end of the last row's text (the line break is
+/// selected: on its left in a right-to-left line).
+pub(crate) fn selection(galley: &Galley, bidi: Option<&Bidi>, from: usize, to: usize, to_eol: bool) -> Vec<Rect> {
     /// How wide the mark of a selected line break is.
     const EOL: f32 = 6.0;
+    let rtl = |c: usize| bidi.is_some_and(|b| b.rtl(c));
     let mut out = Vec::new();
     let last = galley.rows.len().saturating_sub(1);
     for (i, (start, row)) in rows(galley).enumerate() {
-        let glyphs = &row.row.glyphs;
-        let end = start.saturating_add(glyphs.len());
-        let mut xs: Vec<(f32, f32)> = (from.max(start)..to.min(end))
-            .filter_map(|c| glyphs.get(c.saturating_sub(start)))
-            .map(|g| (g.pos.x, g.max_x()))
-            .collect();
-        xs.sort_by(|a, b| a.0.total_cmp(&b.0));
-        let mut merged: Vec<(f32, f32)> = Vec::new();
-        for (a, b) in xs {
-            match merged.last_mut() {
-                Some(m) if a <= m.1 + 0.5 => m.1 = m.1.max(b),
-                _ => merged.push((a, b)),
-            }
-        }
+        let end = start.saturating_add(row.row.glyphs.len());
+        let mut parts = covered(row, start, from..to, rtl);
         if to_eol && i == last && to >= end && from <= end {
-            let (lo, hi) = glyphs
-                .iter()
-                .fold((f32::INFINITY, f32::NEG_INFINITY), |(lo, hi), g| (lo.min(g.pos.x), hi.max(g.max_x())));
-            let (lo, hi) = if lo.is_finite() { (lo, hi) } else { (0.0, 0.0) };
-            merged.push(if bidi.base_rtl { (lo - EOL, lo) } else { (hi, hi + EOL) });
+            let text = covered(row, start, start..end, |_| false);
+            let (lo, hi) = (text.first().map_or(0.0, |p| p.0), text.last().map_or(0.0, |p| p.1));
+            parts.push(if bidi.is_some_and(|b| b.base_rtl) { (lo - EOL, lo) } else { (hi, hi + EOL) });
         }
         let (top, h) = (row.pos.y, row.row.size.y);
         out.extend(
-            merged.into_iter().map(|(a, b)| Rect::from_min_max(pos2(row.pos.x + a, top), pos2(row.pos.x + b, top + h))),
+            parts.into_iter().map(|(a, b)| Rect::from_min_max(pos2(row.pos.x + a, top), pos2(row.pos.x + b, top + h))),
         );
     }
     out

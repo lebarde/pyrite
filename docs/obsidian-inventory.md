@@ -42,10 +42,10 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | A list item cycled: line, list item, to-do, done | done (2026-11-20, `Mod+Shift+0`) | `format.cycleList` | done |
 | Fold more, fold less (one level at a time) | done (2026-11-20) | `format.foldMore`, `format.foldLess` | done |
 | Highlight colours (1.14) | one highlight | `format.highlightColor` | M (syntax to observe) |
-| A URL pasted over a selection makes a link (1.11) | pasted as text | `edit.pasteUrl` | S |
+| A URL pasted over a selection makes a link (1.11) | done (2026-11-20): `Mod+V` over text on one line, `[text](https://…)` | `edit.paste` | done |
 | A table's row or column duplicated | done (2026-11-20) | `table.duplicateRow`, `table.duplicateColumn` | done |
 | The context menu opened at the caret, from the keyboard | the mouse's right click | `editor.contextMenu` | S |
-| The properties folded | always open | `props.toggleFold` | S |
+| The properties folded | done (2026-11-20): their heading folds them, per tab | `props.toggleFold` | done |
 | An alias added | done (2026-11-20) | `props.addAlias` | done |
 | The properties cleared | done (2026-11-20) | `props.clear` | done |
 | Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | absent | `props.markdownLinks`, `props.deleteEverywhere` | M, S |
@@ -56,12 +56,12 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Default file to open (1.11), attachments deleted with the note (1.12) | absent | `files.setDefaultFile`, `files.setDeleteAttachments` | S |
 | Backlinks at the foot of the note | in the side panel | `link.setBacklinksInDocument` | M |
 | `unique`, `choose-vault`, append under a heading (URI) | absent | `uri.unique`, `uri.chooseVault`, `uri.appendHeading` | S |
-| A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | a heading and a block done (2026-11-20); all tabs and the search left | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | S left |
+| A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | a heading, a block, all tabs done (2026-11-20); the search left | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | S left |
 | Backlinks from canvases (1.12) | notes only | `canvas.backlinks` | M |
-| Search by relevance, ignoring accents (1.15.1) | absent | `search.sortRelevance`, `search.setIgnoreAccents` | M, S |
+| Search by relevance, ignoring accents (1.15.1) | ignoring accents done (2026-11-20); relevance left | `search.sortRelevance`, `search.setIgnoreAccents` | M, done |
 | Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | absent | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | M, S, M |
 | Footnotes view (1.9) | footnotes rendered, no view | `workspace.showFootnotes` | S |
-| Focus the tab group left, right, above or below | the next pane only | `workspace.focusGroup` | S |
+| Focus the tab group left, right, above or below | done (2026-11-20) | `workspace.focusGroup` | done |
 | A tab moved to a new window | one window (gap #9) | `workspace.moveToWindow` | L |
 | The window kept on top | absent | `window.toggleAlwaysOnTop` | S |
 | Default mode for new tabs (editing or reading) | editing | `editor.setDefaultMode` | S |
@@ -149,7 +149,7 @@ The query language is covered (operators, property searches, regex, `query` bloc
 | Copy the results | done (2026-11-11): the notes found, in the pane's order, as links (written as new links are), paths or names, with their lines if asked | `search.copyResults` | done |
 | Search the selected text | done (2026-11-11): the selection as an exact phrase (Mod+Shift+F also takes the selection, as before) | `search.selection` | done |
 | Recent searches | done (2026-11-11): the last ten, most recent first, kept when Enter is pressed or a result opened; offered while the field is empty; cleared from their header | `search.recent` | done |
-| After 1.8.10: by relevance, ignoring accents (1.15.1) | absent | gap #33 | S |
+| After 1.8.10: by relevance, ignoring accents (1.15.1) | ignoring accents done (2026-11-20, `search.setIgnoreAccents`); relevance left | gap #33 | M |
 
 ## Canvas (gap #30)
 

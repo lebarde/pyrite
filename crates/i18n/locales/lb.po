@@ -4099,3 +4099,35 @@ msgstr "Vu riets no lénks"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "D’Eegeschafte vun der Notiz fänken op der rietser Säit un. Eng Zeil follegt der Richtung vun hirem éischte Buschtaf (Arabesch an Hebräesch vu riets), eng Zeil ouni Buschtaf där vun der Zeil virdrun"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Eegeschaften zesummeklappen"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Op d'Nopeschfënster goen"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "All Tabs als Lieszeechen"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Akzenter ignoréieren"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Fënster lénks"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Fënster riets"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Fënster driwwer"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Fënster drënner"

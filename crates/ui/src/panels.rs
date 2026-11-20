@@ -382,6 +382,7 @@ impl SearchPane {
                 ("search.setExplain", "info", "Explain Search Term", o.explain),
                 ("search.setCollapsed", "fold-all", "Collapse Results", o.collapsed),
                 ("search.setContext", "eye", "Show More Context", o.context),
+                ("search.setIgnoreAccents", "type", "Ignore Accents", o.ignore_accents),
             ];
             for (id, icon, label, on) in toggles {
                 if icon_button(ui, look, EXPLORER, icon, tr(label), "", Some(on)).clicked() {

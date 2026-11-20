@@ -206,6 +206,15 @@ impl App {
                 .iter()
                 .map(|(l, k)| (*l, json!({"keep": k})))
                 .collect(),
+            "workspace.focusGroup" => [
+                ("Pane on the Left", "left"),
+                ("Pane on the Right", "right"),
+                ("Pane Above", "up"),
+                ("Pane Below", "down"),
+            ]
+            .iter()
+            .map(|(l, side)| (*l, json!({"side": side})))
+            .collect(),
             "diagram.insert" => crate::bars::DIAGRAMS.iter().map(|(l, k)| (*l, json!({"kind": k}))).collect(),
             _ => Vec::new(),
         };

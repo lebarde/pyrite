@@ -4096,3 +4096,35 @@ msgstr "De dreta a esquerra"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Les propietats de la nota van des de la dreta. Una línia segueix el sentit de la seva primera lletra (l’àrab i l’hebreu des de la dreta), i una línia sense lletres, el de la línia anterior"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Plega les propietats"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Enfoca la subfinestra veïna"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Afegeix totes les pestanyes als marcadors"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Ignora els accents"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Subfinestra de l'esquerra"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Subfinestra de la dreta"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Subfinestra de dalt"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Subfinestra de baix"

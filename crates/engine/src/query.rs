@@ -92,7 +92,7 @@ pub enum Expr {
     Term {
         field: Field,
         pat: Pat,
-        case_sensitive: bool,
+        compare: Compare,
     },
     /// The group must match inside one unit of the text.
     Within(Unit, Box<Expr>),
@@ -103,11 +103,64 @@ pub enum Expr {
     },
 }
 
+/// How a text term is compared with the text: case aside or not, accents aside or not.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Compare {
+    pub case_sensitive: bool,
+    /// `é`, `è`, `ê` and `e` are the same letter (Settings of the search pane, as Obsidian
+    /// 1.15.1's Ignore Diacritics): accents and other combining marks are left out.
+    pub ignore_accents: bool,
+}
+
+impl Compare {
+    /// Case as written, accents aside or not.
+    pub fn case(case_sensitive: bool) -> Compare {
+        Compare { case_sensitive, ignore_accents: false }
+    }
+
+    /// The text as compared.
+    fn fold(self, s: &str) -> String {
+        let mut out = String::with_capacity(s.len());
+        let mut buf = Vec::new();
+        for c in s.chars() {
+            self.fold_char(c, &mut buf);
+            out.extend(buf.iter());
+        }
+        out
+    }
+
+    /// The characters `c` is compared as, in `out` (none for an accent written apart).
+    fn fold_char(self, c: char, out: &mut Vec<char>) {
+        out.clear();
+        let mut push = |c: char| {
+            if self.case_sensitive {
+                out.push(c);
+            } else {
+                out.extend(c.to_lowercase());
+            }
+        };
+        if self.ignore_accents {
+            unicode_normalization::char::decompose_canonical(c, |d| {
+                if !unicode_normalization::char::is_combining_mark(d) {
+                    push(d);
+                }
+            });
+        } else {
+            push(c);
+        }
+    }
+
+    /// Whether the text is compared as written.
+    fn exact(self) -> bool {
+        self.case_sensitive && !self.ignore_accents
+    }
+}
+
 /// A parsed query.
 #[derive(Clone, Debug)]
 pub struct Query {
     pub expr: Expr,
-    pub case_sensitive: bool,
+    pub compare: Compare,
     /// Why part of the query was not understood (e.g. an invalid regular expression), if so.
     pub error: Option<String>,
 }
@@ -254,7 +307,7 @@ struct Parser {
 #[derive(Clone, Copy)]
 struct Scope {
     field: Field,
-    case_sensitive: bool,
+    compare: Compare,
     depth: usize,
 }
 
@@ -321,8 +374,12 @@ impl Parser {
                 "path" => self.primary(Scope { field: Field::Path, ..inner }),
                 "content" => self.primary(Scope { field: Field::Content, ..inner }),
                 "tag" => self.primary(Scope { field: Field::Tag, ..inner }),
-                "match-case" => self.primary(Scope { case_sensitive: true, ..inner }),
-                "ignore-case" => self.primary(Scope { case_sensitive: false, ..inner }),
+                "match-case" => {
+                    self.primary(Scope { compare: Compare { case_sensitive: true, ..inner.compare }, ..inner })
+                }
+                "ignore-case" => {
+                    self.primary(Scope { compare: Compare { case_sensitive: false, ..inner.compare }, ..inner })
+                }
                 other => {
                     let unit = match other {
                         "line" => Unit::Line,
@@ -349,10 +406,10 @@ impl Parser {
                     }
                     Box::new(e)
                 });
-                Some(Expr::Property { name: fold(&name, false), value })
+                Some(Expr::Property { name: name.to_lowercase(), value })
             }
             Tok::Phrase(t) | Tok::Word(t) => self.term(sc, Pat::Text(t)),
-            Tok::Regex(r) => match regex(&r, !sc.case_sensitive) {
+            Tok::Regex(r) => match regex(&r, !sc.compare.case_sensitive) {
                 Ok(re) => self.term(sc, Pat::Regex(re)),
                 Err(e) => {
                     self.error = Some(e);
@@ -372,23 +429,23 @@ impl Parser {
                 if t.is_empty() {
                     return None;
                 }
-                Pat::Text(fold(&t, sc.case_sensitive))
+                Pat::Text(sc.compare.fold(&t))
             }
             re => re,
         };
         self.terms = self.terms.saturating_add(1);
-        Some(Expr::Term { field: sc.field, pat, case_sensitive: sc.case_sensitive })
+        Some(Expr::Term { field: sc.field, pat, compare: sc.compare })
     }
 }
 
-/// Where `query` occurs in `text`, as byte ranges of `text`, not overlapping. Without case,
-/// the characters are compared lowercased one by one on the text itself: lowercasing the whole
-/// line first moves the offsets after a character whose lowercase is longer (`İ`).
-pub fn occurrences(text: &str, query: &str, case_sensitive: bool) -> Vec<(usize, usize)> {
-    if case_sensitive {
+/// Where `query` occurs in `text`, as byte ranges of `text`, not overlapping. Without case or
+/// accents, the characters are compared folded one by one on the text itself: folding the whole
+/// line first moves the offsets after a character whose fold is longer (`İ`, `é` apart).
+pub fn occurrences(text: &str, query: &str, compare: Compare) -> Vec<(usize, usize)> {
+    if compare.exact() {
         return text.match_indices(query).map(|(i, m)| (i, i + m.len())).collect();
     }
-    let want: Vec<char> = query.chars().flat_map(char::to_lowercase).collect();
+    let want: Vec<char> = compare.fold(query).chars().collect();
     if want.is_empty() {
         return Vec::new();
     }
@@ -400,8 +457,14 @@ pub fn occurrences(text: &str, query: &str, case_sensitive: bool) -> Vec<(usize,
         }
         let mut got = 0usize;
         let mut end = None;
+        let mut folded = Vec::new();
         for (j, c) in text.get(start..).unwrap_or("").char_indices() {
-            for lc in c.to_lowercase() {
+            compare.fold_char(c, &mut folded);
+            if got == 0 && folded.is_empty() {
+                // An accent written apart doesn't start a match.
+                break;
+            }
+            for &lc in &folded {
                 if want.get(got) == Some(&lc) {
                     got += 1;
                 } else {
@@ -425,15 +488,11 @@ pub fn occurrences(text: &str, query: &str, case_sensitive: bool) -> Vec<(usize,
     out
 }
 
-fn fold(s: &str, case_sensitive: bool) -> String {
-    if case_sensitive { s.to_string() } else { s.to_lowercase() }
-}
-
 impl Pat {
-    fn found(&self, hay: &str, case_sensitive: bool) -> bool {
+    fn found(&self, hay: &str, compare: Compare) -> bool {
         match self {
-            Pat::Text(t) if case_sensitive => hay.contains(t.as_str()),
-            Pat::Text(t) => hay.to_lowercase().contains(t.as_str()),
+            Pat::Text(t) if compare.exact() => hay.contains(t.as_str()),
+            Pat::Text(t) => compare.fold(hay).contains(t.as_str()),
             Pat::Regex(re) => re.is_match(hay),
         }
     }
@@ -508,13 +567,13 @@ impl Expr {
             Expr::And(all) => all.iter().all(|e| e.eval(cx)),
             Expr::Or(any) => any.iter().any(|e| e.eval(cx)),
             Expr::Not(e) => !e.eval(cx),
-            Expr::Term { field, pat, case_sensitive } => match field {
-                Field::Content => pat.found(cx.text, *case_sensitive),
-                Field::Path => pat.found(cx.c.path, *case_sensitive),
-                Field::File => pat.found(cx.c.name, *case_sensitive),
+            Expr::Term { field, pat, compare } => match field {
+                Field::Content => pat.found(cx.text, *compare),
+                Field::Path => pat.found(cx.c.path, *compare),
+                Field::File => pat.found(cx.c.name, *compare),
                 Field::Tag => cx.c.tags.iter().any(|tag| match pat {
                     Pat::Text(t) => {
-                        let tag = fold(tag, *case_sensitive);
+                        let tag = compare.fold(tag);
                         tag == *t || tag.strip_prefix(t.as_str()).is_some_and(|r| r.starts_with('/'))
                     }
                     Pat::Regex(re) => re.is_match(tag),
@@ -544,21 +603,21 @@ impl Expr {
     }
 
     /// The text patterns that are looked for (not excluded), for highlighting.
-    fn content_pats<'a>(&'a self, out: &mut Vec<(&'a Pat, bool)>) {
+    fn content_pats<'a>(&'a self, out: &mut Vec<(&'a Pat, Compare)>) {
         match self {
             Expr::And(v) | Expr::Or(v) => v.iter().for_each(|e| e.content_pats(out)),
             Expr::Not(_) | Expr::Property { .. } => {}
-            Expr::Term { field: Field::Content, pat, case_sensitive } => out.push((pat, *case_sensitive)),
+            Expr::Term { field: Field::Content, pat, compare } => out.push((pat, *compare)),
             Expr::Term { .. } => {}
             Expr::Within(_, e) => e.content_pats(out),
         }
     }
 
-    fn name_pats<'a>(&'a self, out: &mut Vec<(&'a Pat, bool)>) {
+    fn name_pats<'a>(&'a self, out: &mut Vec<(&'a Pat, Compare)>) {
         match self {
             Expr::And(v) | Expr::Or(v) => v.iter().for_each(|e| e.name_pats(out)),
             Expr::Not(_) | Expr::Property { .. } => {}
-            Expr::Term { field: Field::Content | Field::File, pat, case_sensitive } => out.push((pat, *case_sensitive)),
+            Expr::Term { field: Field::Content | Field::File, pat, compare } => out.push((pat, *compare)),
             Expr::Term { .. } => {}
             Expr::Within(_, e) => e.name_pats(out),
         }
@@ -576,7 +635,7 @@ impl Expr {
             Expr::And(items) => group("all", items),
             Expr::Or(items) => group("any", items),
             Expr::Not(e) => json!({"op": "not", "children": [e.explain()]}),
-            Expr::Term { field, pat, case_sensitive } => {
+            Expr::Term { field, pat, compare } => {
                 let op = match field {
                     Field::Content => "text",
                     Field::Path => "path",
@@ -587,7 +646,13 @@ impl Expr {
                     Pat::Text(t) => format!("\"{t}\""),
                     Pat::Regex(r) => format!("/{}/", r.as_str()),
                 };
-                json!({"op": op, "value": value, "caseSensitive": case_sensitive})
+                let mut term = json!({"op": op, "value": value, "caseSensitive": compare.case_sensitive});
+                if compare.ignore_accents
+                    && let Some(o) = term.as_object_mut()
+                {
+                    o.insert("ignoreAccents".into(), json!(true));
+                }
+                term
             }
             Expr::Within(unit, e) => {
                 let op = match unit {
@@ -610,8 +675,14 @@ impl Expr {
 
 impl Query {
     pub fn parse(q: &str, case_sensitive: bool) -> Query {
+        Query::parse_with(q, Compare::case(case_sensitive))
+    }
+
+    /// [`Query::parse`], its text terms compared as `compare` says (`match-case:` and
+    /// `ignore-case:` still change the case).
+    pub fn parse_with(q: &str, compare: Compare) -> Query {
         let mut p = Parser { toks: tokenize(q), at: 0, terms: 0, error: None };
-        let sc = Scope { field: Field::Content, case_sensitive, depth: 0 };
+        let sc = Scope { field: Field::Content, compare, depth: 0 };
         let mut alts = Vec::new();
         // A stray `)` ends `or` early: skip it and go on.
         while p.at < p.toks.len() {
@@ -621,7 +692,7 @@ impl Query {
             }
         }
         let expr = if alts.len() == 1 { alts.pop().unwrap_or(Expr::And(Vec::new())) } else { Expr::And(alts) };
-        Query { expr, case_sensitive, error: p.error }
+        Query { expr, compare, error: p.error }
     }
 
     /// The query as a tree a window puts in words (Obsidian's "Explain search term"): each
@@ -667,17 +738,17 @@ impl Query {
         let mut pats = Vec::new();
         self.expr.content_pats(&mut pats);
         let mut out = Vec::new();
-        for (pat, case_sensitive) in pats {
+        for (pat, compare) in pats {
             match pat {
                 Pat::Regex(re) => {
                     out.extend(re.find_iter(line).filter(|m| !m.is_empty()).take(max).map(|m| (m.start(), m.end())));
                 }
                 Pat::Text(t) => {
-                    let hay = fold(line, case_sensitive);
-                    // Lowercasing can change byte lengths: only highlight when it didn't.
-                    if hay.len() != line.len() {
-                        // Placed character by character in the line as written.
-                        out.extend(occurrences(line, t, case_sensitive).into_iter().take(max));
+                    let hay = compare.fold(line);
+                    // Folding can change byte lengths: then the hits are placed character by
+                    // character in the line as written.
+                    if compare.ignore_accents || hay.len() != line.len() {
+                        out.extend(occurrences(line, t, compare).into_iter().take(max));
                         continue;
                     }
                     out.extend(hay.match_indices(t.as_str()).take(max).map(|(i, m)| (i, i.saturating_add(m.len()))));
@@ -713,6 +784,27 @@ mod tests {
 
     fn note<'a>(text: &'a str, tags: &'a [String], props: &'a BTreeMap<String, PropValue>) -> Candidate<'a> {
         Candidate { path: "work/Plan.md", name: "Plan", text, tags, properties: props }
+    }
+
+    /// Accents aside, `e` finds `é` and `ê`, a word written with its accent apart (`e` and
+    /// U+0301) too, and the places found are the text's own bytes; case stays as asked.
+    #[test]
+    fn accents_can_be_left_aside() {
+        let plain = Compare { case_sensitive: false, ignore_accents: true };
+        let text = "Été, fête et cafe\u{301}!";
+        assert_eq!(occurrences(text, "ete", plain), vec![(0, 5), (8, 12)], "in Été and in fête");
+        assert_eq!(occurrences(text, "fete", plain), vec![(7, 12)]);
+        assert_eq!(occurrences(text, "café", plain), vec![(16, 20)], "the accent apart counts in the place");
+        assert!(occurrences(text, "ete", Compare::case(false)).is_empty());
+        let exact = Compare { case_sensitive: true, ignore_accents: true };
+        assert_eq!(occurrences(text, "ete", exact), vec![(8, 12)], "case as written: É isn't e");
+        assert_eq!(occurrences(text, "Ete", exact), vec![(0, 5)]);
+        let (tags, props) = (Vec::new(), BTreeMap::new());
+        let q = Query::parse_with("fete", plain);
+        assert!(q.matches(&note(text, &tags, &props)));
+        assert_eq!(q.hits(text), vec![(7, 12)]);
+        assert!(!Query::parse("fete", false).matches(&note(text, &tags, &props)));
+        assert_eq!(q.explain()["ignoreAccents"], serde_json::json!(true));
     }
 
     #[test]

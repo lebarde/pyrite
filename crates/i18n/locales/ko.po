@@ -4076,3 +4076,35 @@ msgstr "오른쪽에서 왼쪽으로"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "노트의 속성은 오른쪽부터 표시됩니다. 줄은 첫 글자의 방향을 따르고(아랍어와 히브리어는 오른쪽부터), 글자가 없는 줄은 앞 줄의 방향을 따릅니다"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "속성 접기"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "인접 창으로 이동"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "모든 탭 북마크"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "악센트 무시"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "왼쪽 창"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "오른쪽 창"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "위쪽 창"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "아래쪽 창"

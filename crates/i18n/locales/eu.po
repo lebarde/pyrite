@@ -4096,3 +4096,35 @@ msgstr "Eskuinetik ezkerrera"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Oharraren propietateak eskuinetik doaz. Lerro batek bere lehen letraren norabidea jarraitzen du (arabiera eta hebreera eskuinetik), eta letrarik gabeko lerro batek aurreko lerroarena"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Tolestu propietateak"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Fokuratu ondoko panela"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Gehitu fitxa guztiak laster-marketara"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Ez ikusi azentuak"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Ezkerreko panela"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Eskuineko panela"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Goiko panela"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Beheko panela"

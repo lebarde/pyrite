@@ -4103,3 +4103,35 @@ msgstr "Mil-lemin għax-xellug"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Il-proprjetajiet tan-nota jibdew mil-lemin. Linja timxi fid-direzzjoni tal-ewwel ittra tagħha (l-Għarbi u l-Ebrajk mil-lemin), u linja mingħajr ittra fid-direzzjoni tal-linja ta’ qabilha"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Itwi l-proprjetajiet"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Mur għall-panew ta' ħdejh"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Żid it-tabs kollha mal-bookmarks"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Injora l-aċċenti"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Il-panew fuq ix-xellug"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Il-panew fuq il-lemin"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Il-panew ta' fuq"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Il-panew ta' taħt"

@@ -4097,3 +4097,35 @@ msgstr "Справа налево"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Свойства заметки идут справа. Строка идёт в направлении своей первой буквы (арабский и иврит справа), строка без букв — в направлении предыдущей строки"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Свернуть свойства"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Перейти к соседней панели"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Добавить все вкладки в закладки"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Не учитывать диакритику"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Панель слева"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Панель справа"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Панель сверху"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Панель снизу"

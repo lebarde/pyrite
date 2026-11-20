@@ -527,6 +527,12 @@ fn pill(ui: &mut egui::Ui, look: &mut Look, style: &pyrite_engine::style::Comput
     (resp.clicked(), close.clicked())
 }
 
+/// The properties' heading, which folds them (a click: `props.toggleFold`).
+fn heading(ui: &mut egui::Ui, look: &mut Look, folded: bool) -> Option<Asked> {
+    let resp = crate::shell::row(ui, look, BLOCK, &["section"], 0.0, tr("Properties"), "", Some(!folded));
+    resp.clicked().then(|| ("props.toggleFold", json!({})))
+}
+
 /// The note's properties on top of it, as YAML or with their fields; what they asked for.
 pub fn in_note(
     state: &mut Editing,
@@ -550,7 +556,13 @@ pub fn in_note(
                 // From the right with the editor's setting, or in a right-to-left window.
                 let rtl = s.options.rtl || crate::mirror::window();
                 crate::mirror::from_right(ui, rtl, |ui| {
-                    state.rows(ui, look, s, view.tab, &props, &[crate::editor::EDITOR])
+                    let folded = s.props_folded(view.tab);
+                    let heading = heading(ui, look, folded);
+                    if folded {
+                        heading
+                    } else {
+                        state.rows(ui, look, s, view.tab, &props, &[crate::editor::EDITOR]).or(heading)
+                    }
                 })
             };
         });

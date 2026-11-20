@@ -41,6 +41,8 @@ pub struct Tab {
     pub(crate) history: Vec<Arc<Snapshot>>,
     pub(crate) redo: Vec<Arc<Snapshot>>,
     pub(crate) typing_open: bool,
+    /// The properties on top of the note show their heading only (`props.toggleFold`).
+    pub props_folded: bool,
     /// The caret is where an edit of the note left it, not moved since ([`Session::caret_after_edit`]).
     pub(crate) after_edit: bool,
     /// Where it has been ([`crate::cmd::nav`]).
@@ -456,6 +458,15 @@ impl Session {
             if let Some(new) = moved_path(c, from, to) {
                 *c = new;
             }
+        }
+    }
+
+    /// Whether tab `id`'s properties are folded (`props.toggleFold`).
+    pub fn props_folded(&self, id: u64) -> bool {
+        if self.tab.id == id {
+            self.tab.props_folded
+        } else {
+            self.tabs.others.iter().any(|p| p.id == id && p.props_folded)
         }
     }
 

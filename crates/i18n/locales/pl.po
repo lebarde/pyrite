@@ -4095,3 +4095,35 @@ msgstr "Od prawej do lewej"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Właściwości notatki zaczynają się od prawej. Wiersz biegnie w kierunku swojej pierwszej litery (arabski i hebrajski od prawej), wiersz bez liter w kierunku poprzedniego wiersza"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Zwiń właściwości"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Przejdź do sąsiedniego panelu"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Dodaj wszystkie karty do zakładek"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Ignoruj znaki diakrytyczne"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Panel po lewej"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Panel po prawej"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Panel powyżej"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Panel poniżej"

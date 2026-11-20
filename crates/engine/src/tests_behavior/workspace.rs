@@ -788,3 +788,34 @@ fn a_views_keys_carry_parameters_their_command_takes() {
         }
     }
 }
+
+/// Focus a neighbouring pane (1.15.1: Focus on Tab Group to the Left, Right, Above, Below): the
+/// pane on that side becomes the focused one; none there, nothing moves.
+#[test]
+fn the_pane_on_a_side_takes_the_focus() {
+    let (dir, mut s) = temp_vault("neighbour");
+    for n in ["A", "B", "C"] {
+        std::fs::write(dir.join(format!("{n}.md")), n).unwrap();
+    }
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let a = s.tab_id();
+    assert!(s.run("workspace.focusGroup", &json!({"side": "right"})).is_err(), "one pane");
+    s.run("workspace.splitVertical", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    let b = s.tab_id();
+    s.run("workspace.splitHorizontal", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "C.md"})).unwrap();
+    let c = s.tab_id();
+    // A | (B over C), C focused.
+    s.run("workspace.focusGroup", &json!({"side": "up"})).unwrap();
+    assert_eq!(s.tab_id(), b);
+    s.run("workspace.focusGroup", &json!({"side": "left"})).unwrap();
+    assert_eq!(s.tab_id(), a);
+    assert!(s.run("workspace.focusGroup", &json!({"side": "left"})).is_err(), "the window's edge");
+    assert_eq!(s.tab_id(), a);
+    s.run("workspace.focusGroup", &json!({"side": "right"})).unwrap();
+    assert_eq!(s.tab_id(), b);
+    s.run("workspace.focusGroup", &json!({"side": "down"})).unwrap();
+    assert_eq!(s.tab_id(), c);
+    let _ = std::fs::remove_dir_all(&dir);
+}

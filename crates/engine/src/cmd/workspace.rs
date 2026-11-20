@@ -186,6 +186,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the pane after the focused one; after the last: the first")
             .when(split_open)
             .keeps_document(),
+        CommandSpec::new("workspace.focusGroup", "Focus Neighbouring Pane", "View › Panes", focus_group)
+            .note("the pane on that side of the focused one: the nearest, then the one facing it most")
+            .example(r#"{"side": "right"}"#)
+            .when(split_open)
+            .keeps_document(),
         CommandSpec::new("workspace.unsplit", "Close Split", "View › Panes", unsplit)
             .note("one pane again: every tab in it, the active tab shown")
             .when(split_open)
@@ -637,6 +642,28 @@ fn split_horizontal(s: &mut Session, _: NoParams) -> CmdResult {
 fn focus_other_pane(s: &mut Session, _: NoParams) -> CmdResult {
     let next = s.panes().next_pane().ok_or_else(|| CmdError::Disabled("the window has one pane".into()))?;
     let i = s.tab_index(next).ok_or_else(|| CmdError::Failed("the other pane's tab is gone".into()))?;
+    switch(s, i)?;
+    Ok(panes_json(s))
+}
+
+params! {
+    pub struct Neighbour {
+        /// Which side of the focused pane.
+        side: PaneSide,
+    }
+}
+
+/// Focus the pane on a side of the focused one (Obsidian 1.15.1's Focus on Tab Group to the
+/// Left, Right, Above, Below).
+fn focus_group(s: &mut Session, v: Neighbour) -> CmdResult {
+    let way = match v.side {
+        PaneSide::Left => crate::panes::Toward::Left,
+        PaneSide::Right => crate::panes::Toward::Right,
+        PaneSide::Up => crate::panes::Toward::Up,
+        PaneSide::Down => crate::panes::Toward::Down,
+    };
+    let tab = s.panes().neighbour(way).ok_or_else(|| CmdError::Disabled("no pane on that side".into()))?;
+    let i = s.tab_index(tab).ok_or_else(|| CmdError::Failed("that pane's tab is gone".into()))?;
     switch(s, i)?;
     Ok(panes_json(s))
 }

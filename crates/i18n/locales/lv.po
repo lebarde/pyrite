@@ -4096,3 +4096,35 @@ msgstr "No labās uz kreiso"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Piezīmes rekvizīti sākas no labās puses. Rinda iet sava pirmā burta virzienā (arābu un ivrits no labās), rinda bez burtiem – iepriekšējās rindas virzienā"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Sakļaut rekvizītus"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Pāriet uz blakus rūti"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Pievienot visas cilnes grāmatzīmēm"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Ignorēt diakritiskās zīmes"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Rūts pa kreisi"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Rūts pa labi"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Rūts augšā"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Rūts apakšā"

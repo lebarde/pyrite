@@ -4094,3 +4094,35 @@ msgstr "Zprava doleva"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Vlastnosti poznámky jdou zprava. Řádek jde směrem svého prvního písmene (arabština a hebrejština zprava), řádek bez písmen směrem předchozího řádku"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Sbalit vlastnosti"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Přejít na sousední panel"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Přidat všechny karty do záložek"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Ignorovat diakritiku"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Panel vlevo"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Panel vpravo"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Panel nahoře"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Panel dole"

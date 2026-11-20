@@ -67,6 +67,9 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("search.setContext", "Show More Context", loc, set_context)
             .note("each line found shows with the lines around it")
             .keeps_document(),
+        CommandSpec::new("search.setIgnoreAccents", "Ignore Accents", loc, set_ignore_accents)
+            .note("`e` finds `é`, `è`, `ê`: accents and other marks on a letter are left aside")
+            .keeps_document(),
         CommandSpec::new("search.copyResults", "Copy Search Results", loc, copy_results)
             .note("the notes found as a list (links, paths or names), in the pane's order, to the clipboard")
             .example(r#"{"query": "Pyrite", "format": "links"}"#)
@@ -102,6 +105,13 @@ fn set_explain(s: &mut Session, v: Toggle) -> CmdResult {
     o.explain = v.value.unwrap_or(!o.explain);
     let on = o.explain;
     saved(s, json!({"explain": on}))
+}
+
+fn set_ignore_accents(s: &mut Session, v: Toggle) -> CmdResult {
+    let o = &mut s.options.search;
+    o.ignore_accents = v.value.unwrap_or(!o.ignore_accents);
+    let on = o.ignore_accents;
+    saved(s, json!({"ignoreAccents": on}))
 }
 
 fn set_collapsed(s: &mut Session, v: Toggle) -> CmdResult {

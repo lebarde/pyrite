@@ -117,6 +117,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"alias": "Another name"}"#),
         CommandSpec::new("props.clear", "Clear Properties", "Properties › Metadata", clear)
             .note("the whole frontmatter goes; one undo step brings it back"),
+        CommandSpec::new("props.toggleFold", "Fold Properties", "Properties › Metadata", toggle_fold)
+            .note("the properties on top of the note show their heading only; the tab keeps it")
+            .keeps_document()
+            .when(has_properties),
     ]
 }
 
@@ -159,6 +163,20 @@ fn add_alias(s: &mut Session, a: Alias) -> CmdResult {
 }
 
 /// Clear Properties (Obsidian 1.15.1, observed): the frontmatter goes, `---` lines and all.
+fn has_properties(s: &Session) -> Option<&'static str> {
+    if s.tab.doc.frontmatter.is_empty() && pyrite_formats::frontmatter_source(&s.tab.doc).is_empty() {
+        Some("the note has no properties")
+    } else {
+        None
+    }
+}
+
+/// Fold or unfold the properties on top of the note (Obsidian 1.15.1's Toggle Fold Properties).
+fn toggle_fold(s: &mut Session, v: crate::params::Toggle) -> CmdResult {
+    s.tab.props_folded = v.value.unwrap_or(!s.tab.props_folded);
+    Ok(json!({"folded": s.tab.props_folded}))
+}
+
 fn clear(s: &mut Session, _: NoParams) -> CmdResult {
     let count = s.tab.doc.frontmatter.len();
     if count == 0 && pyrite_formats::frontmatter_source(&s.tab.doc).is_empty() {

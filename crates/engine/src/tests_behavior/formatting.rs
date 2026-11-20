@@ -247,3 +247,21 @@ fn clear_properties_takes_the_whole_frontmatter_away_and_undo_brings_it_back() {
     s.run("edit.undo", &json!({})).unwrap();
     assert_eq!(pyrite_formats::frontmatter_source(&s.tab.doc), "tags: a\nx: 1");
 }
+
+/// Fold Properties (1.15.1): the note's properties show their heading only, in that tab; the
+/// note doesn't change; a note without properties has nothing to fold.
+#[test]
+fn the_properties_fold_in_their_tab() {
+    let mut s = note("---\ntags: a\n---\nhello");
+    let id = s.tab_id();
+    let r = s.run("props.toggleFold", &json!({})).unwrap();
+    assert_eq!(r["folded"], json!(true));
+    assert!(s.props_folded(id) && !s.tab.dirty && !s.can_undo());
+    s.run("workspace.newTab", &json!({})).unwrap();
+    assert!(!s.props_folded(s.tab_id()) && s.props_folded(id), "the other tab keeps its own");
+    assert!(s.run("props.toggleFold", &json!({})).is_err(), "no properties here");
+    let mut s = note("---\ntags: a\n---\nhello");
+    s.run("props.toggleFold", &json!({"value": true})).unwrap();
+    s.run("props.toggleFold", &json!({"value": true})).unwrap();
+    assert!(s.tab.props_folded);
+}

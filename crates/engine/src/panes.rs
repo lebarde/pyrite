@@ -261,7 +261,67 @@ impl PaneNode {
     }
 }
 
+/// Where a pane is in the note area, the whole area being `0..1` across and down.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Place {
+    pub left: f32,
+    pub top: f32,
+    pub right: f32,
+    pub bottom: f32,
+}
+
+/// A way to look from a pane.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Toward {
+    Left,
+    Right,
+    Up,
+    Down,
+}
+
+/// How far apart two edges may be and still touch (shares are thousandths).
+const TOUCH: f32 = 1e-3;
+
+impl Place {
+    const WHOLE: Place = Place { left: 0.0, top: 0.0, right: 1.0, bottom: 1.0 };
+
+    /// How far `other` is from this place toward `way`, if it lies wholly that way and the
+    /// two face each other (their spans across `way` overlap): the gap and the overlap.
+    fn toward(&self, other: &Place, way: Toward) -> Option<(f32, f32)> {
+        let overlap = |a0: f32, a1: f32, b0: f32, b1: f32| a1.min(b1) - a0.max(b0);
+        let (gap, facing) = match way {
+            Toward::Left => (self.left - other.right, overlap(self.top, self.bottom, other.top, other.bottom)),
+            Toward::Right => (other.left - self.right, overlap(self.top, self.bottom, other.top, other.bottom)),
+            Toward::Up => (self.top - other.bottom, overlap(self.left, self.right, other.left, other.right)),
+            Toward::Down => (other.top - self.bottom, overlap(self.left, self.right, other.left, other.right)),
+        };
+        (gap > -TOUCH && facing > TOUCH).then_some((gap, facing))
+    }
+}
+
 impl PaneNode {
+    /// Each pane's place, this node filling `at`.
+    fn places(&self, at: Place, out: &mut Vec<(u64, Place)>) {
+        match self {
+            PaneNode::Pane(p) => out.push((p.id, at)),
+            PaneNode::Split { vertical, children, .. } => {
+                let mut start = 0.0;
+                for (child, share) in children.iter().zip(self.shares()) {
+                    let end = start + share;
+                    let place = if *vertical {
+                        let w = at.right - at.left;
+                        Place { left: at.left + w * start, right: at.left + w * end, ..at }
+                    } else {
+                        let h = at.bottom - at.top;
+                        Place { top: at.top + h * start, bottom: at.top + h * end, ..at }
+                    };
+                    child.places(place, out);
+                    start = end;
+                }
+            }
+        }
+    }
+
     /// Each child's share of a split, summing to 1 (equal shares when `sizes` doesn't fit).
     pub fn shares(&self) -> Vec<f32> {
         let PaneNode::Split { children, sizes, .. } = self else { return vec![1.0] };
@@ -511,6 +571,26 @@ impl Layout {
         self.root = PaneNode::Pane(Pane { id, tabs, shown, stacked });
     }
 
+    /// Each pane's place in the note area, by pane id.
+    pub fn places(&self) -> Vec<(u64, Place)> {
+        let mut out = Vec::new();
+        self.root.places(Place::WHOLE, &mut out);
+        out
+    }
+
+    /// The pane next to the focused one toward `way` (the nearest; of those as near, the one
+    /// facing it most): the tab it shows.
+    pub fn neighbour(&self, way: Toward) -> Option<u64> {
+        let places = self.places();
+        let here = places.iter().find(|(id, _)| *id == self.focus)?.1;
+        let best = places
+            .iter()
+            .filter(|(id, _)| *id != self.focus)
+            .filter_map(|(id, p)| here.toward(p, way).map(|(gap, facing)| (*id, gap, facing)))
+            .min_by(|a, b| a.1.total_cmp(&b.1).then(b.2.total_cmp(&a.2)))?;
+        self.panes().into_iter().find(|p| p.id == best.0).map(|p| p.shown)
+    }
+
     /// The pane after the focused one (the first after the last): the tab it shows.
     pub fn next_pane(&self) -> Option<u64> {
         let panes = self.panes();
@@ -545,6 +625,33 @@ mod tests {
             }
         }
         go(&l.root)
+    }
+
+    /// The neighbouring pane: on that side, the nearest, then the one facing the focused one
+    /// most; none past the window's edge.
+    #[test]
+    fn the_neighbouring_pane_is_found_by_its_place() {
+        // [1] | ([2] over [3]) | [4], the middle column cut at a third.
+        let mut l = Layout::new(1);
+        assert!(l.split(true, 2));
+        assert!(l.split(false, 3));
+        l.focus = l.pane_of(3).map(|p| p.id).unwrap();
+        assert!(l.split(true, 4));
+        assert_eq!(shape(&l), "V([1] H([2] V([3] [4])))");
+        let at = |l: &mut Layout, tab: u64| l.focus = l.pane_of(tab).map(|p| p.id).unwrap();
+        at(&mut l, 1);
+        assert_eq!(l.neighbour(Toward::Right), Some(2), "both as near and as facing: the first");
+        assert_eq!(l.neighbour(Toward::Left), None);
+        assert_eq!(l.neighbour(Toward::Up), None);
+        at(&mut l, 4);
+        assert_eq!(l.neighbour(Toward::Left), Some(3));
+        assert_eq!(l.neighbour(Toward::Up), Some(2));
+        at(&mut l, 3);
+        assert_eq!(l.neighbour(Toward::Left), Some(1));
+        let mut r = l.clone();
+        assert!(r.resize(&[1], &[1.0, 3.0]));
+        at(&mut r, 1);
+        assert_eq!(r.neighbour(Toward::Right), Some(3), "the lower pane faces it most now");
     }
 
     #[test]

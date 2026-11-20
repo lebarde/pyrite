@@ -4089,3 +4089,35 @@ msgstr "Dari kanan ke kiri"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Properti catatan dimulai dari kanan. Sebuah baris mengikuti arah huruf pertamanya (Arab dan Ibrani dari kanan), baris tanpa huruf mengikuti arah baris sebelumnya"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Lipat properti"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Fokus ke panel sebelah"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Markahi semua tab"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Abaikan aksen"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Panel di kiri"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Panel di kanan"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Panel di atas"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Panel di bawah"

@@ -4077,3 +4077,35 @@ msgstr "右から左"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "ノートのプロパティは右から並びます。行は最初の文字の向きに従い（アラビア語とヘブライ語は右から）、文字のない行は前の行の向きに従います"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "プロパティを折りたたむ"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "隣のペインにフォーカス"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "すべてのタブをブックマーク"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "アクセント記号を無視"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "左のペイン"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "右のペイン"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "上のペイン"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "下のペイン"

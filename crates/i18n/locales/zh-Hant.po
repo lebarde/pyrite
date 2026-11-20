@@ -4075,3 +4075,35 @@ msgstr "從右到左"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "筆記的屬性從右側開始。一行文字遵循其第一個字母的方向（阿拉伯語和希伯來語從右開始），沒有字母的行遵循上一行的方向"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "摺疊屬性"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "聚焦相鄰窗格"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "將所有分頁加入書籤"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "忽略重音符號"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "左側窗格"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "右側窗格"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "上方窗格"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "下方窗格"

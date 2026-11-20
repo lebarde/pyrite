@@ -4090,3 +4090,35 @@ msgstr "Sağdan sola"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Qeydin xüsusiyyətləri sağdan başlayır. Sətir ilk hərfinin istiqamətini izləyir (ərəb və ivrit sağdan), hərfi olmayan sətir isə əvvəlki sətrin istiqamətini"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Xüsusiyyətləri qatla"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Qonşu panelə keç"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Bütün tabları əlfəcinlərə əlavə et"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Diakritik işarələrə məhəl qoyma"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Soldakı panel"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Sağdakı panel"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Yuxarıdakı panel"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Aşağıdakı panel"

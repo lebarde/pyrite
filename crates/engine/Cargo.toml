@@ -21,6 +21,9 @@ miniz_oxide = "0.8"
 # The search pane's `/regular expressions/` (pure Rust, MIT/Apache-2.0, the Rust project's;
 # linear-time matching, so a hostile pattern cannot hang a search).
 regex = "1"
+# Search ignoring accents: canonical decomposition (UAX #15) splits `é` into `e` and its accent
+# (pure Rust, MIT/Apache-2.0, unicode-rs, as `unicode-bidi`); a hand-made table would miss scripts.
+unicode-normalization = "0.1"
 # Pictures in the PDF export: decoding the vault's images (pure Rust, MIT/Apache-2.0; already in
 # the tree through the UI's embeds).
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }

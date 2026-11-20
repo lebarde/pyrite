@@ -212,6 +212,13 @@ fn search_global(s: &mut Session, v: Global) -> CmdResult {
 
 /// The notes a query finds, with their lines (see [`Global`]), by name: also what an embedded
 /// search shows, which reads the session without changing it.
+impl Session {
+    /// How the search pane compares text: case as asked, accents as its options say.
+    pub fn search_compare(&self, case_sensitive: bool) -> crate::query::Compare {
+        crate::query::Compare { case_sensitive, ignore_accents: self.options.search.ignore_accents }
+    }
+}
+
 pub fn search(s: &Session, raw: &str, case_sensitive: bool, limit: usize) -> CmdResult {
     search_shaped(s, raw, case_sensitive, limit, Shape::default())
 }
@@ -222,7 +229,7 @@ type Rank = (Option<std::time::SystemTime>, String, String);
 /// [`search`], in the order and with the context `shape` asks for.
 pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize, shape: Shape) -> CmdResult {
     use crate::options::FileSort;
-    let q = crate::query::Query::parse(raw, case_sensitive);
+    let q = crate::query::Query::parse_with(raw, s.search_compare(case_sensitive));
     if let Some(e) = &q.error {
         return Err(CmdError::Params(e.clone()));
     }
@@ -364,12 +371,12 @@ fn find_in_file(s: &mut Session, v: Find) -> CmdResult {
     s.workspace.left_view = crate::LeftView::Search;
     s.workspace.left_sidebar = true;
     let query = s.search_query.clone();
-    let case_sensitive = v.case_sensitive.unwrap_or(false);
+    let compare = s.search_compare(v.case_sensitive.unwrap_or(false));
     let mut matches = Vec::new();
     if !query.is_empty() {
         'blocks: for (blk_idx, blk) in s.tab.doc.blocks.iter().enumerate() {
             let text = blk.text.as_str();
-            for (off, end) in crate::query::occurrences(text, &query, case_sensitive) {
+            for (off, end) in crate::query::occurrences(text, &query, compare) {
                 if matches.len() >= MAX_SEARCH_RESULTS {
                     break 'blocks;
                 }

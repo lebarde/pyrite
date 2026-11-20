@@ -4091,3 +4091,35 @@ msgstr "მარჯვნიდან მარცხნივ"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "ჩანაწერის თვისებები მარჯვნიდან იწყება. სტრიქონი მიჰყვება თავისი პირველი ასოს მიმართულებას (არაბული და ებრაული მარჯვნიდან), ასოს გარეშე სტრიქონი კი — წინა სტრიქონის მიმართულებას"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "თვისებების აკეცვა"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "მეზობელ პანელზე გადასვლა"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "ყველა ჩანართის სანიშნეებში დამატება"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "დიაკრიტიკების უგულებელყოფა"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "მარცხენა პანელი"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "მარჯვენა პანელი"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "ზედა პანელი"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "ქვედა პანელი"

@@ -132,6 +132,11 @@ fn cut(s: &mut Session, _: NoParams) -> CmdResult {
 fn paste(s: &mut Session, a: Paste) -> CmdResult {
     let converted = a.html.as_deref().filter(|_| converts_html(s)).map(crate::html_paste::to_markdown);
     let text = converted.filter(|m| !m.is_empty()).or(a.text).unwrap_or_else(|| s.clipboard.clone());
+    let text = link_over_selection(s, &text).unwrap_or(text);
+    paste_text(s, text)
+}
+
+fn paste_text(s: &mut Session, text: String) -> CmdResult {
     if text.is_empty() {
         return Err(CmdError::Disabled("the clipboard is empty".into()));
     }
@@ -147,8 +152,31 @@ fn converts_html(s: &Session) -> bool {
     s.options.convert_html && !in_code
 }
 
+/// The text alone: a URL over a selection stays a URL.
 fn paste_plain(s: &mut Session, a: Paste) -> CmdResult {
-    paste(s, Paste { html: None, ..a })
+    let text = a.text.unwrap_or_else(|| s.clipboard.clone());
+    paste_text(s, text)
+}
+
+/// The schemes a pasted URL is recognised by.
+const URL_SCHEMES: &[&str] = &["http://", "https://", "mailto:"];
+
+/// A URL pasted over text selected on one line makes that text a link to it, `[text](url)`, as
+/// Obsidian does since 1.11; not in code, and not over a URL.
+fn link_over_selection(s: &Session, pasted: &str) -> Option<String> {
+    let url = pasted.trim();
+    let is_url = |t: &str| URL_SCHEMES.iter().any(|p| t.get(..p.len()).is_some_and(|h| h.eq_ignore_ascii_case(p)));
+    let (a, b) = s.tab.sel.ordered();
+    let in_code = s.tab.doc.block(a.block).is_some_and(|l| l.kind == pyrite_model::BlockKind::CodeBlock);
+    let selected = s.selected_text();
+    let fits = is_url(url) && !url.contains(char::is_whitespace) && a.block == b.block && !in_code;
+    if !fits || selected.trim().is_empty() || is_url(selected.trim()) {
+        return None;
+    }
+    // What would end the link's text or its address early is escaped.
+    let label = selected.replace('[', "\\[").replace(']', "\\]");
+    let address = url.replace('(', "%28").replace(')', "%29");
+    Some(format!("[{label}]({address})"))
 }
 
 /// Move the selected text to `to`, or copy it there. Into the selection itself, nothing moves.

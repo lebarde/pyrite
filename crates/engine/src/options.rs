@@ -115,6 +115,8 @@ pub struct SearchOptions {
     pub context: bool,
     /// The recent searches, most recent first (`search.recent`).
     pub recent: Vec<String>,
+    /// Accents aside: `e` finds `é` (`search.setIgnoreAccents`).
+    pub ignore_accents: bool,
 }
 
 impl SearchOptions {

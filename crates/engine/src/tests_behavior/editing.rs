@@ -1370,6 +1370,31 @@ fn numbers_typed_by_hand_wait_and_the_setting_turns_it_all_off() {
     assert_eq!(s.tab.doc.plain_text(), "1. a\n\n2. b", "Enter only breaks the line");
 }
 
+/// A URL pasted over text selected on one line makes it a link (Obsidian 1.11); pasted
+/// without formatting, over a URL, across lines, in code or with no selection, it is text.
+#[test]
+fn a_url_pasted_over_a_selection_makes_a_link() {
+    let paste = |text: &str, sel: (usize, usize, usize, usize), id: &str, url: &str| {
+        let mut s = session(text);
+        let p = |b: usize, o: usize| json!({"block": b, "off": o});
+        s.run("select.set", &json!({"anchor": p(sel.0, sel.1), "focus": p(sel.2, sel.3)})).unwrap();
+        s.run(id, &json!({"text": url})).unwrap();
+        s.tab.doc.plain_text()
+    };
+    let url = "https://example.org/a_(b)";
+    assert_eq!(
+        paste("see this site", (0, 4, 0, 8), "edit.paste", url),
+        "see [this](https://example.org/a_%28b%29) site"
+    );
+    assert_eq!(paste("a [x] b", (0, 2, 0, 5), "edit.paste", " mailto:me@x.org\n"), "a [\\[x\\]](mailto:me@x.org) b");
+    assert_eq!(paste("see this", (0, 4, 0, 8), "edit.pastePlain", url), format!("see {url}"));
+    assert_eq!(paste("see this", (0, 4, 0, 4), "edit.paste", url), format!("see {url}this"));
+    assert_eq!(paste("ab\ncd", (0, 1, 1, 1), "edit.paste", url), format!("a{url}d"));
+    assert_eq!(paste("see https://old.org", (0, 4, 0, 19), "edit.paste", url), format!("see {url}"));
+    assert_eq!(paste("```\ncode\n```", (1, 0, 1, 4), "edit.paste", url), format!("```\n{url}\n```"));
+    assert_eq!(paste("see this", (0, 4, 0, 8), "edit.paste", "not a url"), "see not a url");
+}
+
 #[test]
 fn pasted_html_becomes_markdown_unless_told_otherwise() {
     let html = "<p>A <b>bold</b> word</p>";

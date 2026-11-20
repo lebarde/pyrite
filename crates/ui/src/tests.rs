@@ -3029,6 +3029,35 @@ fn note_with_properties(name: &str, body: &str) -> (std::path::PathBuf, Session)
     (dir, s)
 }
 
+/// The properties' heading folds them: a click leaves the heading only, another brings them back.
+#[test]
+fn the_properties_heading_folds_them() {
+    let (dir, mut s) = note_with_properties("fold", "done: false");
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let field = h.get_by_role_and_label(egui::accesskit::Role::CheckBox, "done").rect();
+    // The heading just above the first property (the side panel may have its own "Properties").
+    let heading = |h: &Harness<'static, App>| {
+        h.get_all_by_label("Properties")
+            .map(|n| n.rect())
+            .filter(|r| r.bottom() <= field.top() + 1.0)
+            .min_by(|a, b| (field.top() - a.bottom()).total_cmp(&(field.top() - b.bottom())))
+            .expect("the heading")
+    };
+    let at = heading(&h).center();
+    click(&mut h, at);
+    h.run();
+    assert!(h.state().session.tab.props_folded);
+    assert!(h.query_by_role_and_label(egui::accesskit::Role::CheckBox, "done").is_none());
+    let at = heading(&h).center();
+    click(&mut h, at);
+    h.run();
+    assert!(h.query_by_role_and_label(egui::accesskit::Role::CheckBox, "done").is_some());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// On top of the note each property has the field of its type, and each change is a command.
 #[test]
 fn a_notes_properties_show_on_top_with_the_field_of_their_type() {
@@ -4282,6 +4311,7 @@ const PALETTE_PROMPTS: &[&str] = &[
     "link.extractSelection",
     "link.renameHeading",
     "bookmark.addGroup",
+    "bookmark.addTabs",
     "props.addProperty",
     "props.addTag",
     "spell.addWord",

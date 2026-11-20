@@ -4091,3 +4091,35 @@ msgstr "Sağdan sola"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Notun özellikleri sağdan başlar. Bir satır ilk harfinin yönünü izler (Arapça ve İbranice sağdan), harfsiz bir satır ise önceki satırın yönünü"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Özellikleri daralt"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Komşu bölmeye geç"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Tüm sekmeleri yer imlerine ekle"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Aksanları yok say"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Soldaki bölme"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Sağdaki bölme"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Üstteki bölme"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Alttaki bölme"

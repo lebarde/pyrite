@@ -4100,3 +4100,35 @@ msgstr "Από δεξιά προς τα αριστερά"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Οι ιδιότητες της σημείωσης ξεκινούν από δεξιά. Μια γραμμή ακολουθεί την κατεύθυνση του πρώτου της γράμματος (αραβικά και εβραϊκά από δεξιά), μια γραμμή χωρίς γράμμα την κατεύθυνση της προηγούμενης γραμμής"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Σύμπτυξη ιδιοτήτων"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Εστίαση στο γειτονικό τμήμα"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Σελιδοδείκτης σε όλες τις καρτέλες"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Αγνόηση τόνων"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Τμήμα αριστερά"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Τμήμα δεξιά"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Τμήμα επάνω"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Τμήμα κάτω"

@@ -116,6 +116,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("at the end of the list; bookmark.move puts items in it")
             .example(r#"{"title": "Projects"}"#)
             .when(need_vault),
+        CommandSpec::new("bookmark.addTabs", "Bookmark All Tabs", "Bookmarks › Edit", add_tabs)
+            .note("a new group at the end of the list, holding the file of each tab, in the tabs' order")
+            .example(r#"{"title": "Reading"}"#)
+            .when(need_vault),
         CommandSpec::new("bookmark.remove", "Remove Bookmark", "Bookmarks › Edit", remove)
             .not_in_palette()
             .note("what a group holds stays, in the group's place")
@@ -238,6 +242,36 @@ fn add_group(s: &mut Session, v: NewGroup) -> CmdResult {
     let mut out = bookmarks::of(s)?.to_json();
     if let Some(o) = out.as_object_mut() {
         o.insert("index".into(), json!(i));
+    }
+    Ok(out)
+}
+
+/// A group of the open tabs' files (Obsidian 1.15.1's Bookmark All Tabs), each once; tabs that
+/// show no file of the vault (a graph, a new tab) are left out.
+fn add_tabs(s: &mut Session, v: NewGroup) -> CmdResult {
+    let title = v.title.trim().to_string();
+    let mut paths: Vec<String> = Vec::new();
+    for tab in s.tabs() {
+        let path = tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p)).map(|n| n.as_str().to_string());
+        if let Some(path) = path.filter(|p| !paths.contains(p)) {
+            paths.push(path);
+        }
+    }
+    if paths.is_empty() {
+        return Err(CmdError::Disabled("no tab shows a file of the vault".into()));
+    }
+    let count = paths.len();
+    let items = paths.into_iter().map(|path| Item::File { path, subpath: None, title: None }).collect();
+    let i = bookmarks::change(s, |b| {
+        if b.len().saturating_add(count).saturating_add(1) > bookmarks::MAX_BOOKMARKS {
+            return Err(CmdError::Failed(format!("at most {} bookmarks", bookmarks::MAX_BOOKMARKS)));
+        }
+        bookmarks::add(b, Item::Group { title, items })
+    })?;
+    let mut out = bookmarks::of(s)?.to_json();
+    if let Some(o) = out.as_object_mut() {
+        o.insert("index".into(), json!(i));
+        o.insert("added".into(), json!(count));
     }
     Ok(out)
 }

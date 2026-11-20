@@ -951,3 +951,29 @@ fn a_heading_or_a_block_at_the_caret_is_bookmarked_by_its_place() {
     assert_eq!(s.run("bookmark.addBlock", &json!({})).unwrap()["subpath"], json!("#A"), "a heading is its own place");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Bookmark All Tabs (1.15.1): a new group holds each tab's file once, in the tabs' order; a
+/// tab with no file of the vault is left out; with none, nothing is made.
+#[test]
+fn all_tabs_are_bookmarked_as_a_group() {
+    let (dir, mut s) = temp_vault("bookmark-tabs");
+    for n in ["A", "B"] {
+        std::fs::write(dir.join(format!("{n}.md")), n).unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(s.run("bookmark.addTabs", &json!({"title": "Reading"})).is_err(), "no file open");
+    s.run("file.open", &json!({"path": "B.md"})).unwrap();
+    s.run("file.open", &json!({"path": "A.md", "newTab": true})).unwrap();
+    s.run("file.open", &json!({"path": "B.md", "newTab": true})).unwrap();
+    s.run("workspace.newTab", &json!({})).unwrap();
+    let r = s.run("bookmark.addTabs", &json!({"title": "Reading"})).unwrap();
+    assert_eq!(r["added"], json!(2));
+    let labels: Vec<String> = s.run("bookmark.list", &json!({})).unwrap()["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|i| i["label"].as_str().unwrap().to_string())
+        .collect();
+    assert_eq!(labels, ["Reading", "B", "A"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}

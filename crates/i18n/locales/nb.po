@@ -4089,3 +4089,35 @@ msgstr "Fra høyre mot venstre"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Notatets egenskaper går fra høyre. En linje går i retningen til sin første bokstav (arabisk og hebraisk fra høyre), en linje uten bokstaver i retningen til linjen før"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Fold sammen egenskaper"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Fokuser på naborute"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Bokmerk alle faner"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Ignorer aksenter"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Ruten til venstre"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Ruten til høyre"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Ruten over"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Ruten under"

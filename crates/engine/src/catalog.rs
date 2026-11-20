@@ -18,7 +18,7 @@ pub const TARGET: &str = "Obsidian 1.15.1";
 /// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
 /// when the owner widens the objectives: on 2026-11-09 (gap #22, a wider catalog), and on
 /// 2026-11-20 (the target moved from 1.8.10 to 1.15.1), to this.
-pub const PARITY_FLOOR: f64 = 77.6;
+pub const PARITY_FLOOR: f64 = 79.3;
 
 /// `Area|Group|Feature|command id`. The rows at the end, from `Highlight Colours` on, came with
 /// the move to 1.15.1 (2026-11-20): what Obsidian gained after 1.8.10, and what observing 1.15.1's
@@ -273,7 +273,7 @@ Format|Inline|Inline Math|format.inlineMath
 Format|Lists|Cycle Bullet and Checkbox|format.cycleList
 Format|Folding|Fold More|format.foldMore
 Format|Folding|Fold Less|format.foldLess
-Edit|Clipboard|Paste a URL over a Selection|edit.pasteUrl
+Edit|Clipboard|Paste a URL over a Selection|edit.paste
 Edit|Tables|Duplicate a Row|table.duplicateRow
 Edit|Tables|Duplicate a Column|table.duplicateColumn
 Edit|Menus|Context Menu at the Caret|editor.contextMenu

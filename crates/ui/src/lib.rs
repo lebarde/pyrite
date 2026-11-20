@@ -602,7 +602,7 @@ impl App {
         if !active {
             self.run("file.open", json!({"path": path}));
         }
-        let q = pyrite_engine::query::Query::parse(&self.session.search_query, false);
+        let q = pyrite_engine::query::Query::parse_with(&self.session.search_query, self.session.search_compare(false));
         let line = self.session.tab.doc.block(block).map(|b| b.text.clone()).unwrap_or_default();
         let (a, b) = q.hits(&line).first().copied().unwrap_or((0, 0));
         self.run("select.set", json!({"anchor": {"block": block, "off": a}, "focus": {"block": block, "off": b}}));

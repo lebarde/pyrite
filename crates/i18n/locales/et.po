@@ -4090,3 +4090,35 @@ msgstr "Paremalt vasakule"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Märkme omadused algavad paremalt. Rida järgib oma esimese tähe suunda (araabia ja heebrea paremalt), täheta rida eelmise rea suunda"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Voldi omadused kokku"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Fookus naaberpaanile"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Lisa kõik vahekaardid järjehoidjatesse"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Eira diakriitikuid"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Paan vasakul"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Paan paremal"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Paan üleval"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Paan all"

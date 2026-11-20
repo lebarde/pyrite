@@ -4097,3 +4097,35 @@ msgstr "Oikealta vasemmalle"
 #: crates/engine/src/cmd/settings.rs
 msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
 msgstr "Muistiinpanon ominaisuudet alkavat oikealta. Rivi kulkee ensimmäisen kirjaimensa suuntaan (arabia ja heprea oikealta), kirjaimeton rivi edellisen rivin suuntaan"
+
+#: label props.toggleFold
+msgid "Fold Properties"
+msgstr "Kutista ominaisuudet"
+
+#: label workspace.focusGroup
+msgid "Focus Neighbouring Pane"
+msgstr "Siirry viereiseen ruutuun"
+
+#: label bookmark.addTabs
+msgid "Bookmark All Tabs"
+msgstr "Lisää kaikki välilehdet kirjanmerkkeihin"
+
+#: label search.setIgnoreAccents
+msgid "Ignore Accents"
+msgstr "Ohita aksentit"
+
+#: crates/ui
+msgid "Pane on the Left"
+msgstr "Vasen ruutu"
+
+#: crates/ui
+msgid "Pane on the Right"
+msgstr "Oikea ruutu"
+
+#: crates/ui
+msgid "Pane Above"
+msgstr "Yläpuolinen ruutu"
+
+#: crates/ui
+msgid "Pane Below"
+msgstr "Alapuolinen ruutu"

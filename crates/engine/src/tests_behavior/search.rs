@@ -215,3 +215,24 @@ fn commands_without_their_file_or_folder_answer_what_to_choose() {
     assert!(s.run("tools.recordMacro", &json!({})).unwrap()["steps"].is_array());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Ignore Accents (1.15.1): `ete` finds « été » and « fête », the lines found are placed on
+/// the text as written; kept with the vault's options; off, accents count.
+#[test]
+fn a_search_can_leave_accents_aside() {
+    let (dir, mut s) = temp_vault("search-accents");
+    std::fs::write(dir.join("notes/Été.md"), "un été chaud\n").unwrap();
+    std::fs::write(dir.join("notes/Rien.md"), "ete sans accent\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let q = json!({"query": "été"});
+    assert_eq!(names(&s.run("search.global", &q).unwrap()), ["Été"]);
+    assert_eq!(s.run("search.setIgnoreAccents", &json!({})).unwrap()["ignoreAccents"], true);
+    let r = s.run("search.global", &q).unwrap();
+    assert_eq!(names(&r), ["Rien", "Été"]);
+    let reopened = s.run("vault.open", &json!({"path": dir.to_str().unwrap()}));
+    assert!(reopened.is_ok());
+    assert!(s.options.search.ignore_accents, "kept with the vault's options");
+    s.run("search.setIgnoreAccents", &json!({"value": false})).unwrap();
+    assert_eq!(names(&s.run("search.global", &q).unwrap()), ["Été"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}

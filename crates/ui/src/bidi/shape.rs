@@ -14,12 +14,15 @@ use egui::epaint::text::{Glyph, LayoutJob, LayoutSection, TextFormat, TextWrappi
 use egui::{Align, Galley, Rect};
 use pyrite_engine::model::line::{self, Direction};
 
-use super::order::{Paragraph, Unit, has_rtl, is_mark};
+use super::order::{Paragraph, Unit, has_rtl, is_mark, joins};
 
 /// Given to egui after each unit: a character it draws as nothing, which marks where the
 /// unit's glyphs end in the galley (egui doesn't tell which section a glyph comes from, and
 /// a right-to-left run can have more glyphs than characters).
 const END: char = '\u{2063}';
+/// Given to egui at the side where a word cut by two styles goes on: its letters keep their
+/// joined forms (each section is shaped on its own).
+const ZWJ: char = '\u{200d}';
 /// What an [`END`] in the text itself is given as: another invisible character.
 const END_STANDIN: char = '\u{2064}';
 
@@ -235,7 +238,23 @@ impl<'a> Text<'a> {
                                 if ch == END { END_STANDIN } else { ch }
                             })
                             .collect();
-                        let s: String = text.iter().collect();
+                        // A word cut by two styles: each part shaped with a joiner where it
+                        // meets the other, so that its letters keep their joined forms.
+                        let joined = |a: usize, b: usize| {
+                            unit.turned
+                                && [a, b].iter().all(|c| unit.chars.contains(&c.wrapping_sub(piece.first)))
+                                && [a, b].iter().all(|c| self.chars.get(*c).is_some_and(|ch| joins(*ch)))
+                        };
+                        let before = part.first().is_some_and(|f| f.checked_sub(1).is_some_and(|p| joined(p, *f)));
+                        let after = part.last().is_some_and(|l| joined(*l, l.saturating_add(1)));
+                        let mut s = String::with_capacity(text.len().saturating_add(2));
+                        if before {
+                            s.push(ZWJ);
+                        }
+                        s.extend(text.iter());
+                        if after {
+                            s.push(ZWJ);
+                        }
                         section(&mut job, &s, std::mem::take(&mut start_lead) + inner_lead, format.clone());
                         section(&mut job, &END.to_string(), 0.0, format.clone());
                         last_format = format;
@@ -282,6 +301,9 @@ impl<'a> Text<'a> {
         let mut k = 0usize;
         for row in &galley.rows {
             for g in &row.row.glyphs {
+                if g.chr == ZWJ {
+                    continue;
+                }
                 if g.chr != END {
                     group.push(g);
                     continue;

@@ -192,3 +192,30 @@ fn what_a_right_to_left_word_covers_is_its_whole_width() {
     let (x0, x1) = parts[0];
     assert!((x0 - x[6]).abs() < 0.5 && x1 > x[4] && x1 - x0 > 10.0, "{parts:?} {x:?}");
 }
+
+#[test]
+fn an_arabic_word_split_by_two_styles_stays_joined() {
+    let ctx = ctx();
+    let width_of = |parts: &[(&str, Color32)]| {
+        let mut job = LayoutJob::default();
+        for (text, color) in parts {
+            job.append(text, 0.0, TextFormat::simple(FontId::proportional(14.0), *color));
+        }
+        let req = Request {
+            job: &job,
+            width: f32::INFINITY,
+            fallback: Direction::Ltr,
+            base: None,
+            turned: false,
+            cells: &[],
+            frame: None,
+        };
+        let s = lay_out(&ctx, &req).expect("laid out");
+        s.galley.rows.iter().map(|r| r.row.size.x).fold(0.0f32, f32::max)
+    };
+    // "كلمة": its letters join, whatever colour each half has (without, its halves take
+    // their final and initial forms, some 5 points wider).
+    let whole = width_of(&[("كلمة", Color32::WHITE)]);
+    let split = width_of(&[("كل", Color32::WHITE), ("مة", Color32::RED)]);
+    assert!((whole - split).abs() < 1.0, "joined forms: {whole} {split}");
+}

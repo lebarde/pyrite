@@ -71,7 +71,7 @@ pub(crate) fn is_mark(c: char) -> bool {
 
 /// Shaped right to left with the right-to-left letters around it: a letter, or a sign of
 /// those scripts (the Arabic question mark, the tatweel).
-fn joins(c: char) -> bool {
+pub(super) fn joins(c: char) -> bool {
     script(c).is_some() || matches!(bidi_class(c), BidiClass::R | BidiClass::AL)
 }
 

@@ -5,7 +5,7 @@ here: its path in backticks, its author, where it comes from, and its licence. `
 assets` fails when a file is missing. Add the row in the same commit as the file.
 
 Allowed: original work (prefer drawing in code), public domain / CC0, OSI open-source licences,
-Creative Commons licences that allow redistribution. Never anything taken from Obsidian 1.8.10 or any
+Creative Commons licences that allow redistribution. Never anything taken from Obsidian or any
 other proprietary product.
 
 | File | Author | Source | Licence |

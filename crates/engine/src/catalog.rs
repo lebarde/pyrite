@@ -2,20 +2,27 @@
 //! only, never its wording or assets) mapped to our command ids. `parity()` compares it with the
 //! registry; the gap is the work list (`cargo xtask parity` → docs/parity-checklist.md).
 //!
-//! Fill it from black-box observation of Obsidian 1.8.10 (docs/obsidian-inventory.md § Method):
-//! one line per feature, `Area|Group|Feature|command.id`. Add features as you discover them;
-//! a new line without a command lowers the percentage — that is the point: the number is honest.
+//! Fill it from black-box observation of the target, [`TARGET`] (docs/obsidian-inventory.md
+//! § Method): one line per feature, `Area|Group|Feature|command.id`. Add features as you discover
+//! them; a new line without a command lowers the percentage — that is the point: the number is
+//! honest.
 
 use serde_json::{Value, json};
 
 use crate::Registry;
 
-/// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
-/// when the owner widens the objectives (gap #22): on 2026-11-09, from 100 to this.
-pub const PARITY_FLOOR: f64 = 88.1;
+/// The version of the reference application Pyrite measures itself against. 1.8.10 until the
+/// owner moved it on 2026-11-20, accepting the lower percentage that came with it.
+pub const TARGET: &str = "Obsidian 1.15.1";
 
-/// `Area|Group|Feature|command id`. The `Bases` rows came after 1.8.10: built and counted at the
-/// owner's request (2026-11-10), their map view left in [`LATER`].
+/// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
+/// when the owner widens the objectives: on 2026-11-09 (gap #22, a wider catalog), and on
+/// 2026-11-20 (the target moved from 1.8.10 to 1.15.1), to this.
+pub const PARITY_FLOOR: f64 = 73.8;
+
+/// `Area|Group|Feature|command id`. The rows at the end, from `Highlight Colours` on, came with
+/// the move to 1.15.1 (2026-11-20): what Obsidian gained after 1.8.10, and what observing 1.15.1's
+/// commands found missing here.
 pub const CATALOG: &str = "\
 File|Operations|New Note|file.new
 File|Operations|Open Note|file.open
@@ -260,34 +267,60 @@ Bases|Editing|Undo and Redo|bases.undo
 Bases|Results|Export as CSV|bases.exportCsv
 Bases|Results|Copy the Results|bases.copyResults
 Bases|Agents|Query a Base|bases.query
+Bases|Views|Map View|bases.viewMap
+Format|Inline|Highlight Colours|format.highlightColor
+Format|Inline|Inline Math|format.inlineMath
+Format|Lists|Cycle Bullet and Checkbox|format.cycleList
+Format|Folding|Fold More|format.foldMore
+Format|Folding|Fold Less|format.foldLess
+Edit|Clipboard|Paste a URL over a Selection|edit.pasteUrl
+Edit|Tables|Duplicate a Row|table.duplicateRow
+Edit|Tables|Duplicate a Column|table.duplicateColumn
+Edit|Menus|Context Menu at the Caret|editor.contextMenu
+Properties|Metadata|Fold the Properties|props.toggleFold
+Properties|Metadata|Add an Alias|props.addAlias
+Properties|Metadata|Clear the Properties|props.clear
+Properties|Metadata|Markdown Links in Properties|props.markdownLinks
+Properties|Metadata|Delete a Property Everywhere|props.deleteEverywhere
+File|Note Composer|Extract a Heading to a Note|file.extractHeading
+File|Operations|Open a File from Outside the Vault|file.openOutside
+File|Vault|Show the Trash|files.showTrash
+File|Vault|Open the Sandbox Vault|vault.openSandbox
+File|Settings|Default File to Open|files.setDefaultFile
+File|Settings|Delete a Note's Attachments with It|files.setDeleteAttachments
+Links|Navigation|Backlinks at the Foot of the Note|link.setBacklinksInDocument
+Links|URI|Append or Prepend under a Heading|uri.appendHeading
+Links|URI|Unique Note by URI|uri.unique
+Links|URI|Choose a Vault by URI|uri.chooseVault
+Bookmarks|Edit|Bookmark a Heading|bookmark.addHeading
+Bookmarks|Edit|Bookmark a Block|bookmark.addBlock
+Bookmarks|Edit|Bookmark All Tabs|bookmark.addTabs
+Bookmarks|Navigation|Search the Bookmarks|bookmark.search
+Canvas|Board|Backlinks from Canvases|canvas.backlinks
+Search|Options|Sort by Relevance|search.sortRelevance
+Search|Options|Ignore Accents|search.setIgnoreAccents
+Embeds|Pictures|Resize a Picture by Dragging|embed.resizeImage
+Embeds|Pictures|Copy a Picture|embed.copyImage
+Embeds|Pictures|Full-screen Picture Viewer|embed.lightbox
+View|Sidebars|Footnotes View|workspace.showFootnotes
+View|Panes|Focus a Neighbouring Tab Group|workspace.focusGroup
+View|Panes|Move a Tab to a New Window|workspace.moveToWindow
+View|Window|Keep the Window on Top|window.toggleAlwaysOnTop
+View|Settings|Default Mode for New Tabs|editor.setDefaultMode
+View|Settings|Search the Settings|workspace.searchSettings
+View|Appearance|Increase and Decrease Font Size|appearance.stepFontSize
+View|Help|Release Notes|app.releaseNotes
+View|Help|Debug Information|app.debugInfo
+View|App|Reload the App|app.reload
+Tools|Notes|Insert a Unique Note Link|tools.insertUniqueLink
+Tools|Daily Notes|Daily Note Format Picker|tools.pickDailyFormat
 ";
 
-/// What the coverage doesn't count: features Obsidian gained after the target (1.8.10), and
-/// services that wait for the owner. `Area|Group|Feature|planned command id|since`, the version
-/// it came with, or `service`. When one gets its command, it moves to [`CATALOG`] or is removed
-/// (a test says so). Details: docs/obsidian-inventory.md.
+/// What the coverage doesn't count: services that wait for the owner's decision, and any feature
+/// Obsidian gains after the target ([`TARGET`]). `Area|Group|Feature|planned command id|since`,
+/// the version it came with, or `service`. When one gets its command, it moves to [`CATALOG`] or
+/// is removed (a test says so). Details: docs/obsidian-inventory.md.
 pub const LATER: &str = "\
-Bases|Views|Map View|bases.viewMap|1.10
-Core Plugins|Footnotes|Footnotes View|workspace.showFootnotes|1.9
-Editor|Formatting|Highlight Colours|format.highlightColor|1.14
-Editor|Clipboard|Paste a URL over a Selection|edit.pasteUrl|1.11
-Editor|Pictures|Resize a Picture by Dragging|embed.resizeImage|1.12
-Editor|Pictures|Copy a Picture|embed.copyImage|1.12.2
-Editor|Pictures|Full-screen Picture Viewer|embed.lightbox|1.13.2
-Properties|Metadata|Markdown Links in Properties|props.markdownLinks|1.11
-Properties|Metadata|Delete a Property Everywhere|props.deleteEverywhere|1.10.3
-Files|Settings|Default File to Open|files.setDefaultFile|1.11
-Files|Settings|Delete a Note's Attachments with It|files.setDeleteAttachments|1.12
-Files|Daily Notes|Daily Note Format Picker|tools.pickDailyFormat|1.11
-Files|Canvas|Backlinks from Canvases|canvas.backlinks|1.12
-Interface|Settings|Search the Settings|workspace.searchSettings|1.13
-Interface|Appearance|Increase and Decrease Font Size|appearance.stepFontSize|1.14
-Interface|Bookmarks|Search the Bookmarks|bookmark.search|1.13
-Search|Options|Sort by Relevance|search.sortRelevance|1.15.1
-Search|Options|Ignore Accents|search.setIgnoreAccents|1.15.1
-Links|URI|Append or Prepend under a Heading|uri.appendHeading|1.15
-Links|URI|Unique Note by URI|uri.unique|1.12
-Links|URI|Choose a Vault by URI|uri.chooseVault|1.11.7
 Services|Owner's Decision|Sync|sync.start|service
 Services|Owner's Decision|Publish|publish.start|service
 Services|Owner's Decision|Web Viewer|web.open|1.8.3
@@ -296,6 +329,7 @@ Services|Owner's Decision|Community Plugins|plugins.browse|service
 Services|Owner's Decision|Import from Other Apps|tools.import|service
 Services|Owner's Decision|Web Clipper|tools.webClipper|service
 Services|Owner's Decision|Mobile Apps|app.mobile|service
+Services|Owner's Decision|Download a Note's Attachments|file.downloadAttachments|service
 ";
 
 /// Catalog entries: (area, group, feature, id).
@@ -362,7 +396,7 @@ pub fn compute(reg: &Registry) -> Parity {
 pub fn parity(reg: &Registry) -> Value {
     let p = compute(reg);
     json!({
-        "target": "Obsidian 1.8.10",
+        "target": TARGET,
         "live": p.live,
         "total": p.total,
         "percent": p.percent,
@@ -381,10 +415,7 @@ pub fn markdown(reg: &Registry) -> String {
     let mut out = String::from("# Parity checklist\n\n");
     out.push_str("Generated by `cargo xtask parity` from `crates/engine/src/catalog.rs` and the command registry. ");
     out.push_str("Do not edit by hand.\n\n");
-    out.push_str(&format!(
-        "**{} / {} features of Obsidian 1.8.10 have a command ({}%).**\n\n",
-        p.live, p.total, p.percent
-    ));
+    out.push_str(&format!("**{} / {} features of {} have a command ({}%).**\n\n", p.live, p.total, TARGET, p.percent));
     out.push_str("| Area | Live | Total | % |\n|---|---|---|---|\n");
     for a in &p.areas {
         out.push_str(&format!("| {} | {} | {} | {}% |\n", a.name, a.live, a.total, percent(a.live, a.total)));
@@ -398,7 +429,7 @@ pub fn markdown(reg: &Registry) -> String {
         out.push('\n');
     }
     out.push_str("## Later\n\n");
-    out.push_str("Not counted above: what Obsidian gained after 1.8.10, and services that wait for the owner ");
+    out.push_str("Not counted above: services that wait for the owner, and what Obsidian gains after the target ");
     out.push_str("([obsidian-inventory.md](obsidian-inventory.md)).\n\n");
     out.push_str("| Area | Group | Feature | Planned id | Since |\n|---|---|---|---|---|\n");
     for (area, group, feature, id, since) in later() {
@@ -431,7 +462,6 @@ mod tests {
         for (_, _, feature, id, _) in &later {
             assert!(registry.get(id).is_none(), "{feature} has its command: move it to CATALOG");
         }
-        assert!(later.iter().any(|e| e.0 == "Bases" && e.3 == "bases.viewMap"), "the map view waits");
         let catalog: Vec<_> = entries().iter().map(|e| e.3).collect();
         assert!(later.iter().all(|e| !catalog.contains(&e.3)), "an id is in both lists");
     }

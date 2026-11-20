@@ -23,7 +23,7 @@ usage: pyrite-cli <command> [options]
                                  run commands in order; stops at the first error
   convert IN OUT                 convert by extension
   inspect FILE                   document structure (JSON)
-  parity [--markdown]            catalog coverage against Obsidian 1.8.10
+  parity [--markdown]            catalog coverage against Obsidian 1.15.1
   mcp [--read-root D] [--write-root D] [--author NAME] [VAULT]
                                  MCP server on stdio (confined to the roots if given)
   serve --control PORT [VAULT]   headless control channel on 127.0.0.1:PORT

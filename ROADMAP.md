@@ -1,10 +1,10 @@
 # Pyrite roadmap
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-12 · **Change:** minor (version 0.6.0) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-20 · **Change:** minor (the target moved to Obsidian 1.15.1) · **Target:** Obsidian 1.15.1
 
 **Stage: alpha** (version 0.6.0, validated by the owner on 2026-11-12; 0.5.0 reached on 2026-11-04).
 
-Pyrite aims for the workflow of Obsidian 1.8.10, then goes further on speed, openness and agent control. This page says where the project stands and what comes next; what landed is in [`CHANGELOG.md`](CHANGELOG.md).
+Pyrite aims for the workflow of Obsidian 1.15.1 (1.8.10 until 2026-11-20), then goes further on speed, openness and agent control. This page says where the project stands and what comes next; what landed is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## A new version (the owner's decision, 2026-11-09)
 
@@ -13,6 +13,10 @@ The objectives change, so Pyrite moves to a new version: the owner validated it 
 The parity percentage fell with this change, and that is intended: 100 % measured a catalog of 79 features, 52.2 % measures one of 209. It is the new baseline.
 
 Once the project is ready, the owner starts a new working session from a clean context, to implement the features of the [inventory](docs/obsidian-inventory.md).
+
+## The target moves to 1.15.1 (the owner's decision, 2026-11-20)
+
+Obsidian 1.15.1, the version on the owner's machine, is now the target, observed black-box (its commands first: [inventory](docs/obsidian-inventory.md#observed-in-obsidian-1151-gap-33)). The percentage fell again, on purpose: 88.1 % of 243 features became 73.8 % of 290. Pyrite keeps its own keyboard shortcuts.
 
 ## Gate of the next stage (proposal, not confirmed by the owner)
 
@@ -34,7 +38,8 @@ The parity percentage is not part of the gate: it counts features, whatever thei
 2. What is left of earlier work: platforms and packaging (#10), PDF export (#13), the code review (#23).
 3. Milestone P, the widened catalog: editing (#26), links and navigation (#27), files (#28), then core plugins (#25), search (#29), canvas (#30), media (#31).
 4. Bases (#24), which Obsidian gained after 1.8.10: done on 2026-11-10 but for the map view.
-5. Extensions (#14), prototype X0 first.
+5. What 1.15.1 adds (#33): mostly small commands, taken with the everyday gaps of step 3.
+6. Extensions (#14), prototype X0 first.
 
 ## Milestones
 

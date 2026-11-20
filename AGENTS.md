@@ -1,7 +1,7 @@
 # Pyrite — instructions for agents
 
 Pyrite is a clean-room, open-source, Rust-native application targeting parity with
-Obsidian 1.8.10 — and going further on speed, openness and agent control. It runs natively on
+Obsidian 1.15.1 (the target, `engine::catalog::TARGET`; 1.8.10 until 2026-11-20) — and going further on speed, openness and agent control. It runs natively on
 macOS, Windows and Linux, and on the web via WASM.
 
 ## Start every session here
@@ -40,12 +40,12 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
 - **Say what you traded.** If you settle for a compromise (a simplification, a known limit, a test that checks less than it should), say so in the commit message and in your report, and list it in [`docs/gaps.md`](docs/gaps.md) when it is a gap.
 - **Prove it before saying it.** A change is done when a test fails without it and passes with it, and, for the window, when a screenshot shows it (see *Running and looking at the app*). Report only what you checked.
 
-## Assets: nothing from Obsidian 1.8.10 or any proprietary product
+## Assets: nothing from Obsidian or any proprietary product
 
 **Non-negotiable.** Breaking it is the worst mistake you can make in this repo.
 
 - Never copy, trace, screenshot-crop or recreate icons, images, templates, themes, fonts,
-  cursors, sounds or any other asset from Obsidian 1.8.10 or any other proprietary product. Not even
+  cursors, sounds or any other asset from Obsidian or any other proprietary product. Not even
   "temporarily".
 - Every asset is **original** (prefer drawing it in code), **public domain / CC0**, **OSI open
   source**, or **Creative Commons allowing redistribution**.
@@ -56,8 +56,7 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
 
 ## Clean room
 
-- Obsidian 1.8.10 may be **observed** black-box: run it, use its UI with synthetic documents, take
-  screenshots **of its window only**, stored only under `plan/observations/` (gitignored).
+- Obsidian may be **observed** black-box: run it, use its UI with synthetic documents, ask the running app what its palette shows (commands, keys), take screenshots **of its window only**, stored only under `plan/observations/` (gitignored). Run it without network, on a throwaway vault, with a settings folder of its own (the method: [`docs/obsidian-inventory.md`](docs/obsidian-inventory.md) § Method); never touch the owner's own Obsidian, which may be running.
 - Never read, disassemble or copy anything inside its installation (file *names* only). Never
   commit files it produced. Never copy its wording beyond feature names.
 - File formats come from public specifications. Never copy GPL/LGPL/AGPL code from other
@@ -94,8 +93,8 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
   - `Pos { block, off }` is strictly local: `off` is a byte offset within `block` only.
   - Modifying or re-prefixing block $A$ never shifts or changes offsets in block $B \neq A$.
     Cumulative inter-block offset sums (`(lo..hi).sum()`) are a design error and strictly forbidden.
-- **Parity is measured:** `crates/engine/src/catalog.rs` lists Obsidian 1.8.10's features with
-  command ids. `cargo xtask parity` writes `docs/parity-checklist.md`. `PARITY_FLOOR` rises as features land; it falls only when the owner widens the objectives (as on 2026-11-09: a wider catalog, a new version; see [`ROADMAP.md`](ROADMAP.md)), never to let a regression through.
+- **Parity is measured:** `crates/engine/src/catalog.rs` lists the target's features with
+  command ids. `cargo xtask parity` writes `docs/parity-checklist.md`. `PARITY_FLOOR` rises as features land; it falls only when the owner widens the objectives (as on 2026-11-09: a wider catalog, a new version; on 2026-11-20: the target moved to 1.15.1; see [`ROADMAP.md`](ROADMAP.md)), never to let a regression through.
 - **Layering** is enforced by `cargo xtask layers`. Nothing below L6 depends on a UI toolkit.
   The UI is thin: it reads `Session` state and runs commands; every colour, font and spacing
   comes from the CSS theme (`Session::appearance`, [`docs/theming.md`](docs/theming.md)), never a literal.
@@ -132,12 +131,14 @@ Pyrite speaks 50 languages (owner's request, 2026-11-03, in three steps: French;
 
 The owner files bugs in `bugs/`, preferably one Markdown file per bug, following [`bugs/README.md`](bugs/README.md) (the rules are there; read them). The folder may be open as a vault in Pyrite (its `.pyrite/` and `.trash/` are ignored). The owner's text is precious: never change or delete it, and never delete a bug file. An agent only adds: the **État :** line at the top of the file, and, once a bug is fixed (with a regression test, the cause and the test in the commit message), `git mv` to a `CORRIGÉ_` prefix and a `# CORRIGÉ` section at the end with that commit's message copied in, all in the fix's commit. A file holding several bugs is renamed only once all are fixed; until then its **État :** line says which are. Stage files by path: never commit the owner's work in progress there.
 
-## Behaviour follows Obsidian 1.8.10
+## Behaviour follows Obsidian
 
-Keyboard, mouse and editing behaviour follow Obsidian 1.8.10's observed behaviour in
+Keyboard, mouse and editing behaviour follow Obsidian's observed behaviour (the target, 1.15.1; what was observed before 2026-11-20 was observed on 1.8.10) in
 [`docs/behavior-parity.md`](docs/behavior-parity.md), pinned by
 `crates/engine/src/tests_behavior/` (by theme: editing, links, vault, views, workspace; keys go through the same commands as the keyboard).
 Change behaviour, doc and test together.
+
+**Pyrite's keys stay Pyrite's** (owner's decision, 2026-11-20): where Obsidian's default keys differ from Pyrite's (Mod+K, Mod+L, Mod+D, Alt+Enter, Mod+Enter…), Pyrite keeps its own. A new command gets keys in line with the shortcuts Pyrite already has, proposed to the owner in the report, never Obsidian's by default. A setting that takes Obsidian's keys may come later; it is not scheduled.
 
 **Keyboard alone:** Pyrite can be used without the mouse (owner's rule). Every dialog opens
 with its default button focused (Enter takes it, Tab moves, Escape cancels); every panel and
@@ -155,7 +156,7 @@ behave predictably and match Obsidian conventions.
 - Desktop UI: `cargo run -p pyrite`
 - Web app: `cd apps/pyrite-web && trunk serve` (`trunk build --release` for the files to host).
 - Packages: `cargo xtask package` ([docs/packaging.md](docs/packaging.md)); GitHub runs it in `.github/workflows/release.yml` on a `v*` tag (a draft release: publishing is the owner's call). `.github/workflows/ci.yml` runs `cargo xtask ci` and the tests on every packaged system: keep both in step with the gate.
-- **For UI work, look at the result** (headless screenshot) and compare with Obsidian 1.8.10 side by side.
+- **For UI work, look at the result** (headless screenshot) and compare with Obsidian side by side.
 - Parallel agents: one `CARGO_TARGET_DIR` per agent; edit only the crates you own.
 
 ## Autonomous protocol

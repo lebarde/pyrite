@@ -1,15 +1,17 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-12 · **Change:** minor (mobile apps: Android started) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-11-20 · **Change:** major (the target moved to Obsidian 1.15.1; its commands observed) · **Target:** Obsidian 1.15.1
 
-The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
+The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, then on 2026-11-20 when the target moved to 1.15.1 (§ [Observed in Obsidian 1.15.1](#observed-in-obsidian-1151-gap-33)), what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
 ## Method and its limits
 
 - **Obsidian's side:** its public documentation and changelog, read on 2026-11-09 (help pages for the core plugins, links, embeds, file formats, URIs, settings and hotkeys; the changelog from 1.15.1 back to 1.8.2). Feature names only, in our own words (AGENTS.md § Clean room). No Obsidian window was observed for this inventory.
 - **Pyrite's side:** the 290 commands of the registry, the settings' code, and a search of the sources for each feature. "Absent" means no command and no code doing it; where a neighbouring feature exists, the row says so.
 - **Which version:** the changelog dates what came after 1.8.10. A feature it doesn't date is taken to exist at 1.8.10, as the help describes today's Obsidian. Two rows rest on memory and are marked *(to observe)*.
-- **Two lists.** `CATALOG` holds Obsidian 1.8.10's features and counts in the coverage. `LATER` holds what came after 1.8.10, or what is a service rather than a feature of the app: it is listed apart and doesn't count, because the target is 1.8.10. Bases came after 1.8.10; at the owner's request they were built and moved to `CATALOG` on 2026-11-10, but for the map view.
+- **Two lists.** `CATALOG` holds the target's features and counts in the coverage (the target was 1.8.10 until 2026-11-20). `LATER` holds what came after the target, or what is a service rather than a feature of the app: it is listed apart and doesn't count. Bases came after 1.8.10; at the owner's request they were built and moved to `CATALOG` on 2026-11-10, but for the map view, which joined them with the move to 1.15.1.
+- **The target moved (owner's decision, 2026-11-20):** from 1.8.10 to 1.15.1, the version installed on the owner's machine, with the lower percentage that comes with it. Every row of `LATER` but the services moved to `CATALOG`; `LATER` keeps the services, and will keep what Obsidian gains after 1.15.1.
+- **Observing Obsidian (since 2026-11-20).** Obsidian runs black-box (AGENTS.md § Clean room): with no network (`unshare -rn`, its own empty network namespace), in a virtual screen (`Xvfb`), with a home and settings folder of its own holding a throwaway vault of synthetic notes, and Electron's debugging port, reached through a Unix socket since the namespace has no network to the outside. Through that port, only the running app is asked: its commands and their default keys (the list its palette shows), what a command does to a note, its window's screenshots. Nothing of its installation is read. The results and the scripts stay in `plan/observations/` (ignored by git). Pyrite's keys stay Pyrite's (owner's decision, 2026-11-20): where Obsidian's differ, Pyrite keeps its own, and a new command gets keys in line with Pyrite's; a setting that takes Obsidian's keys may come later.
 - **A row is a unit of work, not a promise of equal size.** Vim bindings and a date insertion are one row each. Sizes: S (hours), M (a day or two), L (several days), XL (weeks); all estimated.
 
 ## Summary
@@ -27,6 +29,49 @@ The inventory behind the widened catalog: every feature of Obsidian found missin
 | Window and appearance | 9 | 3 | #26, #28 |
 | Services and ecosystem | 0 | 8 | #14, #32 |
 | **Total** | **100** | **59** | |
+
+The table is as of 2026-11-09. On 2026-11-20 the 21 rows of `LATER` that were features moved to `CATALOG`, and 26 rows came from observing 1.15.1 (below): 290 rows, 214 with a command (73.8 %).
+
+## Observed in Obsidian 1.15.1 (gap #33)
+
+On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Each was matched with Pyrite's registry (the label, then by hand). Most have their command in Pyrite under another name (a heading level is `format.heading {"level": n}`, the eight tabs `workspace.goToTab`, a table column's alignment `table.alignColumn`, Close This Tab Group `workspace.unsplit`); those without one became rows of `CATALOG`, with those of `LATER`:
+
+| Feature | Pyrite today | Id | Size |
+|---|---|---|---|
+| Inline math (`$…$`) toggled on the selection | the math block only | `format.inlineMath` | S |
+| A list item cycled: bullet, checkbox, plain line | separate commands | `format.cycleList` | S |
+| Fold more, fold less (one level at a time) | fold one, fold all | `format.foldMore`, `format.foldLess` | S |
+| Highlight colours (1.14) | one highlight | `format.highlightColor` | M (syntax to observe) |
+| A URL pasted over a selection makes a link (1.11) | pasted as text | `edit.pasteUrl` | S |
+| A table's row or column duplicated | added, moved, deleted | `table.duplicateRow`, `table.duplicateColumn` | S |
+| The context menu opened at the caret, from the keyboard | the mouse's right click | `editor.contextMenu` | S |
+| The properties folded | always open | `props.toggleFold` | S |
+| An alias added | as any property | `props.addAlias` | S |
+| The properties cleared | one by one | `props.clear` | S |
+| Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | absent | `props.markdownLinks`, `props.deleteEverywhere` | M, S |
+| A heading's section extracted to a note | the selection only | `file.extractHeading` | S |
+| A file opened from outside the vault | absent | `file.openOutside` | M |
+| The vault's trash shown | `.trash` hidden | `files.showTrash` | S |
+| A sandbox vault to try things | `--sample` on the command line | `vault.openSandbox` | S |
+| Default file to open (1.11), attachments deleted with the note (1.12) | absent | `files.setDefaultFile`, `files.setDeleteAttachments` | S |
+| Backlinks at the foot of the note | in the side panel | `link.setBacklinksInDocument` | M |
+| `unique`, `choose-vault`, append under a heading (URI) | absent | `uri.unique`, `uri.chooseVault`, `uri.appendHeading` | S |
+| A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | a file, a folder, a search | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | S |
+| Backlinks from canvases (1.12) | notes only | `canvas.backlinks` | M |
+| Search by relevance, ignoring accents (1.15.1) | absent | `search.sortRelevance`, `search.setIgnoreAccents` | M, S |
+| Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | absent | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | M, S, M |
+| Footnotes view (1.9) | footnotes rendered, no view | `workspace.showFootnotes` | S |
+| Focus the tab group left, right, above or below | the next pane only | `workspace.focusGroup` | S |
+| A tab moved to a new window | one window (gap #9) | `workspace.moveToWindow` | L |
+| The window kept on top | absent | `window.toggleAlwaysOnTop` | S |
+| Default mode for new tabs (editing or reading) | editing | `editor.setDefaultMode` | S |
+| A search in the settings (1.13), font size commands (1.14) | absent | `workspace.searchSettings`, `appearance.stepFontSize` | M, S |
+| Release notes, debug information, reload | absent | `app.releaseNotes`, `app.debugInfo`, `app.reload` | S |
+| A unique note's link inserted | absent | `tools.insertUniqueLink` | S |
+| Daily note format picker (1.11) | absent | `tools.pickDailyFormat` | S |
+| Map view of a base (1.10) | absent | `bases.viewMap` | L, needs map tiles (network: owner's decision) |
+
+Left out: Sync, Publish, the web viewer (services, `LATER`), Download Attachments (the network: `LATER`), the mobile Quick Action (mobile only). Settings were not observed yet, only commands: the next step of this gap.
 
 ## Bases (after 1.8.10; owner's request, reserved for later)
 
@@ -62,7 +107,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Templates: insert date, time | at the caret | `{{date}}`, `{{time}}` in a template only | `tools.insertDate`, `tools.insertTime` | S |
 | Format converter | older syntaxes rewritten across the vault | absent | `tools.convertFormats` | M |
 | Core plugin switches | each one on or off | always on | `plugins.setCorePlugin` | M |
-| Footnotes view | list of the note's footnotes (1.9) | footnotes rendered, no view | `workspace.showFootnotes` (`LATER`) | S |
+| Footnotes view | list of the note's footnotes (1.9) | footnotes rendered, no view | `workspace.showFootnotes` (gap #33) | S |
 
 ## Editing (gap #26)
 
@@ -70,14 +115,14 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 |---|---|---|---|---|
 | Vim key bindings | a mode of the editor | done (2026-11-10): every mode, motions, operators, text objects, registers, search, the command line, marks, jumps, macros ([keymaps.md](keymaps.md)); left: search highlighting, a `.vimrc` | `editor.setKeymap`, `keys.press` | S left |
 | Right-to-left | setting | waits for a shaping engine (AGENTS.md § i18n) | `editor.setRtl` | L |
-| After 1.8.10 | highlight colours (1.14), a URL pasted over a selection (1.11), pictures resized by dragging (1.12), copied (1.12.2), viewed full screen (1.13.2) | absent | `LATER` | S to M |
+| After 1.8.10 | highlight colours (1.14), a URL pasted over a selection (1.11), pictures resized by dragging (1.12), copied (1.12.2), viewed full screen (1.13.2) | absent | gap #33 | S to M |
 
 ## Links and navigation (gap #27)
 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
 | URI scheme, the rest | `overwrite`, `append`; a running window takes the link; Windows and macOS register the scheme | handled: `open`, `new`, `daily`, `search`, callbacks (Linux entry; a new window per link) | `uri.*` | M |
-| After 1.8.10 | `unique`, `choose-vault`, append under a heading | absent | `LATER` | S |
+| After 1.8.10 | `unique`, `choose-vault`, append under a heading | absent | gap #33 | S |
 
 ## Files (gap #28)
 
@@ -86,7 +131,7 @@ Closed on 2026-11-10: dragging rows onto a folder (`files.moveDragged`), Alt+cli
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
 | Windows' Recycle Bin | Deleted files › system trash | refused on Windows (the system's API isn't bound) | `files.setDeletedLocation` | S |
-| After 1.8.10 | default file to open (1.11), attachments deleted with the note (1.12); Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | absent | `LATER` | S |
+| After 1.8.10 | default file to open (1.11), attachments deleted with the note (1.12); Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | absent | gap #33 | S |
 
 ## Search (gap #29)
 
@@ -102,7 +147,7 @@ The query language is covered (operators, property searches, regex, `query` bloc
 | Copy the results | done (2026-11-11): the notes found, in the pane's order, as links (written as new links are), paths or names, with their lines if asked | `search.copyResults` | done |
 | Search the selected text | done (2026-11-11): the selection as an exact phrase (Mod+Shift+F also takes the selection, as before) | `search.selection` | done |
 | Recent searches | done (2026-11-11): the last ten, most recent first, kept when Enter is pressed or a result opened; offered while the field is empty; cleared from their header | `search.recent` | done |
-| After 1.8.10: by relevance, ignoring accents (1.15.1) | absent | `LATER` | S |
+| After 1.8.10: by relevance, ignoring accents (1.15.1) | absent | gap #33 | S |
 
 ## Canvas (gap #30)
 

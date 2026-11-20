@@ -1,13 +1,13 @@
 # Pyrite
 
-**A fast, open-source, clean-room application in pure Rust, with the workflow of Obsidian 1.8.10.**
+**A fast, open-source, clean-room application in pure Rust, with the workflow of Obsidian 1.15.1.**
 
 > Stage: **alpha**, a new version in preparation · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) ·
 > [Where we fall short](docs/gaps.md) · [Feature checklist](docs/parity-checklist.md)
 
 ## Why Pyrite
 
-- **Familiar.** The menus, shortcuts and behaviour of Obsidian 1.8.10, observed and pinned by tests.
+- **Familiar.** The menus and behaviour of Obsidian 1.15.1, observed and pinned by tests, with keyboard shortcuts of its own.
 - **Your files.** Plain Markdown in a folder, saved byte for byte: Pyrite never rewrites what you
   didn't edit. Deleted notes go to the vault's `.trash/`.
 - **Fast.** Native Rust, no browser engine; the editor paints a frame in well under a millisecond
@@ -70,5 +70,5 @@ instructions: [AGENTS.md](AGENTS.md).
 
 [MIT](LICENSE). Assets keep their own open licences, listed in [ATTRIBUTION.md](ATTRIBUTION.md).
 
-<sub>Obsidian 1.8.10 is a trademark of its owner. Pyrite is an independent project, not affiliated
+<sub>Obsidian is a trademark of its owner. Pyrite is an independent project, not affiliated
 with or endorsed by it; the name is used only to describe the workflow Pyrite is compatible with.</sub>

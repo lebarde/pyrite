@@ -4041,3 +4041,19 @@ msgstr "Buscar en toda a caixa forte"
 
 msgid "In {note}"
 msgstr "En {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Matemáticas en liña"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Alternar o elemento da lista"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Pregar máis"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Pregar menos"

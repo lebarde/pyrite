@@ -88,6 +88,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .at_each_cursor()
             .key("Mod+Shift+`")
             .example(r#"{"value": true}"#),
+        CommandSpec::new("format.inlineMath", "Inline Math", "Home › Font", inline_math)
+            .at_each_cursor()
+            .key("Mod+Shift+M")
+            .example(r#"{"value": true}"#),
         CommandSpec::new("format.heading", "Heading", "Home › Styles", heading).example(r#"{"level": 1}"#),
         CommandSpec::new("format.blockquote", "Quote", "Home › Styles", blockquote)
             .key("Mod+Shift+'")
@@ -106,7 +110,14 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"value": true}"#),
         CommandSpec::new("format.toggleTask", "Toggle Checkable Item", "Home › Editing", toggle_task)
             .key("Mod+Shift+Enter"),
+        CommandSpec::new("format.cycleList", "Cycle List Item", "Home › Insert", cycle_list)
+            .note("a line becomes a list item, a list item a to-do, a to-do done, a done one a list item again")
+            .key("Mod+Shift+0"),
         CommandSpec::new("format.toggleFold", "Toggle Fold", "View › Folding", toggle_fold),
+        CommandSpec::new("format.foldMore", "Fold More", "View › Folding", fold_more)
+            .note("folds the innermost open heading or list item around the caret: one level more at each press"),
+        CommandSpec::new("format.foldLess", "Fold Less", "View › Folding", fold_less)
+            .note("unfolds the outermost folded heading or list item around the caret"),
         CommandSpec::new("format.toggleCalloutFold", "Toggle Callout Fold", "View › Folding", toggle_callout_fold)
             .example(r#"{"block": 0}"#)
             .keeps_document(),
@@ -122,6 +133,7 @@ const ITALIC: (bool, &str, &str) = (false, "*", "*");
 const STRIKETHROUGH: (bool, &str, &str) = (true, "~~", "~~");
 const HIGHLIGHT: (bool, &str, &str) = (true, "==", "==");
 const CODE: (bool, &str, &str) = (false, "`", "`");
+const MATH: (bool, &str, &str) = (false, "$", "$");
 
 fn label_of(open: &str) -> &'static str {
     match open {
@@ -130,8 +142,26 @@ fn label_of(open: &str) -> &'static str {
         "==" => "highlight",
         "~~" => "strikethrough",
         "`" => "code",
+        "$" => "math",
         _ => "inline",
     }
+}
+
+/// A character of a word, for a style toggled at a caret: a letter, a digit or `_` (Obsidian
+/// 1.15.1: `b_c` is one word, an apostrophe or a hyphen ends one).
+fn is_word_char(c: char) -> bool {
+    c.is_alphanumeric() || c == '_'
+}
+
+/// The word the caret at `c` is in or against, as a byte range of `text`; none between spaces
+/// or punctuation.
+fn word_at(text: &str, c: usize) -> Option<(usize, usize)> {
+    let before = text.get(..c)?;
+    let after = text.get(c..)?;
+    let back: usize = before.chars().rev().take_while(|ch| is_word_char(*ch)).map(char::len_utf8).sum();
+    let ahead: usize = after.chars().take_while(|ch| is_word_char(*ch)).map(char::len_utf8).sum();
+    let (start, end) = (c.saturating_sub(back), c.saturating_add(ahead));
+    (start < end).then_some((start, end))
 }
 
 /// Positions of every non-overlapping occurrence of `marker`, in order.
@@ -222,9 +252,63 @@ fn wrap(s: &mut Session, bold_first: bool, open: &str, close: &str, value: bool)
     Ok(json!({"formatted": label_of(open), "value": false}))
 }
 
+/// A style toggled at a caret (Obsidian 1.15.1, observed): inside formatted text it comes off,
+/// at that text's end the caret steps out of it, in or against a word it wraps the word, and
+/// elsewhere the markers go in with the caret between them.
+fn toggle_at_caret(s: &mut Session, value: Option<bool>, style: (bool, &str, &str)) -> CmdResult {
+    let (bold_first, open, close) = style;
+    let caret = s.tab.sel.focus;
+    let text = s.tab.doc.block(caret.block).map(|blk| blk.text.clone()).unwrap_or_default();
+    if !text.is_char_boundary(caret.off) {
+        return Err(CmdError::Params("the caret is inside a character".into()));
+    }
+    let label = label_of(open);
+    let inside = enclosing_pair(&text, caret.off, caret.off, open)
+        .filter(|(o, c)| o.saturating_add(open.len()) <= caret.off && caret.off <= *c);
+    if let Some((open_at, close_at)) = inside {
+        if value == Some(true) {
+            return Ok(json!({"formatted": label, "value": true}));
+        }
+        if caret.off == close_at {
+            // At the end of the formatted text: step over its closing marker, as typing would.
+            s.tab.sel = Selection::caret(Pos::new(caret.block, close_at.saturating_add(close.len())));
+            return Ok(json!({"formatted": label, "value": true}));
+        }
+        // The closing marker goes first: deleting it moves nothing on its left.
+        s.tab.doc.delete_range(
+            Pos::new(caret.block, close_at),
+            Pos::new(caret.block, close_at.saturating_add(close.len())),
+        )?;
+        s.tab
+            .doc
+            .delete_range(Pos::new(caret.block, open_at), Pos::new(caret.block, open_at.saturating_add(open.len())))?;
+        s.tab.sel = Selection::caret(Pos::new(caret.block, caret.off.saturating_sub(open.len())));
+        return Ok(json!({"formatted": label, "value": false}));
+    }
+    if value == Some(false) {
+        return Err(CmdError::Disabled("the caret is not in formatted text".into()));
+    }
+    let Some((start, end)) = word_at(&text, caret.off) else {
+        return wrap(s, bold_first, open, close, true);
+    };
+    s.tab.doc.insert_text(Pos::new(caret.block, start), open)?;
+    s.tab.doc.insert_text(Pos::new(caret.block, end.saturating_add(open.len())), close)?;
+    // At the word's end the caret goes after the closing marker, else it stays on its letter.
+    let off = if caret.off == end {
+        end.saturating_add(open.len()).saturating_add(close.len())
+    } else {
+        caret.off.saturating_add(open.len())
+    };
+    s.tab.sel = Selection::caret(Pos::new(caret.block, off));
+    Ok(json!({"formatted": label, "value": true}))
+}
+
 fn toggle(s: &mut Session, v: Toggle, style: (bool, &str, &str)) -> CmdResult {
     let (bold_first, open, close) = style;
     let (a, b) = s.tab.sel.ordered();
+    if a == b {
+        return toggle_at_caret(s, v.value, style);
+    }
     if a.block != b.block {
         return Err(CmdError::Params("inline formatting works inside one paragraph".into()));
     }
@@ -252,6 +336,10 @@ fn highlight(s: &mut Session, v: Toggle) -> CmdResult {
 
 fn code(s: &mut Session, v: Toggle) -> CmdResult {
     toggle(s, v, CODE)
+}
+
+fn inline_math(s: &mut Session, v: Toggle) -> CmdResult {
+    toggle(s, v, MATH)
 }
 
 fn heading(s: &mut Session, v: Heading) -> CmdResult {
@@ -543,6 +631,155 @@ fn code_block(s: &mut Session, v: Toggle) -> CmdResult {
 }
 
 /// A line with something deeper right under it.
+/// One line's change for [`cycle_list`]: `removed` bytes at `at` give way to `insert`.
+struct LineEdit {
+    block: usize,
+    at: usize,
+    removed: usize,
+    insert: String,
+}
+
+/// Where an offset of the edited line goes: before the change it stays, in the removed bytes
+/// it lands after the inserted ones, after them it moves by the difference.
+fn shifted(off: usize, e: &LineEdit) -> usize {
+    if off < e.at {
+        off
+    } else if off < e.at.saturating_add(e.removed) {
+        e.at.saturating_add(e.insert.len())
+    } else {
+        off.saturating_sub(e.removed).saturating_add(e.insert.len())
+    }
+}
+
+/// What the next press of Cycle List Item makes of a line, given the first line's kind.
+fn cycle_edit(kind_of_first: BlockKind, i: usize, blk: &Block) -> Option<LineEdit> {
+    let info = line::classify(&blk.text);
+    let indent = blk.text.get(..info.indent).unwrap_or("");
+    // A paragraph keeps its indent and gains the marker after it; a heading's or a quote's
+    // prefix gives way to the marker.
+    let lead = blk.text.len().saturating_sub(blk.text.trim_start_matches([' ', '\t']).len());
+    let whole_prefix = |marker: &str| match info.kind {
+        BlockKind::Normal => LineEdit { block: i, at: lead, removed: 0, insert: marker.to_string() },
+        _ => LineEdit { block: i, at: 0, removed: info.prefix_len, insert: format!("{indent}{marker}") },
+    };
+    match (kind_of_first, info.kind) {
+        (_, BlockKind::CodeBlock) => None,
+        // A line that isn't in a list yet becomes a list item.
+        (k, own) if !k.is_list_item() => (!own.is_list_item()).then(|| whole_prefix("- ")),
+        // A list item gains an empty box after its marker (`1. ` stays `1. `).
+        (BlockKind::ListBullet | BlockKind::ListNumbered, BlockKind::ListBullet | BlockKind::ListNumbered) => {
+            Some(LineEdit { block: i, at: info.prefix_len, removed: 0, insert: "[ ] ".into() })
+        }
+        (BlockKind::ListBullet | BlockKind::ListNumbered, own) if !own.is_list_item() => Some(whole_prefix("- [ ] ")),
+        // An open to-do is done: its mark becomes `x`, nothing moves.
+        (BlockKind::ListTask { checked: false }, BlockKind::ListTask { checked: false }) => {
+            let open = blk.text.get(..info.prefix_len)?.rfind('[')?;
+            Some(LineEdit { block: i, at: open.saturating_add(1), removed: 1, insert: "x".into() })
+        }
+        // A done to-do loses its box: a list item again.
+        (BlockKind::ListTask { checked: true }, BlockKind::ListTask { checked: true }) => {
+            let open = blk.text.get(..info.prefix_len)?.rfind('[')?;
+            Some(LineEdit { block: i, at: open, removed: info.prefix_len.saturating_sub(open), insert: String::new() })
+        }
+        _ => None,
+    }
+}
+
+/// Cycle List Item (Obsidian 1.15.1's `Cycle bullet/checkbox`, observed): a line becomes a
+/// list item, a list item a to-do, a to-do done, a done to-do a list item again. Every line the
+/// selection touches takes the step the first one takes; a line already past it stays.
+fn cycle_list(s: &mut Session, _: NoParams) -> CmdResult {
+    let (a, b) = s.tab.sel.ordered();
+    let first = s.tab.doc.block(a.block).ok_or_else(|| CmdError::Params("the caret is outside the document".into()))?;
+    if first.kind == BlockKind::CodeBlock {
+        return Err(CmdError::Disabled("the caret is in a code block".into()));
+    }
+    let kind_of_first = line::classify(&first.text).kind;
+    let edits: Vec<LineEdit> = (a.block..=b.block)
+        .filter_map(|i| s.tab.doc.block(i).and_then(|blk| cycle_edit(kind_of_first, i, blk)))
+        .collect();
+    for e in &edits {
+        let Some(text) = s.tab.doc.block(e.block).map(|blk| blk.text.clone()) else { continue };
+        let (Some(head), Some(tail)) = (text.get(..e.at), text.get(e.at.saturating_add(e.removed)..)) else {
+            return Err(CmdError::Failed("a list line changed under the command".into()));
+        };
+        let new_text = format!("{head}{}{tail}", e.insert);
+        let kind = line::classify(&new_text).kind;
+        s.tab.doc.update_blocks(Pos::new(e.block, 0), Pos::new(e.block, 0), |blk| {
+            blk.text = new_text.clone();
+            blk.kind = kind;
+        })?;
+    }
+    let mut sel = s.tab.sel;
+    for p in [&mut sel.anchor, &mut sel.focus] {
+        if let Some(e) = edits.iter().find(|e| e.block == p.block) {
+            p.off = shifted(p.off, e);
+        }
+    }
+    s.tab.sel = sel;
+    let kind = s.tab.doc.block(a.block).map_or(BlockKind::Normal, |blk| blk.kind);
+    Ok(json!({"kind": kind, "lines": edits.len()}))
+}
+
+/// The headings and list items that hold the caret's line and can fold, innermost first: its
+/// list item and the items it is nested in, then its heading and the headings above it.
+fn folds_around_caret(s: &Session) -> Vec<usize> {
+    let doc = &s.tab.doc;
+    let caret = s.tab.sel.focus.block;
+    let mut chain = Vec::new();
+    if let Some(item) = doc.block(caret).filter(|b| b.kind.is_list_item()) {
+        let mut indent = line::indent_columns(&item.text);
+        if foldable(s, caret) {
+            chain.push(caret);
+        }
+        for i in (0..caret).rev() {
+            let Some(blk) = doc.block(i) else { break };
+            let own = line::indent_columns(&blk.text);
+            if !blk.kind.is_list_item() || indent == 0 {
+                break;
+            }
+            if own < indent {
+                indent = own;
+                if foldable(s, i) {
+                    chain.push(i);
+                }
+            }
+        }
+    }
+    let mut level = u8::MAX;
+    for i in (0..=caret).rev() {
+        let Some(l) = doc.block(i).and_then(|b| b.kind.heading_level()) else { continue };
+        if l < level {
+            level = l;
+            if foldable(s, i) {
+                chain.push(i);
+            }
+        }
+    }
+    chain
+}
+
+fn set_folded(s: &mut Session, i: usize, folded: bool) -> CmdResult {
+    s.tab.doc.update_blocks(Pos::new(i, 0), Pos::new(i, 0), |b| b.folded = folded)?;
+    Ok(json!({"block": i, "folded": folded}))
+}
+
+/// Fold More (Obsidian 1.15.1, observed): the innermost heading or list item around the caret
+/// still open folds; pressed again, the one around it.
+fn fold_more(s: &mut Session, _: NoParams) -> CmdResult {
+    let open = folds_around_caret(s).into_iter().find(|i| s.tab.doc.block(*i).is_some_and(|b| !b.folded));
+    let i = open.ok_or_else(|| CmdError::Disabled("everything around the caret is folded".into()))?;
+    set_folded(s, i, true)
+}
+
+/// Fold Less: the outermost folded heading or list item around the caret opens, so that Fold
+/// More's folds come off in the opposite order.
+fn fold_less(s: &mut Session, _: NoParams) -> CmdResult {
+    let folded = folds_around_caret(s).into_iter().rev().find(|i| s.tab.doc.block(*i).is_some_and(|b| b.folded));
+    let i = folded.ok_or_else(|| CmdError::Disabled("nothing around the caret is folded".into()))?;
+    set_folded(s, i, false)
+}
+
 fn has_nested(doc: &pyrite_model::Document, i: usize) -> bool {
     let indent = |b: &pyrite_model::Block| line::indent_columns(&b.text);
     match (doc.block(i), doc.block(i.saturating_add(1))) {

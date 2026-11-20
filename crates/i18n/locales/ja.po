@@ -4025,3 +4025,19 @@ msgstr "保管庫全体を検索"
 
 msgid "In {note}"
 msgstr "{note} 内"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "インライン数式"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "リスト項目を切り替え"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "さらに折りたたむ"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "折りたたみを減らす"

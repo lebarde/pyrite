@@ -4040,3 +4040,19 @@ msgstr "Бүкіл қоймадан іздеу"
 
 msgid "In {note}"
 msgstr "{note} ішінде"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Жолдағы математика"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Тізім элементін ауыстыру"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Көбірек жию"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Азырақ жию"

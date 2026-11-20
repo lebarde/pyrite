@@ -38,9 +38,9 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 
 | Feature | Pyrite today | Id | Size |
 |---|---|---|---|
-| Inline math (`$…$`) toggled on the selection | the math block only | `format.inlineMath` | S |
-| A list item cycled: bullet, checkbox, plain line | separate commands | `format.cycleList` | S |
-| Fold more, fold less (one level at a time) | fold one, fold all | `format.foldMore`, `format.foldLess` | S |
+| Inline math (`$…$`) toggled on the selection | done (2026-11-20, `Mod+Shift+M`) | `format.inlineMath` | done |
+| A list item cycled: line, list item, to-do, done | done (2026-11-20, `Mod+Shift+0`) | `format.cycleList` | done |
+| Fold more, fold less (one level at a time) | done (2026-11-20) | `format.foldMore`, `format.foldLess` | done |
 | Highlight colours (1.14) | one highlight | `format.highlightColor` | M (syntax to observe) |
 | A URL pasted over a selection makes a link (1.11) | pasted as text | `edit.pasteUrl` | S |
 | A table's row or column duplicated | added, moved, deleted | `table.duplicateRow`, `table.duplicateColumn` | S |
@@ -72,6 +72,8 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Map view of a base (1.10) | absent | `bases.viewMap` | L, needs map tiles (network: owner's decision) |
 
 Left out: Sync, Publish, the web viewer (services, `LATER`), Download Attachments (the network: `LATER`), the mobile Quick Action (mobile only). Settings were not observed yet, only commands: the next step of this gap.
+
+Observed on the way (2026-11-20), beyond the commands: a style toggled at a caret wraps the word there, or takes the markers off inside formatted text, instead of writing empty markers ([behavior-parity.md](behavior-parity.md)); Pyrite now does it.
 
 ## Bases (after 1.8.10; owner's request, reserved for later)
 

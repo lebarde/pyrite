@@ -9,6 +9,7 @@ mod bases;
 mod canvas;
 mod editing;
 mod files;
+mod formatting;
 mod keymaps;
 mod links;
 mod media;

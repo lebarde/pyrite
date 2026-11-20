@@ -4055,3 +4055,19 @@ msgstr "Cuardaigh an cruinneachán ar fad"
 
 msgid "In {note}"
 msgstr "In {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Matamaitic inlíne"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Timthriall mír liosta"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Fill níos mó"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Fill níos lú"

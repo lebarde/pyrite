@@ -4045,3 +4045,19 @@ msgstr "Искать во всём хранилище"
 
 msgid "In {note}"
 msgstr "В {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Формула в строке"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Переключить элемент списка"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Свернуть больше"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Свернуть меньше"

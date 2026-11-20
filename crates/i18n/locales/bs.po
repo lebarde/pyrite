@@ -4045,3 +4045,19 @@ msgstr "Pretraži cijeli trezor"
 
 msgid "In {note}"
 msgstr "U {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Matematika u retku"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Promijeni stavku popisa"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Sažmi više"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Sažmi manje"

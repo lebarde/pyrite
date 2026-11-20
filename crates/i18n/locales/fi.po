@@ -4045,3 +4045,19 @@ msgstr "Hae koko holvista"
 
 msgid "In {note}"
 msgstr "Muistiossa {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Matematiikka tekstissä"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Vaihda luettelon kohdetta"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Kutista lisää"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Kutista vähemmän"

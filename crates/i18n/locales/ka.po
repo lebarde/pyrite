@@ -4039,3 +4039,19 @@ msgstr "ძებნა მთელ საცავში"
 
 msgid "In {note}"
 msgstr "{note}-ში"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "სტრიქონშიდა მათემატიკა"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "სიის ელემენტის გადართვა"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "მეტის აკეცვა"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "ნაკლების აკეცვა"

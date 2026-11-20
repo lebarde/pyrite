@@ -4044,3 +4044,19 @@ msgstr "In de hele kluis zoeken"
 
 msgid "In {note}"
 msgstr "In {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Inline wiskunde"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Lijstitem doorlopen"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Verder invouwen"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Minder invouwen"

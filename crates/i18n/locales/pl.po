@@ -4043,3 +4043,19 @@ msgstr "Szukaj w całym sejfie"
 
 msgid "In {note}"
 msgstr "W {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Matematyka w tekście"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Przełącz element listy"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Zwiń więcej"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Zwiń mniej"

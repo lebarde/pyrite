@@ -4044,3 +4044,19 @@ msgstr "Bilatu kutxa osoan"
 
 msgid "In {note}"
 msgstr "{note} oharrean"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Lerroko matematika"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Txandakatu zerrendako elementua"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Tolestu gehiago"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Tolestu gutxiago"

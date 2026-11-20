@@ -4047,3 +4047,19 @@ msgstr "Am ganze Tresor sichen"
 
 msgid "In {note}"
 msgstr "An {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Mathematik an der Zeil"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Lëschtenelement wiesselen"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Méi zesummeklappen"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Manner zesummeklappen"

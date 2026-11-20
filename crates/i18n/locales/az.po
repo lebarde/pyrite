@@ -4038,3 +4038,19 @@ msgstr "Bütün anbarda axtar"
 
 msgid "In {note}"
 msgstr "{note} içində"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Sətirdaxili riyaziyyat"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Siyahı elementini dəyiş"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Daha çox yığ"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Daha az yığ"

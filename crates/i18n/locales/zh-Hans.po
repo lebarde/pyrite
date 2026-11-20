@@ -4023,3 +4023,19 @@ msgstr "搜索整个仓库"
 
 msgid "In {note}"
 msgstr "在 {note} 中"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "行内公式"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "循环切换列表项"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "折叠更多"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "折叠更少"

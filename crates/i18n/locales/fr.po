@@ -4144,3 +4144,19 @@ msgstr "Rechercher dans tout le coffre"
 
 msgid "In {note}"
 msgstr "Dans {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Maths en ligne"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Alterner l’élément de liste"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Plier davantage"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Plier moins"

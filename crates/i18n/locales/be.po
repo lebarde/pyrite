@@ -4043,3 +4043,19 @@ msgstr "Шукаць ва ўсім сховішчы"
 
 msgid "In {note}"
 msgstr "У {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Матэматыка ў радку"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Пераключыць элемент спіса"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Згарнуць больш"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Згарнуць менш"

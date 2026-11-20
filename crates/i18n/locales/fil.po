@@ -4047,3 +4047,19 @@ msgstr "Hanapin sa buong vault"
 
 msgid "In {note}"
 msgstr "Sa {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Inline na math"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Paikutin ang item sa listahan"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Itiklop pa"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Itiklop nang mas kaunti"

@@ -4042,3 +4042,19 @@ msgstr "Sök i hela valvet"
 
 msgid "In {note}"
 msgstr "I {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Matematik i text"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Växla listobjekt"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Fäll ihop mer"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Fäll ihop mindre"

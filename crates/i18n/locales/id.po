@@ -4037,3 +4037,19 @@ msgstr "Cari di seluruh brankas"
 
 msgid "In {note}"
 msgstr "Di {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Matematika sebaris"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Putar item daftar"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Lipat lebih banyak"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Lipat lebih sedikit"

@@ -4024,3 +4024,19 @@ msgstr "보관소 전체 검색"
 
 msgid "In {note}"
 msgstr "{note}에서"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "인라인 수식"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "목록 항목 순환"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "더 접기"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "덜 접기"

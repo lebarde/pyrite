@@ -4038,3 +4038,19 @@ msgstr "Otsi kogu hoidlast"
 
 msgid "In {note}"
 msgstr "Märkmes {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Reasisene matemaatika"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Vaheta loendi üksust"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Ahenda rohkem"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Ahenda vähem"

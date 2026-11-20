@@ -4051,3 +4051,19 @@ msgstr "Fittex fil-kaxxa-forti kollha"
 
 msgid "In {note}"
 msgstr "Fi {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Matematika fil-linja"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Biddel l-element tal-lista"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Itwi aktar"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Itwi inqas"

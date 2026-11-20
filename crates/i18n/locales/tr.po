@@ -4039,3 +4039,19 @@ msgstr "Tüm kasada ara"
 
 msgid "In {note}"
 msgstr "{note} içinde"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "Satır içi matematik"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "Liste öğesini döndür"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "Daha fazla daralt"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "Daha az daralt"

@@ -4208,3 +4208,15 @@ msgstr "Ο φάκελος όπου μπαίνουν· κενό: η ρίζα το
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Η σημείωση από την οποία ξεκινά μια νέα· κενό: καμία"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Αλλαγή μεγέθους γραμματοσειράς"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Μεγαλύτερο κείμενο"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Μικρότερο κείμενο"

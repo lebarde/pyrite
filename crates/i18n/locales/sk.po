@@ -4203,3 +4203,15 @@ msgstr "Priečinok, do ktorého patria; prázdne: koreň trezoru"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Poznámka, z ktorej nová vychádza; prázdne: žiadna"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Zmeniť veľkosť písma"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Väčší text"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Menší text"

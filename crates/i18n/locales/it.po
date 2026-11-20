@@ -4302,3 +4302,15 @@ msgstr "La cartella in cui vanno; vuoto: la radice della cassaforte"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "La nota da cui parte una nuova; vuoto: nessuna"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Cambia la dimensione del carattere"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Testo più grande"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Testo più piccolo"

@@ -4184,3 +4184,15 @@ msgstr "저장할 폴더; 비우면 보관함의 루트"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "새 노트가 시작될 노트; 비우면 없음"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "글꼴 크기 변경"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "텍스트 크게"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "텍스트 작게"

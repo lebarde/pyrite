@@ -673,7 +673,7 @@ pub fn for_command(id: &str) -> &'static str {
         | "appearance.reloadSnippets"
         | "graph.data" => "braces",
         "appearance.setAccentColor" => "droplet",
-        "appearance.setFontSize" => "text-size",
+        "appearance.setFontSize" | "appearance.stepFontSize" => "text-size",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
         "appearance.toggleHints" | "workspace.hints" | "hotkeys.list" | "hotkeys.set" | "hotkeys.reset" => "keyboard",
         "editor.setKeymap" | "keys.press" => "keyboard",

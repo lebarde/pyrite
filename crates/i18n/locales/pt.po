@@ -4299,3 +4299,15 @@ msgstr "A pasta onde ficam; vazio: a raiz do cofre"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "A nota de que parte uma nova; vazio: nenhuma"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Alterar o tamanho da letra"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Texto maior"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Texto menor"

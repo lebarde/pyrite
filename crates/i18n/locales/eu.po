@@ -4204,3 +4204,15 @@ msgstr "Zein karpetatan doazen; hutsik: kutxa gotorraren erroa"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Berri bat abiatzen den oharra; hutsik: bat ere ez"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Aldatu letra-tamaina"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Testu handiagoa"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Testu txikiagoa"

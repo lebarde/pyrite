@@ -4199,3 +4199,15 @@ msgstr "საქაღალდე, სადაც ისინი ინა�
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "ჩანაწერი, საიდანაც იწყება ახალი; ცარიელი: არცერთი"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "შრიფტის ზომის შეცვლა"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "უფრო დიდი ტექსტი"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "უფრო პატარა ტექსტი"

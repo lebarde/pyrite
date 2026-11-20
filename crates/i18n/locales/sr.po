@@ -4204,3 +4204,15 @@ msgstr "Фасцикла у коју иду; празно: корен трезо
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Белешка од које нова почиње; празно: ниједна"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Промени величину фонта"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Већи текст"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Мањи текст"

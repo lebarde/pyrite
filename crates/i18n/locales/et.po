@@ -4198,3 +4198,15 @@ msgstr "Kaust, kuhu need lähevad; tühi: hoidla juur"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Märge, millest uus alustab; tühi: puudub"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Muuda kirja suurust"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Suurem tekst"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Väiksem tekst"

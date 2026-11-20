@@ -4190,3 +4190,15 @@ msgstr "התיקייה שאליה הם נכנסים; ריק: שורש הכספת
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "הפתק שממנו מתחיל פתק חדש; ריק: אין"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "שינוי גודל הגופן"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "טקסט גדול יותר"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "טקסט קטן יותר"

@@ -4207,3 +4207,15 @@ msgstr "Den Dossier, an deen se kommen; eidel: d'Wuerzel vum Tresor"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "D'Notiz, vun där eng nei ufänkt; eidel: keng"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Schrëftgréisst änneren"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Méi groussen Text"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Méi klengen Text"

@@ -4215,3 +4215,15 @@ msgstr "An fillteán ina dtéann siad; folamh: fréamh an chruinneacháin"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "An nóta óna dtosaíonn ceann nua; folamh: dada"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Athraigh méid an chló"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Téacs níos mó"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Téacs níos lú"

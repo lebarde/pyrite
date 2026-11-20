@@ -383,6 +383,14 @@ fn theme_settings_override_every_theme() {
     s.run("appearance.setFontSize", &json!({})).unwrap();
     assert_eq!(inspect(&mut s, "editor a")["color"], json!("#2f6f5e"));
     assert_eq!(inspect(&mut s, "editor > p")["font_size"], json!(16.0));
+    // A step goes one pixel from the size shown (the theme's own when none is set), within bounds.
+    let r = s.run("appearance.stepFontSize", &json!({"step": "larger"})).unwrap();
+    assert_eq!(r["fontSize"], json!(17.0));
+    assert_eq!(inspect(&mut s, "editor > p")["font_size"], json!(17.0));
+    s.run("appearance.setFontSize", &json!({"size": 8})).unwrap();
+    let r = s.run("appearance.stepFontSize", &json!({"step": "smaller"})).unwrap();
+    assert_eq!(r["fontSize"], json!(8.0));
+    s.run("appearance.setFontSize", &json!({})).unwrap();
     // Bad values are refused, not half applied; nothing reaches the CSS unchecked.
     for (cmd, params) in [
         ("appearance.setAccentColor", json!({"color": "nope"})),

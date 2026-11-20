@@ -4193,3 +4193,15 @@ msgstr "Thư mục chứa chúng; để trống: gốc của kho"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Ghi chú mà ghi chú mới bắt đầu từ đó; để trống: không có"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Đổi cỡ chữ"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Chữ lớn hơn"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Chữ nhỏ hơn"

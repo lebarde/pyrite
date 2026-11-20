@@ -4202,3 +4202,15 @@ msgstr "Mappan sem þær fara í; tómt: rót hvelfingarinnar"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Færslan sem ný byrjar á; tómt: engin"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Breyta leturstærð"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Stærri texti"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Minni texti"

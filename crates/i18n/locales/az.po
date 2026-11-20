@@ -4198,3 +4198,15 @@ msgstr "Onların getdiyi qovluq; boş: anbarın kökü"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Yenisinin başladığı qeyd; boş: heç biri"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Şrift ölçüsünü dəyiş"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Daha böyük mətn"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Daha kiçik mətn"

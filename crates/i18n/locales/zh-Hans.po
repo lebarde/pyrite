@@ -4183,3 +4183,15 @@ msgstr "存放它们的文件夹；留空：仓库根目录"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "新笔记所基于的笔记；留空：无"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "更改字号"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "增大文字"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "缩小文字"

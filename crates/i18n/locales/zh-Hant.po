@@ -4183,3 +4183,15 @@ msgstr "存放它們的資料夾；留空：儲存庫根目錄"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "新筆記所依據的筆記；留空：無"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "變更字型大小"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "放大文字"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "縮小文字"

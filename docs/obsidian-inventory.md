@@ -65,7 +65,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | A tab moved to a new window | one window (gap #9) | `workspace.moveToWindow` | L |
 | The window kept on top | absent | `window.toggleAlwaysOnTop` | S |
 | Default mode for new tabs (editing or reading) | editing | `editor.setDefaultMode` | S |
-| A search in the settings (1.13), font size commands (1.14) | absent | `workspace.searchSettings`, `appearance.stepFontSize` | M, S |
+| A search in the settings (1.13), font size commands (1.14) | font size: done (one pixel up or down); the settings' search absent | `workspace.searchSettings`, `appearance.stepFontSize` | M, S |
 | Release notes, debug information, reload | absent | `app.releaseNotes`, `app.debugInfo`, `app.reload` | S |
 | A unique note's link inserted | done (2026-11-20) | `tools.insertUniqueLink` | done |
 | Daily note format picker (1.11) | absent | `tools.pickDailyFormat` | S |

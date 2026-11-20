@@ -4211,3 +4211,15 @@ msgstr "Il-folder fejn imorru; vojt: l-għerq tal-kaxxaforti"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "In-nota li minnha tibda waħda ġdida; vojt: xejn"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Ibdel id-daqs tat-tipa"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Test akbar"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Test iżgħar"

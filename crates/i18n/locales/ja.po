@@ -4185,3 +4185,15 @@ msgstr "保存先のフォルダー。空：保管庫のルート"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "新しいノートの元になるノート。空：なし"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "フォントサイズを変更"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "文字を大きく"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "文字を小さく"

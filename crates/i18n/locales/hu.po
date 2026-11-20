@@ -4203,3 +4203,15 @@ msgstr "A mappa, ahová kerülnek; üres: a széf gyökere"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "A jegyzet, amelyből egy új indul; üres: nincs"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Betűméret módosítása"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Nagyobb szöveg"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Kisebb szöveg"

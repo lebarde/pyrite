@@ -4307,3 +4307,15 @@ msgstr "Der Ordner, in den sie kommen; leer: das Hauptverzeichnis des Tresors"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Die Notiz, mit der eine neue beginnt; leer: keine"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Schriftgröße ändern"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Größerer Text"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Kleinerer Text"

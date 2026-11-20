@@ -4202,3 +4202,15 @@ msgstr "Թղթապանակը, որտեղ դրանք գնում են. դատար�
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Նշումը, որից սկսվում է նորը. դատարկ՝ ոչ մեկը"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Փոխել տառաչափը"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Ավելի մեծ տեքստ"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Ավելի փոքր տեքստ"

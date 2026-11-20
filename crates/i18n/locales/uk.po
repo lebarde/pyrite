@@ -4203,3 +4203,15 @@ msgstr "Тека, до якої вони потрапляють; порожнь�
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Нотатка, з якої починається нова; порожньо: немає"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Змінити розмір шрифту"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Більший текст"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Менший текст"

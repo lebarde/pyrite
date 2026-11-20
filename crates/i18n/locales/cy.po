@@ -4216,3 +4216,15 @@ msgstr "Y ffolder maen nhw'n mynd iddi; gwag: gwraidd y coffr"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Y nodyn y mae un newydd yn dechrau ohono; gwag: dim"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Newid maint y ffont"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Testun mwy"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Testun llai"

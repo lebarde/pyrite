@@ -4202,3 +4202,15 @@ msgstr "Dosja ku shkojnë; bosh: rrënja e kasafortës"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Shënimi nga nis një i ri; bosh: asnjë"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Ndrysho madhësinë e shkronjave"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Tekst më i madh"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Tekst më i vogël"

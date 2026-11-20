@@ -4202,3 +4202,15 @@ msgstr "المجلد الذي توضع فيه؛ فارغ: جذر الخزنة"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "الملاحظة التي تبدأ منها الجديدة؛ فارغ: لا شيء"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "تغيير حجم الخط"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "نص أكبر"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "نص أصغر"

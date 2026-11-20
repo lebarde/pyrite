@@ -4204,3 +4204,15 @@ msgstr "Mape, kurā tās nonāk; tukšs: glabātuves sakne"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Piezīme, no kuras sākas jauna; tukšs: nav"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Mainīt fonta lielumu"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Lielāks teksts"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Mazāks teksts"

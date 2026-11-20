@@ -4197,3 +4197,15 @@ msgstr "Mappen de legges i; tom: hvelvets rot"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Notatet et nytt starter fra; tom: ingen"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Endre skriftstørrelse"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Større tekst"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Mindre tekst"

@@ -4202,3 +4202,15 @@ msgstr "Mappen de hamnar i; tomt: valvets rot"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Anteckningen en ny utgår från; tomt: ingen"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Ändra teckenstorlek"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Större text"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Mindre text"

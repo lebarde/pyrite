@@ -4199,3 +4199,15 @@ msgstr "Gidecekleri klasör; boş: kasanın kökü"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Yenisinin başladığı not; boş: hiçbiri"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Yazı tipi boyutunu değiştir"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Daha büyük metin"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Daha küçük metin"

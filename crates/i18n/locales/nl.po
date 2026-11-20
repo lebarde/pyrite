@@ -4204,3 +4204,15 @@ msgstr "De map waarin ze komen; leeg: de hoofdmap van de kluis"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "De notitie waarmee een nieuwe begint; leeg: geen"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Lettergrootte wijzigen"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Grotere tekst"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Kleinere tekst"

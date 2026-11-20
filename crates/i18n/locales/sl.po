@@ -4206,3 +4206,15 @@ msgstr "Mapa, v katero gredo; prazno: koren trezorja"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Zapisek, iz katerega izhaja nov; prazno: nobeden"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Spremeni velikost pisave"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Večje besedilo"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Manjše besedilo"

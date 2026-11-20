@@ -4201,3 +4201,15 @@ msgstr "O cartafol onde van; baleiro: a raíz da caixa forte"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "A nota da que parte unha nova; baleiro: ningunha"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Cambiar o tamaño da letra"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Texto máis grande"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Texto máis pequeno"

@@ -4195,3 +4195,15 @@ msgstr "Folder tempat ia disimpan; kosong: akar brankas"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Nota permulaan bagi yang baharu; kosong: tiada"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Tukar saiz fon"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Teks lebih besar"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Teks lebih kecil"

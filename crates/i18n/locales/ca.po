@@ -4204,3 +4204,15 @@ msgstr "La carpeta on van; buit: l'arrel de la caixa forta"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "La nota de la qual parteix una de nova; buit: cap"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Canvia la mida de la lletra"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Text més gran"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Text més petit"

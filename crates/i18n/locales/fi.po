@@ -4205,3 +4205,15 @@ msgstr "Kansio, johon ne menevät; tyhjä: holvin juuri"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Muistiinpano, josta uusi alkaa; tyhjä: ei mitään"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Muuta fonttikokoa"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Suurempi teksti"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Pienempi teksti"

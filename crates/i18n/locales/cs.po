@@ -4202,3 +4202,15 @@ msgstr "Složka, do které patří; prázdné: kořen trezoru"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Poznámka, ze které nová vychází; prázdné: žádná"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Změnit velikost písma"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Větší text"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Menší text"

@@ -118,6 +118,21 @@ params! {
     }
 }
 
+crate::choice! {
+    pub enum FontStep {
+        /// one pixel more
+        Larger = "larger",
+        /// one pixel less
+        Smaller = "smaller",
+    }
+}
+
+params! {
+    pub struct StepFontSize {
+        step: FontStep,
+    }
+}
+
 params! {
     pub struct FontSize {
         /// Pixels, 8 to 48.
@@ -268,6 +283,10 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("appearance.setFontSize", "Set Font Size", "Settings › Appearance", set_font_size)
             .note("none: the theme's own")
             .example(r#"{"size": 18}"#)
+            .keeps_document(),
+        CommandSpec::new("appearance.stepFontSize", "Change Font Size", "Settings › Appearance", step_font_size)
+            .note("one pixel from the size shown, within 8 to 48")
+            .example(r#"{"step": "larger"}"#)
             .keeps_document(),
         CommandSpec::new("appearance.systemFonts", "System Fonts", "Settings › Appearance", system_fonts)
             .note("the families installed, by name: what `appearance.setFont` can use besides the bundled ones")
@@ -733,6 +752,21 @@ fn set_font_size(s: &mut Session, v: FontSize) -> CmdResult {
         }
     };
     s.appearance.settings.font_size = size;
+    s.appearance.rebuild();
+    done(s, json!({"fontSize": size}))
+}
+
+fn step_font_size(s: &mut Session, v: StepFontSize) -> CmdResult {
+    let shown = s.appearance.settings.font_size.unwrap_or_else(|| {
+        let root = pyrite_style::Node { tag: "app", classes: &[], state: 0 };
+        s.appearance.theme().compute(&[root]).var_length("--font-size").unwrap_or(16.0)
+    });
+    let delta = match v.step {
+        FontStep::Larger => 1.0,
+        FontStep::Smaller => -1.0,
+    };
+    let size = (shown.round() + delta).clamp(*FONT_SIZES.start(), *FONT_SIZES.end());
+    s.appearance.settings.font_size = Some(size);
     s.appearance.rebuild();
     done(s, json!({"fontSize": size}))
 }

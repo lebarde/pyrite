@@ -4200,3 +4200,15 @@ msgstr "Олар баратын бума; бос: қойманың түбірі"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Жаңасы басталатын жазба; бос: жоқ"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Қаріп өлшемін өзгерту"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Үлкенірек мәтін"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Кішірек мәтін"

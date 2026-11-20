@@ -4205,3 +4205,15 @@ msgstr "Папката, в която отиват; празно: коренът
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Бележката, от която започва нова; празно: няма"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Промяна на размера на шрифта"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "По-голям текст"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "По-малък текст"

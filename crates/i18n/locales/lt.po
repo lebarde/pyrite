@@ -4205,3 +4205,15 @@ msgstr "Aplankas, į kurį jie dedami; tuščia: saugyklos šaknis"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Pastaba, nuo kurios prasideda nauja; tuščia: jokios"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Keisti šrifto dydį"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Didesnis tekstas"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Mažesnis tekstas"

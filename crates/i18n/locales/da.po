@@ -4196,3 +4196,15 @@ msgstr "Mappen, de lægges i; tom: boksens rod"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Noten, en ny starter fra; tom: ingen"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Skift skriftstørrelse"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Større tekst"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Mindre tekst"

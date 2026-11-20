@@ -4207,3 +4207,15 @@ msgstr "Ang folder kung saan sila mapupunta; walang laman: ang ugat ng vault"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Ang tala na pagmumulan ng bago; walang laman: wala"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Baguhin ang laki ng font"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Mas malaking teksto"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Mas maliit na teksto"

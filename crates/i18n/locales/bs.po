@@ -4205,3 +4205,15 @@ msgstr "Folder u koji idu; prazno: korijen trezora"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Bilješka od koje nova počinje; prazno: nijedna"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Promijeni veličinu fonta"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Veći tekst"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Manji tekst"

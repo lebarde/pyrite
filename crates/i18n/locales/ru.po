@@ -4205,3 +4205,15 @@ msgstr "Папка, в которую они попадают; пусто: ко�
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Заметка, с которой начинается новая; пусто: нет"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Изменить размер шрифта"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Крупнее"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Мельче"

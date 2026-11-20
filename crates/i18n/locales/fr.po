@@ -4304,3 +4304,15 @@ msgstr "Le dossier où elles vont ; vide : la racine du coffre"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "La note dont part une nouvelle ; vide : aucune"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Changer la taille du texte"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Texte plus grand"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Texte plus petit"

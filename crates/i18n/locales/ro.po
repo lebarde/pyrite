@@ -4205,3 +4205,15 @@ msgstr "Dosarul în care ajung; gol: rădăcina seifului"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Nota de la care pornește una nouă; gol: niciuna"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Schimbă dimensiunea fontului"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Text mai mare"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Text mai mic"

@@ -215,6 +215,10 @@ impl App {
             .iter()
             .map(|(l, side)| (*l, json!({"side": side})))
             .collect(),
+            "appearance.stepFontSize" => [("Larger Text", "larger"), ("Smaller Text", "smaller")]
+                .iter()
+                .map(|(l, step)| (*l, json!({"step": step})))
+                .collect(),
             "diagram.insert" => crate::bars::DIAGRAMS.iter().map(|(l, k)| (*l, json!({"kind": k}))).collect(),
             _ => Vec::new(),
         };

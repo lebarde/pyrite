@@ -4203,3 +4203,15 @@ msgstr "Folder, do którego trafiają; puste: katalog główny sejfu"
 #: crates/ui
 msgid "The note a new one starts from; empty: none"
 msgstr "Notatka, od której zaczyna się nowa; puste: brak"
+
+#: label appearance.stepFontSize
+msgid "Change Font Size"
+msgstr "Zmień rozmiar czcionki"
+
+#: crates/ui
+msgid "Larger Text"
+msgstr "Większy tekst"
+
+#: crates/ui
+msgid "Smaller Text"
+msgstr "Mniejszy tekst"

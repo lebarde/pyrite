@@ -4070,3 +4070,11 @@ msgstr "Lisa alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Tühjenda omadused"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Lisa pealkiri järjehoidjaks"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Lisa plokk järjehoidjaks"

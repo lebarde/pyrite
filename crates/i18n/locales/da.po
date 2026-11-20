@@ -4068,3 +4068,11 @@ msgstr "Tilføj alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Ryd egenskaber"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Bogmærk overskrift"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Bogmærk blok"

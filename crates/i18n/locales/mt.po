@@ -4083,3 +4083,11 @@ msgstr "Żid alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Neħħi l-proprjetajiet"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Immarka intestatura"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Immarka blokk"

@@ -4072,3 +4072,11 @@ msgstr "Бүркеншік ат қосу"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Қасиеттерді тазалау"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Тақырыпты бетбелгіге қосу"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Блокты бетбелгіге қосу"

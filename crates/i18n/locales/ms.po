@@ -4067,3 +4067,11 @@ msgstr "Tambah alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Kosongkan properti"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Tandakan tajuk"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Tandakan blok"

@@ -4087,3 +4087,11 @@ msgstr "Cuir ailias leis"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Glan na hairíonna"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Leabharmharcáil ceannteideal"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Leabharmharcáil bloc"

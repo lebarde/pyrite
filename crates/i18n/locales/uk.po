@@ -4075,3 +4075,11 @@ msgstr "Додати псевдонім"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Очистити властивості"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Додати заголовок до закладок"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Додати блок до закладок"

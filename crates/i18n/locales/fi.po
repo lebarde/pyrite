@@ -4077,3 +4077,11 @@ msgstr "Lisää alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Tyhjennä ominaisuudet"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Lisää otsikko kirjanmerkkeihin"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Lisää lohko kirjanmerkkeihin"

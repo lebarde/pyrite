@@ -99,6 +99,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("bookmarks it, or removes the bookmark it has")
             .example(r#"{"path": "My Note.md"}"#)
             .when(need_vault),
+        CommandSpec::new("bookmark.addHeading", "Bookmark Heading", "Bookmarks › Edit", add_heading)
+            .note("the heading at or above the caret, as `Note#Heading`")
+            .when(need_vault),
+        CommandSpec::new("bookmark.addBlock", "Bookmark Block", "Bookmarks › Edit", add_block)
+            .note("the caret's line, as `Note#^id`: the line gains an id if it has none (a heading is bookmarked as one)")
+            .when(need_vault),
         CommandSpec::new("bookmark.addFolder", "Bookmark Folder", "Bookmarks › Edit", add_folder)
             .not_in_palette()
             .example(r#"{"path": "Projects"}"#)
@@ -164,6 +170,42 @@ fn toggle_file(s: &mut Session, v: ToggleFile) -> CmdResult {
         o.insert("bookmarked".into(), json!(added));
     }
     Ok(out)
+}
+
+/// Bookmark a place of the open note (`#Heading` or `#^id`); bookmarked already, it stays one.
+fn add_place(s: &mut Session, subpath: String) -> CmdResult {
+    let path = open_note(s).ok_or_else(|| CmdError::Disabled("the note is not in the vault".into()))?;
+    let item = Item::File { path, subpath: Some(subpath.clone()), title: None };
+    let i = bookmarks::change(s, |b| bookmarks::add(b, item.clone()))?;
+    let mut out = bookmarks::of(s)?.to_json();
+    if let Some(o) = out.as_object_mut() {
+        o.insert("index".into(), json!(i));
+        o.insert("subpath".into(), json!(subpath));
+    }
+    Ok(out)
+}
+
+/// Bookmark Heading (Obsidian 1.15.1's "Bookmark heading under cursor"): the heading at or above
+/// the caret.
+fn add_heading(s: &mut Session, _: NoParams) -> CmdResult {
+    let caret = s.tab.sel.focus.block;
+    let heading = (0..=caret)
+        .rev()
+        .find_map(|l| crate::cmd::anchors::heading_of(s, l))
+        .ok_or_else(|| CmdError::Disabled("no heading at or above the caret".into()))?;
+    add_place(s, format!("#{heading}"))
+}
+
+/// Bookmark Block (Obsidian 1.15.1's "Bookmark block under cursor"): the caret's line, by its
+/// block id, written on the line if it has none, as Copy Link to Block does.
+fn add_block(s: &mut Session, _: NoParams) -> CmdResult {
+    open_note(s).ok_or_else(|| CmdError::Disabled("the note is not in the vault".into()))?;
+    let line = s.tab.sel.focus.block;
+    if let Some(heading) = crate::cmd::anchors::heading_of(s, line) {
+        return add_place(s, format!("#{heading}"));
+    }
+    let id = crate::cmd::anchors::ensure_id(&mut s.tab.doc, line)?;
+    add_place(s, format!("#^{id}"))
 }
 
 fn add_folder(s: &mut Session, v: Folder) -> CmdResult {

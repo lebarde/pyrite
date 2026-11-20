@@ -4071,3 +4071,11 @@ msgstr "Takma ad ekle"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Özellikleri temizle"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Başlığı yer imlerine ekle"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Bloğu yer imlerine ekle"

@@ -4076,3 +4076,11 @@ msgstr "Додај алијас"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Очисти својства"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Обележи наслов"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Обележи блок"

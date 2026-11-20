@@ -4076,3 +4076,11 @@ msgstr "Gehitu ezizena"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Garbitu propietateak"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Gehitu izenburua laster-marketara"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Gehitu blokea laster-marketara"

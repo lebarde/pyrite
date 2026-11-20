@@ -4075,3 +4075,11 @@ msgstr "Pridať alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Vymazať vlastnosti"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Pridať nadpis do záložiek"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Pridať blok do záložiek"

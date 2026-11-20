@@ -4076,3 +4076,11 @@ msgstr "Pievienot aizstājvārdu"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Notīrīt rekvizītus"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Pievienot virsrakstu grāmatzīmēm"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Pievienot bloku grāmatzīmēm"

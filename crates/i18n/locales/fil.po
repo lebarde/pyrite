@@ -4079,3 +4079,11 @@ msgstr "Magdagdag ng alyas"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Burahin ang mga katangian"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "I-bookmark ang heading"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "I-bookmark ang block"

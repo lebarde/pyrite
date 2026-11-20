@@ -769,6 +769,7 @@ pub fn for_command(id: &str) -> &'static str {
         "props.editProperty" => "edit",
         "props.removeProperty" | "props.clear" => "minus-circle",
         "props.addAlias" => "property",
+        "bookmark.addHeading" | "bookmark.addBlock" => "bookmark",
         "props.addTag" | "search.tags" => "hash",
         "find.find" | "search.global" | "search.selection" => "search",
         "search.setSort" => "sort",

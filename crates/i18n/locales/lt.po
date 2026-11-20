@@ -4077,3 +4077,11 @@ msgstr "Pridėti slapyvardį"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Išvalyti savybes"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Pažymėti antraštę"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Pažymėti bloką"

@@ -4070,3 +4070,11 @@ msgstr "Ləqəb əlavə et"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Xassələri təmizlə"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Başlığı əlfəcinlərə əlavə et"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Bloku əlfəcinlərə əlavə et"

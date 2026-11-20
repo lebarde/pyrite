@@ -4074,3 +4074,11 @@ msgstr "Bæta við samheiti"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Hreinsa eiginleika"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Setja bókamerki á fyrirsögn"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Setja bókamerki á bálk"

@@ -4057,3 +4057,11 @@ msgstr "エイリアスを追加"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "プロパティをクリア"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "見出しをブックマーク"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "ブロックをブックマーク"

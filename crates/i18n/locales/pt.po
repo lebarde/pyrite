@@ -4171,3 +4171,11 @@ msgstr "Adicionar alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Limpar propriedades"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Adicionar título aos favoritos"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Adicionar bloco aos favoritos"

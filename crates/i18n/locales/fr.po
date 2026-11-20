@@ -4176,3 +4176,11 @@ msgstr "Ajouter un alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Effacer les propriétés"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Mettre un titre en signet"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Mettre un bloc en signet"

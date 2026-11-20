@@ -4076,3 +4076,11 @@ msgstr "Alias toevoegen"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Eigenschappen wissen"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Kop als bladwijzer"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Blok als bladwijzer"

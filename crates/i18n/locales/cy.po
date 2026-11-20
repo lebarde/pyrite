@@ -4088,3 +4088,11 @@ msgstr "Ychwanegu enw arall"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Clirio’r priodweddau"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Rhoi nod tudalen ar bennawd"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Rhoi nod tudalen ar floc"

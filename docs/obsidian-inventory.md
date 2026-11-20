@@ -56,7 +56,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Default file to open (1.11), attachments deleted with the note (1.12) | absent | `files.setDefaultFile`, `files.setDeleteAttachments` | S |
 | Backlinks at the foot of the note | in the side panel | `link.setBacklinksInDocument` | M |
 | `unique`, `choose-vault`, append under a heading (URI) | absent | `uri.unique`, `uri.chooseVault`, `uri.appendHeading` | S |
-| A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | a file, a folder, a search | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | S |
+| A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | a heading and a block done (2026-11-20); all tabs and the search left | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | S left |
 | Backlinks from canvases (1.12) | notes only | `canvas.backlinks` | M |
 | Search by relevance, ignoring accents (1.15.1) | absent | `search.sortRelevance`, `search.setIgnoreAccents` | M, S |
 | Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | absent | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | M, S, M |

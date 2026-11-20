@@ -4056,3 +4056,11 @@ msgstr "별칭 추가"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "속성 지우기"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "제목 북마크"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "블록 북마크"

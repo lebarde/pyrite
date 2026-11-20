@@ -4073,3 +4073,11 @@ msgstr "Engadir alcume"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Borrar as propiedades"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Marcar un título"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Marcar un bloque"

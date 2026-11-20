@@ -124,7 +124,7 @@ fn frontmatter_end(doc: &Document) -> usize {
 }
 
 /// `line`'s id, written at its end first if it has none.
-fn ensure_id(doc: &mut Document, line: usize) -> Result<String, CmdError> {
+pub(crate) fn ensure_id(doc: &mut Document, line: usize) -> Result<String, CmdError> {
     if !takes_id(doc, line) {
         return Err(CmdError::Disabled("this line can't take a block id".into()));
     }
@@ -160,7 +160,7 @@ fn copy_block_link(s: &mut Session, v: CopyAnchor) -> CmdResult {
     copy_link(s, &format!("^{id}"))
 }
 
-fn heading_of(s: &Session, line: usize) -> Option<String> {
+pub(crate) fn heading_of(s: &Session, line: usize) -> Option<String> {
     let block = s.tab.doc.block(line).filter(|b| b.kind.heading_level().is_some())?;
     Some(heading_anchor(&crate::cmd::document::heading_text(block)))
 }

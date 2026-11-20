@@ -4179,3 +4179,11 @@ msgstr "Alias hinzufügen"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Eigenschaften leeren"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Überschrift als Lesezeichen speichern"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Block als Lesezeichen speichern"

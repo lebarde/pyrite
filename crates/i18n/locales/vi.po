@@ -4065,3 +4065,11 @@ msgstr "Thêm bí danh"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Xóa thuộc tính"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Đánh dấu tiêu đề"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Đánh dấu khối"

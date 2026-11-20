@@ -4076,3 +4076,11 @@ msgstr "Afegeix un àlies"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Esborra les propietats"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Afegeix un encapçalament a les adreces d’interès"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Afegeix un bloc a les adreces d’interès"

@@ -4078,3 +4078,11 @@ msgstr "Dodaj vzdevek"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Počisti lastnosti"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Dodaj naslov med zaznamke"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Dodaj blok med zaznamke"

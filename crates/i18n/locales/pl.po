@@ -4075,3 +4075,11 @@ msgstr "Dodaj alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Wyczyść właściwości"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Dodaj nagłówek do zakładek"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Dodaj blok do zakładek"

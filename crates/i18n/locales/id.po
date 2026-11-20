@@ -4069,3 +4069,11 @@ msgstr "Tambah alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Hapus properti"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Markahi judul"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Markahi blok"

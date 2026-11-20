@@ -4074,3 +4074,11 @@ msgstr "Lägg till alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Rensa egenskaper"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Bokmärk rubrik"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Bokmärk block"

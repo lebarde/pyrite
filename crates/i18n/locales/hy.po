@@ -4074,3 +4074,11 @@ msgstr "Ավելացնել այլանուն"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Մաքրել հատկությունները"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Էջանշել վերնագիրը"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Էջանշել բլոկը"

@@ -923,3 +923,31 @@ fn a_parent_tag_counts_each_of_its_notes_once() {
     assert_eq!(count("d"), Some(json!(1)));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Obsidian 1.15.1, observed: "Bookmark heading under cursor" and "Bookmark block under cursor".
+#[test]
+fn a_heading_or_a_block_at_the_caret_is_bookmarked_by_its_place() {
+    let (dir, mut s) = temp_vault("bookmark-places");
+    std::fs::write(dir.join("A.md"), "# A\n## Part\ntext\nmore\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 2, "off": 1}})).unwrap();
+    let r = s.run("bookmark.addHeading", &json!({})).unwrap();
+    assert_eq!(r["subpath"], json!("#Part"), "the heading above the caret");
+    let r = s.run("bookmark.addBlock", &json!({})).unwrap();
+    let sub = r["subpath"].as_str().unwrap().to_string();
+    let id = sub.strip_prefix("#^").expect("a block's place");
+    assert_eq!(s.tab.doc.block(2).unwrap().text, format!("text ^{id}"), "the line takes its id");
+    let again = s.run("bookmark.addBlock", &json!({})).unwrap();
+    assert_eq!(again["subpath"], json!(sub), "the same id, the same bookmark");
+    let labels: Vec<String> = s.run("bookmark.list", &json!({})).unwrap()["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|i| i["label"].as_str().unwrap().to_string())
+        .collect();
+    assert_eq!(labels, vec!["A#Part".to_string(), format!("A#^{id}")]);
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
+    assert_eq!(s.run("bookmark.addBlock", &json!({})).unwrap()["subpath"], json!("#A"), "a heading is its own place");
+    let _ = std::fs::remove_dir_all(&dir);
+}

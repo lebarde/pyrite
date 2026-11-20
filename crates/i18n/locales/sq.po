@@ -4074,3 +4074,11 @@ msgstr "Shto pseudonim"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Pastro vetitë"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Shto titullin te faqerojtësit"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Shto bllokun te faqerojtësit"

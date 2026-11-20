@@ -4077,3 +4077,11 @@ msgstr "Dodaj alias"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Očisti svojstva"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Označi naslov"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Označi blok"

@@ -4071,3 +4071,11 @@ msgstr "ფსევდონიმის დამატება"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "თვისებების გასუფთავება"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "სათაურის სანიშნებში დამატება"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "ბლოკის სანიშნებში დამატება"

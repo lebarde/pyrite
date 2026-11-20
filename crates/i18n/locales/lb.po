@@ -4079,3 +4079,11 @@ msgstr "Alias derbäisetzen"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Eegeschafte läschen"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Iwwerschrëft als Lieszeechen"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Block als Lieszeechen"

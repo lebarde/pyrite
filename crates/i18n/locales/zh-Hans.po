@@ -4055,3 +4055,11 @@ msgstr "添加别名"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "清除属性"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "为标题添加书签"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "为块添加书签"

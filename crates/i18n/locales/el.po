@@ -4080,3 +4080,11 @@ msgstr "Προσθήκη ψευδωνύμου"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Εκκαθάριση ιδιοτήτων"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Σελιδοδείκτης σε επικεφαλίδα"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Σελιδοδείκτης σε μπλοκ"

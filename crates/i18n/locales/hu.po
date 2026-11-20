@@ -4075,3 +4075,11 @@ msgstr "Álnév hozzáadása"
 #: label props.clear
 msgid "Clear Properties"
 msgstr "Tulajdonságok törlése"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "Címsor könyvjelzőzése"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "Blokk könyvjelzőzése"

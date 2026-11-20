@@ -172,7 +172,9 @@ behave predictably and match Obsidian conventions.
 6. **Workspace hygiene:** Work strictly in-tree. Never create `.bak` copies, scratch dumps in `/tmp`
    or external workarounds. Remove temporary debug statements before CI.
 7. Update the docs: the gap, the parity doc, a line in `CHANGELOG.md`, each touched doc's status
-   line; regenerate `docs/parity-checklist.md`.
+   line; regenerate `docs/parity-checklist.md`. What the future user guide must tell people
+   (a desktop's key that gets in the way, a rule of Pyrite's own) goes in
+   [`docs/user-guide-notes.md`](docs/user-guide-notes.md).
 8. `cargo xtask ci`; commit with the task id. Continue with the next task.
 
 ## Decisions that belong to the owner

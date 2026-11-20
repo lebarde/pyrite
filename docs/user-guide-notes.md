@@ -1,0 +1,10 @@
+# Notes for the user guide
+
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-11-20 · **Change:** new (multiple cursors under XFCE)
+
+Pyrite has no guide for the public yet. This page gathers what that guide must say when it is written (the owner's requests), section by section. Write it in the users' words, not the code's; then this page can go.
+
+## Multiple cursors
+
+- **A desktop may take Alt+click before Pyrite sees it** (owner's request, 2026-11-20). XFCE's window manager (xfwm4) uses Alt+click and Alt+drag to move windows by default, so Alt+click never adds a cursor there. Say so, and how to free it: Settings › Window Manager Tweaks › Accessibility › "Key used to grab and move windows", or `xfconf-query -c xfwm4 -p /general/easy_click -s none`. Other desktops do the same out of the box or by a setting (KDE Plasma's Alt+drag to move windows with Meta or Alt, some GNOME and Cinnamon setups, Openbox and other window managers): name those found by then. Give the ways that need no Alt+click: Mod+Alt+Up and Mod+Alt+Down (a cursor above or below), Mod+D (the next occurrence).
+- A caret key without Shift goes back to one cursor, the first placed; with Shift every selection grows (Pyrite's own rule, where Obsidian moves every cursor).

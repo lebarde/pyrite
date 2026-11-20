@@ -9,6 +9,7 @@ use std::sync::Arc;
 use egui::epaint::text::cursor::CCursor;
 use egui::epaint::text::{LayoutJob, TextWrapping};
 use egui::{Galley, Pos2, Rect, Vec2, vec2};
+use pyrite_engine::model::line::Direction;
 use pyrite_engine::model::{Block, BlockKind, Document};
 use pyrite_engine::render::footnote::{self, Footnotes};
 use pyrite_engine::render::inline::LinkSpan;
@@ -100,6 +101,9 @@ pub(super) struct Layout {
     /// A rendered table row's cells: each one's x from the galley's left, its width, and its
     /// `th` / `td` style (the borders between columns). Empty for other lines.
     pub(super) cells: Vec<(f32, f32, Arc<ComputedStyle>)>,
+    /// How its right-to-left text shows, when it has some (its galley is then laid out by
+    /// [`crate::bidi`]): its caret, clicks and selection follow.
+    pub(super) bidi: Option<Arc<crate::bidi::Bidi>>,
 }
 
 /// A formula shown under the line's text: painted from its `origin` (relative to the line's
@@ -149,6 +153,8 @@ struct LayoutKey {
     pub(super) cols: u64,
     /// The footnotes' numbering ([`Footnotes::key`]) in Reading view, else `0`.
     pub(super) notes: u64,
+    /// The editor's right-to-left setting (lines without a strong character).
+    pub(super) rtl: bool,
 }
 
 /// Measured cell widths of a table row, by block (same rules as [`Cached`]).
@@ -256,8 +262,22 @@ impl Line {
 
     /// The caret rectangle (zero width) of a source offset, on screen.
     pub(super) fn caret_rect(&self, text: &str, off: usize) -> Rect {
-        let r = self.layout.galley.pos_from_cursor(CCursor::new(self.cursor_of(text, off)));
+        let c = self.cursor_of(text, off);
+        let galley = &self.layout.galley;
+        let r = match &self.layout.bidi {
+            Some(b) => crate::bidi::caret_rect(galley, b, c),
+            None => galley.pos_from_cursor(CCursor::new(c)),
+        };
         r.translate(self.origin.to_vec2())
+    }
+
+    /// The galley character before which a click at screen point `p` puts the caret.
+    pub(super) fn char_at(&self, p: Pos2) -> usize {
+        let galley = &self.layout.galley;
+        match &self.layout.bidi {
+            Some(b) => crate::bidi::hit(galley, b, (p - self.origin).to_pos2()),
+            None => galley.cursor_from_pos(p - self.origin).index.0,
+        }
     }
 
     pub(crate) fn rect(&self) -> Rect {
@@ -266,8 +286,7 @@ impl Line {
 
     /// The source offset nearest to a screen point.
     pub(super) fn hit(&self, text: &str, p: Pos2) -> usize {
-        let c = self.layout.galley.cursor_from_pos(p - self.origin);
-        self.offset_of(text, c.index.0)
+        self.offset_of(text, self.char_at(p))
     }
 }
 
@@ -384,13 +403,17 @@ fn inline_boxes(
             let glyphs = &row.row.glyphs;
             let first = range.start.saturating_sub(at);
             let last = range.end.saturating_sub(at).min(glyphs.len());
-            if let (Some(a), Some(b)) = (glyphs.get(first), last.checked_sub(1).and_then(|l| glyphs.get(l)))
-                && first < last
+            // Its glyphs' extent (right-to-left text has them in another order on screen).
+            if let Some(gs) = glyphs.get(first..last)
+                && let Some(a) = gs.first()
             {
+                let (x0, x1) = gs
+                    .iter()
+                    .fold((f32::INFINITY, f32::NEG_INFINITY), |(lo, hi), g| (lo.min(g.pos.x), hi.max(g.max_x())));
                 let top = a.pos.y - a.font_face_ascent;
                 let r = Rect::from_min_max(
-                    row.pos + vec2(a.pos.x - pad.left, top - pad.top),
-                    row.pos + vec2(b.pos.x + b.advance_width + pad.right, top + a.font_face_height + pad.bottom),
+                    row.pos + vec2(x0 - pad.left, top - pad.top),
+                    row.pos + vec2(x1 + pad.right, top + a.font_face_height + pad.bottom),
                 );
                 out.push((r, Arc::clone(style)));
             }
@@ -697,6 +720,8 @@ struct Run<'a> {
     x: f32,
     /// The cell whose first piece was laid out last.
     started: Option<usize>,
+    /// Where each cell after the first starts (galley characters): ordered on its own.
+    cells: Vec<usize>,
     /// The right padding of the inline box just laid out: room before what follows it.
     carry: f32,
 }
@@ -743,6 +768,9 @@ impl Run<'_> {
             return 0.0;
         }
         self.started = Some(k);
+        if self.chars > 0 {
+            self.cells.push(self.chars);
+        }
         let width = self.own.get(k).copied().unwrap_or(0.0);
         let col_w = c.w.get(k).copied().unwrap_or(width);
         let free = (col_w - 2.0 * c.pad - width).max(0.0);
@@ -855,6 +883,7 @@ fn layout_block(
     wrap: f32,
     cols: Option<&Columns>,
     notes: Option<&Footnotes>,
+    rtl: bool,
 ) -> Layout {
     let (pieces, line_style, selection, rl) = pieces(look, block, kind, tex, mode, active, reveal, notes);
     let (pad, border) = (line_style.padding, line_style.border_width);
@@ -882,12 +911,13 @@ fn layout_block(
         chars: 0,
         x: 0.0,
         started: None,
+        cells: Vec::new(),
         carry: 0.0,
     };
     for p in &pieces {
         run.add(p);
     }
-    let Run { mut job, mut segs, boxes, bullets, icons, pending, backs, chars, .. } = run;
+    let Run { mut job, mut segs, boxes, bullets, icons, pending, backs, chars, cells: cell_starts, .. } = run;
     // A rendered `$$` block: one placeholder as tall as the formula, which is centred on it.
     let block_math = rl.math.as_deref().map(|tex| {
         let m = block_math_look(look, &rl.elem, tex);
@@ -909,10 +939,16 @@ fn layout_block(
     {
         first.leading_space = lead;
     }
-    let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
+    let (galley, bidi) = match right_to_left(ui, &job, inner, cols.is_some(), &cell_starts, rtl) {
+        Some((g, b)) => (g, Some(b)),
+        None => (ui.ctx().fonts_mut(|f| f.layout_job(job)), None),
+    };
     let above = if block_math.is_none() { (line_leading(ui, &line_format) / 2.0).round() } else { 0.0 };
     let above = if above >= 1.0 && above.is_finite() { above } else { 0.0 };
     let galley = half_leading(galley, above);
+    if bidi.is_some() {
+        crate::bidi::already_shown(ui.ctx(), &galley);
+    }
     let mut maths = place_formulas(ui, look.fonts_ready, pending, &galley, room);
     if let Some(m) = block_math {
         let mut p = prepare_math(ui, look.fonts_ready, &m);
@@ -947,7 +983,36 @@ fn layout_block(
         above,
         backs,
         cells,
+        bidi,
     }
+}
+
+/// A line holding right-to-left text, laid out in its order ([`crate::bidi`]): its galley and how
+/// it shows. `None` for a line without (egui's layout is right). A table row's cells are each
+/// ordered on their own and don't wrap; a line without a strong character goes right to left
+/// with the editor's setting `rtl`.
+fn right_to_left(
+    ui: &egui::Ui,
+    job: &LayoutJob,
+    inner: f32,
+    table: bool,
+    cells: &[usize],
+    rtl: bool,
+) -> Option<(Arc<Galley>, Arc<crate::bidi::Bidi>)> {
+    if !crate::bidi::has_rtl(&job.text) {
+        return None;
+    }
+    let fallback = if rtl { Direction::Rtl } else { Direction::Ltr };
+    let req = crate::bidi::Request {
+        job,
+        width: if table { f32::INFINITY } else { inner },
+        fallback,
+        cells: if table { cells } else { &[] },
+        frame: (!table).then_some((0.0, inner, egui::Align::Min)),
+    };
+    let shown = crate::bidi::lay_out(ui.ctx(), &req)?;
+    let bidi = Arc::new(crate::bidi::Bidi::from(&shown));
+    Some((shown.galley, bidi))
 }
 
 impl Editor {
@@ -966,8 +1031,10 @@ impl Editor {
         wrap: f32,
         cols: Option<&Columns>,
         notes: Option<&Footnotes>,
+        rtl: bool,
     ) -> Arc<Layout> {
         let key = LayoutKey {
+            rtl,
             notes: notes.filter(|_| mode == Mode::Reading).map_or(0, Footnotes::key),
             active,
             reveal,
@@ -988,7 +1055,8 @@ impl Editor {
             return Arc::clone(&c.layout);
         }
         self.laid_out = self.laid_out.saturating_add(1);
-        let layout = Arc::new(layout_block(ui, look, block, kind, tex, mode, active, reveal, lead, wrap, cols, notes));
+        let layout =
+            Arc::new(layout_block(ui, look, block, kind, tex, mode, active, reveal, lead, wrap, cols, notes, rtl));
         self.cache.insert(addr, Cached { block: Arc::clone(block), key, layout: Arc::clone(&layout), used: true });
         layout
     }

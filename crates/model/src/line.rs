@@ -24,6 +24,26 @@ impl LineInfo {
     }
 }
 
+/// The direction a line is written in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Direction {
+    /// Left to right: Latin, Greek, Cyrillic, CJK…
+    Ltr,
+    /// Right to left: Arabic, Hebrew…
+    Rtl,
+}
+
+/// The direction of a line, from its first strong character (Unicode's bidirectional
+/// algorithm, rules P2 and P3, as a browser's `dir="auto"`); `None` when it has none (empty,
+/// spaces, digits, punctuation): the editor's setting decides.
+pub fn direction(line: &str) -> Option<Direction> {
+    match unicode_bidi::get_base_direction(line) {
+        unicode_bidi::Direction::Ltr => Some(Direction::Ltr),
+        unicode_bidi::Direction::Rtl => Some(Direction::Rtl),
+        unicode_bidi::Direction::Mixed => None,
+    }
+}
+
 /// Columns a tab counts for when indents are compared.
 pub const TAB_COLUMNS: usize = 4;
 
@@ -284,6 +304,16 @@ mod tests {
 
     fn kind(line: &str) -> BlockKind {
         classify(line).kind
+    }
+
+    #[test]
+    fn a_line_goes_the_way_of_its_first_strong_character() {
+        assert_eq!(direction("Hello שלום"), Some(Direction::Ltr));
+        assert_eq!(direction("שלום Hello"), Some(Direction::Rtl));
+        assert_eq!(direction("- [ ] مرحبا"), Some(Direction::Rtl), "Markdown's marks are neutral");
+        assert_eq!(direction("## 42 مرحبا"), Some(Direction::Rtl), "digits are weak");
+        assert_eq!(direction("123 ..."), None);
+        assert_eq!(direction(""), None);
     }
 
     #[test]

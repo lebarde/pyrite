@@ -102,6 +102,14 @@ pub(super) fn paint_selection(
     fill: egui::Color32,
 ) {
     let (a, b) = (line.cursor_of(text, from), line.cursor_of(text, to));
+    if let Some(bidi) = &line.layout.bidi {
+        // Right-to-left text: the characters' rectangles, apart where directions mix.
+        let eol = to_eol && b >= line.galley().end().index.0;
+        for r in crate::bidi::spans(line.galley(), bidi, a, b, eol) {
+            painter.rect_filled(r.translate(line.origin.to_vec2()), 2.0, fill);
+        }
+        return;
+    }
     let mut idx = 0usize;
     for row in &line.galley().rows {
         let n = row.char_count_including_newline().0;

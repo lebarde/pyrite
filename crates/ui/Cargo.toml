@@ -10,6 +10,9 @@ pyrite-i18n = { workspace = true }
 pyrite-icon = { workspace = true }
 pyrite-engine = { workspace = true }
 egui = "0.36"
+unicode-bidi = { workspace = true }
+# Which characters a right-to-left line shows mirrored: `(` as `)` (MIT/Apache-2.0, no dependency).
+unicode-bidi-mirroring = "0.4"
 serde_json = { workspace = true }
 # Decodes pictures embedded in notes (pure Rust, MIT/Apache-2.0).
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }

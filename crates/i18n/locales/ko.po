@@ -4064,3 +4064,15 @@ msgstr "제목 북마크"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "블록 북마크"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "오른쪽에서 왼쪽으로 쓰는 텍스트"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "오른쪽에서 왼쪽으로"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "글자가 없는 줄(빈 줄, 숫자)은 오른쪽에서 왼쪽으로, 글자가 있는 줄은 첫 글자의 방향을 따릅니다: 아랍어와 히브리어는 오른쪽부터"

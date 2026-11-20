@@ -9,6 +9,7 @@ description = "Pyrite L1: the document model and its edit primitives"
 pyrite-geom = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
+unicode-bidi = { workspace = true }
 
 [dev-dependencies]
 proptest = { workspace = true }

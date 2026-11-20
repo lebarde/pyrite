@@ -4073,3 +4073,15 @@ msgstr "Đánh dấu tiêu đề"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "Đánh dấu khối"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "Văn bản từ phải sang trái"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "Từ phải sang trái"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "Dòng không có chữ cái (trống, chữ số) đi từ phải sang trái; dòng có chữ cái theo hướng của chữ cái đầu tiên: tiếng Ả Rập và tiếng Do Thái từ bên phải"

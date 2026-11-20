@@ -579,6 +579,10 @@ impl Editor {
             return None;
         }
         let (a, b) = (view.doc.block(prev.block)?, view.doc.block(entry.block)?);
+        // A right-to-left line starts a row of its own: its rows go from the right.
+        if prev.layout.bidi.is_some() || crate::bidi::has_rtl(&b.text) {
+            return None;
+        }
         if !pyrite_engine::render::joins_next(a, b) {
             return None;
         }
@@ -662,7 +666,21 @@ impl Editor {
         });
         let tex = info.math.map_or("", |m| st.tex(m));
         let lead = joined.map_or(0.0, |(lead, _)| lead);
-        let l = self.layout(ui, look, block, kind, tex, mode, active, reveal, lead, wrap, cols, st.notes.as_ref());
+        let l = self.layout(
+            ui,
+            look,
+            block,
+            kind,
+            tex,
+            mode,
+            active,
+            reveal,
+            lead,
+            wrap,
+            cols,
+            st.notes.as_ref(),
+            s.options.rtl,
+        );
         let ls = &l.style;
         // A line the theme hides (`display: none`) still shows while it holds the caret or the
         // selection: what is being edited never disappears.

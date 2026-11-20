@@ -196,6 +196,9 @@ pub struct Options {
     pub readable_length: bool,
     /// The editing views number the note's lines in a margin.
     pub line_numbers: bool,
+    /// Right-to-left text: a line without a strong character (empty, digits) goes right to
+    /// left. A line with one goes the way of its first (Unicode's rule, as Obsidian's editor).
+    pub rtl: bool,
     /// Tab writes a tab character (else [`Options::indent_width`] spaces).
     pub indent_tabs: bool,
     /// How many spaces a level of indent is, written or removed (1 to [`MAX_INDENT_WIDTH`]).
@@ -262,6 +265,7 @@ impl Default for Options {
             auto_pair_markdown: true,
             readable_length: true,
             line_numbers: false,
+            rtl: false,
             indent_tabs: true,
             indent_width: DEFAULT_INDENT_WIDTH,
             snapshot_minutes: 5,

@@ -4081,3 +4081,15 @@ msgstr "Marcar un título"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "Marcar un bloque"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "Texto de dereita a esquerda"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "De dereita a esquerda"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "Unha liña sen letras (baleira, cifras) vai de dereita a esquerda; unha con letras segue o sentido da súa primeira letra: o árabe e o hebreo desde a dereita"

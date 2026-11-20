@@ -827,6 +827,7 @@ pub fn for_command(id: &str) -> &'static str {
         | "editor.setIndentWidth"
         | "editor.setReadableLength"
         | "editor.setLineNumbers" => "enter",
+        "editor.setRtl" => "arrow-left",
         "link.copyBlockLink" | "link.copyHeadingLink" => "link",
         "link.suggestBlocks" | "link.suggestVaultHeadings" => "link",
         "link.renameHeading" => "edit",

@@ -4078,3 +4078,15 @@ msgstr "Lisa pealkiri järjehoidjaks"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "Lisa plokk järjehoidjaks"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "Tekst paremalt vasakule"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "Paremalt vasakule"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "Tähtedeta rida (tühi, numbrid) kulgeb paremalt vasakule; tähtedega rida järgib oma esimese tähe suunda: araabia ja heebrea keel paremalt"

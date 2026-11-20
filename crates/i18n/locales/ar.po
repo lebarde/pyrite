@@ -1,0 +1,4096 @@
+# Pyrite, ar (Arabic: right to left).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "إدراج جدول"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "صف"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "عمود"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "تنسيق"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "فقرة"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "عنوان {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "إدراج"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "لصق"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "فتح في علامة تبويب جديدة"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "نسخ المسار"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "إيقاف مؤقت (مسافة)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "تشغيل (مسافة)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "إيقاف العرض المتسارع"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "موضع العرض المتسارع"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} ملاحظة"
+msgstr[1] "{n} ملاحظة"
+msgstr[2] "{n} ملاحظتان"
+msgstr[3] "{n} ملاحظات"
+msgstr[4] "{n} ملاحظة"
+msgstr[5] "{n} ملاحظة"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "الملفات"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "فتح خزنة…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "الخزنة"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "ملاحظة جديدة"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "مجلد جديد"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "إعادة تسمية…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "الروابط الخلفية"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "افتح ملاحظة من خزنة"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "الإشارات المرتبطة"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "لا توجد روابط خلفية"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "الإشارات غير المرتبطة"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "لا توجد إشارات غير مرتبطة"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "رابط"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "الروابط الصادرة"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "الروابط"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "لا توجد روابط"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (هذا النوع من الملفات لا يُعرض بعد)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "«{name}» ليست في الخزنة"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "بحث: كلمات، \"عبارة\"، ‎-كلمة، path:‎، tag:‎"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "نقل لأعلى"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "نقل لأسفل"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "إزالة الإشارة المرجعية"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "إزالة الخاصية"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "الاسم"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "القيمة"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "إضافة خاصية"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid: السطر {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "عرض القراءة: انتقل إلى التحرير (Mod+E) لتغيير الملاحظة."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "المصدر"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "معاينة مباشرة"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "القراءة"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "لا يمكن أن يحتوي اسم الملاحظة على {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} كلمة"
+msgstr[1] "{n} كلمة"
+msgstr[2] "{n} كلمتان"
+msgstr[3] "{n} كلمات"
+msgstr[4] "{n} كلمة"
+msgstr[5] "{n} كلمة"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "لا توجد خزنة"
+
+#: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (مؤقتة)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "خزنة مؤقتة: لا يكتب Pyrite شيئًا في هذا المجلد سوى الملاحظات التي تحررها، وينسى إعداداته وعلامات التبويب والإشارات المرجعية عند إغلاقه."
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "إدارة الخزائن…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "تبديل الخزنة"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "مساعدة"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "إغلاق"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "لا يوجد ملف مفتوح"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "عرض الرسم البياني — انقر لعرضه هنا"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "لوحة — انقر لعرضها هنا"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "علامة تبويب جديدة — انقر لاستخدامها"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "الأوامر"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "اكتب اسم ملاحظة…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "اكتب أمرًا…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "معاملات الأمر"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter ينفذه · Escape يرجع"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "«{file}» ليس في الخزنة"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "حجم الجدول"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (رأس و{n} صف)"
+msgstr[1] "{columns} × {rows} (رأس وصف {n})"
+msgstr[2] "{columns} × {rows} (رأس و{n} صفان)"
+msgstr[3] "{columns} × {rows} (رأس و{n} صفوف)"
+msgstr[4] "{columns} × {rows} (رأس و{n} صفًا)"
+msgstr[5] "{columns} × {rows} (رأس و{n} صف)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "إنشاء هذه الملاحظة"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "هذه الملاحظة"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "تصفية حسب المسار…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "العمق"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "إعادة التشغيل"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "فتح الرسم البياني من جديد"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (مقتطع)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} نقطة · {l} رابط{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "معرفتك، كسماء من النجوم"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "تغيّرت الملاحظة خارج Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "غيّر برنامج آخر «{name}» بينما كنت تحررها هنا."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "أي نسخة تريد الاحتفاظ بها؟"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "الاحتفاظ بالاثنتين"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "تذهب نسختك إلى ملاحظة جديدة باسم «(تعارض …)»"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "الاحتفاظ بنسختي"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "اكتب نسختك فوق الأخرى"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "الاحتفاظ بالأخرى"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "تُهمل تعديلاتك غير المحفوظة"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "إعادة التسمية"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "الاسم الحالي"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "الاسم الجديد"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "لا يمكن أن يحتوي الاسم على {c} (ولا / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "لا يمكن أن يكون الاسم فارغًا."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "السجل المحلي · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "لا توجد لقطة لهذه الملاحظة بعد: تُؤخذ واحدة عند حفظها."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "استعادة هذه النسخة"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "التراجع يعيدها"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "التحكم بالوكلاء"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " على 127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "يستمع: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "ملف المفتاح: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "لا توجد قناة وكلاء مفتوحة في هذه النافذة."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr "شغّل التطبيق مع ‎--control PORT، أو استخدم `pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr "{count} طلب، {failed} فشل · {commands} أمر متاح · التعديلات موقّعة «{author}»"
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "لا يوجد طلب بعد"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "مسح"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "حذف الملاحظة"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "حذف «{name}»؟"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "تذهب إلى مجلد ‎.trash في الخزنة، حيث يمكن استعادتها."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "حذف"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "لا يوجد مجلد كهذا."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "فتح خزنة"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "الخزائن الأخيرة"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (مفتوحة)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "إزالة من القائمة"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "مجلد"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr "Tab: الدخول إلى المجلد · Enter: فتحه كخزنة · ↑ ↓: اختيار · Esc: إغلاق"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (خزنة)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "و{more} أخرى: اكتب المزيد من الاسم"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "لا يوجد مجلد كهذا"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "فتح كخزنة"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "بانتظار مربع حوار النظام…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "فتح مجلد كخزنة…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "اختر المجلد في مربع حوار النظام"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "إعادة التعيين"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "الخاص بالسمة"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "إغلاق {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "إغلاق الأخرى"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "تقسيم إلى اليمين"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "تقسيم إلى الأسفل"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "علامة تبويب جديدة"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "علامة تبويب جديدة (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+نقر: الخزنة كاملة في علامة تبويب جديدة"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "خطأ: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "المعامل {arg} ليس Unicode صالحًا"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} يحتاج إلى قيمة"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "لا يوجد أمر"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "خيار غير معروف `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "لا يوجد أمر أو مجال `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "ملاحظة: تنسيق المخرجات يفقد بعض التنسيق"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "‎--control: ‏`{value}` ليس منفذًا (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "أمر غير معروف `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "‎--cmd {id}: JSON خاطئ: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "الخطوة {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "خطأ: ‎--vault يحتاج إلى مجلد"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "خطأ: خيار غير معروف `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "إضافة خاصية"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "الخصائص › البيانات الوصفية"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "تحرير الخاصية"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "إضافة وسم"
+
+#: location
+msgid "Properties › Tags"
+msgstr "الخصائص › الوسوم"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "فحص التحكم بالوكلاء"
+
+#: location
+msgid "Tools › Agent"
+msgstr "أدوات › الوكيل"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "عدد الكلمات"
+
+#: location
+msgid "Review › Proofing"
+msgstr "مراجعة › التدقيق"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "فتح ملاحظة اليوم"
+
+#: location
+msgid "Tools › Notes"
+msgstr "أدوات › الملاحظات"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "إدراج قالب"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "تسجيل ماكرو"
+
+#: location
+msgid "View › Macros"
+msgstr "عرض › وحدات الماكرو"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "تشغيل ماكرو"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "تحديث الروابط الداخلية تلقائيًا"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "الإعدادات › الملفات والروابط"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "الموقع الافتراضي للملاحظات الجديدة"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "مجلد الملاحظات الجديدة"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "فواصل أسطر صارمة"
+
+#: location
+msgid "Settings › Editor"
+msgstr "الإعدادات › المحرر"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "اسم الملاحظات الجديدة"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "الموقع الافتراضي للمرفقات الجديدة"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "موقع مجلد القوالب"
+
+#: location
+msgid "Settings › Templates"
+msgstr "الإعدادات › القوالب"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "تنسيق تاريخ القالب"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "تنسيق وقت القالب"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "اللغة"
+
+#: location
+msgid "Settings › General"
+msgstr "الإعدادات › عام"
+
+#: label app.language
+msgid "Current Language"
+msgstr "اللغة الحالية"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "فتح لوحة الأوامر"
+
+#: location
+msgid "View › Command Palette"
+msgstr "عرض › لوحة الأوامر"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "تلميحات الاختصارات"
+
+#: location
+msgid "Agents"
+msgstr "الوكلاء"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "إظهار/إخفاء الشريط الجانبي الأيسر"
+
+#: location
+msgid "View › Sidebars"
+msgstr "عرض › الأشرطة الجانبية"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "إظهار/إخفاء الشريط الجانبي الأيمن"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "فتح المساعدة"
+
+#: location
+msgid "View › Help"
+msgstr "عرض › المساعدة"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "تصغير النافذة"
+
+#: location
+msgid "View › Window"
+msgstr "عرض › النافذة"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "تكبير النافذة أو استعادتها"
+
+#: label window.close
+msgid "Close Window"
+msgstr "إغلاق النافذة"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "تبديل ملء الشاشة"
+
+#: location
+msgid "View › Full Screen"
+msgstr "عرض › ملء الشاشة"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "الإعدادات › ملء الشاشة"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "وضع التركيز: تعتيم الفقرات الأخرى"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "وضع التركيز: السماح بالحذف"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "وضع التركيز: إبقاء السطر في الوسط"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "إظهار مستكشف الملفات"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "البحث في جميع الملفات"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "إظهار الوسوم"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "إظهار الروابط الخلفية"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "إظهار المخطط"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "إظهار خصائص الملف"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "تقسيم عموديًا"
+
+#: location
+msgid "View › Panes"
+msgstr "عرض › الأجزاء"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "تقسيم أفقيًا"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "التركيز على الجزء التالي"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "إغلاق التقسيم"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "علامة تبويب جديدة"
+
+#: location
+msgid "View › Tabs"
+msgstr "عرض › علامات التبويب"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "إغلاق علامة التبويب النشطة"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "إغلاق علامات التبويب الأخرى"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "علامة التبويب التالية"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "علامة التبويب السابقة"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "الانتقال إلى علامة تبويب"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "إعادة فتح علامة تبويب مغلقة"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "سرد علامات التبويب"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "إعادة فتح علامات التبويب المحفوظة"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "إعادة فتح علامات التبويب عند البدء"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "تصدير مخططات Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "البحث في الملف"
+
+#: location
+msgid "Search › In File"
+msgstr "بحث › في الملف"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "الاستبدال في الملف"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "البحث في الوسوم"
+
+#: location
+msgid "Search › Tags"
+msgstr "بحث › الوسوم"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "فتح المبدّل السريع"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "بحث › المبدّل السريع"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "البحث في الخزنة"
+
+#: location
+msgid "Search › Vault"
+msgstr "بحث › الخزنة"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "فتح السجل المحلي"
+
+#: location
+msgid "File › Recovery"
+msgstr "ملف › الاسترداد"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "إظهار اللقطة"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "استعادة اللقطة"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "أخذ لقطة الآن"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "الفاصل بين اللقطات"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "الإعدادات › استرداد الملفات"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "مدة السجل"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "لوحة جديدة"
+
+#: location
+msgid "Canvas"
+msgstr "لوحة"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "فتح لوحة"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "إضافة بطاقة إلى اللوحة"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "إضافة ملاحظة إلى اللوحة"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "إضافة وسائط من الخزنة إلى اللوحة"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "إضافة صفحة ويب إلى اللوحة"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "إضافة مجموعة إلى اللوحة"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "تحرير البطاقة"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "نقل البطاقة"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "تغيير حجم البطاقة"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "إزالة البطاقة"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "ربط البطاقات"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "إزالة السهم"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "التراجع عن تغيير اللوحة"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "إعادة تغيير اللوحة"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "بيانات اللوحة"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "كتابة نص"
+
+#: location
+msgid "Keyboard"
+msgstr "لوحة المفاتيح"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "فقرة جديدة"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "حذف للخلف"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "حذف للأمام"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "حذف الكلمة السابقة"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "حذف الكلمة التالية"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "إظهار الإشارات"
+
+#: location
+msgid "Links › Navigation"
+msgstr "الروابط › التنقل"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "ربط الإشارة"
+
+#: location
+msgid "Links › Creation"
+msgstr "الروابط › الإنشاء"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "إظهار الروابط الصادرة"
+
+#: label file.new
+msgid "New Note"
+msgstr "ملاحظة جديدة"
+
+#: location
+msgid "File"
+msgstr "ملف"
+
+#: label file.open
+msgid "Open"
+msgstr "فتح"
+
+#: label file.save
+msgid "Save"
+msgstr "حفظ"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "حفظ باسم"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "حل التعارض مع القرص"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "التحقق من التغييرات الخارجية"
+
+#: location
+msgid "File › Vault"
+msgstr "ملف › الخزنة"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "إعادة تسمية الملف"
+
+#: location
+msgid "File › Operations"
+msgstr "ملف › العمليات"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "حذف الملف"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "إظهار في التنقل"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "إظهار في مستكشف النظام"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "تصدير إلى PDF"
+
+#: location
+msgid "File › Export"
+msgstr "ملف › التصدير"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "نسخ رابط Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "ملف › نسخ المسار"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "نسخ المسار من مجلد الخزنة"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "نسخ المسار من جذر النظام"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "إضافة مرفق"
+
+#: location
+msgid "File › Attachments"
+msgstr "ملف › المرفقات"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "حل التضمين"
+
+#: location
+msgid "Links › Embeds"
+msgstr "الروابط › التضمينات"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "ملفات الخزنة"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "مجلدات الخزنة"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "تصفح المجلدات"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "إكمال مسار المجلد"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "فتح خزنة"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "الخزائن الأخيرة"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "فتح آخر خزنة"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "إزالة الخزنة من القائمة"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "مجلد جديد"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "نقل الملف"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "فتح الرسم البياني"
+
+#: location
+msgid "View › Graph"
+msgstr "عرض › الرسم البياني"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "فتح عرض الرسم البياني"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "فتح الرسم البياني المحلي"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "تبديل الخزنة / هذه الملاحظة"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "إغلاق عرض الرسم البياني"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "تكبير"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "تصغير"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "ملاءمة العرض"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "تشغيل العرض المتسارع"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "عمق الرسم البياني المحلي"
+
+#: location
+msgid "Settings › Graph"
+msgstr "الإعدادات › الرسم البياني"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "بيانات الرسم البياني"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "تصدير الرسم البياني كـ SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "الخلية التالية"
+
+#: location
+msgid "Editor › Table"
+msgstr "المحرر › الجدول"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "الخلية السابقة"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "الصف التالي"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "التحرك يسارًا في الجدول"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "التحرك يمينًا في الجدول"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "حذف للخلف في الخلية"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "حذف للأمام في الخلية"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "إدراج صف أسفل"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "إدراج صف أعلى"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "حذف الصف"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "إدراج عمود يمينًا"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "إدراج عمود يسارًا"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "حذف العمود"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "نقل الصف لأعلى"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "نقل الصف لأسفل"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "نقل العمود يسارًا"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "نقل العمود يمينًا"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "محاذاة العمود"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "إضافة صف في النهاية"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "إضافة عمود في النهاية"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "حذف الجدول"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "وضع إشارة مرجعية على الملف الحالي"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "الإشارات المرجعية › تحرير"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "وضع إشارة مرجعية على المجلد"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "وضع إشارة مرجعية على البحث"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "إزالة الإشارة المرجعية"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "إعادة تسمية الإشارة المرجعية"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "نقل الإشارة المرجعية"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "سرد الإشارات المرجعية"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "الإشارات المرجعية › التنقل"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "فتح الإشارة المرجعية"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "إظهار الإشارات المرجعية"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "فتح ملاحظة عشوائية"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "التنقل › الملاحظات"
+
+#: label format.bold
+msgid "Bold"
+msgstr "غامق"
+
+#: location
+msgid "Home › Font"
+msgstr "الرئيسية › الخط"
+
+#: label format.italic
+msgid "Italic"
+msgstr "مائل"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "يتوسطه خط"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "تمييز"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "رمز سطري"
+
+#: label format.heading
+msgid "Heading"
+msgstr "عنوان"
+
+#: location
+msgid "Home › Styles"
+msgstr "الرئيسية › الأنماط"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "اقتباس"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "كتلة رمز"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "قائمة نقطية"
+
+#: location
+msgid "Home › Insert"
+msgstr "الرئيسية › إدراج"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "قائمة مرقمة"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "قائمة مهام"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "تبديل العنصر القابل للتأشير"
+
+#: location
+msgid "Home › Editing"
+msgstr "الرئيسية › التحرير"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "تبديل الطي"
+
+#: location
+msgid "View › Folding"
+msgstr "عرض › الطي"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "تبديل طي التنبيه"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "طي الكل"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "فتح الكل"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "حالة التنسيق"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "إدراج رابط ويكي"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "إدراج رابط Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "إدراج تضمين"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "اتباع الرابط"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "فتح الرابط في تقسيم"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "اقتراح روابط"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "إكمال الرابط"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "استخراج التحديد إلى ملاحظة"
+
+#: location
+msgid "Links › Refactor"
+msgstr "الروابط › إعادة الهيكلة"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "التحرك يسارًا"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "التحرك يمينًا"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "التحرك لأعلى"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "التحرك لأسفل"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "الكلمة السابقة"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "الكلمة التالية"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "الفقرة السابقة"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "الفقرة التالية"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "بداية الفقرة"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "نهاية الفقرة"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "بداية المستند"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "نهاية المستند"
+
+#: label select.all
+msgid "Select All"
+msgstr "تحديد الكل"
+
+#: location
+msgid "Edit › Selection"
+msgstr "تحرير › التحديد"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "تعيين التحديد"
+
+#: label select.text
+msgid "Select Text"
+msgstr "تحديد نص"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "تراجع"
+
+#: location
+msgid "Quick Access"
+msgstr "الوصول السريع"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "إعادة"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "نسخ"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "تحرير › الحافظة"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "قص"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "تكرار"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "استخدام الوضع الفاتح أو الداكن"
+
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "تعيين نظام ألوان النظام"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "الإعدادات › المظهر"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "تبديل الوضع الفاتح/الداكن"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "تبديل عرض القراءة"
+
+#: location
+msgid "View › Modes"
+msgstr "عرض › الأوضاع"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "تبديل المعاينة المباشرة/وضع المصدر"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "تعيين عرض التحرير"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "تعيين السمة"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "سرد السمات"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "إضافة مقتطف CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "إزالة مقتطف CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "تعيين لون التمييز"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "تعيين حجم الخط"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "تعيين الخط"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "إظهار العنوان المضمّن"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "تبديل شريط التنسيق"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "تبديل تلميحات الاختصارات"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "موضع شريط التنسيق"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "مفردات السمة"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "فحص السمة"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "فحص النمط"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "حالة المظهر"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "عرض الأسطر"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "تغيير حجم التقسيم"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "فتح الإعدادات"
+
+#: location
+msgid "View › Settings"
+msgstr "عرض › الإعدادات"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "الحصول على النص"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "فحص المستند"
+
+#: label document.outline
+msgid "Outline"
+msgstr "المخطط"
+
+#: location
+msgid "View › Outline"
+msgstr "عرض › المخطط"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "تعيين النص"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "تعيين العنوان"
+
+#: location
+msgid "File › Properties"
+msgstr "ملف › الخصائص"
+
+#: hint
+msgid "Full screen"
+msgstr "ملء الشاشة"
+
+#: hint
+msgid "Go to file"
+msgstr "الانتقال إلى ملف"
+
+#: hint
+msgid "Close tab"
+msgstr "إغلاق علامة التبويب"
+
+#: hint
+msgid "Graph view"
+msgstr "عرض الرسم البياني"
+
+#: hint
+msgid "Back to the note"
+msgstr "العودة إلى الملاحظة"
+
+#: hint
+msgid "Whole vault"
+msgstr "الخزنة كاملة"
+
+#: hint
+msgid "Zoom in"
+msgstr "تكبير"
+
+#: hint
+msgid "Zoom out"
+msgstr "تصغير"
+
+#: hint
+msgid "Fit"
+msgstr "ملاءمة"
+
+#: hint
+msgid "Time-lapse"
+msgstr "العرض المتسارع"
+
+#: hint
+msgid "New card"
+msgstr "بطاقة جديدة"
+
+#: hint
+msgid "Delete selected"
+msgstr "حذف المحدد"
+
+#: hint
+msgid "Edit"
+msgstr "تحرير"
+
+#: hint
+msgid "Find"
+msgstr "بحث"
+
+#: hint
+msgid "Next cell"
+msgstr "الخلية التالية"
+
+#: hint
+msgid "Previous cell"
+msgstr "الخلية السابقة"
+
+#: hint
+msgid "Next row"
+msgstr "الصف التالي"
+
+#: hint
+msgid "New row"
+msgstr "صف جديد"
+
+#: hint
+msgid "New column"
+msgstr "عمود جديد"
+
+#: hint
+msgid "Follow link"
+msgstr "اتباع الرابط"
+
+#: hint
+msgid "Open beside"
+msgstr "فتح بجانبها"
+
+#: hint
+msgid "Tick"
+msgstr "تأشير"
+
+#: hint
+msgid "Next task"
+msgstr "المهمة التالية"
+
+#: hint
+msgid "Reading view"
+msgstr "عرض القراءة"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "إدراج صف أعلى"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "إدراج صف أسفل"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "نقل الصف لأعلى"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "نقل الصف لأسفل"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "إدراج عمود يسارًا"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "إدراج عمود يمينًا"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "نقل العمود يسارًا"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "نقل العمود يمينًا"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "محاذاة لليسار"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "توسيط"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "محاذاة لليمين"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "رمز"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "قائمة نقطية"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "قائمة مرقمة"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "قائمة مهام"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "رابط داخلي"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "تضمين"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "كتلة رمز"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "كرابط Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "من مجلد الخزنة"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "من جذر النظام"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "عنوان 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "عنوان 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "عنوان 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "عنوان 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "عنوان 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "عنوان 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "نص عادي"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "افتح ملاحظة أولًا"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "انتقل إلى التحرير أولًا (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "إنشاء ملاحظة جديدة"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "الوسوم"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "الملاحظات المفقودة"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "اليتيمة"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "إضافة بطاقة (انقر مرتين على اللوحة)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "إضافة ملاحظة"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "إضافة وسائط من الخزنة"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "ملاءمة العرض"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "تراجع (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "إعادة (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "نقل إلى مجلد…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "اختر صورة أو PDF أو صوتًا أو فيديو من الخزنة…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "اكتب اسم قالب…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "اختر ملاحظة لإضافتها…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "لا توجد خزنة مفتوحة"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "اختر مجلد قوالب في الإعدادات › القوالب"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "حدد نصًا أولًا"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "لم تُغلق أي علامة تبويب"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "افتح خزنة أولًا"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "النافذة بها جزء واحد"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "كل أمر موجود في لوحة الأوامر (Mod+P)، مع اختصاره."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "هذه الجلسة لا تحتفظ بلقطات"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "لا شيء للتراجع عنه في هذه اللوحة"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "لا توجد لوحة مفتوحة"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "لا شيء لإعادته في هذه اللوحة"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "لا توجد لوحة مفتوحة في علامة التبويب هذه"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "الملاحظة ليست في تعارض مع ملفها"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "احفظ الملاحظة أولًا (أو شغّل الأمر مع `path` من خزنة)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "هذه الجلسة لا تحتفظ بقائمة الخزائن الأخيرة"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "افتح ملاحظة من الخزنة أولًا"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "افتح عرض الرسم البياني فوق ملاحظة أولًا"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "عرض الرسم البياني غير مفتوح"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "المؤشر ليس في جدول"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "لا يُكتب أي رابط عند المؤشر"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "لا شيء للتراجع عنه"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "لا شيء لإعادته"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "لا شيء لتكراره"
+
+#: settings section
+msgid "General"
+msgstr "عام"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "لغة القوائم والإعدادات والرسائل. تلقائي: لغة النظام"
+
+#: option
+msgid "Automatic (system)"
+msgstr "تلقائي (النظام)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "إظهار تلميحات الاختصارات"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr "يعرض شريط الحالة المفاتيح المفيدة حيث أنت: يعلّمك Pyrite نفسه أثناء استخدامه"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "إعادة فتح علامات التبويب عند البدء"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr "فتح الخزنة يعيد الملاحظات والرسوم البيانية التي كانت مفتوحة في علامات التبويب"
+
+#: settings section
+msgid "Editor"
+msgstr "المحرر"
+
+#: setting
+msgid "Default view"
+msgstr "العرض الافتراضي"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr "كيف تظهر الملاحظات عند فتحها: المعاينة المباشرة تخفي صيغة Markdown إلا حيث يكون المؤشر"
+
+#: option
+msgid "Source mode"
+msgstr "وضع المصدر"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "فواصل أسطر صارمة"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr "معطّل: يظهر كل فاصل سطر كما كُتب. مفعّل: يجمع عرض القراءة والتصدير أسطر الفقرة كما يفعل Markdown: سطر فارغ يبدأ فقرة، ومسافتان في نهاية السطر تكسرانه"
+
+#: setting
+msgid "Formatting bar"
+msgstr "شريط التنسيق"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "شريط أزرار Markdown، في إطار الملاحظة"
+
+#: option
+msgid "Above the note"
+msgstr "فوق الملاحظة"
+
+#: option
+msgid "Under the note"
+msgstr "تحت الملاحظة"
+
+#: option
+msgid "Hidden"
+msgstr "مخفي"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "وضع التركيز: تعتيم الفقرات الأخرى"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "تبقى الفقرة التي تُكتب وحدها ساطعة"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "وضع التركيز: السماح بالحذف"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr "معطّل: لا تفعل Backspace وDelete والقص والتراجع شيئًا، لمواصلة الكتابة إلى الأمام"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "وضع التركيز: إبقاء السطر في الوسط"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "يبقى السطر الذي يُكتب في منتصف الشاشة (تمرير الآلة الكاتبة)"
+
+#: settings section
+msgid "Files and links"
+msgstr "الملفات والروابط"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "الموقع الافتراضي للملاحظات الجديدة"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "حيث تُنشئ «ملاحظة جديدة» والروابط إلى الملاحظات المفقودة الملاحظات"
+
+#: option
+msgid "Vault folder"
+msgstr "مجلد الخزنة"
+
+#: option
+msgid "Same folder as current file"
+msgstr "نفس مجلد الملف الحالي"
+
+#: option
+msgid "In the folder specified below"
+msgstr "في المجلد المحدد أدناه"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "المجلد الذي تُنشأ فيه الملاحظات الجديدة"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "يُستخدم عندما يكون الموقع أعلاه مجلدًا"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "مجلد الخزنة"
+
+#: setting
+msgid "Name of new notes"
+msgstr "اسم الملاحظات الجديدة"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "تسمّي «ملاحظة جديدة» ملفها هكذا (ثم تضيف 1، 2… إن كان مستخدمًا)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "الموقع الافتراضي للمرفقات الجديدة"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr "حيث تذهب الملفات المسحوبة أو المضافة: مجلد من الخزنة، أو ‎./‎ لمجلد الملاحظة المفتوحة"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "تحديث الروابط الداخلية تلقائيًا"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "إعادة تسمية ملاحظة أو نقلها تعيد كتابة الروابط إليها"
+
+#: settings section
+msgid "Templates"
+msgstr "القوالب"
+
+#: setting
+msgid "Template folder location"
+msgstr "موقع مجلد القوالب"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "يعرض «إدراج قالب» ملاحظات هذا المجلد"
+
+#: setting
+msgid "Date format"
+msgstr "تنسيق التاريخ"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr "{{date}} في قالب: YYYY السنة، MM الشهر، DD اليوم، dddd يوم الأسبوع، MMMM اسم الشهر"
+
+#: setting
+msgid "Time format"
+msgstr "تنسيق الوقت"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} في قالب: HH الساعات، mm الدقائق، ss الثواني"
+
+#: settings section
+msgid "File recovery"
+msgstr "استرداد الملفات"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "الفاصل بين اللقطات"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr "الدقائق بين لقطتين لملاحظة عند حفظها (0: عند كل حفظ)؛ يسردها «فتح السجل المحلي»"
+
+#: unit
+msgid "min"
+msgstr "د"
+
+#: setting
+msgid "History length"
+msgstr "مدة السجل"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "الأيام التي تُحفظ فيها اللقطة"
+
+#: unit
+msgid "days"
+msgstr "أيام"
+
+#: settings section
+msgid "Graph"
+msgstr "الرسم البياني"
+
+#: setting
+msgid "Local graph depth"
+msgstr "عمق الرسم البياني المحلي"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "كم رابطًا بعيدًا عن الملاحظة المفتوحة يصل زر الرسم البياني"
+
+#: settings section
+msgid "Appearance"
+msgstr "المظهر"
+
+#: setting
+msgid "Base color scheme"
+msgstr "نظام الألوان الأساسي"
+
+#: setting doc
+msgid "Light, dark, or as the system is"
+msgstr "فاتح أو داكن أو كما هو النظام"
+
+#: option
+msgid "Light"
+msgstr "فاتح"
+
+#: option
+msgid "Dark"
+msgstr "داكن"
+
+#: option
+msgid "Adapt to system"
+msgstr "التكيف مع النظام"
+
+#: setting
+msgid "Show inline title"
+msgstr "إظهار العنوان المضمّن"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "اسم الملاحظة أعلاها كعنوان لها؛ تحريره يعيد تسمية الملاحظة"
+
+#: setting
+msgid "Light theme"
+msgstr "السمة الفاتحة"
+
+#: setting doc
+msgid "The theme of the light scheme"
+msgstr "سمة النظام الفاتح"
+
+#: setting
+msgid "Dark theme"
+msgstr "السمة الداكنة"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "سمة النظام الداكن"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (الافتراضية)"
+
+#: option
+msgid "Nocturne"
+msgstr "Nocturne"
+
+#: option
+msgid "Ember"
+msgstr "Ember"
+
+#: setting
+msgid "Accent color"
+msgstr "لون التمييز"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "الروابط والوسوم والمؤشر والتحديدات"
+
+#: setting
+msgid "Text font"
+msgstr "خط النص"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "خط الملاحظة (المضمّنة: Liberation Sans، Libertinus Serif، Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "افتراضي السمة"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Libertinus Serif"
+msgstr "Libertinus Serif"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (آلة كاتبة)"
+
+#: setting
+msgid "Interface font"
+msgstr "خط الواجهة"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "خط اللوحات والأشرطة والقوائم"
+
+#: setting
+msgid "Font size"
+msgstr "حجم الخط"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "حجم نص الملاحظة، بالبكسل"
+
+#: unit
+msgid "px"
+msgstr "بكسل"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "مسافة"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "أعلى"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "أسفل"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "يسار"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "يمين"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "نقر مزدوج"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "إدراج مخطط"
+
+msgid "Diagram"
+msgstr "مخطط"
+
+msgid "Flowchart"
+msgstr "مخطط انسيابي"
+
+msgid "Sequence diagram"
+msgstr "مخطط تسلسل"
+
+msgid "State diagram"
+msgstr "مخطط حالات"
+
+msgid "Class diagram"
+msgstr "مخطط أصناف"
+
+msgid "Entity-relationship diagram"
+msgstr "مخطط الكيانات والعلاقات"
+
+msgid "Gantt chart"
+msgstr "مخطط Gantt"
+
+msgid "Pie chart"
+msgstr "مخطط دائري"
+
+msgid "Sort Files"
+msgstr "فرز الملفات"
+
+msgid "Name (A to Z)"
+msgstr "الاسم (أ إلى ي)"
+
+msgid "Name (Z to A)"
+msgstr "الاسم (ي إلى أ)"
+
+msgid "Modified (newest first)"
+msgstr "التعديل (الأحدث أولًا)"
+
+msgid "Modified (oldest first)"
+msgstr "التعديل (الأقدم أولًا)"
+
+msgid "Created (newest first)"
+msgstr "الإنشاء (الأحدث أولًا)"
+
+msgid "Created (oldest first)"
+msgstr "الإنشاء (الأقدم أولًا)"
+
+msgid "System Fonts"
+msgstr "خطوط النظام"
+
+msgid "Preview Replace in Vault"
+msgstr "معاينة الاستبدال في الخزنة"
+
+msgid "Replace in Vault"
+msgstr "الاستبدال في الخزنة"
+
+msgid "Replace with"
+msgstr "استبدال بـ"
+
+msgid "Replace all"
+msgstr "استبدال الكل"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "استبدال «{query}» بـ «{with}»: {matches} تطابق في {notes} ملاحظة."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "يبقى النص السابق لكل ملاحظة في سجل استرداد الملفات الخاص بها."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "تبقى {lines} أسطر كما هي: طابق حالة الأحرف للوصول إليها."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "استُبدل {matches} تطابق في {notes} ملاحظة"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "تشغيل مقتطف CSS أو إيقافه"
+
+msgid "List CSS Snippets"
+msgstr "سرد مقتطفات CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "إعادة تحميل مقتطفات CSS"
+
+msgid "Open Snippets Folder"
+msgstr "فتح مجلد المقتطفات"
+
+msgid "CSS snippets"
+msgstr "مقتطفات CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "ملفات ‎.css في مجلد ‎.pyrite/snippets في الخزنة: كل منها يضيف إلى السمة عند تشغيله"
+
+msgid "List Hotkeys"
+msgstr "سرد مفاتيح الاختصار"
+
+msgid "Set Hotkey"
+msgstr "تعيين مفتاح اختصار"
+
+msgid "Reset Hotkey"
+msgstr "إعادة تعيين مفتاح الاختصار"
+
+msgid "Settings › Hotkeys"
+msgstr "الإعدادات › مفاتيح الاختصار"
+
+msgid "Hotkeys"
+msgstr "مفاتيح الاختصار"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "انقر على مفاتيح أمر لتغييرها. تُحفظ مفاتيح الاختصار مع الخزنة"
+
+msgid "Filter commands…"
+msgstr "تصفية الأوامر…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "اضغط المفاتيح… Esc للإلغاء"
+
+msgid "Already used by {command}"
+msgstr "مستخدم بالفعل من {command}"
+
+msgid "Reassign"
+msgstr "إعادة التعيين"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "يحتفظ Pyrite بهذا المفتاح: اختر غيره"
+
+msgid "Remove hotkey"
+msgstr "إزالة مفتاح الاختصار"
+
+msgid "Rename Property"
+msgstr "إعادة تسمية الخاصية"
+
+msgid "Set Property Type"
+msgstr "تعيين نوع الخاصية"
+
+msgid "List Properties"
+msgstr "سرد الخصائص"
+
+msgid "List All Properties"
+msgstr "سرد كل الخصائص"
+
+msgid "Set Frontmatter Source"
+msgstr "تعيين مصدر البيانات الأمامية"
+
+msgid "Set Properties Display"
+msgstr "تعيين عرض الخصائص"
+
+msgid "Properties in document"
+msgstr "الخصائص في المستند"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "كيف تظهر الخصائص أعلى الملاحظات: بحقولها، أو كـ YAML، أو في اللوحة الجانبية فقط"
+
+msgid "Visible"
+msgstr "مرئية"
+
+msgid "Text"
+msgstr "نص"
+
+msgid "List"
+msgstr "قائمة"
+
+msgid "Number"
+msgstr "رقم"
+
+msgid "Checkbox"
+msgstr "مربع اختيار"
+
+msgid "Date"
+msgstr "تاريخ"
+
+msgid "Date & time"
+msgstr "تاريخ ووقت"
+
+msgid "Aliases"
+msgstr "الأسماء المستعارة"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "All properties"
+msgstr "كل الخصائص"
+
+msgid "Open calendar"
+msgstr "فتح التقويم"
+
+msgid "Open link"
+msgstr "فتح الرابط"
+
+msgid "This value isn't of type {type}"
+msgstr "هذه القيمة ليست من النوع {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "تُحرر القيم المتداخلة في YAML الخاص بالملاحظة"
+
+msgid "Toggle Pin"
+msgstr "تبديل التثبيت"
+
+msgid "Toggle Stacked Tabs"
+msgstr "تبديل علامات التبويب المكدسة"
+
+msgid "Move Tab"
+msgstr "نقل علامة التبويب"
+
+msgid "Pin"
+msgstr "تثبيت"
+
+msgid "Unpin"
+msgstr "إلغاء التثبيت"
+
+msgid "Stack tabs"
+msgstr "تكديس علامات التبويب"
+
+msgid "Unstack tabs"
+msgstr "إلغاء تكديس علامات التبويب"
+
+msgid "Unpin {name}"
+msgstr "إلغاء تثبيت {name}"
+
+msgid "New Bookmark Group"
+msgstr "مجموعة إشارات مرجعية جديدة"
+
+msgid "Preview Link"
+msgstr "معاينة الرابط"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Toggle Focus Mode"
+msgstr "تبديل وضع التركيز"
+
+msgid "Move Line Up"
+msgstr "نقل السطر لأعلى"
+
+msgid "Move Line Down"
+msgstr "نقل السطر لأسفل"
+
+msgid "Edit › Lines"
+msgstr "تحرير › الأسطر"
+
+msgid "Add Cursor"
+msgstr "إضافة مؤشر"
+
+msgid "Add Cursor Above"
+msgstr "إضافة مؤشر أعلى"
+
+msgid "Add Cursor Below"
+msgstr "إضافة مؤشر أسفل"
+
+msgid "Add Next Occurrence"
+msgstr "إضافة التكرار التالي"
+
+msgid "Keep One Cursor"
+msgstr "الإبقاء على مؤشر واحد"
+
+msgid "Move Selection"
+msgstr "نقل التحديد"
+
+msgid "Toggle Spell Check"
+msgstr "تبديل التدقيق الإملائي"
+
+msgid "List Dictionaries"
+msgstr "سرد القواميس"
+
+msgid "Use Dictionary"
+msgstr "استخدام قاموس"
+
+msgid "Check Spelling"
+msgstr "التدقيق الإملائي"
+
+msgid "Suggest Spellings"
+msgstr "اقتراح تهجئات"
+
+msgid "Add to Dictionary"
+msgstr "إضافة إلى القاموس"
+
+msgid "Remove from Dictionary"
+msgstr "إزالة من القاموس"
+
+msgid "Download Dictionary"
+msgstr "تنزيل قاموس"
+
+msgid "Spell check"
+msgstr "التدقيق الإملائي"
+
+msgid "Dictionaries"
+msgstr "القواميس"
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Downloading…"
+msgstr "جارٍ التنزيل…"
+
+msgid "Looking for suggestions…"
+msgstr "جارٍ البحث عن اقتراحات…"
+
+msgid "No suggestions"
+msgstr "لا توجد اقتراحات"
+
+msgid "This goes out on the network"
+msgstr "هذا يخرج إلى الشبكة"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "يأتي القاموس من مجموعة عامة على GitHub، وهي خدمة لشركة Microsoft خارج سيطرة Pyrite. يرى GitHub عنوان IP الخاص بك وتفاصيل نظامك ووقت الطلب، وقد يحتفظ بها ويشاركها مع Microsoft: قد يرقى ذلك إلى قياس عن بُعد من جهتهم. لا يرسل Pyrite أي شيء آخر، ولا يتصل بالإنترنت إلا عندما تطلب ذلك هنا."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell، صيغة هذه القواميس، مكتبة حرة للتدقيق الإملائي: لا تشغّل أي خدمة تنزيل ولا علاقة لها بهذا."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "لكل قاموس رخصته الخاصة، محفوظة بجانبه."
+
+msgid "GitHub's privacy statement"
+msgstr "بيان الخصوصية لـ GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "تحصل الكلمات الخاطئة الإملاء على خط متموج أثناء الكتابة؛ يعرض النقر بالزر الأيمن التصحيحات"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "لم يُعثر على قاموس في هذا الحاسوب: نزّل واحدًا، أو عيّن PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "الإعدادات › التدقيق الإملائي"
+
+msgid "Set Graph Forces"
+msgstr "تعيين قوى الرسم البياني"
+
+msgid "Set Graph Display"
+msgstr "تعيين عرض الرسم البياني"
+
+msgid "Reset Graph Settings"
+msgstr "إعادة تعيين إعدادات الرسم البياني"
+
+msgid "New Colour Group"
+msgstr "مجموعة ألوان جديدة"
+
+msgid "Change Colour Group"
+msgstr "تغيير مجموعة الألوان"
+
+msgid "Remove Colour Group"
+msgstr "إزالة مجموعة الألوان"
+
+msgid "Show Local Graph"
+msgstr "إظهار الرسم البياني المحلي"
+
+msgid "Groups"
+msgstr "المجموعات"
+
+msgid "Display"
+msgstr "العرض"
+
+msgid "Forces"
+msgstr "القوى"
+
+msgid "Arrows"
+msgstr "الأسهم"
+
+msgid "Text fade"
+msgstr "تلاشي النص"
+
+msgid "Node size"
+msgstr "حجم العقدة"
+
+msgid "Link thickness"
+msgstr "سماكة الرابط"
+
+msgid "Center force"
+msgstr "قوة المركز"
+
+msgid "Repel force"
+msgstr "قوة التنافر"
+
+msgid "Link force"
+msgstr "قوة الربط"
+
+msgid "Link distance"
+msgstr "مسافة الربط"
+
+msgid "Set Canvas Colour"
+msgstr "تعيين لون اللوحة"
+
+msgid "Edit Arrow"
+msgstr "تحرير السهم"
+
+msgid "Move Cards"
+msgstr "نقل البطاقات"
+
+msgid "Remove Cards"
+msgstr "إزالة البطاقات"
+
+msgid "No colour"
+msgstr "بلا لون"
+
+msgid "Colour {n}"
+msgstr "اللون {n}"
+
+msgid "Label"
+msgstr "التسمية"
+
+msgid "Arrow at start"
+msgstr "سهم في البداية"
+
+msgid "Arrow at end"
+msgstr "سهم في النهاية"
+
+msgid "Reverse arrow"
+msgstr "عكس السهم"
+
+msgid "Next Graph View"
+msgstr "عرض الرسم البياني التالي"
+
+msgid "Previous Graph View"
+msgstr "عرض الرسم البياني السابق"
+
+msgid "Indent"
+msgstr "إزاحة للداخل"
+
+msgid "Unindent"
+msgstr "إلغاء الإزاحة"
+
+msgid "Delete Line"
+msgstr "حذف السطر"
+
+msgid "Paste Without Formatting"
+msgstr "لصق بدون تنسيق"
+
+msgid "Insert Footnote"
+msgstr "إدراج حاشية سفلية"
+
+msgid "Insert Callout"
+msgstr "إدراج تنبيه"
+
+msgid "Insert Math Block"
+msgstr "إدراج كتلة رياضيات"
+
+msgid "Insert Horizontal Rule"
+msgstr "إدراج خط أفقي"
+
+msgid "Toggle Comment"
+msgstr "تبديل التعليق"
+
+msgid "Clear Formatting"
+msgstr "مسح التنسيق"
+
+msgid "Auto-pair Brackets"
+msgstr "إقران الأقواس تلقائيًا"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "إقران صيغة Markdown تلقائيًا"
+
+msgid "Indent Using Tabs"
+msgstr "الإزاحة باستخدام علامات الجدولة"
+
+msgid "Indent Width"
+msgstr "عرض الإزاحة"
+
+msgid "Readable Line Length"
+msgstr "طول سطر مقروء"
+
+msgid "Show Line Numbers"
+msgstr "إظهار أرقام الأسطر"
+
+msgid "Auto-pair brackets"
+msgstr "إقران الأقواس تلقائيًا"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "إقران صيغة Markdown تلقائيًا"
+
+msgid "Indent using tabs"
+msgstr "الإزاحة باستخدام علامات الجدولة"
+
+msgid "Indent width"
+msgstr "عرض الإزاحة"
+
+msgid "Readable line length"
+msgstr "طول سطر مقروء"
+
+msgid "Show line numbers"
+msgstr "إظهار أرقام الأسطر"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "كتابة قوس أو علامة اقتباس فاتحة تكتب الإغلاق المقابل"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "كتابة * _ ` ~ أو = فوق تحديد تحيط به؛ ** و ` يغلقان نفسيهما"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "يكتب Tab حرف جدولة؛ عند التعطيل يكتب مسافات"
+
+msgid "The number of spaces in a level of indent"
+msgstr "عدد المسافات في مستوى الإزاحة"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "تحافظ الملاحظات على عرض مريح بدلًا من ملء الجزء"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "ترقّم عروض التحرير أسطر الملاحظة في الهامش"
+
+msgid "Navigate Back"
+msgstr "التنقل للخلف"
+
+msgid "Navigate Forward"
+msgstr "التنقل للأمام"
+
+msgid "no note to go back to"
+msgstr "لا توجد ملاحظة للعودة إليها"
+
+msgid "no note to go forward to"
+msgstr "لا توجد ملاحظة للتقدم إليها"
+
+msgid "Copy Link to Block"
+msgstr "نسخ رابط إلى الكتلة"
+
+msgid "Copy Link to Heading"
+msgstr "نسخ رابط إلى العنوان"
+
+msgid "Suggest Blocks"
+msgstr "اقتراح كتل"
+
+msgid "Suggest Headings of the Vault"
+msgstr "اقتراح عناوين الخزنة"
+
+msgid "Copy link to block"
+msgstr "نسخ رابط إلى الكتلة"
+
+msgid "Copy link to heading"
+msgstr "نسخ رابط إلى العنوان"
+
+msgid "the note is not in a vault"
+msgstr "الملاحظة ليست في خزنة"
+
+msgid "Rename Heading"
+msgstr "إعادة تسمية العنوان"
+
+msgid "New Link Format"
+msgstr "تنسيق الروابط الجديدة"
+
+msgid "Use Wikilinks"
+msgstr "استخدام روابط الويكي"
+
+msgid "New link format"
+msgstr "تنسيق الروابط الجديدة"
+
+msgid "Shortest path when possible"
+msgstr "أقصر مسار عند الإمكان"
+
+msgid "Relative path from the note"
+msgstr "مسار نسبي من الملاحظة"
+
+msgid "Absolute path in the vault"
+msgstr "مسار مطلق في الخزنة"
+
+msgid "How a link written for you names its note"
+msgstr "كيف يسمّي رابطٌ يُكتب لك ملاحظته"
+
+msgid "Use [[Wikilinks]]"
+msgstr "استخدام [[روابط الويكي]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "معطّل: تُكتب الروابط الجديدة كروابط Markdown، التي تقرؤها أدوات أخرى"
+
+msgid "Rename heading…"
+msgstr "إعادة تسمية العنوان…"
+
+msgid "the caret is not on a heading"
+msgstr "المؤشر ليس على عنوان"
+
+msgid "Links › URI"
+msgstr "الروابط › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "معالجة رابط pyrite://‎"
+
+msgid "Open a Note by URI"
+msgstr "فتح ملاحظة عبر URI"
+
+msgid "Create a Note by URI"
+msgstr "إنشاء ملاحظة عبر URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "فتح الملاحظة اليومية عبر URI"
+
+msgid "Search by URI"
+msgstr "البحث عبر URI"
+
+msgid "Allow URI Callbacks"
+msgstr "السماح باستدعاءات URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "السماح بالاستدعاءات من روابط pyrite://‎"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "قد يسمّي رابطٌ عنوانًا ليفتحه Pyrite عند الانتهاء (x-success، x-error)"
+
+msgid "Smart Lists"
+msgstr "القوائم الذكية"
+
+msgid "Always Focus New Tabs"
+msgstr "التركيز دائمًا على علامات التبويب الجديدة"
+
+msgid "Smart lists"
+msgstr "القوائم الذكية"
+
+msgid "Always focus new tabs"
+msgstr "التركيز دائمًا على علامات التبويب الجديدة"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "يواصل Enter القائمة وينهيها عند عنصر فارغ؛ تواصل القوائم المرقمة العد"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "يظهر الرابط المفتوح في علامة تبويب جديدة فورًا؛ عند التعطيل تنتظر علامة التبويب في الخلف"
+
+msgid "Show Indentation Guides"
+msgstr "إظهار أدلة الإزاحة"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "تحويل HTML الملصق إلى Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "طي العناوين والقوائم"
+
+msgid "Show indentation guides"
+msgstr "إظهار أدلة الإزاحة"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "خطوط عمودية تحدد مستويات الأسطر المزاحة"
+
+msgid "Fold headings"
+msgstr "طي العناوين"
+
+msgid "A heading can hide the section under it"
+msgstr "يمكن للعنوان إخفاء القسم الذي تحته"
+
+msgid "Fold lists"
+msgstr "طي القوائم"
+
+msgid "A list item can hide the items nested under it"
+msgstr "يمكن لعنصر القائمة إخفاء العناصر المتداخلة تحته"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "تحويل HTML الملصق إلى Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "يصبح النص المنسق الملصق من الويب أو من حزمة مكتبية Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "إظهار الملف الحالي تلقائيًا"
+
+msgid "Auto-reveal the Active File"
+msgstr "إظهار الملف النشط تلقائيًا"
+
+msgid "Collapse All"
+msgstr "طي الكل"
+
+msgid "Confirm file deletion"
+msgstr "تأكيد حذف الملفات"
+
+msgid "Confirm File Deletion"
+msgstr "تأكيد حذف الملفات"
+
+msgid "Deleted files"
+msgstr "الملفات المحذوفة"
+
+msgid "Deleted Files"
+msgstr "الملفات المحذوفة"
+
+msgid "Delete for good"
+msgstr "حذف نهائي"
+
+msgid "Deleting a file asks first"
+msgstr "حذف ملف يسأل أولًا"
+
+msgid "Excluded files"
+msgstr "الملفات المستبعدة"
+
+msgid "Excluded Files"
+msgstr "الملفات المستبعدة"
+
+msgid "Expand All"
+msgstr "توسيع الكل"
+
+msgid "File › Explorer"
+msgstr "ملف › المستكشف"
+
+msgid "Fold or Unfold Folder"
+msgstr "طي المجلد أو فتحه"
+
+msgid "Move Files into Folder"
+msgstr "نقل الملفات إلى مجلد"
+
+msgid "Move to system trash"
+msgstr "نقل إلى سلة مهملات النظام"
+
+msgid "Move to the vault's .trash folder"
+msgstr "نقل إلى مجلد ‎.trash في الخزنة"
+
+msgid "Open in Default App"
+msgstr "فتح في التطبيق الافتراضي"
+
+msgid "Open to the Right"
+msgstr "فتح إلى اليمين"
+
+msgid "Override config folder"
+msgstr "تجاوز مجلد الإعدادات"
+
+msgid "Override Config Folder"
+msgstr "تجاوز مجلد الإعدادات"
+
+msgid "Rebuild"
+msgstr "إعادة البناء"
+
+msgid "Rebuild vault cache"
+msgstr "إعادة بناء ذاكرة الخزنة المؤقتة"
+
+msgid "Rebuild Vault Cache"
+msgstr "إعادة بناء ذاكرة الخزنة المؤقتة"
+
+msgid "Select Several Files"
+msgstr "تحديد عدة ملفات"
+
+msgid "Show all file types"
+msgstr "إظهار كل أنواع الملفات"
+
+msgid "Show All File Types"
+msgstr "إظهار كل أنواع الملفات"
+
+msgid "Where a deleted file goes"
+msgstr "أين يذهب الملف المحذوف"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "تُستبعد من البحث والرسم البياني والإشارات غير المرتبطة، وتُسرد أخيرًا في الاقتراحات. واحد في كل سطر: بداية مسار (Archive/‎)، أو /تعبير نمطي/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "إعادة قراءة كل ملاحظة من ملفها: الروابط والوسوم والعناوين"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "يسرد مستكشف الملفات كل ملف؛ عند التعطيل، الملاحظات واللوحات والصور والوسائط فقط"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "يفتح مستكشف الملفات مجلدات الملاحظة التي تفتحها ويمرر إليها"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "يقرأ هذا الجهاز إعدادات الخزنة من هذا المجلد (يبدأ اسمه بنقطة) بدلًا من ‎.pyrite؛ فارغ: ‎.pyrite"
+
+msgid "Delete files"
+msgstr "حذف الملفات"
+
+msgid "Delete folder"
+msgstr "حذف المجلد"
+
+msgid "Delete {n} files?"
+msgstr "حذف {n} ملفات؟"
+
+msgid "Move files to…"
+msgstr "نقل الملفات إلى…"
+
+msgid "Move folder to…"
+msgstr "نقل المجلد إلى…"
+
+msgid "{n} files"
+msgstr "{n} ملفات"
+
+msgid "Show in system explorer"
+msgstr "إظهار في مستكشف النظام"
+
+msgid "Open to the right"
+msgstr "فتح إلى اليمين"
+
+msgid "Open in default app"
+msgstr "فتح في التطبيق الافتراضي"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "يمكن استعادته من مجلد ذاكرة Pyrite المؤقتة."
+
+msgid "It goes to the system's trash."
+msgstr "يذهب إلى سلة مهملات النظام."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "يُحذف نهائيًا: لا يمكن استعادته."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "تخطيط المفاتيح"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "ضغط المفاتيح"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "مفاتيح المحرر الخاصة"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: في الوضع العادي المفاتيح أوامر (dw تحذف كلمة)، i تكتب نصًا، Escape يعيد؛ يظهر الوضع في شريط الحالة"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "عادي"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "إدراج"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "مرئي"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "سطر مرئي"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "تسجيل @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "كتلة مرئية"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "استبدال"
+
+msgid "Duplicate Cards"
+msgstr "تكرار البطاقات"
+
+msgid "Align Cards"
+msgstr "محاذاة البطاقات"
+
+msgid "Arrange Cards"
+msgstr "ترتيب البطاقات"
+
+msgid "Snap to Grid and Cards"
+msgstr "الالتصاق بالشبكة والبطاقات"
+
+msgid "Toggle Read-only Canvas"
+msgstr "تبديل اللوحة للقراءة فقط"
+
+msgid "Zoom to Selection"
+msgstr "التكبير إلى التحديد"
+
+msgid "Jump to Group"
+msgstr "الانتقال إلى مجموعة"
+
+msgid "Follow Arrow"
+msgstr "اتباع السهم"
+
+msgid "Convert to File"
+msgstr "تحويل إلى ملف"
+
+msgid "Swap File"
+msgstr "تبديل الملف"
+
+msgid "Show Part of Note"
+msgstr "إظهار جزء من الملاحظة"
+
+msgid "Set Group Background"
+msgstr "تعيين خلفية المجموعة"
+
+msgid "Export as Image"
+msgstr "تصدير كصورة"
+
+msgid "Left edges"
+msgstr "الحواف اليسرى"
+
+msgid "Right edges"
+msgstr "الحواف اليمنى"
+
+msgid "Top edges"
+msgstr "الحواف العليا"
+
+msgid "Bottom edges"
+msgstr "الحواف السفلى"
+
+msgid "Horizontal centres"
+msgstr "المراكز الأفقية"
+
+msgid "Vertical centres"
+msgstr "المراكز العمودية"
+
+msgid "Space evenly across"
+msgstr "توزيع متساوٍ أفقيًا"
+
+msgid "Space evenly down"
+msgstr "توزيع متساوٍ عموديًا"
+
+msgid "In a row"
+msgstr "في صف"
+
+msgid "In a column"
+msgstr "في عمود"
+
+msgid "In a grid"
+msgstr "في شبكة"
+
+msgid "Cover the group"
+msgstr "تغطية المجموعة"
+
+msgid "Whole picture"
+msgstr "الصورة كاملة"
+
+msgid "Tiled"
+msgstr "مُبلَّطة"
+
+msgid "Show Whole Note"
+msgstr "إظهار الملاحظة كاملة"
+
+msgid "Background Fill"
+msgstr "ملء الخلفية"
+
+msgid "Remove Background"
+msgstr "إزالة الخلفية"
+
+msgid "Go to Target"
+msgstr "الانتقال إلى الهدف"
+
+msgid "Go to Source"
+msgstr "الانتقال إلى المصدر"
+
+msgid "Snap to Grid"
+msgstr "الالتصاق بالشبكة"
+
+msgid "Snap to Cards"
+msgstr "الالتصاق بالبطاقات"
+
+msgid "Read-only"
+msgstr "للقراءة فقط"
+
+msgid "Choose a picture of the vault…"
+msgstr "اختر صورة من الخزنة…"
+
+msgid "Choose a file of the vault…"
+msgstr "اختر ملفًا من الخزنة…"
+
+msgid "Choose a heading or a block…"
+msgstr "اختر عنوانًا أو كتلة…"
+
+msgid "Choose a group…"
+msgstr "اختر مجموعة…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "هذه اللوحة للقراءة فقط (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "إضافة قاعدة إلى اللوحة"
+
+msgid "Add View"
+msgstr "إضافة عرض"
+
+msgid "Bases"
+msgstr "القواعد"
+
+msgid "Check Formula"
+msgstr "فحص الصيغة"
+
+msgid "Choose Properties"
+msgstr "اختيار الخصائص"
+
+msgid "Copy Cells"
+msgstr "نسخ الخلايا"
+
+msgid "Copy Results"
+msgstr "نسخ النتائج"
+
+msgid "Delete View"
+msgstr "حذف العرض"
+
+msgid "Edit Cell"
+msgstr "تحرير الخلية"
+
+msgid "Embed Base"
+msgstr "تضمين قاعدة"
+
+msgid "Export as CSV"
+msgstr "تصدير كـ CSV"
+
+msgid "Fold Group"
+msgstr "طي المجموعة"
+
+msgid "Group By"
+msgstr "التجميع حسب"
+
+msgid "Insert Base Block"
+msgstr "إدراج كتلة قاعدة"
+
+msgid "Limit Results"
+msgstr "تحديد عدد النتائج"
+
+msgid "Make Default View"
+msgstr "جعله العرض الافتراضي"
+
+msgid "New Base"
+msgstr "قاعدة جديدة"
+
+msgid "New Item"
+msgstr "عنصر جديد"
+
+msgid "Open Base"
+msgstr "فتح قاعدة"
+
+msgid "Order Groups"
+msgstr "ترتيب المجموعات"
+
+msgid "Paste Cells"
+msgstr "لصق الخلايا"
+
+msgid "Query Base"
+msgstr "الاستعلام في القاعدة"
+
+msgid "Rename View"
+msgstr "إعادة تسمية العرض"
+
+msgid "Resize Column"
+msgstr "تغيير حجم العمود"
+
+msgid "Search Results"
+msgstr "نتائج البحث"
+
+msgid "Select Cells"
+msgstr "تحديد الخلايا"
+
+msgid "Set Filter"
+msgstr "تعيين عامل التصفية"
+
+msgid "Set Formula"
+msgstr "تعيين الصيغة"
+
+msgid "Show as Board"
+msgstr "العرض كلوحة أعمدة"
+
+msgid "Show as Cards"
+msgstr "العرض كبطاقات"
+
+msgid "Show as List"
+msgstr "العرض كقائمة"
+
+msgid "Show as Table"
+msgstr "العرض كجدول"
+
+msgid "Show View"
+msgstr "إظهار العرض"
+
+msgid "Sort"
+msgstr "فرز"
+
+msgid "Summarize"
+msgstr "تلخيص"
+
+msgid "View Options"
+msgstr "خيارات العرض"
+
+msgid "File name"
+msgstr "اسم الملف"
+
+msgid "File base name"
+msgstr "الاسم الأساسي للملف"
+
+msgid "File path"
+msgstr "مسار الملف"
+
+msgid "Extension"
+msgstr "الامتداد"
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid "Created"
+msgstr "الإنشاء"
+
+msgid "Modified"
+msgstr "التعديل"
+
+msgid "Embeds"
+msgstr "التضمينات"
+
+msgid "This base can't be read: {error}"
+msgstr "لا يمكن قراءة هذه القاعدة: {error}"
+
+msgid "Views"
+msgstr "العروض"
+
+msgid " (limit {n})"
+msgstr " (الحد {n})"
+
+msgid "Filter"
+msgstr "عامل التصفية"
+
+msgid "Properties"
+msgstr "الخصائص"
+
+msgid "Layout"
+msgstr "التخطيط"
+
+msgid "Row Height"
+msgstr "ارتفاع الصف"
+
+msgid "Duplicate View"
+msgstr "تكرار العرض"
+
+msgid "Picture Property"
+msgstr "خاصية الصورة"
+
+msgid "None"
+msgstr "لا شيء"
+
+msgid "Card Size"
+msgstr "حجم البطاقة"
+
+msgid "Picture Fit"
+msgstr "ملاءمة الصورة"
+
+msgid "Picture Shape"
+msgstr "شكل الصورة"
+
+msgid "Add Sort"
+msgstr "إضافة فرز"
+
+msgid "Clear Sort"
+msgstr "مسح الفرز"
+
+msgid "Reverse Group Order"
+msgstr "عكس ترتيب المجموعات"
+
+msgid "Add Formula"
+msgstr "إضافة صيغة"
+
+msgid "Edit formula {name}"
+msgstr "تحرير الصيغة {name}"
+
+msgid "Sort Ascending"
+msgstr "فرز تصاعدي"
+
+msgid "Sort Descending"
+msgstr "فرز تنازلي"
+
+msgid "Group by This"
+msgstr "التجميع حسب هذا"
+
+msgid "Edit Formula"
+msgstr "تحرير الصيغة"
+
+msgid "Hide Property"
+msgstr "إخفاء الخاصية"
+
+msgid "No value"
+msgstr "بلا قيمة"
+
+msgid "Open in New Tab"
+msgstr "فتح في علامة تبويب جديدة"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "تعرض اللوحة عمودًا لكل قيمة من قيم خاصية: اختر واحدة للتجميع حسبها."
+
+msgid "Most rows shown; empty for all."
+msgstr "أكبر عدد من الصفوف المعروضة؛ فارغ للكل."
+
+msgid "OK"
+msgstr "موافق"
+
+msgid "This view"
+msgstr "هذا العرض"
+
+msgid "All views"
+msgstr "كل العروض"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "يتضمن عامل التصفية هذا مجموعات متداخلة من الشروط: يُستبدل إن حفظته هنا."
+
+msgid "All of these are true"
+msgstr "كل هذه صحيحة"
+
+msgid "Any of these is true"
+msgstr "أي من هذه صحيح"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Add Condition"
+msgstr "إضافة شرط"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "أمثلة: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "الصيغة"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Names and functions"
+msgstr "الأسماء والدوال"
+
+msgid "Average"
+msgstr "المتوسط"
+
+msgid "Min"
+msgstr "الأدنى"
+
+msgid "Max"
+msgstr "الأقصى"
+
+msgid "Sum"
+msgstr "المجموع"
+
+msgid "Range"
+msgstr "المدى"
+
+msgid "Median"
+msgstr "الوسيط"
+
+msgid "Standard deviation"
+msgstr "الانحراف المعياري"
+
+msgid "Earliest"
+msgstr "الأقدم"
+
+msgid "Latest"
+msgstr "الأحدث"
+
+msgid "Checked"
+msgstr "مؤشَّر"
+
+msgid "Unchecked"
+msgstr "غير مؤشَّر"
+
+msgid "Empty"
+msgstr "فارغ"
+
+msgid "Filled"
+msgstr "ممتلئ"
+
+msgid "Unique"
+msgstr "فريد"
+
+msgid "Base — click to show it here"
+msgstr "قاعدة — انقر لعرضها هنا"
+
+msgid "Table"
+msgstr "جدول"
+
+msgid "Cards"
+msgstr "بطاقات"
+
+msgid "Board"
+msgstr "لوحة أعمدة"
+
+msgid "Short"
+msgstr "قصير"
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "Tall"
+msgstr "طويل"
+
+msgid "Extra tall"
+msgstr "طويل جدًا"
+
+msgid "Small"
+msgstr "صغير"
+
+msgid "Large"
+msgstr "كبير"
+
+msgid "Cover"
+msgstr "تغطية"
+
+msgid "Contain"
+msgstr "احتواء"
+
+msgid "Wide"
+msgstr "عريض"
+
+msgid "Landscape"
+msgstr "أفقي"
+
+msgid "Square"
+msgstr "مربع"
+
+msgid "Portrait"
+msgstr "عمودي"
+
+msgid "Add Base…"
+msgstr "إضافة قاعدة…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} نتيجة"
+msgstr[1] "{n} نتيجة"
+msgstr[2] "{n} نتيجتان"
+msgstr[3] "{n} نتائج"
+msgstr[4] "{n} نتيجة"
+msgstr[5] "{n} نتيجة"
+
+msgid "Actual Size"
+msgstr "الحجم الفعلي"
+
+msgid "Find Next"
+msgstr "البحث عن التالي"
+
+msgid "Find Previous"
+msgstr "البحث عن السابق"
+
+msgid "Find in PDF"
+msgstr "البحث في PDF"
+
+msgid "Next Page"
+msgstr "الصفحة التالية"
+
+msgid "No results"
+msgstr "لا توجد نتائج"
+
+msgid "Previous Page"
+msgstr "الصفحة السابقة"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "لا يشغّل Pyrite الأصوات والفيديوهات بعد: افتحه في برنامج النظام."
+
+msgid "Rotate"
+msgstr "تدوير"
+
+msgid "Sound file"
+msgstr "ملف صوتي"
+
+msgid "Video file"
+msgstr "ملف فيديو"
+
+msgid "of {n}"
+msgstr "من {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} من {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: صوت لا يشغّله Pyrite بعد (افتحه من علامة تبويبه)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: فيديو لا يشغّله Pyrite بعد (افتحه من علامة تبويبه)"
+
+msgid "{n} B"
+msgstr "{n} بايت"
+
+msgid "{n} GB"
+msgstr "{n} غيغابايت"
+
+msgid "{n} KB"
+msgstr "{n} كيلوبايت"
+
+msgid "{n} MB"
+msgstr "{n} ميغابايت"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "هذا الملف ليس PDF يمكن لـ Pyrite قراءته."
+
+msgid "This PDF has no pages."
+msgstr "هذا الـ PDF بلا صفحات."
+
+msgid "This PDF couldn't be read."
+msgstr "تعذرت قراءة هذا الـ PDF."
+
+msgid "This file can't be shown: {why}"
+msgstr "لا يمكن عرض هذا الملف: {why}"
+
+msgid "First Page"
+msgstr "الصفحة الأولى"
+
+msgid "Go to Page"
+msgstr "الانتقال إلى صفحة"
+
+msgid "Last Page"
+msgstr "الصفحة الأخيرة"
+
+msgid "Media"
+msgstr "الوسائط"
+
+msgid "Media Info"
+msgstr "معلومات الوسائط"
+
+msgid "Open Media"
+msgstr "فتح الوسائط"
+
+msgid "PDF Text"
+msgstr "نص PDF"
+
+msgid "Copy Page Text"
+msgstr "نسخ نص الصفحة"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Unlock PDF"
+msgstr "فتح قفل PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "إظهار المخطط والصور المصغرة"
+
+msgid "Pages"
+msgstr "الصفحات"
+
+msgid "This password doesn't open this PDF."
+msgstr "كلمة المرور هذه لا تفتح هذا الـ PDF."
+
+msgid "This PDF is protected by a password."
+msgstr "هذا الـ PDF محمي بكلمة مرور."
+
+msgid "Search › Options"
+msgstr "بحث › الخيارات"
+
+msgid "Change Sort Order"
+msgstr "تغيير ترتيب الفرز"
+
+msgid "Explain Search Term"
+msgstr "شرح مصطلح البحث"
+
+msgid "Collapse Results"
+msgstr "طي النتائج"
+
+msgid "Show More Context"
+msgstr "إظهار سياق أكثر"
+
+msgid "Copy Search Results"
+msgstr "نسخ نتائج البحث"
+
+msgid "Search the Selected Text"
+msgstr "البحث عن النص المحدد"
+
+msgid "Recent Searches"
+msgstr "عمليات البحث الأخيرة"
+
+msgid "Match all of:"
+msgstr "طابق كل ما يلي:"
+
+msgid "Match any of:"
+msgstr "طابق أيًا مما يلي:"
+
+msgid "Do not match:"
+msgstr "لا تطابق:"
+
+msgid "Match text {value}"
+msgstr "طابق النص {value}"
+
+msgid "Match path {value}"
+msgstr "طابق المسار {value}"
+
+msgid "Match file name {value}"
+msgstr "طابق اسم الملف {value}"
+
+msgid "Match tag {value}"
+msgstr "طابق الوسم {value}"
+
+msgid "Match within one line:"
+msgstr "طابق ضمن سطر واحد:"
+
+msgid "Match within one block:"
+msgstr "طابق ضمن كتلة واحدة:"
+
+msgid "Match within one section:"
+msgstr "طابق ضمن قسم واحد:"
+
+msgid "Match within one task:"
+msgstr "طابق ضمن مهمة واحدة:"
+
+msgid "Match within one task to do:"
+msgstr "طابق ضمن مهمة واحدة لم تُنجز:"
+
+msgid "Match within one completed task:"
+msgstr "طابق ضمن مهمة واحدة منجزة:"
+
+msgid "Match the property {name}"
+msgstr "طابق الخاصية {name}"
+
+msgid "(case sensitive)"
+msgstr "(حساس لحالة الأحرف)"
+
+msgid "Search the Whole Vault"
+msgstr "البحث في الخزنة كاملة"
+
+msgid "In {note}"
+msgstr "في {note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "رياضيات سطرية"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "تدوير عنصر القائمة"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "طي المزيد"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "طي أقل"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "تكرار الصف"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "تكرار العمود"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "إضافة اسم مستعار"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "مسح الخصائص"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "وضع إشارة مرجعية على العنوان"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "وضع إشارة مرجعية على الكتلة"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "نص من اليمين إلى اليسار"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "من اليمين إلى اليسار"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "السطر الذي لا حرف فيه (فارغ، أرقام) يسير من اليمين إلى اليسار؛ والسطر الذي فيه حرف يتبع اتجاه حرفه الأول: العربية والعبرية من اليمين"

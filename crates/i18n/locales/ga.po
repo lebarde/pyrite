@@ -4095,3 +4095,15 @@ msgstr "Leabharmharcáil ceannteideal"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "Leabharmharcáil bloc"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "Téacs ó dheis go clé"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "Ó dheis go clé"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "Téann líne gan litir (folamh, digití) ó dheis go clé; leanann líne le litreacha treo a céad litreach: an Araibis agus an Eabhrais ón taobh deas"

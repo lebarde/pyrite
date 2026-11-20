@@ -29,6 +29,7 @@
 
 pub mod bars;
 pub mod bases;
+mod bidi;
 mod bookmarks;
 pub mod button;
 pub mod canvas;

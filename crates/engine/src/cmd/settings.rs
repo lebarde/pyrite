@@ -147,6 +147,7 @@ pub fn describe(s: &Session) -> Value {
             {"id": "indentWidth", "label": "Indent width", "doc": "The number of spaces in a level of indent", "kind": "number", "value": o.indent_width, "min": 1, "max": crate::options::MAX_INDENT_WIDTH, "command": "editor.setIndentWidth", "param": "width"},
             {"id": "readableLength", "label": "Readable line length", "doc": "Notes keep a comfortable width instead of filling the pane", "kind": "toggle", "value": o.readable_length, "command": "editor.setReadableLength", "param": "value"},
             {"id": "lineNumbers", "label": "Show line numbers", "doc": "The editing views number the note's lines in a margin", "kind": "toggle", "value": o.line_numbers, "command": "editor.setLineNumbers", "param": "value"},
+            {"id": "rtl", "label": "Right-to-left", "doc": "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right", "kind": "toggle", "value": o.rtl, "command": "editor.setRtl", "param": "value"},
             choice("keymap", "Keymap", "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar", o.keymap.as_str(), "editor.setKeymap", keymaps),
         ]},
         {"id": "spell", "label": "Spell check", "settings": spell_settings(s)},

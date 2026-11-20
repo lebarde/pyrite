@@ -1414,3 +1414,36 @@ fn fold_all_takes_both_kinds_and_the_settings_open_what_they_turn_off() {
     s.run("editor.setFolding", &json!({"headings": false})).unwrap();
     assert!(s.run("format.toggleFold", &json!({})).is_err());
 }
+
+#[test]
+fn the_arrows_move_the_other_way_in_a_right_to_left_line() {
+    // Hebrew "שלום עולם": Left goes on in the text, as it goes left on screen.
+    let mut s = session("שלום עולם\nabc");
+    caret_at(&mut s, 0, 0);
+    s.run("caret.left", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(0, "ש".len()));
+    s.run("caret.right", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 0));
+    s.run("caret.wordLeft", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(0, "שלום".len()), "a word on");
+    // A Latin line: as before.
+    caret_at(&mut s, 1, 1);
+    s.run("caret.left", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(1, 0));
+}
+
+#[test]
+fn the_right_to_left_setting_turns_lines_without_a_letter() {
+    let mut s = session("123\nabc");
+    caret_at(&mut s, 0, 1);
+    s.run("caret.left", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 0), "digits alone go left to right by default");
+    let r = s.run("editor.setRtl", &json!({"value": true})).unwrap();
+    assert_eq!(r["rtl"], json!(true));
+    assert!(s.options.rtl);
+    s.run("caret.left", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 1), "now from the right");
+    caret_at(&mut s, 1, 1);
+    s.run("caret.left", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(1, 0), "a Latin line keeps its way");
+}

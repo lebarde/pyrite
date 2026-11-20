@@ -4063,3 +4063,15 @@ msgstr "为标题添加书签"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "为块添加书签"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "从右到左的文本"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "从右到左"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "没有字母的行（空行、数字）从右到左；有字母的行按其第一个字母的方向：阿拉伯文和希伯来文从右开始"

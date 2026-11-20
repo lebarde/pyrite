@@ -1,0 +1,4084 @@
+# Pyrite, he (Hebrew: right to left).
+# Key: the English text of the code; an entry without a translation shows in English.
+msgid ""
+msgstr ""
+"Language: he\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: crates/engine/src/cmd/language.rs
+msgid "Insert Table"
+msgstr "הוספת טבלה"
+
+#: crates/ui/src/menu.rs
+msgid "Row"
+msgstr "שורה"
+
+#: crates/ui/src/menu.rs
+msgid "Column"
+msgstr "עמודה"
+
+#: crates/ui/src/menu.rs
+msgid "Format"
+msgstr "עיצוב"
+
+#: crates/ui/src/menu.rs
+msgid "Paragraph"
+msgstr "פסקה"
+
+#: crates/ui/src/menu.rs
+msgid "Heading {level}"
+msgstr "כותרת {level}"
+
+#: crates/ui/src/menu.rs
+msgid "Insert"
+msgstr "הוספה"
+
+#: crates/ui/src/menu.rs
+msgid "Paste"
+msgstr "הדבקה"
+
+#: crates/ui/src/menu.rs
+msgid "Open in new tab"
+msgstr "פתיחה בכרטיסייה חדשה"
+
+#: crates/ui/src/menu.rs
+msgid "Copy path"
+msgstr "העתקת הנתיב"
+
+#: crates/ui/src/film.rs
+msgid "Pause (Space)"
+msgstr "השהיה (רווח)"
+
+#: crates/ui/src/film.rs
+msgid "Play (Space)"
+msgstr "הפעלה (רווח)"
+
+#: crates/ui/src/film.rs
+msgid "Stop the time-lapse"
+msgstr "עצירת ההילוך המהיר"
+
+#: crates/ui/src/film.rs
+msgid "Time-lapse position"
+msgstr "מיקום בהילוך המהיר"
+
+#: crates/ui/src/film.rs
+msgid "{n} note"
+msgid_plural "{n} notes"
+msgstr[0] "{n} פתק"
+msgstr[1] "{n} פתקים"
+msgstr[2] "{n} פתקים"
+
+#: crates/ui/src/shell.rs
+msgid "Files"
+msgstr "קבצים"
+
+#: crates/ui/src/shell.rs
+msgid "Open a vault…"
+msgstr "פתיחת כספת…"
+
+#: crates/ui/src/shell.rs
+msgid "Vault"
+msgstr "כספת"
+
+#: crates/ui/src/shell.rs
+msgid "New note"
+msgstr "פתק חדש"
+
+#: crates/ui/src/shell.rs
+msgid "New folder"
+msgstr "תיקייה חדשה"
+
+#: crates/ui/src/shell.rs
+msgid "Rename…"
+msgstr "שינוי שם…"
+
+#: crates/ui/src/shell.rs
+msgid "Backlinks"
+msgstr "קישורים נכנסים"
+
+#: crates/ui/src/shell.rs
+msgid "Open a note of a vault"
+msgstr "פתחו פתק מכספת"
+
+#: crates/ui/src/shell.rs
+msgid "Linked mentions"
+msgstr "אזכורים מקושרים"
+
+#: crates/ui/src/shell.rs
+msgid "No backlinks"
+msgstr "אין קישורים נכנסים"
+
+#: crates/ui/src/shell.rs
+msgid "Unlinked mentions"
+msgstr "אזכורים לא מקושרים"
+
+#: crates/ui/src/shell.rs
+msgid "No unlinked mentions"
+msgstr "אין אזכורים לא מקושרים"
+
+#: crates/ui/src/shell.rs
+msgid "Link"
+msgstr "קישור"
+
+#: crates/ui/src/shell.rs
+msgid "Outgoing links"
+msgstr "קישורים יוצאים"
+
+#: crates/ui/src/shell.rs
+msgid "Links"
+msgstr "קישורים"
+
+#: crates/ui/src/shell.rs
+msgid "No links"
+msgstr "אין קישורים"
+
+#: crates/ui/src/embeds.rs
+msgid "{name} (this kind of file isn't shown yet)"
+msgstr "{name} (סוג קובץ זה עדיין אינו מוצג)"
+
+#: crates/ui/src/embeds.rs
+msgid "“{name}” is not in the vault"
+msgstr "\"{name}\" אינו בכספת"
+
+#: crates/ui/src/panels.rs
+msgid "Search: words, \"phrase\", -word, path:, tag:"
+msgstr "חיפוש: מילים, \"ביטוי\", ‎-מילה, path:‎, tag:‎"
+
+#: crates/ui/src/panels.rs
+msgid "Move up"
+msgstr "העברה למעלה"
+
+#: crates/ui/src/panels.rs
+msgid "Move down"
+msgstr "העברה למטה"
+
+#: crates/ui/src/panels.rs
+msgid "Remove bookmark"
+msgstr "הסרת הסימנייה"
+
+#: crates/ui/src/panels.rs
+msgid "Remove Property"
+msgstr "הסרת המאפיין"
+
+#: crates/ui/src/panels.rs
+msgid "name"
+msgstr "שם"
+
+#: crates/ui/src/panels.rs
+msgid "value"
+msgstr "ערך"
+
+#: crates/ui/src/panels.rs
+msgid "Add property"
+msgstr "הוספת מאפיין"
+
+#: crates/ui/src/mermaid.rs
+msgid "Mermaid: line {line}: {message}"
+msgstr "Mermaid: שורה {line}: {message}"
+
+#: crates/ui/src/lib.rs
+msgid "Reading view: switch to editing (Mod+E) to change the note."
+msgstr "תצוגת קריאה: עברו לעריכה (Mod+E) כדי לשנות את הפתק."
+
+#: crates/ui/src/lib.rs
+msgid "Source"
+msgstr "מקור"
+
+#: crates/ui/src/lib.rs
+msgid "Live Preview"
+msgstr "תצוגה מקדימה חיה"
+
+#: crates/ui/src/lib.rs
+msgid "Reading"
+msgstr "קריאה"
+
+#: crates/ui/src/lib.rs
+msgid "A note's name can't contain {c}."
+msgstr "שם של פתק אינו יכול להכיל {c}."
+
+#: crates/ui/src/lib.rs
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} מילה"
+msgstr[1] "{n} מילים"
+msgstr[2] "{n} מילים"
+
+#: crates/ui/src/titlebar.rs
+msgid "No vault"
+msgstr "אין כספת"
+
+#: crates/ui/src/titlebar.rs
+msgid "{name} (temporary)"
+msgstr "{name} (זמנית)"
+
+#: crates/ui/src/titlebar.rs
+msgid "A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes."
+msgstr "כספת זמנית: Pyrite אינו כותב דבר בתיקייה זו מלבד הפתקים שאתם עורכים, ושוכח את ההגדרות, הכרטיסיות והסימניות שלו כשהוא נסגר."
+
+#: crates/ui/src/titlebar.rs
+msgid "Manage vaults…"
+msgstr "ניהול כספות…"
+
+#: crates/ui/src/titlebar.rs
+msgid "Switch vault"
+msgstr "החלפת כספת"
+
+#: crates/ui/src/titlebar.rs
+msgid "Help"
+msgstr "עזרה"
+
+#: crates/ui/src/titlebar.rs
+msgid "Close"
+msgstr "סגירה"
+
+#: crates/ui/src/panes.rs
+msgid "No file is open"
+msgstr "אין קובץ פתוח"
+
+#: crates/ui/src/panes.rs
+msgid "Graph view — click to show it here"
+msgstr "תצוגת גרף — לחצו כדי להציג אותה כאן"
+
+#: crates/ui/src/panes.rs
+msgid "Canvas — click to show it here"
+msgstr "קנבס — לחצו כדי להציג אותו כאן"
+
+#: crates/ui/src/panes.rs
+msgid "New tab — click to use it"
+msgstr "כרטיסייה חדשה — לחצו כדי להשתמש בה"
+
+#: crates/ui/src/palette.rs
+msgid "Commands"
+msgstr "פקודות"
+
+#: crates/ui/src/palette.rs
+msgid "Type a note name…"
+msgstr "הקלידו שם של פתק…"
+
+#: crates/ui/src/palette.rs
+msgid "Type a command…"
+msgstr "הקלידו פקודה…"
+
+#: crates/ui/src/palette.rs
+msgid "Command parameters"
+msgstr "פרמטרים של הפקודה"
+
+#: crates/ui/src/palette.rs
+msgid "Enter runs it · Escape goes back"
+msgstr "Enter מריץ · Escape חוזר"
+
+#: crates/ui/src/canvas.rs
+msgid "“{file}” is not in the vault"
+msgstr "\"{file}\" אינו בכספת"
+
+#: crates/ui/src/table_picker.rs
+msgid "Table size"
+msgstr "גודל הטבלה"
+
+#: crates/ui/src/table_picker.rs
+msgid "{columns} × {rows} (a header and {n} row)"
+msgid_plural "{columns} × {rows} (a header and {n} rows)"
+msgstr[0] "{columns} × {rows} (כותרת ו־{n} שורה)"
+msgstr[1] "{columns} × {rows} (כותרת ו־{n} שורות)"
+msgstr[2] "{columns} × {rows} (כותרת ו־{n} שורות)"
+
+#: crates/ui/src/graph.rs
+msgid "Create this note"
+msgstr "יצירת הפתק הזה"
+
+#: crates/ui/src/graph.rs
+msgid "This note"
+msgstr "הפתק הזה"
+
+#: crates/ui/src/graph.rs
+msgid "Filter by path…"
+msgstr "סינון לפי נתיב…"
+
+#: crates/ui/src/graph.rs
+msgid "depth"
+msgstr "עומק"
+
+#: crates/ui/src/graph.rs
+msgid "Replay"
+msgstr "הפעלה חוזרת"
+
+#: crates/ui/src/graph.rs
+msgid "Unfold the graph again"
+msgstr "פרישת הגרף מחדש"
+
+#: crates/ui/src/graph.rs
+msgid " (truncated)"
+msgstr " (קטוע)"
+
+#: crates/ui/src/graph.rs
+msgid "{n} dots · {l} links{more}"
+msgstr "{n} נקודות · {l} קישורים{more}"
+
+#: crates/ui/src/graph.rs
+msgid "Your knowledge, as a sky of stars"
+msgstr "הידע שלכם, כשמיים של כוכבים"
+
+#: crates/ui/src/dialogs.rs
+msgid "Note changed outside Pyrite"
+msgstr "הפתק שונה מחוץ ל־Pyrite"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"“{name}” was changed by another program while you were editing it here."
+msgstr "\"{name}\" שונה על ידי תוכנה אחרת בזמן שערכתם אותו כאן."
+
+#: crates/ui/src/dialogs.rs
+msgid "Which version do you want to keep?"
+msgstr "איזו גרסה לשמור?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep both"
+msgstr "שמירת שתיהן"
+
+#: crates/ui/src/dialogs.rs
+msgid "Yours goes to a new note named “(conflict …)”"
+msgstr "הגרסה שלכם עוברת לפתק חדש בשם \"(התנגשות …)\""
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep mine"
+msgstr "שמירת הגרסה שלי"
+
+#: crates/ui/src/dialogs.rs
+msgid "Write your version over the other one"
+msgstr "כתיבת הגרסה שלכם על פני האחרת"
+
+#: crates/ui/src/dialogs.rs
+msgid "Keep the other"
+msgstr "שמירת האחרת"
+
+#: crates/ui/src/dialogs.rs
+msgid "Your unsaved edits are dropped"
+msgstr "העריכות שלא נשמרו יימחקו"
+
+#: crates/ui/src/dialogs.rs
+msgid "Rename"
+msgstr "שינוי שם"
+
+#: crates/ui/src/dialogs.rs
+msgid "Current name"
+msgstr "השם הנוכחי"
+
+#: crates/ui/src/dialogs.rs
+msgid "New name"
+msgstr "השם החדש"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't contain {c} (nor / \\ : * ? \" < > |)."
+msgstr "שם אינו יכול להכיל {c} (וגם לא / \\ : * ? \" < > |)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Cancel"
+msgstr "ביטול"
+
+#: crates/ui/src/dialogs.rs
+msgid "A name can't be empty."
+msgstr "השם אינו יכול להיות ריק."
+
+#: crates/ui/src/dialogs.rs
+msgid "Local history · {name}"
+msgstr "היסטוריה מקומית · {name}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No snapshot of this note yet: one is taken when it is saved."
+msgstr "עדיין אין תמונת מצב של הפתק: היא נלקחת כשהוא נשמר."
+
+#: crates/ui/src/dialogs.rs
+msgid "Restore this version"
+msgstr "שחזור הגרסה הזו"
+
+#: crates/ui/src/dialogs.rs
+msgid "Undo takes it back"
+msgstr "ביטול מחזיר אותה"
+
+#: crates/ui/src/dialogs.rs
+msgid "Agent control"
+msgstr "שליטת סוכנים"
+
+#: crates/ui/src/dialogs.rs
+msgid " on 127.0.0.1:{port}"
+msgstr " ב־127.0.0.1:{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Listening: {kind}{port}"
+msgstr "מאזין: {kind}{port}"
+
+#: crates/ui/src/dialogs.rs
+msgid "Key file: {file}"
+msgstr "קובץ המפתח: {file}"
+
+#: crates/ui/src/dialogs.rs
+msgid "No agent channel is open in this window."
+msgstr "אין ערוץ סוכנים פתוח בחלון הזה."
+
+#: crates/ui/src/dialogs.rs
+msgid "Start the app with --control PORT, or use `pyrite-cli mcp` / `serve`."
+msgstr "הפעילו את היישום עם ‎--control PORT, או השתמשו ב־`pyrite-cli mcp` / `serve`."
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"{count} requests, {failed} failed · {commands} commands available · edits signed “{author}”"
+msgstr "{count} בקשות, {failed} נכשלו · {commands} פקודות זמינות · עריכות חתומות \"{author}\""
+
+#: crates/ui/src/dialogs.rs
+msgid "No request yet"
+msgstr "עדיין אין בקשה"
+
+#: crates/ui/src/dialogs.rs
+msgid "Clear"
+msgstr "ניקוי"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete note"
+msgstr "מחיקת הפתק"
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete “{name}”?"
+msgstr "למחוק את \"{name}\"?"
+
+#: crates/ui/src/dialogs.rs
+msgid "It goes to the vault's .trash folder, where it can be recovered."
+msgstr "הוא עובר לתיקייה ‎.trash של הכספת, שם אפשר לשחזר אותו."
+
+#: crates/ui/src/dialogs.rs
+msgid "Delete"
+msgstr "מחיקה"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder."
+msgstr "אין תיקייה כזו."
+
+#: crates/ui/src/dialogs.rs
+msgid "Open a vault"
+msgstr "פתיחת כספת"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recent vaults"
+msgstr "כספות אחרונות"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (open)"
+msgstr "{name}   (פתוחה)"
+
+#: crates/ui/src/dialogs.rs
+msgid "Remove from list"
+msgstr "הסרה מהרשימה"
+
+#: crates/ui/src/dialogs.rs
+msgid "Folder"
+msgstr "תיקייה"
+
+#: crates/ui/src/dialogs.rs
+msgid ""
+"Tab: go into the folder · Enter: open it as the vault · ↑ ↓: choose · Esc: close"
+msgstr "Tab: כניסה לתיקייה · Enter: פתיחתה ככספת · ↑ ↓: בחירה · Esc: סגירה"
+
+#: crates/ui/src/dialogs.rs
+msgid "{name}   (vault)"
+msgstr "{name}   (כספת)"
+
+#: crates/ui/src/dialogs.rs
+msgid "and {more} more: type more of the name"
+msgstr "ועוד {more}: הקלידו עוד מהשם"
+
+#: crates/ui/src/dialogs.rs
+msgid "No such folder"
+msgstr "אין תיקייה כזו"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open as vault"
+msgstr "פתיחה ככספת"
+
+#: crates/ui/src/dialogs.rs
+msgid "Waiting for the system's dialog…"
+msgstr "ממתין לחלון הדו־שיח של המערכת…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Open folder as vault…"
+msgstr "פתיחת תיקייה ככספת…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Choose the folder in the system's dialog"
+msgstr "בחרו את התיקייה בחלון הדו־שיח של המערכת"
+
+#: crates/ui/src/settings.rs
+msgid "Settings"
+msgstr "הגדרות"
+
+#: crates/ui/src/settings.rs
+msgid "Reset"
+msgstr "איפוס"
+
+#: crates/ui/src/settings.rs
+msgid "The theme's own"
+msgstr "של ערכת הנושא"
+
+#: crates/ui/src/tabs.rs
+msgid "Close {name}"
+msgstr "סגירת {name}"
+
+#: crates/ui/src/tabs.rs
+msgid "Close others"
+msgstr "סגירת האחרות"
+
+#: crates/ui/src/tabs.rs
+msgid "Split right"
+msgstr "פיצול ימינה"
+
+#: crates/ui/src/tabs.rs
+msgid "Split down"
+msgstr "פיצול למטה"
+
+#: crates/ui/src/tabs.rs
+msgid "New tab"
+msgstr "כרטיסייה חדשה"
+
+#: crates/ui/src/tabs.rs
+msgid "New Tab (Mod+T)"
+msgstr "כרטיסייה חדשה (Mod+T)"
+
+#: crates/ui/src/bars.rs
+msgid "Mod+click: the whole vault in a new tab"
+msgstr "Mod+לחיצה: כל הכספת בכרטיסייה חדשה"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "error: {message}"
+msgstr "שגיאה: {message}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "argument {arg} is not valid Unicode"
+msgstr "הארגומנט {arg} אינו Unicode תקין"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "{flag} needs a value"
+msgstr "{flag} דורש ערך"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command"
+msgstr "אין פקודה"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown option `{name}`"
+msgstr "אפשרות לא מוכרת `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "no command or area `{name}`"
+msgstr "אין פקודה או תחום `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "note: the output format loses some formatting"
+msgstr "הערה: תבנית הפלט מאבדת חלק מהעיצוב"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--control: `{value}` is not a port (1-65535)"
+msgstr "‎--control: ‏`{value}` אינו פתחה (1-65535)"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "unknown command `{name}`"
+msgstr "פקודה לא מוכרת `{name}`"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "--cmd {id}: bad JSON: {error}"
+msgstr "‎--cmd {id}: JSON שגוי: {error}"
+
+#: apps/pyrite-cli/src/main.rs
+msgid "step {n} ({id}): {error}"
+msgstr "שלב {n} ({id}): {error}"
+
+#: apps/pyrite/src/main.rs
+msgid "error: --vault needs a folder"
+msgstr "שגיאה: ‎--vault דורש תיקייה"
+
+#: apps/pyrite/src/main.rs
+msgid "error: unknown option `{name}`"
+msgstr "שגיאה: אפשרות לא מוכרת `{name}`"
+
+#: label props.addProperty
+msgid "Add Property"
+msgstr "הוספת מאפיין"
+
+#: location
+msgid "Properties › Metadata"
+msgstr "מאפיינים › מטא־נתונים"
+
+#: label props.editProperty
+msgid "Edit Property"
+msgstr "עריכת מאפיין"
+
+#: label props.addTag
+msgid "Add Tag"
+msgstr "הוספת תגית"
+
+#: location
+msgid "Properties › Tags"
+msgstr "מאפיינים › תגיות"
+
+#: label tools.agentControl
+msgid "Inspect Agent Control"
+msgstr "בדיקת שליטת הסוכנים"
+
+#: location
+msgid "Tools › Agent"
+msgstr "כלים › סוכן"
+
+#: label tools.wordCount
+msgid "Word Count"
+msgstr "ספירת מילים"
+
+#: location
+msgid "Review › Proofing"
+msgstr "סקירה › הגהה"
+
+#: label tools.openDailyNote
+msgid "Open Today's Daily Note"
+msgstr "פתיחת הפתק היומי של היום"
+
+#: location
+msgid "Tools › Notes"
+msgstr "כלים › פתקים"
+
+#: label tools.insertTemplate
+msgid "Insert Template"
+msgstr "הוספת תבנית"
+
+#: label tools.recordMacro
+msgid "Record Macro"
+msgstr "הקלטת מאקרו"
+
+#: location
+msgid "View › Macros"
+msgstr "תצוגה › מאקרו"
+
+#: label tools.playMacro
+msgid "Play Macro"
+msgstr "הפעלת מאקרו"
+
+#: label files.setUpdateLinks
+msgid "Automatically Update Internal Links"
+msgstr "עדכון אוטומטי של קישורים פנימיים"
+
+#: location
+msgid "Settings › Files and links"
+msgstr "הגדרות › קבצים וקישורים"
+
+#: label files.setNewNoteLocation
+msgid "Default Location for New Notes"
+msgstr "מיקום ברירת מחדל לפתקים חדשים"
+
+#: label files.setNewNoteFolder
+msgid "Folder for New Notes"
+msgstr "תיקייה לפתקים חדשים"
+
+#: label editor.setStrictLineBreaks
+msgid "Strict Line Breaks"
+msgstr "מעברי שורה מחמירים"
+
+#: location
+msgid "Settings › Editor"
+msgstr "הגדרות › עורך"
+
+#: label files.setNewNoteName
+msgid "Name of New Notes"
+msgstr "שם הפתקים החדשים"
+
+#: label files.setAttachmentFolder
+msgid "Default Location for New Attachments"
+msgstr "מיקום ברירת מחדל לקבצים מצורפים חדשים"
+
+#: label templates.setFolder
+msgid "Template Folder Location"
+msgstr "מיקום תיקיית התבניות"
+
+#: location
+msgid "Settings › Templates"
+msgstr "הגדרות › תבניות"
+
+#: label templates.setDateFormat
+msgid "Template Date Format"
+msgstr "תבנית התאריך של התבניות"
+
+#: label templates.setTimeFormat
+msgid "Template Time Format"
+msgstr "תבנית השעה של התבניות"
+
+#: label app.setLanguage
+msgid "Language"
+msgstr "שפה"
+
+#: location
+msgid "Settings › General"
+msgstr "הגדרות › כללי"
+
+#: label app.language
+msgid "Current Language"
+msgstr "השפה הנוכחית"
+
+#: label workspace.commandPalette
+msgid "Open Command Palette"
+msgstr "פתיחת לוח הפקודות"
+
+#: location
+msgid "View › Command Palette"
+msgstr "תצוגה › לוח הפקודות"
+
+#: label workspace.hints
+msgid "Shortcut Hints"
+msgstr "רמזים לקיצורי מקשים"
+
+#: location
+msgid "Agents"
+msgstr "סוכנים"
+
+#: label workspace.toggleLeftSidebar
+msgid "Toggle Left Sidebar"
+msgstr "הצגה/הסתרה של הסרגל הצדדי השמאלי"
+
+#: location
+msgid "View › Sidebars"
+msgstr "תצוגה › סרגלים צדדיים"
+
+#: label workspace.toggleRightSidebar
+msgid "Toggle Right Sidebar"
+msgstr "הצגה/הסתרה של הסרגל הצדדי הימני"
+
+#: label workspace.openHelp
+msgid "Open Help"
+msgstr "פתיחת העזרה"
+
+#: location
+msgid "View › Help"
+msgstr "תצוגה › עזרה"
+
+#: label window.minimize
+msgid "Minimize Window"
+msgstr "מזעור החלון"
+
+#: location
+msgid "View › Window"
+msgstr "תצוגה › חלון"
+
+#: label window.toggleMaximize
+msgid "Maximize or Restore Window"
+msgstr "הגדלה או שחזור של החלון"
+
+#: label window.close
+msgid "Close Window"
+msgstr "סגירת החלון"
+
+#: label workspace.toggleFullscreen
+msgid "Toggle Full Screen"
+msgstr "מעבר למסך מלא"
+
+#: location
+msgid "View › Full Screen"
+msgstr "תצוגה › מסך מלא"
+
+#: location
+msgid "Settings › Full screen"
+msgstr "הגדרות › מסך מלא"
+
+#: label focus.setDimParagraphs
+msgid "Focus Mode: Dim Other Paragraphs"
+msgstr "מצב ריכוז: עמעום שאר הפסקאות"
+
+#: label focus.setAllowDelete
+msgid "Focus Mode: Allow Deleting"
+msgstr "מצב ריכוז: התרת מחיקה"
+
+#: label focus.setTypewriter
+msgid "Focus Mode: Keep the Line Centred"
+msgstr "מצב ריכוז: השארת השורה במרכז"
+
+#: label workspace.showFiles
+msgid "Show File Explorer"
+msgstr "הצגת סייר הקבצים"
+
+#: label workspace.showSearch
+msgid "Search in All Files"
+msgstr "חיפוש בכל הקבצים"
+
+#: label workspace.showTags
+msgid "Show Tags"
+msgstr "הצגת התגיות"
+
+#: label workspace.showBacklinks
+msgid "Show Backlinks"
+msgstr "הצגת הקישורים הנכנסים"
+
+#: label workspace.showOutline
+msgid "Show Outline"
+msgstr "הצגת המתאר"
+
+#: label workspace.showProperties
+msgid "Show File Properties"
+msgstr "הצגת מאפייני הקובץ"
+
+#: label workspace.splitVertical
+msgid "Split Vertically"
+msgstr "פיצול אנכי"
+
+#: location
+msgid "View › Panes"
+msgstr "תצוגה › חלוניות"
+
+#: label workspace.splitHorizontal
+msgid "Split Horizontally"
+msgstr "פיצול אופקי"
+
+#: label workspace.focusOtherPane
+msgid "Focus Next Pane"
+msgstr "מעבר לחלונית הבאה"
+
+#: label workspace.unsplit
+msgid "Close Split"
+msgstr "סגירת הפיצול"
+
+#: label workspace.newTab
+msgid "New Tab"
+msgstr "כרטיסייה חדשה"
+
+#: location
+msgid "View › Tabs"
+msgstr "תצוגה › כרטיסיות"
+
+#: label workspace.closeTab
+msgid "Close Active Tab"
+msgstr "סגירת הכרטיסייה הפעילה"
+
+#: label workspace.closeOtherTabs
+msgid "Close Other Tabs"
+msgstr "סגירת שאר הכרטיסיות"
+
+#: label workspace.nextTab
+msgid "Next Tab"
+msgstr "הכרטיסייה הבאה"
+
+#: label workspace.prevTab
+msgid "Previous Tab"
+msgstr "הכרטיסייה הקודמת"
+
+#: label workspace.goToTab
+msgid "Go to Tab"
+msgstr "מעבר לכרטיסייה"
+
+#: label workspace.reopenClosedTab
+msgid "Reopen Closed Tab"
+msgstr "פתיחה מחדש של כרטיסייה שנסגרה"
+
+#: label workspace.tabs
+msgid "List Tabs"
+msgstr "רשימת הכרטיסיות"
+
+#: label workspace.restoreTabs
+msgid "Reopen Saved Tabs"
+msgstr "פתיחה מחדש של הכרטיסיות השמורות"
+
+#: label workspace.setRestoreTabs
+msgid "Reopen Tabs at Startup"
+msgstr "פתיחה מחדש של הכרטיסיות בהפעלה"
+
+#: label document.exportMermaid
+msgid "Export Mermaid Diagrams"
+msgstr "ייצוא תרשימי Mermaid"
+
+#: label find.find
+msgid "Find in File"
+msgstr "חיפוש בקובץ"
+
+#: location
+msgid "Search › In File"
+msgstr "חיפוש › בקובץ"
+
+#: label find.replace
+msgid "Replace in File"
+msgstr "החלפה בקובץ"
+
+#: label search.tags
+msgid "Search Tags"
+msgstr "חיפוש תגיות"
+
+#: location
+msgid "Search › Tags"
+msgstr "חיפוש › תגיות"
+
+#: label nav.quickSwitcher
+msgid "Open Quick Switcher"
+msgstr "פתיחת המחליף המהיר"
+
+#: location
+msgid "Search › Quick Switcher"
+msgstr "חיפוש › מחליף מהיר"
+
+#: label search.global
+msgid "Search in Vault"
+msgstr "חיפוש בכספת"
+
+#: location
+msgid "Search › Vault"
+msgstr "חיפוש › כספת"
+
+#: label recovery.list
+msgid "Open Local History"
+msgstr "פתיחת ההיסטוריה המקומית"
+
+#: location
+msgid "File › Recovery"
+msgstr "קובץ › שחזור"
+
+#: label recovery.show
+msgid "Show Snapshot"
+msgstr "הצגת תמונת המצב"
+
+#: label recovery.restore
+msgid "Restore Snapshot"
+msgstr "שחזור תמונת המצב"
+
+#: label recovery.snapshot
+msgid "Take Snapshot Now"
+msgstr "צילום תמונת מצב עכשיו"
+
+#: label recovery.setInterval
+msgid "Snapshot Interval"
+msgstr "מרווח בין תמונות מצב"
+
+#: location
+msgid "Settings › File recovery"
+msgstr "הגדרות › שחזור קבצים"
+
+#: label recovery.setKeepDays
+msgid "History Length"
+msgstr "אורך ההיסטוריה"
+
+#: label canvas.new
+msgid "New Canvas"
+msgstr "קנבס חדש"
+
+#: location
+msgid "Canvas"
+msgstr "קנבס"
+
+#: label canvas.open
+msgid "Open Canvas"
+msgstr "פתיחת קנבס"
+
+#: label canvas.addCard
+msgid "Add Card to Canvas"
+msgstr "הוספת כרטיס לקנבס"
+
+#: label canvas.addNote
+msgid "Add Note to Canvas"
+msgstr "הוספת פתק לקנבס"
+
+#: label canvas.addMedia
+msgid "Add Media from Vault to Canvas"
+msgstr "הוספת מדיה מהכספת לקנבס"
+
+#: label canvas.addLink
+msgid "Add Web Page to Canvas"
+msgstr "הוספת דף אינטרנט לקנבס"
+
+#: label canvas.addGroup
+msgid "Add Group to Canvas"
+msgstr "הוספת קבוצה לקנבס"
+
+#: label canvas.editCard
+msgid "Edit Card"
+msgstr "עריכת כרטיס"
+
+#: label canvas.moveCard
+msgid "Move Card"
+msgstr "העברת כרטיס"
+
+#: label canvas.resizeCard
+msgid "Resize Card"
+msgstr "שינוי גודל כרטיס"
+
+#: label canvas.removeCard
+msgid "Remove Card"
+msgstr "הסרת כרטיס"
+
+#: label canvas.connect
+msgid "Connect Cards"
+msgstr "חיבור כרטיסים"
+
+#: label canvas.disconnect
+msgid "Remove Arrow"
+msgstr "הסרת חץ"
+
+#: label canvas.undo
+msgid "Undo Canvas Change"
+msgstr "ביטול שינוי בקנבס"
+
+#: label canvas.redo
+msgid "Redo Canvas Change"
+msgstr "ביצוע מחדש של שינוי בקנבס"
+
+#: label canvas.data
+msgid "Canvas Data"
+msgstr "נתוני הקנבס"
+
+#: label text.insert
+msgid "Type Text"
+msgstr "הקלדת טקסט"
+
+#: location
+msgid "Keyboard"
+msgstr "מקלדת"
+
+#: label text.enter
+msgid "New Paragraph"
+msgstr "פסקה חדשה"
+
+#: label text.backspace
+msgid "Delete Backward"
+msgstr "מחיקה אחורה"
+
+#: label text.delete
+msgid "Delete Forward"
+msgstr "מחיקה קדימה"
+
+#: label text.deleteWordBackward
+msgid "Delete Previous Word"
+msgstr "מחיקת המילה הקודמת"
+
+#: label text.deleteWordForward
+msgid "Delete Next Word"
+msgstr "מחיקת המילה הבאה"
+
+#: label link.mentions
+msgid "Show Mentions"
+msgstr "הצגת אזכורים"
+
+#: location
+msgid "Links › Navigation"
+msgstr "קישורים › ניווט"
+
+#: label link.linkMention
+msgid "Link Mention"
+msgstr "קישור האזכור"
+
+#: location
+msgid "Links › Creation"
+msgstr "קישורים › יצירה"
+
+#: label link.outgoing
+msgid "Show Outgoing Links"
+msgstr "הצגת הקישורים היוצאים"
+
+#: label file.new
+msgid "New Note"
+msgstr "פתק חדש"
+
+#: location
+msgid "File"
+msgstr "קובץ"
+
+#: label file.open
+msgid "Open"
+msgstr "פתיחה"
+
+#: label file.save
+msgid "Save"
+msgstr "שמירה"
+
+#: label file.saveAs
+msgid "Save As"
+msgstr "שמירה בשם"
+
+#: label file.resolveConflict
+msgid "Resolve Conflict with Disk"
+msgstr "פתרון התנגשות עם הדיסק"
+
+#: label vault.refresh
+msgid "Check for Outside Changes"
+msgstr "בדיקת שינויים מבחוץ"
+
+#: location
+msgid "File › Vault"
+msgstr "קובץ › כספת"
+
+#: label file.rename
+msgid "Rename File"
+msgstr "שינוי שם הקובץ"
+
+#: location
+msgid "File › Operations"
+msgstr "קובץ › פעולות"
+
+#: label file.delete
+msgid "Delete File"
+msgstr "מחיקת הקובץ"
+
+#: label file.revealInNavigation
+msgid "Reveal in Navigation"
+msgstr "הצגה בניווט"
+
+#: label file.showInSystemExplorer
+msgid "Show in System Explorer"
+msgstr "הצגה בסייר המערכת"
+
+#: label file.exportPdf
+msgid "Export to PDF"
+msgstr "ייצוא ל־PDF"
+
+#: location
+msgid "File › Export"
+msgstr "קובץ › ייצוא"
+
+#: label file.copyUrl
+msgid "Copy Pyrite URL"
+msgstr "העתקת כתובת Pyrite"
+
+#: location
+msgid "File › Copy Path"
+msgstr "קובץ › העתקת נתיב"
+
+#: label file.copyPath
+msgid "Copy Path from Vault Folder"
+msgstr "העתקת הנתיב מתיקיית הכספת"
+
+#: label file.copySystemPath
+msgid "Copy Path from System Root"
+msgstr "העתקת הנתיב משורש המערכת"
+
+#: label file.addAttachment
+msgid "Add Attachment"
+msgstr "הוספת קובץ מצורף"
+
+#: location
+msgid "File › Attachments"
+msgstr "קובץ › קבצים מצורפים"
+
+#: label link.resolveEmbed
+msgid "Resolve Embed"
+msgstr "פתרון הטמעה"
+
+#: location
+msgid "Links › Embeds"
+msgstr "קישורים › הטמעות"
+
+#: label vault.tree
+msgid "Vault Files"
+msgstr "קבצי הכספת"
+
+#: label vault.folders
+msgid "Vault Folders"
+msgstr "תיקיות הכספת"
+
+#: label vault.browse
+msgid "Browse Folders"
+msgstr "עיון בתיקיות"
+
+#: label vault.completeFolder
+msgid "Complete Folder Path"
+msgstr "השלמת נתיב התיקייה"
+
+#: label vault.open
+msgid "Open Vault"
+msgstr "פתיחת כספת"
+
+#: label vault.recent
+msgid "Recent Vaults"
+msgstr "כספות אחרונות"
+
+#: label vault.openLast
+msgid "Open Last Vault"
+msgstr "פתיחת הכספת האחרונה"
+
+#: label vault.forget
+msgid "Remove Vault from List"
+msgstr "הסרת הכספת מהרשימה"
+
+#: label vault.newFolder
+msgid "New Folder"
+msgstr "תיקייה חדשה"
+
+#: label vault.moveFile
+msgid "Move File"
+msgstr "העברת הקובץ"
+
+#: label graph.open
+msgid "Open Graph"
+msgstr "פתיחת הגרף"
+
+#: location
+msgid "View › Graph"
+msgstr "תצוגה › גרף"
+
+#: label graph.openGlobal
+msgid "Open Graph View"
+msgstr "פתיחת תצוגת הגרף"
+
+#: label graph.openLocal
+msgid "Open Local Graph"
+msgstr "פתיחת הגרף המקומי"
+
+#: label graph.toggleScope
+msgid "Toggle Vault / This Note"
+msgstr "מעבר בין הכספת / הפתק הזה"
+
+#: label graph.close
+msgid "Close Graph View"
+msgstr "סגירת תצוגת הגרף"
+
+#: label graph.zoomIn
+msgid "Zoom In"
+msgstr "התקרבות"
+
+#: label graph.zoomOut
+msgid "Zoom Out"
+msgstr "התרחקות"
+
+#: label graph.zoomToFit
+msgid "Zoom to Fit"
+msgstr "התאמה לתצוגה"
+
+#: label graph.timelapse
+msgid "Play Time-lapse"
+msgstr "הפעלת הילוך מהיר"
+
+#: label graph.setLocalDepth
+msgid "Local Graph Depth"
+msgstr "עומק הגרף המקומי"
+
+#: location
+msgid "Settings › Graph"
+msgstr "הגדרות › גרף"
+
+#: label graph.data
+msgid "Graph Data"
+msgstr "נתוני הגרף"
+
+#: label graph.exportSvg
+msgid "Export Graph as SVG"
+msgstr "ייצוא הגרף כ־SVG"
+
+#: label table.nextCell
+msgid "Next Cell"
+msgstr "התא הבא"
+
+#: location
+msgid "Editor › Table"
+msgstr "עורך › טבלה"
+
+#: label table.prevCell
+msgid "Previous Cell"
+msgstr "התא הקודם"
+
+#: label table.nextRow
+msgid "Next Row"
+msgstr "השורה הבאה"
+
+#: label table.caretLeft
+msgid "Move Left in Table"
+msgstr "תזוזה שמאלה בטבלה"
+
+#: label table.caretRight
+msgid "Move Right in Table"
+msgstr "תזוזה ימינה בטבלה"
+
+#: label table.deleteBackward
+msgid "Delete Backward in Cell"
+msgstr "מחיקה אחורה בתא"
+
+#: label table.deleteForward
+msgid "Delete Forward in Cell"
+msgstr "מחיקה קדימה בתא"
+
+#: label table.insertRowBelow
+msgid "Insert Row Below"
+msgstr "הוספת שורה מתחת"
+
+#: label table.insertRowAbove
+msgid "Insert Row Above"
+msgstr "הוספת שורה מעל"
+
+#: label table.deleteRow
+msgid "Delete Row"
+msgstr "מחיקת השורה"
+
+#: label table.insertColumnRight
+msgid "Insert Column Right"
+msgstr "הוספת עמודה מימין"
+
+#: label table.insertColumnLeft
+msgid "Insert Column Left"
+msgstr "הוספת עמודה משמאל"
+
+#: label table.deleteColumn
+msgid "Delete Column"
+msgstr "מחיקת העמודה"
+
+#: label table.moveRowUp
+msgid "Move Row Up"
+msgstr "העברת השורה למעלה"
+
+#: label table.moveRowDown
+msgid "Move Row Down"
+msgstr "העברת השורה למטה"
+
+#: label table.moveColumnLeft
+msgid "Move Column Left"
+msgstr "העברת העמודה שמאלה"
+
+#: label table.moveColumnRight
+msgid "Move Column Right"
+msgstr "העברת העמודה ימינה"
+
+#: label table.alignColumn
+msgid "Align Column"
+msgstr "יישור העמודה"
+
+#: label table.addRow
+msgid "Add Row at End"
+msgstr "הוספת שורה בסוף"
+
+#: label table.addColumn
+msgid "Add Column at End"
+msgstr "הוספת עמודה בסוף"
+
+#: label table.delete
+msgid "Delete Table"
+msgstr "מחיקת הטבלה"
+
+#: label bookmark.toggleFile
+msgid "Bookmark Current File"
+msgstr "הוספת סימנייה לקובץ הנוכחי"
+
+#: location
+msgid "Bookmarks › Edit"
+msgstr "סימניות › עריכה"
+
+#: label bookmark.addFolder
+msgid "Bookmark Folder"
+msgstr "הוספת סימנייה לתיקייה"
+
+#: label bookmark.addSearch
+msgid "Bookmark Search"
+msgstr "הוספת סימנייה לחיפוש"
+
+#: label bookmark.remove
+msgid "Remove Bookmark"
+msgstr "הסרת הסימנייה"
+
+#: label bookmark.rename
+msgid "Rename Bookmark"
+msgstr "שינוי שם הסימנייה"
+
+#: label bookmark.move
+msgid "Move Bookmark"
+msgstr "העברת הסימנייה"
+
+#: label bookmark.list
+msgid "List Bookmarks"
+msgstr "רשימת הסימניות"
+
+#: location
+msgid "Bookmarks › Navigation"
+msgstr "סימניות › ניווט"
+
+#: label bookmark.open
+msgid "Open Bookmark"
+msgstr "פתיחת הסימנייה"
+
+#: label workspace.showBookmarks
+msgid "Show Bookmarks"
+msgstr "הצגת הסימניות"
+
+#: label nav.openRandomNote
+msgid "Open Random Note"
+msgstr "פתיחת פתק אקראי"
+
+#: location
+msgid "Navigation › Notes"
+msgstr "ניווט › פתקים"
+
+#: label format.bold
+msgid "Bold"
+msgstr "מודגש"
+
+#: location
+msgid "Home › Font"
+msgstr "בית › גופן"
+
+#: label format.italic
+msgid "Italic"
+msgstr "נטוי"
+
+#: label format.strikethrough
+msgid "Strikethrough"
+msgstr "קו חוצה"
+
+#: label format.highlight
+msgid "Highlight"
+msgstr "הדגשה בצבע"
+
+#: label format.code
+msgid "Inline Code"
+msgstr "קוד בשורה"
+
+#: label format.heading
+msgid "Heading"
+msgstr "כותרת"
+
+#: location
+msgid "Home › Styles"
+msgstr "בית › סגנונות"
+
+#: label format.blockquote
+msgid "Quote"
+msgstr "ציטוט"
+
+#: label format.codeBlock
+msgid "Code Block"
+msgstr "בלוק קוד"
+
+#: label format.bulletList
+msgid "Bulleted List"
+msgstr "רשימת תבליטים"
+
+#: location
+msgid "Home › Insert"
+msgstr "בית › הוספה"
+
+#: label format.numberedList
+msgid "Numbered List"
+msgstr "רשימה ממוספרת"
+
+#: label format.taskList
+msgid "To-do List"
+msgstr "רשימת משימות"
+
+#: label format.toggleTask
+msgid "Toggle Checkable Item"
+msgstr "סימון/ביטול סימון של פריט"
+
+#: location
+msgid "Home › Editing"
+msgstr "בית › עריכה"
+
+#: label format.toggleFold
+msgid "Toggle Fold"
+msgstr "קיפול/פרישה"
+
+#: location
+msgid "View › Folding"
+msgstr "תצוגה › קיפול"
+
+#: label format.toggleCalloutFold
+msgid "Toggle Callout Fold"
+msgstr "קיפול/פרישה של הסבר"
+
+#: label format.foldAll
+msgid "Fold All"
+msgstr "קיפול הכול"
+
+#: label format.unfoldAll
+msgid "Unfold All"
+msgstr "פרישת הכול"
+
+#: label format.state
+msgid "Formatting State"
+msgstr "מצב העיצוב"
+
+#: label link.insertWikilink
+msgid "Insert Wikilink"
+msgstr "הוספת קישור ויקי"
+
+#: label link.insertMarkdownLink
+msgid "Insert Markdown Link"
+msgstr "הוספת קישור Markdown"
+
+#: label link.insertEmbed
+msgid "Insert Embed"
+msgstr "הוספת הטמעה"
+
+#: label link.followLink
+msgid "Follow Link"
+msgstr "מעבר לקישור"
+
+#: label link.openInSplit
+msgid "Open Link in Split"
+msgstr "פתיחת הקישור בפיצול"
+
+#: label link.suggest
+msgid "Suggest Links"
+msgstr "הצעת קישורים"
+
+#: label link.completeWikilink
+msgid "Complete Link"
+msgstr "השלמת הקישור"
+
+#: label link.extractSelection
+msgid "Extract Selection to Note"
+msgstr "חילוץ הבחירה לפתק"
+
+#: location
+msgid "Links › Refactor"
+msgstr "קישורים › ארגון מחדש"
+
+#: label caret.left
+msgid "Move Left"
+msgstr "תזוזה שמאלה"
+
+#: label caret.right
+msgid "Move Right"
+msgstr "תזוזה ימינה"
+
+#: label caret.up
+msgid "Move Up"
+msgstr "תזוזה למעלה"
+
+#: label caret.down
+msgid "Move Down"
+msgstr "תזוזה למטה"
+
+#: label caret.wordLeft
+msgid "Previous Word"
+msgstr "המילה הקודמת"
+
+#: label caret.wordRight
+msgid "Next Word"
+msgstr "המילה הבאה"
+
+#: label caret.paragraphUp
+msgid "Previous Paragraph"
+msgstr "הפסקה הקודמת"
+
+#: label caret.paragraphDown
+msgid "Next Paragraph"
+msgstr "הפסקה הבאה"
+
+#: label caret.lineStart
+msgid "Start of Paragraph"
+msgstr "תחילת הפסקה"
+
+#: label caret.lineEnd
+msgid "End of Paragraph"
+msgstr "סוף הפסקה"
+
+#: label caret.docStart
+msgid "Start of Document"
+msgstr "תחילת המסמך"
+
+#: label caret.docEnd
+msgid "End of Document"
+msgstr "סוף המסמך"
+
+#: label select.all
+msgid "Select All"
+msgstr "בחירת הכול"
+
+#: location
+msgid "Edit › Selection"
+msgstr "עריכה › בחירה"
+
+#: label select.set
+msgid "Set Selection"
+msgstr "קביעת הבחירה"
+
+#: label select.text
+msgid "Select Text"
+msgstr "בחירת טקסט"
+
+#: label edit.undo
+msgid "Undo"
+msgstr "ביטול"
+
+#: location
+msgid "Quick Access"
+msgstr "גישה מהירה"
+
+#: label edit.redo
+msgid "Redo"
+msgstr "ביצוע מחדש"
+
+#: label edit.copy
+msgid "Copy"
+msgstr "העתקה"
+
+#: location
+msgid "Edit › Clipboard"
+msgstr "עריכה › לוח"
+
+#: label edit.cut
+msgid "Cut"
+msgstr "גזירה"
+
+#: label edit.repeat
+msgid "Repeat"
+msgstr "חזרה"
+
+#: label appearance.setScheme
+msgid "Use Light or Dark Mode"
+msgstr "שימוש במצב בהיר או כהה"
+
+#: label appearance.setSystemScheme
+msgid "Set System Color Scheme"
+msgstr "קביעת ערכת הצבעים של המערכת"
+
+#: location
+msgid "Settings › Appearance"
+msgstr "הגדרות › מראה"
+
+#: label appearance.toggleScheme
+msgid "Toggle Light/Dark Mode"
+msgstr "מעבר בין מצב בהיר/כהה"
+
+#: label workspace.togglePreviewMode
+msgid "Toggle Reading View"
+msgstr "מעבר לתצוגת קריאה"
+
+#: location
+msgid "View › Modes"
+msgstr "תצוגה › מצבים"
+
+#: label workspace.toggleSourceMode
+msgid "Toggle Live Preview/Source Mode"
+msgstr "מעבר בין תצוגה מקדימה חיה/מצב מקור"
+
+#: label workspace.setViewMode
+msgid "Set Editing View"
+msgstr "קביעת תצוגת העריכה"
+
+#: label appearance.setTheme
+msgid "Set Theme"
+msgstr "קביעת ערכת נושא"
+
+#: label appearance.listThemes
+msgid "List Themes"
+msgstr "רשימת ערכות הנושא"
+
+#: label appearance.addSnippet
+msgid "Add CSS Snippet"
+msgstr "הוספת קטע CSS"
+
+#: label appearance.removeSnippet
+msgid "Remove CSS Snippet"
+msgstr "הסרת קטע CSS"
+
+#: label appearance.setAccentColor
+msgid "Set Accent Color"
+msgstr "קביעת צבע ההדגשה"
+
+#: label appearance.setFontSize
+msgid "Set Font Size"
+msgstr "קביעת גודל הגופן"
+
+#: label appearance.setFont
+msgid "Set Font"
+msgstr "קביעת הגופן"
+
+#: label appearance.toggleInlineTitle
+msgid "Show Inline Title"
+msgstr "הצגת הכותרת בתוך הפתק"
+
+#: label appearance.toggleFormatBar
+msgid "Toggle Formatting Bar"
+msgstr "הצגה/הסתרה של סרגל העיצוב"
+
+#: label appearance.toggleHints
+msgid "Toggle Shortcut Hints"
+msgstr "הצגה/הסתרה של רמזי קיצורי המקשים"
+
+#: label appearance.setFormatBar
+msgid "Formatting Bar Position"
+msgstr "מיקום סרגל העיצוב"
+
+#: label appearance.vocabulary
+msgid "Theme Vocabulary"
+msgstr "אוצר המילים של ערכת הנושא"
+
+#: label appearance.checkTheme
+msgid "Check Theme"
+msgstr "בדיקת ערכת הנושא"
+
+#: label appearance.inspect
+msgid "Inspect Style"
+msgstr "בדיקת סגנון"
+
+#: label appearance.state
+msgid "Appearance State"
+msgstr "מצב המראה"
+
+#: label document.render
+msgid "Render Lines"
+msgstr "עיבוד שורות"
+
+#: label workspace.resizeSplit
+msgid "Resize Split"
+msgstr "שינוי גודל הפיצול"
+
+#: label workspace.openSettings
+msgid "Open Settings"
+msgstr "פתיחת ההגדרות"
+
+#: location
+msgid "View › Settings"
+msgstr "תצוגה › הגדרות"
+
+#: label document.getText
+msgid "Get Text"
+msgstr "קבלת הטקסט"
+
+#: label document.inspect
+msgid "Inspect Document"
+msgstr "בדיקת המסמך"
+
+#: label document.outline
+msgid "Outline"
+msgstr "מתאר"
+
+#: location
+msgid "View › Outline"
+msgstr "תצוגה › מתאר"
+
+#: label document.setText
+msgid "Set Text"
+msgstr "קביעת הטקסט"
+
+#: label document.setTitle
+msgid "Set Title"
+msgstr "קביעת הכותרת"
+
+#: location
+msgid "File › Properties"
+msgstr "קובץ › מאפיינים"
+
+#: hint
+msgid "Full screen"
+msgstr "מסך מלא"
+
+#: hint
+msgid "Go to file"
+msgstr "מעבר לקובץ"
+
+#: hint
+msgid "Close tab"
+msgstr "סגירת הכרטיסייה"
+
+#: hint
+msgid "Graph view"
+msgstr "תצוגת גרף"
+
+#: hint
+msgid "Back to the note"
+msgstr "חזרה לפתק"
+
+#: hint
+msgid "Whole vault"
+msgstr "כל הכספת"
+
+#: hint
+msgid "Zoom in"
+msgstr "התקרבות"
+
+#: hint
+msgid "Zoom out"
+msgstr "התרחקות"
+
+#: hint
+msgid "Fit"
+msgstr "התאמה"
+
+#: hint
+msgid "Time-lapse"
+msgstr "הילוך מהיר"
+
+#: hint
+msgid "New card"
+msgstr "כרטיס חדש"
+
+#: hint
+msgid "Delete selected"
+msgstr "מחיקת הנבחר"
+
+#: hint
+msgid "Edit"
+msgstr "עריכה"
+
+#: hint
+msgid "Find"
+msgstr "חיפוש"
+
+#: hint
+msgid "Next cell"
+msgstr "התא הבא"
+
+#: hint
+msgid "Previous cell"
+msgstr "התא הקודם"
+
+#: hint
+msgid "Next row"
+msgstr "השורה הבאה"
+
+#: hint
+msgid "New row"
+msgstr "שורה חדשה"
+
+#: hint
+msgid "New column"
+msgstr "עמודה חדשה"
+
+#: hint
+msgid "Follow link"
+msgstr "מעבר לקישור"
+
+#: hint
+msgid "Open beside"
+msgstr "פתיחה לצד"
+
+#: hint
+msgid "Tick"
+msgstr "סימון"
+
+#: hint
+msgid "Next task"
+msgstr "המשימה הבאה"
+
+#: hint
+msgid "Reading view"
+msgstr "תצוגת קריאה"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row above"
+msgstr "הוספת שורה מעל"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert row below"
+msgstr "הוספת שורה מתחת"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row up"
+msgstr "העברת השורה למעלה"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move row down"
+msgstr "העברת השורה למטה"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column left"
+msgstr "הוספת עמודה משמאל"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Insert column right"
+msgstr "הוספת עמודה מימין"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column left"
+msgstr "העברת העמודה שמאלה"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Move column right"
+msgstr "העברת העמודה ימינה"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align left"
+msgstr "יישור לשמאל"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align center"
+msgstr "מרכוז"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Align right"
+msgstr "יישור לימין"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code"
+msgstr "קוד"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Bullet list"
+msgstr "רשימת תבליטים"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Numbered list"
+msgstr "רשימה ממוספרת"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Task list"
+msgstr "רשימת משימות"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Internal link"
+msgstr "קישור פנימי"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Embed"
+msgstr "הטמעה"
+
+#: crates/ui/src/menu.rs tuple
+msgid "Code block"
+msgstr "בלוק קוד"
+
+#: crates/ui/src/menu.rs tuple
+msgid "As Pyrite URL"
+msgstr "ככתובת Pyrite"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From vault folder"
+msgstr "מתיקיית הכספת"
+
+#: crates/ui/src/menu.rs tuple
+msgid "From system root"
+msgstr "משורש המערכת"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 1"
+msgstr "כותרת 1"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 2"
+msgstr "כותרת 2"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 3"
+msgstr "כותרת 3"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 4"
+msgstr "כותרת 4"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 5"
+msgstr "כותרת 5"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Heading 6"
+msgstr "כותרת 6"
+
+#: crates/ui/src/bars.rs tuple1
+msgid "Normal text"
+msgstr "טקסט רגיל"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "open a note first"
+msgstr "פתחו פתק תחילה"
+
+#: crates/ui/src/bars.rs off-reason
+msgid "switch to editing first (Mod+E)"
+msgstr "עברו לעריכה תחילה (Mod+E)"
+
+#: crates/ui/src/panes.rs tuple1
+msgid "Create new note"
+msgstr "יצירת פתק חדש"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Tags"
+msgstr "תגיות"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Missing notes"
+msgstr "פתקים חסרים"
+
+#: crates/ui/src/graph.rs tuple1
+msgid "Orphans"
+msgstr "יתומים"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add card (double-click the board)"
+msgstr "הוספת כרטיס (לחיצה כפולה על הלוח)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add note"
+msgstr "הוספת פתק"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Add media from vault"
+msgstr "הוספת מדיה מהכספת"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Zoom to fit"
+msgstr "התאמה לתצוגה"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Undo (Mod+Z)"
+msgstr "ביטול (Mod+Z)"
+
+#: crates/ui/src/canvas.rs tuple
+msgid "Redo (Mod+Y)"
+msgstr "ביצוע מחדש (Mod+Y)"
+
+#: crates/ui/src/palette.rs hint
+msgid "Move to a folder…"
+msgstr "העברה לתיקייה…"
+
+#: crates/ui/src/palette.rs hint
+msgid "Choose a picture, PDF, sound or video of the vault…"
+msgstr "בחרו תמונה, PDF, צליל או סרטון מהכספת…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Type a template name…"
+msgstr "הקלידו שם של תבנית…"
+
+#: crates/ui/src/lib.rs hint
+msgid "Choose a note to add…"
+msgstr "בחרו פתק להוספה…"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "no vault is open"
+msgstr "אין כספת פתוחה"
+
+#: reason crates/engine/src/cmd/tools.rs
+msgid "choose a template folder in Settings › Templates"
+msgstr "בחרו תיקיית תבניות בהגדרות › תבניות"
+
+#: reason crates/engine/src/cmd/mod.rs
+msgid "select some text first"
+msgstr "בחרו טקסט תחילה"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "no tab was closed"
+msgstr "לא נסגרה אף כרטיסייה"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "open a vault first"
+msgstr "פתחו כספת תחילה"
+
+#: reason crates/engine/src/cmd/workspace.rs
+msgid "the window has one pane"
+msgstr "בחלון יש חלונית אחת"
+
+#: help
+msgid "Every command is in the command palette (Mod+P), with its shortcut."
+msgstr "כל פקודה נמצאת בלוח הפקודות (Mod+P), עם קיצור המקשים שלה."
+
+#: reason crates/engine/src/cmd/recovery.rs
+msgid "this session keeps no snapshots"
+msgstr "הפעלה זו אינה שומרת תמונות מצב"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to undo on this canvas"
+msgstr "אין מה לבטל בקנבס הזה"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open"
+msgstr "אין קנבס פתוח"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "nothing to redo on this canvas"
+msgstr "אין מה לבצע מחדש בקנבס הזה"
+
+#: reason crates/engine/src/cmd/canvas.rs
+msgid "no canvas is open in this tab"
+msgstr "אין קנבס פתוח בכרטיסייה הזו"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "the note is not in conflict with its file"
+msgstr "הפתק אינו בהתנגשות עם הקובץ שלו"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "save the note first (or run it with `path` from a vault)"
+msgstr "שמרו את הפתק תחילה (או הריצו עם `path` מכספת)"
+
+#: reason crates/engine/src/cmd/file.rs
+msgid "this session keeps no list of recent vaults"
+msgstr "הפעלה זו אינה שומרת רשימה של כספות אחרונות"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open a note of the vault first"
+msgstr "פתחו פתק מהכספת תחילה"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "open the graph view over a note first"
+msgstr "פתחו את תצוגת הגרף מעל פתק תחילה"
+
+#: reason crates/engine/src/cmd/graph.rs
+msgid "the graph view isn't open"
+msgstr "תצוגת הגרף אינה פתוחה"
+
+#: reason crates/engine/src/cmd/table.rs
+msgid "the caret is not in a table"
+msgstr "הסמן אינו בטבלה"
+
+#: reason crates/engine/src/cmd/links.rs
+msgid "no link is being typed at the caret"
+msgstr "לא מוקלד קישור במיקום הסמן"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to undo"
+msgstr "אין מה לבטל"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to redo"
+msgstr "אין מה לבצע מחדש"
+
+#: reason crates/engine/src/cmd/edit.rs
+msgid "nothing to repeat"
+msgstr "אין על מה לחזור"
+
+#: settings section
+msgid "General"
+msgstr "כללי"
+
+#: setting doc
+msgid ""
+"The language of the menus, settings and messages. Automatic: the system's"
+msgstr "שפת התפריטים, ההגדרות וההודעות. אוטומטי: זו של המערכת"
+
+#: option
+msgid "Automatic (system)"
+msgstr "אוטומטי (מערכת)"
+
+#: setting
+msgid "Show shortcut hints"
+msgstr "הצגת רמזים לקיצורי מקשים"
+
+#: setting doc
+msgid ""
+"The status bar shows the keys useful where you are: Pyrite teaches itself as you use it"
+msgstr "שורת המצב מציגה את המקשים השימושיים במקום שבו אתם נמצאים: Pyrite מלמד את עצמו תוך כדי שימוש"
+
+#: setting
+msgid "Reopen tabs at startup"
+msgstr "פתיחה מחדש של הכרטיסיות בהפעלה"
+
+#: setting doc
+msgid ""
+"Opening the vault brings back the notes and graphs that were open in tabs"
+msgstr "פתיחת הכספת מחזירה את הפתקים והגרפים שהיו פתוחים בכרטיסיות"
+
+#: settings section
+msgid "Editor"
+msgstr "עורך"
+
+#: setting
+msgid "Default view"
+msgstr "תצוגת ברירת המחדל"
+
+#: setting doc
+msgid ""
+"How notes show when they open: Live Preview hides the Markdown syntax except where the caret is"
+msgstr "איך פתקים מוצגים כשהם נפתחים: התצוגה המקדימה החיה מסתירה את תחביר ה־Markdown מלבד במקום הסמן"
+
+#: option
+msgid "Source mode"
+msgstr "מצב מקור"
+
+#: setting
+msgid "Strict line breaks"
+msgstr "מעברי שורה מחמירים"
+
+#: setting doc
+msgid ""
+"Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it"
+msgstr "כבוי: כל מעבר שורה מוצג כפי שהוקלד. מופעל: תצוגת הקריאה והייצוא מחברים את שורות הפסקה, כמו ב־Markdown: שורה ריקה מתחילה פסקה, ושני רווחים בסוף שורה שוברים אותה"
+
+#: setting
+msgid "Formatting bar"
+msgstr "סרגל העיצוב"
+
+#: setting doc
+msgid "The bar of Markdown buttons, in the note's frame"
+msgstr "סרגל הכפתורים של Markdown, במסגרת הפתק"
+
+#: option
+msgid "Above the note"
+msgstr "מעל הפתק"
+
+#: option
+msgid "Under the note"
+msgstr "מתחת לפתק"
+
+#: option
+msgid "Hidden"
+msgstr "מוסתר"
+
+#: setting
+msgid "Focus Mode: dim other paragraphs"
+msgstr "מצב ריכוז: עמעום שאר הפסקאות"
+
+#: setting doc
+msgid "Only the paragraph being written stays bright"
+msgstr "רק הפסקה שנכתבת נשארת בהירה"
+
+#: setting
+msgid "Focus Mode: allow deleting"
+msgstr "מצב ריכוז: התרת מחיקה"
+
+#: setting doc
+msgid ""
+"Off: Backspace, Delete, Cut and Undo do nothing, to keep writing forward"
+msgstr "כבוי: Backspace, Delete, גזירה וביטול אינם עושים דבר, כדי להמשיך לכתוב קדימה"
+
+#: setting
+msgid "Focus Mode: keep the line centred"
+msgstr "מצב ריכוז: השארת השורה במרכז"
+
+#: setting doc
+msgid ""
+"The line being written stays in the middle of the screen (typewriter scrolling)"
+msgstr "השורה שנכתבת נשארת באמצע המסך (גלילת מכונת כתיבה)"
+
+#: settings section
+msgid "Files and links"
+msgstr "קבצים וקישורים"
+
+#: setting
+msgid "Default location for new notes"
+msgstr "מיקום ברירת מחדל לפתקים חדשים"
+
+#: setting doc
+msgid "Where New Note and links to missing notes create notes"
+msgstr "היכן \"פתק חדש\" וקישורים לפתקים חסרים יוצרים פתקים"
+
+#: option
+msgid "Vault folder"
+msgstr "תיקיית הכספת"
+
+#: option
+msgid "Same folder as current file"
+msgstr "אותה תיקייה כמו הקובץ הנוכחי"
+
+#: option
+msgid "In the folder specified below"
+msgstr "בתיקייה שצוינה למטה"
+
+#: setting
+msgid "Folder to create new notes in"
+msgstr "התיקייה שבה נוצרים פתקים חדשים"
+
+#: setting doc
+msgid "Used when the location above is a folder"
+msgstr "משמש כאשר המיקום שלמעלה הוא תיקייה"
+
+#: placeholder
+msgctxt "placeholder"
+msgid "Vault folder"
+msgstr "תיקיית הכספת"
+
+#: setting
+msgid "Name of new notes"
+msgstr "שם הפתקים החדשים"
+
+#: setting doc
+msgid "New Note names its file so (then adds 1, 2… when taken)"
+msgstr "\"פתק חדש\" נותן לקובץ שלו שם זה (ומוסיף 1, 2… אם הוא תפוס)"
+
+#: setting
+msgid "Default location for new attachments"
+msgstr "מיקום ברירת מחדל לקבצים מצורפים חדשים"
+
+#: setting doc
+msgid ""
+"Where dropped or added files go: a folder of the vault, or ./ for the open note's folder"
+msgstr "לאן הולכים קבצים שנגררו או נוספו: תיקייה בכספת, או ‎./‎ לתיקיית הפתק הפתוח"
+
+#: setting
+msgid "Automatically update internal links"
+msgstr "עדכון אוטומטי של קישורים פנימיים"
+
+#: setting doc
+msgid "Renaming or moving a note rewrites the links to it"
+msgstr "שינוי שם או העברה של פתק משכתבים את הקישורים אליו"
+
+#: settings section
+msgid "Templates"
+msgstr "תבניות"
+
+#: setting
+msgid "Template folder location"
+msgstr "מיקום תיקיית התבניות"
+
+#: setting doc
+msgid "Insert Template offers the notes of this folder"
+msgstr "\"הוספת תבנית\" מציעה את הפתקים של תיקייה זו"
+
+#: setting
+msgid "Date format"
+msgstr "תבנית תאריך"
+
+#: setting doc
+msgid ""
+"{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name"
+msgstr "{{date}} בתבנית: YYYY שנה, MM חודש, DD יום, dddd יום בשבוע, MMMM שם החודש"
+
+#: setting
+msgid "Time format"
+msgstr "תבנית שעה"
+
+#: setting doc
+msgid "{{time}} in a template: HH hours, mm minutes, ss seconds"
+msgstr "{{time}} בתבנית: HH שעות, mm דקות, ss שניות"
+
+#: settings section
+msgid "File recovery"
+msgstr "שחזור קבצים"
+
+#: setting
+msgid "Snapshot interval"
+msgstr "מרווח בין תמונות מצב"
+
+#: setting doc
+msgid ""
+"Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them"
+msgstr "דקות בין שתי תמונות מצב של פתק בעת שמירתו (0: בכל שמירה); \"פתיחת ההיסטוריה המקומית\" מציגה אותן"
+
+#: unit
+msgid "min"
+msgstr "דק׳"
+
+#: setting
+msgid "History length"
+msgstr "אורך ההיסטוריה"
+
+#: setting doc
+msgid "Days a snapshot is kept"
+msgstr "מספר הימים שבהם נשמרת תמונת מצב"
+
+#: unit
+msgid "days"
+msgstr "ימים"
+
+#: settings section
+msgid "Graph"
+msgstr "גרף"
+
+#: setting
+msgid "Local graph depth"
+msgstr "עומק הגרף המקומי"
+
+#: setting doc
+msgid "How many links away from the open note the graph button reaches"
+msgstr "כמה קישורים מהפתק הפתוח מגיע כפתור הגרף"
+
+#: settings section
+msgid "Appearance"
+msgstr "מראה"
+
+#: setting
+msgid "Base color scheme"
+msgstr "ערכת צבעים בסיסית"
+
+#: setting doc
+msgid "Light, dark, or as the system is"
+msgstr "בהיר, כהה, או כמו המערכת"
+
+#: option
+msgid "Light"
+msgstr "בהיר"
+
+#: option
+msgid "Dark"
+msgstr "כהה"
+
+#: option
+msgid "Adapt to system"
+msgstr "התאמה למערכת"
+
+#: setting
+msgid "Show inline title"
+msgstr "הצגת הכותרת בתוך הפתק"
+
+#: setting doc
+msgid ""
+"The note's name on top of it, as its title; editing it renames the note"
+msgstr "שם הפתק בראשו, ככותרת שלו; עריכתו משנה את שם הפתק"
+
+#: setting
+msgid "Light theme"
+msgstr "ערכת נושא בהירה"
+
+#: setting doc
+msgid "The theme of the light scheme"
+msgstr "ערכת הנושא של המצב הבהיר"
+
+#: setting
+msgid "Dark theme"
+msgstr "ערכת נושא כהה"
+
+#: setting doc
+msgid "The theme of the dark scheme"
+msgstr "ערכת הנושא של המצב הכהה"
+
+#: option
+msgid "Pyrite (default)"
+msgstr "Pyrite (ברירת מחדל)"
+
+#: option
+msgid "Nocturne"
+msgstr "Nocturne"
+
+#: option
+msgid "Ember"
+msgstr "Ember"
+
+#: setting
+msgid "Accent color"
+msgstr "צבע הדגשה"
+
+#: setting doc
+msgid "Links, tags, the caret and selections"
+msgstr "קישורים, תגיות, הסמן והבחירות"
+
+#: setting
+msgid "Text font"
+msgstr "גופן הטקסט"
+
+#: setting doc
+msgid "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "הגופן של הפתק (מצורפים: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: option
+msgid "Theme default"
+msgstr "ברירת המחדל של ערכת הנושא"
+
+#: option
+msgid "Liberation Sans"
+msgstr "Liberation Sans"
+
+#: option
+msgid "Libertinus Serif"
+msgstr "Libertinus Serif"
+
+#: option
+msgid "Liberation Mono (typewriter)"
+msgstr "Liberation Mono (מכונת כתיבה)"
+
+#: setting
+msgid "Interface font"
+msgstr "גופן הממשק"
+
+#: setting doc
+msgid "The panels', bars' and menus' font"
+msgstr "הגופן של החלוניות, הסרגלים והתפריטים"
+
+#: setting
+msgid "Font size"
+msgstr "גודל הגופן"
+
+#: setting doc
+msgid "The note's text size, in pixels"
+msgstr "גודל הטקסט של הפתק, בפיקסלים"
+
+#: unit
+msgid "px"
+msgstr "פיקסלים"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Space"
+msgstr "רווח"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Up"
+msgstr "למעלה"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Down"
+msgstr "למטה"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Left"
+msgstr "שמאלה"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Right"
+msgstr "ימינה"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgUp"
+msgstr "PgUp"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "PgDn"
+msgstr "PgDn"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Double-click"
+msgstr "לחיצה כפולה"
+
+#: crates/ui/src/bars.rs (key names)
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Insert Diagram"
+msgstr "הוספת תרשים"
+
+msgid "Diagram"
+msgstr "תרשים"
+
+msgid "Flowchart"
+msgstr "תרשים זרימה"
+
+msgid "Sequence diagram"
+msgstr "תרשים רצף"
+
+msgid "State diagram"
+msgstr "תרשים מצבים"
+
+msgid "Class diagram"
+msgstr "תרשים מחלקות"
+
+msgid "Entity-relationship diagram"
+msgstr "תרשים ישויות וקשרים"
+
+msgid "Gantt chart"
+msgstr "תרשים גאנט"
+
+msgid "Pie chart"
+msgstr "תרשים עוגה"
+
+msgid "Sort Files"
+msgstr "מיון הקבצים"
+
+msgid "Name (A to Z)"
+msgstr "שם (א עד ת)"
+
+msgid "Name (Z to A)"
+msgstr "שם (ת עד א)"
+
+msgid "Modified (newest first)"
+msgstr "שינוי (החדש ביותר תחילה)"
+
+msgid "Modified (oldest first)"
+msgstr "שינוי (הישן ביותר תחילה)"
+
+msgid "Created (newest first)"
+msgstr "יצירה (החדש ביותר תחילה)"
+
+msgid "Created (oldest first)"
+msgstr "יצירה (הישן ביותר תחילה)"
+
+msgid "System Fonts"
+msgstr "גופני המערכת"
+
+msgid "Preview Replace in Vault"
+msgstr "תצוגה מקדימה של החלפה בכספת"
+
+msgid "Replace in Vault"
+msgstr "החלפה בכספת"
+
+msgid "Replace with"
+msgstr "החלפה ב־"
+
+msgid "Replace all"
+msgstr "החלפת הכול"
+
+msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgstr "החלפת \"{query}\" ב־\"{with}\": {matches} התאמות ב־{notes} פתקים."
+
+msgid "Each note's former text stays in its File Recovery history."
+msgstr "הטקסט הקודם של כל פתק נשאר בהיסטוריית שחזור הקבצים שלו."
+
+msgid "{lines} lines stay as they are: match case to reach them."
+msgstr "{lines} שורות נשארות כפי שהן: התאימו רישיות כדי להגיע אליהן."
+
+msgid "Replaced {matches} matches in {notes} notes"
+msgstr "הוחלפו {matches} התאמות ב־{notes} פתקים"
+
+msgid "Turn CSS Snippet On or Off"
+msgstr "הפעלה או כיבוי של קטע CSS"
+
+msgid "List CSS Snippets"
+msgstr "רשימת קטעי CSS"
+
+msgid "Reload CSS Snippets"
+msgstr "טעינה מחדש של קטעי CSS"
+
+msgid "Open Snippets Folder"
+msgstr "פתיחת תיקיית הקטעים"
+
+msgid "CSS snippets"
+msgstr "קטעי CSS"
+
+msgid "The .css files of the vault's .pyrite/snippets folder: each adds to the theme when turned on"
+msgstr "קובצי ה־‎.css בתיקייה ‎.pyrite/snippets של הכספת: כל אחד מהם מתווסף לערכת הנושא כשהוא מופעל"
+
+msgid "List Hotkeys"
+msgstr "רשימת קיצורי המקשים"
+
+msgid "Set Hotkey"
+msgstr "קביעת קיצור מקשים"
+
+msgid "Reset Hotkey"
+msgstr "איפוס קיצור המקשים"
+
+msgid "Settings › Hotkeys"
+msgstr "הגדרות › קיצורי מקשים"
+
+msgid "Hotkeys"
+msgstr "קיצורי מקשים"
+
+msgid "Click a command's keys to change them. Hotkeys are saved with the vault"
+msgstr "לחצו על המקשים של פקודה כדי לשנות אותם. קיצורי המקשים נשמרים עם הכספת"
+
+msgid "Filter commands…"
+msgstr "סינון פקודות…"
+
+msgid "Press the keys… Esc to cancel"
+msgstr "הקישו על המקשים… Esc לביטול"
+
+msgid "Already used by {command}"
+msgstr "כבר בשימוש על ידי {command}"
+
+msgid "Reassign"
+msgstr "הקצאה מחדש"
+
+msgid "Pyrite keeps this key: choose another one"
+msgstr "Pyrite שומר את המקש הזה: בחרו מקש אחר"
+
+msgid "Remove hotkey"
+msgstr "הסרת קיצור המקשים"
+
+msgid "Rename Property"
+msgstr "שינוי שם המאפיין"
+
+msgid "Set Property Type"
+msgstr "קביעת סוג המאפיין"
+
+msgid "List Properties"
+msgstr "רשימת המאפיינים"
+
+msgid "List All Properties"
+msgstr "רשימת כל המאפיינים"
+
+msgid "Set Frontmatter Source"
+msgstr "קביעת מקור ה־frontmatter"
+
+msgid "Set Properties Display"
+msgstr "קביעת תצוגת המאפיינים"
+
+msgid "Properties in document"
+msgstr "מאפיינים במסמך"
+
+msgid "How properties show on top of notes: with their fields, as YAML, or only in the side panel"
+msgstr "איך מאפיינים מוצגים בראש הפתקים: עם השדות שלהם, כ־YAML, או רק בחלונית הצדדית"
+
+msgid "Visible"
+msgstr "גלויים"
+
+msgid "Text"
+msgstr "טקסט"
+
+msgid "List"
+msgstr "רשימה"
+
+msgid "Number"
+msgstr "מספר"
+
+msgid "Checkbox"
+msgstr "תיבת סימון"
+
+msgid "Date"
+msgstr "תאריך"
+
+msgid "Date & time"
+msgstr "תאריך ושעה"
+
+msgid "Aliases"
+msgstr "כינויים"
+
+msgid "Add"
+msgstr "הוספה"
+
+msgid "All properties"
+msgstr "כל המאפיינים"
+
+msgid "Open calendar"
+msgstr "פתיחת לוח השנה"
+
+msgid "Open link"
+msgstr "פתיחת הקישור"
+
+msgid "This value isn't of type {type}"
+msgstr "ערך זה אינו מסוג {type}"
+
+msgid "Nested values are edited in the note's YAML"
+msgstr "ערכים מקוננים נערכים ב־YAML של הפתק"
+
+msgid "Toggle Pin"
+msgstr "הצמדה/ביטול הצמדה"
+
+msgid "Toggle Stacked Tabs"
+msgstr "הערמה/ביטול הערמה של כרטיסיות"
+
+msgid "Move Tab"
+msgstr "העברת הכרטיסייה"
+
+msgid "Pin"
+msgstr "הצמדה"
+
+msgid "Unpin"
+msgstr "ביטול הצמדה"
+
+msgid "Stack tabs"
+msgstr "הערמת כרטיסיות"
+
+msgid "Unstack tabs"
+msgstr "ביטול הערמת הכרטיסיות"
+
+msgid "Unpin {name}"
+msgstr "ביטול הצמדה של {name}"
+
+msgid "New Bookmark Group"
+msgstr "קבוצת סימניות חדשה"
+
+msgid "Preview Link"
+msgstr "תצוגה מקדימה של הקישור"
+
+msgid "Search"
+msgstr "חיפוש"
+
+msgid "Toggle Focus Mode"
+msgstr "מעבר למצב ריכוז"
+
+msgid "Move Line Up"
+msgstr "העברת השורה למעלה"
+
+msgid "Move Line Down"
+msgstr "העברת השורה למטה"
+
+msgid "Edit › Lines"
+msgstr "עריכה › שורות"
+
+msgid "Add Cursor"
+msgstr "הוספת סמן"
+
+msgid "Add Cursor Above"
+msgstr "הוספת סמן מעל"
+
+msgid "Add Cursor Below"
+msgstr "הוספת סמן מתחת"
+
+msgid "Add Next Occurrence"
+msgstr "הוספת המופע הבא"
+
+msgid "Keep One Cursor"
+msgstr "השארת סמן אחד"
+
+msgid "Move Selection"
+msgstr "העברת הבחירה"
+
+msgid "Toggle Spell Check"
+msgstr "הפעלה/כיבוי של בדיקת איות"
+
+msgid "List Dictionaries"
+msgstr "רשימת המילונים"
+
+msgid "Use Dictionary"
+msgstr "שימוש במילון"
+
+msgid "Check Spelling"
+msgstr "בדיקת איות"
+
+msgid "Suggest Spellings"
+msgstr "הצעות איות"
+
+msgid "Add to Dictionary"
+msgstr "הוספה למילון"
+
+msgid "Remove from Dictionary"
+msgstr "הסרה מהמילון"
+
+msgid "Download Dictionary"
+msgstr "הורדת מילון"
+
+msgid "Spell check"
+msgstr "בדיקת איות"
+
+msgid "Dictionaries"
+msgstr "מילונים"
+
+msgid "Download"
+msgstr "הורדה"
+
+msgid "Downloading…"
+msgstr "מוריד…"
+
+msgid "Looking for suggestions…"
+msgstr "מחפש הצעות…"
+
+msgid "No suggestions"
+msgstr "אין הצעות"
+
+msgid "This goes out on the network"
+msgstr "זה יוצא לרשת"
+
+msgid "The dictionary comes from a public collection on GitHub, a Microsoft service outside Pyrite's control. GitHub sees your IP address, your system's details and the time of the request, may keep them and may share them with Microsoft: this can amount to telemetry on their side. Pyrite sends nothing else, and goes online only when you ask here."
+msgstr "המילון מגיע מאוסף ציבורי ב־GitHub, שירות של Microsoft שאינו בשליטת Pyrite. ‏GitHub רואה את כתובת ה־IP שלכם, את פרטי המערכת שלכם ואת שעת הבקשה, עשוי לשמור אותם ולשתף אותם עם Microsoft: הדבר עשוי להיחשב לטלמטריה מצדם. Pyrite אינו שולח דבר נוסף, ומתחבר לרשת רק כשאתם מבקשים זאת כאן."
+
+msgid "Hunspell, the format of these dictionaries, is a free spell-checking library: it runs no download service and has no part in this."
+msgstr "Hunspell, התבנית של מילונים אלה, היא ספריית בדיקת איות חופשית: היא אינה מפעילה שירות הורדה ואין לה חלק בזה."
+
+msgid "Each dictionary has its own licence, saved beside it."
+msgstr "לכל מילון יש רישיון משלו, שנשמר לצדו."
+
+msgid "GitHub's privacy statement"
+msgstr "הצהרת הפרטיות של GitHub"
+
+msgid "Misspelled words get a wavy line while you write; a right click offers corrections"
+msgstr "מילים שגויות מקבלות קו גלי בזמן הכתיבה; לחיצה ימנית מציעה תיקונים"
+
+msgid "No dictionary was found on this computer: download one, or set PYRITE_DICT_DIRS"
+msgstr "לא נמצא מילון במחשב הזה: הורידו אחד, או הגדירו PYRITE_DICT_DIRS"
+
+msgid "Settings › Spell check"
+msgstr "הגדרות › בדיקת איות"
+
+msgid "Set Graph Forces"
+msgstr "קביעת הכוחות של הגרף"
+
+msgid "Set Graph Display"
+msgstr "קביעת התצוגה של הגרף"
+
+msgid "Reset Graph Settings"
+msgstr "איפוס הגדרות הגרף"
+
+msgid "New Colour Group"
+msgstr "קבוצת צבע חדשה"
+
+msgid "Change Colour Group"
+msgstr "שינוי קבוצת הצבע"
+
+msgid "Remove Colour Group"
+msgstr "הסרת קבוצת הצבע"
+
+msgid "Show Local Graph"
+msgstr "הצגת הגרף המקומי"
+
+msgid "Groups"
+msgstr "קבוצות"
+
+msgid "Display"
+msgstr "תצוגה"
+
+msgid "Forces"
+msgstr "כוחות"
+
+msgid "Arrows"
+msgstr "חצים"
+
+msgid "Text fade"
+msgstr "דהיית טקסט"
+
+msgid "Node size"
+msgstr "גודל הצומת"
+
+msgid "Link thickness"
+msgstr "עובי הקישור"
+
+msgid "Center force"
+msgstr "כוח מרכזי"
+
+msgid "Repel force"
+msgstr "כוח דחייה"
+
+msgid "Link force"
+msgstr "כוח הקישור"
+
+msgid "Link distance"
+msgstr "מרחק הקישור"
+
+msgid "Set Canvas Colour"
+msgstr "קביעת צבע בקנבס"
+
+msgid "Edit Arrow"
+msgstr "עריכת החץ"
+
+msgid "Move Cards"
+msgstr "העברת כרטיסים"
+
+msgid "Remove Cards"
+msgstr "הסרת כרטיסים"
+
+msgid "No colour"
+msgstr "ללא צבע"
+
+msgid "Colour {n}"
+msgstr "צבע {n}"
+
+msgid "Label"
+msgstr "תווית"
+
+msgid "Arrow at start"
+msgstr "חץ בהתחלה"
+
+msgid "Arrow at end"
+msgstr "חץ בסוף"
+
+msgid "Reverse arrow"
+msgstr "היפוך החץ"
+
+msgid "Next Graph View"
+msgstr "תצוגת הגרף הבאה"
+
+msgid "Previous Graph View"
+msgstr "תצוגת הגרף הקודמת"
+
+msgid "Indent"
+msgstr "הזחה"
+
+msgid "Unindent"
+msgstr "ביטול הזחה"
+
+msgid "Delete Line"
+msgstr "מחיקת השורה"
+
+msgid "Paste Without Formatting"
+msgstr "הדבקה ללא עיצוב"
+
+msgid "Insert Footnote"
+msgstr "הוספת הערת שוליים"
+
+msgid "Insert Callout"
+msgstr "הוספת הסבר"
+
+msgid "Insert Math Block"
+msgstr "הוספת בלוק מתמטי"
+
+msgid "Insert Horizontal Rule"
+msgstr "הוספת קו אופקי"
+
+msgid "Toggle Comment"
+msgstr "הוספה/הסרה של הערה"
+
+msgid "Clear Formatting"
+msgstr "ניקוי העיצוב"
+
+msgid "Auto-pair Brackets"
+msgstr "השלמת סוגריים אוטומטית"
+
+msgid "Auto-pair Markdown Syntax"
+msgstr "השלמת תחביר Markdown אוטומטית"
+
+msgid "Indent Using Tabs"
+msgstr "הזחה באמצעות טאבים"
+
+msgid "Indent Width"
+msgstr "רוחב ההזחה"
+
+msgid "Readable Line Length"
+msgstr "אורך שורה קריא"
+
+msgid "Show Line Numbers"
+msgstr "הצגת מספרי שורות"
+
+msgid "Auto-pair brackets"
+msgstr "השלמת סוגריים אוטומטית"
+
+msgid "Auto-pair Markdown syntax"
+msgstr "השלמת תחביר Markdown אוטומטית"
+
+msgid "Indent using tabs"
+msgstr "הזחה באמצעות טאבים"
+
+msgid "Indent width"
+msgstr "רוחב ההזחה"
+
+msgid "Readable line length"
+msgstr "אורך שורה קריא"
+
+msgid "Show line numbers"
+msgstr "הצגת מספרי שורות"
+
+msgid "Typing an opening bracket or quote writes its closing one"
+msgstr "הקלדת סוגר או מירכאה פותחים כותבת את הסוגרים שלהם"
+
+msgid "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves"
+msgstr "הקלדת * _ ` ~ או = מעל בחירה עוטפת אותה; ** ו־` נסגרים מעצמם"
+
+msgid "Tab writes a tab character; off, it writes spaces"
+msgstr "Tab כותב תו טאב; כשכבוי, הוא כותב רווחים"
+
+msgid "The number of spaces in a level of indent"
+msgstr "מספר הרווחים ברמת הזחה"
+
+msgid "Notes keep a comfortable width instead of filling the pane"
+msgstr "הפתקים שומרים על רוחב נוח במקום למלא את החלונית"
+
+msgid "The editing views number the note's lines in a margin"
+msgstr "תצוגות העריכה ממספרות את שורות הפתק בשוליים"
+
+msgid "Navigate Back"
+msgstr "ניווט אחורה"
+
+msgid "Navigate Forward"
+msgstr "ניווט קדימה"
+
+msgid "no note to go back to"
+msgstr "אין פתק לחזור אליו"
+
+msgid "no note to go forward to"
+msgstr "אין פתק להתקדם אליו"
+
+msgid "Copy Link to Block"
+msgstr "העתקת קישור לבלוק"
+
+msgid "Copy Link to Heading"
+msgstr "העתקת קישור לכותרת"
+
+msgid "Suggest Blocks"
+msgstr "הצעת בלוקים"
+
+msgid "Suggest Headings of the Vault"
+msgstr "הצעת כותרות מהכספת"
+
+msgid "Copy link to block"
+msgstr "העתקת קישור לבלוק"
+
+msgid "Copy link to heading"
+msgstr "העתקת קישור לכותרת"
+
+msgid "the note is not in a vault"
+msgstr "הפתק אינו בכספת"
+
+msgid "Rename Heading"
+msgstr "שינוי שם הכותרת"
+
+msgid "New Link Format"
+msgstr "תבנית קישורים חדשים"
+
+msgid "Use Wikilinks"
+msgstr "שימוש בקישורי ויקי"
+
+msgid "New link format"
+msgstr "תבנית קישורים חדשים"
+
+msgid "Shortest path when possible"
+msgstr "הנתיב הקצר ביותר כשאפשר"
+
+msgid "Relative path from the note"
+msgstr "נתיב יחסי מהפתק"
+
+msgid "Absolute path in the vault"
+msgstr "נתיב מוחלט בכספת"
+
+msgid "How a link written for you names its note"
+msgstr "איך קישור שנכתב עבורכם מציין את הפתק שלו"
+
+msgid "Use [[Wikilinks]]"
+msgstr "שימוש ב־[[קישורי ויקי]]"
+
+msgid "Off: new links are written as Markdown links, which other tools read"
+msgstr "כבוי: קישורים חדשים נכתבים כקישורי Markdown, שכלים אחרים קוראים"
+
+msgid "Rename heading…"
+msgstr "שינוי שם הכותרת…"
+
+msgid "the caret is not on a heading"
+msgstr "הסמן אינו על כותרת"
+
+msgid "Links › URI"
+msgstr "קישורים › URI"
+
+msgid "Handle a pyrite:// Link"
+msgstr "טיפול בקישור pyrite://‎"
+
+msgid "Open a Note by URI"
+msgstr "פתיחת פתק דרך URI"
+
+msgid "Create a Note by URI"
+msgstr "יצירת פתק דרך URI"
+
+msgid "Open the Daily Note by URI"
+msgstr "פתיחת הפתק היומי דרך URI"
+
+msgid "Search by URI"
+msgstr "חיפוש דרך URI"
+
+msgid "Allow URI Callbacks"
+msgstr "התרת קריאות חוזרות של URI"
+
+msgid "Allow callbacks from pyrite:// links"
+msgstr "התרת קריאות חוזרות מקישורי pyrite://‎"
+
+msgid "A link may name an address for Pyrite to open when it is done (x-success, x-error)"
+msgstr "קישור יכול לציין כתובת ש־Pyrite יפתח בסיום (x-success, x-error)"
+
+msgid "Smart Lists"
+msgstr "רשימות חכמות"
+
+msgid "Always Focus New Tabs"
+msgstr "תמיד להתמקד בכרטיסיות חדשות"
+
+msgid "Smart lists"
+msgstr "רשימות חכמות"
+
+msgid "Always focus new tabs"
+msgstr "תמיד להתמקד בכרטיסיות חדשות"
+
+msgid "Enter continues a list and ends it on an empty item; numbered lists keep counting"
+msgstr "Enter ממשיך רשימה ומסיים אותה בפריט ריק; רשימות ממוספרות ממשיכות לספור"
+
+msgid "A link opened in a new tab shows at once; off, the tab waits behind"
+msgstr "קישור שנפתח בכרטיסייה חדשה מוצג מיד; כשכבוי, הכרטיסייה ממתינה מאחור"
+
+msgid "Show Indentation Guides"
+msgstr "הצגת קווי הזחה"
+
+msgid "Convert Pasted HTML to Markdown"
+msgstr "המרת HTML מודבק ל־Markdown"
+
+msgid "Folding of Headings and Lists"
+msgstr "קיפול כותרות ורשימות"
+
+msgid "Show indentation guides"
+msgstr "הצגת קווי הזחה"
+
+msgid "Vertical lines mark the levels of indented lines"
+msgstr "קווים אנכיים מסמנים את רמות השורות המוזחות"
+
+msgid "Fold headings"
+msgstr "קיפול כותרות"
+
+msgid "A heading can hide the section under it"
+msgstr "כותרת יכולה להסתיר את הקטע שמתחתיה"
+
+msgid "Fold lists"
+msgstr "קיפול רשימות"
+
+msgid "A list item can hide the items nested under it"
+msgstr "פריט ברשימה יכול להסתיר את הפריטים המקוננים מתחתיו"
+
+msgid "Convert pasted HTML to Markdown"
+msgstr "המרת HTML מודבק ל־Markdown"
+
+msgid "Rich text pasted from the web or an office suite becomes Markdown"
+msgstr "טקסט עשיר שהודבק מהאינטרנט או מחבילה משרדית הופך ל־Markdown"
+
+msgid "Auto-reveal current file"
+msgstr "חשיפה אוטומטית של הקובץ הנוכחי"
+
+msgid "Auto-reveal the Active File"
+msgstr "חשיפה אוטומטית של הקובץ הפעיל"
+
+msgid "Collapse All"
+msgstr "כיווץ הכול"
+
+msgid "Confirm file deletion"
+msgstr "אישור מחיקת קבצים"
+
+msgid "Confirm File Deletion"
+msgstr "אישור מחיקת קבצים"
+
+msgid "Deleted files"
+msgstr "קבצים שנמחקו"
+
+msgid "Deleted Files"
+msgstr "קבצים שנמחקו"
+
+msgid "Delete for good"
+msgstr "מחיקה לצמיתות"
+
+msgid "Deleting a file asks first"
+msgstr "מחיקת קובץ שואלת תחילה"
+
+msgid "Excluded files"
+msgstr "קבצים מוחרגים"
+
+msgid "Excluded Files"
+msgstr "קבצים מוחרגים"
+
+msgid "Expand All"
+msgstr "הרחבת הכול"
+
+msgid "File › Explorer"
+msgstr "קובץ › סייר"
+
+msgid "Fold or Unfold Folder"
+msgstr "קיפול או פרישה של תיקייה"
+
+msgid "Move Files into Folder"
+msgstr "העברת קבצים לתיקייה"
+
+msgid "Move to system trash"
+msgstr "העברה לסל המחזור של המערכת"
+
+msgid "Move to the vault's .trash folder"
+msgstr "העברה לתיקייה ‎.trash של הכספת"
+
+msgid "Open in Default App"
+msgstr "פתיחה ביישום ברירת המחדל"
+
+msgid "Open to the Right"
+msgstr "פתיחה מימין"
+
+msgid "Override config folder"
+msgstr "עקיפת תיקיית התצורה"
+
+msgid "Override Config Folder"
+msgstr "עקיפת תיקיית התצורה"
+
+msgid "Rebuild"
+msgstr "בנייה מחדש"
+
+msgid "Rebuild vault cache"
+msgstr "בנייה מחדש של מטמון הכספת"
+
+msgid "Rebuild Vault Cache"
+msgstr "בנייה מחדש של מטמון הכספת"
+
+msgid "Select Several Files"
+msgstr "בחירת כמה קבצים"
+
+msgid "Show all file types"
+msgstr "הצגת כל סוגי הקבצים"
+
+msgid "Show All File Types"
+msgstr "הצגת כל סוגי הקבצים"
+
+msgid "Where a deleted file goes"
+msgstr "לאן הולך קובץ שנמחק"
+
+msgid "Kept out of search, the graph and unlinked mentions, listed last in suggestions. One a line: the start of a path (Archive/), or /a regular expression/"
+msgstr "מוחרגים מהחיפוש, מהגרף ומהאזכורים הלא מקושרים, ומופיעים אחרונים בהצעות. אחד בכל שורה: תחילת נתיב (Archive/‎), או /ביטוי רגולרי/"
+
+msgid "Read every note again from its file: links, tags, headings"
+msgstr "קריאה מחדש של כל פתק מהקובץ שלו: קישורים, תגיות, כותרות"
+
+msgid "The file explorer lists every file; off, only notes, canvases, pictures and media"
+msgstr "סייר הקבצים מציג כל קובץ; כשכבוי, רק פתקים, קנבסים, תמונות ומדיה"
+
+msgid "The file explorer opens the folders of the note you open and scrolls to it"
+msgstr "סייר הקבצים פותח את התיקיות של הפתק שאתם פותחים וגולל אליו"
+
+msgid "This device reads the vault's settings from this folder (its name starts with a dot) instead of .pyrite; empty: .pyrite"
+msgstr "מכשיר זה קורא את הגדרות הכספת מתיקייה זו (שמה מתחיל בנקודה) במקום ‎.pyrite; ריק: ‎.pyrite"
+
+msgid "Delete files"
+msgstr "מחיקת קבצים"
+
+msgid "Delete folder"
+msgstr "מחיקת התיקייה"
+
+msgid "Delete {n} files?"
+msgstr "למחוק {n} קבצים?"
+
+msgid "Move files to…"
+msgstr "העברת הקבצים אל…"
+
+msgid "Move folder to…"
+msgstr "העברת התיקייה אל…"
+
+msgid "{n} files"
+msgstr "{n} קבצים"
+
+msgid "Show in system explorer"
+msgstr "הצגה בסייר המערכת"
+
+msgid "Open to the right"
+msgstr "פתיחה מימין"
+
+msgid "Open in default app"
+msgstr "פתיחה ביישום ברירת המחדל"
+
+msgid "It can be recovered from Pyrite's cache folder."
+msgstr "אפשר לשחזר אותו מתיקיית המטמון של Pyrite."
+
+msgid "It goes to the system's trash."
+msgstr "הוא עובר לסל המחזור של המערכת."
+
+msgid "It is deleted for good: it can't be recovered."
+msgstr "הוא נמחק לצמיתות: אי אפשר לשחזר אותו."
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Keymap"
+msgstr "מיפוי מקשים"
+
+#: crates/engine/src/cmd/keymap.rs
+msgid "Press Keys"
+msgstr "הקשה על מקשים"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The editor's own keys"
+msgstr "המקשים של העורך עצמו"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Vim: in normal mode the keys are commands (dw deletes a word), i types text, Escape comes back; the mode shows in the status bar"
+msgstr "Vim: במצב רגיל המקשים הם פקודות (dw מוחק מילה), i מקליד טקסט, Escape חוזר; המצב מוצג בשורת המצב"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Normal"
+msgstr "רגיל"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Insert"
+msgstr "הוספה"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual"
+msgstr "חזותי"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Line"
+msgstr "שורה חזותית"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Recording @{register}"
+msgstr "הקלטה @{register}"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Visual Block"
+msgstr "בלוק חזותי"
+
+#: crates/ui/src/lib.rs (the status bar)
+msgctxt "keymap mode"
+msgid "Replace"
+msgstr "החלפה"
+
+msgid "Duplicate Cards"
+msgstr "שכפול כרטיסים"
+
+msgid "Align Cards"
+msgstr "יישור כרטיסים"
+
+msgid "Arrange Cards"
+msgstr "סידור כרטיסים"
+
+msgid "Snap to Grid and Cards"
+msgstr "הצמדה לרשת ולכרטיסים"
+
+msgid "Toggle Read-only Canvas"
+msgstr "קנבס לקריאה בלבד/לעריכה"
+
+msgid "Zoom to Selection"
+msgstr "התקרבות לבחירה"
+
+msgid "Jump to Group"
+msgstr "קפיצה לקבוצה"
+
+msgid "Follow Arrow"
+msgstr "מעבר לאורך החץ"
+
+msgid "Convert to File"
+msgstr "המרה לקובץ"
+
+msgid "Swap File"
+msgstr "החלפת הקובץ"
+
+msgid "Show Part of Note"
+msgstr "הצגת חלק מהפתק"
+
+msgid "Set Group Background"
+msgstr "קביעת רקע לקבוצה"
+
+msgid "Export as Image"
+msgstr "ייצוא כתמונה"
+
+msgid "Left edges"
+msgstr "קצוות שמאליים"
+
+msgid "Right edges"
+msgstr "קצוות ימניים"
+
+msgid "Top edges"
+msgstr "קצוות עליונים"
+
+msgid "Bottom edges"
+msgstr "קצוות תחתונים"
+
+msgid "Horizontal centres"
+msgstr "מרכזים אופקיים"
+
+msgid "Vertical centres"
+msgstr "מרכזים אנכיים"
+
+msgid "Space evenly across"
+msgstr "ריווח שווה לרוחב"
+
+msgid "Space evenly down"
+msgstr "ריווח שווה לגובה"
+
+msgid "In a row"
+msgstr "בשורה"
+
+msgid "In a column"
+msgstr "בעמודה"
+
+msgid "In a grid"
+msgstr "ברשת"
+
+msgid "Cover the group"
+msgstr "כיסוי הקבוצה"
+
+msgid "Whole picture"
+msgstr "התמונה כולה"
+
+msgid "Tiled"
+msgstr "בפסיפס"
+
+msgid "Show Whole Note"
+msgstr "הצגת הפתק כולו"
+
+msgid "Background Fill"
+msgstr "מילוי הרקע"
+
+msgid "Remove Background"
+msgstr "הסרת הרקע"
+
+msgid "Go to Target"
+msgstr "מעבר אל היעד"
+
+msgid "Go to Source"
+msgstr "מעבר אל המקור"
+
+msgid "Snap to Grid"
+msgstr "הצמדה לרשת"
+
+msgid "Snap to Cards"
+msgstr "הצמדה לכרטיסים"
+
+msgid "Read-only"
+msgstr "קריאה בלבד"
+
+msgid "Choose a picture of the vault…"
+msgstr "בחרו תמונה מהכספת…"
+
+msgid "Choose a file of the vault…"
+msgstr "בחרו קובץ מהכספת…"
+
+msgid "Choose a heading or a block…"
+msgstr "בחרו כותרת או בלוק…"
+
+msgid "Choose a group…"
+msgstr "בחרו קבוצה…"
+
+msgid "this canvas is read-only (canvas.setReadOnly)"
+msgstr "הקנבס הזה לקריאה בלבד (canvas.setReadOnly)"
+
+msgid "Add Base to Canvas"
+msgstr "הוספת בסיס לקנבס"
+
+msgid "Add View"
+msgstr "הוספת תצוגה"
+
+msgid "Bases"
+msgstr "בסיסים"
+
+msgid "Check Formula"
+msgstr "בדיקת הנוסחה"
+
+msgid "Choose Properties"
+msgstr "בחירת מאפיינים"
+
+msgid "Copy Cells"
+msgstr "העתקת תאים"
+
+msgid "Copy Results"
+msgstr "העתקת התוצאות"
+
+msgid "Delete View"
+msgstr "מחיקת התצוגה"
+
+msgid "Edit Cell"
+msgstr "עריכת התא"
+
+msgid "Embed Base"
+msgstr "הטמעת בסיס"
+
+msgid "Export as CSV"
+msgstr "ייצוא כ־CSV"
+
+msgid "Fold Group"
+msgstr "קיפול הקבוצה"
+
+msgid "Group By"
+msgstr "קיבוץ לפי"
+
+msgid "Insert Base Block"
+msgstr "הוספת בלוק בסיס"
+
+msgid "Limit Results"
+msgstr "הגבלת התוצאות"
+
+msgid "Make Default View"
+msgstr "הפיכה לתצוגת ברירת המחדל"
+
+msgid "New Base"
+msgstr "בסיס חדש"
+
+msgid "New Item"
+msgstr "פריט חדש"
+
+msgid "Open Base"
+msgstr "פתיחת בסיס"
+
+msgid "Order Groups"
+msgstr "סידור הקבוצות"
+
+msgid "Paste Cells"
+msgstr "הדבקת תאים"
+
+msgid "Query Base"
+msgstr "שאילתה בבסיס"
+
+msgid "Rename View"
+msgstr "שינוי שם התצוגה"
+
+msgid "Resize Column"
+msgstr "שינוי רוחב העמודה"
+
+msgid "Search Results"
+msgstr "תוצאות החיפוש"
+
+msgid "Select Cells"
+msgstr "בחירת תאים"
+
+msgid "Set Filter"
+msgstr "קביעת מסנן"
+
+msgid "Set Formula"
+msgstr "קביעת נוסחה"
+
+msgid "Show as Board"
+msgstr "הצגה כלוח"
+
+msgid "Show as Cards"
+msgstr "הצגה ככרטיסים"
+
+msgid "Show as List"
+msgstr "הצגה כרשימה"
+
+msgid "Show as Table"
+msgstr "הצגה כטבלה"
+
+msgid "Show View"
+msgstr "הצגת התצוגה"
+
+msgid "Sort"
+msgstr "מיון"
+
+msgid "Summarize"
+msgstr "סיכום"
+
+msgid "View Options"
+msgstr "אפשרויות התצוגה"
+
+msgid "File name"
+msgstr "שם הקובץ"
+
+msgid "File base name"
+msgstr "שם הבסיס של הקובץ"
+
+msgid "File path"
+msgstr "נתיב הקובץ"
+
+msgid "Extension"
+msgstr "סיומת"
+
+msgid "Size"
+msgstr "גודל"
+
+msgid "Created"
+msgstr "נוצר"
+
+msgid "Modified"
+msgstr "שונה"
+
+msgid "Embeds"
+msgstr "הטמעות"
+
+msgid "This base can't be read: {error}"
+msgstr "אי אפשר לקרוא את הבסיס הזה: {error}"
+
+msgid "Views"
+msgstr "תצוגות"
+
+msgid " (limit {n})"
+msgstr " (מגבלה {n})"
+
+msgid "Filter"
+msgstr "מסנן"
+
+msgid "Properties"
+msgstr "מאפיינים"
+
+msgid "Layout"
+msgstr "פריסה"
+
+msgid "Row Height"
+msgstr "גובה השורה"
+
+msgid "Duplicate View"
+msgstr "שכפול התצוגה"
+
+msgid "Picture Property"
+msgstr "מאפיין התמונה"
+
+msgid "None"
+msgstr "ללא"
+
+msgid "Card Size"
+msgstr "גודל הכרטיס"
+
+msgid "Picture Fit"
+msgstr "התאמת התמונה"
+
+msgid "Picture Shape"
+msgstr "צורת התמונה"
+
+msgid "Add Sort"
+msgstr "הוספת מיון"
+
+msgid "Clear Sort"
+msgstr "ניקוי המיון"
+
+msgid "Reverse Group Order"
+msgstr "היפוך סדר הקבוצות"
+
+msgid "Add Formula"
+msgstr "הוספת נוסחה"
+
+msgid "Edit formula {name}"
+msgstr "עריכת הנוסחה {name}"
+
+msgid "Sort Ascending"
+msgstr "מיון בסדר עולה"
+
+msgid "Sort Descending"
+msgstr "מיון בסדר יורד"
+
+msgid "Group by This"
+msgstr "קיבוץ לפי זה"
+
+msgid "Edit Formula"
+msgstr "עריכת הנוסחה"
+
+msgid "Hide Property"
+msgstr "הסתרת המאפיין"
+
+msgid "No value"
+msgstr "ללא ערך"
+
+msgid "Open in New Tab"
+msgstr "פתיחה בכרטיסייה חדשה"
+
+msgid "A board shows a column for each value of a property: choose one to group by."
+msgstr "לוח מציג עמודה לכל ערך של מאפיין: בחרו אחד לקיבוץ לפיו."
+
+msgid "Most rows shown; empty for all."
+msgstr "מספר השורות המרבי שמוצג; ריק לכולן."
+
+msgid "OK"
+msgstr "אישור"
+
+msgid "This view"
+msgstr "התצוגה הזו"
+
+msgid "All views"
+msgstr "כל התצוגות"
+
+msgid "This filter nests groups of conditions: it is replaced if you save it here."
+msgstr "מסנן זה מקנן קבוצות של תנאים: הוא יוחלף אם תשמרו אותו כאן."
+
+msgid "All of these are true"
+msgstr "כל אלה נכונים"
+
+msgid "Any of these is true"
+msgstr "אחד מאלה נכון"
+
+msgid "Remove"
+msgstr "הסרה"
+
+msgid "Add Condition"
+msgstr "הוספת תנאי"
+
+msgid "Examples: status != 'done' · file.inFolder('Books') · price > 10"
+msgstr "דוגמאות: status != 'done' · file.inFolder('Books') · price > 10"
+
+msgid "Formula"
+msgstr "נוסחה"
+
+msgid "Name"
+msgstr "שם"
+
+msgid "Names and functions"
+msgstr "שמות ופונקציות"
+
+msgid "Average"
+msgstr "ממוצע"
+
+msgid "Min"
+msgstr "מינימום"
+
+msgid "Max"
+msgstr "מקסימום"
+
+msgid "Sum"
+msgstr "סכום"
+
+msgid "Range"
+msgstr "טווח"
+
+msgid "Median"
+msgstr "חציון"
+
+msgid "Standard deviation"
+msgstr "סטיית תקן"
+
+msgid "Earliest"
+msgstr "המוקדם ביותר"
+
+msgid "Latest"
+msgstr "המאוחר ביותר"
+
+msgid "Checked"
+msgstr "מסומן"
+
+msgid "Unchecked"
+msgstr "לא מסומן"
+
+msgid "Empty"
+msgstr "ריק"
+
+msgid "Filled"
+msgstr "מלא"
+
+msgid "Unique"
+msgstr "ייחודי"
+
+msgid "Base — click to show it here"
+msgstr "בסיס — לחצו כדי להציג אותו כאן"
+
+msgid "Table"
+msgstr "טבלה"
+
+msgid "Cards"
+msgstr "כרטיסים"
+
+msgid "Board"
+msgstr "לוח"
+
+msgid "Short"
+msgstr "נמוך"
+
+msgid "Medium"
+msgstr "בינוני"
+
+msgid "Tall"
+msgstr "גבוה"
+
+msgid "Extra tall"
+msgstr "גבוה מאוד"
+
+msgid "Small"
+msgstr "קטן"
+
+msgid "Large"
+msgstr "גדול"
+
+msgid "Cover"
+msgstr "כיסוי"
+
+msgid "Contain"
+msgstr "הכלה"
+
+msgid "Wide"
+msgstr "רחב"
+
+msgid "Landscape"
+msgstr "לרוחב"
+
+msgid "Square"
+msgstr "ריבוע"
+
+msgid "Portrait"
+msgstr "לאורך"
+
+msgid "Add Base…"
+msgstr "הוספת בסיס…"
+
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} תוצאה"
+msgstr[1] "{n} תוצאות"
+msgstr[2] "{n} תוצאות"
+
+msgid "Actual Size"
+msgstr "גודל אמיתי"
+
+msgid "Find Next"
+msgstr "חיפוש הבא"
+
+msgid "Find Previous"
+msgstr "חיפוש הקודם"
+
+msgid "Find in PDF"
+msgstr "חיפוש ב־PDF"
+
+msgid "Next Page"
+msgstr "העמוד הבא"
+
+msgid "No results"
+msgstr "אין תוצאות"
+
+msgid "Previous Page"
+msgstr "העמוד הקודם"
+
+msgid "Pyrite doesn't play sounds and videos yet: open it in the system's program."
+msgstr "Pyrite עדיין אינו מנגן צלילים וסרטונים: פתחו אותו בתוכנה של המערכת."
+
+msgid "Rotate"
+msgstr "סיבוב"
+
+msgid "Sound file"
+msgstr "קובץ שמע"
+
+msgid "Video file"
+msgstr "קובץ וידאו"
+
+msgid "of {n}"
+msgstr "מתוך {n}"
+
+msgid "{i} of {n}"
+msgstr "{i} מתוך {n}"
+
+msgid "{name}: a sound, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: צליל ש־Pyrite עדיין אינו מנגן (פתחו אותו מהכרטיסייה שלו)"
+
+msgid "{name}: a video, which Pyrite doesn't play yet (open it from its tab)"
+msgstr "{name}: סרטון ש־Pyrite עדיין אינו מנגן (פתחו אותו מהכרטיסייה שלו)"
+
+msgid "{n} B"
+msgstr "{n} B"
+
+msgid "{n} GB"
+msgstr "{n} GB"
+
+msgid "{n} KB"
+msgstr "{n} KB"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "This file isn't a PDF Pyrite can read."
+msgstr "קובץ זה אינו PDF ש־Pyrite יכול לקרוא."
+
+msgid "This PDF has no pages."
+msgstr "ל־PDF הזה אין עמודים."
+
+msgid "This PDF couldn't be read."
+msgstr "לא ניתן היה לקרוא את ה־PDF הזה."
+
+msgid "This file can't be shown: {why}"
+msgstr "אי אפשר להציג את הקובץ הזה: {why}"
+
+msgid "First Page"
+msgstr "העמוד הראשון"
+
+msgid "Go to Page"
+msgstr "מעבר לעמוד"
+
+msgid "Last Page"
+msgstr "העמוד האחרון"
+
+msgid "Media"
+msgstr "מדיה"
+
+msgid "Media Info"
+msgstr "מידע על המדיה"
+
+msgid "Open Media"
+msgstr "פתיחת מדיה"
+
+msgid "PDF Text"
+msgstr "טקסט ה־PDF"
+
+msgid "Copy Page Text"
+msgstr "העתקת טקסט העמוד"
+
+msgid "Password"
+msgstr "סיסמה"
+
+msgid "Unlock PDF"
+msgstr "ביטול נעילת PDF"
+
+msgid "Show Outline and Thumbnails"
+msgstr "הצגת המתאר והתמונות הממוזערות"
+
+msgid "Pages"
+msgstr "עמודים"
+
+msgid "This password doesn't open this PDF."
+msgstr "הסיסמה הזו אינה פותחת את ה־PDF הזה."
+
+msgid "This PDF is protected by a password."
+msgstr "ה־PDF הזה מוגן בסיסמה."
+
+msgid "Search › Options"
+msgstr "חיפוש › אפשרויות"
+
+msgid "Change Sort Order"
+msgstr "שינוי סדר המיון"
+
+msgid "Explain Search Term"
+msgstr "הסבר מונח החיפוש"
+
+msgid "Collapse Results"
+msgstr "כיווץ התוצאות"
+
+msgid "Show More Context"
+msgstr "הצגת הקשר נוסף"
+
+msgid "Copy Search Results"
+msgstr "העתקת תוצאות החיפוש"
+
+msgid "Search the Selected Text"
+msgstr "חיפוש הטקסט הנבחר"
+
+msgid "Recent Searches"
+msgstr "חיפושים אחרונים"
+
+msgid "Match all of:"
+msgstr "התאמה לכל אלה:"
+
+msgid "Match any of:"
+msgstr "התאמה לאחד מאלה:"
+
+msgid "Do not match:"
+msgstr "ללא התאמה:"
+
+msgid "Match text {value}"
+msgstr "התאמת הטקסט {value}"
+
+msgid "Match path {value}"
+msgstr "התאמת הנתיב {value}"
+
+msgid "Match file name {value}"
+msgstr "התאמת שם הקובץ {value}"
+
+msgid "Match tag {value}"
+msgstr "התאמת התגית {value}"
+
+msgid "Match within one line:"
+msgstr "התאמה בתוך שורה אחת:"
+
+msgid "Match within one block:"
+msgstr "התאמה בתוך בלוק אחד:"
+
+msgid "Match within one section:"
+msgstr "התאמה בתוך קטע אחד:"
+
+msgid "Match within one task:"
+msgstr "התאמה בתוך משימה אחת:"
+
+msgid "Match within one task to do:"
+msgstr "התאמה בתוך משימה אחת שטרם בוצעה:"
+
+msgid "Match within one completed task:"
+msgstr "התאמה בתוך משימה אחת שהושלמה:"
+
+msgid "Match the property {name}"
+msgstr "התאמת המאפיין {name}"
+
+msgid "(case sensitive)"
+msgstr "(תלוי רישיות)"
+
+msgid "Search the Whole Vault"
+msgstr "חיפוש בכל הכספת"
+
+msgid "In {note}"
+msgstr "ב־{note}"
+
+#: label format.inlineMath
+msgid "Inline Math"
+msgstr "מתמטיקה בשורה"
+
+#: label format.cycleList
+msgid "Cycle List Item"
+msgstr "מעבר בין סוגי פריט רשימה"
+
+#: label format.foldMore
+msgid "Fold More"
+msgstr "קיפול נוסף"
+
+#: label format.foldLess
+msgid "Fold Less"
+msgstr "קיפול פחות"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "שכפול השורה"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "שכפול העמודה"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "הוספת כינוי"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "ניקוי המאפיינים"
+
+#: label bookmark.addHeading
+msgid "Bookmark Heading"
+msgstr "הוספת סימנייה לכותרת"
+
+#: label bookmark.addBlock
+msgid "Bookmark Block"
+msgstr "הוספת סימנייה לבלוק"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "טקסט מימין לשמאל"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "מימין לשמאל"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "שורה ללא אות (ריקה, ספרות) נכתבת מימין לשמאל; שורה עם אותיות הולכת בכיוון האות הראשונה שלה: ערבית ועברית מימין"

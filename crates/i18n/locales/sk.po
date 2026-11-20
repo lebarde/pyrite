@@ -4083,3 +4083,15 @@ msgstr "Pridať nadpis do záložiek"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "Pridať blok do záložiek"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "Text sprava doľava"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "Sprava doľava"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "Riadok bez písmen (prázdny, číslice) ide sprava doľava; riadok s písmenami sa riadi smerom svojho prvého písmena: arabčina a hebrejčina sprava"

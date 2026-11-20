@@ -4083,3 +4083,15 @@ msgstr "Dodaj nagłówek do zakładek"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "Dodaj blok do zakładek"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "Tekst od prawej do lewej"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "Od prawej do lewej"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "Wiersz bez liter (pusty, cyfry) biegnie od prawej do lewej; wiersz z literami ma kierunek swojej pierwszej litery: arabski i hebrajski od prawej"

@@ -4348,3 +4348,29 @@ fn the_palette_lists_a_settings_options_and_a_commands_choices() {
         Some(("Heading 1", json!({"level": 1})))
     );
 }
+
+/// A Hebrew line reads from the right: its first letter's caret is at the right, the end at
+/// the left; a click left of its text puts the caret at its end; Arabic's too (owner's
+/// request, 2026-11-20: right-to-left languages).
+#[test]
+fn a_right_to_left_line_shows_and_takes_clicks_from_the_right() {
+    let doc = pyrite_engine::model::Document::from_text("שלום עולם\nسلام عليكم\nabc").unwrap();
+    let mut s = Session::new(doc);
+    s.run("workspace.setViewMode", &json!({"mode": "source"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let (ed, doc) = (&h.state().editor, &h.state().session.tab.doc);
+    let he = |off: usize| ed.x_of(doc, 0, off).unwrap();
+    let n = "שלום עולם".len();
+    assert!(he(0) > he("ש".len()) && he("שלום ".len()) < he("שלום".len()) && he(n) < he(0), "from the right");
+    let latin = ed.x_of(doc, 2, 0).unwrap();
+    assert!(he(n) > latin + 100.0, "the line's end is far right of a Latin line's start: {} {latin}", he(n));
+    let ar = |off: usize| ed.x_of(doc, 1, off).unwrap();
+    assert!(ar(0) > ar("سلام".len()) && ar("سلام".len()) > ar("سلام عليكم".len()));
+    // A click just right of the Hebrew line's last letter (its left end) puts the caret at
+    // the end of the line.
+    let y = h.state().editor.point_of(doc, pyrite_engine::model::Pos::new(0, n)).map(|p| p.y).unwrap();
+    let x = he(n) + 1.0;
+    click(&mut h, egui::pos2(x, y));
+    assert_eq!(h.state().session.tab.sel.focus, pyrite_engine::model::Pos::new(0, n));
+}

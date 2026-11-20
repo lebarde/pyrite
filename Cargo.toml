@@ -27,6 +27,8 @@ thiserror = "2"
 log = "0.4"
 getrandom = "0.3"
 proptest = "1"
+# The Unicode bidirectional algorithm (UAX #9): right-to-left text (MIT/Apache-2.0, unicode-rs).
+unicode-bidi = "0.3"
 
 [workspace.lints.rust]
 # Denied everywhere; `cargo xtask layers` allows it in one place only (UNSAFE_ALLOWED: Android's

@@ -4187,3 +4187,15 @@ msgstr "Überschrift als Lesezeichen speichern"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "Block als Lesezeichen speichern"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "Text von rechts nach links"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "Von rechts nach links"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "Eine Zeile ohne Buchstaben (leer, Ziffern) läuft von rechts nach links; eine mit Buchstaben folgt der Richtung ihres ersten Buchstabens: Arabisch und Hebräisch von rechts"

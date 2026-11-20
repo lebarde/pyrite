@@ -56,6 +56,10 @@ enum Rule {
     Maltese,
     /// one (not ending in 4, 6 or 9), other: Filipino.
     Filipino,
+    /// zero (0), one (1), two (2), few (ends in 03–10), many (ends in 11–99), other: Arabic.
+    Arabic,
+    /// one (1), two (2), other: Hebrew.
+    Hebrew,
 }
 
 impl Rule {
@@ -150,6 +154,19 @@ impl Rule {
                 }
             }
             Rule::Filipino => usize::from(matches!(n10, 4 | 6 | 9)),
+            Rule::Arabic => match (n, n100) {
+                (0, _) => 0,
+                (1, _) => 1,
+                (2, _) => 2,
+                (_, 3..=10) => 3,
+                (_, 11..=99) => 4,
+                _ => 5,
+            },
+            Rule::Hebrew => match n {
+                1 => 0,
+                2 => 1,
+                _ => 2,
+            },
         }
     }
 
@@ -158,10 +175,16 @@ impl Rule {
         match self {
             Rule::Single => 1,
             Rule::One | Rule::ZeroOne | Rule::EndsOne | Rule::Filipino => 2,
-            Rule::EastSlavic | Rule::Polish | Rule::Czech | Rule::Lithuanian | Rule::Latvian | Rule::Romanian => 3,
+            Rule::EastSlavic
+            | Rule::Polish
+            | Rule::Czech
+            | Rule::Lithuanian
+            | Rule::Latvian
+            | Rule::Romanian
+            | Rule::Hebrew => 3,
             Rule::Slovenian | Rule::Maltese => 4,
             Rule::Irish => 5,
-            Rule::Welsh => 6,
+            Rule::Welsh | Rule::Arabic => 6,
         }
     }
 }
@@ -198,7 +221,8 @@ macro_rules! languages {
                 match self { Lang::En => Rule::One, $( Lang::$v => Rule::$rule, )* }
             }
 
-            /// Whether Pyrite's bundled fonts (Liberation: Latin, Greek, Cyrillic) draw it.
+            /// Whether Pyrite's bundled fonts draw it (Liberation: Latin, Greek, Cyrillic, Hebrew; Noto
+            /// Sans Arabic: Arabic).
             pub fn bundled_fonts(self) -> bool {
                 match self { Lang::En => true, $( Lang::$v => $bundled, )* }
             }
@@ -264,6 +288,8 @@ languages! {
     Id = "id", "Bahasa Indonesia", Single, true;
     Ms = "ms", "Bahasa Melayu", Single, true;
     Fil = "fil", "Filipino", Filipino, true;
+    Ar = "ar", "العربية", Arabic, true;
+    He = "he", "עברית", Hebrew, true;
 }
 
 impl Lang {
@@ -277,6 +303,12 @@ impl Lang {
         self.rule().form(n)
     }
 
+    /// Whether it is written right to left (Arabic, Hebrew): the window shows its text from the
+    /// right.
+    pub fn rtl(self) -> bool {
+        matches!(self, Lang::Ar | Lang::He)
+    }
+
     /// How many plural forms its catalog's entries have.
     pub fn plural_forms(self) -> usize {
         self.rule().forms()
@@ -285,7 +317,7 @@ impl Lang {
 
 /// The language a locale names, if Pyrite speaks it: `fr-FR`, `fr_CA.UTF-8`, `fr` → French;
 /// `zh_TW`, `zh-HK`, `zh-Hant` → Traditional Chinese, other `zh` → Simplified; `no` and `nn`
-/// → Norwegian Bokmål; `tl` → Filipino. `C` and `POSIX` are English.
+/// → Norwegian Bokmål; `tl` → Filipino; `iw` (its old code) → Hebrew. `C` and `POSIX` are English.
 pub fn detect(locale: &str) -> Option<Lang> {
     let l = locale.trim();
     if l == "C" || l == "POSIX" || l.starts_with("C.") {
@@ -299,6 +331,7 @@ pub fn detect(locale: &str) -> Option<Lang> {
             Some(if traditional { Lang::ZhHant } else { Lang::ZhHans })
         }
         "no" | "nn" => Some(Lang::Nb),
+        "iw" => Some(Lang::He),
         "tl" => Some(Lang::Fil),
         _ => Lang::from_code(&code),
     }
@@ -616,7 +649,8 @@ msgstr "Supprimer {name} ?"
         assert_eq!(detect("en-US"), Some(Lang::En));
         assert_eq!(detect("C.UTF-8"), Some(Lang::En));
         assert_eq!(detect("ru-RU"), Some(Lang::Ru));
-        assert_eq!(detect("ar-EG"), None, "right-to-left scripts: not yet");
+        assert_eq!(detect("ar-EG"), Some(Lang::Ar));
+        assert_eq!(detect("fa-IR"), None, "Persian: not yet");
         assert_eq!(detect("zh_CN.UTF-8"), Some(Lang::ZhHans));
         assert_eq!(detect("zh-Hans-SG"), Some(Lang::ZhHans));
         assert_eq!(detect("zh_TW"), Some(Lang::ZhHant));
@@ -649,6 +683,8 @@ msgstr "Supprimer {name} ?"
         assert_eq!(forms(Lang::Is, &[1, 11, 21, 2]), [0, 1, 0, 1]);
         assert_eq!(forms(Lang::Ja, &[0, 1, 9]), [0, 0, 0]);
         assert_eq!(forms(Lang::Fil, &[1, 4, 6, 9, 10]), [0, 1, 1, 1, 0]);
+        assert_eq!(forms(Lang::Ar, &[0, 1, 2, 3, 10, 11, 99, 100, 102, 103, 111]), [0, 1, 2, 3, 3, 4, 4, 5, 5, 3, 4]);
+        assert_eq!(forms(Lang::He, &[1, 2, 3, 10, 20]), [0, 1, 2, 2, 2]);
         for l in Lang::ALL {
             for n in 0..200 {
                 assert!(l.plural(n) < l.plural_forms(), "{}: {n}", l.code());
@@ -661,6 +697,10 @@ msgstr "Supprimer {name} ?"
         assert_eq!((Lang::Pt.plural(0), Lang::Pt.plural(1), Lang::Pt.plural(2)), (0, 0, 1));
         assert_eq!((Lang::De.plural(0), Lang::De.plural(1), Lang::De.plural(2)), (1, 0, 1));
         assert_eq!(detect("de_DE.UTF-8"), Some(Lang::De));
+        assert_eq!(detect("he_IL.UTF-8"), Some(Lang::He));
+        assert_eq!(detect("iw_IL"), Some(Lang::He));
+        assert_eq!(detect("ar_EG.UTF-8"), Some(Lang::Ar));
+        assert!(Lang::Ar.rtl() && Lang::He.rtl() && !Lang::Fr.rtl());
         assert_eq!(detect("pt-BR"), Some(Lang::Pt));
         assert_eq!(detect("es_MX"), Some(Lang::Es));
         assert_eq!(detect("it-IT"), Some(Lang::It));

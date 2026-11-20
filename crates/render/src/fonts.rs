@@ -6,6 +6,7 @@
 //!   default; a text font in the window).
 //! - Liberation Mono 2.1.5: code.
 //! - STIX Two Math 2.13: formulas ([`crate::math::FONT`]).
+//! - Noto Sans Arabic 2.013: Arabic.
 
 pub static SANS: &[u8] = include_bytes!("../../../assets/fonts/LiberationSans-Regular.ttf");
 pub static SANS_BOLD: &[u8] = include_bytes!("../../../assets/fonts/LiberationSans-Bold.ttf");
@@ -19,3 +20,7 @@ pub static SERIF_BOLD_ITALIC: &[u8] = include_bytes!("../../../assets/fonts/Libe
 pub static SERIF_HEADING: &[u8] = include_bytes!("../../../assets/fonts/LibertinusSans-Bold.otf");
 pub static MONO: &[u8] = include_bytes!("../../../assets/fonts/LiberationMono-Regular.ttf");
 pub static MONO_BOLD: &[u8] = include_bytes!("../../../assets/fonts/LiberationMono-Bold.ttf");
+/// Noto Sans Arabic 2.013: the Arabic script (Liberation draws Hebrew, not Arabic), after the
+/// text's own font in every family.
+pub static ARABIC: &[u8] = include_bytes!("../../../assets/fonts/NotoSansArabic-Regular.ttf");
+pub static ARABIC_BOLD: &[u8] = include_bytes!("../../../assets/fonts/NotoSansArabic-Bold.ttf");

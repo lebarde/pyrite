@@ -4085,3 +4085,15 @@ msgstr "Marchează titlul"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "Marchează blocul"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "Text de la dreapta la stânga"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "De la dreapta la stânga"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "Un rând fără litere (gol, cifre) merge de la dreapta la stânga; unul cu litere urmează sensul primei sale litere: araba și ebraica de la dreapta"

@@ -80,7 +80,7 @@ pub(super) fn target_at(
     if foldable && mode == Mode::Reading {
         return Some(Target::Fold(line.block));
     }
-    let c = line.galley().cursor_from_pos(p - line.origin).index.0;
+    let c = line.char_at(p);
     // Reading view: a footnote's number leads to its definition at the end.
     if let Some(n) = notes.filter(|_| mode == Mode::Reading) {
         let text = doc.block(line.block).map_or("", |b| b.text.as_str());

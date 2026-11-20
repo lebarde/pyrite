@@ -4077,3 +4077,15 @@ msgstr "Markahi judul"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "Markahi blok"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "Teks dari kanan ke kiri"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "Dari kanan ke kiri"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "Baris tanpa huruf (kosong, angka) berjalan dari kanan ke kiri; baris dengan huruf mengikuti arah huruf pertamanya: Arab dan Ibrani dari kanan"

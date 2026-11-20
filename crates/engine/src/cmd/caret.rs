@@ -2,6 +2,7 @@
 
 use serde_json::json;
 
+use pyrite_model::line::Direction;
 use pyrite_model::{Document, Pos};
 
 use crate::params::NoParams;
@@ -110,22 +111,40 @@ fn place(s: &mut Session, v: &Extend, to: pyrite_model::Pos) -> CmdResult {
     Ok(json!({"selection": s.tab.sel}))
 }
 
+/// Whether the caret's line goes right to left (its first strong character, else the
+/// editor's setting): Left and Right move the other way in the text there, as they do on
+/// screen.
+fn rtl_line(s: &Session) -> bool {
+    let line = s.tab.doc.block(s.tab.sel.focus.block).map_or("", |b| b.text.as_str());
+    pyrite_model::line::direction(line).map_or(s.options.rtl, |d| d == Direction::Rtl)
+}
+
 fn left(s: &mut Session, v: Extend) -> CmdResult {
+    if rtl_line(s) { forward(s, &v) } else { backward(s, &v) }
+}
+
+fn right(s: &mut Session, v: Extend) -> CmdResult {
+    if rtl_line(s) { backward(s, &v) } else { forward(s, &v) }
+}
+
+/// One character back in the text (a selection: to its start).
+fn backward(s: &mut Session, v: &Extend) -> CmdResult {
     let to = if !s.tab.sel.is_collapsed() && !v.extend.unwrap_or(false) {
         s.tab.sel.ordered().0
     } else {
         s.tab.doc.prev(s.tab.sel.focus).unwrap_or(s.tab.sel.focus)
     };
-    place(s, &v, to)
+    place(s, v, to)
 }
 
-fn right(s: &mut Session, v: Extend) -> CmdResult {
+/// One character on in the text (a selection: to its end).
+fn forward(s: &mut Session, v: &Extend) -> CmdResult {
     let to = if !s.tab.sel.is_collapsed() && !v.extend.unwrap_or(false) {
         s.tab.sel.ordered().1
     } else {
         s.tab.doc.next(s.tab.sel.focus).unwrap_or(s.tab.sel.focus)
     };
-    place(s, &v, to)
+    place(s, v, to)
 }
 
 /// The same character column one paragraph up or down (clamped to its length). The desktop
@@ -214,12 +233,14 @@ pub fn word_start(doc: &Document, from: Pos) -> Pos {
 }
 
 fn word_left(s: &mut Session, v: Extend) -> CmdResult {
-    let to = word_start(&s.tab.doc, s.tab.sel.focus);
+    let f = s.tab.sel.focus;
+    let to = if rtl_line(s) { word_end(&s.tab.doc, f) } else { word_start(&s.tab.doc, f) };
     place(s, &v, to)
 }
 
 fn word_right(s: &mut Session, v: Extend) -> CmdResult {
-    let to = word_end(&s.tab.doc, s.tab.sel.focus);
+    let f = s.tab.sel.focus;
+    let to = if rtl_line(s) { word_start(&s.tab.doc, f) } else { word_end(&s.tab.doc, f) };
     place(s, &v, to)
 }
 

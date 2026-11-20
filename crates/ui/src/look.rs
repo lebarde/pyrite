@@ -31,9 +31,11 @@ fn bundled_fonts() -> [(&'static str, &'static [u8]); 11] {
 }
 
 /// Register the bundled fonts: one egui family per face, egui's own fonts as fallbacks
-/// (symbols, emoji). The default proportional and monospace families use them too.
+/// (symbols, emoji). The default proportional and monospace families use them too. Right-to-left
+/// text is put in its order from then on (the `bidi` module).
 pub fn install_fonts(ctx: &egui::Context) {
     install_fonts_with(ctx, &[]);
+    crate::bidi::install(ctx);
 }
 
 /// A system family egui holds (see [`Look::sync_fonts`]).
@@ -72,6 +74,10 @@ impl SystemFamily {
     }
 }
 
+/// The egui names of the Arabic fonts.
+const ARABIC: &str = "arabic";
+const ARABIC_BOLD: &str = "arabic-bold";
+
 /// [`install_fonts`], and the system families `system` beside them (with the same fallbacks).
 fn install_fonts_with(ctx: &egui::Context, system: &[SystemFamily]) {
     let mut defs = FontDefinitions::default();
@@ -80,7 +86,12 @@ fn install_fonts_with(ctx: &egui::Context, system: &[SystemFamily]) {
     // Looked for once per process (a CJK collection is tens of megabytes).
     static SCRIPT: std::sync::OnceLock<Option<pyrite_engine::io::SystemFont>> = std::sync::OnceLock::new();
     let script = SCRIPT.get_or_init(|| pyrite_engine::io::script_font(pyrite_i18n::language()));
-    let mut extra: Vec<String> = Vec::new();
+    // Arabic, which Liberation doesn't draw (it draws Hebrew), comes after the text's font: in
+    // any language, a note may hold some.
+    let mut extra: Vec<String> = vec![ARABIC.into()];
+    defs.font_data.insert(ARABIC.into(), Arc::new(FontData::from_static(pyrite_engine::render::fonts::ARABIC)));
+    defs.font_data
+        .insert(ARABIC_BOLD.into(), Arc::new(FontData::from_static(pyrite_engine::render::fonts::ARABIC_BOLD)));
     if let Some(f) = script {
         let mut data = FontData::from_owned(f.bytes.clone());
         data.index = f.index;
@@ -97,6 +108,9 @@ fn install_fonts_with(ctx: &egui::Context, system: &[SystemFamily]) {
     for (name, bytes) in bundled_fonts() {
         defs.font_data.insert(name.to_string(), Arc::new(FontData::from_static(bytes)));
         let mut chain = vec![name.to_string()];
+        if name.contains("bold") {
+            chain.push(ARABIC_BOLD.into());
+        }
         chain.extend(fallbacks.iter().cloned());
         defs.families.insert(FontFamily::Name(name.into()), chain);
     }

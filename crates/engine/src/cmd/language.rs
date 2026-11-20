@@ -132,7 +132,8 @@ mod tests {
         assert_eq!(resolve(Some("fr_FR.UTF-8"), "en", Some(Lang::En)), Lang::Fr);
         assert_eq!(resolve(None, "fr", Some(Lang::En)), Lang::Fr);
         assert_eq!(resolve(None, "auto", Some(Lang::Fr)), Lang::Fr);
-        assert_eq!(resolve(Some("ar"), "auto", None), Lang::En, "a language Pyrite doesn't speak: English");
+        assert_eq!(resolve(Some("fa"), "auto", None), Lang::En, "a language Pyrite doesn't speak: English");
+        assert_eq!(resolve(Some("ar"), "auto", None), Lang::Ar);
         assert_eq!(resolve(Some("de_AT.UTF-8"), "auto", None), Lang::De);
     }
 

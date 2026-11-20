@@ -4087,3 +4087,15 @@ msgstr "Iwwerschrëft als Lieszeechen"
 #: label bookmark.addBlock
 msgid "Bookmark Block"
 msgstr "Block als Lieszeechen"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Right-to-left Text"
+msgstr "Text vu riets no lénks"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Right-to-left"
+msgstr "Vu riets no lénks"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
+msgstr "Eng Zeil ouni Buschtaf (eidel, Zifferen) leeft vu riets no lénks; eng Zeil mat Buschtawen folgt der Richtung vun hirem éischte Buschtaf: Arabesch an Hebräesch vu riets"

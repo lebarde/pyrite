@@ -172,6 +172,7 @@ pub fn specs() -> Vec<CommandSpec> {
         editor_toggle("editor.setLineNumbers", "Show Line Numbers", |s, v| {
             toggled(s, v, "lineNumbers", |o| &mut o.line_numbers)
         }),
+        editor_toggle("editor.setRtl", "Right-to-left Text", |s, v| toggled(s, v, "rtl", |o| &mut o.rtl)),
         CommandSpec::new("editor.setIndentWidth", "Indent Width", "Settings › Editor", set_indent_width)
             .example(r#"{"width": 4}"#)
             .keeps_document(),

@@ -4129,3 +4129,79 @@ msgstr "Панель сверху"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Панель снизу"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Открыть предыдущую заметку дня"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Открыть следующую заметку дня"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Новая уникальная заметка"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Вставить ссылку на новую уникальную заметку"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Вставить текущую дату"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Вставить текущее время"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Настройки заметки дня"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Настройки › Заметки дня"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Настройки уникальных заметок"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Настройки › Уникальные заметки"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Заметки дня"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Создание уникальных заметок"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Расположение новых файлов"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Расположение файла шаблона"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Формат уникального префикса"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Имя заметки дня: YYYY год, MM месяц, DD день; / создаёт папки (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Имя уникальной заметки: YYYYMMDDHHmm с точностью до минуты, добавьте ss для секунд"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Папка, в которую они попадают; пусто: корень хранилища"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Заметка, с которой начинается новая; пусто: нет"

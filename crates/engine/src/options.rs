@@ -94,6 +94,11 @@ pub const DEFAULT_INDENT_WIDTH: usize = 4;
 /// Wider than this, an indent is no longer a level of a list.
 pub const MAX_INDENT_WIDTH: usize = 8;
 
+/// A daily note's name by default, as Obsidian's.
+pub const DAILY_FORMAT: &str = "YYYY-MM-DD";
+/// A unique note's name by default, as Obsidian's Unique note creator's.
+pub const UNIQUE_FORMAT: &str = "YYYYMMDDHHmm";
+
 /// Recent searches kept, most recent first (`search.recent`).
 pub const MAX_RECENT_SEARCHES: usize = 10;
 /// Longest query kept among them, in characters.
@@ -154,6 +159,15 @@ pub struct Options {
     pub date_format: String,
     /// `{{time}}` in a template.
     pub time_format: String,
+    /// Daily notes (Obsidian's Daily notes plugin): their folder (`""`: the root), their name's
+    /// format (may hold `/` for folders by year or month), the note new ones start from.
+    pub daily_folder: String,
+    pub daily_format: String,
+    pub daily_template: String,
+    /// Unique notes (Obsidian's Unique note creator): the same, named down to the minute.
+    pub unique_folder: String,
+    pub unique_format: String,
+    pub unique_template: String,
     /// How many links away a local graph reaches when it opens (1 to 5).
     pub local_graph_depth: usize,
     /// The graph view's forces, display and colour groups.
@@ -246,6 +260,12 @@ impl Default for Options {
             templates_folder: String::new(),
             date_format: "YYYY-MM-DD".into(),
             time_format: "HH:mm".into(),
+            daily_folder: String::new(),
+            daily_format: DAILY_FORMAT.into(),
+            daily_template: String::new(),
+            unique_folder: String::new(),
+            unique_format: UNIQUE_FORMAT.into(),
+            unique_template: String::new(),
             local_graph_depth: 2,
             graph: Default::default(),
             restore_tabs: true,
@@ -318,10 +338,23 @@ impl Options {
             (&mut self.templates_folder, d.templates_folder),
             (&mut self.date_format, d.date_format),
             (&mut self.time_format, d.time_format),
+            (&mut self.daily_folder, d.daily_folder),
+            (&mut self.daily_format, d.daily_format),
+            (&mut self.daily_template, d.daily_template),
+            (&mut self.unique_folder, d.unique_folder),
+            (&mut self.unique_format, d.unique_format),
+            (&mut self.unique_template, d.unique_template),
         ] {
             if field.len() > MAX_SETTING {
                 *field = default;
             }
+        }
+        // A note named by the date needs a format.
+        if self.daily_format.trim().is_empty() {
+            self.daily_format = DAILY_FORMAT.into();
+        }
+        if self.unique_format.trim().is_empty() {
+            self.unique_format = UNIQUE_FORMAT.into();
         }
         // A name the file system can't take, or none: the default.
         let name = self.new_note_name.trim();

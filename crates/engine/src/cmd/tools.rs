@@ -1,6 +1,6 @@
-//! Tools: word count, templates, the daily note, macro recording and playback. A macro is a
-//! list of (command, params): the same thing an agent sends, so recorded macros double as
-//! scripts.
+//! Tools: word count, templates, macro recording and playback (the daily note:
+//! [`crate::cmd::dated`]). A macro is a list of (command, params): the same thing an agent
+//! sends, so recorded macros double as scripts.
 
 use crate::shows::{List, Shows};
 use serde_json::{Value, json};
@@ -12,13 +12,6 @@ params! {
     pub struct Agent {
         /// Forget the requests.
         clear: Option<bool>,
-    }
-}
-
-params! {
-    pub struct Daily {
-        /// "YYYY-MM-DD" (default: today, local time).
-        date: Option<String>,
     }
 }
 
@@ -75,10 +68,6 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{}"#)
             .keeps_document(),
         CommandSpec::new("tools.wordCount", "Word Count", "Review › Proofing", word_count).unrecorded().keeps_document(),
-        CommandSpec::new("tools.openDailyNote", "Open Today's Daily Note", "Tools › Notes", daily_note).unrecorded()
-            .example(r#"{"date": "2026-10-20"}"#)
-            .when(|s| if s.vault_root.is_some() { None } else { Some("no vault is open") })
-            .loads(),
         CommandSpec::new("tools.insertTemplate", "Insert Template", "Tools › Notes", insert_template)
             .shows(Shows::Picks("name", List::Templates))
             .unrecorded()
@@ -172,11 +161,7 @@ fn insert_template(s: &mut Session, v: Template) -> CmdResult {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
     let rel = pyrite_model::VaultPath::new(&format!("{}/{name}.md", s.options.templates_folder))?;
     let text = io::read_text(&s.access, &root.join(rel.as_str()), pyrite_model::MAX_DOC_BYTES)?;
-    let now = match v.now.as_deref() {
-        Some(t) => crate::clock::DateTime::parse(t)
-            .ok_or_else(|| CmdError::Params("`now` is YYYY-MM-DD, YYYY-MM-DDTHH:MM or YYYY-MM-DDTHH:MM:SS".into()))?,
-        None => crate::clock::now(),
-    };
+    let now = crate::cmd::dated::moment(v.now.as_deref())?;
     let title = match s.tab.path.as_deref().and_then(|p| p.file_stem()).and_then(|t| t.to_str()) {
         Some(t) => t.to_string(),
         None if !s.tab.doc.title.is_empty() => s.tab.doc.title.clone(),
@@ -229,34 +214,6 @@ fn play(s: &mut Session, v: Play) -> CmdResult {
         s.run(id, &params).map_err(|e| CmdError::Failed(format!("step {i} ({id}): {e}")))?;
     }
     Ok(json!({"steps": steps.len()}))
-}
-
-fn today() -> String {
-    crate::clock::format("YYYY-MM-DD", &crate::clock::now())
-}
-
-/// Open the daily note `YYYY-MM-DD.md` at the vault's root, created empty if needed.
-fn daily_note(s: &mut Session, v: Daily) -> CmdResult {
-    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
-    let date = match v.date.as_deref() {
-        Some(d) => {
-            let ok = d.len() == 10
-                && d.char_indices().all(|(i, c)| if i == 4 || i == 7 { c == '-' } else { c.is_ascii_digit() });
-            if !ok {
-                return Err(CmdError::Params("`date` is YYYY-MM-DD".into()));
-            }
-            d.to_string()
-        }
-        None => today(),
-    };
-    let path = root.join(format!("{date}.md"));
-    let created = !io::exists(&s.access, &path);
-    if created {
-        io::create_file(&s.access, &path)?;
-    }
-    s.run("file.open", &json!({"path": path}))?;
-    s.loaded = true;
-    Ok(json!({"note": format!("{date}.md"), "created": created}))
 }
 
 fn agent_control(s: &mut Session, v: Agent) -> CmdResult {

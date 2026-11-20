@@ -4126,3 +4126,79 @@ msgstr "Gluggi fyrir ofan"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Gluggi fyrir neðan"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Opna fyrri dagbókarfærslu"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Opna næstu dagbókarfærslu"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Ný einkvæm færsla"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Setja inn tengil á nýja einkvæma færslu"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Setja inn dagsetningu dagsins"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Setja inn núverandi tíma"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Stillingar dagbókarfærslu"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Stillingar › Dagbókarfærslur"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Stillingar einkvæmra færslna"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Stillingar › Einkvæmar færslur"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Dagbókarfærslur"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Smiður einkvæmra færslna"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Staðsetning nýrra skráa"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Staðsetning sniðmátsskrár"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Snið einkvæms forskeytis"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Heiti dagbókarfærslu: YYYY ár, MM mánuður, DD dagur; / býr til möppur (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Heiti einkvæmrar færslu: YYYYMMDDHHmm upp á mínútu, bætið ss við fyrir sekúndu"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Mappan sem þær fara í; tómt: rót hvelfingarinnar"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Færslan sem ný byrjar á; tómt: engin"

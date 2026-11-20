@@ -4130,3 +4130,79 @@ msgstr "Podokno zgoraj"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Podokno spodaj"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Odpri prejšnji dnevni zapisek"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Odpri naslednji dnevni zapisek"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nov edinstven zapisek"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Vstavi povezavo na nov edinstven zapisek"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Vstavi trenutni datum"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Vstavi trenutni čas"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Nastavitve dnevnega zapiska"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Nastavitve › Dnevni zapiski"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Nastavitve edinstvenih zapiskov"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Nastavitve › Edinstveni zapiski"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Dnevni zapiski"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Ustvarjalnik edinstvenih zapiskov"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Mesto novih datotek"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Mesto datoteke s predlogo"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Oblika edinstvene predpone"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Ime dnevnega zapiska: YYYY leto, MM mesec, DD dan; / ustvari mape (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Ime edinstvenega zapiska: YYYYMMDDHHmm na minuto natančno, za sekundo dodajte ss"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Mapa, v katero gredo; prazno: koren trezorja"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Zapisek, iz katerega izhaja nov; prazno: nobeden"

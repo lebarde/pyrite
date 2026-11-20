@@ -260,7 +260,7 @@ fn set_indent_width(s: &mut Session, v: IndentWidth) -> CmdResult {
 }
 
 /// The command's result, with whether the vault's options were saved.
-fn done(s: &Session, mut v: Value) -> CmdResult {
+pub(crate) fn done(s: &Session, mut v: Value) -> CmdResult {
     let report = s.options.save(&s.access, s.settings_dir().as_deref());
     if let Some(o) = v.as_object_mut() {
         o.insert("settings".into(), report);
@@ -269,7 +269,7 @@ fn done(s: &Session, mut v: Value) -> CmdResult {
 }
 
 /// A folder of the vault as a setting: `""` (the root) or a clean vault path.
-fn folder(raw: &str) -> Result<String, CmdError> {
+pub(crate) fn folder(raw: &str) -> Result<String, CmdError> {
     let raw = raw.trim().trim_matches('/');
     if raw.len() > MAX_SETTING {
         return Err(CmdError::Params(format!("`folder` is at most {MAX_SETTING} bytes")));
@@ -280,7 +280,7 @@ fn folder(raw: &str) -> Result<String, CmdError> {
     Ok(VaultPath::new(raw)?.as_str().to_string())
 }
 
-fn format(f: &str) -> Result<String, CmdError> {
+pub(crate) fn format(f: &str) -> Result<String, CmdError> {
     if f.len() > MAX_SETTING {
         return Err(CmdError::Params(format!("`format` is at most {MAX_SETTING} bytes")));
     }

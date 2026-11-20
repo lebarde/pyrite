@@ -4140,3 +4140,79 @@ msgstr "Y cwarel uwchben"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Y cwarel islaw"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Agor y nodyn dyddiol blaenorol"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Agor y nodyn dyddiol nesaf"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nodyn unigryw newydd"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Mewnosod dolen i nodyn unigryw newydd"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Mewnosod y dyddiad presennol"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Mewnosod yr amser presennol"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Gosodiadau'r nodyn dyddiol"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Gosodiadau › Nodiadau dyddiol"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Gosodiadau nodiadau unigryw"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Gosodiadau › Nodiadau unigryw"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Nodiadau dyddiol"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Crëwr nodiadau unigryw"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Lleoliad ffeiliau newydd"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Lleoliad ffeil y templed"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Fformat y rhagddodiad unigryw"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Enw'r nodyn dyddiol: YYYY blwyddyn, MM mis, DD diwrnod; mae / yn gwneud ffolderi (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Enw nodyn unigryw: YYYYMMDDHHmm i'r funud, ychwanegwch ss am yr eiliad"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Y ffolder maen nhw'n mynd iddi; gwag: gwraidd y coffr"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Y nodyn y mae un newydd yn dechrau ohono; gwag: dim"

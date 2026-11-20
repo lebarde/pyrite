@@ -4122,3 +4122,79 @@ msgstr "Yuxarıdakı panel"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Aşağıdakı panel"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Əvvəlki gündəlik qeydi aç"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Növbəti gündəlik qeydi aç"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Yeni unikal qeyd"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Yeni unikal qeydə keçid əlavə et"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Cari tarixi əlavə et"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Cari vaxtı əlavə et"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Gündəlik qeyd parametrləri"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Parametrlər › Gündəlik qeydlər"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Unikal qeyd parametrləri"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Parametrlər › Unikal qeydlər"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Gündəlik qeydlər"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Unikal qeyd yaradıcısı"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Yeni faylın yeri"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Şablon faylının yeri"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Unikal prefiks formatı"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Gündəlik qeydin adı: YYYY il, MM ay, DD gün; / qovluq yaradır (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Unikal qeydin adı: dəqiqəyə qədər YYYYMMDDHHmm, saniyə üçün ss əlavə edin"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Onların getdiyi qovluq; boş: anbarın kökü"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Yenisinin başladığı qeyd; boş: heç biri"

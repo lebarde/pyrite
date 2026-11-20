@@ -198,9 +198,89 @@ pub fn format(fmt: &str, t: &DateTime) -> String {
     out
 }
 
+/// The day a text written in `fmt` names (`2026-11-20` in `YYYY-MM-DD`): the inverse of
+/// [`format()`] for the formats of numbers (`YYYY YY MM M DD D`; the time's `HH H mm m ss s` are
+/// read and left aside). `None` when the text doesn't follow the format, the day doesn't exist,
+/// or the format names months or days in words, which can't be read back for sure.
+pub fn parse_day(fmt: &str, text: &str) -> Option<(i64, u32, u32)> {
+    /// Digits taken by a token: at least, at most.
+    const NUMBERS: [(&str, usize, usize); 12] = [
+        ("YYYY", 4, 4),
+        ("YY", 2, 2),
+        ("MM", 2, 2),
+        ("M", 1, 2),
+        ("DD", 2, 2),
+        ("D", 1, 2),
+        ("HH", 2, 2),
+        ("H", 1, 2),
+        ("mm", 2, 2),
+        ("m", 1, 2),
+        ("ss", 2, 2),
+        ("s", 1, 2),
+    ];
+    const WORDS: [&str; 10] = ["MMMM", "MMM", "Do", "dddd", "ddd", "dd", "d", "A", "a", "hh"];
+    let (mut year, mut month, mut day) = (None, None, None);
+    let (mut f, mut t) = (fmt, text);
+    'outer: while let Some(c) = f.chars().next() {
+        if c == '['
+            && let Some(end) = f.find(']')
+        {
+            t = t.strip_prefix(f.get(1..end)?)?;
+            f = f.get(end.saturating_add(1)..)?;
+            continue;
+        }
+        if WORDS.iter().any(|w| f.starts_with(w)) || f.starts_with('h') {
+            return None;
+        }
+        for (tok, least, most) in NUMBERS {
+            if let Some(rest) = f.strip_prefix(tok) {
+                let digits = t.bytes().take(most).take_while(u8::is_ascii_digit).count();
+                if digits < least {
+                    return None;
+                }
+                let n: i64 = t.get(..digits)?.parse().ok()?;
+                match tok {
+                    "YYYY" => year = Some(n),
+                    "YY" => year = Some(2000 + n),
+                    "MM" | "M" => month = Some(u32::try_from(n).ok()?),
+                    "DD" | "D" => day = Some(u32::try_from(n).ok()?),
+                    _ => {}
+                }
+                t = t.get(digits..)?;
+                f = rest;
+                continue 'outer;
+            }
+        }
+        t = t.strip_prefix(c)?;
+        f = f.get(c.len_utf8()..)?;
+    }
+    let (y, m, d) = (year?, month?, day?);
+    let real = t.is_empty() && civil_from_days(days_from_civil(y, m, d)) == (y, m, d);
+    real.then_some((y, m, d))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_day_is_read_back_from_its_format() {
+        assert_eq!(parse_day("YYYY-MM-DD", "2026-11-20"), Some((2026, 11, 20)));
+        assert_eq!(parse_day("DD.MM.YY", "05.03.26"), Some((2026, 3, 5)));
+        assert_eq!(parse_day("[Journal] D-M-YYYY", "Journal 5-3-2026"), Some((2026, 3, 5)));
+        assert_eq!(parse_day("YYYY/MM/YYYY-MM-DD", "2026/11/2026-11-20"), Some((2026, 11, 20)));
+        assert_eq!(parse_day("YYYYMMDDHHmm", "202611202130"), Some((2026, 11, 20)));
+        for (fmt, text) in [
+            ("YYYY-MM-DD", "2026-02-30"),
+            ("YYYY-MM-DD", "2026-11-20 copy"),
+            ("YYYY-MM-DD", "Notes"),
+            ("YYYY-MM-DD", "２０２６-11-20"),
+            ("dddd D MMMM YYYY", "Friday 20 November 2026"),
+            ("YYYY-MM", "2026-11"),
+        ] {
+            assert_eq!(parse_day(fmt, text), None, "{fmt} {text}");
+        }
+    }
 
     #[test]
     fn civil_dates() {

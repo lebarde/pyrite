@@ -67,7 +67,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Default mode for new tabs (editing or reading) | editing | `editor.setDefaultMode` | S |
 | A search in the settings (1.13), font size commands (1.14) | absent | `workspace.searchSettings`, `appearance.stepFontSize` | M, S |
 | Release notes, debug information, reload | absent | `app.releaseNotes`, `app.debugInfo`, `app.reload` | S |
-| A unique note's link inserted | absent | `tools.insertUniqueLink` | S |
+| A unique note's link inserted | done (2026-11-20) | `tools.insertUniqueLink` | done |
 | Daily note format picker (1.11) | absent | `tools.pickDailyFormat` | S |
 | Map view of a base (1.10) | absent | `bases.viewMap` | L, needs map tiles (network: owner's decision) |
 
@@ -101,12 +101,12 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Note Composer: merge | merge a note into another, at its start or end | absent | `file.merge` | M |
 | Note Composer: options | what the extracted text leaves (a link, an embed, nothing), a template | `link.extractSelection` extracts, no options | `composer.setOptions` | S |
 | Workspaces | save, load and delete window layouts | one layout, restored with the vault (`workspace.restoreTabs`) | `workspaces.save`, `.load`, `.delete` | M |
-| Unique note creator | a note named by a timestamp, in a folder, from a template | absent | `tools.newUniqueNote`, `tools.setUniqueNote` | S |
+| Unique note creator | a note named by a timestamp, in a folder, from a template | done (2026-11-20; and a link to a new one at the caret, `tools.insertUniqueLink`) | `tools.newUniqueNote`, `tools.setUniqueNote` | done |
 | Slides | a note cut at `---`, shown full window | absent | `slides.start` | M |
 | Audio recorder | records into the vault, embeds it in the note | absent; needs a pure-Rust capture path | `audio.toggleRecording` | L |
-| Daily notes: settings | folder, name format, template, date folders | `YYYY-MM-DD.md` at the vault's root, no template | `tools.setDailyNote` | S |
-| Daily notes: neighbours *(to observe)* | previous and next daily note | absent | `tools.previousDailyNote`, `tools.nextDailyNote` | S |
-| Templates: insert date, time | at the caret | `{{date}}`, `{{time}}` in a template only | `tools.insertDate`, `tools.insertTime` | S |
+| Daily notes: settings | folder, name format, template, date folders | done (2026-11-20) | `tools.setDailyNote` | done |
+| Daily notes: neighbours *(to observe)* | previous and next daily note | done (2026-11-20): the nearest that exists | `tools.previousDailyNote`, `tools.nextDailyNote` | done |
+| Templates: insert date, time | at the caret | done (2026-11-20) | `tools.insertDate`, `tools.insertTime` | done |
 | Format converter | older syntaxes rewritten across the vault | absent | `tools.convertFormats` | M |
 | Core plugin switches | each one on or off | always on | `plugins.setCorePlugin` | M |
 | Footnotes view | list of the note's footnotes (1.9) | footnotes rendered, no view | `workspace.showFootnotes` (gap #33) | S |

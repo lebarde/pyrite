@@ -4109,3 +4109,79 @@ msgstr "上のペイン"
 #: crates/ui
 msgid "Pane Below"
 msgstr "下のペイン"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "前のデイリーノートを開く"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "次のデイリーノートを開く"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "新しいユニークノート"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "新しいユニークノートへのリンクを挿入"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "現在の日付を挿入"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "現在の時刻を挿入"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "デイリーノートの設定"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "設定 › デイリーノート"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "ユニークノートの設定"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "設定 › ユニークノート"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "デイリーノート"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "ユニークノート作成"
+
+#: crates/ui
+msgid "New file location"
+msgstr "新規ファイルの場所"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "テンプレートファイルの場所"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "ユニークな接頭辞の形式"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "デイリーノートの名前：YYYY 年、MM 月、DD 日。/ でフォルダーを作ります（YYYY/MM/YYYY-MM-DD）"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "ユニークノートの名前：分まで YYYYMMDDHHmm、秒は ss を追加"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "保存先のフォルダー。空：保管庫のルート"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "新しいノートの元になるノート。空：なし"

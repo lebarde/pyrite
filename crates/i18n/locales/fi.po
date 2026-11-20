@@ -4129,3 +4129,79 @@ msgstr "Yläpuolinen ruutu"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Alapuolinen ruutu"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Avaa edellinen päivän muistiinpano"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Avaa seuraava päivän muistiinpano"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Uusi yksilöllinen muistiinpano"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Lisää linkki uuteen yksilölliseen muistiinpanoon"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Lisää nykyinen päivämäärä"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Lisää nykyinen kellonaika"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Päivän muistiinpanon asetukset"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Asetukset › Päivän muistiinpanot"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Yksilöllisten muistiinpanojen asetukset"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Asetukset › Yksilölliset muistiinpanot"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Päivän muistiinpanot"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Yksilöllisten muistiinpanojen luoja"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Uusien tiedostojen sijainti"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Mallitiedoston sijainti"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Yksilöllisen etuliitteen muoto"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Päivän muistiinpanon nimi: YYYY vuosi, MM kuukausi, DD päivä; / tekee kansioita (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Yksilöllisen muistiinpanon nimi: YYYYMMDDHHmm minuutin tarkkuudella, lisää ss sekunteja varten"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Kansio, johon ne menevät; tyhjä: holvin juuri"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Muistiinpano, josta uusi alkaa; tyhjä: ei mitään"

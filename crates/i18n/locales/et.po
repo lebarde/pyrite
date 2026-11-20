@@ -4122,3 +4122,79 @@ msgstr "Paan üleval"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Paan all"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Ava eelmine päevamärge"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Ava järgmine päevamärge"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Uus unikaalne märge"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Lisa link uuele unikaalsele märkmele"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Lisa praegune kuupäev"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Lisa praegune kellaaeg"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Päevamärkme sätted"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Sätted › Päevamärkmed"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Unikaalsete märkmete sätted"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Sätted › Unikaalsed märkmed"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Päevamärkmed"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Unikaalsete märkmete looja"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Uute failide asukoht"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Mallifaili asukoht"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Unikaalse eesliite vorming"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Päevamärkme nimi: YYYY aasta, MM kuu, DD päev; / loob kaustad (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Unikaalse märkme nimi: YYYYMMDDHHmm minuti täpsusega, lisa ss sekundi jaoks"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Kaust, kuhu need lähevad; tühi: hoidla juur"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Märge, millest uus alustab; tühi: puudub"

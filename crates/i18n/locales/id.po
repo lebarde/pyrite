@@ -4121,3 +4121,79 @@ msgstr "Panel di atas"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Panel di bawah"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Buka catatan harian sebelumnya"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Buka catatan harian berikutnya"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Catatan unik baru"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Sisipkan tautan ke catatan unik baru"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Sisipkan tanggal saat ini"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Sisipkan waktu saat ini"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Pengaturan catatan harian"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Pengaturan › Catatan harian"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Pengaturan catatan unik"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Pengaturan › Catatan unik"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Catatan harian"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Pembuat catatan unik"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Lokasi berkas baru"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Lokasi berkas templat"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format awalan unik"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Nama catatan harian: YYYY tahun, MM bulan, DD hari; / membuat folder (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Nama catatan unik: YYYYMMDDHHmm hingga menit, tambahkan ss untuk detik"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Folder tempat mereka disimpan; kosong: akar brankas"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Catatan awal bagi yang baru; kosong: tidak ada"

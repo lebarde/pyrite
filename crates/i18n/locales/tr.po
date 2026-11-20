@@ -4123,3 +4123,79 @@ msgstr "Üstteki bölme"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Alttaki bölme"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Önceki günlük notu aç"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Sonraki günlük notu aç"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Yeni benzersiz not"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Yeni benzersiz nota bağlantı ekle"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Geçerli tarihi ekle"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Geçerli saati ekle"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Günlük not ayarları"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Ayarlar › Günlük notlar"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Benzersiz not ayarları"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Ayarlar › Benzersiz notlar"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Günlük notlar"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Benzersiz not oluşturucu"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Yeni dosyaların konumu"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Şablon dosyasının konumu"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Benzersiz önek biçimi"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Günlük notun adı: YYYY yıl, MM ay, DD gün; / klasör oluşturur (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Benzersiz notun adı: dakikaya kadar YYYYMMDDHHmm, saniye için ss ekleyin"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Gidecekleri klasör; boş: kasanın kökü"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Yenisinin başladığı not; boş: hiçbiri"

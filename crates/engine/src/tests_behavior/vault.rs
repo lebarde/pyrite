@@ -796,3 +796,66 @@ fn a_settings_file_pyrite_cant_read_is_kept_aside_not_overwritten() {
     let saved: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
     assert_eq!(saved["updateLinks"], json!(true));
 }
+
+/// Daily notes' settings (Obsidian's Daily notes plugin): their folder, a format that makes
+/// folders, a template filled the first time; the previous and next daily notes are the
+/// nearest that exist; a note that isn't one goes from today.
+#[test]
+fn daily_notes_follow_their_settings_and_go_from_day_to_day() {
+    let (dir, mut s) = temp_vault("daily-settings");
+    std::fs::create_dir_all(dir.join("Templates")).unwrap();
+    std::fs::write(dir.join("Templates/Day.md"), "# {{title}}\n{{date:dddd}}\n").unwrap();
+    let r = s
+        .run(
+            "tools.setDailyNote",
+            &json!({"folder": "Journal/", "format": "YYYY/MM/YYYY-MM-DD", "template": "Templates/Day.md"}),
+        )
+        .unwrap();
+    assert_eq!((r["folder"].as_str(), r["template"].as_str()), (Some("Journal"), Some("Templates/Day")));
+    let r = s.run("tools.setUniqueNote", &json!({"format": " "})).unwrap();
+    assert_eq!(r["format"], "YYYYMMDDHHmm", "emptied: the default");
+    let r = s.run("tools.openDailyNote", &json!({"date": "2026-11-20"})).unwrap();
+    assert_eq!(r["note"], "Journal/2026/11/2026-11-20.md");
+    assert_eq!(std::fs::read_to_string(dir.join("Journal/2026/11/2026-11-20.md")).unwrap(), "# 2026-11-20\nFriday\n");
+    for d in ["2026-11-02", "2026-12-25"] {
+        s.run("tools.openDailyNote", &json!({"date": d})).unwrap();
+    }
+    std::fs::write(dir.join("Journal/2026/11/notes.md"), "not a day").unwrap();
+    s.run("tools.openDailyNote", &json!({"date": "2026-11-20"})).unwrap();
+    let name = |s: &Session| s.tab.path.as_ref().unwrap().file_name().unwrap().to_str().unwrap().to_string();
+    s.run("tools.previousDailyNote", &json!({})).unwrap();
+    assert_eq!(name(&s), "2026-11-02.md");
+    assert!(s.run("tools.previousDailyNote", &json!({})).is_err(), "none earlier");
+    s.run("tools.nextDailyNote", &json!({})).unwrap();
+    s.run("tools.nextDailyNote", &json!({})).unwrap();
+    assert_eq!(name(&s), "2026-12-25.md");
+    assert!(s.run("tools.setDailyNote", &json!({"template": "Nowhere"})).is_ok());
+    assert!(s.run("tools.openDailyNote", &json!({"date": "2027-01-01"})).is_err(), "a template that isn't there");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Unique notes (the Unique note creator): named by the time in their folder, ` 1` when the
+/// name is taken, from their template; a link to a new one at the caret leaves the note open;
+/// the date and time at the caret in the templates' formats.
+#[test]
+fn unique_notes_and_the_date_at_the_caret() {
+    let (dir, mut s) = temp_vault("unique");
+    s.run("tools.setUniqueNote", &json!({"folder": "Inbox"})).unwrap();
+    let r = s.run("tools.newUniqueNote", &json!({"now": "2026-11-20T21:30"})).unwrap();
+    assert_eq!(r["note"], "Inbox/202611202130.md");
+    let r = s.run("tools.newUniqueNote", &json!({"now": "2026-11-20T21:30"})).unwrap();
+    assert_eq!(r["note"], "Inbox/202611202130 1.md");
+    std::fs::write(dir.join("notes/A.md"), "see ").unwrap();
+    s.run("file.open", &json!({"path": "notes/A.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let r = s.run("tools.insertUniqueLink", &json!({"now": "2026-11-21T08:00"})).unwrap();
+    assert_eq!(r["note"], "Inbox/202611210800.md");
+    assert_eq!(s.tab.doc.plain_text(), "see [[202611210800]]");
+    assert!(dir.join("Inbox/202611210800.md").exists());
+    s.run("templates.setDateFormat", &json!({"format": "DD/MM/YYYY"})).unwrap();
+    s.run("tools.insertDate", &json!({"now": "2026-11-20T21:30"})).unwrap();
+    s.run("text.insert", &json!({"text": " "})).unwrap();
+    s.run("tools.insertTime", &json!({"now": "2026-11-20T21:30"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "see [[202611210800]]20/11/2026 21:30");
+    let _ = std::fs::remove_dir_all(&dir);
+}

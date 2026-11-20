@@ -4128,3 +4128,79 @@ msgstr "Rūts augšā"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Rūts apakšā"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Atvērt iepriekšējo dienas piezīmi"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Atvērt nākamo dienas piezīmi"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Jauna unikāla piezīme"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Ievietot saiti uz jaunu unikālu piezīmi"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Ievietot pašreizējo datumu"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Ievietot pašreizējo laiku"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Dienas piezīmes iestatījumi"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Iestatījumi › Dienas piezīmes"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Unikālo piezīmju iestatījumi"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Iestatījumi › Unikālās piezīmes"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Dienas piezīmes"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Unikālo piezīmju veidotājs"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Jauno failu atrašanās vieta"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Veidnes faila atrašanās vieta"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Unikālā prefiksa formāts"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Dienas piezīmes nosaukums: YYYY gads, MM mēnesis, DD diena; / izveido mapes (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Unikālas piezīmes nosaukums: YYYYMMDDHHmm līdz minūtei, sekundei pievienojiet ss"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Mape, kurā tās nonāk; tukšs: glabātuves sakne"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Piezīme, no kuras sākas jauna; tukšs: nav"

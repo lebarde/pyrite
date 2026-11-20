@@ -4126,3 +4126,79 @@ msgstr "Վերևի վահանակը"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Ներքևի վահանակը"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Բացել նախորդ օրագրային նշումը"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Բացել հաջորդ օրագրային նշումը"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Նոր եզակի նշում"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Տեղադրել հղում նոր եզակի նշման"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Տեղադրել ընթացիկ ամսաթիվը"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Տեղադրել ընթացիկ ժամը"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Օրագրային նշման կարգավորումներ"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Կարգավորումներ › Օրագրային նշումներ"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Եզակի նշումների կարգավորումներ"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Կարգավորումներ › Եզակի նշումներ"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Օրագրային նշումներ"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Եզակի նշումների ստեղծիչ"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Նոր ֆայլերի տեղը"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Ձևանմուշի ֆայլի տեղը"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Եզակի նախածանցի ձևաչափը"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Օրագրային նշման անունը. YYYY տարի, MM ամիս, DD օր; / նշանը թղթապանակներ է ստեղծում (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Եզակի նշման անունը. YYYYMMDDHHmm՝ րոպեի ճշտությամբ, ավելացրեք ss վայրկյանի համար"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Թղթապանակը, որտեղ դրանք գնում են. դատարկ՝ պահոցի արմատը"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Նշումը, որից սկսվում է նորը. դատարկ՝ ոչ մեկը"

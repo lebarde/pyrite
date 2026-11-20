@@ -4126,3 +4126,79 @@ msgstr "Paneli sipër"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Paneli poshtë"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Hap shënimin ditor të mëparshëm"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Hap shënimin ditor të radhës"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Shënim unik i ri"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Fut lidhje te një shënim unik i ri"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Fut datën e sotme"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Fut orën e tanishme"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Rregullime të shënimit ditor"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Rregullime › Shënime ditore"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Rregullime të shënimeve unike"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Rregullime › Shënime unike"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Shënime ditore"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Krijuesi i shënimeve unike"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Vendndodhja e skedarëve të rinj"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Vendndodhja e skedarit të gjedhes"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Formati i parashtesës unike"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Emri i shënimit ditor: YYYY viti, MM muaji, DD dita; / krijon dosje (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Emri i një shënimi unik: YYYYMMDDHHmm deri në minutë, shtoni ss për sekondën"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Dosja ku shkojnë; bosh: rrënja e kasafortës"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Shënimi nga nis një i ri; bosh: asnjë"

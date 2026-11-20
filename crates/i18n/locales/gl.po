@@ -4125,3 +4125,79 @@ msgstr "Panel de arriba"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Panel de abaixo"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Abrir a nota diaria anterior"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Abrir a nota diaria seguinte"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nova nota única"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Inserir unha ligazón a unha nova nota única"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Inserir a data actual"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Inserir a hora actual"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Configuración da nota diaria"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Configuración › Notas diarias"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Configuración das notas únicas"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Configuración › Notas únicas"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Notas diarias"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Creador de notas únicas"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Localización dos ficheiros novos"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Localización do ficheiro de modelo"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Formato do prefixo único"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "O nome da nota diaria: YYYY ano, MM mes, DD día; unha / crea cartafoles (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "O nome dunha nota única: YYYYMMDDHHmm ata o minuto, engade ss para o segundo"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "O cartafol onde van; baleiro: a raíz da caixa forte"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "A nota da que parte unha nova; baleiro: ningunha"

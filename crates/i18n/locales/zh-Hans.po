@@ -4107,3 +4107,79 @@ msgstr "上方窗格"
 #: crates/ui
 msgid "Pane Below"
 msgstr "下方窗格"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "打开上一篇日记"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "打开下一篇日记"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "新建唯一笔记"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "插入指向新唯一笔记的链接"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "插入当前日期"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "插入当前时间"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "日记设置"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "设置 › 日记"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "唯一笔记设置"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "设置 › 唯一笔记"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "日记"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "唯一笔记创建器"
+
+#: crates/ui
+msgid "New file location"
+msgstr "新文件位置"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "模板文件位置"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "唯一前缀格式"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "日记的名称：YYYY 年，MM 月，DD 日；/ 会建立文件夹（YYYY/MM/YYYY-MM-DD）"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "唯一笔记的名称：精确到分钟为 YYYYMMDDHHmm，加上 ss 精确到秒"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "存放它们的文件夹；留空：仓库根目录"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "新笔记所基于的笔记；留空：无"

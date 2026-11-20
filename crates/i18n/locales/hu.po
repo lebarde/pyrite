@@ -4127,3 +4127,79 @@ msgstr "Felső panel"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Alsó panel"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Az előző napi jegyzet megnyitása"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "A következő napi jegyzet megnyitása"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Új egyedi jegyzet"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Hivatkozás beszúrása új egyedi jegyzetre"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Mai dátum beszúrása"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Pontos idő beszúrása"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Napi jegyzet beállításai"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Beállítások › Napi jegyzetek"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Egyedi jegyzetek beállításai"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Beállítások › Egyedi jegyzetek"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Napi jegyzetek"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Egyedijegyzet-készítő"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Új fájlok helye"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "A sablonfájl helye"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Egyedi előtag formátuma"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "A napi jegyzet neve: YYYY év, MM hónap, DD nap; a / mappákat hoz létre (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Egyedi jegyzet neve: YYYYMMDDHHmm percre pontosan, a másodperchez adja hozzá: ss"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "A mappa, ahová kerülnek; üres: a széf gyökere"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "A jegyzet, amelyből egy új indul; üres: nincs"

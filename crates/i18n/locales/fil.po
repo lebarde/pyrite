@@ -4131,3 +4131,79 @@ msgstr "Pane sa itaas"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Pane sa ibaba"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Buksan ang nakaraang pang-araw-araw na tala"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Buksan ang susunod na pang-araw-araw na tala"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Bagong natatanging tala"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Ipasok ang link sa bagong natatanging tala"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Ipasok ang kasalukuyang petsa"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Ipasok ang kasalukuyang oras"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Mga setting ng pang-araw-araw na tala"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Mga setting › Mga pang-araw-araw na tala"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Mga setting ng natatanging tala"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Mga setting › Mga natatanging tala"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Mga pang-araw-araw na tala"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Tagalikha ng natatanging tala"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Lokasyon ng bagong file"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Lokasyon ng file ng template"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format ng natatanging prefix"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Pangalan ng pang-araw-araw na tala: YYYY taon, MM buwan, DD araw; ang / ay gumagawa ng folder (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Pangalan ng natatanging tala: YYYYMMDDHHmm hanggang minuto, idagdag ang ss para sa segundo"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Ang folder kung saan sila mapupunta; walang laman: ang ugat ng vault"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Ang tala na pagmumulan ng bago; walang laman: wala"

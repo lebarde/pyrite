@@ -4127,3 +4127,79 @@ msgstr "Панэль зверху"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Панэль знізу"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Адкрыць папярэднюю нататку дня"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Адкрыць наступную нататку дня"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Новая ўнікальная нататка"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Уставіць спасылку на новую ўнікальную нататку"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Уставіць бягучую дату"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Уставіць бягучы час"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Налады нататкі дня"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Налады › Нататкі дня"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Налады ўнікальных нататак"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Налады › Унікальныя нататкі"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Нататкі дня"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Стварэнне ўнікальных нататак"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Месца новых файлаў"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Месца файла шаблону"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Фармат унікальнага прэфікса"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Назва нататкі дня: YYYY год, MM месяц, DD дзень; / стварае папкі (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Назва ўнікальнай нататкі: YYYYMMDDHHmm да хвіліны, дадайце ss для секунды"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Папка, у якую яны трапляюць; пуста: корань сховішча"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Нататка, з якой пачынаецца новая; пуста: няма"

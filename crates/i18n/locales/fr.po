@@ -4228,3 +4228,79 @@ msgstr "Volet au-dessus"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Volet en dessous"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Ouvrir la note du jour précédente"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Ouvrir la note du jour suivante"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nouvelle note unique"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Insérer un lien vers une nouvelle note unique"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Insérer la date du jour"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Insérer l'heure actuelle"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Réglages de la note du jour"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Réglages › Notes du jour"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Réglages des notes uniques"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Réglages › Notes uniques"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Notes du jour"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Créateur de notes uniques"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Emplacement des nouveaux fichiers"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Emplacement du fichier modèle"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format du préfixe unique"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Le nom de la note du jour : YYYY année, MM mois, DD jour ; une / crée des dossiers (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Le nom d'une note unique : YYYYMMDDHHmm à la minute près, ajoutez ss pour la seconde"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Le dossier où elles vont ; vide : la racine du coffre"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "La note dont part une nouvelle ; vide : aucune"

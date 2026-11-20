@@ -4128,3 +4128,79 @@ msgstr "Subfinestra de dalt"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Subfinestra de baix"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Obre la nota diària anterior"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Obre la nota diària següent"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nota única nova"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Insereix un enllaç a una nota única nova"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Insereix la data actual"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Insereix l'hora actual"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Configuració de la nota diària"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Configuració › Notes diàries"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Configuració de les notes úniques"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Configuració › Notes úniques"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Notes diàries"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Creador de notes úniques"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Ubicació dels fitxers nous"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Ubicació del fitxer de plantilla"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format del prefix únic"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "El nom de la nota diària: YYYY any, MM mes, DD dia; una / crea carpetes (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "El nom d'una nota única: YYYYMMDDHHmm fins al minut, afegiu ss per al segon"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "La carpeta on van; buit: l'arrel de la caixa forta"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "La nota de la qual parteix una de nova; buit: cap"

@@ -4129,3 +4129,79 @@ msgstr "Panoul de deasupra"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Panoul de dedesubt"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Deschide nota zilnică anterioară"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Deschide nota zilnică următoare"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Notă unică nouă"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Inserează un link către o notă unică nouă"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Inserează data curentă"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Inserează ora curentă"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Setările notei zilnice"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Setări › Note zilnice"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Setările notelor unice"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Setări › Note unice"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Note zilnice"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Creator de note unice"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Locația fișierelor noi"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Locația fișierului șablon"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Formatul prefixului unic"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Numele notei zilnice: YYYY an, MM lună, DD zi; o / creează dosare (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Numele unei note unice: YYYYMMDDHHmm până la minut, adăugați ss pentru secundă"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Dosarul în care ajung; gol: rădăcina seifului"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Nota de la care pornește una nouă; gol: niciuna"

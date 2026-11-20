@@ -178,6 +178,16 @@ pub fn describe(s: &Session) -> Value {
             text("dateFormat", "Date format", "{{date}} in a template: YYYY year, MM month, DD day, dddd weekday, MMMM month name", &o.date_format, "templates.setDateFormat", "format", "YYYY-MM-DD"),
             text("timeFormat", "Time format", "{{time}} in a template: HH hours, mm minutes, ss seconds", &o.time_format, "templates.setTimeFormat", "format", "HH:mm"),
         ]},
+        {"id": "dailyNotes", "label": "Daily notes", "settings": [
+            text("dailyFormat", "Date format", "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)", &o.daily_format, "tools.setDailyNote", "format", crate::options::DAILY_FORMAT),
+            text("dailyFolder", "New file location", "The folder they go in; empty: the vault's root", &o.daily_folder, "tools.setDailyNote", "folder", "Journal"),
+            text("dailyTemplate", "Template file location", "The note a new one starts from; empty: none", &o.daily_template, "tools.setDailyNote", "template", "Templates/Daily"),
+        ]},
+        {"id": "uniqueNotes", "label": "Unique note creator", "settings": [
+            text("uniqueFormat", "Unique prefix format", "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second", &o.unique_format, "tools.setUniqueNote", "format", crate::options::UNIQUE_FORMAT),
+            text("uniqueFolder", "New file location", "The folder they go in; empty: the vault's root", &o.unique_folder, "tools.setUniqueNote", "folder", "Inbox"),
+            text("uniqueTemplate", "Template file location", "The note a new one starts from; empty: none", &o.unique_template, "tools.setUniqueNote", "template", "Templates/Unique"),
+        ]},
         {"id": "recovery", "label": "File recovery", "settings": [
             {"id": "snapshotMinutes", "label": "Snapshot interval", "doc": "Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them", "kind": "number", "value": o.snapshot_minutes, "min": 0, "max": crate::options::MAX_SNAPSHOT_MINUTES, "unit": "min", "command": "recovery.setInterval", "param": "minutes"},
             {"id": "snapshotDays", "label": "History length", "doc": "Days a snapshot is kept", "kind": "number", "value": o.snapshot_days, "min": 1, "max": crate::options::MAX_SNAPSHOT_DAYS, "unit": "days", "command": "recovery.setKeepDays", "param": "days"},

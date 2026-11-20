@@ -4114,3 +4114,79 @@ msgstr "החלונית למעלה"
 #: crates/ui
 msgid "Pane Below"
 msgstr "החלונית למטה"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "פתיחת הפתק היומי הקודם"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "פתיחת הפתק היומי הבא"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "פתק ייחודי חדש"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "הוספת קישור לפתק ייחודי חדש"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "הוספת התאריך הנוכחי"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "הוספת השעה הנוכחית"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "הגדרות הפתק היומי"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "הגדרות › פתקים יומיים"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "הגדרות פתקים ייחודיים"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "הגדרות › פתקים ייחודיים"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "פתקים יומיים"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "יוצר פתקים ייחודיים"
+
+#: crates/ui
+msgid "New file location"
+msgstr "מיקום קבצים חדשים"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "מיקום קובץ התבנית"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "תבנית הקידומת הייחודית"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "שם הפתק היומי: YYYY שנה, MM חודש, DD יום; / יוצר תיקיות (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "שם של פתק ייחודי: YYYYMMDDHHmm עד הדקה, הוסיפו ss לשנייה"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "התיקייה שאליה הם נכנסים; ריק: שורש הכספת"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "הפתק שממנו מתחיל פתק חדש; ריק: אין"

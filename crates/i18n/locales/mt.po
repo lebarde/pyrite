@@ -4135,3 +4135,79 @@ msgstr "Il-panew ta' fuq"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Il-panew ta' taħt"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Iftaħ in-nota tal-jum ta' qabel"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Iftaħ in-nota tal-jum ta' wara"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nota unika ġdida"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Daħħal link għal nota unika ġdida"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Daħħal id-data tal-lum"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Daħħal il-ħin attwali"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Settings tan-nota tal-jum"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Settings › Noti tal-jum"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Settings tan-noti uniċi"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Settings › Noti uniċi"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Noti tal-jum"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Kreatur tan-noti uniċi"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Post tal-fajls ġodda"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Post tal-fajl tal-mudell"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format tal-prefiss uniku"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "L-isem tan-nota tal-jum: YYYY sena, MM xahar, DD jum; / tagħmel folders (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "L-isem ta' nota unika: YYYYMMDDHHmm sal-minuta, żid ss għas-sekonda"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Il-folder fejn imorru; vojt: l-għerq tal-kaxxaforti"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "In-nota li minnha tibda waħda ġdida; vojt: xejn"

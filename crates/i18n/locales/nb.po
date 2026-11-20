@@ -4121,3 +4121,79 @@ msgstr "Ruten over"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Ruten under"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Åpne forrige dagsnotat"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Åpne neste dagsnotat"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nytt unikt notat"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Sett inn lenke til nytt unikt notat"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Sett inn dagens dato"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Sett inn klokkeslett"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Innstillinger for dagsnotat"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Innstillinger › Dagsnotater"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Innstillinger for unike notater"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Innstillinger › Unike notater"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Dagsnotater"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Oppretter av unike notater"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Plassering av nye filer"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Plassering av malfil"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format for unikt prefiks"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Dagsnotatets navn: YYYY år, MM måned, DD dag; en / lager mapper (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Et unikt notats navn: YYYYMMDDHHmm til minuttet, legg til ss for sekundet"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Mappen de legges i; tom: hvelvets rot"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Notatet et nytt starter fra; tom: ingen"

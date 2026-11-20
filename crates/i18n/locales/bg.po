@@ -4129,3 +4129,79 @@ msgstr "Панелът отгоре"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Панелът отдолу"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Отваряне на предишната дневна бележка"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Отваряне на следващата дневна бележка"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Нова уникална бележка"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Вмъкване на връзка към нова уникална бележка"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Вмъкване на текущата дата"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Вмъкване на текущия час"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Настройки на дневната бележка"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Настройки › Дневни бележки"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Настройки на уникалните бележки"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Настройки › Уникални бележки"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Дневни бележки"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Създаване на уникални бележки"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Местоположение на новите файлове"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Местоположение на файла с шаблона"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Формат на уникалния префикс"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Името на дневната бележка: YYYY година, MM месец, DD ден; / създава папки (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Името на уникалната бележка: YYYYMMDDHHmm до минута, добавете ss за секундата"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Папката, в която отиват; празно: коренът на хранилището"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Бележката, от която започва нова; празно: няма"

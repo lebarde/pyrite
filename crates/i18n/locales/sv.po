@@ -4126,3 +4126,79 @@ msgstr "Rutan ovanför"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Rutan nedanför"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Öppna föregående dagsanteckning"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Öppna nästa dagsanteckning"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Ny unik anteckning"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Infoga länk till ny unik anteckning"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Infoga dagens datum"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Infoga aktuell tid"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Inställningar för dagsanteckning"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Inställningar › Dagsanteckningar"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Inställningar för unika anteckningar"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Inställningar › Unika anteckningar"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Dagsanteckningar"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Skapare av unika anteckningar"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Plats för nya filer"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Plats för mallfil"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format för unikt prefix"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Dagsanteckningens namn: YYYY år, MM månad, DD dag; ett / skapar mappar (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "En unik antecknings namn: YYYYMMDDHHmm på minuten, lägg till ss för sekunden"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Mappen de hamnar i; tomt: valvets rot"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Anteckningen en ny utgår från; tomt: ingen"

@@ -4117,3 +4117,79 @@ msgstr "Khung phía trên"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Khung phía dưới"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Mở ghi chú hằng ngày trước"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Mở ghi chú hằng ngày sau"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Ghi chú duy nhất mới"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Chèn liên kết đến ghi chú duy nhất mới"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Chèn ngày hiện tại"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Chèn giờ hiện tại"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Cài đặt ghi chú hằng ngày"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Cài đặt › Ghi chú hằng ngày"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Cài đặt ghi chú duy nhất"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Cài đặt › Ghi chú duy nhất"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Ghi chú hằng ngày"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Tạo ghi chú duy nhất"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Vị trí tệp mới"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Vị trí tệp mẫu"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Định dạng tiền tố duy nhất"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Tên ghi chú hằng ngày: YYYY năm, MM tháng, DD ngày; dấu / tạo thư mục (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Tên ghi chú duy nhất: YYYYMMDDHHmm đến phút, thêm ss cho giây"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Thư mục chứa chúng; để trống: gốc của kho"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Ghi chú mà ghi chú mới bắt đầu từ đó; để trống: không có"

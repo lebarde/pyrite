@@ -4123,3 +4123,79 @@ msgstr "ზედა პანელი"
 #: crates/ui
 msgid "Pane Below"
 msgstr "ქვედა პანელი"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "წინა დღიური ჩანაწერის გახსნა"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "შემდეგი დღიური ჩანაწერის გახსნა"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "ახალი უნიკალური ჩანაწერი"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "ბმულის ჩასმა ახალ უნიკალურ ჩანაწერზე"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "მიმდინარე თარიღის ჩასმა"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "მიმდინარე დროის ჩასმა"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "დღიური ჩანაწერის პარამეტრები"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "პარამეტრები › დღიური ჩანაწერები"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "უნიკალური ჩანაწერების პარამეტრები"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "პარამეტრები › უნიკალური ჩანაწერები"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "დღიური ჩანაწერები"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "უნიკალური ჩანაწერების შემქმნელი"
+
+#: crates/ui
+msgid "New file location"
+msgstr "ახალი ფაილების მდებარეობა"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "შაბლონის ფაილის მდებარეობა"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "უნიკალური პრეფიქსის ფორმატი"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "დღიური ჩანაწერის სახელი: YYYY წელი, MM თვე, DD დღე; / ქმნის საქაღალდეებს (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "უნიკალური ჩანაწერის სახელი: YYYYMMDDHHmm წუთამდე, წამისთვის დაამატეთ ss"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "საქაღალდე, სადაც ისინი ინახება; ცარიელი: საცავის ფესვი"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "ჩანაწერი, საიდანაც იწყება ახალი; ცარიელი: არცერთი"

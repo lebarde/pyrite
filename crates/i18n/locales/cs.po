@@ -4126,3 +4126,79 @@ msgstr "Panel nahoře"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Panel dole"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Otevřít předchozí denní poznámku"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Otevřít další denní poznámku"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nová jedinečná poznámka"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Vložit odkaz na novou jedinečnou poznámku"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Vložit aktuální datum"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Vložit aktuální čas"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Nastavení denní poznámky"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Nastavení › Denní poznámky"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Nastavení jedinečných poznámek"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Nastavení › Jedinečné poznámky"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Denní poznámky"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Tvůrce jedinečných poznámek"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Umístění nových souborů"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Umístění souboru šablony"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Formát jedinečné předpony"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Název denní poznámky: YYYY rok, MM měsíc, DD den; / vytváří složky (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Název jedinečné poznámky: YYYYMMDDHHmm na minutu, přidejte ss pro sekundu"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Složka, do které patří; prázdné: kořen trezoru"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Poznámka, ze které nová vychází; prázdné: žádná"

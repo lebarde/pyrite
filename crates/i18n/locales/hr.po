@@ -4129,3 +4129,79 @@ msgstr "Okno iznad"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Okno ispod"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Otvori prethodnu dnevnu bilješku"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Otvori sljedeću dnevnu bilješku"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nova jedinstvena bilješka"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Umetni poveznicu na novu jedinstvenu bilješku"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Umetni trenutni datum"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Umetni trenutno vrijeme"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Postavke dnevne bilješke"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Postavke › Dnevne bilješke"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Postavke jedinstvenih bilješki"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Postavke › Jedinstvene bilješke"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Dnevne bilješke"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Stvaratelj jedinstvenih bilješki"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Mjesto novih datoteka"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Mjesto datoteke predloška"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format jedinstvenog prefiksa"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Naziv dnevne bilješke: YYYY godina, MM mjesec, DD dan; / stvara mape (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Naziv jedinstvene bilješke: YYYYMMDDHHmm do minute, dodajte ss za sekundu"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Mapa u koju idu; prazno: korijen trezora"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Bilješka od koje nova počinje; prazno: nijedna"

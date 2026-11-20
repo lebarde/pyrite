@@ -4108,3 +4108,79 @@ msgstr "위쪽 창"
 #: crates/ui
 msgid "Pane Below"
 msgstr "아래쪽 창"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "이전 일일 노트 열기"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "다음 일일 노트 열기"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "새 고유 노트"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "새 고유 노트 링크 삽입"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "현재 날짜 삽입"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "현재 시간 삽입"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "일일 노트 설정"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "설정 › 일일 노트"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "고유 노트 설정"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "설정 › 고유 노트"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "일일 노트"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "고유 노트 만들기"
+
+#: crates/ui
+msgid "New file location"
+msgstr "새 파일 위치"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "템플릿 파일 위치"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "고유 접두사 형식"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "일일 노트의 이름: YYYY 연도, MM 월, DD 일; /는 폴더를 만듭니다 (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "고유 노트의 이름: 분 단위까지 YYYYMMDDHHmm, 초는 ss 추가"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "저장할 폴더; 비우면 보관함의 루트"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "새 노트가 시작될 노트; 비우면 없음"

@@ -4126,3 +4126,79 @@ msgstr "اللوحة في الأعلى"
 #: crates/ui
 msgid "Pane Below"
 msgstr "اللوحة في الأسفل"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "فتح الملاحظة اليومية السابقة"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "فتح الملاحظة اليومية التالية"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "ملاحظة فريدة جديدة"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "إدراج رابط إلى ملاحظة فريدة جديدة"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "إدراج التاريخ الحالي"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "إدراج الوقت الحالي"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "إعدادات الملاحظة اليومية"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "الإعدادات › الملاحظات اليومية"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "إعدادات الملاحظات الفريدة"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "الإعدادات › الملاحظات الفريدة"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "الملاحظات اليومية"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "منشئ الملاحظات الفريدة"
+
+#: crates/ui
+msgid "New file location"
+msgstr "موقع الملفات الجديدة"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "موقع ملف القالب"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "تنسيق البادئة الفريدة"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "اسم الملاحظة اليومية: YYYY السنة، MM الشهر، DD اليوم؛ الشرطة / تصنع مجلدات (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "اسم الملاحظة الفريدة: YYYYMMDDHHmm حتى الدقيقة، أضف ss للثانية"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "المجلد الذي توضع فيه؛ فارغ: جذر الخزنة"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "الملاحظة التي تبدأ منها الجديدة؛ فارغ: لا شيء"

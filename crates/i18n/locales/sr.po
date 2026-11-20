@@ -4128,3 +4128,79 @@ msgstr "Окно изнад"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Окно испод"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Отвори претходну дневну белешку"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Отвори следећу дневну белешку"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Нова јединствена белешка"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Уметни везу ка новој јединственој белешци"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Уметни тренутни датум"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Уметни тренутно време"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Подешавања дневне белешке"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Подешавања › Дневне белешке"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Подешавања јединствених белешки"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Подешавања › Јединствене белешке"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Дневне белешке"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Креатор јединствених белешки"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Место нових датотека"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Место датотеке шаблона"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Формат јединственог префикса"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Назив дневне белешке: YYYY година, MM месец, DD дан; / прави фасцикле (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Назив јединствене белешке: YYYYMMDDHHmm до минута, додајте ss за секунду"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Фасцикла у коју иду; празно: корен трезора"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Белешка од које нова почиње; празно: ниједна"

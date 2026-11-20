@@ -4128,3 +4128,79 @@ msgstr "Paneel erboven"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Paneel eronder"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Vorige dagnotitie openen"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Volgende dagnotitie openen"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nieuwe unieke notitie"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Link naar nieuwe unieke notitie invoegen"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Huidige datum invoegen"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Huidige tijd invoegen"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Instellingen voor dagnotities"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Instellingen › Dagnotities"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Instellingen voor unieke notities"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Instellingen › Unieke notities"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Dagnotities"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Unieke notities maken"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Locatie van nieuwe bestanden"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Locatie van het sjabloonbestand"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Notatie van het unieke voorvoegsel"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "De naam van de dagnotitie: YYYY jaar, MM maand, DD dag; een / maakt mappen (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "De naam van een unieke notitie: YYYYMMDDHHmm tot op de minuut, voeg ss toe voor de seconde"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "De map waarin ze komen; leeg: de hoofdmap van de kluis"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "De notitie waarmee een nieuwe begint; leeg: geen"

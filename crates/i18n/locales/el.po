@@ -4132,3 +4132,79 @@ msgstr "Τμήμα επάνω"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Τμήμα κάτω"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Άνοιγμα της προηγούμενης ημερήσιας σημείωσης"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Άνοιγμα της επόμενης ημερήσιας σημείωσης"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Νέα μοναδική σημείωση"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Εισαγωγή συνδέσμου σε νέα μοναδική σημείωση"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Εισαγωγή τρέχουσας ημερομηνίας"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Εισαγωγή τρέχουσας ώρας"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Ρυθμίσεις ημερήσιας σημείωσης"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Ρυθμίσεις › Ημερήσιες σημειώσεις"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Ρυθμίσεις μοναδικών σημειώσεων"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Ρυθμίσεις › Μοναδικές σημειώσεις"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Ημερήσιες σημειώσεις"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Δημιουργός μοναδικών σημειώσεων"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Θέση νέων αρχείων"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Θέση αρχείου προτύπου"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Μορφή μοναδικού προθέματος"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Το όνομα της ημερήσιας σημείωσης: YYYY έτος, MM μήνας, DD ημέρα· η / φτιάχνει φακέλους (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Το όνομα μιας μοναδικής σημείωσης: YYYYMMDDHHmm ως το λεπτό, προσθέστε ss για το δευτερόλεπτο"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Ο φάκελος όπου μπαίνουν· κενό: η ρίζα του θησαυροφυλακίου"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Η σημείωση από την οποία ξεκινά μια νέα· κενό: καμία"

@@ -4119,3 +4119,79 @@ msgstr "Anak tetingkap di atas"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Anak tetingkap di bawah"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Buka nota harian sebelumnya"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Buka nota harian seterusnya"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nota unik baharu"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Sisipkan pautan ke nota unik baharu"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Sisipkan tarikh semasa"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Sisipkan masa semasa"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Tetapan nota harian"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Tetapan › Nota harian"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Tetapan nota unik"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Tetapan › Nota unik"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Nota harian"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Pencipta nota unik"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Lokasi fail baharu"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Lokasi fail templat"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format awalan unik"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Nama nota harian: YYYY tahun, MM bulan, DD hari; / membuat folder (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Nama nota unik: YYYYMMDDHHmm hingga minit, tambah ss untuk saat"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Folder tempat ia disimpan; kosong: akar brankas"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Nota permulaan bagi yang baharu; kosong: tiada"

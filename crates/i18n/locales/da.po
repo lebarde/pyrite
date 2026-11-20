@@ -4120,3 +4120,79 @@ msgstr "Ruden ovenfor"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Ruden nedenfor"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Åbn forrige dagsnote"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Åbn næste dagsnote"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Ny unik note"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Indsæt link til ny unik note"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Indsæt dags dato"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Indsæt klokkeslæt"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Indstillinger for dagsnoter"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Indstillinger › Dagsnoter"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Indstillinger for unikke noter"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Indstillinger › Unikke noter"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Dagsnoter"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Opretter af unikke noter"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Placering af nye filer"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Placering af skabelonfil"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format for unikt præfiks"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Dagsnotens navn: YYYY år, MM måned, DD dag; en / laver mapper (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "En unik notes navn: YYYYMMDDHHmm til minuttet, tilføj ss for sekundet"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Mappen, de lægges i; tom: boksens rod"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Noten, en ny starter fra; tom: ingen"

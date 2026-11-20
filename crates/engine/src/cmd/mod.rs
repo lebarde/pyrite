@@ -11,6 +11,7 @@ pub mod canvas_edit;
 pub mod canvas_files;
 pub mod caret;
 pub mod cursors;
+pub mod dated;
 pub mod document;
 pub mod edit;
 pub mod explorer;
@@ -87,6 +88,7 @@ pub fn registry() -> Registry {
     v.extend(file::specs());
     v.extend(explorer::specs());
     v.extend(tools::specs());
+    v.extend(dated::specs());
     v.extend(workspace::specs());
     v.extend(appearance::specs());
     v.extend(settings::specs());

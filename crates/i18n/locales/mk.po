@@ -4127,3 +4127,79 @@ msgstr "Панел горе"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Панел долу"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Отвори ја претходната дневна белешка"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Отвори ја следната дневна белешка"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Нова единствена белешка"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Вметни врска до нова единствена белешка"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Вметни го тековниот датум"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Вметни го тековното време"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Поставки за дневна белешка"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Поставки › Дневни белешки"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Поставки за единствени белешки"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Поставки › Единствени белешки"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Дневни белешки"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Создавач на единствени белешки"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Место на новите датотеки"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Место на датотеката со шаблон"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Формат на единствениот префикс"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Името на дневната белешка: YYYY година, MM месец, DD ден; / прави папки (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Името на единствена белешка: YYYYMMDDHHmm до минута, додајте ss за секундата"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Папката во која одат; празно: коренот на трезорот"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Белешката од која почнува нова; празно: ниедна"

@@ -4128,3 +4128,79 @@ msgstr "Goiko panela"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Beheko panela"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Ireki aurreko eguneroko oharra"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Ireki hurrengo eguneroko oharra"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Ohar bakar berria"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Txertatu ohar bakar berri baterako esteka"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Txertatu uneko data"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Txertatu uneko ordua"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Eguneroko oharraren ezarpenak"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Ezarpenak › Eguneroko oharrak"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Ohar bakarren ezarpenak"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Ezarpenak › Ohar bakarrak"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Eguneroko oharrak"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Ohar bakarren sortzailea"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Fitxategi berrien kokapena"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Txantiloi-fitxategiaren kokapena"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Aurrizki bakarraren formatua"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Eguneroko oharraren izena: YYYY urtea, MM hilabetea, DD eguna; / batek karpetak sortzen ditu (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Ohar bakar baten izena: YYYYMMDDHHmm minutura arte, gehitu ss segundorako"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Zein karpetatan doazen; hutsik: kutxa gotorraren erroa"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Berri bat abiatzen den oharra; hutsik: bat ere ez"

@@ -4139,3 +4139,79 @@ msgstr "An pána thuas"
 #: crates/ui
 msgid "Pane Below"
 msgstr "An pána thíos"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Oscail an nóta laethúil roimhe seo"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Oscail an chéad nóta laethúil eile"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nóta uathúil nua"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Cuir isteach nasc chuig nóta uathúil nua"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Cuir isteach an dáta reatha"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Cuir isteach an t-am reatha"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Socruithe an nóta laethúil"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Socruithe › Nótaí laethúla"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Socruithe na nótaí uathúla"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Socruithe › Nótaí uathúla"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Nótaí laethúla"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Cruthaitheoir nótaí uathúla"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Suíomh na gcomhad nua"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Suíomh chomhad an teimpléid"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Formáid an réimír uathúil"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Ainm an nóta laethúil: YYYY bliain, MM mí, DD lá; déanann / fillteáin (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Ainm nóta uathúil: YYYYMMDDHHmm go dtí an nóiméad, cuir ss leis don soicind"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "An fillteán ina dtéann siad; folamh: fréamh an chruinneacháin"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "An nóta óna dtosaíonn ceann nua; folamh: dada"

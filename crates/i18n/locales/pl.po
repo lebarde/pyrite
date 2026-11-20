@@ -4127,3 +4127,79 @@ msgstr "Panel powyżej"
 #: crates/ui
 msgid "Pane Below"
 msgstr "Panel poniżej"
+
+#: label tools.previousDailyNote
+msgid "Open Previous Daily Note"
+msgstr "Otwórz poprzednią notatkę dzienną"
+
+#: label tools.nextDailyNote
+msgid "Open Next Daily Note"
+msgstr "Otwórz następną notatkę dzienną"
+
+#: label tools.newUniqueNote
+msgid "New Unique Note"
+msgstr "Nowa unikalna notatka"
+
+#: label tools.insertUniqueLink
+msgid "Insert Link to New Unique Note"
+msgstr "Wstaw link do nowej unikalnej notatki"
+
+#: label tools.insertDate
+msgid "Insert Current Date"
+msgstr "Wstaw bieżącą datę"
+
+#: label tools.insertTime
+msgid "Insert Current Time"
+msgstr "Wstaw bieżącą godzinę"
+
+#: label tools.setDailyNote
+msgid "Daily Note Settings"
+msgstr "Ustawienia notatki dziennej"
+
+#: crates/ui
+msgid "Settings › Daily notes"
+msgstr "Ustawienia › Notatki dzienne"
+
+#: label tools.setUniqueNote
+msgid "Unique Note Settings"
+msgstr "Ustawienia unikalnych notatek"
+
+#: crates/ui
+msgid "Settings › Unique notes"
+msgstr "Ustawienia › Unikalne notatki"
+
+#: crates/ui
+msgid "Daily notes"
+msgstr "Notatki dzienne"
+
+#: crates/ui
+msgid "Unique note creator"
+msgstr "Tworzenie unikalnych notatek"
+
+#: crates/ui
+msgid "New file location"
+msgstr "Położenie nowych plików"
+
+#: crates/ui
+msgid "Template file location"
+msgstr "Położenie pliku szablonu"
+
+#: crates/ui
+msgid "Unique prefix format"
+msgstr "Format unikalnego prefiksu"
+
+#: crates/ui
+msgid "The daily note's name: YYYY year, MM month, DD day; a / makes folders (YYYY/MM/YYYY-MM-DD)"
+msgstr "Nazwa notatki dziennej: YYYY rok, MM miesiąc, DD dzień; / tworzy foldery (YYYY/MM/YYYY-MM-DD)"
+
+#: crates/ui
+msgid "A unique note's name: YYYYMMDDHHmm to the minute, add ss for the second"
+msgstr "Nazwa unikalnej notatki: YYYYMMDDHHmm z dokładnością do minuty, dodaj ss dla sekund"
+
+#: crates/ui
+msgid "The folder they go in; empty: the vault's root"
+msgstr "Folder, do którego trafiają; puste: katalog główny sejfu"
+
+#: crates/ui
+msgid "The note a new one starts from; empty: none"
+msgstr "Notatka, od której zaczyna się nowa; puste: brak"

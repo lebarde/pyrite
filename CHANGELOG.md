@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-20 | Arabic and Hebrew in the PDF export and a canvas's picture (#34): a line's words in the order they show, a right-to-left paragraph from the right, Arabic in Noto Sans Arabic with its letters joined (shaped by harfrust, the shaper egui uses: `pyrite_render::shape`; the PDF writes the shaped glyphs with their moves, `TJ`). New direct dependency of `pyrite-render`: `harfrust` (already in the tree through egui) |
 | 2026-11-20 | An Arabic word cut by two styles (half of it bold) keeps its letters joined (#34): each part is shaped with a joiner (U+200D) where it meets the other |
 | 2026-11-20 | Right-to-left text in text fields (#34): the focused field's caret and selection go where its characters show, a click or a drag lands where it points, Left and Right move the way the text goes (`ui::bidi::field`, mending egui's `TextEdit` once the frame is painted: every field at once) |
 | 2026-11-20 | **The window mirrored in Arabic and Hebrew** (#34, as Obsidian 1.15.1 does): the left panel and the ribbon on the right, the backlinks on the left, the title bar and the tabs turned (Back pointing right; minimize, maximize and close stay at the right), the ribbon, the format bar, the status bar, panel rows (indent and chevrons), menus, the palette, dialogs and text fields from the right; the theme's boxes outside a note turned (`ComputedStyle::mirrored` in `Look::style`); notes keep their lines' own way (`ui::mirror`) |

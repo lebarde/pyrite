@@ -300,9 +300,11 @@ impl Pixmap {
     }
 }
 
-/// A font to write with: its face, parsed once.
+/// A font to write with: its face, parsed once, and the face for the Arabic letters it lacks.
 pub struct Font {
     face: Face<'static>,
+    data: &'static [u8],
+    arabic: Option<(Face<'static>, &'static [u8])>,
 }
 
 /// A glyph's outline, scaled and placed.
@@ -333,11 +335,67 @@ impl OutlineBuilder for Outline<'_> {
 
 impl Font {
     pub fn new(data: &'static [u8]) -> Option<Font> {
-        Face::parse(data, 0).ok().map(|face| Font { face })
+        Face::parse(data, 0).ok().map(|face| Font { face, data, arabic: None })
+    }
+
+    /// The same font, with `data` for the Arabic letters it lacks.
+    pub fn with_arabic(mut self, data: &'static [u8]) -> Font {
+        self.arabic = Face::parse(data, 0).ok().map(|f| (f, data));
+        self
+    }
+
+    /// A line's pieces as they show, from the left (Unicode's bidirectional algorithm: a line
+    /// goes its first strong character's way), each with its glyphs, already placed: (glyph,
+    /// x and y from the pen in font units, which face) and its advance in font units of the
+    /// main face. Right-to-left pieces are shaped (Arabic letters joined).
+    fn shown(&self, text: &str) -> Vec<(Vec<(GlyphId, f32, f32, bool)>, f32)> {
+        let em = f32::from(self.face.units_per_em().max(1));
+        let mut out = Vec::new();
+        for (r, rtl) in pyrite_render::shape::visual_runs(text, None) {
+            let Some(run) = text.get(r) else { continue };
+            // The Arabic face for a run of letters the main face lacks.
+            let lacks = run.chars().any(|c| c.is_alphabetic() && self.face.glyph_index(c).is_none());
+            let other = self.arabic.as_ref().filter(|(f, _)| lacks && run.chars().any(|c| f.glyph_index(c).is_some()));
+            let (face, data) = other.map_or((&self.face, self.data), |(f, d)| (f, *d));
+            let k = em / f32::from(face.units_per_em().max(1));
+            let shaped = if rtl && pyrite_render::shape::has_rtl(run) {
+                pyrite_render::shape::shape(data, run, true)
+            } else {
+                None
+            };
+            match shaped {
+                Some(glyphs) => {
+                    let mut at = 0.0f32;
+                    let mut placed = Vec::with_capacity(glyphs.len());
+                    for g in glyphs {
+                        placed.push((GlyphId(g.id), (at + g.dx) * k, g.dy * k, other.is_some()));
+                        at += g.advance;
+                    }
+                    out.push((placed, at * k));
+                }
+                None => {
+                    let mut at = 0.0f32;
+                    let mut placed = Vec::new();
+                    for c in run.chars() {
+                        let g = if other.is_some() { face.glyph_index(c).unwrap_or(GlyphId(0)) } else { self.glyph(c) };
+                        placed.push((g, at * k, 0.0, other.is_some()));
+                        at += f32::from(face.glyph_hor_advance(g).unwrap_or(0));
+                    }
+                    out.push((placed, at * k));
+                }
+            }
+        }
+        out
     }
 
     fn glyph(&self, c: char) -> GlyphId {
         self.face.glyph_index(c).or_else(|| self.face.glyph_index('?')).unwrap_or(GlyphId(0))
+    }
+
+    /// The main face's units per em over `face`'s: what scales `face`'s outlines like the main
+    /// face's.
+    fn ratio(&self, face: &Face<'_>) -> f32 {
+        f32::from(self.face.units_per_em().max(1)) / f32::from(face.units_per_em().max(1))
     }
 
     fn scale(&self, size: f32) -> f32 {
@@ -347,6 +405,9 @@ impl Font {
     /// How wide `text` is at `size` pixels.
     pub fn width(&self, text: &str, size: f32) -> f32 {
         let k = self.scale(size);
+        if pyrite_render::shape::has_rtl(text) {
+            return self.shown(text).iter().map(|(_, w)| w).sum::<f32>() * k;
+        }
         text.chars().map(|c| f32::from(self.face.glyph_hor_advance(self.glyph(c)).unwrap_or(0)) * k).sum()
     }
 
@@ -359,6 +420,19 @@ impl Font {
     pub fn draw(&self, pix: &mut Pixmap, text: &str, x: f32, y: f32, size: f32, color: Rgba, clip: Clip) {
         let k = self.scale(size);
         let mut path = Path::default();
+        if pyrite_render::shape::has_rtl(text) {
+            let mut at = x;
+            for (glyphs, w) in self.shown(text) {
+                for (g, dx, dy, arabic) in glyphs {
+                    let face = if arabic { self.arabic.as_ref().map_or(&self.face, |(f, _)| f) } else { &self.face };
+                    let mut o = Outline { path: &mut path, x: at + dx * k, y: y - dy * k, k: k * self.ratio(face) };
+                    let _ = face.outline_glyph(g, &mut o);
+                }
+                at += w * k;
+            }
+            pix.fill(&path, color, clip);
+            return;
+        }
         let mut at = x;
         for c in text.chars() {
             let g = self.glyph(c);
@@ -431,5 +505,18 @@ mod tests {
         let lines = font.wrap("one two three", 20.0, 60.0);
         assert!(lines.len() >= 2 && lines.join(" ") == "one two three", "{lines:?}");
         assert!(lines.iter().all(|l| !l.contains(' ') || font.width(l, 20.0) <= 60.0));
+    }
+
+    #[test]
+    fn arabic_is_written_in_its_face_with_its_letters_joined() {
+        let font = Font::new(pyrite_render::fonts::SANS).unwrap().with_arabic(pyrite_render::fonts::ARABIC);
+        assert!(font.width("بب", 20.0) < 2.0 * font.width("ب", 20.0) - 1.0, "joined forms");
+        let mut p = Pixmap::new(90, 30, WHITE).unwrap();
+        font.draw(&mut p, "مرحبا", 2.0, 22.0, 20.0, BLACK, (0.0, 0.0, 90.0, 30.0));
+        let inked = (0..90).flat_map(|x| (0..30).map(move |y| (x, y))).filter(|(x, y)| p.pixel(*x, *y) != Some(WHITE));
+        assert!(inked.count() > 40);
+        // A line in two scripts measures what its pieces do.
+        let whole = font.width("abc שלום", 20.0);
+        assert!((whole - font.width("abc ", 20.0) - font.width("שלום", 20.0)).abs() < 0.5, "{whole}");
     }
 }

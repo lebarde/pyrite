@@ -2771,10 +2771,12 @@ dependencies = [
 name = "pyrite-render"
 version = "0.6.1"
 dependencies = [
+ "harfrust",
  "proptest",
  "pyrite-model",
  "serde",
  "ttf-parser",
+ "unicode-bidi",
 ]
 
 [[package]]

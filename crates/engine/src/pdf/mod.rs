@@ -630,11 +630,11 @@ fn draw_pieces(
                 line_h - 2.0
             );
         }
-        let hex = fonts.encode(span.font, text);
+        let shown = fonts.show(span.font, text);
         let rise = if span.rise { p.size * 0.35 } else { 0.0 };
         let _ = writeln!(
             page,
-            "BT /F{} {:.2} Tf {} {rise:.2} Ts {x:.2} {baseline:.2} Td <{hex}> Tj ET",
+            "BT /F{} {:.2} Tf {} {rise:.2} Ts {x:.2} {baseline:.2} Td {shown} ET",
             span.font.resource(),
             span_size(p, span),
             color_op(span.color, false)

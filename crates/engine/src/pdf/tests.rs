@@ -302,3 +302,27 @@ fn table_columns_fit_the_page() {
     let w = fit_columns(&[40.0, 60.0, 500.0, 500.0], 300.0);
     assert!((w.iter().sum::<f32>() - 300.0).abs() < 0.01 && w[0] == 40.0 && w[1] == 60.0, "{w:?}");
 }
+
+/// #34: Hebrew and Arabic printed as the window shows them: a line from the right, its words in
+/// their order, Arabic in its own face and shaped (joined forms written with their moves).
+#[test]
+fn hebrew_and_arabic_are_printed_from_the_right() {
+    let doc = Document::from_text("שלום Pyrite עולם\n\nمرحبا بالعالم").unwrap();
+    let opts = Options::default();
+    let paras = paragraphs(&doc, &opts, 11.0);
+    let mut fonts = Fonts::new();
+    let width = 400.0;
+    let find = |needle: &str| paras.iter().find(|p| p.spans.iter().any(|s| s.text.contains(needle))).unwrap();
+    let lines = layout::break_lines(&mut fonts, find("שלום"), width);
+    let words: Vec<&str> = lines[0].pieces.iter().map(|(_, s, _)| s.text.trim()).collect();
+    assert_eq!(words, ["עולם", "Pyrite", "שלום"], "from the left as shown");
+    let (x, _, w) = lines[0].pieces.last().unwrap();
+    assert!((x + w - width).abs() < 1.0, "against the right: {}", x + w);
+    let hebrew = fonts.glyph(FontKey::Serif, 'ש', 1.0).0;
+    assert_ne!(hebrew, fonts.glyph(FontKey::Serif, '?', 1.0).0, "the text face draws Hebrew");
+    let lines = layout::break_lines(&mut fonts, find("مرحبا"), width);
+    assert!(lines[0].pieces.iter().all(|(_, s, _)| s.font == FontKey::Arabic), "Arabic in its face");
+    let (pdf, _) = export(&doc, &opts).unwrap();
+    assert!(String::from_utf8_lossy(&pdf).contains("/NotoSansArabic-Regular"));
+    assert!(contents(&pdf).contains("] TJ"), "shaped glyphs with their moves");
+}

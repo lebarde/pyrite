@@ -11,8 +11,8 @@ use pyrite_render::math;
 use ttf_parser::{Face, GlyphId};
 
 use pyrite_render::fonts::{
-    MONO, MONO_BOLD, SANS, SANS_BOLD, SANS_BOLD_ITALIC, SANS_ITALIC, SERIF, SERIF_BOLD, SERIF_BOLD_ITALIC,
-    SERIF_HEADING as HEADING, SERIF_ITALIC,
+    ARABIC, ARABIC_BOLD, MONO, MONO_BOLD, SANS, SANS_BOLD, SANS_BOLD_ITALIC, SANS_ITALIC, SERIF, SERIF_BOLD,
+    SERIF_BOLD_ITALIC, SERIF_HEADING as HEADING, SERIF_ITALIC,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -30,6 +30,9 @@ pub(super) enum FontKey {
     SerifBoldItalic,
     /// The headings of a serif page (Libertinus Sans Bold).
     Heading,
+    /// Arabic letters, which the other faces lack (Noto Sans Arabic).
+    Arabic,
+    ArabicBold,
 }
 
 impl FontKey {
@@ -59,6 +62,19 @@ impl FontKey {
     pub(super) fn cff(self) -> bool {
         self.data().starts_with(b"OTTO")
     }
+    /// The Arabic face for letters this one lacks, of its weight.
+    pub(super) fn arabic(self) -> FontKey {
+        match self {
+            FontKey::SansBold
+            | FontKey::SansBoldItalic
+            | FontKey::MonoBold
+            | FontKey::SerifBold
+            | FontKey::SerifBoldItalic
+            | FontKey::Heading
+            | FontKey::ArabicBold => FontKey::ArabicBold,
+            _ => FontKey::Arabic,
+        }
+    }
     pub(super) fn italic(self) -> bool {
         matches!(self, FontKey::SansItalic | FontKey::SansBoldItalic | FontKey::SerifItalic | FontKey::SerifBoldItalic)
     }
@@ -76,6 +92,8 @@ impl FontKey {
             FontKey::SerifItalic => SERIF_ITALIC,
             FontKey::SerifBoldItalic => SERIF_BOLD_ITALIC,
             FontKey::Heading => HEADING,
+            FontKey::Arabic => ARABIC,
+            FontKey::ArabicBold => ARABIC_BOLD,
         }
     }
     pub(super) fn base_name(self) -> &'static str {
@@ -92,6 +110,8 @@ impl FontKey {
             FontKey::SerifItalic => "LibertinusSerif-Italic",
             FontKey::SerifBoldItalic => "LibertinusSerif-BoldItalic",
             FontKey::Heading => "LibertinusSans-Bold",
+            FontKey::Arabic => "NotoSansArabic-Regular",
+            FontKey::ArabicBold => "NotoSansArabic-Bold",
         }
     }
     pub(super) fn resource(self) -> usize {
@@ -133,7 +153,60 @@ impl Fonts {
     }
 
     pub(super) fn width(&mut self, k: FontKey, text: &str, size: f32) -> f32 {
-        text.chars().map(|c| self.glyph(k, c, size).1).sum()
+        match self.shaped(k, text) {
+            Some((glyphs, em)) => glyphs.iter().map(|g| g.advance).sum::<f32>() * size / em,
+            None => text.chars().map(|c| self.glyph(k, c, size).1).sum(),
+        }
+    }
+
+    /// Whether face `k` draws `c`.
+    fn has(&mut self, k: FontKey, c: char) -> bool {
+        self.get(k).is_some_and(|f| f.face.glyph_index(c).is_some())
+    }
+
+    /// The face that draws `c` in a span set in `k`: `k`, else the Arabic face when it has it.
+    pub(super) fn face_for(&mut self, k: FontKey, c: char) -> FontKey {
+        if self.has(k, c) || !self.has(k.arabic(), c) { k } else { k.arabic() }
+    }
+
+    /// `text` in `k` shaped right to left, when it holds right-to-left letters (joined Arabic
+    /// forms, marks placed; drawn from the left), with the face's units per em.
+    fn shaped(&mut self, k: FontKey, text: &str) -> Option<(Vec<pyrite_render::shape::Glyph>, f32)> {
+        if !pyrite_render::shape::has_rtl(text) {
+            return None;
+        }
+        let em = f32::from(self.get(k)?.face.units_per_em().max(1));
+        Some((pyrite_render::shape::shape(k.data(), text, true)?, em))
+    }
+
+    /// What writes `text` in `k`: `<…> Tj`, or for right-to-left text its shaped glyphs with
+    /// their moves, `[…] TJ` (a glyph's shaped advance and offset differ from its own width).
+    pub(super) fn show(&mut self, k: FontKey, text: &str) -> String {
+        let Some((glyphs, em)) = self.shaped(k, text) else { return format!("<{}> Tj", self.encode(k, text)) };
+        let mut out = String::from("[");
+        for g in &glyphs {
+            let ch = text.get(g.cluster..).and_then(|t| t.chars().next()).unwrap_or(' ');
+            let own = match self.fonts.get_mut(&k) {
+                Some(f) => {
+                    f.used.entry(g.id).or_insert(ch);
+                    f32::from(f.face.glyph_hor_advance(GlyphId(g.id)).unwrap_or(0))
+                }
+                None => 0.0,
+            };
+            // TJ's numbers move back by a thousandth of the size each: to the offset, then
+            // from it to where the shaped advance ends.
+            let before = -g.dx * 1000.0 / em;
+            let after = -(g.advance - own - g.dx) * 1000.0 / em;
+            if before.abs() > 0.01 {
+                let _ = write!(out, "{before:.1} ");
+            }
+            let _ = write!(out, "<{:04X}> ", g.id);
+            if after.abs() > 0.01 {
+                let _ = write!(out, "{after:.1} ");
+            }
+        }
+        out.push_str("] TJ");
+        out
     }
 
     /// The hex string of `text`'s glyphs, recording them as used.

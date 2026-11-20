@@ -304,7 +304,8 @@ pub(super) fn break_lines(fonts: &mut Fonts, p: &Para, width: f32) -> Vec<Placed
     let mut lines: Vec<PlacedLine> = Vec::new();
     let mut cur: Vec<(f32, Span, f32)> = Vec::new();
     let mut x = 0.0f32;
-    for span in &p.spans {
+    let spans = by_face(fonts, &p.spans);
+    for span in &spans {
         let size = span_size(p, span);
         if span.glyph.is_some() {
             // A glyph is one word.
@@ -376,14 +377,105 @@ pub(super) fn break_lines(fonts: &mut Fonts, p: &Para, width: f32) -> Vec<Placed
     if !cur.is_empty() || lines.is_empty() {
         lines.push(PlacedLine { pieces: cur });
     }
+    // Right-to-left words in the order they show; a right-to-left paragraph from the right.
+    let all: String = spans.iter().map(|s| s.text.as_str()).collect();
+    let base = pyrite_render::shape::direction(&all, line::Direction::Ltr);
+    for l in &mut lines {
+        in_order(l, base, width);
+    }
     // Every line but the paragraph's last fills the measure.
-    if p.justify {
+    if p.justify && base == line::Direction::Ltr {
         let n = lines.len();
         for l in lines.iter_mut().take(n.saturating_sub(1)) {
             justify(l, fonts, p, width);
         }
     }
     lines
+}
+
+/// `spans` with what their face lacks set in the Arabic face (the rest of the text keeps its
+/// own: spaces and punctuation stay with the letters before them).
+fn by_face(fonts: &mut Fonts, spans: &[Span]) -> Vec<Span> {
+    let mut out: Vec<Span> = Vec::with_capacity(spans.len());
+    for span in spans {
+        if span.glyph.is_some() || span.math.is_some() || !pyrite_render::shape::has_rtl(&span.text) {
+            out.push(span.clone());
+            continue;
+        }
+        let mut run = Span { text: String::new(), ..span.clone() };
+        for c in span.text.chars() {
+            let face = if c.is_alphanumeric() { fonts.face_for(span.font, c) } else { run.font };
+            if face != run.font && !run.text.is_empty() {
+                out.push(std::mem::replace(&mut run, Span { text: String::new(), font: face, ..span.clone() }));
+            }
+            run.font = face;
+            run.text.push(c);
+        }
+        if !run.text.is_empty() {
+            out.push(run);
+        }
+    }
+    out
+}
+
+/// A placed line's pieces in the order they show, by Unicode's bidirectional algorithm on a
+/// paragraph going `base` (a right-to-left word's pieces from the right, a right-to-left
+/// paragraph's line against the right of `width`). A line without right-to-left text, in a
+/// paragraph going left to right, stays as it is.
+fn in_order(l: &mut PlacedLine, base: line::Direction, width: f32) {
+    let rtl = base == line::Direction::Rtl;
+    if !rtl && !l.pieces.iter().any(|(_, s, _)| pyrite_render::shape::has_rtl(&s.text)) {
+        return;
+    }
+    // The line's text, a glyph or a formula standing as one neutral character.
+    let mut text = String::new();
+    let mut starts = Vec::with_capacity(l.pieces.len());
+    for (_, s, _) in &l.pieces {
+        let own = if s.glyph.is_some() || s.math.is_some() { "\u{fffc}" } else { s.text.as_str() };
+        // Where the piece shows: at its first character that isn't a space.
+        let lead = own.len() - own.trim_start().len();
+        starts.push(text.len() + if lead < own.len() { lead } else { 0 });
+        text.push_str(own);
+    }
+    // Each character's rank from the left.
+    let mut rank = vec![usize::MAX; text.len().saturating_add(1)];
+    let mut k = 0usize;
+    for (r, run_rtl) in pyrite_render::shape::visual_runs(&text, Some(base)) {
+        let chars: Vec<usize> =
+            text.get(r.clone()).map_or(Vec::new(), |t| t.char_indices().map(|(i, _)| r.start + i).collect());
+        let ordered: Box<dyn Iterator<Item = &usize>> =
+            if run_rtl { Box::new(chars.iter().rev()) } else { Box::new(chars.iter()) };
+        for b in ordered {
+            if let Some(slot) = rank.get_mut(*b) {
+                *slot = k;
+            }
+            k = k.saturating_add(1);
+        }
+    }
+    // A word going the other way than the paragraph keeps its space on the side of the word
+    // after it: its trailing spaces come first.
+    for (_, s, _) in &mut l.pieces {
+        let trimmed = s.text.trim_end_matches(' ');
+        if trimmed.len() < s.text.len() && pyrite_render::shape::has_rtl(&s.text) != rtl && s.glyph.is_none() {
+            s.text = format!("{}{trimmed}", " ".repeat(s.text.len() - trimmed.len()));
+        }
+    }
+    let mut order: Vec<usize> = (0..l.pieces.len()).collect();
+    order.sort_by_key(|i| starts.get(*i).and_then(|b| rank.get(*b)).copied().unwrap_or(usize::MAX));
+    let mut pieces: Vec<Option<(f32, Span, f32)>> = std::mem::take(&mut l.pieces).into_iter().map(Some).collect();
+    let mut x = 0.0f32;
+    for i in order {
+        if let Some((_, s, w)) = pieces.get_mut(i).and_then(Option::take) {
+            l.pieces.push((x, s, w));
+            x += w;
+        }
+    }
+    if rtl && width.is_finite() {
+        let shift = (width - x).max(0.0);
+        for (px, _, _) in &mut l.pieces {
+            *px += shift;
+        }
+    }
 }
 
 /// How a line's runs look before their own elements: its weight, face and colour, and what

@@ -10,6 +10,10 @@ pyrite-model = { workspace = true }
 serde = { workspace = true }
 # Glyph metrics of the math font (already used by the PDF export; pure Rust, MIT/Apache-2.0).
 ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
+# Shaping right-to-left words for the PDF and the canvas's picture: the shaper egui already
+# uses (pure Rust, MIT/Apache-2.0); and Unicode's bidirectional algorithm.
+harfrust = "0.12"
+unicode-bidi = { workspace = true }
 
 [dev-dependencies]
 proptest = { workspace = true }

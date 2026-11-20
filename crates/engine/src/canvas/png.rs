@@ -225,8 +225,8 @@ pub fn export(board: &Canvas, look: &Look, src: &Sources, scale: f32) -> Result<
         pix,
         frame: Frame { x0: x0 as f32 - MARGIN, y0: y0 as f32 - MARGIN, k },
         look,
-        regular: font(pyrite_render::fonts::SANS)?,
-        bold: font(pyrite_render::fonts::SANS_BOLD)?,
+        regular: font(pyrite_render::fonts::SANS)?.with_arabic(pyrite_render::fonts::ARABIC),
+        bold: font(pyrite_render::fonts::SANS_BOLD)?.with_arabic(pyrite_render::fonts::ARABIC_BOLD),
         all: (0.0, 0.0, pw as f32, ph as f32),
     };
     for c in board.nodes.iter().filter(|c| c.kind == "group") {
@@ -390,7 +390,10 @@ impl Painter<'_> {
                 if y - s > area.3 {
                     break;
                 }
-                font.draw(&mut self.pix, &piece, area.0, y - s * 0.3, s, color, clip);
+                // A line going right to left from the right.
+                let rtl = pyrite_model::line::direction(&piece) == Some(pyrite_model::line::Direction::Rtl);
+                let x = if rtl { area.2 - font.width(&piece, s) } else { area.0 };
+                font.draw(&mut self.pix, &piece, x, y - s * 0.3, s, color, clip);
             }
         }
     }

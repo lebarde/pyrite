@@ -80,12 +80,6 @@ pub fn root() -> PathBuf {
 pub fn cargo() -> Command {
     let mut c = Command::new(std::env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
     c.current_dir(root());
-    // On systems with multiple clippy versions in nix store, ensure compatible clippy is prioritized if available
-    let current_path = std::env::var("PATH").unwrap_or_default();
-    let preferred_clippy = "/nix/store/6gm66glch86pxdpmbrn6qrg9m1jyj2vm-clippy-1.98.1/bin";
-    if std::path::Path::new(preferred_clippy).is_dir() && !current_path.starts_with(preferred_clippy) {
-        c.env("PATH", format!("{preferred_clippy}:{current_path}"));
-    }
     c
 }
 

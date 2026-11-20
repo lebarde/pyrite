@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-20 | Owner's bugs of 2026-11-13: a heading's `#` show with the caret where its text starts (`## X`); the link and slash suggestions open for what is typed only, never where the caret lands (at the end of a line ending with ` /b` or `[[`, an unseen list took Down and Enter: `Session::caret_after_edit`); several cursors: a caret key without Shift leaves one cursor and moves it, with Shift it extends each selection (`Cursors::EachWhenExtending`), and the main cursor is the first placed |
 | 2026-11-20 | Arabic and Hebrew in the PDF export and a canvas's picture (#34): a line's words in the order they show, a right-to-left paragraph from the right, Arabic in Noto Sans Arabic with its letters joined (shaped by harfrust, the shaper egui uses: `pyrite_render::shape`; the PDF writes the shaped glyphs with their moves, `TJ`). New direct dependency of `pyrite-render`: `harfrust` (already in the tree through egui) |
 | 2026-11-20 | An Arabic word cut by two styles (half of it bold) keeps its letters joined (#34): each part is shaped with a joiner (U+200D) where it meets the other |
 | 2026-11-20 | Right-to-left text in text fields (#34): the focused field's caret and selection go where its characters show, a click or a drag lands where it points, Left and Right move the way the text goes (`ui::bidi::field`, mending egui's `TextEdit` once the frame is painted: every field at once) |

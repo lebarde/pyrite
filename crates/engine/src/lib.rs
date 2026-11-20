@@ -415,6 +415,12 @@ impl CommandSpec {
         self.cursors = cursors::Cursors::Each;
         self
     }
+    /// It moves the caret at each cursor while extending, else the main one only
+    /// ([`cursors::Cursors::EachWhenExtending`]).
+    pub fn at_each_cursor_when_extending(mut self) -> Self {
+        self.cursors = cursors::Cursors::EachWhenExtending;
+        self
+    }
     /// It manages the cursors itself ([`cursors::Cursors::Keep`]).
     pub fn keep_cursors(mut self) -> Self {
         self.cursors = cursors::Cursors::Keep;

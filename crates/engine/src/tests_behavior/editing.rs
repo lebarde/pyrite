@@ -853,16 +853,24 @@ fn several_cursors_edit_at_each() {
     assert_eq!(s.tab.doc.plain_text(), "ab1\n2\ncd1\n2");
 }
 
-/// Caret keys move every cursor; those that meet become one. Bold wraps each selection.
+/// Shift and a caret key extend every cursor's selection; those that meet become one. Bold
+/// wraps each selection. A caret key without Shift leaves one cursor, the first placed, and
+/// moves it (owner's bug of 2026-11-13).
 #[test]
-fn several_cursors_move_and_format_together() {
+fn several_cursors_select_together_and_a_move_leaves_one() {
     let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
     s.run("caret.right", &json!({"extend": true})).unwrap();
     s.run("format.bold", &json!({})).unwrap();
     assert_eq!(s.tab.doc.plain_text(), "a**b**c\na**b**c");
     let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
-    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("caret.docEnd", &json!({"extend": true})).unwrap();
     assert!(s.tab.others.is_empty(), "both went to the same place");
+    let p = pyrite_model::Pos::new;
+    for (key, to) in [("caret.right", p(0, 2)), ("caret.down", p(1, 1)), ("caret.lineEnd", p(0, 3))] {
+        let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
+        s.run(key, &json!({})).unwrap();
+        assert_eq!((s.tab.others.len(), s.tab.sel), (0, crate::Selection::caret(to)), "{key}");
+    }
     // A command for one place leaves the main cursor only; Keep One Cursor too.
     let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
     s.run("format.heading", &json!({"level": 1})).unwrap();
@@ -872,7 +880,7 @@ fn several_cursors_move_and_format_together() {
     assert!(s.tab.others.is_empty());
     let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
     s.run("select.clearCursors", &json!({})).unwrap();
-    assert_eq!((s.tab.others.len(), s.tab.sel.focus), (0, pyrite_model::Pos::new(1, 1)));
+    assert_eq!((s.tab.others.len(), s.tab.sel.focus), (0, pyrite_model::Pos::new(0, 1)), "the first placed");
 }
 
 /// Alt+click on a cursor removes it; above and below add one on the next line, in its column;
@@ -882,6 +890,12 @@ fn cursors_are_added_and_removed() {
     let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
     s.run("select.addCursor", &json!({"at": {"block": 0, "off": 1}})).unwrap();
     assert!(s.tab.others.is_empty(), "there was one there");
+    // The main cursor stays the first placed, wherever the others go; removed, the first in
+    // the note takes its place.
+    let mut s = with_cursors("abc\nabc\nabc", &[(1, 1), (2, 1), (0, 1)]);
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(1, 1));
+    s.run("select.addCursor", &json!({"at": {"block": 1, "off": 1}})).unwrap();
+    assert_eq!((s.tab.others.len(), s.tab.sel.focus), (1, pyrite_model::Pos::new(0, 1)));
 
     let mut s = with_cursors("abc\nab\nabc\nabc", &[(1, 2)]);
     assert_eq!(s.by_shortcut("Mod+Alt+Down").map(|c| c.id), Some("select.addCursorBelow"));

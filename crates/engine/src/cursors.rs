@@ -25,6 +25,10 @@ pub enum Cursors {
     One,
     /// It acts at each cursor, as one undo step.
     Each,
+    /// It moves the caret: at each cursor while it extends their selections (its `extend`
+    /// parameter, Shift), else the main cursor only, the others going (owner's request,
+    /// 2026-11-13: moving the caret goes back to one cursor).
+    EachWhenExtending,
     /// It manages them itself (adding a cursor).
     Keep,
 }
@@ -121,13 +125,18 @@ pub fn all(s: &Session) -> Vec<Selection> {
     std::iter::once(s.tab.sel).chain(s.tab.others.iter().copied()).collect()
 }
 
-/// Make `sel` the main cursor, the others staying.
+/// Whether a run of a [`Cursors::EachWhenExtending`] command acts at each cursor.
+pub(crate) fn extends(params: &Value) -> bool {
+    params.get("extend").and_then(Value::as_bool) == Some(true)
+}
+
+/// Add a cursor at `sel`; the main one stays the first placed (owner's request, 2026-11-13):
+/// the one left when the others go.
 pub(crate) fn add(s: &mut Session, sel: Selection) -> Result<(), crate::CmdError> {
     if s.tab.others.len().saturating_add(1) >= MAX_CURSORS {
         return Err(crate::CmdError::Failed(format!("at most {MAX_CURSORS} cursors")));
     }
-    let main = std::mem::replace(&mut s.tab.sel, sel);
-    s.tab.others.push(main);
+    s.tab.others.push(sel);
     let cursors = all(s).into_iter().enumerate().map(|(i, sel)| Cursor { sel, main: i == 0 }).collect();
     settle(s, cursors);
     Ok(())

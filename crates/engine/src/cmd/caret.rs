@@ -37,58 +37,62 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("caret.left", "Move Left", "Keyboard", left)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("Left")
             .keeps_document(),
         CommandSpec::new("caret.right", "Move Right", "Keyboard", right)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("Right")
             .keeps_document(),
-        CommandSpec::new("caret.up", "Move Up", "Keyboard", up).caret().at_each_cursor().key("Up").keeps_document(),
+        CommandSpec::new("caret.up", "Move Up", "Keyboard", up)
+            .caret()
+            .at_each_cursor_when_extending()
+            .key("Up")
+            .keeps_document(),
         CommandSpec::new("caret.down", "Move Down", "Keyboard", down)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("Down")
             .keeps_document(),
         CommandSpec::new("caret.wordLeft", "Previous Word", "Keyboard", word_left)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("Mod+Left")
             .keeps_document(),
         CommandSpec::new("caret.wordRight", "Next Word", "Keyboard", word_right)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("Mod+Right")
             .keeps_document(),
         CommandSpec::new("caret.paragraphUp", "Previous Paragraph", "Keyboard", paragraph_up)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("Mod+Up")
             .keeps_document(),
         CommandSpec::new("caret.paragraphDown", "Next Paragraph", "Keyboard", paragraph_down)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("Mod+Down")
             .keeps_document(),
         CommandSpec::new("caret.lineStart", "Start of Paragraph", "Keyboard", home)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("Home")
             .keeps_document(),
         CommandSpec::new("caret.lineEnd", "End of Paragraph", "Keyboard", end)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("End")
             .keeps_document(),
         CommandSpec::new("caret.docStart", "Start of Document", "Keyboard", doc_start)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("Mod+Home")
             .keeps_document(),
         CommandSpec::new("caret.docEnd", "End of Document", "Keyboard", doc_end)
             .caret()
-            .at_each_cursor()
+            .at_each_cursor_when_extending()
             .key("Mod+End")
             .keeps_document(),
         CommandSpec::new("select.all", "Select All", "Edit › Selection", all).caret().key("Mod+A").keeps_document(),

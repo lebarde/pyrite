@@ -58,6 +58,12 @@ impl App {
             self.suggest = Suggest::default();
             return;
         };
+        // A new list opens where the note was just written, never where the caret only lands
+        // (owner's bug of 2026-11-13: after `/b` at a line's end, the list took Down and Enter).
+        if self.suggest.start != Some(start) && !self.session.caret_after_edit() {
+            self.suggest = Suggest::default();
+            return;
+        }
         if self.suggest.start == Some(start) && self.suggest.query == query && self.suggest.commands == commands {
             return;
         }

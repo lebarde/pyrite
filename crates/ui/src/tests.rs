@@ -3420,12 +3420,20 @@ fn alt_click_adds_a_cursor_and_escape_clears_them() {
     assert!(h.state().session.tab.others.is_empty());
     h.event(egui::Event::Text("?".into()));
     h.run();
-    assert_eq!(h.state().session.tab.doc.plain_text(), "first!?\nsecond!", "the last added is the main one");
+    assert_eq!(h.state().session.tab.doc.plain_text(), "first!\nsecond!?", "the first placed is the main one");
 }
 
-/// Up and Down move every cursor, a source line each.
+/// Shift+Up and Shift+Down extend every cursor's selection, a source line each; Up and Down
+/// leave one cursor, the first placed, and move it (owner's bug of 2026-11-13).
 #[test]
-fn up_and_down_move_every_cursor() {
+fn up_and_down_leave_one_cursor_and_shift_extends_each() {
+    let mut h = typing_in("ab\ncd\nef");
+    h.state_mut().run("select.addCursorAbove", json!({}));
+    h.run();
+    h.key_press_modifiers(Modifiers::SHIFT, Key::ArrowUp);
+    h.run();
+    let s = &h.state().session.tab;
+    assert!(s.others.len() == 1 && !s.sel.is_collapsed() && !s.others.iter().any(|c| c.is_collapsed()));
     let mut h = typing_in("ab\ncd\nef");
     h.state_mut().run("select.addCursorAbove", json!({}));
     h.run();
@@ -3433,7 +3441,7 @@ fn up_and_down_move_every_cursor() {
     h.run();
     h.event(egui::Event::Text("!".into()));
     h.run();
-    assert_eq!(h.state().session.tab.doc.plain_text(), "ab!\ncd!\nef");
+    assert_eq!(h.state().session.tab.doc.plain_text(), "ab\ncd!\nef");
 }
 
 /// Dragging the selection with the mouse moves the text; a drag from outside it selects.
@@ -4930,4 +4938,33 @@ fn on_a_touch_screen_the_keyboard_waits_for_a_touch_on_the_note() {
     h.run();
     assert!(h.output().platform_output.ime.is_some());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The suggestions open for what is typed, not where the caret lands: at the end of a line
+/// ending with `/b` or `[[`, Down goes to the next line and Enter breaks the line (owner's bug
+/// of 2026-11-13).
+#[test]
+fn the_suggestions_wait_for_typing() {
+    for text in ["voir /b\nsuite", "un [[\nsuite"] {
+        let mut s = Session::new(pyrite_engine::model::Document::from_text(text).unwrap());
+        let len = s.tab.doc.block(0).map_or(0, |b| b.text.len());
+        s.run("select.set", &json!({"anchor": {"block": 0, "off": len}})).unwrap();
+        let mut h = harness(s);
+        h.run();
+        assert!(!h.state().suggest.is_open(), "{text:?}");
+        h.key_press(Key::ArrowDown);
+        h.run();
+        assert_eq!(h.state().session.tab.sel.focus.block, 1, "{text:?}");
+        h.key_press(Key::Enter);
+        h.run();
+        assert_eq!(h.state().session.tab.doc.blocks.len(), 3, "{text:?}");
+    }
+    // Typed, the list opens and keeps its keys.
+    let mut h = typing_in("voir ");
+    h.event(egui::Event::Text("/b".into()));
+    h.run();
+    assert!(h.state().suggest.is_open());
+    h.key_press(Key::Backspace);
+    h.run();
+    assert!(h.state().suggest.is_open(), "Backspace keeps it while the slash stays");
 }

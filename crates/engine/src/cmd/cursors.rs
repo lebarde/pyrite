@@ -14,7 +14,7 @@ params! {
     }
 }
 
-/// Escape goes back to one cursor before anything else it does.
+/// Escape goes back to one cursor, the first placed, before anything else it does.
 const ONE_CURSOR_KEYS: &[Binding] = &[Binding::only("Escape", "{}", several_cursors)];
 
 fn several_cursors(s: &Session) -> Option<&'static str> {
@@ -69,7 +69,9 @@ fn add_cursor(s: &mut Session, v: At) -> CmdResult {
     if let Some(i) = s.tab.others.iter().position(|c| *c == here) {
         s.tab.others.remove(i);
     } else if s.tab.sel == here && !s.tab.others.is_empty() {
-        s.tab.sel = s.tab.others.pop().unwrap_or(here);
+        // The main cursor goes: the first in the note takes its place.
+        let first = s.tab.others.iter().enumerate().min_by_key(|(_, c)| c.ordered().0).map(|(i, _)| i);
+        s.tab.sel = first.map_or(here, |i| s.tab.others.remove(i));
     } else {
         cursors::add(s, here)?;
     }

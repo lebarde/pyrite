@@ -212,7 +212,8 @@ fn touches(reveal: Option<&Range<usize>>, element: &Range<usize>) -> bool {
 /// Render one block, Live Preview showing the syntax of the elements `reveal` touches only
 /// (owner's request, 2026-11-03): the `**` of the bold word the caret is in, not those of the
 /// whole line; a list's `- `, a heading's `#`, a quote's `>` while the caret is inside them
-/// (`X- item`, `-X item`), the bullet as soon as it is past them (`- Xitem`).
+/// (`X- item`, `-X item`; a heading's also at its text's start, `## Xtitle`), the bullet as
+/// soon as it is past them (`- Xitem`).
 pub fn render_line_at(block: &Block, mode: Mode, reveal: Option<Range<usize>>) -> RenderLine {
     let text = block.text.as_str();
     let reveal = reveal.filter(|_| mode == Mode::LivePreview);
@@ -246,7 +247,10 @@ pub fn render_line_at(block: &Block, mode: Mode, reveal: Option<Range<usize>>) -
     let mut prefix = info.prefix_len;
     let def = if info.kind == BlockKind::Normal { footnote_def(text).map(|(_, end)| end) } else { None };
     let prefix_end = def.unwrap_or(prefix);
-    let hide_prefix = hide && !reveal.as_ref().is_some_and(|r| r.start < prefix_end && prefix_end > indent);
+    // A heading's `#` also shows with the caret right after them, where its text starts
+    // (`## X`, owner's bug of 2026-11-13); a list's bullet doesn't (`- Xitem`).
+    let reach = if info.kind.heading_level().is_some() { prefix_end.saturating_add(1) } else { prefix_end };
+    let hide_prefix = hide && !reveal.as_ref().is_some_and(|r| r.start < reach && prefix_end > indent);
     let shown = |d: Display| if hide_prefix { d } else { Display::Text };
     match info.kind {
         BlockKind::Normal => {
@@ -679,6 +683,10 @@ mod tests {
         assert_eq!(at("- **Ma** liste", 9), format!("{BULLET_GLYPH}Ma liste"), "the bold word is elsewhere");
         assert_eq!(at("# Title", 3), "Title");
         assert_eq!(at("# Title", 1), "# Title");
+        // A heading's `#` with the caret where its text starts (`## X`).
+        assert_eq!(at("## Title", 3), "## Title");
+        assert_eq!(at("## Title", 2), "## Title");
+        assert_eq!(at("## Title", 4), "Title");
         assert_eq!(at("> quote", 3), "quote");
         assert_eq!(at("- [ ] task", 7), format!("{BOX_EMPTY}task"));
         assert_eq!(at("- [ ] task", 3), "- [ ] task");

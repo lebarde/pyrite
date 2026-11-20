@@ -379,9 +379,7 @@ impl App {
                 RightView::Backlinks => self.backlinks.show(ui, look, s, current.as_deref()),
                 // A PDF's outline and thumbnails, else the note's headings.
                 RightView::Outline => match self.media_view.outline(ui, look, s) {
-                    Some(asks) => {
-                        asks.into_iter().next().map(|crate::media::MediaAsk::Run(id, p)| Ask::Run(id, p))
-                    }
+                    Some(asks) => asks.into_iter().next().map(|crate::media::MediaAsk::Run(id, p)| Ask::Run(id, p)),
                     None => panels::outline(ui, look, s),
                 },
                 RightView::Properties => self.properties.show(ui, look, s),

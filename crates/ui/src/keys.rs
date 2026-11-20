@@ -260,8 +260,9 @@ impl App {
         if vertical && !modifiers.command && !modifiers.alt {
             let down = matches!(key, Key::ArrowDown | Key::PageDown);
             let page = matches!(key, Key::PageUp | Key::PageDown);
-            // Several cursors each go a source line: only one could follow the rows on screen.
-            let alone = self.session.tab.others.is_empty();
+            // Several cursors extending their selections each go a source line: only one could
+            // follow the rows on screen. A move without Shift leaves one cursor anyway.
+            let alone = self.session.tab.others.is_empty() || !modifiers.shift;
             let to =
                 self.editor.vertical(&self.session.tab.doc, self.session.tab.sel.focus, down, page).filter(|_| alone);
             if let Some(to) = to {

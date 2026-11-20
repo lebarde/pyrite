@@ -340,6 +340,13 @@ impl Session {
         &self.registry
     }
 
+    /// Whether the caret is where an edit of the note left it (typing, a paste, Insert
+    /// Wikilink), not moved since by a click, a key or another note opened: suggestions open
+    /// for what was just written there, not wherever the caret lands.
+    pub fn caret_after_edit(&self) -> bool {
+        self.tab.after_edit
+    }
+
     pub fn can_undo(&self) -> bool {
         !self.tab.history.is_empty()
     }
@@ -389,8 +396,19 @@ impl Session {
                 others: self.tab.others.clone(),
             }));
         }
-        let each = self.depth == 0 && !self.tab.others.is_empty() && spec.cursors == Cursors::Each;
-        if spec.cursors == Cursors::One && (spec.mutates || spec.moves_caret || spec.loads) {
+        let each = self.depth == 0
+            && !self.tab.others.is_empty()
+            && match spec.cursors {
+                Cursors::Each => true,
+                Cursors::EachWhenExtending => crate::cursors::extends(params),
+                Cursors::One | Cursors::Keep => false,
+            };
+        let alone = match spec.cursors {
+            Cursors::One => spec.mutates || spec.moves_caret || spec.loads,
+            Cursors::EachWhenExtending => !each,
+            Cursors::Each | Cursors::Keep => false,
+        };
+        if alone {
             self.tab.others.clear();
         }
         let run = &spec.run;
@@ -429,13 +447,16 @@ impl Session {
                     let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.tab.doc, titled));
                     if self.tab.id != tab {
                         self.loaded = false;
+                        self.tab.after_edit = false;
                     } else if std::mem::take(&mut self.loaded) {
                         // A new document: not an edit of the old one.
                         self.tab.history.clear();
                         self.tab.redo.clear();
                         self.tab.typing_open = false;
+                        self.tab.after_edit = false;
                     } else if changed {
                         self.tab.dirty = true;
+                        self.tab.after_edit = true;
                         if checkpoint {
                             self.tab.redo.clear();
                         }
@@ -450,6 +471,9 @@ impl Session {
                     if self.depth == 0 && !matches!(id, "edit.undo" | "edit.redo" | "edit.repeat") {
                         self.last_command = Some((id.to_string(), params.clone()));
                     }
+                }
+                if spec.moves_caret && !spec.mutates {
+                    self.tab.after_edit = false;
                 }
                 self.tab.typing_open = if spec.joins_typing {
                     true

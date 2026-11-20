@@ -41,6 +41,8 @@ pub struct Tab {
     pub(crate) history: Vec<Arc<Snapshot>>,
     pub(crate) redo: Vec<Arc<Snapshot>>,
     pub(crate) typing_open: bool,
+    /// The caret is where an edit of the note left it, not moved since ([`Session::caret_after_edit`]).
+    pub(crate) after_edit: bool,
     /// Where it has been ([`crate::cmd::nav`]).
     pub(crate) visits: crate::cmd::nav::Visits,
     /// The graph view it shows instead of its note (`graph.openGlobal`, `graph.openLocal`).

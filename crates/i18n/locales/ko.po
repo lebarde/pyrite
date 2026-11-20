@@ -4074,5 +4074,5 @@ msgid "Right-to-left"
 msgstr "오른쪽에서 왼쪽으로"
 
 #: crates/engine/src/cmd/settings.rs
-msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
-msgstr "글자가 없는 줄(빈 줄, 숫자)은 오른쪽에서 왼쪽으로, 글자가 있는 줄은 첫 글자의 방향을 따릅니다: 아랍어와 히브리어는 오른쪽부터"
+msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
+msgstr "노트의 속성은 오른쪽부터 표시됩니다. 줄은 첫 글자의 방향을 따르고(아랍어와 히브리어는 오른쪽부터), 글자가 없는 줄은 앞 줄의 방향을 따릅니다"

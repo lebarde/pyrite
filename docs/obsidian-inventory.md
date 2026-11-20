@@ -116,7 +116,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
 | Vim key bindings | a mode of the editor | done (2026-11-10): every mode, motions, operators, text objects, registers, search, the command line, marks, jumps, macros ([keymaps.md](keymaps.md)); left: search highlighting, a `.vimrc` | `editor.setKeymap`, `keys.press` | S left |
-| Right-to-left | setting | done (2026-11-20): Arabic and Hebrew in their order, a line by its first strong character, the setting for the others; the rest in gap #34 | `editor.setRtl` | M left |
+| Right-to-left | setting | done (2026-11-20): Arabic and Hebrew in their order, a line by its first strong character, else the line before's, its box turned, tables the way of their first cell, the setting turning the properties (observed in 1.15.1); the rest in gap #34 | `editor.setRtl` | M left |
 | After 1.8.10 | highlight colours (1.14), a URL pasted over a selection (1.11), pictures resized by dragging (1.12), copied (1.12.2), viewed full screen (1.13.2) | absent | gap #33 | S to M |
 
 ## Links and navigation (gap #27)

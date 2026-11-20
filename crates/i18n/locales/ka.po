@@ -4089,5 +4089,5 @@ msgid "Right-to-left"
 msgstr "მარჯვნიდან მარცხნივ"
 
 #: crates/engine/src/cmd/settings.rs
-msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
-msgstr "ასოების გარეშე სტრიქონი (ცარიელი, ციფრები) მიდის მარჯვნიდან მარცხნივ; ასოებიანი სტრიქონი მიჰყვება პირველი ასოს მიმართულებას: არაბული და ებრაული მარჯვნიდან"
+msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
+msgstr "ჩანაწერის თვისებები მარჯვნიდან იწყება. სტრიქონი მიჰყვება თავისი პირველი ასოს მიმართულებას (არაბული და ებრაული მარჯვნიდან), ასოს გარეშე სტრიქონი კი — წინა სტრიქონის მიმართულებას"

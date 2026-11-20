@@ -44,6 +44,7 @@ pub mod look;
 pub mod media;
 pub mod menu;
 pub mod mermaid;
+mod mirror;
 pub mod panels;
 pub mod params;
 pub mod props;

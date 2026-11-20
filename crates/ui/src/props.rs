@@ -112,6 +112,7 @@ impl Editing {
             .id_salt(("value", key))
             .desired_width(width)
             .hint_text(hint)
+            .horizontal_align(if ui.layout().prefer_right_to_left() { egui::Align::Max } else { egui::Align::Min })
             .frame(egui::Frame::NONE);
         let resp = ui.add(edit);
         outline(ui, &resp);
@@ -381,14 +382,14 @@ impl Editing {
         ui.horizontal_top(|ui| {
             asked = Self::type_button(ui, p).or(asked.take());
             asked = self.name(ui, look, p, base, name_w).or(asked.take());
-            let start = ui.cursor().left();
+            let start = crate::mirror::along(ui);
             asked = self.value(ui, look, s, p, value_w).or(asked.take());
             if wrong {
                 let warning = fill(tr("This value isn't of type {type}"), &[("type", &tr(p.kind.label()))]);
                 ui.colored_label(ui.visuals().warn_fg_color, "⚠").on_hover_text(warning);
             }
             // Every × at the same place, whatever the field took.
-            ui.add_space((start + value_w + warn + spacing - ui.cursor().left()).max(0.0));
+            ui.add_space((start + value_w + warn + spacing - crate::mirror::along(ui)).max(0.0));
             if ui.small_button("×").on_hover_text(tr("Remove Property")).clicked() {
                 asked = Some(("props.removeProperty", json!({"key": p.key})));
             }
@@ -536,7 +537,11 @@ pub fn in_note(
             asked = if as_yaml {
                 state.source(ui, view.tab, &pyrite_engine::formats::frontmatter_source(doc), ui.available_width())
             } else {
-                state.rows(ui, look, s, view.tab, &props, &[crate::editor::EDITOR])
+                // From the right with the editor's setting, or in a right-to-left window.
+                let rtl = s.options.rtl || crate::mirror::window();
+                crate::mirror::from_right(ui, rtl, |ui| {
+                    state.rows(ui, look, s, view.tab, &props, &[crate::editor::EDITOR])
+                })
             };
         });
     });

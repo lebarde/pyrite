@@ -213,6 +213,12 @@ impl<T: Copy> Sides<T> {
         Sides { top, right, bottom, left }
     }
 
+    /// Its left and right sides swapped: a box turned for right-to-left text.
+    #[must_use]
+    pub const fn mirrored(self) -> Self {
+        Sides { left: self.right, right: self.left, ..self }
+    }
+
     /// Side `i`: 0 top, 1 right, 2 bottom, 3 left (anything else: left).
     pub fn at(&self, i: usize) -> T {
         match i {
@@ -356,6 +362,20 @@ impl Default for ComputedStyle {
 }
 
 impl ComputedStyle {
+    /// The same style with its left and right sides swapped (padding, margins, borders): the
+    /// box of a right-to-left line, its quote bar and its indent on the right.
+    #[must_use]
+    pub fn mirrored(&self) -> ComputedStyle {
+        ComputedStyle {
+            padding: self.padding.mirrored(),
+            margin: self.margin.mirrored(),
+            border_width: self.border_width.mirrored(),
+            border_style: self.border_style.mirrored(),
+            border_color: self.border_color.mirrored(),
+            ..self.clone()
+        }
+    }
+
     /// Every property at its CSS initial value (what `initial` sets). It differs from
     /// [`Default`] only where a value is resolved at the end of the cascade: border widths
     /// start at `medium` and become 0 on sides without a style.

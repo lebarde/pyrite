@@ -196,8 +196,8 @@ pub struct Options {
     pub readable_length: bool,
     /// The editing views number the note's lines in a margin.
     pub line_numbers: bool,
-    /// Right-to-left text: a line without a strong character (empty, digits) goes right to
-    /// left. A line with one goes the way of its first (Unicode's rule, as Obsidian's editor).
+    /// Right-to-left: a note's properties go from the right (Obsidian 1.15.1). Lines go their
+    /// own way whatever it is (`Document::direction`).
     pub rtl: bool,
     /// Tab writes a tab character (else [`Options::indent_width`] spaces).
     pub indent_tabs: bool,

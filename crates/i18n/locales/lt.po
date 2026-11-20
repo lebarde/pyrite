@@ -4095,5 +4095,5 @@ msgid "Right-to-left"
 msgstr "Iš dešinės į kairę"
 
 #: crates/engine/src/cmd/settings.rs
-msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
-msgstr "Eilutė be raidžių (tuščia, skaitmenys) eina iš dešinės į kairę; eilutė su raidėmis eina savo pirmosios raidės kryptimi: arabų ir hebrajų iš dešinės"
+msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
+msgstr "Užrašo savybės prasideda iš dešinės. Eilutė eina savo pirmosios raidės kryptimi (arabų ir hebrajų iš dešinės), eilutė be raidžių – ankstesnės eilutės kryptimi"

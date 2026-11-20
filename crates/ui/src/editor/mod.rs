@@ -12,6 +12,7 @@ mod layout;
 mod paint;
 mod spelling;
 mod structure;
+mod ways;
 
 pub use paint::{markdown_job, snippet_job};
 
@@ -21,6 +22,7 @@ use std::sync::Arc;
 
 use egui::epaint::text::cursor::CCursor;
 use egui::{Pos2, Rect, Sense, Stroke, pos2, vec2};
+use pyrite_engine::model::line::Direction;
 use pyrite_engine::model::{Document, Pos};
 use pyrite_engine::render::mermaid::FenceKind;
 use pyrite_engine::render::{Mode, table};
@@ -160,6 +162,8 @@ pub struct Editor {
     measured: HashMap<usize, Measured>,
     /// What each line of the note is ([`Structure`]), kept while the note doesn't change.
     structure: Option<Structure>,
+    /// The way each line of the note goes ([`ways::Ways`]).
+    ways: ways::Ways,
     /// Where each line sits ([`Heights`]).
     heights: Heights,
     /// The height of a plain one-row line, learnt from those laid out: the guess for the
@@ -279,6 +283,7 @@ impl Editor {
             m.used = false;
         }
         let (st, rebuilt) = self.structure_of(view.doc, mode);
+        self.ways.follow(view.doc);
         let mut asked = None;
         // Each tab keeps its own scroll position.
         let scroll = egui::ScrollArea::vertical().id_salt(view.tab).auto_shrink([false, false]).show_viewport(
@@ -666,21 +671,16 @@ impl Editor {
         });
         let tex = info.math.map_or("", |m| st.tex(m));
         let lead = joined.map_or(0.0, |(lead, _)| lead);
-        let l = self.layout(
-            ui,
-            look,
-            block,
-            kind,
-            tex,
-            mode,
-            active,
-            reveal,
-            lead,
-            wrap,
-            cols,
-            st.notes.as_ref(),
-            s.options.rtl,
-        );
+        // A rendered table goes the way of its first header cell; in Reading view a line
+        // without a strong character goes left to right, not the way of the line before
+        // (Obsidian 1.15.1).
+        let dir = match (info.table.and_then(|t| st.table(t)), cols) {
+            (Some(t), Some(_)) => table_way(doc, t),
+            _ if matches!(kind, Kind::Code { .. }) => Direction::Ltr,
+            _ if mode == Mode::Reading => pyrite_engine::model::line::direction(&block.text).unwrap_or(Direction::Ltr),
+            _ => self.ways.of(doc, i),
+        };
+        let l = self.layout(ui, look, block, kind, tex, mode, active, reveal, lead, wrap, cols, st.notes.as_ref(), dir);
         let ls = &l.style;
         // A line the theme hides (`display: none`) still shows while it holds the caret or the
         // selection: what is being edited never disappears.
@@ -694,7 +694,7 @@ impl Editor {
             Some((_, top)) => *y = top - border.top - pad.top,
             None => *y += ls.margin.top,
         }
-        let origin = pos2(at.left + pad.left + border.left, *y + border.top + pad.top);
+        let mut origin = pos2(at.left + pad.left + border.left, *y + border.top + pad.top);
         // Embeds show under the line (Source mode shows only the text); a line of nothing but
         // embeds shows them in its place while the caret is elsewhere.
         let rendered = mode != Mode::Source && !active;
@@ -726,12 +726,15 @@ impl Editor {
         let text_h = if hide_text && !placed.is_empty() { 0.0 } else { text_h };
         let embeds_h = if placed.is_empty() { 0.0 } else { ey - origin.y - text_h - 6.0 };
         // A rendered table row is as wide as its columns (its borders close the table there).
-        let width = match l.cells.last() {
-            Some((x, w, _)) => (pad.left + border.left + x + w + pad.right + border.right).min(wrap),
+        let width = match l.cells.iter().map(|(x, w, _)| x + w).reduce(f32::max) {
+            Some(right) => (pad.left + border.left + right + pad.right + border.right).min(wrap),
             None => wrap,
         };
+        // A right-to-left table sits at the right.
+        let shift = if !l.cells.is_empty() && dir == Direction::Rtl { (wrap - width).max(0.0) } else { 0.0 };
+        origin.x += shift;
         let frame = Rect::from_min_size(
-            pos2(at.left, *y),
+            pos2(at.left + shift, *y),
             vec2(width, text_h + embeds_h.max(0.0) + border.top + pad.top + pad.bottom + border.bottom),
         );
         *y = frame.bottom() + ls.margin.bottom;
@@ -1179,6 +1182,14 @@ impl Editor {
     }
 }
 
+/// The way a rendered table goes: its first header cell's (its first strong character's; a
+/// cell without one left to right), as in Obsidian 1.15.1. Its cells each go their own way.
+fn table_way(doc: &Document, t: &table::Table) -> Direction {
+    let Some(head) = doc.block(t.blocks.start) else { return Direction::Ltr };
+    let first = table::cells(&head.text).into_iter().next().and_then(|r| head.text.get(r));
+    first.and_then(pyrite_engine::model::line::direction).unwrap_or(Direction::Ltr)
+}
+
 /// The `+` of each rendered table in view (owner's request, 2026-11-03): under its last row it
 /// adds a row, at its right a column (`table.addRow`, `table.addColumn`). They show while the
 /// pointer is over the table or them; their look is `editor button.table-add`.
@@ -1198,8 +1209,12 @@ fn table_handles(ui: &mut egui::Ui, look: &mut Look, st: &Structure, lines: &[Li
     let mut asked = None;
     for (t, rect, block) in boxes {
         let side = 16.0;
-        let right =
-            Rect::from_min_max(pos2(rect.right() + 4.0, rect.top()), pos2(rect.right() + 4.0 + side, rect.bottom()));
+        // A right-to-left table's columns go on at its left.
+        let x = match st.table(t).map(|tb| table_way(view.doc, tb)) {
+            Some(Direction::Rtl) => rect.left() - 4.0 - side,
+            _ => rect.right() + 4.0,
+        };
+        let right = Rect::from_min_max(pos2(x, rect.top()), pos2(x + side, rect.bottom()));
         let under =
             Rect::from_min_max(pos2(rect.left(), rect.bottom() + 2.0), pos2(rect.right(), rect.bottom() + 2.0 + side));
         let near = rect.union(right).union(under).expand(4.0);

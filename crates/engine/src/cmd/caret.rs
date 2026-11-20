@@ -111,12 +111,10 @@ fn place(s: &mut Session, v: &Extend, to: pyrite_model::Pos) -> CmdResult {
     Ok(json!({"selection": s.tab.sel}))
 }
 
-/// Whether the caret's line goes right to left (its first strong character, else the
-/// editor's setting): Left and Right move the other way in the text there, as they do on
-/// screen.
+/// Whether the caret's line goes right to left ([`Document::direction`]): Left and Right move
+/// the other way in the text there, as they do on screen.
 fn rtl_line(s: &Session) -> bool {
-    let line = s.tab.doc.block(s.tab.sel.focus.block).map_or("", |b| b.text.as_str());
-    pyrite_model::line::direction(line).map_or(s.options.rtl, |d| d == Direction::Rtl)
+    s.tab.doc.direction(s.tab.sel.focus.block) == Direction::Rtl
 }
 
 fn left(s: &mut Session, v: Extend) -> CmdResult {

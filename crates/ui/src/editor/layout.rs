@@ -152,7 +152,7 @@ struct LayoutKey {
     pub(super) cols: u64,
     /// The footnotes' numbering ([`Footnotes::key`]) in Reading view, else `0`.
     pub(super) notes: u64,
-    /// The editor's right-to-left setting (lines without a strong character).
+    /// The line goes right to left ([`super::ways`]).
     pub(super) rtl: bool,
 }
 
@@ -481,6 +481,12 @@ pub(super) struct Columns {
 }
 
 impl Columns {
+    /// Where column `k` starts in a right-to-left table: its first column at the right.
+    pub(super) fn mirrored_x(&self, k: usize) -> Option<f32> {
+        let total = self.x.last().zip(self.w.last()).map_or(0.0, |(x, w)| x + w);
+        Some(total - self.x.get(k)? - self.w.get(k)?)
+    }
+
     /// A cache key: the same grid gives the same row layout.
     fn key(&self) -> u64 {
         use std::hash::{Hash, Hasher};
@@ -686,9 +692,13 @@ struct Run<'a> {
     /// The line's own format, and its font's ascent: what other fonts sit on.
     line_format: &'a egui::TextFormat,
     line_ascent: f32,
-    /// A table row's columns, and the width of each of its cells' text.
+    /// A table row's columns, the width of each of its cells' text, and whether each cell
+    /// goes right to left (it aligns at its right).
     cols: Option<&'a Columns>,
     own: Vec<f32>,
+    cell_rtl: Vec<bool>,
+    /// A right-to-left table: its first column at the right.
+    turned: bool,
     job: LayoutJob,
     segs: Vec<Seg>,
     boxes: Vec<Checkbox>,
@@ -755,17 +765,33 @@ impl Run<'_> {
             self.cells.push(self.chars);
         }
         let width = self.own.get(k).copied().unwrap_or(0.0);
+        let target = self.text_x(c, k).unwrap_or(self.x);
+        if self.turned {
+            // Laid out from the left, the cell after it in the row first: the room left is
+            // from where that one's text ends.
+            let next = k.saturating_add(1);
+            let after = self.text_x(c, next).map_or(0.0, |x| x + self.own.get(next).copied().unwrap_or(0.0));
+            return (target - after).max(0.0);
+        }
+        let lead = (target - self.x).max(0.0);
+        self.x = target + width;
+        lead
+    }
+
+    /// Where cell `k`'s text starts in the row: at its column, aligned (a cell going right to
+    /// left at its right, unless its column says otherwise). `None` past the row's cells.
+    fn text_x(&self, c: &Columns, k: usize) -> Option<f32> {
+        let width = *self.own.get(k)?;
         let col_w = c.w.get(k).copied().unwrap_or(width);
         let free = (col_w - 2.0 * c.pad - width).max(0.0);
         let shift = match c.aligns.get(k) {
             Some(table::Align::Center) => free / 2.0,
             Some(table::Align::Right) => free,
+            _ if self.cell_rtl.get(k).copied().unwrap_or(false) => free,
             _ => 0.0,
         };
-        let target = c.x.get(k).copied().unwrap_or(self.x) + c.pad + shift;
-        let lead = (target - self.x).max(0.0);
-        self.x = target + width;
-        lead
+        let x = if self.turned { c.mirrored_x(k)? } else { *c.x.get(k)? };
+        Some(x + c.pad + shift)
     }
 
     /// Keep a piece's baseline on the line's.
@@ -842,13 +868,37 @@ fn place_formulas(
     maths
 }
 
-/// The boxes of a table row's cells.
-fn cell_boxes(look: &mut Look, kind: Kind, cols: Option<&Columns>) -> Vec<(f32, f32, Arc<ComputedStyle>)> {
+/// The boxes of a table row's cells, by column; a right-to-left table's (`turned`) from the
+/// right, each one's box turned (the border between two columns on its left).
+fn cell_boxes(
+    look: &mut Look,
+    kind: Kind,
+    cols: Option<&Columns>,
+    turned: bool,
+) -> Vec<(f32, f32, Arc<ComputedStyle>)> {
     let (Some(c), Kind::Row(role)) = (cols, kind) else { return Vec::new() };
     let head = role == table::Role::Header;
     let tr = Node::with("tr", if head { &["head"] } else { &[] });
     let style = look.style(&[EDITOR, tr, Node::new(if head { "th" } else { "td" })]);
-    c.x.iter().zip(&c.w).map(|(x, w)| (*x, *w, Arc::clone(&style))).collect()
+    let style = if turned { Arc::new(style.mirrored()) } else { style };
+    (0..c.x.len())
+        .filter_map(|k| {
+            let x = if turned { c.mirrored_x(k)? } else { *c.x.get(k)? };
+            Some((x, *c.w.get(k)?, Arc::clone(&style)))
+        })
+        .collect()
+}
+
+/// Whether each cell of a table row goes right to left (its own first strong character; a
+/// cell without one left to right).
+fn cell_ways(pieces: &[Piece]) -> Vec<bool> {
+    let n = pieces.iter().filter_map(|p| p.cell).max().map_or(0, |m| m.saturating_add(1));
+    (0..n)
+        .map(|k| {
+            let text: String = pieces.iter().filter(|p| p.cell == Some(k)).map(|p| p.text.as_str()).collect();
+            pyrite_engine::model::line::direction(&text) == Some(Direction::Rtl)
+        })
+        .collect()
 }
 
 /// Lay out one block: its galley, the source map, the checkboxes to draw, and the line style.
@@ -866,9 +916,11 @@ fn layout_block(
     wrap: f32,
     cols: Option<&Columns>,
     notes: Option<&Footnotes>,
-    rtl: bool,
+    dir: Direction,
 ) -> Layout {
     let (pieces, line_style, selection, rl) = pieces(look, block, kind, tex, mode, active, reveal, notes);
+    // A right-to-left line's box is turned: its quote bar, its indent on the right.
+    let line_style = if dir == Direction::Rtl { Arc::new(line_style.mirrored()) } else { line_style };
     let (pad, border) = (line_style.padding, line_style.border_width);
     let inner = (wrap - pad.left - pad.right - border.left - border.right).max(40.0);
     let wrapping = if cols.is_some() { TextWrapping::no_max_width() } else { TextWrapping::wrap_at_width(inner) };
@@ -884,6 +936,8 @@ fn layout_block(
         line_ascent,
         cols,
         own: if cols.is_some() { cell_widths(ui, &pieces) } else { Vec::new() },
+        cell_rtl: if cols.is_some() { cell_ways(&pieces) } else { Vec::new() },
+        turned: cols.is_some() && dir == Direction::Rtl,
         job: LayoutJob { wrap: wrapping, ..LayoutJob::default() },
         segs: Vec::with_capacity(pieces.len()),
         boxes: Vec::new(),
@@ -922,7 +976,7 @@ fn layout_block(
     {
         first.leading_space = lead;
     }
-    let (galley, bidi) = match right_to_left(ui, &job, inner, cols.is_some(), &cell_starts, rtl) {
+    let (galley, bidi) = match right_to_left(ui, &job, inner, cols.is_some(), &cell_starts, dir) {
         Some((g, b)) => (g, Some(b)),
         None => (ui.ctx().fonts_mut(|f| f.layout_job(job)), None),
     };
@@ -949,7 +1003,7 @@ fn layout_block(
         formula.origin = vec2(x, galley.size().y + PREVIEW_GAP + m.layout.ascent * m.em);
         Preview { formula, height: h + 2.0 * PREVIEW_GAP }
     });
-    let cells = cell_boxes(look, kind, cols);
+    let cells = cell_boxes(look, kind, cols, dir == Direction::Rtl);
     let backs = inline_boxes(&galley, &backs);
     Layout {
         galley,
@@ -970,26 +1024,28 @@ fn layout_block(
     }
 }
 
-/// A line holding right-to-left text, laid out in its order ([`crate::bidi`]): its galley and how
-/// it shows. `None` for a line without (egui's layout is right). A table row's cells are each
-/// ordered on their own and don't wrap; a line without a strong character goes right to left
-/// with the editor's setting `rtl`.
+/// A line going right to left or holding right-to-left text, laid out in its order
+/// ([`crate::bidi`]): its galley and how it shows. `None` for a line without (egui's layout is
+/// right). A line goes the way `dir` its source goes; a table row's cells are each ordered on
+/// their own (a cell without a strong character left to right), from the right in a table
+/// going right to left (`dir`), and don't wrap.
 fn right_to_left(
     ui: &egui::Ui,
     job: &LayoutJob,
     inner: f32,
     table: bool,
     cells: &[usize],
-    rtl: bool,
+    dir: Direction,
 ) -> Option<(Arc<Galley>, Arc<crate::bidi::Bidi>)> {
-    if !crate::bidi::has_rtl(&job.text) {
+    if !crate::bidi::has_rtl(&job.text) && dir == Direction::Ltr {
         return None;
     }
-    let fallback = if rtl { Direction::Rtl } else { Direction::Ltr };
     let req = crate::bidi::Request {
         job,
         width: if table { f32::INFINITY } else { inner },
-        fallback,
+        fallback: Direction::Ltr,
+        base: (!table).then_some(dir),
+        turned: table && dir == Direction::Rtl,
         cells: if table { cells } else { &[] },
         frame: (!table).then_some((0.0, inner, egui::Align::Min)),
     };
@@ -1014,8 +1070,9 @@ impl Editor {
         wrap: f32,
         cols: Option<&Columns>,
         notes: Option<&Footnotes>,
-        rtl: bool,
+        dir: Direction,
     ) -> Arc<Layout> {
+        let rtl = dir == Direction::Rtl;
         let key = LayoutKey {
             rtl,
             notes: notes.filter(|_| mode == Mode::Reading).map_or(0, Footnotes::key),
@@ -1039,7 +1096,7 @@ impl Editor {
         }
         self.laid_out = self.laid_out.saturating_add(1);
         let layout =
-            Arc::new(layout_block(ui, look, block, kind, tex, mode, active, reveal, lead, wrap, cols, notes, rtl));
+            Arc::new(layout_block(ui, look, block, kind, tex, mode, active, reveal, lead, wrap, cols, notes, dir));
         self.cache.insert(addr, Cached { block: Arc::clone(block), key, layout: Arc::clone(&layout), used: true });
         layout
     }

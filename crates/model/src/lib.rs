@@ -643,6 +643,17 @@ impl Document {
         }
     }
 
+    /// The way line `i` shows: its own, else the way of the lines before it
+    /// ([`line::carried`]); a code block's lines show left to right whatever they hold (they
+    /// still count for the lines after them), as in Obsidian 1.15.1.
+    pub fn direction(&self, i: usize) -> line::Direction {
+        if self.blocks.get(i).is_none_or(|b| b.kind == BlockKind::CodeBlock) {
+            return line::Direction::Ltr;
+        }
+        let before = self.blocks.get(..=i).unwrap_or_default();
+        before.iter().rev().find_map(|b| line::direction(&b.text)).unwrap_or(line::Direction::Ltr)
+    }
+
     /// The fenced code blocks ([`line::fences`]).
     pub fn fences(&self) -> Vec<line::Fence> {
         line::fences(self.blocks.iter().map(|b| b.text.as_str()))
@@ -944,6 +955,14 @@ impl WordCounter {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn a_code_block_shows_left_to_right_and_counts_for_the_lines_after() {
+        use super::line::Direction::{Ltr, Rtl};
+        let doc = super::Document::from_text("שלום\n```\nשלום\n```\n123").unwrap_or_default();
+        let ways: Vec<super::line::Direction> = (0..doc.blocks.len()).map(|i| doc.direction(i)).collect();
+        assert_eq!(ways, [Rtl, Ltr, Ltr, Ltr, Rtl]);
+    }
 
     proptest::proptest! {
         /// Classifying only what an edit changed gives what classifying every line gives.

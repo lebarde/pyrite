@@ -19,7 +19,15 @@ fn job(text: &str) -> LayoutJob {
 
 fn shown(ctx: &egui::Context, text: &str, width: f32) -> shape::Shown {
     let job = job(text);
-    let req = Request { job: &job, width, fallback: Direction::Ltr, cells: &[], frame: Some((0.0, width, Align::Min)) };
+    let req = Request {
+        job: &job,
+        width,
+        fallback: Direction::Ltr,
+        base: None,
+        turned: false,
+        cells: &[],
+        frame: Some((0.0, width, Align::Min)),
+    };
     lay_out(ctx, &req).expect("right-to-left text is laid out")
 }
 
@@ -32,7 +40,15 @@ fn lefts(g: &Galley) -> Vec<f32> {
 fn text_without_right_to_left_is_left_to_egui() {
     let ctx = ctx();
     let job = job("Hello, Ελληνικά");
-    let req = Request { job: &job, width: 300.0, fallback: Direction::Ltr, cells: &[], frame: None };
+    let req = Request {
+        job: &job,
+        width: 300.0,
+        fallback: Direction::Ltr,
+        base: None,
+        turned: false,
+        cells: &[],
+        frame: None,
+    };
     assert!(lay_out(&ctx, &req).is_none());
 }
 
@@ -127,7 +143,15 @@ fn table_cells_stay_in_their_columns() {
     let mut job = LayoutJob::default();
     job.append("אב", 0.0, format.clone());
     job.append("גד", 100.0, format);
-    let req = Request { job: &job, width: f32::INFINITY, fallback: Direction::Ltr, cells: &[2], frame: None };
+    let req = Request {
+        job: &job,
+        width: f32::INFINITY,
+        fallback: Direction::Ltr,
+        base: None,
+        turned: false,
+        cells: &[2],
+        frame: None,
+    };
     let s = lay_out(&ctx, &req).expect("laid out");
     let x = lefts(&s.galley);
     assert!(x[0] > x[1] && x[1] < 100.0, "the first cell first: {x:?}");

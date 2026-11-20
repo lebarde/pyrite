@@ -11,7 +11,7 @@
 
 use std::ops::Range;
 
-use pyrite_engine::model::line::{self, Direction};
+use pyrite_engine::model::line::Direction;
 use unicode_bidi::{BidiClass, Level, ParagraphBidiInfo, bidi_class};
 
 /// One piece of a line given to egui as a section of its own.
@@ -85,8 +85,14 @@ pub(crate) struct Paragraph<'a> {
 
 impl<'a> Paragraph<'a> {
     /// `text`, its direction taken from its first strong character, else `fallback`.
-    pub(crate) fn new(text: &'a str, fallback: Direction) -> Paragraph<'a> {
-        let level = match line::direction(text).unwrap_or(fallback) {
+    #[cfg(test)]
+    pub(crate) fn auto(text: &'a str, fallback: Direction) -> Paragraph<'a> {
+        Paragraph::new(text, pyrite_engine::model::line::direction(text).unwrap_or(fallback))
+    }
+
+    /// `text`, going `way`.
+    pub(crate) fn new(text: &'a str, way: Direction) -> Paragraph<'a> {
+        let level = match way {
             Direction::Ltr => Level::ltr(),
             Direction::Rtl => Level::rtl(),
         };
@@ -214,7 +220,7 @@ mod tests {
     /// The line as egui shows it, from the left: each unit's characters given, turned around
     /// when egui turns it, mirrored as given.
     fn shown(text: &str, fallback: Direction) -> String {
-        let p = Paragraph::new(text, fallback);
+        let p = Paragraph::auto(text, fallback);
         let (units, rtl) = p.line(0..p.len());
         let mut out = String::new();
         for u in units {
@@ -240,7 +246,7 @@ mod tests {
         // Letters stand for themselves: "אב גד" is written א, ב, space, ג, ד; on screen the first
         // word is at the right, each word read from the right.
         assert_eq!(shown("אב גד", Direction::Ltr), "דג בא");
-        let p = Paragraph::new("אב גד", Direction::Ltr);
+        let p = Paragraph::auto("אב גד", Direction::Ltr);
         assert!(p.rtl());
         let (units, _) = p.line(0..p.len());
         // The second word first (leftmost), given as written and turned by egui.
@@ -263,7 +269,7 @@ mod tests {
     fn arabic_digits_keep_their_order() {
         // Arabic-Indic digits are in Arabic's script: egui would turn them around.
         assert_eq!(shown("عدد ١٢٣", Direction::Ltr), "١٢٣ ددع");
-        let p = Paragraph::new("x ١٢٣", Direction::Ltr);
+        let p = Paragraph::auto("x ١٢٣", Direction::Ltr);
         let (units, _) = p.line(0..p.len());
         assert_eq!(units.last(), Some(&Unit { chars: vec![4, 3, 2], turned: true }), "given turned, turned back");
     }
@@ -271,21 +277,21 @@ mod tests {
     #[test]
     fn marks_stay_with_their_letter() {
         // A vowel point (U+05B8) after its letter.
-        let p = Paragraph::new("אָב", Direction::Ltr);
+        let p = Paragraph::auto("אָב", Direction::Ltr);
         let (units, _) = p.line(0..p.len());
         assert_eq!(units, vec![Unit { chars: vec![0, 1, 2], turned: true }]);
     }
 
     #[test]
     fn a_line_without_strong_characters_takes_the_fallback() {
-        let p = Paragraph::new("123 ...", Direction::Rtl);
+        let p = Paragraph::auto("123 ...", Direction::Rtl);
         assert!(p.rtl());
-        assert!(!Paragraph::new("123 ...", Direction::Ltr).rtl());
+        assert!(!Paragraph::auto("123 ...", Direction::Ltr).rtl());
     }
 
     #[test]
     fn lines_of_a_paragraph_are_ordered_each_on_its_own() {
-        let p = Paragraph::new("אב גד הו", Direction::Ltr);
+        let p = Paragraph::auto("אב גד הו", Direction::Ltr);
         let (units, rtl) = p.line(3..p.len());
         assert_eq!(rtl, vec![true; 5]);
         let first: Vec<usize> = units.first().map(|u| u.chars.clone()).unwrap_or_default();

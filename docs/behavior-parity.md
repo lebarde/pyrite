@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-20 · **Change:** minor (right-to-left lines) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-20 · **Change:** minor (right-to-left lines as 1.15.1 shows them) · **Target:** Obsidian 1.15.1
 
 What Obsidian does, observed black-box (the same input given to Obsidian and to Pyrite, results read back; the target is 1.15.1 since 2026-11-20: the rows marked *(1.15.1)* were observed on it, the others on 1.8.10) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour changes, change it here and in the tests together. A row without a test is a wish, not parity.
 
@@ -9,7 +9,7 @@ What Obsidian does, observed black-box (the same input given to Obsidian and to 
 | Input | Obsidian 1.8.10's result | Test |
 |---|---|---|
 | Typing, deleting, formatting, Undo in Reading view | nothing changes: Reading view doesn't edit the note (switch back with Mod+E); a task's checkbox can still be ticked. Agents and the command line still run every command | `reading_view_doesnt_edit_the_note` (crates/ui) |
-| A line in Arabic or Hebrew (*not observed*: Unicode's rule, as a browser's `dir="auto"`) | it goes the way of its first strong character, from the right; a line with none (empty, digits) takes the setting's way (Settings › Editor › Right-to-left, `editor.setRtl`); Left and Right move the way the line goes (in the text: on, back) | `the_arrows_move_the_other_way_in_a_right_to_left_line`, `the_right_to_left_setting_turns_lines_without_a_letter`, `a_right_to_left_line_shows_and_takes_clicks_from_the_right` (crates/ui) |
+| A line in Arabic or Hebrew *(1.15.1)* | it goes the way of its first strong character (Markdown's marks are neutral), from the right; a line with none (empty, digits) the way of the line before, the note's first ones left to right (Reading view: left to right); a code block's lines left to right (they count for the lines after); a right-to-left line's quote bar, bullet, indent and task box on the right; a table the way of its first header cell (first column and the table at the right), each cell aligned its own way; Settings › Editor › Right-to-left (`editor.setRtl`) turns the note's properties, no line; Left and Right move the way the line goes (in the text: on, back) | `the_arrows_move_the_other_way_in_a_right_to_left_line`, `a_line_without_a_letter_goes_the_way_of_the_line_before`, `a_right_to_left_line_shows_and_takes_clicks_from_the_right`, `a_line_after_a_right_to_left_one_turns_its_box_but_code_and_tables_have_their_own_way` (crates/ui) |
 | Enter at the end of a heading | the new paragraph is Normal | `enter_at_the_end_of_a_heading_starts_a_normal_paragraph` |
 | Enter inside a heading | both halves stay headings | `enter_inside_a_heading_splits_it_into_two_headings` |
 | Enter in a list item or quote | the next line continues it: same indent and marker, next number, unchecked box (to confirm by observation) | `enter_in_a_list_item_continues_the_list` |

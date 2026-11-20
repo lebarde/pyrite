@@ -12,7 +12,7 @@ use std::sync::Arc;
 
 use egui::epaint::text::{Glyph, LayoutJob, LayoutSection, TextFormat, TextWrapping};
 use egui::{Align, Galley, Rect};
-use pyrite_engine::model::line::Direction;
+use pyrite_engine::model::line::{self, Direction};
 
 use super::order::{Paragraph, Unit, has_rtl, is_mark};
 
@@ -35,6 +35,11 @@ pub(crate) struct Request<'a> {
     pub(crate) width: f32,
     /// The direction of a paragraph without a strong character (digits, nothing).
     pub(crate) fallback: Direction,
+    /// The direction of every paragraph, whatever it holds (an editor's line goes the way its
+    /// source does); `None`: each its own. Not a table's cells: each goes its own way.
+    pub(crate) base: Option<Direction>,
+    /// The cells of a row go from the right (a right-to-left table's).
+    pub(crate) turned: bool,
     /// Characters where a piece starts that is ordered on its own, after the one before on
     /// the same row (a table row's cells); empty for none.
     pub(crate) cells: &'a [usize],
@@ -101,7 +106,7 @@ struct Text<'a> {
 /// didn't lay it out as expected): egui's own layout is right then.
 pub(crate) fn lay_out(ctx: &egui::Context, req: &Request) -> Option<Shown> {
     let text = &req.job.text;
-    if !has_rtl(text) {
+    if !has_rtl(text) && req.base != Some(Direction::Rtl) && !req.turned {
         return None;
     }
     let t = Text::new(req)?;
@@ -153,7 +158,11 @@ impl<'a> Text<'a> {
                 if sub.len() > MAX_PARAGRAPH {
                     return None;
                 }
-                pieces.push(Piece { para: Paragraph::new(sub, req.fallback), first: from, starts_row: from == start });
+                let dir = match req.base {
+                    Some(d) if req.cells.is_empty() => d,
+                    _ => line::direction(sub).unwrap_or(req.fallback),
+                };
+                pieces.push(Piece { para: Paragraph::new(sub, dir), first: from, starts_row: from == start });
                 from = to;
             }
             start = end.saturating_add(1);
@@ -194,7 +203,9 @@ impl<'a> Text<'a> {
         let fallback_format = self.req.job.sections.first().map(|s| s.format.clone()).unwrap_or_default();
         for (r, row) in plan.iter().enumerate() {
             let mut last_format = fallback_format.clone();
-            for (k, range) in &row.parts {
+            let parts: Vec<&(usize, Range<usize>)> =
+                if self.req.turned { row.parts.iter().rev().collect() } else { row.parts.iter().collect() };
+            for (k, range) in parts {
                 let Some(piece) = self.pieces.get(*k) else { continue };
                 let (units, levels) = piece.para.line(range.clone());
                 for (i, odd) in range.clone().zip(levels) {
@@ -235,6 +246,10 @@ impl<'a> Text<'a> {
             if r.saturating_add(1) < plan.len() {
                 section(&mut job, "\n", 0.0, last_format);
             }
+        }
+        if job.sections.is_empty() {
+            // An empty line: as high as its font.
+            section(&mut job, "", 0.0, fallback_format);
         }
         (job, given, rtl)
     }

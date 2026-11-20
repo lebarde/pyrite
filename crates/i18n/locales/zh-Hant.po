@@ -4073,5 +4073,5 @@ msgid "Right-to-left"
 msgstr "從右到左"
 
 #: crates/engine/src/cmd/settings.rs
-msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
-msgstr "沒有字母的行（空行、數字）從右到左；有字母的行依其第一個字母的方向：阿拉伯文和希伯來文從右開始"
+msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
+msgstr "筆記的屬性從右側開始。一行文字遵循其第一個字母的方向（阿拉伯語和希伯來語從右開始），沒有字母的行遵循上一行的方向"

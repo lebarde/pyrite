@@ -4094,5 +4094,5 @@ msgid "Right-to-left"
 msgstr "No labās uz kreiso"
 
 #: crates/engine/src/cmd/settings.rs
-msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
-msgstr "Rinda bez burtiem (tukša, cipari) iet no labās uz kreiso; rinda ar burtiem seko sava pirmā burta virzienam: arābu un ivrits no labās"
+msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
+msgstr "Piezīmes rekvizīti sākas no labās puses. Rinda iet sava pirmā burta virzienā (arābu un ivrits no labās), rinda bez burtiem – iepriekšējās rindas virzienā"

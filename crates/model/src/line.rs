@@ -35,13 +35,25 @@ pub enum Direction {
 
 /// The direction of a line, from its first strong character (Unicode's bidirectional
 /// algorithm, rules P2 and P3, as a browser's `dir="auto"`); `None` when it has none (empty,
-/// spaces, digits, punctuation): the editor's setting decides.
+/// spaces, digits, punctuation): it goes the way of the line before ([`carried`]).
 pub fn direction(line: &str) -> Option<Direction> {
     match unicode_bidi::get_base_direction(line) {
         unicode_bidi::Direction::Ltr => Some(Direction::Ltr),
         unicode_bidi::Direction::Rtl => Some(Direction::Rtl),
         unicode_bidi::Direction::Mixed => None,
     }
+}
+
+/// The way each of `lines` goes, from the first (Obsidian 1.15.1, observed): its own
+/// ([`direction`]); a line without a strong character the way of the line before it, the
+/// note's first ones left to right.
+pub fn carried<'a>(lines: impl IntoIterator<Item = &'a str>) -> impl Iterator<Item = Direction> {
+    lines.into_iter().scan(Direction::Ltr, |way, line| {
+        if let Some(d) = direction(line) {
+            *way = d;
+        }
+        Some(*way)
+    })
 }
 
 /// Columns a tab counts for when indents are compared.
@@ -314,6 +326,14 @@ mod tests {
         assert_eq!(direction("## 42 مرحبا"), Some(Direction::Rtl), "digits are weak");
         assert_eq!(direction("123 ..."), None);
         assert_eq!(direction(""), None);
+    }
+
+    #[test]
+    fn a_line_without_a_letter_goes_the_way_of_the_line_before() {
+        use Direction::{Ltr, Rtl};
+        let lines = ["123", "", "abc", "", "שלום", "", "- 12", "> 34", "#tag", "456"];
+        let ways: Vec<Direction> = carried(lines).collect();
+        assert_eq!(ways, [Ltr, Ltr, Ltr, Ltr, Rtl, Rtl, Rtl, Rtl, Ltr, Ltr]);
     }
 
     #[test]

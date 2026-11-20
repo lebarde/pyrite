@@ -4374,3 +4374,23 @@ fn a_right_to_left_line_shows_and_takes_clicks_from_the_right() {
     click(&mut h, egui::pos2(x, y));
     assert_eq!(h.state().session.tab.sel.focus, pyrite_engine::model::Pos::new(0, n));
 }
+
+#[test]
+fn a_line_after_a_right_to_left_one_turns_its_box_but_code_and_tables_have_their_own_way() {
+    // Obsidian 1.15.1: digits after a Hebrew line go right to left, a quote's bar and a list's
+    // bullet on the right; a code block left to right; a table the way of its first cell.
+    let text = "abc\n> 678\nשלום\n> 123\n- 45\n```\nא\n```\n| א | ב |\n|---|---|\n| 1 | 2 |";
+    let doc = pyrite_engine::model::Document::from_text(text).unwrap();
+    let mut h = harness(Session::new(doc));
+    h.run();
+    let (ed, doc) = (&h.state().editor, &h.state().session.tab.doc);
+    let latin = ed.x_of(doc, 0, 0).unwrap();
+    let (ltr_quote, _, _) = ed.text_band_of(1).unwrap();
+    let (rtl_quote, _, _) = ed.text_band_of(3).unwrap();
+    assert!(rtl_quote.left() < ltr_quote.left() && rtl_quote.right() < ltr_quote.right(), "the bar on the right");
+    let bullet = ed.bullets_of(4).first().copied().unwrap();
+    assert!(bullet.x > latin + 200.0, "the bullet on the right: {bullet:?}");
+    assert!(ed.x_of(doc, 6, 0).unwrap() < latin + 50.0, "code from the left");
+    let (head, _) = ed.table_cells(8).expect("the header");
+    assert!(head.len() == 2 && head[0].left() > head[1].left(), "the first column at the right: {head:?}");
+}

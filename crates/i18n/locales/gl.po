@@ -4091,5 +4091,5 @@ msgid "Right-to-left"
 msgstr "De dereita a esquerda"
 
 #: crates/engine/src/cmd/settings.rs
-msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
-msgstr "Unha liña sen letras (baleira, cifras) vai de dereita a esquerda; unha con letras segue o sentido da súa primeira letra: o árabe e o hebreo desde a dereita"
+msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
+msgstr "As propiedades da nota van desde a dereita. Unha liña segue o sentido da súa primeira letra (o árabe e o hebreo desde a dereita), e unha liña sen letras, o da liña anterior"

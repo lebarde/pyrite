@@ -4092,5 +4092,5 @@ msgid "Right-to-left"
 msgstr "Nga e djathta në të majtë"
 
 #: crates/engine/src/cmd/settings.rs
-msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
-msgstr "Një rresht pa shkronja (bosh, shifra) shkon nga e djathta në të majtë; një rresht me shkronja ndjek drejtimin e shkronjës së tij të parë: arabishtja dhe hebraishtja nga e djathta"
+msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
+msgstr "Vetitë e shënimit nisin nga e djathta. Një rresht ndjek drejtimin e shkronjës së tij të parë (arabishtja dhe hebraishtja nga e djathta), një rresht pa shkronja atë të rreshtit para tij"

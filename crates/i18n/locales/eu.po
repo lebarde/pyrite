@@ -4094,5 +4094,5 @@ msgid "Right-to-left"
 msgstr "Eskuinetik ezkerrera"
 
 #: crates/engine/src/cmd/settings.rs
-msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
-msgstr "Letrarik gabeko lerro bat (hutsa, zifrak) eskuinetik ezkerrera doa; letrak dituen lerro batek bere lehen letraren norabidea jarraitzen du: arabiera eta hebreera eskuinetik"
+msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
+msgstr "Oharraren propietateak eskuinetik doaz. Lerro batek bere lehen letraren norabidea jarraitzen du (arabiera eta hebreera eskuinetik), eta letrarik gabeko lerro batek aurreko lerroarena"

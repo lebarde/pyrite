@@ -4101,5 +4101,5 @@ msgid "Right-to-left"
 msgstr "Mil-lemin għax-xellug"
 
 #: crates/engine/src/cmd/settings.rs
-msgid "A line without a letter (empty, digits) goes right to left; one with a letter goes the way of its first letter: Arabic and Hebrew from the right"
-msgstr "Linja mingħajr ittri (vojta, ċifri) tmur mil-lemin għax-xellug; linja b'ittri timxi fid-direzzjoni tal-ewwel ittra tagħha: l-Għarbi u l-Ebrajk mil-lemin"
+msgid "A note's properties go from the right. A line goes the way of its first letter (Arabic and Hebrew from the right), a line without one the way of the line before"
+msgstr "Il-proprjetajiet tan-nota jibdew mil-lemin. Linja timxi fid-direzzjoni tal-ewwel ittra tagħha (l-Għarbi u l-Ebrajk mil-lemin), u linja mingħajr ittra fid-direzzjoni tal-linja ta’ qabilha"

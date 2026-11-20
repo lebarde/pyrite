@@ -145,6 +145,8 @@ fn request_for(g: &Galley) -> Request<'_> {
         job,
         width,
         fallback: ui_direction(),
+        base: None,
+        turned: false,
         cells: &[],
         frame: Some((g.rect.min.x, g.rect.width(), job.halign)),
     }

@@ -1433,17 +1433,23 @@ fn the_arrows_move_the_other_way_in_a_right_to_left_line() {
 }
 
 #[test]
-fn the_right_to_left_setting_turns_lines_without_a_letter() {
-    let mut s = session("123\nabc");
+fn a_line_without_a_letter_goes_the_way_of_the_line_before() {
+    // Obsidian 1.15.1: digits after a Hebrew line go right to left, the note's first ones
+    // left to right; the setting changes no line.
+    let mut s = session("123\nשלום\n456\n```\n789\n```");
     caret_at(&mut s, 0, 1);
     s.run("caret.left", &json!({})).unwrap();
-    assert_eq!(s.tab.sel.focus, Pos::new(0, 0), "digits alone go left to right by default");
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 0), "the first lines go left to right");
+    caret_at(&mut s, 2, 1);
+    s.run("caret.left", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(2, 2), "after a Hebrew line: from the right");
+    caret_at(&mut s, 4, 1);
+    s.run("caret.left", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, Pos::new(4, 0), "code goes left to right");
     let r = s.run("editor.setRtl", &json!({"value": true})).unwrap();
     assert_eq!(r["rtl"], json!(true));
     assert!(s.options.rtl);
+    caret_at(&mut s, 0, 1);
     s.run("caret.left", &json!({})).unwrap();
-    assert_eq!(s.tab.sel.focus, Pos::new(0, 1), "now from the right");
-    caret_at(&mut s, 1, 1);
-    s.run("caret.left", &json!({})).unwrap();
-    assert_eq!(s.tab.sel.focus, Pos::new(1, 0), "a Latin line keeps its way");
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 0), "the setting turns no line");
 }

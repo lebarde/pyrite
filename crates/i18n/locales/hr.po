@@ -4061,3 +4061,19 @@ msgstr "Sažmi više"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Sažmi manje"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Dupliciraj redak"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Dupliciraj stupac"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Dodaj alias"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Očisti svojstva"

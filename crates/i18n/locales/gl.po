@@ -4057,3 +4057,19 @@ msgstr "Pregar máis"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Pregar menos"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Duplicar a fila"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Duplicar a columna"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Engadir alcume"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Borrar as propiedades"

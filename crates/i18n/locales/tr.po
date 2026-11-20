@@ -4055,3 +4055,19 @@ msgstr "Daha fazla daralt"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Daha az daralt"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Satırı çoğalt"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Sütunu çoğalt"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Takma ad ekle"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Özellikleri temizle"

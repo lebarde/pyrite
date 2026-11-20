@@ -4060,3 +4060,19 @@ msgstr "Plega més"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Plega menys"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Duplica la fila"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Duplica la columna"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Afegeix un àlies"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Esborra les propietats"

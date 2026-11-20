@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-20 | A table's row or column duplicated (`table.duplicateRow`, `table.duplicateColumn`: the copy under or on the right, its alignment kept, the caret in it), an alias added (`props.addAlias`: an empty `aliases` property, or the alias given), the properties cleared (`props.clear`), as Obsidian 1.15.1 does them (#33). Parity 75.2 → 76.6 % |
 | 2026-11-20 | **Formatting as Obsidian 1.15.1 does it** (#33, observed): a style toggled at a caret wraps the word there (bold, italic, strikethrough, highlight, code, math), takes its markers off inside formatted text, steps out at its end; empty markers only away from words. New: Inline Math (`Mod+Shift+M`), Cycle List Item (`Mod+Shift+0`: line, list item, to-do, done), Fold More and Fold Less (one level at a time around the caret). Parity 73.8 → 75.2 % |
 | 2026-11-20 | **The target moves to Obsidian 1.15.1** (the owner's decision; #33): Obsidian's commands observed black-box for the first time (227, offline, on a throwaway vault, [inventory](docs/obsidian-inventory.md#observed-in-obsidian-1151-gap-33)); what came after 1.8.10 counts now, with 26 rows the observation found missing. Parity 88.1 % of 243 → 73.8 % of 290, the new baseline. Pyrite keeps its own keyboard shortcuts (owner's decision) |
 | 2026-11-12 | A PDF's outline and thumbnails are in the right sidebar's Outline view, as a note's headings, instead of a column in the tab (owner's request); `media.showOutline` opens it |

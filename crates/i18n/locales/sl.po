@@ -4062,3 +4062,19 @@ msgstr "Strni več"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Strni manj"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Podvoji vrstico"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Podvoji stolpec"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Dodaj vzdevek"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Počisti lastnosti"

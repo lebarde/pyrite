@@ -4049,3 +4049,19 @@ msgstr "Thu gọn thêm"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Thu gọn bớt"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Nhân đôi hàng"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Nhân đôi cột"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Thêm bí danh"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Xóa thuộc tính"

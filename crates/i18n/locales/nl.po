@@ -4060,3 +4060,19 @@ msgstr "Verder invouwen"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Minder invouwen"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Rij dupliceren"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Kolom dupliceren"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Alias toevoegen"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Eigenschappen wissen"

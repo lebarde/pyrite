@@ -4060,3 +4060,19 @@ msgstr "Tolestu gehiago"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Tolestu gutxiago"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Bikoiztu errenkada"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Bikoiztu zutabea"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Gehitu ezizena"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Garbitu propietateak"

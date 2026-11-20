@@ -4067,3 +4067,19 @@ msgstr "Itwi aktar"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Itwi inqas"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Idduplika r-ringiela"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Idduplika l-kolonna"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Żid alias"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Neħħi l-proprjetajiet"

@@ -4059,3 +4059,19 @@ msgstr "Собери повеќе"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Собери помалку"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Удвои ред"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Удвои колона"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Додај алијас"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Исчисти својства"

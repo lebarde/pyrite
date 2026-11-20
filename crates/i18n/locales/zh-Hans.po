@@ -4039,3 +4039,19 @@ msgstr "折叠更多"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "折叠更少"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "复制行"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "复制列"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "添加别名"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "清除属性"

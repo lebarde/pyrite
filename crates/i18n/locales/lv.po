@@ -4060,3 +4060,19 @@ msgstr "Sakļaut vairāk"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Sakļaut mazāk"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Dublēt rindu"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Dublēt kolonnu"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Pievienot aizstājvārdu"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Notīrīt rekvizītus"

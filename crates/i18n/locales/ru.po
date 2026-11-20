@@ -4061,3 +4061,19 @@ msgstr "Свернуть больше"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Свернуть меньше"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Дублировать строку"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Дублировать столбец"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Добавить псевдоним"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Очистить свойства"

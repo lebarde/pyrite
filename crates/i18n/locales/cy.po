@@ -4072,3 +4072,19 @@ msgstr "Plygu mwy"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Plygu llai"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Dyblygu’r rhes"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Dyblygu’r golofn"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Ychwanegu enw arall"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Clirio’r priodweddau"

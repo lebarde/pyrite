@@ -4058,3 +4058,19 @@ msgstr "Fella meira saman"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Fella minna saman"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Tvöfalda röð"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Tvöfalda dálk"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Bæta við samheiti"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Hreinsa eiginleika"

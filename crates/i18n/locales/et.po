@@ -4054,3 +4054,19 @@ msgstr "Ahenda rohkem"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Ahenda vähem"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Dubleeri rida"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Dubleeri veerg"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Lisa alias"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Tühjenda omadused"

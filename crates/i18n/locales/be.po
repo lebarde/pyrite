@@ -4059,3 +4059,19 @@ msgstr "Згарнуць больш"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Згарнуць менш"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Дубліраваць радок"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Дубліраваць слупок"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Дадаць псеўданім"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Ачысціць уласцівасці"

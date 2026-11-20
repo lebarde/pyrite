@@ -4040,3 +4040,19 @@ msgstr "더 접기"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "덜 접기"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "행 복제"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "열 복제"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "별칭 추가"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "속성 지우기"

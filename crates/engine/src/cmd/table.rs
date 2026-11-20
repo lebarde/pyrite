@@ -94,6 +94,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(in_table),
         CommandSpec::new("table.insertColumnLeft", "Insert Column Left", "Editor › Table", column_left).when(in_table),
         CommandSpec::new("table.deleteColumn", "Delete Column", "Editor › Table", delete_column).when(in_table),
+        CommandSpec::new("table.duplicateRow", "Duplicate Row", "Editor › Table", duplicate_row)
+            .note("a copy under the caret's row, the caret in it; not the header")
+            .when(in_table),
+        CommandSpec::new("table.duplicateColumn", "Duplicate Column", "Editor › Table", duplicate_column)
+            .note("a copy right of the caret's column, its alignment too, the caret in it")
+            .when(in_table),
         CommandSpec::new("table.moveRowUp", "Move Row Up", "Editor › Table", row_up).when(|s| body_row(s, true).err()),
         CommandSpec::new("table.moveRowDown", "Move Row Down", "Editor › Table", row_down)
             .when(|s| body_row(s, false).err()),
@@ -353,6 +359,52 @@ fn delete_column(s: &mut Session, _: NoParams) -> CmdResult {
         }
     })?;
     go(s, a.row, a.cell.min(a.table.aligns.len().saturating_sub(2)), true)
+}
+
+/// How far into its cell the caret is, so that it lands as far into the copy.
+fn offset_in_cell(s: &Session, a: &At) -> usize {
+    let start = cells_of(s, a.row).get(a.cell).map_or(0, |c| c.start);
+    s.tab.sel.focus.off.saturating_sub(start)
+}
+
+/// The caret `into` bytes into a cell, kept inside its text.
+fn go_into(s: &mut Session, row: usize, cell: usize, into: usize) -> CmdResult {
+    let r = cells_of(s, row).get(cell).cloned().ok_or_else(|| CmdError::Failed("no such cell".into()))?;
+    let text = s.tab.doc.block(row).map(|b| b.text.clone()).unwrap_or_default();
+    let mut off = r.start.saturating_add(into).min(r.end);
+    while off > r.start && !text.is_char_boundary(off) {
+        off = off.saturating_sub(1);
+    }
+    s.tab.sel = crate::Selection::caret(Pos::new(row, off));
+    Ok(json!({"row": row, "cell": cell, "caret": s.tab.sel.focus}))
+}
+
+/// Duplicate Row (Obsidian 1.15.1, observed): the caret's row again under it, the caret in the
+/// copy at the same place. The header has no copy: a table has one.
+fn duplicate_row(s: &mut Session, _: NoParams) -> CmdResult {
+    let a = at(s).ok_or_else(|| CmdError::Disabled("the caret is not in a table".into()))?;
+    if a.row == a.table.blocks.start {
+        return Err(CmdError::Disabled("the header row has no copy (a table has one header)".into()));
+    }
+    let text = s.tab.doc.block(a.row).map(|b| b.text.clone()).unwrap_or_default();
+    let into = offset_in_cell(s, &a);
+    s.tab.doc.insert_text(Pos::new(a.row, text.len()), &format!("\n{text}"))?;
+    go_into(s, a.row.saturating_add(1), a.cell, into)
+}
+
+/// Duplicate Column: the caret's column again on its right, the delimiter's alignment with it,
+/// the caret in the copy at the same place.
+fn duplicate_column(s: &mut Session, _: NoParams) -> CmdResult {
+    let a = at(s).ok_or_else(|| CmdError::Disabled("the caret is not in a table".into()))?;
+    if a.table.aligns.len() >= table::MAX_COLUMNS {
+        return Err(CmdError::Failed(format!("a table has at most {} columns", table::MAX_COLUMNS)));
+    }
+    let into = offset_in_cell(s, &a);
+    edit_columns(s, &a.table, |cells, delimiter| {
+        let copy = cells.get(a.cell).cloned().unwrap_or_else(|| if delimiter { "---".into() } else { String::new() });
+        cells.insert(a.cell.saturating_add(1).min(cells.len()), copy);
+    })?;
+    go_into(s, a.row, a.cell.saturating_add(1), into)
 }
 
 fn insert(s: &mut Session, v: Insert) -> CmdResult {

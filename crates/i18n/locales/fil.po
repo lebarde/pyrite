@@ -4063,3 +4063,19 @@ msgstr "Itiklop pa"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Itiklop nang mas kaunti"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Doblehin ang hilera"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Doblehin ang hanay"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Magdagdag ng alyas"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Burahin ang mga katangian"

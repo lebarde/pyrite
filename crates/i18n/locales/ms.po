@@ -4051,3 +4051,19 @@ msgstr "Lipat lebih banyak"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Lipat kurang"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Pendua baris"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Pendua lajur"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Tambah alias"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Kosongkan properti"

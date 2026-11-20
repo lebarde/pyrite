@@ -4041,3 +4041,19 @@ msgstr "さらに折りたたむ"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "折りたたみを減らす"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "行を複製"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "列を複製"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "エイリアスを追加"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "プロパティをクリア"

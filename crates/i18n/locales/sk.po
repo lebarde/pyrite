@@ -4059,3 +4059,19 @@ msgstr "Zbaliť viac"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Zbaliť menej"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Duplikovať riadok"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Duplikovať stĺpec"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Pridať alias"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Vymazať vlastnosti"

@@ -4061,3 +4061,19 @@ msgstr "Pliază mai mult"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Pliază mai puțin"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Duplică rândul"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Duplică coloana"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Adaugă alias"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Golește proprietățile"

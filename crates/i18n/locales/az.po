@@ -4054,3 +4054,19 @@ msgstr "Daha çox yığ"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Daha az yığ"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Sətri təkrarla"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Sütunu təkrarla"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Ləqəb əlavə et"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Xassələri təmizlə"

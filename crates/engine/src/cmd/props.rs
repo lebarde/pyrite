@@ -112,7 +112,61 @@ pub fn specs() -> Vec<CommandSpec> {
             .example(r#"{"mode": "hidden"}"#)
             .keeps_document(),
         CommandSpec::new("props.addTag", "Add Tag", "Properties › Tags", add_tag).example(r#"{"tag": "project"}"#),
+        CommandSpec::new("props.addAlias", "Add Alias", "Properties › Metadata", add_alias)
+            .note("the note's `aliases` property, made empty if it has none; an alias given joins it")
+            .example(r#"{"alias": "Another name"}"#),
+        CommandSpec::new("props.clear", "Clear Properties", "Properties › Metadata", clear)
+            .note("the whole frontmatter goes; one undo step brings it back"),
     ]
+}
+
+params! {
+    pub struct Alias {
+        /// Another name for the note (default: none, the property is only made).
+        alias: Option<String>,
+    }
+}
+
+/// The frontmatter's name for a note's other names.
+const ALIASES: &str = "aliases";
+
+/// Add Alias (Obsidian 1.15.1, observed): the note gains an empty `aliases` property if it has
+/// none (the window then edits it); an alias given is added to it, once.
+fn add_alias(s: &mut Session, a: Alias) -> CmdResult {
+    let alias = a.alias.as_deref().map(str::trim).filter(|x| !x.is_empty());
+    if alias.is_some_and(|x| x.len() > MAX_PROP_VAL_LEN) {
+        return Err(CmdError::Params(format!("an alias is at most {MAX_PROP_VAL_LEN} bytes")));
+    }
+    let mut items = match s.tab.doc.frontmatter.get(ALIASES) {
+        None => Vec::new(),
+        Some(PropValue::List(items)) => items.clone(),
+        Some(PropValue::Other { .. }) => {
+            return Err(CmdError::Failed("`aliases` is nested: edit it in the frontmatter's source".into()));
+        }
+        Some(single) => single.items(),
+    };
+    let had = s.tab.doc.frontmatter.contains_key(ALIASES);
+    let added = alias.is_some_and(|x| !items.iter().any(|i| i == x));
+    if let Some(x) = alias.filter(|_| added) {
+        items.push(x.to_string());
+    }
+    if had && !added {
+        return Ok(json!({"key": ALIASES, "value": items, "changed": false}));
+    }
+    s.tab.doc.frontmatter.insert(ALIASES.to_string(), PropValue::List(items.clone()));
+    s.tab.dirty = true;
+    Ok(json!({"key": ALIASES, "value": items, "changed": true}))
+}
+
+/// Clear Properties (Obsidian 1.15.1, observed): the frontmatter goes, `---` lines and all.
+fn clear(s: &mut Session, _: NoParams) -> CmdResult {
+    let count = s.tab.doc.frontmatter.len();
+    if count == 0 && pyrite_formats::frontmatter_source(&s.tab.doc).is_empty() {
+        return Err(CmdError::Disabled("the note has no properties".into()));
+    }
+    pyrite_formats::set_frontmatter_source(&mut s.tab.doc, "").map_err(|e| CmdError::Failed(e.to_string()))?;
+    s.tab.dirty = true;
+    Ok(json!({"removed": count}))
 }
 
 fn chosen(t: TypeName) -> PropType {

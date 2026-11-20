@@ -4058,3 +4058,19 @@ msgstr "Fäll ihop mer"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Fäll ihop mindre"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Duplicera rad"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Duplicera kolumn"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Lägg till alias"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Rensa egenskaper"

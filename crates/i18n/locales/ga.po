@@ -4071,3 +4071,19 @@ msgstr "Fill níos mó"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Fill níos lú"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Dúblaigh an ró"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Dúblaigh an colún"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Cuir ailias leis"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Glan na hairíonna"

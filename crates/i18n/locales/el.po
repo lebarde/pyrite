@@ -4064,3 +4064,19 @@ msgstr "Δίπλωμα περισσότερων"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Δίπλωμα λιγότερων"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Διπλασιασμός γραμμής"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Διπλασιασμός στήλης"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Προσθήκη ψευδωνύμου"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Εκκαθάριση ιδιοτήτων"

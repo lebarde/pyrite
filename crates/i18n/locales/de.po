@@ -4163,3 +4163,19 @@ msgstr "Weiter einklappen"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Weniger einklappen"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Zeile duplizieren"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Spalte duplizieren"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Alias hinzufügen"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Eigenschaften leeren"

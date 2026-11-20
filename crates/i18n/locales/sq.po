@@ -4058,3 +4058,19 @@ msgstr "Palos më shumë"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Palos më pak"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Dyfisho rreshtin"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Dyfisho kolonën"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Shto pseudonim"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Pastro vetitë"

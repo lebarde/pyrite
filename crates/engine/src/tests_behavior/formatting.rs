@@ -1,5 +1,6 @@
-//! Formatting observed on Obsidian 1.15.1 (2026-11-20, docs/behavior-parity.md): a style
-//! toggled at a caret, inline math, Cycle List Item, Fold More and Fold Less.
+//! Editing observed on Obsidian 1.15.1 (2026-11-20, docs/behavior-parity.md): a style toggled
+//! at a caret, inline math, Cycle List Item, Fold More and Fold Less, a table's row or column
+//! duplicated, an alias added, the properties cleared.
 
 use super::*;
 
@@ -188,4 +189,61 @@ fn fold_more_takes_the_list_items_before_the_headings() {
     assert_eq!(folded(&s), vec![1, 2], "the item it is nested in");
     s.run("format.foldMore", &json!({})).unwrap();
     assert_eq!(folded(&s), vec![0, 1, 2], "then the heading");
+}
+
+/// A session on a note read as Markdown, its frontmatter parsed.
+fn note(text: &str) -> Session {
+    Session::new(pyrite_formats::read(pyrite_formats::Format::Markdown, text.as_bytes()).unwrap())
+}
+
+const TABLE: &str = "| a | b |\n| :- | -: |\n| 1 | 2 |\n| 3 | 4 |";
+
+#[test]
+fn duplicate_row_puts_a_copy_under_the_caret_s_row_with_the_caret_in_it() {
+    let mut s = session(TABLE);
+    caret_at(&mut s, 2, 2);
+    s.run("table.duplicateRow", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "| a | b |\n| :- | -: |\n| 1 | 2 |\n| 1 | 2 |\n| 3 | 4 |");
+    assert_eq!(caret(&s), (3, 2));
+    caret_at(&mut s, 0, 2);
+    assert!(s.run("table.duplicateRow", &json!({})).is_err(), "the header has no copy");
+}
+
+#[test]
+fn duplicate_column_puts_a_copy_on_the_right_with_its_alignment() {
+    let mut s = session(TABLE);
+    caret_at(&mut s, 2, 2);
+    s.run("table.duplicateColumn", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "| a | a | b |\n| :- | :- | -: |\n| 1 | 1 | 2 |\n| 3 | 3 | 4 |");
+    assert_eq!(caret(&s), (2, 6), "in the copy, as far into it");
+}
+
+#[test]
+fn add_alias_makes_an_empty_aliases_property_or_adds_the_one_given() {
+    let mut s = session("hello");
+    s.run("props.addAlias", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.frontmatter.get("aliases"), Some(&pyrite_model::PropValue::List(vec![])));
+    let written =
+        String::from_utf8(pyrite_formats::write(pyrite_formats::Format::Markdown, &s.tab.doc).unwrap()).unwrap();
+    // Obsidian writes `aliases:` with nothing after it; Pyrite writes every empty list as `[]`.
+    assert_eq!(written, "---\naliases: []\n---\nhello\n");
+    s.run("props.addAlias", &json!({"alias": "Bonjour"})).unwrap();
+    s.run("props.addAlias", &json!({"alias": "Bonjour"})).unwrap();
+    let r = s.run("props.addAlias", &json!({"alias": "Salut"})).unwrap();
+    assert_eq!(r["value"], json!(["Bonjour", "Salut"]), "an alias once");
+    let mut s = note("---\ntags: a\n---\nhello");
+    let r = s.run("props.addAlias", &json!({})).unwrap();
+    assert_eq!(r["changed"], json!(true));
+    assert!(s.tab.doc.frontmatter.contains_key("tags"), "the other properties stay");
+}
+
+#[test]
+fn clear_properties_takes_the_whole_frontmatter_away_and_undo_brings_it_back() {
+    let mut s = note("---\ntags: a\nx: 1\n---\nhello");
+    s.run("props.clear", &json!({})).unwrap();
+    assert!(s.tab.doc.frontmatter.is_empty());
+    assert_eq!(pyrite_formats::frontmatter_source(&s.tab.doc), "");
+    assert!(s.run("props.clear", &json!({})).is_err(), "nothing left to clear");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(pyrite_formats::frontmatter_source(&s.tab.doc), "tags: a\nx: 1");
 }

@@ -4063,3 +4063,19 @@ msgstr "Méi zesummeklappen"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Manner zesummeklappen"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Zeil duplizéieren"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Kolonn duplizéieren"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Alias derbäisetzen"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Eegeschafte läschen"

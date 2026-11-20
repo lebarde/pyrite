@@ -4053,3 +4053,19 @@ msgstr "Brett sammen mer"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Brett sammen mindre"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Dupliser rad"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Dupliser kolonne"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Legg til alias"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Tøm egenskaper"

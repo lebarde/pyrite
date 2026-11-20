@@ -4055,3 +4055,19 @@ msgstr "მეტის აკეცვა"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "ნაკლების აკეცვა"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "მწკრივის დუბლირება"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "სვეტის დუბლირება"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "ფსევდონიმის დამატება"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "თვისებების გასუფთავება"

@@ -4061,3 +4061,19 @@ msgstr "Сгъване на повече"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Сгъване на по-малко"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Дублиране на реда"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Дублиране на колоната"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Добавяне на псевдоним"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Изчистване на свойствата"

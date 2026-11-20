@@ -4052,3 +4052,19 @@ msgstr "Fold mere sammen"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Fold mindre sammen"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Dupliker række"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Dupliker kolonne"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Tilføj alias"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Ryd egenskaber"

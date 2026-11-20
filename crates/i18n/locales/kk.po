@@ -4056,3 +4056,19 @@ msgstr "Көбірек жию"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Азырақ жию"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Жолды көшірмелеу"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Бағанды көшірмелеу"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Бүркеншік ат қосу"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Қасиеттерді тазалау"

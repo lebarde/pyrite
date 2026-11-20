@@ -4058,3 +4058,19 @@ msgstr "Ծալել ավելին"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Ծալել ավելի քիչ"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Կրկնօրինակել տողը"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Կրկնօրինակել սյունակը"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Ավելացնել այլանուն"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Մաքրել հատկությունները"

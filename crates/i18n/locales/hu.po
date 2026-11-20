@@ -4059,3 +4059,19 @@ msgstr "Több összecsukása"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Kevesebb összecsukása"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Sor megkettőzése"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Oszlop megkettőzése"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Álnév hozzáadása"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Tulajdonságok törlése"

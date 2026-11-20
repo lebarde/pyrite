@@ -43,11 +43,11 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Fold more, fold less (one level at a time) | done (2026-11-20) | `format.foldMore`, `format.foldLess` | done |
 | Highlight colours (1.14) | one highlight | `format.highlightColor` | M (syntax to observe) |
 | A URL pasted over a selection makes a link (1.11) | pasted as text | `edit.pasteUrl` | S |
-| A table's row or column duplicated | added, moved, deleted | `table.duplicateRow`, `table.duplicateColumn` | S |
+| A table's row or column duplicated | done (2026-11-20) | `table.duplicateRow`, `table.duplicateColumn` | done |
 | The context menu opened at the caret, from the keyboard | the mouse's right click | `editor.contextMenu` | S |
 | The properties folded | always open | `props.toggleFold` | S |
-| An alias added | as any property | `props.addAlias` | S |
-| The properties cleared | one by one | `props.clear` | S |
+| An alias added | done (2026-11-20) | `props.addAlias` | done |
+| The properties cleared | done (2026-11-20) | `props.clear` | done |
 | Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | absent | `props.markdownLinks`, `props.deleteEverywhere` | M, S |
 | A heading's section extracted to a note | the selection only | `file.extractHeading` | S |
 | A file opened from outside the vault | absent | `file.openOutside` | M |

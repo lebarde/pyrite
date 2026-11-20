@@ -4157,3 +4157,19 @@ msgstr "Plegar más"
 #: label format.foldLess
 msgid "Fold Less"
 msgstr "Plegar menos"
+
+#: label table.duplicateRow
+msgid "Duplicate Row"
+msgstr "Duplicar fila"
+
+#: label table.duplicateColumn
+msgid "Duplicate Column"
+msgstr "Duplicar columna"
+
+#: label props.addAlias
+msgid "Add Alias"
+msgstr "Añadir alias"
+
+#: label props.clear
+msgid "Clear Properties"
+msgstr "Borrar propiedades"

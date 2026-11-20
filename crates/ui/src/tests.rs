@@ -4418,3 +4418,28 @@ fn a_right_to_left_language_turns_the_window() {
     assert!(tab_ar > 450.0, "the tabs from the right: {tab_ar}");
     assert!(text_ar < tab_ar && (text_ar - text).abs() < 450.0, "a Latin line still from its left: {text_ar}");
 }
+
+#[test]
+fn a_right_to_left_field_moves_its_caret_and_takes_clicks_the_way_it_shows() {
+    let doc = pyrite_engine::model::Document::from_text("abc").unwrap();
+    let mut h = harness(Session::new(doc));
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::P);
+    h.run();
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("אבג");
+    h.run();
+    let caret = |h: &Harness<'static, App>| {
+        let id = h.ctx.memory(|m| m.focused()).expect("the palette's field has the focus");
+        let state = egui::text_edit::TextEditState::load(&h.ctx, id).expect("a text field");
+        state.cursor.char_range().expect("a caret").primary.index.0
+    };
+    assert_eq!(caret(&h), 3);
+    h.key_press(Key::ArrowRight);
+    h.run();
+    assert_eq!(caret(&h), 2, "Right goes back in the text, as it goes right on screen");
+    // The text goes from the right: a click left of it puts the caret at its end.
+    let field = h.get_by_role(egui::accesskit::Role::TextInput).rect();
+    click(&mut h, egui::pos2(field.left() + 3.0, field.center().y));
+    h.run();
+    assert_eq!(caret(&h), 3, "the end of the text is at its left");
+}

@@ -12,8 +12,10 @@
 //! - Every other text the window paints (labels, buttons, lists, fields) is put in order once
 //!   painted, by an egui plugin ([`install`]) that swaps the galley of each text shape holding
 //!   right-to-left characters. Their widgets measured the text as egui laid it out: the same
-//!   glyphs, so the same width; a text field's caret still follows egui's layout.
+//!   glyphs, so the same width. The text field with the focus gets its caret, selection,
+//!   clicks and arrows mended the same way ([`field`]).
 
+mod field;
 mod order;
 mod shape;
 
@@ -70,11 +72,13 @@ pub(crate) struct Plugin {
     seen: HashMap<usize, Seen>,
     /// Galleys already in order, by address.
     ready: HashMap<usize, Weak<Galley>>,
+    /// The text field with the focus, when it holds right-to-left text ([`field`]).
+    field: Option<field::Field>,
 }
 
 struct Seen {
     source: Arc<Galley>,
-    shown: Option<Arc<Galley>>,
+    shown: Option<(Arc<Galley>, Arc<Bidi>)>,
     used: bool,
 }
 
@@ -83,11 +87,17 @@ impl egui::Plugin for Plugin {
         "pyrite::bidi"
     }
 
+    fn input_hook(&mut self, ctx: &egui::Context, input: &mut egui::RawInput) {
+        field::turn_arrows(ctx, self.field.as_ref(), input);
+    }
+
     fn output_hook(&mut self, ctx: &egui::Context, output: &mut egui::FullOutput) {
         let mut laid_out = false;
+        let mut frame = field::Frame::new(ctx, self.field.take());
         for clipped in &mut output.shapes {
-            self.visit(ctx, &mut clipped.shape, &mut laid_out);
+            self.visit(ctx, &mut clipped.shape, &mut laid_out, &mut frame);
         }
+        self.field = frame.finish(ctx);
         self.seen.retain(|_, s| std::mem::take(&mut s.used));
         self.ready.retain(|_, w| w.strong_count() > 0);
         if laid_out {
@@ -99,24 +109,30 @@ impl egui::Plugin for Plugin {
 }
 
 impl Plugin {
-    fn visit(&mut self, ctx: &egui::Context, shape: &mut Shape, laid_out: &mut bool) {
+    fn visit(&mut self, ctx: &egui::Context, shape: &mut Shape, laid_out: &mut bool, frame: &mut field::Frame) {
         match shape {
             Shape::Vec(shapes) => {
                 for s in shapes {
-                    self.visit(ctx, s, laid_out);
+                    self.visit(ctx, s, laid_out, frame);
                 }
             }
             Shape::Text(t) => {
-                if let Some(g) = self.shown(ctx, &t.galley, laid_out) {
-                    t.galley = g;
+                let Some((g, bidi)) = self.shown(ctx, &t.galley, laid_out) else { return };
+                t.galley = g;
+                // A focused field's selection goes under its text.
+                let under = frame.text(ctx, t.pos, &t.galley, &bidi);
+                if !under.is_empty() {
+                    let text = std::mem::replace(shape, Shape::Noop);
+                    *shape = Shape::Vec(under.into_iter().chain([text]).collect());
                 }
             }
+            Shape::LineSegment { .. } => frame.caret(shape),
             _ => {}
         }
     }
 
     /// What shows for `g`: `None` when it is right as it is.
-    fn shown(&mut self, ctx: &egui::Context, g: &Arc<Galley>, laid_out: &mut bool) -> Option<Arc<Galley>> {
+    fn shown(&mut self, ctx: &egui::Context, g: &Arc<Galley>, laid_out: &mut bool) -> Option<(Arc<Galley>, Arc<Bidi>)> {
         let key = Arc::as_ptr(g) as usize;
         if self.ready.get(&key).and_then(Weak::upgrade).is_some_and(|r| Arc::ptr_eq(&r, g)) {
             return None;
@@ -129,7 +145,8 @@ impl Plugin {
         }
         let shown = (!g.elided && has_rtl(g.text())).then(|| lay_out(ctx, &request_for(g))).flatten().map(|s| {
             *laid_out = true;
-            s.galley
+            let bidi = Arc::new(Bidi::from(&s));
+            (s.galley, bidi)
         });
         self.seen.insert(key, Seen { source: Arc::clone(g), shown: shown.clone(), used: true });
         shown
